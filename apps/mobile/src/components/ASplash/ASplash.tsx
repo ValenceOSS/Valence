@@ -12,7 +12,7 @@ import { THE_MARKS_PLACE } from '@ValenceMobile/components/ACarriedMark/THE_MARK
 import { AWordOpening } from '@ValenceMobile/components/ASplash/components/AWordOpening/AWordOpening';
 import { THE_SPLASH_LANDS } from '@ValenceMobile/components/ASplash/THE_SPLASH_LANDS';
 import { LOCKUP } from '@ValenceMobile/theme/LOCKUP';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import type { ARectOnScreen } from '@ValenceMobile/hooks/useArrivingFrom.types';

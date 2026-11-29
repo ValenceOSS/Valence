@@ -3,6 +3,7 @@ import { partsOfDownload } from '@ValenceTv/requests/partsOfDownload';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { DownloadPanelProps } from './DownloadPanel.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const BAR_HEIGHT = 10;
 
@@ -70,8 +71,18 @@ const styles = StyleSheet.create({
     marginBottom: tokens.space.xs,
   },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  label: { color: tokens.colours.text, fontSize: tokens.type.body, fontWeight: '700' },
-  percent: { color: tokens.colours.text, fontSize: tokens.type.title, fontWeight: '700' },
+  label: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    fontWeight: '700',
+  },
+  percent: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.title,
+    fontWeight: '700',
+  },
   track: {
     flexDirection: 'row',
     height: BAR_HEIGHT,
@@ -92,8 +103,17 @@ const styles = StyleSheet.create({
   },
   facts: { flexDirection: 'row', gap: tokens.space.lg },
   fact: { gap: 2 },
-  factName: { color: tokens.colours.muted, fontSize: tokens.type.small - 4 },
-  factValue: { color: tokens.colours.text, fontSize: tokens.type.small, fontWeight: '600' },
+  factName: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 4,
+  },
+  factValue: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.small,
+    fontWeight: '600',
+  },
 });
 
 export { DownloadPanel };

@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import type { ComponentRef } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@ValenceMobile/components/Button/Button';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { nameTheShortMonth } from '@ValenceClient/calendar/nameTheShortMonth';

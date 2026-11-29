@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-n
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
 import { AScrim } from '@ValenceMobile/components/AScrim/AScrim';
 import { Button } from '@ValenceMobile/components/Button/Button';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';

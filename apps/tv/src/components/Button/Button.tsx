@@ -3,6 +3,7 @@ import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { Icon } from '@ValenceTv/components/Icon/Icon';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ButtonProps, ButtonSize, ButtonVariant } from './Button.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 type Look = {
   face: string;
@@ -169,7 +170,12 @@ const Button = ({
                 <View style={styles.words}>
                   <Text
                     style={[
-                      { color: ink, fontSize: TEXT[size], fontWeight: WEIGHTS[size] },
+                      {
+                        fontFamily: FONT_FAMILIES.sans,
+                        color: ink,
+                        fontSize: TEXT[size],
+                        fontWeight: WEIGHTS[size],
+                      },
                       look.isUnderlined === true && isFocused && styles.underlined,
                     ]}
                   >
@@ -208,7 +214,7 @@ const styles = StyleSheet.create({
   heldOff: { opacity: 0.5 },
   words: { alignItems: 'center' },
   underlined: { textDecorationLine: 'underline' },
-  detail: { fontSize: tokens.type.small, opacity: 0.7 },
+  detail: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small, opacity: 0.7 },
 });
 
 export { Button };

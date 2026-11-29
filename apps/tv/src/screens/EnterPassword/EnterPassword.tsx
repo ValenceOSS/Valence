@@ -14,6 +14,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { EnterPasswordProps } from './EnterPassword.types';
 import { useIsDemoServer } from '@ValenceClient/about/useIsDemoServer';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * Signs in the face that was picked, two ways side by side: its password on the left — and then the
@@ -217,11 +218,25 @@ const styles = StyleSheet.create({
   side: { width: 700, alignItems: 'center', gap: tokens.space.md },
   between: { alignSelf: 'stretch', alignItems: 'center', gap: tokens.space.sm },
   rule: { flex: 1, width: 2, backgroundColor: 'rgba(255,255,255,0.15)' },
-  or: { color: tokens.colours.muted, fontSize: tokens.type.body },
-  heading: { color: tokens.colours.text, fontSize: tokens.type.heading, fontWeight: '700' },
-  name: { color: tokens.colours.text, fontSize: tokens.type.title, fontWeight: '700' },
+  or: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  heading: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.heading,
+    fontWeight: '700',
+  },
+  name: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.title,
+    fontWeight: '700',
+  },
   form: { alignSelf: 'stretch', gap: tokens.space.md, alignItems: 'center' },
-  problem: { color: tokens.colours.danger, fontSize: tokens.type.small },
+  problem: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.danger,
+    fontSize: tokens.type.small,
+  },
 });
 
 export { EnterPassword };

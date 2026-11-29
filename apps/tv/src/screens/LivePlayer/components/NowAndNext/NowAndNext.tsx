@@ -8,6 +8,7 @@ import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { NowAndNextProps } from './NowAndNext.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const LOGO = { width: 144, height: 88 };
 
@@ -102,6 +103,7 @@ NowAndNext.displayName = 'NowAndNext';
 
 const styles = StyleSheet.create({
   hint: {
+    fontFamily: FONT_FAMILIES.sans,
     position: 'absolute',
     top: tokens.space.xl,
     right: tokens.space.edge,
@@ -119,16 +121,32 @@ const styles = StyleSheet.create({
   },
   words: { flex: 1, gap: tokens.space.xs },
   channelLine: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.sm },
-  number: { color: tokens.colours.muted, fontSize: tokens.type.body, fontWeight: '700' },
+  number: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+    fontWeight: '700',
+  },
   channel: {
+    fontFamily: FONT_FAMILIES.sans,
     flexShrink: 1,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
     fontWeight: '600',
   },
-  title: { color: tokens.colours.text, fontSize: tokens.type.title, fontWeight: '700' },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.title,
+    fontWeight: '700',
+  },
   timeLine: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.sm },
-  time: { color: tokens.colours.muted, fontSize: tokens.type.small, fontVariant: ['tabular-nums'] },
+  time: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+    fontVariant: ['tabular-nums'],
+  },
   track: {
     flex: 1,
     flexDirection: 'row',
@@ -138,8 +156,13 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.25)',
   },
   through: { backgroundColor: tokens.colours.text },
-  next: { color: tokens.colours.muted, fontSize: tokens.type.body },
-  problem: { color: tokens.colours.text, fontSize: tokens.type.heading, fontWeight: '600' },
+  next: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  problem: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.heading,
+    fontWeight: '600',
+  },
 });
 
 export { NowAndNext };

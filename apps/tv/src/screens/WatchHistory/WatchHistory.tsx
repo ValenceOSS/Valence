@@ -21,6 +21,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { WatchedTitle } from '@ValenceClient/history/groupHistory';
 import type { WatchHistoryProps } from './WatchHistory.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const ACROSS = 3;
 
@@ -219,15 +220,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  title: { color: tokens.colours.text, fontSize: tokens.type.title, fontWeight: '700' },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.title,
+    fontWeight: '700',
+  },
   note: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
     marginTop: tokens.space.md,
     textAlign: 'center',
   },
   waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  empty: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  empty: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
 });
 
 export { WatchHistory };

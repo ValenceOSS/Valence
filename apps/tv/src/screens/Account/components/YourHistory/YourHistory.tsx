@@ -8,6 +8,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { YourHistoryProps } from './YourHistory.types';
 import { say } from '@ValenceI18n/say';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const AT_MOST = 10;
 
@@ -75,6 +76,7 @@ YourHistory.displayName = 'YourHistory';
 const styles = StyleSheet.create({
   section: { alignSelf: 'stretch', gap: tokens.space.xs, marginTop: tokens.space.lg },
   heading: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
     fontWeight: '600',

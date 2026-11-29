@@ -3,6 +3,7 @@ import { TomatoMark } from '@ValenceTv/components/TomatoMark/TomatoMark';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { DetailsRowProps } from './DetailsRow.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * The facts about a title worth a line each — when it came out, how it stands, what it cost and
@@ -43,6 +44,7 @@ DetailsRow.displayName = 'DetailsRow';
 const styles = StyleSheet.create({
   section: { gap: tokens.space.sm, paddingVertical: tokens.space.md },
   heading: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
     fontWeight: '600',
@@ -56,9 +58,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.edge,
   },
   fact: { gap: 4 },
-  label: { color: tokens.colours.muted, fontSize: tokens.type.small },
+  label: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
   valued: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.xs },
-  value: { color: tokens.colours.text, fontSize: tokens.type.body, fontWeight: '600' },
+  value: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    fontWeight: '600',
+  },
 });
 
 export { DetailsRow };

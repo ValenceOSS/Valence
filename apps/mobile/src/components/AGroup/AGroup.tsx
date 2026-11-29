@@ -1,6 +1,6 @@
 import { Children, Fragment, useContext } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { GROUND } from '@ValenceMobile/theme/GROUND';
 import { fillOn } from '@ValenceMobile/theme/fillOn';
 import { theColours } from '@ValenceMobile/theme/theColours';

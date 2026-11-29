@@ -41,6 +41,7 @@ import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { canChangeServer } from '@ValenceTv/platform/canChangeServer';
 import { toTheDesktopLayout } from '@ValenceTv/platform/toTheDesktopLayout';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * Who is watching on this television and which Valence it is, down the left, held still while the
@@ -283,9 +284,19 @@ const styles = StyleSheet.create({
     paddingRight: tokens.space.edge,
     paddingTop: tokens.space.lg,
   },
-  name: { color: tokens.colours.text, fontSize: tokens.type.title, fontWeight: '700' },
-  server: { color: tokens.colours.muted, fontSize: tokens.type.small },
+  name: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.title,
+    fontWeight: '700',
+  },
+  server: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
   build: {
+    fontFamily: FONT_FAMILIES.sans,
     marginTop: tokens.space.lg,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 4,

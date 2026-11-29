@@ -29,6 +29,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { CatalogueProps } from './Catalogue.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const EVERYWHERE = 'everywhere';
 const ACROSS = 6;
@@ -295,13 +296,18 @@ const styles = StyleSheet.create({
   },
   row: { gap: tokens.space.md },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
     fontWeight: '700',
     marginBottom: tokens.space.sm,
   },
   waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  empty: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  empty: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
 });
 
 export { Catalogue };

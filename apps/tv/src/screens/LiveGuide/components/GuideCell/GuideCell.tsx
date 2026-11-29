@@ -6,6 +6,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { View as ViewElement } from 'react-native';
 import type { GuideCellProps } from './GuideCell.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WORDS_FIT_FROM = 96;
 
@@ -116,9 +117,18 @@ const styles = StyleSheet.create({
   roomy: { paddingHorizontal: tokens.space.sm },
   onNow: { backgroundColor: tokens.colours.hover },
   focused: { backgroundColor: '#ffffff' },
-  title: { color: tokens.colours.text, fontSize: tokens.type.small, fontWeight: '600' },
-  unknown: { color: tokens.colours.muted, fontWeight: '400' },
-  time: { color: tokens.colours.muted, fontSize: tokens.type.small - 4 },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.small,
+    fontWeight: '600',
+  },
+  unknown: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontWeight: '400' },
+  time: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 4,
+  },
   ink: { color: tokens.colours.onWhite },
 });
 

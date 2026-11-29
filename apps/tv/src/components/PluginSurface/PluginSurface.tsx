@@ -4,10 +4,16 @@ import { startingFields } from '@ValenceClient/plugins/startingFields';
 import { PluginBlock } from '@ValenceTv/components/PluginSurface/components/PluginBlock/PluginBlock';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PluginSurfaceProps } from './PluginSurface.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const styles = StyleSheet.create({
   surface: { gap: tokens.space.sm },
-  title: { color: tokens.colours.text, fontSize: tokens.type.heading, fontWeight: '600' },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.heading,
+    fontWeight: '600',
+  },
 });
 
 /**

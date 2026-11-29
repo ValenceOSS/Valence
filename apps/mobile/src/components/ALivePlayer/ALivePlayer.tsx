@@ -21,7 +21,7 @@ import { APlayerCapsule } from '@ValenceMobile/components/Watching/components/AP
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
 import { turnThisPhoneSideways } from '@ValenceMobile/platform/turnThisPhoneSideways';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { watchLiveChannel } from '@ValenceClient/live/watchLiveChannel';

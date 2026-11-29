@@ -17,6 +17,7 @@ import { RequestShelf } from './components/RequestShelf/RequestShelf';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import type { RequestsPageProps } from './RequestsPage.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WATCHABLE_KINDS = new Set(['film', 'series']);
 
@@ -134,8 +135,16 @@ const styles = StyleSheet.create({
   inside: { gap: tokens.space.sm, paddingTop: tokens.space.sm, paddingBottom: tokens.space.xl },
   waiting: { alignSelf: 'flex-start' },
   empty: { gap: tokens.space.xs },
-  nothing: { color: tokens.colours.text, fontSize: tokens.type.body },
-  hint: { color: tokens.colours.muted, fontSize: tokens.type.small },
+  nothing: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+  },
+  hint: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
 });
 
 export { RequestsPage };

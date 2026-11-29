@@ -4,6 +4,7 @@ import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { MusicCover } from '@ValenceTv/components/MusicCover/MusicCover';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { MusicShortcutProps } from './MusicShortcut.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const HEIGHT = 96;
 
@@ -65,6 +66,7 @@ const styles = StyleSheet.create({
   focused: { borderColor: '#ffffff', backgroundColor: 'rgba(255,255,255,0.16)' },
   cover: { borderRadius: 0 },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     flex: 1,
     paddingRight: tokens.space.md,
     color: tokens.colours.text,

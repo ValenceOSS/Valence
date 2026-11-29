@@ -10,6 +10,7 @@ import { columnsOf } from './columnsOf';
 import { summariseStream } from './summariseStream';
 import type { StreamStatsProps } from './StreamStats.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const COLUMNS = 3;
 
@@ -139,8 +140,18 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(10,10,10,0.78)',
   },
   head: { flexDirection: 'row', alignItems: 'baseline', gap: tokens.space.md },
-  title: { color: tokens.colours.text, fontSize: tokens.type.body, fontWeight: '700' },
-  playing: { flex: 1, color: tokens.colours.muted, fontSize: tokens.type.small },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    fontWeight: '700',
+  },
+  playing: {
+    fontFamily: FONT_FAMILIES.sans,
+    flex: 1,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
   across: { flexDirection: 'row', alignItems: 'flex-start', gap: tokens.space.sm },
   column: { flex: 1, minWidth: 0, gap: tokens.space.sm },
 });

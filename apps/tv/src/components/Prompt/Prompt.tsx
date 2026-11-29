@@ -4,6 +4,7 @@ import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PromptProps } from './Prompt.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WIDTH = 880;
 
@@ -79,8 +80,18 @@ const styles = StyleSheet.create({
     borderRadius: tokens.radii.xl,
     backgroundColor: tokens.colours.raised,
   },
-  title: { color: tokens.colours.text, fontSize: tokens.type.heading, fontWeight: '700' },
-  message: { color: tokens.colours.muted, fontSize: tokens.type.body, lineHeight: 38 },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.heading,
+    fontWeight: '700',
+  },
+  message: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+    lineHeight: 38,
+  },
   answers: {
     flexDirection: 'row',
     flexWrap: 'wrap',

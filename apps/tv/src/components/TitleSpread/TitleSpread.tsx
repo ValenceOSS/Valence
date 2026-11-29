@@ -12,6 +12,7 @@ import { TitleLockup } from '@ValenceTv/components/TitleLockup/TitleLockup';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { TitleSpreadProps } from './TitleSpread.types';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const COLUMN = 760;
 
@@ -180,16 +181,31 @@ const styles = StyleSheet.create({
     gap: tokens.space.sm,
   },
   factsRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: tokens.space.sm },
-  facts: { color: tokens.colours.muted, fontSize: tokens.type.small },
-  tagline: { color: tokens.colours.text, fontSize: tokens.type.body, fontWeight: '700' },
+  facts: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
+  tagline: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    fontWeight: '700',
+  },
   overview: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
     lineHeight: 34,
     maxWidth: tokens.ACTION_WIDTH,
   },
   credits: { gap: 4, maxWidth: tokens.ACTION_WIDTH },
-  credit: { color: tokens.colours.muted, fontSize: tokens.type.small - 2, fontStyle: 'italic' },
+  credit: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 2,
+    fontStyle: 'italic',
+  },
   actions: { marginTop: tokens.space.md },
   actionList: { gap: tokens.space.xs, alignItems: 'flex-start' },
 });

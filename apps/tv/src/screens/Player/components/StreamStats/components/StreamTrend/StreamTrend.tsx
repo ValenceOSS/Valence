@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { StreamTrendProps } from './StreamTrend.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const CHART_HEIGHT = 90;
 
@@ -78,15 +79,23 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.07)',
   },
   head: { flexDirection: 'row', alignItems: 'baseline', gap: tokens.space.sm },
-  title: { flex: 1, color: tokens.colours.text, fontSize: tokens.type.small, fontWeight: '700' },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    flex: 1,
+    color: tokens.colours.text,
+    fontSize: tokens.type.small,
+    fontWeight: '700',
+  },
   newest: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.accent,
     fontSize: tokens.type.body,
     fontWeight: '700',
     fontVariant: ['tabular-nums'],
   },
-  unknown: { color: tokens.colours.muted, fontWeight: '400' },
+  unknown: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontWeight: '400' },
   scale: {
+    fontFamily: FONT_FAMILIES.sans,
     alignSelf: 'flex-end',
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 2,
@@ -119,6 +128,7 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.accent,
   },
   nothing: {
+    fontFamily: FONT_FAMILIES.sans,
     flex: 1,
     alignSelf: 'center',
     color: tokens.colours.muted,

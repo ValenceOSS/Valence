@@ -14,6 +14,7 @@ import type { KeylineIcon } from '@ValenceTv/components/Icon/Icon.types';
 import type { DevicesPanelProps } from './DevicesPanel.types';
 import { say } from '@ValenceI18n/say';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WIDTH = 820;
 
@@ -168,6 +169,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(12,12,12,0.92)',
   },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
     fontWeight: '700',
@@ -175,6 +177,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.md,
   },
   heading: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
     fontWeight: '600',
@@ -184,7 +187,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.md,
   },
   none: { paddingHorizontal: tokens.space.md },
-  empty: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  empty: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
   list: { gap: tokens.space.xs, paddingBottom: tokens.space.xl },
 });
 

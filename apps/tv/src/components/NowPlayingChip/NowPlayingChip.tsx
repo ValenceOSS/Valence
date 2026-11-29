@@ -15,6 +15,7 @@ import { PlayingBars } from '@ValenceTv/components/PlayingBars/PlayingBars';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { NowPlayingChipProps } from './NowPlayingChip.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const COVER = 56;
 
@@ -132,8 +133,17 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.raised,
   },
   words: { flex: 1 },
-  title: { color: tokens.colours.text, fontSize: tokens.type.small, fontWeight: '700' },
-  artists: { color: tokens.colours.muted, fontSize: tokens.type.small - 4 },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.small,
+    fontWeight: '700',
+  },
+  artists: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 4,
+  },
 });
 
 export { NowPlayingChip };

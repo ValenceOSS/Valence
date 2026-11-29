@@ -6,7 +6,7 @@ import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 import type { TheNextEpisodeProps } from './TheNextEpisode.types';

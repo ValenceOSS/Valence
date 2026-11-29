@@ -10,6 +10,7 @@ import { useSubtitleSearch } from '@ValenceClient/library/useSubtitleSearch';
 import { languageName } from '@ValenceClient/playback/languageName';
 import type { SubtitleSearchProps } from './SubtitleSearch.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * Looking on the subtitle sites for subtitles to a film or episode while it plays, in the panel the
@@ -122,12 +123,14 @@ SubtitleSearch.displayName = 'SubtitleSearch';
 
 const styles = StyleSheet.create({
   note: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
     paddingHorizontal: tokens.space.md,
     paddingVertical: tokens.space.sm,
   },
   problem: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
     paddingHorizontal: tokens.space.md,
@@ -140,7 +143,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.md,
     paddingVertical: tokens.space.sm,
   },
-  waitingWords: { color: tokens.colours.muted, fontSize: tokens.type.small },
+  waitingWords: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
 });
 
 export { SubtitleSearch };

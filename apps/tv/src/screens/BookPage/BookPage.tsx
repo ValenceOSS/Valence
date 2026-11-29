@@ -26,6 +26,7 @@ import type { BookPageProps } from './BookPage.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { PluginPanels } from '@ValenceTv/components/PluginPanels/PluginPanels';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const COVER = { width: 240, height: 360 };
 
@@ -176,7 +177,11 @@ BookPage.displayName = 'BookPage';
 const styles = StyleSheet.create({
   page: { flex: 1 },
   waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  problem: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  problem: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
   inside: { paddingTop: tokens.space.xl, paddingBottom: tokens.space.xl },
   header: {
     flexDirection: 'row',
@@ -199,19 +204,40 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     padding: tokens.space.sm,
   },
-  titled: { color: tokens.colours.text, fontSize: tokens.type.body, fontWeight: '800' },
+  titled: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    fontWeight: '800',
+  },
   about: { flex: 1, gap: tokens.space.xs },
   kind: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
     fontWeight: '600',
     textTransform: 'uppercase',
     letterSpacing: 2,
   },
-  title: { color: tokens.colours.text, fontSize: tokens.type.hero, fontWeight: '800' },
-  by: { color: tokens.colours.text, fontSize: tokens.type.body, fontWeight: '600' },
-  facts: { color: tokens.colours.muted, fontSize: tokens.type.small },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.hero,
+    fontWeight: '800',
+  },
+  by: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    fontWeight: '600',
+  },
+  facts: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
   overview: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
     lineHeight: 32,

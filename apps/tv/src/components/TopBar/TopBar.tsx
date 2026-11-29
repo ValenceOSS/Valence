@@ -23,6 +23,7 @@ import type { Tab } from '@ValenceTv/navigation/Tab';
 import type { TopBarProps } from './TopBar.types';
 import { say } from '@ValenceI18n/say';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 type TopTab = { id: Tab; label: string; icon: typeof Home };
 
@@ -236,6 +237,7 @@ const styles = StyleSheet.create({
     gap: NAME_SIZE * LOCKUP.gapOfTheSize,
   },
   name: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: NAME_SIZE,
     fontWeight: '800',

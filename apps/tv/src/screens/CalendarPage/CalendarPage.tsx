@@ -15,6 +15,7 @@ import { CalendarHero } from './components/CalendarHero/CalendarHero';
 import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
 import type { CalendarPageProps } from './CalendarPage.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const UPCOMING_DAYS = 60;
 
@@ -88,8 +89,17 @@ const styles = StyleSheet.create({
   inside: { gap: tokens.space.sm, paddingTop: tokens.space.sm, paddingBottom: tokens.space.xl },
   waiting: { alignSelf: 'flex-start' },
   empty: { gap: tokens.space.xs },
-  nothing: { color: tokens.colours.text, fontSize: tokens.type.body },
-  hint: { color: tokens.colours.muted, fontSize: tokens.type.small, maxWidth: 900 },
+  nothing: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+  },
+  hint: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+    maxWidth: 900,
+  },
 });
 
 export { CalendarPage };

@@ -7,9 +7,14 @@ import { useScanToOpen } from '@ValenceTv/plugins/useScanToOpen';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PluginPanelProps } from './PluginPanel.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const styles = StyleSheet.create({
-  from: { color: tokens.colours.muted, fontSize: tokens.type.small },
+  from: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
   panel: {
     borderColor: tokens.colours.line,
     borderRadius: tokens.radii.xl,
@@ -18,7 +23,12 @@ const styles = StyleSheet.create({
     padding: tokens.space.md,
     width: tokens.ACTION_WIDTH * 1.5,
   },
-  title: { color: tokens.colours.text, fontSize: tokens.type.body, fontWeight: '600' },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    fontWeight: '600',
+  },
 });
 
 /**

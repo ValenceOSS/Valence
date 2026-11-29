@@ -4,6 +4,7 @@ import { QrCode } from '@ValenceTv/components/QrCode/QrCode';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ScanToConnectProps } from './ScanToConnect.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const styles = StyleSheet.create({
   handoff: {
@@ -15,8 +16,13 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.raised,
   },
   steps: { flex: 1, gap: tokens.space.sm, alignItems: 'flex-start' },
-  title: { color: tokens.colours.text, fontSize: tokens.type.heading, fontWeight: '700' },
-  step: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.heading,
+    fontWeight: '700',
+  },
+  step: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
 });
 
 /**

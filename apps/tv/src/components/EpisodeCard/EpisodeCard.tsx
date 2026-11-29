@@ -9,6 +9,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { EpisodeCardProps } from './EpisodeCard.types';
 import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WIDTH = 420;
 
@@ -97,10 +98,24 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.raised,
     marginBottom: tokens.space.xs,
   },
-  name: { color: tokens.colours.muted, fontSize: tokens.type.small, fontWeight: '600' },
+  name: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+    fontWeight: '600',
+  },
   nameFocused: { color: tokens.colours.text },
-  facts: { color: tokens.colours.muted, fontSize: tokens.type.small - 2 },
-  overview: { color: tokens.colours.muted, fontSize: tokens.type.small - 2, lineHeight: 28 },
+  facts: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 2,
+  },
+  overview: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 2,
+    lineHeight: 28,
+  },
 });
 
 export { EpisodeCard };

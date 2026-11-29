@@ -18,6 +18,7 @@ import { useIsDemoServer } from '@ValenceClient/about/useIsDemoServer';
 import { say } from '@ValenceI18n/say';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { canChangeServer } from '@ValenceTv/platform/canChangeServer';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const FACE_SIZE = 200;
 
@@ -154,12 +155,14 @@ const styles = StyleSheet.create({
   },
   top: { alignItems: 'center', gap: tokens.space.lg },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
     fontWeight: '700',
     textAlign: 'center',
   },
   demo: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
     fontWeight: '600',
@@ -168,7 +171,12 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     textTransform: 'uppercase',
   },
-  problem: { color: tokens.colours.muted, fontSize: tokens.type.body, textAlign: 'center' },
+  problem: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+    textAlign: 'center',
+  },
   faces: { flexGrow: 0 },
   facesInside: {
     flexGrow: 1,
@@ -178,10 +186,11 @@ const styles = StyleSheet.create({
     paddingVertical: 30,
   },
   person: { alignItems: 'center', gap: tokens.space.sm, width: FACE_SIZE + 20 },
-  name: { color: tokens.colours.muted, fontSize: tokens.type.body },
-  nameFocused: { color: tokens.colours.text, fontWeight: '600' },
+  name: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  nameFocused: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.text, fontWeight: '600' },
   actions: { flexDirection: 'row', justifyContent: 'center', gap: tokens.space.md },
   footer: {
+    fontFamily: FONT_FAMILIES.sans,
     position: 'absolute',
     bottom: tokens.space.lg,
     alignSelf: 'center',

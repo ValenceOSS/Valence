@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Words } from '@ValenceMobile/components/Words/Words';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import type { TheTracksProps } from './TheTracks.types';

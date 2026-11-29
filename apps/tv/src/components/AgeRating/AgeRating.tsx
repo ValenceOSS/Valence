@@ -5,6 +5,7 @@ import { ageRatingOf } from '@ValenceCore/functions/ageRatingOf';
 import { RATING_PICTURES } from '@ValenceNative/library/RATING_PICTURES';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { AgeRatingProps } from './AgeRating.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const HIGH = 40;
 
@@ -59,7 +60,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.xs,
     paddingVertical: 2,
   },
-  said: { color: tokens.colours.canvas, fontSize: tokens.type.small - 4, fontWeight: '800' },
+  said: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.canvas,
+    fontSize: tokens.type.small - 4,
+    fontWeight: '800',
+  },
 });
 
 export { AgeRating };

@@ -7,6 +7,7 @@ import type { CastRowProps } from './CastRow.types';
 import { say } from '@ValenceI18n/say';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const PORTRAIT = { width: 200, height: 300 };
 
@@ -87,6 +88,7 @@ CastRow.displayName = 'CastRow';
 const styles = StyleSheet.create({
   section: { gap: tokens.space.xs },
   heading: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
     fontWeight: '600',
@@ -100,8 +102,17 @@ const styles = StyleSheet.create({
   },
   member: { width: PORTRAIT.width },
   portrait: { marginBottom: tokens.space.sm },
-  name: { color: tokens.colours.text, fontSize: tokens.type.small, fontWeight: '600' },
-  role: { color: tokens.colours.muted, fontSize: tokens.type.small - 4 },
+  name: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.small,
+    fontWeight: '600',
+  },
+  role: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 4,
+  },
 });
 
 export { CastRow };

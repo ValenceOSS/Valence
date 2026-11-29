@@ -101,6 +101,7 @@ import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { whatToConvertNext } from '@ValenceClient/playback/whatToConvertNext';
 import type { Converted } from '@ValenceContracts/schemas/Converted';
 import { videoFill } from '@ValenceTv/theme/videoFill';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const HIDES_AFTER_MS = 5000;
 
@@ -1674,7 +1675,12 @@ const styles = StyleSheet.create({
     borderRadius: tokens.radii.lg,
     backgroundColor: 'rgba(12,12,12,0.88)',
   },
-  saying: { color: tokens.colours.text, fontSize: tokens.type.body, fontWeight: '600' },
+  saying: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    fontWeight: '600',
+  },
 });
 
 export { Player };

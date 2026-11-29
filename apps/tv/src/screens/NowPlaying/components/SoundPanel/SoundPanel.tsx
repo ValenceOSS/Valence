@@ -12,6 +12,7 @@ import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WIDTH = 820;
 
@@ -103,6 +104,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(12,12,12,0.92)',
   },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
     fontWeight: '700',
@@ -110,6 +112,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.md,
   },
   heading: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
     fontWeight: '600',
@@ -119,6 +122,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.md,
   },
   file: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
     paddingHorizontal: tokens.space.md,

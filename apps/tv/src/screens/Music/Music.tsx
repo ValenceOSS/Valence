@@ -22,6 +22,7 @@ import type { MusicProps } from './Music.types';
 import { say } from '@ValenceI18n/say';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const ACROSS = 4;
 
@@ -273,7 +274,11 @@ Music.displayName = 'Music';
 const styles = StyleSheet.create({
   page: { flex: 1 },
   waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  empty: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  empty: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
   hero: {
     height: HERO,
     justifyContent: 'flex-end',
@@ -282,12 +287,17 @@ const styles = StyleSheet.create({
     gap: tokens.space.xs,
   },
   name: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
     fontWeight: '800',
     maxWidth: 1300,
   },
-  detail: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  detail: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
   inside: { paddingBottom: tokens.space.xl, gap: tokens.space.lg },
   grid: {
     flexDirection: 'row',

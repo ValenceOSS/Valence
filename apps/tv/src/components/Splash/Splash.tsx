@@ -7,6 +7,7 @@ import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
 import { LoadingBar } from '@ValenceTv/components/LoadingBar/LoadingBar';
 import type { SplashProps } from './Splash.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const MARK_HIGH = Math.round(tokens.type.hero * LOCKUP.capHeight);
 
@@ -168,6 +169,7 @@ const styles = StyleSheet.create({
     width: NAME_ROOM,
   },
   word: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
     fontWeight: '800',

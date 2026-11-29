@@ -7,6 +7,7 @@ import { readableParts } from '@ValenceTv/library/readableParts';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { BiographyReaderProps } from './BiographyReader.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * Somebody's whole biography over their page, for reading from the sofa: their name at its head and
@@ -63,10 +64,20 @@ const styles = StyleSheet.create({
     gap: tokens.space.lg,
     paddingTop: tokens.space.xl + tokens.space.lg,
   },
-  heading: { color: tokens.colours.text, fontSize: tokens.type.title, fontWeight: '700' },
+  heading: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.title,
+    fontWeight: '700',
+  },
   reading: { flex: 1 },
   inside: { gap: tokens.space.md, paddingBottom: tokens.space.xl * 3 },
-  paragraph: { color: tokens.colours.muted, fontSize: tokens.type.body, lineHeight: 44 },
+  paragraph: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+    lineHeight: 44,
+  },
   lit: { color: tokens.colours.text },
 });
 

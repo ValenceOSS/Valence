@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { GenreChipsProps } from './GenreChips.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const AT_MOST = 3;
 
@@ -37,7 +38,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.sm,
     paddingVertical: 6,
   },
-  genre: { color: tokens.colours.text, fontSize: tokens.type.small - 2, fontWeight: '600' },
+  genre: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.small - 2,
+    fontWeight: '600',
+  },
 });
 
 export { GenreChips };

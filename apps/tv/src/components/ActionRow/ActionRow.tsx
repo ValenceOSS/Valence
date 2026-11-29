@@ -4,6 +4,7 @@ import { Icon } from '@ValenceTv/components/Icon/Icon';
 import { ProgressLine } from '@ValenceTv/components/ProgressLine/ProgressLine';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ActionRowProps } from './ActionRow.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const ICON_SIZE = 30;
 
@@ -90,8 +91,8 @@ const styles = StyleSheet.create({
   },
   focused: { backgroundColor: '#ffffff', borderRadius: tokens.radii.sm },
   disabled: { opacity: 0.5 },
-  label: { flex: 1, fontSize: tokens.type.body, fontWeight: '500' },
-  detail: { flexShrink: 1, fontSize: tokens.type.small },
+  label: { fontFamily: FONT_FAMILIES.sans, flex: 1, fontSize: tokens.type.body, fontWeight: '500' },
+  detail: { fontFamily: FONT_FAMILIES.sans, flexShrink: 1, fontSize: tokens.type.small },
   blank: { width: ICON_SIZE, height: ICON_SIZE },
 });
 

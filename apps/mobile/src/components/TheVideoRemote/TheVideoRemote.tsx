@@ -36,7 +36,7 @@ import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import { cardTintOf } from '@ValenceCore/functions/cardTintOf';

@@ -20,7 +20,7 @@ import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
 import { whereANotificationLeads } from '@ValenceMobile/components/TheNotifications/whereANotificationLeads';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { ANotificationProps } from './ANotification.types';
 import { sayAgain } from '@ValenceI18n/sayAgain';

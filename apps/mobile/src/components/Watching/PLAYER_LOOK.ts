@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 
 const TEXT = '#ffffff';
 

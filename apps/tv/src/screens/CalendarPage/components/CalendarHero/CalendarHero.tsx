@@ -11,6 +11,7 @@ import { joinFacts } from '@ValenceTv/library/joinFacts';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { CalendarHeroProps } from './CalendarHero.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * The top of the release calendar: whatever the remote rests on, written large — its lettering,
@@ -61,9 +62,23 @@ const CalendarHero = ({ entry, today, children }: CalendarHeroProps) => {
 CalendarHero.displayName = 'CalendarHero';
 
 const styles = StyleSheet.create({
-  heading: { color: tokens.colours.text, fontSize: tokens.type.title, fontWeight: '700' },
-  what: { color: tokens.colours.text, fontSize: tokens.type.heading, fontWeight: '600' },
-  where: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  heading: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.title,
+    fontWeight: '700',
+  },
+  what: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.heading,
+    fontWeight: '600',
+  },
+  where: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
 });
 
 export { CalendarHero };

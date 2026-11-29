@@ -8,6 +8,7 @@ import { partsOfDownload } from '@ValenceTv/requests/partsOfDownload';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { RequestCardProps } from './RequestCard.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SHADOW_REACH = 12;
 
@@ -86,12 +87,17 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.raised,
   },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     marginTop: tokens.space.sm,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
     fontWeight: '600',
   },
-  where: { color: tokens.colours.muted, fontSize: tokens.type.small - 4 },
+  where: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 4,
+  },
 });
 
 export { RequestCard };

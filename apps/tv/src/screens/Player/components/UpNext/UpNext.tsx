@@ -14,6 +14,7 @@ import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { giveFocusTo } from '@ValenceTv/navigation/giveFocusTo';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const STILL = { width: 560, height: 315 };
 
@@ -257,8 +258,17 @@ const styles = StyleSheet.create({
     transformOrigin: 'left center',
   },
   heading: { flexDirection: 'row', justifyContent: 'space-between', gap: tokens.space.sm },
-  label: { color: tokens.colours.muted, fontSize: tokens.type.small },
-  name: { color: tokens.colours.text, fontSize: tokens.type.body, fontWeight: '600' },
+  label: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
+  name: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    fontWeight: '600',
+  },
   action: { flex: 1 },
   actions: { flexDirection: 'row', gap: tokens.space.sm, marginTop: tokens.space.sm },
 });

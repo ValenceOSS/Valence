@@ -5,6 +5,7 @@ import { liveChannelLogoUrl } from '@ValenceClient/live/liveChannelLogoUrl';
 import { channelInitials } from '@ValenceClient/live/channelInitials';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ChannelLogoProps } from './ChannelLogo.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * A channel's logo, read through the server, or the first letters of its name where it has none or
@@ -49,7 +50,12 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.raised,
   },
   logo: { ...StyleSheet.absoluteFill, margin: tokens.space.xs, backgroundColor: 'transparent' },
-  initials: { color: tokens.colours.muted, fontSize: tokens.type.small, fontWeight: '700' },
+  initials: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+    fontWeight: '700',
+  },
 });
 
 export { ChannelLogo };

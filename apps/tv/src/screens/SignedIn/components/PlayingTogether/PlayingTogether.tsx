@@ -9,6 +9,7 @@ import { Player } from '@ValenceTv/screens/Player/Player';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PlayingTogetherProps } from './PlayingTogether.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * The player, for somebody who may be arriving into a watch party: the party they were invited to
@@ -115,7 +116,11 @@ PlayingTogether.displayName = 'PlayingTogether';
 
 const styles = StyleSheet.create({
   waiting: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: tokens.space.md },
-  words: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  words: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
 });
 
 export { PlayingTogether };

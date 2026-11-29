@@ -9,11 +9,21 @@ import { Button } from '@ValenceTv/components/Button/Button';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ThemeChoiceProps } from './ThemeChoice.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const styles = StyleSheet.create({
   choice: { gap: tokens.space.sm },
-  heading: { color: tokens.colours.text, fontSize: tokens.type.body, fontWeight: '600' },
-  note: { color: tokens.colours.muted, fontSize: tokens.type.small },
+  heading: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    fontWeight: '600',
+  },
+  note: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
   themes: { flexDirection: 'row', flexWrap: 'wrap', gap: tokens.space.sm },
 });
 

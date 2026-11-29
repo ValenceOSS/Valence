@@ -52,6 +52,7 @@ import type { HWEvent } from 'react-native';
 import type { NowPlayingProps } from './NowPlaying.types';
 import { say } from '@ValenceI18n/say';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SHUFFLE_LABELS = {
   off: say('common.shuffle'),
@@ -592,13 +593,22 @@ const styles = StyleSheet.create({
   heart: { marginVertical: (TITLE_LINE - HEART) / 2 },
   badges: { flexDirection: 'row', gap: tokens.space.xs, marginTop: tokens.space.xs },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     color: '#ffffff',
     fontSize: tokens.type.heading + 4,
     lineHeight: TITLE_LINE,
     fontWeight: '800',
   },
-  artists: { color: 'rgba(255,255,255,0.75)', fontSize: tokens.type.body },
-  remote: { color: 'rgba(255,255,255,0.6)', fontSize: tokens.type.small },
+  artists: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: 'rgba(255,255,255,0.75)',
+    fontSize: tokens.type.body,
+  },
+  remote: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: 'rgba(255,255,255,0.6)',
+    fontSize: tokens.type.small,
+  },
   controls: { gap: tokens.space.md },
   transport: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   extras: { flexDirection: 'row', justifyContent: 'center', gap: tokens.space.lg },

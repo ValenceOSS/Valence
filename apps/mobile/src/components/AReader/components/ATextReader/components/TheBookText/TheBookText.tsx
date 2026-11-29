@@ -4,7 +4,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { ALinedParagraph } from '@ValenceMobile/components/AReader/components/ATextReader/components/TheBookText/components/ALinedParagraph/ALinedParagraph';
 import { ABookPicture } from '@ValenceMobile/components/AReader/components/ATextReader/components/TheBookText/components/ABookPicture/ABookPicture';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import type { BookNode } from '@ValenceCore/books/readBookDocument.types';
 import type { ReactNode } from 'react';
 import type { TextStyle } from 'react-native';

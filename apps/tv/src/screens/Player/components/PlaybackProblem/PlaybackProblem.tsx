@@ -16,6 +16,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { PlaybackProblemGroup } from '@ValenceContracts/schemas/PlaybackProblem';
 import type { PlaybackProblemProps } from './PlaybackProblem.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const BADGE = 120;
 
@@ -41,6 +42,7 @@ const styles = StyleSheet.create({
     width: BADGE,
   },
   code: {
+    fontFamily: FONT_FAMILIES.sans,
     color: OVER_THE_PICTURE,
     fontSize: tokens.type.small,
     fontWeight: '600',
@@ -49,12 +51,14 @@ const styles = StyleSheet.create({
   },
   fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
   heading: {
+    fontFamily: FONT_FAMILIES.sans,
     color: OVER_THE_PICTURE,
     fontSize: tokens.type.title,
     fontWeight: '700',
     textAlign: 'center',
   },
   line: {
+    fontFamily: FONT_FAMILIES.sans,
     color: OVER_THE_PICTURE,
     fontSize: tokens.type.body,
     marginTop: tokens.space.sm,

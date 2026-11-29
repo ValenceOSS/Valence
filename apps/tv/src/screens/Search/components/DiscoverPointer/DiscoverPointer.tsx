@@ -5,6 +5,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { DiscoverPointerProps } from './DiscoverPointer.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * Where a library search points to Discover for the films and shows of the same name that are not
@@ -59,8 +60,17 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.raised,
   },
   said: { gap: tokens.space.xs },
-  heading: { color: tokens.colours.text, fontSize: tokens.type.heading, fontWeight: '600' },
-  detail: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  heading: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.heading,
+    fontWeight: '600',
+  },
+  detail: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
 });
 
 export { DiscoverPointer };

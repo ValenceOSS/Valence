@@ -9,6 +9,7 @@ import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { joinFacts } from '@ValenceTv/library/joinFacts';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { CalendarCardProps } from './CalendarCard.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SHADOW_REACH = 12;
 
@@ -74,13 +75,22 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.raised,
   },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     marginTop: tokens.space.sm,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
     fontWeight: '600',
   },
-  what: { color: tokens.colours.text, fontSize: tokens.type.small - 4 },
-  where: { color: tokens.colours.muted, fontSize: tokens.type.small - 4 },
+  what: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.small - 4,
+  },
+  where: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 4,
+  },
 });
 
 export { CalendarCard };

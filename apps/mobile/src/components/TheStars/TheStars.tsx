@@ -9,7 +9,7 @@ import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { AWavingStar } from '@ValenceMobile/components/TheStars/components/AWavingStar/AWavingStar';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheStarsProps } from './TheStars.types';
 import { say } from '@ValenceI18n/say';

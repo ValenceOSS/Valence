@@ -3,6 +3,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { AgeRating } from '@ValenceTv/components/AgeRating/AgeRating';
 import type { BadgesProps } from './Badges.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * The small marks beside a title's year that say who it is for and how it looks and sounds — its
@@ -39,7 +40,12 @@ const styles = StyleSheet.create({
     borderRadius: tokens.radii.xs,
     paddingHorizontal: tokens.space.xs,
   },
-  text: { color: tokens.colours.text, fontSize: tokens.type.small - 4, fontWeight: '700' },
+  text: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.small - 4,
+    fontWeight: '700',
+  },
   solid: { backgroundColor: tokens.colours.text, borderColor: tokens.colours.text },
   solidText: { color: tokens.colours.canvas },
 });

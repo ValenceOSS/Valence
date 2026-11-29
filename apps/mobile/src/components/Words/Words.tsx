@@ -1,6 +1,6 @@
 import { StyleSheet, Text } from 'react-native';
 import { LOCKUP } from '@ValenceMobile/theme/LOCKUP';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { WordsProps } from './Words.types';
 

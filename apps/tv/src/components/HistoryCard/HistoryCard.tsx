@@ -7,6 +7,7 @@ import { ProgressLine } from '@ValenceTv/components/ProgressLine/ProgressLine';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { HistoryCardProps } from './HistoryCard.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SHADOW_REACH = 12;
 
@@ -19,12 +20,17 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.raised,
   },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     marginTop: tokens.space.sm,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
     fontWeight: '600',
   },
-  when: { color: tokens.colours.muted, fontSize: tokens.type.small - 4 },
+  when: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 4,
+  },
 });
 
 /**

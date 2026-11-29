@@ -27,6 +27,7 @@ import { useThisAppIsTurnedOff } from '@ValenceClient/about/useThisAppIsTurnedOf
 import { Button } from '@ValenceTv/components/Button/Button';
 import { say } from '@ValenceI18n/say';
 import type { Leaving, Spot } from '@ValenceTv/components/Flight/Flight.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SPLASH_LINGERS_MS = 700;
 
@@ -305,8 +306,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   turnedOff: { gap: tokens.space.md, paddingHorizontal: tokens.space.edge },
-  headline: { color: tokens.colours.text, fontSize: tokens.type.title, fontWeight: '700' },
+  headline: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.title,
+    fontWeight: '700',
+  },
   reason: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
     marginBottom: tokens.space.md,

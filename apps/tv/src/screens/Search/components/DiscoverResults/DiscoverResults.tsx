@@ -5,6 +5,7 @@ import { CatalogueShelf } from '@ValenceTv/components/CatalogueShelf/CatalogueSh
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { DiscoverResultsProps } from './DiscoverResults.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * What Discover found for a library search's words — the films and shows of that name the server
@@ -46,7 +47,12 @@ DiscoverResults.displayName = 'DiscoverResults';
 
 const styles = StyleSheet.create({
   head: { paddingHorizontal: tokens.space.edge, gap: tokens.space.md, alignItems: 'flex-start' },
-  heading: { color: tokens.colours.text, fontSize: tokens.type.heading, fontWeight: '600' },
+  heading: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.heading,
+    fontWeight: '600',
+  },
 });
 
 export { DiscoverResults };

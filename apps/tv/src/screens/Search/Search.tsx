@@ -24,6 +24,7 @@ import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { MusicItem } from '@ValenceTv/music/MusicItem';
 import type { SearchProps } from './Search.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SETTLES_AFTER_MS = 300;
 
@@ -302,7 +303,11 @@ Search.displayName = 'Search';
 
 const styles = StyleSheet.create({
   middle: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  nothing: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  nothing: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
   inside: { paddingVertical: tokens.space.lg, gap: tokens.space.lg },
   grid: { paddingHorizontal: tokens.space.edge, gap: tokens.space.lg },
   row: { flexDirection: 'row', gap: tokens.space.md },

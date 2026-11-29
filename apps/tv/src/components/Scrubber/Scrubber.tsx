@@ -8,6 +8,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { HWEvent } from 'react-native';
 import type { ScrubberProps } from './Scrubber.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const MOVES_BY = 10;
 
@@ -111,6 +112,7 @@ const styles = StyleSheet.create({
   gone: { backgroundColor: '#ffffff' },
   times: { flexDirection: 'row', justifyContent: 'space-between' },
   time: {
+    fontFamily: FONT_FAMILIES.sans,
     color: 'rgba(255,255,255,0.7)',
     fontSize: tokens.type.small,
     fontVariant: ['tabular-nums'],

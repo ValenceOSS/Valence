@@ -14,6 +14,7 @@ import { pictureSource } from '@ValenceTv/platform/pictureSource';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { FaceDrawing } from '@ValenceTv/components/Face/components/FaceDrawing/FaceDrawing';
 import type { FaceProps } from './Face.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const BEHIND_A_PICTURE = 0.06;
 
@@ -81,6 +82,7 @@ const Face = ({ profile, size, isFocused = false, isRound = false }: FaceProps) 
           style={[
             styles.initial,
             {
+              fontFamily: FONT_FAMILIES.sans,
               fontSize: size * 0.42,
               color: LETTER_INKS[facePaint(profile.colour, colourTo).ink],
             },
@@ -122,7 +124,7 @@ Face.displayName = 'Face';
 const styles = StyleSheet.create({
   face: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   focused: { borderWidth: 6, borderColor: tokens.colours.text },
-  initial: { fontWeight: '700' },
+  initial: { fontFamily: FONT_FAMILIES.sans, fontWeight: '700' },
 });
 
 export { Face };

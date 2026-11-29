@@ -4,6 +4,7 @@ import { titleLogoUrl } from '@ValenceClient/library/titleLogoUrl';
 import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { TitleLockupProps } from './TitleLockup.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const LOGO = { width: 640, height: 200 };
 
@@ -54,7 +55,12 @@ TitleLockup.displayName = 'TitleLockup';
 
 const styles = StyleSheet.create({
   logo: { backgroundColor: 'transparent' },
-  name: { color: tokens.colours.text, fontSize: tokens.type.hero, fontWeight: '800' },
+  name: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.hero,
+    fontWeight: '800',
+  },
 });
 
 export { TitleLockup };

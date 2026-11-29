@@ -20,6 +20,7 @@ import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import type { PartyPanelProps } from './PartyPanel.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const INVITATION_SIZE = 240;
 
@@ -322,6 +323,7 @@ const FACE_SIZE = 30;
 
 const styles = StyleSheet.create({
   heading: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
     fontWeight: '700',
@@ -329,17 +331,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.md,
   },
   note: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
     paddingHorizontal: tokens.space.md,
   },
   warning: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.accent,
     fontSize: tokens.type.small,
     paddingHorizontal: tokens.space.md,
   },
   member: { gap: 2, paddingVertical: tokens.space.xs },
   name: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
     fontWeight: '600',

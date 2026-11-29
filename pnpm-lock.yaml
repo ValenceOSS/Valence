@@ -1040,6 +1040,9 @@ importers:
       expo-crypto:
         specifier: 57.0.3
         version: 57.0.3(expo@57.0.24)
+      expo-font:
+        specifier: 57.0.4
+        version: 57.0.4(expo@57.0.24)(react-native-tvos@0.86.3-0(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/jest-preset@0.86.3)(@types/react@19.2.18)(react-native-tvos@0.86.3-0)(react@19.2.3)(supports-color@8.1.1))(react@19.2.3)
       expo-image:
         specifier: 57.0.5
         version: 57.0.5(expo@57.0.24)(react-native-tvos@0.86.3-0(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/jest-preset@0.86.3)(@types/react@19.2.18)(react-native-tvos@0.86.3-0)(react@19.2.3)(supports-color@8.1.1))(react-native-web@0.21.3(patch_hash=bebd075d39fcc6e9153483f5f1c23434710e1321318ebfb5faa02a689d94f1ea)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react@19.2.3)

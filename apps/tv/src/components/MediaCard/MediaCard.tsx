@@ -15,6 +15,7 @@ import type { MediaCardProps, MediaCardShape } from './MediaCard.types';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { Shade } from '@ValenceTv/components/Shade/Shade';
 import { GrowsWhenLeftAlone } from '@ValenceTv/components/MediaCard/components/GrowsWhenLeftAlone/GrowsWhenLeftAlone';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * Which of a title's pictures suits a card of this shape, falling back to the other where it has
@@ -216,6 +217,7 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.text,
   },
   countWords: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.onWhite,
     fontSize: tokens.type.small,
     fontWeight: '700',
@@ -227,6 +229,7 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.raised,
   },
   name: {
+    fontFamily: FONT_FAMILIES.sans,
     marginTop: tokens.space.xs,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
@@ -251,8 +254,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  originWords: { fontSize: tokens.type.small - 2, fontWeight: '700' },
-  detail: { color: tokens.colours.muted, fontSize: tokens.type.small - 2 },
+  originWords: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.small - 2,
+    fontWeight: '700',
+  },
+  detail: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 2,
+  },
 });
 
 export { MediaCard };

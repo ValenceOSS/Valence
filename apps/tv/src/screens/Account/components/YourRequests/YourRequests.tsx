@@ -11,6 +11,7 @@ import { RequestCard } from '@ValenceTv/components/RequestCard/RequestCard';
 import type { YourRequestsProps } from './YourRequests.types';
 import { say } from '@ValenceI18n/say';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WATCHABLE_KINDS = new Set(['film', 'series']);
 
@@ -86,6 +87,7 @@ YourRequests.displayName = 'YourRequests';
 const styles = StyleSheet.create({
   section: { alignSelf: 'stretch', gap: tokens.space.xs, marginTop: tokens.space.lg },
   heading: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
     fontWeight: '600',
