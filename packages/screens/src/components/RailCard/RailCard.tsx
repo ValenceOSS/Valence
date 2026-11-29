@@ -270,9 +270,9 @@ const fitInside = (top: number, height: number): number => {
  * controls on the title's own page, as does anybody looking at one inside a dialog.
  *
  * @param media - The item to draw.
- * @param watchedFraction - How far through it this viewer is. A card for a whole programme leaves
- *   its episode's out, and is ticked only once the programme is watched through, every season that
- *   has aired included.
+ * @param watchedFraction - How far through it this viewer is. A card for a whole programme is
+ *   handed one only where it stands for the episode somebody is carrying on with, and is otherwise
+ *   ticked only once the programme is watched through, every season that has aired included.
  * @param unwatchedCount - For a card that stands for a programme, how many of its episodes this
  *   viewer has still to watch.
  * @param onPlay - Told to start it, and where from.
@@ -535,7 +535,7 @@ const RailCardFace = ({
     mayBeSeenThrough &&
     show !== null &&
     isWatchedThrough(show, () => true, new Date().toISOString().slice(0, 10));
-  const shownFraction = isSeries ? (isSeenThrough ? 1 : undefined) : watchedFraction;
+  const shownFraction = isSeries && isSeenThrough ? 1 : watchedFraction;
 
   const told = isSeries ? (show?.overview ?? null) : (detail?.metadata.overview ?? null);
 

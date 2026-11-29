@@ -4,6 +4,7 @@ type ACardProps = {
   media: MediaSummary;
   asProgramme: boolean;
   watched?: number;
+  isCarryingOn?: boolean;
   count?: number;
   wide?: number;
   isStill?: boolean;

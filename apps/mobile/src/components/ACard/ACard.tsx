@@ -27,6 +27,8 @@ import type { ACardProps } from './ACard.types';
  * @param media - What it is.
  * @param asProgramme - Whether an episode stands for its programme here.
  * @param watched - How much of it has been seen.
+ * @param isCarryingOn - Whether it stands for a programme somebody is part way through, by the
+ *   episode they watched last, which keeps that episode's progress drawn on the programme's card.
  * @param count - How many episodes of its programme are left to watch, where it stands for one.
  * @param wide - How wide to draw it, where it fills a cell of a grid.
  * @param isStill - Whether it lies flat on a still from it rather than standing on its poster.
@@ -52,6 +54,7 @@ const ACardDrawn = (props: ACardProps) => {
     media,
     asProgramme,
     watched = 0,
+    isCarryingOn = false,
     count = 0,
     wide,
     isStill = false,
@@ -66,6 +69,7 @@ const ACardDrawn = (props: ACardProps) => {
   const title = showId === null && !isAnEpisode ? media.title : (media.seriesTitle ?? media.title);
   const detail = isAnEpisode ? whereItFalls(media) : null;
   const origin = originOf(media.libraryId);
+  const shownWatched = showId === null || isCarryingOn ? watched : 0;
 
   return (
     <Button
@@ -96,7 +100,7 @@ const ACardDrawn = (props: ACardProps) => {
             media.hasLogo ? onThisServer(artworkUrl(media.id, 'logo', { size: 'small' })) : null
           }
           flag={flag}
-          watched={showId === null ? watched : 0}
+          watched={shownWatched}
           {...(wide === undefined ? {} : { wide })}
         />
       ) : (
@@ -104,7 +108,7 @@ const ACardDrawn = (props: ACardProps) => {
           title={title}
           year={showId === null && !isAnEpisode ? media.year : null}
           artwork={isStill ? theStillFor(media) : theArtworkFor(media)}
-          watched={showId === null ? watched : 0}
+          watched={shownWatched}
           count={showId === null ? 0 : count}
           isStill={isStill}
           detail={detail}

@@ -100,6 +100,10 @@ const useFreshFromTheSocket = (client: SaysWhatChanged | null = getRealtimeClien
         void cache.invalidateQueries({ queryKey: requestsQueries.key });
       }),
 
+      client.subscribe('watching', () => {
+        void cache.invalidateQueries({ queryKey: viewingQueries.progress().queryKey });
+      }),
+
       client.subscribe('keeping', () => {
         void cache.invalidateQueries({ queryKey: downloadQueries.key });
       }),

@@ -27,6 +27,7 @@ import { isShowMissingEpisodes } from '@ValenceClient/library/isShowMissingEpiso
 import { laySeasonsOut } from '@ValenceClient/library/laySeasonsOut';
 import { nameSeason } from '@ValenceClient/library/nameSeason';
 import { pickUpFrom } from '@ValenceClient/library/pickUpFrom';
+import { watchedAtFor } from '@ValenceClient/playback/watchedAtFor';
 import { useHidden } from '@ValenceClient/library/useHidden';
 import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
 import { waysToDownloadAProgramme } from '@ValenceClient/downloads/waysToDownloadAProgramme';
@@ -120,7 +121,8 @@ const styles = StyleSheet.create({
  * to pick up where somebody is, round buttons for marking it watched, downloading, sharing and the
  * rest, and what it is about held to a few lines.
  *
- * It opens on the season somebody is part way through, or the one after the last they finished.
+ * It opens on the season somebody is part way through, or the one after the last they finished,
+ * scrolled to the episode they are to carry on from.
  *
  * @param libraryId - The library it is in.
  * @param showId - Which programme.
@@ -206,6 +208,7 @@ const AShow = ({
   const pickingUp = pickUpFrom(show, {
     resumeFor: (mediaId) => resumeFor(progress, mediaId),
     isFinished: (mediaId) => progress.get(mediaId)?.isFinished === true,
+    watchedAt: (mediaId) => watchedAtFor(progress, mediaId),
   });
   const today = new Date().toISOString().slice(0, 10);
   const laid = laySeasonsOut(
@@ -580,6 +583,13 @@ const AShow = ({
                 onWatch={watchEpisode}
                 onLookAt={lookAtEpisode}
                 onMarkWatched={markEpisode}
+                goTo={
+                  chosen === undefined &&
+                  pickingUp !== null &&
+                  (pickingUp.isResuming || pickingUp.episode.id !== held[0]?.id)
+                    ? pickingUp.episode.id
+                    : null
+                }
               />
             )}
           </View>

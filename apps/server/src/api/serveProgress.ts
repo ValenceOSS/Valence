@@ -14,14 +14,47 @@ import type { AppContext } from '@ValenceServer/api/AppContext';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
 
+const ANNOUNCES_AT_MOST_EVERY_MS = 15_000;
+
 /**
- * Registers the progress endpoints.
+ * Registers the progress endpoints. Each change to where a viewer has got to is announced to every
+ * device they are on, so a front page open on one catches up with a player on another; a player
+ * saves its place every few seconds, so a run of them is announced at most once in a while, the
+ * last always among them.
  *
  * @param app - The application to register them on.
  * @param context - What they are answered with.
  */
 const serveProgress = (app: OpenAPIHono, context: AppContext): void => {
-  const { library, progress, history, segments, readProfileId } = context;
+  const { library, progress, history, segments, readProfileId, realtime } = context;
+  const lastAnnounced = new Map<string, number>();
+  const waiting = new Set<string>();
+
+  const announce = (profileId: string): void => {
+    if (realtime === undefined || waiting.has(profileId)) {
+      return;
+    }
+
+    const tell = () => {
+      waiting.delete(profileId);
+      lastAnnounced.set(profileId, Date.now());
+      realtime.publish(
+        'watching',
+        { changed: true },
+        { kind: 'profiles', profileIds: [profileId] },
+      );
+    };
+    const wait = (lastAnnounced.get(profileId) ?? 0) + ANNOUNCES_AT_MOST_EVERY_MS - Date.now();
+
+    if (wait <= 0) {
+      tell();
+
+      return;
+    }
+
+    waiting.add(profileId);
+    setTimeout(tell, wait).unref();
+  };
 
   const whatIsWatched = async (asked: string) => {
     const copy = await library.getMedia(asked);
@@ -114,6 +147,8 @@ const serveProgress = (app: OpenAPIHono, context: AppContext): void => {
       });
     }
 
+    announce(profileId);
+
     return context.body(null, 204);
   });
 
@@ -127,6 +162,7 @@ const serveProgress = (app: OpenAPIHono, context: AppContext): void => {
     const asked = context.req.valid('param').mediaId;
 
     await progress.forget(profileId, (await whatIsWatched(asked))?.mediaId ?? asked);
+    announce(profileId);
 
     return context.body(null, 204);
   });
@@ -145,6 +181,7 @@ const serveProgress = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     await progress.dismiss(profileId, found.mediaId);
+    announce(profileId);
 
     return context.body(null, 204);
   });
@@ -159,6 +196,7 @@ const serveProgress = (app: OpenAPIHono, context: AppContext): void => {
     const asked = context.req.valid('param').mediaId;
 
     await progress.restore(profileId, (await whatIsWatched(asked))?.mediaId ?? asked);
+    announce(profileId);
 
     return context.body(null, 204);
   });

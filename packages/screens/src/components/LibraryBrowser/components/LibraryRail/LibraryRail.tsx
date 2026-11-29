@@ -6,6 +6,7 @@ import { showIdOf } from '@ValenceClient/library/showIdOf';
 import { resumeFor } from '@ValenceClient/playback/resumeFor';
 import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
 import type { LibraryRailProps } from './LibraryRail.types';
+import { RESUMING } from '@ValenceClient/library/groupIntoRails';
 
 const EAGER_CARDS = 8;
 
@@ -60,6 +61,7 @@ const LibraryRailFace = ({
         >
           {rail.items.map((media, at) => {
             const isShow = isHome && standsForShows && showIdOf(media) !== null;
+            const isCarryingOn = rail.id === RESUMING;
             const flag = isHome ? flagOf(media) : null;
             const resume = resumeFor(progress, media.id);
             const watched = progress.get(media.id);
@@ -72,7 +74,7 @@ const LibraryRailFace = ({
                   isLazy={at >= EAGER_CARDS}
                   isSeries={isShow}
                   {...(flag === null ? {} : { flag })}
-                  {...(isShow || watched === undefined
+                  {...((isShow && !isCarryingOn) || watched === undefined
                     ? {}
                     : { watchedFraction: watchedFraction(watched) })}
                   {...(isShow || resume === null ? {} : { resumeSeconds: Math.floor(resume) })}

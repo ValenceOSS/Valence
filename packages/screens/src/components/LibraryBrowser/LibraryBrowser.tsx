@@ -17,6 +17,7 @@ import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { showIdOf } from '@ValenceClient/library/showIdOf';
 import { pickUpFrom } from '@ValenceClient/library/pickUpFrom';
+import { watchedAtFor } from '@ValenceClient/playback/watchedAtFor';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { pickFeatured } from '@ValenceClient/library/pickFeatured';
@@ -339,6 +340,7 @@ const LibraryBrowser = ({
           : pickUpFrom(detail, {
               resumeFor: (mediaId) => resumeFor(progress, mediaId),
               isFinished: (mediaId) => progress.get(mediaId)?.isFinished === true,
+              watchedAt: (mediaId) => watchedAtFor(progress, mediaId),
             });
 
       if (pickedUp !== null) {

@@ -10,6 +10,7 @@ import { nameSeason } from '@ValenceClient/library/nameSeason';
 import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { pickUpFrom } from '@ValenceClient/library/pickUpFrom';
+import { watchedAtFor } from '@ValenceClient/playback/watchedAtFor';
 import { qualityBadges } from '@ValenceClient/library/qualityBadges';
 import { useHidden } from '@ValenceClient/library/useHidden';
 import { useRate } from '@ValenceClient/library/useRate';
@@ -42,6 +43,7 @@ import { placeOfEpisode } from '@ValenceTv/library/placeOfEpisode';
 import { say } from '@ValenceI18n/say';
 import { LikeThisShelf } from '@ValenceTv/components/LikeThisShelf/LikeThisShelf';
 import { sayCount } from '@ValenceI18n/sayCount';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const STARRING = 4;
 
@@ -134,6 +136,7 @@ const ShowPage = ({
   const carryingOn = pickUpFrom(show, {
     resumeFor: (mediaId) => resumeFor(progress, mediaId),
     isFinished: (mediaId) => progress.get(mediaId)?.isFinished === true,
+    watchedAt: (mediaId) => watchedAtFor(progress, mediaId),
   });
 
   const seasons = show.seasons.map((season) => ({
@@ -349,10 +352,15 @@ ShowPage.displayName = 'ShowPage';
 const styles = StyleSheet.create({
   page: { flex: 1 },
   waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  problem: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  problem: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
   below: { gap: tokens.space.sm, paddingBottom: tokens.space.xl },
   seasons: { paddingHorizontal: tokens.space.edge },
   heading: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
     fontWeight: '600',

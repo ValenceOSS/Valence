@@ -1319,7 +1319,7 @@ const Watching = ({
 
     const looking = setInterval(look, LOOK_EVERY);
 
-    const bookmark = (isLeaving: boolean) => {
+    const bookmark = (isLeaving: boolean, isShownAfter: boolean) => {
       const seen = whereTheyGotTo.current;
 
       if (seen !== null && isKept) {
@@ -1334,17 +1334,23 @@ const Watching = ({
       }
 
       if (seen !== null) {
-        void reporter.report({ ...seen, segments: markedNow.current }, { isLeaving });
+        void reporter
+          .report({ ...seen, segments: markedNow.current }, { isLeaving })
+          .then(async () => {
+            if (isShownAfter) {
+              await cache.invalidateQueries({ queryKey: viewingQueries.progress().queryKey });
+            }
+          });
       }
     };
 
     const saving = setInterval(() => {
-      bookmark(false);
+      bookmark(false, false);
     }, REPORT_EVERY_MILLISECONDS);
     const pausing = player.addListener('playingChange', ({ isPlaying }) => {
       if (!isPlaying) {
         look();
-        bookmark(false);
+        bookmark(false, true);
       }
     });
 
@@ -1352,9 +1358,9 @@ const Watching = ({
       clearInterval(looking);
       clearInterval(saving);
       pausing.remove();
-      bookmark(true);
+      bookmark(true, true);
     };
-  }, [sessionId, mediaId, player, isKept, reporter]);
+  }, [sessionId, mediaId, player, isKept, reporter, cache]);
 
   useEffect(() => {
     setThePace(player, rate);

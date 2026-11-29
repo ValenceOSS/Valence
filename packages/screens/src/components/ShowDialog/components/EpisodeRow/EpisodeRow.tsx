@@ -37,7 +37,10 @@ const EpisodeRow = ({
   resumeSeconds,
   airs,
 }: EpisodeRowProps) => (
-  <div className="group/episode relative z-10 flex flex-wrap items-center gap-x-3 gap-y-2 py-3">
+  <div
+    data-episode={episode.id}
+    className="group/episode relative z-10 flex flex-wrap items-center gap-x-3 gap-y-2 py-3"
+  >
     <Button
       variant="bare"
       size="none"
