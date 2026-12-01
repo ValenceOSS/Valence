@@ -10,6 +10,7 @@ const ITEM_ROUTES: readonly RegExp[] = [
   /^\/api\/media\/([^/]+)(\/.*)?$/,
   /^\/api\/playback\/([^/]+)(\/.*)?$/,
   /^\/api\/music\/tracks\/([^/]+)(\/.*)?$/,
+  /^\/api\/history\/titles\/([^/]+)(\/.*)?$/,
 ];
 
 const SERIES_ROUTES: readonly RegExp[] = [/^\/api\/series\/([^/]+)(\/.*)?$/];

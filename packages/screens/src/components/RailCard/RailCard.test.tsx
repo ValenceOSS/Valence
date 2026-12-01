@@ -333,6 +333,22 @@ describe('RailCard', () => {
     expect(screen.queryByRole('img', { name: 'Watched' })).not.toBeInTheDocument();
   });
 
+  it('draws how far through the episode a programme stands for somebody is, where they are part way', () => {
+    renderInAnAddress(
+      <RailCard
+        media={MEDIA}
+        isSeries
+        unwatchedCount={3}
+        watchedFraction={0.4}
+        onPlay={vi.fn()}
+        onInspect={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByRole('img', { name: '40% watched' })).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: 'Watched' })).not.toBeInTheDocument();
+  });
+
   it('reads nothing aloud in writing over the clip, since a preview carries no subtitles', async () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />,

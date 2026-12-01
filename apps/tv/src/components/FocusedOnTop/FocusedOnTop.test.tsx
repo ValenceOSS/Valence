@@ -1,5 +1,8 @@
-import { fireEvent, render } from '@testing-library/react-native';
-import { Text } from 'react-native';
+import { useContext } from 'react';
+import { act, fireEvent, render } from '@testing-library/react-native';
+import { Pressable, Text } from 'react-native';
+import { grownCards } from '@ValenceTv/focus/grownCards';
+import { HoldersAround } from '@ValenceTv/focus/HoldersAround';
 import { FocusedOnTop } from '@ValenceTv/components/FocusedOnTop/FocusedOnTop';
 
 const aCard = () => (
@@ -8,6 +11,20 @@ const aCard = () => (
   </FocusedOnTop>
 );
 
+const AGrowingCard = () => {
+  const holders = useContext(HoldersAround);
+
+  return (
+    <Pressable
+      onPress={() => {
+        grownCards.raise(holders);
+      }}
+    >
+      <Text>Arrival</Text>
+    </Pressable>
+  );
+};
+
 describe('FocusedOnTop', () => {
   it('sits among its neighbours while the remote is elsewhere', async () => {
     const drawn = await render(aCard());
@@ -15,14 +32,21 @@ describe('FocusedOnTop', () => {
     expect(drawn.getByText('Arrival').parent).not.toHaveStyle({ zIndex: 1 });
   });
 
-  it('draws above them while the remote is on what it holds, and goes back as it leaves', async () => {
-    const drawn = await render(aCard());
+  it('draws above them once the card it holds has grown, and goes back as it shrinks', async () => {
+    const drawn = await render(
+      <FocusedOnTop style={{ width: 420 }}>
+        <AGrowingCard />
+      </FocusedOnTop>,
+    );
 
-    await fireEvent(drawn.getByText('Arrival'), 'focus');
-    expect(drawn.getByText('Arrival').parent).toHaveStyle({ zIndex: 1 });
+    expect(drawn.root).toHaveStyle({ width: 420 });
+    await fireEvent.press(drawn.getByText('Arrival'));
+    expect(drawn.root).toHaveStyle({ zIndex: 1 });
 
-    await fireEvent(drawn.getByText('Arrival'), 'blur');
-    expect(drawn.getByText('Arrival').parent).not.toHaveStyle({ zIndex: 1 });
+    await act(() => {
+      grownCards.raise([]);
+    });
+    expect(drawn.root).not.toHaveStyle({ zIndex: 1 });
   });
 
   it('keeps the layout it is given, and tells the list where it went', async () => {

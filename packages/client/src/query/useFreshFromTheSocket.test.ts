@@ -8,6 +8,7 @@ import { pluginQueries } from '@ValenceClient/query/pluginQueries';
 import { collectionQueries } from '@ValenceClient/query/collectionQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { artworkRevisions } from '@ValenceClient/library/artworkRevisions';
 import {
   MEDIA_SETTLES_AFTER_MS,
@@ -199,6 +200,16 @@ describe('useFreshFromTheSocket', () => {
     expect(invalidate).toHaveBeenCalledWith({ queryKey: sessionQueries.who().queryKey });
   });
 
+  it('throws away how far through things this viewer is when they watch on another screen', () => {
+    const invalidate = vi.spyOn(cache, 'invalidateQueries').mockResolvedValue(undefined);
+    const socket = aSocket();
+
+    listening(socket);
+    socket.say('watching', ANYTHING);
+
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: viewingQueries.progress().queryKey });
+  });
+
   it('throws away the downloads when one of them moves on, in place of asking every few seconds', () => {
     const invalidate = vi.spyOn(cache, 'invalidateQueries').mockResolvedValue(undefined);
     const socket = aSocket();
@@ -321,6 +332,7 @@ describe('useFreshFromTheSocket', () => {
       'presence',
       'profile',
       'requests',
+      'watching',
       'keeping',
       'plugins',
       'audit',
