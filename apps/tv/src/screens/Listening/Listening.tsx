@@ -36,6 +36,7 @@ import type { ListeningProps } from './Listening.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const COVER = { width: 400, height: 600 };
 
@@ -353,12 +354,30 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     padding: tokens.space.md,
   },
-  titled: { color: tokens.colours.text, fontSize: tokens.type.heading, fontWeight: '800' },
+  titled: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.heading,
+    fontWeight: '800',
+  },
   side: { gap: tokens.space.md },
   names: { gap: tokens.space.xs },
-  chapter: { color: '#ffffff', fontSize: tokens.type.heading + 4, fontWeight: '800' },
-  book: { color: 'rgba(255,255,255,0.75)', fontSize: tokens.type.body },
-  left: { color: 'rgba(255,255,255,0.6)', fontSize: tokens.type.small },
+  chapter: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: '#ffffff',
+    fontSize: tokens.type.heading + 4,
+    fontWeight: '800',
+  },
+  book: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: 'rgba(255,255,255,0.75)',
+    fontSize: tokens.type.body,
+  },
+  left: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: 'rgba(255,255,255,0.6)',
+    fontSize: tokens.type.small,
+  },
   transport: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   extras: { flexDirection: 'row', justifyContent: 'center', gap: tokens.space.md },
 });

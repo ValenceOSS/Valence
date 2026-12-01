@@ -13,6 +13,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import { useCollection } from './useCollection';
 import type { MusicCollectionProps } from './MusicCollection.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const COVER = 360;
 
@@ -21,11 +22,12 @@ const KINDS = {
   artist: say('common.artist'),
   playlist: say('common.playlist'),
   liked: say('common.playlist'),
+  mix: say('common.mixByValence'),
 } as const;
 
 /**
- * An album, an artist, a playlist or somebody's liked songs, as the television's music apps show
- * one: its picture beside its name, what it is and how long it lasts, Play and Shuffle beneath, and
+ * An album, an artist, a playlist, a mix Valence made or somebody's liked songs, as the
+ * television's music apps show one: its picture beside its name, what it is and how long it lasts, Play and Shuffle beneath, and
  * then every song on it. An artist's page plays their most liked songs, and ends with their albums.
  *
  * Choosing a song plays the list from there and opens what is playing; the page is lit by its own
@@ -167,15 +169,30 @@ const styles = StyleSheet.create({
   },
   about: { flex: 1, gap: tokens.space.xs },
   kind: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
     fontWeight: '600',
     textTransform: 'uppercase',
     letterSpacing: 2,
   },
-  title: { color: tokens.colours.text, fontSize: tokens.type.hero, fontWeight: '800' },
-  by: { color: tokens.colours.text, fontSize: tokens.type.body, fontWeight: '600' },
-  facts: { color: tokens.colours.muted, fontSize: tokens.type.small },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.hero,
+    fontWeight: '800',
+  },
+  by: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    fontWeight: '600',
+  },
+  facts: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
   actions: { flexDirection: 'row', gap: tokens.space.md, marginTop: tokens.space.md },
   track: { paddingHorizontal: tokens.space.edge - tokens.space.md },
   footer: { marginTop: tokens.space.lg },

@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { PluginNoticeProps } from './PluginNotice.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const styles = StyleSheet.create({
   notice: {
@@ -10,8 +11,13 @@ const styles = StyleSheet.create({
     gap: tokens.space.xs,
     padding: tokens.space.md,
   },
-  text: { color: tokens.colours.muted, fontSize: tokens.type.body },
-  title: { color: tokens.colours.text, fontSize: tokens.type.body, fontWeight: '600' },
+  text: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    fontWeight: '600',
+  },
 });
 
 /**

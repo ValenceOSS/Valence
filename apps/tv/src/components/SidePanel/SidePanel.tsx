@@ -3,6 +3,7 @@ import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { SidePanelProps } from './SidePanel.types';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WIDTH = 720;
 
@@ -39,6 +40,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(12,12,12,0.92)',
   },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
     fontWeight: '700',

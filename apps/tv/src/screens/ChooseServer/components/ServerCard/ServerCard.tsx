@@ -4,6 +4,7 @@ import { Icon } from '@ValenceTv/components/Icon/Icon';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ServerCardProps } from './ServerCard.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const TILE = { width: 320, height: 300 };
 
@@ -94,10 +95,10 @@ const styles = StyleSheet.create({
   },
   badgeFocused: { backgroundColor: 'rgba(0,0,0,0.07)' },
   words: { alignItems: 'center', gap: 6, alignSelf: 'stretch' },
-  name: { fontSize: tokens.type.body, fontWeight: '700' },
+  name: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: '700' },
   detail: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.xs },
   dot: { width: 12, height: 12, borderRadius: 6, backgroundColor: tokens.colours.success },
-  address: { fontSize: tokens.type.small - 2 },
+  address: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small - 2 },
 });
 
 export { ServerCard };

@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { SIDE_PANEL } from '@ValenceMobile/components/ASidePanel/SIDE_PANEL';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
 import { ABlur } from '@ValenceMobile/components/ABlur/ABlur';
 import type { ASidePanelProps } from './ASidePanel.types';

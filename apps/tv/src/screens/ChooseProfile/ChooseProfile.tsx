@@ -16,6 +16,7 @@ import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import type { ChooseProfileProps } from './ChooseProfile.types';
 import { say } from '@ValenceI18n/say';
 import { isAPin } from '@ValenceContracts/functions/isAPin';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const FACE_SIZE = 200;
 
@@ -311,6 +312,7 @@ const styles = StyleSheet.create({
     paddingVertical: tokens.space.xl,
   },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
     fontWeight: '700',
@@ -325,13 +327,28 @@ const styles = StyleSheet.create({
     paddingVertical: 30,
   },
   person: { alignItems: 'center', gap: tokens.space.sm, width: FACE_SIZE + 20 },
-  name: { color: tokens.colours.muted, fontSize: tokens.type.body },
-  nameFocused: { color: tokens.colours.text, fontWeight: '600' },
+  name: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  nameFocused: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.text, fontWeight: '600' },
   side: { width: 700, alignItems: 'center', gap: tokens.space.md },
-  heading: { color: tokens.colours.text, fontSize: tokens.type.title, fontWeight: '700' },
-  note: { color: tokens.colours.muted, fontSize: tokens.type.small, textAlign: 'center' },
+  heading: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.title,
+    fontWeight: '700',
+  },
+  note: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+    textAlign: 'center',
+  },
   form: { alignSelf: 'stretch', gap: tokens.space.md, alignItems: 'center' },
-  problem: { color: tokens.colours.danger, fontSize: tokens.type.small, textAlign: 'center' },
+  problem: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.danger,
+    fontSize: tokens.type.small,
+    textAlign: 'center',
+  },
   hidden: { opacity: 0 },
   mark: { position: 'absolute', top: tokens.space.xl, alignSelf: 'center' },
 });

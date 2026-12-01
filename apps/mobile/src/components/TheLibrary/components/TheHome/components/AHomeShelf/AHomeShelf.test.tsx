@@ -82,8 +82,9 @@ describe('AHomeShelf', () => {
     expect(onLookAt).toHaveBeenCalledWith(aFilm.id);
   });
 
-  it('draws what somebody is part way through as pictures named for its programme, each opening its episode', async () => {
+  it('draws what somebody is part way through as one picture for its programme, opening the programme', async () => {
     const onLookAt = jest.fn();
+    const onLookAtShow = jest.fn();
     const drawn = await render(
       <AHomeShelf
         shelf={{
@@ -94,19 +95,16 @@ describe('AHomeShelf', () => {
         progress={new Map()}
         today="2026-09-24"
         onLookAt={onLookAt}
-        onLookAtShow={jest.fn()}
+        onLookAtShow={onLookAtShow}
         flagOf={() => null}
       />,
       { wrapper: CacheScope },
     );
 
-    expect(drawn.getByText('Severance')).toBeTruthy();
+    await userEvent.press(drawn.getByRole('button', { name: 'Severance' }));
 
-    await userEvent.press(
-      drawn.getByRole('button', { name: 'Severance, S1 · E1  Good News About Hell' }),
-    );
-
-    expect(onLookAt).toHaveBeenCalledWith(anEpisode.id);
+    expect(onLookAtShow).toHaveBeenCalledWith(LIBRARY, 'severance');
+    expect(onLookAt).not.toHaveBeenCalled();
   });
 
   it('offers to take a title off what somebody is part way through when it is held', async () => {
@@ -128,9 +126,7 @@ describe('AHomeShelf', () => {
       { wrapper: CacheScope },
     );
 
-    await userEvent.longPress(
-      drawn.getByRole('button', { name: 'Severance, S1 · E1  Good News About Hell' }),
-    );
+    await userEvent.longPress(drawn.getByRole('button', { name: 'Severance' }));
 
     expect(onDismiss).toHaveBeenCalledWith(anEpisode);
   });

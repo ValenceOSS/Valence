@@ -8,6 +8,7 @@ type AnEpisodeListProps = {
   onWatch: (mediaId: string, startSeconds: number) => void;
   onLookAt: (mediaId: string) => void;
   onMarkWatched: (episode: MediaSummary, isWatched: boolean) => void;
+  goTo?: string | null;
 };
 
 export type { AnEpisodeListProps };

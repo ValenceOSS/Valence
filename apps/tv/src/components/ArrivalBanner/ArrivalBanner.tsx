@@ -11,6 +11,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { HWEvent } from 'react-native';
 import type { ArrivalBannerProps } from './ArrivalBanner.types';
 import { sayParts } from '@ValenceI18n/sayParts';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const STAYS_MS = 10_000;
 
@@ -152,9 +153,18 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.raised,
   },
   words: { flex: 1, gap: tokens.space.xs },
-  title: { color: tokens.colours.text, fontSize: tokens.type.body, fontWeight: '700' },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    fontWeight: '700',
+  },
   hint: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.xs },
-  press: { color: tokens.colours.muted, fontSize: tokens.type.small },
+  press: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
 });
 
 export { ArrivalBanner };

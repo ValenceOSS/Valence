@@ -9,7 +9,7 @@ import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
 import { liveChannelLogoUrl } from '@ValenceClient/live/liveChannelLogoUrl';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';

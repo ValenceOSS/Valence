@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { APicture } from '@ValenceMobile/components/APicture/APicture';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { ATabFaceProps } from './ATabFace.types';
 import { backdropOfAFace } from '@ValenceMobile/components/AFace/backdropOfAFace';

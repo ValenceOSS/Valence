@@ -27,6 +27,7 @@ import { isShowMissingEpisodes } from '@ValenceClient/library/isShowMissingEpiso
 import { laySeasonsOut } from '@ValenceClient/library/laySeasonsOut';
 import { nameSeason } from '@ValenceClient/library/nameSeason';
 import { pickUpFrom } from '@ValenceClient/library/pickUpFrom';
+import { watchedAtFor } from '@ValenceClient/playback/watchedAtFor';
 import { useHidden } from '@ValenceClient/library/useHidden';
 import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
 import { waysToDownloadAProgramme } from '@ValenceClient/downloads/waysToDownloadAProgramme';
@@ -39,6 +40,7 @@ import { askToKeepAProgrammeOnThisPhone } from '@ValenceMobile/downloads/askToKe
 import { AnEpisodeList } from '@ValenceMobile/components/AShow/components/AnEpisodeList/AnEpisodeList';
 import { ATitleHead } from '@ValenceMobile/components/ATitleHead/ATitleHead';
 import { APlayButton } from '@ValenceMobile/components/APlayButton/APlayButton';
+import { APlayOnATelevision } from '@ValenceMobile/components/APlayOnATelevision/APlayOnATelevision';
 import { AWideButton } from '@ValenceMobile/components/AWideButton/AWideButton';
 import { ARising } from '@ValenceMobile/components/ARising/ARising';
 import { ARoundAction } from '@ValenceMobile/components/ARoundAction/ARoundAction';
@@ -98,6 +100,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   headline: { alignItems: 'center', gap: 12 },
+  playing: { gap: 10 },
   episodesHead: {
     alignItems: 'center',
     flexDirection: 'row',
@@ -118,7 +121,8 @@ const styles = StyleSheet.create({
  * to pick up where somebody is, round buttons for marking it watched, downloading, sharing and the
  * rest, and what it is about held to a few lines.
  *
- * It opens on the season somebody is part way through, or the one after the last they finished.
+ * It opens on the season somebody is part way through, or the one after the last they finished,
+ * scrolled to the episode they are to carry on from.
  *
  * @param libraryId - The library it is in.
  * @param showId - Which programme.
@@ -127,6 +131,8 @@ const styles = StyleSheet.create({
  * @param onLookAtShow - Told to open a programme like this one.
  * @param onBack - Told somebody is done with it.
  * @param onRequestMore - Told to open the programme's catalogue page to ask for more of it.
+ * @param onToTheRemote - Told the episode was sent to a television, to bring up that television's
+ *   remote.
  */
 const AShow = ({
   libraryId,
@@ -136,6 +142,7 @@ const AShow = ({
   onLookAtShow,
   onBack,
   onRequestMore,
+  onToTheRemote,
 }: AShowProps) => {
   const asking = useQuery(libraryQueries.show(libraryId, showId));
   const [sharing, setSharing] = useState<ShareSubject | null>(null);
@@ -201,6 +208,7 @@ const AShow = ({
   const pickingUp = pickUpFrom(show, {
     resumeFor: (mediaId) => resumeFor(progress, mediaId),
     isFinished: (mediaId) => progress.get(mediaId)?.isFinished === true,
+    watchedAt: (mediaId) => watchedAtFor(progress, mediaId),
   });
   const today = new Date().toISOString().slice(0, 10);
   const laid = laySeasonsOut(
@@ -419,28 +427,38 @@ const AShow = ({
 
         {pickingUp === null ? null : (
           <ARising turn={1}>
-            <APlayButton
-              says={say(
-                pickingUp.isResuming
-                  ? 'phone.aShow.carryOnSeasonEpisode'
-                  : 'phone.aShow.playSeasonEpisode',
-                {
-                  season: (pickingUp.episode.seasonNumber ?? 0).toString(),
-                  episode: (pickingUp.episode.episodeNumber ?? 0).toString(),
-                },
+            <View style={styles.playing}>
+              <APlayButton
+                says={say(
+                  pickingUp.isResuming
+                    ? 'phone.aShow.carryOnSeasonEpisode'
+                    : 'phone.aShow.playSeasonEpisode',
+                  {
+                    season: (pickingUp.episode.seasonNumber ?? 0).toString(),
+                    episode: (pickingUp.episode.episodeNumber ?? 0).toString(),
+                  },
+                )}
+                watched={pickingUp.isResuming ? fractionOf(pickingUp.episode.id) : null}
+                onPress={() => {
+                  onWatch(pickingUp.episode.id, pickingUp.startSeconds);
+                }}
+                {...(pickingUp.isResuming
+                  ? {
+                      onStartAgain: () => {
+                        onWatch(pickingUp.episode.id, 0);
+                      },
+                    }
+                  : {})}
+              />
+
+              {onToTheRemote === undefined ? null : (
+                <APlayOnATelevision
+                  media={{ id: pickingUp.episode.id, title: pickingUp.episode.title }}
+                  startSeconds={pickingUp.startSeconds}
+                  onSent={onToTheRemote}
+                />
               )}
-              watched={pickingUp.isResuming ? fractionOf(pickingUp.episode.id) : null}
-              onPress={() => {
-                onWatch(pickingUp.episode.id, pickingUp.startSeconds);
-              }}
-              {...(pickingUp.isResuming
-                ? {
-                    onStartAgain: () => {
-                      onWatch(pickingUp.episode.id, 0);
-                    },
-                  }
-                : {})}
-            />
+            </View>
           </ARising>
         )}
 
@@ -565,6 +583,13 @@ const AShow = ({
                 onWatch={watchEpisode}
                 onLookAt={lookAtEpisode}
                 onMarkWatched={markEpisode}
+                goTo={
+                  chosen === undefined &&
+                  pickingUp !== null &&
+                  (pickingUp.isResuming || pickingUp.episode.id !== held[0]?.id)
+                    ? pickingUp.episode.id
+                    : null
+                }
               />
             )}
           </View>

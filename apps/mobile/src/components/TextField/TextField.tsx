@@ -3,7 +3,7 @@ import { FIELD_FOCUSED } from '@ValenceMobile/components/Screen/FIELD_FOCUSED';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import type { TextFieldFills, TextFieldProps } from './TextField.types';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { theColours } from '@ValenceMobile/theme/theColours';

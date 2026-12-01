@@ -11,6 +11,7 @@ import { cardSizes } from '@ValenceTv/components/MediaCard/cardSizes';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { CatalogueCardProps } from './CatalogueCard.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * A film or show from the film database rather than the library: its poster, named beneath while
@@ -88,6 +89,7 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.raised,
   },
   name: {
+    fontFamily: FONT_FAMILIES.sans,
     marginTop: tokens.space.md,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
@@ -105,7 +107,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: '#ffffff',
   },
-  standing: { color: tokens.colours.muted, fontSize: tokens.type.small - 2 },
+  standing: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 2,
+  },
 });
 
 export { CatalogueCard };

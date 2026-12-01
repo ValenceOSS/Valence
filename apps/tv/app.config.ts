@@ -8,6 +8,7 @@ import { withPlainHttpToServers } from './plugins/withPlainHttpToServers.ts';
 import { withTelevisionSizedScreen } from './plugins/withTelevisionSizedScreen.ts';
 import { withoutTheSystemFocusHighlight } from './plugins/withoutTheSystemFocusHighlight.ts';
 import { withoutRequiringWifi } from './plugins/withoutRequiringWifi.ts';
+import { withPrimaryColourAsTint } from './plugins/withPrimaryColourAsTint.ts';
 
 const build = readTheBuild();
 
@@ -18,6 +19,7 @@ const config: ExpoConfig = {
   scheme: 'valence',
   version: build.version === 'unknown' ? '0.0.0' : build.version,
   userInterfaceStyle: 'dark',
+  primaryColor: '#ffffff',
   experiments: { baseUrl: '/tv' },
   ios: {
     bundleIdentifier: 'app.valence.ios',
@@ -72,16 +74,81 @@ const config: ExpoConfig = {
         },
       },
     ],
+    [
+      'expo-font',
+      {
+        ios: {
+          fonts: [
+            '../../packages/native/assets/fonts/PlusJakartaSans-Light.ttf',
+            '../../packages/native/assets/fonts/PlusJakartaSans-Regular.ttf',
+            '../../packages/native/assets/fonts/PlusJakartaSans-Medium.ttf',
+            '../../packages/native/assets/fonts/PlusJakartaSans-SemiBold.ttf',
+            '../../packages/native/assets/fonts/PlusJakartaSans-Bold.ttf',
+            '../../packages/native/assets/fonts/PlusJakartaSans-ExtraBold.ttf',
+            '../../packages/native/assets/fonts/Manrope-Regular.ttf',
+            '../../packages/native/assets/fonts/Manrope-Medium.ttf',
+            '../../packages/native/assets/fonts/Manrope-SemiBold.ttf',
+            '../../packages/native/assets/fonts/Manrope-Bold.ttf',
+            '../../packages/native/assets/fonts/Manrope-ExtraBold.ttf',
+          ],
+        },
+        android: {
+          fonts: [
+            {
+              fontFamily: 'Plus Jakarta Sans',
+              fontDefinitions: [
+                {
+                  path: '../../packages/native/assets/fonts/PlusJakartaSans-Light.ttf',
+                  weight: 300,
+                },
+                {
+                  path: '../../packages/native/assets/fonts/PlusJakartaSans-Regular.ttf',
+                  weight: 400,
+                },
+                {
+                  path: '../../packages/native/assets/fonts/PlusJakartaSans-Medium.ttf',
+                  weight: 500,
+                },
+                {
+                  path: '../../packages/native/assets/fonts/PlusJakartaSans-SemiBold.ttf',
+                  weight: 600,
+                },
+                {
+                  path: '../../packages/native/assets/fonts/PlusJakartaSans-Bold.ttf',
+                  weight: 700,
+                },
+                {
+                  path: '../../packages/native/assets/fonts/PlusJakartaSans-ExtraBold.ttf',
+                  weight: 800,
+                },
+              ],
+            },
+            {
+              fontFamily: 'Manrope',
+              fontDefinitions: [
+                { path: '../../packages/native/assets/fonts/Manrope-Regular.ttf', weight: 400 },
+                { path: '../../packages/native/assets/fonts/Manrope-Medium.ttf', weight: 500 },
+                { path: '../../packages/native/assets/fonts/Manrope-SemiBold.ttf', weight: 600 },
+                { path: '../../packages/native/assets/fonts/Manrope-Bold.ttf', weight: 700 },
+                { path: '../../packages/native/assets/fonts/Manrope-ExtraBold.ttf', weight: 800 },
+              ],
+            },
+          ],
+        },
+      },
+    ],
     'expo-secure-store',
     'expo-video',
     ['expo-audio', { enableBackgroundPlayback: true, recordAudioAndroid: false }],
   ],
 };
 
-export default withoutRequiringWifi(
-  withoutTheSystemFocusHighlight(
-    withTelevisionSizedScreen(
-      withPlainHttpToServers(withLaunchScreen(withTopShelf(withTheSceneLifecycle(config)))),
+export default withPrimaryColourAsTint(
+  withoutRequiringWifi(
+    withoutTheSystemFocusHighlight(
+      withTelevisionSizedScreen(
+        withPlainHttpToServers(withLaunchScreen(withTopShelf(withTheSceneLifecycle(config)))),
+      ),
     ),
   ),
 );

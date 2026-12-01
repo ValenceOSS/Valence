@@ -229,11 +229,11 @@ describe('homeRows', () => {
     expect(recent?.items.map((item) => item.id)).toEqual(['first', 'film-0', 'film-1', 'film-2']);
   });
 
-  it('keeps each episode as itself in Continue watching, since which one is the point', () => {
-    const [resume] = homeRows(input({ resuming: [episode('two', 1, 2), episode('three', 1, 3)] }));
+  it('keeps the episode somebody is part way through in Continue watching, its card standing for the programme', () => {
+    const [resume] = homeRows(input({ resuming: [episode('three', 1, 3)] }));
 
-    expect(resume?.items.map((item) => item.id)).toEqual(['two', 'three']);
-    expect(resume?.standsForShows).toBe(false);
+    expect(resume?.items.map((item) => item.id)).toEqual(['three']);
+    expect(resume?.standsForShows).toBe(true);
   });
 
   it('says a row of programmes stands each for the whole programme, so a card opens it', () => {

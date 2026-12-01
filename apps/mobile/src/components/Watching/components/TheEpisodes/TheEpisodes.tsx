@@ -12,7 +12,7 @@ import { howLongItRuns } from '@ValenceMobile/components/ATitle/howLongItRuns';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { nameSeason } from '@ValenceClient/library/nameSeason';
 import { numberedEpisodeTitle } from '@ValenceCore/functions/numberedEpisodeTitle';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import type { TheEpisodesProps } from './TheEpisodes.types';
 import { say } from '@ValenceI18n/say';
 

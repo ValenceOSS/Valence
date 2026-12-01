@@ -5,6 +5,7 @@ import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { PlayingBars } from '@ValenceTv/components/PlayingBars/PlayingBars';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { NumberedRowProps } from './NumberedRow.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * One line in a numbered list of things to hear — a song, a chapter: where it comes in the list,
@@ -101,12 +102,17 @@ const styles = StyleSheet.create({
   },
   focused: { backgroundColor: '#ffffff', borderRadius: tokens.radii.lg },
   place: { width: 48, alignItems: 'center' },
-  number: { fontSize: tokens.type.body, fontVariant: ['tabular-nums'] },
+  number: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.body,
+    fontVariant: ['tabular-nums'],
+  },
   words: { flex: 2, gap: 2 },
-  title: { fontSize: tokens.type.body, fontWeight: '600' },
-  detail: { fontSize: tokens.type.small },
-  aside: { flex: 1, fontSize: tokens.type.small },
+  title: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: '600' },
+  detail: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small },
+  aside: { fontFamily: FONT_FAMILIES.sans, flex: 1, fontSize: tokens.type.small },
   length: {
+    fontFamily: FONT_FAMILIES.sans,
     width: 100,
     textAlign: 'right',
     fontSize: tokens.type.small,

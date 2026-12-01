@@ -3,6 +3,7 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { TextFieldProps } from './TextField.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const HIDDEN_AS = '•';
 
@@ -89,7 +90,12 @@ TextField.displayName = 'TextField';
 
 const styles = StyleSheet.create({
   field: { gap: tokens.space.xs, alignSelf: 'stretch' },
-  label: { color: tokens.colours.text, fontSize: tokens.type.small, fontWeight: '500' },
+  label: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.small,
+    fontWeight: '500',
+  },
   box: {
     height: 88,
     justifyContent: 'center',
@@ -100,7 +106,7 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.hover,
   },
   focused: { borderColor: tokens.colours.text, backgroundColor: tokens.colours.active },
-  text: { color: tokens.colours.text, fontSize: tokens.type.body },
+  text: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.text, fontSize: tokens.type.body },
   placeholder: { color: tokens.colours.muted },
   typing: { position: 'absolute', width: 1, height: 1, opacity: 0 },
 });

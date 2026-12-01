@@ -7,13 +7,23 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Animated, DeviceEventEmitter, Keyboard, StyleSheet, TextInput, View } from 'react-native';
+import type { ComponentRef } from 'react';
+import {
+  Animated,
+  DeviceEventEmitter,
+  Keyboard,
+  StyleSheet,
+  TextInput,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import type { FlatList, GestureResponderEvent, ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
 import { FIELD_FOCUSED } from '@ValenceMobile/components/Screen/FIELD_FOCUSED';
 import { SCROLLED_BY } from '@ValenceMobile/components/Screen/SCROLLED_BY';
+import { BRINGS_INTO_VIEW } from '@ValenceMobile/components/Screen/BRINGS_INTO_VIEW';
 import { BackArrow } from '@ValenceMobile/components/BackArrow/BackArrow';
 import { CARD_SCROLL } from '@ValenceMobile/components/APageStack/CARD_SCROLL';
 import { IS_A_CARD } from '@ValenceMobile/components/APageStack/IS_A_CARD';
@@ -63,7 +73,8 @@ const styles = StyleSheet.create({
  *
  * A page that scrolls makes room for the keyboard and, as it opens or as another field is chosen
  * while it is open, scrolls the field being typed in clear of it with room to spare beneath, so the
- * button that follows a field is not left under the keys.
+ * button that follows a field is not left under the keys. Anything on it may ask to be scrolled to
+ * the middle of the screen, as a programme's page does for the episode somebody was on.
  *
  * @param children - What is on it.
  * @param head - What runs edge to edge across the top of a page that scrolls, under the clock and
@@ -135,6 +146,21 @@ const Screen = ({
   };
 
   const scroller = useRef<ScrollViewInstance>(null);
+  const { height: screenTall } = useWindowDimensions();
+  const bringIntoView = useCallback(
+    (view: ComponentRef<typeof View>) => {
+      const inner = scroller.current?.getInnerViewRef() ?? null;
+
+      if (inner === null) {
+        return;
+      }
+
+      view.measureLayout(inner, (_x, y, _width, tall) => {
+        scroller.current?.scrollTo({ y: Math.max(0, y - (screenTall - tall) / 2), animated: true });
+      });
+    },
+    [screenTall],
+  );
   const lister = useRef<FlatList<number>>(null);
   const rowCount = rows?.count ?? 0;
   const eachRow = useMemo(
@@ -396,25 +422,27 @@ const Screen = ({
         }
       />
     ) : scrolls ? (
-      <Animated.ScrollView
-        ref={scroller}
-        {...scrolling}
-        contentContainerStyle={
-          head === undefined
-            ? [styles.inside, spacing, centres && styles.centredScrolling]
-            : { paddingBottom: spacing.paddingBottom }
-        }
-      >
-        {head === undefined ? (
-          children
-        ) : (
-          <>
-            {headOnTop}
-            <View style={styles.inside}>{children}</View>
-          </>
-        )}
-        {atTheFoot}
-      </Animated.ScrollView>
+      <BRINGS_INTO_VIEW.Provider value={bringIntoView}>
+        <Animated.ScrollView
+          ref={scroller}
+          {...scrolling}
+          contentContainerStyle={
+            head === undefined
+              ? [styles.inside, spacing, centres && styles.centredScrolling]
+              : { paddingBottom: spacing.paddingBottom }
+          }
+        >
+          {head === undefined ? (
+            children
+          ) : (
+            <>
+              {headOnTop}
+              <View style={styles.inside}>{children}</View>
+            </>
+          )}
+          {atTheFoot}
+        </Animated.ScrollView>
+      </BRINGS_INTO_VIEW.Provider>
     ) : (
       <View
         style={[

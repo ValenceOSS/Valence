@@ -3,6 +3,7 @@ import { ProgressLine } from '@ValenceTv/components/ProgressLine/ProgressLine';
 import { describeDownload } from '@ValenceTv/requests/describeDownload';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { DownloadReadoutProps } from './DownloadReadout.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * How a download is going, drawn: a bar filling as it arrives, and beneath it how much has arrived,
@@ -25,7 +26,11 @@ DownloadReadout.displayName = 'DownloadReadout';
 
 const styles = StyleSheet.create({
   readout: { gap: tokens.space.xs },
-  words: { color: tokens.colours.muted, fontSize: tokens.type.small },
+  words: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
   onWhite: { color: tokens.colours.onWhite },
 });
 

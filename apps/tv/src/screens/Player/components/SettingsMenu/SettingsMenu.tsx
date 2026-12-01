@@ -6,6 +6,7 @@ import { Icon } from '@ValenceTv/components/Icon/Icon';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { SettingsMenuProps } from './SettingsMenu.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * The player's settings, gathered in one panel down the right of the picture as the web's player
@@ -71,8 +72,13 @@ const styles = StyleSheet.create({
     borderRadius: tokens.radii.lg,
   },
   focused: { backgroundColor: '#ffffff', borderRadius: tokens.radii.lg },
-  label: { fontSize: tokens.type.body, fontWeight: '600' },
-  value: { flex: 1, textAlign: 'right', fontSize: tokens.type.body },
+  label: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: '600' },
+  value: {
+    fontFamily: FONT_FAMILIES.sans,
+    flex: 1,
+    textAlign: 'right',
+    fontSize: tokens.type.body,
+  },
 });
 
 export { SettingsMenu };

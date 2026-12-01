@@ -21,6 +21,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { HomeProps } from './Home.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const HERO_SAMPLE = 40;
 
@@ -267,9 +268,13 @@ Home.displayName = 'Home';
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  inside: { gap: tokens.space.md, paddingBottom: tokens.space.xl },
+  inside: { gap: tokens.space.sm, paddingBottom: tokens.space.xl },
   waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  empty: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  empty: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
   more: { marginVertical: tokens.space.lg },
 });
 

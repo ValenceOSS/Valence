@@ -19,6 +19,7 @@ import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
 import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
 import type { ChooseServerProps } from './ChooseServer.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const MARK = { width: 110, height: 80 };
 
@@ -257,8 +258,13 @@ ChooseServer.displayName = 'ChooseServer';
 const styles = StyleSheet.create({
   screen: { flex: 1, justifyContent: 'center', gap: tokens.space.xl },
   top: { alignItems: 'center', gap: tokens.space.md },
-  title: { color: tokens.colours.text, fontSize: tokens.type.hero, fontWeight: '700' },
-  lead: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.hero,
+    fontWeight: '700',
+  },
+  lead: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
   row: { flexGrow: 0 },
   rowInside: {
     flexGrow: 1,
@@ -274,11 +280,19 @@ const styles = StyleSheet.create({
     gap: tokens.space.sm,
   },
   found: { width: 12, height: 12, borderRadius: 6, backgroundColor: tokens.colours.success },
-  lookingWords: { color: tokens.colours.muted, fontSize: tokens.type.small },
+  lookingWords: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
   typing: { width: 820, alignSelf: 'center', gap: tokens.space.md },
   typingActions: { flexDirection: 'row', gap: tokens.space.md },
   half: { flex: 1 },
-  problem: { color: tokens.colours.danger, fontSize: tokens.type.small },
+  problem: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.danger,
+    fontSize: tokens.type.small,
+  },
   centred: { textAlign: 'center' },
 });
 

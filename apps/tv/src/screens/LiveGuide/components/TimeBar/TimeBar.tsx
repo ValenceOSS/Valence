@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { TimeBarProps } from './TimeBar.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const HALF_HOUR_MS = 30 * 60 * 1000;
 
@@ -49,6 +50,7 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.accent,
   },
   time: {
+    fontFamily: FONT_FAMILIES.sans,
     position: 'absolute',
     paddingLeft: tokens.space.sm,
     color: tokens.colours.muted,

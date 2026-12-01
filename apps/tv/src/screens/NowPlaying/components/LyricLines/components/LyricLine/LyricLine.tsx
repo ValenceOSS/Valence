@@ -4,6 +4,7 @@ import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
 import type { LyricLineProps } from './LyricLine.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SETTLES_MS = 420;
 
@@ -95,6 +96,7 @@ LyricLine.displayName = 'LyricLine';
 const styles = StyleSheet.create({
   line: { alignSelf: 'stretch' },
   words: {
+    fontFamily: FONT_FAMILIES.sans,
     color: '#ffffff',
     fontSize: 56,
     lineHeight: 70,

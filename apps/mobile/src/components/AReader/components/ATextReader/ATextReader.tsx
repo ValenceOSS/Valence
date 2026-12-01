@@ -13,7 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { captureRef } from 'react-native-view-shot';
 import { AMatteCurl } from '@ValenceMobile/components/AMatteCurl/AMatteCurl';
 import { drawsNatively } from '@ValenceMobile/platform/drawsNatively';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useBookText } from '@ValenceMobile/books/useBookText';
 import { placeOfPage } from '@ValenceClient/books/placeOfPage';
 import { nameOfPart } from '@ValenceCore/books/nameOfPart';

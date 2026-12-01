@@ -7,6 +7,7 @@ import { StretchPill } from '@ValenceTv/components/StretchPill/StretchPill';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { TabBarProps } from './TabBar.types';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const ICON_SIZE = 28;
 
@@ -187,8 +188,8 @@ const styles = StyleSheet.create({
     borderRadius: tokens.radii.round,
   },
   mark: { position: 'absolute', left: 0, right: 0 },
-  label: { fontSize: tokens.type.body - 2, fontWeight: '500' },
-  labelCurrent: { fontWeight: '600' },
+  label: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body - 2, fontWeight: '500' },
+  labelCurrent: { fontFamily: FONT_FAMILIES.sans, fontWeight: '600' },
 });
 
 export { TabBar };

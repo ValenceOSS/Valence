@@ -12,10 +12,16 @@ import { glyphFor } from '@ValenceSDK/surface/glyphFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PluginBlockProps } from './PluginBlock.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const styles = StyleSheet.create({
   group: { gap: tokens.space.sm },
-  heading: { color: tokens.colours.text, fontSize: tokens.type.heading, fontWeight: '600' },
+  heading: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.heading,
+    fontWeight: '600',
+  },
   line: { backgroundColor: tokens.colours.line, height: 2 },
   picture: {
     borderRadius: tokens.radii.lg,
@@ -23,8 +29,12 @@ const styles = StyleSheet.create({
     height: (tokens.ACTION_WIDTH * 9) / 16,
   },
   progress: { gap: tokens.space.xs, width: tokens.ACTION_WIDTH },
-  small: { color: tokens.colours.muted, fontSize: tokens.type.small },
-  text: { fontSize: tokens.type.body },
+  small: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
+  text: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body },
 });
 
 const INKS = {

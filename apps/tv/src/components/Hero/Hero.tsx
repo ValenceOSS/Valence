@@ -27,6 +27,7 @@ import type { HeroProps } from './Hero.types';
 import { say } from '@ValenceI18n/say';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { Shade } from '@ValenceTv/components/Shade/Shade';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const TAKES_TURNS_MS = 20_000;
 
@@ -252,8 +253,14 @@ const styles = StyleSheet.create({
   },
   about: { gap: tokens.space.sm },
   factsRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: tokens.space.sm },
-  facts: { color: tokens.colours.text, fontSize: tokens.type.small, fontWeight: '500' },
+  facts: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.small,
+    fontWeight: '500',
+  },
   overview: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
     lineHeight: 34,

@@ -11,6 +11,7 @@ import type { DeviceGrant } from '@ValenceClient/session/auth';
 import type { PhoneSignInProps } from './PhoneSignIn.types';
 import { say } from '@ValenceI18n/say';
 import { sayParts } from '@ValenceI18n/sayParts';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SLOWS_BY_SECONDS = 5;
 
@@ -158,8 +159,13 @@ const styles = StyleSheet.create({
   stacked: { flexDirection: 'column', gap: tokens.space.lg },
   steps: { gap: tokens.space.sm, maxWidth: 720 },
   stackedSteps: { alignItems: 'center' },
-  step: { color: tokens.colours.muted, fontSize: tokens.type.body },
-  address: { color: tokens.colours.text, fontSize: tokens.type.heading, fontWeight: '600' },
+  step: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  address: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.heading,
+    fontWeight: '600',
+  },
   code: {
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
@@ -168,7 +174,11 @@ const styles = StyleSheet.create({
     fontFamily: 'Menlo',
   },
   stackedCode: { fontSize: tokens.type.title },
-  problem: { color: tokens.colours.danger, fontSize: tokens.type.small },
+  problem: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.danger,
+    fontSize: tokens.type.small,
+  },
 });
 
 export { PhoneSignIn };

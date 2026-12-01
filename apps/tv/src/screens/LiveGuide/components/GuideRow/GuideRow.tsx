@@ -12,6 +12,7 @@ import { GuideCell } from '@ValenceTv/screens/LiveGuide/components/GuideCell/Gui
 import type { View as ViewElement } from 'react-native';
 import type { GuideCell as GuideCellShape } from '@ValenceClient/live/guideCellsOf';
 import type { GuideRowProps } from './GuideRow.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const CHANNEL_WIDTH = 400;
 
@@ -173,8 +174,18 @@ const styles = StyleSheet.create({
     paddingRight: tokens.space.sm,
   },
   naming: { flex: 1, gap: 2 },
-  number: { color: tokens.colours.muted, fontSize: tokens.type.small - 2, fontWeight: '600' },
-  name: { color: tokens.colours.text, fontSize: tokens.type.small, fontWeight: '600' },
+  number: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 2,
+    fontWeight: '600',
+  },
+  name: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.small,
+    fontWeight: '600',
+  },
   cells: { flex: 1 },
 });
 

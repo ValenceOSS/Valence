@@ -3,7 +3,7 @@ import { Animated, StyleSheet, Text } from 'react-native';
 import { profileInitial } from '@ValenceContracts/schemas/ViewerProfile';
 import { thePictureFor } from '@ValenceMobile/components/AFace/thePictureFor';
 import { APicture } from '@ValenceMobile/components/APicture/APicture';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
 import type { AFaceFlightProps } from './AFaceFlight.types';
 import { backdropOfAFace } from '@ValenceMobile/components/AFace/backdropOfAFace';

@@ -3,7 +3,7 @@ import { monthGridOf } from '@ValenceCore/functions/monthGridOf';
 import { nameTheDay } from '@ValenceClient/calendar/nameTheDay';
 import { nameTheWeekday } from '@ValenceClient/calendar/nameTheWeekday';
 import { Button } from '@ValenceMobile/components/Button/Button';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { ACalendarMonthProps } from './ACalendarMonth.types';
 

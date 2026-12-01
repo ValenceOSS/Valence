@@ -2,7 +2,7 @@ import { Play as PlayFilled } from '@keyline-icons/react-native/fill';
 import { useEffect, useState } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
 import type { TheLeapProps } from './TheLeap.types';
 import { sayCount } from '@ValenceI18n/sayCount';

@@ -138,9 +138,9 @@ const comeRoundAgain = (rows: readonly Rail[], count: number): Rail[] =>
  * rather than one row six thousand long — the rest is what the sections along the top and search
  * are for. A film may stand in one of the rows at the top and in one category besides, since a
  * thriller that is also new is both, but never in two categories.
- * Continue watching keeps each episode as itself, because which episode is the point of it; every
- * other row stands a programme as one card for the whole programme, whichever of its episodes
- * happened to be read to represent it.
+ * Continue watching stands a programme as one card for it, held by the episode watched last so
+ * opening it carries on from there; every other row stands a programme as one card for the whole
+ * programme, whichever of its episodes happened to be read to represent it.
  * Recently added is drawn with even one thing in it, since it is the row every library has — a
  * server holding three films would otherwise open on a hero over nothing.
  * Once every category row has been shown, they come round again, as many as are asked for. A
@@ -181,7 +181,10 @@ const homeRows = ({
   ]);
 
   return [
-    ...row(RESUMING, say('common.continueWatching'), resuming, false, 1),
+    ...row(RESUMING, say('common.continueWatching'), resuming, false, 1).map((rail) => ({
+      ...rail,
+      standsForShows: true,
+    })),
     ...row('recent', say('common.recentlyAdded'), recent, true, 1),
     ...(seasonal === null
       ? []

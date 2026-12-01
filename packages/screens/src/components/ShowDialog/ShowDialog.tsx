@@ -19,7 +19,7 @@ import {
   CircleCheck as CircleCheckFilledIcon,
   Play as PlayFilledIcon,
 } from '@keyline-icons/react/fill';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotionConfig } from 'motion/react';
 import { Button } from '@ValenceUI/Button';
 import { nameSeason } from '@ValenceClient/library/nameSeason';
@@ -57,6 +57,7 @@ import { DialogHeadlinePart } from '@ValenceScreens/components/DialogHeadlinePar
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { Server as ServerDuotoneIcon } from '@keyline-icons/react/duotone';
 import type { ShowCopy } from '@ValenceScreens/library/useShowCopies';
@@ -66,6 +67,8 @@ import { MediaPreview } from '@ValenceScreens/components/MediaPreview/MediaPrevi
 import { scrollToTopOf } from '@ValenceScreens/navigation/scrollToTopOf';
 import { RatingPanel } from '@ValenceScreens/components/RatingPanel/RatingPanel';
 import { pickUpFrom } from '@ValenceClient/library/pickUpFrom';
+import { watchedAtFor } from '@ValenceClient/playback/watchedAtFor';
+import { byMediaId } from '@ValenceClient/playback/watchProgress';
 import { SeasonPicker } from './components/SeasonPicker/SeasonPicker';
 import { EpisodeRow } from './components/EpisodeRow/EpisodeRow';
 import { MissingRow } from './components/MissingRow/MissingRow';
@@ -84,10 +87,13 @@ import { LikeThisShelf } from '@ValenceScreens/components/LikeThisShelf/LikeThis
 import { sayCount } from '@ValenceI18n/sayCount';
 import { isShowMissingEpisodes } from '@ValenceClient/library/isShowMissingEpisodes';
 
+const LOOKS_FOR_THE_EPISODE_FRAMES = 60;
+
 /**
  * A programme in full: its seasons, its episodes, where a viewer got to in each, and the episodes
  * the catalogue says exist that this library does not have. Opening it is how somebody decides what
- * to watch next rather than only what to watch now.
+ * to watch next rather than only what to watch now. A programme somebody is part way through opens
+ * on the season of the episode they watched last, scrolled to that episode.
  *
  * @param show - The programme, or null while none is open.
  * @param onClose - Told when the dialog was dismissed.
@@ -158,11 +164,15 @@ const ShowDialog = ({
   const trailerKey = trailer === null ? (detail?.trailerKey ?? null) : null;
   const hasTrailer = trailer !== null || trailerKey !== null;
 
-  const carryOnRef = useRef({ resumeFor, isFinished });
+  const progress = useQuery(viewingQueries.progress());
+  const progressById = useMemo(() => byMediaId(progress.data ?? []), [progress.data]);
+  const watchedAt = (mediaId: string) => watchedAtFor(progressById, mediaId);
+  const carryOnRef = useRef({ resumeFor, isFinished, watchedAt });
   const seasonPickedFor = useRef<string | null>(null);
+  const [goingTo, setGoingTo] = useState<string | null>(null);
 
   useEffect(() => {
-    carryOnRef.current = { resumeFor, isFinished };
+    carryOnRef.current = { resumeFor, isFinished, watchedAt };
   });
 
   useEffect(() => {
@@ -189,8 +199,54 @@ const ShowDialog = ({
     }
 
     seasonPickedFor.current = detail.id;
-    setChosenSeason(pickUpFrom(detail, carryOnRef.current)?.episode.seasonNumber ?? null);
+
+    const picked = pickUpFrom(detail, carryOnRef.current);
+    const first = detail.seasons.flatMap((season) => season.episodes)[0];
+
+    setChosenSeason(picked?.episode.seasonNumber ?? null);
+    setGoingTo(
+      picked !== null && (picked.isResuming || picked.episode.id !== first?.id)
+        ? picked.episode.id
+        : null,
+    );
   }, [detail]);
+
+  useEffect(() => {
+    if (goingTo === null) {
+      return undefined;
+    }
+
+    let tries = 0;
+    let looking = 0;
+
+    const look = () => {
+      const row = topRef.current?.ownerDocument.querySelector(
+        `[data-episode="${CSS.escape(goingTo)}"]`,
+      );
+
+      if (row !== null && row !== undefined) {
+        row.scrollIntoView({
+          block: 'center',
+          behavior: prefersReducedMotion === true ? 'auto' : 'smooth',
+        });
+        setGoingTo(null);
+
+        return;
+      }
+
+      tries += 1;
+
+      if (tries < LOOKS_FOR_THE_EPISODE_FRAMES) {
+        looking = requestAnimationFrame(look);
+      }
+    };
+
+    looking = requestAnimationFrame(look);
+
+    return () => {
+      cancelAnimationFrame(looking);
+    };
+  }, [goingTo, chosenSeason, prefersReducedMotion]);
 
   const shown = show ?? lastShown;
 
@@ -202,7 +258,8 @@ const ShowDialog = ({
 
   const lettered =
     seasons.flatMap((one) => one.episodes).find((episode) => episode.hasLogo) ?? null;
-  const carryingOn = detail === null ? null : pickUpFrom(detail, { resumeFor, isFinished });
+  const carryingOn =
+    detail === null ? null : pickUpFrom(detail, { resumeFor, isFinished, watchedAt });
   const today = new Date().toISOString().slice(0, 10);
   const laidOut =
     detail === null
@@ -277,7 +334,7 @@ const ShowDialog = ({
     onSwitchCopy?.(copy.show);
 
     const there = await cache.fetchQuery(libraryQueries.show(copy.show.libraryId, copy.show.id));
-    const next = there === null ? null : pickUpFrom(there, { resumeFor, isFinished });
+    const next = there === null ? null : pickUpFrom(there, { resumeFor, isFinished, watchedAt });
 
     if (next !== null) {
       onPlay(next.episode, next.startSeconds);

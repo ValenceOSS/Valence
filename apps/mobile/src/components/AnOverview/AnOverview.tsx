@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { LayoutAnimation, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AnOverviewProps } from './AnOverview.types';
 import { say } from '@ValenceI18n/say';

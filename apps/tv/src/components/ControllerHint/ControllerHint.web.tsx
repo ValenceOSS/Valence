@@ -4,6 +4,7 @@ import { say } from '@ValenceI18n/say';
 import { whichTv } from '@ValenceTv/native/whichTv';
 import { theController } from '@ValenceTv/remote/theController';
 import { tokens } from '@ValenceTv/theme/tokens';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * Tells somebody on an Xbox how to steer Valence with their controller, until it does. Edge on an
@@ -45,7 +46,11 @@ const styles = StyleSheet.create({
     borderRadius: tokens.radii.round,
     backgroundColor: tokens.colours.scrim,
   },
-  words: { color: tokens.colours.onScrim, fontSize: tokens.type.small },
+  words: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.onScrim,
+    fontSize: tokens.type.small,
+  },
 });
 
 export { ControllerHint };

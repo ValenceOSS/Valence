@@ -3,6 +3,7 @@ import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { RequestCard } from '@ValenceTv/components/RequestCard/RequestCard';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { RequestShelfProps } from './RequestShelf.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * One part of the requests list, by what its requests need next, as a shelf of posters under its
@@ -51,6 +52,7 @@ RequestShelf.displayName = 'RequestShelf';
 const styles = StyleSheet.create({
   shelf: { gap: tokens.space.xs },
   name: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
     fontWeight: '600',

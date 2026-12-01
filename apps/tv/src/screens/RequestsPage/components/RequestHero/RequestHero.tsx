@@ -9,6 +9,7 @@ import { joinFacts } from '@ValenceTv/library/joinFacts';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { RequestHeroProps } from './RequestHero.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * The top of the requests page: whatever the remote rests on, written large — its lettering, its
@@ -84,9 +85,23 @@ const RequestHero = ({
 RequestHero.displayName = 'RequestHero';
 
 const styles = StyleSheet.create({
-  heading: { color: tokens.colours.text, fontSize: tokens.type.title, fontWeight: '700' },
-  facts: { color: tokens.colours.muted, fontSize: tokens.type.body },
-  overview: { color: tokens.colours.text, fontSize: tokens.type.small, lineHeight: 34 },
+  heading: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.title,
+    fontWeight: '700',
+  },
+  facts: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
+  overview: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.small,
+    lineHeight: 34,
+  },
 });
 
 export { RequestHero };

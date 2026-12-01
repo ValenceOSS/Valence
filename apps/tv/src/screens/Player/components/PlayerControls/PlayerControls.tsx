@@ -8,6 +8,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { PlayerControlsProps } from './PlayerControls.types';
 import { say } from '@ValenceI18n/say';
 import { Shade } from '@ValenceTv/components/Shade/Shade';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SKIPS_BY = 10;
 
@@ -162,13 +163,23 @@ const styles = StyleSheet.create({
   top: { paddingHorizontal: tokens.space.edge, paddingTop: tokens.space.xl, gap: 6 },
   titleLine: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.md },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
     fontWeight: '700',
     flexShrink: 1,
   },
-  year: { color: tokens.colours.muted, fontSize: tokens.type.body, fontWeight: '500' },
-  subtitle: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  year: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+    fontWeight: '500',
+  },
+  subtitle: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
   bottom: {
     position: 'absolute',
     left: tokens.space.edge,

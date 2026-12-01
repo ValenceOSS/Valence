@@ -8,6 +8,7 @@ import { pluginQueries } from '@ValenceClient/query/pluginQueries';
 import { collectionQueries } from '@ValenceClient/query/collectionQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { artworkRevisions } from '@ValenceClient/library/artworkRevisions';
 import {
   MEDIA_SETTLES_AFTER_MS,
@@ -152,6 +153,31 @@ describe('useFreshFromTheSocket', () => {
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['profiles'] });
   });
 
+  it('reads again what the profile keeps and its liked songs when it changes on another screen', () => {
+    const invalidate = vi.spyOn(cache, 'invalidateQueries').mockResolvedValue(undefined);
+    const socket = aSocket();
+
+    listening(socket);
+    socket.say('profile', { ...ANYTHING, topic: 'profile', payload: { event: 'favourites' } });
+
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['viewing', 'favourites'] });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['viewing', 'keptBooks'] });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: musicQueries.liked().queryKey });
+    expect(invalidate).not.toHaveBeenCalledWith({ queryKey: ['session'] });
+    expect(invalidate).not.toHaveBeenCalledWith({ queryKey: ['profiles'] });
+  });
+
+  it('reads the session again for any other news of the profile', () => {
+    const invalidate = vi.spyOn(cache, 'invalidateQueries').mockResolvedValue(undefined);
+    const socket = aSocket();
+
+    listening(socket);
+    socket.say('profile', { ...ANYTHING, topic: 'profile', payload: { changed: true } });
+
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['session'] });
+    expect(invalidate).not.toHaveBeenCalledWith({ queryKey: ['viewing', 'favourites'] });
+  });
+
   it('asks again who is signed in when an administrator stops this tab, and not for anything else', () => {
     const invalidate = vi.spyOn(cache, 'invalidateQueries').mockResolvedValue(undefined);
     const socket = aSocket();
@@ -172,6 +198,16 @@ describe('useFreshFromTheSocket', () => {
     });
 
     expect(invalidate).toHaveBeenCalledWith({ queryKey: sessionQueries.who().queryKey });
+  });
+
+  it('throws away how far through things this viewer is when they watch on another screen', () => {
+    const invalidate = vi.spyOn(cache, 'invalidateQueries').mockResolvedValue(undefined);
+    const socket = aSocket();
+
+    listening(socket);
+    socket.say('watching', ANYTHING);
+
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: viewingQueries.progress().queryKey });
   });
 
   it('throws away the downloads when one of them moves on, in place of asking every few seconds', () => {
@@ -296,6 +332,7 @@ describe('useFreshFromTheSocket', () => {
       'presence',
       'profile',
       'requests',
+      'watching',
       'keeping',
       'plugins',
       'audit',

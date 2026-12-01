@@ -8,6 +8,7 @@ import { TrickplayThumb } from '@ValenceTv/screens/Player/components/TrickplayTh
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ScrubberProps } from './Scrubber.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const TRACK = 8;
 
@@ -156,6 +157,7 @@ const styles = StyleSheet.create({
     paddingVertical: tokens.space.sm,
   },
   time: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
     fontVariant: ['tabular-nums'],
@@ -166,6 +168,7 @@ const styles = StyleSheet.create({
   anchor: { width: 0, alignItems: 'center' },
   preview: { width: PREVIEW_WIDTH, alignItems: 'center', gap: tokens.space.xs },
   previewTime: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
     fontWeight: '700',
@@ -187,6 +190,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.7)',
   },
   previewChapter: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
     fontWeight: '600',

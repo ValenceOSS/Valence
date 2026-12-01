@@ -7,6 +7,7 @@ import { BANNER_CARD } from '@ValenceTv/theme/BANNER_CARD';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { StartedFromProps } from './StartedFrom.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const FADES_MS = 500;
 
@@ -103,6 +104,7 @@ const styles = StyleSheet.create({
     ...BANNER_CARD,
   },
   said: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
     fontWeight: '600',

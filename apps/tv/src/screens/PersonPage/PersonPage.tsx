@@ -17,6 +17,7 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { PersonPageProps } from './PersonPage.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const PORTRAIT = { width: 320, height: 480 };
 
@@ -209,9 +210,19 @@ const styles = StyleSheet.create({
   },
   words: { flex: 1, gap: tokens.space.sm, maxWidth: 1100, paddingBottom: tokens.space.sm },
   waiting: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: tokens.space.lg },
-  name: { color: tokens.colours.text, fontSize: tokens.type.hero, fontWeight: '800' },
-  born: { color: tokens.colours.muted, fontSize: tokens.type.body },
-  biography: { color: tokens.colours.text, fontSize: tokens.type.small, lineHeight: A_LINE },
+  name: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.hero,
+    fontWeight: '800',
+  },
+  born: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  biography: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.small,
+    lineHeight: A_LINE,
+  },
   measured: { position: 'absolute', top: 0, left: 0, right: 0, opacity: 0 },
   more: { alignItems: 'flex-start', marginTop: tokens.space.xs },
 });

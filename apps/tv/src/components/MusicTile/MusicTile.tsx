@@ -4,6 +4,7 @@ import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { MusicCover } from '@ValenceTv/components/MusicCover/MusicCover';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { MusicTileProps } from './MusicTile.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SIZE = 260;
 
@@ -61,12 +62,17 @@ MusicTile.displayName = 'MusicTile';
 
 const styles = StyleSheet.create({
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     marginTop: tokens.space.md,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
     fontWeight: '600',
   },
-  detail: { color: tokens.colours.muted, fontSize: tokens.type.small - 2 },
+  detail: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 2,
+  },
   middle: { textAlign: 'center' },
 });
 

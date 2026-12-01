@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
 import { Button } from '@ValenceMobile/components/Button/Button';
-import { FONTS } from '@ValenceMobile/theme/FONTS';
+import { FONTS } from '@ValenceNative/theme/FONTS';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import type { AStudiosRailProps } from './AStudiosRail.types';
 import { say } from '@ValenceI18n/say';

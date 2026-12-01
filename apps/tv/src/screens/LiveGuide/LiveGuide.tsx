@@ -21,6 +21,7 @@ import type { GuideCell } from '@ValenceClient/live/guideCellsOf';
 import type { LiveChannel, LiveProgramme } from '@ValenceContracts/schemas/LiveTv';
 import type { LiveGuideProps } from './LiveGuide.types';
 import { say } from '@ValenceI18n/say';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -328,8 +329,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.edge,
     marginBottom: tokens.space.sm,
   },
-  title: { color: tokens.colours.text, fontSize: tokens.type.title, fontWeight: '700' },
-  hint: { flexShrink: 1, color: tokens.colours.muted, fontSize: tokens.type.small },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.title,
+    fontWeight: '700',
+  },
+  hint: {
+    fontFamily: FONT_FAMILIES.sans,
+    flexShrink: 1,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
   times: {
     paddingLeft: tokens.space.edge + CHANNEL_WIDTH + CELL_GAP,
     marginBottom: tokens.space.xs,
@@ -346,7 +357,11 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.accent,
   },
   waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  empty: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  empty: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
 });
 
 export { LiveGuide };

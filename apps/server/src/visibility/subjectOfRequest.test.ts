@@ -20,6 +20,13 @@ describe('what a request is about', () => {
     });
   });
 
+  it('names the title behind forgetting what was watched of it', () => {
+    expect(subjectOfRequest(`/api/history/titles/${ITEM}`)).toEqual({
+      kind: 'item',
+      mediaId: ITEM,
+    });
+  });
+
   it.each([
     ['artwork', `/api/media/${ITEM}/image/backdrop`],
     ['a preview clip', `/api/media/${ITEM}/preview`],

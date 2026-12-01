@@ -7,6 +7,7 @@ import * as Keyline from '@keyline-icons/react-native/fill';
 import { glyphFor } from '@ValenceSDK/surface/glyphFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PluginRowProps } from './PluginRow.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const PICTURE = 72;
 
@@ -16,9 +17,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.sm,
     paddingVertical: 4,
   },
-  detail: { fontSize: tokens.type.small },
+  detail: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small },
   focused: { backgroundColor: tokens.colours.text, borderRadius: tokens.radii.lg },
-  label: { fontSize: tokens.type.body },
+  label: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body },
   picture: { borderRadius: tokens.radii.sm, height: PICTURE, width: PICTURE },
   row: {
     alignItems: 'center',

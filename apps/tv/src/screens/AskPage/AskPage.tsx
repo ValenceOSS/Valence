@@ -40,6 +40,7 @@ import { theTvsProfile } from '@ValenceTv/playback/theTvsProfile';
 import type { AskPageProps } from './AskPage.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const FOLLOWED_EVERY_MS = 5000;
 
@@ -661,8 +662,17 @@ const styles = StyleSheet.create({
   waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   looking: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   sources: { gap: tokens.space.xs, alignItems: 'flex-start' },
-  heading: { color: tokens.colours.muted, fontSize: tokens.type.body, fontWeight: '600' },
-  problem: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  heading: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+    fontWeight: '600',
+  },
+  problem: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
 });
 
 export { AskPage };

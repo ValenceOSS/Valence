@@ -3,6 +3,7 @@ import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { CalendarCard } from '@ValenceTv/screens/CalendarPage/components/CalendarCard/CalendarCard';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { CalendarDayShelfProps } from './CalendarDayShelf.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
  * One day on the release calendar, as a shelf of wide cards under its name. It builds only the
@@ -47,6 +48,7 @@ CalendarDayShelf.displayName = 'CalendarDayShelf';
 const styles = StyleSheet.create({
   day: { gap: tokens.space.xs },
   name: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
     fontWeight: '600',

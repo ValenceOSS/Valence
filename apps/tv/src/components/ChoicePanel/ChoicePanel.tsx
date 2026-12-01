@@ -9,6 +9,7 @@ import { Icon } from '@ValenceTv/components/Icon/Icon';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ChoicePanelProps } from './ChoicePanel.types';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WIDTH = 720;
 
@@ -139,6 +140,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.space.md,
   },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
     fontWeight: '700',
@@ -154,9 +156,13 @@ const styles = StyleSheet.create({
   },
   focused: { backgroundColor: '#ffffff', borderRadius: tokens.radii.lg },
   tick: { width: 36, alignItems: 'center' },
-  label: { flex: 1, fontSize: tokens.type.body, fontWeight: '600' },
-  detail: { fontSize: tokens.type.small, fontVariant: ['tabular-nums'] },
-  set: { fontWeight: '700' },
+  label: { fontFamily: FONT_FAMILIES.sans, flex: 1, fontSize: tokens.type.body, fontWeight: '600' },
+  detail: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.small,
+    fontVariant: ['tabular-nums'],
+  },
+  set: { fontFamily: FONT_FAMILIES.sans, fontWeight: '700' },
 });
 
 export { ChoicePanel };

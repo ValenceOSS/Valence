@@ -68,7 +68,8 @@ const AHomeShelfDrawn = ({
       return (
         <ACard
           media={media}
-          asProgramme={!isResuming}
+          asProgramme
+          isCarryingOn={isResuming}
           isStill={isResuming}
           watched={known === undefined ? 0 : watchedFraction(known)}
           look="art"

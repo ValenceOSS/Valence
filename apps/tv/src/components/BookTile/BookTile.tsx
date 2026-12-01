@@ -6,6 +6,7 @@ import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { ProgressLine } from '@ValenceTv/components/ProgressLine/ProgressLine';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { BookTileProps } from './BookTile.types';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WIDTH = 220;
 
@@ -90,14 +91,24 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     padding: tokens.space.sm,
   },
-  titled: { color: tokens.colours.text, fontSize: tokens.type.small, fontWeight: '700' },
+  titled: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.small,
+    fontWeight: '700',
+  },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     marginTop: tokens.space.md,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
     fontWeight: '600',
   },
-  detail: { color: tokens.colours.muted, fontSize: tokens.type.small - 2 },
+  detail: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small - 2,
+  },
 });
 
 export { BookTile };

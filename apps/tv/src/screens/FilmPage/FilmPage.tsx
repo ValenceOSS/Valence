@@ -46,6 +46,7 @@ import type { FilmPageProps } from './FilmPage.types';
 import { say } from '@ValenceI18n/say';
 import { LikeThisShelf } from '@ValenceTv/components/LikeThisShelf/LikeThisShelf';
 import { sayCount } from '@ValenceI18n/sayCount';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const STARRING = 4;
 
@@ -269,7 +270,11 @@ FilmPage.displayName = 'FilmPage';
 const styles = StyleSheet.create({
   page: { flex: 1 },
   waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  problem: { color: tokens.colours.muted, fontSize: tokens.type.body },
+  problem: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
 });
 
 export { FilmPage };

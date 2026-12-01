@@ -6,7 +6,8 @@ import { isOnContinueWatching } from '@ValenceContracts/schemas/WatchProgress';
 /**
  * Puts together what somebody is in the middle of: the things they stopped part way through, and
  * the next episode of each programme they finished an episode of, most recently watched first and
- * each only once, leaving out what they took off the row.
+ * each only once, leaving out what they took off the row. A programme stands once, by the episode
+ * they watched last, so one left in its end credits for the next does not sit beside it.
  *
  * @param resuming - What they stopped part way through.
  * @param progress - How far through each thing they are, and when they last were.
@@ -39,11 +40,14 @@ const carryingOn = (
   ]
     .sort((left, right) => right.atMs - left.atMs)
     .flatMap(({ item }) => {
-      if (seen.has(item.id)) {
+      const show = item.seriesId ?? item.seriesTitle ?? null;
+      const key = show === null ? `media:${item.id}` : `show:${show}`;
+
+      if (seen.has(key)) {
         return [];
       }
 
-      seen.add(item.id);
+      seen.add(key);
 
       return [item];
     });

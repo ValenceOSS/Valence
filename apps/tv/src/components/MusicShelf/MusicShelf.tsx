@@ -5,6 +5,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import type { MusicShelfProps } from './MusicShelf.types';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
+import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const IN_VIEW = 8;
 
@@ -48,6 +49,7 @@ MusicShelf.displayName = 'MusicShelf';
 const styles = StyleSheet.create({
   shelf: { gap: tokens.space.xs },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
     fontWeight: '600',
