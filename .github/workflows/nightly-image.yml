@@ -36,6 +36,7 @@ concurrency:
 jobs:
   source:
     name: Work out what to build
+    if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
 
     permissions:
@@ -68,6 +69,7 @@ jobs:
 
   image:
     name: Image (${{ matrix.image.name }})
+    if: github.repository == 'ValenceOSS/Valence'
     needs: source
     # Two images from one repository: Valence itself, and the optional requests service beside it.
     strategy:

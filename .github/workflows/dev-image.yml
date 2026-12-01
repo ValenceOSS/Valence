@@ -42,6 +42,7 @@ concurrency:
 jobs:
   version:
     name: Work out the next version
+    if: github.repository == 'ValenceOSS/Valence'
     uses: ./.github/workflows/next-version.yml
     permissions:
       contents: read
@@ -49,6 +50,7 @@ jobs:
 
   image:
     name: Image (${{ matrix.image.name }})
+    if: github.repository == 'ValenceOSS/Valence'
     needs: version
     # Two images from one repository: Valence itself, and the optional requests service beside it.
     # Each is built on runners of its own with caches of its own, since they share nothing but
