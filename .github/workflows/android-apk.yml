@@ -1,0 +1,108 @@
+name: Android phone APK
+
+# Builds the phone app for Android as an APK, for installing by hand outside Google Play, and attaches
+# it to a release as valence-android.apk.
+#
+# Called by apps.yml on every release, and runnable by hand. Started by hand with no tag, it builds
+# the latest release and attaches the APK to it, replacing one already there, so a release made
+# before this workflow existed can be given its APK afterwards.
+#
+# It builds on Linux with the SDK the runner image already carries. EAS is asked only for the upload
+# keystore it keeps and the next version code, so the APK is signed with the same key as the Google
+# Play build and installs over it.
+#
+# Secrets it needs, under Settings → Secrets and variables → Actions:
+#   EXPO_TOKEN            an Expo robot access token for the valence-oss organisation
+#   GOOGLE_SERVICES_JSON  the whole contents of the phone app's google-services.json from Firebase,
+#                         without which an Android phone is never woken by a push
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: false
+        default: ''
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build and attach the APK to; empty for the latest release
+        required: false
+        default: ''
+
+concurrency:
+  group: android-apk-${{ inputs.tag }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    name: Build and attach to the release
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Work out which release
+        id: release
+        run: |
+          if [ -n "$TAG" ]; then
+            echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ steps.release.outputs.tag }}
+
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - run: pnpm install --frozen-lockfile
+
+      # EAS hands a file variable only to its own builders, never to a build run here, so the
+      # configuration is pointed at a copy written from the secret.
+      - name: Put the Firebase settings where the configuration looks for them
+        run: |
+          printf '%s' "$GOOGLE_SERVICES" > "$RUNNER_TEMP/google-services.json"
+          echo "GOOGLE_SERVICES_JSON=$RUNNER_TEMP/google-services.json" >> "$GITHUB_ENV"
+        env:
+          GOOGLE_SERVICES: ${{ secrets.GOOGLE_SERVICES_JSON }}
+
+      - name: Build
+        working-directory: apps/mobile
+        run: >
+          pnpm exec eas build --local --platform android --profile apk --non-interactive
+          --output "$RUNNER_TEMP/valence-android.apk"
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: '1'
+
+      - name: Attach to the release
+        run: gh release upload "$TAG" "$RUNNER_TEMP/valence-android.apk" --clobber --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: valence-android-apk
+          path: ${{ runner.temp }}/valence-android.apk
+          if-no-files-found: error
+          retention-days: 7

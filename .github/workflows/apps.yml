@@ -2,7 +2,8 @@ name: Client apps to the stores
 
 # Builds every client app that exists on main and sends each to its store's testing track: the phone
 # and Apple TV apps to TestFlight, the phone and Android TV apps to Google Play's internal testing,
-# and the Android TV build as an APK for the Amazon Appstore, attached to the release.
+# the Android TV build as an APK for the Amazon Appstore, and the phone app as an APK for installing
+# by hand, both attached to the release.
 #
 # Called by release.yml once the release is published, so a store that turns a build down never
 # stops a release, and runnable by hand for any one family. Promoting a build from testing to
@@ -141,6 +142,17 @@ jobs:
           --path "$RUNNER_TEMP/valence.aab"
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+
+  # The phone app as an APK too, attached to the release for installing outside Google Play.
+  phone-apk:
+    name: Android phone APK
+    if: vars.PUBLISH_ANDROID == 'true' && inputs.tag != '' && (inputs.family == null || inputs.family == 'all' || inputs.family == 'android')
+    uses: ./.github/workflows/android-apk.yml
+    secrets: inherit
+    permissions:
+      contents: write
+    with:
+      tag: ${{ inputs.tag }}
 
   # Fire TV is the Android TV build as an APK. The Amazon Appstore has no submission EAS can reach,
   # so the APK is attached to the release for uploading in the Amazon Developer Console.
