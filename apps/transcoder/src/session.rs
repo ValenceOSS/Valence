@@ -1324,13 +1324,17 @@ impl SessionRegistry {
         &self,
         spec: SessionSpec,
     ) -> (SessionSpec, Option<GraphicsDevice>, DeviceFilters) {
-        let (spec, placed_on) = self.place(spec).await;
+        let (mut spec, placed_on) = self.place(spec).await;
 
         if let Some((device, found)) = placed_on {
             let filters = crate::capability::filters_from(&found, spec.hardware_accel);
 
+            spec.decoded_on = Some(device.node.clone());
+
             return (spec, Some(device), filters);
         }
+
+        spec.decoded_on = Some(self.config.device.clone());
 
         let filters = crate::capability::device_filters_for(
             &self.config.ffmpeg,
@@ -2810,6 +2814,7 @@ mod tests {
             container: SegmentContainer::Fmp4,
             source_video_codec: Some("hevc".to_owned()),
             source_pixel_format: None,
+            decoded_on: None,
             fallback_bitrate_kbps,
             track: Track::Both,
             source_range: None,
@@ -3080,6 +3085,7 @@ mod tests {
             container: SegmentContainer::Fmp4,
             source_video_codec: None,
             source_pixel_format: None,
+            decoded_on: None,
             fallback_bitrate_kbps: None,
             track: Track::Both,
             source_range: None,
@@ -3533,6 +3539,7 @@ mod tests {
             container: SegmentContainer::Fmp4,
             source_video_codec: None,
             source_pixel_format: None,
+            decoded_on: None,
             fallback_bitrate_kbps: None,
             track: Track::Both,
             source_range: None,

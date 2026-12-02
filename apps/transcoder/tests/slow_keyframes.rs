@@ -179,6 +179,7 @@ fn copy_spec(input: &Path) -> SessionSpec {
         container: SegmentContainer::Fmp4,
         source_video_codec: None,
         source_pixel_format: None,
+        decoded_on: None,
         fallback_bitrate_kbps: None,
         track: Track::Both,
         source_range: None,
