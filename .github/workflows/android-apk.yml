@@ -63,6 +63,18 @@ jobs:
           persist-credentials: false
           ref: ${{ steps.release.outputs.tag }}
 
+      # A release made before the apk profile existed is built with one added here, the same as
+      # production but packed as an APK. The runner is thrown away afterwards.
+      - name: Give an older release the apk profile
+        working-directory: apps/mobile
+        run: |
+          if jq -e '.build.apk' eas.json > /dev/null; then
+            exit 0
+          fi
+
+          jq '.build.apk = { "extends": "production", "android": { "buildType": "apk" } }' eas.json > "$RUNNER_TEMP/eas.json"
+          mv "$RUNNER_TEMP/eas.json" eas.json
+
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
 
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
