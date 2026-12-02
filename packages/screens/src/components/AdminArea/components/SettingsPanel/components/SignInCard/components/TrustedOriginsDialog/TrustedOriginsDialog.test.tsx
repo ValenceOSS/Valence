@@ -57,6 +57,17 @@ describe('TrustedOriginsDialog', () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 
+  it('holds the list still while it saves, so nothing changed meanwhile is lost', async () => {
+    saved.saveTrustedOrigins.mockReturnValueOnce(new Promise(() => {}));
+
+    render(<TrustedOriginsDialog {...props} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(screen.getByRole('button', { name: `Remove ${HERE}` })).toBeDisabled();
+    expect(screen.getByLabelText('Add another address')).toBeDisabled();
+  });
+
   it('warns before the address this browser is on stops being trusted', async () => {
     render(<TrustedOriginsDialog {...props} origins={[HERE, PUBLIC]} />);
 

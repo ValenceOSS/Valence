@@ -4,6 +4,7 @@ type OriginListProps = {
   suggestedOrigins?: readonly string[];
   configuredOrigins?: readonly string[];
   browserOrigin?: string | null;
+  isDisabled?: boolean;
 };
 
 export type { OriginListProps };

@@ -21,6 +21,7 @@ import type { OriginListProps } from './OriginList.types';
  * @param suggestedOrigins - The addresses worth offering.
  * @param configuredOrigins - The addresses the environment names.
  * @param browserOrigin - The address this browser reached Valence on, which is marked.
+ * @param isDisabled - Whether the list is held still, as it is while it is being saved.
  */
 const OriginList = ({
   origins,
@@ -28,6 +29,7 @@ const OriginList = ({
   suggestedOrigins = [],
   configuredOrigins = [],
   browserOrigin = null,
+  isDisabled = false,
 }: OriginListProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
   const [typed, setTyped] = useState('');
@@ -93,6 +95,7 @@ const OriginList = ({
                     size="xs"
                     isIconOnly
                     label={say('screens.originList.stopTrustingOrigin', { origin })}
+                    disabled={isDisabled}
                     onClick={() => {
                       onOriginsChange(origins.filter((held) => held !== origin));
                     }}
@@ -122,6 +125,7 @@ const OriginList = ({
               variant="secondary"
               size="xs"
               isPill
+              disabled={isDisabled}
               onClick={() => {
                 onOriginsChange([...origins, origin]);
               }}
@@ -151,12 +155,13 @@ const OriginList = ({
             setTypedProblem(null);
           }}
           placeholder={say('screens.originList.originExample')}
+          disabled={isDisabled}
           className="min-w-0 flex-1"
           descriptionPlacement="below"
           {...(typedProblem === null ? {} : { error: typedProblem })}
         />
 
-        <Button type="submit" variant="secondary" disabled={typed.trim() === ''}>
+        <Button type="submit" variant="secondary" disabled={isDisabled || typed.trim() === ''}>
           <Icon of={PlusIcon} size={16} />
           {say('common.add')}
         </Button>

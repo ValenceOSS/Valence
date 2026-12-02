@@ -90,6 +90,7 @@ const TrustedOriginsDialog = ({
             onOriginsChange={setDraft}
             suggestedOrigins={browserOrigin === null ? [] : [browserOrigin]}
             configuredOrigins={configuredOrigins}
+            isDisabled={isSaving}
           />
 
           {isLosingThisBrowser && browserOrigin !== null ? (

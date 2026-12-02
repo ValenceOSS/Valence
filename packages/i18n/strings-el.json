@@ -26144,7 +26144,7 @@
   },
   {
     "handler": "screens.adminArea.signInCard.addressesAbout",
-    "text": "A browser or app signing in from an address not listed here is refused. Add each address people reach Valence by, such as its domain and its address on your network. Addresses this machine holds are trusted without being listed, but inside a container those are the container’s own, not your network’s.",
+    "text": "A browser or app signing in from an address not listed here is refused. Add each address people reach Valence by, such as its domain and its address on your network. The server’s own IPv4 network addresses are trusted without being listed, but localhost is not, and inside a container those addresses are the container’s, not your network’s.",
     "context": "On the admin settings page, sign-in card: what the info button beside the Addresses title says."
   },
   {
@@ -26154,7 +26154,7 @@
   },
   {
     "handler": "screens.adminArea.signInCard.addressesNone",
-    "text": "Sign-ins are only accepted from the addresses this machine holds.",
+    "text": "Sign-ins are only accepted from the server’s own network addresses.",
     "context": "On the admin settings page, sign-in card: under the Addresses title when none are listed."
   },
   {
@@ -34065,7 +34065,7 @@
   },
   {
     "handler": "screens.originList.setByTheEnvironment",
-    "text": "Set by TRUSTED_ORIGINS",
+    "text": "Set by TRUSTED_ORIGINS on the server, so it can’t be removed here",
     "context": "Wherever trusted addresses are listed: what the lock beside an address named by the server’s TRUSTED_ORIGINS environment variable says when pointed at. Keep TRUSTED_ORIGINS as it is."
   },
   {

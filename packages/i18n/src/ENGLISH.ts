@@ -6642,10 +6642,10 @@ const ENGLISH = {
   'screens.adminArea.signedThatDeviceOut': 'Signed that device out.',
   'screens.adminArea.signInCard.addresses': 'Addresses',
   'screens.adminArea.signInCard.addressesAbout':
-    'A browser or app signing in from an address not listed here is refused. Add each address people reach Valence by, such as its domain and its address on your network. Addresses this machine holds are trusted without being listed, but inside a container those are the container’s own, not your network’s.',
+    'A browser or app signing in from an address not listed here is refused. Add each address people reach Valence by, such as its domain and its address on your network. The server’s own IPv4 network addresses are trusted without being listed, but localhost is not, and inside a container those addresses are the container’s, not your network’s.',
   'screens.adminArea.signInCard.addressesDetail': 'Sign-ins are accepted from {addresses}.',
   'screens.adminArea.signInCard.addressesNone':
-    'Sign-ins are only accepted from the addresses this machine holds.',
+    'Sign-ins are only accepted from the server’s own network addresses.',
   'screens.adminArea.signInCard.apps': 'Apps',
   'screens.adminArea.signInCard.appsAbout':
     "The web is always on, since it's how this page is reached.",
