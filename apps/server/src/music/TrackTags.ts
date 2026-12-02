@@ -27,6 +27,7 @@ type TrackTags = {
   picture: TrackPicture | null;
   albumMusicbrainzId: string | null;
   releaseGroupMusicbrainzId: string | null;
+  albumArtistMusicbrainzIds: string[];
   artistMusicbrainzIds: string[];
   loudness: TrackLoudness | null;
 };

@@ -20,6 +20,7 @@ import {
   watchProgress,
 } from '#dialect/Schema';
 import { createDatabaseLibraryService } from './createDatabaseLibraryService';
+import { createDatabaseMusicStore } from '@ValenceServer/music/createDatabaseMusicStore';
 import type { JobQueue } from '@ValenceServer/jobs/JobQueue';
 import type { MetadataProvider } from './MetadataProvider';
 import type { MediaProbe, Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
@@ -1755,5 +1756,43 @@ describe('a season read from another show', { timeout: STARTING_POSTGRES_MS }, (
     await expect(
       service.chooseSeasonSource?.('s7e1', { externalId: '900', externalSeason: 1 }),
     ).resolves.toBe('catalogueUnavailable');
+  });
+});
+
+describe('a music library read again', { timeout: STARTING_POSTGRES_MS }, () => {
+  it('reads each folder holding one of the songs once, and nothing outside them', async () => {
+    const db = await aMigratedDatabase();
+    const musicId = '5d9b8a3e-6f0c-4b1e-9c7a-2e4f6a8b0c1d';
+
+    await db.insert(library).values({ id: musicId, name: 'Music', kind: 'music', path: '/music' });
+
+    const listFiles = vi.fn((_within: string) => Promise.resolve({ files: [], unreadable: [] }));
+    const service = createDatabaseLibraryService({
+      db,
+      files: { listFiles },
+      transcoder: TRANSCODER,
+      jobs: JOBS,
+      music: {
+        store: createDatabaseMusicStore(db),
+        artwork: { keep: () => Promise.resolve(null), isKept: () => Promise.resolve(true) },
+        files: {
+          readTags: () => Promise.resolve(null),
+          readSidecarLyrics: () => Promise.resolve(null),
+          findFolderArt: () => Promise.resolve(null),
+          findArtistImage: () => Promise.resolve(null),
+        },
+      },
+    });
+
+    await service.runReadAgain(musicId, [
+      '/music/Grey/One/01.flac',
+      '/music/Grey/One/02.flac',
+      '/music/Grey/Two/01.flac',
+    ]);
+
+    expect(listFiles.mock.calls.map(([within]) => within)).toEqual([
+      '/music/Grey/One',
+      '/music/Grey/Two',
+    ]);
   });
 });

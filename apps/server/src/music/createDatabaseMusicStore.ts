@@ -1,24 +1,30 @@
 import { randomUUID } from 'node:crypto';
-import { and, eq, inArray, isNotNull, isNull, lt, notExists, sql } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, isNull, like, lt, ne, notExists, or, sql } from 'drizzle-orm';
 import { truth } from '@ValenceDatabase/truth';
 import {
   library,
   mediaItem,
   musicAlbum,
   musicArtist,
+  musicArtistAlias,
   musicTrack,
   musicTrackArtist,
 } from '#dialect/Schema';
 import { countAffected } from '@ValenceDatabase/countAffected';
 import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
 import { upsert } from '@ValenceDatabase/upsert';
+import { likeLiterally } from '@ValenceDatabase/likeLiterally';
+import { isMisreadOf, REPLACEMENT } from './isMisreadOf';
 import { nameKey } from './nameKey';
+import { partsOfCredit } from '@ValenceCore/functions/partsOfCredit';
 import { sortNameFor } from './sortNameFor';
 import { isStillThere } from '@ValenceServer/music/isStillThere';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type { MusicStore } from './scanMusicLibrary';
 import type { EnrichingStore } from './web/EnrichingStore';
 import type { AlbumCorrectingStore } from './web/AlbumCorrectingStore';
+import type { ArtistMergingStore } from './ArtistMergingStore';
+import { mergeArtists } from './mergeArtists';
 
 /**
  * Deletes the albums a scan left with no tracks and the artists left with neither an album nor a
@@ -60,6 +66,55 @@ const pruneEmpty = async (db: AnyValenceDatabase, libraryId: string): Promise<vo
 };
 
 /**
+ * Finds the one artist a name and a misreading of it are both meant for: the cleanly read artist a
+ * name with a replacement character stands for, or the misread artist a cleanly read name puts
+ * right. Where more than one could be meant, none is chosen.
+ *
+ * @param db - The database.
+ * @param libraryId - The library.
+ * @param name - The name being kept.
+ * @returns The artist, or nothing.
+ */
+const misreadArtist = async (
+  db: AnyValenceDatabase,
+  libraryId: string,
+  name: string,
+): Promise<{ id: string; imagePath: string | null; mbid: string | null } | null> => {
+  const isMisread = name.includes(REPLACEMENT);
+  const [longest = ''] = nameKey(name)
+    .split(REPLACEMENT)
+    .toSorted((one, other) => other.length - one.length);
+
+  const couldBeMisread = isMisread || /\P{ASCII}/u.test(name);
+
+  if (!couldBeMisread || (isMisread && longest.trim().length < 2)) {
+    return null;
+  }
+
+  const candidates = await db
+    .select({
+      id: musicArtist.id,
+      name: musicArtist.name,
+      imagePath: musicArtist.imagePath,
+      mbid: musicArtist.musicbrainzId,
+    })
+    .from(musicArtist)
+    .where(
+      and(
+        eq(musicArtist.libraryId, libraryId),
+        isMisread
+          ? like(musicArtist.nameKey, `%${likeLiterally(longest)}%`)
+          : like(musicArtist.name, `%${REPLACEMENT}%`),
+      ),
+    );
+  const fitting = candidates.filter((row) =>
+    isMisread ? isMisreadOf(name, row.name) : isMisreadOf(row.name, name),
+  );
+
+  return fitting.length === 1 ? (fitting[0] ?? null) : null;
+};
+
+/**
  * Where a music scan writes: artists, albums and tracks, each found by what makes it the same one
  * again rather than inserted twice.
  *
@@ -67,6 +122,12 @@ const pruneEmpty = async (db: AnyValenceDatabase, libraryId: string): Promise<vo
  * is what lets a favourite, a playlist, a hidden item or a blocked library work the same on a song as
  * on anything else, rather than music growing a copy of each. The video columns a media item needs
  * are written as what they are for a track — no video, no size.
+ *
+ * An artist is found again by the MusicBrainz id tagged for them, so a credit under another spelling
+ * joins the artist it names — the one whose name was read cleanly, where a misread one shares the id,
+ * and the clean name puts a misread one right — then by name. An id kept on a joint credit such as "One & Another" is
+ * never followed, since it belongs to only one of them. A name misread from a tag in the wrong
+ * encoding joins the artist it was misread from, and the clean name puts it right.
  *
  * It also keeps what was found on the web for what the files left out, and remembers what has been
  * looked up so it is not asked about again. Words found on the web are kept through a rescan that
@@ -79,7 +140,8 @@ const createDatabaseMusicStore = (
   db: AnyValenceDatabase,
 ): MusicStore &
   EnrichingStore &
-  AlbumCorrectingStore & {
+  AlbumCorrectingStore &
+  ArtistMergingStore & {
     setAside: NonNullable<MusicStore['setAside']>;
     markFound: NonNullable<MusicStore['markFound']>;
     listMissingSince: NonNullable<MusicStore['listMissingSince']>;
@@ -99,6 +161,80 @@ const createDatabaseMusicStore = (
 
   keepArtist: async (libraryId, name, musicbrainzId) => {
     const key = nameKey(name);
+    const [merged] = await db
+      .select({ id: musicArtist.id, imagePath: musicArtist.imagePath })
+      .from(musicArtistAlias)
+      .innerJoin(musicArtist, eq(musicArtist.id, musicArtistAlias.artistId))
+      .where(
+        and(
+          eq(musicArtistAlias.libraryId, libraryId),
+          musicbrainzId === null
+            ? eq(musicArtistAlias.nameKey, key)
+            : or(
+                eq(musicArtistAlias.nameKey, key),
+                eq(musicArtistAlias.musicbrainzId, musicbrainzId),
+              ),
+        ),
+      )
+      .orderBy(musicArtistAlias.mergedAt)
+      .limit(1);
+
+    if (merged !== undefined) {
+      return { id: merged.id, hasImage: merged.imagePath !== null };
+    }
+
+    const identified =
+      musicbrainzId === null
+        ? []
+        : await db
+            .select({
+              id: musicArtist.id,
+              name: musicArtist.name,
+              imagePath: musicArtist.imagePath,
+            })
+            .from(musicArtist)
+            .where(
+              and(
+                eq(musicArtist.libraryId, libraryId),
+                eq(musicArtist.musicbrainzId, musicbrainzId),
+              ),
+            )
+            .orderBy(musicArtist.addedAt, musicArtist.id);
+    const usable = identified.filter((row) => partsOfCredit(row.name).length === 1);
+    const same = usable.find((row) => !row.name.includes(REPLACEMENT)) ?? usable[0];
+    const isMisread = name.includes(REPLACEMENT);
+
+    if (same !== undefined) {
+      if (same.name.includes(REPLACEMENT) && !isMisread) {
+        const [taken] = await db
+          .select({ id: musicArtist.id })
+          .from(musicArtist)
+          .where(
+            and(
+              eq(musicArtist.libraryId, libraryId),
+              eq(musicArtist.nameKey, key),
+              ne(musicArtist.id, same.id),
+            ),
+          )
+          .limit(1);
+
+        if (taken === undefined) {
+          await db
+            .update(musicArtist)
+            .set({ name: name.trim(), nameKey: key, sortName: sortNameFor(name) })
+            .where(eq(musicArtist.id, same.id));
+        }
+      }
+
+      return { id: same.id, hasImage: same.imagePath !== null };
+    }
+
+    const meant = isMisread ? await misreadArtist(db, libraryId, name) : null;
+
+    if (meant !== null) {
+      return { id: meant.id, hasImage: meant.imagePath !== null };
+    }
+
     const found = () =>
       db
         .select({
@@ -118,6 +254,22 @@ const createDatabaseMusicStore = (
       }
 
       return { id: known.id, hasImage: known.imagePath !== null };
+    }
+
+    const misread = isMisread ? null : await misreadArtist(db, libraryId, name);
+
+    if (misread !== null) {
+      await db
+        .update(musicArtist)
+        .set({
+          name: name.trim(),
+          nameKey: key,
+          sortName: sortNameFor(name),
+          ...(misread.mbid === null && musicbrainzId !== null ? { musicbrainzId } : {}),
+        })
+        .where(eq(musicArtist.id, misread.id));
+
+      return { id: misread.id, hasImage: misread.imagePath !== null };
     }
 
     await insertUnlessPresent(db, musicArtist, {
@@ -372,6 +524,115 @@ const createDatabaseMusicStore = (
       .where(inArray(musicTrack.albumId, wanted));
 
     return tracks.map((track) => track.path);
+  },
+
+  listArtistAliases: async (artistId) => {
+    const [artist] = await db
+      .select({ id: musicArtist.id })
+      .from(musicArtist)
+      .where(eq(musicArtist.id, artistId));
+
+    if (artist === undefined) {
+      return null;
+    }
+
+    const aliases = await db
+      .select({ name: musicArtistAlias.name })
+      .from(musicArtistAlias)
+      .where(eq(musicArtistAlias.artistId, artistId))
+      .orderBy(musicArtistAlias.name);
+
+    return aliases.map((alias) => alias.name);
+  },
+
+  mergeArtists: (artistId, otherIds) => mergeArtists(db, artistId, otherIds),
+
+  separateArtistAlias: async (artistId, name) => {
+    const [artist] = await db
+      .select({ libraryId: musicArtist.libraryId, musicbrainzId: musicArtist.musicbrainzId })
+      .from(musicArtist)
+      .where(eq(musicArtist.id, artistId));
+
+    if (artist === undefined) {
+      return null;
+    }
+
+    const isTheAlias = and(
+      eq(musicArtistAlias.libraryId, artist.libraryId),
+      eq(musicArtistAlias.nameKey, nameKey(name)),
+      eq(musicArtistAlias.artistId, artistId),
+    );
+    const [alias] = await db
+      .select({ musicbrainzId: musicArtistAlias.musicbrainzId })
+      .from(musicArtistAlias)
+      .where(isTheAlias);
+
+    if (alias === undefined) {
+      return null;
+    }
+
+    await db.delete(musicArtistAlias).where(isTheAlias);
+
+    if (alias.musicbrainzId !== null && alias.musicbrainzId === artist.musicbrainzId) {
+      await db.update(musicArtist).set({ musicbrainzId: null }).where(eq(musicArtist.id, artistId));
+    }
+
+    const tracks = await db
+      .select({ path: mediaItem.path })
+      .from(musicTrack)
+      .innerJoin(mediaItem, eq(mediaItem.id, musicTrack.mediaItemId))
+      .innerJoin(musicAlbum, eq(musicAlbum.id, musicTrack.albumId))
+      .where(
+        or(
+          eq(musicAlbum.artistId, artistId),
+          inArray(
+            musicTrack.mediaItemId,
+            db
+              .select({ id: musicTrackArtist.mediaItemId })
+              .from(musicTrackArtist)
+              .where(eq(musicTrackArtist.artistId, artistId)),
+          ),
+        ),
+      );
+
+    return { libraryId: artist.libraryId, paths: tracks.map((track) => track.path) };
+  },
+
+  matchArtist: async (artistId, musicbrainzId) => {
+    const [artist] = await db
+      .select({ libraryId: musicArtist.libraryId })
+      .from(musicArtist)
+      .where(eq(musicArtist.id, artistId));
+
+    if (artist === undefined) {
+      return null;
+    }
+
+    const holders =
+      musicbrainzId === null
+        ? []
+        : await db
+            .select({ id: musicArtist.id, name: musicArtist.name })
+            .from(musicArtist)
+            .where(
+              and(
+                eq(musicArtist.libraryId, artist.libraryId),
+                eq(musicArtist.musicbrainzId, musicbrainzId),
+                ne(musicArtist.id, artistId),
+              ),
+            )
+            .orderBy(musicArtist.addedAt, musicArtist.id);
+    const holder = holders.find((row) => partsOfCredit(row.name).length === 1);
+
+    if (holder !== undefined) {
+      await mergeArtists(db, holder.id, [artistId]);
+
+      return { artistId: holder.id };
+    }
+
+    await db.update(musicArtist).set({ musicbrainzId }).where(eq(musicArtist.id, artistId));
+
+    return { artistId };
   },
 
   correctAlbum: async (albumId, releaseGroupId, artworkPath) => {

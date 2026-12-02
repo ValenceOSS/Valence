@@ -1,7 +1,25 @@
 import { useState } from 'react';
 import { PluginPanels } from '@ValenceScreens/components/PluginPanels/PluginPanels';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check as CheckIcon, Plus as PlusIcon, User as UserIcon } from '@keyline-icons/react';
+import {
+  Check as CheckIcon,
+  MoreHorizontal as MoreHorizontalIcon,
+  Plus as PlusIcon,
+  User as UserIcon,
+} from '@keyline-icons/react';
+import {
+  GitMerge as GitMergeFilledIcon,
+  Wrench as WrenchFilledIcon,
+} from '@keyline-icons/react/fill';
+import { ActionMenu } from '@ValenceUI/ActionMenu';
+import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { CorrectionPicker } from '@ValenceScreens/components/AdminArea/components/CorrectionPicker/CorrectionPicker';
+import { MusicMatchList } from '@ValenceScreens/components/AdminArea/components/MusicMatchList/MusicMatchList';
+import { matchArtist } from '@ValenceClient/admin/matchArtist';
+import { searchArtistMatches } from '@ValenceClient/admin/searchArtistMatches';
+import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
+import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
+import { MergeArtistsDialog } from '@ValenceScreens/components/MusicPage/components/ArtistView/components/MergeArtistsDialog/MergeArtistsDialog';
 import { Button } from '@ValenceUI/Button';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { Icon } from '@ValenceUI/Icon';
@@ -42,6 +60,10 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
   });
   const { player } = useMusicPlayer();
   const [following, setFollowing] = useState<boolean | null>(null);
+  const [isMerging, setIsMerging] = useState(false);
+  const [isMatching, setIsMatching] = useState(false);
+  const { open } = useMusicNavigation();
+  const { may } = useWhatIMayDo();
   const detail = asked.data;
   const picture =
     detail === undefined
@@ -132,6 +154,34 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
             >
               <Icon of={isFollowed ? CheckIcon : PlusIcon} size={20} />
             </Button>
+            {may('media.override') ? (
+              <ActionMenu
+                label={say('common.moreForName', { name: artist.name })}
+                trigger={<Icon of={MoreHorizontalIcon} size={22} />}
+                groups={[
+                  {
+                    items: [
+                      {
+                        id: 'match',
+                        label: say('screens.adminArea.mediaTitlePage.fixMatch'),
+                        icon: <Icon of={WrenchFilledIcon} size={16} />,
+                        onChoose: () => {
+                          setIsMatching(true);
+                        },
+                      },
+                      {
+                        id: 'merge',
+                        label: say('screens.musicPage.artistView.mergeArtists'),
+                        icon: <Icon of={GitMergeFilledIcon} size={16} />,
+                        onChoose: () => {
+                          setIsMerging(true);
+                        },
+                      },
+                    ],
+                  },
+                ]}
+              />
+            ) : null}
           </>
         }
       />
@@ -187,6 +237,49 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
 
         <PluginPanels on="artist" subjectId={artist.id} />
       </div>
+
+      <CorrectionPicker<MusicCatalogueHit>
+        title={isMatching ? say('screens.adminArea.mediaTitlePage.fixMatch') : null}
+        detail={say('screens.musicPage.artistView.choosingOneInYourLibraryMerges')}
+        searchLabel={say('screens.adminArea.askForMediaDialog.searchForAnArtist')}
+        startingQuery={artist.name}
+        search={searchArtistMatches}
+        drawMatches={(matches, _busyId, choose) => (
+          <MusicMatchList matches={matches} onChoose={choose} />
+        )}
+        keyOf={(match) => match.musicBrainzId}
+        choose={async (match) => {
+          const answer = await matchArtist(artist.id, match.musicBrainzId);
+
+          if ('problem' in answer) {
+            return answer.problem;
+          }
+
+          if (answer.artistId !== artist.id) {
+            open({ kind: 'artist', id: answer.artistId });
+          }
+
+          return null;
+        }}
+        forget={async () => {
+          const answer = await matchArtist(artist.id, null);
+
+          return 'problem' in answer ? answer.problem : null;
+        }}
+        onChanged={() => {
+          void cache.invalidateQueries({ queryKey: musicQueries.key });
+        }}
+        onClose={() => {
+          setIsMatching(false);
+        }}
+      />
+
+      <MergeArtistsDialog
+        artist={isMerging ? artist : null}
+        onClose={() => {
+          setIsMerging(false);
+        }}
+      />
     </article>
   );
 };

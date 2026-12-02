@@ -35,6 +35,7 @@ const tagsFor = (overrides: Partial<TrackTags> = {}): TrackTags => ({
   picture: null,
   albumMusicbrainzId: null,
   releaseGroupMusicbrainzId: null,
+  albumArtistMusicbrainzIds: [],
   artistMusicbrainzIds: [],
   loudness: null,
   ...overrides,
@@ -244,6 +245,167 @@ describe('scanMusicLibrary', () => {
     const album = [...albums.values()][0];
 
     expect(artists.get('various artists')?.id).toBe(album?.artistId);
+  });
+
+  it('files every spelling of various artists under one, as a compilation', async () => {
+    const { store, albums, artists } = memoryStore();
+    const spellings = ['VA', 'Various', 'V.A.', '<Various Artists>'];
+    const paths = spellings.map((_, at) => `/music/Mix ${at.toString()}/01.mp3`);
+
+    await scanMusicLibrary({
+      libraryId: 'lib',
+      root: '/music',
+      store,
+      artwork: keptArtwork(),
+      files: filesWith(
+        paths.map((path) => fileAt(path)),
+        Object.fromEntries(
+          paths.map((path, at) => [
+            path,
+            tagsFor({
+              album: `Mix ${at.toString()}`,
+              albumArtists: [spellings[at] ?? ''],
+              artists: ['Someone'],
+            }),
+          ]),
+        ),
+      ),
+    });
+
+    expect([...artists.values()].map((artist) => artist.name)).toEqual([
+      'Various Artists',
+      'Someone',
+    ]);
+    expect([...albums.values()].every((album) => album.isCompilation)).toBe(true);
+    expect(new Set([...albums.values()].map((album) => album.artistId)).size).toBe(1);
+  });
+
+  it('files an album credited under MusicBrainz’s id for many artists as a compilation', async () => {
+    const { store, albums, artists } = memoryStore();
+    const track = '/music/Sampler/01.mp3';
+
+    await scanMusicLibrary({
+      libraryId: 'lib',
+      root: '/music',
+      store,
+      artwork: keptArtwork(),
+      files: filesWith([fileAt(track)], {
+        [track]: tagsFor({
+          albumArtists: ['Verschiedene Interpreten'],
+          albumArtistMusicbrainzIds: ['89ad4ac3-39f7-470e-963a-56509c546377'],
+          artists: ['Someone'],
+        }),
+      }),
+    });
+
+    expect(artists.get('various artists')?.id).toBe([...albums.values()][0]?.artistId);
+    expect([...albums.values()][0]?.isCompilation).toBe(true);
+  });
+
+  it('keeps each artist with the MusicBrainz id tagged for them', async () => {
+    const { store } = memoryStore();
+    const track = `${ALBUM}/01.flac`;
+
+    await scanMusicLibrary({
+      libraryId: 'lib',
+      root: '/music',
+      store,
+      artwork: keptArtwork(),
+      files: filesWith([fileAt(track)], {
+        [track]: tagsFor({
+          albumArtists: ['Sleep Token'],
+          albumArtistMusicbrainzIds: ['sleep-token'],
+          artists: ['Sleep Token', 'Guest'],
+          artistMusicbrainzIds: ['sleep-token', 'guest'],
+        }),
+      }),
+    });
+
+    expect(store.keepArtist.mock.calls).toEqual([
+      ['lib', 'Sleep Token', 'sleep-token'],
+      ['lib', 'Guest', 'guest'],
+    ]);
+  });
+
+  it('asks after each spelling an id is tagged with, so a clean one can put a misread one right', async () => {
+    const { store } = memoryStore();
+    const misread = '/music/A/01.flac';
+    const clean = '/music/B/01.flac';
+
+    await scanMusicLibrary({
+      libraryId: 'lib',
+      root: '/music',
+      store,
+      artwork: keptArtwork(),
+      files: filesWith([fileAt(misread), fileAt(clean)], {
+        [misread]: tagsFor({
+          album: 'A',
+          albumArtists: ['Beyonc\uFFFD'],
+          albumArtistMusicbrainzIds: ['beyonce-id'],
+          artists: ['Beyonc\uFFFD'],
+          artistMusicbrainzIds: ['beyonce-id'],
+        }),
+        [clean]: tagsFor({
+          album: 'B',
+          albumArtists: ['Beyoncé'],
+          albumArtistMusicbrainzIds: ['beyonce-id'],
+          artists: ['Beyoncé'],
+          artistMusicbrainzIds: ['beyonce-id'],
+        }),
+      }),
+    });
+
+    expect(store.keepArtist.mock.calls).toEqual([
+      ['lib', 'Beyonc\uFFFD', 'beyonce-id'],
+      ['lib', 'Beyoncé', 'beyonce-id'],
+    ]);
+  });
+
+  it('gives a joint credit none of the ids of the artists it names', async () => {
+    const { store } = memoryStore();
+    const track = '/music/Duets/Together/01.flac';
+
+    await scanMusicLibrary({
+      libraryId: 'lib',
+      root: '/music',
+      store,
+      artwork: keptArtwork(),
+      files: filesWith([fileAt(track)], {
+        [track]: tagsFor({
+          albumArtists: ['One & Another'],
+          albumArtistMusicbrainzIds: ['one', 'another'],
+          artists: ['One', 'Another'],
+          artistMusicbrainzIds: ['one', 'another'],
+        }),
+      }),
+    });
+
+    expect(store.keepArtist.mock.calls).toEqual([
+      ['lib', 'One & Another', null],
+      ['lib', 'One', 'one'],
+      ['lib', 'Another', 'another'],
+    ]);
+  });
+
+  it('does not take the track artist’s id for an album artist tagged without one', async () => {
+    const { store } = memoryStore();
+    const track = `${ALBUM}/01.flac`;
+
+    await scanMusicLibrary({
+      libraryId: 'lib',
+      root: '/music',
+      store,
+      artwork: keptArtwork(),
+      files: filesWith([fileAt(track)], {
+        [track]: tagsFor({
+          albumArtists: ['Sleep Token'],
+          artists: ['Guest'],
+          artistMusicbrainzIds: ['guest'],
+        }),
+      }),
+    });
+
+    expect(store.keepArtist.mock.calls[0]).toEqual(['lib', 'Sleep Token', null]);
   });
 
   it('names an album after its folder where no tag names it', async () => {

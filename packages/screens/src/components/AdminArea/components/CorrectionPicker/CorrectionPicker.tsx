@@ -16,9 +16,10 @@ import type { CorrectionPickerProps } from './CorrectionPicker.types';
 import { say } from '@ValenceI18n/say';
 
 /**
- * Tells an album or a book what it really is: searches a catalogue under its name, which can be
- * changed, offers what came back to choose from, and records the choice so later scans keep it — or
- * forgets an earlier choice, so its files say what it is again from the next scan.
+ * Tells an album, an artist or a book what it really is: searches a catalogue under its name as it
+ * opens, and again under whatever it is changed to, offers what came back to choose from, and
+ * records the choice so later scans keep it — or forgets an earlier choice, so its files say what
+ * it is again from the next scan.
  *
  * @param title - What is being corrected, or nothing while the picker is closed.
  * @param detail - What choosing here changes.
@@ -61,7 +62,26 @@ const CorrectionPicker = <Match,>({
 
     setQuery(startingQuery);
     setMatches(null);
-  }, [title, startingQuery]);
+
+    if (startingQuery.trim() === '') {
+      return;
+    }
+
+    let isCurrent = true;
+
+    setIsSearching(true);
+    void search(startingQuery).then((found) => {
+      if (isCurrent) {
+        setMatches(found);
+        setIsSearching(false);
+      }
+    });
+
+    return () => {
+      isCurrent = false;
+      setIsSearching(false);
+    };
+  }, [title, startingQuery, search]);
 
   const look = async (asked: string) => {
     setIsSearching(true);

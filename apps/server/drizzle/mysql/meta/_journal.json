@@ -547,6 +547,13 @@
       "when": 1795529236564,
       "tag": "0077_profile_chooses_seasonal_rows",
       "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "5",
+      "when": 1796222912165,
+      "tag": "0078_artists_remember_merged_names",
+      "breakpoints": true
     }
   ]
 }

@@ -22,6 +22,10 @@ const BOOK_ID = '6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0001';
 
 const ALBUM_ID = '00000000-0000-4000-8000-00000000a1b1';
 
+const ARTIST_ID = '00000000-0000-4000-8000-00000000a7a7';
+
+const OTHER_ARTIST_ID = '00000000-0000-4000-8000-00000000a7a8';
+
 const RELEASE_GROUP = '00000000-0000-4000-8000-00000000b2b2';
 
 const A_BOOK: Book = {
@@ -125,6 +129,36 @@ const aMusic = () =>
       correct: vi.fn((albumId: string) => Promise.resolve(albumId === ALBUM_ID)),
       forget: vi.fn((albumId: string) => Promise.resolve(albumId === ALBUM_ID)),
     },
+    merges: {
+      aliasesOf: vi.fn((artistId: string) =>
+        Promise.resolve(artistId === ARTIST_ID ? ['Renée Vale Hart'] : null),
+      ),
+      merge: vi.fn((artistId: string) => Promise.resolve(artistId === ARTIST_ID)),
+      separate: vi.fn((artistId: string) =>
+        Promise.resolve(artistId === ARTIST_ID ? { jobId: 'job-1' } : null),
+      ),
+      search: vi.fn(() =>
+        Promise.resolve([
+          {
+            kind: 'artist' as const,
+            musicBrainzId: RELEASE_GROUP,
+            title: 'Bloc Party',
+            artist: null,
+            disambiguation: 'UK indie rock band',
+            type: null,
+            year: 1999,
+            coverUrl: null,
+          },
+        ]),
+      ),
+      match: vi.fn((artistId: string, musicbrainzId: string | null) =>
+        Promise.resolve(
+          artistId !== ARTIST_ID
+            ? null
+            : { artistId: musicbrainzId === null ? ARTIST_ID : OTHER_ARTIST_ID },
+        ),
+      ),
+    },
     stories: {
       about: vi.fn(() => Promise.resolve({ bio: null, sourceUrl: null, missing: [] })),
       knows: vi.fn(() => false),
@@ -181,7 +215,7 @@ const signedIn = async (mayCorrect: boolean) => {
 
   return (
     path: string,
-    init: { method?: string; body?: Record<string, string | number | null> } = {},
+    init: { method?: string; body?: Record<string, string | number | null | string[]> } = {},
   ) =>
     built.app.request(`${BASE}${path}`, {
       method: init.method ?? 'GET',
@@ -273,6 +307,77 @@ describe('serveCorrections', () => {
         })
       ).status,
     ).toBe(404);
+  });
+
+  it('keeps merging artists to somebody given leave to correct what a title is', async () => {
+    const ask = await signedIn(false);
+
+    expect((await ask(`/api/admin/music/artists/${ARTIST_ID}/aliases`)).status).toBe(404);
+    expect(
+      (
+        await ask(`/api/admin/music/artists/${ARTIST_ID}/merge`, {
+          method: 'POST',
+          body: { artistIds: [OTHER_ARTIST_ID] },
+        })
+      ).status,
+    ).toBe(404);
+    expect(built.music.merges.merge).not.toHaveBeenCalled();
+  });
+
+  it('lists the names merged into an artist, and merges more', async () => {
+    const ask = await signedIn(true);
+
+    const listed = await ask(`/api/admin/music/artists/${ARTIST_ID}/aliases`);
+    const merged = await ask(`/api/admin/music/artists/${ARTIST_ID}/merge`, {
+      method: 'POST',
+      body: { artistIds: [OTHER_ARTIST_ID] },
+    });
+    const missing = await ask(`/api/admin/music/artists/${OTHER_ARTIST_ID}/merge`, {
+      method: 'POST',
+      body: { artistIds: [ARTIST_ID] },
+    });
+
+    expect(await listed.json()).toEqual({ names: ['Renée Vale Hart'] });
+    expect(merged.status).toBe(200);
+    expect(await merged.json()).toEqual({ merged: true });
+    expect(built.music.merges.merge).toHaveBeenCalledWith(ARTIST_ID, [OTHER_ARTIST_ID]);
+    expect(missing.status).toBe(404);
+  });
+
+  it('separates a merged name, answering with the job reading its tracks again', async () => {
+    const ask = await signedIn(true);
+
+    const separated = await ask(
+      `/api/admin/music/artists/${ARTIST_ID}/aliases?name=${encodeURIComponent('Renée Vale Hart')}`,
+      { method: 'DELETE' },
+    );
+
+    expect(await separated.json()).toEqual({ jobId: 'job-1' });
+    expect(built.music.merges.separate).toHaveBeenCalledWith(ARTIST_ID, 'Renée Vale Hart');
+  });
+
+  it('searches for which artist one really is, and matches it, following a merge', async () => {
+    const ask = await signedIn(true);
+
+    const searched = await ask('/api/admin/music/artists/matches?q=bloc%20party');
+    const matched = await ask(`/api/admin/music/artists/${ARTIST_ID}/match`, {
+      method: 'PUT',
+      body: { musicBrainzId: RELEASE_GROUP },
+    });
+    const forgotten = await ask(`/api/admin/music/artists/${ARTIST_ID}/match`, {
+      method: 'DELETE',
+    });
+    const missing = await ask(`/api/admin/music/artists/${OTHER_ARTIST_ID}/match`, {
+      method: 'DELETE',
+    });
+
+    expect(await searched.json()).toEqual({
+      matches: [expect.objectContaining({ kind: 'artist', title: 'Bloc Party' })],
+    });
+    expect(await matched.json()).toEqual({ artistId: OTHER_ARTIST_ID });
+    expect(built.music.merges.match).toHaveBeenCalledWith(ARTIST_ID, RELEASE_GROUP);
+    expect(await forgotten.json()).toEqual({ artistId: ARTIST_ID });
+    expect(missing.status).toBe(404);
   });
 
   it('searches for, corrects and forgets what a book really is', async () => {

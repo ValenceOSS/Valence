@@ -33022,6 +33022,16 @@
     "context": "The label of a skeleton in the artists view in the music page."
   },
   {
+    "handler": "screens.musicPage.artistView.choosingOneInYourLibraryMerges",
+    "text": "Choosing one already in your library merges the two.",
+    "context": "Line under the title of the dialog that matches an artist to MusicBrainz."
+  },
+  {
+    "handler": "screens.musicPage.artistView.mergeArtists",
+    "text": "Merge artists…",
+    "context": "Menu item on an artist's page, for an administrator, that opens a dialog to merge other artists into this one."
+  },
+  {
     "handler": "screens.musicPage.artistView.nothingOfTheirsYouCanHear",
     "text": "Inga spelbara spår av den här artisten",
     "context": "The title of a nothing here in the artist view in the music page."
@@ -33090,6 +33100,56 @@
     "handler": "screens.musicPage.likedView.yourLikedSongsCouldNotBeRead",
     "text": "Kunde inte läsa in dina gillade låtar.",
     "context": "Shown where your liked songs could not be read from the server, followed by a sentence about why and a button to try again."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.alsoCreditedAs",
+    "text": "Also credited as",
+    "context": "Heading above the names already merged into an artist."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.merge",
+    "text": "Merge",
+    "context": "Button that merges the chosen artists into this one."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.mergeIntoName",
+    "text": "Merge into {name}",
+    "context": "Title of the dialog that merges other artists into one. {name} is the artist they are merged into."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.nameIsSeparated",
+    "text": "{name} is being separated. Its songs are being read again.",
+    "context": "Shown after a merged name is separated from an artist. {name} is that name."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.noArtistsMatch",
+    "text": "No artists match.",
+    "context": "Shown in the merge dialog when no other artist matches the search."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.searchArtists",
+    "text": "Search artists",
+    "context": "Placeholder of the search box listing the artists that could be merged."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.searchForTheOtherArtist",
+    "text": "Search for the other artist.",
+    "context": "Shown in the merge dialog when no artist in the library looks like another name for this one."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.separate",
+    "text": "Separate",
+    "context": "Button beside a merged name that makes it an artist of its own again."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.separateName",
+    "text": "Separate {name}",
+    "context": "Accessible name of the button that makes a merged name an artist of its own again. {name} is that name."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.theirAlbumsSongsAndFollowersMove",
+    "text": "Their albums, songs and followers move here, and later scans file their names here too.",
+    "context": "Line under the title of the dialog that merges other artists into one."
   },
   {
     "handler": "screens.musicPage.musicHome.madeForName",

@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
-import { mediaItem, musicTrack, musicTrackArtist } from '#dialect/Schema';
+import { mediaItem, musicArtist, musicTrack, musicTrackArtist } from '#dialect/Schema';
 import { aHousehold } from '@ValenceServer/testing/aHousehold';
 import { aTrackRow } from '@ValenceServer/testing/aTrackRow';
 import { createDatabaseMusicStore } from './createDatabaseMusicStore';
@@ -67,6 +67,189 @@ describe('createDatabaseMusicStore', { timeout: STARTING_POSTGRES_MS }, () => {
         releaseGroupMusicbrainzId: null,
       }),
     ).resolves.toEqual({ id: album.id, hasArtwork: false, isCorrected: false });
+  });
+
+  it('finds an artist credited under another name by the MusicBrainz id they share', async () => {
+    const { db } = await aHousehold();
+    const store = createDatabaseMusicStore(db);
+    const artist = await store.keepArtist('music', 'Beyoncé', 'beyonce-id');
+
+    await expect(store.keepArtist('music', 'Beyoncé Knowles', 'beyonce-id')).resolves.toEqual(
+      artist,
+    );
+    await expect(store.keepArtist('films', 'Beyoncé Knowles', 'beyonce-id')).resolves.not.toEqual(
+      artist,
+    );
+  });
+
+  it('never follows an id kept on a joint credit, which is only one of its artists’', async () => {
+    const { db } = await aHousehold();
+    const store = createDatabaseMusicStore(db);
+    const duet = await store.keepArtist('music', 'One & Another', 'one-id');
+    const one = await store.keepArtist('music', 'One', 'one-id');
+
+    expect(one).not.toEqual(duet);
+    await expect(store.keepArtist('music', 'One Alone', 'one-id')).resolves.toEqual(one);
+    await expect(store.keepArtist('music', 'One & Another', null)).resolves.toEqual(duet);
+  });
+
+  it('follows an id two spellings were kept under to the one kept first', async () => {
+    const { db } = await aHousehold();
+    const store = createDatabaseMusicStore(db);
+    const first = await store.keepArtist('music', 'One', null);
+    const second = await store.keepArtist('music', 'One Alone', null);
+
+    await db
+      .update(musicArtist)
+      .set({ addedAt: new Date('2020-01-01T00:00:00Z') })
+      .where(eq(musicArtist.id, first.id));
+
+    await db
+      .update(musicArtist)
+      .set({ musicbrainzId: 'one-id' })
+      .where(eq(musicArtist.libraryId, 'music'));
+
+    await expect(store.keepArtist('music', 'One Alone', 'one-id')).resolves.toEqual(first);
+    expect(second).not.toEqual(first);
+  });
+
+  it('files a name misread from the wrong encoding under the artist it was misread from', async () => {
+    const { db } = await aHousehold();
+    const store = createDatabaseMusicStore(db);
+    const artist = await store.keepArtist('music', 'Beyoncé', null);
+
+    await expect(store.keepArtist('music', 'Beyonc�', null)).resolves.toEqual(artist);
+
+    const names = await db
+      .select({ name: musicArtist.name })
+      .from(musicArtist)
+      .where(eq(musicArtist.libraryId, 'music'));
+
+    expect(names).toEqual([{ name: 'Beyoncé' }]);
+  });
+
+  it('puts right an artist kept under a misread name once the clean name turns up', async () => {
+    const { db } = await aHousehold();
+    const store = createDatabaseMusicStore(db);
+    const misread = await store.keepArtist('music', 'Bj�rk', null);
+
+    await expect(store.keepArtist('music', 'Björk', 'bjork-id')).resolves.toEqual(misread);
+
+    const [row] = await db
+      .select({
+        name: musicArtist.name,
+        nameKey: musicArtist.nameKey,
+        musicbrainzId: musicArtist.musicbrainzId,
+      })
+      .from(musicArtist)
+      .where(eq(musicArtist.id, misread.id));
+
+    expect(row).toEqual({ name: 'Björk', nameKey: 'bjork', musicbrainzId: 'bjork-id' });
+    await expect(store.keepArtist('music', 'Bj�rk', null)).resolves.toEqual(misread);
+  });
+
+  it('names an artist kept under a misread name cleanly once a clean name arrives with its id', async () => {
+    const { db } = await aHousehold();
+    const store = createDatabaseMusicStore(db);
+    const misread = await store.keepArtist('music', 'Beyonc\uFFFD', 'beyonce-id');
+
+    await expect(store.keepArtist('music', 'Beyoncé', 'beyonce-id')).resolves.toEqual(misread);
+    await expect(
+      db
+        .select({ name: musicArtist.name, nameKey: musicArtist.nameKey })
+        .from(musicArtist)
+        .where(eq(musicArtist.id, misread.id)),
+    ).resolves.toEqual([{ name: 'Beyoncé', nameKey: 'beyonce' }]);
+  });
+
+  it('follows an id to the cleanly named artist where a misread one shares it', async () => {
+    const { db } = await aHousehold();
+    const store = createDatabaseMusicStore(db);
+    const misread = await store.keepArtist('music', 'Beyonc\uFFFD', null);
+    const clean = await store.keepArtist('music', 'Beyoncé', null);
+
+    await db
+      .update(musicArtist)
+      .set({ musicbrainzId: 'beyonce-id' })
+      .where(eq(musicArtist.libraryId, 'music'));
+    await db
+      .update(musicArtist)
+      .set({ addedAt: new Date('2020-01-01T00:00:00Z') })
+      .where(eq(musicArtist.id, misread.id));
+
+    await expect(store.keepArtist('music', 'Beyonc\uFFFD', 'beyonce-id')).resolves.toEqual(clean);
+    await expect(store.keepArtist('music', 'Beyoncé', 'beyonce-id')).resolves.toEqual(clean);
+  });
+
+  it('keeps a misread name apart where it could be either of two artists', async () => {
+    const { db } = await aHousehold();
+    const store = createDatabaseMusicStore(db);
+    const first = await store.keepArtist('music', 'Björk', null);
+    const second = await store.keepArtist('music', 'Bjärk', null);
+    const misread = await store.keepArtist('music', 'Bj�rk', null);
+
+    expect([first.id, second.id]).not.toContain(misread.id);
+  });
+
+  it('separates a merged name, handing back every song of the artist to read again', async () => {
+    const { db, store, artist, album } = await aStoreWithAnAlbum();
+    const other = await store.keepArtist('music', 'Lowe', 'lowe-id');
+
+    await store.keepTrack(
+      aTrackRow({ albumId: album.id, path: '/music/a.flac', artistIds: [artist.id] }),
+    );
+    await store.mergeArtists(artist.id, [other.id]);
+
+    await expect(store.separateArtistAlias(artist.id, 'LOWE')).resolves.toEqual({
+      libraryId: 'music',
+      paths: ['/music/a.flac'],
+    });
+    await expect(store.listArtistAliases(artist.id)).resolves.toEqual([]);
+    await expect(
+      db
+        .select({ musicbrainzId: musicArtist.musicbrainzId })
+        .from(musicArtist)
+        .where(eq(musicArtist.id, artist.id)),
+    ).resolves.toEqual([{ musicbrainzId: null }]);
+    await expect(store.keepArtist('music', 'Lowe', null)).resolves.not.toEqual(artist);
+  });
+
+  it('matches an artist to MusicBrainz, merging it into one the library knows as that artist', async () => {
+    const { db } = await aHousehold();
+    const store = createDatabaseMusicStore(db);
+    const duet = await store.keepArtist('music', 'Ossian Grey & Renée Vale', null);
+    const holder = await store.keepArtist('music', 'Ossian Grey', 'grey-id');
+
+    await db
+      .update(musicArtist)
+      .set({ musicbrainzId: 'grey-id', addedAt: new Date('2020-01-01T00:00:00Z') })
+      .where(eq(musicArtist.id, duet.id));
+
+    const other = await store.keepArtist('music', 'O. Grey', null);
+    const lone = await store.keepArtist('music', 'Somebody', null);
+
+    await expect(store.matchArtist(other.id, 'grey-id')).resolves.toEqual({ artistId: holder.id });
+    await expect(store.listArtistAliases(holder.id)).resolves.toEqual(['O. Grey']);
+    await expect(store.matchArtist(lone.id, 'somebody-id')).resolves.toEqual({
+      artistId: lone.id,
+    });
+    await expect(store.matchArtist(lone.id, null)).resolves.toEqual({ artistId: lone.id });
+    await expect(
+      db
+        .select({ id: musicArtist.id, musicbrainzId: musicArtist.musicbrainzId })
+        .from(musicArtist)
+        .where(eq(musicArtist.id, lone.id)),
+    ).resolves.toEqual([{ id: lone.id, musicbrainzId: null }]);
+    await expect(store.matchArtist('nobody', 'grey-id')).resolves.toBeNull();
+    expect(duet.id).not.toBe(holder.id);
+  });
+
+  it('separates nothing that was never merged', async () => {
+    const { store, artist } = await aStoreWithAnAlbum();
+
+    await expect(store.separateArtistAlias(artist.id, 'Somebody')).resolves.toBeNull();
+    await expect(store.separateArtistAlias('nobody', 'Low')).resolves.toBeNull();
+    await expect(store.listArtistAliases('nobody')).resolves.toBeNull();
   });
 
   it('keeps a song scanned twice as one, as the second scan found it', async () => {
