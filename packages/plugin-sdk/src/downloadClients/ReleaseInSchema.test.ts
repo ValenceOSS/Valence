@@ -42,4 +42,13 @@ describe('ReleaseInSchema', () => {
       }).success,
     ).toBe(false);
   });
+
+  it('reads a release a client found itself, by the reference it gave', () => {
+    expect(
+      ReleaseInSchema.parse({ kind: 'found', title: 'Homogenic', ref: 'user/Music/Homogenic' }),
+    ).toEqual({ kind: 'found', title: 'Homogenic', ref: 'user/Music/Homogenic' });
+    expect(ReleaseInSchema.safeParse({ kind: 'found', title: 'Homogenic', ref: '' }).success).toBe(
+      false,
+    );
+  });
 });

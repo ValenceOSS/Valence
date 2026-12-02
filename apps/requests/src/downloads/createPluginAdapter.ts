@@ -73,7 +73,7 @@ const saidOf = (refusal: RemoteRefusal, client: string): Said => {
 /**
  * Turns what Valence fetched for a release into what a plugin's download client is handed.
  *
- * @param file - The magnet link, torrent or NZB.
+ * @param file - The magnet link, torrent or NZB, or a release the client found itself.
  * @param title - The release's name.
  * @returns The release, as the SDK describes it, or nothing for a direct download, which no
  *   plugin's download client takes.
@@ -93,6 +93,8 @@ const releaseInOf = (file: ReleaseFile, title: string): ReleaseIn | null => {
           };
     case 'nzb':
       return { kind: 'nzb', title, nzbBase64: Buffer.from(file.bytes).toString('base64') };
+    case 'found':
+      return { kind: 'found', title, ref: file.ref };
     case 'link':
       return null;
   }
@@ -112,6 +114,11 @@ const releaseInOf = (file: ReleaseFile, title: string): ReleaseIn | null => {
  * that refuses still leaves nothing behind, and nothing is copied for it again while it is being
  * forgotten. A download that could not be kept inside the client's folder, as a category of `..`
  * would make it, fails and says so.
+ *
+ * A Soulseek client is the exception: it finds its own releases, and is handed one back by the
+ * reference it gave, and its service writes each download straight into this client's folder,
+ * which the two share. Once it is done the service names the download's folder there, and it is
+ * filed from where it lies rather than copied; a folder outside the shared one fails and says so.
  *
  * @param client - The client: which it is, its name, which plugin, and where its files are kept
  *   here.
@@ -163,12 +170,46 @@ const createPluginAdapter = ({
       throw new DownloadClientFailure(saidOf(value.refused, client.name));
     }
 
+    if ('folder' in value) {
+      throw new DownloadClientFailure(
+        saying('requests.downloads.pluginAdapter.clientHandedBackAFolderOnly', {
+          client: client.name,
+        }),
+      );
+    }
+
     const unwanted = skipped.get(remoteId) ?? new Set();
 
     return { files: value.files.filter((_file, index) => !unwanted.has(index)), linkHosts };
   };
 
   const copyOf = (remoteId: string): string => `${client.id}:${remoteId}`;
+
+  const isShared = client.plugin?.protocol === 'soulseek';
+
+  const inTheSharedFolder = new Map<string, string | null>();
+
+  const sharedFolderOf = async (remoteId: string): Promise<void> => {
+    if (inTheSharedFolder.has(remoteId)) {
+      return;
+    }
+
+    const { value } = await ask('files', { id: remoteId }, FilesAnswerSchema);
+
+    if ('refused' in value) {
+      return;
+    }
+
+    const root = resolve(client.localPath);
+    const folder = 'folder' in value ? resolve(root, value.folder) : null;
+
+    inTheSharedFolder.set(
+      remoteId,
+      folder !== null && isAbsolute(client.localPath) && folder.startsWith(`${root}${sep}`)
+        ? folder
+        : null,
+    );
+  };
 
   const folderOf = (one: SentToPlugin): string | null => {
     const tag = createHash('sha256').update(copyOf(one.remoteId)).digest('hex').slice(0, 12);
@@ -227,6 +268,38 @@ const createPluginAdapter = ({
 
     if (status === null) {
       return null;
+    }
+
+    if (isShared && status.state === 'done') {
+      const shared = inTheSharedFolder.get(one.remoteId);
+
+      if (shared === undefined) {
+        return null;
+      }
+
+      return shared === null
+        ? {
+            ...base,
+            state: 'failed',
+            phase: 'local',
+            problem: saying('requests.downloads.pluginAdapter.clientCannotSaveThisDownloadInside', {
+              client: client.name,
+            }),
+            progress: 0,
+            doneBytes: null,
+            downloadBytesPerSecond: null,
+            secondsLeft: null,
+          }
+        : {
+            ...base,
+            state: 'done',
+            phase: null,
+            progress: 1,
+            doneBytes: status.sizeBytes,
+            downloadBytesPerSecond: null,
+            secondsLeft: null,
+            path: shared,
+          };
     }
 
     if (status.state !== 'done') {
@@ -351,6 +424,14 @@ const createPluginAdapter = ({
         }
       }
 
+      if (isShared) {
+        await Promise.all(
+          kept
+            .filter((one) => statuses.get(one.remoteId)?.state === 'done')
+            .map((one) => sharedFolderOf(one.remoteId)),
+        );
+      }
+
       const items = kept.flatMap((one) => {
         const item = itemOf(one, statuses.get(one.remoteId) ?? null);
 
@@ -396,7 +477,13 @@ const createPluginAdapter = ({
       finished.delete(remoteId);
       skipped.delete(remoteId);
 
-      const folder = one === undefined ? null : folderOf(one);
+      const folder = isShared
+        ? (inTheSharedFolder.get(remoteId) ?? null)
+        : one === undefined
+          ? null
+          : folderOf(one);
+
+      inTheSharedFolder.delete(remoteId);
 
       if (deleteData && folder !== null) {
         await rm(folder, { recursive: true, force: true });
@@ -409,9 +496,9 @@ const createPluginAdapter = ({
     files: async (remoteId) => {
       const { value } = await ask('files', { id: remoteId }, FilesAnswerSchema);
 
-      return 'refused' in value
-        ? null
-        : value.files.map((file, index) => ({ index, name: file.name }));
+      return 'files' in value
+        ? value.files.map((file, index) => ({ index, name: file.name }))
+        : null;
     },
 
     skip: (remoteId, indices) => {

@@ -98,7 +98,10 @@ const exampleFilesPlugin: PluginDefinition = {
         return { version: z.object({ version: z.string() }).parse(answered.json).version };
       },
       add: async ({ valence }, release) => {
-        if (release.kind === 'nzb' || release.infoHash === null) {
+        if (
+          (release.kind !== 'magnet' && release.kind !== 'torrent') ||
+          release.infoHash === null
+        ) {
           throw new Error('Only a torrent whose info hash is known can be sent here.');
         }
 

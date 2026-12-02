@@ -25,4 +25,14 @@ describe('FilesAnswerSchema', () => {
       refused: { reason: 'notReady', message: null },
     });
   });
+
+  it('reads the folder a client shares, only ever inside it', () => {
+    expect(FilesAnswerSchema.parse({ folder: 'Björk/Homogenic (1997)' })).toEqual({
+      folder: 'Björk/Homogenic (1997)',
+    });
+
+    for (const folder of ['/etc', '../outside', 'a/../../b', 'a\\b', '', 'a//b']) {
+      expect(FilesAnswerSchema.safeParse({ folder }).success).toBe(false);
+    }
+  });
 });

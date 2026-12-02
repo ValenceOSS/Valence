@@ -128,6 +128,16 @@ describe('createTransmissionAdapter', () => {
     );
   });
 
+  it('refuses a release found on Soulseek, which it cannot fetch', async () => {
+    await expect(
+      createTransmissionAdapter(SETTINGS, aTransmission({}).fetch).add(
+        { kind: 'found', ref: 'user/Homogenic' },
+        'Homogenic',
+        'valence',
+      ),
+    ).rejects.toThrow('can’t take Soulseek releases');
+  });
+
   it('adds a magnet link and labels it, naming it by its hash', async () => {
     const { fetch, asked } = aTransmission({
       'torrent-add': { 'torrent-added': { hashString: HASH.toUpperCase(), id: 1, name: 'Dune' } },

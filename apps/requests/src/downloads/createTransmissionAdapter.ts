@@ -257,6 +257,12 @@ const createTransmissionAdapter = (
         );
       }
 
+      if (file.kind === 'found') {
+        throw new DownloadClientFailure(
+          saying('common.nameTakesNoSoulseekReleases', { name: settings.name }),
+        );
+      }
+
       if (file.kind === 'magnet' && !isSingleMagnetLink(file.url)) {
         throw new DownloadClientFailure(
           saying('requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent'),

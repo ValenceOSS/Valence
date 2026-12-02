@@ -574,17 +574,18 @@ const createDownloadQueue = ({
     send: async (release: ReleaseSend): Promise<QueuedDownload | NotSent> => {
       const read = ReleaseSendSchema.parse(release);
       const kept = await clients.records();
+      const wanted = read.protocol === 'soulseek' ? read.indexerId : read.clientId;
       const client =
-        read.clientId === undefined
+        wanted === undefined
           ? kept
               .filter((one) => one.isEnabled && protocolOfClient(one) === read.protocol)
               .toSorted((left, right) => left.priority - right.priority)[0]
-          : kept.find((one) => one.id === read.clientId && one.isEnabled);
+          : kept.find((one) => one.id === wanted && one.isEnabled);
 
       if (client === undefined) {
         return {
           refused:
-            read.clientId === undefined
+            wanted === undefined
               ? saying(
                   read.protocol === 'torrent'
                     ? 'requests.downloads.noTorrentClient'

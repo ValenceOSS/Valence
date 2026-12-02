@@ -598,4 +598,31 @@ describe('PluginManifestSchema', () => {
       'An address setting needs apiVersion ^1.6, since older servers refuse it',
     ]);
   });
+
+  it('asks a Soulseek download client for the API that offers it', () => {
+    expect(
+      problemsOf({
+        ...aManifest(),
+        apiVersion: '^1.5',
+        contributes: {
+          downloadClients: [{ id: 'slskd', title: 'Soulseek', protocol: 'soulseek' }],
+        },
+        permissions: [{ kind: 'links', hosts: ['files.example.test'] }],
+      }),
+    ).toContain('A Soulseek download client needs apiVersion ^1.6, since older servers refuse it');
+  });
+
+  it('lets a plugin whose only clients are Soulseek ones leave out links', () => {
+    expect(
+      problemsOf({
+        ...aManifest(),
+        apiVersion: '^1.6',
+        contributes: {
+          downloadClients: [{ id: 'slskd', title: 'Soulseek', protocol: 'soulseek' }],
+        },
+        permissions: [{ kind: 'local', setting: 'slskdAddress' }],
+        settings: [{ id: 'slskdAddress', label: 'slskd address', kind: 'address' }],
+      }),
+    ).toEqual([]);
+  });
 });

@@ -8,6 +8,9 @@ import type { DownloadAsk } from '@ValenceSDK/downloadClients/DownloadAskSchema'
 import { FilesAnswerSchema } from '@ValenceSDK/downloadClients/FilesAnswerSchema';
 import type { FilesAnswer } from '@ValenceSDK/downloadClients/FilesAnswerSchema';
 import type { ReleaseIn } from '@ValenceSDK/downloadClients/ReleaseInSchema';
+import { SearchAnswerSchema } from '@ValenceSDK/downloadClients/SearchAnswerSchema';
+import type { SearchAnswer } from '@ValenceSDK/downloadClients/SearchAnswerSchema';
+import type { SearchAsk } from '@ValenceSDK/downloadClients/SearchAskSchema';
 import { StatusAnswerSchema } from '@ValenceSDK/downloadClients/StatusAnswerSchema';
 import type { StatusAnswer } from '@ValenceSDK/downloadClients/StatusAnswerSchema';
 import type { StatusAsk } from '@ValenceSDK/downloadClients/StatusAskSchema';
@@ -37,6 +40,7 @@ type PluginDownloadClient = {
   status: (ask: StatusAsk) => Promise<StatusAnswer>;
   files: (ask: DownloadAsk) => Promise<FilesAnswer>;
   remove: (ask: DownloadAsk) => Promise<void>;
+  search: (ask: SearchAsk) => Promise<SearchAnswer>;
 };
 
 type PluginSource = {
@@ -205,6 +209,17 @@ const createContributionCalls = ({
       remove: async (ask) => {
         await call(pluginId, 'downloadClient', clientId, 'downloadClient.remove', ask, NOTHING);
       },
+      search: async (ask) =>
+        (
+          await call(
+            pluginId,
+            'downloadClient',
+            clientId,
+            'downloadClient.search',
+            ask,
+            SearchAnswerSchema,
+          )
+        ).value,
     }),
     source: (pluginId, sourceId) => ({
       streams: async (ask) =>

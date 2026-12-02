@@ -55,7 +55,7 @@ const ContributionsSchema = z.object({
       z.object({
         id: LocalIdSchema,
         title: z.string().min(1).max(60),
-        protocol: z.enum(['torrent', 'usenet']),
+        protocol: z.enum(['torrent', 'usenet', 'soulseek']),
       }),
     )
     .max(4)

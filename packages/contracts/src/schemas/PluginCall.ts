@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { SaidSchema } from '@ValenceI18n/SaidSchema';
 import { JsonValueSchema } from './JsonValue';
 
-const PLUGIN_CALL_METHODS = ['test', 'add', 'status', 'files', 'remove'] as const;
+const PLUGIN_CALL_METHODS = ['test', 'add', 'status', 'files', 'remove', 'search'] as const;
 
 const PluginCallSchema = z.object({
   id: z.uuid(),

@@ -5,6 +5,8 @@ import type { AddAnswerSchema } from '@ValenceSDK/downloadClients/AddAnswerSchem
 import type { DownloadAsk } from '@ValenceSDK/downloadClients/DownloadAskSchema';
 import type { FilesAnswerSchema } from '@ValenceSDK/downloadClients/FilesAnswerSchema';
 import type { ReleaseIn } from '@ValenceSDK/downloadClients/ReleaseInSchema';
+import type { SearchAnswerSchema } from '@ValenceSDK/downloadClients/SearchAnswerSchema';
+import type { SearchAsk } from '@ValenceSDK/downloadClients/SearchAskSchema';
 import type { StatusAnswerSchema } from '@ValenceSDK/downloadClients/StatusAnswerSchema';
 import type { StatusAsk } from '@ValenceSDK/downloadClients/StatusAskSchema';
 import type { TestAnswerSchema } from '@ValenceSDK/downloadClients/TestAnswerSchema';
@@ -90,6 +92,7 @@ type DownloadClientHandler = {
   status: (context: HandlerContext, ask: StatusAsk) => Promise<z.input<typeof StatusAnswerSchema>>;
   files: (context: HandlerContext, ask: DownloadAsk) => Promise<z.input<typeof FilesAnswerSchema>>;
   remove: (context: HandlerContext, ask: DownloadAsk) => Promise<void>;
+  search?: (context: HandlerContext, ask: SearchAsk) => Promise<z.input<typeof SearchAnswerSchema>>;
 };
 
 type SourceHandler = {

@@ -226,8 +226,11 @@ const PluginManifestSchema = z
 
     const handsOverFiles =
       manifest.contributes.downloadClients.length > 0 || manifest.contributes.sources.length > 0;
+    const handsOverLinks =
+      manifest.contributes.downloadClients.some((offered) => offered.protocol !== 'soulseek') ||
+      manifest.contributes.sources.length > 0;
 
-    if (handsOverFiles && !kinds.includes('links')) {
+    if (handsOverLinks && !kinds.includes('links')) {
       context.addIssue({
         code: 'custom',
         path: ['permissions'],
@@ -293,6 +296,17 @@ const PluginManifestSchema = z
 
     const before14 = major < 1 || (major === 1 && minor < 4);
     const before16 = major < 1 || (major === 1 && minor < 6);
+
+    if (
+      manifest.contributes.downloadClients.some((offered) => offered.protocol === 'soulseek') &&
+      before16
+    ) {
+      context.addIssue({
+        code: 'custom',
+        path: ['apiVersion'],
+        message: 'A Soulseek download client needs apiVersion ^1.6, since older servers refuse it',
+      });
+    }
 
     if (kinds.includes('local') && before16) {
       context.addIssue({

@@ -35,6 +35,7 @@ import { createDefinitionCatalogue } from '@ValenceRequests/definitions/createDe
 import { createAdapterFor } from '@ValenceRequests/downloads/createAdapterFor';
 import { createLinkFetcher } from '@ValenceRequests/downloads/createLinkFetcher';
 import { createPluginCallChannel } from '@ValenceRequests/pluginCalls/createPluginCallChannel';
+import { createPluginSearcher } from '@ValenceRequests/indexers/createPluginSearcher';
 import { createPluginCallRoutes } from '@ValenceRequests/pluginCalls/createPluginCallRoutes';
 import { readDevHosts } from '@ValenceCore/network/readDevHosts';
 import { createDatabaseDownloadClientStore } from '@ValenceRequests/downloads/createDatabaseDownloadClientStore';
@@ -197,6 +198,10 @@ const guard = createGuardedFetch();
 const indexers = createIndexerService({
   store: indexerStore,
   definitions: definitions.definition,
+  searchers: async () =>
+    (await downloadClients.records())
+      .filter((client) => client.isEnabled && client.plugin?.protocol === 'soulseek')
+      .map((client) => createPluginSearcher(client, pluginCalls)),
   client: createIndexerClient({
     fetch,
     guard,

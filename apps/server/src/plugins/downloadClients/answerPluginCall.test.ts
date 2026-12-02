@@ -11,9 +11,13 @@ const aClient = (): PluginDownloadClient => ({
   status: vi.fn(() => Promise.resolve({ items: [] })),
   files: vi.fn(() => Promise.resolve({ files: [] })),
   remove: vi.fn(() => Promise.resolve()),
+  search: vi.fn(() => Promise.resolve({ releases: [] })),
 });
 
-const callOf = (method: 'test' | 'add' | 'status' | 'files' | 'remove', ask: JsonValue) => ({
+const callOf = (
+  method: 'test' | 'add' | 'status' | 'files' | 'remove' | 'search',
+  ask: JsonValue,
+) => ({
   id: '6f1c3c43-3a8e-4f5b-9f39-2f9f0d6c1a11',
   pluginId: 'example-files',
   clientId: 'files',
@@ -57,5 +61,18 @@ describe('answering a plugin call from the requests service', () => {
       ok: false,
       problem: { code: 'common.theClientCouldNotBeAsked' },
     });
+  });
+
+  it('asks a Soulseek client to search, with what is being looked for', async () => {
+    const client = aClient();
+    const plugins = { downloadClient: () => client, linkHostsOf: () => Promise.resolve([]) };
+    const ask = { mode: 'music', query: '', artist: 'Björk', album: 'Homogenic' };
+
+    expect(await answerPluginCall(callOf('search', ask), plugins)).toEqual({
+      ok: true,
+      value: { releases: [] },
+      linkHosts: [],
+    });
+    expect(client.search).toHaveBeenCalledWith(ask);
   });
 });

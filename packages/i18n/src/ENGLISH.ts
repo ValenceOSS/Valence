@@ -1188,6 +1188,7 @@ const ENGLISH = {
   'common.namesWantItToo.one': '{names} wants it too',
   'common.namesWantItToo.other': '{names} want it too',
   'common.nameTakesNoDirectDownloads': '{name} can’t take direct downloads',
+  'common.nameTakesNoSoulseekReleases': '{name} can’t take Soulseek releases',
   'common.nameTakesNZBsNotTorrents': '{name} accepts NZBs, not torrents',
   'common.nameTakesTorrentsNotNZBs': '{name} accepts torrents, not NZBs',
   'common.nameWillBeSignedOutAnd':
@@ -3098,6 +3099,8 @@ const ENGLISH = {
   'requests.downloads.pluginAdapter.clientCouldNotBeReachedOr':
     '{client} couldn’t be reached, or doesn’t have it.',
   'requests.downloads.pluginAdapter.clientFoundNoVideoInIt': '{client} found no video in it.',
+  'requests.downloads.pluginAdapter.clientHandedBackAFolderOnly':
+    '{client} named a folder rather than the files to fetch, which only a Soulseek client may do',
   'requests.downloads.pluginAdapter.clientHasNoFolderToSave':
     '{client} has no download folder. Set one in its settings.',
   'requests.downloads.pluginAdapter.clientHasNotGotItReady': '{client} hasn’t got it ready yet.',
@@ -3149,6 +3152,7 @@ const ENGLISH = {
   'requests.indexers.indexerService.theIndexerCouldNotBeAsked': 'Couldn’t connect to the indexer',
   'requests.indexers.noDefinitionNamed': 'No definition named {definition} in the catalogue',
   'requests.indexers.noDefinitionNamedAtAll': 'The indexer has no definition selected',
+  'requests.indexers.pluginSearcher.nameCouldNotSearch': '{name} could not search',
   'requests.indexers.readCapabilities.theIndexerDidNotSayWhat':
     'The indexer didn’t report its search capabilities',
   'requests.indexers.readIndexerXml.theIndexerAnsweredSomethingThatWas':
@@ -6144,6 +6148,7 @@ const ENGLISH = {
   'screens.adminArea.releaseColumns.narration': 'Narration',
   'screens.adminArea.releaseColumns.pickedScore': 'Picked · {score}',
   'screens.adminArea.releaseColumns.scoresScore': 'Scores {score}',
+  'screens.adminArea.releaseColumns.soulseek': 'Soulseek',
   'screens.adminArea.releaseColumns.torrent': 'Torrent',
   'screens.adminArea.releaseColumns.usenet': 'Usenet',
   'screens.adminArea.releaseColumns.verdict': 'Verdict',
