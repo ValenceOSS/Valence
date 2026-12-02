@@ -575,7 +575,7 @@ describe('PluginManifestSchema', () => {
       problemsOf({
         ...aManifest(),
         apiVersion: '^1.6',
-        permissions: [{ kind: 'local', setting: 'server' }],
+        permissions: [...(aManifest().permissions ?? []), { kind: 'local', setting: 'server' }],
         settings: [{ id: 'server', label: 'Server', kind }],
       });
 
@@ -590,7 +590,7 @@ describe('PluginManifestSchema', () => {
       problemsOf({
         ...aManifest(),
         apiVersion: '^1.5',
-        permissions: [{ kind: 'local', setting: 'server' }],
+        permissions: [...(aManifest().permissions ?? []), { kind: 'local', setting: 'server' }],
         settings: [{ id: 'server', label: 'Server', kind: 'address' }],
       }),
     ).toEqual([
