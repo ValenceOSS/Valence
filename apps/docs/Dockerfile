@@ -22,8 +22,12 @@ FROM node:24.21.0-bookworm-slim AS runtime
 WORKDIR /app
 RUN npm install --global serve@14.2.6
 COPY --from=build /build/apps/docs/dist ./dist
+# serve.json sends every path that is not a file to index.html, so a link straight to a page
+# loads it rather than a 404, and turns off the listings serve would otherwise show for the
+# folders in public/.
+COPY apps/docs/serve.json ./serve.json
 
 ENV PORT=8080
 EXPOSE 8080
 
-CMD ["sh", "-c", "serve -s dist -l ${PORT:-3000}"]
+CMD ["sh", "-c", "serve dist -c ../serve.json -l ${PORT:-3000}"]
