@@ -8,7 +8,7 @@
     "spec": "tsx --env-file-if-exists=../../.env ../server/src/writeOpenApiDocument.ts public/openapi.json",
     "build": "pnpm spec && tsc --build && vite build",
     "preview": "vite preview",
-    "start": "serve dist -l ${PORT:-3000}",
+    "start": "serve dist -c ../serve.json -l ${PORT:-3000}",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

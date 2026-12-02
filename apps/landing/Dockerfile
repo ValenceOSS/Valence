@@ -30,8 +30,13 @@ FROM node:24.21.0-bookworm-slim AS runtime
 WORKDIR /app
 RUN npm install --global serve@14.2.6
 COPY --from=build /build/apps/landing/dist ./dist
+# serve.json sends every path that is not a file to index.html, so a link straight to a page
+# such as /downloads loads it rather than a 404, and turns off the listings serve would otherwise
+# show for the folders in public/, /brand among them. It also carries the redirects for the pages
+# the site no longer has.
+COPY apps/landing/serve.json ./serve.json
 
 ENV PORT=8080
 EXPOSE 8080
 
-CMD ["sh", "-c", "serve dist -l ${PORT:-3000}"]
+CMD ["sh", "-c", "serve dist -c ../serve.json -l ${PORT:-3000}"]
