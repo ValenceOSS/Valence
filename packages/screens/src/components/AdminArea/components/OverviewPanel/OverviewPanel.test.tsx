@@ -87,6 +87,7 @@ const overview = (overrides: Partial<AdminOverview> = {}): AdminOverview => ({
     usesPushRelay: false,
     isTelemetryOffByEnvironment: false,
     trustedOrigins: [],
+    configuredOrigins: [],
   },
   transcoder: {
     isReachable: true,

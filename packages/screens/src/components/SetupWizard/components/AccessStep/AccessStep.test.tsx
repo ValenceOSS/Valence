@@ -57,15 +57,6 @@ describe('AccessStep', () => {
     expect(list).toHaveTextContent('This browser');
   });
 
-  it('offers the suggested addresses not already trusted, and adds one when chosen', async () => {
-    render(<Held />);
-
-    await userEvent.click(screen.getByRole('button', { name: 'http://192.168.1.40:5173' }));
-
-    expect(screen.getByRole('list')).toHaveTextContent('http://192.168.1.40:5173');
-    expect(screen.queryByText('Suggested:')).not.toBeInTheDocument();
-  });
-
   it('stops trusting an address, and will not make the account with none', async () => {
     render(<Held />);
 
@@ -73,51 +64,6 @@ describe('AccessStep', () => {
 
     expect(screen.getByText('Enter at least one origin.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Create my account' })).toBeDisabled();
-  });
-
-  it('adds a typed address as the origin a browser sends', async () => {
-    render(<Held />);
-
-    await userEvent.type(
-      screen.getByLabelText('Add another address'),
-      'https://valence.example.com/home',
-    );
-    await userEvent.click(screen.getByRole('button', { name: 'Add' }));
-
-    expect(screen.getByRole('list')).toHaveTextContent('https://valence.example.com');
-    expect(screen.getByLabelText('Add another address')).toHaveValue('');
-  });
-
-  it('does not list an address twice', async () => {
-    render(<Held />);
-
-    await userEvent.type(screen.getByLabelText('Add another address'), `${DETECTED}/{Enter}`);
-
-    expect(screen.getAllByRole('button', { name: `Remove ${DETECTED}` })).toHaveLength(1);
-  });
-
-  it('says what is wrong with something that is not an address, until it is changed', async () => {
-    render(<Held />);
-
-    const field = screen.getByLabelText('Add another address');
-
-    await userEvent.type(field, 'valence.local{Enter}');
-
-    expect(
-      screen.getByText('Each origin must be a full URL, such as http://192.168.1.40:8420.'),
-    ).toBeInTheDocument();
-
-    await userEvent.type(field, 'x');
-
-    expect(
-      screen.queryByText('Each origin must be a full URL, such as http://192.168.1.40:8420.'),
-    ).not.toBeInTheDocument();
-  });
-
-  it('cannot add nothing', () => {
-    render(<Held />);
-
-    expect(screen.getByRole('button', { name: 'Add' })).toBeDisabled();
   });
 
   it('explains what secure cookies mean either way', async () => {

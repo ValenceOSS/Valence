@@ -141,6 +141,7 @@ type CreateAppOptions = {
   stringsFolder?: string | null;
   commit?: string | undefined;
   trustedOrigins?: () => Promise<readonly string[]>;
+  configuredOrigins?: readonly string[];
   callerOf?: (context: Context) => string | null;
   demoAccounts?: readonly string[];
   countUsers: () => Promise<number>;

@@ -73,6 +73,7 @@ const AdminSettingsSchema = z
     hasOmdbKey: z.boolean(),
     hasFanartKey: z.boolean().optional(),
     trustedOrigins: z.array(z.string()),
+    configuredOrigins: z.array(z.string()),
     cookieSecure: z.boolean(),
     hardwareAccel: z.string(),
     spreadAcrossDevices: z.boolean(),
@@ -203,6 +204,7 @@ const AdminSettingsRequestSchema = z
     wayInMessage: WayInMessageSchema.nullable().optional(),
     telemetryEnabled: z.boolean().optional(),
     usesPushRelay: z.boolean().optional(),
+    trustedOrigins: z.array(z.string().max(2048)).max(64).optional(),
   })
   .openapi('AdminSettingsRequest');
 
@@ -446,6 +448,10 @@ const adminSettingsRoute = createRoute({
     200: {
       description: 'What the settings now are',
       content: { 'application/json': { schema: AdminSettingsSchema } },
+    },
+    400: {
+      description: 'An address that is not a web address',
+      content: { 'application/json': { schema: AdminError } },
     },
     403: {
       description: 'Not an administrator',

@@ -5577,6 +5577,7 @@ const app = createApp({
     port: env.PORT,
     settings,
   }),
+  configuredOrigins: env.TRUSTED_ORIGINS,
   realtime,
   logs: logStore,
   log,

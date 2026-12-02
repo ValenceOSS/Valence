@@ -234,6 +234,7 @@ const createAppContext = (options: CreateAppOptions) => {
     commit: givenCommit,
     stringsFolder = null,
     trustedOrigins,
+    configuredOrigins = [],
     callerOf,
     demoAccounts = [],
     countUsers,
@@ -2087,6 +2088,7 @@ const createAppContext = (options: CreateAppOptions) => {
         ? commitThisIsRunning()
         : givenCommit.slice(0, 7),
     trustedOrigins,
+    configuredOrigins,
     callerOf,
     countUsers,
     promoteToAdmin,

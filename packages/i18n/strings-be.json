@@ -10079,6 +10079,11 @@
     "context": "An error the server answers with (HTTP 409) when an administrator tries to sign out a session with no account behind it: one opened through a share link, or by a viewer on a linked server (from `serveAccount`)."
   },
   {
+    "handler": "error.admin.everyAddressMustBeAWebAddress",
+    "text": "Every address must start with http:// or https://.",
+    "context": "Sent by the server when an administrator saves a trusted address that is not a web address."
+  },
+  {
     "handler": "error.admin.noSuchJobIsWaiting",
     "text": "Такой задачы ў чарзе няма.",
     "context": "An error the server answers with (HTTP 404) in the app on the server (from `serveAdmin`)."
@@ -27689,6 +27694,26 @@
     "context": "Shown when an administrator has signed out the device an open session is on, from the sessions page."
   },
   {
+    "handler": "screens.adminArea.signInCard.addresses",
+    "text": "Addresses",
+    "context": "On the admin settings page, sign-in card: the title of the row listing the addresses Valence accepts sign-ins from."
+  },
+  {
+    "handler": "screens.adminArea.signInCard.addressesAbout",
+    "text": "A browser or app signing in from an address not listed here is refused. Add each address people reach Valence by, such as its domain and its address on your network. Addresses this machine holds are trusted without being listed, but inside a container those are the container’s own, not your network’s.",
+    "context": "On the admin settings page, sign-in card: what the info button beside the Addresses title says."
+  },
+  {
+    "handler": "screens.adminArea.signInCard.addressesDetail",
+    "text": "Sign-ins are accepted from {addresses}.",
+    "context": "On the admin settings page, sign-in card: under the Addresses title. {addresses} is the list of addresses, separated by commas."
+  },
+  {
+    "handler": "screens.adminArea.signInCard.addressesNone",
+    "text": "Sign-ins are only accepted from the addresses this machine holds.",
+    "context": "On the admin settings page, sign-in card: under the Addresses title when none are listed."
+  },
+  {
     "handler": "screens.adminArea.signInCard.apps",
     "text": "Прылажэнні",
     "context": "A setting: which apps people can sign in with."
@@ -29552,6 +29577,36 @@
     "handler": "screens.adminArea.transcoder",
     "text": "Транскодэр",
     "context": "Text shown in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.addressesSaved",
+    "text": "Addresses saved",
+    "context": "A notice after the addresses Valence accepts sign-ins from were saved."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.addressesValenceTrusts",
+    "text": "Addresses Valence trusts",
+    "context": "The title of the dialog for changing the addresses Valence accepts sign-ins from."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.signingInFromAnyOtherIsRefused",
+    "text": "Signing in from any other address is refused.",
+    "context": "Under the title of the dialog for changing the addresses Valence accepts sign-ins from."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.theAddressesCouldNotBeSaved",
+    "text": "The addresses couldn’t be saved",
+    "context": "A notice when saving the addresses Valence accepts sign-ins from failed."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.thisBrowserWillBeRefused",
+    "text": "Signing in from this browser will be refused",
+    "context": "In the dialog for changing trusted addresses: a warning title when the address this browser is on has been removed."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.thisBrowserWillBeRefusedDetail",
+    "text": "{origin} is no longer listed. You stay signed in, but signing in again from here won’t work.",
+    "context": "In the dialog for changing trusted addresses: under the warning that this browser’s address was removed. {origin} is that address."
   },
   {
     "handler": "screens.adminArea.updatesPanel.aBackupIsTakenBeforeTheDatabaseChanges",
@@ -35975,6 +36030,46 @@
     "context": "Read aloud by screen readers as the name in the open in the app."
   },
   {
+    "handler": "screens.originList.addAnotherAddress",
+    "text": "Дадай яшчэ адзін адрас",
+    "context": "Wherever trusted addresses are listed: the label of the field for typing another trusted address."
+  },
+  {
+    "handler": "screens.originList.eachOriginMustBeAFull",
+    "text": "Кожны адрас павінен быць поўным URL, напрыклад http://192.168.1.40:8420.",
+    "context": "Wherever trusted addresses are listed: shown under the field when what was typed is not a web address."
+  },
+  {
+    "handler": "screens.originList.enterAtLeastOneOrigin",
+    "text": "Увядзі хаця б адзін адрас.",
+    "context": "Wherever trusted addresses are listed: shown in the list when it is empty."
+  },
+  {
+    "handler": "screens.originList.originExample",
+    "text": "https://valence.example.com",
+    "context": "Wherever trusted addresses are listed: an example address in the empty field for another trusted address."
+  },
+  {
+    "handler": "screens.originList.setByTheEnvironment",
+    "text": "Set by TRUSTED_ORIGINS",
+    "context": "Wherever trusted addresses are listed: what the lock beside an address named by the server’s TRUSTED_ORIGINS environment variable says when pointed at. Keep TRUSTED_ORIGINS as it is."
+  },
+  {
+    "handler": "screens.originList.stopTrustingOrigin",
+    "text": "Выдалі {origin}",
+    "context": "Wherever trusted addresses are listed: the label of the button that removes one. {origin} is the address."
+  },
+  {
+    "handler": "screens.originList.suggested",
+    "text": "Прапанаваныя:",
+    "context": "Wherever trusted addresses are listed: shown before addresses Valence suggests trusting, each a button that adds it."
+  },
+  {
+    "handler": "screens.originList.thisBrowser",
+    "text": "Гэты браўзер",
+    "context": "Wherever trusted addresses are listed, at first-run setup or in the admin sign-in settings: a badge on the address this browser reached Valence on."
+  },
+  {
     "handler": "screens.overviewPanel.loadRangeToggle.howFarBackToShowThe",
     "text": "Загрузі часавы прамежак",
     "context": "The label of a segmented row in the load range toggle in the overview panel."
@@ -38470,11 +38565,6 @@
     "context": "On the account editor's signing-in tab. {name} is the account's name and {until} when its setup link stops working."
   },
   {
-    "handler": "screens.setupWizard.accessStep.addAnotherAddress",
-    "text": "Дадай яшчэ адзін адрас",
-    "context": "On the first-run setup page: the label of the field for typing another trusted address."
-  },
-  {
     "handler": "screens.setupWizard.accessStep.createMyAccount",
     "text": "Стварай мой уліковы запіс",
     "context": "On the first-run setup page: the button that makes the administrator account and saves the access settings."
@@ -38485,29 +38575,9 @@
     "context": "Shown in the access step of the setup wizard under the switch for sharing anonymous usage statistics. {link} is a link to the documentation, which says “What is sent, and why”."
   },
   {
-    "handler": "screens.setupWizard.accessStep.originExample",
-    "text": "https://valence.example.com",
-    "context": "On the first-run setup page: an example address in the empty field for another trusted address."
-  },
-  {
     "handler": "screens.setupWizard.accessStep.signingInHereStopsWorking",
     "text": "Калі HTTPS уключаны, пасля перазапуску Valence ты не зможаш уваходзіць з гэтага адраса. Пакінь выключаным, калі Valence не працуе за HTTPS.",
     "context": "On the first-run setup page: the warning shown when HTTPS is switched on but this page was opened without it."
-  },
-  {
-    "handler": "screens.setupWizard.accessStep.stopTrustingOrigin",
-    "text": "Выдалі {origin}",
-    "context": "On the first-run setup page: the label of the button that removes a trusted address. {origin} is the address."
-  },
-  {
-    "handler": "screens.setupWizard.accessStep.suggested",
-    "text": "Прапанаваныя:",
-    "context": "On the first-run setup page: shown before addresses Valence suggests trusting, each a button that adds it."
-  },
-  {
-    "handler": "screens.setupWizard.accessStep.thisBrowser",
-    "text": "Гэты браўзер",
-    "context": "On the first-run setup page: a badge on the trusted address this browser reached Valence on."
   },
   {
     "handler": "screens.setupWizard.accessStep.thisBrowserReachedItOverPlainHttp",
@@ -38840,18 +38910,8 @@
     "context": "The label of a text field in the setup wizard."
   },
   {
-    "handler": "screens.setupWizard.validateSetupForm.eachOriginMustBeAFull",
-    "text": "Кожны адрас павінен быць поўным URL, напрыклад http://192.168.1.40:8420.",
-    "context": "Shown in the setup wizard (from `validateSetupForm`)."
-  },
-  {
     "handler": "screens.setupWizard.validateSetupForm.enterANameForTheAdministrator",
     "text": "Увядзі імя для ўліковага запісу адміністратара.",
-    "context": "Shown in the setup wizard (from `validateSetupForm`)."
-  },
-  {
-    "handler": "screens.setupWizard.validateSetupForm.enterAtLeastOneOrigin",
-    "text": "Увядзі хаця б адзін адрас.",
     "context": "Shown in the setup wizard (from `validateSetupForm`)."
   },
   {
