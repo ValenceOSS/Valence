@@ -35,14 +35,15 @@ const PLAYLISTS = [...MUSIC, 'playlists'] as const;
  *
  * @param order - Newest first, by title, by year, or only those this profile has played, latest
  *   first.
+ * @param onlyCompilations - Whether only compilations are wanted, the albums of many artists.
  * @returns The query, for every album, however many pages that takes.
  */
-const albums = (order: AlbumOrder = 'recent') =>
+const albums = (order: AlbumOrder = 'recent', onlyCompilations = false) =>
   queryOptions({
-    queryKey: [...MUSIC, 'albums', order],
+    queryKey: [...MUSIC, 'albums', order, ...(onlyCompilations ? ['compilations'] : [])],
     queryFn: () =>
       readEveryPage(
-        async (offset, limit) => fetchAlbums(order, limit, offset),
+        async (offset, limit) => fetchAlbums(order, limit, offset, onlyCompilations),
         MOST_ALBUMS_ON_A_PAGE,
       ),
   });

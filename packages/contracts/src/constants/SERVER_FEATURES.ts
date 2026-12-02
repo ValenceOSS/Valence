@@ -18,6 +18,7 @@ const SERVER_FEATURES = [
   'library.seasonalFilms',
   'history.forgetTitle',
   'playback.remoteVolume',
+  'music.compilations',
 ] as const;
 
 export { SERVER_FEATURES };

@@ -26,17 +26,18 @@ const ORDERS: readonly { id: AlbumOrder; label: string }[] = [
 const ACROSS = 2;
 
 /**
- * Every album in the music libraries, as the web's albums page lays them out: a grid of covers, put
- * in order by when they arrived, by name or by year.
+ * Every album in the music libraries, or only their compilations, as the web's albums page lays them
+ * out: a grid of covers, put in order by when they arrived, by name or by year.
  *
+ * @param onlyCompilations - Whether only compilations are shown, the albums of many artists.
  * @param onAlbum - Told which album to open.
  * @param onBack - Told somebody is done with it.
  */
-const TheAlbums = ({ onAlbum, onBack }: TheAlbumsProps) => {
+const TheAlbums = ({ onlyCompilations = false, onAlbum, onBack }: TheAlbumsProps) => {
   const askAboutAnAlbum = useAskAboutAnAlbum();
   const colours = useTheColours();
   const [order, setOrder] = useState<AlbumOrder>('recent');
-  const albums = useQuery(musicQueries.albums(order));
+  const albums = useQuery(musicQueries.albums(order, onlyCompilations));
 
   return (
     <APosterGrid
@@ -44,7 +45,11 @@ const TheAlbums = ({ onAlbum, onBack }: TheAlbumsProps) => {
       across={ACROSS}
       header={
         <>
-          <Words size="title">{say('common.albums')}</Words>
+          <Words size="title">
+            {onlyCompilations
+              ? say('client.requests.releaseTypeNames.compilations')
+              : say('common.albums')}
+          </Words>
           <SegmentedRow
             label={say('common.putTheAlbumsInOrderBy')}
             items={ORDERS}
@@ -60,8 +65,16 @@ const TheAlbums = ({ onAlbum, onBack }: TheAlbumsProps) => {
           {albums.isSuccess && albums.data.length === 0 ? (
             <ANothingHere
               of={Record}
-              title={say('common.noAlbumsYet')}
-              detail={say('common.onceAMusicLibraryHasBeen')}
+              title={
+                onlyCompilations
+                  ? say('screens.musicPage.albumsView.noCompilationsYet')
+                  : say('common.noAlbumsYet')
+              }
+              detail={
+                onlyCompilations
+                  ? say('screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists')
+                  : say('common.onceAMusicLibraryHasBeen')
+              }
             />
           ) : null}
         </>

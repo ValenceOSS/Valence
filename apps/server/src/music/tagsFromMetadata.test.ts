@@ -150,12 +150,17 @@ describe('tagsFromMetadata', () => {
 
   it('carries the MusicBrainz ids a tagger wrote', () => {
     const tags = tagsFromMetadata(
-      metadata({ musicbrainz_albumid: 'album-1', musicbrainz_albumartistid: ['artist-1'] }),
+      metadata({
+        musicbrainz_albumid: 'album-1',
+        musicbrainz_albumartistid: ['artist-1'],
+        musicbrainz_artistid: ['artist-1', 'guest-1'],
+      }),
       '/a.flac',
     );
 
     expect(tags.albumMusicbrainzId).toBe('album-1');
-    expect(tags.artistMusicbrainzIds).toEqual(['artist-1']);
+    expect(tags.albumArtistMusicbrainzIds).toEqual(['artist-1']);
+    expect(tags.artistMusicbrainzIds).toEqual(['artist-1', 'guest-1']);
   });
 });
 

@@ -7,6 +7,7 @@ const MUSIC_PAGES: ReadonlySet<APage['kind']> = new Set([
   'liked',
   'mix',
   'albums',
+  'compilations',
   'artists',
 ]);
 

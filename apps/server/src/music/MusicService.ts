@@ -12,6 +12,7 @@ type AlbumOrder = 'recent' | 'title' | 'artist' | 'year' | 'played' | 'mostPlaye
 
 type ListAlbumsOptions = {
   order?: AlbumOrder;
+  onlyCompilations?: boolean;
   genre?: string;
   years?: { from: number; to: number };
   limit?: number;

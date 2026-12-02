@@ -8,6 +8,7 @@ import {
   Record as AlbumsIcon,
   Search as SearchIcon,
   User as ArtistsIcon,
+  Users as CompilationsIcon,
 } from '@keyline-icons/react';
 import {
   Heart as HeartFilledIcon,
@@ -16,6 +17,7 @@ import {
   Record as AlbumsFilledIcon,
   Search as SearchFilledIcon,
   User as ArtistsFilledIcon,
+  Users as CompilationsFilledIcon,
 } from '@keyline-icons/react/fill';
 import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { Button } from '@ValenceUI/Button';
@@ -108,6 +110,12 @@ const MusicLibrary = () => {
       to: { kind: 'artists' },
       of: ArtistsIcon,
       lit: ArtistsFilledIcon,
+    },
+    {
+      label: say('client.requests.releaseTypeNames.compilations'),
+      to: { kind: 'compilations' },
+      of: CompilationsIcon,
+      lit: CompilationsFilledIcon,
     },
     {
       label: say('common.playlists'),

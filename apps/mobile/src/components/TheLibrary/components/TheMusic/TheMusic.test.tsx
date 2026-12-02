@@ -18,7 +18,16 @@ jest.mock('@ValenceClient/music/fetchMusic', () => ({
 jest.mock('@ValenceClient/music/fetchPlaylists');
 jest.mock('@ValenceClient/music/fetchMixes');
 
+const mockServer = { hasCompilations: false };
+
+jest.mock('@ValenceClient/about/useServerHas', () => ({
+  useServerHas: (feature: string) =>
+    feature === 'music.compilations' ? mockServer.hasCompilations : false,
+}));
+
 beforeEach(() => {
+  jest.clearAllMocks();
+  mockServer.hasCompilations = false;
   installPlatform(aFakePlatform());
   jest.mocked(fetchAlbums).mockResolvedValue([anAlbum()]);
   jest.mocked(fetchArtists).mockResolvedValue([]);
@@ -64,6 +73,50 @@ describe('TheMusic', () => {
     expect(onPlaylist).toHaveBeenCalledWith(aPlaylist().id);
     expect(onLiked).toHaveBeenCalled();
     expect(onAlbum).toHaveBeenCalledWith(anAlbum().id);
+  });
+
+  it('offers the compilations on a shelf of their own, where the server lists them', async () => {
+    mockServer.hasCompilations = true;
+    const onAllCompilations = jest.fn();
+    const drawn = await render(
+      <TheMusic
+        header={null}
+        onAlbum={jest.fn()}
+        onArtist={jest.fn()}
+        onPlaylist={jest.fn()}
+        onLiked={jest.fn()}
+        onMix={jest.fn()}
+        onAllAlbums={jest.fn()}
+        onAllArtists={jest.fn()}
+        onAllCompilations={onAllCompilations}
+      />,
+      { wrapper: CacheScope },
+    );
+
+    expect(await drawn.findByText('Compilations')).toBeTruthy();
+    expect(fetchAlbums).toHaveBeenCalledWith('recent', expect.any(Number), 0, true);
+  });
+
+  it('offers no compilations shelf where the server does not list them', async () => {
+    const drawn = await render(
+      <TheMusic
+        header={null}
+        onAlbum={jest.fn()}
+        onArtist={jest.fn()}
+        onPlaylist={jest.fn()}
+        onLiked={jest.fn()}
+        onMix={jest.fn()}
+        onAllAlbums={jest.fn()}
+        onAllArtists={jest.fn()}
+        onAllCompilations={jest.fn()}
+      />,
+      { wrapper: CacheScope },
+    );
+
+    await drawn.findAllByText('Road trip');
+
+    expect(drawn.queryByText('Compilations')).toBeNull();
+    expect(fetchAlbums).not.toHaveBeenCalledWith('recent', expect.any(Number), 0, true);
   });
 
   it('offers the mixes made for this profile today, under Made for you', async () => {

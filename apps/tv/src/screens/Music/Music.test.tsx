@@ -14,6 +14,13 @@ const anId = (n: number) => `00000000-0000-4000-8000-${n.toString().padStart(12,
 
 const anAlbum = aMusicAlbum;
 
+const mockServer = { hasCompilations: false };
+
+jest.mock('@ValenceClient/about/useServerHas', () => ({
+  useServerHas: (feature: string) =>
+    feature === 'music.compilations' ? mockServer.hasCompilations : false,
+}));
+
 const anArtist = aMusicArtist;
 
 const aPlaylist = (n: number, change: Partial<PlaylistSummary> = {}): PlaylistSummary => ({
@@ -52,6 +59,7 @@ type Seed = {
   artists?: MusicArtist[];
   playlists?: PlaylistSummary[];
   mixes?: MusicMixSummary[];
+  compilations?: MusicAlbum[];
   name?: string;
 };
 
@@ -73,6 +81,8 @@ const draw = async (seed: Seed = {}) => {
   cache.setQueryData(musicQueries.playlists().queryKey, seed.playlists ?? [aPlaylist(1)]);
   cache.setQueryData(musicQueries.albums('played').queryKey, seed.played ?? []);
   cache.setQueryData(musicQueries.mixes().queryKey, seed.mixes ?? []);
+  cache.setQueryData(musicQueries.albums('recent', true).queryKey, seed.compilations ?? []);
+  mockServer.hasCompilations = seed.compilations !== undefined;
   cache.setQueryData(
     profileQueries.watching().queryKey,
     seed.name === undefined ? null : aViewerProfile({ name: seed.name }),
@@ -180,6 +190,18 @@ describe('Music', () => {
     expect(drawn.getByRole('button', { name: 'Artist 1, Artist' })).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Liked Songs, All your liked songs' })).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Playlist 1, Playlist' })).toBeTruthy();
+  });
+
+  it('shelves the compilations apart from the artists, where the server lists them', async () => {
+    const { drawn } = await draw({ compilations: [anAlbum(3)] });
+
+    expect(drawn.getByText('Compilations')).toBeTruthy();
+  });
+
+  it('shelves no compilations where the server does not list them', async () => {
+    const { drawn } = await draw();
+
+    expect(drawn.queryByText('Compilations')).toBeNull();
   });
 
   it('shelves the playlists others shared apart from its own', async () => {

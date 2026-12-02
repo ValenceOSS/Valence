@@ -9,6 +9,7 @@ type TheMusicProps = {
   onMix: (mixId: string) => void;
   onAllAlbums: () => void;
   onAllArtists: () => void;
+  onAllCompilations?: () => void;
   onScrolled?: (isScrolled: boolean) => void;
 };
 

@@ -3,9 +3,15 @@ import {
   correctAlbumRoute,
   correctBookRoute,
   forgetAlbumCorrectionRoute,
+  forgetArtistMatchRoute,
   forgetBookCorrectionRoute,
+  listArtistAliasesRoute,
+  matchArtistRoute,
+  mergeArtistsRoute,
   searchAlbumMatchesRoute,
+  searchArtistMatchesRoute,
   searchBookMatchesRoute,
+  separateArtistAliasRoute,
 } from '@ValenceServer/routes/CorrectionRoute';
 import type { AppContext } from '@ValenceServer/api/AppContext';
 import type { OpenAPIHono } from '@hono/zod-openapi';
@@ -101,6 +107,87 @@ const serveCorrections = (app: OpenAPIHono, context: AppContext): void => {
     return corrected
       ? context.json({ corrected: false }, 200)
       : context.json(refuse('error.common.noSuchAlbum'), 404);
+  });
+
+  app.openapi(listArtistAliasesRoute, async (context) => {
+    if (music === undefined || !(await mayCorrect(context.req.raw.headers))) {
+      return context.json(NOT_FOR_YOU, 404);
+    }
+
+    const names = await music.merges.aliasesOf(context.req.valid('param').artistId);
+
+    return names === null
+      ? context.json(refuse('error.music.noSuchArtist'), 404)
+      : context.json({ names }, 200);
+  });
+
+  app.openapi(mergeArtistsRoute, async (context) => {
+    if (music === undefined || !(await mayCorrect(context.req.raw.headers))) {
+      return context.json(NOT_FOR_YOU, 404);
+    }
+
+    const merged = await music.merges.merge(
+      context.req.valid('param').artistId,
+      context.req.valid('json').artistIds,
+    );
+
+    return merged
+      ? context.json({ merged }, 200)
+      : context.json(refuse('error.music.noSuchArtist'), 404);
+  });
+
+  app.openapi(separateArtistAliasRoute, async (context) => {
+    if (music === undefined || !(await mayCorrect(context.req.raw.headers))) {
+      return context.json(NOT_FOR_YOU, 404);
+    }
+
+    const separated = await music.merges.separate(
+      context.req.valid('param').artistId,
+      context.req.valid('query').name,
+    );
+
+    return separated === null
+      ? context.json(refuse('error.music.noSuchArtist'), 404)
+      : context.json(separated, 200);
+  });
+
+  app.openapi(searchArtistMatchesRoute, async (context) => {
+    if (music === undefined || !(await mayCorrect(context.req.raw.headers))) {
+      return context.json(NOT_FOR_YOU, 404);
+    }
+
+    const { found, refusal } = await findSayingWhy(() =>
+      music.merges.search(context.req.valid('query').q),
+    );
+
+    return refusal === null ? context.json({ matches: found }, 200) : context.json(refusal, 503);
+  });
+
+  app.openapi(matchArtistRoute, async (context) => {
+    if (music === undefined || !(await mayCorrect(context.req.raw.headers))) {
+      return context.json(NOT_FOR_YOU, 404);
+    }
+
+    const matched = await music.merges.match(
+      context.req.valid('param').artistId,
+      context.req.valid('json').musicBrainzId,
+    );
+
+    return matched === null
+      ? context.json(refuse('error.music.noSuchArtist'), 404)
+      : context.json(matched, 200);
+  });
+
+  app.openapi(forgetArtistMatchRoute, async (context) => {
+    if (music === undefined || !(await mayCorrect(context.req.raw.headers))) {
+      return context.json(NOT_FOR_YOU, 404);
+    }
+
+    const matched = await music.merges.match(context.req.valid('param').artistId, null);
+
+    return matched === null
+      ? context.json(refuse('error.music.noSuchArtist'), 404)
+      : context.json(matched, 200);
   });
 };
 

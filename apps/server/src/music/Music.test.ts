@@ -175,6 +175,13 @@ const fakeMusic = () => {
       correct: vi.fn(() => Promise.resolve(false)),
       forget: vi.fn(() => Promise.resolve(false)),
     },
+    merges: {
+      aliasesOf: vi.fn(() => Promise.resolve(null)),
+      merge: vi.fn(() => Promise.resolve(false)),
+      separate: vi.fn(() => Promise.resolve(null)),
+      search: vi.fn(() => Promise.resolve([])),
+      match: vi.fn(() => Promise.resolve(null)),
+    },
     stories: {
       about: vi.fn(() => Promise.resolve({ bio: null, sourceUrl: null, missing: [] })),
       knows: vi.fn(() => false),
@@ -272,6 +279,16 @@ describe('the music routes', () => {
     expect(await response.json()).toEqual({ albums: [ALBUM] });
     expect(context.music.library.listAlbums).toHaveBeenCalledWith(expect.anything(), {
       order: 'recent',
+    });
+  });
+
+  it('list only the compilations where asked', async () => {
+    const me = await listening(context);
+
+    await me.ask('/api/music/albums?compilations=true');
+
+    expect(context.music.library.listAlbums).toHaveBeenCalledWith(expect.anything(), {
+      onlyCompilations: true,
     });
   });
 

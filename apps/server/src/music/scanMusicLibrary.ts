@@ -1,5 +1,6 @@
 import { underAnyOf } from '@ValenceServer/library/underAnyOf';
 import { partsOfCollaboration } from '@ValenceCore/functions/partsOfCollaboration';
+import { partsOfCredit } from '@ValenceCore/functions/partsOfCredit';
 import type { TrackLoudness } from '@ValenceContracts/schemas/Music';
 import { saying } from '@ValenceI18n/saying';
 import type { Said } from '@ValenceI18n/SaidSchema';
@@ -7,6 +8,7 @@ import { basename, dirname } from 'node:path';
 import { isAudioFile } from './isAudioFile';
 import { hasRealWords } from './hasRealWords';
 import { nameKey } from './nameKey';
+import { isVariousArtists, VARIOUS_ARTISTS } from './isVariousArtists';
 import type { ScanResult } from '@ValenceContracts/schemas/Library';
 import type { TrackPicture, TrackTags } from './TrackTags';
 
@@ -117,9 +119,6 @@ type ScanMusicLibraryOptions = {
   isCancelled?: () => boolean;
 };
 
-// oxlint-disable-next-line valence/no-hard-coded-strings -- stored as an artist's name and matched against file tags
-const VARIOUS_ARTISTS = 'Various Artists';
-
 const LYRIC_FILE = /\.(lrc|txt)$/i;
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- stored as an artist's name and matched against file tags
@@ -134,6 +133,22 @@ const UNKNOWN_ARTIST = 'Unknown Artist';
 const stemOf = (path: string): string => path.replace(/\.[^./]+$/, '');
 
 /**
+ * The MusicBrainz id tagged for one of the artists a credit names, where the ids can be told
+ * apart: one id per name, in the same order. A credit read as one name with two ids, such as a
+ * duet's "One & Another", is neither of them, so it gets none.
+ *
+ * @param names - The artists the credit names.
+ * @param musicbrainzIds - The ids tagged beside it.
+ * @param at - Which of the artists.
+ * @returns That artist's id, or nothing.
+ */
+const musicbrainzIdOf = (
+  names: readonly string[],
+  musicbrainzIds: readonly string[],
+  at: number,
+): string | null => (names.length === musicbrainzIds.length ? (musicbrainzIds[at] ?? null) : null);
+
+/**
  * Reads a library of music into artists, albums and tracks.
  *
  * Shaped like the scans that read films and books, and skipping in the same way: a file whose size
@@ -143,9 +158,11 @@ const stemOf = (path: string): string => path.replace(/\.[^./]+$/, '');
  * than its path — artist, album, disc and track number are all there, and more reliably than any
  * folder convention — with the folder standing in for an album's name only where no tag names one.
  *
- * An album belongs to its album artist, or to "Various Artists" where it is marked a compilation,
- * so a record with a guest on every track is still one record. Each track then links to every
- * artist it credits, which is what puts a guest verse on the guest's page too.
+ * An album belongs to its album artist, or to "Various Artists" where it is marked a compilation or
+ * credited to many artists under any of the usual spellings, so a record with a guest on every
+ * track is still one record. Each track then links to every artist it credits, which is what puts a
+ * guest verse on the guest's page too. A MusicBrainz id goes with the artist it was tagged for, so
+ * the same artist credited under another name is still found as one.
  *
  * An album's artwork is read once a scan: the front cover inside the first track that has one, then
  * a cover image in the album's folder. An artist's picture comes from an image beside their albums,
@@ -209,6 +226,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
   });
 
   const artists = new Map<string, KeptArtist>();
+  const identified = new Map<string, KeptArtist>();
   const pictured = new Set<string>();
   const dressed = new Set<string>();
   let added = 0;
@@ -218,7 +236,8 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
 
   const artistNamed = async (name: string, musicbrainzId: string | null): Promise<KeptArtist> => {
     const key = nameKey(name);
-    const known = artists.get(key);
+    const identity = musicbrainzId === null ? null : `${musicbrainzId} ${key}`;
+    const known = identity === null ? artists.get(key) : identified.get(identity);
 
     if (known !== undefined) {
       return known;
@@ -227,6 +246,10 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
     const kept = await store.keepArtist(libraryId, name, musicbrainzId);
 
     artists.set(key, kept);
+
+    if (identity !== null) {
+      identified.set(identity, kept);
+    }
 
     return kept;
   };
@@ -263,16 +286,30 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
 
     try {
       const folder = dirname(file.path);
-      const tagged = tags.isCompilation
-        ? VARIOUS_ARTISTS
-        : (tags.albumArtists[0] ?? tags.artists[0] ?? UNKNOWN_ARTIST);
-      const together = tags.isCompilation
+      const hasAlbumArtist = tags.albumArtists.length > 0;
+      const albumCredit = hasAlbumArtist ? tags.albumArtists : tags.artists;
+      const albumCreditIds = hasAlbumArtist
+        ? tags.albumArtistMusicbrainzIds
+        : tags.artistMusicbrainzIds;
+      const isCompilation =
+        tags.isCompilation ||
+        (albumCredit[0] !== undefined &&
+          isVariousArtists(albumCredit[0], musicbrainzIdOf(albumCredit, albumCreditIds, 0)));
+      const tagged = isCompilation ? VARIOUS_ARTISTS : (albumCredit[0] ?? UNKNOWN_ARTIST);
+      const together = isCompilation
         ? null
         : partsOfCollaboration(tagged, basename(dirname(folder)));
       const albumArtistName = together?.[0] ?? tagged;
+      const creditNames = together === null ? albumCredit : partsOfCredit(tagged);
       const albumArtist = await artistNamed(
         albumArtistName,
-        tags.isCompilation ? null : (tags.artistMusicbrainzIds[0] ?? null),
+        isCompilation
+          ? null
+          : musicbrainzIdOf(
+              creditNames,
+              albumCreditIds,
+              Math.max(creditNames.indexOf(albumArtistName), 0),
+            ),
       );
 
       const album = await store.keepAlbum({
@@ -281,7 +318,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
         title: tags.album ?? basename(folder),
         year: tags.year,
         genres: tags.genres,
-        isCompilation: tags.isCompilation,
+        isCompilation,
         musicbrainzId: tags.albumMusicbrainzId,
         releaseGroupMusicbrainzId: tags.releaseGroupMusicbrainzId,
       });
@@ -292,10 +329,18 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
             ? [albumArtistName]
             : tags.artists
           : [...new Set([...together, ...tags.artists.filter((name) => name !== tagged)])];
-      const artistIds: string[] = [];
+      const artistIds = new Set<string>();
 
-      for (const name of credited) {
-        artistIds.push((await artistNamed(name, null)).id);
+      for (const [at, name] of credited.entries()) {
+        const musicbrainzId =
+          together === null && tags.artists.length > 0
+            ? musicbrainzIdOf(credited, tags.artistMusicbrainzIds, at)
+            : null;
+        const kept = isVariousArtists(name, musicbrainzId)
+          ? await artistNamed(VARIOUS_ARTISTS, null)
+          : await artistNamed(name, musicbrainzId);
+
+        artistIds.add(kept.id);
       }
 
       const worthKeeping = (words: string | null): string | null =>
@@ -307,7 +352,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
       await store.keepTrack({
         libraryId,
         albumId: album.id,
-        artistIds,
+        artistIds: [...artistIds],
         path: file.path,
         sizeBytes: file.sizeBytes,
         modifiedAtMs: file.modifiedAtMs,

@@ -535,6 +535,7 @@ import type { OpenLibraryShelf } from '@ValenceServer/requests/openLibrary/readO
 import { createMusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 import { enrichMusicLibrary } from '@ValenceServer/music/web/enrichMusicLibrary';
 import { createCataloguePictures } from '@ValenceServer/music/web/createCataloguePictures';
+import { createArtistMerges } from '@ValenceServer/music/createArtistMerges';
 import { createAlbumCorrections } from '@ValenceServer/music/web/createAlbumCorrections';
 import { createArtistStories } from '@ValenceServer/music/web/createArtistStories';
 import { createMusicFileSystem } from '@ValenceServer/music/createMusicFileSystem';
@@ -1849,6 +1850,11 @@ const musicServices: MusicServices = {
   mixes: createMixes({ music: musicLibrary, plays: musicPlays }),
   stories: createArtistStories(musicWeb),
   corrections: createAlbumCorrections({ store: musicStore, web: musicWeb, artwork: musicArtwork }),
+  merges: createArtistMerges({
+    store: musicStore,
+    web: musicWeb,
+    readAgain: (libraryId, paths) => jobs.enqueue(READ_AGAIN_JOB, { libraryId, paths }),
+  }),
   pictures: createCataloguePictures({
     directory: join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'found'),
     web: musicWeb,

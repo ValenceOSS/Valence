@@ -159,8 +159,12 @@ If a corrected match is stored against a series, a season added later to the sam
 
 Music is read from tags first, not from paths. Artist, album artist, album, disc number and track number come from the file. The folder only stands in for the album name where no tag names one.
 
-- A record with a guest on every track stays one album, because an album belongs to its album artist. An album marked as a compilation belongs to Various Artists.
+- A record with a guest on every track stays one album, because an album belongs to its album artist. An album marked as a compilation belongs to Various Artists, and so does one credited to `VA`, `Various`, `V.A.`, `<Various Artists>` or MusicBrainz's Various Artists id. Compilations have a place of their own, **Compilations** in the music section, a shelf in the phone app's music and on the television, and Various Artists isn't listed among the artists.
 - Every track is also linked to each artist it credits, so a guest verse appears on the guest's page.
+- One artist is one entry however their name is spelled. Names that differ only in case, accents or spacing are the same artist. Where your files carry MusicBrainz artist ids, as files tagged with MusicBrainz Picard do, a release credited under another name, such as an artist's full name, joins the artist with the same id.
+- A tag written in the wrong encoding can lose a letter, so a name reads as `Chlo�`. Valence files it under the artist whose name it matches, such as `Chloé`. Retagging the file in UTF-8 fixes how it reads everywhere else.
+- Where one artist still shows as two, such as a stage name and a full name with no MusicBrainz ids, open the one to keep and choose **More › Merge artists…**. The other artist's albums, songs and followers move over, and later scans file its name there too. Merged names are listed in the same dialog, where **Separate** makes one an artist of its own again. You need permission to edit titles.
+- **More › Fix match** on an artist's page says which MusicBrainz artist they are. If another artist in the library already carries that MusicBrainz id, the two are merged. **Use metadata from files** forgets the match.
 - If a track has no title tag, the file name is used, with a leading track number such as `01 - ` removed.
 - Album artwork comes from the front cover inside the first track that has one, and otherwise from a cover image in the album folder. An artist picture comes from an image beside their albums.
 - Lyrics come from the tags, or from an `.lrc` or `.txt` file with the same name beside the track. A lyrics file added or changed later is noticed on the next scan.

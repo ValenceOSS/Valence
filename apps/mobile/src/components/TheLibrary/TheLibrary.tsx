@@ -173,6 +173,7 @@ const styles = StyleSheet.create({
  * @param onMix - Told to open a mix Valence made.
  * @param onAllAlbums - Told somebody wants every album.
  * @param onAllArtists - Told somebody wants every artist.
+ * @param onAllCompilations - Told somebody wants every compilation.
  * @param onBook - Told to open a book.
  * @param onRead - Told to carry on reading a book.
  * @param onListen - Told to carry on listening to a book.
@@ -195,6 +196,7 @@ const TheLibrary = ({
   onMix,
   onAllAlbums,
   onAllArtists,
+  onAllCompilations,
   onBook,
   onRead,
   onListen,
@@ -760,6 +762,7 @@ const TheLibrary = ({
             onMix={onMix}
             onAllAlbums={onAllAlbums}
             onAllArtists={onAllArtists}
+            {...(onAllCompilations === undefined ? {} : { onAllCompilations })}
             onScrolled={partScrolled}
           />
         ) : (

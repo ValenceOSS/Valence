@@ -11,6 +11,44 @@ vi.mock('@ValenceClient/music/theMusicPlayer', () => ({
   theMusicPlayer: () => fake.player,
 }));
 
+const { mayEditTitles, opened, matching } = vi.hoisted(() => ({
+  mayEditTitles: { value: false },
+  opened: vi.fn(),
+  matching: vi.fn((_artistId: string, _musicBrainzId: string | null) =>
+    Promise.resolve({ artistId: '00000000-0000-4000-8000-00000000b0b0' }),
+  ),
+}));
+
+vi.mock('@ValenceScreens/music/useMusicNavigation', () => ({
+  useMusicNavigation: () => ({ view: { kind: 'home' }, open: opened }),
+}));
+
+vi.mock('@ValenceClient/admin/matchArtist', () => ({ matchArtist: matching }));
+
+vi.mock('@ValenceClient/admin/searchArtistMatches', () => ({
+  searchArtistMatches: () =>
+    Promise.resolve([
+      {
+        kind: 'artist',
+        musicBrainzId: '00000000-0000-4000-8000-0000000000aa',
+        title: 'Sleep Token',
+        artist: null,
+        disambiguation: 'UK rock band',
+        type: null,
+        year: 2016,
+        coverUrl: null,
+      },
+    ]),
+}));
+
+vi.mock('@ValenceClient/session/useWhatIMayDo', () => ({
+  useWhatIMayDo: () => ({
+    may: (permission: string) => mayEditTitles.value && permission === 'media.override',
+    mayAdminister: false,
+    isLoading: false,
+  }),
+}));
+
 let fake = aFakeMusicPlayer();
 
 const ARTIST_ID = '00000000-0000-4000-8000-00000000a7a7';
@@ -45,6 +83,7 @@ const POPULAR = [aTrack(1), aTrack(2)];
 let requests = answerMusicRequests();
 
 beforeEach(() => {
+  mayEditTitles.value = false;
   fake = aFakeMusicPlayer();
   requests = answerMusicRequests({
     [`/api/music/artists/${ARTIST_ID}`]: {
@@ -58,6 +97,37 @@ beforeEach(() => {
 });
 
 describe('ArtistView', () => {
+  it('offers merging other artists into this one only to somebody who may edit titles', async () => {
+    renderInAnAddress(<ArtistView artistId={ARTIST_ID} />);
+
+    expect(await screen.findByRole('heading', { name: 'Sleep Token' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'More for Sleep Token' })).toBeNull();
+
+    mayEditTitles.value = true;
+    renderInAnAddress(<ArtistView artistId={ARTIST_ID} />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'More for Sleep Token' }));
+
+    expect(await screen.findByRole('menuitem', { name: /Merge artists/u })).toBeInTheDocument();
+  });
+
+  it('fixes which MusicBrainz artist this is, opening the artist it was merged into', async () => {
+    mayEditTitles.value = true;
+    renderInAnAddress(<ArtistView artistId={ARTIST_ID} />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'More for Sleep Token' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Fix match' }));
+    await userEvent.click(await screen.findByRole('button', { name: /UK rock band/u }));
+
+    await waitFor(() => {
+      expect(opened).toHaveBeenCalledWith({
+        kind: 'artist',
+        id: '00000000-0000-4000-8000-00000000b0b0',
+      });
+    });
+    expect(matching).toHaveBeenCalledWith(ARTIST_ID, '00000000-0000-4000-8000-0000000000aa');
+  });
+
   it('names the artist and how much of theirs there is', async () => {
     renderInAnAddress(<ArtistView artistId={ARTIST_ID} />);
 

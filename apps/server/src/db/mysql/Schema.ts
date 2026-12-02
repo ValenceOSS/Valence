@@ -1471,6 +1471,26 @@ const musicArtist = mysqlTable(
   ],
 );
 
+const musicArtistAlias = mysqlTable(
+  'music_artist_alias',
+  {
+    libraryId: identifier('libraryId')
+      .notNull()
+      .references(() => library.id, { onDelete: 'cascade' }),
+    nameKey: varchar('nameKey', { length: 512 }).notNull(),
+    name: mediumtext('name').notNull(),
+    musicbrainzId: mediumtext('musicbrainzId'),
+    artistId: identifier('artistId')
+      .notNull()
+      .references(() => musicArtist.id, { onDelete: 'cascade' }),
+    mergedAt: momentNow('mergedAt').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.libraryId, table.nameKey] }),
+    index('music_artist_alias_artist_idx').on(table.artistId),
+  ],
+);
+
 const musicAlbum = mysqlTable(
   'music_album',
   {
@@ -2533,6 +2553,7 @@ export {
   readingBookmark,
   listeningProgress,
   musicArtist,
+  musicArtistAlias,
   musicAlbum,
   musicTrack,
   musicTrackArtist,

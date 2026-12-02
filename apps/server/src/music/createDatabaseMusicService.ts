@@ -1,6 +1,8 @@
 import { addToGroup } from '@ValenceCore/functions/addToGroup';
 import { IN_ALBUM_ORDER } from '@ValenceServer/music/IN_ALBUM_ORDER';
 import { NamesSchema } from '@ValenceServer/music/NamesSchema';
+import { nameKey } from '@ValenceServer/music/nameKey';
+import { VARIOUS_ARTISTS } from '@ValenceServer/music/isVariousArtists';
 import { takeTurns } from '@ValenceServer/monitor/takeTurns';
 import { albumHasSomethingStillThere } from '@ValenceServer/visibility/albumHasSomethingStillThere';
 import { artistHasSomethingStillThere } from '@ValenceServer/visibility/artistHasSomethingStillThere';
@@ -385,6 +387,8 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
     return [...counted.values()].toSorted((one, other) => one.name.localeCompare(other.name));
   };
 
+  const isAnAct = ne(musicArtist.nameKey, nameKey(VARIOUS_ARTISTS));
+
   return {
     listAlbums: async (viewer, options = {}) => {
       const order = options.order ?? 'recent';
@@ -425,6 +429,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         viewer,
         and(
           chosen.where,
+          options.onlyCompilations === true ? eq(musicAlbum.isCompilation, true) : undefined,
           options.genre === undefined
             ? undefined
             : sql`(select count(*) from ${genre.rows} where ${genre.value} = ${options.genre}) > 0`,
@@ -446,28 +451,31 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
 
       return artistsWhere(
         viewer,
-        options.onlyFavourites === true
-          ? profileId === null
-            ? sql`false`
+        and(
+          isAnAct,
+          options.onlyFavourites === true
+            ? profileId === null
+              ? sql`false`
+              : exists(
+                  db
+                    .select({ one: sql`1` })
+                    .from(favouriteArtist)
+                    .where(
+                      and(
+                        eq(favouriteArtist.artistId, musicArtist.id),
+                        eq(favouriteArtist.profileId, profileId),
+                      ),
+                    ),
+                )
             : exists(
                 db
                   .select({ one: sql`1` })
-                  .from(favouriteArtist)
+                  .from(musicAlbum)
                   .where(
-                    and(
-                      eq(favouriteArtist.artistId, musicArtist.id),
-                      eq(favouriteArtist.profileId, profileId),
-                    ),
+                    and(eq(musicAlbum.artistId, musicArtist.id), albumHasSomethingStillThere(db)),
                   ),
-              )
-          : exists(
-              db
-                .select({ one: sql`1` })
-                .from(musicAlbum)
-                .where(
-                  and(eq(musicAlbum.artistId, musicArtist.id), albumHasSomethingStillThere(db)),
-                ),
-            ),
+              ),
+        ),
         [asc(musicArtist.sortName), asc(musicArtist.id)],
         options.limit ?? 500,
         options.offset ?? 0,
@@ -756,7 +764,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         ),
         artistsWhere(
           viewer,
-          containsInsensitively(musicArtist.name, like),
+          and(isAnAct, containsInsensitively(musicArtist.name, like)),
           [asc(sql`length(${musicArtist.name})`)],
           SEARCH_LIMIT,
         ),

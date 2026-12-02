@@ -71,6 +71,7 @@ import { fetchPreTranscoding } from '@ValenceClient/admin/fetchPreTranscoding';
 import { fetchEmailSetup } from '@ValenceClient/admin/fetchEmailSetup';
 import { fetchEverybodysShares } from '@ValenceClient/sharing/fetchShares';
 import { readWholeLibrary } from '@ValenceClient/library/readWholeLibrary';
+import { readArtistAliases } from '@ValenceClient/admin/readArtistAliases';
 import type { JobRunQuery } from '@ValenceContracts/schemas/JobRun';
 import type { LogFacetsQuery, LogHistogramQuery, LogQuery } from '@ValenceContracts/schemas/Log';
 import type { ResourceSampleRange } from '@ValenceContracts/schemas/ResourceSample';
@@ -487,6 +488,18 @@ const albums = () =>
   queryOptions({
     queryKey: [...ADMIN, 'albums'],
     queryFn: () => fetchAlbums('title', MOST_ALBUMS_LISTED),
+  });
+
+/**
+ * The names merged into an artist, which every scan files under it.
+ *
+ * @param artistId - The artist.
+ * @returns The query.
+ */
+const artistAliases = (artistId: string) =>
+  queryOptions({
+    queryKey: [...ADMIN, 'artistAliases', artistId],
+    queryFn: () => readArtistAliases(artistId),
   });
 
 /**
@@ -988,6 +1001,7 @@ const backups = () =>
   });
 
 const adminQueries = {
+  artistAliases,
   titleMetadata,
   titleHistory,
   matchPreview,

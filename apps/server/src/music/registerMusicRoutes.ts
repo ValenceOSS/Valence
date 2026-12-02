@@ -108,12 +108,13 @@ const registerMusicRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    const { order, limit, offset } = context.req.valid('query');
+    const { order, compilations, limit, offset } = context.req.valid('query');
 
     return context.json(
       {
         albums: await music.library.listAlbums(viewer, {
           ...(order === undefined ? {} : { order }),
+          ...(compilations === undefined ? {} : { onlyCompilations: compilations }),
           ...(limit === undefined ? {} : { limit }),
           ...(offset === undefined ? {} : { offset }),
         }),

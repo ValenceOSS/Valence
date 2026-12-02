@@ -41,6 +41,17 @@ describe('fetchMusic', () => {
     expect(fetchMock).toHaveBeenCalledWith('/api/music/albums?order=recent', expect.anything());
   });
 
+  it('asks for only the compilations where told to', async () => {
+    answerWith({ albums: [] });
+
+    await fetchAlbums('title', undefined, undefined, true);
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/music/albums?order=title&compilations=true',
+      expect.anything(),
+    );
+  });
+
   it('asks for only the followed artists where told to', async () => {
     answerWith({ artists: [] });
 

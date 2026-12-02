@@ -4476,7 +4476,7 @@ const ENGLISH = {
   'screens.adminArea.coreMap.performance': 'Performance cores',
   'screens.adminArea.correctionPicker.itWillSayWhatItsFiles':
     'It will use the details from its files after the next scan.',
-  'screens.adminArea.correctionPicker.useWhatTheFilesSay': 'Use details from the files',
+  'screens.adminArea.correctionPicker.useWhatTheFilesSay': 'Use metadata from files',
   'screens.adminArea.customHeadersCard.addHeader': 'Add header',
   'screens.adminArea.customHeadersCard.aNameIsLettersNumbersAndDashes':
     'A name is letters, numbers and dashes, and can’t be one Valence sets itself, such as Content-Type. Neither part can hold a line break.',
@@ -8358,11 +8358,17 @@ const ENGLISH = {
   'screens.music.playlistGroupFor.addedToName': 'Added to {name}',
   'screens.musicHome.musicFeature.newestInYourLibrary': 'Newest in your library',
   'screens.musicMiniPlayer.stopAndClose': 'Stop and close',
+  'screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists':
+    'Albums marked as compilations, or credited to Various Artists, appear here.',
+  'screens.musicPage.albumsView.noCompilationsYet': 'No compilations yet',
   'screens.musicPage.albumsView.readingYourAlbums': 'Loading your albums',
   'screens.musicPage.albumView.nothingOnThisAlbumYouCan': 'No playable tracks on this album',
   'screens.musicPage.albumView.readingTheAlbum': 'Loading album',
   'screens.musicPage.albumView.thisAlbumCouldNotBeRead': 'Couldn’t load this album.',
   'screens.musicPage.artistsView.readingYourArtists': 'Loading your artists',
+  'screens.musicPage.artistView.choosingOneInYourLibraryMerges':
+    'Choosing one already in your library merges the two.',
+  'screens.musicPage.artistView.mergeArtists': 'Merge artists…',
   'screens.musicPage.artistView.nothingOfTheirsYouCanHear': 'No playable tracks by this artist',
   'screens.musicPage.artistView.readingTheArtist': 'Loading artist',
   'screens.musicPage.artistView.songsByName': 'Songs by {name}',
@@ -8378,6 +8384,18 @@ const ENGLISH = {
   'screens.musicPage.likedView.shuffleLikedSongs': 'Shuffle Liked Songs',
   'screens.musicPage.likedView.songsYouLikeWillBeHere': 'Songs you like will appear here',
   'screens.musicPage.likedView.yourLikedSongsCouldNotBeRead': 'Couldn’t load your liked songs.',
+  'screens.musicPage.mergeArtistsDialog.alsoCreditedAs': 'Also credited as',
+  'screens.musicPage.mergeArtistsDialog.merge': 'Merge',
+  'screens.musicPage.mergeArtistsDialog.mergeIntoName': 'Merge into {name}',
+  'screens.musicPage.mergeArtistsDialog.nameIsSeparated':
+    '{name} is being separated. Its songs are being read again.',
+  'screens.musicPage.mergeArtistsDialog.noArtistsMatch': 'No artists match.',
+  'screens.musicPage.mergeArtistsDialog.searchArtists': 'Search artists',
+  'screens.musicPage.mergeArtistsDialog.searchForTheOtherArtist': 'Search for the other artist.',
+  'screens.musicPage.mergeArtistsDialog.separate': 'Separate',
+  'screens.musicPage.mergeArtistsDialog.separateName': 'Separate {name}',
+  'screens.musicPage.mergeArtistsDialog.theirAlbumsSongsAndFollowersMove':
+    'Their albums, songs and followers move here, and later scans file their names here too.',
   'screens.musicPage.musicHome.madeForName': 'Made for {name}',
   'screens.musicPage.musicHome.readingYourMusic': 'Loading your music',
   'screens.musicPage.musicHome.recentlyPlayed': 'Recently played',

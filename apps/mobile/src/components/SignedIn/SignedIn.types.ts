@@ -26,6 +26,7 @@ type AKindOfPage =
   | { kind: 'liked' }
   | { kind: 'mix'; mixId: string }
   | { kind: 'albums' }
+  | { kind: 'compilations' }
   | { kind: 'artists' }
   | { kind: 'television'; code: string; askedFrom: string | null }
   | { kind: 'book'; bookId: string }

@@ -1,47 +1,9 @@
-import { z } from 'zod';
 import { searchSayingWhy } from '@ValenceClient/admin/searchSayingWhy';
 import { BookMatchListSchema } from '@ValenceContracts/schemas/BookMatch';
-import { MusicCatalogueHitSchema } from '@ValenceContracts/schemas/MediaRequest';
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
+import { MusicMatchListSchema } from '@ValenceClient/admin/MusicMatchListSchema';
+import { sendCorrection } from '@ValenceClient/admin/sendCorrection';
 import type { BookMatch } from '@ValenceContracts/schemas/BookMatch';
 import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
-import { say } from '@ValenceI18n/say';
-
-const AlbumMatchListSchema = z.object({ matches: z.array(MusicCatalogueHitSchema) });
-
-const NOT_SENT = say('common.theServerCouldNotBeReached');
-
-/**
- * Sends a correction and says what went wrong with it, where anything did.
- *
- * @param path - Where the correction goes.
- * @param method - Whether it is made or forgotten.
- * @param body - What is chosen, where anything is.
- * @returns Nothing where it was taken, or why it was not.
- */
-const send = async (path: string, method: string, body?: object): Promise<string | null> => {
-  const response = await fetch(path, {
-    method,
-    credentials: 'same-origin',
-    ...(body === undefined
-      ? {}
-      : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
-  }).catch(() => null);
-
-  if (response === null) {
-    return NOT_SENT;
-  }
-
-  if (response.ok) {
-    return null;
-  }
-
-  const said = RefusalSchema.safeParse(await response.json().catch(() => null));
-
-  return said.success
-    ? said.data.error
-    : say('client.admin.fetchCorrections.thatCouldNotBeChanged');
-};
 
 /**
  * Searches Open Library for what a book in the library really is.
@@ -63,7 +25,7 @@ const searchBookMatches = (query: string): Promise<BookMatch[] | { problem: stri
  * @returns Nothing where it was corrected, or why it was not.
  */
 const correctBook = (bookId: string, openLibraryId: number): Promise<string | null> =>
-  send(`/api/admin/books/${bookId}/match`, 'POST', { openLibraryId });
+  sendCorrection(`/api/admin/books/${bookId}/match`, 'POST', { openLibraryId });
 
 /**
  * Goes back to what a book's own file says it is, from the next scan.
@@ -72,7 +34,7 @@ const correctBook = (bookId: string, openLibraryId: number): Promise<string | nu
  * @returns Nothing where it was forgotten, or why it was not.
  */
 const forgetBookCorrection = (bookId: string): Promise<string | null> =>
-  send(`/api/admin/books/${bookId}/match`, 'DELETE');
+  sendCorrection(`/api/admin/books/${bookId}/match`, 'DELETE');
 
 /**
  * Searches MusicBrainz for what record an album in the library really is.
@@ -83,7 +45,7 @@ const forgetBookCorrection = (bookId: string): Promise<string | null> =>
 const searchAlbumMatches = (query: string): Promise<MusicCatalogueHit[] | { problem: string }> =>
   searchSayingWhy(
     `/api/admin/music/albums/matches?${new URLSearchParams({ q: query }).toString()}`,
-    AlbumMatchListSchema,
+    MusicMatchListSchema,
   );
 
 /**
@@ -94,7 +56,7 @@ const searchAlbumMatches = (query: string): Promise<MusicCatalogueHit[] | { prob
  * @returns Nothing where it was corrected, or why it was not.
  */
 const correctAlbum = (albumId: string, chosen: MusicCatalogueHit): Promise<string | null> =>
-  send(`/api/admin/music/albums/${albumId}/match`, 'POST', {
+  sendCorrection(`/api/admin/music/albums/${albumId}/match`, 'POST', {
     releaseGroupId: chosen.musicBrainzId,
     title: chosen.title,
     artist: chosen.artist,
@@ -107,7 +69,7 @@ const correctAlbum = (albumId: string, chosen: MusicCatalogueHit): Promise<strin
  * @returns Nothing where it was forgotten, or why it was not.
  */
 const forgetAlbumCorrection = (albumId: string): Promise<string | null> =>
-  send(`/api/admin/music/albums/${albumId}/match`, 'DELETE');
+  sendCorrection(`/api/admin/music/albums/${albumId}/match`, 'DELETE');
 
 export {
   correctAlbum,

@@ -49,7 +49,7 @@ describe('musicView', () => {
   });
 
   it('reads and writes the pages of the library', () => {
-    for (const kind of ['albums', 'artists', 'playlists'] as const) {
+    for (const kind of ['albums', 'compilations', 'artists', 'playlists'] as const) {
       expect(readMusicView(writeMusicView({ kind }))).toEqual({ kind });
     }
   });

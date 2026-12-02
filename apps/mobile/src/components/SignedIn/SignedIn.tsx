@@ -750,6 +750,9 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
           onAllArtists={() => {
             open({ kind: 'artists' });
           }}
+          onAllCompilations={() => {
+            open({ kind: 'compilations' });
+          }}
           onBook={(bookId) => {
             open({ kind: 'book', bookId });
           }}

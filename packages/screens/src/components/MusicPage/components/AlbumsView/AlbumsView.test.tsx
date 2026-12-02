@@ -53,6 +53,21 @@ describe('AlbumsView', () => {
     expect(fetched).toHaveBeenCalledWith(expect.stringContaining('order=title'));
   });
 
+  it('shows only the compilations, under their own name, where asked', async () => {
+    renderInAnAddress(<AlbumsView onlyCompilations />);
+
+    expect(await screen.findByRole('region', { name: 'Compilations' })).toBeInTheDocument();
+    expect(fetched).toHaveBeenCalledWith(expect.stringContaining('compilations=true'));
+  });
+
+  it('says so where there are no compilations', async () => {
+    vi.stubGlobal('fetch', answerMusicRequests({ '/api/music/albums': { albums: [] } }));
+
+    renderInAnAddress(<AlbumsView onlyCompilations />);
+
+    expect(await screen.findByText('No compilations yet')).toBeInTheDocument();
+  });
+
   it('says so where there are none', async () => {
     vi.stubGlobal('fetch', answerMusicRequests({ '/api/music/albums': { albums: [] } }));
 
