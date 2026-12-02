@@ -1,5 +1,6 @@
 import { underAnyOf } from '@ValenceServer/library/underAnyOf';
 import { partsOfCollaboration } from '@ValenceCore/functions/partsOfCollaboration';
+import { partsOfCredit } from '@ValenceCore/functions/partsOfCredit';
 import type { TrackLoudness } from '@ValenceContracts/schemas/Music';
 import { saying } from '@ValenceI18n/saying';
 import type { Said } from '@ValenceI18n/SaidSchema';
@@ -299,9 +300,16 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
         ? null
         : partsOfCollaboration(tagged, basename(dirname(folder)));
       const albumArtistName = together?.[0] ?? tagged;
+      const creditNames = together === null ? albumCredit : partsOfCredit(tagged);
       const albumArtist = await artistNamed(
         albumArtistName,
-        isCompilation ? null : musicbrainzIdOf(together ?? albumCredit, albumCreditIds, 0),
+        isCompilation
+          ? null
+          : musicbrainzIdOf(
+              creditNames,
+              albumCreditIds,
+              Math.max(creditNames.indexOf(albumArtistName), 0),
+            ),
       );
 
       const album = await store.keepAlbum({

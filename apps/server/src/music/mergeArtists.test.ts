@@ -149,6 +149,25 @@ describe('mergeArtists', { timeout: STARTING_POSTGRES_MS }, () => {
     ).resolves.toEqual([{ musicbrainzId: 'grey-id' }]);
   });
 
+  it('keeps no id from a joint credit, since it belongs to only one of the artists it names', async () => {
+    const { db } = await aHousehold();
+    const store = createDatabaseMusicStore(db);
+    const kept = await store.keepArtist('music', 'Another', null);
+    const joint = await store.keepArtist('music', 'One & Another', 'one-id');
+
+    await mergeArtists(db, kept.id, [joint.id]);
+
+    await expect(
+      db
+        .select({ musicbrainzId: musicArtist.musicbrainzId })
+        .from(musicArtist)
+        .where(eq(musicArtist.id, kept.id)),
+    ).resolves.toEqual([{ musicbrainzId: null }]);
+    await expect(
+      db.select({ musicbrainzId: musicArtistAlias.musicbrainzId }).from(musicArtistAlias),
+    ).resolves.toEqual([{ musicbrainzId: null }]);
+  });
+
   it('merges nothing where an artist is missing, in another library or the one kept', async () => {
     const { db } = await aHousehold();
     const store = createDatabaseMusicStore(db);

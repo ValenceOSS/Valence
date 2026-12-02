@@ -387,6 +387,27 @@ describe('scanMusicLibrary', () => {
     ]);
   });
 
+  it('gives the artist a collaboration is filed under their own id, not the first one tagged', async () => {
+    const { store } = memoryStore();
+    const track = '/music/Another/Together/01.flac';
+
+    await scanMusicLibrary({
+      libraryId: 'lib',
+      root: '/music',
+      store,
+      artwork: keptArtwork(),
+      files: filesWith([fileAt(track)], {
+        [track]: tagsFor({
+          albumArtists: ['One & Another'],
+          albumArtistMusicbrainzIds: ['one', 'another'],
+          artists: ['One & Another'],
+        }),
+      }),
+    });
+
+    expect(store.keepArtist.mock.calls[0]).toEqual(['lib', 'Another', 'another']);
+  });
+
   it('does not take the track artist’s id for an album artist tagged without one', async () => {
     const { store } = memoryStore();
     const track = `${ALBUM}/01.flac`;

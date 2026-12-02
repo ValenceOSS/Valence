@@ -8,12 +8,14 @@ import {
   musicTrackArtist,
 } from '#dialect/Schema';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { partsOfCredit } from '@ValenceCore/functions/partsOfCredit';
 
 /**
  * Folds other artists into one, for an administrator who knows they are the same: their albums,
  * their credits and who follows them all become the one artist's, an album both have under the same
  * title becomes one album, and each name folded in is remembered, with its MusicBrainz id, so a
- * scan files it under the one artist from then on.
+ * scan files it under the one artist from then on. A joint credit such as "One & Another" passes on
+ * no id, since the one it was tagged with belongs to only one of the artists it names.
  *
  * @param db - The database.
  * @param artistId - The artist the others become.
@@ -48,6 +50,9 @@ const mergeArtists = async (
   if (others.length !== wanted.length) {
     return false;
   }
+
+  const ownIdOf = (other: (typeof others)[number]): string | null =>
+    partsOfCredit(other.name).length === 1 ? other.musicbrainzId : null;
 
   await db.transaction(async (tx) => {
     const theirAlbums = await tx
@@ -145,12 +150,12 @@ const mergeArtists = async (
         libraryId: kept.libraryId,
         nameKey: other.nameKey,
         name: other.name,
-        musicbrainzId: other.musicbrainzId,
+        musicbrainzId: ownIdOf(other),
         artistId,
       })),
     );
 
-    const adopted = others.find((other) => other.musicbrainzId !== null)?.musicbrainzId ?? null;
+    const adopted = others.map(ownIdOf).find((id) => id !== null) ?? null;
 
     if (kept.musicbrainzId === null && adopted !== null) {
       await tx
