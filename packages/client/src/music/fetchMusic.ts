@@ -37,14 +37,20 @@ const PICKS_FROM = 1000;
  *   first.
  * @param limit - How many at most, where more than the server's usual are wanted.
  * @param offset - How many to skip, for a later page.
+ * @param onlyCompilations - Whether only compilations are wanted, the albums of many artists.
  * @returns The albums.
  */
 const fetchAlbums = async (
   order: AlbumOrder = 'recent',
   limit?: number,
   offset?: number,
+  onlyCompilations = false,
 ): Promise<MusicAlbum[]> => {
   const query = new URLSearchParams({ order });
+
+  if (onlyCompilations) {
+    query.set('compilations', 'true');
+  }
 
   if (limit !== undefined) {
     query.set('limit', limit.toString());

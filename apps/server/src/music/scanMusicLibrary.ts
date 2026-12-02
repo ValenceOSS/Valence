@@ -7,7 +7,7 @@ import { basename, dirname } from 'node:path';
 import { isAudioFile } from './isAudioFile';
 import { hasRealWords } from './hasRealWords';
 import { nameKey } from './nameKey';
-import { isVariousArtists } from './isVariousArtists';
+import { isVariousArtists, VARIOUS_ARTISTS } from './isVariousArtists';
 import type { ScanResult } from '@ValenceContracts/schemas/Library';
 import type { TrackPicture, TrackTags } from './TrackTags';
 
@@ -117,9 +117,6 @@ type ScanMusicLibraryOptions = {
   onProgress?: (processed: number, total: number) => void;
   isCancelled?: () => boolean;
 };
-
-// oxlint-disable-next-line valence/no-hard-coded-strings -- stored as an artist's name and matched against file tags
-const VARIOUS_ARTISTS = 'Various Artists';
 
 const LYRIC_FILE = /\.(lrc|txt)$/i;
 

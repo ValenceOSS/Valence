@@ -11,6 +11,12 @@ vi.mock('@ValenceClient/music/theMusicPlayer', () => ({
   theMusicPlayer: () => fake.player,
 }));
 
+const { opened } = vi.hoisted(() => ({ opened: vi.fn() }));
+
+vi.mock('@ValenceScreens/music/useMusicNavigation', () => ({
+  useMusicNavigation: () => ({ view: { kind: 'home' }, open: opened }),
+}));
+
 let fake = aFakeMusicPlayer();
 
 const ALBUM_ID = '00000000-0000-4000-8000-00000000a1b1';
@@ -47,6 +53,35 @@ describe('AlbumView', () => {
     expect(screen.getAllByRole('button', { name: 'Sleep Token' }).length).toBeGreaterThan(0);
     expect(screen.getByText('· 2025')).toBeInTheDocument();
     expect(screen.getByText('· 2 songs')).toBeInTheDocument();
+  });
+
+  it('opens the artist an album is by', async () => {
+    renderInAnAddress(<AlbumView albumId={ALBUM_ID} />);
+
+    await userEvent.click((await screen.findAllByRole('button', { name: 'Sleep Token' }))[0]!);
+
+    expect(opened).toHaveBeenLastCalledWith({ kind: 'artist', id: ALBUM.artist.id });
+  });
+
+  it('opens the compilations from a compilation’s Various Artists', async () => {
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        [`/api/music/albums/${ALBUM_ID}`]: {
+          album: {
+            ...ALBUM,
+            isCompilation: true,
+            artist: { ...ALBUM.artist, name: 'Various Artists' },
+          },
+          tracks: TRACKS,
+        },
+      }),
+    );
+    renderInAnAddress(<AlbumView albumId={ALBUM_ID} />);
+
+    await userEvent.click((await screen.findAllByRole('button', { name: 'Various Artists' }))[0]!);
+
+    expect(opened).toHaveBeenLastCalledWith({ kind: 'compilations' });
   });
 
   it('says how much room the album takes, and marks it explicit where its songs are', async () => {

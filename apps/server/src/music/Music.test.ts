@@ -282,6 +282,16 @@ describe('the music routes', () => {
     });
   });
 
+  it('list only the compilations where asked', async () => {
+    const me = await listening(context);
+
+    await me.ask('/api/music/albums?compilations=true');
+
+    expect(context.music.library.listAlbums).toHaveBeenCalledWith(expect.anything(), {
+      onlyCompilations: true,
+    });
+  });
+
   it('read an album with its tracks, and say when there is no such album', async () => {
     const me = await listening(context);
 

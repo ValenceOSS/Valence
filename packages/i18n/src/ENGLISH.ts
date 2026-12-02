@@ -8358,6 +8358,9 @@ const ENGLISH = {
   'screens.music.playlistGroupFor.addedToName': 'Added to {name}',
   'screens.musicHome.musicFeature.newestInYourLibrary': 'Newest in your library',
   'screens.musicMiniPlayer.stopAndClose': 'Stop and close',
+  'screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists':
+    'Albums marked as compilations, or credited to Various Artists, appear here.',
+  'screens.musicPage.albumsView.noCompilationsYet': 'No compilations yet',
   'screens.musicPage.albumsView.readingYourAlbums': 'Loading your albums',
   'screens.musicPage.albumView.nothingOnThisAlbumYouCan': 'No playable tracks on this album',
   'screens.musicPage.albumView.readingTheAlbum': 'Loading album',

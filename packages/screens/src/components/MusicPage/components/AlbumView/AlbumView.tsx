@@ -86,7 +86,11 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
               hasTooltip={false}
               className="font-semibold text-text"
               onClick={() => {
-                open({ kind: 'artist', id: album.artist.id });
+                open(
+                  album.isCompilation
+                    ? { kind: 'compilations' }
+                    : { kind: 'artist', id: album.artist.id },
+                );
               }}
             >
               {album.artist.name}

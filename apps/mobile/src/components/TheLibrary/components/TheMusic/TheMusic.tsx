@@ -1,4 +1,5 @@
 import { Heart, ListMusic, MusicNote, Plus, Sparkles, User } from '@keyline-icons/react-native';
+import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { StyleSheet, View } from 'react-native';
@@ -55,6 +56,7 @@ const styles = StyleSheet.create({
  * @param onPlaylist - Told to open a playlist.
  * @param onAllAlbums - Told somebody wants every album, not only the latest.
  * @param onAllArtists - Told somebody wants every artist, not only the first few.
+ * @param onAllCompilations - Told somebody wants every compilation, not only the latest.
  * @param onLiked - Told to open the songs this profile has liked.
  * @param onMix - Told to open a mix Valence made.
  * @param onScrolled - Told whether it has been scrolled from its top.
@@ -68,6 +70,7 @@ const TheMusic = ({
   onMix,
   onAllAlbums,
   onAllArtists,
+  onAllCompilations,
   onScrolled,
 }: TheMusicProps) => {
   const askAboutAnAlbum = useAskAboutAnAlbum(onPlaylist);
@@ -77,6 +80,11 @@ const TheMusic = ({
   const [filter, setFilter] = useState<Filter>('all');
   const albums = useQuery(musicQueries.albums('recent'));
   const artists = useQuery(musicQueries.artists());
+  const hasCompilations = useServerHas('music.compilations') === true;
+  const compilations = useQuery({
+    ...musicQueries.albums('recent', true),
+    enabled: hasCompilations,
+  });
   const playlists = useQuery(musicQueries.playlists());
   const liked = useQuery(musicQueries.liked());
   const mixes = useQuery(musicQueries.mixes());
@@ -282,6 +290,28 @@ const TheMusic = ({
                 isRound
                 onPress={() => {
                   onArtist(artist.id);
+                }}
+              />
+            ))}
+          </AShelf>
+        )}
+
+        {!hasCompilations || (compilations.data ?? []).length === 0 || !shows('albums') ? null : (
+          <AShelf
+            title={say('client.requests.releaseTypeNames.compilations')}
+            {...(onAllCompilations === undefined ? {} : { onSeeAll: onAllCompilations })}
+          >
+            {(compilations.data ?? []).slice(0, RECENT).map((album) => (
+              <AMusicTile
+                key={album.id}
+                side={BIG}
+                title={album.title}
+                artwork={album.hasArtwork ? onThisServer(albumArtworkUrl(album.id)) : null}
+                onPress={() => {
+                  onAlbum(album.id);
+                }}
+                onLongPress={() => {
+                  askAboutAnAlbum(album);
                 }}
               />
             ))}

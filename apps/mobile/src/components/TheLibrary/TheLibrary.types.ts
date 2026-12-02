@@ -12,6 +12,7 @@ type TheLibraryProps = {
   onMix: (mixId: string) => void;
   onAllAlbums: () => void;
   onAllArtists: () => void;
+  onAllCompilations?: () => void;
   onBook: (bookId: string) => void;
   onRead: (bookId: string) => void;
   onListen: (bookId: string) => void;

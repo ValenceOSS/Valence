@@ -32997,6 +32997,16 @@
     "context": "The label of the button on the small music player shown on other pages that stops the music and puts the player away (from `MusicMiniPlayer`)."
   },
   {
+    "handler": "screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists",
+    "text": "Albums marked as compilations, or credited to Various Artists, appear here.",
+    "context": "Line under the title of the Compilations page in the music section when the library has none."
+  },
+  {
+    "handler": "screens.musicPage.albumsView.noCompilationsYet",
+    "text": "No compilations yet",
+    "context": "Title of the Compilations page in the music section when the library has none."
+  },
+  {
     "handler": "screens.musicPage.albumsView.readingYourAlbums",
     "text": "앨범 불러오는 중",
     "context": "The label of a skeleton in the albums view in the music page."
