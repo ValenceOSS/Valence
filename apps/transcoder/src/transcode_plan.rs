@@ -422,6 +422,13 @@ pub struct SessionSpec {
     /// than as an error. See [`crate::device_decode::device_decodes`].
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source_pixel_format: Option<String>,
+    /// The graphics device the picture is decoded on, once the session has been given one.
+    ///
+    /// Not sent by the server: the media service settles it when it places the session, so the
+    /// decoder asked about is that device's, and a refusal on another card is not held against it.
+    /// Absent means any device this machine has, whichever refused.
+    #[serde(skip)]
+    pub decoded_on: Option<String>,
     /// The ceiling to encode under should a copy turn out to be impossible, where the server
     /// worked one out.
     ///
@@ -688,6 +695,19 @@ impl SessionSpec {
     #[must_use]
     pub fn decodes_on_a_device(&self) -> bool {
         crate::device_decode::device_decodes(
+            self.decoded_on.as_deref(),
+            Some(self.hardware_accel),
+            self.source_video_codec.as_deref(),
+            self.source_pixel_format.as_deref(),
+        )
+    }
+
+    /// Whether every graphics device this machine has can decode this session's source picture,
+    /// which is what its address is reckoned from, so the address is the same before the session
+    /// is placed on a device as after.
+    fn decodes_on_every_device(&self) -> bool {
+        crate::device_decode::device_decodes(
+            None,
             Some(self.hardware_accel),
             self.source_video_codec.as_deref(),
             self.source_pixel_format.as_deref(),
@@ -714,7 +734,7 @@ impl SessionSpec {
         hasher.update(format!("{:?}", self.source_size).as_bytes());
         hasher.update(format!("{:?}", self.container).as_bytes());
 
-        if !self.decodes_on_a_device() {
+        if !self.decodes_on_every_device() {
             hasher.update(b"decoded by the processor");
         }
         self.hash_track(&mut hasher);
@@ -771,7 +791,7 @@ impl SessionSpec {
         hasher.update(format!("{:?}", self.source_size).as_bytes());
         hasher.update(format!("{:?}", self.container).as_bytes());
 
-        if !self.decodes_on_a_device() {
+        if !self.decodes_on_every_device() {
             hasher.update(b"decoded by the processor");
         }
         self.hash_track(&mut hasher);
@@ -3538,6 +3558,7 @@ mod tests {
             container: SegmentContainer::Fmp4,
             source_video_codec: None,
             source_pixel_format: None,
+            decoded_on: None,
             fallback_bitrate_kbps: None,
             track: Track::Both,
             source_range: None,

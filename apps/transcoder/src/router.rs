@@ -1185,7 +1185,7 @@ async fn read_picture_format(state: &AppState, spec: &mut SessionSpec) {
     ) && spec.hardware_accel.pipeline().is_some()
         && spec.source_pixel_format.is_none();
     let may_not_be_decodable = spec.source_video_codec.as_deref().is_none_or(|codec| {
-        codec == "h264" || crate::device_decode::refuses_any(Some(spec.hardware_accel), codec)
+        codec == "h264" || crate::device_decode::refuses_any(None, Some(spec.hardware_accel), codec)
     });
 
     if !decodes_on_a_device || !may_not_be_decodable {
@@ -1198,8 +1198,12 @@ async fn read_picture_format(state: &AppState, spec: &mut SessionSpec) {
         return;
     };
 
-    if !crate::device_decode::device_decodes(Some(spec.hardware_accel), Some(&codec), Some(&format))
-    {
+    if !crate::device_decode::device_decodes(
+        None,
+        Some(spec.hardware_accel),
+        Some(&codec),
+        Some(&format),
+    ) {
         tracing::info!(
             target: "session",
             "{} is {codec} {format}, which a graphics chip cannot decode, so the processor decodes it",
@@ -2139,7 +2143,7 @@ async fn start_preview(
         Err(failure) => return error(StatusCode::BAD_REQUEST, &failure.to_string()),
     };
 
-    let Some(video) = decoded_video(&probe, &path, &mut request.hardware_accel) else {
+    let Some(video) = decoded_video(&probe, &path, &config, &mut request.hardware_accel) else {
         return error(StatusCode::BAD_REQUEST, "That file has no video stream.");
     };
 
@@ -3177,9 +3181,11 @@ fn draw_in_the_background(
 fn decodes_on_a_device(
     video: &crate::media::VideoStream,
     input_path: &Path,
+    device: &str,
     accel: Option<HardwareAccel>,
 ) -> bool {
     let decodes = crate::device_decode::device_decodes(
+        Some(device),
         accel,
         Some(video.codec.as_str()),
         video.pixel_format.as_deref(),
@@ -3199,7 +3205,8 @@ fn decodes_on_a_device(
 }
 
 /// A probed file's picture, with the backend to draw a preview or a sheet of it settled: the one
-/// asked for where a graphics chip can decode the picture, and the processor where it cannot.
+/// asked for where the configured graphics chip can decode the picture, and the processor where it
+/// cannot.
 ///
 /// # Returns
 ///
@@ -3207,11 +3214,12 @@ fn decodes_on_a_device(
 fn decoded_video<'probe>(
     probe: &'probe crate::media::MediaProbe,
     input_path: &Path,
+    config: &crate::session::SessionConfig,
     asked: &mut Option<HardwareAccel>,
 ) -> Option<&'probe crate::media::VideoStream> {
     let video = probe.video.as_ref()?;
 
-    if !decodes_on_a_device(video, input_path, *asked) {
+    if !decodes_on_a_device(video, input_path, &config.device, *asked) {
         *asked = Some(HardwareAccel::None);
     }
 
@@ -3310,14 +3318,13 @@ async fn start_trickplay(
         Err(failure) => return error(StatusCode::BAD_REQUEST, &failure.to_string()),
     };
 
-    let Some(video) = decoded_video(&probe, &path, &mut request.hardware_accel) else {
+    let config = state.registry.config();
+    let Some(video) = decoded_video(&probe, &path, config, &mut request.hardware_accel) else {
         return error(StatusCode::BAD_REQUEST, "That file has no video stream.");
     };
 
-    let config = state.registry.config();
     let capabilities = detect_capabilities(&config.ffmpeg, &config.device).await;
     let source = sheet_source(video, probe.duration_seconds);
-
     let accel = sheet_accel(&capabilities, &request, &source);
 
     if !request.wait {

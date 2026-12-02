@@ -216,6 +216,7 @@ fn burn_in_spec(path: &Path, subtitle_index: u32, accel: HardwareAccel) -> Sessi
         container: SegmentContainer::default(),
         source_video_codec: None,
         source_pixel_format: None,
+        decoded_on: None,
         fallback_bitrate_kbps: None,
         track: Track::Both,
         source_range: None,

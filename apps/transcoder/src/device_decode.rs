@@ -15,6 +15,7 @@
 //! not decode goes to the processor like a shape no decoder takes.
 
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{LazyLock, PoisonError, RwLock};
 
 use serde::{Deserialize, Serialize};
@@ -106,40 +107,63 @@ pub struct VerifiedDecoder {
     pub reason: Option<String>,
 }
 
-/// The codecs and depths a backend on this machine would not decode, once it has been asked.
-static REFUSED: LazyLock<RwLock<Vec<VerifiedDecoder>>> = LazyLock::new(|| RwLock::new(Vec::new()));
+/// What a backend on one graphics device would not decode.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Refusal {
+    /// The device it was asked on, as the backends are pointed at it.
+    device: String,
+    answer: VerifiedDecoder,
+}
 
-/// Keeps what a backend would not decode, so every later picture of that codec and depth on it is
-/// decoded by the processor.
+/// The codecs and depths a backend on each graphics device of this machine would not decode, once
+/// it has been asked. Kept by device, since one card's decoder says nothing about another's: an
+/// older Intel chip beside an AMD card refuses AV1 on the same backend the card decodes it on.
+static REFUSED: LazyLock<RwLock<Vec<Refusal>>> = LazyLock::new(|| RwLock::new(Vec::new()));
+
+/// Keeps what a backend on a device would not decode, so every later picture of that codec and
+/// depth on it is decoded by the processor.
 ///
 /// # Arguments
 ///
+/// * `device` - The device the backends were asked on.
 /// * `found` - What the backends answered.
-pub fn remember(found: &[VerifiedDecoder]) {
+pub fn remember(device: &str, found: &[VerifiedDecoder]) {
     let mut refused = REFUSED.write().unwrap_or_else(PoisonError::into_inner);
 
     for answer in found.iter().filter(|answer| !answer.works) {
         if !refused.iter().any(|known| {
-            known.accel == answer.accel
-                && known.codec == answer.codec
-                && known.bit_depth == answer.bit_depth
+            known.device == device
+                && known.answer.accel == answer.accel
+                && known.answer.codec == answer.codec
+                && known.answer.bit_depth == answer.bit_depth
         }) {
-            refused.push(answer.clone());
+            refused.push(Refusal {
+                device: device.to_owned(),
+                answer: answer.clone(),
+            });
         }
     }
 }
 
 /// What this machine's backends would not decode, as far as they have been asked.
-fn refused_now() -> Vec<VerifiedDecoder> {
+fn refused_now() -> Vec<Refusal> {
     REFUSED
         .read()
         .unwrap_or_else(PoisonError::into_inner)
         .clone()
 }
 
-/// Whether a refusal is of this codec, on this backend or, where none is named, on any.
-fn refuses_on(refusal: &VerifiedDecoder, accel: Option<HardwareAccel>, codec: &str) -> bool {
-    refusal.codec == codec && accel.is_none_or(|accel| refusal.accel == accel)
+/// Whether a refusal is of this codec, on this device and backend or, where either is not named,
+/// on any.
+fn refuses_on(
+    refusal: &Refusal,
+    device: Option<&str>,
+    accel: Option<HardwareAccel>,
+    codec: &str,
+) -> bool {
+    refusal.answer.codec == codec
+        && device.is_none_or(|device| refusal.device == device)
+        && accel.is_none_or(|accel| refusal.answer.accel == accel)
 }
 
 /// Whether a backend was found unable to decode a codec at some depth, which only reading the
@@ -147,13 +171,14 @@ fn refuses_on(refusal: &VerifiedDecoder, accel: Option<HardwareAccel>, codec: &s
 ///
 /// # Arguments
 ///
+/// * `device` - The device, or nothing for whichever the picture is decoded on.
 /// * `accel` - The backend, or nothing for whichever is chosen.
 /// * `codec` - The codec, as ffprobe names it.
 #[must_use]
-pub fn refuses_any(accel: Option<HardwareAccel>, codec: &str) -> bool {
+pub fn refuses_any(device: Option<&str>, accel: Option<HardwareAccel>, codec: &str) -> bool {
     refused_now()
         .iter()
-        .any(|refusal| refuses_on(refusal, accel, codec))
+        .any(|refusal| refuses_on(refusal, device, accel, codec))
 }
 
 /// Whether a graphics chip can decode a picture of this codec and pixel format.
@@ -164,21 +189,24 @@ pub fn refuses_any(accel: Option<HardwareAccel>, codec: &str) -> bool {
 ///
 /// # Arguments
 ///
+/// * `device` - The device decoding it, or nothing for whichever it is decoded on.
 /// * `accel` - The backend decoding it, or nothing for whichever is chosen.
 /// * `codec` - The codec, as ffprobe names it, where it is known.
 /// * `pixel_format` - The pixel format, as ffprobe names it, where it is known.
 #[must_use]
 pub fn device_decodes(
+    device: Option<&str>,
     accel: Option<HardwareAccel>,
     codec: Option<&str>,
     pixel_format: Option<&str>,
 ) -> bool {
-    decodes_given(&refused_now(), accel, codec, pixel_format)
+    decodes_given(&refused_now(), device, accel, codec, pixel_format)
 }
 
 /// Whether a graphics chip can decode a picture, given what this machine's backends refused.
 fn decodes_given(
-    refused: &[VerifiedDecoder],
+    refused: &[Refusal],
+    device: Option<&str>,
     accel: Option<HardwareAccel>,
     codec: Option<&str>,
     pixel_format: Option<&str>,
@@ -186,10 +214,9 @@ fn decodes_given(
     let depth = pixel_format.and_then(bit_depth_from_pix_fmt).unwrap_or(8);
 
     if let Some(codec) = codec {
-        if refused
-            .iter()
-            .any(|refusal| refuses_on(refusal, accel, codec) && refusal.bit_depth == depth)
-        {
+        if refused.iter().any(|refusal| {
+            refuses_on(refusal, device, accel, codec) && refusal.answer.bit_depth == depth
+        }) {
             return false;
         }
     }
@@ -288,10 +315,16 @@ pub fn decode_probe_arguments(
     Some(arguments)
 }
 
+/// How many times the decoders have been asked, so each asking writes samples of its own.
+static ASKINGS: AtomicU64 = AtomicU64::new(0);
+
 /// Where a sample of a codec at a depth is written while it is decoded.
-fn sample_path(probe: &DecodeProbe) -> PathBuf {
+///
+/// Named for the asking as well as the process: two devices can be asked at once, and one asking
+/// removing the sample the other is about to decode would be kept as a refusal until restart.
+fn sample_path(asking: u64, probe: &DecodeProbe) -> PathBuf {
     std::env::temp_dir().join(format!(
-        "valence-decode-{}-{}-{}.mkv",
+        "valence-decode-{}-{asking}-{}-{}.mkv",
         std::process::id(),
         probe.codec,
         probe.bit_depth
@@ -389,8 +422,10 @@ pub async fn verify_decoders(
         return found;
     }
 
+    let asking = ASKINGS.fetch_add(1, Ordering::Relaxed);
+
     for probe in &DECODE_PROBES {
-        let sample = sample_path(probe);
+        let sample = sample_path(asking, probe);
 
         if !makes_sample(
             ffmpeg,
@@ -422,18 +457,24 @@ pub async fn verify_decoders(
         let _ = tokio::fs::remove_file(&sample).await;
     }
 
-    report(&found);
-    remember(&found);
+    report(device, &found);
+    remember(device, &found);
 
     found
 }
 
 /// Writes what a backend would not decode to the log, once per codec and depth.
-fn report(found: &[VerifiedDecoder]) {
+fn report(device: &str, found: &[VerifiedDecoder]) {
+    let on = if device.is_empty() {
+        String::new()
+    } else {
+        format!(" on {device}")
+    };
+
     for refusal in found.iter().filter(|answer| !answer.works) {
         tracing::info!(
             target: "capabilities",
-            "{:?} cannot decode {}-bit {}, so the processor decodes those pictures: {}",
+            "{:?}{on} cannot decode {}-bit {}, so the processor decodes those pictures: {}",
             refusal.accel,
             refusal.bit_depth,
             refusal.codec,
@@ -490,19 +531,24 @@ mod tests {
     use std::path::Path;
 
     use super::{
-        decode_probe_arguments, decodes_given, device_decodes, sample_arguments, verdict,
-        VerifiedDecoder,
+        decode_probe_arguments, decodes_given, device_decodes, sample_arguments, sample_path,
+        verdict, Refusal, VerifiedDecoder, DECODE_PROBES,
     };
     use crate::transcode_plan::HardwareAccel;
 
-    /// A refusal of a codec at a depth on a backend.
-    fn refused(accel: HardwareAccel, codec: &str, bit_depth: u8) -> VerifiedDecoder {
-        VerifiedDecoder {
-            accel,
-            codec: codec.to_owned(),
-            bit_depth,
-            works: false,
-            reason: None,
+    const CARD: &str = "/dev/dri/renderD128";
+
+    /// A refusal of a codec at a depth on a backend of a device.
+    fn refused(device: &str, accel: HardwareAccel, codec: &str, bit_depth: u8) -> Refusal {
+        Refusal {
+            device: device.to_owned(),
+            answer: VerifiedDecoder {
+                accel,
+                codec: codec.to_owned(),
+                bit_depth,
+                works: false,
+                reason: None,
+            },
         }
     }
 
@@ -510,54 +556,88 @@ mod tests {
     fn decodes_the_common_shapes_on_the_device() {
         let vaapi = Some(HardwareAccel::Vaapi);
 
-        assert!(device_decodes(vaapi, Some("h264"), Some("yuv420p")));
-        assert!(device_decodes(vaapi, Some("h264"), Some("yuvj420p")));
-        assert!(device_decodes(vaapi, Some("hevc"), Some("yuv420p10le")));
-        assert!(device_decodes(vaapi, Some("hevc"), Some("p010le")));
-        assert!(device_decodes(vaapi, Some("av1"), Some("yuv420p10le")));
-        assert!(device_decodes(vaapi, Some("h264"), Some("nv12")));
+        assert!(device_decodes(None, vaapi, Some("h264"), Some("yuv420p")));
+        assert!(device_decodes(None, vaapi, Some("h264"), Some("yuvj420p")));
+        assert!(device_decodes(
+            None,
+            vaapi,
+            Some("hevc"),
+            Some("yuv420p10le")
+        ));
+        assert!(device_decodes(None, vaapi, Some("hevc"), Some("p010le")));
+        assert!(device_decodes(
+            None,
+            vaapi,
+            Some("av1"),
+            Some("yuv420p10le")
+        ));
+        assert!(device_decodes(None, vaapi, Some("h264"), Some("nv12")));
     }
 
     #[test]
     fn decodes_ten_bit_h264_and_anything_but_four_two_zero_on_the_processor() {
         let vaapi = Some(HardwareAccel::Vaapi);
 
-        assert!(!device_decodes(vaapi, Some("h264"), Some("yuv444p10le")));
-        assert!(!device_decodes(vaapi, Some("h264"), Some("yuv420p10le")));
-        assert!(!device_decodes(vaapi, Some("h264"), Some("yuv422p")));
-        assert!(!device_decodes(vaapi, Some("hevc"), Some("yuv444p")));
-        assert!(!device_decodes(vaapi, Some("hevc"), Some("yuv422p10le")));
-        assert!(!device_decodes(vaapi, None, Some("gbrp")));
+        assert!(!device_decodes(
+            None,
+            vaapi,
+            Some("h264"),
+            Some("yuv444p10le")
+        ));
+        assert!(!device_decodes(
+            None,
+            vaapi,
+            Some("h264"),
+            Some("yuv420p10le")
+        ));
+        assert!(!device_decodes(None, vaapi, Some("h264"), Some("yuv422p")));
+        assert!(!device_decodes(None, vaapi, Some("hevc"), Some("yuv444p")));
+        assert!(!device_decodes(
+            None,
+            vaapi,
+            Some("hevc"),
+            Some("yuv422p10le")
+        ));
+        assert!(!device_decodes(None, vaapi, None, Some("gbrp")));
     }
 
     #[test]
     fn takes_a_picture_it_knows_nothing_of_to_be_decodable() {
         assert!(device_decodes(
+            None,
             Some(HardwareAccel::Vaapi),
             Some("h264"),
             None
         ));
-        assert!(device_decodes(None, None, None));
+        assert!(device_decodes(None, None, None, None));
     }
 
     #[test]
     fn decodes_a_codec_its_backend_refused_on_the_processor() {
         let found = [
-            refused(HardwareAccel::Vaapi, "av1", 8),
-            refused(HardwareAccel::Vaapi, "av1", 10),
+            refused(CARD, HardwareAccel::Vaapi, "av1", 8),
+            refused(CARD, HardwareAccel::Vaapi, "av1", 10),
         ];
         let vaapi = Some(HardwareAccel::Vaapi);
 
         assert!(!decodes_given(
             &found,
+            Some(CARD),
             vaapi,
             Some("av1"),
             Some("yuv420p10le")
         ));
-        assert!(!decodes_given(&found, vaapi, Some("av1"), Some("yuv420p")));
-        assert!(!decodes_given(&found, vaapi, Some("av1"), None));
+        assert!(!decodes_given(
+            &found,
+            Some(CARD),
+            vaapi,
+            Some("av1"),
+            Some("yuv420p")
+        ));
+        assert!(!decodes_given(&found, Some(CARD), vaapi, Some("av1"), None));
         assert!(decodes_given(
             &found,
+            Some(CARD),
             vaapi,
             Some("hevc"),
             Some("yuv420p10le")
@@ -566,16 +646,18 @@ mod tests {
 
     #[test]
     fn decodes_on_another_backend_what_one_refused_where_the_backend_is_named() {
-        let found = [refused(HardwareAccel::Vaapi, "av1", 10)];
+        let found = [refused(CARD, HardwareAccel::Vaapi, "av1", 10)];
 
         assert!(decodes_given(
             &found,
+            Some(CARD),
             Some(HardwareAccel::Nvenc),
             Some("av1"),
             Some("yuv420p10le")
         ));
         assert!(!decodes_given(
             &found,
+            Some(CARD),
             None,
             Some("av1"),
             Some("yuv420p10le")
@@ -584,16 +666,60 @@ mod tests {
 
     #[test]
     fn decodes_on_the_device_a_depth_its_backend_took() {
-        let found = [refused(HardwareAccel::Vaapi, "hevc", 10)];
+        let found = [refused(CARD, HardwareAccel::Vaapi, "hevc", 10)];
         let vaapi = Some(HardwareAccel::Vaapi);
 
-        assert!(decodes_given(&found, vaapi, Some("hevc"), Some("yuv420p")));
+        assert!(decodes_given(
+            &found,
+            Some(CARD),
+            vaapi,
+            Some("hevc"),
+            Some("yuv420p")
+        ));
         assert!(!decodes_given(
             &found,
+            Some(CARD),
             vaapi,
             Some("hevc"),
             Some("yuv420p10le")
         ));
+    }
+
+    #[test]
+    fn holds_a_refusal_against_only_the_device_that_refused() {
+        let found = [refused(CARD, HardwareAccel::Vaapi, "av1", 8)];
+        let vaapi = Some(HardwareAccel::Vaapi);
+
+        assert!(decodes_given(
+            &found,
+            Some("/dev/dri/renderD129"),
+            vaapi,
+            Some("av1"),
+            Some("yuv420p")
+        ));
+        assert!(!decodes_given(
+            &found,
+            Some(CARD),
+            vaapi,
+            Some("av1"),
+            Some("yuv420p")
+        ));
+        assert!(!decodes_given(
+            &found,
+            None,
+            vaapi,
+            Some("av1"),
+            Some("yuv420p")
+        ));
+    }
+
+    #[test]
+    fn writes_the_samples_of_each_asking_apart() {
+        let Some(probe) = DECODE_PROBES.first() else {
+            panic!("there are decode probes");
+        };
+
+        assert_ne!(sample_path(1, probe), sample_path(2, probe));
     }
 
     #[test]
