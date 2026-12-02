@@ -6642,7 +6642,7 @@ const ENGLISH = {
   'screens.adminArea.signedThatDeviceOut': 'Signed that device out.',
   'screens.adminArea.signInCard.addresses': 'Addresses',
   'screens.adminArea.signInCard.addressesAbout':
-    'A browser or app signing in from an address not listed here is refused. Add each address people reach Valence by, such as its domain and its address on your network. The server’s own IPv4 network addresses are trusted too without being listed, and inside a container those are the container’s, not your network’s.',
+    'Valence refuses a browser or app signing in from an address it doesn’t trust. Add each address people reach it by, such as its domain and its address on your network. The server’s own IPv4 network addresses are trusted without being listed, and inside a container those are the container’s, not your network’s.',
   'screens.adminArea.signInCard.addressesDetail': 'Sign-ins are accepted from {addresses}.',
   'screens.adminArea.signInCard.addressesNone':
     'Sign-ins are only accepted from the server’s own network addresses.',
