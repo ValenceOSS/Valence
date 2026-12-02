@@ -60,6 +60,7 @@ jobs:
   # releases cannot carry the last release's number, as it did when 1.7.0 was turned away.
   version:
     name: Work out the next version
+    if: github.repository == 'ValenceOSS/Valence'
     uses: ./.github/workflows/next-version.yml
     permissions:
       contents: read
@@ -67,6 +68,7 @@ jobs:
 
   testflight:
     name: Build and send to TestFlight
+    if: github.repository == 'ValenceOSS/Valence'
     needs: version
     runs-on: macos-26
     timeout-minutes: 90

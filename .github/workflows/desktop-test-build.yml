@@ -30,6 +30,7 @@ permissions:
 jobs:
   build:
     name: Build
+    if: github.repository == 'ValenceOSS/Valence'
     uses: ./.github/workflows/desktop.yml
     with:
       platforms: ${{ format('{0},{1},{2}', inputs.windows && 'Windows' || '', inputs.macos && 'macOS' || '', inputs.linux && 'Linux' || '') }}

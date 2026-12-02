@@ -97,6 +97,7 @@ jobs:
   # cross-compiled there.
   platforms:
     name: Choose the platforms
+    if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
     outputs:
       include: ${{ steps.chosen.outputs.include }}
@@ -187,6 +188,7 @@ jobs:
 
   build:
     name: Build for ${{ matrix.name }}
+    if: github.repository == 'ValenceOSS/Valence'
     needs: platforms
     runs-on: ${{ matrix.runner }}
     env:
