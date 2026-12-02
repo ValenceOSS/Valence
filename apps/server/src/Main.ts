@@ -5577,7 +5577,7 @@ const app = createApp({
     port: env.PORT,
     settings,
   }),
-  configuredOrigins: env.TRUSTED_ORIGINS,
+  configuredOrigins: [...new Set([...env.TRUSTED_ORIGINS, new URL(env.BETTER_AUTH_URL).origin])],
   realtime,
   logs: logStore,
   log,

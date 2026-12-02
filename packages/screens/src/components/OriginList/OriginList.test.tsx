@@ -105,7 +105,7 @@ describe('OriginList', () => {
 
     expect(rows[0]).toHaveTextContent(PUBLIC);
     expect(rows[0]).toHaveTextContent(
-      'Set by TRUSTED_ORIGINS on the server, so it can’t be removed here',
+      'Set in the server’s environment, so it can’t be removed here',
     );
     expect(screen.queryByRole('button', { name: `Remove ${PUBLIC}` })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: `Remove ${HERE}` })).toBeInTheDocument();
