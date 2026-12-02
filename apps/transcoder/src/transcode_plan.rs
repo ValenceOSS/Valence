@@ -688,6 +688,7 @@ impl SessionSpec {
     #[must_use]
     pub fn decodes_on_a_device(&self) -> bool {
         crate::device_decode::device_decodes(
+            Some(self.hardware_accel),
             self.source_video_codec.as_deref(),
             self.source_pixel_format.as_deref(),
         )

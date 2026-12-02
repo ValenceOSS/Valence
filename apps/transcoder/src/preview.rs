@@ -951,6 +951,7 @@ mod tests {
             hardware_accels: vec![accel],
             tone_mapping: ToneMapping::Zscale,
             rejected: Vec::new(),
+            decoders: Vec::new(),
             hardware_scalers: Vec::new(),
             hardware_overlays: Vec::new(),
             hardware_tone_maps: Vec::new(),

@@ -1175,19 +1175,18 @@ async fn let_go(state: &AppState, id: &str, device_id: Option<&str>) -> bool {
 /// Reads the source picture's pixel format for a session about to decode on a graphics chip, so a
 /// picture the chip cannot decode is decoded by the processor rather than drawn as its garbage.
 ///
-/// Asked only where it can matter — an encode on a device, of an H.264 picture or one whose codec
-/// was not said — so every other session starts exactly as quickly as it did. See
-/// [`crate::device_decode`].
+/// Asked only where it can matter — an encode on a device, of an H.264 picture, one whose codec
+/// was not said, or one whose codec the backend would not decode at some depth — so every other
+/// session starts exactly as quickly as it did. See [`crate::device_decode`].
 async fn read_picture_format(state: &AppState, spec: &mut SessionSpec) {
     let decodes_on_a_device = matches!(
         spec.video,
         crate::transcode_plan::VideoAction::Encode { .. }
     ) && spec.hardware_accel.pipeline().is_some()
         && spec.source_pixel_format.is_none();
-    let may_not_be_decodable = spec
-        .source_video_codec
-        .as_deref()
-        .is_none_or(|codec| codec == "h264");
+    let may_not_be_decodable = spec.source_video_codec.as_deref().is_none_or(|codec| {
+        codec == "h264" || crate::device_decode::refuses_any(Some(spec.hardware_accel), codec)
+    });
 
     if !decodes_on_a_device || !may_not_be_decodable {
         return;
@@ -1199,7 +1198,8 @@ async fn read_picture_format(state: &AppState, spec: &mut SessionSpec) {
         return;
     };
 
-    if crate::device_decode::device_decodes(Some(&codec), Some(&format)) {
+    if crate::device_decode::device_decodes(Some(spec.hardware_accel), Some(&codec), Some(&format))
+    {
         return;
     }
 
@@ -3176,8 +3176,13 @@ fn draw_in_the_background(
 ///
 /// A preview or a sheet of one the device cannot decode is drawn entirely by the processor rather
 /// than coming out as the device's garbage. See [`crate::device_decode`].
-fn decodes_on_a_device(video: &crate::media::VideoStream, input_path: &Path) -> bool {
+fn decodes_on_a_device(
+    video: &crate::media::VideoStream,
+    input_path: &Path,
+    accel: Option<HardwareAccel>,
+) -> bool {
     let decodes = crate::device_decode::device_decodes(
+        accel,
         Some(video.codec.as_str()),
         video.pixel_format.as_deref(),
     );
@@ -3208,7 +3213,7 @@ fn decoded_video<'probe>(
 ) -> Option<&'probe crate::media::VideoStream> {
     let video = probe.video.as_ref()?;
 
-    if !decodes_on_a_device(video, input_path) {
+    if !decodes_on_a_device(video, input_path, *asked) {
         *asked = Some(HardwareAccel::None);
     }
 

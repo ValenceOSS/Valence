@@ -454,6 +454,12 @@ pub struct Capabilities {
     /// Encoders that were offered and would not run, and what they said.
     #[serde(default)]
     pub rejected: Vec<RejectedEncoder>,
+    /// Which codecs, at which depths, each backend decoded on its device when asked.
+    ///
+    /// Encoding proves nothing about decoding: an Intel chip older than Tiger Lake encodes HEVC
+    /// and has no AV1 decoder at all. See [`crate::device_decode`].
+    #[serde(default)]
+    pub decoders: Vec<crate::device_decode::VerifiedDecoder>,
     /// The hardware scalers this build actually has.
     ///
     /// A backend can only keep frames on the device end to end if the scaler
@@ -1174,6 +1180,7 @@ impl Default for Capabilities {
             hardware_accels: Vec::new(),
             tone_mapping: ToneMapping::default(),
             rejected: Vec::new(),
+            decoders: Vec::new(),
             hardware_scalers: Vec::new(),
             hardware_overlays: Vec::new(),
             hardware_tone_maps: Vec::new(),
@@ -1572,6 +1579,7 @@ async fn detect_capabilities_uncached(
     let encoders_for_chains = encoders.clone();
     let encoders_for_concurrency = encoders.clone();
     let encoders_for_low_power = encoders.clone();
+    let accels_for_decoders = hardware_accels.clone();
 
     Capabilities {
         ffmpeg_supported: meets_minimum(&version),
@@ -1593,6 +1601,7 @@ async fn detect_capabilities_uncached(
         can_burn_image_subtitles: filters.iter().any(|filter| filter == "overlay"),
         can_write_subtitles: crate::whisper_subtitles::whisper_is_here().await,
         chains: crate::chains::verify_chains(ffmpeg, device, &encoders_for_chains).await,
+        decoders: crate::device_decode::verify_decoders(ffmpeg, device, &accels_for_decoders).await,
         concurrent_renders: crate::concurrency::verify_concurrency(
             ffmpeg,
             device,
@@ -2305,6 +2314,7 @@ reported anything else would either reprobe forever or never"
             hardware_accels: Vec::new(),
             tone_mapping: ToneMapping::Unavailable,
             rejected: Vec::new(),
+            decoders: Vec::new(),
             hardware_overlays: Vec::new(),
             hardware_tone_maps: Vec::new(),
             low_power_encoders: Vec::new(),
