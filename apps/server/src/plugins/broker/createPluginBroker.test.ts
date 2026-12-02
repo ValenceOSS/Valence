@@ -222,6 +222,16 @@ describe('the plugin broker', () => {
     expect(await ask('crypto.verify', ['ed25519', pem, 'changed', signature])).toBe(false);
   });
 
+  it('waits as long as a plugin asks, up to five seconds', async () => {
+    const { ask } = build([]);
+    const started = Date.now();
+
+    expect(await ask('time.wait', [20])).toBeNull();
+    expect(Date.now() - started).toBeGreaterThanOrEqual(15);
+    await expect(ask('time.wait', [5001])).rejects.toThrow();
+    await expect(ask('time.wait', [-1])).rejects.toThrow();
+  });
+
   it('sends a form as multipart, and refuses a body and a form together', async () => {
     const { ask, fetch } = build([{ kind: 'network', hosts: ['api.example.com'] }]);
 

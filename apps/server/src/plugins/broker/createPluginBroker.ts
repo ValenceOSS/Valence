@@ -55,6 +55,8 @@ const MOST_HASHED = 8_000_000;
 
 const MOST_RANDOM_BYTES = 1024;
 
+const MOST_WAIT_MILLISECONDS = 5000;
+
 const MOST_MD5_BYTES = 1_000_000;
 
 const SUBTLE_NAMES = { sha1: 'SHA-1', sha256: 'SHA-256', sha512: 'SHA-512' } as const;
@@ -157,6 +159,7 @@ const ARGS = {
     z.number().int().min(1).max(MOST_RANDOM_BYTES),
     z.enum(['hex', 'base64']).optional(),
   ]),
+  'time.wait': z.tuple([z.number().int().min(0).max(MOST_WAIT_MILLISECONDS)]),
   'crypto.verify': z.tuple([
     z.enum(['ed25519', 'rsa-sha256', 'ecdsa-sha256']),
     z.string().min(1).max(8192),
@@ -659,6 +662,15 @@ const createPluginBroker = ({
         return Buffer.from(await webcrypto.subtle.digest(SUBTLE_NAMES[algorithm], bytes)).toString(
           encoding ?? 'hex',
         );
+      }
+      case 'time.wait': {
+        const [milliseconds] = ARGS[method].parse(args);
+
+        await new Promise((done) => {
+          setTimeout(done, milliseconds);
+        });
+
+        return null;
       }
       case 'crypto.random': {
         const [bytes, encoding] = ARGS[method].parse(args);

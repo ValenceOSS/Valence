@@ -201,6 +201,14 @@ const isFromDiscord = await valence.crypto.verify(
 
 `digest`, `random` and `verify` need `apiVersion` `^1.4`.
 
+### time
+
+| Method                    | Returns         | Permission |
+| ------------------------- | --------------- | ---------- |
+| `time.wait(milliseconds)` | `Promise<void>` | None       |
+
+Waits up to 5,000 milliseconds before carrying on, for a service that is asked again and again until it is ready, such as a search still gathering results. The sandbox has no `setTimeout` of its own. The wait counts towards the 30 seconds a handler may run. Needs `apiVersion` `^1.6`.
+
 ### accounts
 
 | Method                                     | Returns                                                                                        | Permission |
