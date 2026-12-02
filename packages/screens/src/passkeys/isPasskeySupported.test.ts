@@ -3,8 +3,9 @@ import { installPlatform, platformInUse } from '@ValenceClient/platform/installP
 import type { Passkeys } from '@ValenceClient/platform/Platform.types';
 import { isPasskeySupported, describePasskeyUnavailability } from './isPasskeySupported';
 
-const setContext = (options: { secure: boolean; hasCredential: boolean }) => {
+const setContext = (options: { secure: boolean; hasCredential: boolean; origin?: string }) => {
   vi.stubGlobal('window', {
+    location: { origin: options.origin ?? 'https://valence.example.com' },
     isSecureContext: options.secure,
     PublicKeyCredential: options.hasCredential ? function PublicKeyCredential() {} : undefined,
   });
@@ -37,6 +38,12 @@ describe('isPasskeySupported', () => {
 
     expect(isPasskeySupported()).toBe(false);
   });
+
+  it('is unsupported at an IP address, even a secure one', () => {
+    setContext({ secure: true, hasCredential: true, origin: 'https://192.168.1.40' });
+
+    expect(isPasskeySupported()).toBe(false);
+  });
 });
 
 describe('describePasskeyUnavailability', () => {
@@ -56,6 +63,12 @@ describe('describePasskeyUnavailability', () => {
     setContext({ secure: true, hasCredential: false });
 
     expect(describePasskeyUnavailability()).toMatch(/doesn’t support passkeys/);
+  });
+
+  it('explains that an IP address cannot hold a passkey', () => {
+    setContext({ secure: true, hasCredential: true, origin: 'https://192.168.1.40' });
+
+    expect(describePasskeyUnavailability()).toMatch(/IP address/);
   });
 });
 

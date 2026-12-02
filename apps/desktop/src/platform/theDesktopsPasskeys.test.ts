@@ -166,15 +166,25 @@ describe('theDesktopsPasskeys on a Mac or Linux', () => {
   });
 });
 
-describe('theDesktopsPasskeys for a server over plain HTTP', () => {
-  it('offers none, and says why', () => {
-    watching('http://192.168.1.20:8420');
+describe('theDesktopsPasskeys for a server passkeys cannot work at', () => {
+  it('offers none over plain HTTP, and says why', () => {
+    watching('http://valence.home.arpa:8420');
     vi.stubGlobal('valence', { passkeys: aBridge('system') });
 
     const passkeys = theDesktopsPasskeys();
 
     expect(passkeys.kind).toBe('none');
     expect(passkeys.kind === 'none' ? passkeys.why : '').toMatch(/HTTPS/);
+  });
+
+  it('offers none at an IP address, even over HTTPS, and says why', () => {
+    watching('https://192.168.1.20:8420');
+    vi.stubGlobal('valence', { passkeys: aBridge('system') });
+
+    const passkeys = theDesktopsPasskeys();
+
+    expect(passkeys.kind).toBe('none');
+    expect(passkeys.kind === 'none' ? passkeys.why : '').toMatch(/IP address/);
   });
 
   it('still offers them for a server on this machine', () => {

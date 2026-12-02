@@ -578,6 +578,10 @@ const ENGLISH = {
   'client.session.readServerAddress.thatDoesNotLookLikeA': 'That isn’t a valid web address.',
   'client.session.resetPassword.thatLinkHasExpired':
     'That link has expired or has already been used. Request a new one.',
+  'client.session.whyNoPasskeysAt.notAtAnIpAddress':
+    'Passkeys don’t work when the server is reached by an IP address. Connect by its name, such as valence.example.com, to use one.',
+  'client.session.whyNoPasskeysAt.notOverHttps':
+    'Passkeys need a secure connection. Connect to the server over HTTPS to use one.',
   'client.session.whySignInWasRefused.thisAddressIsNotTrusted':
     'This server doesn’t accept sign-ins from the address you’re using. An administrator can add it under Addresses in the admin settings.',
   'client.sharing.saidOpened.openedOf1Time': '{opened} of 1 time',
@@ -2161,8 +2165,6 @@ const ENGLISH = {
   'desktop.platform.describeThisDesktop.valenceOnOs': 'Valence on {os}',
   'desktop.platform.installDesktopPlatform.archElectronElectronChromiumChrome':
     '{arch} · Electron {electron} · Chromium {chrome}',
-  'desktop.platform.theDesktopsPasskeys.passkeysNeedASecureConnectionReach':
-    'Passkeys need a secure connection. Open Valence over HTTPS or on localhost to use one.',
   'desktop.preload.preload.thisAppDidNotAnswerAbout':
     'The app didn’t respond to the passkey request.',
   'error.access.thisAppIsTurnedOff': 'This server has turned this app off.',

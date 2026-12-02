@@ -2135,6 +2135,16 @@
     "context": "Shown on the page a password reset link opens, when the link no longer works."
   },
   {
+    "handler": "client.session.whyNoPasskeysAt.notAtAnIpAddress",
+    "text": "Passkeys don’t work when the server is reached by an IP address. Connect by its name, such as valence.example.com, to use one.",
+    "context": "Shown where a passkey would be offered, when the app or browser reaches Valence by an IP address such as 192.168.1.40, where passkeys cannot work."
+  },
+  {
+    "handler": "client.session.whyNoPasskeysAt.notOverHttps",
+    "text": "Passkeys need a secure connection. Connect to the server over HTTPS to use one.",
+    "context": "Shown where a passkey would be offered, when the app reaches Valence over plain HTTP, where passkeys cannot work."
+  },
+  {
     "handler": "client.session.whySignInWasRefused.thisAddressIsNotTrusted",
     "text": "This server doesn’t accept sign-ins from the address you’re using. An administrator can add it under Addresses in the admin settings.",
     "context": "Shown when signing in is refused because the address the app or browser reached the server by is not one the server trusts, rather than because the password is wrong. \"Addresses\" is the name of the row in the admin settings."
@@ -9283,11 +9293,6 @@
     "handler": "desktop.platform.installDesktopPlatform.archElectronElectronChromiumChrome",
     "text": "{arch} · Electron {electron} · Chromium {chrome}",
     "context": "Shown in the platform of the desktop app (from `installDesktopPlatform`). {arch} is filled in by the app; {electron} is filled in by the app; {chrome} is filled in by the app."
-  },
-  {
-    "handler": "desktop.platform.theDesktopsPasskeys.passkeysNeedASecureConnectionReach",
-    "text": "Khóa truy cập cần kết nối an toàn. Hãy mở Valence qua HTTPS hoặc localhost để sử dụng.",
-    "context": "Shown in the platform of the desktop app (from `theDesktopsPasskeys`)."
   },
   {
     "handler": "desktop.preload.preload.thisAppDidNotAnswerAbout",

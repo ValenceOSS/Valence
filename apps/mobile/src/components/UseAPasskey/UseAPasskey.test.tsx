@@ -1,4 +1,6 @@
 import { render, userEvent, waitFor } from '@testing-library/react-native';
+import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
+import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { signInThroughTheBrowser } from '@ValenceMobile/platform/signInThroughTheBrowser';
 import { UseAPasskey } from './UseAPasskey';
 
@@ -68,5 +70,33 @@ describe('UseAPasskey', () => {
     });
 
     expect(drawn.queryByText('Couldn’t sign you in. Try again.')).toBeNull();
+  });
+
+  describe('at an address passkeys cannot work at', () => {
+    afterEach(() => {
+      forgetPlatform();
+    });
+
+    it('is greyed out and says why where the server is reached by an IP address', async () => {
+      installPlatform(aFakePlatform({ serverAddress: () => 'http://192.168.1.40:8420' }));
+
+      const drawn = await render(<UseAPasskey label="Sign in with a passkey" onIn={jest.fn()} />);
+
+      expect(drawn.getByRole('button', { name: 'Sign in with a passkey' })).toBeDisabled();
+      expect(drawn.getByText(/reached by an IP address/)).toBeTruthy();
+
+      await userEvent.press(drawn.getByRole('button', { name: 'Sign in with a passkey' }));
+
+      expect(signInThroughTheBrowser).not.toHaveBeenCalled();
+    });
+
+    it('is offered as usual where the server is reached by its name over HTTPS', async () => {
+      installPlatform(aFakePlatform({ serverAddress: () => 'https://valence.example.com' }));
+
+      const drawn = await render(<UseAPasskey label="Sign in with a passkey" onIn={jest.fn()} />);
+
+      expect(drawn.getByRole('button', { name: 'Sign in with a passkey' })).toBeEnabled();
+      expect(drawn.queryByText(/IP address|HTTPS/)).toBeNull();
+    });
   });
 });
