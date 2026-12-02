@@ -14,6 +14,8 @@ const describePermission = (permission: Permission): string => {
   switch (permission.kind) {
     case 'network':
       return `Talks to ${listInWords(permission.hosts)}`;
+    case 'local':
+      return 'Talks to one service on your own network, at the address you give it';
     case 'links':
       return `Fetches files from ${listInWords(permission.hosts)}`;
     case 'library':

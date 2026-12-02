@@ -211,7 +211,9 @@ const PluginSettingsDialog = ({
                           ? 'password'
                           : setting.kind === 'number'
                             ? 'number'
-                            : 'text'
+                            : setting.kind === 'address'
+                              ? 'url'
+                              : 'text'
                       }
                       {...(setting.kind === 'number' ? { inputMode: 'decimal' as const } : {})}
                       autoComplete={setting.kind === 'secret' ? 'new-password' : 'off'}
@@ -220,6 +222,13 @@ const PluginSettingsDialog = ({
                         ? {
                             placeholder: say(
                               'screens.pluginsPanel.pluginSettingsDialog.savedTypeToReplaceIt',
+                            ),
+                          }
+                        : {})}
+                      {...(setting.kind === 'address'
+                        ? {
+                            placeholder: say(
+                              'screens.pluginsPanel.pluginSettingsDialog.anAddressOnYourNetwork',
                             ),
                           }
                         : {})}

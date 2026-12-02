@@ -248,3 +248,47 @@ describe('how a plugin reaches the internet', () => {
     expect(heard.injected).toBeUndefined();
   });
 });
+
+describe('how a plugin reaches a service on the administrator’s own network', () => {
+  const local = (overrides: Partial<Parameters<typeof createPluginFetch>[0]> = {}) =>
+    fetchFor({
+      localOrigins: ['http://slskd.lan:5030'],
+      isAllowedLocalAddress: (address) => address === '127.0.0.1',
+      ...overrides,
+    });
+
+  it('reaches the address it was given over plain http, on its own port', async () => {
+    handle = (asked, answer) => {
+      answer.end(`${asked.method ?? ''} ${asked.url ?? ''}`);
+    };
+
+    const answer = await local()('http://slskd.lan:5030/api/v0/application');
+
+    expect(answer).toMatchObject({ status: 200, text: 'GET /api/v0/application' });
+  });
+
+  it('never follows it somewhere else', async () => {
+    let asked = 0;
+
+    handle = (_asked, answer) => {
+      asked += 1;
+      answer.statusCode = 302;
+      answer.setHeader('location', 'http://router.lan/admin');
+      answer.end();
+    };
+
+    const answer = await local()('http://slskd.lan:5030/api/v0/application');
+
+    expect(answer.status).toBe(302);
+    expect(asked).toBe(1);
+  });
+
+  it('reaches nothing else on that machine', async () => {
+    await expect(local()('http://slskd.lan:8080/')).rejects.toThrow('may only fetch https');
+    await expect(local()('http://router.lan/')).rejects.toThrow('may only fetch https');
+  });
+
+  it('reaches nothing on the network where it was given no address', async () => {
+    await expect(fetchFor()('http://slskd.lan:5030/')).rejects.toThrow('may only fetch https');
+  });
+});

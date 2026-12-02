@@ -72,4 +72,10 @@ describe('describePermission', () => {
       }),
     ).toBe('Connects to your AniList and MyAnimeList account');
   });
+
+  it('says a plugin talks to a service on your own network', () => {
+    expect(describePermission({ kind: 'local', setting: 'server' })).toBe(
+      'Talks to one service on your own network, at the address you give it',
+    );
+  });
 });

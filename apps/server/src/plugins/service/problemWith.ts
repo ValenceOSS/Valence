@@ -6,8 +6,9 @@ const MOST_CHARACTERS = 4000;
 
 /**
  * What is wrong with a value for one of a plugin's settings, if anything: a toggle takes true or
- * false, a number a finite number within its limits, a choice one of its options, and anything
- * else words of a sensible length.
+ * false, a number a finite number within its limits, a choice one of its options, an address an
+ * http or https address with no credentials, query or fragment, and anything else words of a
+ * sensible length.
  *
  * @param setting - The setting, as the manifest declares it.
  * @param value - The value.
@@ -41,6 +42,26 @@ const problemWith = (
       return (setting.options ?? []).some((option) => option.value === value)
         ? null
         : saying('server.service.problemWith.labelIsNotOneOfItsChoices', { label: setting.label });
+    case 'address': {
+      if (typeof value !== 'string') {
+        return wrongKind;
+      }
+
+      if (value === '') {
+        return null;
+      }
+
+      const address = URL.parse(value);
+
+      return address !== null &&
+        (address.protocol === 'http:' || address.protocol === 'https:') &&
+        address.username === '' &&
+        address.password === '' &&
+        address.search === '' &&
+        address.hash === ''
+        ? null
+        : saying('server.service.problemWith.labelIsNotAnAddress', { label: setting.label });
+    }
     case 'text':
     case 'secret':
       if (typeof value !== 'string') {

@@ -569,4 +569,33 @@ describe('PluginManifestSchema', () => {
       ).success,
     ).toBe(false);
   });
+
+  it('reads a local service from an address setting, and refuses one read from anything else', () => {
+    const asking = (kind: 'address' | 'text') =>
+      problemsOf({
+        ...aManifest(),
+        apiVersion: '^1.6',
+        permissions: [{ kind: 'local', setting: 'server' }],
+        settings: [{ id: 'server', label: 'Server', kind }],
+      });
+
+    expect(asking('address')).toEqual([]);
+    expect(asking('text')).toEqual([
+      'The local service is read from server, which is not declared as an address setting',
+    ]);
+  });
+
+  it('asks a plugin reaching a local service for the API that offers it', () => {
+    expect(
+      problemsOf({
+        ...aManifest(),
+        apiVersion: '^1.5',
+        permissions: [{ kind: 'local', setting: 'server' }],
+        settings: [{ id: 'server', label: 'Server', kind: 'address' }],
+      }),
+    ).toEqual([
+      'A local service needs apiVersion ^1.6, since older servers refuse it',
+      'An address setting needs apiVersion ^1.6, since older servers refuse it',
+    ]);
+  });
 });

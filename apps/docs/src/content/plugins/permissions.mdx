@@ -34,6 +34,18 @@ Where the files a [download client or a source](/plugins/download-clients-and-so
 
 A plugin with `downloadClients` or `sources` must ask for it. It opens nothing in the host API.
 
+## local
+
+```json
+{ "kind": "local", "setting": "slskdAddress" }
+```
+
+| Field     | Rules                                                                                    |
+| --------- | ---------------------------------------------------------------------------------------- |
+| `setting` | The `id` of one of your [settings](/plugins/manifest#settings) whose `kind` is `address` |
+
+Lets `valence.http.fetch` reach one program on the administrator's own network, such as a download client, at the address they type into that setting. That origin alone is reached exactly as typed: over plain `http` if so, on its own port, and at an address on a home or office network (`10.*`, `172.16.*` to `172.31.*`, `192.168.*`, or an IPv6 local address). This machine itself (`127.0.0.1`, `localhost`) is refused, so a program in the same Docker setup is reached by its service name. A redirect from it is never followed, so it cannot send your plugin anywhere else on the network. Until the setting is filled in, nothing on the network can be reached. Needs `apiVersion` `^1.6`.
+
 ## library
 
 ```json

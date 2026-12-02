@@ -56,7 +56,11 @@ import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import type { CatalogueClient } from '@ValenceServer/plugins/catalogue/createCatalogueClient';
 import type { PluginHost } from '@ValenceServer/plugins/broker/PluginHost';
 import type { BrokerScope } from '@ValenceServer/plugins/broker/BrokerScope';
-import type { InstalledRecord, PluginStore } from '@ValenceServer/plugins/store/PluginStore';
+import type {
+  InstalledRecord,
+  PluginSettingValues,
+  PluginStore,
+} from '@ValenceServer/plugins/store/PluginStore';
 import type { CreatePluginRuntimeOptions } from '@ValenceServer/plugins/runtime/createPluginRuntime';
 import type { PluginViewer } from './PluginViewer';
 import type { TrustedKeys } from '@ValenceServer/plugins/keys/createTrustedKeys';
@@ -76,6 +80,7 @@ import { homeRowKey } from './homeRowKey';
 type FetchFor = (
   pluginId: string,
   hosts: readonly string[],
+  localOrigins?: readonly string[],
 ) => ReturnType<typeof createPluginFetch>;
 
 type CreatePluginServiceOptions = {
@@ -179,7 +184,8 @@ const createPluginService = ({
   summariesOf = () => Promise.resolve(new Map()),
   log,
   announce = () => undefined,
-  fetchFor = (pluginId, hosts) => createPluginFetch({ pluginId, hosts }),
+  fetchFor = (pluginId, hosts, localOrigins = []) =>
+    createPluginFetch({ pluginId, hosts, localOrigins }),
   startSandbox,
   segmentsOf = () => Promise.resolve([]),
   onConnectionLapsed = () => Promise.resolve(),
@@ -195,6 +201,17 @@ const createPluginService = ({
     record.manifest.permissions.flatMap((permission) =>
       permission.kind === 'network' ? permission.hosts : [],
     );
+
+  const localOriginsOf = (
+    manifest: InstalledRecord['manifest'],
+    settings: PluginSettingValues,
+  ): string[] =>
+    manifest.permissions.flatMap((permission) => {
+      const typed = permission.kind === 'local' ? settings[permission.setting] : undefined;
+      const address = typeof typed === 'string' && typed !== '' ? URL.parse(typed) : null;
+
+      return address === null ? [] : [address.origin];
+    });
 
   const unpack = (record: InstalledRecord): PluginPackage | null => {
     const known = unpacked.get(record.sha256);
@@ -361,16 +378,15 @@ const createPluginService = ({
   };
 
   const runtime = createPluginRuntime({
-    brokerFor: (record) =>
-      createPluginBroker({
-        installation: {
-          id: record.id,
-          manifest: record.manifest,
-          settings: openSettings(record.manifest, record.settings, sealingKey),
-        },
+    brokerFor: (record) => {
+      const settings = openSettings(record.manifest, record.settings, sealingKey);
+
+      return createPluginBroker({
+        installation: { id: record.id, manifest: record.manifest, settings },
         store,
         host,
-        fetch: fetchFor(record.id, hostsOf(record)).fetch,
+        fetch: fetchFor(record.id, hostsOf(record), localOriginsOf(record.manifest, settings))
+          .fetch,
         tokensFor: async (profileId, providerId) => {
           const found = credentialsFor(record, providerId);
 
@@ -385,7 +401,8 @@ const createPluginService = ({
         },
         emitted: emittedBy(record.id),
         lookedUp: lookedUpBy(record.id),
-      }),
+      });
+    },
     onProblem: (pluginId, problem) => {
       log('warn', `plugin ${pluginId}: ${problem.message}`);
       void store.change(pluginId, { problem });

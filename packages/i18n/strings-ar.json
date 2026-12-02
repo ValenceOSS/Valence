@@ -1655,6 +1655,11 @@
     "context": "The detail in the plugins (from `describePermission`)."
   },
   {
+    "handler": "client.plugins.describePermission.onlyTheAddressYouGiveIt",
+    "text": "Only the one address you type into its settings, which may be on this server's own network and over plain HTTP.",
+    "context": "The detail in the plugins (from `describePermission`), beneath the title saying the plugin may reach a service on your network."
+  },
+  {
     "handler": "client.plugins.describePermission.onlyValueOverHTTPSAndNever",
     "text": "{value} فقط، عبر HTTPS، ولا يُرسَل أبدًا إلى الأجهزة على شبكتك المحلية.",
     "context": "The detail in the plugins (from `describePermission`). {value} is filled in by the app."
@@ -1663,6 +1668,11 @@
     "handler": "client.plugins.describePermission.onlyValueOverHTTPSThisServerDownloads",
     "text": "{value} فقط، عبر HTTPS. يجلب هذا الخادم الملفات منه لتشغيلها أو استيرادها.",
     "context": "The detail in the plugins (from `describePermission`). {value} is the list of hosts, where `*.` stands for every host under a name."
+  },
+  {
+    "handler": "client.plugins.describePermission.reachAServiceOnYourNetwork",
+    "text": "Reach a service on your network",
+    "context": "The title in the plugins (from `describePermission`): the plugin may talk to one program on the administrator’s own network, such as a download client."
   },
   {
     "handler": "client.plugins.describePermission.readAndChangeWhatSomebodyHas",
@@ -38548,6 +38558,11 @@
     "context": "Shown in the plugin page dialog in the plugins panel."
   },
   {
+    "handler": "screens.pluginsPanel.pluginSettingsDialog.anAddressOnYourNetwork",
+    "text": "http://192.168.1.20:5030",
+    "context": "The placeholder in an address setting of a plugin's settings dialog: an example of the address of a program on the administrator’s own network."
+  },
+  {
     "handler": "screens.pluginsPanel.pluginSettingsDialog.fromMinToMax",
     "text": "من {min} إلى {max}.",
     "context": "Under a plugin's number setting: the least and most it takes (from `PluginSettingsDialog`)."
@@ -44658,14 +44673,19 @@
     "context": "A warning before installing a plugin (from `createPluginService`). {version} is the version about to be installed, and {installed} the newer one installed now."
   },
   {
+    "handler": "server.service.problemWith.labelIsNotAnAddress",
+    "text": "{label} is not an address. Write one like http://192.168.1.20:5030.",
+    "context": "The problem in the service on the server (from `problemWith`): an address setting holds something that is not an http or https address. {label} is the setting’s name."
+  },
+  {
     "handler": "server.service.problemWith.labelIsNotOneOfItsChoices",
     "text": "{label} ليس أحد خياراته.",
-    "context": "The problem in the service on the server (from `problemWith`): a choice setting was given something not in its list. {label} is the setting's name."
+    "context": "The problem in the service on the server (from `problemWith`): a choice setting was given something not in its list. {label} is the setting’s name."
   },
   {
     "handler": "server.service.problemWith.labelIsOutsideItsLimits",
     "text": "{label} خارج الأرقام المسموح بها.",
-    "context": "The problem in the service on the server (from `problemWith`): a number setting is below its least or above its most. {label} is the setting's name."
+    "context": "The problem in the service on the server (from `problemWith`): a number setting is below its least or above its most. {label} is the setting’s name."
   },
   {
     "handler": "server.sharing.databaseShareService.somethingNoLongerHere",

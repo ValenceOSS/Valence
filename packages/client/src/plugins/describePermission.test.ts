@@ -80,4 +80,12 @@ describe('describePermission', () => {
         'Only *.files.example.com, over HTTPS. This server fetches files from there to play or import them.',
     });
   });
+
+  it('says a plugin may reach one service on the network, only where it was told', () => {
+    expect(describePermission({ kind: 'local', setting: 'server' })).toEqual({
+      title: 'Reach a service on your network',
+      detail:
+        'Only the one address you type into its settings, which may be on this server’s own network and over plain HTTP.',
+    });
+  });
 });

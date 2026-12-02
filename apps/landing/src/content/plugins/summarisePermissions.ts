@@ -48,6 +48,7 @@ const summarisePermissions = (permissions: readonly Permission[]): PermissionSum
         return [{ id: 'requests', kind: 'requests', label: 'Requests titles' }];
       case 'notifications':
       case 'network':
+      case 'local':
       case 'links':
       case 'storage':
       case 'webhooks':
