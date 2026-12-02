@@ -29,6 +29,12 @@
       "extends": "base",
       "distribution": "store",
       "autoIncrement": true
+    },
+    "apk": {
+      "extends": "production",
+      "android": {
+        "buildType": "apk"
+      }
     }
   },
   "submit": {
