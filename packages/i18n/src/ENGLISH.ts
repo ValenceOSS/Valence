@@ -578,6 +578,12 @@ const ENGLISH = {
   'client.session.readServerAddress.thatDoesNotLookLikeA': 'That isn’t a valid web address.',
   'client.session.resetPassword.thatLinkHasExpired':
     'That link has expired or has already been used. Request a new one.',
+  'client.session.whyNoPasskeysAt.notAtAnIpAddress':
+    'Passkeys don’t work when the server is reached by an IP address. Connect by its name, such as valence.example.com, to use one.',
+  'client.session.whyNoPasskeysAt.notOverHttps':
+    'Passkeys need a secure connection. Connect to the server over HTTPS to use one.',
+  'client.session.whySignInWasRefused.thisAddressIsNotTrusted':
+    'This server doesn’t accept sign-ins from the address you’re using. An administrator can add it under Addresses in the admin settings.',
   'client.sharing.saidOpened.openedOf1Time': '{opened} of 1 time',
   'client.sharing.saidOpened.openedOfCapTimes': '{opened} of {cap} times',
   'client.sharing.shareCaps.anybodyWithTheLink': 'Anyone with the link',
@@ -2159,8 +2165,6 @@ const ENGLISH = {
   'desktop.platform.describeThisDesktop.valenceOnOs': 'Valence on {os}',
   'desktop.platform.installDesktopPlatform.archElectronElectronChromiumChrome':
     '{arch} · Electron {electron} · Chromium {chrome}',
-  'desktop.platform.theDesktopsPasskeys.passkeysNeedASecureConnectionReach':
-    'Passkeys need a secure connection. Open Valence over HTTPS or on localhost to use one.',
   'desktop.preload.preload.thisAppDidNotAnswerAbout':
     'The app didn’t respond to the passkey request.',
   'error.access.thisAppIsTurnedOff': 'This server has turned this app off.',
@@ -2175,6 +2179,7 @@ const ENGLISH = {
   'error.account.thatUsernameIsAlreadyInUse': 'That username is already in use.',
   'error.account.theDemoAccountCannotDoThat': 'The shared demo account can’t do that.',
   'error.admin.aGuestHasNoSignIn': 'A guest has no sign-in to end.',
+  'error.admin.everyAddressMustBeAWebAddress': 'Every address must start with http:// or https://.',
   'error.admin.noSuchJobIsWaiting': 'No such queued job.',
   'error.admin.noSuchJobKind': 'No such job type.',
   'error.admin.noSuchJobKindOrOne': 'No such job type, or it can’t be scheduled.',
@@ -6635,6 +6640,12 @@ const ENGLISH = {
   'screens.adminArea.sharesPanel.theLinksCouldNotBeRead': 'Couldn’t load share links.',
   'screens.adminArea.sharesPanel.withdrewTheLink': 'Revoked the share link.',
   'screens.adminArea.signedThatDeviceOut': 'Signed that device out.',
+  'screens.adminArea.signInCard.addresses': 'Addresses',
+  'screens.adminArea.signInCard.addressesAbout':
+    'Valence refuses a browser or app signing in from an address it doesn’t trust. Add each address people reach it by, such as its domain and its address on your network. The server’s own IPv4 network addresses are trusted without being listed, and inside a container those are the container’s, not your network’s.',
+  'screens.adminArea.signInCard.addressesDetail': 'Sign-ins are accepted from {addresses}.',
+  'screens.adminArea.signInCard.addressesNone':
+    'Sign-ins are only accepted from the server’s own network addresses.',
   'screens.adminArea.signInCard.apps': 'Apps',
   'screens.adminArea.signInCard.appsAbout':
     "The web is always on, since it's how this page is reached.",
@@ -7091,6 +7102,16 @@ const ENGLISH = {
   'screens.adminArea.titleVersions.splitOffName': 'Split {file} off as a film of its own',
   'screens.adminArea.titleVersions.versions': 'Versions of this film',
   'screens.adminArea.transcoder': 'Transcoder',
+  'screens.adminArea.trustedOriginsDialog.addressesSaved': 'Addresses saved',
+  'screens.adminArea.trustedOriginsDialog.addressesValenceTrusts': 'Addresses Valence trusts',
+  'screens.adminArea.trustedOriginsDialog.signingInFromAnyOtherIsRefused':
+    'Signing in from any other address is refused.',
+  'screens.adminArea.trustedOriginsDialog.theAddressesCouldNotBeSaved':
+    'The addresses couldn’t be saved',
+  'screens.adminArea.trustedOriginsDialog.thisBrowserWillBeRefused':
+    'Signing in from this browser will be refused',
+  'screens.adminArea.trustedOriginsDialog.thisBrowserWillBeRefusedDetail':
+    '{origin} is no longer listed. You stay signed in, but signing in again from here won’t work.',
   'screens.adminArea.updatesPanel.aBackupIsTakenBeforeTheDatabaseChanges':
     'A backup is taken before the update changes the database, so you can go back.',
   'screens.adminArea.updatesPanel.anUpdateIsOut': 'An update is out',
@@ -8575,6 +8596,16 @@ const ENGLISH = {
   'screens.openInTheApp.haveTheValenceApp': 'Have the Valence app?',
   'screens.openInTheApp.openInTheApp': 'Open in the app',
   'screens.openInTheApp.openInTheValenceApp': 'Open in the Valence app',
+  'screens.originList.addAnotherAddress': 'Add another address',
+  'screens.originList.eachOriginMustBeAFull':
+    'Each origin must be a full URL, such as http://192.168.1.40:8420.',
+  'screens.originList.enterAtLeastOneOrigin': 'Enter at least one origin.',
+  'screens.originList.originExample': 'https://valence.example.com',
+  'screens.originList.setByTheEnvironment':
+    'Set in the server’s environment, so it can’t be removed here',
+  'screens.originList.stopTrustingOrigin': 'Remove {origin}',
+  'screens.originList.suggested': 'Suggested:',
+  'screens.originList.thisBrowser': 'This browser',
   'screens.overviewPanel.loadRangeToggle.howFarBackToShowThe': 'Load time range',
   'screens.overviewPanel.loadRangeToggle.last3Days': 'Last 3 days',
   'screens.overviewPanel.loadRangeToggle.lastMinute': 'Last minute',
@@ -9177,16 +9208,11 @@ const ENGLISH = {
     'Valence doesn’t keep a copy of a link once it’s shown. To share it again, create a new one.',
   'screens.setupLinkSection.waitingForNameToSetUpUntil':
     'Waiting for {name} to set up. Their link works until {until}.',
-  'screens.setupWizard.accessStep.addAnotherAddress': 'Add another address',
   'screens.setupWizard.accessStep.createMyAccount': 'Create my account',
   'screens.setupWizard.accessStep.onceADayValenceSendsAFewAnonymousCountsLink':
     'Once a day, Valence sends the Valence project a few anonymous facts about this server, such as its version and roughly how big its libraries are, and never names, titles or addresses. {link}',
-  'screens.setupWizard.accessStep.originExample': 'https://valence.example.com',
   'screens.setupWizard.accessStep.signingInHereStopsWorking':
     'With HTTPS on, you won’t be able to sign in from this address after Valence restarts. Leave it off unless Valence is behind HTTPS.',
-  'screens.setupWizard.accessStep.stopTrustingOrigin': 'Remove {origin}',
-  'screens.setupWizard.accessStep.suggested': 'Suggested:',
-  'screens.setupWizard.accessStep.thisBrowser': 'This browser',
   'screens.setupWizard.accessStep.thisBrowserReachedItOverPlainHttp':
     'This browser connected to Valence over plain HTTP',
   'screens.setupWizard.accessStep.valenceOnlyAcceptsSignInsFrom':
@@ -9275,11 +9301,8 @@ const ENGLISH = {
   'screens.setupWizard.steps.yourHousehold': 'Your household',
   'screens.setupWizard.thisServerIsReachedOverHTTPS': 'Valence is served over HTTPS',
   'screens.setupWizard.trustedOrigins': 'Trusted origins',
-  'screens.setupWizard.validateSetupForm.eachOriginMustBeAFull':
-    'Each origin must be a full URL, such as http://192.168.1.40:8420.',
   'screens.setupWizard.validateSetupForm.enterANameForTheAdministrator':
     'Enter a name for the administrator account.',
-  'screens.setupWizard.validateSetupForm.enterAtLeastOneOrigin': 'Enter at least one origin.',
   'screens.setupWizard.validateSetupForm.enterAValidEmailAddress': 'Enter a valid email address.',
   'screens.setupWizard.validateSetupForm.useAtLeastMINIMUMPASSWORDLENGTH':
     'Use at least {MINIMUM_PASSWORD_LENGTH} characters.',

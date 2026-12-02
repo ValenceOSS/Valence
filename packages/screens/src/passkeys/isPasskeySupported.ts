@@ -1,16 +1,19 @@
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { whyNoPasskeysAt } from '@ValenceClient/session/whyNoPasskeysAt';
 import { say } from '@ValenceI18n/say';
 
 /**
- * Whether this browser's page can make and use passkeys itself, which needs both the credential
- * machinery and a secure context — the machinery exists over plain HTTP but refuses to do anything.
+ * Whether this browser's page can make and use passkeys itself, which needs the credential
+ * machinery, a secure context — the machinery exists over plain HTTP but refuses to do anything —
+ * and an address with a name, since a passkey can never belong to an IP address.
  *
  * @returns Whether the page can.
  */
 const isThePageAble = (): boolean =>
   typeof window !== 'undefined' &&
   window.isSecureContext &&
-  typeof window.PublicKeyCredential === 'function';
+  typeof window.PublicKeyCredential === 'function' &&
+  whyNoPasskeysAt(window.location.origin) === null;
 
 /**
  * Whether somebody can sign in with a passkey here, however this client goes about it.
@@ -51,6 +54,12 @@ const describePasskeyUnavailability = (): string | null => {
 
   if (!window.isSecureContext) {
     return say('screens.passkeys.isPasskeySupported.passkeysNeedASecureConnectionReach');
+  }
+
+  const unable = whyNoPasskeysAt(window.location.origin);
+
+  if (unable !== null) {
+    return unable;
   }
 
   if (typeof window.PublicKeyCredential !== 'function') {

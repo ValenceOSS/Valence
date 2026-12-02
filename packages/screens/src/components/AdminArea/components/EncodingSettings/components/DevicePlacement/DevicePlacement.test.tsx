@@ -34,6 +34,7 @@ const overview = (spreadAcrossDevices: boolean): AdminOverview => ({
     hasFanartKey: false,
     cookieSecure: false,
     trustedOrigins: [],
+    configuredOrigins: [],
     hardwareAccel: '',
     spreadAcrossDevices,
     hardwareDevices: [],

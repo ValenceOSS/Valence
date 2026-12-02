@@ -37,6 +37,7 @@ const healthyOverview = (overrides: Partial<AdminOverview> = {}): AdminOverview 
     usesPushRelay: false,
     isTelemetryOffByEnvironment: false,
     trustedOrigins: [],
+    configuredOrigins: [],
   },
   transcoder: {
     isReachable: true,
@@ -669,6 +670,7 @@ describe('collectConcerns', () => {
             usesPushRelay: false,
             isTelemetryOffByEnvironment: false,
             trustedOrigins: [],
+            configuredOrigins: [],
           },
         }),
       });
@@ -926,6 +928,7 @@ describe('collectConcerns', () => {
           usesPushRelay: false,
           isTelemetryOffByEnvironment: false,
           trustedOrigins: [],
+          configuredOrigins: [],
         },
       }),
       monitor: healthyMonitor([], { used: 99, total: 100 }),

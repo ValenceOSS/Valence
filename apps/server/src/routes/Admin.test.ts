@@ -2178,6 +2178,66 @@ describe('what the caches are holding', () => {
 });
 
 describe('changing one setting without disturbing the others', () => {
+  it('saves the addresses sign-ins are accepted from, each as the origin a browser sends', async () => {
+    const { app, auth, store, permissions, settings } = build();
+    const cookie = await signedInAsAdmin(app, auth, store, permissions);
+
+    const response = await app.request(`${BASE}/api/admin/settings`, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', cookie, origin: BASE },
+      body: JSON.stringify({
+        trustedOrigins: [BASE, 'http://192.168.1.40:8420/', 'http://192.168.1.40:8420/home'],
+      }),
+    });
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({
+      trustedOrigins: [BASE, 'http://192.168.1.40:8420'],
+      configuredOrigins: [],
+    });
+    expect((await settings.read()).trustedOrigins).toEqual([BASE, 'http://192.168.1.40:8420']);
+  });
+
+  it('answers a page on an address once it is saved, without a restart', async () => {
+    const { app, auth, store, permissions } = build();
+    const cookie = await signedInAsAdmin(app, auth, store, permissions);
+    const preflight = () =>
+      app.request(`${BASE}/api/profiles/everyone`, {
+        method: 'OPTIONS',
+        headers: { origin: 'http://192.168.1.40:8420', 'access-control-request-method': 'GET' },
+      });
+
+    expect((await preflight()).headers.get('access-control-allow-origin')).toBeNull();
+
+    await app.request(`${BASE}/api/admin/settings`, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', cookie, origin: BASE },
+      body: JSON.stringify({ trustedOrigins: [BASE, 'http://192.168.1.40:8420'] }),
+    });
+
+    expect((await preflight()).headers.get('access-control-allow-origin')).toBe(
+      'http://192.168.1.40:8420',
+    );
+  });
+
+  it('refuses an address that is not on the web, and keeps the ones saved', async () => {
+    const { app, auth, store, permissions, settings } = build();
+    const cookie = await signedInAsAdmin(app, auth, store, permissions);
+    const before = (await settings.read()).trustedOrigins;
+
+    const response = await app.request(`${BASE}/api/admin/settings`, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', cookie, origin: BASE },
+      body: JSON.stringify({ trustedOrigins: [BASE, 'valence.local'] }),
+    });
+
+    expect(response.status).toBe(400);
+    await expect(response.json()).resolves.toMatchObject({
+      code: 'error.admin.everyAddressMustBeAWebAddress',
+    });
+    expect((await settings.read()).trustedOrigins).toEqual(before);
+  });
+
   it('changes the preview preset, and remakes the previews of every library at it', async () => {
     const { app, auth, store, permissions, settings, library } = build();
     const remake = vi.spyOn(library, 'remakePreviews');

@@ -1,27 +1,13 @@
 import { serverAddress } from '@ValenceClient/session/serverAddress';
+import { whyNoPasskeysAt } from '@ValenceClient/session/whyNoPasskeysAt';
 import { swapTheHandBack } from '@ValenceClient/phone/swapTheHandBack';
 import { aSecretAndItsChallenge } from '@ValenceDesktop/platform/aSecretAndItsChallenge';
 import type { Passkeys } from '@ValenceClient/platform/Platform.types';
-import { say } from '@ValenceI18n/say';
-
-const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 type Reply<Done> =
   | { kind: 'done'; done: Done }
   | { kind: 'cancelled' }
   | { kind: 'failed'; reason: string };
-
-/**
- * Whether a server is somewhere a passkey can be used for at all: over HTTPS, or on this machine.
- *
- * @param address - Where the server is.
- * @returns Whether it is.
- */
-const isSecure = (address: string): boolean => {
-  const where = URL.canParse(address) ? new URL(address) : null;
-
-  return where !== null && (where.protocol === 'https:' || LOOPBACK.has(where.hostname));
-};
 
 /**
  * Reads what the app's own process said about a passkey the way the application expects: what came
@@ -45,18 +31,17 @@ const whatCameOf = <Done>(reply: Reply<Done>): Done | null => {
  * On Windows it asks Windows, which offers Windows Hello and whatever passkey managers have joined
  * it. On a Mac and on Linux it signs in on the server's own page in the person's own browser, with
  * whatever password manager it carries, and swaps the code handed back for a session here; passkeys
- * are added from the browser too. A server reached over plain HTTP gets none, since nothing will use a passkey for it.
+ * are added from the browser too. A server reached over plain HTTP or by an IP address gets none,
+ * since nothing will use a passkey for it.
  *
  * @returns This app's passkeys.
  */
 const theDesktopsPasskeys = (): Passkeys => {
   const address = serverAddress();
+  const unable = address === null ? null : whyNoPasskeysAt(address);
 
-  if (address !== null && !isSecure(address)) {
-    return {
-      kind: 'none',
-      why: say('desktop.platform.theDesktopsPasskeys.passkeysNeedASecureConnectionReach'),
-    };
+  if (unable !== null) {
+    return { kind: 'none', why: unable };
   }
 
   const { passkeys } = window.valence;

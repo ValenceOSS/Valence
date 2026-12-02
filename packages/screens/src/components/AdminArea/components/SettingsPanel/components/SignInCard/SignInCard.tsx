@@ -25,6 +25,8 @@ import { VALENCE_ACCENT } from '@ValenceContracts/schemas/Brand';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { useSavedSetting } from '@ValenceScreens/admin/useSavedSetting';
 import { ColourChoice } from '@ValenceScreens/components/ColourChoice/ColourChoice';
+import { readOrigin } from '@ValenceCore/network/readOrigin';
+import { TrustedOriginsDialog } from './components/TrustedOriginsDialog/TrustedOriginsDialog';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { say } from '@ValenceI18n/say';
 import type { AllowedApps } from '@ValenceContracts/schemas/AllowedApps';
@@ -56,8 +58,8 @@ const chosenOf = (allowed: AllowedApps): string[] => [
 
 /**
  * The screen people sign in from: whether it lists everyone's profile, the picture behind it, a
- * message under "Who's watching?", which apps may sign in at all, and a warning where sign-in is
- * not over HTTPS. Each saves as it is changed.
+ * message under "Who's watching?", which apps may sign in at all, the addresses sign-ins are
+ * accepted from, and a warning where sign-in is not over HTTPS. Each saves as it is changed.
  *
  * @param overview - What the server reports about itself.
  */
@@ -70,6 +72,10 @@ const SignInCard = ({ overview }: SignInCardProps) => {
   });
   const [problem, setProblem] = useState<string | null>(null);
   const [isChanging, setIsChanging] = useState(false);
+  const [isEditingAddresses, setIsEditingAddresses] = useState(false);
+  const configuredOrigins = settings?.configuredOrigins ?? [];
+  const trustedOrigins = settings?.trustedOrigins ?? [];
+  const everyAddress = [...new Set([...configuredOrigins, ...trustedOrigins])];
   const picture =
     splashscreen.was === (settings?.splashscreen ?? null)
       ? splashscreen.now
@@ -271,6 +277,37 @@ const SignInCard = ({ overview }: SignInCardProps) => {
           />
         </SettingRow>
 
+        <SettingRow
+          title={say('screens.adminArea.signInCard.addresses')}
+          info={
+            <PanelCardInfo
+              label={say('screens.adminArea.statStrip.aboutLabel', {
+                label: say('screens.adminArea.signInCard.addresses'),
+              })}
+              detail={say('screens.adminArea.signInCard.addressesAbout')}
+              align="start"
+            />
+          }
+          description={
+            everyAddress.length === 0
+              ? say('screens.adminArea.signInCard.addressesNone')
+              : say('screens.adminArea.signInCard.addressesDetail', {
+                  addresses: everyAddress.join(', '),
+                })
+          }
+        >
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={settings === undefined}
+            onClick={() => {
+              setIsEditingAddresses(true);
+            }}
+          >
+            {say('common.change')}
+          </Button>
+        </SettingRow>
+
         {settings?.cookieSecure === false ? (
           <div className="py-4">
             <Callout
@@ -279,12 +316,23 @@ const SignInCard = ({ overview }: SignInCardProps) => {
               title={say('screens.adminArea.signInCard.signInIsNotOverHttps')}
             >
               {say('screens.adminArea.signInCard.signInIsNotOverHttpsDetail', {
-                addresses: settings.trustedOrigins.join(', '),
+                addresses: everyAddress.join(', '),
               })}
             </Callout>
           </div>
         ) : null}
       </SettingList>
+
+      <TrustedOriginsDialog
+        isOpen={isEditingAddresses}
+        onClose={() => {
+          setIsEditingAddresses(false);
+        }}
+        onSaved={reread}
+        origins={trustedOrigins}
+        configuredOrigins={configuredOrigins}
+        browserOrigin={readOrigin(window.location.origin)}
+      />
     </PanelCard>
   );
 };

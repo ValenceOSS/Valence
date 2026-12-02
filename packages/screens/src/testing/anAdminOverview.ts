@@ -16,6 +16,7 @@ const anAdminOverview = (overrides: Partial<AdminOverview['settings']> = {}): Ad
     hasFanartKey: false,
     cookieSecure: false,
     trustedOrigins: ['http://localhost:8420'],
+    configuredOrigins: [],
     hardwareAccel: '',
     spreadAcrossDevices: false,
     hardwareDevices: [],

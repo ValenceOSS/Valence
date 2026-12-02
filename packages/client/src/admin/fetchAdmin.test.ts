@@ -34,6 +34,7 @@ import {
   saveRoundness,
   saveKeepsDownloadsForDays,
   saveHiddenAlerts,
+  saveTrustedOrigins,
   watchActiveSessions,
   measureStorage,
   saveSplashscreen,
@@ -66,6 +67,7 @@ const OVERVIEW = {
     hasOmdbKey: false,
     hasFanartKey: false,
     trustedOrigins: ['http://localhost:5173'],
+    configuredOrigins: [],
     cookieSecure: false,
     hardwareAccel: '',
     spreadAcrossDevices: false,
@@ -1198,6 +1200,24 @@ describe('stopping a job and choosing a backend', () => {
     fetchMock.mockResolvedValue({ ok: false, status: 400, json: () => Promise.resolve({}) });
 
     await expect(saveHiddenAlerts(['memory'])).resolves.toBe(false);
+  });
+
+  it('sends the addresses to accept sign-ins from to the server', async () => {
+    fetchMock.mockResolvedValue({ ok: true, status: 200, json: () => Promise.resolve({}) });
+
+    await expect(saveTrustedOrigins(['http://192.168.1.40:8420'])).resolves.toBe(true);
+
+    const [url, init] = fetchMock.mock.calls.at(-1) ?? [];
+
+    expect(url).toBe('/api/admin/settings');
+    expect(init?.method).toBe('PATCH');
+    expect(init?.body).toBe(JSON.stringify({ trustedOrigins: ['http://192.168.1.40:8420'] }));
+  });
+
+  it('says the addresses were not saved when the server refuses them', async () => {
+    fetchMock.mockResolvedValue({ ok: false, status: 400, json: () => Promise.resolve({}) });
+
+    await expect(saveTrustedOrigins(['ftp://valence.example'])).resolves.toBe(false);
   });
 
   it('sends how long downloads are kept to the server', async () => {
