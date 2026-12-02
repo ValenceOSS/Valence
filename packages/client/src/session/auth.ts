@@ -19,6 +19,7 @@ import type { PasskeyCreationOptions } from '@ValenceContracts/schemas/PasskeyCr
 import type { PasskeyRequestOptions } from '@ValenceContracts/schemas/PasskeyRequestOptions';
 import type { SessionUser } from '@ValenceContracts/schemas/Session';
 import type { Passkey } from '@ValenceContracts/schemas/Passkey';
+import { whySignInWasRefused } from '@ValenceClient/session/whySignInWasRefused';
 import { say } from '@ValenceI18n/say';
 import { realEmailOf } from '@ValenceContracts/functions/realEmailOf';
 
@@ -202,7 +203,10 @@ const signInWithUsernameOrEmail = async (
   if (answer.error !== null) {
     return {
       kind: 'refused',
-      reason: say('client.session.auth.thatUsernameOrAddressAndPassword'),
+      reason: whySignInWasRefused(
+        answer.error.code,
+        say('client.session.auth.thatUsernameOrAddressAndPassword'),
+      ),
     };
   }
 

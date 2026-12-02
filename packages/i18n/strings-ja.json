@@ -2135,6 +2135,11 @@
     "context": "Shown on the page a password reset link opens, when the link no longer works."
   },
   {
+    "handler": "client.session.whySignInWasRefused.thisAddressIsNotTrusted",
+    "text": "This server doesn’t accept sign-ins from the address you’re using. An administrator can add it under Addresses in the admin settings.",
+    "context": "Shown when signing in is refused because the address the app or browser reached the server by is not one the server trusts, rather than because the password is wrong. \"Addresses\" is the name of the row in the admin settings."
+  },
+  {
     "handler": "client.sharing.saidOpened.openedOf1Time",
     "text": "{opened} / 1 回",
     "context": "Shown in the sharing (from `saidOpened`). {opened} is filled in by the app."

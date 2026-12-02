@@ -578,6 +578,8 @@ const ENGLISH = {
   'client.session.readServerAddress.thatDoesNotLookLikeA': 'That isn’t a valid web address.',
   'client.session.resetPassword.thatLinkHasExpired':
     'That link has expired or has already been used. Request a new one.',
+  'client.session.whySignInWasRefused.thisAddressIsNotTrusted':
+    'This server doesn’t accept sign-ins from the address you’re using. An administrator can add it under Addresses in the admin settings.',
   'client.sharing.saidOpened.openedOf1Time': '{opened} of 1 time',
   'client.sharing.saidOpened.openedOfCapTimes': '{opened} of {cap} times',
   'client.sharing.shareCaps.anybodyWithTheLink': 'Anyone with the link',

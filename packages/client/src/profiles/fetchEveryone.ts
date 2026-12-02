@@ -4,8 +4,12 @@ import { z } from 'zod';
 import { WayInSchema } from '@ValenceContracts/schemas/ViewerProfile';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { say } from '@ValenceI18n/say';
+import { whySignInWasRefused } from '@ValenceClient/session/whySignInWasRefused';
+import { readJson } from '@ValenceCore/functions/readJson';
 
 const TwoFactorPendingSchema = z.object({ twoFactorRedirect: z.literal(true) });
+
+const RefusalCodeSchema = z.object({ code: z.string() });
 
 /**
  * Everybody who could sign in on this server, which is what the way-in screen shows before anybody
@@ -50,11 +54,17 @@ const signInAsProfile = async (
     return { kind: 'refused', reason: say('common.valenceCouldNotBeReached') };
   }
 
-  if (!response.ok) {
-    return { kind: 'refused', reason: say('client.profiles.fetchEveryone.thatPasswordDidNotWork') };
-  }
-
   const body = await response.text().catch(() => '');
+
+  if (!response.ok) {
+    return {
+      kind: 'refused',
+      reason: whySignInWasRefused(
+        RefusalCodeSchema.safeParse(readJson(body)).data?.code,
+        say('client.profiles.fetchEveryone.thatPasswordDidNotWork'),
+      ),
+    };
+  }
 
   return TwoFactorPendingSchema.safeParse(JSON.parse(body === '' ? 'null' : body)).success
     ? { kind: 'needsCode' }

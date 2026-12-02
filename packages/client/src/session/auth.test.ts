@@ -129,6 +129,18 @@ describe('signInWithUsernameOrEmail', () => {
     expect(outcome.kind).toBe('refused');
   });
 
+  it('says the address is not trusted, not the password wrong, where that is why', async () => {
+    fetchMock.mockResolvedValue(said({ code: 'INVALID_ORIGIN', message: 'Invalid origin' }, 403));
+
+    await expect(
+      signInWithUsernameOrEmail('operator@valence.test', 'a-password'),
+    ).resolves.toStrictEqual({
+      kind: 'refused',
+      reason:
+        'This server doesn’t accept sign-ins from the address you’re using. An administrator can add it under Addresses in the admin settings.',
+    });
+  });
+
   it('does not throw where Valence could not be reached', async () => {
     fetchMock.mockRejectedValue(new Error('offline'));
 
