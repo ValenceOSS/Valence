@@ -37,14 +37,14 @@ This page uses a made-up service at `api.files.example.test` throughout. `@Valen
 }
 ```
 
-| List              | Up to | Each holds                                                                  |
-| ----------------- | ----- | --------------------------------------------------------------------------- |
-| `downloadClients` | 4     | `id`, `title` (1 to 60 characters) and `protocol`: `torrent` or `usenet`    |
-| `sources`         | 4     | `id`, `title` (1 to 60 characters) and `kinds`, which is `["film"]` for now |
+| List              | Up to | Each holds                                                                           |
+| ----------------- | ----- | ------------------------------------------------------------------------------------ |
+| `downloadClients` | 4     | `id`, `title` (1 to 60 characters) and `protocol`: `torrent`, `usenet` or `soulseek` |
+| `sources`         | 4     | `id`, `title` (1 to 60 characters) and `kinds`, which is `["film"]` for now          |
 
 The `title` is what an administrator and a viewer see: on the download clients page, in the source picker and in any message about it.
 
-Both need the [`links` permission](/plugins/permissions#links), which lists where the files themselves are fetched from. `network` covers the service's API, which your code calls. `links` covers the addresses your code hands back, which Valence fetches. The two are often different hosts, which is why they are separate.
+Both need the [`links` permission](/plugins/permissions#links), which lists where the files themselves are fetched from, except a plugin whose only download clients are `soulseek` ones, which hand back a folder rather than links. `network` covers the service's API, which your code calls. `links` covers the addresses your code hands back, which Valence fetches. The two are often different hosts, which is why they are separate.
 
 ## A download client
 
@@ -81,6 +81,38 @@ Each item `status` answers has the download's `id`, a `state` (`queued`, `downlo
 Once an item is `done`, Valence asks `files` for its links. A file's `name` is its path inside the download, such as `Extras/Trailer.mkv`, with no leading slash and no `..`. Valence fetches each one into the client's download folder on the server, picking up where it left off after an interruption, and asks for the links again once if they have expired. Only then is the download done in Valence's eyes, and it is filed the same way as one from any other client.
 
 A plugin's download can't be paused, so Valence doesn't offer to. Removing it calls `remove`, and deletes the copied files too when the administrator asks for that.
+
+### A client that finds its own releases
+
+Soulseek has no indexers: a release is found by searching the network itself, through a program such as [slskd](https://github.com/slskd/slskd). A client whose `protocol` is `soulseek` gives one more handler, `search`, and Valence asks it beside the indexers whenever it looks for music or a book, or an administrator searches by hand. It needs `apiVersion` `^1.6`.
+
+```ts
+search: async ({ valence }, { mode, query, artist, album }) => ({
+  releases: [
+    {
+      ref: 'someone/Music/Björk - Homogenic (1997) [FLAC]',
+      title: 'Björk - Homogenic (1997) [FLAC]',
+      sizeBytes: 312_000_000,
+      files: 10,
+      sources: 3,
+    },
+  ],
+}),
+```
+
+| Field       | Rules                                                                                           |
+| ----------- | ----------------------------------------------------------------------------------------------- |
+| `mode`      | `music`, `book` or `search`. A client is never asked to find a film or an episode               |
+| `releases`  | Up to 100, or `{ refused }`                                                                     |
+| `ref`       | Your own reference for the release, up to 2000 characters, handed back to `add` if it is chosen |
+| `title`     | How the release is named, which Valence reads its quality from, so name the format in it        |
+| `sizeBytes` | Optional: its whole size                                                                        |
+| `files`     | Optional: how many files it holds                                                               |
+| `sources`   | Optional: how many people share it, shown where a torrent shows its seeds                       |
+
+What a client finds is judged by the request's quality profile like any other release. One that is chosen goes back to the client that found it, never another, as a fourth kind of release: `found`, with its `title` and your `ref`.
+
+Its files are not fetched over the internet either. The client's program writes each download into a folder it shares with Valence: the client's download folder on the server is mounted into both. Once an item is `done`, `files` answers `{ folder }` with the download's folder inside that shared one, such as `Björk - Homogenic (1997) [FLAC]`, with no leading slash and no `..`. Valence files it from there, moving the files into the library.
 
 ### What an administrator does
 

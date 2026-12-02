@@ -4,6 +4,7 @@ import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import type { PluginCall, PluginCallAnswer } from '@ValenceContracts/schemas/PluginCall';
 import { DownloadAskSchema } from '@ValenceSDK/downloadClients/DownloadAskSchema';
 import { ReleaseInSchema } from '@ValenceSDK/downloadClients/ReleaseInSchema';
+import { SearchAskSchema } from '@ValenceSDK/downloadClients/SearchAskSchema';
 import { StatusAskSchema } from '@ValenceSDK/downloadClients/StatusAskSchema';
 import type { ContributionCalls } from '@ValenceServer/plugins/service/createContributionCalls';
 
@@ -39,6 +40,9 @@ const answerPluginCall = async (
         break;
       case 'remove':
         await client.remove(DownloadAskSchema.parse(call.ask));
+        break;
+      case 'search':
+        value = await client.search(SearchAskSchema.parse(call.ask));
         break;
     }
 

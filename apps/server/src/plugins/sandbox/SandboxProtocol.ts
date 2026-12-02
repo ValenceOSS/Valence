@@ -21,6 +21,7 @@ const HANDLERS = [
   'downloadClient.status',
   'downloadClient.files',
   'downloadClient.remove',
+  'downloadClient.search',
   'source.streams',
   'source.resolve',
 ] as const;

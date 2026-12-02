@@ -20,6 +20,7 @@ const aValenceHost = (parts: Partial<ValenceHost> = {}): ValenceHost => {
     secrets: { get: refuse, set: refuse, delete: refuse, keys: refuse },
     events: { emit: refuse },
     jobs: { enqueue: refuse, progress: refuse },
+    time: { wait: () => Promise.resolve() },
     crypto: { hmac: refuse, equal: refuse, digest: refuse, random: refuse, verify: refuse },
     http: { fetch: refuse, fetchBytes: refuse },
     accounts: { connection: refuse, disconnect: refuse },

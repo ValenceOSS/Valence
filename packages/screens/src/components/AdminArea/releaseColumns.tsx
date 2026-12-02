@@ -60,7 +60,9 @@ const releaseColumns = ({
               ? say('screens.adminArea.releaseColumns.torrent')
               : row.original.protocol === 'usenet'
                 ? say('screens.adminArea.releaseColumns.usenet')
-                : say('common.direct')}
+                : row.original.protocol === 'soulseek'
+                  ? say('screens.adminArea.releaseColumns.soulseek')
+                  : say('common.direct')}
           </Badge>
         </span>
       </span>
@@ -189,11 +191,13 @@ const releaseColumns = ({
       <span className="whitespace-nowrap text-sm text-text">
         {row.original.protocol === 'direct'
           ? '—'
-          : row.original.protocol === 'usenet'
-            ? row.original.grabs === null
-              ? '—'
-              : sayCount('common.count.grabs', row.original.grabs)
-            : `${row.original.seeders?.toString() ?? '?'} / ${row.original.leechers?.toString() ?? '?'}`}
+          : row.original.protocol === 'soulseek'
+            ? (row.original.seeders?.toString() ?? '—')
+            : row.original.protocol === 'usenet'
+              ? row.original.grabs === null
+                ? '—'
+                : sayCount('common.count.grabs', row.original.grabs)
+              : `${row.original.seeders?.toString() ?? '?'} / ${row.original.leechers?.toString() ?? '?'}`}
       </span>
     ),
   },

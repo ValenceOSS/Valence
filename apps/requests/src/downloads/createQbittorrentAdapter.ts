@@ -375,6 +375,12 @@ const createQbittorrentAdapter = (
     version: async () => (await (await answered('/api/v2/app/version')).text()).trim(),
 
     add: async (file, _title, category) => {
+      if (file.kind === 'found') {
+        throw new DownloadClientFailure(
+          saying('common.nameTakesNoSoulseekReleases', { name: settings.name }),
+        );
+      }
+
       if (file.kind === 'link') {
         throw new DownloadClientFailure(
           saying('common.nameTakesNoDirectDownloads', { name: settings.name }),

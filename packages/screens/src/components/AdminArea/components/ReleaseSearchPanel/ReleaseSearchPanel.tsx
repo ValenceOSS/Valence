@@ -122,7 +122,10 @@ const ReleaseSearchPanel = ({
           const { magnetUrl, downloadUrl, infoUrl, title, indexerId, protocol } = row.original;
           const isUsenet = protocol === 'usenet';
           const target = (clients.data ?? []).find(
-            (client) => client.isEnabled && protocolOfClient(client) === protocol,
+            (client) =>
+              client.isEnabled &&
+              protocolOfClient(client) === protocol &&
+              (protocol !== 'soulseek' || client.id === indexerId),
           );
           const address = downloadUrl ?? magnetUrl;
           const libraryKind = libraryKindOf(row.original, asked?.mode ?? 'search');

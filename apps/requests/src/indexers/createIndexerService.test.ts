@@ -937,4 +937,81 @@ search:
       );
     });
   });
+
+  it('searches the clients that find their own releases beside the indexers', async () => {
+    const store = createMemoryRecordStore<IndexerRecord>([anIndexer()]);
+    const soulseek = {
+      id: SECOND,
+      name: 'Soulseek',
+      priority: 30,
+      search: vi.fn(() =>
+        Promise.resolve([
+          {
+            ...aRelease({ ...anIndexer(), id: SECOND, name: 'Soulseek' }, 'Homogenic'),
+            protocol: 'soulseek' as const,
+          },
+        ]),
+      ),
+    };
+    const service = createIndexerService({
+      store,
+      client: aClient({ search: (indexer) => [aRelease(indexer, 'Homogenic 1997')] }),
+      searchers: () => Promise.resolve([soulseek]),
+      now: () => NOW,
+    });
+
+    const outcome = await service.search({ query: 'Homogenic', mode: 'music' }, null);
+
+    expect(outcome.releases.map((release) => [release.title, release.protocol])).toEqual([
+      ['Homogenic 1997', 'torrent'],
+      ['Homogenic', 'soulseek'],
+    ]);
+    expect(outcome.indexers.map((report) => [report.indexerName, report.found])).toEqual([
+      [anIndexer().name, 1],
+      ['Soulseek', 1],
+    ]);
+  });
+
+  it('says a client could not search, without resting any indexer for it', async () => {
+    const store = createMemoryRecordStore<IndexerRecord>([]);
+    const service = createIndexerService({
+      store,
+      client: aClient(),
+      searchers: () =>
+        Promise.resolve([
+          {
+            id: SECOND,
+            name: 'Soulseek',
+            priority: 30,
+            search: () => Promise.reject(new Error('down')),
+          },
+        ]),
+      now: () => NOW,
+    });
+
+    const outcome = await service.search({ query: 'Homogenic', mode: 'music' }, null);
+
+    expect(outcome.releases).toEqual([]);
+    expect(outcome.indexers.map((report) => [report.indexerName, report.found])).toEqual([
+      ['Soulseek', 0],
+    ]);
+    expect(outcome.indexers[0]?.problem).not.toBeNull();
+  });
+
+  it('fetches what a client found by handing it back what it gave', async () => {
+    const service = createIndexerService({
+      store: createMemoryRecordStore<IndexerRecord>([]),
+      client: aClient(),
+      searchers: () =>
+        Promise.resolve([
+          { id: SECOND, name: 'Soulseek', priority: 30, search: () => Promise.resolve([]) },
+        ]),
+      now: () => NOW,
+    });
+
+    expect(await service.download(SECOND, 'user/Music/Homogenic')).toEqual({
+      kind: 'found',
+      ref: 'user/Music/Homogenic',
+    });
+  });
 });

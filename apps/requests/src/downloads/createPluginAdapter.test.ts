@@ -55,6 +55,7 @@ const build = (
   sent: SentToPlugin[] = [SENT],
   localPath = folder,
   filmsCategory = 'valence-films',
+  protocol: 'torrent' | 'soulseek' = 'torrent',
 ) => {
   const call = vi.fn((_plugin: string, _client: string, method: PluginCallMethod, ask: JsonValue) =>
     Promise.resolve({ value: answer(method, ask), linkHosts: ['*.files.example.test'] }),
@@ -73,7 +74,7 @@ const build = (
         music: 'valence-music',
         books: 'valence-books',
       },
-      plugin: { id: 'example-files', clientId: 'files', protocol: 'torrent' },
+      plugin: { id: 'example-files', clientId: 'files', protocol },
     }),
     channel: { call },
     fetcher,
@@ -333,5 +334,68 @@ describe('a download client a plugin provides', () => {
     ]);
     await adapter.list();
     expect(started.size).toBe(0);
+  });
+
+  it('hands a Soulseek client back a release it found, by the reference it gave', async () => {
+    const { adapter, call } = build(
+      () => ({ id: '7' }),
+      [SENT],
+      folder,
+      'valence-films',
+      'soulseek',
+    );
+
+    expect(
+      await adapter.add({ kind: 'found', ref: 'user/Music/Homogenic' }, 'Homogenic', 'music'),
+    ).toBe('7');
+    expect(call).toHaveBeenCalledWith('example-files', 'files', 'add', {
+      kind: 'found',
+      title: 'Homogenic',
+      ref: 'user/Music/Homogenic',
+    });
+  });
+
+  it('files a finished Soulseek download from the folder it shares, copying nothing', async () => {
+    const { adapter, started } = build(
+      (method) =>
+        method === 'status' ? statusOf('done', 1) : { folder: 'Björk - Homogenic (1997)' },
+      [SENT],
+      folder,
+      'valence-films',
+      'soulseek',
+    );
+
+    expect(await adapter.list()).toMatchObject([
+      {
+        state: 'done',
+        phase: null,
+        progress: 1,
+        path: join(resolve(folder), 'Björk - Homogenic (1997)'),
+      },
+    ]);
+    expect(started.size).toBe(0);
+  });
+
+  it('fails a Soulseek download it has no folder of its own to find', async () => {
+    const { adapter } = build(
+      (method) => (method === 'status' ? statusOf('done', 1) : { folder: 'Homogenic' }),
+      [SENT],
+      'downloads',
+      'valence-films',
+      'soulseek',
+    );
+
+    expect(await adapter.list()).toMatchObject([{ state: 'failed', phase: 'local' }]);
+  });
+
+  it('refuses to copy where any other client names a folder rather than files', async () => {
+    const { adapter, started } = build((method) =>
+      method === 'status' ? statusOf('done', 1) : { folder: 'Film' },
+    );
+
+    await adapter.list();
+    await adapter.list();
+
+    await expect(started.get(COPY)?.files()).rejects.toBeInstanceOf(DownloadClientFailure);
   });
 });

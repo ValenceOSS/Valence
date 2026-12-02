@@ -416,10 +416,13 @@ const ENGLISH = {
   'client.plugins.describePermission.makeAndChangePlaylists': 'Create and edit playlists',
   'client.plugins.describePermission.makeRequestsOnSomebodysBehalfWith':
     'Make requests on someone’s behalf, limited to the request permissions they already have.',
+  'client.plugins.describePermission.onlyTheAddressYouGiveIt':
+    'Only the one address you type into its settings, which may be on this server’s own network and over plain HTTP.',
   'client.plugins.describePermission.onlyValueOverHTTPSAndNever':
     'Only {value}, over HTTPS, and never to devices on your local network.',
   'client.plugins.describePermission.onlyValueOverHTTPSThisServerDownloads':
     'Only {value}, over HTTPS. This server fetches files from there to play or import them.',
+  'client.plugins.describePermission.reachAServiceOnYourNetwork': 'Reach a service on your network',
   'client.plugins.describePermission.readAndChangeWhatSomebodyHas':
     'Read watch history, favourites and ratings, and change watch history and playback progress, for people who use the plugin.',
   'client.plugins.describePermission.readEveryLibrary': 'Read every library',
@@ -1185,6 +1188,7 @@ const ENGLISH = {
   'common.namesWantItToo.one': '{names} wants it too',
   'common.namesWantItToo.other': '{names} want it too',
   'common.nameTakesNoDirectDownloads': '{name} can’t take direct downloads',
+  'common.nameTakesNoSoulseekReleases': '{name} can’t take Soulseek releases',
   'common.nameTakesNZBsNotTorrents': '{name} accepts NZBs, not torrents',
   'common.nameTakesTorrentsNotNZBs': '{name} accepts torrents, not NZBs',
   'common.nameWillBeSignedOutAnd':
@@ -3095,6 +3099,8 @@ const ENGLISH = {
   'requests.downloads.pluginAdapter.clientCouldNotBeReachedOr':
     '{client} couldn’t be reached, or doesn’t have it.',
   'requests.downloads.pluginAdapter.clientFoundNoVideoInIt': '{client} found no video in it.',
+  'requests.downloads.pluginAdapter.clientHandedBackAFolderOnly':
+    '{client} named a folder rather than the files to fetch, which only a Soulseek client may do',
   'requests.downloads.pluginAdapter.clientHasNoFolderToSave':
     '{client} has no download folder. Set one in its settings.',
   'requests.downloads.pluginAdapter.clientHasNotGotItReady': '{client} hasn’t got it ready yet.',
@@ -3146,6 +3152,7 @@ const ENGLISH = {
   'requests.indexers.indexerService.theIndexerCouldNotBeAsked': 'Couldn’t connect to the indexer',
   'requests.indexers.noDefinitionNamed': 'No definition named {definition} in the catalogue',
   'requests.indexers.noDefinitionNamedAtAll': 'The indexer has no definition selected',
+  'requests.indexers.pluginSearcher.nameCouldNotSearch': '{name} could not search',
   'requests.indexers.readCapabilities.theIndexerDidNotSayWhat':
     'The indexer didn’t report its search capabilities',
   'requests.indexers.readIndexerXml.theIndexerAnsweredSomethingThatWas':
@@ -6141,6 +6148,7 @@ const ENGLISH = {
   'screens.adminArea.releaseColumns.narration': 'Narration',
   'screens.adminArea.releaseColumns.pickedScore': 'Picked · {score}',
   'screens.adminArea.releaseColumns.scoresScore': 'Scores {score}',
+  'screens.adminArea.releaseColumns.soulseek': 'Soulseek',
   'screens.adminArea.releaseColumns.torrent': 'Torrent',
   'screens.adminArea.releaseColumns.usenet': 'Usenet',
   'screens.adminArea.releaseColumns.verdict': 'Verdict',
@@ -8716,6 +8724,7 @@ const ENGLISH = {
   'screens.pluginsPanel.installReviewDialog.versionVersionByAuthor':
     'Version {version} by {author}',
   'screens.pluginsPanel.pluginPageDialog.pluginPage': 'Plugin page',
+  'screens.pluginsPanel.pluginSettingsDialog.anAddressOnYourNetwork': 'http://192.168.1.20:5030',
   'screens.pluginsPanel.pluginSettingsDialog.fromMinToMax': 'From {min} to {max}.',
   'screens.pluginsPanel.pluginSettingsDialog.giveThisToEachServiceWhen':
     'Enter this redirect URL in each service when you create its API client, so it can send people back here after they connect.',
@@ -10189,6 +10198,8 @@ const ENGLISH = {
   'server.service.pluginService.tryAgainInAMoment': 'Try again in a moment.',
   'server.service.pluginService.versionIsOlderThanTheInstalled':
     'This is version {version}, older than version {installed}, which is installed. What the newer version kept may not convert back.',
+  'server.service.problemWith.labelIsNotAnAddress':
+    '{label} is not an address. Write one like http://192.168.1.20:5030.',
   'server.service.problemWith.labelIsNotOneOfItsChoices': '{label} isn’t one of its choices.',
   'server.service.problemWith.labelIsOutsideItsLimits': '{label} is outside the numbers it allows.',
   'server.sharing.databaseShareService.somethingNoLongerHere': 'A deleted item',

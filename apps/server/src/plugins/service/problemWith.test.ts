@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { problemWith } from './problemWith';
 
-const setting = (kind: 'text' | 'secret' | 'toggle' | 'select' | 'number', more: object = {}) => ({
+const setting = (
+  kind: 'text' | 'secret' | 'toggle' | 'select' | 'number' | 'address',
+  more: object = {},
+) => ({
   id: 'a',
   label: 'Quality',
   kind,
@@ -39,5 +42,18 @@ describe('problemWith', () => {
 
     expect(problemWith(choice, 'low')).toBeNull();
     expect(problemWith(choice, 'medium')?.message).toBe('Quality isn’t one of its choices.');
+  });
+
+  it('takes an address only as an http or https address, or nothing at all', () => {
+    expect(problemWith(setting('address'), 'http://192.168.1.20:5030')).toBeNull();
+    expect(problemWith(setting('address'), 'https://slskd.lan')).toBeNull();
+    expect(problemWith(setting('address'), '')).toBeNull();
+    expect(problemWith(setting('address'), '192.168.1.20:5030')?.message).toBe(
+      'Quality is not an address. Write one like http://192.168.1.20:5030.',
+    );
+    expect(problemWith(setting('address'), 'ftp://files.lan')).not.toBeNull();
+    expect(problemWith(setting('address'), 'http://me:secret@slskd.lan')).not.toBeNull();
+    expect(problemWith(setting('address'), 'http://slskd.lan/?next=1')).not.toBeNull();
+    expect(problemWith(setting('address'), 5030)).not.toBeNull();
   });
 });

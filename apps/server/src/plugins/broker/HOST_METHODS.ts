@@ -19,6 +19,7 @@ const HOST_METHODS = [
   'crypto.digest',
   'crypto.random',
   'crypto.verify',
+  'time.wait',
   'http.fetch',
   'http.fetchBytes',
   'accounts.connection',

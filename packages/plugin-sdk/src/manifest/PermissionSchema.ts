@@ -14,6 +14,10 @@ const PermissionSchema = z.discriminatedUnion('kind', [
     kind: z.literal('links'),
     hosts: z.array(LinkHostSchema).min(1).max(20),
   }),
+  z.object({
+    kind: z.literal('local'),
+    setting: z.string().regex(/^[a-z][a-zA-Z0-9]{0,39}$/),
+  }),
   z.object({ kind: z.literal('library'), access: z.enum(['read', 'everything']) }),
   z.object({
     kind: z.literal('viewing'),

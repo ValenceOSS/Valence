@@ -162,6 +162,9 @@ type ValenceHost = {
       signatureEncoding?: 'hex' | 'base64',
     ) => Promise<boolean>;
   };
+  time: {
+    wait: (milliseconds: number) => Promise<void>;
+  };
   http: {
     fetch: (url: string, init?: FetchInit) => Promise<Fetched & { text: string }>;
     fetchBytes: (url: string, init?: FetchInit) => Promise<Fetched & { base64: string }>;

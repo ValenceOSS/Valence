@@ -21,6 +21,8 @@ type PluginFetchResponse = {
 type CreatePluginFetchOptions = {
   pluginId: string;
   hosts: readonly string[] | 'any';
+  localOrigins?: readonly string[];
+  isAllowedLocalAddress?: (address: string) => boolean;
   transport?: Transport;
   resolver?: Resolver;
   isAllowedAddress?: (address: string) => boolean;
@@ -46,13 +48,21 @@ type PluginFetchBytes = (
  * server's own travels with the request: no cookies, no forwarding headers, a user agent naming
  * the plugin. The answer is cut off at a size and a time, and cookies it sets are dropped.
  *
+ * The one exception is a service on the administrator's own network that the plugin asked for and
+ * the administrator typed the address of, such as a download client: that origin alone is reached
+ * as typed, over plain HTTP if so, on its own port and at a private address, and a redirect from it
+ * is never followed, so it cannot send the plugin anywhere else on the network.
+ *
  * @param options - The plugin, its allowed hosts — or any public one, for what is checked by its
- *   signature rather than by where it came from — and the limits.
+ *   signature rather than by where it came from — the origins of the local services an
+ *   administrator gave it, and the limits.
  * @returns The fetch the plugin's broker uses, and one that answers bytes for the picture proxy.
  */
 const createPluginFetch = ({
   pluginId,
   hosts,
+  localOrigins = [],
+  isAllowedLocalAddress,
   transport,
   resolver,
   isAllowedAddress,
@@ -101,23 +111,43 @@ const createPluginFetch = ({
     init: PluginFetchInit,
   ): Promise<{ status: number; headers: Record<string, string>; body: Buffer }> => {
     const parsed = URL.parse(address);
+    const isLocal = parsed !== null && localOrigins.includes(parsed.origin);
 
-    if (parsed !== null && parsed.protocol === 'https:' && !isSafeWebhookUrl(address)) {
+    if (!isLocal && parsed !== null && parsed.protocol === 'https:' && !isSafeWebhookUrl(address)) {
       throw new PluginRefusalError(`This plugin may not reach ${parsed.hostname}.`);
     }
 
     try {
-      const answer = await openPinnedRequest(address, init, {
-        hosts,
-        userAgent: `Valence-Plugin/${pluginId}`,
-        ...(transport === undefined ? {} : { transport }),
-        ...(resolver === undefined ? {} : { resolver }),
-        ...(isAllowedAddress === undefined ? {} : { isAllowedAddress }),
-        ...(port === undefined ? {} : { port }),
-        ...(devHosts === undefined ? {} : { devHosts }),
-        idleMilliseconds: timeoutMilliseconds,
-        mostRedirects,
-      });
+      const answer = await openPinnedRequest(
+        address,
+        init,
+        isLocal
+          ? {
+              hosts: [parsed.hostname],
+              userAgent: `Valence-Plugin/${pluginId}`,
+              ...(transport === undefined ? {} : { transport, httpTransport: transport }),
+              ...(resolver === undefined ? {} : { resolver }),
+              ...(isAllowedLocalAddress === undefined
+                ? {}
+                : { isAllowedAddress: isAllowedLocalAddress }),
+              allowsHttp: true,
+              allowsAnyPort: true,
+              allowsPrivateNetwork: true,
+              followRedirects: false,
+              idleMilliseconds: timeoutMilliseconds,
+            }
+          : {
+              hosts,
+              userAgent: `Valence-Plugin/${pluginId}`,
+              ...(transport === undefined ? {} : { transport }),
+              ...(resolver === undefined ? {} : { resolver }),
+              ...(isAllowedAddress === undefined ? {} : { isAllowedAddress }),
+              ...(port === undefined ? {} : { port }),
+              ...(devHosts === undefined ? {} : { devHosts }),
+              idleMilliseconds: timeoutMilliseconds,
+              mostRedirects,
+            },
+      );
       const parts: Buffer[] = [];
 
       let received = 0;

@@ -1595,6 +1595,11 @@
     "context": "The detail in the plugins (from `describePermission`)."
   },
   {
+    "handler": "client.plugins.describePermission.onlyTheAddressYouGiveIt",
+    "text": "Only the one address you type into its settings, which may be on this server's own network and over plain HTTP.",
+    "context": "The detail in the plugins (from `describePermission`), beneath the title saying the plugin may reach a service on your network."
+  },
+  {
     "handler": "client.plugins.describePermission.onlyValueOverHTTPSAndNever",
     "text": "Kun {value}, over HTTPS, og aldrig til enheder på dit lokale netværk.",
     "context": "The detail in the plugins (from `describePermission`). {value} is filled in by the app."
@@ -1603,6 +1608,11 @@
     "handler": "client.plugins.describePermission.onlyValueOverHTTPSThisServerDownloads",
     "text": "Kun {value}, over HTTPS. Serveren henter filer derfra for at afspille eller importere dem.",
     "context": "The detail in the plugins (from `describePermission`). {value} is the list of hosts, where `*.` stands for every host under a name."
+  },
+  {
+    "handler": "client.plugins.describePermission.reachAServiceOnYourNetwork",
+    "text": "Reach a service on your network",
+    "context": "The title in the plugins (from `describePermission`): the plugin may talk to one program on the administrator’s own network, such as a download client."
   },
   {
     "handler": "client.plugins.describePermission.readAndChangeWhatSomebodyHas",
@@ -5055,6 +5065,11 @@
     "handler": "common.nameTakesNoDirectDownloads",
     "text": "{name} kan ikke håndtere direkte downloads.",
     "context": "Shown in the downloads in the requests service when a direct download, such as a book from an OPDS catalogue, is sent to a torrent, usenet or plugin download client. {name} is filled in by the app."
+  },
+  {
+    "handler": "common.nameTakesNoSoulseekReleases",
+    "text": "{name} can’t take Soulseek releases",
+    "context": "Shown in the downloads in the requests service when a release found on Soulseek is sent to a torrent or usenet download client, which cannot fetch it. {name} is the client's name."
   },
   {
     "handler": "common.nameTakesNZBsNotTorrents",
@@ -12806,6 +12821,11 @@
     "context": "Why a download client a plugin provides refused or failed a download (from `createPluginAdapter`). {client} is the download client's name."
   },
   {
+    "handler": "requests.downloads.pluginAdapter.clientHandedBackAFolderOnly",
+    "text": "{client} named a folder rather than the files to fetch, which only a Soulseek client may do",
+    "context": "Shown in the downloads in the requests service (from `createPluginAdapter`) when a plugin's download client that is not a Soulseek client answers with a shared folder instead of links to its files. {client} is the download client's name."
+  },
+  {
     "handler": "requests.downloads.pluginAdapter.clientHasNoFolderToSave",
     "text": "{client} har ingen downloadmappe. Angiv en i dens indstillinger.",
     "context": "Why a download client a plugin provides cannot download anything: it was saved without a folder to save into. {client} is the client's name."
@@ -12964,6 +12984,11 @@
     "handler": "requests.indexers.noDefinitionNamedAtAll",
     "text": "Indeksøren har ingen definition valgt",
     "context": "Why an indexer could not be set up: it was saved without saying which site definition to use. Shown when adding or testing an indexer in the admin area."
+  },
+  {
+    "handler": "requests.indexers.pluginSearcher.nameCouldNotSearch",
+    "text": "{name} could not search",
+    "context": "The problem shown beside a Soulseek download client in a search's results (from `createPluginSearcher`), when its plugin refused or answered something Valence could not read. {name} is the download client's name."
   },
   {
     "handler": "requests.indexers.readCapabilities.theIndexerDidNotSayWhat",
@@ -24231,6 +24256,11 @@
     "context": "Shown in the admin area (from `releaseColumns`). {score} is filled in by the app."
   },
   {
+    "handler": "screens.adminArea.releaseColumns.soulseek",
+    "text": "Soulseek",
+    "context": "The badge beside a release in the admin area's search results (from `releaseColumns`) when it was found on the Soulseek network by a Soulseek download client. A product name; keep it as is."
+  },
+  {
     "handler": "screens.adminArea.releaseColumns.torrent",
     "text": "Torrent",
     "context": "Shown in the admin area (from `releaseColumns`)."
@@ -34532,6 +34562,11 @@
     "context": "Shown in the plugin page dialog in the plugins panel."
   },
   {
+    "handler": "screens.pluginsPanel.pluginSettingsDialog.anAddressOnYourNetwork",
+    "text": "http://192.168.1.20:5030",
+    "context": "The placeholder in an address setting of a plugin's settings dialog: an example of the address of a program on the administrator’s own network."
+  },
+  {
     "handler": "screens.pluginsPanel.pluginSettingsDialog.fromMinToMax",
     "text": "Fra {min} til {max}.",
     "context": "Under a plugin's number setting: the least and most it takes (from `PluginSettingsDialog`)."
@@ -40122,14 +40157,19 @@
     "context": "A warning before installing a plugin (from `createPluginService`). {version} is the version about to be installed, and {installed} the newer one installed now."
   },
   {
+    "handler": "server.service.problemWith.labelIsNotAnAddress",
+    "text": "{label} is not an address. Write one like http://192.168.1.20:5030.",
+    "context": "The problem in the service on the server (from `problemWith`): an address setting holds something that is not an http or https address. {label} is the setting’s name."
+  },
+  {
     "handler": "server.service.problemWith.labelIsNotOneOfItsChoices",
     "text": "{label} er ikke et af dets valg.",
-    "context": "The problem in the service on the server (from `problemWith`): a choice setting was given something not in its list. {label} is the setting's name."
+    "context": "The problem in the service on the server (from `problemWith`): a choice setting was given something not in its list. {label} is the setting’s name."
   },
   {
     "handler": "server.service.problemWith.labelIsOutsideItsLimits",
     "text": "{label} er uden for de tal, det tillader.",
-    "context": "The problem in the service on the server (from `problemWith`): a number setting is below its least or above its most. {label} is the setting's name."
+    "context": "The problem in the service on the server (from `problemWith`): a number setting is below its least or above its most. {label} is the setting’s name."
   },
   {
     "handler": "server.sharing.databaseShareService.somethingNoLongerHere",

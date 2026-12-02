@@ -455,6 +455,34 @@ describe('createDownloadQueue', () => {
       });
     });
 
+    it('sends a Soulseek release back to the client that found it', async () => {
+      const soulseek = (id: string, name: string, priority: number) =>
+        aDownloadClient({
+          id,
+          name,
+          priority,
+          kind: 'plugin',
+          plugin: { id: 'soulseek', clientId: 'slskd', protocol: 'soulseek' },
+        });
+      const first = soulseek('6ba7b810-9dad-11d1-80b4-00c04fd430c8', 'Home slskd', 10);
+      const finder = soulseek('6ba7b811-9dad-11d1-80b4-00c04fd430c8', 'Seedbox slskd', 50);
+      const fetched = vi.fn(() =>
+        Promise.resolve({ kind: 'found' as const, ref: 'user/Homogenic' }),
+      );
+      const { queue } = aQueue({ clients: [QBITTORRENT, first, finder], fetchRelease: fetched });
+
+      expect(
+        await queue.send({
+          ...SEND,
+          protocol: 'soulseek',
+          indexerId: finder.id,
+          url: 'user/Homogenic',
+          libraryKind: 'music',
+        }),
+      ).toMatchObject({ clientName: 'Seedbox slskd' });
+      expect(fetched).toHaveBeenCalledWith(finder.id, 'user/Homogenic');
+    });
+
     it('says why nothing could take it', async () => {
       expect(await aQueue({ clients: [] }).queue.send(SEND)).toEqual({
         refused: 'No torrent client is set up and turned on',

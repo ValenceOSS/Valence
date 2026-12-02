@@ -312,6 +312,16 @@ describe('createQbittorrentAdapter', () => {
     ).rejects.toThrow('isn’t a torrent Valence can read');
   });
 
+  it('refuses a release found on Soulseek, which it cannot fetch', async () => {
+    await expect(
+      createQbittorrentAdapter(SETTINGS, aFakeClient({}).fetch).add(
+        { kind: 'found', ref: 'user/Homogenic' },
+        'Homogenic',
+        'valence',
+      ),
+    ).rejects.toThrow('can’t take Soulseek releases');
+  });
+
   it('says so when the category cannot be made, or the torrent is refused', async () => {
     const refusingCategory = aFakeClient({
       'POST /api/v2/auth/login': loggingIn(),

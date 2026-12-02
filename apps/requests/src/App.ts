@@ -183,6 +183,10 @@ const createApp = ({
         return context.json({ link: file.url });
       }
 
+      if (file.kind === 'found') {
+        return context.json({ found: file.ref });
+      }
+
       return file.kind === 'magnet'
         ? context.json({ magnet: file.url })
         : context.body(file.bytes.slice(), 200, {

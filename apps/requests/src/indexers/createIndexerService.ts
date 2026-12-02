@@ -27,6 +27,7 @@ import type { SiteSession } from '@ValenceRequests/cardigann/SiteSession';
 import type { IndexerClient } from '@ValenceRequests/indexers/createIndexerClient';
 import type { IndexerRecord, IndexerStore } from '@ValenceRequests/indexers/IndexerRecord';
 import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
+import type { ReleaseSearcher } from '@ValenceRequests/indexers/ReleaseSearcher';
 import { saying } from '@ValenceI18n/saying';
 import { withoutRepeats } from '@ValenceRequests/releases/withoutRepeats';
 import { restOf } from '@ValenceRequests/indexers/restOf';
@@ -37,6 +38,7 @@ type CreateIndexerServiceOptions = {
   store: IndexerStore;
   client: IndexerClient;
   definitions?: (id: string) => Promise<CardigannDefinition | null>;
+  searchers?: () => Promise<ReleaseSearcher[]>;
   now?: () => Date;
   turnOffAfter?: number;
   failingAfter?: number;
@@ -118,6 +120,8 @@ const mergeSettings = (
  * @param store - Where indexers are kept.
  * @param client - How to ask them.
  * @param definitions - Where to find a definition by its id.
+ * @param searchers - The download clients that find their own releases, searched beside the
+ *   indexers and fetched by handing them back what they found.
  * @param now - The clock.
  * @param turnOffAfter - How many failures in a row set an indexer resting.
  * @param failingAfter - How many failures in a row count as failing.
@@ -127,6 +131,7 @@ const createIndexerService = ({
   store,
   client,
   definitions = () => Promise.resolve(null),
+  searchers = () => Promise.resolve([]),
   now = () => new Date(),
   turnOffAfter = TURN_OFF_AFTER,
   failingAfter = FAILING_AFTER,
@@ -451,7 +456,10 @@ const createIndexerService = ({
         )
         .toSorted((left, right) => left.priority - right.priority);
 
-      const progress: IndexerAsking[] = asking.map((record) => ({
+      const searching = (await searchers()).filter(
+        (searcher) => search.indexerIds === undefined || search.indexerIds.includes(searcher.id),
+      );
+      const progress: IndexerAsking[] = [...asking, ...searching].map((record) => ({
         name: record.name,
         state: 'asking',
         found: 0,
@@ -512,8 +520,48 @@ const createIndexerService = ({
         }),
       );
 
-      const releases = withoutRepeats(answers.flatMap((answer) => answer.releases));
-      const indexers = answers.map((answer) => answer.report);
+      const found = await Promise.all(
+        searching.map(async (searcher, at) => {
+          const index = asking.length + at;
+          const started = Date.now();
+
+          try {
+            const releases = await searcher.search(search);
+
+            progress[index] = { name: searcher.name, state: 'answered', found: releases.length };
+            await report();
+
+            return {
+              releases,
+              report: {
+                indexerId: searcher.id,
+                indexerName: searcher.name,
+                found: releases.length,
+                tookMs: Date.now() - started,
+                problem: null,
+                problemCode: null,
+              },
+            };
+          } catch (error) {
+            progress[index] = { name: searcher.name, state: 'failed', found: 0 };
+            await report();
+
+            return {
+              releases: [],
+              report: {
+                indexerId: searcher.id,
+                indexerName: searcher.name,
+                found: 0,
+                tookMs: Date.now() - started,
+                problem: error instanceof IndexerFailure ? error.said : UNASKABLE,
+                problemCode: error instanceof IndexerFailure ? error.problemCode : null,
+              },
+            };
+          }
+        }),
+      );
+      const releases = withoutRepeats([...answers, ...found].flatMap((answer) => answer.releases));
+      const indexers = [...answers, ...found].map((answer) => answer.report);
 
       if (profile === null) {
         return { releases, indexers, judgements: [], pickedId: null };
@@ -531,13 +579,17 @@ const createIndexerService = ({
             search.mode === 'book',
           ),
         ),
-        new Map(asking.map((record) => [record.id, record.priority])),
+        new Map([...asking, ...searching].map((record) => [record.id, record.priority])),
       );
 
       return { ...ranked, indexers };
     },
 
     download: async (id: string, url: string): Promise<ReleaseFile | null> => {
+      if ((await searchers()).some((searcher) => searcher.id === id)) {
+        return { kind: 'found', ref: url };
+      }
+
       const record = await store.find(id);
 
       if (record === null) {

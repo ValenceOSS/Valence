@@ -12,6 +12,19 @@ const FilesAnswerSchema = z.union([
         'Each file is named once',
       ),
   }),
+  z.object({
+    folder: z
+      .string()
+      .min(1)
+      .max(500)
+      .refine(
+        (folder) =>
+          !folder.startsWith('/') &&
+          !folder.includes('\\') &&
+          folder.split('/').every((part) => part !== '' && part !== '.' && part !== '..'),
+        'A folder is a path inside the shared folder, with no leading slash and no . or .. parts',
+      ),
+  }),
   RefusedSchema,
 ]);
 

@@ -24,6 +24,11 @@ const describePermission = (permission: Permission): { title: string; detail: st
           value: permission.hosts.join(', '),
         }),
       };
+    case 'local':
+      return {
+        title: say('client.plugins.describePermission.reachAServiceOnYourNetwork'),
+        detail: say('client.plugins.describePermission.onlyTheAddressYouGiveIt'),
+      };
     case 'library':
       return permission.access === 'everything'
         ? {

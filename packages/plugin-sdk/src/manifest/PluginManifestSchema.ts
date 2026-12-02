@@ -65,7 +65,7 @@ const PluginManifestSchema = z
         z.object({
           id: z.string().regex(/^[a-z][a-zA-Z0-9]{0,39}$/),
           label: z.string().min(1).max(60),
-          kind: z.enum(['text', 'secret', 'toggle', 'select', 'number']),
+          kind: z.enum(['text', 'secret', 'toggle', 'select', 'number', 'address']),
           help: z.string().max(200).optional(),
           link: z.object({ label: z.string().min(1).max(60), url: HttpsUrlSchema }).optional(),
           options: z
@@ -110,6 +110,21 @@ const PluginManifestSchema = z
         message:
           'A plugin with pages, panels, schedules, events, webhooks, download clients, sources, routes, jobs, rows or permissions names its entry',
       });
+    }
+
+    for (const permission of manifest.permissions) {
+      if (
+        permission.kind === 'local' &&
+        !manifest.settings.some(
+          (setting) => setting.id === permission.setting && setting.kind === 'address',
+        )
+      ) {
+        context.addIssue({
+          code: 'custom',
+          path: ['permissions'],
+          message: `The local service is read from ${permission.setting}, which is not declared as an address setting`,
+        });
+      }
     }
 
     for (const permission of manifest.permissions) {
@@ -211,8 +226,11 @@ const PluginManifestSchema = z
 
     const handsOverFiles =
       manifest.contributes.downloadClients.length > 0 || manifest.contributes.sources.length > 0;
+    const handsOverLinks =
+      manifest.contributes.downloadClients.some((offered) => offered.protocol !== 'soulseek') ||
+      manifest.contributes.sources.length > 0;
 
-    if (handsOverFiles && !kinds.includes('links')) {
+    if (handsOverLinks && !kinds.includes('links')) {
       context.addIssue({
         code: 'custom',
         path: ['permissions'],
@@ -277,6 +295,26 @@ const PluginManifestSchema = z
     }
 
     const before14 = major < 1 || (major === 1 && minor < 4);
+    const before16 = major < 1 || (major === 1 && minor < 6);
+
+    if (
+      manifest.contributes.downloadClients.some((offered) => offered.protocol === 'soulseek') &&
+      before16
+    ) {
+      context.addIssue({
+        code: 'custom',
+        path: ['apiVersion'],
+        message: 'A Soulseek download client needs apiVersion ^1.6, since older servers refuse it',
+      });
+    }
+
+    if (kinds.includes('local') && before16) {
+      context.addIssue({
+        code: 'custom',
+        path: ['apiVersion'],
+        message: 'A local service needs apiVersion ^1.6, since older servers refuse it',
+      });
+    }
     const newTopics = manifest.contributes.events.filter((topic) => TOPICS_FROM_1_4.has(topic));
 
     if (newTopics.length > 0 && before14) {
@@ -386,6 +424,14 @@ const PluginManifestSchema = z
           code: 'custom',
           path: ['settings'],
           message: `${setting.label} has a least larger than its most`,
+        });
+      }
+
+      if (setting.kind === 'address' && before16) {
+        context.addIssue({
+          code: 'custom',
+          path: ['apiVersion'],
+          message: 'An address setting needs apiVersion ^1.6, since older servers refuse it',
         });
       }
 

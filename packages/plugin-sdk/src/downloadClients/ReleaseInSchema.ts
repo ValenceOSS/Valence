@@ -19,6 +19,11 @@ const ReleaseInSchema = z.discriminatedUnion('kind', [
     infoHash: InfoHashSchema.nullable(),
   }),
   z.object({
+    kind: z.literal('found'),
+    title: TitleSchema,
+    ref: z.string().min(1).max(2000),
+  }),
+  z.object({
     kind: z.literal('nzb'),
     title: TitleSchema,
     nzbBase64: z.base64().max(MOST_BASE64_CHARACTERS),

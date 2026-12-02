@@ -28,7 +28,7 @@ const IndexerCapabilitiesSchema = z.object({
   limit: z.number().int().positive().nullable(),
 });
 
-const RELEASE_PROTOCOLS = ['torrent', 'usenet', 'direct'] as const;
+const RELEASE_PROTOCOLS = ['torrent', 'usenet', 'direct', 'soulseek'] as const;
 
 const ReleaseProtocolSchema = z.enum(RELEASE_PROTOCOLS);
 
