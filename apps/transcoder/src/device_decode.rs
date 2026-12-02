@@ -490,8 +490,8 @@ mod tests {
     use std::path::Path;
 
     use super::{
-        decode_probe_arguments, decodes_given, device_decodes, finished_within, sample_arguments,
-        verdict, VerifiedDecoder,
+        decode_probe_arguments, decodes_given, device_decodes, sample_arguments, verdict,
+        VerifiedDecoder,
     };
     use crate::transcode_plan::HardwareAccel;
 
@@ -671,7 +671,7 @@ mod tests {
     #[tokio::test]
     async fn gives_up_on_a_probe_that_never_finishes() {
         let started = std::time::Instant::now();
-        let answer = finished_within(
+        let answer = super::finished_within(
             "sleep",
             &["30".to_owned()],
             std::time::Duration::from_millis(100),
@@ -681,7 +681,7 @@ mod tests {
         assert!(answer.is_err_and(|reason| reason.contains("did not finish")));
         assert!(started.elapsed() < std::time::Duration::from_secs(5));
         assert!(
-            finished_within("true", &[], std::time::Duration::from_secs(5))
+            super::finished_within("true", &[], std::time::Duration::from_secs(5))
                 .await
                 .is_ok_and(|output| output.status.success())
         );
