@@ -298,15 +298,40 @@ fn sample_path(probe: &DecodeProbe) -> PathBuf {
     ))
 }
 
+/// Runs ffmpeg with these arguments, killing it where it has not finished by the deadline, so a
+/// driver that hangs while opening its device cannot hold start-up.
+///
+/// # Returns
+///
+/// How it exited and what it printed, or why it could not be run or did not finish.
+async fn finished_within(
+    ffmpeg: &str,
+    arguments: &[String],
+    deadline: std::time::Duration,
+) -> Result<std::process::Output, String> {
+    tokio::time::timeout(
+        deadline,
+        Command::new(ffmpeg)
+            .args(arguments)
+            .kill_on_drop(true)
+            .output(),
+    )
+    .await
+    .map_err(|_elapsed| {
+        format!(
+            "ffmpeg did not finish within {} seconds",
+            deadline.as_secs()
+        )
+    })?
+    .map_err(|failure| failure.to_string())
+}
+
 /// Whether ffmpeg made a sample with these arguments.
 ///
 /// Judged by how it exited alone: an encoder such as SVT-AV1 writes its own banner whatever level
 /// ffmpeg is told to log at, so a sample made perfectly well is never silent.
 async fn makes_sample(ffmpeg: &str, arguments: &[String]) -> bool {
-    Command::new(ffmpeg)
-        .args(arguments)
-        .kill_on_drop(true)
-        .output()
+    finished_within(ffmpeg, arguments, crate::capability::PROBE_DEADLINE)
         .await
         .is_ok_and(|output| output.status.success())
 }
@@ -321,12 +346,7 @@ async fn makes_sample(ffmpeg: &str, arguments: &[String]) -> bool {
 ///
 /// Nothing where it decoded, or what ffmpeg said where it would not.
 async fn decodes_cleanly(ffmpeg: &str, arguments: &[String]) -> Result<(), String> {
-    let output = Command::new(ffmpeg)
-        .args(arguments)
-        .kill_on_drop(true)
-        .output()
-        .await
-        .map_err(|failure| failure.to_string())?;
+    let output = finished_within(ffmpeg, arguments, crate::capability::PROBE_DEADLINE).await?;
 
     verdict(
         output.status.success(),
@@ -470,8 +490,8 @@ mod tests {
     use std::path::Path;
 
     use super::{
-        decode_probe_arguments, decodes_given, device_decodes, sample_arguments, verdict,
-        VerifiedDecoder,
+        decode_probe_arguments, decodes_given, device_decodes, finished_within, sample_arguments,
+        verdict, VerifiedDecoder,
     };
     use crate::transcode_plan::HardwareAccel;
 
@@ -643,5 +663,27 @@ mod tests {
             Path::new("/a.mkv")
         )
         .is_none());
+    }
+
+    /// A probe that never finishes is given up on once its deadline passes, and says so, rather
+    /// than holding start-up.
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn gives_up_on_a_probe_that_never_finishes() {
+        let started = std::time::Instant::now();
+        let answer = finished_within(
+            "sleep",
+            &["30".to_owned()],
+            std::time::Duration::from_millis(100),
+        )
+        .await;
+
+        assert!(answer.is_err_and(|reason| reason.contains("did not finish")));
+        assert!(started.elapsed() < std::time::Duration::from_secs(5));
+        assert!(
+            finished_within("true", &[], std::time::Duration::from_secs(5))
+                .await
+                .is_ok_and(|output| output.status.success())
+        );
     }
 }

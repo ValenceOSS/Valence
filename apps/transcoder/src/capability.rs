@@ -859,7 +859,7 @@ async fn verify_tone_map(ffmpeg: &str, accel: HardwareAccel, filter: &str, devic
 ///
 /// A one frame conversion takes well under a second, and `OpenCL` compiling its kernels the first
 /// time a few more. A driver that hangs while opening its device would otherwise hold start-up.
-const PROBE_DEADLINE: std::time::Duration = std::time::Duration::from_secs(30);
+pub(crate) const PROBE_DEADLINE: std::time::Duration = std::time::Duration::from_secs(30);
 
 /// Whether ffmpeg, given these arguments, finishes without an error before [`PROBE_DEADLINE`].
 ///

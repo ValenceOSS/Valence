@@ -1198,16 +1198,14 @@ async fn read_picture_format(state: &AppState, spec: &mut SessionSpec) {
         return;
     };
 
-    if crate::device_decode::device_decodes(Some(spec.hardware_accel), Some(&codec), Some(&format))
+    if !crate::device_decode::device_decodes(Some(spec.hardware_accel), Some(&codec), Some(&format))
     {
-        return;
+        tracing::info!(
+            target: "session",
+            "{} is {codec} {format}, which a graphics chip cannot decode, so the processor decodes it",
+            spec.input_path
+        );
     }
-
-    tracing::info!(
-        target: "session",
-        "{} is {codec} {format}, which a graphics chip cannot decode, so the processor decodes it",
-        spec.input_path
-    );
 
     spec.source_pixel_format = Some(format);
     spec.source_video_codec.get_or_insert(codec);
