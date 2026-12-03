@@ -1,3 +1,4 @@
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { isShownAsASession } from '@ValenceServer/presence/isShownAsASession';
 import { stopPlayingOn } from '@ValenceServer/presence/stopPlayingOn';
 import { SETTINGS_FOLD_WITHIN_MS } from '@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS';
@@ -295,6 +296,8 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
           hasAudioDbKey: current.audioDbKey !== '',
           hasOmdbKey: current.omdbKey !== '',
           hasFanartKey: current.fanartKey !== '',
+          hasLastFmKey: current.lastFmKey !== '',
+          hasYouTubeKey: current.youTubeKey !== '',
           hardwareAccel: current.hardwareAccel,
           spreadAcrossDevices: current.spreadAcrossDevices,
           hardwareDevices: current.hardwareDevices,
@@ -363,6 +366,8 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
       ...(patch.audioDbKey === undefined ? {} : { audioDbKey: patch.audioDbKey }),
       ...(patch.omdbKey === undefined ? {} : { omdbKey: patch.omdbKey }),
       ...(patch.fanartKey === undefined ? {} : { fanartKey: patch.fanartKey }),
+      ...(patch.lastFmKey === undefined ? {} : { lastFmKey: patch.lastFmKey }),
+      ...(patch.youTubeKey === undefined ? {} : { youTubeKey: patch.youTubeKey }),
       ...(patch.hardwareAccel === undefined ? {} : { hardwareAccel: patch.hardwareAccel }),
       ...(patch.spreadAcrossDevices === undefined
         ? {}
@@ -439,7 +444,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
 
       await Promise.all(
         libraries
-          .filter((entry) => entry.kind !== 'books')
+          .filter((entry) => !isBookKind(entry.kind))
           .map((entry) => library.remakePreviews(entry.id)),
       );
     }
@@ -450,6 +455,8 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
         hasAudioDbKey: updated.audioDbKey !== '',
         hasOmdbKey: updated.omdbKey !== '',
         hasFanartKey: updated.fanartKey !== '',
+        hasLastFmKey: updated.lastFmKey !== '',
+        hasYouTubeKey: updated.youTubeKey !== '',
         trustedOrigins: updated.trustedOrigins,
         cookieSecure: updated.cookieSecure,
         hardwareAccel: updated.hardwareAccel,

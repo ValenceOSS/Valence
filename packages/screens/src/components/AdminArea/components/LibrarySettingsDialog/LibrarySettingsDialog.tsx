@@ -1,3 +1,4 @@
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
 import type { HigherProfileAsks } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
@@ -305,7 +306,7 @@ const LibrarySettingsDialog = ({
               </fieldset>
             ) : null}
 
-            {library.kind === 'music' || library.kind === 'books' ? null : (
+            {library.kind === 'music' || isBookKind(library.kind) ? null : (
               <fieldset className="flex flex-col gap-2">
                 <legend className="text-sm font-medium text-text">
                   {say('screens.adminArea.librarySettingsDialog.metadataLanguage')}

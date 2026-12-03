@@ -1,4 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
+import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
+import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
+import { MusicDiscoverRows } from '@ValenceScreens/components/MusicDiscoverRows/MusicDiscoverRows';
+import { radioQueries } from '@ValenceClient/query/radioQueries';
+import { podcastQueries } from '@ValenceClient/query/podcastQueries';
+import { PodcastEpisodeShelf } from '@ValenceScreens/components/PodcastEpisodeShelf/PodcastEpisodeShelf';
+import { PodcastShowShelf } from '@ValenceScreens/components/PodcastShowShelf/PodcastShowShelf';
+import { StationShelf } from '@ValenceScreens/components/StationShelf/StationShelf';
+import { QuickPicks } from './components/QuickPicks/QuickPicks';
+import type { QuickPick } from './components/QuickPicks/QuickPicks.types';
 import { MusicNote as MusicNoteIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { NothingHere } from '@ValenceUI/NothingHere';
@@ -10,6 +20,11 @@ import { MixShelf } from '@ValenceScreens/components/MixShelf/MixShelf';
 import { PlaylistShelf } from '@ValenceScreens/components/PlaylistShelf/PlaylistShelf';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
+import { usePlace } from '@ValenceScreens/navigation/usePlace';
+import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
+import { AudiobooksForYou } from '@ValenceScreens/components/AudiobooksForYou/AudiobooksForYou';
+import { ContinueListening } from '@ValenceScreens/components/ContinueListening/ContinueListening';
+import type { Book } from '@ValenceContracts/schemas/Book';
 import { MusicFeature } from './components/MusicFeature/MusicFeature';
 import type { MusicView } from '@ValenceClient/music/musicView';
 import type { MixKind } from '@ValenceContracts/schemas/MusicMix';
@@ -17,20 +32,47 @@ import { say } from '@ValenceI18n/say';
 
 const RECENT = 18;
 
-const FOR_THEM: ReadonlySet<MixKind> = new Set(['daily', 'onRepeat', 'rediscover']);
+const QUICK_PICKS = 8;
+
+const QUICK_PLAYLISTS = 3;
+
+const MADE_FOR_THEM: readonly MixKind[] = [
+  'daily',
+  'blend',
+  'newToYou',
+  'genreDiscovery',
+  'deepCuts',
+  'newReleases',
+  'throwback',
+  'mood',
+  'onRepeat',
+  'rediscover',
+];
 
 /**
- * The front of the music section: the newest record, then what Valence made for this person today,
- * stations built around the artists they play, what they played lately, mixes of the genres and
- * decades they have plenty of, and the playlists they made themselves.
+ * The front of the audio section, everything somebody listens to on one page: the newest record,
+ * the few things they go back to most, what Valence made for them today, their top mixes and the
+ * stations built around the artists they play, what they played lately, what people everywhere are
+ * listening to and what the artists in the library have just put out, the audiobooks they are partway
+ * through or have not started, and the playlists they made themselves.
  */
 const MusicHome = () => {
   const { open } = useMusicNavigation();
+  const { go } = usePlace();
+  const stock = useStockedKinds();
+  const hasAudiobooks = stock?.audiobooks === true;
+  const openBook = (book: Book) => {
+    go({ book: book.id });
+  };
   const albums = useQuery(musicQueries.albums('recent'));
   const played = useQuery(musicQueries.albums('played'));
   const watching = useQuery(profileQueries.watching());
   const playlists = useQuery(musicQueries.playlists());
   const mixes = useQuery(musicQueries.mixes());
+  const liked = useQuery(musicQueries.liked());
+  const myRadio = useQuery(radioQueries.mine());
+  const myPodcasts = useQuery(podcastQueries.mine());
+  const popularStations = useQuery(radioQueries.search({ order: 'clickcount' }));
   const mine = (playlists.data ?? []).filter((playlist) => playlist.isMine);
   const shared = (playlists.data ?? []).filter((playlist) => !playlist.isMine);
 
@@ -65,7 +107,12 @@ const MusicHome = () => {
   const made = mixes.data ?? [];
 
   if (recent.length === 0 && mine.length === 0 && shared.length === 0) {
-    return (
+    return hasAudiobooks ? (
+      <div className="flex flex-col gap-12 py-8 pb-12">
+        <ContinueListening onOpen={openBook} />
+        <AudiobooksForYou onOpen={openBook} />
+      </div>
+    ) : (
       <NothingHere
         of={MusicNoteIcon}
         title={say('common.noMusicYet')}
@@ -75,9 +122,52 @@ const MusicHome = () => {
     );
   }
 
+  const picks: QuickPick[] = [
+    ...((liked.data ?? []).length === 0
+      ? []
+      : [
+          {
+            key: 'liked',
+            label: say('common.likedSongs2'),
+            to: { kind: 'liked' } as const,
+            artworkUrl: null,
+            isLiked: true,
+          },
+        ]),
+    ...mine.slice(0, QUICK_PLAYLISTS).map((playlist) => ({
+      key: `playlist:${playlist.id}`,
+      label: playlist.name,
+      to: { kind: 'playlist', id: playlist.id } as const,
+      artworkUrl:
+        playlistArtworkUrl(playlist) ??
+        (playlist.artworkAlbumIds[0] === undefined
+          ? null
+          : albumArtworkUrl(playlist.artworkAlbumIds[0])),
+    })),
+    ...[
+      ...new Map(
+        [...(played.data ?? []), ...recent].map((album) => [album.id, album] as const),
+      ).values(),
+    ].map((album) => ({
+      key: `album:${album.id}`,
+      label: album.title,
+      to: { kind: 'album', id: album.id } as const,
+      artworkUrl: album.hasArtwork ? albumArtworkUrl(album.id) : null,
+    })),
+  ].slice(0, QUICK_PICKS);
+
   return (
     <div className="flex flex-col gap-12 pb-12">
       <MusicFeature newest={recent[0] ?? null} />
+
+      <QuickPicks picks={picks} />
+
+      {hasAudiobooks ? <ContinueListening onOpen={openBook} /> : null}
+
+      <PodcastEpisodeShelf
+        heading={say('screens.podcasts.continueThePodcasts')}
+        episodes={myPodcasts.data?.continuing ?? []}
+      />
 
       <MixShelf
         heading={
@@ -85,12 +175,16 @@ const MusicHome = () => {
             ? say('common.madeForYou')
             : say('screens.musicPage.musicHome.madeForName', { name: watching.data.name })
         }
-        mixes={made.filter((mix) => FOR_THEM.has(mix.kind))}
+        mixes={made
+          .filter((mix) => MADE_FOR_THEM.includes(mix.kind))
+          .toSorted(
+            (one, other) => MADE_FOR_THEM.indexOf(one.kind) - MADE_FOR_THEM.indexOf(other.kind),
+          )}
       />
 
       <MixShelf
-        heading={say('screens.musicPage.musicHome.recommendedStations')}
-        mixes={made.filter((mix) => mix.kind === 'station')}
+        heading={say('screens.musicPage.musicHome.yourTopMixes')}
+        mixes={made.filter((mix) => mix.kind === 'genre' || mix.kind === 'decade')}
       />
 
       <AlbumShelf
@@ -99,9 +193,45 @@ const MusicHome = () => {
       />
 
       <MixShelf
-        heading={say('screens.musicPage.musicHome.yourTopMixes')}
-        mixes={made.filter((mix) => mix.kind === 'genre' || mix.kind === 'decade')}
+        heading={say('screens.musicPage.musicHome.recommendedStations')}
+        mixes={made.filter((mix) => mix.kind === 'radio' || mix.kind === 'station')}
       />
+
+      <MusicDiscoverRows
+        onAsk={(asking) => {
+          go({ asking });
+        }}
+      />
+
+      <PodcastEpisodeShelf
+        heading={say('screens.podcasts.newEpisodes')}
+        episodes={myPodcasts.data?.newest ?? []}
+      />
+
+      <PodcastShowShelf
+        heading={say('screens.podcasts.yourShows')}
+        shows={myPodcasts.data?.shows ?? []}
+        action={seeAll({ kind: 'podcasts' }, say('common.podcasts'))}
+      />
+
+      <StationShelf
+        heading={say('screens.radio.yourFavourites')}
+        stations={myRadio.data?.favourites ?? []}
+        action={seeAll({ kind: 'radio' }, say('common.radio'))}
+      />
+
+      <StationShelf
+        heading={say('screens.radio.recentlyPlayedStations')}
+        stations={myRadio.data?.recent ?? []}
+      />
+
+      <StationShelf
+        heading={say('screens.radio.popularStations')}
+        stations={popularStations.data ?? []}
+        action={seeAll({ kind: 'radio' }, say('common.radio'))}
+      />
+
+      {hasAudiobooks ? <AudiobooksForYou onOpen={openBook} /> : null}
 
       <PlaylistShelf
         heading={say('common.yourPlaylists')}

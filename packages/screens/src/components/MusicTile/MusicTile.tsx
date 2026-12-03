@@ -1,3 +1,4 @@
+import { Badge } from '@ValenceUI/Badge';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceUI/Button';
 import { ContextMenu } from '@ValenceUI/ContextMenu';
@@ -40,6 +41,7 @@ const PLAY = [
  * @param onPointingAt - Told when the pointer reaches it, so what it opens can be read ahead.
  * @param menu - What can be done to it, from a menu that opens where it is right-clicked.
  * @param shape - Square for a record, round for a person, which the shadow under it follows.
+ * @param badge - A word laid over the corner of its picture, such as whether it is out yet.
  */
 const MusicTile = ({
   title,
@@ -52,6 +54,7 @@ const MusicTile = ({
   onPointingAt,
   menu,
   shape = 'square',
+  badge,
 }: MusicTileProps) => {
   const tile = (
     <div className="group/tile relative min-w-0" onPointerEnter={onPointingAt}>
@@ -63,9 +66,15 @@ const MusicTile = ({
         onClick={onOpen}
       >
         <span
-          className={`block shadow-[var(--shadow-lifted)] ${shape === 'round' ? 'rounded-full' : 'rounded-xl'} ${LIFTS}`}
+          className={`relative block shadow-[var(--shadow-lifted)] ${shape === 'round' ? 'rounded-full' : 'rounded-xl'} ${LIFTS}`}
         >
           {artwork}
+
+          {badge === undefined ? null : (
+            <Badge tone="bright" size="sm" className="absolute start-2.5 top-2.5">
+              {badge}
+            </Badge>
+          )}
         </span>
 
         <span className="flex min-w-0 flex-col gap-0.5">

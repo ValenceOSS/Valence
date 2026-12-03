@@ -20,11 +20,17 @@ import { useRoomForThePanels } from '@ValenceScreens/music/useRoomForThePanels';
 import { writeMusicView } from '@ValenceClient/music/musicView';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useReadAheadPlayingArtists } from '@ValenceScreens/music/useReadAheadPlayingArtists';
+import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
+import { PodcastsView } from './components/PodcastsView/PodcastsView';
+import { PodcastView } from './components/PodcastView/PodcastView';
+import { RadioView } from './components/RadioView/RadioView';
+import { BookSection } from '@ValenceScreens/components/BookSection/BookSection';
 import { AlbumView } from './components/AlbumView/AlbumView';
 import { AlbumsView } from './components/AlbumsView/AlbumsView';
 import { ArtistView } from './components/ArtistView/ArtistView';
 import { ArtistsView } from './components/ArtistsView/ArtistsView';
 import { DevicesPanel } from './components/DevicesPanel/DevicesPanel';
+import { MusicChartView } from './components/MusicChartView/MusicChartView';
 import { LikedView } from './components/LikedView/LikedView';
 import { ListeningPartyPanel } from './components/ListeningPartyPanel/ListeningPartyPanel';
 import { MixView } from './components/MixView/MixView';
@@ -85,8 +91,28 @@ const MusicViewShown = ({ view }: { view: MusicView }) => {
     );
   }
 
+  if (view.kind === 'podcasts') {
+    return <PodcastsView />;
+  }
+
+  if (view.kind === 'podcast') {
+    return <PodcastView showKey={view.id} />;
+  }
+
+  if (view.kind === 'radio') {
+    return <RadioView />;
+  }
+
+  if (view.kind === 'audiobooks') {
+    return <BookSection keeps="heard" lanes={MUSIC_LANES.page} />;
+  }
+
   if (view.kind === 'liked') {
     return <LikedView />;
+  }
+
+  if (view.kind === 'chart') {
+    return <MusicChartView chart={view.chart} />;
   }
 
   if (view.kind === 'mix') {
@@ -188,7 +214,7 @@ const MusicPage = () => {
 
         <section
           aria-label={say('common.music')}
-          className="relative min-h-0 min-w-0 flex-1 overflow-hidden [container-type:size] [--music-lane:1.25rem] sm:[--music-lane:2.5rem] lg:rounded-t-[1.25rem]"
+          className="relative min-h-0 min-w-0 flex-1 overflow-hidden bg-[var(--frame-panel)] [container-type:size] [--card-shell:var(--frame-card)] [--music-lane:1.25rem] sm:[--music-lane:2.5rem] lg:mb-2 lg:rounded-[1.25rem] lg:border lg:border-[var(--surface-line)] lg:shadow-[var(--shadow-raised)]"
         >
           <div className="h-full overflow-y-auto overscroll-contain pb-8">
             <motion.div

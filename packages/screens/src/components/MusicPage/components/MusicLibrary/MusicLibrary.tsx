@@ -1,20 +1,23 @@
 import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
+  Headphones as HeadphonesIcon,
+  Radio as RadioIcon,
+  Podcast as PodcastIcon,
   Home as HomeIcon,
   ListFilter as ListFilterIcon,
+  Download as ImportIcon,
   ListMusic as PlaylistsIcon,
   Plus as PlusIcon,
   Record as AlbumsIcon,
-  Search as SearchIcon,
   User as ArtistsIcon,
 } from '@keyline-icons/react';
 import {
+  Headphones as HeadphonesFilledIcon,
   Heart as HeartFilledIcon,
   Home as HomeFilledIcon,
   ListMusic as PlaylistsFilledIcon,
   Record as AlbumsFilledIcon,
-  Search as SearchFilledIcon,
   User as ArtistsFilledIcon,
 } from '@keyline-icons/react/fill';
 import { ActionMenu } from '@ValenceUI/ActionMenu';
@@ -32,10 +35,12 @@ import { pictureOf } from '@ValenceScreens/components/ArtistShelf/ArtistShelf';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { PlaylistCover } from '@ValenceScreens/components/PlaylistCover/PlaylistCover';
 import { PlaylistDialog } from '@ValenceScreens/components/PlaylistDialog/PlaylistDialog';
+import { ImportPlaylistDialog } from '@ValenceScreens/components/ImportPlaylistDialog/ImportPlaylistDialog';
 import { Equaliser } from '@ValenceScreens/components/Equaliser/Equaliser';
 import { isPlayingFrom } from '@ValenceScreens/music/isPlayingFrom';
 import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
 import { musicMenuFor } from '@ValenceScreens/music/musicMenuFor';
+import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
@@ -76,6 +81,7 @@ const MusicLibrary = () => {
   const { containerRef, rect, follow, clear } = useSlidingHighlight();
   const [filter, setFilter] = useState('');
   const [making, setMaking] = useState<'byHand' | 'smart' | null>(null);
+  const [isImporting, setIsImporting] = useState(false);
   const canMakeSmart = useServerHas('library.smartLists') === true;
   const playlists = useQuery(musicQueries.playlists());
   const followed = useQuery(musicQueries.artists(true));
@@ -88,14 +94,9 @@ const MusicLibrary = () => {
     }
   }, [cache, playingId]);
 
+  const stock = useStockedKinds();
   const places = [
     { label: say('common.home'), to: { kind: 'home' }, of: HomeIcon, lit: HomeFilledIcon },
-    {
-      label: say('common.search'),
-      to: { kind: 'search', query: '' },
-      of: SearchIcon,
-      lit: SearchFilledIcon,
-    },
     {
       label: say('common.likedSongs2'),
       to: { kind: 'liked' },
@@ -115,6 +116,28 @@ const MusicLibrary = () => {
       of: PlaylistsIcon,
       lit: PlaylistsFilledIcon,
     },
+    {
+      label: say('common.podcasts'),
+      to: { kind: 'podcasts' } as const,
+      of: PodcastIcon,
+      lit: PodcastIcon,
+    },
+    {
+      label: say('common.radio'),
+      to: { kind: 'radio' } as const,
+      of: RadioIcon,
+      lit: RadioIcon,
+    },
+    ...(stock?.audiobooks === true
+      ? [
+          {
+            label: say('common.audiobooks'),
+            to: { kind: 'audiobooks' } as const,
+            of: HeadphonesIcon,
+            lit: HeadphonesFilledIcon,
+          },
+        ]
+      : []),
   ] satisfies { label: string; to: MusicView; of: typeof HomeIcon; lit: typeof HomeIcon }[];
 
   const typed = filter.trim().toLowerCase();
@@ -124,7 +147,7 @@ const MusicLibrary = () => {
   const sections: { heading: string; action?: ReactNode; entries: Entry[] }[] = [
     {
       heading: say('common.playlists'),
-      action: canMakeSmart ? (
+      action: (
         <ActionMenu
           label={say('common.create')}
           trigger={<Icon of={PlusIcon} size={16} />}
@@ -140,30 +163,30 @@ const MusicLibrary = () => {
                     setMaking('byHand');
                   },
                 },
+                ...(canMakeSmart
+                  ? [
+                      {
+                        id: 'smart',
+                        label: say('common.newSmartPlaylist'),
+                        icon: <Icon of={ListFilterIcon} size={16} />,
+                        onChoose: () => {
+                          setMaking('smart');
+                        },
+                      },
+                    ]
+                  : []),
                 {
-                  id: 'smart',
-                  label: say('common.newSmartPlaylist'),
-                  icon: <Icon of={ListFilterIcon} size={16} />,
+                  id: 'import',
+                  label: say('screens.playlistImport.importAPlaylist'),
+                  icon: <Icon of={ImportIcon} size={16} />,
                   onChoose: () => {
-                    setMaking('smart');
+                    setIsImporting(true);
                   },
                 },
               ],
             },
           ]}
         />
-      ) : (
-        <Button
-          variant="ghost"
-          size="xs"
-          isIconOnly
-          label={say('common.create')}
-          onClick={() => {
-            setMaking('byHand');
-          }}
-        >
-          <Icon of={PlusIcon} size={16} />
-        </Button>
       ),
       entries: matching(
         (playlists.data ?? []).map((playlist) => ({
@@ -238,7 +261,7 @@ const MusicLibrary = () => {
 
         <ul className="relative flex flex-col">
           {places.map(({ label, to, of, lit }) => {
-            const isHere = to.kind === 'search' ? view.kind === 'search' : isSameView(to, view);
+            const isHere = isSameView(to, view);
 
             return (
               <li key={to.kind} data-highlight>
@@ -351,6 +374,16 @@ const MusicLibrary = () => {
           setMaking(null);
         }}
         onSaved={(playlistId) => {
+          open({ kind: 'playlist', id: playlistId });
+        }}
+      />
+
+      <ImportPlaylistDialog
+        isOpen={isImporting}
+        onClose={() => {
+          setIsImporting(false);
+        }}
+        onImported={(playlistId) => {
           open({ kind: 'playlist', id: playlistId });
         }}
       />

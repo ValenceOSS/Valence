@@ -65,6 +65,8 @@ const ServerSettingsSchema = z.object({
   audioDbKey: z.string().default(''),
   omdbKey: z.string().default(''),
   fanartKey: z.string().default(''),
+  lastFmKey: z.string().default(''),
+  youTubeKey: z.string().default(''),
   ownerAccountId: z.string().default(''),
   splashscreenFile: z.string().nullable().default(null),
   libraryLocks: LibraryLocksSchema.default({}),

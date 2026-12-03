@@ -21,6 +21,7 @@ const MIX: MusicMixSummary = {
   detail: 'Music from the 2020s',
   trackCount: 1,
   coverAlbumIds: [],
+  coverUrls: [],
   faces: [],
 };
 

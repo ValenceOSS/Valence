@@ -1,4 +1,5 @@
-import { MoreHorizontal as MoreHorizontalIcon } from '@keyline-icons/react';
+import { MoreHorizontal as MoreHorizontalIcon, Radio as RadioIcon } from '@keyline-icons/react';
+import { startRadio } from '@ValenceClient/music/startRadio';
 import {
   Bin as BinFilledIcon,
   ChevronDown as ChevronDownFilledIcon,
@@ -49,6 +50,14 @@ const TrackMenu = ({ track, onRemove, onMoveUp, onMoveDown, className }: TrackMe
       groups={[
         {
           items: [
+            {
+              id: 'radio',
+              label: say('screens.musicMenuFor.goToRadio'),
+              icon: <Icon of={RadioIcon} size={16} />,
+              onChoose: () => {
+                void startRadio(player, [track], `song:${track.id}`, track.title);
+              },
+            },
             {
               id: 'next',
               label: say('common.playNext'),

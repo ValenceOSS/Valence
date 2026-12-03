@@ -1,3 +1,4 @@
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { bodyOf } from '@ValenceI18n/bodyOf';
 import { refuse } from '@ValenceI18n/refuse';
 import { saidFrom } from '@ValenceI18n/saidFrom';
@@ -55,7 +56,7 @@ const serveArrImport = (
     secrets: ask.secrets ?? {},
     choices: ask.choices ?? {},
     libraries: (await library.list(asTheServer))
-      .filter((entry) => entry.kind !== 'books')
+      .filter((entry) => !isBookKind(entry.kind))
       .map((entry) => ({
         id: entry.id,
         name: entry.name,

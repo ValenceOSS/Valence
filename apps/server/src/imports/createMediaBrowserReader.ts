@@ -62,6 +62,7 @@ const LIBRARY_KINDS: Readonly<Record<string, LibraryKind>> = {
   tvshows: 'shows',
   music: 'music',
   books: 'books',
+  audiobooks: 'audiobooks',
 };
 
 const TYPES_OF_LIBRARY: Readonly<Record<LibraryKind, string>> = {
@@ -70,6 +71,7 @@ const TYPES_OF_LIBRARY: Readonly<Record<LibraryKind, string>> = {
   anime: 'Series,Episode',
   music: 'MusicAlbum,Audio',
   books: '',
+  audiobooks: '',
 };
 
 const SEGMENT_KINDS: Readonly<Record<string, SegmentKind>> = {

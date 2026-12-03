@@ -136,6 +136,8 @@ const fakeMusic = () => {
     list: vi.fn(() => Promise.resolve([PLAYLIST])),
     read: vi.fn(() => Promise.resolve(null)),
     fillsItself: vi.fn(() => Promise.resolve(false)),
+    findSongs: vi.fn(() => Promise.resolve([])),
+    replaceEntries: vi.fn(() => Promise.resolve(null)),
     create: vi.fn(() => Promise.resolve(PLAYLIST)),
     update: vi.fn(() => Promise.resolve(null)),
     remove: vi.fn(() => Promise.resolve(false)),

@@ -6,6 +6,8 @@ import { cn } from '@ValenceUI/cn';
 import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
 import { GridSizeChooser } from '@ValenceScreens/components/GridSizeChooser/GridSizeChooser';
 import { readGridSize, saveGridSize } from '@ValenceScreens/library/gridSizePreference';
+import { isToHear } from '@ValenceClient/books/isToHear';
+import { isToRead } from '@ValenceClient/books/isToRead';
 import { bookFilterGroups } from '@ValenceScreens/components/BookLibrary/bookFilterGroups';
 import { booksPassing } from '@ValenceScreens/components/BookLibrary/booksPassing';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
@@ -55,15 +57,19 @@ const sortedBy = (books: readonly Book[], sort: BookSort): Book[] => {
  *
  * @param libraryId - The library.
  * @param title - What the library is called.
+ * @param keeps - Whether it shows the books to read or the books to hear.
  * @param onOpen - Told which book somebody wants to read.
  */
-const BookLibrary = ({ libraryId, title, onOpen }: BookLibraryProps) => {
+const BookLibrary = ({ libraryId, title, keeps = 'read', onOpen }: BookLibraryProps) => {
   const asked = useQuery(bookQueries.inLibrary(libraryId));
   const headingId = useId();
   const [sort, setSort] = useState<BookSort>('title');
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
   const [size, setSize] = useState(readGridSize);
-  const books = useMemo(() => asked.data ?? [], [asked.data]);
+  const books = useMemo(
+    () => (asked.data ?? []).filter(keeps === 'heard' ? isToHear : isToRead),
+    [asked.data, keeps],
+  );
   const filterGroups = useMemo(() => bookFilterGroups(books), [books]);
   const shown = useMemo(() => sortedBy(booksPassing(books, chosen), sort), [books, chosen, sort]);
   const sortNames: Record<BookSort, string> = {

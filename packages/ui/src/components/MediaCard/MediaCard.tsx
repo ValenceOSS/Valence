@@ -76,6 +76,8 @@ const MOST_MARKS = 3;
  *   a new tab; a plain click still goes through onSelect.
  * @param isStill - Whether to hold the card still rather than letting it lift or its picture zoom
  *   under a pointer.
+ * @param fitsWhole - Whether to show the whole picture rather than fill the card with it, over a
+ *   blur of itself — a tall book cover on a square card.
  * @param className - Extra classes for the caller's own layout.
  */
 const MediaCard = ({
@@ -99,6 +101,7 @@ const MediaCard = ({
   onSelect,
   href,
   isStill = false,
+  fitsWhole = false,
   className,
 }: MediaCardProps) => {
   const marks = [...(origin === undefined ? [] : [origin]), ...alsoFrom].filter(
@@ -155,21 +158,34 @@ const MediaCard = ({
                 {title.slice(0, 1).toUpperCase()}
               </span>
             ) : (
-              <img
-                src={imageUrl}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                onError={() => {
-                  setMissingImageUrl(imageUrl);
-                }}
-                className={cn(
-                  'h-full w-full object-cover',
-                  isBook || isStill
-                    ? ''
-                    : 'transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] motion-reduce:transition-none hover-hover:group-hover:scale-[1.04]',
-                )}
-              />
+              <>
+                {fitsWhole ? (
+                  <img
+                    src={imageUrl}
+                    alt=""
+                    aria-hidden
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-xl"
+                  />
+                ) : null}
+                <img
+                  src={imageUrl}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  onError={() => {
+                    setMissingImageUrl(imageUrl);
+                  }}
+                  className={cn(
+                    'relative h-full w-full',
+                    fitsWhole ? 'object-contain drop-shadow-lg' : 'object-cover',
+                    isBook || isStill
+                      ? ''
+                      : 'transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] motion-reduce:transition-none hover-hover:group-hover:scale-[1.04]',
+                  )}
+                />
+              </>
             )}
 
             {isBook ? <span aria-hidden className="valence-book__spine" /> : null}

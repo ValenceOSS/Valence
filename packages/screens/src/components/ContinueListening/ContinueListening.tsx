@@ -31,6 +31,7 @@ const ContinueListening = ({ onOpen }: ContinueListeningProps) => {
       books={unfinished.map(({ book }) => book)}
       progress={progress}
       onOpen={onOpen}
+      isSquare
     />
   );
 };

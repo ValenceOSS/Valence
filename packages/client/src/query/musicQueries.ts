@@ -1,4 +1,5 @@
 import { queryOptions } from '@tanstack/react-query';
+import { SUGGESTED_MIX_KINDS } from '@ValenceClient/music/SUGGESTED_MIX_KINDS';
 import {
   fetchAlbum,
   fetchAlbums,
@@ -16,6 +17,10 @@ import { fetchMix, fetchMixes } from '@ValenceClient/music/fetchMixes';
 import { fetchMusicGenres } from '@ValenceClient/music/fetchMusicGenres';
 import type { AlbumOrder } from '@ValenceClient/music/fetchMusic';
 import { readEveryPage } from '@ValenceClient/query/readEveryPage';
+
+const MIXES_ASKED_EVERY_MS = 15_000;
+
+const MIXES_ASKED_AGAIN = 12;
 
 const MOST_ALBUMS_ON_A_PAGE = 500;
 
@@ -171,12 +176,25 @@ const devices = () =>
   queryOptions({ queryKey: [...MUSIC, 'devices'], queryFn: () => fetchMusicDevices() });
 
 /**
- * The mixes Valence has made for this profile today, which change once a day.
+ * The mixes Valence has made for this profile today, which change once a day. The ones reaching
+ * beyond the library are made on the server after the rest, so until any of them has arrived the
+ * mixes are asked for again now and then — for a few minutes at most, in case the server cannot
+ * reach the web to make them.
  *
  * @returns The query.
  */
 const mixes = () =>
-  queryOptions({ queryKey: [...MUSIC, 'mixes'], queryFn: fetchMixes, staleTime: 15 * 60_000 });
+  queryOptions({
+    queryKey: [...MUSIC, 'mixes'],
+    queryFn: fetchMixes,
+    staleTime: 15 * 60_000,
+    refetchInterval: ({ state }) =>
+      state.data === undefined ||
+      state.data.some((mix) => SUGGESTED_MIX_KINDS.has(mix.kind)) ||
+      state.dataUpdateCount > MIXES_ASKED_AGAIN
+        ? false
+        : MIXES_ASKED_EVERY_MS,
+  });
 
 /**
  * One of today's mixes, with its songs. Not retried: a mix that is not there today is an answer.

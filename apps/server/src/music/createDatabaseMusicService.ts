@@ -626,6 +626,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
       const songs = await db
         .select({
           id: mediaItem.id,
+          title: mediaItem.title,
           albumId: musicTrack.albumId,
           hasArtwork: truth(sql`${musicAlbum.artworkPath} is not null`),
           year: musicAlbum.year,
@@ -661,6 +662,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         await turn();
         catalogue.push({
           id: song.id,
+          title: song.title,
           albumId: song.albumId,
           hasArtwork: song.hasArtwork,
           year: song.year,

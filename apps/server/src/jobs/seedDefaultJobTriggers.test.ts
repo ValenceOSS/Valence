@@ -47,6 +47,8 @@ const SETTINGS: ServerSettings = {
   audioDbKey: '',
   omdbKey: '',
   fanartKey: '',
+  lastFmKey: '',
+  youTubeKey: '',
   ownerAccountId: '',
   splashscreenFile: null,
   libraryLocks: {},

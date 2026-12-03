@@ -1,5 +1,6 @@
 import type { TranscoderStreamedFile } from '@ValenceServer/transcoder/TranscoderClient';
 import type { PlaylistService } from '@ValenceServer/playlists/PlaylistService';
+import type { PlaylistImports } from '@ValenceServer/playlists/import/createPlaylistImports';
 import type { MusicDevices } from './createMusicDevices';
 import type { Mixes } from './mixes/createMixes';
 import type { MusicService, TrackFile } from './MusicService';
@@ -13,6 +14,7 @@ type MusicServices = {
   playlists: PlaylistService;
   devices: MusicDevices;
   mixes?: Mixes;
+  imports?: PlaylistImports;
   pictures: CataloguePictures;
   corrections: AlbumCorrections;
   stories: ArtistStories;

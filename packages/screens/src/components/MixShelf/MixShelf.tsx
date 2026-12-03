@@ -1,3 +1,4 @@
+import { sourceOfMix } from '@ValenceScreens/music/sourceOfMix';
 import { fetchMix } from '@ValenceClient/music/fetchMixes';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
@@ -25,7 +26,6 @@ const MixShelf = ({ heading, mixes }: MixShelfProps) => {
   return (
     <MusicShelf
       heading={heading}
-      size="large"
       tiles={mixes.map((mix, at) => ({
         key: mix.id,
         tile: (
@@ -51,9 +51,7 @@ const MixShelf = ({ heading, mixes }: MixShelfProps) => {
               }
 
               void fetchMix(mix.id).then((read) => {
-                player.play(read.tracks, 0, {
-                  source: { kind: 'tracks', id: mix.id, name: mix.title },
-                });
+                player.play(read.tracks, 0, { source: sourceOfMix(mix) });
               });
             }}
           />

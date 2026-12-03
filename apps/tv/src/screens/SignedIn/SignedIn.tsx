@@ -1,3 +1,4 @@
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Linking, StyleSheet, View } from 'react-native';
 import { useRemote } from '@ValenceTv/remote/useRemote';
@@ -289,7 +290,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
   const hasMusic = hasMusicLibrary && (albums.data?.length ?? 0) > 0;
 
   const bookLibraries = useMemo(
-    () => (libraries.data ?? []).filter((one) => one.kind === 'books').map((one) => one.id),
+    () => (libraries.data ?? []).filter((one) => isBookKind(one.kind)).map((one) => one.id),
     [libraries.data],
   );
   const audiobooks = useAudiobooks(bookLibraries);

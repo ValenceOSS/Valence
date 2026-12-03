@@ -1,4 +1,5 @@
 import { releaseGroupCoverUrl } from '@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl';
+import { APPLE_ID_PREFIX } from '@ValenceServer/requests/apple/APPLE_ID_PREFIX';
 import { DEEZER_ID_PREFIX } from '@ValenceServer/requests/catalogue/DEEZER_ID_PREFIX';
 import type { CatalogueTitleDetail } from '@ValenceContracts/schemas/CatalogueTitle';
 import type {
@@ -19,6 +20,7 @@ type DescriptionSources = {
     kind: MusicRequestKind,
   ) => Promise<RequestCatalogue | null>;
   findOnMusicBrainz: (kind: MusicRequestKind, deezerId: number) => Promise<string | null>;
+  findAppleOnMusicBrainz: (kind: MusicRequestKind, appleId: string) => Promise<string | null>;
   describeBook: (openLibraryId: number) => Promise<OpenLibraryDescription | null>;
   describeAppleAlbum: (album: {
     title: string;
@@ -32,8 +34,8 @@ type DescriptionSources = {
 };
 
 /**
- * The MusicBrainz id a music title goes by: its own, or — for one known only from Deezer's charts
- * — the one MusicBrainz is sure it is.
+ * The MusicBrainz id a music title goes by: its own, or — for one known only from Deezer's or
+ * Apple's charts — the one MusicBrainz is sure it is.
  *
  * @param sources - Where to look.
  * @param kind - Whether it is an artist or an album.
@@ -45,6 +47,10 @@ const musicBrainzIdOf = async (
   kind: MusicRequestKind,
   id: string,
 ): Promise<string | null> => {
+  if (id.startsWith(APPLE_ID_PREFIX)) {
+    return sources.findAppleOnMusicBrainz(kind, id.slice(APPLE_ID_PREFIX.length));
+  }
+
   if (!id.startsWith(DEEZER_ID_PREFIX)) {
     return id;
   }

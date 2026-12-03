@@ -46,6 +46,8 @@ import { serveLikeness } from '@ValenceServer/api/serveLikeness';
 import { servePerson } from '@ValenceServer/api/servePerson';
 import { serveFavourite } from '@ValenceServer/api/serveFavourite';
 import { serveLiveTv } from '@ValenceServer/api/serveLiveTv';
+import { serveRadio } from '@ValenceServer/api/serveRadio';
+import { servePodcasts } from '@ValenceServer/api/servePodcasts';
 import { serveHidden } from '@ValenceServer/api/serveHidden';
 import { serveShare } from '@ValenceServer/api/serveShare';
 import { serveRating } from '@ValenceServer/api/serveRating';
@@ -128,6 +130,8 @@ const createApp = (options: CreateAppOptions) => {
   servePerson(app, context);
   serveFavourite(app, context);
   serveLiveTv(app, context);
+  serveRadio(app, context);
+  servePodcasts(app, context);
   serveHidden(app, context);
   serveShare(app, context);
   serveRating(app, context);

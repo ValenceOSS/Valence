@@ -66,6 +66,8 @@ const AdminOverviewSchema = z.object({
     hasAudioDbKey: z.boolean().default(false),
     hasOmdbKey: z.boolean().default(false),
     hasFanartKey: z.boolean().default(false),
+    hasLastFmKey: z.boolean().optional(),
+    hasYouTubeKey: z.boolean().optional(),
     trustedOrigins: z.array(z.string()),
     cookieSecure: z.boolean(),
     hardwareAccel: z.string().default(''),
@@ -1379,6 +1381,41 @@ const saveCatalogueKey = async (catalogueApiKey: string): Promise<boolean> => {
 };
 
 /**
+ * Saves the Last.fm key artists like the ones somebody plays are found with. Without one Deezer is
+ * asked instead.
+ *
+ * @param lastFmKey - The key.
+ * @returns Whether it was written.
+ */
+const saveLastFmKey = async (lastFmKey: string): Promise<boolean> => {
+  const response = await fetch('/api/admin/settings', {
+    method: 'PATCH',
+    credentials: 'same-origin',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ lastFmKey }),
+  }).catch(() => null);
+
+  return response !== null && response.ok;
+};
+
+/**
+ * Saves the YouTube Data API key public YouTube and YouTube Music playlists are imported with.
+ *
+ * @param youTubeKey - The key.
+ * @returns Whether it was written.
+ */
+const saveYouTubeKey = async (youTubeKey: string): Promise<boolean> => {
+  const response = await fetch('/api/admin/settings', {
+    method: 'PATCH',
+    credentials: 'same-origin',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ youTubeKey }),
+  }).catch(() => null);
+
+  return response !== null && response.ok;
+};
+
+/**
  * Saves the TheAudioDB key music is looked up with, in place of the free one, which answers with
  * only a single music video for each artist.
  *
@@ -1457,6 +1494,7 @@ export {
   saveControlsConnectedApps,
   saveRequestReleaseTypes,
   saveAudioDbKey,
+  saveLastFmKey,
   saveOmdbKey,
   saveSplashscreen,
   removeSplashscreen,
@@ -1480,4 +1518,5 @@ export {
   addJobTrigger,
   removeJobTrigger,
   measureStorage,
+  saveYouTubeKey,
 };

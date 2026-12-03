@@ -1,3 +1,4 @@
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { memo, useMemo } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
@@ -84,12 +85,12 @@ const MediaTabContents = ({
   const shelfLibraryIds = useMemo(
     () =>
       libraries
-        .filter((library) => library.kind === 'music' || library.kind === 'books')
+        .filter((library) => library.kind === 'music' || isBookKind(library.kind))
         .map((library) => library.id),
     [libraries],
   );
   const bookLibraryIds = useMemo(
-    () => libraries.filter((library) => library.kind === 'books').map((library) => library.id),
+    () => libraries.filter((library) => isBookKind(library.kind)).map((library) => library.id),
     [libraries],
   );
 

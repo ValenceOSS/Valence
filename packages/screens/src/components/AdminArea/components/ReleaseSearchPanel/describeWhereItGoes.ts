@@ -23,6 +23,10 @@ const WORDS = {
     filed: 'screens.releaseSearchPanel.describeWhereItGoes.asABookFiledIntoName',
     kept: 'screens.releaseSearchPanel.describeWhereItGoes.asABookNoLibrary',
   },
+  audiobooks: {
+    filed: 'screens.releaseSearchPanel.describeWhereItGoes.asAnAudiobookFiledIntoName',
+    kept: 'screens.releaseSearchPanel.describeWhereItGoes.asAnAudiobookNoLibrary',
+  },
 } as const satisfies Readonly<Record<LibraryKind, { filed: StringKey; kept: StringKey }>>;
 
 /**

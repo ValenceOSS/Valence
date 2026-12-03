@@ -1,3 +1,4 @@
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
 import { AWrittenName } from '@ValenceMobile/components/AWrittenName/AWrittenName';
 import { Film, SearchX, Tv } from '@keyline-icons/react-native';
@@ -350,7 +351,7 @@ const TheLibrary = ({
       programmes: programmeLibraries,
       hasMusic: every.some((library) => library.kind === 'music'),
       bookLibraries: every
-        .filter((library) => library.kind === 'books')
+        .filter((library) => isBookKind(library.kind))
         .map((library) => library.id),
       watchable: [...filmLibraries, ...programmeLibraries].map((library) => library.id),
     };

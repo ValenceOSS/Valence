@@ -1,8 +1,9 @@
 import { buildMixes } from './buildMixes';
-import type { MusicService } from '@ValenceServer/music/MusicService';
+import { buildBlends } from './buildBlends';
+import type { CatalogueSong, MusicService } from '@ValenceServer/music/MusicService';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import type { Mix } from './Mix';
-import type { MusicPlays } from './MusicPlays';
+import type { MusicPlays, PlayCount } from './MusicPlays';
 
 const DAY_MS = 86_400_000;
 
@@ -15,6 +16,12 @@ type Mixes = {
 type MixesOptions = {
   music: Pick<MusicService, 'listCatalogue' | 'listLiked'>;
   plays: MusicPlays;
+  suggest?: (material: {
+    songs: readonly CatalogueSong[];
+    lately: readonly PlayCount[];
+    seed: string;
+  }) => Promise<Mix[]>;
+  household?: (accountId: string) => Promise<{ id: string; name: string }[]>;
   now?: () => number;
 };
 
@@ -28,13 +35,25 @@ type MixesOptions = {
  *
  * @param music - Where the songs a profile may hear, and those it likes, are read from.
  * @param plays - What each profile has heard.
+ * @param suggest - Makes the mixes that reach beyond the library. Asking the web for them takes a
+ *   while, so they are made beside the rest rather than before them: the mixes made from the library
+ *   are there at once, and these join them once they are ready, or not at all where they could not
+ *   be made.
+ * @param household - The profiles on an account, for the Blends each profile has with the others.
  * @param now - The clock.
  * @returns The mixes.
  */
-const createMixes = ({ music, plays, now = Date.now }: MixesOptions): Mixes => {
+const createMixes = ({
+  music,
+  plays,
+  suggest = () => Promise.resolve([]),
+  household = () => Promise.resolve([]),
+  now = Date.now,
+}: MixesOptions): Mixes => {
   const made = new Map<string, { day: number; mixes: Promise<Mix[]> }>();
+  const reachedBeyond = new Map<string, { day: number; mixes: Mix[] }>();
 
-  const list = (viewer: Viewer): Promise<Mix[]> => {
+  const own = (viewer: Viewer): Promise<Mix[]> => {
     if (viewer.kind !== 'account' || viewer.profileId === null) {
       return Promise.resolve([]);
     }
@@ -53,16 +72,40 @@ const createMixes = ({ music, plays, now = Date.now }: MixesOptions): Mixes => {
       music.listLiked(viewer),
       plays.countsSince(profileId, at - 90 * DAY_MS),
       plays.countsSince(profileId, at - 365 * DAY_MS),
-    ]).then(([songs, liked, lately, overTheYear]) =>
-      buildMixes({
-        songs,
-        lately,
-        overTheYear,
-        liked: new Set(liked.map((track) => track.id)),
-        nowMs: at,
-        seed: `${profileId}:${day.toString()}`,
-      }),
-    );
+      household(viewer.accountId).then(async (profiles) =>
+        Promise.all(
+          profiles
+            .filter((one) => one.id !== profileId)
+            .map(async (one) => ({
+              ...one,
+              lately: await plays.countsSince(one.id, at - 90 * DAY_MS),
+            })),
+        ),
+      ),
+    ]).then(([songs, liked, lately, overTheYear, others]) => {
+      const seed = `${profileId}:${day.toString()}`;
+
+      reachedBeyond.set(profileId, { day, mixes: [] });
+      void suggest({ songs, lately, seed })
+        .then((suggested) => {
+          if (made.get(profileId)?.day === day) {
+            reachedBeyond.set(profileId, { day, mixes: suggested });
+          }
+        })
+        .catch(() => undefined);
+
+      return [
+        ...buildMixes({
+          songs,
+          lately,
+          overTheYear,
+          liked: new Set(liked.map((track) => track.id)),
+          nowMs: at,
+          seed,
+        }),
+        ...buildBlends({ songs, mine: lately, others, seed }),
+      ];
+    });
 
     made.set(profileId, { day, mixes });
     mixes.catch(() => {
@@ -72,11 +115,24 @@ const createMixes = ({ music, plays, now = Date.now }: MixesOptions): Mixes => {
     return mixes;
   };
 
+  const list = async (viewer: Viewer): Promise<Mix[]> => {
+    const mixes = await own(viewer);
+    const beyond =
+      viewer.kind === 'account' && viewer.profileId !== null
+        ? reachedBeyond.get(viewer.profileId)
+        : undefined;
+
+    return beyond === undefined || beyond.day !== Math.floor(now() / DAY_MS)
+      ? mixes
+      : [...mixes, ...beyond.mixes];
+  };
+
   return {
     list,
     read: async (viewer, mixId) => (await list(viewer)).find((mix) => mix.id === mixId) ?? null,
     forget: (profileId) => {
       made.delete(profileId);
+      reachedBeyond.delete(profileId);
     },
   };
 };

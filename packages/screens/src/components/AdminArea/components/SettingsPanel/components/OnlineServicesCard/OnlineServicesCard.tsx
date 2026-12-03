@@ -8,6 +8,8 @@ import { SettingRow } from '@ValenceUI/SettingRow';
 import { Switch } from '@ValenceUI/Switch';
 import {
   saveAudioDbKey,
+  saveLastFmKey,
+  saveYouTubeKey,
   saveCatalogueKey,
   saveFetchesCatalogueTrailers,
   saveFetchesMusicDetails,
@@ -149,6 +151,28 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
           save={saveFanartKey}
           done={say('screens.adminArea.settingsPanel.fanartTvKeySaved')}
           failed={say('screens.adminArea.settingsPanel.theFanartTvKeyCouldNotBe')}
+          onSaved={reread}
+        />
+
+        <ServiceKeyRow
+          title={say('screens.adminArea.onlineServicesCard.lastFm')}
+          about={say('screens.adminArea.onlineServicesCard.lastFmAbout')}
+          description={say('screens.adminArea.onlineServicesCard.lastFmDetail')}
+          isSet={settings?.hasLastFmKey ?? false}
+          save={saveLastFmKey}
+          done={say('screens.adminArea.onlineServicesCard.lastFmKeySaved')}
+          failed={say('screens.adminArea.onlineServicesCard.lastFmKeyCouldNotBeSaved')}
+          onSaved={reread}
+        />
+
+        <ServiceKeyRow
+          title={say('screens.adminArea.onlineServicesCard.youTube')}
+          about={say('screens.adminArea.onlineServicesCard.youTubeAbout')}
+          description={say('screens.adminArea.onlineServicesCard.youTubeDetail')}
+          isSet={settings?.hasYouTubeKey ?? false}
+          save={saveYouTubeKey}
+          done={say('screens.adminArea.onlineServicesCard.youTubeKeySaved')}
+          failed={say('screens.adminArea.onlineServicesCard.youTubeKeyCouldNotBeSaved')}
           onSaved={reread}
         />
 

@@ -1,3 +1,4 @@
+import type { ImportedSong } from '@ValenceServer/playlists/import/ImportedSong';
 import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
 import type {
   CreatePlaylist,
@@ -25,6 +26,12 @@ type PlaylistService = {
     patch: UpdatePlaylist,
   ) => Promise<PlaylistSummary | null>;
   remove: (viewer: Viewer, playlistId: string, mayClearAbandoned: boolean) => Promise<boolean>;
+  findSongs: (viewer: Viewer, songs: readonly ImportedSong[]) => Promise<(string | null)[]>;
+  replaceEntries: (
+    viewer: Viewer,
+    playlistId: string,
+    items: readonly (string | PlaylistMissingSong)[],
+  ) => Promise<number | null>;
   add: (
     viewer: Viewer,
     playlistId: string,

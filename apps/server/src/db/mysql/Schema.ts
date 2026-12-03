@@ -2429,7 +2429,77 @@ const liveFavourite = mysqlTable(
   (table) => [primaryKey({ columns: [table.profileId, table.channelId] })],
 );
 
+const radioStation = mysqlTable(
+  'radio_station',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    stationKey: varchar('stationKey', { length: 255 }).notNull(),
+    name: mediumtext('name').notNull(),
+    streamUrl: mediumtext('streamUrl').notNull(),
+    logoUrl: mediumtext('logoUrl'),
+    country: varchar('country', { length: 255 }),
+    tags: mediumtext('tags').notNull(),
+    isFavourite: boolean('isFavourite').notNull().default(false),
+    isOwn: boolean('isOwn').notNull().default(false),
+    playedAt: moment('playedAt'),
+    keptAt: momentNow('keptAt').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.stationKey] }),
+    index('radio_station_played_idx').on(table.profileId, table.playedAt),
+  ],
+);
+
+const podcastFollow = mysqlTable(
+  'podcast_follow',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    showKey: varchar('showKey', { length: 255 }).notNull(),
+    feedUrl: mediumtext('feedUrl').notNull(),
+    title: mediumtext('title').notNull(),
+    author: mediumtext('author'),
+    artworkUrl: mediumtext('artworkUrl'),
+    followedAt: momentNow('followedAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.showKey] })],
+);
+
+const podcastProgress = mysqlTable(
+  'podcast_progress',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    episodeKey: varchar('episodeKey', { length: 255 }).notNull(),
+    showKey: varchar('showKey', { length: 255 }).notNull(),
+    positionSeconds: int('positionSeconds').notNull().default(0),
+    durationSeconds: int('durationSeconds').notNull().default(0),
+    isFinished: boolean('isFinished').notNull().default(false),
+    updatedAt: momentNow('updatedAt').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.episodeKey] }),
+    index('podcast_progress_show_idx').on(table.profileId, table.showKey),
+  ],
+);
+
+const playlistImport = mysqlTable('playlist_import', {
+  playlistId: identifier('playlistId')
+    .primaryKey()
+    .references(() => playlist.id, { onDelete: 'cascade' }),
+  source: mediumtext('source').notNull(),
+  syncedAt: momentNow('syncedAt').notNull(),
+});
+
 export {
+  playlistImport,
+  radioStation,
+  podcastFollow,
+  podcastProgress,
   streamedChoice,
   sessionProfile,
   apiKeyProfile,

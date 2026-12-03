@@ -2431,7 +2431,77 @@ const liveFavourite = pgTable(
   (table) => [primaryKey({ columns: [table.profileId, table.channelId] })],
 );
 
+const radioStation = pgTable(
+  'radio_station',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    stationKey: text('stationKey').notNull(),
+    name: text('name').notNull(),
+    streamUrl: text('streamUrl').notNull(),
+    logoUrl: text('logoUrl'),
+    country: text('country'),
+    tags: text('tags').notNull(),
+    isFavourite: boolean('isFavourite').notNull().default(false),
+    isOwn: boolean('isOwn').notNull().default(false),
+    playedAt: timestamp('playedAt'),
+    keptAt: timestamp('keptAt').notNull().defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.stationKey] }),
+    index('radio_station_played_idx').on(table.profileId, table.playedAt),
+  ],
+);
+
+const podcastFollow = pgTable(
+  'podcast_follow',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    showKey: text('showKey').notNull(),
+    feedUrl: text('feedUrl').notNull(),
+    title: text('title').notNull(),
+    author: text('author'),
+    artworkUrl: text('artworkUrl'),
+    followedAt: timestamp('followedAt').notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.showKey] })],
+);
+
+const podcastProgress = pgTable(
+  'podcast_progress',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    episodeKey: text('episodeKey').notNull(),
+    showKey: text('showKey').notNull(),
+    positionSeconds: integer('positionSeconds').notNull().default(0),
+    durationSeconds: integer('durationSeconds').notNull().default(0),
+    isFinished: boolean('isFinished').notNull().default(false),
+    updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.episodeKey] }),
+    index('podcast_progress_show_idx').on(table.profileId, table.showKey),
+  ],
+);
+
+const playlistImport = pgTable('playlist_import', {
+  playlistId: text('playlistId')
+    .primaryKey()
+    .references(() => playlist.id, { onDelete: 'cascade' }),
+  source: text('source').notNull(),
+  syncedAt: timestamp('syncedAt').notNull().defaultNow(),
+});
+
 export {
+  playlistImport,
+  radioStation,
+  podcastFollow,
+  podcastProgress,
   streamedChoice,
   sessionProfile,
   apiKeyProfile,

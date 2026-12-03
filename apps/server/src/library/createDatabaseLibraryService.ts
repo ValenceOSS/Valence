@@ -1288,7 +1288,7 @@ const createDatabaseLibraryService = ({
    * @returns What the scan changed, or nothing changed where this server has no shelf.
    */
   const scanBooks = async (
-    found: { id: string; path: string },
+    found: { id: string; path: string; kind: string },
     force: boolean,
     jobId: string | undefined,
   ): Promise<ScanResult> => {
@@ -1302,6 +1302,7 @@ const createDatabaseLibraryService = ({
       files: filesFor(found.id),
       store: books,
       force,
+      isListenedOnly: found.kind === 'audiobooks',
       readMarks: async (path, durationSeconds) =>
         marksFromProbe((await transcoder.probe(path)).chapters, durationSeconds),
       ...(onProblem === undefined ? {} : { onProblem }),
@@ -1697,7 +1698,10 @@ const createDatabaseLibraryService = ({
       const titlesIn = new Map(titles.map((total) => [total.libraryId, total]));
       const chaptersIn = new Map(chapters.map((total) => [total.libraryId, total]));
       const totalOf = (id: string, kind: string) =>
-        (kind === 'books' ? chaptersIn : titlesIn).get(id) ?? { itemCount: 0, sizeBytes: 0 };
+        (kind === 'books' || kind === 'audiobooks' ? chaptersIn : titlesIn).get(id) ?? {
+          itemCount: 0,
+          sizeBytes: 0,
+        };
 
       return rows.map((row) => ({
         id: row.id,
@@ -3487,7 +3491,7 @@ const createDatabaseLibraryService = ({
     runScanFolder: async (libraryId, folder, jobId) => {
       const found = await findLibrary(libraryId);
 
-      if (found?.kind === 'books') {
+      if (found?.kind === 'books' || found?.kind === 'audiobooks') {
         return scanBooks(found, false, jobId);
       }
 
@@ -3565,7 +3569,7 @@ const createDatabaseLibraryService = ({
         return null;
       }
 
-      const result = await (found.kind === 'books'
+      const result = await (found.kind === 'books' || found.kind === 'audiobooks'
         ? scanBooks(found, force, jobId)
         : found.kind === 'music'
           ? scanMusic(found, force, jobId)

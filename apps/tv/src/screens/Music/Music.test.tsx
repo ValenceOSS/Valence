@@ -43,6 +43,7 @@ const aMix = (id: string, kind: MusicMixSummary['kind'], title: string): MusicMi
   detail: 'Sleep Token and more',
   trackCount: 30,
   coverAlbumIds: [anId(101)],
+  coverUrls: [],
   faces: [],
 });
 

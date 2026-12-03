@@ -4,6 +4,11 @@ type MusicView =
   | { kind: 'artist'; id: string }
   | { kind: 'playlist'; id: string; isRequestingMissing?: boolean }
   | { kind: 'liked' }
+  | { kind: 'audiobooks' }
+  | { kind: 'radio' }
+  | { kind: 'podcasts' }
+  | { kind: 'podcast'; id: string }
+  | { kind: 'chart'; chart: 'album' | 'artist' }
   | { kind: 'mix'; id: string }
   | { kind: 'albums' }
   | { kind: 'artists' }
@@ -37,6 +42,9 @@ const readMusicView = (listen: string | null): MusicView => {
 
   if (
     kind === 'liked' ||
+    kind === 'audiobooks' ||
+    kind === 'radio' ||
+    kind === 'podcasts' ||
     kind === 'lyrics' ||
     kind === 'albums' ||
     kind === 'artists' ||
@@ -49,12 +57,20 @@ const readMusicView = (listen: string | null): MusicView => {
     return { kind: 'search', query: rest };
   }
 
+  if (kind === 'chart' && (rest === 'album' || rest === 'artist')) {
+    return { kind, chart: rest };
+  }
+
   if (kind === 'playlist' && rest.endsWith(REQUESTING) && rest !== REQUESTING) {
     return { kind, id: rest.slice(0, -REQUESTING.length), isRequestingMissing: true };
   }
 
   if (
-    (kind === 'album' || kind === 'artist' || kind === 'playlist' || kind === 'mix') &&
+    (kind === 'album' ||
+      kind === 'artist' ||
+      kind === 'playlist' ||
+      kind === 'mix' ||
+      kind === 'podcast') &&
     rest !== ''
   ) {
     return { kind, id: rest };
@@ -76,6 +92,9 @@ const writeMusicView = (view: MusicView): string | null => {
 
   if (
     view.kind === 'liked' ||
+    view.kind === 'audiobooks' ||
+    view.kind === 'radio' ||
+    view.kind === 'podcasts' ||
     view.kind === 'lyrics' ||
     view.kind === 'albums' ||
     view.kind === 'artists' ||
@@ -86,6 +105,10 @@ const writeMusicView = (view: MusicView): string | null => {
 
   if (view.kind === 'search') {
     return `search:${view.query}`;
+  }
+
+  if (view.kind === 'chart') {
+    return `chart:${view.chart}`;
   }
 
   if (view.kind === 'playlist' && view.isRequestingMissing === true) {

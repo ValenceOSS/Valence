@@ -1,3 +1,48 @@
+import { createPlaylistImports } from '@ValenceServer/playlists/import/createPlaylistImports';
+import { createDatabasePlaylistImportStore } from '@ValenceServer/playlists/import/createDatabasePlaylistImportStore';
+import { readLastFmTracks } from '@ValenceServer/playlists/import/readLastFmTracks';
+import { readListenBrainzPlaylist } from '@ValenceServer/playlists/import/readListenBrainzPlaylist';
+import { readListenBrainzPlaylists } from '@ValenceServer/playlists/import/readListenBrainzPlaylists';
+import { readPlaylistFile } from '@ValenceServer/playlists/import/readPlaylistFile';
+import { readSpotifyPlaylist } from '@ValenceServer/playlists/import/readSpotifyPlaylist';
+import { readYouTubePlaylist } from '@ValenceServer/playlists/import/readYouTubePlaylist';
+import { createDatabasePodcastStore } from '@ValenceServer/podcasts/createDatabasePodcastStore';
+import { createPodcasts } from '@ValenceServer/podcasts/createPodcasts';
+import {
+  lookupApplePodcast,
+  readApplePodcastChart,
+  searchApplePodcasts,
+} from '@ValenceServer/podcasts/readApplePodcasts';
+import { readPodcastFeed } from '@ValenceServer/podcasts/readPodcastFeed';
+import type { PodcastFeed } from '@ValenceServer/podcasts/readPodcastFeed';
+import type { PodcastShow } from '@ValenceContracts/schemas/Podcast';
+import { createPublicOnlyFetch } from '@ValenceServer/live/createPublicOnlyFetch';
+import { createDatabaseRadioStore } from '@ValenceServer/radio/createDatabaseRadioStore';
+import { createRadioRelay } from '@ValenceServer/radio/createRadioRelay';
+import { readRadioBrowse } from '@ValenceServer/radio/readRadioBrowse';
+import { readRadioBrowser } from '@ValenceServer/radio/readRadioBrowser';
+import type { RadioOptions } from '@ValenceServer/radio/RadioOptions';
+import type { RadioBrowse, RadioStation } from '@ValenceContracts/schemas/RadioStation';
+import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { APPLE_ID_PREFIX } from '@ValenceServer/requests/apple/APPLE_ID_PREFIX';
+import { createDiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
+import { MusicChartsSchema } from '@ValenceServer/requests/catalogue/MusicChartsSchema';
+import { readAppleChart } from '@ValenceServer/requests/apple/readAppleChart';
+import { readDeezerPlaylistSongs } from '@ValenceServer/music/web/deezer/readDeezerPlaylistSongs';
+import { readLastFmSimilarArtists } from '@ValenceServer/music/web/lastFm/readLastFmSimilarArtists';
+import { findAppleOnMusicBrainz } from '@ValenceServer/requests/apple/findAppleOnMusicBrainz';
+import { readAppleCharts } from '@ValenceServer/requests/apple/readAppleCharts';
+import type { MusicCharts } from '@ValenceServer/requests/catalogue/MusicCharts';
+import { matchFreshReleases } from '@ValenceServer/requests/catalogue/matchFreshReleases';
+import { readFreshReleases } from '@ValenceServer/requests/listenBrainz/readFreshReleases';
+import { buildSuggestedMixes } from '@ValenceServer/music/mixes/buildSuggestedMixes';
+import { findDeezerArtist } from '@ValenceServer/music/web/deezer/findDeezerArtist';
+import { readDeezerAlbumSongs } from '@ValenceServer/music/web/deezer/readDeezerAlbumSongs';
+import { readDeezerRelatedArtists } from '@ValenceServer/music/web/deezer/readDeezerRelatedArtists';
+import { readDeezerTopSongs } from '@ValenceServer/music/web/deezer/readDeezerTopSongs';
+import { findMusicReleases } from '@ValenceServer/requests/catalogue/findMusicReleases';
+import type { FoundRelease } from '@ValenceServer/requests/catalogue/FoundRelease';
+import { findArtistOnMusicBrainz } from '@ValenceServer/music/web/findArtistOnMusicBrainz';
 import { z } from '@hono/zod-openapi';
 import { createDatabaseMediaOriginStore } from '@ValenceServer/origins/createDatabaseMediaOriginStore';
 import { createSetupCode } from '@ValenceServer/setup/createSetupCode';
@@ -33,7 +78,10 @@ import { createSubtitleSweep } from '@ValenceServer/subtitles/finding/createSubt
 import { checkServerVersion } from '@ValenceDatabase/checkServerVersion';
 import { SEERR_DEFAULTS } from '@ValenceContracts/schemas/SeerrLink';
 import { EMAIL_DEFAULTS } from '@ValenceContracts/schemas/EmailSettings';
-import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
+import {
+  DEFAULT_RELEASE_TYPES,
+  RequestCatalogueSchema,
+} from '@ValenceContracts/schemas/MediaRequest';
 import { LINK_SETTINGS_DEFAULTS } from '@ValenceServer/linking/LinkSettings';
 import { PRE_ROLL_DEFAULTS } from '@ValenceContracts/schemas/PreRollSettings';
 import { databaseConnectionOf } from '@ValenceDatabase/databaseConnectionOf';
@@ -299,9 +347,7 @@ import { createDatabaseCatalogueLookup } from '@ValenceServer/requests/catalogue
 import { heldAlbumsOf } from '@ValenceServer/requests/arrivals/heldAlbumsOf';
 import { heldInLibraryOf } from '@ValenceServer/requests/arrivals/heldInLibraryOf';
 import { findOnMusicBrainz } from '@ValenceServer/requests/deezer/findOnMusicBrainz';
-import { readDeezerCharts } from '@ValenceServer/requests/deezer/readDeezerCharts';
 import type { Discovery } from '@ValenceServer/requests/catalogue/Discovery';
-import type { DeezerCharts } from '@ValenceServer/requests/deezer/readDeezerCharts';
 import type { CatalogueStudio } from '@ValenceContracts/schemas/CatalogueTitle';
 import { describeAppleAlbum } from '@ValenceServer/music/web/describeAppleAlbum';
 import type { AppleAlbumDetail } from '@ValenceServer/music/web/describeAppleAlbum';
@@ -710,6 +756,8 @@ const settings = createDatabaseSettingsStore({
     audioDbKey: '',
     omdbKey: '',
     fanartKey: '',
+    lastFmKey: '',
+    youTubeKey: '',
     ownerAccountId: '',
     splashscreenFile: null,
     libraryLocks: {},
@@ -1688,6 +1736,8 @@ const musicWeb = createMusicWeb({
     'www.theaudiodb.com': 2100,
     'lrclib.net': 250,
     'api.deezer.com': 250,
+    'api.listenbrainz.org': 1000,
+    'ws.audioscrobbler.com': 250,
     'openlibrary.org': 1000,
     'covers.openlibrary.org': 250,
     'itunes.apple.com': 3000,
@@ -1697,6 +1747,8 @@ const musicWeb = createMusicWeb({
     'graphql.anilist.co': 2100,
   },
 });
+
+const musicWebNow = musicWeb.urgent ?? musicWeb;
 
 const askedWeb = createMusicWeb({
   userAgent: `Valence/${SERVER_VERSION} ( https://github.com/ValenceOSS/Valence )`,
@@ -1844,9 +1896,55 @@ const musicPlays = createDatabaseMusicPlays(db);
 
 const PLAY_COUNTS_AFTER_SECONDS = 30;
 
+const musicPlaylists = createDatabasePlaylistService(db, musicLibrary, playlistArtworkDir);
+
 const musicServices: MusicServices = {
   library: musicLibrary,
-  mixes: createMixes({ music: musicLibrary, plays: musicPlays }),
+  mixes: createMixes({
+    music: musicLibrary,
+    plays: musicPlays,
+    household: async (accountId) =>
+      db
+        .select({ id: viewerProfile.id, name: viewerProfile.name })
+        .from(viewerProfile)
+        .where(eq(viewerProfile.userId, accountId)),
+    suggest: (material) =>
+      buildSuggestedMixes({
+        ...material,
+        sources: {
+          findArtist: (name) => findDeezerArtist(musicWeb, name),
+          related: async (artist) => {
+            const { lastFmKey } = await settings.read();
+
+            return lastFmKey === ''
+              ? (await readDeezerRelatedArtists(musicWeb, artist.id, DEEZER_RELATED)).map(
+                  (one) => one.name,
+                )
+              : readLastFmSimilarArtists(musicWeb, lastFmKey, artist.name, DEEZER_RELATED);
+          },
+          topSongs: (artistId) => readDeezerTopSongs(musicWeb, artistId, DEEZER_TOP_SONGS),
+          albumSongs: (artist, title) => readDeezerAlbumSongs(musicWeb, artist, title),
+          genreSongs: async (appleGenre) => {
+            const country = (await settings.read()).certificationRegion.toLowerCase();
+
+            return (await readAppleChart(musicWeb, country, appleGenre, 'songs')).map((song) => ({
+              title: song.title,
+              artist: song.artist,
+              album: song.album,
+              coverUrl: song.artworkUrl,
+            }));
+          },
+          playlistSongs: (words) => readDeezerPlaylistSongs(musicWeb, words, PLAYLIST_SONGS_READ),
+          newRecords: async () =>
+            (await discovery.musicReleases())
+              .filter((release) => release.isOut)
+              .map((release) => ({
+                artist: release.title.subtitle ?? '',
+                title: release.title.title,
+              })),
+        },
+      }),
+  }),
   stories: createArtistStories(musicWeb),
   corrections: createAlbumCorrections({ store: musicStore, web: musicWeb, artwork: musicArtwork }),
   pictures: createCataloguePictures({
@@ -1854,7 +1952,37 @@ const musicServices: MusicServices = {
     web: musicWeb,
     readImage: (url) => cataloguePictureCache.read(url),
   }),
-  playlists: createDatabasePlaylistService(db, musicLibrary, playlistArtworkDir),
+  playlists: musicPlaylists,
+  imports: createPlaylistImports({
+    playlists: musicPlaylists,
+    store: createDatabasePlaylistImportStore(db),
+    listenBrainz: (user) => readListenBrainzPlaylists(musicWebNow, user),
+    read: async (source) => {
+      if (source.kind === 'file') {
+        return readPlaylistFile(source.fileName, source.text);
+      }
+
+      if (source.kind === 'listenbrainz') {
+        return readListenBrainzPlaylist(musicWebNow, source.playlistId);
+      }
+
+      if (source.kind === 'spotify') {
+        return readSpotifyPlaylist(musicWebNow, source.url);
+      }
+
+      const { lastFmKey, youTubeKey } = await settings.read();
+
+      if (source.kind === 'youtube') {
+        return youTubeKey === ''
+          ? 'noKey'
+          : readYouTubePlaylist(musicWebNow, youTubeKey, source.url);
+      }
+
+      return lastFmKey === ''
+        ? 'noKey'
+        : readLastFmTracks(musicWebNow, lastFmKey, source.user, source.list);
+    },
+  }),
   devices: createMusicDevices({
     presence,
     onChanged: (accountId) => {
@@ -2099,6 +2227,46 @@ const catalogueSync = createCatalogueSync({
 });
 
 const liveRoutes = createLiveRoutes(env.LIVE_TV_PROXY);
+
+const RADIO_DIRECTORY_KEPT_MS = 60 * 60 * 1000;
+
+const radioFound = createAnswerKeeper<RadioStation[]>(RADIO_DIRECTORY_KEPT_MS);
+
+const radioBrowsed = createAnswerKeeper<RadioBrowse>(24 * RADIO_DIRECTORY_KEPT_MS);
+
+const radio: RadioOptions = {
+  store: createDatabaseRadioStore(db),
+  relay: createRadioRelay({
+    fetcher: createPublicOnlyFetch(fetch),
+    userAgent: `Valence/${SERVER_VERSION} ( https://github.com/ValenceOSS/Valence )`,
+  }),
+  search: (search) =>
+    radioFound.keep(JSON.stringify(search), () => readRadioBrowser(musicWebNow, search)),
+  browse: () => radioBrowsed.keep('browse', () => readRadioBrowse(musicWebNow)),
+};
+
+const PODCAST_FEEDS_KEPT_MS = 30 * 60 * 1000;
+
+const podcastFeeds = createAnswerKeeper<PodcastFeed | null>(PODCAST_FEEDS_KEPT_MS);
+
+const podcastsFound = createAnswerKeeper<PodcastShow[]>(PODCAST_FEEDS_KEPT_MS);
+
+const podcastShows = createAnswerKeeper<PodcastShow | null>(24 * PODCAST_FEEDS_KEPT_MS);
+
+const podcasts = createPodcasts({
+  store: createDatabasePodcastStore(db),
+  search: (term) =>
+    podcastsFound.keep(`search:${term}`, () => searchApplePodcasts(musicWebNow, term)),
+  chart: async (genre) => {
+    const country = (await settings.read()).certificationRegion;
+
+    return podcastsFound.keep(`chart:${country}:${genre ?? 'all'}`, () =>
+      readApplePodcastChart(musicWebNow, country, genre),
+    );
+  },
+  lookup: (appleId) => podcastShows.keep(appleId, () => lookupApplePodcast(musicWebNow, appleId)),
+  feed: (feedUrl) => podcastFeeds.keep(feedUrl, () => readPodcastFeed(musicWebNow, feedUrl)),
+});
 
 const liveTvService = createLiveTvService({
   store: createDatabaseLiveTvStore(db),
@@ -4142,16 +4310,65 @@ const describeMusicForRequest = (
   musicBrainzId: string,
   kind: MusicRequestKind,
   mostPages?: number,
+  web: MusicWeb = musicWebNow,
 ): Promise<RequestCatalogue | null> =>
   kind === 'artist'
-    ? describeArtistForRequest(musicWeb, musicBrainzId, mostPages, mostPages === undefined)
-    : describeAlbumForRequest(musicWeb, musicBrainzId, true);
+    ? describeArtistForRequest(web, musicBrainzId, mostPages, mostPages === undefined)
+    : describeAlbumForRequest(web, musicBrainzId, true);
+
+const WARMED_ARTISTS = 20;
+
+const warmed = new Set<string>();
+
+/**
+ * Finds the artists at the top of a chart in MusicBrainz and reads what they have put out, one after
+ * another in the background and behind anything somebody is waiting on, so that opening one from the
+ * chart is answered from what is kept rather than after several slow calls to MusicBrainz.
+ *
+ * @param artists - The charted artists, most played first.
+ */
+const warmUpChartedArtists = async (artists: readonly { id: string }[]): Promise<void> => {
+  for (const artist of artists) {
+    const appleId = artist.id.slice(APPLE_ID_PREFIX.length);
+    const musicBrainzId = await foundOnMusicBrainz
+      .keep(`apple:artist:${appleId}`, () => findAppleOnMusicBrainz(musicWeb, 'artist', appleId))
+      .catch(() => null);
+
+    if (musicBrainzId !== null) {
+      await described
+        .keep(`artist:${musicBrainzId}`, () =>
+          describeMusicForRequest(musicBrainzId, 'artist', ALBUM_PAGES_SHOWN, musicWeb),
+        )
+        .catch(() => null);
+    }
+  }
+};
 
 const requestedAlbums = createDatabaseRequestedAlbumStore(db);
 
+const diskAnswers = createDiskAnswers(join(env.IMAGE_CACHE_DIR, 'answers'));
+
+const DESCRIPTIONS_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
+
+const IDS_KEPT_MS = 30 * 24 * 60 * 60 * 1000;
+
 const CHARTS_LIVE_FOR_MS = 6 * 60 * 60 * 1000;
 
-const charted = createAnswerKeeper<DeezerCharts>(CHARTS_LIVE_FOR_MS);
+const PLAYLIST_SONGS_READ = 50;
+
+const RELEASES_LIVE_FOR_MS = 12 * 60 * 60 * 1000;
+
+const DEEZER_RELATED = 10;
+
+const DEEZER_TOP_SONGS = 50;
+
+const ARTISTS_READ = 500;
+
+const RELEASING_ARTISTS = 12;
+
+const charted = createAnswerKeeper<MusicCharts>(CHARTS_LIVE_FOR_MS, {
+  stored: { answers: diskAnswers, schema: MusicChartsSchema, livesForMs: CHARTS_LIVE_FOR_MS },
+});
 
 const shelved = createAnswerKeeper<OpenLibraryShelf[]>(CHARTS_LIVE_FOR_MS);
 
@@ -4195,13 +4412,21 @@ const describeBookSeries = (seriesAsin: string): Promise<RequestCatalogue | null
 
 const studioed = createAnswerKeeper<CatalogueStudio[]>(CHARTS_LIVE_FOR_MS);
 
-const ALBUM_PAGES_SHOWN = 3;
+const ALBUM_PAGES_SHOWN = 1;
 
-const described = createAnswerKeeper<RequestCatalogue | null>(CHARTS_LIVE_FOR_MS);
+const described = createAnswerKeeper<RequestCatalogue | null>(CHARTS_LIVE_FOR_MS, {
+  stored: {
+    answers: diskAnswers,
+    schema: RequestCatalogueSchema.nullable(),
+    livesForMs: DESCRIPTIONS_KEPT_MS,
+  },
+});
 
 const logoed = createAnswerKeeper<string | null>(CHARTS_LIVE_FOR_MS);
 
-const foundOnMusicBrainz = createAnswerKeeper<string | null>(CHARTS_LIVE_FOR_MS);
+const foundOnMusicBrainz = createAnswerKeeper<string | null>(CHARTS_LIVE_FOR_MS, {
+  stored: { answers: diskAnswers, schema: z.string().nullable(), livesForMs: IDS_KEPT_MS },
+});
 
 const appleAlbums = createAnswerKeeper<AppleAlbumDetail | null>(CHARTS_LIVE_FOR_MS);
 
@@ -4213,7 +4438,29 @@ const bookSeriesFound = createAnswerKeeper<{
   position: string | null;
 } | null>(CHARTS_LIVE_FOR_MS);
 
+const released = createAnswerKeeper<FoundRelease[]>(RELEASES_LIVE_FOR_MS);
+
 const discovery: Discovery = {
+  musicReleases: () =>
+    released.keep('releases', async () => {
+      const artists = (await musicLibrary.listArtists(asTheServer, { limit: ARTISTS_READ }))
+        .toSorted((one, other) => other.trackCount - one.trackCount)
+        .map((artist) => artist.name);
+      const today = new Date().toISOString().slice(0, 10);
+      const fresh = await readFreshReleases(musicWeb);
+
+      return fresh === null
+        ? findMusicReleases(
+            musicWeb,
+            artists.slice(0, RELEASING_ARTISTS).map((name) => ({ name, musicBrainzId: null })),
+            (name) =>
+              foundOnMusicBrainz.keep(`artist-name:${name}`, () =>
+                findArtistOnMusicBrainz(musicWeb, name),
+              ),
+            today,
+          )
+        : matchFreshReleases(fresh, artists, today);
+    }),
   browse: (browsing) =>
     catalogueProvider.browse?.(browsing) ?? Promise.resolve({ matches: [], hasMore: false }),
   search: (searching) =>
@@ -4225,7 +4472,18 @@ const discovery: Discovery = {
     catalogueProvider.readSimilarTitles?.(externalId, kind) ?? Promise.resolve([]),
   studios: () =>
     studioed.keep('studios', () => catalogueProvider.studios?.() ?? Promise.resolve([])),
-  charts: () => charted.keep('charts', () => readDeezerCharts(musicWeb)),
+  charts: async (genre = 0) => {
+    const country = (await settings.read()).certificationRegion.toLowerCase();
+    const key = `charts:${country}:${genre.toString()}`;
+    const charts = await charted.keep(key, () => readAppleCharts(musicWeb, country, genre));
+
+    if (!warmed.has(key)) {
+      warmed.add(key);
+      void warmUpChartedArtists(charts.artists.slice(0, WARMED_ARTISTS));
+    }
+
+    return charts;
+  },
   describeTitle: (tmdbId, kind) =>
     catalogueProvider.describeTitle?.(tmdbId, kind) ?? Promise.resolve(null),
   readLogo: (tmdbId, kind) =>
@@ -4265,9 +4523,13 @@ const discovery: Discovery = {
     appleAlbums.keep(`${album.artistName}\n${album.title}`, () =>
       describeAppleAlbum(musicWeb, album),
     ),
+  findAppleOnMusicBrainz: (kind, appleId) =>
+    foundOnMusicBrainz.keep(`apple:${kind}:${appleId}`, () =>
+      findAppleOnMusicBrainz(musicWebNow, kind, appleId),
+    ),
   findOnMusicBrainz: (kind, deezerId) =>
     foundOnMusicBrainz.keep(`${kind}:${deezerId.toString()}`, () =>
-      findOnMusicBrainz(musicWeb, kind, deezerId),
+      findOnMusicBrainz(musicWebNow, kind, deezerId),
     ),
   lookup: createDatabaseCatalogueLookup(db),
 };
@@ -5705,6 +5967,8 @@ const app = createApp({
   preTranscoding: preTranscodingService,
   favourites: createDatabaseFavouriteService(db),
   liveTv,
+  radio,
+  podcasts,
   hiding: createDatabaseHiddenService(db),
   ratings: createDatabaseRatingService(db),
   shares: shareService,

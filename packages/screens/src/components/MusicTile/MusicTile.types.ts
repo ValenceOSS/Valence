@@ -12,6 +12,7 @@ type MusicTileProps = {
   onPointingAt?: () => void;
   menu?: ActionMenuGroup[];
   shape?: 'square' | 'round';
+  badge?: string;
 };
 
 export type { MusicTileProps };

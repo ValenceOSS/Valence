@@ -36,6 +36,7 @@ type TrackFile = {
 
 type CatalogueSong = {
   id: string;
+  title: string;
   albumId: string;
   hasArtwork: boolean;
   year: number | null;

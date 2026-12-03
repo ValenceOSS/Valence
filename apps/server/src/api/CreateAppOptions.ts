@@ -1,3 +1,5 @@
+import type { Podcasts } from '@ValenceServer/podcasts/createPodcasts';
+import type { RadioOptions } from '@ValenceServer/radio/RadioOptions';
 import type { ArtworkNames } from '@ValenceServer/images/createArtworkNames';
 import type { CataloguePerson } from '@ValenceContracts/schemas/CataloguePeople';
 import type { Candidates } from '@ValenceServer/metadata/findCandidates';
@@ -226,6 +228,8 @@ type CreateAppOptions = {
   downloads?: DownloadService;
   favourites: FavouriteService;
   liveTv?: LiveTvOptions;
+  radio?: RadioOptions;
+  podcasts?: Podcasts;
   hiding?: HiddenService;
   ratings: RatingService;
   shares?: ShareService;

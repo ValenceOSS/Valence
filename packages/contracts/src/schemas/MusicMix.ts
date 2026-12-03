@@ -1,7 +1,22 @@
 import { z } from 'zod';
 import { MusicTrackSchema } from './Music';
 
-const MIX_KINDS = ['daily', 'onRepeat', 'rediscover', 'station', 'genre', 'decade'] as const;
+const MIX_KINDS = [
+  'daily',
+  'onRepeat',
+  'rediscover',
+  'station',
+  'genre',
+  'decade',
+  'newToYou',
+  'deepCuts',
+  'newReleases',
+  'radio',
+  'genreDiscovery',
+  'throwback',
+  'mood',
+  'blend',
+] as const;
 
 const MixKindSchema = z.enum(MIX_KINDS);
 
@@ -9,6 +24,7 @@ const MixFaceSchema = z.object({
   id: z.string(),
   name: z.string(),
   albumId: z.string().nullable(),
+  pictureUrl: z.string().nullable().default(null),
 });
 
 const MusicMixSummarySchema = z.object({
@@ -18,12 +34,24 @@ const MusicMixSummarySchema = z.object({
   detail: z.string(),
   trackCount: z.number().int().nonnegative(),
   coverAlbumIds: z.array(z.string()),
+  coverUrls: z.array(z.string()).default([]),
   faces: z.array(MixFaceSchema).default([]),
 });
 
 const MusicMixListSchema = z.object({ mixes: z.array(MusicMixSummarySchema) });
 
-const MusicMixSchema = MusicMixSummarySchema.extend({ tracks: z.array(MusicTrackSchema) });
+const MixSuggestedSongSchema = z.object({
+  title: z.string(),
+  artist: z.string(),
+  album: z.string().nullable(),
+  coverUrl: z.string().nullable(),
+  before: z.number().int().nonnegative(),
+});
+
+const MusicMixSchema = MusicMixSummarySchema.extend({
+  tracks: z.array(MusicTrackSchema),
+  suggested: z.array(MixSuggestedSongSchema).default([]),
+});
 
 type MixKind = z.infer<typeof MixKindSchema>;
 

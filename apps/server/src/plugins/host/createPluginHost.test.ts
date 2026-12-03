@@ -83,6 +83,8 @@ const build = (locked: readonly string[] = []) => {
       ),
     ),
     fillsItself: vi.fn(() => Promise.resolve(false)),
+    findSongs: vi.fn(() => Promise.resolve([])),
+    replaceEntries: vi.fn(() => Promise.resolve(null)),
     create: vi.fn(() => Promise.resolve(PLAYLIST)),
     update: vi.fn((_viewer: Viewer, playlistId: string) =>
       Promise.resolve(playlistId === PLAYLIST.id ? PLAYLIST : null),

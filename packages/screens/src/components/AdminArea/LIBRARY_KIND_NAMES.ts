@@ -1,6 +1,7 @@
 import {
   BookOpen as BookOpenIcon,
   Film as FilmIcon,
+  Headphones as HeadphonesIcon,
   MusicNote as MusicNoteIcon,
   Sparkles as SparklesIcon,
   Tv as TvIcon,
@@ -15,6 +16,7 @@ const LIBRARY_KIND_NAMES: Readonly<Record<LibraryKind, { label: string; icon: Ic
   anime: { label: say('common.anime'), icon: SparklesIcon },
   music: { label: say('common.music'), icon: MusicNoteIcon },
   books: { label: say('common.books'), icon: BookOpenIcon },
+  audiobooks: { label: say('common.audiobooks'), icon: HeadphonesIcon },
 };
 
 export { LIBRARY_KIND_NAMES };

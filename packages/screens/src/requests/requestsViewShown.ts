@@ -14,9 +14,7 @@ const requestsViewShown = (requestsView: string | null): string => {
     return browsing.kind === 'film' ? 'film:popular' : 'series:popular';
   }
 
-  return requestsView === 'mine' || requestsView === 'music' || requestsView === 'books'
-    ? requestsView
-    : 'discover';
+  return requestsView === 'mine' || requestsView === 'books' ? requestsView : 'discover';
 };
 
 export { requestsViewShown };

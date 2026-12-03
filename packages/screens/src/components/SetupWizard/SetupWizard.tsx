@@ -1,3 +1,4 @@
+import { isVideoKind } from '@ValenceContracts/functions/isVideoKind';
 import { useCallback, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import type { Variants } from 'motion/react';
@@ -47,8 +48,8 @@ const ORDER: readonly SetupStepId[] = [
   'access',
   'profile',
   'household',
-  'catalogue',
   'libraries',
+  'catalogue',
   'import',
   'done',
 ];
@@ -80,14 +81,14 @@ const STEPS = [
     detail: say('screens.setupWizard.steps.whoWatchesHere'),
   },
   {
-    id: 'catalogue',
-    label: say('screens.setupWizard.catalogueStep.titlesAndArtwork'),
-    detail: say('screens.setupWizard.steps.aFreeCatalogueKey'),
-  },
-  {
     id: 'libraries',
     label: say('common.libraries'),
     detail: say('screens.setupWizard.steps.whereYourMediaIs'),
+  },
+  {
+    id: 'catalogue',
+    label: say('screens.setupWizard.catalogueStep.titlesAndArtwork'),
+    detail: say('screens.setupWizard.steps.aFreeCatalogueKey'),
   },
   {
     id: 'import',
@@ -163,6 +164,8 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
   const [restartRequired, setRestartRequired] = useState(false);
   const [hasCatalogueKey, setHasCatalogueKey] = useState<boolean | null>(null);
   const [libraries, setLibraries] = useState<Library[] | null>(null);
+  const needsCatalogue = (libraries ?? []).some((library) => isVideoKind(library.kind));
+  const shownSteps = needsCatalogue ? STEPS : STEPS.filter((one) => one.id !== 'catalogue');
   const [scans, setScans] = useState<ReadonlyMap<string, string>>(new Map());
   const [imported, setImported] = useState<ImportedFrom | null>(null);
 
@@ -296,7 +299,7 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
               go('profile');
             }}
             onContinue={() => {
-              go('catalogue');
+              go('libraries');
             }}
           />
         );
@@ -304,15 +307,15 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
         return (
           <CatalogueStep
             onBack={() => {
-              go('household');
+              go('libraries');
             }}
             onSaved={() => {
               setHasCatalogueKey(true);
-              go('libraries');
+              go('import');
             }}
             onSkip={() => {
               setHasCatalogueKey(false);
-              go('libraries');
+              go('import');
             }}
           />
         );
@@ -330,10 +333,10 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
               }
             }}
             onBack={() => {
-              go('catalogue');
+              go('household');
             }}
             onContinue={() => {
-              go('import');
+              go(needsCatalogue ? 'catalogue' : 'import');
             }}
           />
         );
@@ -341,7 +344,7 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
         return (
           <ImportFromStep
             onBack={() => {
-              go('libraries');
+              go(needsCatalogue ? 'catalogue' : 'libraries');
             }}
             onDone={(what) => {
               setImported(what);
@@ -401,7 +404,11 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
 
         <div className="mt-8 grid flex-1 items-start gap-10 lg:mt-20 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-20">
           <aside className="lg:sticky lg:top-20">
-            <Stepper label={say('screens.setupWizard.setUpValence')} steps={STEPS} current={step} />
+            <Stepper
+              label={say('screens.setupWizard.setUpValence')}
+              steps={shownSteps}
+              current={step}
+            />
           </aside>
 
           <div className="min-w-0">

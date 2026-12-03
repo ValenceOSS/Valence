@@ -77,6 +77,8 @@ const aMusic = () =>
       list: vi.fn(none),
       read: vi.fn(nothing),
       fillsItself: vi.fn(no),
+      findSongs: vi.fn(() => Promise.resolve([])),
+      replaceEntries: vi.fn(() => Promise.resolve(null)),
       create: vi.fn(nothing),
       update: vi.fn(nothing),
       remove: vi.fn(no),
