@@ -21,6 +21,7 @@ import { readStackPart } from '@ValenceServer/library/naming/readStackPart';
 import type { MediaPart } from '@ValenceServer/transcoder/TranscoderClient';
 import { joinAdvancedSubStation } from './joinAdvancedSubStation';
 import { joinWebVtt } from './joinWebVtt';
+import { describeFailure } from '@ValenceServer/logging/describeFailure';
 
 type MediaPathLookup = {
   findPath: (mediaId: string) => Promise<string | null>;
@@ -189,7 +190,7 @@ const createSidecarSubtitleService = ({
       onProblem?.(
         track.path,
         error instanceof Error
-          ? sayVerbatim(error.message)
+          ? sayVerbatim(describeFailure(error))
           : saying('server.subtitles.sidecarSubtitleService.unreadable'),
       );
 

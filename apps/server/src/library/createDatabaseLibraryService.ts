@@ -186,6 +186,7 @@ import {
 } from '@ValenceServer/jobs/JobQueue';
 import type { JobQueue } from '@ValenceServer/jobs/JobQueue';
 import { filesAtOnce } from '@ValenceServer/library/filesAtOnce';
+import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
 
 const DECADE = 10;
 
@@ -719,7 +720,7 @@ const createDatabaseLibraryService = ({
       );
 
     await transcoder.forgetPreview(requestWith(from)).catch((error: Error) => {
-      onProblem?.(subject.path, sayVerbatim(error.message));
+      onProblem?.(subject.path, reasonOfMediaServiceFailure(error));
 
       return false;
     });
@@ -733,7 +734,7 @@ const createDatabaseLibraryService = ({
         wait: false,
       })
       .catch((error: Error) => {
-        onProblem?.(subject.path, sayVerbatim(error.message));
+        onProblem?.(subject.path, reasonOfMediaServiceFailure(error));
 
         return null;
       });

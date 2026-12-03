@@ -17,6 +17,7 @@ import { readJobPayload } from './readJobPayload';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type { JobProgress, JobQueue, JobState } from './JobQueue';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { describeFailure } from '@ValenceServer/logging/describeFailure';
 
 type JobHandler = (
   jobId: string,
@@ -305,7 +306,7 @@ const createJobQueue = ({
         error instanceof SaidError
           ? error.said
           : error instanceof Error
-            ? sayVerbatim(error.message)
+            ? sayVerbatim(describeFailure(error))
             : saying('server.jobs.jobQueue.theJobFailed');
 
       onFinished?.({

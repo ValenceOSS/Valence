@@ -662,11 +662,34 @@ class TranscoderError extends Error {
   constructor(
     message: string,
     readonly status: number,
+    readonly answer: string | null = null,
   ) {
     super(message);
     this.name = 'TranscoderError';
   }
 }
+
+const RefusalSchema = z.object({ error: z.string().min(1) });
+
+/**
+ * Builds the error for a call the media service refused, carrying the reason it gave, so a scan or
+ * a job can say what went wrong with the file instead of only which call failed.
+ *
+ * @param path - The call it refused.
+ * @param response - Its answer.
+ * @returns The error to throw.
+ */
+const refusalOf = async (path: string, response: HttpResponse): Promise<TranscoderError> => {
+  const read = RefusalSchema.safeParse(await response.json().catch(() => null));
+
+  return read.success
+    ? new TranscoderError(
+        `The media service rejected ${path}: ${read.data.error}`,
+        response.status,
+        read.data.error,
+      )
+    : new TranscoderError(`The media service rejected ${path}.`, response.status);
+};
 
 /**
  * Talks to the Rust media service over HTTP.
@@ -727,7 +750,7 @@ const createTranscoderClient = ({
     const response = await call2(`${origin}${path}`, init);
 
     if (!response.ok) {
-      throw new TranscoderError(`The media service rejected ${path}.`, response.status);
+      throw await refusalOf(path, response);
     }
 
     return response;
@@ -829,7 +852,7 @@ const createTranscoderClient = ({
     const response = await callAtOnce(`${origin}${path}`, init);
 
     if (!response.ok) {
-      throw new TranscoderError(`The media service rejected ${path}.`, response.status);
+      throw await refusalOf(path, response);
     }
 
     return response;
@@ -868,7 +891,7 @@ const createTranscoderClient = ({
     });
 
     if (!response.ok) {
-      throw new TranscoderError(`The media service rejected ${path}.`, response.status);
+      throw await refusalOf(path, response);
     }
 
     return response;
@@ -953,7 +976,7 @@ const createTranscoderClient = ({
       }
 
       if (!response.ok) {
-        throw new TranscoderError('The media service rejected /devices.', response.status);
+        throw await refusalOf('/devices', response);
       }
 
       return DevicesSchema.parse(await response.json()).devices;
@@ -967,7 +990,7 @@ const createTranscoderClient = ({
       });
 
       if (!response.ok && response.status !== NOT_FOUND) {
-        throw new TranscoderError('The media service rejected /placement.', response.status);
+        throw await refusalOf('/placement', response);
       }
     },
 

@@ -41645,6 +41645,11 @@
     "context": "Why a library scan could not add a file: the media service opened it and found nothing it could play. Shown beside the file in the job's issues, the file browser and the admin's media list."
   },
   {
+    "handler": "server.library.reasonOfProbeFailure.thisFileCouldNotBeReadBecause",
+    "text": "This file couldn’t be read. It may be damaged, or not a video. ({detail})",
+    "context": "Why a library scan could not add a file: the media service opened it and found nothing it could play. Shown beside the file in the job's issues, the file browser and the admin's media list. {detail} is FFmpeg's own error, kept for whoever looks into it."
+  },
+  {
     "handler": "server.library.scanLibrary.metadataProviderNameFailedReason",
     "text": "Постачальник метаданих {name} не зміг: {reason}",
     "context": "Shown in the library on the server (from `scanLibrary`). {name} is filled in by the app; {reason} is filled in by the app."
@@ -42833,6 +42838,26 @@
     "handler": "server.surfaces.cleanSurface.thisCouldNotBeShown",
     "text": "Не вдалося це показати",
     "context": "Shown in the surfaces on the server (from `cleanSurface`)."
+  },
+  {
+    "handler": "server.transcoder.reasonOfMediaServiceFailure.failed",
+    "text": "The media service couldn’t finish this file. It said: {detail}",
+    "context": "Why the media service couldn’t do something with a file: read it during a scan, make its seek-bar pictures or preview, find its intro and credits, or pull out its subtitles. Shown beside the file in the job's issues on the Jobs page, and in the server log. {detail} is the media service's own error, often FFmpeg's, kept for whoever looks into it."
+  },
+  {
+    "handler": "server.transcoder.reasonOfMediaServiceFailure.outsideTheMediaRoots",
+    "text": "The media service isn’t allowed to read this file, because its folder isn’t listed in VALENCE_MEDIA_ROOTS. Add the folder there and restart Valence.",
+    "context": "Why the media service couldn’t do something with a file: read it during a scan, make its seek-bar pictures or preview, find its intro and credits, or pull out its subtitles. Shown beside the file in the job's issues on the Jobs page, and in the server log. VALENCE_MEDIA_ROOTS is a setting name and stays as it is."
+  },
+  {
+    "handler": "server.transcoder.reasonOfMediaServiceFailure.tookTooLong",
+    "text": "The media service took too long to answer, so this file was skipped. Run the job again when the server is less busy.",
+    "context": "Why the media service couldn’t do something with a file: read it during a scan, make its seek-bar pictures or preview, find its intro and credits, or pull out its subtitles. Shown beside the file in the job's issues on the Jobs page, and in the server log."
+  },
+  {
+    "handler": "server.transcoder.reasonOfMediaServiceFailure.unreachable",
+    "text": "Valence couldn’t reach its media service, so this file was skipped. Check that the media service is running, then run the job again.",
+    "context": "Why the media service couldn’t do something with a file: read it during a scan, make its seek-bar pictures or preview, find its intro and credits, or pull out its subtitles. Shown beside the file in the job's issues on the Jobs page, and in the server log."
   },
   {
     "handler": "server.updates.checkDevBuild.githubAnsweredStatus",

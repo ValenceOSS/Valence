@@ -1,39 +1,13 @@
 import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
 import { TranscoderError } from '@ValenceServer/transcoder/TranscoderClient';
 import { StreamRefusal } from '@ValenceServer/streamSources/StreamRefusal';
-
-const DEPTH = 4;
-
-const UNREACHABLE_CODES: readonly string[] = [
-  'ECONNREFUSED',
-  'ECONNRESET',
-  'ENOENT',
-  'EPIPE',
-  'UND_ERR_SOCKET',
-  'UND_ERR_CONNECT_TIMEOUT',
-];
+import { codeOf } from '@ValenceServer/logging/codeOf';
+import { failuresWithin } from '@ValenceServer/logging/failuresWithin';
+import { UNREACHABLE_CODES } from '@ValenceServer/transcoder/UNREACHABLE_CODES';
 
 const NOT_FOUND = 404;
 
 const FORBIDDEN = 403;
-
-/**
- * The error a failure was caused by, where it says.
- *
- * @param error - The failure.
- * @returns What lies beneath it, or nothing.
- */
-const beneath = (error: Error): Error | null => {
-  if (error.cause instanceof Error) {
-    return error.cause;
-  }
-
-  if (error instanceof AggregateError) {
-    return error.errors.find((gathered) => gathered instanceof Error) ?? null;
-  }
-
-  return null;
-};
 
 /**
  * Which playback problem a session that would not start was, read from what failed: the media
@@ -44,9 +18,7 @@ const beneath = (error: Error): Error | null => {
  * @returns The problem.
  */
 const problemOfStartFailure = (error: Error): PlaybackProblem => {
-  let held: Error | null = error;
-
-  for (let depth = 0; depth < DEPTH && held !== null; depth += 1) {
+  for (const held of failuresWithin(error)) {
     if (held instanceof StreamRefusal) {
       return held.problem;
     }
@@ -59,13 +31,11 @@ const problemOfStartFailure = (error: Error): PlaybackProblem => {
           : 'unknown';
     }
 
-    const code = 'code' in held && typeof held.code === 'string' ? held.code : null;
+    const code = codeOf(held);
 
     if (code !== null && UNREACHABLE_CODES.includes(code)) {
       return 'converterDown';
     }
-
-    held = beneath(held);
   }
 
   return 'unknown';

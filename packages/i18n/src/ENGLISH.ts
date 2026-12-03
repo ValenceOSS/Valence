@@ -9983,6 +9983,8 @@ const ENGLISH = {
   'server.library.metadataProvider.providerFailed': 'Provider failed.',
   'server.library.reasonOfProbeFailure.thisFileCouldNotBeRead':
     'This file couldn’t be read. It may be damaged, or not a video.',
+  'server.library.reasonOfProbeFailure.thisFileCouldNotBeReadBecause':
+    'This file couldn’t be read. It may be damaged, or not a video. ({detail})',
   'server.library.scanLibrary.metadataProviderNameFailedReason':
     'Metadata provider {name} failed: {reason}',
   'server.library.scanLibrary.noMetadataProviderCouldNameThis':
@@ -10324,6 +10326,14 @@ const ENGLISH = {
   'server.surfaces.cleanSurface.thePluginSentSomethingValenceDoes':
     'The plugin sent something Valence can’t display. The details are in the server log.',
   'server.surfaces.cleanSurface.thisCouldNotBeShown': 'Couldn’t show this',
+  'server.transcoder.reasonOfMediaServiceFailure.failed':
+    'The media service couldn’t finish this file. It said: {detail}',
+  'server.transcoder.reasonOfMediaServiceFailure.outsideTheMediaRoots':
+    'The media service isn’t allowed to read this file, because its folder isn’t listed in VALENCE_MEDIA_ROOTS. Add the folder there and restart Valence.',
+  'server.transcoder.reasonOfMediaServiceFailure.tookTooLong':
+    'The media service took too long to answer, so this file was skipped. Run the job again when the server is less busy.',
+  'server.transcoder.reasonOfMediaServiceFailure.unreachable':
+    'Valence couldn’t reach its media service, so this file was skipped. Check that the media service is running, then run the job again.',
   'server.updates.checkDevBuild.githubAnsweredStatus':
     'GitHub answered {status} when asked to compare this build with main.',
   'server.updates.checkDevBuild.githubCouldNotBeReached':

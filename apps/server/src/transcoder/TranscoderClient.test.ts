@@ -758,6 +758,22 @@ describe('every question the client asks the media service', () => {
     ).rejects.toThrow('The media service rejected /fingerprint.');
   });
 
+  it('keeps the reason the service gave for refusing, to say beside the file', async () => {
+    const { client } = scripted({
+      ok: false,
+      status: 400,
+      body: { error: 'That file has no audio stream.' },
+    });
+
+    await expect(
+      client.fingerprint({ inputPath: '/media/a.mkv', startSeconds: 0, durationSeconds: 90 }),
+    ).rejects.toMatchObject({
+      status: 400,
+      answer: 'That file has no audio stream.',
+      message: 'The media service rejected /fingerprint: That file has no audio stream.',
+    });
+  });
+
   it('reads a single frame as bytes rather than as words', async () => {
     const { client, asked } = scripted({ bytes: new ArrayBuffer(16) });
 
