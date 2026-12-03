@@ -1,0 +1,38 @@
+import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
+import { say } from '@ValenceI18n/say';
+import { sayAgain } from '@ValenceI18n/sayAgain';
+import { pathInLibrary } from '@ValenceScreens/components/AdminArea/pathInLibrary';
+import { folderOfUnreadable } from './folderOfUnreadable';
+import { nameOfUnreadable } from './nameOfUnreadable';
+import type { ShelfItem } from './ShelfItem.types';
+
+/**
+ * A file a scan could not add to a shelf of books or albums, or a folder it could not open, as a row
+ * of that shelf: saying it is not in the library and why, with a way to its folder.
+ *
+ * @param file - What could not be read.
+ * @param libraryPath - Where its library is.
+ * @param isSquare - Whether the shelf's covers are square, as an album's are.
+ * @returns The row, marked as not in the library.
+ */
+const shelfItemOfUnreadable = (
+  file: UnreadableFile,
+  libraryPath: string | null,
+  isSquare: boolean,
+): ShelfItem => ({
+  id: `unreadable:${file.path}`,
+  name: nameOfUnreadable(file, libraryPath),
+  year: null,
+  detail: say('screens.adminArea.mediaPanel.notInTheLibraryReason', {
+    reason: sayAgain(file.reason),
+  }),
+  cover: null,
+  isSquare,
+  sizeBytes: null,
+  addedAt: new Date(file.atMs).toISOString(),
+  onCorrect: null,
+  place: { shown: pathInLibrary(file.path, libraryPath), folder: folderOfUnreadable(file) },
+  unreadable: file,
+});
+
+export { shelfItemOfUnreadable };

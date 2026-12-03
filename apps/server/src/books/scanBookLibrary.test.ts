@@ -137,6 +137,81 @@ describe('bookPathFor', () => {
 });
 
 describe('scanBookLibrary', () => {
+  it('says why an audiobook could not be read, in plain words, and counts it as unreadable', async () => {
+    const onProblem = vi.fn();
+
+    vi.mocked(openAudiobook).mockRejectedValue(
+      Object.assign(new Error('Failed to determine audio format'), {
+        name: 'CouldNotDetermineFileTypeError',
+      }),
+    );
+
+    const result = await scanBookLibrary({
+      libraryId: 'a-library',
+      root: where,
+      files: {
+        listFiles: () =>
+          Promise.resolve({ files: listing([join(where, 'Odd.m4b')]), unreadable: [] }),
+        accessProblemOf: () => Promise.resolve(null),
+      },
+      store: store(),
+      onProblem,
+    });
+
+    expect(result.failed).toBe(1);
+    expect(onProblem).toHaveBeenCalledWith(
+      join(where, 'Odd.m4b'),
+      expect.objectContaining({ code: 'server.library.unreadable.unknownKind' }),
+    );
+  });
+
+  it('says this server may not read an audiobook before blaming what is in it', async () => {
+    const onProblem = vi.fn();
+    const notAllowed = {
+      code: 'server.library.unreadable.fileNotAllowed',
+      message: 'No.',
+      values: {},
+    };
+
+    vi.mocked(openAudiobook).mockRejectedValue(new Error('EACCES: permission denied'));
+
+    await scanBookLibrary({
+      libraryId: 'a-library',
+      root: where,
+      files: {
+        listFiles: () =>
+          Promise.resolve({ files: listing([join(where, 'Locked.m4b')]), unreadable: [] }),
+        accessProblemOf: () => Promise.resolve(notAllowed),
+      },
+      store: store(),
+      onProblem,
+    });
+
+    expect(onProblem).toHaveBeenCalledWith(join(where, 'Locked.m4b'), notAllowed);
+  });
+
+  it('says why a folder it could not open was left out, rather than leaving it out without a word', async () => {
+    const onProblem = vi.fn();
+    const notAllowed = {
+      code: 'server.library.unreadable.folderNotAllowed',
+      message: 'No.',
+      values: {},
+    };
+
+    await scanBookLibrary({
+      libraryId: 'a-library',
+      root: where,
+      files: {
+        listFiles: () => Promise.resolve({ files: [], unreadable: [join(where, 'Locked')] }),
+        problemOfUnreadablePath: () => Promise.resolve(notAllowed),
+      },
+      store: store(),
+      onProblem,
+    });
+
+    expect(onProblem).toHaveBeenCalledWith(join(where, 'Locked'), notAllowed);
+  });
+
   it('reads a folder as one book with its chapters', async () => {
     const folder = join(where, 'Rent-A-Girlfriend (Digital)');
     const result = await scan([

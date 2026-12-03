@@ -33,4 +33,22 @@ describe('filterMenuGroupOf', () => {
 
     expect(onChange).toHaveBeenCalledWith(new Set(['genre:Drama']));
   });
+
+  it('keeps each choice’s own mark and detail, and gives any its own where the kind has them', () => {
+    const group = filterMenuGroupOf(
+      {
+        name: 'Status',
+        options: [{ id: 'status:failed', label: 'Failed', icon: 'dot', detail: '2' }],
+        isSingle: true,
+        any: { detail: '9' },
+      },
+      new Set(),
+      vi.fn(),
+    );
+
+    expect(group.options).toEqual([
+      { id: '', label: 'Any', detail: '9' },
+      { id: 'status:failed', label: 'Failed', icon: 'dot', detail: '2' },
+    ]);
+  });
 });

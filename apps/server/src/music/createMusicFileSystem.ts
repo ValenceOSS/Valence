@@ -1,3 +1,5 @@
+import { accessProblemOf } from '@ValenceServer/library/unreadable/accessProblemOf';
+import { problemOfUnreadablePath } from '@ValenceServer/library/unreadable/problemOfUnreadablePath';
 import { readdir, readFile } from 'node:fs/promises';
 import { basename, dirname, extname, join } from 'node:path';
 import { readTrackTags } from './readTrackTags';
@@ -32,6 +34,8 @@ const findNamed = async (folder: string, pattern: RegExp): Promise<string | null
  */
 const createMusicFileSystem = (): Omit<MusicFileSystem, 'listFiles'> => ({
   readTags: readTrackTags,
+  accessProblemOf,
+  problemOfUnreadablePath,
 
   readSidecarLyrics: async (path) => {
     const stem = join(dirname(path), basename(path, extname(path)));

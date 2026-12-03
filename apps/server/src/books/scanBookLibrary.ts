@@ -1,3 +1,6 @@
+import type { UnreadableExplainer } from '@ValenceServer/library/unreadable/UnreadableExplainer';
+import { reasonOfAudioFailure } from '@ValenceServer/library/unreadable/reasonOfAudioFailure';
+import { reportUnreadablePaths } from '@ValenceServer/library/unreadable/reportUnreadablePaths';
 import { underAnyOf } from '@ValenceServer/library/underAnyOf';
 import { narratorsOf } from './narratorsOf';
 import type { Said } from '@ValenceI18n/SaidSchema';
@@ -60,7 +63,7 @@ type ChapterRow = {
   modifiedAtMs: number;
 };
 
-type BookFileSystem = {
+type BookFileSystem = UnreadableExplainer & {
   listFiles: (root: string) => Promise<ScanFindings>;
 };
 
@@ -158,6 +161,8 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
   } = options;
 
   const walked = await files.listFiles(root);
+
+  await reportUnreadablePaths(walked.unreadable, files.problemOfUnreadablePath, onProblem);
   const found = walked.files.filter((file) => bookFormatOf(file.path) !== null);
   const stored = new Map((await store.listStored(libraryId)).map((row) => [row.path, row]));
 
@@ -199,10 +204,15 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
 
     const format = bookFormatOf(file.path);
     const explained: Said[] = [];
+    const thrown: Error[] = [];
     const read = await openBookFile(file.path, undefined, (reason) => {
       explained.push(reason);
       onProblem?.(file.path, reason);
-    }).catch(() => null);
+    }).catch((error: Error) => {
+      thrown.push(error);
+
+      return null;
+    });
     const opened =
       read?.layout === 'audio' && read.marks.length <= 1 && readMarks !== undefined
         ? await readMarks(file.path, read.durationSeconds)
@@ -214,7 +224,17 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
       failed += 1;
 
       if (explained.length === 0) {
-        onProblem?.(file.path, saying('server.books.scanBookLibrary.thatFileCouldNotBeOpened'));
+        const [error] = thrown;
+
+        onProblem?.(
+          file.path,
+          (await files.accessProblemOf?.(file.path)) ??
+            (error === undefined
+              ? saying('server.books.scanBookLibrary.thatFileCouldNotBeOpened')
+              : format !== null && isAudiobookFormat(format)
+                ? reasonOfAudioFailure(file.path, error)
+                : saying('server.library.unreadable.failed', { detail: error.message })),
+        );
       }
 
       continue;

@@ -103,6 +103,9 @@ import { ShelfTable } from './components/ShelfTable/ShelfTable';
 import { folderOf } from '@ValenceCore/functions/folderOf';
 import { gatherTitles } from './gatherTitles';
 import { pathInLibrary } from '@ValenceScreens/components/AdminArea/pathInLibrary';
+import { titleOfUnreadableFile } from './titleOfUnreadableFile';
+import { folderOfUnreadable } from './folderOfUnreadable';
+import { shelfItemOfUnreadable } from './shelfItemOfUnreadable';
 import { titleFolderOf } from '@ValenceCore/functions/titleFolderOf';
 import { bookFolderOf } from './bookFolderOf';
 import type { ActionMenuItem } from '@ValenceUI/ActionMenu.types';
@@ -121,6 +124,7 @@ import { describeTitleProblems } from './describeTitleProblems';
 import type { TitleProblem } from './describeTitleProblems';
 import type { ShelfItem } from './ShelfItem.types';
 import { say } from '@ValenceI18n/say';
+import { sayAgain } from '@ValenceI18n/sayAgain';
 import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
 import { sayCount } from '@ValenceI18n/sayCount';
 
@@ -566,6 +570,22 @@ const MediaPanel = ({
   };
 
   const problemCounts = useQuery(adminQueries.libraryProblems());
+  const health = useQuery(adminQueries.libraryHealth());
+  const healthFiles = health.data?.unreadableFiles?.items;
+  const soughtFile = settledSearch.trim().toLowerCase();
+  const unreadableRows = useMemo(
+    () =>
+      (showing === 'all' || showing === 'unreadable') && list.filters.length === 0
+        ? (healthFiles ?? [])
+            .filter(
+              (file) =>
+                file.libraryId === libraryId &&
+                (soughtFile === '' || file.path.toLowerCase().includes(soughtFile)),
+            )
+            .map((file) => titleOfUnreadableFile(file, libraryPath))
+        : [],
+    [healthFiles, libraryId, libraryPath, list.filters.length, showing, soughtFile],
+  );
   const orphans = useQuery(
     adminQueries.orphanedEdits(asked.libraryId === '' ? null : asked.libraryId),
   );
@@ -585,8 +605,21 @@ const MediaPanel = ({
     origin: say('screens.adminArea.folderView.from'),
     added: say('common.added'),
   };
-  const toFix = new Map(
+  const titlesToFix = new Map(
     (problemCounts.data?.libraries ?? []).map((one) => [one.libraryId, one.titles]),
+  );
+  const filesToFix = healthFiles ?? [];
+  const toFixFiles = new Map(
+    [...new Set(filesToFix.map((file) => file.libraryId))].map((id) => [
+      id,
+      filesToFix.filter((file) => file.libraryId === id).length,
+    ]),
+  );
+  const toFix = new Map(
+    [...new Set([...titlesToFix.keys(), ...toFixFiles.keys()])].map((id) => [
+      id,
+      (titlesToFix.get(id) ?? 0) + (toFixFiles.get(id) ?? 0),
+    ]),
   );
 
   /**
@@ -667,15 +700,31 @@ const MediaPanel = ({
     return [];
   }, [albums, books, chosen, libraryPath, onCorrectAlbum, onCorrectBook, paths]);
 
+  const isMusicShelf = chosen?.kind === 'music';
+  const shelfUnreadable = useMemo(
+    () =>
+      isShelf
+        ? (healthFiles ?? [])
+            .filter((file) => file.libraryId === libraryId)
+            .map((file) => shelfItemOfUnreadable(file, libraryPath, isMusicShelf))
+        : [],
+    [isShelf, healthFiles, libraryId, libraryPath, isMusicShelf],
+  );
+
   const shelfShown = useMemo(() => {
     const words = search.trim().toLowerCase();
+    const isSought = (item: ShelfItem) =>
+      words === '' ||
+      item.name.toLowerCase().includes(words) ||
+      (item.place?.shown.toLowerCase().includes(words) ?? false);
 
-    return shelved.filter(
-      (item) =>
-        (showing === 'all' || item.cover === null) &&
-        (words === '' || item.name.toLowerCase().includes(words)),
-    );
-  }, [shelved, search, showing]);
+    return showing === 'unreadable'
+      ? shelfUnreadable.filter(isSought)
+      : [
+          ...(showing === 'all' ? shelfUnreadable.filter(isSought) : []),
+          ...shelved.filter((item) => (showing === 'all' || item.cover === null) && isSought(item)),
+        ];
+  }, [shelved, shelfUnreadable, search, showing]);
 
   const placeOf = useCallback(
     (title: MediaTitle): { shown: string; folder: string } | null => {
@@ -1143,25 +1192,26 @@ const MediaPanel = ({
             }}
           />
         ),
-        cell: ({ row }) => (
-          <span
-            onClickCapture={(event) => {
-              shiftHeld.current = event.shiftKey;
-            }}
-            onClick={(event) => {
-              event.stopPropagation();
-            }}
-          >
-            <Checkbox
-              label={say('screens.adminArea.mediaPanel.selectName', { name: row.original.name })}
-              isLabelHidden
-              checked={picked.has(row.original.id)}
-              onCheckedChange={(isChecked) => {
-                pick(row.original.id, isChecked, shiftHeld.current && row.depth === 0);
+        cell: ({ row }) =>
+          row.original.unreadable !== undefined ? null : (
+            <span
+              onClickCapture={(event) => {
+                shiftHeld.current = event.shiftKey;
               }}
-            />
-          </span>
-        ),
+              onClick={(event) => {
+                event.stopPropagation();
+              }}
+            >
+              <Checkbox
+                label={say('screens.adminArea.mediaPanel.selectName', { name: row.original.name })}
+                isLabelHidden
+                checked={picked.has(row.original.id)}
+                onCheckedChange={(isChecked) => {
+                  pick(row.original.id, isChecked, shiftHeld.current && row.depth === 0);
+                }}
+              />
+            </span>
+          ),
       },
       {
         id: 'title',
@@ -1170,6 +1220,33 @@ const MediaPanel = ({
         accessorFn: (title) => title.order,
         cell: ({ row }) => {
           const title = row.original;
+
+          if (title.unreadable !== undefined) {
+            return (
+              <span
+                className="flex min-w-0 items-center gap-3"
+                title={pathInLibrary(title.unreadable.path, libraryPath)}
+              >
+                <MediaPoster className="w-7 opacity-50" src={null} />
+
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="flex min-w-0 flex-wrap items-center gap-2">
+                    <span className="truncate font-medium text-text-muted">{title.name}</span>
+                    <Badge size="sm" tone="danger">
+                      {PROBLEM_NAMES.unreadable}
+                    </Badge>
+                  </span>
+
+                  <span className="text-xs text-text-muted [overflow-wrap:anywhere]">
+                    {say('screens.adminArea.mediaPanel.notInTheLibraryReason', {
+                      reason: sayAgain(title.unreadable.reason),
+                    })}
+                  </span>
+                </span>
+              </span>
+            );
+          }
+
           const isOpen = row.getIsExpanded();
           const place = title.kind === 'film' || title.kind === 'series' ? placeOf(title) : null;
           const problems = describeTitleProblems(title, problemsOf(title));
@@ -1286,6 +1363,10 @@ const MediaPanel = ({
         header: say('common.quality'),
         accessorFn: (title) => Math.max(0, ...filesOf(title).map((file) => file.height)),
         cell: ({ row }) => {
+          if (row.original.unreadable !== undefined) {
+            return null;
+          }
+
           const files = filesOf(row.original);
           const looks = row.original.row?.looks;
           const step =
@@ -1331,6 +1412,10 @@ const MediaPanel = ({
             mixed,
           ) ?? '',
         cell: ({ row }) => {
+          if (row.original.unreadable !== undefined) {
+            return null;
+          }
+
           const looks = row.original.row?.looks;
           const codec =
             looks === undefined
@@ -1353,6 +1438,10 @@ const MediaPanel = ({
         header: say('common.audio'),
         accessorFn: (title) => sharedOf(filesOf(title).map(describeAudio), mixed) ?? '',
         cell: ({ row }) => {
+          if (row.original.unreadable !== undefined) {
+            return null;
+          }
+
           const looks = row.original.row?.looks;
           const audio =
             looks === undefined
@@ -1371,22 +1460,24 @@ const MediaPanel = ({
         meta: { showsOnlyWhenWide: true },
         header: say('screens.adminArea.titlePage.trackTable.length'),
         accessorFn: lengthOf,
-        cell: ({ row }) => (
-          <span className="whitespace-nowrap tabular-nums text-text-muted">
-            {formatDuration(row.original.row?.durationSeconds ?? lengthOf(row.original))}
-          </span>
-        ),
+        cell: ({ row }) =>
+          row.original.unreadable !== undefined ? null : (
+            <span className="whitespace-nowrap tabular-nums text-text-muted">
+              {formatDuration(row.original.row?.durationSeconds ?? lengthOf(row.original))}
+            </span>
+          ),
       },
       {
         id: 'size',
         header: say('common.size'),
         meta: { hidesOnPhones: true },
         accessorFn: (title) => title.sizeBytes ?? 0,
-        cell: ({ row }) => (
-          <span className="whitespace-nowrap tabular-nums text-text-muted">
-            {row.original.sizeBytes === null ? '—' : formatBytes(row.original.sizeBytes)}
-          </span>
-        ),
+        cell: ({ row }) =>
+          row.original.unreadable !== undefined ? null : (
+            <span className="whitespace-nowrap tabular-nums text-text-muted">
+              {row.original.sizeBytes === null ? '—' : formatBytes(row.original.sizeBytes)}
+            </span>
+          ),
       },
       {
         id: 'origin',
@@ -1394,6 +1485,10 @@ const MediaPanel = ({
         header: say('screens.adminArea.folderView.from'),
         enableSorting: false,
         cell: ({ row }) => {
+          if (row.original.unreadable !== undefined) {
+            return null;
+          }
+
           const path = row.original.row?.leadPath;
           const origin = path === null || path === undefined ? undefined : origins?.[path];
 
@@ -1422,21 +1517,37 @@ const MediaPanel = ({
         enableSorting: false,
         cell: ({ row }) => {
           const title = row.original;
+          const file = title.unreadable;
           const groups =
-            row.depth === 0
-              ? [
-                  [
-                    {
-                      id: 'open',
-                      label: say('common.open'),
-                      onChoose: () => {
-                        setOpenedId(title.id);
+            file !== undefined
+              ? onOpenFolder === undefined
+                ? []
+                : [
+                    [
+                      {
+                        id: 'show-in-files',
+                        label: say('screens.adminArea.mediaPanel.showInFiles'),
+                        icon: <Icon of={FolderOpenIcon} size={15} />,
+                        onChoose: () => {
+                          onOpenFolder(folderOfUnreadable(file));
+                        },
                       },
-                    },
-                  ],
-                  ...actionsFor(title),
-                ]
-              : actionsFor(title);
+                    ],
+                  ]
+              : row.depth === 0
+                ? [
+                    [
+                      {
+                        id: 'open',
+                        label: say('common.open'),
+                        onChoose: () => {
+                          setOpenedId(title.id);
+                        },
+                      },
+                    ],
+                    ...actionsFor(title),
+                  ]
+                : actionsFor(title);
 
           return groups.length === 0 ? null : (
             <span className="flex justify-end">
@@ -1480,6 +1591,12 @@ const MediaPanel = ({
    * @param row - The row pressed.
    */
   const openRow = (row: MediaTitle) => {
+    if (row.unreadable !== undefined) {
+      onOpenFolder?.(folderOfUnreadable(row.unreadable));
+
+      return;
+    }
+
     const top = topOf.get(row.id) ?? row;
 
     if (row.kind === 'episode') {
@@ -2470,10 +2587,22 @@ const MediaPanel = ({
                                       looking,
                                     ),
                                   },
+                                  {
+                                    id: 'unreadable',
+                                    label: sayCount(
+                                      'screens.adminArea.mediaPanel.count.unreadable',
+                                      shelfUnreadable.length,
+                                    ),
+                                  },
                                 ]
                               : SHOWING.map((item) => ({
                                   id: item.id,
-                                  label: item.label(counts?.[item.id] ?? 0),
+                                  label: item.label(
+                                    (counts?.[item.id] ?? 0) +
+                                      (item.id === 'unreadable'
+                                        ? (toFixFiles.get(libraryId) ?? 0)
+                                        : 0),
+                                  ),
                                 }))
                           }
                           value={showing}
@@ -2529,7 +2658,11 @@ const MediaPanel = ({
                               name: library.name,
                             })}
                             columns={columns}
-                            rows={library.id === libraryId ? [...shown] : [...NO_ROWS]}
+                            rows={
+                              library.id === libraryId
+                                ? [...unreadableRows, ...shown]
+                                : [...NO_ROWS]
+                            }
                             totalRows={total}
                             hasMoreRows={pages.hasNextPage}
                             onReachEnd={() => {

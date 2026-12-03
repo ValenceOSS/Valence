@@ -1,5 +1,6 @@
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { TitleRow } from '@ValenceContracts/schemas/TitleList';
+import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
 
 type MediaTitle = {
   id: string;
@@ -17,6 +18,7 @@ type MediaTitle = {
   posterFrom: string | null;
   isMatched: boolean;
   row?: TitleRow;
+  unreadable?: UnreadableFile;
 };
 
 export type { MediaTitle };

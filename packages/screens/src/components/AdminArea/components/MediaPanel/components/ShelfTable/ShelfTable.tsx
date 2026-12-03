@@ -2,6 +2,7 @@ import { Search as SearchFilledIcon } from '@keyline-icons/react/fill';
 import { useMemo } from 'react';
 import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { DataTable } from '@ValenceUI/DataTable';
+import { Badge } from '@ValenceUI/Badge';
 import { Icon } from '@ValenceUI/Icon';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { FolderLink } from '@ValenceScreens/components/FolderLink/FolderLink';
@@ -13,6 +14,7 @@ import { say } from '@ValenceI18n/say';
 
 /**
  * A library of albums or books as the media panel lists it: each with its cover, its name and year,
+ * marked where it is something a scan could not read rather than something on the shelf,
  * a line about it, where it is on the disk, its size where it has one, when it arrived, and a way to correct what it was
  * matched to.
  *
@@ -36,14 +38,36 @@ const ShelfTable = ({ label, items, toolbar, emptyMessage, onOpenFolder }: Shelf
 
             <span className="flex min-w-0 flex-col gap-0.5">
               <span className="flex min-w-0 flex-wrap items-center gap-2">
-                <span className="truncate font-medium text-text">{row.original.name}</span>
+                <span
+                  className={
+                    row.original.unreadable === undefined
+                      ? 'truncate font-medium text-text'
+                      : 'truncate font-medium text-text-muted'
+                  }
+                >
+                  {row.original.name}
+                </span>
+
+                {row.original.unreadable === undefined ? null : (
+                  <Badge size="sm" tone="danger">
+                    {say('screens.adminArea.mediaPanel.couldNotBeRead')}
+                  </Badge>
+                )}
 
                 {row.original.year === null ? null : (
                   <span className="text-sm tabular-nums text-text-muted">{row.original.year}</span>
                 )}
               </span>
 
-              <span className="truncate text-xs text-text-muted">{row.original.detail}</span>
+              <span
+                className={
+                  row.original.unreadable === undefined
+                    ? 'truncate text-xs text-text-muted'
+                    : 'text-xs text-text-muted [overflow-wrap:anywhere]'
+                }
+              >
+                {row.original.detail}
+              </span>
 
               {row.original.place === null || onOpenFolder === undefined ? null : (
                 <FolderLink

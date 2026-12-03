@@ -2,6 +2,7 @@ import { render as renderBare, screen, waitFor, within } from '@testing-library/
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
+import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
 import type { ReactElement } from 'react';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { MediaPanel } from './MediaPanel';
@@ -30,6 +31,7 @@ const server = vi.hoisted(() => ({
   problems: vi.fn(),
   choices: vi.fn(),
   files: vi.fn(),
+  health: vi.fn(),
 }));
 
 vi.mock('@ValenceClient/admin/fetchTitlePage', () => ({ fetchTitlePage: server.page }));
@@ -39,6 +41,7 @@ vi.mock('@ValenceClient/admin/fetchLibraryProblems', () => ({
 }));
 vi.mock('@ValenceClient/admin/fetchTitleChoices', () => ({ fetchTitleChoices: server.choices }));
 vi.mock('@ValenceClient/admin/fetchTitleFiles', () => ({ fetchTitleFiles: server.files }));
+vi.mock('@ValenceClient/admin/fetchLibraryHealth', () => ({ fetchLibraryHealth: server.health }));
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -51,6 +54,16 @@ beforeEach(() => {
 type Served = {
   paths?: Readonly<Record<string, string>>;
   duplicate?: readonly { id: string; path: string; group: string | null }[];
+  unreadable?: UnreadableFile[];
+};
+
+const BROKEN_FILE: UnreadableFile = {
+  path: '/media/films/Broken (2026)/Broken (2026).mkv',
+  libraryId: 'library-1',
+  libraryName: 'Films',
+  reason: { code: null, message: 'That file could not be probed.', values: {} },
+  atMs: 1,
+  isFolder: false,
 };
 
 /**
@@ -194,6 +207,16 @@ const served = (media: readonly MediaSummary[], given: Served = {}) => {
     });
   });
   server.choices.mockImplementation(() => Promise.resolve({ filters: [] }));
+  server.health.mockImplementation(() =>
+    Promise.resolve({
+      checkedAt: '2026-12-03T00:00:00.000Z',
+      unmatched: { total: 0, items: [] },
+      noArtwork: { total: 0, items: [] },
+      duplicate: { total: 0, items: [] },
+      unreadable: { total: 0, items: [] },
+      unreadableFiles: { total: given.unreadable?.length ?? 0, items: given.unreadable ?? [] },
+    }),
+  );
   server.files.mockImplementation((id: string) => {
     const title = titles.find((one) => one.id === id || one.lead.id === id);
 
@@ -598,6 +621,47 @@ describe('MediaPanel', () => {
 
     expect(
       await screen.findByRole('menuitemradio', { name: 'Shows (1 to fix)' }),
+    ).toBeInTheDocument();
+  });
+
+  it('lists a video a scan could not add, marked as not in the library, and opens its folder', async () => {
+    const user = userEvent.setup();
+    const onOpenFolder = vi.fn();
+
+    served([item()], { unreadable: [BROKEN_FILE] });
+
+    render(<MediaPanel {...props} onOpenFolder={onOpenFolder} />);
+
+    await loaded();
+
+    expect(await screen.findByText('Broken (2026)')).toBeInTheDocument();
+    expect(
+      screen.getByText('Not in the library. That file could not be probed.'),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('checkbox', { name: 'Select Broken (2026)' }),
+    ).not.toBeInTheDocument();
+
+    await user.click(screen.getByText('Broken (2026)'));
+
+    expect(onOpenFolder).toHaveBeenCalledWith('/media/films/Broken (2026)');
+  });
+
+  it('counts a video a scan could not add among the library’s to fix and the unreadable', async () => {
+    const user = userEvent.setup();
+
+    served([item()], { unreadable: [BROKEN_FILE] });
+
+    render(<MediaPanel {...props} />);
+
+    await loaded();
+
+    expect(await screen.findByRole('button', { name: 'Unreadable 1' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Which library' }));
+
+    expect(
+      await screen.findByRole('menuitemradio', { name: 'Films (1 to fix)' }),
     ).toBeInTheDocument();
   });
 

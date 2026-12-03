@@ -1,12 +1,17 @@
+import type { ReactNode } from 'react';
+
 type FilterOption = {
   id: string;
   label: string;
+  icon?: ReactNode;
+  detail?: ReactNode;
 };
 
 type FilterGroup = {
   name: string;
   options: readonly FilterOption[];
   isSingle?: boolean;
+  any?: Omit<FilterOption, 'id' | 'label'>;
 };
 
 type FilterMenuProps = {

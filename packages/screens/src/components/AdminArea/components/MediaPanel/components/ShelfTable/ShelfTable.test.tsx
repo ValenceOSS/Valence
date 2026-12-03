@@ -86,4 +86,45 @@ describe('ShelfTable', () => {
   it('sets a display name so devtools can identify it', () => {
     expect(ShelfTable.displayName).toBe('ShelfTable');
   });
+
+  it('marks something a scan could not read, saying why, with a way to its folder', async () => {
+    const onOpenFolder = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <ShelfTable
+        label="Audiobooks"
+        items={[
+          album({
+            id: 'unreadable:/books/Locked',
+            name: 'Locked',
+            year: null,
+            detail: 'Not in the library. Valence isn’t allowed to open this folder.',
+            cover: null,
+            place: { shown: 'Locked', folder: '/books/Locked' },
+            unreadable: {
+              path: '/books/Locked',
+              libraryId: 'books',
+              libraryName: 'Audiobooks',
+              reason: { code: null, message: 'No.', values: {} },
+              atMs: 1,
+              isFolder: true,
+            },
+          }),
+        ]}
+        toolbar={null}
+        emptyMessage="None."
+        onOpenFolder={onOpenFolder}
+      />,
+    );
+
+    expect(screen.getByText('Couldn’t be read')).toBeInTheDocument();
+    expect(
+      screen.getByText('Not in the library. Valence isn’t allowed to open this folder.'),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /\/books\/Locked/ }));
+
+    expect(onOpenFolder).toHaveBeenCalledWith('/books/Locked');
+  });
 });

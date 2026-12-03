@@ -977,6 +977,7 @@ const adminJobHistoryRoute = createRoute({
       limit: z.coerce.number().int().positive().max(1000).optional(),
       runningFirst: z.enum(['true', 'false']).optional(),
       hidesRoutine: z.enum(['true', 'false']).optional(),
+      hasIssues: z.enum(['true', 'false']).optional(),
     }),
   },
   responses: {
