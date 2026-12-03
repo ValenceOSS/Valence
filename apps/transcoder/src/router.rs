@@ -794,6 +794,10 @@ async fn test_hardware(
 /// source cannot be cut — so a plan made without this is corrected before a
 /// frame is written, and the read happens once, for a file somebody is actually
 /// watching.
+///
+/// A file ffprobe rejects is refused with ffprobe's reason, for the scan to
+/// show beside it; ffprobe that cannot be started is a failure of this service,
+/// not of the file, and is answered as one.
 async fn probe(State(state): State<AppState>, Json(request): Json<ProbeRequest>) -> Response {
     let path = Path::new(&request.path);
 
@@ -801,11 +805,13 @@ async fn probe(State(state): State<AppState>, Json(request): Json<ProbeRequest>)
         return outside_the_roots(path);
     }
 
-    let Ok(result) = probe_media(&state.ffprobe, path).await else {
-        return error(StatusCode::BAD_REQUEST, "That file could not be probed.");
-    };
-
-    (StatusCode::OK, Json(result)).into_response()
+    match probe_media(&state.ffprobe, path).await {
+        Ok(result) => (StatusCode::OK, Json(result)).into_response(),
+        Err(failure @ crate::probe::ProbeError::Spawn(_)) => {
+            error(StatusCode::INTERNAL_SERVER_ERROR, &failure.to_string())
+        }
+        Err(failure) => error(StatusCode::BAD_REQUEST, &failure.to_string()),
+    }
 }
 
 /// Registers where a remote input is now, or where it has moved to.

@@ -482,6 +482,35 @@ pub fn parse_ffprobe_output(json: &str, path: &Path) -> Result<MediaProbe, Probe
     Ok(to_media_probe(&output, path))
 }
 
+/// Tidies what ffprobe wrote about a file it rejected into one line an operator
+/// can read beside the file: without the file's own path, which is already
+/// beside it, and without the memory address ffprobe tags each reader with.
+fn ffprobe_said(stderr: &str, path: &Path) -> String {
+    let named = format!("{}: ", path.display());
+
+    stderr
+        .lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty())
+        .map(|line| {
+            let line = line.strip_prefix(named.as_str()).unwrap_or(line);
+
+            match line
+                .strip_prefix('[')
+                .and_then(|rest| rest.split_once("] "))
+            {
+                Some((tag, said)) => {
+                    let reader = tag.split_once(" @ ").map_or(tag, |(reader, _)| reader);
+
+                    format!("{reader}: {said}")
+                }
+                None => line.to_owned(),
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("; ")
+}
+
 /// Probes a media file.
 ///
 /// Everything Valence believes about a file comes from here. Nothing is inferred
@@ -492,11 +521,14 @@ pub fn parse_ffprobe_output(json: &str, path: &Path) -> Result<MediaProbe, Probe
 /// Returns [`ProbeError::Spawn`] when ffprobe cannot be run,
 /// [`ProbeError::Failed`] when it rejects the file, and
 /// [`ProbeError::Parse`] when its output cannot be read.
+///
+/// ffprobe runs at its `error` level, so a file it rejects comes back with
+/// ffprobe's own reason, which is what an operator reads beside the file.
 pub async fn probe_media(ffprobe: &str, path: &Path) -> Result<MediaProbe, ProbeError> {
     let output = Command::new(ffprobe)
         .args([
             "-v",
-            "quiet",
+            "error",
             "-print_format",
             "json",
             "-show_format",
@@ -514,7 +546,7 @@ pub async fn probe_media(ffprobe: &str, path: &Path) -> Result<MediaProbe, Probe
     if !output.status.success() {
         return Err(ProbeError::Failed {
             status: output.status.code().unwrap_or(-1),
-            stderr: String::from_utf8_lossy(&output.stderr).into_owned(),
+            stderr: ffprobe_said(&String::from_utf8_lossy(&output.stderr), path),
         });
     }
 
@@ -559,7 +591,7 @@ pub async fn probe_colour(ffprobe: &str, path: &Path) -> Result<ColourMetadata, 
     let output = Command::new(ffprobe)
         .args([
             "-v",
-            "quiet",
+            "error",
             "-print_format",
             "json",
             "-show_streams",
@@ -574,7 +606,7 @@ pub async fn probe_colour(ffprobe: &str, path: &Path) -> Result<ColourMetadata, 
     if !output.status.success() {
         return Err(ProbeError::Failed {
             status: output.status.code().unwrap_or(-1),
-            stderr: String::from_utf8_lossy(&output.stderr).into_owned(),
+            stderr: ffprobe_said(&String::from_utf8_lossy(&output.stderr), path),
         });
     }
 
@@ -603,7 +635,7 @@ fn parse_colour_output(text: &str) -> Result<ColourMetadata, ProbeError> {
 
 #[cfg(test)]
 mod tests {
-    use super::parse_ffprobe_output;
+    use super::{ffprobe_said, parse_ffprobe_output};
     use crate::media::{Container, VideoRange};
     use std::path::Path;
 
@@ -1075,5 +1107,22 @@ mod tests {
     #[test]
     fn rejects_output_that_is_not_json() {
         assert!(parse_ffprobe_output("not json", Path::new("/media/film.mkv")).is_err());
+    }
+
+    #[test]
+    fn says_what_ffprobe_said_about_a_file_in_one_line_without_its_path_or_addresses() {
+        let path = Path::new("/media/Films/Broken (2026)/Broken (2026).mkv");
+        let stderr = "[matroska,webm @ 0x76e9080000] EBML header parsing failed\n\
+            /media/Films/Broken (2026)/Broken (2026).mkv: Invalid data found when processing input\n";
+
+        assert_eq!(
+            ffprobe_said(stderr, path),
+            "matroska,webm: EBML header parsing failed; Invalid data found when processing input"
+        );
+    }
+
+    #[test]
+    fn says_nothing_where_ffprobe_said_nothing() {
+        assert_eq!(ffprobe_said("\n", Path::new("/media/a.mkv")), "");
     }
 }
