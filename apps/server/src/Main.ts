@@ -2096,11 +2096,8 @@ const catalogueSync = createCatalogueSync({
   links: linkStore,
   peers: linkPeers,
   pictures: serverPictures,
-  warn: (address) => {
-    log.warn(
-      'server',
-      `a request from ${address} said who it was forwarded for, but ${address} is not in TRUSTED_PROXIES, so it was counted as ${address}; if that is your reverse proxy, add it to TRUSTED_PROXIES`,
-    );
+  warn: (message) => {
+    log.warn('server', message);
   },
 });
 
@@ -2179,11 +2176,8 @@ const partyRelayClient = createPartyRelayClient({
   asker: linkedAsker,
   people: linkPeople,
   linkedTitleOf,
-  warn: (address) => {
-    log.warn(
-      'server',
-      `a request from ${address} said who it was forwarded for, but ${address} is not in TRUSTED_PROXIES, so it was counted as ${address}; if that is your reverse proxy, add it to TRUSTED_PROXIES`,
-    );
+  warn: (message) => {
+    log.warn('server', message);
   },
 });
 
