@@ -142,7 +142,7 @@ describe('Music', () => {
   it('names the page for music when there are only playlists', async () => {
     const { drawn, onFeature } = await draw({ albums: [] });
 
-    expect(drawn.getByText('Music')).toBeTruthy();
+    expect(drawn.getByText('Audio')).toBeTruthy();
     expect(onFeature).toHaveBeenLastCalledWith(null);
   });
 

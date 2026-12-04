@@ -323,11 +323,13 @@ const MusicPage = ({
         title: say('common.sharedWithYou'),
         items: (playlists.data ?? NOTHING).filter((playlist) => !playlist.isMine).map(playlistItem),
       },
+      { title: say('common.artists'), items: everyArtist },
     ].filter((shelf) => shelf.items.length > 0);
   }, [
     albums.data,
     artists.data,
     discoveredOf,
+    everyArtist,
     listening.data,
     mixes.data,
     onOpenBook,
@@ -514,6 +516,14 @@ const MusicPage = ({
     );
   }
 
+  if (isHome && recent.length === 0 && (playlists.data ?? NOTHING).length === 0) {
+    return (
+      <View style={styles.waiting}>
+        <Text style={styles.empty}>{say('common.noMusicYet')}</Text>
+      </View>
+    );
+  }
+
   const names: Record<Section, string> = {
     home: say('common.home'),
     songs: say('common.songs2'),
@@ -654,6 +664,11 @@ Music.displayName = 'Music';
 const styles = StyleSheet.create({
   page: { flex: 1 },
   waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  empty: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
   hero: {
     height: HERO,
     justifyContent: 'flex-end',

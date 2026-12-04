@@ -44,12 +44,32 @@ describe('musicView', () => {
   });
 
   it('opens the front page for something it does not know', () => {
-    expect(readMusicView('podcast:1')).toEqual({ kind: 'home' });
+    expect(readMusicView('nonsense:1')).toEqual({ kind: 'home' });
+    expect(readMusicView('podcast:')).toEqual({ kind: 'home' });
     expect(readMusicView('album:')).toEqual({ kind: 'home' });
   });
 
+  it('reads and writes a podcast, and a mix asking for its missing songs', () => {
+    expect(readMusicView('podcast:itunes:1')).toEqual({ kind: 'podcast', id: 'itunes:1' });
+    expect(
+      readMusicView(writeMusicView({ kind: 'mix', id: 'm1', isRequestingMissing: true })),
+    ).toEqual({
+      kind: 'mix',
+      id: 'm1',
+      isRequestingMissing: true,
+    });
+  });
+
   it('reads and writes the pages of the library', () => {
-    for (const kind of ['albums', 'artists', 'playlists'] as const) {
+    for (const kind of [
+      'albums',
+      'artists',
+      'playlists',
+      'songs',
+      'podcasts',
+      'radio',
+      'audiobooks',
+    ] as const) {
       expect(readMusicView(writeMusicView({ kind }))).toEqual({ kind });
     }
   });
