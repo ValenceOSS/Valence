@@ -1,3 +1,18 @@
+import { audibleMarketOf } from '@ValenceServer/books/discover/audibleMarketOf';
+import type { AudibleMarket } from '@ValenceServer/books/discover/audibleMarketOf';
+import { checkFollowedSeries } from '@ValenceServer/books/discover/checkFollowedSeries';
+import { createDatabaseAudiobookPreferenceStore } from '@ValenceServer/books/discover/createDatabaseAudiobookPreferenceStore';
+import { readHardcoverTrending } from '@ValenceServer/books/discover/readHardcoverTrending';
+import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
+import { bookKeyOf } from '@ValenceServer/books/discover/bookKeyOf';
+import { isSameBook } from '@ValenceServer/books/discover/isSameBook';
+import { createAudiobookDiscovery } from '@ValenceServer/books/discover/createAudiobookDiscovery';
+import { readAudibleBooks } from '@ValenceServer/books/discover/readAudibleBooks';
+import { readAudibleSeriesBooks } from '@ValenceServer/books/discover/readAudibleSeriesBooks';
+import { readAudibleSimilar } from '@ValenceServer/books/discover/readAudibleSimilar';
+import type { AudibleBook } from '@ValenceServer/books/discover/AudibleBook';
+import type { AudiobookDiscoveryService } from '@ValenceServer/books/discover/AudiobookDiscoveryService';
+import type { AudiobookDiscovery } from '@ValenceContracts/schemas/AudiobookDiscovery';
 import { createPlaylistImports } from '@ValenceServer/playlists/import/createPlaylistImports';
 import { createDatabasePlaylistImportStore } from '@ValenceServer/playlists/import/createDatabasePlaylistImportStore';
 import { readLastFmTracks } from '@ValenceServer/playlists/import/readLastFmTracks';
@@ -24,6 +39,9 @@ import { readRadioBrowser } from '@ValenceServer/radio/readRadioBrowser';
 import type { RadioOptions } from '@ValenceServer/radio/RadioOptions';
 import type { RadioBrowse, RadioStation } from '@ValenceContracts/schemas/RadioStation';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { discographyOf } from '@ValenceServer/music/discography/discographyOf';
+import type { ArtistDiscography } from '@ValenceContracts/schemas/ArtistDiscography';
+import { findNamedOnMusicBrainz } from '@ValenceServer/requests/musicBrainz/findNamedOnMusicBrainz';
 import { APPLE_ID_PREFIX } from '@ValenceServer/requests/apple/APPLE_ID_PREFIX';
 import { createDiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
 import { MusicChartsSchema } from '@ValenceServer/requests/catalogue/MusicChartsSchema';
@@ -416,6 +434,7 @@ import { withRottenTomatoes } from '@ValenceServer/library/withRottenTomatoes';
 import { createCatalogueMetadataProvider } from '@ValenceServer/library/createCatalogueMetadataProvider';
 import { createFilenameMetadataProvider } from '@ValenceServer/library/createFilenameMetadataProvider';
 import { createMediaFileSystem } from '@ValenceServer/library/createMediaFileSystem';
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { createTranscoderClient } from '@ValenceServer/transcoder/TranscoderClient';
 import { createImageCache } from '@ValenceServer/images/createImageCache';
 import { createArtworkNames } from '@ValenceServer/images/createArtworkNames';
@@ -499,6 +518,7 @@ import {
   CHECK_LIVE_CHANNELS_JOB,
   CHECK_REQUESTS_JOB,
   CHECK_DISK_SPACE_JOB,
+  CHECK_FOLLOWED_SERIES_JOB,
   TAKE_BACKUP_JOB,
   SEND_MEDIA_DIGEST_JOB,
   SEND_TELEMETRY_JOB,
@@ -748,6 +768,7 @@ const settings = createDatabaseSettingsStore({
     certificationRegion: 'GB',
     fetchesCatalogueTrailers: false,
     playsCatalogueTrailers: false,
+    showsCalendar: false,
     usesShortSegments: true,
     playsEpisodesGapless: true,
     requestReleaseTypes: [...DEFAULT_RELEASE_TYPES],
@@ -758,6 +779,7 @@ const settings = createDatabaseSettingsStore({
     fanartKey: '',
     lastFmKey: '',
     youTubeKey: '',
+    hardcoverKey: '',
     ownerAccountId: '',
     splashscreenFile: null,
     libraryLocks: {},
@@ -1903,6 +1925,13 @@ const musicServices: MusicServices = {
   mixes: createMixes({
     music: musicLibrary,
     plays: musicPlays,
+    onSuggested: (accountId, profileId) => {
+      realtime.publish(
+        'playback',
+        { kind: 'mixesReady', profileId },
+        { kind: 'accounts', accountIds: [accountId] },
+      );
+    },
     household: async (accountId) =>
       db
         .select({ id: viewerProfile.id, name: viewerProfile.name })
@@ -2046,6 +2075,47 @@ const musicServices: MusicServices = {
     return bytes === null ? null : new Uint8Array(bytes);
   },
 };
+
+const MIXES_MADE_AFTER_MS = 60_000;
+
+const A_DAY_MS = 86_400_000;
+
+/**
+ * Makes today's mixes for every profile, so the "Made for" rows and the stations are ready before
+ * anybody opens the audio page rather than made while they wait. Each is made with every locked
+ * library kept out, since what is made is kept for the day whoever asks next.
+ */
+const makeEveryonesMixes = async (): Promise<void> => {
+  const locked = Object.keys(await readLibraryLocks(settings));
+  const profiles = await db
+    .select({ id: viewerProfile.id, accountId: viewerProfile.userId })
+    .from(viewerProfile);
+
+  for (const profile of profiles) {
+    await musicServices.mixes?.prepare({
+      kind: 'account',
+      accountId: profile.accountId,
+      profileId: profile.id,
+      isAdministrator: (await permissions.resolve(profile.accountId)).has(ADMINISTRATOR),
+      ...(locked.length === 0 ? {} : { lockedLibraries: locked }),
+    });
+  }
+};
+
+/**
+ * Makes everyone's mixes now, and again each time a new day's are due.
+ */
+const keepMakingMixes = (): void => {
+  void makeEveryonesMixes()
+    .catch((error: Error) => {
+      log.warn('playback', `making today's mixes failed: ${error.message}`);
+    })
+    .finally(() => {
+      setTimeout(keepMakingMixes, A_DAY_MS - (Date.now() % A_DAY_MS) + MIXES_MADE_AFTER_MS);
+    });
+};
+
+setTimeout(keepMakingMixes, MIXES_MADE_AFTER_MS);
 
 /**
  * Finds intros, outros and recaps across a library's already-scanned files by fingerprinting their
@@ -2243,6 +2313,183 @@ const radio: RadioOptions = {
   search: (search) =>
     radioFound.keep(JSON.stringify(search), () => readRadioBrowser(musicWebNow, search)),
   browse: () => radioBrowsed.keep('browse', () => readRadioBrowse(musicWebNow)),
+};
+
+const AUDIOBOOKS_KEPT_MS = 24 * 60 * 60 * 1000;
+
+const AUDIOBOOK_SHELVES_KEPT_MS = 60 * 60 * 1000;
+
+const AUDIOBOOKS_LISTENED_LOOKED_AT = 100;
+
+const OWNED_AUDIOBOOKS_LOOKED_AT = 5000;
+
+const audibleFound = createAnswerKeeper<AudibleBook | null>(AUDIOBOOKS_KEPT_MS);
+
+const audibleLists = createAnswerKeeper<AudibleBook[]>(AUDIOBOOKS_KEPT_MS);
+
+const audiobookShelves = createAnswerKeeper<AudiobookDiscovery>(AUDIOBOOK_SHELVES_KEPT_MS);
+
+const audiobookRequestKeys = createAnswerKeeper<number | null>(AUDIOBOOKS_KEPT_MS);
+
+const openLibraryAuthors = createAnswerKeeper<OpenLibraryBook[]>(AUDIOBOOKS_KEPT_MS);
+
+const hardcoverTrending =
+  createAnswerKeeper<{ title: string; author: string | null }[]>(AUDIOBOOK_SHELVES_KEPT_MS);
+
+const audiobookPreferences = createDatabaseAudiobookPreferenceStore(db);
+
+/**
+ * Which of Audible's stores this server reads, from the country it is set to.
+ *
+ * @returns The store.
+ */
+const audibleMarket = async (): Promise<AudibleMarket> =>
+  audibleMarketOf((await settings.read()).certificationRegion);
+
+/**
+ * Every book of a series Audible sells, from this server's store, kept for a day.
+ *
+ * @param seriesAsin - The series.
+ * @returns Its books in order.
+ */
+const audibleSeries = async (seriesAsin: string): Promise<AudibleBook[]> => {
+  const market = await audibleMarket();
+
+  return audibleLists.keep(`${market.host}:series:${seriesAsin}`, () =>
+    readAudibleSeriesBooks(musicWeb, market, seriesAsin),
+  );
+};
+
+/**
+ * Finds a book on Audible by its title and author, from this server's store, kept for a day: by the
+ * whole title, then by each part of it either side of a colon, as stores file a book under either.
+ *
+ * @param title - The title.
+ * @param author - Who wrote it, where known.
+ * @returns The book, or null where Audible has none like it.
+ */
+const findOnAudible = async (title: string, author: string | null): Promise<AudibleBook | null> => {
+  const market = await audibleMarket();
+
+  return audibleFound.keep(`${market.host}:find:${bookKeyOf(title, author)}`, async () => {
+    const tries = [
+      ...new Set(
+        [title, ...title.split(':')].map((part) => part.trim()).filter((part) => part !== ''),
+      ),
+    ];
+
+    for (const tried of tries) {
+      const found = await readAudibleBooks(musicWeb, {
+        market,
+        title: tried,
+        ...(author === null ? {} : { author }),
+        limit: 10,
+        order: 'relevance',
+      });
+      const same = found.find((book) =>
+        isSameBook({ title, author }, { title: book.title, author: book.authors[0] }),
+      );
+
+      if (same !== undefined) {
+        return same;
+      }
+    }
+
+    return null;
+  });
+};
+
+/**
+ * Forgets one profile's shelves, so what it just asked for shows the next time they are read.
+ *
+ * @param profileId - The profile.
+ */
+const forgetShelvesOf = (profileId: string): void => {
+  audiobookShelves.forgetWhere((key) => key === profileId);
+};
+
+const audiobookDiscovery: AudiobookDiscoveryService = {
+  discover: (viewer, profileId) =>
+    audiobookShelves.keep(profileId, async () => {
+      const market = await audibleMarket();
+      const { hardcoverKey } = await settings.read();
+      const lists = (key: string, read: () => Promise<AudibleBook[]>) =>
+        audibleLists.keep(`${market.host}:${key}`, read);
+
+      return createAudiobookDiscovery({
+        owned: async () =>
+          (await bookService.find(viewer, { limit: OWNED_AUDIOBOOKS_LOOKED_AT })).filter(
+            (book) => book.hasAudio === true,
+          ),
+        listened: () => bookService.listListening(viewer, profileId, AUDIOBOOKS_LISTENED_LOOKED_AT),
+        preferences: await audiobookPreferences.read(profileId),
+        find: findOnAudible,
+        series: audibleSeries,
+        similar: (asin) =>
+          lists(`similar:${asin}`, () => readAudibleSimilar(musicWeb, market, asin)),
+        byAuthor: (name) =>
+          lists(`author:${name}`, () =>
+            readAudibleBooks(musicWeb, { market, author: name, limit: 40, order: 'relevance' }),
+          ),
+        byNarrator: (name) =>
+          lists(`narrator:${name}`, () =>
+            readAudibleBooks(musicWeb, { market, narrator: name, limit: 40, order: 'relevance' }),
+          ),
+        trending: async () => {
+          if (hardcoverKey === '') {
+            return lists('trending', () =>
+              readAudibleBooks(musicWeb, { market, order: 'bestSellers', limit: 50 }),
+            );
+          }
+
+          const reading = await hardcoverTrending.keep('trending', () =>
+            readHardcoverTrending(createPublicOnlyFetch(fetch), hardcoverKey, Date.now()),
+          );
+          const found = await Promise.all(
+            reading.map((book) => findOnAudible(book.title, book.author)),
+          );
+
+          return found.flatMap((book) => (book === null ? [] : [book]));
+        },
+        openLibraryByAuthor: (name) =>
+          openLibraryAuthors.keep(name, async () =>
+            (await searchOpenLibrary(musicWeb, name)).filter(
+              (book) => book.author !== null && bookKeyOf('', book.author) === bookKeyOf('', name),
+            ),
+          ),
+        now: Date.now(),
+      });
+    }),
+  requestKey: (title, author) =>
+    audiobookRequestKeys.keep(bookKeyOf(title, author), async () => {
+      const wanted = bookKeyOf(title, author);
+      const found = await searchOpenLibrary(
+        musicWeb,
+        author === null ? title : `${title} ${author}`,
+      );
+
+      return (
+        (found.find((book) => bookKeyOf(book.title, book.author) === wanted) ?? found[0] ?? null)
+          ?.openLibraryId ?? null
+      );
+    }),
+  preferences: (profileId) => audiobookPreferences.read(profileId),
+  follow: async (profileId, follow) => {
+    await audiobookPreferences.follow(profileId, follow);
+    forgetShelvesOf(profileId);
+  },
+  unfollow: async (profileId, kind, key) => {
+    await audiobookPreferences.unfollow(profileId, kind, key);
+    forgetShelvesOf(profileId);
+  },
+  hide: async (profileId, hidden) => {
+    await audiobookPreferences.hide(profileId, hidden);
+    forgetShelvesOf(profileId);
+  },
+  unhide: async (profileId, kind, key) => {
+    await audiobookPreferences.unhide(profileId, kind, key);
+    forgetShelvesOf(profileId);
+  },
 };
 
 const PODCAST_FEEDS_KEPT_MS = 30 * 60 * 1000;
@@ -2809,7 +3056,7 @@ const jobs = createJobQueue({
             onRead: async () => {
               await followUpReading(libraryService, libraryId, scanned?.kind);
 
-              if (scanned?.kind === 'books') {
+              if (scanned !== undefined && isBookKind(scanned.kind)) {
                 matchBookCovers(libraryId);
               }
             },
@@ -3707,6 +3954,22 @@ const jobs = createJobQueue({
 
         jobs.reportProgress(jobId, sayingCount('server.jobs.phase.checked', mounts.length), 1, 1);
       },
+      [CHECK_FOLLOWED_SERIES_JOB]: async (jobId) => {
+        jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), 0, 1);
+
+        const told = await checkFollowedSeries({
+          store: audiobookPreferences,
+          series: audibleSeries,
+          tell: async (news) => {
+            await events.publish({ event: 'audiobooks.seriesNews', data: news });
+          },
+          onEach: (done, of) => {
+            jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), done, of);
+          },
+        });
+
+        jobs.reportProgress(jobId, sayingCount('server.jobs.phase.checked', told), 1, 1);
+      },
       [SEND_MEDIA_DIGEST_JOB]: async (jobId) => {
         jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), 0, 1);
 
@@ -4428,6 +4691,50 @@ const foundOnMusicBrainz = createAnswerKeeper<string | null>(CHARTS_LIVE_FOR_MS,
   stored: { answers: diskAnswers, schema: z.string().nullable(), livesForMs: IDS_KEPT_MS },
 });
 
+/**
+ * Everything an artist in the library has put out, and which of it the library holds: the artist's
+ * MusicBrainz id from their tags, or else found by their name, and their release groups read as the
+ * request page reads them, so the two share what is kept.
+ *
+ * @param viewer - Who is asking, which decides the albums they can see.
+ * @param artistId - The artist, as the library knows them.
+ * @returns The discography, or nothing where the artist is not found on MusicBrainz.
+ */
+const readDiscography = async (
+  viewer: Viewer,
+  artistId: string,
+): Promise<ArtistDiscography | null> => {
+  const links = await musicLibrary.readArtistLinks(viewer, artistId);
+
+  if (links === null) {
+    return null;
+  }
+
+  const musicBrainzId =
+    links.musicBrainzId ??
+    (await foundOnMusicBrainz
+      .keep(`named:artist:${links.name}`, () =>
+        findNamedOnMusicBrainz(musicWebNow, 'artist', links.name, null),
+      )
+      .catch(() => null));
+
+  if (musicBrainzId === null) {
+    return null;
+  }
+
+  const catalogue = await described
+    .keep(`artist:${musicBrainzId}`, () =>
+      describeMusicForRequest(musicBrainzId, 'artist', ALBUM_PAGES_SHOWN),
+    )
+    .catch(() => null);
+
+  return catalogue === null
+    ? null
+    : { musicBrainzId, releases: discographyOf(catalogue.albums, links) };
+};
+
+musicServices.discography = readDiscography;
+
 const appleAlbums = createAnswerKeeper<AppleAlbumDetail | null>(CHARTS_LIVE_FOR_MS);
 
 const booksAbout = createAnswerKeeper<OpenLibraryAbout | null>(CHARTS_LIVE_FOR_MS);
@@ -4568,8 +4875,8 @@ const webhookRequestFor = async (requestId: string): Promise<WebhookRequest | nu
 const LINKS_TO_ARRIVALS: Record<MediaRequestKind, (mediaId: string) => string> = {
   film: (mediaId) => `/?item=${mediaId}`,
   series: (mediaId) => `/?show=${mediaId}`,
-  artist: (mediaId) => `/music?listen=album:${mediaId}`,
-  album: (mediaId) => `/music?listen=album:${mediaId}`,
+  artist: (mediaId) => `/audio?listen=album:${mediaId}`,
+  album: (mediaId) => `/audio?listen=album:${mediaId}`,
   book: (mediaId) => `/?book=${mediaId}`,
   bookSeries: (mediaId) => `/?book=${mediaId}`,
 };
@@ -5969,6 +6276,7 @@ const app = createApp({
   liveTv,
   radio,
   podcasts,
+  audiobookDiscovery,
   hiding: createDatabaseHiddenService(db),
   ratings: createDatabaseRatingService(db),
   shares: shareService,
@@ -6418,7 +6726,7 @@ const app = createApp({
           body: sayingCount('server.main.count.foundAlbumsOfAll', tally.albums, {
             found: tally.found,
           }),
-          link: `/music?listen=playlist:${playlist.id}:request`,
+          link: `/audio?listen=playlist:${playlist.id}:request`,
           vapid: await readPushKeys(),
           phones,
           only: [viewer.accountId],
@@ -6762,7 +7070,7 @@ const askSomebodyToTheParty = async (
               : 'server.parties.invite.watchingTitle',
             { title: found.title },
           ),
-    link: isListening ? `/music?party=${party.id}` : `/watch/${party.mediaId}?party=${party.id}`,
+    link: isListening ? `/audio?party=${party.id}` : `/watch/${party.mediaId}?party=${party.id}`,
     vapid: await readPushKeys(),
     phones,
     only: [accountId],

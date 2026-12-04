@@ -43,6 +43,7 @@ import { useListeningParty } from '@ValenceClient/party/listeningParty';
 import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
+import { useAudiobookInFront } from '@ValenceScreens/listening/useAudiobookInFront';
 import { useMusicSession } from '@ValenceScreens/music/useMusicSession';
 import { useDiscordMusicPresence } from '@ValenceScreens/playback/useDiscordMusicPresence';
 import { idleWhatIsPlaying } from '@ValenceScreens/music/idleWhatIsPlaying';
@@ -111,6 +112,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
   const isStill = prefersReducedMotion === true;
   const arriving = revealTransition(prefersReducedMotion, 'heavy');
   const whoIsWatching = useQuery(profileQueries.watching());
+  const isBookInFront = useAudiobookInFront();
 
   useMusicSession(state, player);
   useKeepEpisodeProgress(state);
@@ -126,7 +128,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
   const isIdle = playing === null;
   const isFollowing = listening !== null && !listening.mayChoose;
 
-  if (isImmersive || (isIdle && place.section !== 'music')) {
+  if (isImmersive || isBookInFront || (isIdle && place.section !== 'music')) {
     return <AnimatePresence>{null}</AnimatePresence>;
   }
 

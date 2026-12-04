@@ -21,6 +21,8 @@ const IDLE: AudiobookPlayerState = {
   isPlaying: false,
   isLoading: false,
   speed: 1,
+  volume: 1,
+  isMuted: false,
   sleep: { kind: 'off' },
   problem: null,
 };
@@ -51,6 +53,8 @@ const watching = () => {
     skip: vi.fn(),
     goToChapter: vi.fn(),
     setSpeed: vi.fn(),
+    setVolume: vi.fn(),
+    toggleMute: vi.fn(),
     setSleep: vi.fn(),
     close: vi.fn(),
   };

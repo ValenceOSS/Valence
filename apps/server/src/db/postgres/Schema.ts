@@ -2497,7 +2497,49 @@ const playlistImport = pgTable('playlist_import', {
   syncedAt: timestamp('syncedAt').notNull().defaultNow(),
 });
 
+const audiobookFollow = pgTable(
+  'audiobook_follow',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    kind: text('kind').notNull(),
+    key: text('key').notNull(),
+    name: text('name').notNull(),
+    followedAt: timestamp('followedAt').notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.kind, table.key] })],
+);
+
+const audiobookHidden = pgTable(
+  'audiobook_hidden',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    kind: text('kind').notNull(),
+    key: text('key').notNull(),
+    name: text('name').notNull(),
+    hiddenAt: timestamp('hiddenAt').notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.kind, table.key] })],
+);
+
+const audiobookSeriesSeen = pgTable(
+  'audiobook_series_seen',
+  {
+    seriesAsin: text('seriesAsin').notNull(),
+    asin: text('asin').notNull(),
+    releaseDate: text('releaseDate'),
+    seenAt: timestamp('seenAt').notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.seriesAsin, table.asin] })],
+);
+
 export {
+  audiobookFollow,
+  audiobookHidden,
+  audiobookSeriesSeen,
   playlistImport,
   radioStation,
   podcastFollow,

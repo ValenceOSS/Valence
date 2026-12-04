@@ -1,3 +1,4 @@
+import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
 import { sourceOfMix } from '@ValenceScreens/music/sourceOfMix';
 import { fetchMix } from '@ValenceClient/music/fetchMixes';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
@@ -18,6 +19,7 @@ import type { MixShelfProps } from './MixShelf.types';
 const MixShelf = ({ heading, mixes }: MixShelfProps) => {
   const { open } = useMusicNavigation();
   const { state, player } = useMusicPlayer();
+  const mayRequestMusic = useMayRequestMusic();
 
   if (mixes.length === 0) {
     return null;
@@ -43,17 +45,25 @@ const MixShelf = ({ heading, mixes }: MixShelfProps) => {
               open({ kind: 'mix', id: mix.id });
             }}
             isPlaying={state.isPlaying && isPlayingFrom({ kind: 'mix', id: mix.id }, state)}
-            onPlay={() => {
-              if (isPlayingFrom({ kind: 'mix', id: mix.id }, state)) {
-                player.toggle();
+            {...(mix.ownedCount === 0 && mayRequestMusic
+              ? {
+                  onRequest: () => {
+                    open({ kind: 'mix', id: mix.id, isRequestingMissing: true });
+                  },
+                }
+              : {
+                  onPlay: () => {
+                    if (isPlayingFrom({ kind: 'mix', id: mix.id }, state)) {
+                      player.toggle();
 
-                return;
-              }
+                      return;
+                    }
 
-              void fetchMix(mix.id).then((read) => {
-                player.play(read.tracks, 0, { source: sourceOfMix(mix) });
-              });
-            }}
+                    void fetchMix(mix.id).then((read) => {
+                      player.play(read.tracks, 0, { source: sourceOfMix(mix) });
+                    });
+                  },
+                })}
           />
         ),
       }))}

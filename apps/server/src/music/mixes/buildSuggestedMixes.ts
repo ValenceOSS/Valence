@@ -46,7 +46,7 @@ const ENOUGH = 8;
 
 const MOST_COVERS = 4;
 
-const RADIOS = 3;
+const RADIOS = 8;
 
 const RADIO_OWN_SONGS = 10;
 
@@ -209,14 +209,16 @@ const buildSuggestedMixes = async ({
   );
   const top = mostListenedOf(songs, lately, (song) => song.artists.map((one) => one.name)).slice(
     0,
-    TOP_ARTISTS,
+    Math.max(TOP_ARTISTS, RADIOS),
   );
   const ids = (
     await Promise.all(top.map(async (name) => ({ name, id: await sources.findArtist(name) })))
   ).flatMap(({ name, id }) => (id === null ? [] : [{ name, id }]));
 
   const newToYou = async (): Promise<Mix | null> => {
-    const related = (await Promise.all(ids.map((one) => sources.related(one))))
+    const related = (
+      await Promise.all(ids.slice(0, TOP_ARTISTS).map((one) => sources.related(one)))
+    )
       .flatMap((list) => list.slice(0, RELATED_EACH))
       .filter((name) => !libraryArtists.has(nameKey(name)));
     const unique = [...new Map(related.map((name) => [nameKey(name), name])).values()].slice(
@@ -242,7 +244,9 @@ const buildSuggestedMixes = async ({
   };
 
   const deepCuts = async (): Promise<Mix | null> => {
-    const found = (await Promise.all(ids.map((one) => sources.topSongs(one.id)))).flatMap((list) =>
+    const found = (
+      await Promise.all(ids.slice(0, TOP_ARTISTS).map((one) => sources.topSongs(one.id)))
+    ).flatMap((list) =>
       seededShuffle(list.slice(BEYOND_THE_HITS), `${seed}:deep-cuts`).slice(0, DEEP_CUTS_EACH),
     );
 

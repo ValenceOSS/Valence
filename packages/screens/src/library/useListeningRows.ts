@@ -1,3 +1,4 @@
+import { useFreshMixes } from '@ValenceClient/music/useFreshMixes';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
@@ -22,6 +23,8 @@ const useListeningRows = (): ListeningRow[] => {
   const hasAudiobooks = stock?.audiobooks === true;
   const listening = useQuery({ ...bookQueries.listening(), enabled: hasAudiobooks });
   const mixes = useQuery({ ...musicQueries.mixes(), enabled: hasMusic });
+
+  useFreshMixes();
   const played = useQuery({ ...musicQueries.albums('played'), enabled: hasMusic });
   const recent = useQuery({ ...musicQueries.albums('recent'), enabled: hasMusic });
 
@@ -30,6 +33,7 @@ const useListeningRows = (): ListeningRow[] => {
       ...(hasAudiobooks && stillListening(listening.data ?? []).length > 0
         ? (['audiobooks'] as const)
         : []),
+      ...(hasAudiobooks && (listening.data ?? []).length > 0 ? (['nextInSeries'] as const) : []),
       ...(hasMusic && (mixes.data ?? []).some((mix) => MADE_FOR_THEM.has(mix.kind))
         ? (['madeForYou'] as const)
         : []),

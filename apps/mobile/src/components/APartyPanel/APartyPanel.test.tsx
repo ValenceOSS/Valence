@@ -234,7 +234,7 @@ describe('APartyPanel', () => {
     await userEvent.press(drawn.getByLabelText('Share invite link'));
 
     expect(share).toHaveBeenCalledWith(
-      expect.objectContaining({ url: 'https://valence.home/music?party=p-1' }),
+      expect.objectContaining({ url: 'https://valence.home/audio?party=p-1' }),
     );
   });
 

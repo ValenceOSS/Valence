@@ -3,7 +3,8 @@ import { PanelCard } from '@ValenceUI/PanelCard';
 import { SettingList } from '@ValenceUI/SettingList';
 import { SettingRow } from '@ValenceUI/SettingRow';
 import { Switch } from '@ValenceUI/Switch';
-import { savePlaysCatalogueTrailers } from '@ValenceClient/admin/fetchAdmin';
+import { savePlaysCatalogueTrailers, saveShowsCalendar } from '@ValenceClient/admin/fetchAdmin';
+import { aboutQueries } from '@ValenceClient/query/aboutQueries';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { useSavedSetting } from '@ValenceScreens/admin/useSavedSetting';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
@@ -11,8 +12,9 @@ import { say } from '@ValenceI18n/say';
 import type { RequestPageCardProps } from './RequestPageCard.types';
 
 /**
- * How a title's request page looks: whether a muted trailer plays behind it. That needs trailers
- * turned on in the online services, and says so while they are off.
+ * How a title's request page looks: whether a muted trailer plays behind it, which needs trailers
+ * turned on in the online services and says so while they are off — and whether the release
+ * Calendar is offered beside Discover, which is off until an administrator turns it on.
  *
  * @param overview - What the server reports about itself.
  */
@@ -29,6 +31,20 @@ const RequestPageCard = ({ overview }: RequestPageCardProps) => {
       failed: say('screens.adminArea.settingsPanel.theTrailerPlayingSettingCouldNotBe'),
       onSaved: () => {
         void cache.invalidateQueries({ queryKey: adminQueries.overview().queryKey });
+      },
+    },
+  );
+
+  const calendarTitle = say('screens.adminArea.requestPageCard.calendar');
+  const [showsCalendar, changeShowsCalendar] = useSavedSetting(
+    overview?.settings.showsCalendar ?? false,
+    saveShowsCalendar,
+    {
+      done: say('screens.adminArea.requestPageCard.calendarSettingSaved'),
+      failed: say('screens.adminArea.requestPageCard.theCalendarSettingCouldNotBeSaved'),
+      onSaved: () => {
+        void cache.invalidateQueries({ queryKey: adminQueries.overview().queryKey });
+        void cache.invalidateQueries({ queryKey: aboutQueries.server().queryKey });
       },
     },
   );
@@ -58,6 +74,20 @@ const RequestPageCard = ({ overview }: RequestPageCardProps) => {
             disabled={!canPlay}
             onToggle={() => {
               changePlays(!plays);
+            }}
+          />
+        </SettingRow>
+
+        <SettingRow
+          title={calendarTitle}
+          description={say('screens.adminArea.requestPageCard.calendarDetail')}
+        >
+          <Switch
+            label={calendarTitle}
+            isLabelHidden
+            isOn={showsCalendar}
+            onToggle={() => {
+              changeShowsCalendar(!showsCalendar);
             }}
           />
         </SettingRow>

@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { findNamedOnMusicBrainz } from '@ValenceServer/requests/musicBrainz/findNamedOnMusicBrainz';
+import { baseTitleOf } from '@ValenceServer/requests/musicBrainz/baseTitleOf';
+import { tidyAlbumTitle } from '@ValenceServer/music/web/tidyAlbumTitle';
 import type { MusicRequestKind } from '@ValenceContracts/schemas/MediaRequest';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 
@@ -16,7 +18,9 @@ const LookupSchema = z.object({
 /**
  * Finds something from Apple's charts in MusicBrainz, which is what a request is made by: an artist
  * by the name they were charted under, and an album by the title and artist Apple's catalogue gives
- * for it.
+ * for it — and, where MusicBrainz knows no album by that title, by the title without what one edition
+ * adds, since Apple names "Christmas (Deluxe 10th Anniversary Edition)" what MusicBrainz files under
+ * "Christmas".
  *
  * @param web - The way out to the web.
  * @param kind - Whether it is an artist or an album.
@@ -49,9 +53,17 @@ const findAppleOnMusicBrainz = async (
   );
   const album = read.success ? read.data.results[0] : undefined;
 
-  return album?.collectionName === undefined
-    ? null
-    : findNamedOnMusicBrainz(web, kind, album.collectionName, album.artistName ?? null);
+  if (album?.collectionName === undefined) {
+    return null;
+  }
+
+  const artist = album.artistName ?? null;
+  const named = await findNamedOnMusicBrainz(web, kind, album.collectionName, artist);
+  const plain = baseTitleOf(tidyAlbumTitle(album.collectionName));
+
+  return named !== null || plain === album.collectionName
+    ? named
+    : findNamedOnMusicBrainz(web, kind, plain, artist);
 };
 
 export { findAppleOnMusicBrainz };

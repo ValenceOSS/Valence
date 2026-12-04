@@ -1,3 +1,4 @@
+import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
 import { firstAnswerOf } from '@ValenceServer/library/firstAnswerOf';
 import { createVersionChoices } from './createVersionChoices';
 import { createPatternRenames } from '@ValenceServer/rename/createPatternRenames';
@@ -1770,12 +1771,11 @@ const createDatabaseLibraryService = ({
         return null;
       }
 
-      const isEpisodic = before.kind === 'shows' || before.kind === 'anime';
-
       await db
         .update(library)
         .set({
-          ...(input.kind === undefined || !isEpisodic
+          ...(input.kind === undefined ||
+          !mayBecomeKind(LibraryKindSchema.catch('movies').parse(before.kind), input.kind)
             ? {}
             : {
                 kind: input.kind,

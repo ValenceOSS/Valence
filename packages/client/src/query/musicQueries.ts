@@ -1,4 +1,7 @@
-import { queryOptions } from '@tanstack/react-query';
+import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
+import { fetchSongs } from '@ValenceClient/music/fetchSongs';
+import { fetchArtistDiscography } from '@ValenceClient/music/fetchArtistDiscography';
+import type { SongsWanted } from '@ValenceClient/music/SongsWanted';
 import { SUGGESTED_MIX_KINDS } from '@ValenceClient/music/SUGGESTED_MIX_KINDS';
 import {
   fetchAlbum,
@@ -123,6 +126,41 @@ const tracks = (ids: readonly string[]) =>
 const liked = () => queryOptions({ queryKey: [...MUSIC, 'liked'], queryFn: fetchLiked });
 
 /**
+ * Everything an artist has put out, and which of it is in the library. Not retried: an artist
+ * MusicBrainz does not know is an answer, and the page shows the library alone.
+ *
+ * @param artistId - The artist.
+ * @returns The query.
+ */
+const discography = (artistId: string) =>
+  queryOptions({
+    queryKey: [...MUSIC, 'discography', artistId],
+    queryFn: () => fetchArtistDiscography(artistId),
+    retry: false,
+    staleTime: 60 * 60_000,
+  });
+
+const SONGS_A_PAGE = 100;
+
+/**
+ * Every song this profile may hear, a page at a time, in the order and narrowed the way asked.
+ *
+ * @param wanted - The order, and what to narrow the songs to.
+ * @returns The query.
+ */
+const songs = (wanted: SongsWanted) =>
+  infiniteQueryOptions({
+    queryKey: [...MUSIC, 'songs', wanted],
+    queryFn: ({ pageParam }) => fetchSongs(wanted, pageParam, SONGS_A_PAGE),
+    initialPageParam: 0,
+    getNextPageParam: (last, all) => {
+      const read = all.reduce((sum, page) => sum + page.tracks.length, 0);
+
+      return read < last.total && last.tracks.length > 0 ? read : undefined;
+    },
+  });
+
+/**
  * What a search matched.
  *
  * @param query - What was typed.
@@ -232,6 +270,8 @@ const musicQueries = {
   genres,
   key: MUSIC,
   liked,
+  songs,
+  discography,
   lyrics,
   mix,
   mixes,

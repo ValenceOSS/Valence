@@ -33,6 +33,7 @@ const MusicMixSummarySchema = z.object({
   title: z.string(),
   detail: z.string(),
   trackCount: z.number().int().nonnegative(),
+  ownedCount: z.number().int().nonnegative().optional(),
   coverAlbumIds: z.array(z.string()),
   coverUrls: z.array(z.string()).default([]),
   faces: z.array(MixFaceSchema).default([]),

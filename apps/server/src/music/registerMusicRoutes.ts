@@ -16,6 +16,8 @@ import {
   listArtistsRoute,
   listDevicesRoute,
   listLikedRoute,
+  listSongsRoute,
+  readDiscographyRoute,
   listGenresRoute,
   listMixesRoute,
   listPicksRoute,
@@ -253,6 +255,30 @@ const registerMusicRoutes = (
     );
   });
 
+  app.openapi(readDiscographyRoute, async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const found = (await music.discography?.(viewer, context.req.valid('param').artistId)) ?? null;
+
+    return found === null
+      ? context.json(refuse('error.music.noDiscographyForThatArtist'), 404)
+      : context.json(found, 200);
+  });
+
+  app.openapi(listSongsRoute, async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    return context.json(await music.library.listSongs(viewer, context.req.valid('query')), 200);
+  });
+
   app.openapi(listLikedRoute, async (context) => {
     const viewer = await viewerOf(context.req.raw.headers);
 
@@ -289,6 +315,7 @@ const registerMusicRoutes = (
           faces: faces.map((face) => ({ ...face, pictureUrl: face.pictureUrl ?? null })),
           coverUrls,
           trackCount: trackIds.length + suggested.length,
+          ownedCount: trackIds.length,
         })),
       },
       200,

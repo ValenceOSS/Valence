@@ -298,6 +298,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
           hasFanartKey: current.fanartKey !== '',
           hasLastFmKey: current.lastFmKey !== '',
           hasYouTubeKey: current.youTubeKey !== '',
+          hasHardcoverKey: current.hardcoverKey !== '',
           hardwareAccel: current.hardwareAccel,
           spreadAcrossDevices: current.spreadAcrossDevices,
           hardwareDevices: current.hardwareDevices,
@@ -309,6 +310,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
           allowedApps: current.allowedApps,
           fetchesCatalogueTrailers: current.fetchesCatalogueTrailers,
           playsCatalogueTrailers: current.playsCatalogueTrailers,
+          showsCalendar: current.showsCalendar,
           usesShortSegments: current.usesShortSegments,
           playsEpisodesGapless: current.playsEpisodesGapless,
           fetchesMusicDetails: current.fetchesMusicDetails,
@@ -368,6 +370,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
       ...(patch.fanartKey === undefined ? {} : { fanartKey: patch.fanartKey }),
       ...(patch.lastFmKey === undefined ? {} : { lastFmKey: patch.lastFmKey }),
       ...(patch.youTubeKey === undefined ? {} : { youTubeKey: patch.youTubeKey }),
+      ...(patch.hardcoverKey === undefined ? {} : { hardcoverKey: patch.hardcoverKey }),
       ...(patch.hardwareAccel === undefined ? {} : { hardwareAccel: patch.hardwareAccel }),
       ...(patch.spreadAcrossDevices === undefined
         ? {}
@@ -391,6 +394,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
       ...(patch.playsCatalogueTrailers === undefined
         ? {}
         : { playsCatalogueTrailers: patch.playsCatalogueTrailers }),
+      ...(patch.showsCalendar === undefined ? {} : { showsCalendar: patch.showsCalendar }),
       ...(patch.usesShortSegments === undefined
         ? {}
         : { usesShortSegments: patch.usesShortSegments }),
@@ -457,6 +461,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
         hasFanartKey: updated.fanartKey !== '',
         hasLastFmKey: updated.lastFmKey !== '',
         hasYouTubeKey: updated.youTubeKey !== '',
+        hasHardcoverKey: updated.hardcoverKey !== '',
         trustedOrigins: updated.trustedOrigins,
         cookieSecure: updated.cookieSecure,
         hardwareAccel: updated.hardwareAccel,
@@ -470,6 +475,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
         allowedApps: updated.allowedApps,
         fetchesCatalogueTrailers: updated.fetchesCatalogueTrailers,
         playsCatalogueTrailers: updated.playsCatalogueTrailers,
+        showsCalendar: updated.showsCalendar,
         usesShortSegments: updated.usesShortSegments,
         playsEpisodesGapless: updated.playsEpisodesGapless,
         fetchesMusicDetails: updated.fetchesMusicDetails,

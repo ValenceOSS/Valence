@@ -13,7 +13,7 @@ describe('listeningInvitationTo', () => {
 
   it('is absolute, since it is going somewhere else', () => {
     expect(listeningInvitationTo('party-1', 'https://valence.local')).toBe(
-      'https://valence.local/music?party=party-1',
+      'https://valence.local/audio?party=party-1',
     );
   });
 });

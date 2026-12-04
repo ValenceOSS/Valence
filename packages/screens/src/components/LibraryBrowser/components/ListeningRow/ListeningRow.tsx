@@ -1,3 +1,4 @@
+import { AudiobookDiscoverRows } from '@ValenceScreens/components/AudiobookDiscoverRows/AudiobookDiscoverRows';
 import { RadioRow } from '@ValenceScreens/components/RadioRow/RadioRow';
 import { useQuery } from '@tanstack/react-query';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -15,7 +16,7 @@ const MADE_FOR_THEM: ReadonlySet<string> = new Set(['daily', 'onRepeat', 'redisc
 
 /**
  * One row of things to hear among the front page's rows of things to watch: the audiobooks
- * somebody is partway through, the mixes made for them, the records they played lately, or the
+ * somebody is partway through, the next book in each series they started, the mixes made for them, the records they played lately, or the
  * newest records. A record or a mix opens in the music section; a book opens the book's dialog
  * over the front page.
  *
@@ -34,6 +35,15 @@ const ListeningRow = ({ row }: ListeningRowProps) => {
         <ContinueListening
           onOpen={(book) => {
             go({ book: book.id });
+          }}
+        />
+      );
+    case 'nextInSeries':
+      return (
+        <AudiobookDiscoverRows
+          kinds={['nextInSeries']}
+          onOpen={(bookId) => {
+            go({ book: bookId });
           }}
         />
       );

@@ -23,11 +23,12 @@ import { PageTitle } from '@ValenceScreens/components/PageTitle/PageTitle';
  * for anybody reading the page rather than looking at it, since the bar along the top already says
  * where you are.
  *
+ * @param discover - Anything to show between what somebody is partway through and the library.
  * @param keeps - Whether this is the page of books to read or of books to hear.
  * @param lanes - The room either side, where it is drawn inside another page rather than as a page
  *   of its own, which it then fits into instead of being a page's main part.
  */
-const BookSection = ({ keeps, lanes }: BookSectionProps) => {
+const BookSection = ({ keeps, lanes, discover }: BookSectionProps) => {
   const go = useNavigate();
   const { place, go: goTo } = usePlace();
   const { mayAdminister } = useWhatIMayDo();
@@ -56,10 +57,14 @@ const BookSection = ({ keeps, lanes }: BookSectionProps) => {
         className="flex flex-col gap-5"
       >
         {keeps === 'heard' ? (
-          <ContinueListening onOpen={open} />
+          <div className={lanes === undefined ? undefined : '-mx-[var(--music-lane)]'}>
+            <ContinueListening onOpen={open} />
+          </div>
         ) : (
           <ContinueReading onOpen={open} />
         )}
+
+        {discover}
 
         <BookShelf
           keeps={keeps}

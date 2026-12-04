@@ -2495,7 +2495,49 @@ const playlistImport = mysqlTable('playlist_import', {
   syncedAt: momentNow('syncedAt').notNull(),
 });
 
+const audiobookFollow = mysqlTable(
+  'audiobook_follow',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    kind: varchar('kind', { length: 32 }).notNull(),
+    key: varchar('key', { length: 255 }).notNull(),
+    name: mediumtext('name').notNull(),
+    followedAt: momentNow('followedAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.kind, table.key] })],
+);
+
+const audiobookHidden = mysqlTable(
+  'audiobook_hidden',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    kind: varchar('kind', { length: 32 }).notNull(),
+    key: varchar('key', { length: 255 }).notNull(),
+    name: mediumtext('name').notNull(),
+    hiddenAt: momentNow('hiddenAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.kind, table.key] })],
+);
+
+const audiobookSeriesSeen = mysqlTable(
+  'audiobook_series_seen',
+  {
+    seriesAsin: varchar('seriesAsin', { length: 64 }).notNull(),
+    asin: varchar('asin', { length: 64 }).notNull(),
+    releaseDate: varchar('releaseDate', { length: 32 }),
+    seenAt: momentNow('seenAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.seriesAsin, table.asin] })],
+);
+
 export {
+  audiobookFollow,
+  audiobookHidden,
+  audiobookSeriesSeen,
   playlistImport,
   radioStation,
   podcastFollow,

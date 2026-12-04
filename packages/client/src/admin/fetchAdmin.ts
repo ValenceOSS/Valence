@@ -68,6 +68,7 @@ const AdminOverviewSchema = z.object({
     hasFanartKey: z.boolean().default(false),
     hasLastFmKey: z.boolean().optional(),
     hasYouTubeKey: z.boolean().optional(),
+    hasHardcoverKey: z.boolean().optional(),
     trustedOrigins: z.array(z.string()),
     cookieSecure: z.boolean(),
     hardwareAccel: z.string().default(''),
@@ -80,6 +81,7 @@ const AdminOverviewSchema = z.object({
     allowedApps: AllowedAppsSchema.optional(),
     fetchesCatalogueTrailers: z.boolean().default(false),
     playsCatalogueTrailers: z.boolean().default(false),
+    showsCalendar: z.boolean().optional(),
     usesShortSegments: z.boolean().default(true),
     playsEpisodesGapless: z.boolean().default(true),
     fetchesMusicDetails: z.boolean().default(false),
@@ -996,6 +998,24 @@ const saveFetchesCatalogueTrailers = async (
 };
 
 /**
+ * Sets whether the Calendar is offered beside Discover, for those who may ask for titles. Off by
+ * default.
+ *
+ * @param showsCalendar - Whether to offer it.
+ * @returns Whether the setting was written.
+ */
+const saveShowsCalendar = async (showsCalendar: boolean): Promise<boolean> => {
+  const response = await fetch('/api/admin/settings', {
+    method: 'PATCH',
+    credentials: 'same-origin',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ showsCalendar }),
+  }).catch(() => null);
+
+  return response !== null && response.ok;
+};
+
+/**
  * Sets whether a film or programme somebody may ask for plays its trailer silently behind the top
  * of its page, streamed from YouTube through the server.
  *
@@ -1416,6 +1436,24 @@ const saveYouTubeKey = async (youTubeKey: string): Promise<boolean> => {
 };
 
 /**
+ * Saves the Hardcover key the audiobooks people are reading now are found with. Without one, Audible's
+ * best sellers are shown instead.
+ *
+ * @param hardcoverKey - The key.
+ * @returns Whether it was written.
+ */
+const saveHardcoverKey = async (hardcoverKey: string): Promise<boolean> => {
+  const response = await fetch('/api/admin/settings', {
+    method: 'PATCH',
+    credentials: 'same-origin',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ hardcoverKey }),
+  }).catch(() => null);
+
+  return response !== null && response.ok;
+};
+
+/**
  * Saves the TheAudioDB key music is looked up with, in place of the free one, which answers with
  * only a single music video for each artist.
  *
@@ -1484,6 +1522,7 @@ export {
   saveShowsProfilesBeforeSignIn,
   saveFetchesCatalogueTrailers,
   savePlaysCatalogueTrailers,
+  saveShowsCalendar,
   saveHiddenAlerts,
   saveUsesShortSegments,
   savePlaysEpisodesGapless,
@@ -1519,4 +1558,5 @@ export {
   removeJobTrigger,
   measureStorage,
   saveYouTubeKey,
+  saveHardcoverKey,
 };

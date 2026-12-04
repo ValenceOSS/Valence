@@ -1,3 +1,4 @@
+import { useFreshMixes } from '@ValenceClient/music/useFreshMixes';
 import { useQuery } from '@tanstack/react-query';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
@@ -24,6 +25,7 @@ import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { AudiobooksForYou } from '@ValenceScreens/components/AudiobooksForYou/AudiobooksForYou';
 import { ContinueListening } from '@ValenceScreens/components/ContinueListening/ContinueListening';
+import { AudiobookDiscoverRows } from '@ValenceScreens/components/AudiobookDiscoverRows/AudiobookDiscoverRows';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import { MusicFeature } from './components/MusicFeature/MusicFeature';
 import type { MusicView } from '@ValenceClient/music/musicView';
@@ -69,6 +71,8 @@ const MusicHome = () => {
   const watching = useQuery(profileQueries.watching());
   const playlists = useQuery(musicQueries.playlists());
   const mixes = useQuery(musicQueries.mixes());
+
+  useFreshMixes();
   const liked = useQuery(musicQueries.liked());
   const myRadio = useQuery(radioQueries.mine());
   const myPodcasts = useQuery(podcastQueries.mine());
@@ -163,6 +167,15 @@ const MusicHome = () => {
       <QuickPicks picks={picks} />
 
       {hasAudiobooks ? <ContinueListening onOpen={openBook} /> : null}
+
+      {hasAudiobooks ? (
+        <AudiobookDiscoverRows
+          kinds={['nextInSeries', 'upcoming']}
+          onOpen={(bookId) => {
+            go({ book: bookId });
+          }}
+        />
+      ) : null}
 
       <PodcastEpisodeShelf
         heading={say('screens.podcasts.continueThePodcasts')}

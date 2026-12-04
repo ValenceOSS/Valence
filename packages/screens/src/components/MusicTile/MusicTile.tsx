@@ -1,5 +1,6 @@
 import { Badge } from '@ValenceUI/Badge';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
+import { Plus as PlusIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { ContextMenu } from '@ValenceUI/ContextMenu';
 import { Icon } from '@ValenceUI/Icon';
@@ -37,6 +38,8 @@ const PLAY = [
  * @param artwork - Its picture.
  * @param onOpen - Opens it.
  * @param onPlay - Plays it, where it can be played from here.
+ * @param onRequest - Asks for it, where none of it is in the library to play — drawn in the play
+ *   button's place.
  * @param isPlaying - Whether it is what is playing, which keeps its button up and has it pause.
  * @param onPointingAt - Told when the pointer reaches it, so what it opens can be read ahead.
  * @param menu - What can be done to it, from a menu that opens where it is right-clicked.
@@ -50,6 +53,7 @@ const MusicTile = ({
   artwork,
   onOpen,
   onPlay,
+  onRequest,
   isPlaying = false,
   onPointingAt,
   menu,
@@ -94,6 +98,22 @@ const MusicTile = ({
           </span>
         </span>
       </Button>
+
+      {onPlay !== undefined || onRequest === undefined ? null : (
+        <span className={`pointer-events-none absolute inset-x-0 top-0 aspect-square ${LIFTS}`}>
+          <Button
+            variant="confirm"
+            size="none"
+            isIconOnly
+            label={say('common.requestTitle', { title })}
+            hasTooltip={false}
+            className={PLAY}
+            onClick={onRequest}
+          >
+            <Icon of={PlusIcon} size={18} />
+          </Button>
+        </span>
+      )}
 
       {onPlay === undefined ? null : (
         <span className={`pointer-events-none absolute inset-x-0 top-0 aspect-square ${LIFTS}`}>

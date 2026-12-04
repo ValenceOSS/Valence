@@ -48,6 +48,7 @@ import { serveFavourite } from '@ValenceServer/api/serveFavourite';
 import { serveLiveTv } from '@ValenceServer/api/serveLiveTv';
 import { serveRadio } from '@ValenceServer/api/serveRadio';
 import { servePodcasts } from '@ValenceServer/api/servePodcasts';
+import { serveAudiobookDiscovery } from '@ValenceServer/api/serveAudiobookDiscovery';
 import { serveHidden } from '@ValenceServer/api/serveHidden';
 import { serveShare } from '@ValenceServer/api/serveShare';
 import { serveRating } from '@ValenceServer/api/serveRating';
@@ -132,6 +133,7 @@ const createApp = (options: CreateAppOptions) => {
   serveLiveTv(app, context);
   serveRadio(app, context);
   servePodcasts(app, context);
+  serveAudiobookDiscovery(app, context);
   serveHidden(app, context);
   serveShare(app, context);
   serveRating(app, context);

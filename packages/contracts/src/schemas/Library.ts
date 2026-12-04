@@ -86,7 +86,7 @@ const LibrarySchema = z.object({
 });
 
 const UpdateLibraryRequestSchema = z.object({
-  kind: z.enum(['shows', 'anime']).optional(),
+  kind: z.enum(['shows', 'anime', 'books', 'audiobooks']).optional(),
   defaultAudioLanguage: z.string().nullable(),
   filesAtOnce: z.number().int().positive().max(16).nullable().optional(),
   takesRequests: z.boolean().optional(),

@@ -1899,6 +1899,7 @@ const ENGLISH = {
   'contracts.schemas.share.thisLinkWasWithdrawn': 'This share link was revoked.',
   'contracts.schemas.webhook.accountDeleted': 'Account deleted',
   'contracts.schemas.webhook.accountMade': 'Account created',
+  'contracts.schemas.webhook.audiobookSeriesNews': 'A followed audiobook series has news',
   'contracts.schemas.webhook.catalogueReachable': 'Catalogue reachable',
   'contracts.schemas.webhook.catalogueUnreachable': 'Catalogue unreachable',
   'contracts.schemas.webhook.diskHasRoom': 'Disk space OK',
@@ -2429,6 +2430,7 @@ const ENGLISH = {
   'error.music.importNeedsAKey': 'Importing from there needs a key your admin hasn’t set up yet.',
   'error.music.noCoverForThatAlbum': 'No cover for that album.',
   'error.music.noCoverWasFoundForThat': 'No cover was found for that album.',
+  'error.music.noDiscographyForThatArtist': 'MusicBrainz has nothing listed for that artist.',
   'error.music.noLyricsForThatTrack': 'No lyrics for that track.',
   'error.music.noPictureOfThatArtist': 'No picture of that artist.',
   'error.music.noPictureWasFoundForThat': 'No picture was found for that artist.',
@@ -5250,6 +5252,8 @@ const ENGLISH = {
     'Anime libraries keep Japanese animation apart from other series. They don’t hand requests to Sonarr yet.',
   'screens.adminArea.librarySettingsDialog.askMe': 'Ask me',
   'screens.adminArea.librarySettingsDialog.atOnce': 'Immediately',
+  'screens.adminArea.librarySettingsDialog.audiobookLibrariesAreListenedTo':
+    'Audiobook libraries appear in Audio and are listened to. Book libraries appear under Read. Switching keeps every book and needs no rescan.',
   'screens.adminArea.librarySettingsDialog.chooseAMetadataProfileForLidarr':
     'Choose a metadata profile for Lidarr.',
   'screens.adminArea.librarySettingsDialog.chooseARootFolderAndA':
@@ -5737,6 +5741,14 @@ const ENGLISH = {
     'More posters, backgrounds and logos to choose from',
   'screens.adminArea.onlineServicesCard.fanartTvDetail':
     "With a personal key from fanart.tv, a title's Artwork tab also offers fanart.tv's posters, backgrounds and logos beside TMDB's. Without one, it offers TMDB's alone.",
+  'screens.adminArea.onlineServicesCard.hardcover': 'Hardcover',
+  'screens.adminArea.onlineServicesCard.hardcoverAbout':
+    'Shows the books people are reading most right now on the Audiobooks page.',
+  'screens.adminArea.onlineServicesCard.hardcoverDetail':
+    'A free API key from your Hardcover account settings. Without one, Audible’s best sellers are shown instead.',
+  'screens.adminArea.onlineServicesCard.hardcoverKeyCouldNotBeSaved':
+    'Couldn’t save the Hardcover key.',
+  'screens.adminArea.onlineServicesCard.hardcoverKeySaved': 'Hardcover key saved.',
   'screens.adminArea.onlineServicesCard.lastFm': 'Last.fm',
   'screens.adminArea.onlineServicesCard.lastFmAbout':
     'Finds artists like the ones each person plays, for the New to You mix, from what millions of listeners play together.',
@@ -6288,9 +6300,15 @@ const ENGLISH = {
     "Valence finds each trailer on YouTube with yt-dlp and streams it through itself. YouTube's terms don't allow this, and YouTube may refuse a server it sees doing it.",
   'screens.adminArea.requestPageCard.backgroundTrailersDetail':
     'Plays a muted trailer behind a title on its request page.',
+  'screens.adminArea.requestPageCard.calendar': 'Calendar',
+  'screens.adminArea.requestPageCard.calendarDetail':
+    'Shows upcoming releases beside Discover, for anybody who may request.',
+  'screens.adminArea.requestPageCard.calendarSettingSaved': 'Calendar setting saved',
   'screens.adminArea.requestPageCard.needsTrailersTurnedOn':
     'Needs Trailers turned on in Settings › Online services.',
   'screens.adminArea.requestPageCard.requestPage': 'Request page',
+  'screens.adminArea.requestPageCard.theCalendarSettingCouldNotBeSaved':
+    'The Calendar setting could not be saved.',
   'screens.adminArea.requestsPanel.aboutTheVpn': 'About the VPN',
   'screens.adminArea.requestsPanel.atAddressLastCheckedWhen': 'At {address}. Last checked {when}.',
   'screens.adminArea.requestsPanel.atAddressLastCheckedWhenProblem':
@@ -7482,7 +7500,31 @@ const ENGLISH = {
   'screens.audiobookBar.audiobookPanel.atTheEndOfThisChapter': 'At the end of this chapter',
   'screens.audiobookBar.audiobookPanel.inMinutesMinutes': 'In {minutes} minutes',
   'screens.audiobookBar.listeningTo': 'Listening to',
+  'screens.audiobookBar.moreListeningControls': 'More listening controls',
   'screens.audiobookBar.stopListening': 'Stop listening',
+  'screens.audiobookBar.whereTheBookIs': 'Where the book is up to',
+  'screens.audiobookDiscover.becauseYouFinished': 'Because you finished {title}',
+  'screens.audiobookDiscover.bookNumber': 'Book {position}',
+  'screens.audiobookDiscover.comingSoonInYourSeries': 'Coming soon in your series',
+  'screens.audiobookDiscover.dontSuggestBooksByName': 'Don’t suggest books by {name}',
+  'screens.audiobookDiscover.dontSuggestBooksReadByName': 'Don’t suggest books read by {name}',
+  'screens.audiobookDiscover.dontSuggestGenre': 'Don’t suggest {genre}',
+  'screens.audiobookDiscover.followName': 'Follow {name}',
+  'screens.audiobookDiscover.inYourLibrary': 'In your library',
+  'screens.audiobookDiscover.moreFrom': 'More from {name}',
+  'screens.audiobookDiscover.moreReadBy': 'More read by {name}',
+  'screens.audiobookDiscover.nextInYourSeries': 'Next in your series',
+  'screens.audiobookDiscover.noLongerFollowingName': 'No longer following {name}.',
+  'screens.audiobookDiscover.notInterested': 'Not interested',
+  'screens.audiobookDiscover.nowFollowingName': 'Following {name}.',
+  'screens.audiobookDiscover.outOn': 'Out {date}',
+  'screens.audiobookDiscover.popularAudiobooks': 'Popular audiobooks',
+  'screens.audiobookDiscover.seriesLikeYours': 'Series like yours',
+  'screens.audiobookDiscover.stopFollowingName': 'Stop following {name}',
+  'screens.audiobookDiscover.thatCannotBeAskedFor': 'That audiobook can’t be requested yet.',
+  'screens.audiobookDiscover.thatCouldNotBeSaved': 'That couldn’t be saved. Try again.',
+  'screens.audiobookDiscover.willSuggestNameAgain': '{name} can be suggested again.',
+  'screens.audiobookDiscover.wontSuggestName': '{name} won’t be suggested.',
   'screens.audiobooksForYou.audiobooksForYou': 'Audiobooks for you',
   'screens.banDialog.keepItShorter': 'Keep it to 200 characters.',
   'screens.banDialog.whatTheyAreTold': 'Reason shown to them',
@@ -8403,8 +8445,18 @@ const ENGLISH = {
   'screens.musicPage.albumView.nothingOnThisAlbumYouCan': 'No playable tracks on this album',
   'screens.musicPage.albumView.readingTheAlbum': 'Loading album',
   'screens.musicPage.albumView.thisAlbumCouldNotBeRead': 'Couldn’t load this album.',
+  'screens.musicPage.artistDiscography.filterTheDiscography': 'Filter the discography',
+  'screens.musicPage.artistDiscography.fullDiscography': 'Full discography',
+  'screens.musicPage.artistDiscography.inTheLibrary': 'In the library',
+  'screens.musicPage.artistDiscography.inYourLibrary': 'In your library',
+  'screens.musicPage.artistDiscography.kind': 'Kind',
+  'screens.musicPage.artistDiscography.libraryOnly': 'Library only',
+  'screens.musicPage.artistDiscography.missing': 'Missing',
   'screens.musicPage.artistsView.readingYourArtists': 'Loading your artists',
+  'screens.musicPage.artistView.fullDiscography': 'Full discography',
   'screens.musicPage.artistView.nothingOfTheirsYouCanHear': 'No playable tracks by this artist',
+  'screens.musicPage.artistView.ownedOfAlbumsInYourLibrary':
+    '{owned} of {count} albums in your library',
   'screens.musicPage.artistView.readingTheArtist': 'Loading artist',
   'screens.musicPage.artistView.songsByName': 'Songs by {name}',
   'screens.musicPage.artistView.thisArtistCouldNotBeRead': 'Couldn’t load this artist.',
@@ -8419,6 +8471,7 @@ const ENGLISH = {
   'screens.musicPage.likedView.shuffleLikedSongs': 'Shuffle Liked Songs',
   'screens.musicPage.likedView.songsYouLikeWillBeHere': 'Songs you like will appear here',
   'screens.musicPage.likedView.yourLikedSongsCouldNotBeRead': 'Couldn’t load your liked songs.',
+  'screens.musicPage.mixView.requestTheMissingSongs': 'Request the missing songs',
   'screens.musicPage.musicChartView.chooseAGenre': 'Choose a genre',
   'screens.musicPage.musicChartView.popularAlbums': 'Popular albums',
   'screens.musicPage.musicChartView.readingTheChart': 'Loading the chart',
@@ -8472,6 +8525,23 @@ const ENGLISH = {
     'Play something and your Up Next queue will appear here.',
   'screens.musicPage.queuePanel.smartShuffle': 'Smart shuffle ·',
   'screens.musicPage.queuePanel.takeTitleOutOfTheQueue': 'Remove {title} from the queue',
+  'screens.musicPage.songsView.ascending': 'Ascending',
+  'screens.musicPage.songsView.descending': 'Descending',
+  'screens.musicPage.songsView.direction': 'Direction',
+  'screens.musicPage.songsView.filterTheSongs': 'Filter the songs',
+  'screens.musicPage.songsView.length': 'Length',
+  'screens.musicPage.songsView.lossless': 'Lossless',
+  'screens.musicPage.songsView.lossy': 'Lossy',
+  'screens.musicPage.songsView.noSongsMatch': 'No songs match',
+  'screens.musicPage.songsView.only': 'Only',
+  'screens.musicPage.songsView.plays': 'Plays',
+  'screens.musicPage.songsView.readingTheSongs': 'Reading the songs',
+  'screens.musicPage.songsView.searchTheSongs': 'Search the songs',
+  'screens.musicPage.songsView.shuffleTheSongs': 'Shuffle the songs',
+  'screens.musicPage.songsView.sortTheSongs': 'Sort the songs',
+  'screens.musicPage.songsView.theSongsCouldNotBeRead': 'The songs could not be read.',
+  'screens.musicPage.songsView.titleArtistOrAlbum': 'Title, artist or album',
+  'screens.musicPage.songsView.tryOtherWordsOrFilters': 'Try other words, or clear a filter.',
   'screens.musicSearchView.albumsToAskFor': 'Albums not in your library',
   'screens.musicSearchView.artistsToAskFor': 'Artists not in your library',
   'screens.musicTransport.whereTheSongIs': 'Song position',
@@ -9956,6 +10026,7 @@ const ENGLISH = {
   'server.jobs.jobDefinitions.checkDiskSpace': 'Check disk space',
   'server.jobs.jobDefinitions.checkEditedTitlesWithTheCatalogue':
     'Check edited titles with the catalogue',
+  'server.jobs.jobDefinitions.checkFollowedAudiobookSeries': 'Check followed audiobook series',
   'server.jobs.jobDefinitions.checksTheRequestsServiceAndIts':
     'Checks the requests service and its VPN are running.',
   'server.jobs.jobDefinitions.checksTheTMDBKeyStillWorks': 'Checks the TMDB key still works.',
@@ -10051,6 +10122,8 @@ const ENGLISH = {
     'Sends one anonymous report about this server to the Valence project, unless sharing is turned off.',
   'server.jobs.jobDefinitions.sendsOneNotificationForEverythingNewly':
     'Sends one notification for everything newly added.',
+  'server.jobs.jobDefinitions.tellsOfNewBooksAndReleaseDates':
+    'Looks for new books and release dates in the audiobook series people follow, and sends a webhook for each.',
   'server.jobs.jobDefinitions.tellTheHouseholdAboutNewMedia': 'Notify users about new media',
   'server.jobs.jobDefinitions.warnsBeforeADiskFillsUp': 'Warns before a disk fills up.',
   'server.jobs.jobDefinitions.workThroughTheReEncodingQueue': 'Process the re-encoding queue',
@@ -10537,6 +10610,11 @@ const ENGLISH = {
     'The transcoder is responding again. No action needed.',
   'server.webhooks.formatWebhookBody.titleFailedInClientProblem':
     '{title} failed in {client} — {problem}',
+  'server.webhooks.formatWebhookBody.titleInSeriesIsNowOutOn':
+    '{title} in {series} now comes out {date}.',
+  'server.webhooks.formatWebhookBody.titleIsNewInSeries': '{title} is new in {series}.',
+  'server.webhooks.formatWebhookBody.titleIsNewInSeriesOutOn':
+    '{title} is new in {series}, out {date}.',
   'server.webhooks.formatWebhookBody.titleIsReadyToListenToAsRequested':
     '{title} is ready to listen to, as requested by {requestedBy}.',
   'server.webhooks.formatWebhookBody.titleIsReadyToReadAsRequested':
@@ -10564,6 +10642,7 @@ const ENGLISH = {
   'server.webhooks.notice.catalogueBack': 'Metadata catalogue is back',
   'server.webhooks.notice.catalogueDown': 'Couldn’t reach the metadata catalogue',
   'server.webhooks.notice.catalogueDownLead': 'Scans will import files without matching them',
+  'server.webhooks.notice.datedInSeries': 'A new release date in {series}',
   'server.webhooks.notice.foundARelease': 'Found a release for {asker}’s request',
   'server.webhooks.notice.foundAReleaseForIt': 'Found a release',
   'server.webhooks.notice.freeOfTotal': '{mount} has {free} free of {total}',
@@ -10589,10 +10668,12 @@ const ENGLISH = {
   'server.webhooks.notice.libraryAdded.other': '{library} · {count} added',
   'server.webhooks.notice.libraryScanned': '{library} scanned',
   'server.webhooks.notice.newAccount': 'New account',
+  'server.webhooks.notice.newInSeries': 'A new book in {series}',
   'server.webhooks.notice.noActionNeeded': 'No action needed',
   'server.webhooks.notice.noLongerHasRole': '{name} no longer has the {role} role',
   'server.webhooks.notice.nowInTheLibrary': 'Now in the library',
   'server.webhooks.notice.onAccount': 'On {account}’s account',
+  'server.webhooks.notice.outOn': 'Out {date}',
   'server.webhooks.notice.percentFree': '{percent}% free',
   'server.webhooks.notice.percentListened': '{percent}% listened',
   'server.webhooks.notice.percentWatched': '{percent}% watched',

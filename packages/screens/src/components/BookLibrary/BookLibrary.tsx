@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowDownWideNarrow as SortIcon } from '@keyline-icons/react';
 import { FilterBar } from '@ValenceUI/FilterBar';
@@ -11,7 +11,6 @@ import { isToRead } from '@ValenceClient/books/isToRead';
 import { bookFilterGroups } from '@ValenceScreens/components/BookLibrary/bookFilterGroups';
 import { booksPassing } from '@ValenceScreens/components/BookLibrary/booksPassing';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
 import { Icon } from '@ValenceUI/Icon';
 import { OptionMenu } from '@ValenceUI/OptionMenu';
 import { Rail } from '@ValenceUI/Rail';
@@ -62,7 +61,6 @@ const sortedBy = (books: readonly Book[], sort: BookSort): Book[] => {
  */
 const BookLibrary = ({ libraryId, title, keeps = 'read', onOpen }: BookLibraryProps) => {
   const asked = useQuery(bookQueries.inLibrary(libraryId));
-  const headingId = useId();
   const [sort, setSort] = useState<BookSort>('title');
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
   const [size, setSize] = useState(readGridSize);
@@ -108,17 +106,9 @@ const BookLibrary = ({ libraryId, title, keeps = 'read', onOpen }: BookLibraryPr
   }
 
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-8">
+    <section aria-label={title} className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
         <header className="flex flex-col gap-3">
-          <h2
-            id={headingId}
-            className="flex items-baseline gap-2 text-2xl font-semibold tracking-[-0.01em] text-text"
-          >
-            {say('phone.theLibrary.theBooks.everyBook')}
-            <FormattedNumber value={shown.length} className="text-sm font-normal text-text-muted" />
-          </h2>
-
           <div className="flex items-center gap-3">
             {filterGroups.length === 0 ? (
               <span className="flex-1" />

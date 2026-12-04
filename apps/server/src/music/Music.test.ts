@@ -107,6 +107,8 @@ const fakeMusic = () => {
     readArtist: vi.fn(() => Promise.resolve(null)),
     listTracks: vi.fn(() => Promise.resolve([TRACK])),
     listLiked: vi.fn(() => Promise.resolve([])),
+    listSongs: vi.fn(() => Promise.resolve({ tracks: [], total: 0, totalSeconds: 0 })),
+    readArtistLinks: vi.fn(() => Promise.resolve(null)),
     listPicks: vi.fn(() => Promise.resolve([TRACK])),
     listCatalogue: vi.fn(() => Promise.resolve([])),
     listGenres: vi.fn(() => Promise.resolve(['Indie'])),
@@ -195,6 +197,7 @@ const fakeMusic = () => {
       list: vi.fn(() => Promise.resolve([MIX])),
       read: vi.fn((_viewer, mixId: string) => Promise.resolve(mixId === MIX.id ? MIX : null)),
       forget: vi.fn(),
+      prepare: vi.fn(() => Promise.resolve()),
     },
   } satisfies MusicServices;
 

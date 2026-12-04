@@ -8390,6 +8390,11 @@
     "context": "Shown in the webhook in the schemas."
   },
   {
+    "handler": "contracts.schemas.webhook.audiobookSeriesNews",
+    "text": "A followed audiobook series has news",
+    "context": "The name of a webhook event, in the list of events a webhook can be sent for: a series somebody follows has a new book, or a book in it has a release date."
+  },
+  {
     "handler": "contracts.schemas.webhook.catalogueReachable",
     "text": "カタログに接続できます",
     "context": "Shown in the webhook in the schemas."
@@ -10318,6 +10323,11 @@
     "handler": "error.music.noCoverWasFoundForThat",
     "text": "そのアルバムのカバーは見つかりませんでした。",
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
+  },
+  {
+    "handler": "error.music.noDiscographyForThatArtist",
+    "text": "MusicBrainz has nothing listed for that artist.",
+    "context": "An error the server answers with (HTTP 404) when an artist's full discography is asked for but the artist could not be found on MusicBrainz, or is not in a library this profile can see (from registerMusicRoutes)."
   },
   {
     "handler": "error.music.noLyricsForThatTrack",
@@ -20900,6 +20910,11 @@
     "context": "The name in the library settings dialog in the admin area."
   },
   {
+    "handler": "screens.adminArea.librarySettingsDialog.audiobookLibrariesAreListenedTo",
+    "text": "Audiobook libraries appear in Audio and are listened to. Book libraries appear under Read. Switching keeps every book and needs no rescan.",
+    "context": "In a book library's settings, under 'Holds': what choosing Books or Audiobooks changes."
+  },
+  {
     "handler": "screens.adminArea.librarySettingsDialog.chooseAMetadataProfileForLidarr",
     "text": "Lidarr のメタデータプロファイルを選択してください。",
     "context": "Shown in the admin area: shown when a music library is handed to Lidarr without a metadata profile."
@@ -22753,6 +22768,31 @@
     "handler": "screens.adminArea.onlineServicesCard.fanartTvDetail",
     "text": "fanart.tv の個人用キーがあると、作品のアートワークタブで、TMDB のものに加えて fanart.tv のポスター、背景画像、ロゴも選べます。キーがない場合は、TMDB のものだけが表示されます。",
     "context": "Description of the fanart.tv key in the online services card."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.hardcover",
+    "text": "Hardcover",
+    "context": "The name of a book-tracking service in the admin area's online services. A product name; keep it as is."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.hardcoverAbout",
+    "text": "Shows the books people are reading most right now on the Audiobooks page.",
+    "context": "What the Hardcover key is for, in the admin area's online services."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.hardcoverDetail",
+    "text": "A free API key from your Hardcover account settings. Without one, Audible’s best sellers are shown instead.",
+    "context": "Beneath the Hardcover key field in the admin area's online services."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.hardcoverKeyCouldNotBeSaved",
+    "text": "Couldn’t save the Hardcover key.",
+    "context": "Shown when the Hardcover key could not be saved in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.hardcoverKeySaved",
+    "text": "Hardcover key saved.",
+    "context": "Shown when the Hardcover key is saved in the admin area."
   },
   {
     "handler": "screens.adminArea.onlineServicesCard.lastFm",
@@ -24780,6 +24820,21 @@
     "context": "Under the background trailers setting."
   },
   {
+    "handler": "screens.adminArea.requestPageCard.calendar",
+    "text": "Calendar",
+    "context": "In the admin area, on the card about how requesting looks. The name of the setting that offers the release Calendar beside Discover."
+  },
+  {
+    "handler": "screens.adminArea.requestPageCard.calendarDetail",
+    "text": "Shows upcoming releases beside Discover, for anybody who may request.",
+    "context": "In the admin area, on the card about how requesting looks. Under the Calendar setting, saying what turning it on does."
+  },
+  {
+    "handler": "screens.adminArea.requestPageCard.calendarSettingSaved",
+    "text": "Calendar setting saved",
+    "context": "In the admin area, on the card about how requesting looks. Said once the Calendar setting has been saved."
+  },
+  {
     "handler": "screens.adminArea.requestPageCard.needsTrailersTurnedOn",
     "text": "設定 › オンラインサービス で予告編をオンにする必要があります。",
     "context": "Under the background trailers setting while trailers are turned off."
@@ -24788,6 +24843,11 @@
     "handler": "screens.adminArea.requestPageCard.requestPage",
     "text": "リクエストページ",
     "context": "Heading of the card for how a title's request page looks."
+  },
+  {
+    "handler": "screens.adminArea.requestPageCard.theCalendarSettingCouldNotBeSaved",
+    "text": "The Calendar setting could not be saved.",
+    "context": "In the admin area, on the card about how requesting looks. Said when saving the Calendar setting failed."
   },
   {
     "handler": "screens.adminArea.requestsPanel.aboutTheVpn",
@@ -29500,9 +29560,129 @@
     "context": "Read aloud by screen readers as the name in the audiobook bar."
   },
   {
+    "handler": "screens.audiobookBar.moreListeningControls",
+    "text": "More listening controls",
+    "context": "The label of the button on a narrow audiobook player bar that opens the speed, the sleep timer and the chapters."
+  },
+  {
     "handler": "screens.audiobookBar.stopListening",
     "text": "聴取を停止",
     "context": "The label of a bar button in the audiobook bar."
+  },
+  {
+    "handler": "screens.audiobookBar.whereTheBookIs",
+    "text": "Where the book is up to",
+    "context": "The label of the slider on the audiobook player bar showing, and moving, how far through the whole book it is."
+  },
+  {
+    "handler": "screens.audiobookDiscover.becauseYouFinished",
+    "text": "Because you finished {title}",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of books like one somebody finished. {title} is that book."
+  },
+  {
+    "handler": "screens.audiobookDiscover.bookNumber",
+    "text": "Book {position}",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: a book's place in its series. {position} is a number, possibly with a decimal, such as 2 or 2.5."
+  },
+  {
+    "handler": "screens.audiobookDiscover.comingSoonInYourSeries",
+    "text": "Coming soon in your series",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of books still to come out in series somebody listens to."
+  },
+  {
+    "handler": "screens.audiobookDiscover.dontSuggestBooksByName",
+    "text": "Don’t suggest books by {name}",
+    "context": "In the menu on a suggested audiobook: never suggest books by this author. {name} is the author."
+  },
+  {
+    "handler": "screens.audiobookDiscover.dontSuggestBooksReadByName",
+    "text": "Don’t suggest books read by {name}",
+    "context": "In the menu on a suggested audiobook: never suggest books read by this narrator. {name} is the narrator."
+  },
+  {
+    "handler": "screens.audiobookDiscover.dontSuggestGenre",
+    "text": "Don’t suggest {genre}",
+    "context": "In the menu on a suggested audiobook: never suggest books in this genre. {genre} is the genre, such as Fantasy."
+  },
+  {
+    "handler": "screens.audiobookDiscover.followName",
+    "text": "Follow {name}",
+    "context": "In the menu on a suggested audiobook: follow the book's series or author, to hear when it has new books. {name} is the series or author."
+  },
+  {
+    "handler": "screens.audiobookDiscover.inYourLibrary",
+    "text": "In your library",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: a badge on a book already on the server."
+  },
+  {
+    "handler": "screens.audiobookDiscover.moreFrom",
+    "text": "More from {name}",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of other books by an author somebody listens to. {name} is the author."
+  },
+  {
+    "handler": "screens.audiobookDiscover.moreReadBy",
+    "text": "More read by {name}",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of other books read by a narrator somebody listens to. {name} is the narrator."
+  },
+  {
+    "handler": "screens.audiobookDiscover.nextInYourSeries",
+    "text": "Next in your series",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of the next book in each series somebody has started."
+  },
+  {
+    "handler": "screens.audiobookDiscover.noLongerFollowingName",
+    "text": "No longer following {name}.",
+    "context": "In the rows of audiobooks to listen to next: shown after unfollowing a series or author. {name} is it."
+  },
+  {
+    "handler": "screens.audiobookDiscover.notInterested",
+    "text": "Not interested",
+    "context": "In the menu on a suggested audiobook: never suggest this book again."
+  },
+  {
+    "handler": "screens.audiobookDiscover.nowFollowingName",
+    "text": "Following {name}.",
+    "context": "In the rows of audiobooks to listen to next: shown after following a series or author. {name} is it."
+  },
+  {
+    "handler": "screens.audiobookDiscover.outOn",
+    "text": "Out {date}",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: a badge on a book still to come out. {date} is its release date, such as 9 Dec 2026."
+  },
+  {
+    "handler": "screens.audiobookDiscover.popularAudiobooks",
+    "text": "Popular audiobooks",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of the audiobooks selling best right now."
+  },
+  {
+    "handler": "screens.audiobookDiscover.seriesLikeYours",
+    "text": "Series like yours",
+    "context": "In the rows of audiobooks to listen to next: the heading of the first books of series like the ones somebody finishes."
+  },
+  {
+    "handler": "screens.audiobookDiscover.stopFollowingName",
+    "text": "Stop following {name}",
+    "context": "In the menu on a suggested audiobook: stop following the book's series or author. {name} is the series or author."
+  },
+  {
+    "handler": "screens.audiobookDiscover.thatCannotBeAskedFor",
+    "text": "That audiobook can’t be requested yet.",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: shown when a book not on the server could not be found to request."
+  },
+  {
+    "handler": "screens.audiobookDiscover.thatCouldNotBeSaved",
+    "text": "That couldn’t be saved. Try again.",
+    "context": "In the rows of audiobooks to listen to next: shown when following or hiding something failed."
+  },
+  {
+    "handler": "screens.audiobookDiscover.willSuggestNameAgain",
+    "text": "{name} can be suggested again.",
+    "context": "In the rows of audiobooks to listen to next: shown after undoing a hide. {name} is the book, author, narrator or genre."
+  },
+  {
+    "handler": "screens.audiobookDiscover.wontSuggestName",
+    "text": "{name} won’t be suggested.",
+    "context": "In the rows of audiobooks to listen to next: shown after hiding a book, author, narrator or genre. {name} is it."
   },
   {
     "handler": "screens.audiobooksForYou.audiobooksForYou",
@@ -33227,14 +33407,59 @@
     "context": "Shown where this album could not be read from the server, followed by a sentence about why and a button to try again."
   },
   {
+    "handler": "screens.musicPage.artistDiscography.filterTheDiscography",
+    "text": "Filter the discography",
+    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The label of the bar of filters."
+  },
+  {
+    "handler": "screens.musicPage.artistDiscography.fullDiscography",
+    "text": "Full discography",
+    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The heading of the grid of every release."
+  },
+  {
+    "handler": "screens.musicPage.artistDiscography.inTheLibrary",
+    "text": "In the library",
+    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The heading of the filters for whether a release is in the library."
+  },
+  {
+    "handler": "screens.musicPage.artistDiscography.inYourLibrary",
+    "text": "In your library",
+    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. A filter keeping only releases the library has, and the word laid over the corner of one it has."
+  },
+  {
+    "handler": "screens.musicPage.artistDiscography.kind",
+    "text": "Kind",
+    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The heading of the filters for the kind of release: albums, EPs, singles and so on."
+  },
+  {
+    "handler": "screens.musicPage.artistDiscography.libraryOnly",
+    "text": "Library only",
+    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The button going back to only the albums in the library."
+  },
+  {
+    "handler": "screens.musicPage.artistDiscography.missing",
+    "text": "Missing",
+    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. A filter keeping only releases the library does not have."
+  },
+  {
     "handler": "screens.musicPage.artistsView.readingYourArtists",
     "text": "アーティストを読み込み中",
     "context": "The label of a skeleton in the artists view in the music page."
   },
   {
+    "handler": "screens.musicPage.artistView.fullDiscography",
+    "text": "Full discography",
+    "context": "On an artist's page in the music section: the button beside the Albums heading that widens it to everything the artist has put out, including what the library does not have."
+  },
+  {
     "handler": "screens.musicPage.artistView.nothingOfTheirsYouCanHear",
     "text": "このアーティストの再生できるトラックはありません",
     "context": "The title of a nothing here in the artist view in the music page."
+  },
+  {
+    "handler": "screens.musicPage.artistView.ownedOfAlbumsInYourLibrary",
+    "text": "{owned} of {count} albums in your library",
+    "context": "At the top of an artist's page in the music section: how many of the artist's albums the library has. {owned} is how many it has, {count} how many the artist has put out."
   },
   {
     "handler": "screens.musicPage.artistView.readingTheArtist",
@@ -33300,6 +33525,11 @@
     "handler": "screens.musicPage.likedView.yourLikedSongsCouldNotBeRead",
     "text": "お気に入りの曲を読み込めませんでした。",
     "context": "Shown where your liked songs could not be read from the server, followed by a sentence about why and a button to try again."
+  },
+  {
+    "handler": "screens.musicPage.mixView.requestTheMissingSongs",
+    "text": "Request the missing songs",
+    "context": "The label of the button beside Play at the top of a mix Valence made, such as an artist's radio, that asks for the songs in it the library does not have yet."
   },
   {
     "handler": "screens.musicPage.musicChartView.chooseAGenre",
@@ -33520,6 +33750,91 @@
     "handler": "screens.musicPage.queuePanel.takeTitleOutOfTheQueue",
     "text": "{title} をキューから削除",
     "context": "The label of a button in the queue panel in the music page. {title} is filled in by the app."
+  },
+  {
+    "handler": "screens.musicPage.songsView.ascending",
+    "text": "Ascending",
+    "context": "On the Songs page of the music section, which lists every song in the library. A sort direction: A to Z, oldest, shortest or least first."
+  },
+  {
+    "handler": "screens.musicPage.songsView.descending",
+    "text": "Descending",
+    "context": "On the Songs page of the music section, which lists every song in the library. A sort direction: Z to A, newest, longest or most first."
+  },
+  {
+    "handler": "screens.musicPage.songsView.direction",
+    "text": "Direction",
+    "context": "On the Songs page of the music section, which lists every song in the library. The heading of the part of the sort menu choosing whether the order runs up or down."
+  },
+  {
+    "handler": "screens.musicPage.songsView.filterTheSongs",
+    "text": "Filter the songs",
+    "context": "On the Songs page of the music section, which lists every song in the library. The label of the bar of filters above the list."
+  },
+  {
+    "handler": "screens.musicPage.songsView.length",
+    "text": "Length",
+    "context": "On the Songs page of the music section, which lists every song in the library. One of the orders the songs can be sorted in: by how long each song lasts."
+  },
+  {
+    "handler": "screens.musicPage.songsView.lossless",
+    "text": "Lossless",
+    "context": "On the Songs page of the music section, which lists every song in the library. A filter keeping only songs whose files are lossless, such as FLAC."
+  },
+  {
+    "handler": "screens.musicPage.songsView.lossy",
+    "text": "Lossy",
+    "context": "On the Songs page of the music section, which lists every song in the library. A filter keeping only songs whose files are lossy, such as MP3 or AAC."
+  },
+  {
+    "handler": "screens.musicPage.songsView.noSongsMatch",
+    "text": "No songs match",
+    "context": "On the Songs page of the music section, which lists every song in the library. Shown when the search and filters leave no songs."
+  },
+  {
+    "handler": "screens.musicPage.songsView.only",
+    "text": "Only",
+    "context": "On the Songs page of the music section, which lists every song in the library. The heading of a group of filters, such as keeping only liked songs."
+  },
+  {
+    "handler": "screens.musicPage.songsView.plays",
+    "text": "Plays",
+    "context": "On the Songs page of the music section, which lists every song in the library. One of the orders the songs can be sorted in: by how many times this profile has played each song."
+  },
+  {
+    "handler": "screens.musicPage.songsView.readingTheSongs",
+    "text": "Reading the songs",
+    "context": "On the Songs page of the music section, which lists every song in the library. Read out while the list of songs is loading."
+  },
+  {
+    "handler": "screens.musicPage.songsView.searchTheSongs",
+    "text": "Search the songs",
+    "context": "On the Songs page of the music section, which lists every song in the library. The label of the search box that narrows the list as you type."
+  },
+  {
+    "handler": "screens.musicPage.songsView.shuffleTheSongs",
+    "text": "Shuffle the songs",
+    "context": "On the Songs page of the music section, which lists every song in the library. The label of the button that plays the songs listed in a shuffled order."
+  },
+  {
+    "handler": "screens.musicPage.songsView.sortTheSongs",
+    "text": "Sort the songs",
+    "context": "On the Songs page of the music section, which lists every song in the library. The label of the menu choosing the order of the list."
+  },
+  {
+    "handler": "screens.musicPage.songsView.theSongsCouldNotBeRead",
+    "text": "The songs could not be read.",
+    "context": "On the Songs page of the music section, which lists every song in the library. Said when the list of songs could not be loaded."
+  },
+  {
+    "handler": "screens.musicPage.songsView.titleArtistOrAlbum",
+    "text": "Title, artist or album",
+    "context": "On the Songs page of the music section, which lists every song in the library. The placeholder in the search box, saying what it searches."
+  },
+  {
+    "handler": "screens.musicPage.songsView.tryOtherWordsOrFilters",
+    "text": "Try other words, or clear a filter.",
+    "context": "On the Songs page of the music section, which lists every song in the library. Shown under \"No songs match\", suggesting what to do."
   },
   {
     "handler": "screens.musicSearchView.albumsToAskFor",
@@ -39432,6 +39747,11 @@
     "context": "The name of the job that asks the catalogue what it now says of every film and programme an administrator has edited."
   },
   {
+    "handler": "server.jobs.jobDefinitions.checkFollowedAudiobookSeries",
+    "text": "Check followed audiobook series",
+    "context": "The name of a job in the admin area's jobs list."
+  },
+  {
     "handler": "server.jobs.jobDefinitions.checksTheRequestsServiceAndIts",
     "text": "リクエストサービスとその VPN が実行中か確認します。",
     "context": "The description in the jobs on the server (from `jobDefinitions`)."
@@ -39745,6 +40065,11 @@
     "handler": "server.jobs.jobDefinitions.sendsOneNotificationForEverythingNewly",
     "text": "新しく追加されたすべてのものについて、通知を1件送信します。",
     "context": "The description in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
+    "handler": "server.jobs.jobDefinitions.tellsOfNewBooksAndReleaseDates",
+    "text": "Looks for new books and release dates in the audiobook series people follow, and sends a webhook for each.",
+    "context": "What the job that checks followed audiobook series does, in the admin area's jobs list."
   },
   {
     "handler": "server.jobs.jobDefinitions.tellTheHouseholdAboutNewMedia",
@@ -41502,6 +41827,21 @@
     "context": "Shown in the webhooks on the server (from `formatWebhookBody`). {title} is filled in by the app; {client} is filled in by the app; {problem} is filled in by the app."
   },
   {
+    "handler": "server.webhooks.formatWebhookBody.titleInSeriesIsNowOutOn",
+    "text": "{title} in {series} now comes out {date}.",
+    "context": "In a webhook message about an audiobook series somebody follows: a book in the series was given a new release date. {date} is a date such as 2027-03-09."
+  },
+  {
+    "handler": "server.webhooks.formatWebhookBody.titleIsNewInSeries",
+    "text": "{title} is new in {series}.",
+    "context": "In a webhook message about an audiobook series somebody follows: a new book in the series. {title} is the book, {series} the series."
+  },
+  {
+    "handler": "server.webhooks.formatWebhookBody.titleIsNewInSeriesOutOn",
+    "text": "{title} is new in {series}, out {date}.",
+    "context": "In a webhook message about an audiobook series somebody follows: a new book in the series, with its release date. {date} is a date such as 2027-03-09."
+  },
+  {
     "handler": "server.webhooks.formatWebhookBody.titleIsReadyToListenToAsRequested",
     "text": "{requestedBy} がリクエストした {title} を聴く準備ができました。",
     "context": "A webhook's message once requested music is in the library (from `formatWebhookBody`). {title} is the artist or album; {requestedBy} is who asked."
@@ -41610,6 +41950,11 @@
     "handler": "server.webhooks.notice.catalogueDownLead",
     "text": "スキャンは、照合せずにファイルを取り込みます",
     "context": "In a notification that the metadata catalogue isn't answering: what that means."
+  },
+  {
+    "handler": "server.webhooks.notice.datedInSeries",
+    "text": "A new release date in {series}",
+    "context": "In a webhook message about an audiobook series somebody follows: the line under the book's title when its release date was set or moved."
   },
   {
     "handler": "server.webhooks.notice.foundARelease",
@@ -41737,6 +42082,11 @@
     "context": "The title of a notification that an account was made."
   },
   {
+    "handler": "server.webhooks.notice.newInSeries",
+    "text": "A new book in {series}",
+    "context": "In a webhook message about an audiobook series somebody follows: the line under the book's title when the series has a new book."
+  },
+  {
     "handler": "server.webhooks.notice.noActionNeeded",
     "text": "対応は不要です",
     "context": "Under a notification that something has recovered."
@@ -41755,6 +42105,11 @@
     "handler": "server.webhooks.notice.onAccount",
     "text": "{account} のアカウントで",
     "context": "In a notification about somebody opening Valence, when their profile is on someone else's account. {account} is the account's name."
+  },
+  {
+    "handler": "server.webhooks.notice.outOn",
+    "text": "Out {date}",
+    "context": "In a webhook message about an audiobook series somebody follows: when the book comes out. {date} is a date such as 2027-03-09."
   },
   {
     "handler": "server.webhooks.notice.percentFree",

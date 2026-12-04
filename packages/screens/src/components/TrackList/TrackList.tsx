@@ -50,6 +50,9 @@ const ONE_ACROSS = 100_000;
  * @param missing - Songs the list holds that the library does not have yet, each drawn in its place
  *   before the song it comes before.
  * @param hasHeading - Whether to name the columns above the songs, for a page that is the list.
+ * @param isAlwaysVirtual - Whether to draw only the rows in view however few there are, for a list
+ *   that grows as it is scrolled, so it is not swapped for another as it passes the length where a
+ *   list starts being drawn that way — which would throw the page back to its top.
  *
  * A long list draws only the songs near the screen, and cannot be dragged into a new order; its
  * songs still move up and down from their menus.
@@ -66,6 +69,7 @@ const TrackList = ({
   onReorder,
   missing = [],
   hasHeading = false,
+  isAlwaysVirtual = false,
 }: TrackListProps) => {
   const { state, player } = useMusicPlayer();
   const { open } = useMusicNavigation();
@@ -76,7 +80,7 @@ const TrackList = ({
   const draggedRef = useRef<number | null>(null);
 
   const tracksKey = tracks.map((track) => track.id).join(',');
-  const isLong = tracks.length > LONG_LIST;
+  const isLong = isAlwaysVirtual || tracks.length > LONG_LIST;
   const isDraggable = onReorder !== undefined && missing.length === 0 && !isLong;
   const sequence: (
     | { kind: 'track'; index: number }

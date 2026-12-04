@@ -1,5 +1,5 @@
 import { sourceOfMix } from '@ValenceScreens/music/sourceOfMix';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Plus as PlusIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
@@ -32,9 +32,14 @@ import { sayCount } from '@ValenceI18n/sayCount';
  * albums in it, what it is, and its songs to play in order or shuffled. A song it holds that the
  * library does not have yet stands in its place, muted, and opens the page for asking for it.
  *
+ * Where it holds songs the library does not have and this profile may ask for them, a button asks for
+ * them beside Play, and is in Play's place where none of it can be played yet.
+ *
  * @param mixId - Which mix.
+ * @param isRequestingMissing - Whether to start asking for its missing songs as it opens, as its
+ *   tile's request button does.
  */
-const MixView = ({ mixId }: MixViewProps) => {
+const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
   const asked = useQuery(musicQueries.mix(mixId));
   const { player } = useMusicPlayer();
   const mix = asked.data;
@@ -89,6 +94,25 @@ const MixView = ({ mixId }: MixViewProps) => {
     ).values(),
   ];
   const isOnlyAsked = tracks.length === 0 && albums.length > 0 && mayRequestMusic;
+  const mayAskForMissing = albums.length > 0 && mayRequestMusic;
+  const hasStartedAsking = useRef(false);
+
+  const askForMissing = () => {
+    const [only] = albums;
+
+    if (albums.length === 1 && only !== undefined) {
+      setAskingAbout(only.song);
+    } else {
+      setIsChoosingAlbum(true);
+    }
+  };
+
+  useEffect(() => {
+    if (isRequestingMissing && mayAskForMissing && !hasStartedAsking.current) {
+      hasStartedAsking.current = true;
+      askForMissing();
+    }
+  });
   const title = mix?.title ?? '';
   const source = sourceOfMix({ id: mixId, kind: mix?.kind ?? 'daily', title });
   const total = tracks.reduce((sum, track) => sum + track.durationSeconds, 0);
@@ -137,26 +161,31 @@ const MixView = ({ mixId }: MixViewProps) => {
               size="none"
               data-music-play
               className={PLAY_ON_ARTWORK}
-              onClick={() => {
-                const [only] = albums;
-
-                if (albums.length === 1 && only !== undefined) {
-                  setAskingAbout(only.song);
-                } else {
-                  setIsChoosingAlbum(true);
-                }
-              }}
+              onClick={askForMissing}
             >
               <Icon of={PlusIcon} size={20} />
               {say('common.request')}
             </Button>
           ) : (
-            <PlayAndShuffle
-              tracks={tracks}
-              source={source}
-              playLabel={say('common.play')}
-              shuffleLabel={say('common.shuffle')}
-            />
+            <>
+              <PlayAndShuffle
+                tracks={tracks}
+                source={source}
+                playLabel={say('common.play')}
+                shuffleLabel={say('common.shuffle')}
+              />
+              {mayAskForMissing ? (
+                <Button
+                  variant="ghost"
+                  size="md"
+                  isIconOnly
+                  label={say('screens.musicPage.mixView.requestTheMissingSongs')}
+                  onClick={askForMissing}
+                >
+                  <Icon of={PlusIcon} size={22} />
+                </Button>
+              ) : null}
+            </>
           )
         }
       />

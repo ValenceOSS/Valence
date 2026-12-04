@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { Menu as MenuIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
@@ -20,11 +20,10 @@ import { useRoomForThePanels } from '@ValenceScreens/music/useRoomForThePanels';
 import { writeMusicView } from '@ValenceClient/music/musicView';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useReadAheadPlayingArtists } from '@ValenceScreens/music/useReadAheadPlayingArtists';
-import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { PodcastsView } from './components/PodcastsView/PodcastsView';
 import { PodcastView } from './components/PodcastView/PodcastView';
 import { RadioView } from './components/RadioView/RadioView';
-import { BookSection } from '@ValenceScreens/components/BookSection/BookSection';
+import { AudiobooksView } from './components/AudiobooksView/AudiobooksView';
 import { AlbumView } from './components/AlbumView/AlbumView';
 import { AlbumsView } from './components/AlbumsView/AlbumsView';
 import { ArtistView } from './components/ArtistView/ArtistView';
@@ -43,6 +42,7 @@ import { MusicTitleDialog } from './components/MusicTitleDialog/MusicTitleDialog
 import { MusicVideoDialog } from './components/MusicVideoDialog/MusicVideoDialog';
 import { MusicSearchView } from './components/MusicSearchView/MusicSearchView';
 import { PlaylistView } from './components/PlaylistView/PlaylistView';
+import { SongsView } from '@ValenceScreens/components/MusicPage/components/SongsView/SongsView';
 import { PlaylistsView } from './components/PlaylistsView/PlaylistsView';
 import { QueuePanel } from './components/QueuePanel/QueuePanel';
 import type { MusicView } from '@ValenceClient/music/musicView';
@@ -104,11 +104,15 @@ const MusicViewShown = ({ view }: { view: MusicView }) => {
   }
 
   if (view.kind === 'audiobooks') {
-    return <BookSection keeps="heard" lanes={MUSIC_LANES.page} />;
+    return <AudiobooksView />;
   }
 
   if (view.kind === 'liked') {
     return <LikedView />;
+  }
+
+  if (view.kind === 'songs') {
+    return <SongsView />;
   }
 
   if (view.kind === 'chart') {
@@ -116,7 +120,7 @@ const MusicViewShown = ({ view }: { view: MusicView }) => {
   }
 
   if (view.kind === 'mix') {
-    return <MixView mixId={view.id} />;
+    return <MixView mixId={view.id} isRequestingMissing={view.isRequestingMissing === true} />;
   }
 
   if (view.kind === 'albums') {
@@ -162,6 +166,17 @@ const MusicPage = () => {
   const viewKey = writeMusicView(view) ?? 'home';
   const [lastOpened, setLastOpened] = useState<MusicView | null>(null);
   const page = isOverPage ? behind : view;
+  const pageKey = writeMusicView(page) ?? 'home';
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const scroller = scrollerRef.current;
+
+    if (scroller !== null) {
+      scroller.scrollTop = 0;
+    }
+  }, [pageKey]);
+
   const opened = isOverPage ? view : lastOpened;
 
   useEffect(() => {
@@ -216,9 +231,9 @@ const MusicPage = () => {
           aria-label={say('common.music')}
           className="relative min-h-0 min-w-0 flex-1 overflow-hidden bg-[var(--frame-panel)] [container-type:size] [--card-shell:var(--frame-card)] [--music-lane:1.25rem] sm:[--music-lane:2.5rem] lg:mb-2 lg:rounded-[1.25rem] lg:border lg:border-[var(--surface-line)] lg:shadow-[var(--shadow-raised)]"
         >
-          <div className="h-full overflow-y-auto overscroll-contain pb-8">
+          <div ref={scrollerRef} className="h-full overflow-y-auto overscroll-contain pb-8">
             <motion.div
-              key={writeMusicView(page) ?? 'home'}
+              key={pageKey}
               variants={revealVariants(prefersReducedMotion)}
               initial="hidden"
               animate="shown"

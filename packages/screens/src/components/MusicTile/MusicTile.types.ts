@@ -8,6 +8,7 @@ type MusicTileProps = {
   artwork: ReactNode;
   onOpen: () => void;
   onPlay?: () => void;
+  onRequest?: () => void;
   isPlaying?: boolean;
   onPointingAt?: () => void;
   menu?: ActionMenuGroup[];

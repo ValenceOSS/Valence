@@ -10,6 +10,7 @@ import {
   saveAudioDbKey,
   saveLastFmKey,
   saveYouTubeKey,
+  saveHardcoverKey,
   saveCatalogueKey,
   saveFetchesCatalogueTrailers,
   saveFetchesMusicDetails,
@@ -173,6 +174,17 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
           save={saveYouTubeKey}
           done={say('screens.adminArea.onlineServicesCard.youTubeKeySaved')}
           failed={say('screens.adminArea.onlineServicesCard.youTubeKeyCouldNotBeSaved')}
+          onSaved={reread}
+        />
+
+        <ServiceKeyRow
+          title={say('screens.adminArea.onlineServicesCard.hardcover')}
+          about={say('screens.adminArea.onlineServicesCard.hardcoverAbout')}
+          description={say('screens.adminArea.onlineServicesCard.hardcoverDetail')}
+          isSet={settings?.hasHardcoverKey ?? false}
+          save={saveHardcoverKey}
+          done={say('screens.adminArea.onlineServicesCard.hardcoverKeySaved')}
+          failed={say('screens.adminArea.onlineServicesCard.hardcoverKeyCouldNotBeSaved')}
           onSaved={reread}
         />
 

@@ -7,9 +7,12 @@ import type { MusicPlays, PlayCount } from './MusicPlays';
 
 const DAY_MS = 86_400_000;
 
+const TRY_AGAIN_AFTER_MS = 10 * 60_000;
+
 type Mixes = {
   list: (viewer: Viewer) => Promise<Mix[]>;
   read: (viewer: Viewer, mixId: string) => Promise<Mix | null>;
+  prepare: (viewer: Viewer) => Promise<void>;
   forget: (profileId: string) => void;
 };
 
@@ -22,6 +25,7 @@ type MixesOptions = {
     seed: string;
   }) => Promise<Mix[]>;
   household?: (accountId: string) => Promise<{ id: string; name: string }[]>;
+  onSuggested?: (accountId: string, profileId: string) => void;
   now?: () => number;
 };
 
@@ -37,9 +41,11 @@ type MixesOptions = {
  * @param plays - What each profile has heard.
  * @param suggest - Makes the mixes that reach beyond the library. Asking the web for them takes a
  *   while, so they are made beside the rest rather than before them: the mixes made from the library
- *   are there at once, and these join them once they are ready, or not at all where they could not
- *   be made.
+ *   are there at once, and these join them once they are ready. Where they could not be made they
+ *   are tried again ten minutes on, the next time the mixes are asked for.
  * @param household - The profiles on an account, for the Blends each profile has with the others.
+ * @param onSuggested - Told whose mixes from beyond the library have just arrived, so a page
+ *   showing them can read them again rather than wait to be refreshed.
  * @param now - The clock.
  * @returns The mixes.
  */
@@ -48,10 +54,40 @@ const createMixes = ({
   plays,
   suggest = () => Promise.resolve([]),
   household = () => Promise.resolve([]),
+  onSuggested,
   now = Date.now,
 }: MixesOptions): Mixes => {
   const made = new Map<string, { day: number; mixes: Promise<Mix[]> }>();
-  const reachedBeyond = new Map<string, { day: number; mixes: Mix[] }>();
+  const reachedBeyond = new Map<
+    string,
+    { day: number; mixes: Mix[]; failedAt: number | null; tryAgain: () => void }
+  >();
+
+  const reach = (
+    accountId: string,
+    profileId: string,
+    day: number,
+    material: Parameters<typeof suggest>[0],
+  ): void => {
+    const tryAgain = () => {
+      reach(accountId, profileId, day, material);
+    };
+
+    reachedBeyond.set(profileId, { day, mixes: [], failedAt: null, tryAgain });
+    void suggest(material).then(
+      (suggested) => {
+        if (made.get(profileId)?.day === day) {
+          reachedBeyond.set(profileId, { day, mixes: suggested, failedAt: null, tryAgain });
+          onSuggested?.(accountId, profileId);
+        }
+      },
+      () => {
+        if (made.get(profileId)?.day === day) {
+          reachedBeyond.set(profileId, { day, mixes: [], failedAt: now(), tryAgain });
+        }
+      },
+    );
+  };
 
   const own = (viewer: Viewer): Promise<Mix[]> => {
     if (viewer.kind !== 'account' || viewer.profileId === null) {
@@ -85,14 +121,7 @@ const createMixes = ({
     ]).then(([songs, liked, lately, overTheYear, others]) => {
       const seed = `${profileId}:${day.toString()}`;
 
-      reachedBeyond.set(profileId, { day, mixes: [] });
-      void suggest({ songs, lately, seed })
-        .then((suggested) => {
-          if (made.get(profileId)?.day === day) {
-            reachedBeyond.set(profileId, { day, mixes: suggested });
-          }
-        })
-        .catch(() => undefined);
+      reach(viewer.accountId, profileId, day, { songs, lately, seed });
 
       return [
         ...buildMixes({
@@ -122,6 +151,14 @@ const createMixes = ({
         ? reachedBeyond.get(viewer.profileId)
         : undefined;
 
+    if (
+      beyond !== undefined &&
+      beyond.failedAt !== null &&
+      now() - beyond.failedAt >= TRY_AGAIN_AFTER_MS
+    ) {
+      beyond.tryAgain();
+    }
+
     return beyond === undefined || beyond.day !== Math.floor(now() / DAY_MS)
       ? mixes
       : [...mixes, ...beyond.mixes];
@@ -130,6 +167,9 @@ const createMixes = ({
   return {
     list,
     read: async (viewer, mixId) => (await list(viewer)).find((mix) => mix.id === mixId) ?? null,
+    prepare: async (viewer) => {
+      await own(viewer).catch(() => undefined);
+    },
     forget: (profileId) => {
       made.delete(profileId);
       reachedBeyond.delete(profileId);

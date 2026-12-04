@@ -1,3 +1,5 @@
+import { aboutQueries } from '@ValenceClient/query/aboutQueries';
+import { useQuery } from '@tanstack/react-query';
 import { Icon } from '@ValenceUI/Icon';
 import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
 import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
@@ -222,7 +224,8 @@ const SECTION_LABELS: Record<ShellSection, string> = {
  *   in the bar is offered only where there is something to find there — an empty library is not a
  *   place to go — and every place is offered until the answer arrives, rather than places
  *   appearing one by one as it does.
- * @param mayRequest - Whether this viewer may ask for things, which is when Discover and the release
+ * @param mayRequest - Whether this viewer may ask for things, which is when Discover and — where an
+ *   administrator has turned it on — the release
  *   calendar are offered at all.
  * @param onOpenFavourites - Told to show what this viewer has kept, from the account menu.
  * @param onOpenMyRequests - Told to show what this viewer has asked for, from the account menu.
@@ -295,11 +298,13 @@ const AppShell = ({
   const [desktopApp] = useState(desktopAppOffer);
 
   const kinds = libraryKinds ?? [];
+  const showsCalendar = useQuery(aboutQueries.server()).data?.showsCalendar === true;
 
   const places = BROWSE_SECTIONS.filter(
     (id) =>
       (stocked === undefined || !STOCKED_ONLY.has(id) || stocked.includes(id)) &&
-      ((id !== 'requests' && id !== 'calendar') || mayRequest),
+      ((id !== 'requests' && id !== 'calendar') || mayRequest) &&
+      (id !== 'calendar' || showsCalendar),
   );
 
   const hrefOf = useHrefOf();

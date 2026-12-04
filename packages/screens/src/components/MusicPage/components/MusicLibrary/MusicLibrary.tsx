@@ -8,6 +8,7 @@ import {
   ListFilter as ListFilterIcon,
   Download as ImportIcon,
   ListMusic as PlaylistsIcon,
+  MusicNote as SongsIcon,
   Plus as PlusIcon,
   Record as AlbumsIcon,
   User as ArtistsIcon,
@@ -17,6 +18,7 @@ import {
   Heart as HeartFilledIcon,
   Home as HomeFilledIcon,
   ListMusic as PlaylistsFilledIcon,
+  MusicNote as SongsFilledIcon,
   Record as AlbumsFilledIcon,
   User as ArtistsFilledIcon,
 } from '@keyline-icons/react/fill';
@@ -102,6 +104,12 @@ const MusicLibrary = () => {
       to: { kind: 'liked' },
       of: HeartFilledIcon,
       lit: HeartFilledIcon,
+    },
+    {
+      label: say('common.songs2'),
+      to: { kind: 'songs' } as const,
+      of: SongsIcon,
+      lit: SongsFilledIcon,
     },
     { label: say('common.albums'), to: { kind: 'albums' }, of: AlbumsIcon, lit: AlbumsFilledIcon },
     {

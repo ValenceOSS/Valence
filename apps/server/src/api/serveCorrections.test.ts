@@ -59,6 +59,8 @@ const aMusic = () =>
       readArtist: vi.fn(nothing),
       listTracks: vi.fn(none),
       listLiked: vi.fn(none),
+      listSongs: vi.fn(() => Promise.resolve({ tracks: [], total: 0, totalSeconds: 0 })),
+      readArtistLinks: vi.fn(() => Promise.resolve(null)),
       listPicks: vi.fn(none),
       listCatalogue: vi.fn(() => Promise.resolve([])),
       listGenres: vi.fn(() => Promise.resolve([])),
