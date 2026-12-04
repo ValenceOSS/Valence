@@ -17,6 +17,7 @@ import { createLiveTvService } from '@ValenceServer/live/createLiveTvService';
 import { aLiveTvStore } from '@ValenceServer/testing/aLiveTvStore';
 import { aStoredLiveSource } from '@ValenceServer/testing/aStoredLiveSource';
 import type { LiveTvOptions } from '@ValenceServer/live/LiveTvOptions';
+import type { StoredLiveChannel, StoredLiveSource } from '@ValenceServer/live/LiveTvStore';
 
 const SOURCE = aStoredLiveSource();
 
@@ -37,11 +38,26 @@ const CHANNEL = {
   checkedAt: null,
 };
 
-const build = (transcoding: Pick<LiveTvOptions, 'joinTranscoded' | 'startTranscoded'> = {}) => {
+type BuildOptions = {
+  source?: StoredLiveSource;
+  channel?: StoredLiveChannel;
+  maximumAge?: number | null;
+};
+
+const build = (
+  transcoding: Pick<LiveTvOptions, 'joinTranscoded' | 'startTranscoded'> = {},
+  { source = SOURCE, channel = CHANNEL, maximumAge = null }: BuildOptions = {},
+) => {
   const { auth, settings, store } = createMemoryAuth();
   const permissions = createMemoryPermissionService();
-  const held = aLiveTvStore(SOURCE);
+  const held = aLiveTvStore(source);
   const routes = createLiveRoutes('');
+  const library = createMemoryLibraryService();
+
+  library.ceilingsFor = () =>
+    Promise.resolve(
+      maximumAge === null ? [] : [{ libraryId: 'films', maximumAge, allowsUnrated: false }],
+    );
 
   const app = createApp({
     auth,
@@ -49,7 +65,7 @@ const build = (transcoding: Pick<LiveTvOptions, 'joinTranscoded' | 'startTransco
     permissions,
     countUsers: () => Promise.resolve(1),
     promoteToAdmin: () => Promise.resolve(null),
-    library: createMemoryLibraryService(),
+    library,
     playback: createMemoryPlaybackService(),
     segments: createMemorySegmentService(),
     subtitles: createMemorySubtitleService({}),
@@ -66,7 +82,8 @@ const build = (transcoding: Pick<LiveTvOptions, 'joinTranscoded' | 'startTransco
     },
   });
 
-  held.store.readChannel = () => Promise.resolve(CHANNEL);
+  held.store.readChannel = () => Promise.resolve(channel);
+  held.store.listChannels = () => Promise.resolve([channel]);
 
   return {
     held,
@@ -289,5 +306,189 @@ describe('watching a channel', () => {
     );
 
     await expect(response.json()).resolves.toStrictEqual({ manifestUrl: PLAYING });
+  });
+});
+
+describe('an Xtream provider’s categories', () => {
+  const LOGIN = { address: 'http://line.example.com', username: 'someone', password: 'secret' };
+
+  const post = (body: object) => ({
+    method: 'POST',
+    headers: { 'content-type': 'application/json', origin: TEST_ORIGIN },
+    body: JSON.stringify(body),
+  });
+
+  it('are only for administrators', async () => {
+    const { viewer } = build();
+
+    const before = await viewer.request(`${TEST_ORIGIN}/api/live/xtream/categories`, post(LOGIN));
+    const after = await viewer.request(`${TEST_ORIGIN}/api/live/sources/${SOURCE.id}/categories`);
+
+    expect(before.status).toBe(403);
+    expect(after.status).toBe(403);
+  });
+
+  it('say why the provider could not be read', async () => {
+    const { administrator } = build();
+
+    const response = await administrator.request(
+      `${TEST_ORIGIN}/api/live/xtream/categories`,
+      post(LOGIN),
+    );
+
+    expect(response.status).toBe(502);
+    await expect(response.json()).resolves.toMatchObject({
+      code: 'server.live.theProviderCouldNotBeReached',
+    });
+  });
+
+  it('refuse a login with no password', async () => {
+    const { administrator } = build();
+
+    const response = await administrator.request(
+      `${TEST_ORIGIN}/api/live/xtream/categories`,
+      post({ ...LOGIN, password: '' }),
+    );
+
+    expect(response.status).toBe(400);
+  });
+
+  it('are nothing for a source with no Xtream login', async () => {
+    const { administrator } = build();
+
+    const response = await administrator.request(
+      `${TEST_ORIGIN}/api/live/sources/${SOURCE.id}/categories`,
+    );
+
+    expect(response.status).toBe(404);
+  });
+});
+
+describe('watching an Xtream provider’s channels', () => {
+  const XTREAM = aStoredLiveSource({
+    kind: 'xtream',
+    address: 'http://line.example.com',
+    xtream: {
+      username: 'someone',
+      password: 'secret',
+      categoryIds: null,
+      account: { status: 'active', expiresAt: null, maxConnections: 2, activeConnections: null },
+    },
+  });
+
+  const ON_XTREAM: StoredLiveChannel = {
+    ...CHANNEL,
+    sourceId: XTREAM.id,
+    streamUrl: 'http://line.example.com/live/someone/secret/11.ts',
+  };
+
+  const CHANNEL_ID = '00000000-0000-4000-8000-000000000001';
+
+  const post = (body?: object) => ({
+    method: 'POST',
+    headers: {
+      origin: TEST_ORIGIN,
+      ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+    },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+
+  it('refuses a channel for adults to somebody with an age limit, and leaves it out of the guide', async () => {
+    const adult = { ...ON_XTREAM, isAdult: true };
+    const { viewer } = build({}, { source: XTREAM, channel: adult, maximumAge: 12 });
+
+    const watched = await viewer.request(
+      `${TEST_ORIGIN}/api/live/channels/${CHANNEL_ID}/watch`,
+      post(),
+    );
+    const guide = await viewer.request(`${TEST_ORIGIN}/api/live/guide`);
+
+    expect(watched.status).toBe(403);
+    await expect(watched.json()).resolves.toMatchObject({
+      code: 'error.live.thatChannelIsForAdults',
+    });
+    await expect(guide.json()).resolves.toMatchObject({ channels: [] });
+  });
+
+  it('says every stream is in use when Valence already plays as many from the provider as it allows', async () => {
+    const joinTranscoded = vi.fn(() => Promise.resolve({ manifestUrl: null, others: 2 }));
+    const { viewer } = build({ joinTranscoded }, { source: XTREAM, channel: ON_XTREAM });
+
+    const response = await viewer.request(
+      `${TEST_ORIGIN}/api/live/channels/${CHANNEL_ID}/watch`,
+      post({ leaving: { channelId: CHANNEL_ID } }),
+    );
+
+    expect(response.status).toBe(502);
+    await expect(response.json()).resolves.toMatchObject({
+      code: 'error.live.count.allStreamsAreInUse',
+      values: { count: 2 },
+    });
+    expect(joinTranscoded).toHaveBeenCalledWith(ON_XTREAM, 2, ON_XTREAM.streamUrl);
+  });
+
+  it('starts a channel asked for twice at once only once, and gives both the same playlist', async () => {
+    const startTranscoded = vi.fn(
+      () =>
+        new Promise<string>((resolve) => {
+          setTimeout(() => {
+            resolve('/api/live/session/5933577e48c1f086e38fc370/index.m3u8');
+          }, 50);
+        }),
+    );
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() =>
+        Promise.resolve(
+          new Response('ts', { status: 200, headers: { 'content-type': 'video/mp2t' } }),
+        ),
+      ),
+    );
+
+    try {
+      const { viewer } = build(
+        {
+          joinTranscoded: () => Promise.resolve({ manifestUrl: null, others: 0 }),
+          startTranscoded,
+        },
+        { source: XTREAM, channel: ON_XTREAM },
+      );
+      const ask = () =>
+        viewer.request(`${TEST_ORIGIN}/api/live/channels/${CHANNEL_ID}/watch`, post());
+
+      const [first, second] = await Promise.all([ask(), ask()]);
+
+      await expect(first.json()).resolves.toStrictEqual(await second.json());
+      expect(startTranscoded).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('has nothing to catch up on for a channel that keeps no archive', async () => {
+    const { viewer } = build({}, { source: XTREAM, channel: ON_XTREAM });
+
+    const listed = await viewer.request(
+      `${TEST_ORIGIN}/api/live/channels/${CHANNEL_ID}/recordings`,
+    );
+    const watched = await viewer.request(
+      `${TEST_ORIGIN}/api/live/channels/${CHANNEL_ID}/recordings/watch`,
+      post({ startsAt: '2026-11-04T09:00:00.000Z', endsAt: '2026-11-04T10:00:00.000Z' }),
+    );
+
+    expect(listed.status).toBe(404);
+    expect(watched.status).toBe(404);
+    await expect(watched.json()).resolves.toMatchObject({
+      code: 'error.live.thatChannelHasNothingToCatchUpOn',
+    });
+  });
+
+  it('asks the provider about an account only for administrators', async () => {
+    const { viewer } = build({}, { source: XTREAM, channel: ON_XTREAM });
+
+    const response = await viewer.request(`${TEST_ORIGIN}/api/live/sources/${XTREAM.id}/account`);
+
+    expect(response.status).toBe(403);
   });
 });

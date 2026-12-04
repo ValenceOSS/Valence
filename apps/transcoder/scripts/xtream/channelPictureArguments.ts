@@ -12,12 +12,17 @@ const plainOf = (text: string): string => text.replaceAll(/[^\p{L}\p{N} .-]/gu, 
 /**
  * The FFmpeg arguments for one live channel: a moving test pattern with the channel's name and the
  * time on it and a steady tone, made in real time and sent as MPEG-TS on standard output, in H.264
- * and AAC as most providers send, for as long as somebody is reading it.
+ * and AAC as most providers send, for as long as somebody is reading it. A recording being caught up
+ * on says where it starts and ends once it has run for as long as its programme.
  *
  * @param name - The channel's name.
+ * @param catchUp - Where the recording starts and how many minutes it runs, or nothing for live.
  * @returns The arguments.
  */
-const channelPictureArguments = (name: string): string[] => [
+const channelPictureArguments = (
+  name: string,
+  catchUp: { from: string; minutes: number } | null = null,
+): string[] => [
   '-hide_banner',
   '-loglevel',
   'error',
@@ -33,8 +38,11 @@ const channelPictureArguments = (name: string): string[] => [
   '-vf',
   [
     `drawtext=text='${plainOf(name)}':x=24:y=48:fontsize=36:${BOX}`,
-    `drawtext=text='%{localtime}':x=24:y=h-60:fontsize=28:${BOX}`,
+    catchUp === null
+      ? `drawtext=text='%{localtime}':x=24:y=h-60:fontsize=28:${BOX}`
+      : `drawtext=text='Catch-up from ${plainOf(catchUp.from.replace(':', ' '))}':x=24:y=h-60:fontsize=28:${BOX}`,
   ].join(','),
+  ...(catchUp === null ? [] : ['-t', (catchUp.minutes * 60).toString()]),
   '-c:v',
   'libx264',
   '-preset',

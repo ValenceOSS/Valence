@@ -217,12 +217,12 @@ Asking for a higher tier includes the lower ones. Tests that need an absent tier
 
 To work on live TV without a provider account, `pnpm xtream:fake` serves a stand-in Xtream provider on `http://127.0.0.1:8440`. The username and password are both `valence`. It answers what a real panel does:
 
-- `player_api.php` describes the account, and lists live categories and channels.
+- `player_api.php` describes the account, lists live categories and channels, and lists one channel's programmes to catch up on with `get_simple_data_table`, titles in base64 as real panels send them.
 - `xmltv.php` sends a guide with a programme every hour from two hours ago to a day ahead.
 - `get.php` sends the same channels as an M3U playlist, which can be added as a playlist source.
 - `/live/<username>/<password>/<stream id>.ts` plays a channel as a live test pattern that shows its name and the time, with a tone.
 
-As in real lineups, a few channels have no logo, a logo that is missing, or no guide id. A stream holds one of the account's connections for as long as it is read. Once every connection is in use, the next stream is refused, and `player_api.php` reports how many are in use.
+As in real lineups, a few channels have no logo, a logo that is missing, or no guide id. Channels in an Adult category are marked as for adults, and every third channel keeps three days to catch up on: `/timeshift/<username>/<password>/<minutes>/<YYYY-MM-DD:HH-MM>/<stream id>.ts` plays a recording that says where it starts and ends after that many minutes. The provider keeps its clock in `Europe/London`, so a recording's start is written in that time zone. A stream or recording holds one of the account's connections for as long as it is read. Once every connection is in use, the next is refused, and `player_api.php` reports how many are in use.
 
 ```bash
 pnpm xtream:fake

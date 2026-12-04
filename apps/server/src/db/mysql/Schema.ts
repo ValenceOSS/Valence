@@ -17,6 +17,7 @@ import {
 } from 'drizzle-orm/mysql-core';
 import type { AnyMySqlColumn } from 'drizzle-orm/mysql-core';
 import type { Said } from '@ValenceI18n/SaidSchema';
+import type { XtreamSettings } from '@ValenceServer/live/XtreamSettings';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
 import type { SongRules, TitleRules } from '@ValenceContracts/schemas/SmartRules';
 import type { Avatar, PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
@@ -2388,6 +2389,7 @@ const liveSource = mysqlTable('live_source', {
   channelCount: int('channelCount').notNull().default(0),
   refreshedAt: moment('refreshedAt'),
   problem: jsonColumn('problem').$type<Said>(),
+  xtream: jsonColumn('xtream').$type<XtreamSettings>(),
   createdAt: momentNow('createdAt').notNull(),
 });
 
@@ -2410,6 +2412,8 @@ const liveChannel = mysqlTable(
     health: varchar('health', { length: 16 }),
     route: varchar('route', { length: 16 }),
     checkedAt: moment('checkedAt'),
+    adult: boolean('adult').notNull().default(false),
+    archiveDays: int('archiveDays'),
   },
   (table) => [index('live_channel_source_idx').on(table.sourceId, table.position)],
 );

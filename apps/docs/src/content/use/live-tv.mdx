@@ -1,6 +1,6 @@
 ---
 title: Live TV
-description: Add live channels from a stream, an M3U playlist, an HDHomeRun tuner, a web page's own player or iptv-org, give them a programme guide, and watch them from the Live TV page.
+description: Add live channels from a stream, an M3U playlist, an Xtream provider, an HDHomeRun tuner, a web page's own player or iptv-org, give them a programme guide, and watch them from the Live TV page.
 order: 4
 ---
 
@@ -15,6 +15,7 @@ Sources are managed under **Server → Live TV**, which needs the permission to 
 | **One stream**       | A **Stream address**. An HLS address ending in `.m3u8` plays as it is; other streams are converted for the browser. It becomes one channel.                                             |
 | **Playlist address** | An address of an M3U playlist. Each stream in it becomes a numbered channel, in the order the playlist lists them.                                                                      |
 | **Playlist file**    | An M3U file you upload with **Choose a playlist**, up to 20 MB.                                                                                                                         |
+| **Xtream**           | The **Server address**, **Username** and **Password** an IPTV provider gave you. See [Adding an Xtream provider](#adding-an-xtream-provider).                                           |
 | **Tuner**            | The **Tuner address** of an HDHomeRun on your network, such as `http://192.168.1.50`. Its lineup becomes the channels.                                                                  |
 | **Embedded page**    | A **Page address**: a web page with its own player, such as an embed link. It is shown as it is, with its own controls, as long as the page allows other sites to show it.              |
 | **iptv-org**         | A playlist from [iptv-org](https://github.com/iptv-org/iptv), picked **By country** or **By category**. iptv-org lists publicly available channels; some may not play in every country. |
@@ -23,16 +24,32 @@ Sources are managed under **Server → Live TV**, which needs the permission to 
 
 **Guide address (optional)** is an XMLTV guide, which says what is on each channel. A playlist that names its own guide uses that one. Valence reads the source as soon as it is added and says how many channels it found.
 
+## Adding an Xtream provider
+
+Many IPTV providers give you a server address, a username and a password rather than a playlist link. Choose **Xtream** and fill in all three. A playlist link from the provider with the account in it, such as one ending in `get.php?username=…`, works as the server address too: Valence keeps only the server, and fills in the username and password from the link if you haven't typed them.
+
+**Choose categories** signs in to the provider and lists its live channel categories, with how many channels are in each. Tick the ones to bring in. **Find a category** narrows the list by name, and **Every category shown** ticks or clears everything the search shows, so typing `UK` and ticking it brings in every UK category. Providers often list tens of thousands of channels, and bringing them all in makes the guide slow to load and hard to use. **Change** goes back to the server and account.
+
+Channels come in numbered as the provider numbers them and grouped by its categories, with its logos. The provider's own guide is read and matched to the channels on its own, so an Xtream source needs no guide address.
+
+The source shows the account as the provider describes it when the list is opened: whether it's active, when it runs out, and how many of the streams it may have open are in use, counting other devices on the same account. An account that has expired or been disabled keeps the channels it had until it is renewed and read again. The password is never shown again once saved.
+
+Categories the provider marks as for adults say so in the list of categories. Their channels are left out of the guide, and refused if played, for anybody with an age limit below 18 on any library, set for their account or their profile.
+
+Channels from an Xtream provider aren't included in **Check which live channels play**, since checking every channel would use up the streams the account allows and some providers suspend accounts that open many.
+
 ## Managing sources
 
 The table lists each source with its kind, its **Channels** and when it was **Last scanned**. Each row's menu has:
 
 - **Scan now** reads the source again straight away.
 - **Edit…** opens **Edit source**:
-  - change its name and where it reads its channels from: the stream, playlist, tuner or page address;
+  - change its name and where it reads its channels from: the stream, playlist, tuner, page or Xtream server address;
+  - for an Xtream source, change the **Username**, or type a new **Password**; left empty, the password stays as it was;
   - for an uploaded playlist, **Replace the playlist** with a new file;
   - changing where it reads from reads its channels again;
   - renaming a single stream or page renames its channel too.
+- **Categories…**, for an Xtream source, reopens the list of the provider's categories with the ones it brings in ticked, and reads the source again with the new choice.
 - **TV guide…** sets the source's **Guide addresses**:
   - one or more XMLTV addresses, separated by spaces, each starting with `https://`;
   - suggested free guides cover many channels in free playlists;
@@ -62,6 +79,12 @@ Choosing a channel plays it. A channel's tags say why one might not play:
 | **Not working**                   | The last check couldn't play it at all.                 |
 
 Paid providers often allow only so many streams at once. When Valence converts a channel for playback, as it does with the MPEG-TS streams most paid providers send, it reads the channel from the provider once, however many people watch it, so a whole household on one channel uses one stream, and somebody joining a channel that is already playing never asks the provider for anything. If the provider refuses a channel while others from the same address are playing, Valence says every stream the provider allows may be in use, rather than that the channel is blocked. A channel frees its stream once nobody is watching it.
+
+For an Xtream provider Valence knows how many streams the account allows. Changing channel gives the stream you were watching to the next channel straight away, and a channel nobody has watched for a few seconds gives up its stream to whoever needs it. When Valence is already playing as many channels from the provider as it allows, it says so plainly: stop watching one of them to watch another.
+
+### Catching up
+
+Many Xtream providers keep a few days of some channels. Those channels have **Catch up** under the player: their earlier programmes, newest first and grouped by day. Choosing one plays it from its start, with a timeline you can move through, and **Back to live** returns to the channel as it is now. A recording uses one of the account's streams while it plays, like a channel.
 
 ## Playing geo-blocked channels through a proxy
 

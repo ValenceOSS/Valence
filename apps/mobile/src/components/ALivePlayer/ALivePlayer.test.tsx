@@ -22,6 +22,8 @@ const CHANNEL = {
   hasLogo: false,
   isFavourite: false,
   isEmbedded: false,
+  isAdult: false,
+  archiveDays: null,
 };
 
 beforeEach(() => {

@@ -2545,18 +2545,19 @@ const liveTv: LiveTvOptions = {
   iptvOrg: createIptvOrgCatalogue(),
   routes: liveRoutes,
   pictures: livePictures,
-  startTranscoded: async (channel, proxy) => {
+  startTranscoded: async (channel, proxy, keepsEverything = false) => {
     const liveId =
       (await transcoder.startLive?.(channel.streamUrl, {
         userAgent: channel.userAgent,
         referrer: channel.referrer,
         proxy,
+        ...(keepsEverything ? { keepsEverything } : {}),
       })) ?? null;
 
     return liveId === null ? null : transcodedManifestOf(liveId);
   },
-  joinTranscoded: async (channel) => {
-    const joined = (await transcoder.joinLive?.(channel.streamUrl)) ?? null;
+  joinTranscoded: async (channel, roomFor = null, leaving = null) => {
+    const joined = (await transcoder.joinLive?.(channel.streamUrl, roomFor, leaving)) ?? null;
 
     return joined === null
       ? null

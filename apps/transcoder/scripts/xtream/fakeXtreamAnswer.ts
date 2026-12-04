@@ -1,12 +1,18 @@
 import type { FakeXtream } from './fakeXtreamArguments';
 import type { FakeXtreamLineup, FakeXtreamStream } from './fakeXtreamLineup';
+import { fakeXtreamDataTable } from './fakeXtreamDataTable';
 import { fakeXtreamPlaylist } from './fakeXtreamPlaylist';
 
 type FakeXtreamAnswer =
   | { kind: 'json'; body: string }
   | { kind: 'guide' }
   | { kind: 'playlist'; body: string }
-  | { kind: 'stream'; stream: FakeXtreamStream; token: string | null }
+  | {
+      kind: 'stream';
+      stream: FakeXtreamStream;
+      token: string | null;
+      catchUp: { from: string; minutes: number } | null;
+    }
   | { kind: 'redirect'; location: string; token: string }
   | { kind: 'logo'; stream: FakeXtreamStream }
   | { kind: 'refused'; status: number };
@@ -27,7 +33,12 @@ const STATUSES = { active: 'Active', expired: 'Expired', disabled: 'Disabled' } 
 
 const STREAM_PATH = /^\/(?:live\/)?([^/]+)\/([^/]+)\/(\d+)(\.ts|\.m3u8)?$/u;
 
+const TIMESHIFT_PATH =
+  /^\/timeshift\/([^/]+)\/([^/]+)\/(\d+)\/(\d{4}-\d{2}-\d{2}:\d{2}-\d{2})\/(\d+)\.ts$/u;
+
 const LOGO_PATH = /^\/images\/(\d+)\.png$/u;
+
+const TIMEZONE = 'Europe/London';
 
 /**
  * Writes a moment the way panels write their clock, to the second in UTC.
@@ -68,7 +79,7 @@ const accountOf = ({ url, serving, open, now }: FakeXtreamAsking): string => {
       https_port: '',
       server_protocol: 'http',
       rtmp_port: '',
-      timezone: 'UTC',
+      timezone: TIMEZONE,
       timestamp_now: seconds,
       time_now: panelTimeOf(now),
       process: true,
@@ -109,6 +120,19 @@ const apiAnswerOf = (asking: FakeXtreamAsking): FakeXtreamAnswer => {
     return { kind: 'json', body: JSON.stringify(lineup.categories) };
   }
 
+  if (action === 'get_simple_data_table') {
+    const id = url.searchParams.get('stream_id');
+
+    return {
+      kind: 'json',
+      body: fakeXtreamDataTable(
+        lineup.streams.find((stream) => stream.stream_id.toString() === id),
+        asking.now,
+        TIMEZONE,
+      ),
+    };
+  }
+
   if (action === 'get_live_streams') {
     const category = url.searchParams.get('category_id');
 
@@ -126,17 +150,28 @@ const apiAnswerOf = (asking: FakeXtreamAsking): FakeXtreamAnswer => {
 };
 
 /**
- * What a stream address answers: refused for a wrong account, one that is not active, or one with
- * every stream it may have already open; sent on to a one-time address first where the provider
- * does that; and otherwise the channel, played as MPEG-TS, the only format this provider offers.
+ * What a stream address answers, live or caught up: refused for a wrong account, one that is not
+ * active, or one with every stream it may have already open; sent on to a one-time address first
+ * where the provider does that; and otherwise the channel, played as MPEG-TS, the only format this
+ * provider offers. A recording is only there for a channel that keeps an archive.
  *
  * @param asking - The request and the provider's state.
- * @param match - The address, read into its account, channel and format.
+ * @param asked - The account, the channel and its format, read from the address.
+ * @param catchUp - Where a recording starts and how long it runs, or nothing for the live channel.
  * @returns The answer.
  */
-const streamAnswerOf = (asking: FakeXtreamAsking, match: RegExpExecArray): FakeXtreamAnswer => {
+const streamAnswerOf = (
+  asking: FakeXtreamAsking,
+  asked: {
+    username: string | undefined;
+    password: string | undefined;
+    id: string | undefined;
+    format: string | undefined;
+  },
+  catchUp: { from: string; minutes: number } | null,
+): FakeXtreamAnswer => {
   const { url, serving, lineup, open, tokens, newToken } = asking;
-  const [, username, password, id, format] = match;
+  const { username, password, id, format } = asked;
 
   if (username !== serving.username || password !== serving.password) {
     return { kind: 'refused', status: 403 };
@@ -144,7 +179,7 @@ const streamAnswerOf = (asking: FakeXtreamAsking, match: RegExpExecArray): FakeX
 
   const stream = lineup.streams.find((one) => one.stream_id.toString() === id);
 
-  if (stream === undefined || format === '.m3u8') {
+  if (stream === undefined || format === '.m3u8' || (catchUp !== null && stream.tv_archive !== 1)) {
     return { kind: 'refused', status: 404 };
   }
 
@@ -168,13 +203,13 @@ const streamAnswerOf = (asking: FakeXtreamAsking, match: RegExpExecArray): FakeX
 
   return open >= serving.connections
     ? { kind: 'refused', status: 403 }
-    : { kind: 'stream', stream, token };
+    : { kind: 'stream', stream, token, catchUp };
 };
 
 /**
  * What a stand-in Xtream provider answers a request with: player_api.php, the guide from
- * xmltv.php, the playlist from get.php, a channel's stream, a channel's logo, or a refusal, from the account it was started
- * with and the streams it has open.
+ * xmltv.php, the playlist from get.php, a channel's stream live or caught up, a channel's logo, or
+ * a refusal, from the account it was started with and the streams it has open.
  *
  * @param asking - The request and the provider's state.
  * @returns The answer.
@@ -216,9 +251,27 @@ const fakeXtreamAnswer = (asking: FakeXtreamAsking): FakeXtreamAnswer => {
     return stream === undefined ? { kind: 'refused', status: 404 } : { kind: 'logo', stream };
   }
 
+  const shifted = TIMESHIFT_PATH.exec(url.pathname);
+
+  if (shifted !== null) {
+    const [, username, password, minutes, from, id] = shifted;
+
+    return streamAnswerOf(
+      asking,
+      { username, password, id, format: '.ts' },
+      { from: from ?? '', minutes: Number(minutes) },
+    );
+  }
+
   const streamed = STREAM_PATH.exec(url.pathname);
 
-  return streamed === null ? { kind: 'refused', status: 404 } : streamAnswerOf(asking, streamed);
+  if (streamed === null) {
+    return { kind: 'refused', status: 404 };
+  }
+
+  const [, username, password, id, format] = streamed;
+
+  return streamAnswerOf(asking, { username, password, id, format }, null);
 };
 
 export type { FakeXtreamAnswer, FakeXtreamAsking };

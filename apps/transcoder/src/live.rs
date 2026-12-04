@@ -34,6 +34,14 @@ const PROTOCOLS: &str = "http,https,httpproxy,tls,tcp,crypto,rtsp,rtp,udp,rtmp,r
 /// How long a channel nobody is watching keeps running.
 const IDLE_FOR: Duration = Duration::from_secs(60);
 
+/// How long a recording being caught up on is kept once nobody reads it, so a viewer who pauses it
+/// for a while finds it still there.
+const RECORDING_IDLE_FOR: Duration = Duration::from_secs(15 * 60);
+
+/// How long since a viewer last asked for a channel's playlist before it counts as left, when room
+/// is made for another channel from the same provider. A player asks every segment or so.
+const LEFT_AFTER: Duration = Duration::from_secs(10);
+
 /// How long a viewer waits for the first segment before the channel is said to have failed.
 const FIRST_SEGMENT_WITHIN: Duration = Duration::from_secs(25);
 
@@ -64,12 +72,40 @@ pub enum LiveError {
     TooSlow,
 }
 
+/// How much of a channel its playlist keeps.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum Keeping {
+    /// The last half minute, for a channel watched as it happens.
+    #[default]
+    Rolling,
+    /// Every segment from the first, for a recording caught up on, so it plays from its start and
+    /// can be sought through.
+    Everything,
+}
+
 #[derive(Debug)]
 struct Channel {
     directory: PathBuf,
     child: Child,
     last_read: Instant,
     host: String,
+    keeping: Keeping,
+}
+
+impl Channel {
+    /// Whether its `ffmpeg` is still reading.
+    fn is_running(&mut self) -> bool {
+        matches!(self.child.try_wait(), Ok(None))
+    }
+
+    /// Whether nobody needs it any more: unread for longer than its kind is kept, or, for a live
+    /// channel, ended. A recording outlives its `ffmpeg`, since what it wrote is still being watched.
+    fn is_done(&mut self) -> bool {
+        match self.keeping {
+            Keeping::Rolling => self.last_read.elapsed() > IDLE_FOR || !self.is_running(),
+            Keeping::Everything => self.last_read.elapsed() > RECORDING_IDLE_FOR,
+        }
+    }
 }
 
 /// What joining a channel found: the channel, where it is already running, and otherwise how many
@@ -201,6 +237,7 @@ fn ffmpeg_arguments(
     asking: &Asking,
     directory: &Path,
     copies_video: bool,
+    keeping: Keeping,
 ) -> Vec<String> {
     let mut arguments: Vec<String> = ["-hide_banner", "-loglevel", "error", "-nostdin"]
         .map(String::from)
@@ -249,12 +286,30 @@ fn ffmpeg_arguments(
             "hls",
             "-hls_time",
             "2",
-            "-hls_list_size",
-            "16",
-            "-hls_flags",
-            "delete_segments+independent_segments+omit_endlist",
         ]
         .map(String::from),
+    );
+    arguments.extend(
+        match keeping {
+            Keeping::Rolling => [
+                "-hls_list_size",
+                "16",
+                "-hls_flags",
+                "delete_segments+independent_segments+omit_endlist",
+            ]
+            .as_slice(),
+            Keeping::Everything => [
+                "-hls_list_size",
+                "0",
+                "-hls_playlist_type",
+                "event",
+                "-hls_flags",
+                "independent_segments",
+            ]
+            .as_slice(),
+        }
+        .iter()
+        .map(|argument| (*argument).to_owned()),
     );
     arguments.push("-hls_segment_filename".into());
     arguments.push(
@@ -311,25 +366,62 @@ impl LiveRegistry {
     /// second viewer never costs the provider a second connection; and otherwise counts the
     /// channels running from the same host, since a provider that refuses another stream while
     /// some are running is most likely at its limit.
-    pub async fn join(&self, address: &str) -> Joined {
+    ///
+    /// Given how many streams the provider allows, it first makes room where that many are running:
+    /// a channel from the same host that nobody has asked for lately is stopped, as one is when
+    /// somebody changes channel, rather than holding its stream for the minute it would otherwise
+    /// take to be swept away. The channel the viewer is leaving, where they say, is stopped at once,
+    /// since they stopped asking for it only a moment ago and are the one who needs its stream.
+    pub async fn join(
+        &self,
+        address: &str,
+        room_for: Option<usize>,
+        leaving: Option<&str>,
+    ) -> Joined {
         self.sweep().await;
 
         let id = id_of(address);
         let host = host_of(address);
-        let mut channels = self.channels.lock().await;
+        let left: Vec<String> = {
+            let mut channels = self.channels.lock().await;
 
-        if let Some(channel) = channels.get_mut(&id) {
-            channel.last_read = Instant::now();
+            if let Some(channel) = channels.get_mut(&id) {
+                channel.last_read = Instant::now();
 
-            return Joined {
-                id: Some(id),
-                others: 0,
-            };
+                return Joined {
+                    id: Some(id),
+                    others: 0,
+                };
+            }
+
+            let from_host: Vec<(&String, &Channel)> = channels
+                .iter()
+                .filter(|(_, channel)| channel.host == host)
+                .collect();
+
+            match room_for {
+                Some(allowed) if from_host.len() >= allowed => from_host
+                    .into_iter()
+                    .filter(|(id, channel)| {
+                        channel.last_read.elapsed() > LEFT_AFTER
+                            || leaving.is_some_and(|left| **id == id_of(left))
+                    })
+                    .map(|(id, _)| id.clone())
+                    .collect(),
+                _ => Vec::new(),
+            }
+        };
+
+        for gone in left {
+            self.stop(&gone).await;
         }
 
         Joined {
             id: None,
-            others: channels
+            others: self
+                .channels
+                .lock()
+                .await
                 .values()
                 .filter(|channel| channel.host == host)
                 .count(),
@@ -342,7 +434,12 @@ impl LiveRegistry {
     ///
     /// Returns [`LiveError`] when the address is not a network stream, or the
     /// stream does not give a first segment in time.
-    pub async fn start(&self, address: &str, asking: &Asking) -> Result<String, LiveError> {
+    pub async fn start(
+        &self,
+        address: &str,
+        asking: &Asking,
+        keeping: Keeping,
+    ) -> Result<String, LiveError> {
         if !SCHEMES.iter().any(|scheme| address.starts_with(scheme)) {
             return Err(LiveError::NotAStream);
         }
@@ -355,7 +452,7 @@ impl LiveRegistry {
             let mut channels = self.channels.lock().await;
 
             if let Some(channel) = channels.get_mut(&id) {
-                if matches!(channel.child.try_wait(), Ok(None)) {
+                if channel.keeping == Keeping::Everything || channel.is_running() {
                     channel.last_read = Instant::now();
 
                     return Ok(id);
@@ -372,7 +469,13 @@ impl LiveRegistry {
 
         let copies_video = self.is_h264(address, asking).await;
         let child = Command::new(&self.ffmpeg)
-            .args(ffmpeg_arguments(address, asking, &directory, copies_video))
+            .args(ffmpeg_arguments(
+                address,
+                asking,
+                &directory,
+                copies_video,
+                keeping,
+            ))
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
@@ -386,6 +489,7 @@ impl LiveRegistry {
                 child,
                 last_read: Instant::now(),
                 host: host_of(address),
+                keeping,
             },
         );
 
@@ -455,16 +559,15 @@ impl LiveRegistry {
         }
     }
 
-    /// Stops every channel nobody has asked for a segment of lately, and any whose `ffmpeg` has ended.
+    /// Stops every channel nobody has asked for a segment of lately, and any live one whose `ffmpeg`
+    /// has ended.
     pub async fn sweep(&self) {
         let idle: Vec<String> = {
             let mut channels = self.channels.lock().await;
             let mut idle = Vec::new();
 
             for (id, channel) in channels.iter_mut() {
-                if channel.last_read.elapsed() > IDLE_FOR
-                    || !matches!(channel.child.try_wait(), Ok(None))
-                {
+                if channel.is_done() {
                     idle.push(id.clone());
                 }
             }
@@ -482,16 +585,28 @@ impl LiveRegistry {
 mod tests {
     use super::{
         ffmpeg_arguments, host_of, id_of, is_one_file, names_h264, Asking, Channel, Joined,
-        LiveRegistry,
+        Keeping, LiveRegistry,
     };
     use std::path::{Path, PathBuf};
-    use std::time::Instant;
+    use std::time::{Duration, Instant};
     use tokio::process::Command;
 
     /// Puts a channel in the registry as if it had started, run by a process that waits a while.
     async fn running(registry: &LiveRegistry, address: &str) {
+        held(registry, address, Duration::ZERO, Keeping::Rolling, "30").await;
+    }
+
+    /// Puts a channel in the registry last read a while ago, kept as asked, run by a process that
+    /// waits as long as asked.
+    async fn held(
+        registry: &LiveRegistry,
+        address: &str,
+        unread_for: Duration,
+        keeping: Keeping,
+        lasting: &str,
+    ) {
         let child = Command::new("sleep")
-            .arg("30")
+            .arg(lasting)
             .kill_on_drop(true)
             .spawn()
             .expect("sleep runs");
@@ -501,10 +616,129 @@ mod tests {
             Channel {
                 directory: PathBuf::from("/nonexistent/valence-live-test"),
                 child,
-                last_read: Instant::now(),
+                last_read: Instant::now()
+                    .checked_sub(unread_for)
+                    .expect("a moment in the past"),
                 host: host_of(address),
+                keeping,
             },
         );
+    }
+
+    #[test]
+    fn keeps_every_segment_of_a_recording_in_a_playlist_that_ends() {
+        let arguments = ffmpeg_arguments(
+            "http://provider.example/timeshift/u/p/60/2026-12-04:09-00/1.ts",
+            &Asking::default(),
+            Path::new("/tmp/x"),
+            true,
+            Keeping::Everything,
+        );
+
+        assert!(arguments
+            .windows(2)
+            .any(|pair| pair == ["-hls_list_size", "0"]));
+        assert!(arguments
+            .windows(2)
+            .any(|pair| pair == ["-hls_playlist_type", "event"]));
+        assert!(!arguments
+            .iter()
+            .any(|argument| argument.contains("delete_segments")
+                || argument.contains("omit_endlist")));
+    }
+
+    #[tokio::test]
+    async fn makes_room_by_stopping_only_channels_nobody_is_watching() {
+        let registry = LiveRegistry::new("ffmpeg".into(), "ffprobe".into(), PathBuf::from("/tmp"));
+
+        held(
+            &registry,
+            "http://provider.example/live/u/p/1.ts",
+            Duration::from_secs(30),
+            Keeping::Rolling,
+            "30",
+        )
+        .await;
+        running(&registry, "http://provider.example/live/u/p/2.ts").await;
+
+        assert_eq!(
+            registry
+                .join("http://provider.example/live/u/p/3.ts", Some(3), None)
+                .await,
+            Joined {
+                id: None,
+                others: 2
+            }
+        );
+        assert_eq!(
+            registry
+                .join("http://provider.example/live/u/p/3.ts", Some(2), None)
+                .await,
+            Joined {
+                id: None,
+                others: 1
+            }
+        );
+        assert!(!registry
+            .channels
+            .lock()
+            .await
+            .contains_key(&id_of("http://provider.example/live/u/p/1.ts")));
+    }
+
+    #[tokio::test]
+    async fn makes_room_from_the_channel_the_viewer_is_leaving_at_once() {
+        let registry = LiveRegistry::new("ffmpeg".into(), "ffprobe".into(), PathBuf::from("/tmp"));
+        let leaving = "http://provider.example/live/u/p/1.ts";
+
+        running(&registry, leaving).await;
+
+        assert_eq!(
+            registry
+                .join("http://provider.example/live/u/p/2.ts", Some(1), None)
+                .await,
+            Joined {
+                id: None,
+                others: 1
+            }
+        );
+        assert_eq!(
+            registry
+                .join(
+                    "http://provider.example/live/u/p/2.ts",
+                    Some(1),
+                    Some(leaving)
+                )
+                .await,
+            Joined {
+                id: None,
+                others: 0
+            }
+        );
+    }
+
+    #[tokio::test]
+    async fn keeps_a_recording_its_ffmpeg_has_finished_while_it_is_watched() {
+        let registry = LiveRegistry::new("ffmpeg".into(), "ffprobe".into(), PathBuf::from("/tmp"));
+        let recording = "http://provider.example/timeshift/u/p/60/2026-12-04:09-00/1.ts";
+        let live = "http://provider.example/live/u/p/1.ts";
+
+        held(
+            &registry,
+            recording,
+            Duration::ZERO,
+            Keeping::Everything,
+            "0",
+        )
+        .await;
+        held(&registry, live, Duration::ZERO, Keeping::Rolling, "0").await;
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        registry.sweep().await;
+
+        let channels = registry.channels.lock().await;
+
+        assert!(channels.contains_key(&id_of(recording)));
+        assert!(!channels.contains_key(&id_of(live)));
     }
 
     #[test]
@@ -522,6 +756,7 @@ mod tests {
             &Asking::default(),
             Path::new("/tmp/x"),
             true,
+            Keeping::Rolling,
         );
         let analyses = arguments
             .windows(2)
@@ -566,7 +801,7 @@ mod tests {
         running(&registry, address).await;
 
         assert_eq!(
-            registry.join(address).await,
+            registry.join(address, None, None).await,
             Joined {
                 id: Some(id_of(address)),
                 others: 0
@@ -585,7 +820,9 @@ mod tests {
 
         assert!(registry.channels.lock().await.is_empty());
         assert_eq!(
-            registry.join("http://provider.example/live/u/p/2.ts").await,
+            registry
+                .join("http://provider.example/live/u/p/2.ts", None, None)
+                .await,
             Joined {
                 id: None,
                 others: 0
@@ -602,14 +839,18 @@ mod tests {
         running(&registry, "http://elsewhere.example/live.ts").await;
 
         assert_eq!(
-            registry.join("http://provider.example/live/u/p/3.ts").await,
+            registry
+                .join("http://provider.example/live/u/p/3.ts", None, None)
+                .await,
             Joined {
                 id: None,
                 others: 2
             }
         );
         assert_eq!(
-            registry.join("http://quiet.example/live.ts").await,
+            registry
+                .join("http://quiet.example/live.ts", None, None)
+                .await,
             Joined {
                 id: None,
                 others: 0
@@ -631,6 +872,7 @@ mod tests {
             &Asking::default(),
             Path::new("/tmp/x"),
             true,
+            Keeping::Rolling,
         );
         let at = arguments
             .iter()
@@ -680,12 +922,19 @@ mod tests {
             referrer: None,
             proxy: Some("http://gluetun:8888".into()),
         };
-        let copied = ffmpeg_arguments("https://a.example/x.ts", &asking, Path::new("/tmp/x"), true);
+        let copied = ffmpeg_arguments(
+            "https://a.example/x.ts",
+            &asking,
+            Path::new("/tmp/x"),
+            true,
+            Keeping::Rolling,
+        );
         let encoded = ffmpeg_arguments(
             "http://tuner/auto/v5.1",
             &Asking::default(),
             Path::new("/tmp/x"),
             false,
+            Keeping::Rolling,
         );
 
         assert!(copied.windows(2).any(|pair| pair == ["-c:v", "copy"]));
@@ -702,11 +951,11 @@ mod tests {
         let registry = LiveRegistry::new("ffmpeg".into(), "ffprobe".into(), PathBuf::from("/tmp"));
 
         assert!(registry
-            .start("/etc/passwd", &Asking::default())
+            .start("/etc/passwd", &Asking::default(), Keeping::Rolling)
             .await
             .is_err());
         assert!(registry
-            .start("file:///etc/passwd", &Asking::default())
+            .start("file:///etc/passwd", &Asking::default(), Keeping::Rolling)
             .await
             .is_err());
     }

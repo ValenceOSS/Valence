@@ -8,7 +8,9 @@ import { Spinner } from '@ValenceUI/Spinner';
 import { VideoSurface } from '@ValenceUI/VideoSurface';
 import { cn } from '@ValenceUI/cn';
 import { DEFAULT_CAPTION_STYLE } from '@ValenceClient/playback/captionStyle';
+import { groupRecordingsByDay } from '@ValenceClient/live/groupRecordingsByDay';
 import { watchLiveChannel } from '@ValenceClient/live/watchLiveChannel';
+import { watchLiveRecording } from '@ValenceClient/live/watchLiveRecording';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { PlayerControls } from '@ValenceScreens/components/VideoPlayer/components/PlayerControls/PlayerControls';
 import { ChannelTags } from '@ValenceScreens/components/LiveTvPage/components/ChannelTags/ChannelTags';
@@ -17,6 +19,7 @@ import { attachShaka } from '@ValenceScreens/playback/attachShaka';
 import { readLightsQuietly } from '@ValenceScreens/library/readLightsQuietly';
 import { setLiveLights } from '@ValenceScreens/library/liveLights';
 import { say } from '@ValenceI18n/say';
+import type { LiveLeaving } from '@ValenceContracts/schemas/LiveTv';
 import type { LivePlayerProps } from './LivePlayer.types';
 
 const GIVES_UP_AFTER_MS = 20_000;
@@ -35,12 +38,18 @@ const MANIFEST = 4;
  * channel stops the last one and starts the next. A channel that is a web page is shown in a frame
  * with its own player and controls in place of Valence's.
  *
+ * An earlier programme being caught up on plays in the same place from its start, with a timeline
+ * that can be sought through in place of the live one, and when it was on beneath. Whatever it
+ * played last is named when it starts the next, so a provider that allows only one stream at once
+ * gives that stream to the next channel rather than refusing it.
+ *
  * @param channel - The channel.
  * @param onNow - What is on it now, where the guide knows.
  * @param upNext - What follows, where the guide knows.
  * @param now - The time now, in milliseconds.
  * @param onToggleFavourite - Told to keep the channel, or stop.
  * @param hasProxy - Whether streams this server is refused are tried through a proxy too.
+ * @param recording - The earlier programme being caught up on, or nothing to play the channel live.
  */
 const LivePlayer = ({
   channel,
@@ -49,6 +58,7 @@ const LivePlayer = ({
   now,
   onToggleFavourite,
   hasProxy = false,
+  recording = null,
 }: LivePlayerProps) => {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -59,6 +69,8 @@ const LivePlayer = ({
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(1);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [played, setPlayed] = useState(0);
+  const lastPlayed = useRef<LiveLeaving | null>(null);
 
   useEffect(() => {
     const noticeFullscreen = () => {
@@ -95,13 +107,26 @@ const LivePlayer = ({
     const noticePlaying = () => {
       setState('playing');
     };
+    const noticeTime = () => {
+      if (element !== null) {
+        setPlayed(element.currentTime);
+      }
+    };
 
     setState('starting');
     setWhy(null);
     setEmbedUrl(null);
+    setPlayed(0);
     element?.addEventListener('playing', noticePlaying);
+    element?.addEventListener('timeupdate', noticeTime);
 
-    void watchLiveChannel(channel.id).then(async (sent) => {
+    const leaving = lastPlayed.current;
+
+    void (
+      recording === null
+        ? watchLiveChannel(channel.id, leaving)
+        : watchLiveRecording(channel.id, recording, leaving)
+    ).then(async (sent) => {
       if (hasLeft() || element === null) {
         return;
       }
@@ -152,6 +177,10 @@ const LivePlayer = ({
       }
 
       life.detach = attached.detach;
+      lastPlayed.current =
+        recording === null
+          ? { channelId: channel.id }
+          : { channelId: channel.id, startsAt: recording.startsAt, endsAt: recording.endsAt };
       void element.play().catch(() => undefined);
     });
 
@@ -159,9 +188,10 @@ const LivePlayer = ({
       life.isGone = true;
       clearTimeout(givingUp);
       element?.removeEventListener('playing', noticePlaying);
+      element?.removeEventListener('timeupdate', noticeTime);
       void life.detach?.();
     };
-  }, [channel.id]);
+  }, [channel.id, recording]);
 
   useEffect(() => {
     let isReading = false;
@@ -193,8 +223,16 @@ const LivePlayer = ({
     };
   }, []);
 
-  const startsAt = onNow === null ? null : Date.parse(onNow.startsAt);
-  const endsAt = onNow === null ? null : Date.parse(onNow.endsAt);
+  const shown = recording ?? onNow;
+  const startsAt = shown === null ? null : Date.parse(shown.startsAt);
+  const endsAt = shown === null ? null : Date.parse(shown.endsAt);
+  const seekTo = (seconds: number) => {
+    const element = videoRef.current;
+
+    if (recording !== null && element !== null) {
+      element.currentTime = Math.max(0, seconds);
+    }
+  };
 
   return (
     <div className="flex flex-col gap-3">
@@ -242,15 +280,15 @@ const LivePlayer = ({
           )}
         >
           <PlayerControls
-            title={onNow?.title ?? channel.name}
-            isLive
-            {...(onNow === null
+            title={shown?.title ?? channel.name}
+            isLive={recording === null}
+            {...(recording !== null || onNow === null
               ? {}
               : {
                   liveDetail: `${liveClockTime(onNow.startsAt)} – ${liveClockTime(onNow.endsAt)}`,
                 })}
             isPlaying={isPlaying}
-            position={startsAt === null ? 0 : (now - startsAt) / 1000}
+            position={recording !== null ? played : startsAt === null ? 0 : (now - startsAt) / 1000}
             duration={startsAt === null || endsAt === null ? 0 : (endsAt - startsAt) / 1000}
             volume={volume}
             boost={1}
@@ -272,8 +310,10 @@ const LivePlayer = ({
                 void (element.paused ? element.play() : Promise.resolve(element.pause()));
               }
             }}
-            onSeek={() => undefined}
-            onSkip={() => undefined}
+            onSeek={seekTo}
+            onSkip={(seconds) => {
+              seekTo(played + seconds);
+            }}
             onPlaybackRateChange={() => undefined}
             onSubtitleChange={() => undefined}
             onAudioChange={() => undefined}
@@ -326,12 +366,21 @@ const LivePlayer = ({
             <ChannelTags channel={channel} hasProxy={hasProxy} />
           </span>
           <h1 className="truncate text-xl font-semibold text-text">
-            {onNow?.title ?? channelTagsOf(channel.name).name}
+            {shown?.title ?? channelTagsOf(channel.name).name}
           </h1>
-          {onNow?.description === null || onNow === null ? null : (
-            <p className="line-clamp-2 text-sm text-text-muted">{onNow.description}</p>
+          {recording === null ? null : (
+            <span className="text-xs text-text-muted">
+              {say('screens.liveTvPage.dayStartToEnd', {
+                day: groupRecordingsByDay([recording], now)[0]?.day ?? '',
+                start: liveClockTime(recording.startsAt),
+                end: liveClockTime(recording.endsAt),
+              })}
+            </span>
           )}
-          {upNext === null ? null : (
+          {shown?.description === null || shown === null ? null : (
+            <p className="line-clamp-2 text-sm text-text-muted">{shown.description}</p>
+          )}
+          {upNext === null || recording !== null ? null : (
             <span className="text-xs text-text-muted">
               {say('screens.liveTvPage.nextTimeTitle', {
                 time: liveClockTime(upNext.startsAt),

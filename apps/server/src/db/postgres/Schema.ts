@@ -16,6 +16,7 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
 import type { Said } from '@ValenceI18n/SaidSchema';
+import type { XtreamSettings } from '@ValenceServer/live/XtreamSettings';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
 import type { SongRules, TitleRules } from '@ValenceContracts/schemas/SmartRules';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
@@ -2390,6 +2391,7 @@ const liveSource = pgTable('live_source', {
   channelCount: integer('channelCount').notNull().default(0),
   refreshedAt: timestamp('refreshedAt'),
   problem: jsonb('problem').$type<Said>(),
+  xtream: jsonb('xtream').$type<XtreamSettings>(),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
 });
 
@@ -2412,6 +2414,8 @@ const liveChannel = pgTable(
     health: text('health'),
     route: text('route'),
     checkedAt: timestamp('checkedAt'),
+    adult: boolean('adult').notNull().default(false),
+    archiveDays: integer('archiveDays'),
   },
   (table) => [index('live_channel_source_idx').on(table.sourceId, table.position)],
 );

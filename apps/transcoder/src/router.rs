@@ -3743,6 +3743,9 @@ struct StartLiveRequest {
     referrer: Option<String>,
     #[serde(default)]
     proxy: Option<String>,
+    /// Whether every segment is kept, for a recording caught up on, rather than the last few.
+    #[serde(default)]
+    keeps_everything: bool,
 }
 
 /// The channel that was started or joined.
@@ -3761,7 +3764,18 @@ async fn start_live(
         proxy: request.proxy,
     };
 
-    match state.registry.live().start(&request.address, &asking).await {
+    let keeping = if request.keeps_everything {
+        crate::live::Keeping::Everything
+    } else {
+        crate::live::Keeping::Rolling
+    };
+
+    match state
+        .registry
+        .live()
+        .start(&request.address, &asking, keeping)
+        .await
+    {
         Ok(id) => Json(StartedLive { id }).into_response(),
         Err(crate::live::LiveError::NotAStream) => {
             error(StatusCode::BAD_REQUEST, "That is not a network stream.")
@@ -3776,8 +3790,15 @@ async fn start_live(
 
 /// What joining a live channel asks for.
 #[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
 struct JoinLiveRequest {
     address: String,
+    /// How many streams the provider allows at once, where it says, so room is made for another.
+    #[serde(default)]
+    room_for: Option<usize>,
+    /// The address of the channel the viewer is leaving, which is stopped first where room is needed.
+    #[serde(default)]
+    leaving: Option<String>,
 }
 
 /// The channel that was joined, if it was running, and how many others run from its host.
@@ -3791,7 +3812,15 @@ async fn join_live(
     State(state): State<AppState>,
     Json(request): Json<JoinLiveRequest>,
 ) -> Json<JoinedLive> {
-    let joined = state.registry.live().join(&request.address).await;
+    let joined = state
+        .registry
+        .live()
+        .join(
+            &request.address,
+            request.room_for,
+            request.leaving.as_deref(),
+        )
+        .await;
 
     Json(JoinedLive {
         id: joined.id,

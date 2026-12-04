@@ -444,9 +444,18 @@ type Transcoder = {
   readSessionFile: (sessionId: string, name: string) => Promise<TranscoderStreamedFile | null>;
   startLive?: (
     address: string,
-    asking: { userAgent: string | null; referrer: string | null; proxy: string | null },
+    asking: {
+      userAgent: string | null;
+      referrer: string | null;
+      proxy: string | null;
+      keepsEverything?: boolean;
+    },
   ) => Promise<string | null>;
-  joinLive?: (address: string) => Promise<LiveJoined | null>;
+  joinLive?: (
+    address: string,
+    roomFor?: number | null,
+    leaving?: string | null,
+  ) => Promise<LiveJoined | null>;
   readLiveFile?: (liveId: string, name: string) => Promise<TranscoderStreamedFile | null>;
   locateSessionFile?: (sessionId: string, name: string) => Promise<LocatedSessionFile | null>;
   readFile: (path: string, range: string | null) => Promise<TranscoderStreamedFile | null>;
@@ -984,11 +993,15 @@ const createTranscoderClient = ({
       return read.success ? read.data.id : null;
     },
 
-    joinLive: async (address) => {
+    joinLive: async (address, roomFor = null, leaving = null) => {
       const response = await call2(`${origin}/live/join`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ address }),
+        body: JSON.stringify({
+          address,
+          ...(roomFor === null ? {} : { roomFor }),
+          ...(leaving === null ? {} : { leaving }),
+        }),
       }).catch(() => null);
       const read = LiveJoinedSchema.safeParse(response?.ok === true ? await response.json() : null);
 

@@ -261,6 +261,16 @@ const ENGLISH = {
   'client.library.useLibraryFilters.channelLayout': 'Channel layout',
   'client.library.useLibraryFilters.holiday': 'Holiday',
   'client.library.whereItFalls.sSeasonNumberEEpisodeNumber': 'S{seasonNumber} · E{episodeNumber}  ',
+  'client.live.describeXtreamAccount.active': 'Account active',
+  'client.live.describeXtreamAccount.activeUntilDate': 'Active until {date}',
+  'client.live.describeXtreamAccount.count.streamsAtOnce.one': '{count} stream at once',
+  'client.live.describeXtreamAccount.count.streamsAtOnce.other': '{count} streams at once',
+  'client.live.describeXtreamAccount.count.streamsInUse.one': '{inUse} of {count} stream in use',
+  'client.live.describeXtreamAccount.count.streamsInUse.other': '{inUse} of {count} streams in use',
+  'client.live.describeXtreamAccount.disabled': 'Disabled by the provider',
+  'client.live.describeXtreamAccount.expired': 'Account expired',
+  'client.live.describeXtreamAccount.expiredOnDate': 'Expired on {date}',
+  'client.live.describeXtreamAccount.unknown': 'Account state unknown',
   'client.music.crossfadeChoices.crossfade': 'Crossfade',
   'client.music.crossfadeChoices.eachSongStartsAsTheLast': 'Each song starts as the last one ends',
   'client.music.crossfadeChoices.secondsSeconds': '{seconds} seconds',
@@ -2429,6 +2439,10 @@ const ENGLISH = {
   'error.linking.yourServerMayNotFindSubtitlesHere':
     'This server doesn’t let yours find subtitles for its titles.',
   'error.listening.noSuchTrackInThatBook': 'No such track in that book.',
+  'error.live.count.allStreamsAreInUse.one':
+    'The provider’s only stream is in use on another channel. Stop watching that one to watch this.',
+  'error.live.count.allStreamsAreInUse.other':
+    'All {count} of the provider’s streams are in use on other channels. Stop watching one of them to watch this.',
   'error.live.everyStreamMayBeInUse':
     'The provider refused another stream. Every stream it allows may already be in use on other channels, so this one may play once nobody is watching one of those.',
   'error.live.iptvOrgCouldNotBeReached': 'iptv-org couldn’t be reached.',
@@ -2437,10 +2451,15 @@ const ENGLISH = {
   'error.live.thatAddressCannotBeRead': 'That address isn’t one Valence can read.',
   'error.live.thatChannelCouldNotBeStarted': 'That channel couldn’t be started.',
   'error.live.thatChannelHasNoLogo': 'That channel has no logo.',
+  'error.live.thatChannelHasNothingToCatchUpOn': 'That channel has nothing to catch up on.',
+  'error.live.thatChannelIsForAdults':
+    'That channel is for adults, and this profile has an age limit.',
   'error.live.thatIsNotAStream': 'The address answered with a web page rather than a stream.',
   'error.live.thatLinkHasRunOut': 'That stream link has run out. Start the channel again.',
   'error.live.thatPageWillNotBeShownHere':
     'That page does not allow other sites to show it, so it cannot be played here.',
+  'error.live.thatProgrammeCannotBeCaughtUpOn':
+    'That programme can’t be caught up on. The provider may no longer keep it.',
   'error.live.theBroadcasterRefusedIt':
     'The broadcaster refused to send it to this server. It’s most likely geo-blocked; a live TV proxy in its country can play it.',
   'error.live.theStreamDidNotAnswer':
@@ -5547,12 +5566,23 @@ const ENGLISH = {
     'A web page with its own player, such as an embed link. It is shown as it is, with its own controls.',
   'screens.adminArea.liveTvPanel.byCategory': 'By category',
   'screens.adminArea.liveTvPanel.byCountry': 'By country',
+  'screens.adminArea.liveTvPanel.categories': 'Categories…',
   'screens.adminArea.liveTvPanel.channels': 'Channels',
+  'screens.adminArea.liveTvPanel.channelsForAdults': '{channels} · for adults',
+  'screens.adminArea.liveTvPanel.channelsFromCategories': '{channels} from {categories}',
   'screens.adminArea.liveTvPanel.chooseAPlaylist': 'Choose a playlist',
+  'screens.adminArea.liveTvPanel.chooseAtLeastOneCategory': 'Choose at least one category.',
+  'screens.adminArea.liveTvPanel.chooseCategories': 'Choose categories',
+  'screens.adminArea.liveTvPanel.count.categories.one': '{count} category',
+  'screens.adminArea.liveTvPanel.count.categories.other': '{count} categories',
   'screens.adminArea.liveTvPanel.edit': 'Edit…',
   'screens.adminArea.liveTvPanel.embeddedPage': 'Embedded page',
+  'screens.adminArea.liveTvPanel.everyCategoryShown': 'Every category shown',
   'screens.adminArea.liveTvPanel.fillInANameAndAnAddress':
     'Give it a name and a working address, or choose a playlist.',
+  'screens.adminArea.liveTvPanel.fillInTheServerAndAccount':
+    'Fill in the server address, username and password.',
+  'screens.adminArea.liveTvPanel.findACategory': 'Find a category',
   'screens.adminArea.liveTvPanel.freeGuidesThatCoverManyChannels':
     'Free guides that cover many channels in free playlists. Add several; each fills in what the others miss.',
   'screens.adminArea.liveTvPanel.guideAddresses': 'Guide addresses',
@@ -5564,8 +5594,11 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.iptvOrgName': 'iptv-org · {name}',
   'screens.adminArea.liveTvPanel.itsChannelsAndGuideGoWithIt':
     'Its channels and guide go with it, and so does anyone’s favourite of those channels.',
+  'screens.adminArea.liveTvPanel.leaveEmptyToKeepThePassword':
+    'Leave empty to keep the current password.',
   'screens.adminArea.liveTvPanel.leftEmptyItIsNamedForYou': 'Left empty, it’s named for you.',
   'screens.adminArea.liveTvPanel.logoAddressOptional': 'Logo address (optional)',
+  'screens.adminArea.liveTvPanel.noCategoryMatches': 'No category matches that.',
   'screens.adminArea.liveTvPanel.noSourcesYet':
     'No live TV yet. Add a stream, a playlist, a tuner or a playlist from iptv-org.',
   'screens.adminArea.liveTvPanel.oneOrMoreXmltvGuides':
@@ -5580,7 +5613,10 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.removeThisSource': 'Remove this source?',
   'screens.adminArea.liveTvPanel.samsungTvPlusGuide': 'Samsung TV Plus guide',
   'screens.adminArea.liveTvPanel.scanNow': 'Scan now',
+  'screens.adminArea.liveTvPanel.signedInAsUsername': 'Signed in as {username}',
   'screens.adminArea.liveTvPanel.streamAddress': 'Stream address',
+  'screens.adminArea.liveTvPanel.theAddressYourProviderGaveYou':
+    'The address your provider gave you, such as http://example.com:8080. A playlist link with the account in it works too.',
   'screens.adminArea.liveTvPanel.theHdHomeRunsAddress':
     'The HDHomeRun’s address on your network, such as http://192.168.1.50.',
   'screens.adminArea.liveTvPanel.thoseAreNotAllAddresses':
@@ -5592,6 +5628,7 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.ukGuideEpgShare': 'UK guide · epgshare01',
   'screens.adminArea.liveTvPanel.uploadAChannelPicture': 'Upload a channel picture',
   'screens.adminArea.liveTvPanel.whatToAdd': 'What to add',
+  'screens.adminArea.liveTvPanel.xtream': 'Xtream',
   'screens.adminArea.matchPicker.forgetTheCorrection': 'Remove correction',
   'screens.adminArea.matchPicker.searchForAFilm': 'Search for a film',
   'screens.adminArea.matchPicker.searchForASeries': 'Search for a series',
@@ -8349,11 +8386,14 @@ const ENGLISH = {
   'screens.libraryBrowser.readingYourLibrary': 'Loading your library',
   'screens.libraryBrowser.thisServerHasNoFilmsOr': 'This server has no films or programmes yet.',
   'screens.liveTvPage.allChannels': 'All channels',
+  'screens.liveTvPage.backToLive': 'Back to live',
   'screens.liveTvPage.blockedEvenThroughTheVpn': 'Blocked, even through the VPN',
   'screens.liveTvPage.blockedHere': 'Blocked here',
   'screens.liveTvPage.blockedOutsideSomeCountries':
     'Only plays in some countries, and the playlist doesn’t say which.',
+  'screens.liveTvPage.catchUp': 'Catch up',
   'screens.liveTvPage.channel': 'Channel',
+  'screens.liveTvPage.dayStartToEnd': '{day}, {start} – {end}',
   'screens.liveTvPage.findAChannel': 'Find a channel',
   'screens.liveTvPage.geoBlocked': 'Geo-blocked',
   'screens.liveTvPage.geoBlockedCountry': 'Geo-blocked · {country}',
@@ -8379,6 +8419,7 @@ const ENGLISH = {
     'You haven’t added any favourite channels yet. Star one to find it here.',
   'screens.liveTvPage.noLiveChannelsYet': 'No live TV channels yet',
   'screens.liveTvPage.notAllDay': 'Not 24/7',
+  'screens.liveTvPage.nothingToCatchUpOnYet': 'Nothing to catch up on yet.',
   'screens.liveTvPage.notWorking': 'Not working',
   'screens.liveTvPage.offAir': 'Off air',
   'screens.liveTvPage.onAir': 'On air',
@@ -10212,10 +10253,22 @@ const ENGLISH = {
   'server.library.withRottenTomatoes.oMDbAnsweredImdbIdWithAnError':
     'OMDb returned an error for {imdbId}',
   'server.library.withRottenTomatoes.oMDbCouldNotBeReachedFor': 'Couldn’t reach OMDb for {imdbId}',
+  'server.live.theAccountHasExpired':
+    'The provider says this account has expired. Its channels stay as they were until it’s renewed and read again.',
+  'server.live.theAccountIsDisabled':
+    'The provider says this account is disabled. Its channels stay as they were until it’s turned back on and read again.',
   'server.live.theGuideCouldNotBeRead':
     'The guide couldn’t be read, so the channels show without what’s on.',
   'server.live.thePlaylistCouldNotBeRead': 'The playlist couldn’t be read.',
   'server.live.thePlaylistHasNoChannels': 'The playlist has no channels in it.',
+  'server.live.theProviderCouldNotBeReached':
+    'The provider’s server didn’t answer. Check its address, or try again later.',
+  'server.live.theProviderRefusedTheLogin':
+    'The provider didn’t accept that username and password.',
+  'server.live.theProvidersChannelsCouldNotBeRead':
+    'The provider’s list of channels couldn’t be read.',
+  'server.live.theProvidersRecordingsCouldNotBeRead':
+    'The provider’s list of programmes to catch up on couldn’t be read.',
   'server.live.theTunerCouldNotBeReached': 'The tuner couldn’t be reached.',
   'server.logging.describeFailure.itFailedAndSaidNothingAbout':
     'It failed without giving a reason.',

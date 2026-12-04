@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Bin as BinFilledIcon,
   Calendar as CalendarFilledIcon,
+  ListCheck as ListCheckFilledIcon,
   Pen as PenFilledIcon,
   Plus as PlusFilledIcon,
   RefreshCw as RefreshCwFilledIcon,
@@ -22,6 +23,8 @@ import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { EditLiveSourceDialog } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/EditLiveSourceDialog/EditLiveSourceDialog';
 import { LiveGuideDialog } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/LiveGuideDialog/LiveGuideDialog';
 import { AddLiveSourceDialog } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/AddLiveSourceDialog/AddLiveSourceDialog';
+import { XtreamAccountLine } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamAccountLine/XtreamAccountLine';
+import { XtreamCategoriesDialog } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamCategoriesDialog/XtreamCategoriesDialog';
 import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
 import { PanelCard } from '@ValenceUI/PanelCard';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
@@ -37,13 +40,15 @@ const KIND_NAMES: Readonly<Record<LiveSourceKind, string>> = {
   playlistFile: say('screens.adminArea.liveTvPanel.playlistFile'),
   tuner: say('screens.adminArea.liveTvPanel.tuner'),
   embed: say('screens.adminArea.liveTvPanel.embeddedPage'),
+  xtream: say('screens.adminArea.liveTvPanel.xtream'),
 };
 
 /**
- * The live TV sources this server plays from — single streams, embedded pages, playlists and
- * tuners — each with
- * how many channels it gave when it was last read, when that was, and anything wrong with it, and
- * ways to add one, read one again now, or remove one with its channels and guide.
+ * The live TV sources this server plays from — single streams, embedded pages, playlists, Xtream
+ * accounts and tuners — each with how many channels it gave when it was last read, when that was,
+ * and anything wrong with it, and ways to add one, read one again now, or remove one with its
+ * channels and guide. An Xtream account also shows its state as the provider last gave it, and
+ * which of the provider's categories it brings in can be chosen again.
  */
 const LiveTvPanel = () => {
   const cache = useQueryClient();
@@ -53,6 +58,7 @@ const LiveTvPanel = () => {
   const [reading, setReading] = useState<string | null>(null);
   const [guiding, setGuiding] = useState<LiveSource | null>(null);
   const [editing, setEditing] = useState<LiveSource | null>(null);
+  const [choosing, setChoosing] = useState<LiveSource | null>(null);
 
   const reread = () => cache.invalidateQueries({ queryKey: liveQueries.key });
 
@@ -71,6 +77,7 @@ const LiveTvPanel = () => {
           {row.original.address === null ? null : (
             <span className="truncate text-xs text-text-muted">{row.original.address}</span>
           )}
+          {row.original.kind === 'xtream' ? <XtreamAccountLine source={row.original} /> : null}
           {row.original.problem === null ? null : (
             <span className="text-xs text-danger">{sayAgain(row.original.problem)}</span>
           )}
@@ -137,6 +144,18 @@ const LiveTvPanel = () => {
                 setEditing(item);
               },
             },
+            ...(item.kind === 'xtream'
+              ? [
+                  {
+                    id: 'categories',
+                    label: say('screens.adminArea.liveTvPanel.categories'),
+                    icon: <Icon of={ListCheckFilledIcon} size={15} />,
+                    onChoose: () => {
+                      setChoosing(item);
+                    },
+                  },
+                ]
+              : []),
             {
               id: 'guide',
               label: say('screens.adminArea.liveTvPanel.tvGuide'),
@@ -213,6 +232,16 @@ const LiveTvPanel = () => {
         source={editing}
         onClose={() => {
           setEditing(null);
+        }}
+        onChanged={() => {
+          void reread();
+        }}
+      />
+
+      <XtreamCategoriesDialog
+        source={choosing}
+        onClose={() => {
+          setChoosing(null);
         }}
         onChanged={() => {
           void reread();

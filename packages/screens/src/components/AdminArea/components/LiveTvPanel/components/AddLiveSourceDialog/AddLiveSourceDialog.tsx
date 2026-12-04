@@ -15,29 +15,49 @@ import { SelectField } from '@ValenceUI/SelectField';
 import { Spinner } from '@ValenceUI/Spinner';
 import { TextField } from '@ValenceUI/TextField';
 import { notify } from '@ValenceUI/notify';
+import { accountInXtreamLink } from '@ValenceClient/live/accountInXtreamLink';
 import { addLiveSource } from '@ValenceClient/live/addLiveSource';
 import { changeLiveSourcePicture } from '@ValenceClient/live/changeLiveSourcePicture';
+import { describeXtreamAccount } from '@ValenceClient/live/describeXtreamAccount';
+import { readXtreamCategories } from '@ValenceClient/live/readXtreamCategories';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
-import { NewLiveSourceSchema } from '@ValenceContracts/schemas/LiveTv';
+import { NewLiveSourceSchema, XtreamLoginSchema } from '@ValenceContracts/schemas/LiveTv';
 import { GuideSuggestions } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/GuideSuggestions/GuideSuggestions';
+import { XtreamCategoryPicker } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamCategoryPicker/XtreamCategoryPicker';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { say } from '@ValenceI18n/say';
+import type { XtreamCategories } from '@ValenceContracts/schemas/LiveTv';
 import type { AddLiveSourceDialogProps } from './AddLiveSourceDialog.types';
 
-type Way = 'stream' | 'embed' | 'playlistUrl' | 'playlistFile' | 'tuner' | 'iptvOrg';
+type Way = 'stream' | 'embed' | 'playlistUrl' | 'playlistFile' | 'xtream' | 'tuner' | 'iptvOrg';
 
 const WAYS: readonly { id: Way; label: string }[] = [
   { id: 'stream', label: say('screens.adminArea.liveTvPanel.oneStream') },
   { id: 'embed', label: say('screens.adminArea.liveTvPanel.embeddedPage') },
   { id: 'playlistUrl', label: say('screens.adminArea.liveTvPanel.playlistAddress') },
   { id: 'playlistFile', label: say('screens.adminArea.liveTvPanel.playlistFile') },
+  { id: 'xtream', label: say('screens.adminArea.liveTvPanel.xtream') },
   { id: 'tuner', label: say('screens.adminArea.liveTvPanel.tuner') },
   { id: 'iptvOrg', label: say('screens.adminArea.liveTvPanel.iptvOrg') },
 ];
 
 /**
- * Whether a choice of way in is one of the six on offer.
+ * The name a provider's source is given where none is typed: its server's host.
+ *
+ * @param address - The server's address as typed.
+ * @returns The host, or the address as typed where it is no address.
+ */
+const hostOf = (address: string): string => {
+  try {
+    return new URL(address.trim()).hostname;
+  } catch {
+    return address.trim();
+  }
+};
+
+/**
+ * Whether a choice of way in is one of the seven on offer.
  *
  * @param id - The choice.
  * @returns Whether it is a way in.
@@ -45,11 +65,17 @@ const WAYS: readonly { id: Way; label: string }[] = [
 const isWay = (id: string): id is Way => WAYS.some((way) => way.id === id);
 
 /**
- * Adds a live TV source, one of six ways: a single stream by its address, such as a sports
- * channel's; a web page whose own player is shown in a frame; a playlist of channels by address, or uploaded as a file; an HDHomeRun tuner on the
- * network; or a country's or category's playlist from iptv-org, picked from a list. A guide's
- * address can go with any of them, and a single stream or page can be given a picture for its logo.
- * The source's channels are read as it is added, and anything wrong is said before the dialog closes.
+ * Adds a live TV source, one of seven ways: a single stream by its address, such as a sports
+ * channel's; a web page whose own player is shown in a frame; a playlist of channels by address, or
+ * uploaded as a file; an Xtream provider's account; an HDHomeRun tuner on the network; or a
+ * country's or category's playlist from iptv-org, picked from a list. A guide's address can go with
+ * any but an Xtream account, which brings the provider's own, and a single stream or page can be
+ * given a picture for its logo. The source's channels are read as it is added, and anything wrong
+ * is said before the dialog closes.
+ *
+ * An Xtream account is added in two steps. The provider is signed in to first and its categories
+ * listed, and only the categories ticked are brought in, since a provider's tens of thousands of
+ * channels would swamp the guide. Changing the server or the account goes back to the first step.
  *
  * @param isOpen - Whether the dialog is raised.
  * @param onClose - Told to lower it.
@@ -65,6 +91,10 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
   const [picture, setPicture] = useState<File | null>(null);
   const [iptvBy, setIptvBy] = useState<'country' | 'category'>('country');
   const [iptvPick, setIptvPick] = useState('');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [xtream, setXtream] = useState<XtreamCategories | null>(null);
+  const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
   const [problem, setProblem] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const catalogue = useQuery({ ...liveQueries.iptvOrg(), enabled: isOpen && way === 'iptvOrg' });
@@ -89,8 +119,54 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
     setPlaylist(null);
     setPicture(null);
     setIptvPick('');
+    setUsername('');
+    setPassword('');
+    setXtream(null);
+    setChosen(new Set());
     setProblem(null);
     onClose();
+  };
+
+  const signInAgain = () => {
+    setXtream(null);
+    setChosen(new Set());
+  };
+
+  const readCategories = () => {
+    const linked = accountInXtreamLink(address);
+    const signingInAs =
+      username.trim() === '' && password === '' && linked !== null
+        ? linked
+        : { username: username.trim(), password };
+
+    setUsername(signingInAs.username);
+    setPassword(signingInAs.password);
+
+    const login = XtreamLoginSchema.safeParse({ address: address.trim(), ...signingInAs });
+
+    if (!login.success) {
+      setProblem(say('screens.adminArea.liveTvPanel.fillInTheServerAndAccount'));
+
+      return;
+    }
+
+    setIsSaving(true);
+    setProblem(null);
+
+    void readXtreamCategories(login.data)
+      .then((sent) => {
+        if (sent.refusal !== null || sent.value === null) {
+          setProblem(failureOfRefusal(sent.refusal) ?? say('common.thatCouldNotBeRead'));
+
+          return;
+        }
+
+        setXtream(sent.value);
+        setChosen(new Set());
+      })
+      .finally(() => {
+        setIsSaving(false);
+      });
   };
 
   const asked = () => {
@@ -117,6 +193,15 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
           playlist: playlist?.text ?? '',
           guideUrl: guide,
         };
+      case 'xtream':
+        return {
+          kind: 'xtream',
+          name: named === '' ? hostOf(address) : named,
+          address: address.trim(),
+          username: username.trim(),
+          password,
+          categoryIds: xtream === null || xtream.categories.length === 0 ? null : [...chosen],
+        };
       case 'iptvOrg':
         return {
           kind: 'playlistUrl',
@@ -131,10 +216,26 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
   };
 
   const save = () => {
+    if (way === 'xtream' && xtream === null) {
+      readCategories();
+
+      return;
+    }
+
+    if (way === 'xtream' && xtream !== null && xtream.categories.length > 0 && chosen.size === 0) {
+      setProblem(say('screens.adminArea.liveTvPanel.chooseAtLeastOneCategory'));
+
+      return;
+    }
+
     const parsed = NewLiveSourceSchema.safeParse(asked());
 
     if (!parsed.success) {
-      setProblem(say('screens.adminArea.liveTvPanel.fillInANameAndAnAddress'));
+      setProblem(
+        way === 'xtream'
+          ? say('screens.adminArea.liveTvPanel.fillInTheServerAndAccount')
+          : say('screens.adminArea.liveTvPanel.fillInANameAndAnAddress'),
+      );
 
       return;
     }
@@ -210,10 +311,64 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
               label={say('common.name')}
               value={name}
               onValueChange={setName}
-              {...(way === 'playlistFile' || way === 'iptvOrg'
+              {...(way === 'playlistFile' || way === 'iptvOrg' || way === 'xtream'
                 ? { description: say('screens.adminArea.liveTvPanel.leftEmptyItIsNamedForYou') }
                 : {})}
             />
+
+            {way === 'xtream' && xtream === null ? (
+              <>
+                <TextField
+                  label={say('common.serverAddress')}
+                  value={address}
+                  onValueChange={setAddress}
+                  type="url"
+                  description={say('screens.adminArea.liveTvPanel.theAddressYourProviderGaveYou')}
+                />
+                <TextField
+                  label={say('common.username')}
+                  value={username}
+                  onValueChange={setUsername}
+                  autoComplete="off"
+                />
+                <TextField
+                  label={say('common.password')}
+                  value={password}
+                  onValueChange={setPassword}
+                  type="password"
+                  autoComplete="new-password"
+                />
+              </>
+            ) : null}
+
+            {way === 'xtream' && xtream !== null ? (
+              <div className="flex flex-col gap-4">
+                <div className="flex items-start justify-between gap-3">
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="truncate text-sm font-medium text-text">
+                      {say('screens.adminArea.liveTvPanel.signedInAsUsername', {
+                        username: username.trim(),
+                      })}
+                    </span>
+                    <span className="text-xs text-text-muted">
+                      {describeXtreamAccount(xtream.account)}
+                    </span>
+                  </span>
+                  <Button variant="ghost" size="sm" onClick={signInAgain} disabled={isSaving}>
+                    {say('common.change')}
+                  </Button>
+                </div>
+                <XtreamCategoryPicker
+                  categories={xtream.categories}
+                  chosen={chosen}
+                  onChange={(next) => {
+                    setChosen(next);
+                    setProblem(null);
+                  }}
+                  isDisabled={isSaving}
+                />
+              </div>
+            ) : null}
 
             {way === 'stream' || way === 'embed' || way === 'playlistUrl' || way === 'tuner' ? (
               <TextField
@@ -324,18 +479,22 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
               )
             ) : null}
 
-            <TextField
-              label={say('screens.adminArea.liveTvPanel.guideAddressOptional')}
-              value={guideUrl}
-              onValueChange={setGuideUrl}
-              description={say('screens.adminArea.liveTvPanel.anXmltvGuideSaysWhatsOn')}
-            />
-            <GuideSuggestions
-              chosen={guideUrl}
-              onAdd={(address) => {
-                setGuideUrl((was) => `${was.trim()} ${address}`.trim());
-              }}
-            />
+            {way === 'xtream' ? null : (
+              <>
+                <TextField
+                  label={say('screens.adminArea.liveTvPanel.guideAddressOptional')}
+                  value={guideUrl}
+                  onValueChange={setGuideUrl}
+                  description={say('screens.adminArea.liveTvPanel.anXmltvGuideSaysWhatsOn')}
+                />
+                <GuideSuggestions
+                  chosen={guideUrl}
+                  onAdd={(address) => {
+                    setGuideUrl((was) => `${was.trim()} ${address}`.trim());
+                  }}
+                />
+              </>
+            )}
 
             {problem === null ? null : (
               <p role="alert" className="text-sm text-danger">
@@ -348,7 +507,10 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
         <DialogFooter
           dismiss={{ onChoose: close }}
           confirm={{
-            label: say('common.add'),
+            label:
+              way === 'xtream' && xtream === null
+                ? say('screens.adminArea.liveTvPanel.chooseCategories')
+                : say('common.add'),
             isSubmit: true,
             isLoading: isSaving,
           }}

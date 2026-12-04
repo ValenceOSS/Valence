@@ -12,6 +12,7 @@ import { onNowAndNext } from '@ValenceClient/live/onNowAndNext';
 import { LIVE_SHOWING } from '@ValenceClient/live/LIVE_SHOWING';
 import { useLiveWindow } from '@ValenceClient/live/useLiveWindow';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
+import { CatchUpList } from '@ValenceScreens/components/LiveTvPage/components/CatchUpList/CatchUpList';
 import { LiveGuideGrid } from '@ValenceScreens/components/LiveTvPage/components/LiveGuideGrid/LiveGuideGrid';
 import { LivePlayer } from '@ValenceScreens/components/LiveTvPage/components/LivePlayer/LivePlayer';
 import { readLastChannel, saveLastChannel } from '@ValenceScreens/live/lastChannelPreference';
@@ -21,6 +22,7 @@ import { LiveChannelTable } from '@ValenceScreens/components/LiveTvPage/componen
 import { readLiveView, saveLiveView } from '@ValenceScreens/live/liveViewPreference';
 import { PanelCard } from '@ValenceUI/PanelCard';
 import { say } from '@ValenceI18n/say';
+import type { LiveRecording } from '@ValenceContracts/schemas/LiveTv';
 
 const { all: ALL, favourites: FAVOURITES, onAir: ON_AIR } = LIVE_SHOWING;
 
@@ -37,7 +39,9 @@ const failedToKeep = () => {
  * device — the guide of every channel over the next few hours, which can be searched loosely — `cb` finds CBBC,
  * best matches first — narrowed to favourites or to one group of channels, and from which any
  * channel is played. The channel last watched on this
- * device plays to begin with, or else the first favourite, or else the first channel.
+ * device plays to begin with, or else the first favourite, or else the first channel. A channel
+ * whose provider keeps its earlier programmes lists them under the player to catch up on; choosing
+ * another channel goes back to live.
  */
 const LiveTvPage = () => {
   const { from, until, now } = useLiveWindow();
@@ -47,6 +51,10 @@ const LiveTvPage = () => {
   const [showing, setShowing] = useState<string>(ALL);
   const [search, setSearch] = useState('');
   const [view, setView] = useState(readLiveView);
+  const [caughtUp, setCaughtUp] = useState<{
+    channelId: string;
+    recording: LiveRecording;
+  } | null>(null);
 
   const channels = guide.data?.channels ?? [];
   const chosen =
@@ -59,6 +67,8 @@ const LiveTvPage = () => {
   );
   const shown = narrowLiveChannels(channels, showing, search);
   const { onNow, upNext } = onNowAndNext(guide.data?.programmes ?? [], chosen?.id ?? null, now);
+  const recording =
+    caughtUp !== null && caughtUp.channelId === chosen?.id ? caughtUp.recording : null;
   const toggleFavourite = useKeepLiveChannel(failedToKeep);
 
   if (guide.isError) {
@@ -100,7 +110,24 @@ const LiveTvPage = () => {
             toggleFavourite(chosen);
           }}
           hasProxy={guide.data.hasProxy}
+          recording={recording}
         />
+        {chosen.archiveDays === null ? null : (
+          <div className="mt-6">
+            <CatchUpList
+              channel={chosen}
+              now={now}
+              playing={recording}
+              onPlay={(next) => {
+                setCaughtUp({ channelId: chosen.id, recording: next });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onBackToLive={() => {
+                setCaughtUp(null);
+              }}
+            />
+          </div>
+        )}
       </div>
 
       <div className="rounded-2xl bg-[var(--frame-panel)] [--card-shell:var(--frame-card)]">
