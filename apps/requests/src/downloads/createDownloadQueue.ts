@@ -593,6 +593,7 @@ const createDownloadQueue = ({
                 )
               : saying('requests.downloads.downloadQueue.thatDownloadClientIsNotSet'),
           problemCode: null,
+          isTheRelease: false,
         };
       }
 
@@ -603,6 +604,7 @@ const createDownloadQueue = ({
             protocol: read.protocol,
           }),
           problemCode: null,
+          isTheRelease: false,
         };
       }
 
@@ -612,6 +614,7 @@ const createDownloadQueue = ({
         return {
           refused: saying('requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent'),
           problemCode: null,
+          isTheRelease: true,
         };
       }
 
@@ -621,10 +624,11 @@ const createDownloadQueue = ({
           : await fetchRelease(read.indexerId, read.url);
       } catch (error) {
         return error instanceof IndexerFailure
-          ? { refused: error.said, problemCode: error.problemCode }
+          ? { refused: error.said, problemCode: error.problemCode, isTheRelease: true }
           : {
               refused: saying('requests.app.theReleaseCouldNotBeFetched'),
               problemCode: null,
+              isTheRelease: true,
             };
       }
 
@@ -632,6 +636,7 @@ const createDownloadQueue = ({
         return {
           refused: saying('requests.downloads.downloadQueue.theIndexerThatFoundItIs'),
           problemCode: null,
+          isTheRelease: true,
         };
       }
 
@@ -643,8 +648,8 @@ const createDownloadQueue = ({
           .add(file, read.title, client.categories[categoryKindOf(read.libraryKind)]);
       } catch (error) {
         return error instanceof DownloadClientFailure
-          ? { refused: error.said, problemCode: error.problemCode }
-          : { refused: UNASKABLE, problemCode: null };
+          ? { refused: error.said, problemCode: error.problemCode, isTheRelease: false }
+          : { refused: UNASKABLE, problemCode: null, isTheRelease: false };
       }
 
       const at = now().toISOString();

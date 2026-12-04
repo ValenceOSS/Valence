@@ -612,11 +612,14 @@ const createRequestWorker = ({
     holding: readonly RequestItemRecord[],
     score: number,
     isPickedByHand = false,
-  ): Promise<Said | null> => {
+  ): Promise<{ refused: Said; isTheRelease: boolean } | null> => {
     const url = release.magnetUrl ?? release.downloadUrl;
 
     if (url === null) {
-      return saying('requests.mediaRequests.requestWorker.theReleaseHasNoLinkTo');
+      return {
+        refused: saying('requests.mediaRequests.requestWorker.theReleaseHasNoLinkTo'),
+        isTheRelease: true,
+      };
     }
 
     if (!(await isStillWanted(request.id))) {
@@ -649,7 +652,7 @@ const createRequestWorker = ({
         });
       }
 
-      return sent.refused;
+      return { refused: sent.refused, isTheRelease: sent.isTheRelease };
     }
 
     if (!(await isStillWanted(request.id))) {
@@ -816,13 +819,51 @@ const createRequestWorker = ({
       };
     }
 
-    const problem = await send(request, picked, holding, score.score);
+    const fallbacks = judged.releases.filter(
+      (release) =>
+        release.id !== picked.id &&
+        (judged.holding.get(release.id)?.length ?? 0) >= Math.max(fewestHeld, 1) &&
+        judged.judgements.find((judgement) => judgement.releaseId === release.id)?.isRejected ===
+          false,
+    );
+    const first = await send(request, picked, holding, score.score);
+    let sentTitle = first === null ? picked.title : null;
 
-    return problem === null
+    if (first?.isTheRelease === true) {
+      const failedIndexers = new Set([picked.indexerId]);
+
+      for (const release of fallbacks) {
+        const holdingIt = judged.holding.get(release.id);
+        const scored = judged.judgements.find((judgement) => judgement.releaseId === release.id);
+
+        if (
+          holdingIt === undefined ||
+          scored === undefined ||
+          failedIndexers.has(release.indexerId)
+        ) {
+          continue;
+        }
+
+        const problem = await send(request, release, holdingIt, scored.score);
+
+        if (problem === null) {
+          sentTitle = release.title;
+          break;
+        }
+
+        if (!problem.isTheRelease) {
+          break;
+        }
+
+        failedIndexers.add(release.indexerId);
+      }
+    }
+
+    return first === null || sentTitle !== null
       ? {
           isSent: true,
           said: saying('requests.mediaRequests.requestWorker.choseTitleTheBestOfForIt', {
-            title: picked.title,
+            title: sentTitle ?? picked.title,
             forIt,
           }),
         }
@@ -830,7 +871,7 @@ const createRequestWorker = ({
           isSent: false,
           said: saying('requests.mediaRequests.choseButCouldNotSend', {
             title: picked.title,
-            problem,
+            problem: first.refused,
           }),
         };
   };
@@ -2885,7 +2926,7 @@ const createRequestWorker = ({
         );
 
         if (problem !== null) {
-          return { refused: problem };
+          return { refused: problem.refused };
         }
 
         await note(

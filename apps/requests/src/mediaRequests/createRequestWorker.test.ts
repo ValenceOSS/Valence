@@ -63,6 +63,8 @@ type HarnessOptions = {
   profiles?: QualityProfile[];
   refuseSend?: Said;
   refuseSendCode?: ProblemCode;
+  refuseSendIsTheRelease?: boolean;
+  refusesOnly?: (release: ReleaseSend) => boolean;
   filed?: typeof fileDownload;
   filedMusic?: typeof fileAlbum;
   filedBooks?: typeof fileBook;
@@ -92,6 +94,8 @@ const aWorker = ({
   profiles = [],
   refuseSend,
   refuseSendCode,
+  refuseSendIsTheRelease,
+  refusesOnly = () => true,
   filed = vi.fn<typeof fileDownload>(() =>
     Promise.resolve({ filed: new Map(), missing: [], refused: new Map() }),
   ),
@@ -131,8 +135,12 @@ const aWorker = ({
   const searchedUrgently: boolean[] = [];
   let sends = 0;
   const send = vi.fn((release: ReleaseSend): Promise<QueuedDownload | NotSent> => {
-    if (refuseSend !== undefined) {
-      return Promise.resolve({ refused: refuseSend, problemCode: refuseSendCode ?? null });
+    if (refuseSend !== undefined && refusesOnly(release)) {
+      return Promise.resolve({
+        refused: refuseSend,
+        problemCode: refuseSendCode ?? null,
+        isTheRelease: refuseSendIsTheRelease ?? false,
+      });
     }
 
     sends += 1;
@@ -1012,6 +1020,56 @@ describe('createRequestWorker', () => {
         state: 'wanted',
         problem: 'Couldn’t connect to qBittorrent',
         problemCode: 'DownloadClientUnreachable',
+      });
+    });
+
+    it('sends the best release from another indexer when one release’s file can’t be fetched', async () => {
+      const failing = '7c9e6679-7425-40de-944b-e07fc1f90ae7';
+      const { worker, send, items } = aWorker({
+        found: () => [
+          aRelease(WEB, { seeders: 50 }),
+          aRelease(BLURAY, { seeders: 40 }),
+          aRelease('Dune.2021.1080p.WEB-DL.x264-OTHER', {
+            seeders: 1,
+            indexerId: '9b2f1a3e-5c6d-4e7f-8a9b-0c1d2e3f4a5b',
+            indexerName: 'Prowlarr',
+          }),
+        ],
+        refuseSend: sayVerbatim('Couldn’t connect to the indexer'),
+        refuseSendIsTheRelease: true,
+        refusesOnly: (release) => release.indexerId === failing,
+      });
+
+      await worker.tick();
+
+      expect(send.mock.calls.map(([release]) => release.indexerId)).toEqual([
+        failing,
+        '9b2f1a3e-5c6d-4e7f-8a9b-0c1d2e3f4a5b',
+      ]);
+      expect(await theItem(items)).toMatchObject({
+        state: 'downloading',
+        releaseTitle: 'Dune.2021.1080p.WEB-DL.x264-OTHER',
+      });
+    });
+
+    it('tries no other release when the download client is what refused', async () => {
+      const { worker, send, items } = aWorker({
+        found: () => [
+          aRelease(WEB),
+          aRelease('Dune.2021.1080p.WEB-DL.x264-OTHER', {
+            indexerId: '9b2f1a3e-5c6d-4e7f-8a9b-0c1d2e3f4a5b',
+          }),
+        ],
+        refuseSend: sayVerbatim('Couldn’t connect to qBittorrent'),
+        refuseSendCode: 'DownloadClientUnreachable',
+      });
+
+      await worker.tick();
+
+      expect(send).toHaveBeenCalledTimes(1);
+      expect(await theItem(items)).toMatchObject({
+        state: 'wanted',
+        problem: 'Couldn’t connect to qBittorrent',
       });
     });
 
