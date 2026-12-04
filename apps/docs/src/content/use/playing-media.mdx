@@ -189,7 +189,7 @@ What Whisper writes is kept in the media service's cache, never beside the film:
 
 ### Skip intro, recap and credits
 
-Valence detects intros and recaps in series, and end credits in series and films. When you reach one, a **Skip Intro**, **Skip Recap** or **Skip Credits** button appears for the first 12 seconds of the marked stretch. Press it to jump to the end of that stretch.
+Valence finds intros and recaps in series, and opening and end credits in series and films, from the file's own chapters and by detection, and an administrator can set or correct any of them by hand. When you reach one, a **Skip Intro**, **Skip Recap** or **Skip Credits** button appears for the first 12 seconds of the marked stretch. Press it to jump to the end of that stretch.
 
 #### Skip intros automatically
 
@@ -204,13 +204,31 @@ With it on, the player jumps to the end of an intro as soon as playback reaches 
 
 Recaps and credits are never skipped automatically. Their buttons work as before.
 
-Detection runs as a background job, **Detect intros and credits**. Each film and episode is looked at once for intros and once for credits, so a library whose intros were found before still has its credits looked for the next time the job runs.
+Finding them runs as a background job, **Detect intros and credits**. It runs by itself after every scan, reading a film library's chapters alone and doing all of it for series, and each film and episode is looked at once for its chapters, once for intros and once for credits, so a library looked at before still has whatever is new looked for the next time the job runs.
 
-- **Intros** are found by comparing the audio of several episodes of the same season. Valence listens to the first stretch of each episode (roughly a third of it, and between three and ten minutes) and looks for the section they share. It needs at least three episodes in a season.
-- **Credits** are found in the last part of each film or episode, up to the last 15 minutes. Valence reads the frames for lettering on black, the way rolling credits look, and finds the exact frame they cut to. A chapter named for the credits ("Credits", "Ending", "Outro") is used too: the credits never run past its end, and can start a moment before it where the frames show the cut sooner. An episode neither of these places is compared with the endings of the rest of its season, for music they share.
+- **Chapters** come first. A chapter named for the intro or the credits marks it: "Intro", "Opening", "OP", "Opening Credits", "Main Titles" or "Theme Song" for an intro, and "Outro", "Ending", "ED", "Credits", "End Credits" or "Closing Credits" for the credits, in any case and with numbering and song names around them, such as "Chapter 02 - Opening", "OP1", "ED: song name" or "[SponsorBlock]: Endcards/Credits". A chapter called only "Credits" or "Titles" is the opening credits near the start and the end credits near the end. "Recap" or "Previously on…" marks a recap, and "Preview" or "Next Episode" the preview after the credits. A chapter runs to its own end, or to the next chapter where the file gives it none, and two chapters of the same kind side by side are taken as one. Story chapters such as "Prologue", "Opening Scene" or "Post-Credits Scene" are never taken for either. This is how a film, a single episode or a season too short to compare gets its intro.
+- **Intros** are also found by comparing the audio of several episodes of the same season. Valence listens to the first stretch of each episode (roughly a third of it, and between three and ten minutes) and looks for the section they share. It needs at least three episodes in a season.
+- **Credits** are found in the last part of each film or episode, up to the last 15 minutes. Valence reads the frames for lettering on black, the way rolling credits look, and finds the exact frame they cut to. A chapter named for the credits bounds what the frames find: the credits never run past its end, and can start a moment before it where the frames show the cut sooner. An episode neither of these places is compared with the endings of the rest of its season, for music they share.
 - Credits shown over pictures or a coloured background aren't found from the frames, and a text epilogue on black can be taken for credits.
-- Markings are checked for plausibility. An intro must be between 10 and 180 seconds and start in the first 40 percent. Credits must be between 15 seconds and 15 minutes and start in the last 40 percent. Anything else is thrown away as a detection gone wrong.
-- Markers imported from another server or set by hand are never replaced by what detection finds.
+- Markings are checked for plausibility. An intro must be between 10 and 180 seconds and start in the first 40 percent. Credits must be between 15 seconds and 15 minutes and start in the last 40 percent. Anything else is thrown away as a detection gone wrong, whether it came from a chapter or from detection.
+- Where more than one marks the same stretch, the player uses one, in this order: a marker set by hand, one imported from another server, one read from the chapters, and one detection found. Each is kept apart, so none of them replaces another: a rescan or a new detection run never touches a marker set by hand, and clearing one brings back what was found beneath it.
+- A file that is replaced on disk has its chapters read again, and what its old chapters named goes with it.
+
+Libraries scanned before chapters were read for intros pick them up the next time they are scanned, or straight away by running **Detect intros and credits** from [Jobs and logs](/use/jobs-and-logs).
+
+#### Setting markers by hand
+
+An administrator can set, move, turn off or clear the intro, recap, credits and preview of any film or episode. Open the title in the admin area: **Skip markers** is on a film's **Files** tab and an episode's **File** tab. Each kind of marker shows where the player skips it and where that came from, **Set by hand**, **From chapters**, **Detected** or **Imported**, and under a marker set by hand, what detection found beneath it.
+
+**Change** opens the marker:
+
+- **Marker starts at** and **Marker ends at** take times like `1:23`, `1:02:03` or `1:23.4`, to the tenth of a second. **Fill from a chapter** copies the start and end of one of the file's chapters.
+- **Save** sets the marker by hand. It wins over anything found, and stays through every scan and detection run after. A marker can't end before it starts or after the file does.
+- **Turn off** says the file has none of it, so the player offers nothing to skip there, whatever detection finds.
+- **Go back to detection** forgets what was set by hand, and the player uses what the chapters or detection found again.
+- On an episode, **Every episode of this season** does the same to every episode of the season, for a season whose intros or credits fall at the same times. An episode the marker would run past the end of is left as it was, and the notice says how many episodes were changed.
+
+Setting markers by hand needs a server new enough to keep them (the `segments.setByHand` feature); on an older one the card isn't shown.
 
 You can watch progress on the jobs page, described in [Jobs and logs](/use/jobs-and-logs).
 
