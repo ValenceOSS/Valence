@@ -13,7 +13,7 @@ import { FilterBar } from '@ValenceUI/FilterBar';
 import { Icon } from '@ValenceUI/Icon';
 import { NothingHere } from '@ValenceUI/NothingHere';
 import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { Skeleton } from '@ValenceUI/Skeleton';
+import { Spinner } from '@ValenceUI/Spinner';
 import { TextField } from '@ValenceUI/TextField';
 import { cn } from '@ValenceUI/cn';
 import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
@@ -229,10 +229,7 @@ const SongsView = () => {
 
       <div className={`pb-10 ${MUSIC_LANES.tracks}`}>
         {asked.isPending ? (
-          <Skeleton
-            label={say('screens.musicPage.songsView.readingTheSongs')}
-            className="h-40 w-full"
-          />
+          <Spinner isPageCentered label={say('screens.musicPage.songsView.readingTheSongs')} />
         ) : tracks.length === 0 ? (
           <NothingHere
             of={MusicNoteIcon}

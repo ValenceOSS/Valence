@@ -3,6 +3,7 @@ import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { Search as SearchIcon } from '@keyline-icons/react';
 import { Icon } from '@ValenceUI/Icon';
 import { Spinner } from '@ValenceUI/Spinner';
+import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { TextField } from '@ValenceUI/TextField';
 import { podcastQueries } from '@ValenceClient/query/podcastQueries';
 import { PodcastEpisodeShelf } from '@ValenceScreens/components/PodcastEpisodeShelf/PodcastEpisodeShelf';
@@ -25,6 +26,7 @@ const PodcastsView = () => {
     void top.fetchNextPage();
   });
   const found = useQuery(podcastQueries.search(query.trim()));
+  const topShows = (top.data?.pages ?? []).flatMap((page) => page.shows);
 
   return (
     <div className="flex flex-col gap-10 pt-6 pb-12">
@@ -43,11 +45,17 @@ const PodcastsView = () => {
       </header>
 
       {isSearching ? (
-        <PodcastShowShelf
-          heading={say('screens.podcasts.showsFound')}
-          layout="grid"
-          shows={found.data ?? []}
-        />
+        found.data === undefined && found.isFetching ? (
+          <Spinner isPageCentered label={say('screens.podcasts.searchingPodcasts')} />
+        ) : (
+          <PodcastShowShelf
+            heading={say('screens.podcasts.showsFound')}
+            layout="grid"
+            shows={found.data ?? []}
+          />
+        )
+      ) : top.isPending && mine.isPending ? (
+        <Spinner isPageCentered label={say('screens.podcasts.readingThePodcasts')} />
       ) : (
         <>
           <PodcastEpisodeShelf
@@ -62,11 +70,23 @@ const PodcastsView = () => {
             heading={say('screens.podcasts.yourShows')}
             shows={mine.data?.shows ?? []}
           />
-          <PodcastShowShelf
-            heading={say('screens.podcasts.topPodcasts')}
-            layout="grid"
-            shows={(top.data?.pages ?? []).flatMap((page) => page.shows)}
-          />
+          {top.isError || (top.data !== undefined && topShows.length === 0) ? (
+            <CouldNotRead
+              said={say('screens.podcasts.theTopPodcastsCouldNotBeRead')}
+              isTryingAgain={top.isFetching}
+              onTryAgain={() => {
+                void top.refetch();
+              }}
+            />
+          ) : top.isPending ? (
+            <Spinner isPageCentered label={say('screens.podcasts.readingThePodcasts')} />
+          ) : (
+            <PodcastShowShelf
+              heading={say('screens.podcasts.topPodcasts')}
+              layout="grid"
+              shows={topShows}
+            />
+          )}
           {top.hasNextPage ? (
             <div ref={endOfTop} className="flex justify-center">
               <Spinner label={say('screens.podcasts.loadingMorePodcasts')} />

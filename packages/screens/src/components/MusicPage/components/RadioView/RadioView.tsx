@@ -1,3 +1,5 @@
+import { Spinner } from '@ValenceUI/Spinner';
+import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Plus as PlusIcon, Search as SearchIcon } from '@keyline-icons/react';
@@ -135,10 +137,25 @@ const RadioView = () => {
       </header>
 
       {isSearching ? (
-        <StationShelf
-          heading={say('screens.radio.stationsFound')}
-          layout="grid"
-          stations={found.data ?? []}
+        found.data === undefined && found.isFetching ? (
+          <Spinner isPageCentered label={say('screens.radio.searchingStations')} />
+        ) : (
+          <StationShelf
+            heading={say('screens.radio.stationsFound')}
+            layout="grid"
+            stations={found.data ?? []}
+          />
+        )
+      ) : popular.isPending && mine.isPending ? (
+        <Spinner isPageCentered label={say('screens.radio.readingTheStations')} />
+      ) : popular.isError && rising.isError ? (
+        <CouldNotRead
+          said={say('screens.radio.theStationsCouldNotBeRead')}
+          isTryingAgain={popular.isFetching}
+          onTryAgain={() => {
+            void popular.refetch();
+            void rising.refetch();
+          }}
         />
       ) : (
         <>

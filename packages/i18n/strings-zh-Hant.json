@@ -29601,6 +29601,11 @@
     "context": "In the menu on a suggested audiobook: never suggest books in this genre. {genre} is the genre, such as Fantasy."
   },
   {
+    "handler": "screens.audiobookDiscover.findingAudiobooks",
+    "text": "Finding audiobooks for you",
+    "context": "Read out while the suggested audiobooks on the Audiobooks page are loading."
+  },
+  {
     "handler": "screens.audiobookDiscover.followName",
     "text": "Follow {name}",
     "context": "In the menu on a suggested audiobook: follow the book's series or author, to hear when it has new books. {name} is the series or author."
@@ -35613,6 +35618,16 @@
     "context": "On the Podcasts page of the Audio section: shown while a show's feed is read."
   },
   {
+    "handler": "screens.podcasts.readingThePodcasts",
+    "text": "Reading the podcasts",
+    "context": "Read out while the Podcasts page of the audio section is loading."
+  },
+  {
+    "handler": "screens.podcasts.searchingPodcasts",
+    "text": "Searching podcasts",
+    "context": "Read out while a podcast search on the Podcasts page of the audio section is running."
+  },
+  {
     "handler": "screens.podcasts.searchPodcasts",
     "text": "Search podcasts",
     "context": "On the Podcasts page of the Audio section: the search field over Apple's directory of podcasts."
@@ -35626,6 +35641,11 @@
     "handler": "screens.podcasts.thatCouldNotBeSaved",
     "text": "That couldn’t be saved. Try again.",
     "context": "On the Podcasts page of the Audio section: shown when following or unfollowing a show failed."
+  },
+  {
+    "handler": "screens.podcasts.theTopPodcastsCouldNotBeRead",
+    "text": "The top podcasts could not be read from Apple.",
+    "context": "Shown on the Podcasts page of the audio section when Apple's podcast charts could not be read, with a button to try again."
   },
   {
     "handler": "screens.podcasts.topPodcasts",
@@ -36078,6 +36098,11 @@
     "context": "A row on the home pages of the live radio stations listened to most everywhere."
   },
   {
+    "handler": "screens.radio.readingTheStations",
+    "text": "Reading the stations",
+    "context": "Read out while the Radio page of the audio section is loading."
+  },
+  {
     "handler": "screens.radio.recentlyPlayed",
     "text": "Recently played",
     "context": "On the Radio page of the Audio section, of live internet radio stations: the row of stations somebody played lately."
@@ -36096,6 +36121,11 @@
     "handler": "screens.radio.rising",
     "text": "Rising",
     "context": "On the Radio page of the Audio section, of live internet radio stations: the row of stations being listened to more and more lately."
+  },
+  {
+    "handler": "screens.radio.searchingStations",
+    "text": "Searching stations",
+    "context": "Read out while a station search on the Radio page of the audio section is running."
   },
   {
     "handler": "screens.radio.searchStations",
@@ -36126,6 +36156,11 @@
     "handler": "screens.radio.thatFileIsTooBig",
     "text": "That file is too big to be a list of stations.",
     "context": "On the Radio page of the Audio section, of live internet radio stations: shown when the file chosen to import is too large."
+  },
+  {
+    "handler": "screens.radio.theStationsCouldNotBeRead",
+    "text": "The stations could not be read.",
+    "context": "Shown on the Radio page of the audio section when the station directory could not be reached, with a button to try again."
   },
   {
     "handler": "screens.radio.yourFavourites",

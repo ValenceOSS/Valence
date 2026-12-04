@@ -1,3 +1,4 @@
+import { Spinner } from '@ValenceUI/Spinner';
 import { useQuery } from '@tanstack/react-query';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
@@ -47,6 +48,10 @@ const AudiobookDiscoverRows = ({ kinds, onOpen }: AudiobookDiscoverRowsProps) =>
   const shelves = (found.data?.shelves ?? []).filter(
     (shelf) => kinds === undefined || kinds.includes(shelf.kind),
   );
+
+  if (found.isPending && kinds === undefined) {
+    return <Spinner isCentered label={say('screens.audiobookDiscover.findingAudiobooks')} />;
+  }
 
   return (
     <>

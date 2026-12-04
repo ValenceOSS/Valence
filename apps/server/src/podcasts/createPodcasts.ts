@@ -63,7 +63,8 @@ const CHARTS: readonly (string | null)[] = [
 
 /**
  * Podcasts for each profile: Apple's directory to search and its charts to browse — every kind
- * first, then genre by genre, so there is always more to scroll to — the shows a
+ * first, then genre by genre, so there is always more to scroll to, stopping at a chart that comes
+ * back empty rather than asking Apple for every genre in turn while it is not answering — the shows a
  * profile follows, each show's episodes read from its own feed, and how far the profile is through
  * each one — with the episodes it is partway through and the newest from the shows it follows
  * gathered for its front pages.
@@ -120,7 +121,13 @@ const createPodcasts = ({ store, search, chart, lookup, feed }: PodcastsOptions)
       let read = 0;
 
       while (seen.size < wanted + 1 && read < CHARTS.length) {
-        for (const show of await chart(CHARTS[read] ?? null)) {
+        const charted = await chart(CHARTS[read] ?? null);
+
+        if (charted.length === 0) {
+          break;
+        }
+
+        for (const show of charted) {
           if (!seen.has(show.key)) {
             seen.set(show.key, show);
           }
