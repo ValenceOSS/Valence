@@ -8,6 +8,7 @@ import { WordReveal } from '@ValenceUI/WordReveal';
 import { Icon } from '@ValenceUI/Icon';
 import { Reveal } from '@ValenceUI/Reveal';
 import { RevealItem } from '@ValenceUI/RevealItem';
+import { AnimatedHeightDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/AnimatedHeightDemo';
 import { FormattedNumberDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/FormattedNumberDemo';
 import { HoverHighlightDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/HoverHighlightDemo';
 import { MoodBackgroundDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/MoodBackgroundDemo';
@@ -25,6 +26,12 @@ const MOTION_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
           <AnimatedIcon gesture="fill" isPlaying icon={<Icon of={Heart} size={22} />} />
         </div>
       ),
+    },
+  ],
+  AnimatedHeight: [
+    {
+      title: 'Eases to what it holds',
+      render: () => <AnimatedHeightDemo />,
     },
   ],
   Reveal: [
