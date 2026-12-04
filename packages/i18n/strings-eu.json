@@ -4823,7 +4823,7 @@
   },
   {
     "handler": "common.logoOfName",
-    "text": "{name}(r)en logotipoa",
+    "text": "Logotipoa: {name}",
     "context": "What a server's logo beside its name, where its server is chosen on the phone or television, is read out as. {name} is filled in by the app."
   },
   {

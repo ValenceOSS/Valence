@@ -5590,7 +5590,8 @@ const onTheNetwork: {
   port: number | null;
   brand: string | null;
   isChanging: boolean;
-} = { stop: null, port: null, brand: null, isChanging: false };
+  renamedTo: { name: string | null } | null;
+} = { stop: null, port: null, brand: null, isChanging: false, renamedTo: null };
 
 /**
  * Announces this server on the local network under its brand, saying goodbye under the name it
@@ -5822,7 +5823,9 @@ const app = createApp({
   splashscreen,
   brandLogo,
   onBrandRenamed: (name) => {
-    if (onTheNetwork.port !== null) {
+    if (onTheNetwork.port === null) {
+      onTheNetwork.renamedTo = { name };
+    } else {
       announceAs(onTheNetwork.port, name);
     }
   },
@@ -7082,7 +7085,10 @@ const server = serve(serving, (info) => {
         return null;
       })
       .then((brand) => {
-        announceAs(info.port, brand);
+        announceAs(
+          info.port,
+          onTheNetwork.renamedTo === null ? brand : onTheNetwork.renamedTo.name,
+        );
         log.info('server', 'Announced on the local network, for clients there to find');
       });
     stopAnnouncingOnExit((done) => {

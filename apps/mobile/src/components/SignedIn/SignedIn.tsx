@@ -91,6 +91,8 @@ import { say } from '@ValenceI18n/say';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
 
+const LEAVES_WITHIN_MS = 4000;
+
 const A_SERVER = /^[a-z][a-z0-9+.-]*:\/\/[^/?#\s]+/iu;
 
 const styles = StyleSheet.create({
@@ -195,7 +197,7 @@ const alreadyIn = (card: APage | undefined, page: APage): APage | undefined => {
  * signed in and a library drawn first would ask a question it cannot have the answer to.
  *
  * @param onElsewhere - Told that somebody wants to point this phone at a different server, once
- *   they are signed out of this one.
+ *   they are signed out of this one, or a few seconds have passed where it is slow to answer.
  * @param onOut - Told once they have signed out.
  * @param onFaceAt - Told where their face is shown once they are in, for it to fly to on the way
  *   in: the account tab, or their tile where the phone first asks who is watching.
@@ -522,13 +524,32 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
       });
   }, []);
 
+  const isLeaving = useRef(false);
+
   const leaveForElsewhere = useCallback(() => {
+    if (isLeaving.current) {
+      return;
+    }
+
+    isLeaving.current = true;
     heldCookies.forget();
-    void stopWakingThisPhone()
-      .catch(() => undefined)
-      .then(signOut)
-      .catch(() => undefined)
-      .then(forgetThePictures)
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    void Promise.race([
+      stopWakingThisPhone()
+        .catch(() => undefined)
+        .then(signOut)
+        .catch(() => undefined),
+      new Promise<void>((resolve) => {
+        timer = setTimeout(resolve, LEAVES_WITHIN_MS);
+      }),
+    ])
+      .then(() => {
+        clearTimeout(timer);
+
+        return forgetThePictures();
+      })
       .then(() => {
         latest.current?.onElsewhere();
       });

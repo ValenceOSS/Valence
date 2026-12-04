@@ -224,6 +224,48 @@ describe('SignedIn', () => {
     });
   });
 
+  it('points the phone at a different server once however often it is pressed', async () => {
+    let signedOut: (done: boolean) => void = () => undefined;
+    jest.mocked(signOut).mockReturnValue(
+      new Promise((resolve) => {
+        signedOut = resolve;
+      }),
+    );
+    const onElsewhere = jest.fn();
+    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={onElsewhere} />));
+
+    await userEvent.press(await drawn.findByText('Account'));
+    await userEvent.press(await drawn.findByText('Use a different server'));
+    await userEvent.press(await drawn.findByText('Use a different server'));
+    signedOut(true);
+
+    await waitFor(() => {
+      expect(onElsewhere).toHaveBeenCalledTimes(1);
+    });
+    expect(signOut).toHaveBeenCalledTimes(1);
+  });
+
+  it('points the phone at a different server after a few seconds where the one it leaves does not answer', async () => {
+    jest.mocked(signOut).mockReturnValue(new Promise(() => undefined));
+    const onElsewhere = jest.fn();
+    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={onElsewhere} />));
+
+    await userEvent.press(await drawn.findByText('Account'));
+    jest.useFakeTimers();
+    await userEvent.press(await drawn.findByText('Use a different server'));
+
+    expect(onElsewhere).not.toHaveBeenCalled();
+
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(4000);
+    });
+    jest.useRealTimers();
+
+    await waitFor(() => {
+      expect(onElsewhere).toHaveBeenCalled();
+    });
+  });
+
   it('forgets the pictures it kept before saying somebody has signed out', async () => {
     const happened: string[] = [];
     jest.spyOn(Image, 'clearDiskCache').mockImplementationOnce(
