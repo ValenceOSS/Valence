@@ -51,7 +51,7 @@ describe('APodcast', () => {
       wrapper: CacheScope,
     });
 
-    expect(await drawn.findByText('Somebody · 2 episodes')).toBeTruthy();
+    expect(await drawn.findByText('Podcast · Somebody · 2 episodes')).toBeTruthy();
 
     await userEvent.press(drawn.getByText('Play'));
 

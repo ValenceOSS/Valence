@@ -33,8 +33,8 @@ describe('ArtistDiscography', () => {
 
     expect(screen.getByRole('region', { name: /Full discography/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Owned Album/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Missing Album/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /An EP/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Missing Album/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^An EP/ })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Owned Album/ })).toHaveTextContent(
       'In your library',
     );
@@ -43,7 +43,13 @@ describe('ArtistDiscography', () => {
   it('opens an album in the library, and asks for one that is not', async () => {
     renderInAnAddress(<ArtistDiscography releases={RELEASES} onLibraryOnly={vi.fn()} />);
 
-    await userEvent.click(screen.getByRole('button', { name: /Missing Album/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Missing Album/ }));
+
+    expect(window.location.search).toContain('ask=');
+
+    window.history.replaceState(null, '', '/');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Request Missing Album' }));
 
     expect(window.location.search).toContain('ask=');
 
@@ -62,7 +68,7 @@ describe('ArtistDiscography', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: /An EP/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^An EP/ })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Library only' }));
 
