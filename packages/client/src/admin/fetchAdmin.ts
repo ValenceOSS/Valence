@@ -70,6 +70,7 @@ const AdminOverviewSchema = z.object({
     hasYouTubeKey: z.boolean().optional(),
     hasHardcoverKey: z.boolean().optional(),
     trustedOrigins: z.array(z.string()),
+    configuredOrigins: z.array(z.string()).default([]),
     cookieSecure: z.boolean(),
     hardwareAccel: z.string().default(''),
     spreadAcrossDevices: z.boolean().default(false),
@@ -1322,6 +1323,23 @@ const saveAllowedApps = async (allowedApps: AllowedApps): Promise<boolean> => {
   return response !== null && response.ok;
 };
 
+/**
+ * Sets the addresses this server accepts sign-ins from, beside the ones its environment names.
+ *
+ * @param trustedOrigins - Every address to trust, as origins.
+ * @returns Whether it was saved.
+ */
+const saveTrustedOrigins = async (trustedOrigins: readonly string[]): Promise<boolean> => {
+  const response = await fetch('/api/admin/settings', {
+    method: 'PATCH',
+    credentials: 'same-origin',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ trustedOrigins }),
+  }).catch(() => null);
+
+  return response !== null && response.ok;
+};
+
 const saveShowsProfilesBeforeSignIn = async (
   showsProfilesBeforeSignIn: boolean,
 ): Promise<boolean> => {
@@ -1519,6 +1537,7 @@ export {
   saveCertificationRegion,
   saveKeepsDownloadsForDays,
   saveAllowedApps,
+  saveTrustedOrigins,
   saveShowsProfilesBeforeSignIn,
   saveFetchesCatalogueTrailers,
   savePlaysCatalogueTrailers,

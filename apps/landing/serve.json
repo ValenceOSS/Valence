@@ -1,0 +1,38 @@
+{
+  "cleanUrls": false,
+  "directoryListing": false,
+  "headers": [
+    {
+      "source": "assets/**",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ],
+  "redirects": [
+    { "source": "/tour", "destination": "/features", "type": 301 },
+    { "source": "/compare", "destination": "/features", "type": 301 },
+    { "source": "/about", "destination": "/", "type": 301 },
+    { "source": "/principles", "destination": "/", "type": 301 },
+    { "source": "/roadmap", "destination": "/", "type": 301 },
+    {
+      "source": "/architecture",
+      "destination": "https://docs.getvalence.app/develop/architecture",
+      "type": 301
+    },
+    {
+      "source": "/developers",
+      "destination": "https://docs.getvalence.app/develop/contributing",
+      "type": 301
+    },
+    {
+      "source": "/requirements",
+      "destination": "https://docs.getvalence.app/start/system-requirements",
+      "type": 301
+    },
+    {
+      "source": "/transcoding",
+      "destination": "https://docs.getvalence.app/install/hardware-transcoding",
+      "type": 301
+    }
+  ],
+  "rewrites": [{ "source": "**", "destination": "/index.html" }]
+}

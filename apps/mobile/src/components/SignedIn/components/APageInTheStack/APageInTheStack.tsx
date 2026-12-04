@@ -179,6 +179,9 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           albumId={page.albumId}
           onAlbum={ways.toAlbum}
           onArtist={ways.toArtist}
+          onCompilations={() => {
+            ways.open({ kind: 'compilations' });
+          }}
           onPlaylist={ways.toPlaylist}
           onBack={ways.back}
         />
@@ -231,6 +234,8 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
       return <ATelevisionToSignIn code={page.code} askedFrom={page.askedFrom} onBack={ways.back} />;
     case 'albums':
       return <TheAlbums onAlbum={ways.toAlbum} onBack={ways.back} />;
+    case 'compilations':
+      return <TheAlbums onlyCompilations onAlbum={ways.toAlbum} onBack={ways.back} />;
     case 'artists':
       return <TheArtists onArtist={ways.toArtist} onBack={ways.back} />;
     case 'liked':

@@ -165,6 +165,52 @@ describe('createTranscoderClient', () => {
     expect(calls[0]).toBe('http://127.0.0.1:8477/loudness?path=%2Fmusic%2Fa%20song.flac');
   });
 
+  it('asks whether a live channel is already playing, and reads the answer', async () => {
+    const calls: { url: string; body: string | undefined }[] = [];
+    const answering = (body: JsonValue, ok = true) =>
+      createTranscoderClient({
+        baseUrl: 'http://127.0.0.1:8477',
+        fetchImpl: (url, init) => {
+          calls.push({ url, body: typeof init?.body === 'string' ? init.body : undefined });
+
+          return Promise.resolve({
+            ok,
+            status: ok ? 200 : 404,
+            headers: { get: () => null },
+            json: () => Promise.resolve(body),
+            arrayBuffer: () => Promise.resolve(new ArrayBuffer(0)),
+          });
+        },
+      });
+
+    await expect(
+      answering({ id: '5933577e48c1f086e38fc370', others: 0 }).joinLive?.('http://a.example/1.ts'),
+    ).resolves.toStrictEqual({ id: '5933577e48c1f086e38fc370', others: 0 });
+    expect(calls[0]).toStrictEqual({
+      url: 'http://127.0.0.1:8477/live/join',
+      body: '{"address":"http://a.example/1.ts"}',
+    });
+    await expect(
+      answering({ id: null, others: 2 }).joinLive?.('http://a.example/2.ts'),
+    ).resolves.toStrictEqual({ id: null, others: 2 });
+  });
+
+  it('says nothing of what is playing where an older media service cannot join', async () => {
+    const client = createTranscoderClient({
+      baseUrl: 'http://127.0.0.1:8477',
+      fetchImpl: () =>
+        Promise.resolve({
+          ok: false,
+          status: 405,
+          headers: { get: () => null },
+          json: () => Promise.resolve({}),
+          arrayBuffer: () => Promise.resolve(new ArrayBuffer(0)),
+        }),
+    });
+
+    await expect(client.joinLive?.('http://a.example/1.ts')).resolves.toBeNull();
+  });
+
   it('says a silent track has no loudness rather than failing', async () => {
     const client = createTranscoderClient({
       baseUrl: 'http://127.0.0.1:8477',

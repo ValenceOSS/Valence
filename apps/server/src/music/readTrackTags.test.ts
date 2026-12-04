@@ -77,6 +77,97 @@ const writeMp3WithLyrics = async (path: string, words: string): Promise<void> =>
   );
 };
 
+/**
+ * Writes an MP4 box: its length, its four-letter type, then what it holds.
+ *
+ * @param type - Its type.
+ * @param parts - What it holds.
+ * @returns The box.
+ */
+const box = (type: string, ...parts: Buffer[]): Buffer => {
+  const body = Buffer.concat(parts);
+  const head = Buffer.alloc(8);
+
+  head.writeUInt32BE(body.length + 8, 0);
+  head.write(type, 4, 'latin1');
+
+  return Buffer.concat([head, body]);
+};
+
+/**
+ * Writes fields of a box as 32-bit numbers, which is how most of an MP4's headers are laid out.
+ *
+ * @param values - The numbers, in order.
+ * @returns Them, four bytes each.
+ */
+const words = (...values: number[]): Buffer => {
+  const out = Buffer.alloc(values.length * 4);
+
+  values.forEach((value, index) => out.writeUInt32BE(value >>> 0, index * 4));
+
+  return out;
+};
+
+/**
+ * Writes an M4A whose one sound track is in the given codec, two seconds long at 48 kHz, with its
+ * headers and empty sample tables only: enough for its format and length to be read.
+ *
+ * @param path - Where to write it.
+ * @param codec - The sample entry's four-letter codec, such as `ec-3` for Dolby Digital Plus.
+ */
+const writeM4a = async (path: string, codec: string): Promise<void> => {
+  const rate = 48_000;
+  const identity = words(0x1_00_00, 0, 0, 0, 0x1_00_00, 0, 0, 0, 0x40_00_00_00);
+  const entry = box(
+    codec,
+    Buffer.alloc(6),
+    Buffer.from([0, 1]),
+    Buffer.alloc(8),
+    Buffer.from([0, 6, 0, 16, 0, 0, 0, 0]),
+    words(rate * 0x1_00_00),
+  );
+  const track = box(
+    'trak',
+    box('tkhd', words(7, 0, 0, 1, 0, 2 * rate), Buffer.alloc(16), identity, words(0, 0)),
+    box(
+      'mdia',
+      box('mdhd', words(0, 0, 0, rate, 2 * rate), Buffer.from([0x55, 0xc4, 0, 0])),
+      box('hdlr', words(0, 0), Buffer.from('soun'), Buffer.alloc(13)),
+      box(
+        'minf',
+        box(
+          'stbl',
+          box('stsd', words(0, 1), entry),
+          box('stts', words(0, 0)),
+          box('stsc', words(0, 0)),
+          box('stsz', words(0, 0, 0)),
+          box('stco', words(0, 0)),
+        ),
+      ),
+    ),
+  );
+
+  await writeFile(
+    path,
+    Buffer.concat([
+      box('ftyp', Buffer.from('M4A '), words(0), Buffer.from('M4A isom')),
+      box(
+        'moov',
+        box(
+          'mvhd',
+          words(0, 0, 0, rate, 2 * rate, 0x1_00_00),
+          Buffer.from([1, 0]),
+          Buffer.alloc(10),
+          identity,
+          Buffer.alloc(24),
+          words(2),
+        ),
+        track,
+      ),
+    ]),
+  );
+};
+
 describe('readTrackTags', () => {
   it('reads a track whose tag carries lyrics with no timed lines', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'valence-music-'));
@@ -101,6 +192,19 @@ describe('readTrackTags', () => {
     expect(tags?.title).toBe('Dangerous');
     expect(tags?.durationSeconds).toBeCloseTo(1);
     expect(tags?.sampleRate).toBe(8000);
+  });
+
+  it('reads a Dolby Digital Plus track in an M4A, as Dolby Atmos music comes', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'valence-music-'));
+    const path = join(directory, '06 - Track.m4a');
+
+    await writeM4a(path, 'ec-3');
+
+    const tags = await readTrackTags(path);
+
+    expect(tags?.codec).toBe('e-ac-3');
+    expect(tags?.durationSeconds).toBe(2);
+    expect(tags?.sampleRate).toBe(48_000);
   });
 
   it('reads nothing out of a file that is not audio', async () => {

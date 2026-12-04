@@ -62,6 +62,7 @@ const styles = StyleSheet.create({
  * @param onPodcast - Told to open a podcast.
  * @param onAsk - Told to ask for an album or a book the library does not have.
  * @param onAllAlbums - Told somebody wants every album, not only the latest.
+ * @param onAllCompilations - Told somebody wants every compilation, not only the latest.
  * @param onScrolled - Told whether it has been scrolled from its top.
  */
 const TheMusic = ({
@@ -75,6 +76,7 @@ const TheMusic = ({
   onPodcast,
   onAsk,
   onAllAlbums,
+  onAllCompilations,
   onScrolled,
 }: TheMusicProps) => {
   const askAboutAnAlbum = useAskAboutAnAlbum(onPlaylist);
@@ -249,6 +251,7 @@ const TheMusic = ({
                         onPodcast={onPodcast}
                         onAsk={onAsk}
                         onAllAlbums={onAllAlbums}
+                        {...(onAllCompilations === undefined ? {} : { onAllCompilations })}
                         onMakePlaylist={makePlaylist}
                       />
                     ),

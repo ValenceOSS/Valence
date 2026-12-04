@@ -2,6 +2,7 @@ import type { AudioPlaces } from '@ValenceMobile/components/TheLibrary/component
 
 type TheAudioHomeProps = AudioPlaces & {
   onAllAlbums: () => void;
+  onAllCompilations?: () => void;
   onMakePlaylist: () => void;
 };
 

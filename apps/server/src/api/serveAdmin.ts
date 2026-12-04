@@ -62,6 +62,7 @@ import { registerTelemetryRoutes } from '@ValenceServer/telemetry/registerTeleme
 import type { AppContext } from '@ValenceServer/api/AppContext';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
+import { readOrigin } from '@ValenceCore/network/readOrigin';
 import { LogQuerySchema } from '@ValenceContracts/schemas/Log';
 import { PLAYBACK_STOPPED_IN_THE_LOG } from '@ValenceContracts/constants/PLAYBACK_STOPPED_IN_THE_LOG';
 import { say } from '@ValenceI18n/say';
@@ -119,6 +120,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
     history,
     recordAudit,
     peerRequests,
+    configuredOrigins,
   } = context;
 
   registerEmailRoutes(app, { email, requires, recordAudit });
@@ -326,6 +328,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
           usesPushRelay: current.usesPushRelay,
           isTelemetryOffByEnvironment: telemetry.isHeldOffByEnvironment,
           trustedOrigins: current.trustedOrigins,
+          configuredOrigins: [...configuredOrigins],
           cookieSecure: current.cookieSecure,
         },
         transcoder: {
@@ -361,6 +364,12 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const patch = context.req.valid('json');
+    const origins = patch.trustedOrigins?.map(readOrigin);
+
+    if (origins?.includes(null) === true) {
+      return context.json(refuse('error.admin.everyAddressMustBeAWebAddress'), 400);
+    }
+
     const before = await settings.read();
 
     const updated = await settings.write({
@@ -421,6 +430,13 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
       ...(patch.wayInMessage === undefined ? {} : { wayInMessage: patch.wayInMessage }),
       ...(patch.telemetryEnabled === undefined ? {} : { telemetryEnabled: patch.telemetryEnabled }),
       ...(patch.usesPushRelay === undefined ? {} : { usesPushRelay: patch.usesPushRelay }),
+      ...(origins === undefined
+        ? {}
+        : {
+            trustedOrigins: [
+              ...new Set(origins.filter((origin): origin is string => origin !== null)),
+            ],
+          }),
     });
 
     await recordAudit(
@@ -463,6 +479,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
         hasYouTubeKey: updated.youTubeKey !== '',
         hasHardcoverKey: updated.hardcoverKey !== '',
         trustedOrigins: updated.trustedOrigins,
+        configuredOrigins: [...configuredOrigins],
         cookieSecure: updated.cookieSecure,
         hardwareAccel: updated.hardwareAccel,
         spreadAcrossDevices: updated.spreadAcrossDevices,

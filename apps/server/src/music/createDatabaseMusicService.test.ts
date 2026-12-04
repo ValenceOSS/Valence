@@ -199,6 +199,37 @@ describe('createDatabaseMusicService', { timeout: STARTING_POSTGRES_MS }, () => 
     await expect(music.dropArtist('pat', low)).resolves.toBe(false);
   });
 
+  it('keeps compilations to a page of their own, never listing Various Artists as an act', async () => {
+    const { db, viewer, music } = await aShelf();
+    const store = createDatabaseMusicStore(db);
+    const various = await store.keepArtist('music', 'Various Artists', null);
+    const compilation = await store.keepAlbum({
+      libraryId: 'music',
+      artistId: various.id,
+      title: 'A Sampler',
+      year: 2020,
+      genres: [],
+      isCompilation: true,
+      musicbrainzId: null,
+      releaseGroupMusicbrainzId: null,
+    });
+
+    await store.keepTrack(
+      aTrackRow({ albumId: compilation.id, artistIds: [various.id], path: '/music/sampler.flac' }),
+    );
+
+    expect((await music.listArtists(viewer)).map((artist) => artist.name)).toEqual([
+      'Low',
+      'Other',
+    ]);
+    expect((await music.search(viewer, 'various')).artists).toEqual([]);
+    expect(
+      (await music.listAlbums(viewer, { onlyCompilations: true })).map((album) => album.title),
+    ).toEqual(['A Sampler']);
+    expect((await music.listAlbums(viewer)).map((album) => album.title)).toContain('A Sampler');
+    await expect(music.readArtist(viewer, various.id)).resolves.not.toBeNull();
+  });
+
   it('searches whatever the case, and takes a % as written', async () => {
     const { viewer, music, low } = await aShelf();
 

@@ -16,6 +16,7 @@ import { createLiveRoutes } from '@ValenceServer/live/createLiveRoutes';
 import { createLiveTvService } from '@ValenceServer/live/createLiveTvService';
 import { aLiveTvStore } from '@ValenceServer/testing/aLiveTvStore';
 import { aStoredLiveSource } from '@ValenceServer/testing/aStoredLiveSource';
+import type { LiveTvOptions } from '@ValenceServer/live/LiveTvOptions';
 
 const SOURCE = aStoredLiveSource();
 
@@ -36,7 +37,7 @@ const CHANNEL = {
   checkedAt: null,
 };
 
-const build = () => {
+const build = (transcoding: Pick<LiveTvOptions, 'joinTranscoded' | 'startTranscoded'> = {}) => {
   const { auth, settings, store } = createMemoryAuth();
   const permissions = createMemoryPermissionService();
   const held = aLiveTvStore(SOURCE);
@@ -61,6 +62,7 @@ const build = () => {
       relay: createLiveRelay(),
       iptvOrg: createIptvOrgCatalogue(Date.now, vi.fn()),
       routes,
+      ...transcoding,
     },
   });
 
@@ -168,5 +170,124 @@ describe('a channel’s logo', () => {
   it('refuses a plain download that is no picture, and a page', async () => {
     expect((await logoSentAs('application/octet-stream', '<html></html>')).status).toBe(404);
     expect((await logoSentAs('text/html', '<svg/>')).status).toBe(404);
+  });
+});
+
+describe('watching a channel', () => {
+  const PLAYING = '/api/live/session/5933577e48c1f086e38fc370/index.m3u8';
+
+  const watch = async (
+    transcoding: Pick<LiveTvOptions, 'joinTranscoded' | 'startTranscoded'>,
+    answer: Response,
+  ) => {
+    const asked = vi.fn(() => Promise.resolve(answer));
+
+    vi.stubGlobal('fetch', asked);
+
+    try {
+      const { viewer } = build(transcoding);
+      const response = await viewer.request(
+        `${TEST_ORIGIN}/api/live/channels/00000000-0000-4000-8000-000000000001/watch`,
+        {
+          method: 'POST',
+          headers: { origin: TEST_ORIGIN },
+        },
+      );
+
+      return { response, asked };
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  };
+
+  it('joins a channel already playing without asking its stream for anything', async () => {
+    const startTranscoded = vi.fn(() => Promise.resolve(null));
+    const { response, asked } = await watch(
+      {
+        joinTranscoded: () => Promise.resolve({ manifestUrl: PLAYING, others: 0 }),
+        startTranscoded,
+      },
+      new Response(null, { status: 403 }),
+    );
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toStrictEqual({ manifestUrl: PLAYING });
+    expect(asked).not.toHaveBeenCalled();
+    expect(startTranscoded).not.toHaveBeenCalled();
+  });
+
+  it('says every stream is in use when the provider refuses while others of its channels play', async () => {
+    const { response } = await watch(
+      { joinTranscoded: () => Promise.resolve({ manifestUrl: null, others: 1 }) },
+      new Response(null, { status: 403 }),
+    );
+
+    expect(response.status).toBe(502);
+    await expect(response.json()).resolves.toMatchObject({
+      code: 'error.live.everyStreamMayBeInUse',
+    });
+  });
+
+  it('says the broadcaster refused it when none of its provider’s channels are playing', async () => {
+    const { response } = await watch(
+      { joinTranscoded: () => Promise.resolve({ manifestUrl: null, others: 0 }) },
+      new Response(null, { status: 403 }),
+    );
+
+    await expect(response.json()).resolves.toMatchObject({
+      code: 'error.live.theBroadcasterRefusedIt',
+    });
+  });
+
+  it('asks the stream as before when the media service cannot say what is playing', async () => {
+    const { response, asked } = await watch(
+      { joinTranscoded: () => Promise.resolve(null) },
+      new Response(null, { status: 403 }),
+    );
+
+    expect(asked).toHaveBeenCalled();
+    await expect(response.json()).resolves.toMatchObject({
+      code: 'error.live.theBroadcasterRefusedIt',
+    });
+  });
+
+  it('asks the stream as before when asking the media service fails', async () => {
+    const { response, asked } = await watch(
+      { joinTranscoded: () => Promise.reject(new Error('The media service is down.')) },
+      new Response(null, { status: 403 }),
+    );
+
+    expect(asked).toHaveBeenCalled();
+    await expect(response.json()).resolves.toMatchObject({
+      code: 'error.live.theBroadcasterRefusedIt',
+    });
+  });
+
+  it('asks the stream as before when asking the media service throws before it answers', async () => {
+    const { response, asked } = await watch(
+      {
+        joinTranscoded: () => {
+          throw new Error('The media service could not be asked.');
+        },
+      },
+      new Response(null, { status: 403 }),
+    );
+
+    expect(asked).toHaveBeenCalled();
+    await expect(response.json()).resolves.toMatchObject({
+      code: 'error.live.theBroadcasterRefusedIt',
+    });
+  });
+
+  it('starts a channel that is not playing yet', async () => {
+    const { response } = await watch(
+      {
+        joinTranscoded: () => Promise.resolve({ manifestUrl: null, others: 0 }),
+        startTranscoded: () => Promise.resolve(PLAYING),
+      },
+      new Response('not a playlist', { status: 200, headers: { 'content-type': 'video/mp2t' } }),
+    );
+
+    await expect(response.json()).resolves.toStrictEqual({ manifestUrl: PLAYING });
   });
 });

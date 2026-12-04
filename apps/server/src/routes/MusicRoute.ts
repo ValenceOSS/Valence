@@ -55,6 +55,10 @@ const listAlbumsRoute = createRoute({
   request: {
     query: z.object({
       order: z.enum(['recent', 'title', 'year', 'played']).optional(),
+      compilations: z
+        .enum(['true', 'false'])
+        .transform((value) => value === 'true')
+        .optional(),
       limit: z.coerce.number().int().positive().max(500).optional(),
       offset: z.coerce.number().int().nonnegative().optional(),
     }),

@@ -601,6 +601,7 @@ import type { OpenLibraryShelf } from '@ValenceServer/requests/openLibrary/readO
 import { createMusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 import { enrichMusicLibrary } from '@ValenceServer/music/web/enrichMusicLibrary';
 import { createCataloguePictures } from '@ValenceServer/music/web/createCataloguePictures';
+import { createArtistMerges } from '@ValenceServer/music/createArtistMerges';
 import { createAlbumCorrections } from '@ValenceServer/music/web/createAlbumCorrections';
 import { createArtistStories } from '@ValenceServer/music/web/createArtistStories';
 import { createMusicFileSystem } from '@ValenceServer/music/createMusicFileSystem';
@@ -1976,6 +1977,11 @@ const musicServices: MusicServices = {
   }),
   stories: createArtistStories(musicWeb),
   corrections: createAlbumCorrections({ store: musicStore, web: musicWeb, artwork: musicArtwork }),
+  merges: createArtistMerges({
+    store: musicStore,
+    web: musicWeb,
+    readAgain: (libraryId, paths) => jobs.enqueue(READ_AGAIN_JOB, { libraryId, paths }),
+  }),
   pictures: createCataloguePictures({
     directory: join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'found'),
     web: musicWeb,
@@ -2524,6 +2530,15 @@ const liveTvService = createLiveTvService({
   },
 });
 
+/**
+ * Where a viewer reads a live channel the media service is making.
+ *
+ * @param liveId - The channel's id in the media service.
+ * @returns Its playlist's address on this server.
+ */
+const transcodedManifestOf = (liveId: string): string =>
+  `/api/live/session/${encodeURIComponent(liveId)}/index.m3u8`;
+
 const liveTv: LiveTvOptions = {
   service: liveTvService,
   relay: createLiveRelay(),
@@ -2538,7 +2553,17 @@ const liveTv: LiveTvOptions = {
         proxy,
       })) ?? null;
 
-    return liveId === null ? null : `/api/live/session/${encodeURIComponent(liveId)}/index.m3u8`;
+    return liveId === null ? null : transcodedManifestOf(liveId);
+  },
+  joinTranscoded: async (channel) => {
+    const joined = (await transcoder.joinLive?.(channel.streamUrl)) ?? null;
+
+    return joined === null
+      ? null
+      : {
+          manifestUrl: joined.id === null ? null : transcodedManifestOf(joined.id),
+          others: joined.others,
+        };
   },
   readTranscoded: async (liveId, name) => (await transcoder.readLiveFile?.(liveId, name)) ?? null,
 };
@@ -6146,6 +6171,7 @@ const app = createApp({
     port: env.PORT,
     settings,
   }),
+  configuredOrigins: [...new Set([...env.TRUSTED_ORIGINS, new URL(env.BETTER_AUTH_URL).origin])],
   realtime,
   logs: logStore,
   log,

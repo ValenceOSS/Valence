@@ -1,3 +1,4 @@
+import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
@@ -126,7 +127,7 @@ const rowsOf = (items: readonly MusicItem[]): MusicItem[][] =>
  * audiobooks and episodes somebody is partway through, what Valence made for them today, the next
  * books in their series, stations built around the artists they play, what they played lately, their
  * top artists, albums they might like, mixes of their genres and decades, what was added lately,
- * their playlists, the newest episodes of the shows they follow, the books coming out and the
+ * their playlists, their compilations, the newest episodes of the shows they follow, the books coming out and the
  * stations they keep. Each other part is a list drawn only as it comes near the screen — every song
  * read a page at a time as it is scrolled — under shelves where it has them, and reads nothing until
  * it is chosen.
@@ -155,6 +156,11 @@ const MusicPage = ({
   const everyAlbum = useQuery({ ...musicQueries.albums('title'), enabled: section === 'albums' });
   const played = useQuery(musicQueries.albums('played'));
   const artists = useQuery(musicQueries.artists());
+  const hasCompilations = useServerHas('music.compilations') === true;
+  const compilations = useQuery({
+    ...musicQueries.albums('recent', true),
+    enabled: hasCompilations,
+  });
   const playlists = useQuery(musicQueries.playlists());
   const mixes = useQuery(musicQueries.mixes());
   const watching = useQuery(profileQueries.watching());
@@ -323,12 +329,17 @@ const MusicPage = ({
         title: say('common.sharedWithYou'),
         items: (playlists.data ?? NOTHING).filter((playlist) => !playlist.isMine).map(playlistItem),
       },
+      {
+        title: say('client.requests.releaseTypeNames.compilations'),
+        items: (compilations.data ?? NOTHING).map(albumItem),
+      },
       { title: say('common.artists'), items: everyArtist },
     ].filter((shelf) => shelf.items.length > 0);
   }, [
     albums.data,
     artists.data,
     discoveredOf,
+    compilations.data,
     everyArtist,
     listening.data,
     mixes.data,

@@ -14,6 +14,7 @@ type TheLibraryProps = {
   onAllArtists: () => void;
   onPodcast: (showKey: string) => void;
   onAsk: (about: 'album' | 'book', id: string) => void;
+  onAllCompilations?: () => void;
   onBook: (bookId: string) => void;
   onRead: (bookId: string) => void;
   onListen: (bookId: string) => void;

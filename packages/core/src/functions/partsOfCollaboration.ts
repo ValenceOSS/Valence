@@ -1,4 +1,4 @@
-const JOINERS = /\s*(?:&|,|\+|\s(?:x|and|with|feat\.?|ft\.?|featuring)\s)\s*/i;
+import { partsOfCredit } from './partsOfCredit';
 
 /**
  * The artists an album's credit names where it is a collaboration of the artist given among others,
@@ -12,10 +12,7 @@ const JOINERS = /\s*(?:&|,|\+|\s(?:x|and|with|feat\.?|ft\.?|featuring)\s)\s*/i;
  *   of theirs.
  */
 const partsOfCollaboration = (credit: string, artist: string): string[] | null => {
-  const parts = credit
-    .split(JOINERS)
-    .map((part) => part.trim())
-    .filter((part) => part !== '');
+  const parts = partsOfCredit(credit);
   const wanted = artist.trim().toLowerCase();
   const own = parts.find((part) => part.toLowerCase() === wanted);
 

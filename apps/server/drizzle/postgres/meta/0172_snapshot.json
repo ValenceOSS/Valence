@@ -1,5 +1,5 @@
 {
-  "id": "6ab53924-c4f4-4b3e-a907-3d56266cd728",
+  "id": "883a21f0-186c-4151-8fab-1a22e84ed986",
   "prevId": "3b1425fe-67bc-47e0-9a8d-cd1ccd8aa129",
   "version": "7",
   "dialect": "postgresql",
@@ -7272,6 +7272,107 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.music_artist_alias": {
+      "name": "music_artist_alias",
+      "schema": "",
+      "columns": {
+        "libraryId": {
+          "name": "libraryId",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nameKey": {
+          "name": "nameKey",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "musicbrainzId": {
+          "name": "musicbrainzId",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "artistId": {
+          "name": "artistId",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mergedAt": {
+          "name": "mergedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "music_artist_alias_artist_idx": {
+          "name": "music_artist_alias_artist_idx",
+          "columns": [
+            {
+              "expression": "artistId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "music_artist_alias_libraryId_library_id_fk": {
+          "name": "music_artist_alias_libraryId_library_id_fk",
+          "tableFrom": "music_artist_alias",
+          "tableTo": "library",
+          "columnsFrom": [
+            "libraryId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "music_artist_alias_artistId_music_artist_id_fk": {
+          "name": "music_artist_alias_artistId_music_artist_id_fk",
+          "tableFrom": "music_artist_alias",
+          "tableTo": "music_artist",
+          "columnsFrom": [
+            "artistId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "music_artist_alias_libraryId_nameKey_pk": {
+          "name": "music_artist_alias_libraryId_nameKey_pk",
+          "columns": [
+            "libraryId",
+            "nameKey"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.music_play": {
       "name": "music_play",
       "schema": "",
@@ -9284,187 +9385,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.podcast_follow": {
-      "name": "podcast_follow",
-      "schema": "",
-      "columns": {
-        "profileId": {
-          "name": "profileId",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "showKey": {
-          "name": "showKey",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "feedUrl": {
-          "name": "feedUrl",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "title": {
-          "name": "title",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "author": {
-          "name": "author",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "artworkUrl": {
-          "name": "artworkUrl",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "followedAt": {
-          "name": "followedAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "podcast_follow_profileId_viewer_profile_id_fk": {
-          "name": "podcast_follow_profileId_viewer_profile_id_fk",
-          "tableFrom": "podcast_follow",
-          "tableTo": "viewer_profile",
-          "columnsFrom": [
-            "profileId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "podcast_follow_profileId_showKey_pk": {
-          "name": "podcast_follow_profileId_showKey_pk",
-          "columns": [
-            "profileId",
-            "showKey"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.podcast_progress": {
-      "name": "podcast_progress",
-      "schema": "",
-      "columns": {
-        "profileId": {
-          "name": "profileId",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "episodeKey": {
-          "name": "episodeKey",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "showKey": {
-          "name": "showKey",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "positionSeconds": {
-          "name": "positionSeconds",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "durationSeconds": {
-          "name": "durationSeconds",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "isFinished": {
-          "name": "isFinished",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "updatedAt": {
-          "name": "updatedAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "podcast_progress_show_idx": {
-          "name": "podcast_progress_show_idx",
-          "columns": [
-            {
-              "expression": "profileId",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "showKey",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "podcast_progress_profileId_viewer_profile_id_fk": {
-          "name": "podcast_progress_profileId_viewer_profile_id_fk",
-          "tableFrom": "podcast_progress",
-          "tableTo": "viewer_profile",
-          "columnsFrom": [
-            "profileId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "podcast_progress_profileId_episodeKey_pk": {
-          "name": "podcast_progress_profileId_episodeKey_pk",
-          "columns": [
-            "profileId",
-            "episodeKey"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.pre_transcode_refusal": {
       "name": "pre_transcode_refusal",
       "schema": "",
@@ -10196,132 +10116,6 @@
       },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.radio_station": {
-      "name": "radio_station",
-      "schema": "",
-      "columns": {
-        "profileId": {
-          "name": "profileId",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "stationKey": {
-          "name": "stationKey",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "name": {
-          "name": "name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "streamUrl": {
-          "name": "streamUrl",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "logoUrl": {
-          "name": "logoUrl",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "country": {
-          "name": "country",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "tags": {
-          "name": "tags",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "isFavourite": {
-          "name": "isFavourite",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "isOwn": {
-          "name": "isOwn",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "playedAt": {
-          "name": "playedAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "keptAt": {
-          "name": "keptAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "radio_station_played_idx": {
-          "name": "radio_station_played_idx",
-          "columns": [
-            {
-              "expression": "profileId",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "playedAt",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "radio_station_profileId_viewer_profile_id_fk": {
-          "name": "radio_station_profileId_viewer_profile_id_fk",
-          "tableFrom": "radio_station",
-          "tableTo": "viewer_profile",
-          "columnsFrom": [
-            "profileId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "radio_station_profileId_stationKey_pk": {
-          "name": "radio_station_profileId_stationKey_pk",
-          "columns": [
-            "profileId",
-            "stationKey"
-          ]
-        }
-      },
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},

@@ -54,21 +54,29 @@ beforeEach(() => {
 });
 
 describe('CorrectionPicker', () => {
-  it('starts from the name it was given and searches it', async () => {
+  it('searches the name it was given as it opens', async () => {
     const props = picker();
 
     expect(screen.getByLabelText('Album')).toHaveValue('Black Parade');
+    expect(await screen.findByRole('button', { name: 'The Black Parade' })).toBeInTheDocument();
+    expect(props.search).toHaveBeenCalledWith('Black Parade');
+  });
 
+  it('searches again under a name typed instead', async () => {
+    const props = picker();
+
+    await screen.findByRole('button', { name: 'The Black Parade' });
+    await userEvent.clear(screen.getByLabelText('Album'));
+    await userEvent.type(screen.getByLabelText('Album'), 'Danger Days');
     await userEvent.click(screen.getByRole('button', { name: 'Search' }));
 
-    expect(props.search).toHaveBeenCalledWith('Black Parade');
-    expect(await screen.findByRole('button', { name: 'The Black Parade' })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(props.search).toHaveBeenLastCalledWith('Danger Days');
+    });
   });
 
   it('says when nothing came back', async () => {
     picker({ search: vi.fn(() => Promise.resolve([])) });
-
-    await userEvent.click(screen.getByRole('button', { name: 'Search' }));
 
     expect(await screen.findByText('No results for that name.')).toBeInTheDocument();
   });
@@ -81,8 +89,6 @@ describe('CorrectionPicker', () => {
         }),
       ),
     });
-
-    await userEvent.click(screen.getByRole('button', { name: 'Search' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'MusicBrainz is limiting how often Valence can ask. Try again in a minute.',
@@ -101,7 +107,6 @@ describe('CorrectionPicker', () => {
   it('records a choice, says so and closes', async () => {
     const props = picker();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Search' }));
     await userEvent.click(await screen.findByRole('button', { name: 'The Black Parade' }));
 
     await waitFor(() => {
@@ -117,7 +122,6 @@ describe('CorrectionPicker', () => {
       choose: vi.fn(() => Promise.resolve('The catalogue is not answering.')),
     });
 
-    await userEvent.click(screen.getByRole('button', { name: 'Search' }));
     await userEvent.click(await screen.findByRole('button', { name: 'The Black Parade' }));
 
     await waitFor(() => {
@@ -130,7 +134,7 @@ describe('CorrectionPicker', () => {
   it('forgets an earlier choice so the files are read again', async () => {
     const props = picker();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Use details from the files' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Use metadata from files' }));
 
     await waitFor(() => {
       expect(props.onClose).toHaveBeenCalled();
@@ -144,7 +148,7 @@ describe('CorrectionPicker', () => {
   it('says why an earlier choice could not be forgotten', async () => {
     const props = picker({ forget: vi.fn(() => Promise.resolve('Nothing was corrected.')) });
 
-    await userEvent.click(screen.getByRole('button', { name: 'Use details from the files' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Use metadata from files' }));
 
     await waitFor(() => {
       expect(notify.failed).toHaveBeenCalledWith('Nothing was corrected.');
@@ -152,9 +156,10 @@ describe('CorrectionPicker', () => {
     expect(props.onClose).not.toHaveBeenCalled();
   });
 
-  it('draws nothing while closed', () => {
-    picker({ title: null });
+  it('draws nothing while closed, and searches nothing', () => {
+    const props = picker({ title: null });
 
     expect(screen.queryByLabelText('Album')).not.toBeInTheDocument();
+    expect(props.search).not.toHaveBeenCalled();
   });
 });

@@ -61,6 +61,8 @@ Choosing a channel plays it. A channel's tags say why one might not play:
 | **Blocked, even through the VPN** | It is refused through the live TV proxy too.            |
 | **Not working**                   | The last check couldn't play it at all.                 |
 
+Paid providers often allow only so many streams at once. When Valence converts a channel for playback, as it does with the MPEG-TS streams most paid providers send, it reads the channel from the provider once, however many people watch it, so a whole household on one channel uses one stream, and somebody joining a channel that is already playing never asks the provider for anything. If the provider refuses a channel while others from the same address are playing, Valence says every stream the provider allows may be in use, rather than that the channel is blocked. A channel frees its stream once nobody is watching it.
+
 ## Playing geo-blocked channels through a proxy
 
 Many free channels only play in their own country. Set [`LIVE_TV_PROXY`](/reference/environment-variables) to an HTTP proxy, and Valence fetches live TV through it: streams, playlists, guides and channel logos. Valence tries a channel directly first and uses the proxy for one the broadcaster refuses or that can't be reached.

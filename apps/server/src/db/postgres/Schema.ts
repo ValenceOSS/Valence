@@ -1482,6 +1482,26 @@ const musicArtist = pgTable(
   ],
 );
 
+const musicArtistAlias = pgTable(
+  'music_artist_alias',
+  {
+    libraryId: text('libraryId')
+      .notNull()
+      .references(() => library.id, { onDelete: 'cascade' }),
+    nameKey: text('nameKey').notNull(),
+    name: text('name').notNull(),
+    musicbrainzId: text('musicbrainzId'),
+    artistId: text('artistId')
+      .notNull()
+      .references(() => musicArtist.id, { onDelete: 'cascade' }),
+    mergedAt: timestamp('mergedAt').notNull().defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.libraryId, table.nameKey] }),
+    index('music_artist_alias_artist_idx').on(table.artistId),
+  ],
+);
+
 const musicAlbum = pgTable(
   'music_album',
   {
@@ -2647,6 +2667,7 @@ export {
   readingBookmark,
   listeningProgress,
   musicArtist,
+  musicArtistAlias,
   musicAlbum,
   musicTrack,
   musicTrackArtist,

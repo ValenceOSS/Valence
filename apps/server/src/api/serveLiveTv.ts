@@ -218,6 +218,14 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
         : context.json({ embedUrl: channel.streamUrl }, 200);
     }
 
+    const joined = await Promise.resolve()
+      .then(async () => (await liveTv.joinTranscoded?.(channel)) ?? null)
+      .catch(() => null);
+
+    if (joined !== null && joined.manifestUrl !== null) {
+      return context.json({ manifestUrl: joined.manifestUrl }, 200);
+    }
+
     const { routes } = liveTv;
     const direct = await probeStream(channel.streamUrl, channel, routes.fetcherOf('direct'));
     const isFailing = direct === 'refused' || direct === 'unreachable';
@@ -232,7 +240,14 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
     routes.choose(channel.id, usesProxy ? 'proxy' : 'direct');
 
     if (health === 'refused') {
-      return context.json(refuse('error.live.theBroadcasterRefusedIt'), 502);
+      return context.json(
+        refuse(
+          joined !== null && joined.others > 0
+            ? 'error.live.everyStreamMayBeInUse'
+            : 'error.live.theBroadcasterRefusedIt',
+        ),
+        502,
+      );
     }
 
     if (health === 'gone') {

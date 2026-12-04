@@ -54,7 +54,7 @@ permissions:
 jobs:
   phone-ios:
     name: Phone app to TestFlight
-    if: vars.PUBLISH_IOS == 'true' && (inputs.family == null || inputs.family == 'all' || inputs.family == 'ios')
+    if: github.repository == 'ValenceOSS/Valence' && (vars.PUBLISH_IOS == 'true' && (inputs.family == null || inputs.family == 'all' || inputs.family == 'ios'))
     uses: ./.github/workflows/phone-testflight.yml
     secrets: inherit
     with:
@@ -63,7 +63,7 @@ jobs:
 
   tv-ios:
     name: Apple TV app to TestFlight
-    if: vars.PUBLISH_IOS == 'true' && (inputs.family == null || inputs.family == 'all' || inputs.family == 'ios')
+    if: github.repository == 'ValenceOSS/Valence' && (vars.PUBLISH_IOS == 'true' && (inputs.family == null || inputs.family == 'all' || inputs.family == 'ios'))
     uses: ./.github/workflows/tv-testflight.yml
     secrets: inherit
     with:
@@ -75,7 +75,7 @@ jobs:
   # nothing waits in Expo's queue.
   android:
     name: ${{ matrix.name }} to Google Play
-    if: vars.PUBLISH_ANDROID == 'true' && (inputs.family == null || inputs.family == 'all' || inputs.family == 'android')
+    if: github.repository == 'ValenceOSS/Valence' && (vars.PUBLISH_ANDROID == 'true' && (inputs.family == null || inputs.family == 'all' || inputs.family == 'android'))
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
@@ -158,7 +158,7 @@ jobs:
   # so the APK is attached to the release for uploading in the Amazon Developer Console.
   fire-tv:
     name: Fire TV APK
-    if: vars.PUBLISH_ANDROID == 'true' && (inputs.family == null || inputs.family == 'all' || inputs.family == 'android')
+    if: github.repository == 'ValenceOSS/Valence' && (vars.PUBLISH_ANDROID == 'true' && (inputs.family == null || inputs.family == 'all' || inputs.family == 'android'))
     permissions:
       contents: write
     runs-on: ubuntu-24.04

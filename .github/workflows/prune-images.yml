@@ -38,6 +38,7 @@ concurrency:
 jobs:
   prune:
     name: Prune old commit images
+    if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
 
     permissions:

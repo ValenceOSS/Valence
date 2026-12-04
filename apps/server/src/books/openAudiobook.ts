@@ -1,4 +1,4 @@
-import { parseFile } from 'music-metadata';
+import { parseAudioFile } from '@ValenceServer/music/parseAudioFile';
 import { audiobookFromMetadata } from './audiobookFromMetadata';
 import type { ListenBook } from './BookFile';
 
@@ -10,7 +10,9 @@ import type { ListenBook } from './BookFile';
  * @returns The book, or nothing where the file could not be read as sound.
  */
 const openAudiobook = async (path: string): Promise<ListenBook | null> => {
-  const meta = await parseFile(path, { duration: true, includeChapters: true }).catch(() => null);
+  const meta = await parseAudioFile(path, { duration: true, includeChapters: true }).catch(
+    () => null,
+  );
 
   return meta === null ? null : audiobookFromMetadata(meta);
 };

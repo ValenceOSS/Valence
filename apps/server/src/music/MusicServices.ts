@@ -10,6 +10,7 @@ import type { Rendition } from './renditionFor';
 import type { CataloguePictures } from './web/createCataloguePictures';
 import type { AlbumCorrections } from './web/createAlbumCorrections';
 import type { ArtistStories } from './web/createArtistStories';
+import type { ArtistMerges } from './createArtistMerges';
 
 type MusicServices = {
   library: MusicService;
@@ -19,6 +20,7 @@ type MusicServices = {
   imports?: PlaylistImports;
   pictures: CataloguePictures;
   corrections: AlbumCorrections;
+  merges: ArtistMerges;
   stories: ArtistStories;
   stream: (
     file: TrackFile,

@@ -49,6 +49,7 @@ permissions:
 jobs:
   version:
     name: Work out the next version
+    if: github.repository == 'ValenceOSS/Valence'
     uses: ./.github/workflows/next-version.yml
     permissions:
       contents: read
@@ -61,6 +62,7 @@ jobs:
   # next waits for it.
   desktop:
     name: Desktop app
+    if: github.repository == 'ValenceOSS/Valence'
     needs: version
     concurrency:
       group: desktop-dev-build-${{ github.ref }}
@@ -76,7 +78,7 @@ jobs:
   publish:
     name: Publish to the dev channel
     needs: [version, desktop]
-    if: github.ref == 'refs/heads/main'
+    if: github.repository == 'ValenceOSS/Valence' && (github.ref == 'refs/heads/main')
     concurrency:
       group: desktop-dev-publish
       cancel-in-progress: false

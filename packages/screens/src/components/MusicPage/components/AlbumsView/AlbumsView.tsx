@@ -11,6 +11,7 @@ import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
 import type { AlbumOrder } from '@ValenceClient/music/fetchMusic';
 import { say } from '@ValenceI18n/say';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+import type { AlbumsViewProps } from './AlbumsView.types';
 
 const ORDERS = [
   { id: 'recent', label: say('common.recentlyAdded') },
@@ -27,11 +28,14 @@ const ORDERS = [
 const isOrder = (id: string): id is AlbumOrder => ORDERS.some((order) => order.id === id);
 
 /**
- * Every album in the library, as a grid, in whichever order somebody is looking for one by.
+ * Every album in the library, or only its compilations, as a grid, in whichever order somebody is
+ * looking for one by.
+ *
+ * @param onlyCompilations - Whether only compilations are shown, the albums of many artists.
  */
-const AlbumsView = () => {
+const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
   const [order, setOrder] = useState<AlbumOrder>('recent');
-  const albums = useQuery(musicQueries.albums(order));
+  const albums = useQuery(musicQueries.albums(order, onlyCompilations));
 
   useLightTheMusic(null);
 
@@ -64,8 +68,16 @@ const AlbumsView = () => {
     return (
       <NothingHere
         of={RecordIcon}
-        title={say('common.noAlbumsYet')}
-        detail={say('common.onceAMusicLibraryHasBeen')}
+        title={
+          onlyCompilations
+            ? say('screens.musicPage.albumsView.noCompilationsYet')
+            : say('common.noAlbumsYet')
+        }
+        detail={
+          onlyCompilations
+            ? say('screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists')
+            : say('common.onceAMusicLibraryHasBeen')
+        }
         fills
       />
     );
@@ -74,7 +86,11 @@ const AlbumsView = () => {
   return (
     <div className="pt-6 pb-12">
       <AlbumShelf
-        heading={say('common.albums')}
+        heading={
+          onlyCompilations
+            ? say('client.requests.releaseTypeNames.compilations')
+            : say('common.albums')
+        }
         layout="grid"
         albums={found}
         action={

@@ -1,5 +1,6 @@
-import { ListPlus, Record, User } from '@keyline-icons/react-native';
+import { ListPlus, Record, User, Users } from '@keyline-icons/react-native';
 import { useQuery } from '@tanstack/react-query';
+import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
 
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
@@ -31,14 +32,23 @@ import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
  * @param albumId - Which album.
  * @param onAlbum - Told to open another album, from a track's menu.
  * @param onArtist - Told to open an artist.
+ * @param onCompilations - Told to open every compilation, where this album is one.
  * @param onPlaylist - Told to open a playlist made from a track's menu.
  * @param onBack - Told somebody is done with it.
  */
-const AnAlbum = ({ albumId, onAlbum, onArtist, onPlaylist, onBack }: AnAlbumProps) => {
+const AnAlbum = ({
+  albumId,
+  onAlbum,
+  onArtist,
+  onCompilations,
+  onPlaylist,
+  onBack,
+}: AnAlbumProps) => {
   const colours = useTheColours();
   const read = useQuery(musicQueries.album(albumId));
   const player = thePhonesMusicPlayer();
   const playlists = useMyPlaylists();
+  const hasCompilations = useServerHas('music.compilations') === true;
 
   if (read.isPending) {
     return (
@@ -95,13 +105,21 @@ const AnAlbum = ({ albumId, onAlbum, onArtist, onPlaylist, onBack }: AnAlbumProp
               });
             }}
           >
-            <ARoundAction
-              icon={User}
-              says={say('common.artist')}
-              onPress={() => {
-                onArtist(album.artist.id);
-              }}
-            />
+            {album.isCompilation && onCompilations !== undefined && hasCompilations ? (
+              <ARoundAction
+                icon={Users}
+                says={say('client.requests.releaseTypeNames.compilations')}
+                onPress={onCompilations}
+              />
+            ) : (
+              <ARoundAction
+                icon={User}
+                says={say('common.artist')}
+                onPress={() => {
+                  onArtist(album.artist.id);
+                }}
+              />
+            )}
             {tracks.length === 0 ? null : (
               <ARoundAction
                 icon={ListPlus}

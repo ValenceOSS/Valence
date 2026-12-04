@@ -15,6 +15,7 @@ type TheMusicProps = AudioPlaces & {
   header: ReactNode;
   onAllAlbums: () => void;
   onAllArtists: () => void;
+  onAllCompilations?: () => void;
   onScrolled?: (isScrolled: boolean) => void;
 };
 

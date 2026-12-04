@@ -112,6 +112,6 @@ Valence also opens connections of its own. A firewall that blocks outbound traff
 - **Turn buffering off** for the whole site, and allow a long read timeout, since a film is longer than a proxy's default of a minute.
 - **Set `X-Forwarded-For`,** which the sign-in rate limiter counts against, and list the proxy in `TRUSTED_PROXIES` if it isn't on a private network.
 - **Keep the requests stack private.** 8421 and 8000 need to be reachable by the containers that use them and by nobody else. The requests secret is shared between the server and the service, and `REQUESTS_SECRET` should be a long random value.
-- **Local addresses need listing too.** Devices that reach the server by its address on your network work as long as that address is a trusted origin. Addresses the machine itself holds are trusted automatically, and anything else, such as a domain, goes in `TRUSTED_ORIGINS`.
+- **Local addresses need listing too.** Devices that reach the server by its address on your network work as long as that address is a trusted origin. Addresses the machine itself holds are trusted automatically, and anything else, such as a domain, goes in `TRUSTED_ORIGINS` or under **Addresses** on the admin settings page. Inside a container the addresses it holds are the container's own, so the host's address on your network has to be listed too.
 
 If something on the host already answers on 8420, change `VALENCE_PORT` rather than stopping the other service. See [Troubleshooting](/reference/troubleshooting) for what a port clash looks like.

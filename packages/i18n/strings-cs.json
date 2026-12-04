@@ -50,13 +50,13 @@
     "context": "How a re-encode is getting on, in the admin area. {speed} is how many times faster than watching it, such as 15.2; {count} is the hours left."
   },
   {
-    "handler": "client.admin.describeEncodeProgress.speedAboutHoursLeft.few",
-    "text": "{speed}× reálný čas · zbývají asi {count} hodiny",
+    "handler": "client.admin.describeEncodeProgress.speedAboutHoursLeft.many",
+    "text": "{speed}× reálný čas · zbývá asi {count} hodiny",
     "context": "How a re-encode is getting on, in the admin area. {speed} is how many times faster than watching it, such as 15.2; {count} is the hours left."
   },
   {
-    "handler": "client.admin.describeEncodeProgress.speedAboutHoursLeft.many",
-    "text": "{speed}× reálný čas · zbývá asi {count} hodiny",
+    "handler": "client.admin.describeEncodeProgress.speedAboutHoursLeft.few",
+    "text": "{speed}× reálný čas · zbývají asi {count} hodiny",
     "context": "How a re-encode is getting on, in the admin area. {speed} is how many times faster than watching it, such as 15.2; {count} is the hours left."
   },
   {
@@ -70,13 +70,13 @@
     "context": "How a re-encode is getting on, in the admin area. {speed} is how many times faster than watching it, such as 15.2; {count} is the minutes left."
   },
   {
-    "handler": "client.admin.describeEncodeProgress.speedAboutMinutesLeft.few",
-    "text": "{speed}× reálný čas · zbývají asi {count} minuty",
+    "handler": "client.admin.describeEncodeProgress.speedAboutMinutesLeft.many",
+    "text": "{speed}× reálný čas · zbývá asi {count} minuty",
     "context": "How a re-encode is getting on, in the admin area. {speed} is how many times faster than watching it, such as 15.2; {count} is the minutes left."
   },
   {
-    "handler": "client.admin.describeEncodeProgress.speedAboutMinutesLeft.many",
-    "text": "{speed}× reálný čas · zbývá asi {count} minuty",
+    "handler": "client.admin.describeEncodeProgress.speedAboutMinutesLeft.few",
+    "text": "{speed}× reálný čas · zbývají asi {count} minuty",
     "context": "How a re-encode is getting on, in the admin area. {speed} is how many times faster than watching it, such as 15.2; {count} is the minutes left."
   },
   {
@@ -395,12 +395,12 @@
     "context": "How many items a library scan found changed."
   },
   {
-    "handler": "client.admin.describeScanResult.changed.few",
+    "handler": "client.admin.describeScanResult.changed.many",
     "text": "{count} změny",
     "context": "How many items a library scan found changed."
   },
   {
-    "handler": "client.admin.describeScanResult.changed.many",
+    "handler": "client.admin.describeScanResult.changed.few",
     "text": "{count} změny",
     "context": "How many items a library scan found changed."
   },
@@ -1760,13 +1760,13 @@
     "context": "A line of what removing a plugin takes with it. {provider} is the service the accounts were connected to, such as Spotify."
   },
   {
-    "handler": "client.plugins.describeRemoval.accountsForgotten.few",
-    "text": "{count} účty připojené k {provider} jsou odpojeny.",
+    "handler": "client.plugins.describeRemoval.accountsForgotten.many",
+    "text": "{count} účtu připojeného k {provider} jsou odpojeny.",
     "context": "A line of what removing a plugin takes with it. {provider} is the service the accounts were connected to, such as Spotify."
   },
   {
-    "handler": "client.plugins.describeRemoval.accountsForgotten.many",
-    "text": "{count} účtu připojeného k {provider} jsou odpojeny.",
+    "handler": "client.plugins.describeRemoval.accountsForgotten.few",
+    "text": "{count} účty připojené k {provider} jsou odpojeny.",
     "context": "A line of what removing a plugin takes with it. {provider} is the service the accounts were connected to, such as Spotify."
   },
   {
@@ -1780,13 +1780,13 @@
     "context": "A line of what removing a plugin takes with it. {provider} is the service the accounts were connected to, such as Spotify, which is also asked to cancel their access."
   },
   {
-    "handler": "client.plugins.describeRemoval.accountsForgottenAndRevoked.few",
-    "text": "{count} účty připojené k {provider} jsou odpojeny a {provider} je požádán o zrušení přístupu.",
+    "handler": "client.plugins.describeRemoval.accountsForgottenAndRevoked.many",
+    "text": "{count} účtu připojeného k {provider} jsou odpojeny a {provider} je požádán o zrušení přístupu.",
     "context": "A line of what removing a plugin takes with it. {provider} is the service the accounts were connected to, such as Spotify, which is also asked to cancel their access."
   },
   {
-    "handler": "client.plugins.describeRemoval.accountsForgottenAndRevoked.many",
-    "text": "{count} účtu připojeného k {provider} jsou odpojeny a {provider} je požádán o zrušení přístupu.",
+    "handler": "client.plugins.describeRemoval.accountsForgottenAndRevoked.few",
+    "text": "{count} účty připojené k {provider} jsou odpojeny a {provider} je požádán o zrušení přístupu.",
     "context": "A line of what removing a plugin takes with it. {provider} is the service the accounts were connected to, such as Spotify, which is also asked to cancel their access."
   },
   {
@@ -1800,12 +1800,12 @@
     "context": "Shown in the plugins (from `describeRemoval`)."
   },
   {
-    "handler": "client.plugins.describeRemoval.anyoneUsingItsThemesGoesBack.few",
+    "handler": "client.plugins.describeRemoval.anyoneUsingItsThemesGoesBack.many",
     "text": "Ti, kdo používají jeho motivy, se vrátí k výchozím barvám Valence.",
     "context": "Shown in the plugins (from `describeRemoval`)."
   },
   {
-    "handler": "client.plugins.describeRemoval.anyoneUsingItsThemesGoesBack.many",
+    "handler": "client.plugins.describeRemoval.anyoneUsingItsThemesGoesBack.few",
     "text": "Ti, kdo používají jeho motivy, se vrátí k výchozím barvám Valence.",
     "context": "Shown in the plugins (from `describeRemoval`)."
   },
@@ -1845,12 +1845,12 @@
     "context": "Shown in the plugins (from `describeRemoval`)."
   },
   {
-    "handler": "client.plugins.describeRemoval.itsWebhookAddressesStopWorkingA.few",
+    "handler": "client.plugins.describeRemoval.itsWebhookAddressesStopWorkingA.many",
     "text": "Jeho webhook URL přestanou fungovat. Při opětovné instalaci vzniknou nová.",
     "context": "Shown in the plugins (from `describeRemoval`)."
   },
   {
-    "handler": "client.plugins.describeRemoval.itsWebhookAddressesStopWorkingA.many",
+    "handler": "client.plugins.describeRemoval.itsWebhookAddressesStopWorkingA.few",
     "text": "Jeho webhook URL přestanou fungovat. Při opětovné instalaci vzniknou nová.",
     "context": "Shown in the plugins (from `describeRemoval`)."
   },
@@ -2115,12 +2115,12 @@
     "context": "How much of a series request is in the library. {here} is how many episodes are; {count} is how many were found to fetch."
   },
   {
-    "handler": "client.requests.describeRequestProgress.episodesHere.few",
+    "handler": "client.requests.describeRequestProgress.episodesHere.many",
     "text": "{here} z {count} epizody v knihovně",
     "context": "How much of a series request is in the library. {here} is how many episodes are; {count} is how many were found to fetch."
   },
   {
-    "handler": "client.requests.describeRequestProgress.episodesHere.many",
+    "handler": "client.requests.describeRequestProgress.episodesHere.few",
     "text": "{here} z {count} epizody v knihovně",
     "context": "How much of a series request is in the library. {here} is how many episodes are; {count} is how many were found to fetch."
   },
@@ -2288,6 +2288,21 @@
     "handler": "client.session.resetPassword.thatLinkHasExpired",
     "text": "Tento odkaz vypršel nebo už byl použit. Vyžádej si nový.",
     "context": "Shown on the page a password reset link opens, when the link no longer works."
+  },
+  {
+    "handler": "client.session.whyNoPasskeysAt.notAtAnIpAddress",
+    "text": "Passkeys don’t work when the server is reached by an IP address. Connect by its name, such as valence.example.com, to use one.",
+    "context": "Shown where a passkey would be offered, when the app or browser reaches Valence by an IP address such as 192.168.1.40, where passkeys cannot work."
+  },
+  {
+    "handler": "client.session.whyNoPasskeysAt.notOverHttps",
+    "text": "Passkeys need a secure connection. Connect to the server over HTTPS to use one.",
+    "context": "Shown where a passkey would be offered, when the app reaches Valence over plain HTTP, where passkeys cannot work."
+  },
+  {
+    "handler": "client.session.whySignInWasRefused.thisAddressIsNotTrusted",
+    "text": "This server doesn’t accept sign-ins from the address you’re using. An administrator can add it under Addresses in the admin settings.",
+    "context": "Shown when signing in is refused because the address the app or browser reached the server by is not one the server trusts, rather than because the password is wrong. \"Addresses\" is the name of the row in the admin settings."
   },
   {
     "handler": "client.sharing.saidOpened.openedOf1Time",
@@ -2830,13 +2845,13 @@
     "context": "The hint beneath a password field, in the setup wizard and when adding an account or resetting its password in the admin area. {count} is the shortest a password may be."
   },
   {
-    "handler": "common.atLeastCountCharacters.few",
-    "text": "Alespoň {count} znaky.",
+    "handler": "common.atLeastCountCharacters.many",
+    "text": "Alespoň {count} znaku.",
     "context": "The hint beneath a password field, in the setup wizard and when adding an account or resetting its password in the admin area. {count} is the shortest a password may be."
   },
   {
-    "handler": "common.atLeastCountCharacters.many",
-    "text": "Alespoň {count} znaku.",
+    "handler": "common.atLeastCountCharacters.few",
+    "text": "Alespoň {count} znaky.",
     "context": "The hint beneath a password field, in the setup wizard and when adding an account or resetting its password in the admin area. {count} is the shortest a password may be."
   },
   {
@@ -3351,12 +3366,12 @@
     "context": "How many albums there are, such as in a music library. {count} is the number."
   },
   {
-    "handler": "common.count.albums.few",
+    "handler": "common.count.albums.many",
     "text": "{count} alba",
     "context": "How many albums there are, such as in a music library. {count} is the number."
   },
   {
-    "handler": "common.count.albums.many",
+    "handler": "common.count.albums.few",
     "text": "{count} alba",
     "context": "How many albums there are, such as in a music library. {count} is the number."
   },
@@ -3391,12 +3406,12 @@
     "context": "A notice after a playlist's missing songs were requested, on the web and the phone. {count} is how many albums were requested."
   },
   {
-    "handler": "common.count.albumsRequested.few",
+    "handler": "common.count.albumsRequested.many",
     "text": "Vyžádána {count} alba",
     "context": "A notice after a playlist's missing songs were requested, on the web and the phone. {count} is how many albums were requested."
   },
   {
-    "handler": "common.count.albumsRequested.many",
+    "handler": "common.count.albumsRequested.few",
     "text": "Vyžádána {count} alba",
     "context": "A notice after a playlist's missing songs were requested, on the web and the phone. {count} is how many albums were requested."
   },
@@ -3491,13 +3506,13 @@
     "context": "How many days, such as in how long a download would take. {count} is the number. Also used in the rule editor of smart playlists and smart collections, on the web."
   },
   {
-    "handler": "common.count.days.few",
-    "text": "{count} dny",
+    "handler": "common.count.days.many",
+    "text": "{count} dne",
     "context": "How many days, such as in how long a download would take. {count} is the number. Also used in the rule editor of smart playlists and smart collections, on the web."
   },
   {
-    "handler": "common.count.days.many",
-    "text": "{count} dne",
+    "handler": "common.count.days.few",
+    "text": "{count} dny",
     "context": "How many days, such as in how long a download would take. {count} is the number. Also used in the rule editor of smart playlists and smart collections, on the web."
   },
   {
@@ -3551,12 +3566,12 @@
     "context": "How many editions (separate files of the same film or episode) a title has, in the admin's media table. {count} is the number."
   },
   {
-    "handler": "common.count.editions.few",
+    "handler": "common.count.editions.many",
     "text": "{count} verze",
     "context": "How many editions (separate files of the same film or episode) a title has, in the admin's media table. {count} is the number."
   },
   {
-    "handler": "common.count.editions.many",
+    "handler": "common.count.editions.few",
     "text": "{count} verze",
     "context": "How many editions (separate files of the same film or episode) a title has, in the admin's media table. {count} is the number."
   },
@@ -3611,13 +3626,13 @@
     "context": "How many films, such as in a notification about what arrived in the library. {count} is the number."
   },
   {
-    "handler": "common.count.films.few",
-    "text": "{count} filmy",
+    "handler": "common.count.films.many",
+    "text": "{count} filmu",
     "context": "How many films, such as in a notification about what arrived in the library. {count} is the number."
   },
   {
-    "handler": "common.count.films.many",
-    "text": "{count} filmu",
+    "handler": "common.count.films.few",
+    "text": "{count} filmy",
     "context": "How many films, such as in a notification about what arrived in the library. {count} is the number."
   },
   {
@@ -3631,12 +3646,12 @@
     "context": "How many times a usenet release has been downloaded by others."
   },
   {
-    "handler": "common.count.grabs.few",
+    "handler": "common.count.grabs.many",
     "text": "{count} stažení",
     "context": "How many times a usenet release has been downloaded by others."
   },
   {
-    "handler": "common.count.grabs.many",
+    "handler": "common.count.grabs.few",
     "text": "{count} stažení",
     "context": "How many times a usenet release has been downloaded by others."
   },
@@ -3651,12 +3666,12 @@
     "context": "How many hours, such as in how long a download would take. {count} is the number."
   },
   {
-    "handler": "common.count.hours.few",
+    "handler": "common.count.hours.many",
     "text": "{count} hodiny",
     "context": "How many hours, such as in how long a download would take. {count} is the number."
   },
   {
-    "handler": "common.count.hours.many",
+    "handler": "common.count.hours.few",
     "text": "{count} hodiny",
     "context": "How many hours, such as in how long a download would take. {count} is the number."
   },
@@ -3711,12 +3726,12 @@
     "context": "How many libraries there are, wherever a count of them is shown. {count} is how many."
   },
   {
-    "handler": "common.count.libraries.few",
+    "handler": "common.count.libraries.many",
     "text": "{count} knihovny",
     "context": "How many libraries there are, wherever a count of them is shown. {count} is how many."
   },
   {
-    "handler": "common.count.libraries.many",
+    "handler": "common.count.libraries.few",
     "text": "{count} knihovny",
     "context": "How many libraries there are, wherever a count of them is shown. {count} is how many."
   },
@@ -3731,12 +3746,12 @@
     "context": "A length of time in whole minutes, such as how long ago a release was posted."
   },
   {
-    "handler": "common.count.minutes.few",
+    "handler": "common.count.minutes.many",
     "text": "{count} minuty",
     "context": "A length of time in whole minutes, such as how long ago a release was posted."
   },
   {
-    "handler": "common.count.minutes.many",
+    "handler": "common.count.minutes.few",
     "text": "{count} minuty",
     "context": "A length of time in whole minutes, such as how long ago a release was posted."
   },
@@ -3811,12 +3826,12 @@
     "context": "The end of a list of people's names when there are too many to name, as in Dan, Sam and 1 other. {count} is how many are left unnamed."
   },
   {
-    "handler": "common.count.others.few",
+    "handler": "common.count.others.many",
     "text": "{count} další",
     "context": "The end of a list of people's names when there are too many to name, as in Dan, Sam and 3 others. {count} is how many are left unnamed."
   },
   {
-    "handler": "common.count.others.many",
+    "handler": "common.count.others.few",
     "text": "{count} další",
     "context": "The end of a list of people's names when there are too many to name, as in Dan, Sam and 3 others. {count} is how many are left unnamed."
   },
@@ -3831,12 +3846,12 @@
     "context": "How many pages something has, such as a chapter of a book."
   },
   {
-    "handler": "common.count.pages.few",
+    "handler": "common.count.pages.many",
     "text": "{count} strany",
     "context": "How many pages something has, such as a chapter of a book."
   },
   {
-    "handler": "common.count.pages.many",
+    "handler": "common.count.pages.few",
     "text": "{count} strany",
     "context": "How many pages something has, such as a chapter of a book."
   },
@@ -3911,12 +3926,12 @@
     "context": "The button that requests the albums ticked in the window for requesting a playlist's missing songs, on the web and the phone. {count} is how many are ticked."
   },
   {
-    "handler": "common.count.requestAlbums.few",
+    "handler": "common.count.requestAlbums.many",
     "text": "Vyžádat {count} alba",
     "context": "The button that requests the albums ticked in the window for requesting a playlist's missing songs, on the web and the phone. {count} is how many are ticked."
   },
   {
-    "handler": "common.count.requestAlbums.many",
+    "handler": "common.count.requestAlbums.few",
     "text": "Vyžádat {count} alba",
     "context": "The button that requests the albums ticked in the window for requesting a playlist's missing songs, on the web and the phone. {count} is how many are ticked."
   },
@@ -3931,13 +3946,13 @@
     "context": "How many results a search found."
   },
   {
-    "handler": "common.count.results.few",
-    "text": "{count} výsledky",
+    "handler": "common.count.results.many",
+    "text": "{count} výsledku",
     "context": "How many results a search found."
   },
   {
-    "handler": "common.count.results.many",
-    "text": "{count} výsledku",
+    "handler": "common.count.results.few",
+    "text": "{count} výsledky",
     "context": "How many results a search found."
   },
   {
@@ -3991,12 +4006,12 @@
     "context": "A number of seconds, such as how far a double tap skips."
   },
   {
-    "handler": "common.count.seconds.few",
+    "handler": "common.count.seconds.many",
     "text": "{count} sekundy",
     "context": "A number of seconds, such as how far a double tap skips."
   },
   {
-    "handler": "common.count.seconds.many",
+    "handler": "common.count.seconds.few",
     "text": "{count} sekundy",
     "context": "A number of seconds, such as how far a double tap skips."
   },
@@ -4011,12 +4026,12 @@
     "context": "How many rows of an admin table are ticked, beside what can be done to them all. {count} is the number."
   },
   {
-    "handler": "common.count.selected.few",
+    "handler": "common.count.selected.many",
     "text": "{count} vybráno",
     "context": "How many rows of an admin table are ticked, beside what can be done to them all. {count} is the number."
   },
   {
-    "handler": "common.count.selected.many",
+    "handler": "common.count.selected.few",
     "text": "{count} vybráno",
     "context": "How many rows of an admin table are ticked, beside what can be done to them all. {count} is the number."
   },
@@ -4071,12 +4086,12 @@
     "context": "How many songs, such as in a notification about what arrived in the library. {count} is the number."
   },
   {
-    "handler": "common.count.songs.few",
+    "handler": "common.count.songs.many",
     "text": "{count} skladby",
     "context": "How many songs, such as in a notification about what arrived in the library. {count} is the number."
   },
   {
-    "handler": "common.count.songs.many",
+    "handler": "common.count.songs.few",
     "text": "{count} skladby",
     "context": "How many songs, such as in a notification about what arrived in the library. {count} is the number."
   },
@@ -4191,13 +4206,13 @@
     "context": "How many titles (films or series) there are in a library. {count} is the number."
   },
   {
-    "handler": "common.count.titles.few",
-    "text": "{count} tituly",
+    "handler": "common.count.titles.many",
+    "text": "{count} titulu",
     "context": "How many titles (films or series) there are in a library. {count} is the number."
   },
   {
-    "handler": "common.count.titles.many",
-    "text": "{count} titulu",
+    "handler": "common.count.titles.few",
+    "text": "{count} tituly",
     "context": "How many titles (films or series) there are in a library. {count} is the number."
   },
   {
@@ -4231,12 +4246,12 @@
     "context": "How many files a scan could not read, after the counts of files added, updated and removed."
   },
   {
-    "handler": "common.count.unreadable.few",
+    "handler": "common.count.unreadable.many",
     "text": "{count} nečitelné",
     "context": "How many files a scan could not read, after the counts of files added, updated and removed."
   },
   {
-    "handler": "common.count.unreadable.many",
+    "handler": "common.count.unreadable.few",
     "text": "{count} nečitelné",
     "context": "How many files a scan could not read, after the counts of files added, updated and removed."
   },
@@ -4311,12 +4326,12 @@
     "context": "Read aloud by screen readers as the name, used in the poster of the phone app and in the media card of the television app. {count} is a number."
   },
   {
-    "handler": "common.countEpisodesLeft.few",
+    "handler": "common.countEpisodesLeft.many",
     "text": "{count} epizody zbývají",
     "context": "Read aloud by screen readers as the name, used in the poster of the phone app and in the media card of the television app. {count} is a number."
   },
   {
-    "handler": "common.countEpisodesLeft.many",
+    "handler": "common.countEpisodesLeft.few",
     "text": "{count} epizody zbývají",
     "context": "Read aloud by screen readers as the name, used in the poster of the phone app and in the media card of the television app. {count} is a number."
   },
@@ -5422,13 +5437,13 @@
     "context": "Ends a shortened list of names, when one more was left out. {listed} is the names shown; {count} is how many more there are."
   },
   {
-    "handler": "common.list.andMore.few",
-    "text": "{listed} a {count} další",
+    "handler": "common.list.andMore.many",
+    "text": "{listed} a {count} dalšího",
     "context": "Ends a shortened list of names, when several more were left out. {listed} is the names shown; {count} is how many more there are."
   },
   {
-    "handler": "common.list.andMore.many",
-    "text": "{listed} a {count} dalšího",
+    "handler": "common.list.andMore.few",
+    "text": "{listed} a {count} další",
     "context": "Ends a shortened list of names, when several more were left out. {listed} is the names shown; {count} is how many more there are."
   },
   {
@@ -5767,12 +5782,12 @@
     "context": "On a title the viewer requested, naming the one other person who also wants it."
   },
   {
-    "handler": "common.namesWantItToo.few",
+    "handler": "common.namesWantItToo.many",
     "text": "{names} to chtějí také",
     "context": "On a title the viewer requested, naming the other people who also want it, such as \"Priya and Sam\"."
   },
   {
-    "handler": "common.namesWantItToo.many",
+    "handler": "common.namesWantItToo.few",
     "text": "{names} to chtějí také",
     "context": "On a title the viewer requested, naming the other people who also want it, such as \"Priya and Sam\"."
   },
@@ -6352,12 +6367,12 @@
     "context": "In the confirmation for cancelling a request that one other person also asked for: cancelling only takes the viewer off it."
   },
   {
-    "handler": "common.othersStillWantIt.few",
+    "handler": "common.othersStillWantIt.many",
     "text": "{names} to ještě chtějí, takže zůstává vyžádáno dál.",
     "context": "In the confirmation for cancelling a request that other people also asked for: cancelling only takes the viewer off it."
   },
   {
-    "handler": "common.othersStillWantIt.many",
+    "handler": "common.othersStillWantIt.few",
     "text": "{names} to ještě chtějí, takže zůstává vyžádáno dál.",
     "context": "In the confirmation for cancelling a request that other people also asked for: cancelling only takes the viewer off it."
   },
@@ -7899,12 +7914,12 @@
     "context": "Shown, used in the still watching of the phone app and in the still watching dialog. {value} is filled in by the app."
   },
   {
-    "handler": "common.stoppingInValueSeconds.few",
+    "handler": "common.stoppingInValueSeconds.many",
     "text": "Zastaví se za {value} sekundy.",
     "context": "Shown, used in the still watching of the phone app and in the still watching dialog. {value} is filled in by the app."
   },
   {
-    "handler": "common.stoppingInValueSeconds.many",
+    "handler": "common.stoppingInValueSeconds.few",
     "text": "Zastaví se za {value} sekundy.",
     "context": "Shown, used in the still watching of the phone app and in the still watching dialog. {value} is filled in by the app."
   },
@@ -8384,13 +8399,13 @@
     "context": "Beneath the title of the dialog for downloading a programme to this device. {title} is the programme's name; {count} is how many episodes."
   },
   {
-    "handler": "common.titleCountEpisodes.few",
-    "text": "{title} — {count} díly",
+    "handler": "common.titleCountEpisodes.many",
+    "text": "{title} — {count} dílu",
     "context": "Beneath the title of the dialog for downloading a programme to this device. {title} is the programme's name; {count} is how many episodes."
   },
   {
-    "handler": "common.titleCountEpisodes.many",
-    "text": "{title} — {count} dílu",
+    "handler": "common.titleCountEpisodes.few",
+    "text": "{title} — {count} díly",
     "context": "Beneath the title of the dialog for downloading a programme to this device. {title} is the programme's name; {count} is how many episodes."
   },
   {
@@ -9914,13 +9929,13 @@
     "context": "Written after a number in how long is left, as in 1 day. The number is shown on its own beside it."
   },
   {
-    "handler": "core.partsOfTimeLeft.days.few",
-    "text": "dny",
+    "handler": "core.partsOfTimeLeft.days.many",
+    "text": "dne",
     "context": "Written after a number in how long is left, as in 3 days. The number is shown on its own beside it."
   },
   {
-    "handler": "core.partsOfTimeLeft.days.many",
-    "text": "dne",
+    "handler": "core.partsOfTimeLeft.days.few",
+    "text": "dny",
     "context": "Written after a number in how long is left, as in 3 days. The number is shown on its own beside it."
   },
   {
@@ -10029,13 +10044,13 @@
     "context": "The end of the line in somebody's Discord status while they watch together, after a middle dot. {count} is how many other people are watching."
   },
   {
-    "handler": "desktop.main.aDiscordActivity.withOthers.few",
-    "text": "s {count} dalšími",
+    "handler": "desktop.main.aDiscordActivity.withOthers.many",
+    "text": "s {count} dalšího",
     "context": "The end of the line in somebody's Discord status while they watch together, after a middle dot. {count} is how many other people are watching."
   },
   {
-    "handler": "desktop.main.aDiscordActivity.withOthers.many",
-    "text": "s {count} dalšího",
+    "handler": "desktop.main.aDiscordActivity.withOthers.few",
+    "text": "s {count} dalšími",
     "context": "The end of the line in somebody's Discord status while they watch together, after a middle dot. {count} is how many other people are watching."
   },
   {
@@ -10174,11 +10189,6 @@
     "context": "Shown in the platform of the desktop app (from `installDesktopPlatform`). {arch} is filled in by the app; {electron} is filled in by the app; {chrome} is filled in by the app."
   },
   {
-    "handler": "desktop.platform.theDesktopsPasskeys.passkeysNeedASecureConnectionReach",
-    "text": "Přístupové klíče vyžadují zabezpečené připojení. Pro jejich použití otevři Valence přes HTTPS nebo na localhostu.",
-    "context": "Shown in the platform of the desktop app (from `theDesktopsPasskeys`)."
-  },
-  {
     "handler": "desktop.preload.preload.thisAppDidNotAnswerAbout",
     "text": "Aplikace neodpověděla na žádost o přístupový klíč.",
     "context": "The reason in the preload in the preload of the desktop app."
@@ -10237,6 +10247,11 @@
     "handler": "error.admin.aGuestHasNoSignIn",
     "text": "Host nemá přihlášení, které by šlo ukončit.",
     "context": "An error the server answers with (HTTP 409) when an administrator tries to sign out a session with no account behind it: one opened through a share link, or by a viewer on a linked server (from `serveAccount`)."
+  },
+  {
+    "handler": "error.admin.everyAddressMustBeAWebAddress",
+    "text": "Every address must start with http:// or https://.",
+    "context": "Sent by the server when an administrator saves a trusted address that is not a web address."
   },
   {
     "handler": "error.admin.noSuchJobIsWaiting",
@@ -11067,6 +11082,11 @@
     "handler": "error.listening.noSuchTrackInThatBook",
     "text": "Taková stopa v této knize neexistuje.",
     "context": "An error the server answers with (HTTP 404) in the books on the server (from `registerListeningRoutes`)."
+  },
+  {
+    "handler": "error.live.everyStreamMayBeInUse",
+    "text": "The provider refused another stream. Every stream it allows may already be in use on other channels, so this one may play once nobody is watching one of those.",
+    "context": "Why a live TV channel would not play: the stream answered 403 or 451 while this server was already playing other channels from the same host, which is usually the same provider, so its limit on streams at once is a likely cause. A channel several people watch uses one stream until all of them stop."
   },
   {
     "handler": "error.live.iptvOrgCouldNotBeReached",
@@ -12349,13 +12369,13 @@
     "context": "The button that downloads the episodes picked in the phone app's choice of episodes. {count} is how many are picked."
   },
   {
-    "handler": "phone.aShow.aChoiceOfEpisodes.downloadEpisodes.few",
-    "text": "Stáhnout {count} díly",
+    "handler": "phone.aShow.aChoiceOfEpisodes.downloadEpisodes.many",
+    "text": "Stáhnout {count} dílu",
     "context": "The button that downloads the episodes picked in the phone app's choice of episodes. {count} is how many are picked."
   },
   {
-    "handler": "phone.aShow.aChoiceOfEpisodes.downloadEpisodes.many",
-    "text": "Stáhnout {count} dílu",
+    "handler": "phone.aShow.aChoiceOfEpisodes.downloadEpisodes.few",
+    "text": "Stáhnout {count} díly",
     "context": "The button that downloads the episodes picked in the phone app's choice of episodes. {count} is how many are picked."
   },
   {
@@ -13969,12 +13989,12 @@
     "context": "A line in a request's history, shown in the request's details in the admin area: an album by an artist asked for has been released and is now wanted. {count} is how many."
   },
   {
-    "handler": "requests.mediaRequests.albumsOut.few",
+    "handler": "requests.mediaRequests.albumsOut.many",
     "text": "{count} alba vyšla a jsou požadována.",
     "context": "A line in a request's history, shown in the request's details in the admin area: albums by an artist asked for have been released and are now wanted. {count} is how many."
   },
   {
-    "handler": "requests.mediaRequests.albumsOut.many",
+    "handler": "requests.mediaRequests.albumsOut.few",
     "text": "{count} alba vyšla a jsou požadována.",
     "context": "A line in a request's history, shown in the request's details in the admin area: albums by an artist asked for have been released and are now wanted. {count} is how many."
   },
@@ -14019,13 +14039,13 @@
     "context": "What a search found, in the middle of a sentence, when one indexer answered. Fills {outcome} in Searched for {what}: {outcome}. {found} is how many releases were found; {count} is how many indexers; {fetched} is what was done with them."
   },
   {
-    "handler": "requests.mediaRequests.foundByIndexers.few",
-    "text": "Nalezeno {found} u {count} indexerů, {fetched}",
+    "handler": "requests.mediaRequests.foundByIndexers.many",
+    "text": "Nalezeno {found} u {count} indexeru, {fetched}",
     "context": "What a search found, in the middle of a sentence, when several indexers answered. Fills {outcome} in Searched for {what}: {outcome}. {found} is how many releases were found; {count} is how many indexers; {fetched} is what was done with them."
   },
   {
-    "handler": "requests.mediaRequests.foundByIndexers.many",
-    "text": "Nalezeno {found} u {count} indexeru, {fetched}",
+    "handler": "requests.mediaRequests.foundByIndexers.few",
+    "text": "Nalezeno {found} u {count} indexerů, {fetched}",
     "context": "What a search found, in the middle of a sentence, when several indexers answered. Fills {outcome} in Searched for {what}: {outcome}. {found} is how many releases were found; {count} is how many indexers; {fetched} is what was done with them."
   },
   {
@@ -14259,13 +14279,13 @@
     "context": "Said in a request's activity when a release's files turn out to hold an episode the request still waits for beyond those it was chosen for. {title} is the release's name."
   },
   {
-    "handler": "requests.mediaRequests.requestWorker.itsFilesHoldMoreWanted.few",
-    "text": "Soubory {title} obsahují ještě {count} požadované díly, takže se stahují i ty.",
+    "handler": "requests.mediaRequests.requestWorker.itsFilesHoldMoreWanted.many",
+    "text": "Soubory {title} obsahují ještě {count} požadovaného dílu, takže se stahuje i ten.",
     "context": "Said in a request's activity when a release's files turn out to hold episodes the request still waits for beyond those it was chosen for. {title} is the release's name and {count} how many episodes."
   },
   {
-    "handler": "requests.mediaRequests.requestWorker.itsFilesHoldMoreWanted.many",
-    "text": "Soubory {title} obsahují ještě {count} požadovaného dílu, takže se stahuje i ten.",
+    "handler": "requests.mediaRequests.requestWorker.itsFilesHoldMoreWanted.few",
+    "text": "Soubory {title} obsahují ještě {count} požadované díly, takže se stahují i ty.",
     "context": "Said in a request's activity when a release's files turn out to hold episodes the request still waits for beyond those it was chosen for. {title} is the release's name and {count} how many episodes."
   },
   {
@@ -14579,13 +14599,13 @@
     "context": "Why a torrent release was put behind better-shared ones when a release is chosen: it has only a seeder or two. {count} is how many. Shown in the profiles in the requests service (from `judgeRelease`)."
   },
   {
-    "handler": "requests.profiles.judgeRelease.count.onlyFewSeedingIt.few",
-    "text": "Sdílí ji jen {count} lidé, takže se lépe sdílená vydání řadí první",
+    "handler": "requests.profiles.judgeRelease.count.onlyFewSeedingIt.many",
+    "text": "Sdílí ji jen {count} člověka, takže se lépe sdílená vydání řadí první",
     "context": "Why a torrent release was put behind better-shared ones when a release is chosen: it has only a seeder or two. {count} is how many. Shown in the profiles in the requests service (from `judgeRelease`)."
   },
   {
-    "handler": "requests.profiles.judgeRelease.count.onlyFewSeedingIt.many",
-    "text": "Sdílí ji jen {count} člověka, takže se lépe sdílená vydání řadí první",
+    "handler": "requests.profiles.judgeRelease.count.onlyFewSeedingIt.few",
+    "text": "Sdílí ji jen {count} lidé, takže se lépe sdílená vydání řadí první",
     "context": "Why a torrent release was put behind better-shared ones when a release is chosen: it has only a seeder or two. {count} is how many. Shown in the profiles in the requests service (from `judgeRelease`)."
   },
   {
@@ -14869,13 +14889,13 @@
     "context": "The detail of a confirm dialog in the device list in the account area. {count} is a number."
   },
   {
-    "handler": "screens.accountArea.deviceList.countOtherDevicesWillBeSigned.few",
-    "text": "{count} další zařízení budou odhlášena. Toto zařízení zůstane přihlášeno.",
+    "handler": "screens.accountArea.deviceList.countOtherDevicesWillBeSigned.many",
+    "text": "{count} dalšího zařízení bude odhlášeno. Toto zařízení zůstane přihlášeno.",
     "context": "The detail of a confirm dialog in the device list in the account area. {count} is a number."
   },
   {
-    "handler": "screens.accountArea.deviceList.countOtherDevicesWillBeSigned.many",
-    "text": "{count} dalšího zařízení bude odhlášeno. Toto zařízení zůstane přihlášeno.",
+    "handler": "screens.accountArea.deviceList.countOtherDevicesWillBeSigned.few",
+    "text": "{count} další zařízení budou odhlášena. Toto zařízení zůstane přihlášeno.",
     "context": "The detail of a confirm dialog in the device list in the account area. {count} is a number."
   },
   {
@@ -18094,12 +18114,12 @@
     "context": "How many fields a change made to many titles at once changes, read into a line such as “Changes 3 fields on 12 titles”. {count} is the number."
   },
   {
-    "handler": "screens.adminArea.bulkEditDialog.count.fields.few",
+    "handler": "screens.adminArea.bulkEditDialog.count.fields.many",
     "text": "{count} pole",
     "context": "How many fields a change made to many titles at once changes, read into a line such as “Changes 3 fields on 12 titles”. {count} is the number."
   },
   {
-    "handler": "screens.adminArea.bulkEditDialog.count.fields.many",
+    "handler": "screens.adminArea.bulkEditDialog.count.fields.few",
     "text": "{count} pole",
     "context": "How many fields a change made to many titles at once changes, read into a line such as “Changes 3 fields on 12 titles”. {count} is the number."
   },
@@ -18224,13 +18244,13 @@
     "context": "On the admin overview's storage card, under the estimate. {left} is a size such as 1.2 TB, {count} how many downloads are unfinished."
   },
   {
-    "handler": "screens.adminArea.cacheBreakdown.stillToDownload.few",
-    "text": "{left} ještě ke stažení, {count} nedokončená stahování",
+    "handler": "screens.adminArea.cacheBreakdown.stillToDownload.many",
+    "text": "{left} ještě ke stažení, {count} nedokončeného stahování",
     "context": "On the admin overview's storage card, under the estimate. {left} is a size such as 1.2 TB, {count} how many downloads are unfinished."
   },
   {
-    "handler": "screens.adminArea.cacheBreakdown.stillToDownload.many",
-    "text": "{left} ještě ke stažení, {count} nedokončeného stahování",
+    "handler": "screens.adminArea.cacheBreakdown.stillToDownload.few",
+    "text": "{left} ještě ke stažení, {count} nedokončená stahování",
     "context": "On the admin overview's storage card, under the estimate. {left} is a size such as 1.2 TB, {count} how many downloads are unfinished."
   },
   {
@@ -18299,12 +18319,12 @@
     "context": "A kind of library in the catalogue in the admin area, with how many of its requests failed. {name} is the kind, such as Music."
   },
   {
-    "handler": "screens.adminArea.cataloguePanel.count.nameFailed.few",
+    "handler": "screens.adminArea.cataloguePanel.count.nameFailed.many",
     "text": "{name} (selhání: {count})",
     "context": "A kind of library in the catalogue in the admin area, with how many of its requests failed. {name} is the kind, such as Music."
   },
   {
-    "handler": "screens.adminArea.cataloguePanel.count.nameFailed.many",
+    "handler": "screens.adminArea.cataloguePanel.count.nameFailed.few",
     "text": "{name} (selhání: {count})",
     "context": "A kind of library in the catalogue in the admin area, with how many of its requests failed. {name} is the kind, such as Music."
   },
@@ -18319,13 +18339,13 @@
     "context": "Said after approving several requests at once. {count} is how many."
   },
   {
-    "handler": "screens.adminArea.cataloguePanel.countApproved.few",
-    "text": "Schváleno: {count} požadavky",
+    "handler": "screens.adminArea.cataloguePanel.countApproved.many",
+    "text": "Schváleno: {count} požadavku",
     "context": "Said after approving several requests at once. {count} is how many."
   },
   {
-    "handler": "screens.adminArea.cataloguePanel.countApproved.many",
-    "text": "Schváleno: {count} požadavku",
+    "handler": "screens.adminArea.cataloguePanel.countApproved.few",
+    "text": "Schváleno: {count} požadavky",
     "context": "Said after approving several requests at once. {count} is how many."
   },
   {
@@ -18339,13 +18359,13 @@
     "context": "Said after declining several requests at once. {count} is how many."
   },
   {
-    "handler": "screens.adminArea.cataloguePanel.countDeclined.few",
-    "text": "Zamítnuto: {count} požadavky",
+    "handler": "screens.adminArea.cataloguePanel.countDeclined.many",
+    "text": "Zamítnuto: {count} požadavku",
     "context": "Said after declining several requests at once. {count} is how many."
   },
   {
-    "handler": "screens.adminArea.cataloguePanel.countDeclined.many",
-    "text": "Zamítnuto: {count} požadavku",
+    "handler": "screens.adminArea.cataloguePanel.countDeclined.few",
+    "text": "Zamítnuto: {count} požadavky",
     "context": "Said after declining several requests at once. {count} is how many."
   },
   {
@@ -18434,13 +18454,13 @@
     "context": "Confirm button. In the follow-all dialog on Admin › Requests › Catalogue, which follows every title the libraries hold that nothing follows yet."
   },
   {
-    "handler": "screens.adminArea.cataloguePanel.followAllDialog.followCountTitles.few",
-    "text": "Sledovat {count} tituly",
+    "handler": "screens.adminArea.cataloguePanel.followAllDialog.followCountTitles.many",
+    "text": "Sledovat {count} titulu",
     "context": "Confirm button. In the follow-all dialog on Admin › Requests › Catalogue, which follows every title the libraries hold that nothing follows yet."
   },
   {
-    "handler": "screens.adminArea.cataloguePanel.followAllDialog.followCountTitles.many",
-    "text": "Sledovat {count} titulu",
+    "handler": "screens.adminArea.cataloguePanel.followAllDialog.followCountTitles.few",
+    "text": "Sledovat {count} tituly",
     "context": "Confirm button. In the follow-all dialog on Admin › Requests › Catalogue, which follows every title the libraries hold that nothing follows yet."
   },
   {
@@ -18539,13 +18559,13 @@
     "context": "Said after Search all missing. {count} is how many titles are searched for."
   },
   {
-    "handler": "screens.adminArea.cataloguePanel.searchingAgainForCount.few",
-    "text": "Znovu se hledají {count} tituly",
+    "handler": "screens.adminArea.cataloguePanel.searchingAgainForCount.many",
+    "text": "Znovu se hledá {count} titulu",
     "context": "Said after Search all missing. {count} is how many titles are searched for."
   },
   {
-    "handler": "screens.adminArea.cataloguePanel.searchingAgainForCount.many",
-    "text": "Znovu se hledá {count} titulu",
+    "handler": "screens.adminArea.cataloguePanel.searchingAgainForCount.few",
+    "text": "Znovu se hledají {count} tituly",
     "context": "Said after Search all missing. {count} is how many titles are searched for."
   },
   {
@@ -18679,12 +18699,12 @@
     "context": "The button that clears the chosen parts of a library, such as its previews or thumbnails."
   },
   {
-    "handler": "screens.adminArea.clearLibraryPartsDialog.clearParts.few",
+    "handler": "screens.adminArea.clearLibraryPartsDialog.clearParts.many",
     "text": "Vymazat {count} části",
     "context": "The button that clears the chosen parts of a library, such as its previews or thumbnails."
   },
   {
-    "handler": "screens.adminArea.clearLibraryPartsDialog.clearParts.many",
+    "handler": "screens.adminArea.clearLibraryPartsDialog.clearParts.few",
     "text": "Vymazat {count} části",
     "context": "The button that clears the chosen parts of a library, such as its previews or thumbnails."
   },
@@ -18764,13 +18784,13 @@
     "context": "A concern on the admin overview when several indexers keep failing. One is named instead."
   },
   {
-    "handler": "screens.adminArea.collectConcerns.indexersKeepFailing.few",
-    "text": "{count} indexery stále selhávají",
+    "handler": "screens.adminArea.collectConcerns.indexersKeepFailing.many",
+    "text": "{count} indexeru stále selhává",
     "context": "A concern on the admin overview when several indexers keep failing. One is named instead."
   },
   {
-    "handler": "screens.adminArea.collectConcerns.indexersKeepFailing.many",
-    "text": "{count} indexeru stále selhává",
+    "handler": "screens.adminArea.collectConcerns.indexersKeepFailing.few",
+    "text": "{count} indexery stále selhávají",
     "context": "A concern on the admin overview when several indexers keep failing. One is named instead."
   },
   {
@@ -18784,13 +18804,13 @@
     "context": "A concern on the admin overview when several kinds of job keep failing."
   },
   {
-    "handler": "screens.adminArea.collectConcerns.kindsOfJobFailEveryTime.few",
-    "text": "{count} druhy úloh selhávají při každém spuštění",
+    "handler": "screens.adminArea.collectConcerns.kindsOfJobFailEveryTime.many",
+    "text": "{count} druhu úloh selhává při každém spuštění",
     "context": "A concern on the admin overview when several kinds of job keep failing."
   },
   {
-    "handler": "screens.adminArea.collectConcerns.kindsOfJobFailEveryTime.many",
-    "text": "{count} druhu úloh selhává při každém spuštění",
+    "handler": "screens.adminArea.collectConcerns.kindsOfJobFailEveryTime.few",
+    "text": "{count} druhy úloh selhávají při každém spuštění",
     "context": "A concern on the admin overview when several kinds of job keep failing."
   },
   {
@@ -19094,13 +19114,13 @@
     "context": "Shown after confirming re-encodes awaiting review in the admin area."
   },
   {
-    "handler": "screens.adminArea.confirmedCountReEncodes.few",
-    "text": "Uchováno {count} nová překódování a originály smazány.",
+    "handler": "screens.adminArea.confirmedCountReEncodes.many",
+    "text": "Uchováno {count} nového překódování a originál smazán.",
     "context": "Shown after confirming re-encodes awaiting review in the admin area."
   },
   {
-    "handler": "screens.adminArea.confirmedCountReEncodes.many",
-    "text": "Uchováno {count} nového překódování a originál smazán.",
+    "handler": "screens.adminArea.confirmedCountReEncodes.few",
+    "text": "Uchováno {count} nová překódování a originály smazány.",
     "context": "Shown after confirming re-encodes awaiting review in the admin area."
   },
   {
@@ -19789,13 +19809,13 @@
     "context": "How many of a show's episodes are on the disk, out of how many TMDB lists, in the media list. {have} is how many are here."
   },
   {
-    "handler": "screens.adminArea.describeTitle.count.haveOfEpisodes.few",
-    "text": "{have} z {count} epizod z TMDB",
+    "handler": "screens.adminArea.describeTitle.count.haveOfEpisodes.many",
+    "text": "{have} z {count} epizody z TMDB",
     "context": "How many of a show's episodes are on the disk, out of how many TMDB lists, in the media list. {have} is how many are here."
   },
   {
-    "handler": "screens.adminArea.describeTitle.count.haveOfEpisodes.many",
-    "text": "{have} z {count} epizody z TMDB",
+    "handler": "screens.adminArea.describeTitle.count.haveOfEpisodes.few",
+    "text": "{have} z {count} epizod z TMDB",
     "context": "How many of a show's episodes are on the disk, out of how many TMDB lists, in the media list. {have} is how many are here."
   },
   {
@@ -19834,13 +19854,13 @@
     "context": "How many streams one graphics card is encoding, where the most it can manage is not known, in the graphics details on the admin overview. {count} is the number."
   },
   {
-    "handler": "screens.adminArea.deviceLoadList.streams.few",
-    "text": "{count} streamy",
+    "handler": "screens.adminArea.deviceLoadList.streams.many",
+    "text": "{count} streamu",
     "context": "How many streams one graphics card is encoding, where the most it can manage is not known, in the graphics details on the admin overview. {count} is the number."
   },
   {
-    "handler": "screens.adminArea.deviceLoadList.streams.many",
-    "text": "{count} streamu",
+    "handler": "screens.adminArea.deviceLoadList.streams.few",
+    "text": "{count} streamy",
     "context": "How many streams one graphics card is encoding, where the most it can manage is not known, in the graphics details on the admin overview. {count} is the number."
   },
   {
@@ -20814,12 +20834,12 @@
     "context": "In the side of the admin’s file manager that says what is chosen. How many files and folders are chosen."
   },
   {
-    "handler": "screens.adminArea.fileDetails.count.selected.few",
+    "handler": "screens.adminArea.fileDetails.count.selected.many",
     "text": "{count} vybráno",
     "context": "In the side of the admin’s file manager that says what is chosen. How many files and folders are chosen."
   },
   {
-    "handler": "screens.adminArea.fileDetails.count.selected.many",
+    "handler": "screens.adminArea.fileDetails.count.selected.few",
     "text": "{count} vybráno",
     "context": "In the side of the admin’s file manager that says what is chosen. How many files and folders are chosen."
   },
@@ -21154,13 +21174,13 @@
     "context": "Under a list of folders cut short because there are too many to show."
   },
   {
-    "handler": "screens.adminArea.folderBrowser.showingTheFirstFolders.few",
-    "text": "Zobrazují se první {count} složky.",
+    "handler": "screens.adminArea.folderBrowser.showingTheFirstFolders.many",
+    "text": "Zobrazuje se první {count} složky.",
     "context": "Under a list of folders cut short because there are too many to show."
   },
   {
-    "handler": "screens.adminArea.folderBrowser.showingTheFirstFolders.many",
-    "text": "Zobrazuje se první {count} složky.",
+    "handler": "screens.adminArea.folderBrowser.showingTheFirstFolders.few",
+    "text": "Zobrazují se první {count} složky.",
     "context": "Under a list of folders cut short because there are too many to show."
   },
   {
@@ -21499,13 +21519,13 @@
     "context": "Summary of an imported spreadsheet before it is applied, and its apply button."
   },
   {
-    "handler": "screens.adminArea.importSheet.count.changesTitles.few",
-    "text": "Změna: {count} tituly",
+    "handler": "screens.adminArea.importSheet.count.changesTitles.many",
+    "text": "Změna: {count} titulu",
     "context": "Summary of an imported spreadsheet before it is applied, and its apply button."
   },
   {
-    "handler": "screens.adminArea.importSheet.count.changesTitles.many",
-    "text": "Změna: {count} titulu",
+    "handler": "screens.adminArea.importSheet.count.changesTitles.few",
+    "text": "Změna: {count} tituly",
     "context": "Summary of an imported spreadsheet before it is applied, and its apply button."
   },
   {
@@ -23449,12 +23469,12 @@
     "context": "A quick filter above the admin's media list that shows every title, with how many there are. {count} is the number."
   },
   {
-    "handler": "screens.adminArea.mediaPanel.count.allTitles.few",
+    "handler": "screens.adminArea.mediaPanel.count.allTitles.many",
     "text": "Všechny tituly {count}",
     "context": "A quick filter above the admin's media list that shows every title, with how many there are. {count} is the number."
   },
   {
-    "handler": "screens.adminArea.mediaPanel.count.allTitles.many",
+    "handler": "screens.adminArea.mediaPanel.count.allTitles.few",
     "text": "Všechny tituly {count}",
     "context": "A quick filter above the admin's media list that shows every title, with how many there are. {count} is the number."
   },
@@ -23489,13 +23509,13 @@
     "context": "Title of the dialog that deletes the titles selected in Media. {count} is how many files."
   },
   {
-    "handler": "screens.adminArea.mediaPanel.count.deleteCountFiles.few",
-    "text": "Smazat {count} soubory?",
+    "handler": "screens.adminArea.mediaPanel.count.deleteCountFiles.many",
+    "text": "Smazat {count} souboru?",
     "context": "Title of the dialog that deletes the titles selected in Media. {count} is how many files."
   },
   {
-    "handler": "screens.adminArea.mediaPanel.count.deleteCountFiles.many",
-    "text": "Smazat {count} souboru?",
+    "handler": "screens.adminArea.mediaPanel.count.deleteCountFiles.few",
+    "text": "Smazat {count} soubory?",
     "context": "Title of the dialog that deletes the titles selected in Media. {count} is how many files."
   },
   {
@@ -23529,12 +23549,12 @@
     "context": "A quick filter above the admin's media list that shows the titles an administrator has edited the metadata of, with how many there are. {count} is the number."
   },
   {
-    "handler": "screens.adminArea.mediaPanel.count.edited.few",
+    "handler": "screens.adminArea.mediaPanel.count.edited.many",
     "text": "Upravené {count}",
     "context": "A quick filter above the admin's media list that shows the titles an administrator has edited the metadata of, with how many there are. {count} is the number."
   },
   {
-    "handler": "screens.adminArea.mediaPanel.count.edited.many",
+    "handler": "screens.adminArea.mediaPanel.count.edited.few",
     "text": "Upravené {count}",
     "context": "A quick filter above the admin's media list that shows the titles an administrator has edited the metadata of, with how many there are. {count} is the number."
   },
@@ -23629,13 +23649,13 @@
     "context": "Said once a change made to many titles at once is undone. {count} is how many it put back."
   },
   {
-    "handler": "screens.adminArea.mediaPanel.count.undoneTitles.few",
-    "text": "Vrácení u {count} titulů",
+    "handler": "screens.adminArea.mediaPanel.count.undoneTitles.many",
+    "text": "Vrácení u {count} titulu",
     "context": "Said once a change made to many titles at once is undone. {count} is how many it put back."
   },
   {
-    "handler": "screens.adminArea.mediaPanel.count.undoneTitles.many",
-    "text": "Vrácení u {count} titulu",
+    "handler": "screens.adminArea.mediaPanel.count.undoneTitles.few",
+    "text": "Vrácení u {count} titulů",
     "context": "Said once a change made to many titles at once is undone. {count} is how many it put back."
   },
   {
@@ -23649,12 +23669,12 @@
     "context": "A quick filter above the admin's media list that shows the titles with no catalogue match or no poster, with how many there are. {count} is the number."
   },
   {
-    "handler": "screens.adminArea.mediaPanel.count.unmatched.few",
+    "handler": "screens.adminArea.mediaPanel.count.unmatched.many",
     "text": "Bez shody {count}",
     "context": "A quick filter above the admin's media list that shows the titles with no catalogue match or no poster, with how many there are. {count} is the number."
   },
   {
-    "handler": "screens.adminArea.mediaPanel.count.unmatched.many",
+    "handler": "screens.adminArea.mediaPanel.count.unmatched.few",
     "text": "Bez shody {count}",
     "context": "A quick filter above the admin's media list that shows the titles with no catalogue match or no poster, with how many there are. {count} is the number."
   },
@@ -23669,12 +23689,12 @@
     "context": "A quick filter above the admin's media list that shows the titles with a file that could not be read, with how many there are. {count} is the number."
   },
   {
-    "handler": "screens.adminArea.mediaPanel.count.unreadable.few",
+    "handler": "screens.adminArea.mediaPanel.count.unreadable.many",
     "text": "Nečitelné {count}",
     "context": "A quick filter above the admin's media list that shows the titles with a file that could not be read, with how many there are. {count} is the number."
   },
   {
-    "handler": "screens.adminArea.mediaPanel.count.unreadable.many",
+    "handler": "screens.adminArea.mediaPanel.count.unreadable.few",
     "text": "Nečitelné {count}",
     "context": "A quick filter above the admin's media list that shows the titles with a file that could not be read, with how many there are. {count} is the number."
   },
@@ -24114,13 +24134,13 @@
     "context": "Title of the dialog merging films chosen into one, and its button."
   },
   {
-    "handler": "screens.adminArea.mergeTitles.count.mergeFilms.few",
-    "text": "Sloučit {count} filmy",
+    "handler": "screens.adminArea.mergeTitles.count.mergeFilms.many",
+    "text": "Sloučit {count} filmu",
     "context": "Title of the dialog merging films chosen into one, and its button."
   },
   {
-    "handler": "screens.adminArea.mergeTitles.count.mergeFilms.many",
-    "text": "Sloučit {count} filmu",
+    "handler": "screens.adminArea.mergeTitles.count.mergeFilms.few",
+    "text": "Sloučit {count} filmy",
     "context": "Title of the dialog merging films chosen into one, and its button."
   },
   {
@@ -24489,12 +24509,12 @@
     "context": "Said once the edits of a title whose files have gone are moved onto a title still here. {count} is how many; {name} is the title."
   },
   {
-    "handler": "screens.adminArea.orphanedEditsDialog.count.movedEditsToName.few",
+    "handler": "screens.adminArea.orphanedEditsDialog.count.movedEditsToName.many",
     "text": "Přesun na {name}: {count} úpravy",
     "context": "Said once the edits of a title whose files have gone are moved onto a title still here. {count} is how many; {name} is the title."
   },
   {
-    "handler": "screens.adminArea.orphanedEditsDialog.count.movedEditsToName.many",
+    "handler": "screens.adminArea.orphanedEditsDialog.count.movedEditsToName.few",
     "text": "Přesun na {name}: {count} úpravy",
     "context": "Said once the edits of a title whose files have gone are moved onto a title still here. {count} is how many; {name} is the title."
   },
@@ -24509,12 +24529,12 @@
     "context": "Said once the edits of a title whose files have gone are thrown away. {count} is how many."
   },
   {
-    "handler": "screens.adminArea.orphanedEditsDialog.count.threwAwayEdits.few",
+    "handler": "screens.adminArea.orphanedEditsDialog.count.threwAwayEdits.many",
     "text": "Zahození: {count} úpravy",
     "context": "Said once the edits of a title whose files have gone are thrown away. {count} is how many."
   },
   {
-    "handler": "screens.adminArea.orphanedEditsDialog.count.threwAwayEdits.many",
+    "handler": "screens.adminArea.orphanedEditsDialog.count.threwAwayEdits.few",
     "text": "Zahození: {count} úpravy",
     "context": "Said once the edits of a title whose files have gone are thrown away. {count} is how many."
   },
@@ -24999,13 +25019,13 @@
     "context": "The pre-roll card in the admin area: a short clip the server plays before a film or episode, like a cinema's ident. How many clips the folder holds, one."
   },
   {
-    "handler": "screens.adminArea.preRollCard.countClips.few",
-    "text": "{count} klipy ve složce",
+    "handler": "screens.adminArea.preRollCard.countClips.many",
+    "text": "{count} klipu ve složce",
     "context": "The pre-roll card in the admin area: a short clip the server plays before a film or episode, like a cinema's ident. How many clips the folder holds."
   },
   {
-    "handler": "screens.adminArea.preRollCard.countClips.many",
-    "text": "{count} klipu ve složce",
+    "handler": "screens.adminArea.preRollCard.countClips.few",
+    "text": "{count} klipy ve složce",
     "context": "The pre-roll card in the admin area: a short clip the server plays before a film or episode, like a cinema's ident. How many clips the folder holds."
   },
   {
@@ -25744,13 +25764,13 @@
     "context": "Title of the quick match dialog, and its start button. {count} is how many unmatched titles are chosen."
   },
   {
-    "handler": "screens.adminArea.quickMatch.count.matchTitles.few",
-    "text": "Přiřadit {count} tituly",
+    "handler": "screens.adminArea.quickMatch.count.matchTitles.many",
+    "text": "Přiřadit {count} titulu",
     "context": "Title of the quick match dialog, and its start button. {count} is how many unmatched titles are chosen."
   },
   {
-    "handler": "screens.adminArea.quickMatch.count.matchTitles.many",
-    "text": "Přiřadit {count} titulu",
+    "handler": "screens.adminArea.quickMatch.count.matchTitles.few",
+    "text": "Přiřadit {count} tituly",
     "context": "Title of the quick match dialog, and its start button. {count} is how many unmatched titles are chosen."
   },
   {
@@ -25934,12 +25954,12 @@
     "context": "The title of the dialog for refusing several chosen media requests at once, in the admin's requests table. {count} is how many."
   },
   {
-    "handler": "screens.adminArea.refuseRequestDialog.refuseCountRequests.few",
+    "handler": "screens.adminArea.refuseRequestDialog.refuseCountRequests.many",
     "text": "Odmítnout {count} žádosti?",
     "context": "The title of the dialog for refusing several chosen media requests at once, in the admin's requests table. {count} is how many."
   },
   {
-    "handler": "screens.adminArea.refuseRequestDialog.refuseCountRequests.many",
+    "handler": "screens.adminArea.refuseRequestDialog.refuseCountRequests.few",
     "text": "Odmítnout {count} žádosti?",
     "context": "The title of the dialog for refusing several chosen media requests at once, in the admin's requests table. {count} is how many."
   },
@@ -26279,13 +26299,13 @@
     "context": "Rename-to-pattern dialog: files left because they are already where they belong."
   },
   {
-    "handler": "screens.adminArea.renameToPattern.count.alreadyNamed.few",
-    "text": "{count} soubory už mají název podle vzoru.",
+    "handler": "screens.adminArea.renameToPattern.count.alreadyNamed.many",
+    "text": "{count} souboru už má název podle vzoru.",
     "context": "Rename-to-pattern dialog: files left because they are already where they belong."
   },
   {
-    "handler": "screens.adminArea.renameToPattern.count.alreadyNamed.many",
-    "text": "{count} souboru už má název podle vzoru.",
+    "handler": "screens.adminArea.renameToPattern.count.alreadyNamed.few",
+    "text": "{count} soubory už mají název podle vzoru.",
     "context": "Rename-to-pattern dialog: files left because they are already where they belong."
   },
   {
@@ -26299,13 +26319,13 @@
     "context": "Rename-to-pattern dialog: extras are not renamed on their own."
   },
   {
-    "handler": "screens.adminArea.renameToPattern.count.extras.few",
-    "text": "{count} extra se přesouvají jen se složkou svého filmu.",
+    "handler": "screens.adminArea.renameToPattern.count.extras.many",
+    "text": "{count} extra se přesouvá jen se složkou svého filmu.",
     "context": "Rename-to-pattern dialog: extras are not renamed on their own."
   },
   {
-    "handler": "screens.adminArea.renameToPattern.count.extras.many",
-    "text": "{count} extra se přesouvá jen se složkou svého filmu.",
+    "handler": "screens.adminArea.renameToPattern.count.extras.few",
+    "text": "{count} extra se přesouvají jen se složkou svého filmu.",
     "context": "Rename-to-pattern dialog: extras are not renamed on their own."
   },
   {
@@ -26339,13 +26359,13 @@
     "context": "Rename-to-pattern dialog: films split into parts are not renamed."
   },
   {
-    "handler": "screens.adminArea.renameToPattern.count.inParts.few",
-    "text": "{count} filmy jsou uloženy v několika souborech, takže zůstanou beze změny.",
+    "handler": "screens.adminArea.renameToPattern.count.inParts.many",
+    "text": "{count} filmu je uložen v několika souborech, takže zůstane beze změny.",
     "context": "Rename-to-pattern dialog: films split into parts are not renamed."
   },
   {
-    "handler": "screens.adminArea.renameToPattern.count.inParts.many",
-    "text": "{count} filmu je uložen v několika souborech, takže zůstane beze změny.",
+    "handler": "screens.adminArea.renameToPattern.count.inParts.few",
+    "text": "{count} filmy jsou uloženy v několika souborech, takže zůstanou beze změny.",
     "context": "Rename-to-pattern dialog: films split into parts are not renamed."
   },
   {
@@ -26379,13 +26399,13 @@
     "context": "Notice once files were renamed to the pattern."
   },
   {
-    "handler": "screens.adminArea.renameToPattern.count.renamedFiles.few",
-    "text": "Přejmenování: {count} soubory podle vzoru pojmenování",
+    "handler": "screens.adminArea.renameToPattern.count.renamedFiles.many",
+    "text": "Přejmenování: {count} souboru podle vzoru pojmenování",
     "context": "Notice once files were renamed to the pattern."
   },
   {
-    "handler": "screens.adminArea.renameToPattern.count.renamedFiles.many",
-    "text": "Přejmenování: {count} souboru podle vzoru pojmenování",
+    "handler": "screens.adminArea.renameToPattern.count.renamedFiles.few",
+    "text": "Přejmenování: {count} soubory podle vzoru pojmenování",
     "context": "Notice once files were renamed to the pattern."
   },
   {
@@ -26544,12 +26564,12 @@
     "context": "A warning badge in the admin's requests panel saying how many indexers are failing. {count} is the number."
   },
   {
-    "handler": "screens.adminArea.requestsPanel.countFailing.few",
+    "handler": "screens.adminArea.requestsPanel.countFailing.many",
     "text": "Selhání: {count}",
     "context": "A warning badge in the admin's requests panel saying how many indexers are failing. {count} is the number."
   },
   {
-    "handler": "screens.adminArea.requestsPanel.countFailing.many",
+    "handler": "screens.adminArea.requestsPanel.countFailing.few",
     "text": "Selhání: {count}",
     "context": "A warning badge in the admin's requests panel saying how many indexers are failing. {count} is the number."
   },
@@ -26854,13 +26874,13 @@
     "context": "The confirm button of the dialog that runs a job on some libraries. {count} is how many libraries are chosen."
   },
   {
-    "handler": "screens.adminArea.runLibraryJobDialog.runOnCountLibraries.few",
-    "text": "Spustit na {count} knihovnách",
+    "handler": "screens.adminArea.runLibraryJobDialog.runOnCountLibraries.many",
+    "text": "Spustit na {count} knihovně",
     "context": "The confirm button of the dialog that runs a job on some libraries. {count} is how many libraries are chosen."
   },
   {
-    "handler": "screens.adminArea.runLibraryJobDialog.runOnCountLibraries.many",
-    "text": "Spustit na {count} knihovně",
+    "handler": "screens.adminArea.runLibraryJobDialog.runOnCountLibraries.few",
+    "text": "Spustit na {count} knihovnách",
     "context": "The confirm button of the dialog that runs a job on some libraries. {count} is how many libraries are chosen."
   },
   {
@@ -27909,13 +27929,13 @@
     "context": "A shared link's status: how many days until it stops working. {count} is the number of days."
   },
   {
-    "handler": "screens.adminArea.sharesPanel.count.endsInCountDays.few",
-    "text": "Končí za {count} dny",
+    "handler": "screens.adminArea.sharesPanel.count.endsInCountDays.many",
+    "text": "Končí za {count} dne",
     "context": "A shared link's status: how many days until it stops working. {count} is the number of days."
   },
   {
-    "handler": "screens.adminArea.sharesPanel.count.endsInCountDays.many",
-    "text": "Končí za {count} dne",
+    "handler": "screens.adminArea.sharesPanel.count.endsInCountDays.few",
+    "text": "Končí za {count} dny",
     "context": "A shared link's status: how many days until it stops working. {count} is the number of days."
   },
   {
@@ -27992,6 +28012,26 @@
     "handler": "screens.adminArea.signedThatDeviceOut",
     "text": "Odhlášení zařízení.",
     "context": "Shown when an administrator has signed out the device an open session is on, from the sessions page."
+  },
+  {
+    "handler": "screens.adminArea.signInCard.addresses",
+    "text": "Addresses",
+    "context": "On the admin settings page, sign-in card: the title of the row listing the addresses Valence accepts sign-ins from."
+  },
+  {
+    "handler": "screens.adminArea.signInCard.addressesAbout",
+    "text": "Valence refuses a browser or app signing in from an address it doesn’t trust. Add each address people reach it by, such as its domain and its address on your network. The server’s own IPv4 network addresses are trusted without being listed, and inside a container those are the container’s, not your network’s.",
+    "context": "On the admin settings page, sign-in card: what the info button beside the Addresses title says."
+  },
+  {
+    "handler": "screens.adminArea.signInCard.addressesDetail",
+    "text": "Sign-ins are accepted from {addresses}.",
+    "context": "On the admin settings page, sign-in card: under the Addresses title. {addresses} is the list of addresses, separated by commas."
+  },
+  {
+    "handler": "screens.adminArea.signInCard.addressesNone",
+    "text": "Sign-ins are only accepted from the server’s own network addresses.",
+    "context": "On the admin settings page, sign-in card: under the Addresses title when none are listed."
   },
   {
     "handler": "screens.adminArea.signInCard.apps",
@@ -28819,12 +28859,12 @@
     "context": "The toast once changes to a title's metadata are saved, counting them while it stands, with a way to undo the latest. {count} is how many."
   },
   {
-    "handler": "screens.adminArea.titleDetails.count.savedChanges.few",
+    "handler": "screens.adminArea.titleDetails.count.savedChanges.many",
     "text": "Uložení: {count} změny",
     "context": "The toast once changes to a title's metadata are saved, counting them while it stands, with a way to undo the latest. {count} is how many."
   },
   {
-    "handler": "screens.adminArea.titleDetails.count.savedChanges.many",
+    "handler": "screens.adminArea.titleDetails.count.savedChanges.few",
     "text": "Uložení: {count} změny",
     "context": "The toast once changes to a title's metadata are saved, counting them while it stands, with a way to undo the latest. {count} is how many."
   },
@@ -29234,13 +29274,13 @@
     "context": "Shown on hover and read aloud for the circle after the faces of the people who also asked for a title, on its admin page, when there are too many to draw them all. {count} is how many are left out."
   },
   {
-    "handler": "screens.adminArea.titlePage.askerStrip.countMorePeopleWantIt.few",
-    "text": "Ještě {count} osoby to chtějí",
+    "handler": "screens.adminArea.titlePage.askerStrip.countMorePeopleWantIt.many",
+    "text": "Ještě {count} osoby to chce",
     "context": "Shown on hover and read aloud for the circle after the faces of the people who also asked for a title, on its admin page, when there are too many to draw them all. {count} is how many are left out."
   },
   {
-    "handler": "screens.adminArea.titlePage.askerStrip.countMorePeopleWantIt.many",
-    "text": "Ještě {count} osoby to chce",
+    "handler": "screens.adminArea.titlePage.askerStrip.countMorePeopleWantIt.few",
+    "text": "Ještě {count} osoby to chtějí",
     "context": "Shown on hover and read aloud for the circle after the faces of the people who also asked for a title, on its admin page, when there are too many to draw them all. {count} is how many are left out."
   },
   {
@@ -29289,12 +29329,12 @@
     "context": "What an audiobook's bar of parts says to somebody who can't see it, on a book's page in Requests › Catalogue. {stands} is where it stands, such as In the library."
   },
   {
-    "handler": "screens.adminArea.titlePage.bookFormats.partsWhereTheyStand.few",
+    "handler": "screens.adminArea.titlePage.bookFormats.partsWhereTheyStand.many",
     "text": "{count} části, {stands}",
     "context": "What an audiobook's bar of parts says to somebody who can't see it, on a book's page in Requests › Catalogue. {count} is how many parts; {stands} is where it stands, such as In the library."
   },
   {
-    "handler": "screens.adminArea.titlePage.bookFormats.partsWhereTheyStand.many",
+    "handler": "screens.adminArea.titlePage.bookFormats.partsWhereTheyStand.few",
     "text": "{count} části, {stands}",
     "context": "What an audiobook's bar of parts says to somebody who can't see it, on a book's page in Requests › Catalogue. {count} is how many parts; {stands} is where it stands, such as In the library."
   },
@@ -29859,6 +29899,36 @@
     "context": "Text shown in the admin area."
   },
   {
+    "handler": "screens.adminArea.trustedOriginsDialog.addressesSaved",
+    "text": "Addresses saved",
+    "context": "A notice after the addresses Valence accepts sign-ins from were saved."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.addressesValenceTrusts",
+    "text": "Addresses Valence trusts",
+    "context": "The title of the dialog for changing the addresses Valence accepts sign-ins from."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.signingInFromAnyOtherIsRefused",
+    "text": "Signing in from any other address is refused.",
+    "context": "Under the title of the dialog for changing the addresses Valence accepts sign-ins from."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.theAddressesCouldNotBeSaved",
+    "text": "The addresses couldn’t be saved",
+    "context": "A notice when saving the addresses Valence accepts sign-ins from failed."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.thisBrowserWillBeRefused",
+    "text": "Signing in from this browser will be refused",
+    "context": "In the dialog for changing trusted addresses: a warning title when the address this browser is on has been removed."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.thisBrowserWillBeRefusedDetail",
+    "text": "{origin} is no longer listed. You stay signed in, but signing in again from here won’t work.",
+    "context": "In the dialog for changing trusted addresses: under the warning that this browser’s address was removed. {origin} is that address."
+  },
+  {
     "handler": "screens.adminArea.updatesPanel.aBackupIsTakenBeforeTheDatabaseChanges",
     "text": "Před aktualizací databáze se pořídí záloha, takže se můžeš vrátit.",
     "context": "Explains a step. On the admin area’s updates page."
@@ -30129,13 +30199,13 @@
     "context": "Shown when some chosen files are not the kind the library reads, such as a text file in a film library."
   },
   {
-    "handler": "screens.adminArea.uploadMediaDialog.filesLeftOut.few",
-    "text": "{count} soubory se přeskočí, protože tato knihovna nepodporuje jejich typ.",
+    "handler": "screens.adminArea.uploadMediaDialog.filesLeftOut.many",
+    "text": "{count} souboru se přeskočí, protože tato knihovna nepodporuje jeho typ.",
     "context": "Shown when some chosen files are not the kind the library reads, such as a text file in a film library."
   },
   {
-    "handler": "screens.adminArea.uploadMediaDialog.filesLeftOut.many",
-    "text": "{count} souboru se přeskočí, protože tato knihovna nepodporuje jeho typ.",
+    "handler": "screens.adminArea.uploadMediaDialog.filesLeftOut.few",
+    "text": "{count} soubory se přeskočí, protože tato knihovna nepodporuje jejich typ.",
     "context": "Shown when some chosen files are not the kind the library reads, such as a text file in a film library."
   },
   {
@@ -30249,12 +30319,12 @@
     "context": "Shown when uploads to a library were interrupted."
   },
   {
-    "handler": "screens.adminArea.uploadMediaDialog.uploadsLeftUnfinished.few",
+    "handler": "screens.adminArea.uploadMediaDialog.uploadsLeftUnfinished.many",
     "text": "Nedokončená nahrávání: {count}. Vyber znovu stejné soubory, aby se pokračovalo.",
     "context": "Shown when uploads to a library were interrupted."
   },
   {
-    "handler": "screens.adminArea.uploadMediaDialog.uploadsLeftUnfinished.many",
+    "handler": "screens.adminArea.uploadMediaDialog.uploadsLeftUnfinished.few",
     "text": "Nedokončená nahrávání: {count}. Vyber znovu stejné soubory, aby se pokračovalo.",
     "context": "Shown when uploads to a library were interrupted."
   },
@@ -30969,13 +31039,13 @@
     "context": "On the panel at the foot of the admin pages that shows what Valence is working on. {count} is how many jobs are running or waiting."
   },
   {
-    "handler": "screens.adminArea.workUnderWay.workingOn.few",
-    "text": "Valence pracuje na {count} věcech",
+    "handler": "screens.adminArea.workUnderWay.workingOn.many",
+    "text": "Valence pracuje na {count} věci",
     "context": "On the panel at the foot of the admin pages that shows what Valence is working on. {count} is how many jobs are running or waiting."
   },
   {
-    "handler": "screens.adminArea.workUnderWay.workingOn.many",
-    "text": "Valence pracuje na {count} věci",
+    "handler": "screens.adminArea.workUnderWay.workingOn.few",
+    "text": "Valence pracuje na {count} věcech",
     "context": "On the panel at the foot of the admin pages that shows what Valence is working on. {count} is how many jobs are running or waiting."
   },
   {
@@ -31514,12 +31584,12 @@
     "context": "How many Open Library readers have read a book. {count} is the number."
   },
   {
-    "handler": "screens.bookDialog.count.haveRead.few",
+    "handler": "screens.bookDialog.count.haveRead.many",
     "text": "{count} přečtení",
     "context": "How many Open Library readers have read a book. {count} is the number."
   },
   {
-    "handler": "screens.bookDialog.count.haveRead.many",
+    "handler": "screens.bookDialog.count.haveRead.few",
     "text": "{count} přečtení",
     "context": "How many Open Library readers have read a book. {count} is the number."
   },
@@ -31534,12 +31604,12 @@
     "context": "How many readers rated a book on Open Library, in a book's dialog. {count} is the number."
   },
   {
-    "handler": "screens.bookDialog.count.ratings.few",
+    "handler": "screens.bookDialog.count.ratings.many",
     "text": "{count} hodnocení",
     "context": "How many readers rated a book on Open Library, in a book's dialog. {count} is the number."
   },
   {
-    "handler": "screens.bookDialog.count.ratings.many",
+    "handler": "screens.bookDialog.count.ratings.few",
     "text": "{count} hodnocení",
     "context": "How many readers rated a book on Open Library, in a book's dialog. {count} is the number."
   },
@@ -31759,13 +31829,13 @@
     "context": "How many preview clips are kept, in the cache breakdown in the admin area."
   },
   {
-    "handler": "screens.cacheBreakdown.cacheRows.clips.few",
-    "text": "{count} klipy",
+    "handler": "screens.cacheBreakdown.cacheRows.clips.many",
+    "text": "{count} klipu",
     "context": "How many preview clips are kept, in the cache breakdown in the admin area."
   },
   {
-    "handler": "screens.cacheBreakdown.cacheRows.clips.many",
-    "text": "{count} klipu",
+    "handler": "screens.cacheBreakdown.cacheRows.clips.few",
+    "text": "{count} klipy",
     "context": "How many preview clips are kept, in the cache breakdown in the admin area."
   },
   {
@@ -31804,13 +31874,13 @@
     "context": "How many transcode sessions' files were left on disk after they ended, in the cache breakdown in the admin area."
   },
   {
-    "handler": "screens.cacheBreakdown.cacheRows.leftBehindCount.few",
-    "text": "{count} pozůstatky",
+    "handler": "screens.cacheBreakdown.cacheRows.leftBehindCount.many",
+    "text": "{count} pozůstatku",
     "context": "How many transcode sessions' files were left on disk after they ended, in the cache breakdown in the admin area."
   },
   {
-    "handler": "screens.cacheBreakdown.cacheRows.leftBehindCount.many",
-    "text": "{count} pozůstatku",
+    "handler": "screens.cacheBreakdown.cacheRows.leftBehindCount.few",
+    "text": "{count} pozůstatky",
     "context": "How many transcode sessions' files were left on disk after they ended, in the cache breakdown in the admin area."
   },
   {
@@ -31834,12 +31904,12 @@
     "context": "How many transcode sessions are running, in the cache breakdown in the admin area."
   },
   {
-    "handler": "screens.cacheBreakdown.cacheRows.running.few",
+    "handler": "screens.cacheBreakdown.cacheRows.running.many",
     "text": "{count} spuštěné relace",
     "context": "How many transcode sessions are running, in the cache breakdown in the admin area."
   },
   {
-    "handler": "screens.cacheBreakdown.cacheRows.running.many",
+    "handler": "screens.cacheBreakdown.cacheRows.running.few",
     "text": "{count} spuštěné relace",
     "context": "How many transcode sessions are running, in the cache breakdown in the admin area."
   },
@@ -31859,12 +31929,12 @@
     "context": "How many sets of scrub thumbnails are kept, in the cache breakdown in the admin area."
   },
   {
-    "handler": "screens.cacheBreakdown.cacheRows.sets.few",
+    "handler": "screens.cacheBreakdown.cacheRows.sets.many",
     "text": "{count} sady",
     "context": "How many sets of scrub thumbnails are kept, in the cache breakdown in the admin area."
   },
   {
-    "handler": "screens.cacheBreakdown.cacheRows.sets.many",
+    "handler": "screens.cacheBreakdown.cacheRows.sets.few",
     "text": "{count} sady",
     "context": "How many sets of scrub thumbnails are kept, in the cache breakdown in the admin area."
   },
@@ -31944,13 +32014,13 @@
     "context": "A button in the source picker that shows streams which download at their service before they can play (from `ChooseSourceDialog`)."
   },
   {
-    "handler": "screens.chooseSourceDialog.count.showSourcesThatDownloadFirst.few",
-    "text": "Zobrazit {count} streamy s předběžným stažením",
+    "handler": "screens.chooseSourceDialog.count.showSourcesThatDownloadFirst.many",
+    "text": "Zobrazit {count} streamu s předběžným stažením",
     "context": "A button in the source picker that shows streams which download at their service before they can play (from `ChooseSourceDialog`)."
   },
   {
-    "handler": "screens.chooseSourceDialog.count.showSourcesThatDownloadFirst.many",
-    "text": "Zobrazit {count} streamu s předběžným stažením",
+    "handler": "screens.chooseSourceDialog.count.showSourcesThatDownloadFirst.few",
+    "text": "Zobrazit {count} streamy s předběžným stažením",
     "context": "A button in the source picker that shows streams which download at their service before they can play (from `ChooseSourceDialog`)."
   },
   {
@@ -32169,12 +32239,12 @@
     "context": "Under an account's standing in the accounts list: how long its setup link keeps working, on its last day. {count} is a number of hours."
   },
   {
-    "handler": "screens.describeLinkLife.linkWorksForHours.few",
+    "handler": "screens.describeLinkLife.linkWorksForHours.many",
     "text": "Odkaz vyprší za {count} hodiny",
     "context": "Under an account's standing in the accounts list: how long its setup link keeps working, on its last day. {count} is a number of hours."
   },
   {
-    "handler": "screens.describeLinkLife.linkWorksForHours.many",
+    "handler": "screens.describeLinkLife.linkWorksForHours.few",
     "text": "Odkaz vyprší za {count} hodiny",
     "context": "Under an account's standing in the accounts list: how long its setup link keeps working, on its last day. {count} is a number of hours."
   },
@@ -33729,13 +33799,13 @@
     "context": "In the step that brings a Radarr, Sonarr, Lidarr, Prowlarr and Overseerr or Jellyseerr setup into Valence (from `ArrImportStep`). {name} is the Prowlarr."
   },
   {
-    "handler": "screens.importWizard.arrImportStep.indexersThroughProwlarr.few",
-    "text": "{count} indexery přes {name}",
+    "handler": "screens.importWizard.arrImportStep.indexersThroughProwlarr.many",
+    "text": "{count} indexeru přes {name}",
     "context": "In the step that brings a Radarr, Sonarr, Lidarr, Prowlarr and Overseerr or Jellyseerr setup into Valence (from `ArrImportStep`). {name} is the Prowlarr."
   },
   {
-    "handler": "screens.importWizard.arrImportStep.indexersThroughProwlarr.many",
-    "text": "{count} indexeru přes {name}",
+    "handler": "screens.importWizard.arrImportStep.indexersThroughProwlarr.few",
+    "text": "{count} indexery přes {name}",
     "context": "In the step that brings a Radarr, Sonarr, Lidarr, Prowlarr and Overseerr or Jellyseerr setup into Valence (from `ArrImportStep`). {name} is the Prowlarr."
   },
   {
@@ -33819,13 +33889,13 @@
     "context": "In the step that brings a Radarr, Sonarr, Lidarr, Prowlarr and Overseerr or Jellyseerr setup into Valence (from `ArrImportStep`)."
   },
   {
-    "handler": "screens.importWizard.arrImportStep.monitoredSeries.few",
-    "text": "{count} sledované seriály stále postrádají díly",
+    "handler": "screens.importWizard.arrImportStep.monitoredSeries.many",
+    "text": "{count} sledovaného seriálu stále postrádá díly",
     "context": "In the step that brings a Radarr, Sonarr, Lidarr, Prowlarr and Overseerr or Jellyseerr setup into Valence (from `ArrImportStep`)."
   },
   {
-    "handler": "screens.importWizard.arrImportStep.monitoredSeries.many",
-    "text": "{count} sledovaného seriálu stále postrádá díly",
+    "handler": "screens.importWizard.arrImportStep.monitoredSeries.few",
+    "text": "{count} sledované seriály stále postrádají díly",
     "context": "In the step that brings a Radarr, Sonarr, Lidarr, Prowlarr and Overseerr or Jellyseerr setup into Valence (from `ArrImportStep`)."
   },
   {
@@ -33974,13 +34044,13 @@
     "context": "In the step that brings a Radarr, Sonarr, Lidarr, Prowlarr and Overseerr or Jellyseerr setup into Valence (from `ArrImportStep`)."
   },
   {
-    "handler": "screens.importWizard.arrImportStep.titlesWithNoId.few",
-    "text": "{count} tituly nemají ID, podle kterého je může Valence požádat",
+    "handler": "screens.importWizard.arrImportStep.titlesWithNoId.many",
+    "text": "{count} titulu nemá ID, podle kterého ho může Valence požádat",
     "context": "In the step that brings a Radarr, Sonarr, Lidarr, Prowlarr and Overseerr or Jellyseerr setup into Valence (from `ArrImportStep`)."
   },
   {
-    "handler": "screens.importWizard.arrImportStep.titlesWithNoId.many",
-    "text": "{count} titulu nemá ID, podle kterého ho může Valence požádat",
+    "handler": "screens.importWizard.arrImportStep.titlesWithNoId.few",
+    "text": "{count} tituly nemají ID, podle kterého je může Valence požádat",
     "context": "In the step that brings a Radarr, Sonarr, Lidarr, Prowlarr and Overseerr or Jellyseerr setup into Valence (from `ArrImportStep`)."
   },
   {
@@ -34609,12 +34679,12 @@
     "context": "The countdown in that popup. {count} is how many seconds are left."
   },
   {
-    "handler": "screens.keepTheLayout.goingBackIn.few",
+    "handler": "screens.keepTheLayout.goingBackIn.many",
     "text": "Valence se vrátí k rozložení pro TV za {count} sekundy, pokud si toto nenecháš.",
     "context": "The countdown in that popup. {count} is how many seconds are left."
   },
   {
-    "handler": "screens.keepTheLayout.goingBackIn.many",
+    "handler": "screens.keepTheLayout.goingBackIn.few",
     "text": "Valence se vrátí k rozložení pro TV za {count} sekundy, pokud si toto nenecháš.",
     "context": "The countdown in that popup. {count} is how many seconds are left."
   },
@@ -35365,6 +35435,16 @@
     "context": "The label of the button on the small music player shown on other pages that stops the music and puts the player away (from `MusicMiniPlayer`)."
   },
   {
+    "handler": "screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists",
+    "text": "Albums marked as compilations, or credited to Various Artists, appear here.",
+    "context": "Line under the title of the Compilations page in the music section when the library has none."
+  },
+  {
+    "handler": "screens.musicPage.albumsView.noCompilationsYet",
+    "text": "No compilations yet",
+    "context": "Title of the Compilations page in the music section when the library has none."
+  },
+  {
     "handler": "screens.musicPage.albumsView.readingYourAlbums",
     "text": "Načítání tvých alb",
     "context": "The label of a skeleton in the albums view in the music page."
@@ -35398,6 +35478,16 @@
     "handler": "screens.musicPage.artistsView.readingYourArtists",
     "text": "Načítání tvých interpretů",
     "context": "The label of a skeleton in the artists view in the music page."
+  },
+  {
+    "handler": "screens.musicPage.artistView.choosingOneInYourLibraryMerges",
+    "text": "Choosing one already in your library merges the two.",
+    "context": "Line under the title of the dialog that matches an artist to MusicBrainz."
+  },
+  {
+    "handler": "screens.musicPage.artistView.mergeArtists",
+    "text": "Merge artists…",
+    "context": "Menu item on an artist's page, for an administrator, that opens a dialog to merge other artists into this one."
   },
   {
     "handler": "screens.musicPage.artistView.nothingOfTheirsYouCanHear",
@@ -35468,6 +35558,56 @@
     "handler": "screens.musicPage.likedView.yourLikedSongsCouldNotBeRead",
     "text": "Oblíbené skladby se nepodařilo načíst.",
     "context": "Shown where your liked songs could not be read from the server, followed by a sentence about why and a button to try again."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.alsoCreditedAs",
+    "text": "Also credited as",
+    "context": "Heading above the names already merged into an artist."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.merge",
+    "text": "Merge",
+    "context": "Button that merges the chosen artists into this one."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.mergeIntoName",
+    "text": "Merge into {name}",
+    "context": "Title of the dialog that merges other artists into one. {name} is the artist they are merged into."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.nameIsSeparated",
+    "text": "{name} is being separated. Its songs are being read again.",
+    "context": "Shown after a merged name is separated from an artist. {name} is that name."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.noArtistsMatch",
+    "text": "No artists match.",
+    "context": "Shown in the merge dialog when no other artist matches the search."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.searchArtists",
+    "text": "Search artists",
+    "context": "Placeholder of the search box listing the artists that could be merged."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.searchForTheOtherArtist",
+    "text": "Search for the other artist.",
+    "context": "Shown in the merge dialog when no artist in the library looks like another name for this one."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.separate",
+    "text": "Separate",
+    "context": "Button beside a merged name that makes it an artist of its own again."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.separateName",
+    "text": "Separate {name}",
+    "context": "Accessible name of the button that makes a merged name an artist of its own again. {name} is that name."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.theirAlbumsSongsAndFollowersMove",
+    "text": "Their albums, songs and followers move here, and later scans file their names here too.",
+    "context": "Line under the title of the dialog that merges other artists into one."
   },
   {
     "handler": "screens.musicPage.mixView.requestTheMissingSongs",
@@ -35600,13 +35740,13 @@
     "context": "Among the details at the top of a playlist: how much of it came from a library that has since gone. {count} is how many."
   },
   {
-    "handler": "screens.musicPage.playlistView.countNoLongerInTheLibrary.few",
-    "text": "{count} položky už nejsou v knihovně",
+    "handler": "screens.musicPage.playlistView.countNoLongerInTheLibrary.many",
+    "text": "{count} položky už není v knihovně",
     "context": "Among the details at the top of a playlist: how much of it came from a library that has since gone. {count} is how many."
   },
   {
-    "handler": "screens.musicPage.playlistView.countNoLongerInTheLibrary.many",
-    "text": "{count} položky už není v knihovně",
+    "handler": "screens.musicPage.playlistView.countNoLongerInTheLibrary.few",
+    "text": "{count} položky už nejsou v knihovně",
     "context": "Among the details at the top of a playlist: how much of it came from a library that has since gone. {count} is how many."
   },
   {
@@ -35620,13 +35760,13 @@
     "context": "Explains the section of a playlist listing what is no longer in the library. {count} is how many."
   },
   {
-    "handler": "screens.musicPage.playlistView.countWentWithTheLibrary.few",
-    "text": "{count} položky v tomto playlistu byly odstraněny spolu s knihovnami, ze kterých pocházely.",
+    "handler": "screens.musicPage.playlistView.countWentWithTheLibrary.many",
+    "text": "{count} položky v tomto playlistu byla odstraněna spolu s knihovnou, ze které pocházela.",
     "context": "Explains the section of a playlist listing what is no longer in the library. {count} is how many."
   },
   {
-    "handler": "screens.musicPage.playlistView.countWentWithTheLibrary.many",
-    "text": "{count} položky v tomto playlistu byla odstraněna spolu s knihovnou, ze které pocházela.",
+    "handler": "screens.musicPage.playlistView.countWentWithTheLibrary.few",
+    "text": "{count} položky v tomto playlistu byly odstraněny spolu s knihovnami, ze kterých pocházely.",
     "context": "Explains the section of a playlist listing what is no longer in the library. {count} is how many."
   },
   {
@@ -36070,13 +36210,13 @@
     "context": "How many job runs completed. {count} is a number that rolls as it changes."
   },
   {
-    "handler": "screens.observabilityPage.jobRunMix.countCompleted.few",
-    "text": "{count} dokončené",
+    "handler": "screens.observabilityPage.jobRunMix.countCompleted.many",
+    "text": "{count} dokončeného",
     "context": "How many job runs completed. {count} is a number that rolls as it changes."
   },
   {
-    "handler": "screens.observabilityPage.jobRunMix.countCompleted.many",
-    "text": "{count} dokončeného",
+    "handler": "screens.observabilityPage.jobRunMix.countCompleted.few",
+    "text": "{count} dokončené",
     "context": "How many job runs completed. {count} is a number that rolls as it changes."
   },
   {
@@ -36110,12 +36250,12 @@
     "context": "How many jobs are running. {count} is a number that rolls as it changes."
   },
   {
-    "handler": "screens.observabilityPage.jobRunMix.countRunningNow.few",
+    "handler": "screens.observabilityPage.jobRunMix.countRunningNow.many",
     "text": "{count} úlohy právě běží",
     "context": "How many jobs are running. {count} is a number that rolls as it changes."
   },
   {
-    "handler": "screens.observabilityPage.jobRunMix.countRunningNow.many",
+    "handler": "screens.observabilityPage.jobRunMix.countRunningNow.few",
     "text": "{count} úlohy právě běží",
     "context": "How many jobs are running. {count} is a number that rolls as it changes."
   },
@@ -36180,13 +36320,13 @@
     "context": "In the details of a job run, how many problems it noted along the way."
   },
   {
-    "handler": "screens.observabilityPage.jobTraceDialog.issuesWereRecorded.few",
-    "text": "{count} problémy byly zaznamenány",
+    "handler": "screens.observabilityPage.jobTraceDialog.issuesWereRecorded.many",
+    "text": "{count} problému byl zaznamenán",
     "context": "In the details of a job run, how many problems it noted along the way."
   },
   {
-    "handler": "screens.observabilityPage.jobTraceDialog.issuesWereRecorded.many",
-    "text": "{count} problému byl zaznamenán",
+    "handler": "screens.observabilityPage.jobTraceDialog.issuesWereRecorded.few",
+    "text": "{count} problémy byly zaznamenány",
     "context": "In the details of a job run, how many problems it noted along the way."
   },
   {
@@ -36335,12 +36475,12 @@
     "context": "How many log events the log explorer has found. {count} is the number, which rolls as it changes."
   },
   {
-    "handler": "screens.observabilityPage.logExplorer.levelToggles.countEvents.few",
+    "handler": "screens.observabilityPage.logExplorer.levelToggles.countEvents.many",
     "text": "{count} události",
     "context": "How many log events the log explorer has found. {count} is the number, which rolls as it changes."
   },
   {
-    "handler": "screens.observabilityPage.logExplorer.levelToggles.countEvents.many",
+    "handler": "screens.observabilityPage.logExplorer.levelToggles.countEvents.few",
     "text": "{count} události",
     "context": "How many log events the log explorer has found. {count} is the number, which rolls as it changes."
   },
@@ -36583,6 +36723,46 @@
     "handler": "screens.openInTheApp.openInTheValenceApp",
     "text": "Otevřít v aplikaci Valence",
     "context": "Read aloud by screen readers as the name in the open in the app."
+  },
+  {
+    "handler": "screens.originList.addAnotherAddress",
+    "text": "Přidat další adresu",
+    "context": "Wherever trusted addresses are listed: the label of the field for typing another trusted address."
+  },
+  {
+    "handler": "screens.originList.eachOriginMustBeAFull",
+    "text": "Každá adresa musí být úplná URL, například http://192.168.1.40:8420.",
+    "context": "Wherever trusted addresses are listed: shown under the field when what was typed is not a web address."
+  },
+  {
+    "handler": "screens.originList.enterAtLeastOneOrigin",
+    "text": "Zadej alespoň jednu adresu.",
+    "context": "Wherever trusted addresses are listed: shown in the list when it is empty."
+  },
+  {
+    "handler": "screens.originList.originExample",
+    "text": "https://valence.example.com",
+    "context": "Wherever trusted addresses are listed: an example address in the empty field for another trusted address."
+  },
+  {
+    "handler": "screens.originList.setByTheEnvironment",
+    "text": "Set in the server’s environment, so it can’t be removed here",
+    "context": "Wherever trusted addresses are listed: what the lock beside an address the server’s environment names (TRUSTED_ORIGINS or BETTER_AUTH_URL) says when pointed at."
+  },
+  {
+    "handler": "screens.originList.stopTrustingOrigin",
+    "text": "Odebrat {origin}",
+    "context": "Wherever trusted addresses are listed: the label of the button that removes one. {origin} is the address."
+  },
+  {
+    "handler": "screens.originList.suggested",
+    "text": "Navrženo:",
+    "context": "Wherever trusted addresses are listed: shown before addresses Valence suggests trusting, each a button that adds it."
+  },
+  {
+    "handler": "screens.originList.thisBrowser",
+    "text": "Tento prohlížeč",
+    "context": "Wherever trusted addresses are listed, at first-run setup or in the admin sign-in settings: a badge on the address this browser reached Valence on."
   },
   {
     "handler": "screens.overviewPanel.loadRangeToggle.howFarBackToShowThe",
@@ -38050,13 +38230,13 @@
     "context": "On a series' card, how many of its episodes are still to watch. Shown after the season and episode counts, as in 3 seasons · 30 episodes · 4 left."
   },
   {
-    "handler": "screens.railCard.episodesLeft.few",
-    "text": "{count} nezhlédnuté",
+    "handler": "screens.railCard.episodesLeft.many",
+    "text": "{count} nezhlédnutého",
     "context": "On a series' card, how many of its episodes are still to watch. Shown after the season and episode counts, as in 3 seasons · 30 episodes · 4 left."
   },
   {
-    "handler": "screens.railCard.episodesLeft.many",
-    "text": "{count} nezhlédnutého",
+    "handler": "screens.railCard.episodesLeft.few",
+    "text": "{count} nezhlédnuté",
     "context": "On a series' card, how many of its episodes are still to watch. Shown after the season and episode counts, as in 3 seasons · 30 episodes · 4 left."
   },
   {
@@ -38090,12 +38270,12 @@
     "context": "Beside the household's average rating: how many people gave one. {count} is the number."
   },
   {
-    "handler": "screens.ratingPanel.fromCountRating.few",
+    "handler": "screens.ratingPanel.fromCountRating.many",
     "text": "od {count} hodnocení",
     "context": "Shown in the rating panel. {count} is a number."
   },
   {
-    "handler": "screens.ratingPanel.fromCountRating.many",
+    "handler": "screens.ratingPanel.fromCountRating.few",
     "text": "od {count} hodnocení",
     "context": "Shown in the rating panel. {count} is a number."
   },
@@ -38675,12 +38855,12 @@
     "context": "In the activity of a request, in the request detail dialog, saying live what the step under way is doing. {name} is an indexer."
   },
   {
-    "handler": "screens.requestDetailDialog.requestHistoryTab.nameFoundCount.few",
+    "handler": "screens.requestDetailDialog.requestHistoryTab.nameFoundCount.many",
     "text": "{name}: nalezeno {count} vydání",
     "context": "In the activity of a request, in the request detail dialog, saying live what the step under way is doing. {name} is an indexer."
   },
   {
-    "handler": "screens.requestDetailDialog.requestHistoryTab.nameFoundCount.many",
+    "handler": "screens.requestDetailDialog.requestHistoryTab.nameFoundCount.few",
     "text": "{name}: nalezeno {count} vydání",
     "context": "In the activity of a request, in the request detail dialog, saying live what the step under way is doing. {name} is an indexer."
   },
@@ -38745,13 +38925,13 @@
     "context": "A button under a manual search's releases, showing the ones left out because their names are some other title. {count} is how many."
   },
   {
-    "handler": "screens.requestDetailDialog.requestReleasesTab.showTheUnnamed.few",
-    "text": "Zobrazit {count} vydání, která nejsou tímto titulem",
+    "handler": "screens.requestDetailDialog.requestReleasesTab.showTheUnnamed.many",
+    "text": "Zobrazit {count} vydání, které není tímto titulem",
     "context": "A button under a manual search's releases, showing the ones left out because their names are some other title. {count} is how many."
   },
   {
-    "handler": "screens.requestDetailDialog.requestReleasesTab.showTheUnnamed.many",
-    "text": "Zobrazit {count} vydání, které není tímto titulem",
+    "handler": "screens.requestDetailDialog.requestReleasesTab.showTheUnnamed.few",
+    "text": "Zobrazit {count} vydání, která nejsou tímto titulem",
     "context": "A button under a manual search's releases, showing the ones left out because their names are some other title. {count} is how many."
   },
   {
@@ -39195,13 +39375,13 @@
     "context": "Under library search results, how many things the catalogues have for the same words that can be requested, when it's one. {query} is what was searched for."
   },
   {
-    "handler": "screens.searchArea.discoverPointer.discoverHasCount.few",
-    "text": "Objevit má {count} výsledky pro „{query}“, které můžeš požádat.",
+    "handler": "screens.searchArea.discoverPointer.discoverHasCount.many",
+    "text": "Objevit má {count} výsledku pro „{query}“, který můžeš požádat.",
     "context": "Under library search results, how many things the catalogues have for the same words that can be requested. {query} is what was searched for."
   },
   {
-    "handler": "screens.searchArea.discoverPointer.discoverHasCount.many",
-    "text": "Objevit má {count} výsledku pro „{query}“, který můžeš požádat.",
+    "handler": "screens.searchArea.discoverPointer.discoverHasCount.few",
+    "text": "Objevit má {count} výsledky pro „{query}“, které můžeš požádat.",
     "context": "Under library search results, how many things the catalogues have for the same words that can be requested. {query} is what was searched for."
   },
   {
@@ -39415,11 +39595,6 @@
     "context": "On the account editor's signing-in tab. {name} is the account's name and {until} when its setup link stops working."
   },
   {
-    "handler": "screens.setupWizard.accessStep.addAnotherAddress",
-    "text": "Přidat další adresu",
-    "context": "On the first-run setup page: the label of the field for typing another trusted address."
-  },
-  {
     "handler": "screens.setupWizard.accessStep.createMyAccount",
     "text": "Vytvořit můj účet",
     "context": "On the first-run setup page: the button that makes the administrator account and saves the access settings."
@@ -39430,29 +39605,9 @@
     "context": "Shown in the access step of the setup wizard under the switch for sharing anonymous usage statistics. {link} is a link to the documentation, which says “What is sent, and why”."
   },
   {
-    "handler": "screens.setupWizard.accessStep.originExample",
-    "text": "https://valence.example.com",
-    "context": "On the first-run setup page: an example address in the empty field for another trusted address."
-  },
-  {
     "handler": "screens.setupWizard.accessStep.signingInHereStopsWorking",
     "text": "Při zapnutém HTTPS se z této adresy po restartu Valence nepůjde přihlásit. Nech to vypnuté, pokud Valence neběží za HTTPS.",
     "context": "On the first-run setup page: the warning shown when HTTPS is switched on but this page was opened without it."
-  },
-  {
-    "handler": "screens.setupWizard.accessStep.stopTrustingOrigin",
-    "text": "Odebrat {origin}",
-    "context": "On the first-run setup page: the label of the button that removes a trusted address. {origin} is the address."
-  },
-  {
-    "handler": "screens.setupWizard.accessStep.suggested",
-    "text": "Navrženo:",
-    "context": "On the first-run setup page: shown before addresses Valence suggests trusting, each a button that adds it."
-  },
-  {
-    "handler": "screens.setupWizard.accessStep.thisBrowser",
-    "text": "Tento prohlížeč",
-    "context": "On the first-run setup page: a badge on the trusted address this browser reached Valence on."
   },
   {
     "handler": "screens.setupWizard.accessStep.thisBrowserReachedItOverPlainHttp",
@@ -39550,12 +39705,12 @@
     "context": "On the first-run setup page: in the summary at the end. {count} is how many addresses Valence trusts."
   },
   {
-    "handler": "screens.setupWizard.doneStep.countTrustedAddresses.few",
+    "handler": "screens.setupWizard.doneStep.countTrustedAddresses.many",
     "text": "{count} důvěryhodné adresy",
     "context": "On the first-run setup page: in the summary at the end. {count} is how many addresses Valence trusts."
   },
   {
-    "handler": "screens.setupWizard.doneStep.countTrustedAddresses.many",
+    "handler": "screens.setupWizard.doneStep.countTrustedAddresses.few",
     "text": "{count} důvěryhodné adresy",
     "context": "On the first-run setup page: in the summary at the end. {count} is how many addresses Valence trusts."
   },
@@ -39785,18 +39940,8 @@
     "context": "The label of a text field in the setup wizard."
   },
   {
-    "handler": "screens.setupWizard.validateSetupForm.eachOriginMustBeAFull",
-    "text": "Každá adresa musí být úplná URL, například http://192.168.1.40:8420.",
-    "context": "Shown in the setup wizard (from `validateSetupForm`)."
-  },
-  {
     "handler": "screens.setupWizard.validateSetupForm.enterANameForTheAdministrator",
     "text": "Zadej jméno účtu správce.",
-    "context": "Shown in the setup wizard (from `validateSetupForm`)."
-  },
-  {
-    "handler": "screens.setupWizard.validateSetupForm.enterAtLeastOneOrigin",
-    "text": "Zadej alespoň jednu adresu.",
     "context": "Shown in the setup wizard (from `validateSetupForm`)."
   },
   {
@@ -40195,12 +40340,12 @@
     "context": "In the rule editor of a smart playlist or smart collection, on the web: a choice of the fewest stars given. {count} is the number of stars."
   },
   {
-    "handler": "screens.smartRules.starsOrMore.few",
+    "handler": "screens.smartRules.starsOrMore.many",
     "text": "{count} hvězdičky nebo víc",
     "context": "In the rule editor of a smart playlist or smart collection, on the web: a choice of the fewest stars given. {count} is the number of stars."
   },
   {
-    "handler": "screens.smartRules.starsOrMore.many",
+    "handler": "screens.smartRules.starsOrMore.few",
     "text": "{count} hvězdičky nebo víc",
     "context": "In the rule editor of a smart playlist or smart collection, on the web: a choice of the fewest stars given. {count} is the number of stars."
   },
@@ -41585,13 +41730,13 @@
     "context": "In the import's dry-run report, under what is not brought across. {count} is how many."
   },
   {
-    "handler": "server.imports.planImport.favouriteProgrammesStayBehind.few",
-    "text": "{count} oblíbené pořady se neimportují, protože Valence ukládá oblíbené u každého filmu, epizody a skladby.",
+    "handler": "server.imports.planImport.favouriteProgrammesStayBehind.many",
+    "text": "{count} oblíbeného pořadu se neimportuje, protože Valence ukládá oblíbené u každého filmu, epizody a skladby.",
     "context": "In the import's dry-run report, under what is not brought across. {count} is how many."
   },
   {
-    "handler": "server.imports.planImport.favouriteProgrammesStayBehind.many",
-    "text": "{count} oblíbeného pořadu se neimportuje, protože Valence ukládá oblíbené u každého filmu, epizody a skladby.",
+    "handler": "server.imports.planImport.favouriteProgrammesStayBehind.few",
+    "text": "{count} oblíbené pořady se neimportují, protože Valence ukládá oblíbené u každého filmu, epizody a skladby.",
     "context": "In the import's dry-run report, under what is not brought across. {count} is how many."
   },
   {
@@ -42150,12 +42295,12 @@
     "context": "The step a background job is on, shown beside its progress on the admin area's jobs page: it added one thing to the library. {count} is how many."
   },
   {
-    "handler": "server.jobs.phase.added.few",
+    "handler": "server.jobs.phase.added.many",
     "text": "Přidáno: {count}",
     "context": "The step a background job is on, shown beside its progress on the admin area's jobs page: it added things to the library. {count} is how many."
   },
   {
-    "handler": "server.jobs.phase.added.many",
+    "handler": "server.jobs.phase.added.few",
     "text": "Přidáno: {count}",
     "context": "The step a background job is on, shown beside its progress on the admin area's jobs page: it added things to the library. {count} is how many."
   },
@@ -42170,13 +42315,13 @@
     "context": "The step a background job is on, shown beside its progress on the admin area's jobs page: how many things arrived in the library since the last digest. {count} is how many."
   },
   {
-    "handler": "server.jobs.phase.arrived.few",
-    "text": "{count} přírůstky",
+    "handler": "server.jobs.phase.arrived.many",
+    "text": "{count} přírůstku",
     "context": "The step a background job is on, shown beside its progress on the admin area's jobs page: how many things arrived in the library since the last digest. {count} is how many."
   },
   {
-    "handler": "server.jobs.phase.arrived.many",
-    "text": "{count} přírůstku",
+    "handler": "server.jobs.phase.arrived.few",
+    "text": "{count} přírůstky",
     "context": "The step a background job is on, shown beside its progress on the admin area's jobs page: how many things arrived in the library since the last digest. {count} is how many."
   },
   {
@@ -42330,13 +42475,13 @@
     "context": "What the Write missing subtitles job reports when it finishes, for one title. {count} is the number."
   },
   {
-    "handler": "server.jobs.phase.subtitlesBeingWritten.few",
-    "text": "{count} tituly se zapisují",
+    "handler": "server.jobs.phase.subtitlesBeingWritten.many",
+    "text": "{count} titulu se zapisuje",
     "context": "What the Write missing subtitles job reports when it finishes, for several titles. {count} is the number."
   },
   {
-    "handler": "server.jobs.phase.subtitlesBeingWritten.many",
-    "text": "{count} titulu se zapisuje",
+    "handler": "server.jobs.phase.subtitlesBeingWritten.few",
+    "text": "{count} tituly se zapisují",
     "context": "What the Write missing subtitles job reports when it finishes, for several titles. {count} is the number."
   },
   {
@@ -42350,13 +42495,13 @@
     "context": "Where the job that fetches subtitles got to."
   },
   {
-    "handler": "server.jobs.phase.subtitlesFetched.few",
-    "text": "Staženo: {count} titulky",
+    "handler": "server.jobs.phase.subtitlesFetched.many",
+    "text": "Staženo: {count} titulku",
     "context": "Where the job that fetches subtitles got to."
   },
   {
-    "handler": "server.jobs.phase.subtitlesFetched.many",
-    "text": "Staženo: {count} titulku",
+    "handler": "server.jobs.phase.subtitlesFetched.few",
+    "text": "Staženo: {count} titulky",
     "context": "Where the job that fetches subtitles got to."
   },
   {
@@ -42525,13 +42670,13 @@
     "context": "Said when the “Find anime on AniList” job finishes, counted by the shows it looked up."
   },
   {
-    "handler": "server.main.animeLookedUp.few",
-    "text": "Vyhledány: {count} anime seriály",
+    "handler": "server.main.animeLookedUp.many",
+    "text": "Vyhledán: {count} anime seriálu",
     "context": "Said when the “Find anime on AniList” job finishes. {count} is how many shows it looked up."
   },
   {
-    "handler": "server.main.animeLookedUp.many",
-    "text": "Vyhledán: {count} anime seriálu",
+    "handler": "server.main.animeLookedUp.few",
+    "text": "Vyhledány: {count} anime seriály",
     "context": "Said when the “Find anime on AniList” job finishes. {count} is how many shows it looked up."
   },
   {
@@ -42560,13 +42705,13 @@
     "context": "The body of a notification, once the server has finished finding the albums of a playlist's missing songs. {count} is how many albums it looked for, which decides the plural; {found} is how many it found."
   },
   {
-    "handler": "server.main.count.foundAlbumsOfAll.few",
-    "text": "Nalezeno: {found} z {count} alb. Otevři playlist a požádej o ně.",
+    "handler": "server.main.count.foundAlbumsOfAll.many",
+    "text": "Nalezeno: {found} z {count} alba. Otevři playlist a požádej o ně.",
     "context": "The body of a notification, once the server has finished finding the albums of a playlist's missing songs. {count} is how many albums it looked for, which decides the plural; {found} is how many it found."
   },
   {
-    "handler": "server.main.count.foundAlbumsOfAll.many",
-    "text": "Nalezeno: {found} z {count} alba. Otevři playlist a požádej o ně.",
+    "handler": "server.main.count.foundAlbumsOfAll.few",
+    "text": "Nalezeno: {found} z {count} alb. Otevři playlist a požádej o ně.",
     "context": "The body of a notification, once the server has finished finding the albums of a playlist's missing songs. {count} is how many albums it looked for, which decides the plural; {found} is how many it found."
   },
   {
@@ -44200,12 +44345,12 @@
     "context": "In a notification about a library scan: the title. {count} is a number."
   },
   {
-    "handler": "server.webhooks.notice.librariesScanned.few",
+    "handler": "server.webhooks.notice.librariesScanned.many",
     "text": "{count} knihovny prohledány",
     "context": "In a notification about a library scan: the title. {count} is a number."
   },
   {
-    "handler": "server.webhooks.notice.librariesScanned.many",
+    "handler": "server.webhooks.notice.librariesScanned.few",
     "text": "{count} knihovny prohledány",
     "context": "In a notification about a library scan: the title. {count} is a number."
   },
@@ -44220,13 +44365,13 @@
     "context": "In a notification about a library scan: the heading over the titles that arrived in one library. {library} is its name; {count} is a number."
   },
   {
-    "handler": "server.webhooks.notice.libraryAdded.few",
-    "text": "{library} · {count} přírůstky",
+    "handler": "server.webhooks.notice.libraryAdded.many",
+    "text": "{library} · {count} přírůstku",
     "context": "In a notification about a library scan: the heading over the titles that arrived in one library. {library} is its name; {count} is a number."
   },
   {
-    "handler": "server.webhooks.notice.libraryAdded.many",
-    "text": "{library} · {count} přírůstku",
+    "handler": "server.webhooks.notice.libraryAdded.few",
+    "text": "{library} · {count} přírůstky",
     "context": "In a notification about a library scan: the heading over the titles that arrived in one library. {library} is its name; {count} is a number."
   },
   {
@@ -44445,12 +44590,12 @@
     "context": "In a notification about a library scan: a show that arrived and how many of its episodes. {title} is the show; {count} is a number."
   },
   {
-    "handler": "server.webhooks.notice.titleEpisodes.few",
+    "handler": "server.webhooks.notice.titleEpisodes.many",
     "text": "{title} · {count} epizody",
     "context": "In a notification about a library scan: a show that arrived and how many of its episodes. {title} is the show; {count} is a number."
   },
   {
-    "handler": "server.webhooks.notice.titleEpisodes.many",
+    "handler": "server.webhooks.notice.titleEpisodes.few",
     "text": "{title} · {count} epizody",
     "context": "In a notification about a library scan: a show that arrived and how many of its episodes. {title} is the show; {count} is a number."
   },
@@ -44610,12 +44755,12 @@
     "context": "A cour (a run of episodes) of an anime on the TV's page for asking for it, with how many episodes it has. {name} is the cour's own name."
   },
   {
-    "handler": "tv.askPage.courEpisodes.few",
+    "handler": "tv.askPage.courEpisodes.many",
     "text": "{name} · {count} epizody",
     "context": "A cour (a run of episodes) of an anime on the TV's page for asking for it, with how many episodes it has. {name} is the cour's own name."
   },
   {
-    "handler": "tv.askPage.courEpisodes.many",
+    "handler": "tv.askPage.courEpisodes.few",
     "text": "{name} · {count} epizody",
     "context": "A cour (a run of episodes) of an anime on the TV's page for asking for it, with how many episodes it has. {name} is the cour's own name."
   },
@@ -44650,12 +44795,12 @@
     "context": "A season of a series on the page for asking for it, with how many episodes it has. {season} is the season number."
   },
   {
-    "handler": "tv.askPage.seasonEpisodes.few",
+    "handler": "tv.askPage.seasonEpisodes.many",
     "text": "Sezóna {season} · {count} epizody",
     "context": "A season of a series on the page for asking for it, with how many episodes it has. {season} is the season number."
   },
   {
-    "handler": "tv.askPage.seasonEpisodes.many",
+    "handler": "tv.askPage.seasonEpisodes.few",
     "text": "Sezóna {season} · {count} epizody",
     "context": "A season of a series on the page for asking for it, with how many episodes it has. {season} is the season number."
   },
@@ -45295,12 +45440,12 @@
     "context": "A small circle at the end of a row of overlapping faces or server marks, saying how many more there are than are drawn. {count} is the number left out."
   },
   {
-    "handler": "ui.countMark.plusCount.few",
+    "handler": "ui.countMark.plusCount.many",
     "text": "+{count}",
     "context": "A small circle at the end of a row of overlapping faces or server marks, saying how many more there are than are drawn. {count} is the number left out."
   },
   {
-    "handler": "ui.countMark.plusCount.many",
+    "handler": "ui.countMark.plusCount.few",
     "text": "+{count}",
     "context": "A small circle at the end of a row of overlapping faces or server marks, saying how many more there are than are drawn. {count} is the number left out."
   },
@@ -45356,13 +45501,13 @@
     "context": "Shown on hover and read aloud for the circle after the marks of the servers that have a title, on its card, when there are too many servers to draw them all. {count} is how many are left out."
   },
   {
-    "handler": "ui.mediaCard.countMoreServersHaveIt.few",
-    "text": "Ještě {count} servery ho mají",
+    "handler": "ui.mediaCard.countMoreServersHaveIt.many",
+    "text": "Ještě {count} serveru ho má",
     "context": "Shown on hover and read aloud for the circle after the marks of the servers that have a title, on its card, when there are too many servers to draw them all. {count} is how many are left out."
   },
   {
-    "handler": "ui.mediaCard.countMoreServersHaveIt.many",
-    "text": "Ještě {count} serveru ho má",
+    "handler": "ui.mediaCard.countMoreServersHaveIt.few",
+    "text": "Ještě {count} servery ho mají",
     "context": "Shown on hover and read aloud for the circle after the marks of the servers that have a title, on its card, when there are too many servers to draw them all. {count} is how many are left out."
   },
   {
@@ -45406,12 +45551,12 @@
     "context": "A button beside how many rows of a table are ticked that ticks every row there is, those not shown yet too. {count} is how many there are in all."
   },
   {
-    "handler": "ui.selectionBar.count.selectAll.few",
+    "handler": "ui.selectionBar.count.selectAll.many",
     "text": "Vybrat všech: {count}",
     "context": "A button beside how many rows of a table are ticked that ticks every row there is, those not shown yet too. {count} is how many there are in all."
   },
   {
-    "handler": "ui.selectionBar.count.selectAll.many",
+    "handler": "ui.selectionBar.count.selectAll.few",
     "text": "Vybrat všech: {count}",
     "context": "A button beside how many rows of a table are ticked that ticks every row there is, those not shown yet too. {count} is how many there are in all."
   },

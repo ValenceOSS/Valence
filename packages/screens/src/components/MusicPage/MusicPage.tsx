@@ -127,6 +127,10 @@ const MusicViewShown = ({ view }: { view: MusicView }) => {
     return <AlbumsView />;
   }
 
+  if (view.kind === 'compilations') {
+    return <AlbumsView onlyCompilations />;
+  }
+
   if (view.kind === 'artists') {
     return <ArtistsView />;
   }

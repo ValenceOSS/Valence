@@ -2160,6 +2160,21 @@
     "context": "Shown on the page a password reset link opens, when the link no longer works."
   },
   {
+    "handler": "client.session.whyNoPasskeysAt.notAtAnIpAddress",
+    "text": "Passkeys don’t work when the server is reached by an IP address. Connect by its name, such as valence.example.com, to use one.",
+    "context": "Shown where a passkey would be offered, when the app or browser reaches Valence by an IP address such as 192.168.1.40, where passkeys cannot work."
+  },
+  {
+    "handler": "client.session.whyNoPasskeysAt.notOverHttps",
+    "text": "Passkeys need a secure connection. Connect to the server over HTTPS to use one.",
+    "context": "Shown where a passkey would be offered, when the app reaches Valence over plain HTTP, where passkeys cannot work."
+  },
+  {
+    "handler": "client.session.whySignInWasRefused.thisAddressIsNotTrusted",
+    "text": "This server doesn’t accept sign-ins from the address you’re using. An administrator can add it under Addresses in the admin settings.",
+    "context": "Shown when signing in is refused because the address the app or browser reached the server by is not one the server trusts, rather than because the password is wrong. \"Addresses\" is the name of the row in the admin settings."
+  },
+  {
     "handler": "client.sharing.saidOpened.openedOf1Time",
     "text": "{opened} de 1 vez",
     "context": "Shown in the sharing (from `saidOpened`). {opened} is filled in by the app."
@@ -9449,11 +9464,6 @@
     "context": "Shown in the platform of the desktop app (from `installDesktopPlatform`). {arch} is filled in by the app; {electron} is filled in by the app; {chrome} is filled in by the app."
   },
   {
-    "handler": "desktop.platform.theDesktopsPasskeys.passkeysNeedASecureConnectionReach",
-    "text": "Las claves de acceso necesitan una conexión segura. Abre Valence por HTTPS o en localhost para usarlas.",
-    "context": "Shown in the platform of the desktop app (from `theDesktopsPasskeys`)."
-  },
-  {
     "handler": "desktop.preload.preload.thisAppDidNotAnswerAbout",
     "text": "La app no respondió a la solicitud de clave de acceso.",
     "context": "The reason in the preload in the preload of the desktop app."
@@ -9512,6 +9522,11 @@
     "handler": "error.admin.aGuestHasNoSignIn",
     "text": "Un invitado no tiene una sesión que cerrar.",
     "context": "An error the server answers with (HTTP 409) when an administrator tries to sign out a session with no account behind it: one opened through a share link, or by a viewer on a linked server (from `serveAccount`)."
+  },
+  {
+    "handler": "error.admin.everyAddressMustBeAWebAddress",
+    "text": "Every address must start with http:// or https://.",
+    "context": "Sent by the server when an administrator saves a trusted address that is not a web address."
   },
   {
     "handler": "error.admin.noSuchJobIsWaiting",
@@ -10342,6 +10357,11 @@
     "handler": "error.listening.noSuchTrackInThatBook",
     "text": "No existe esa pista en ese libro.",
     "context": "An error the server answers with (HTTP 404) in the books on the server (from `registerListeningRoutes`)."
+  },
+  {
+    "handler": "error.live.everyStreamMayBeInUse",
+    "text": "The provider refused another stream. Every stream it allows may already be in use on other channels, so this one may play once nobody is watching one of those.",
+    "context": "Why a live TV channel would not play: the stream answered 403 or 451 while this server was already playing other channels from the same host, which is usually the same provider, so its limit on streams at once is a likely cause. A channel several people watch uses one stream until all of them stop."
   },
   {
     "handler": "error.live.iptvOrgCouldNotBeReached",
@@ -26429,6 +26449,26 @@
     "context": "Shown when an administrator has signed out the device an open session is on, from the sessions page."
   },
   {
+    "handler": "screens.adminArea.signInCard.addresses",
+    "text": "Addresses",
+    "context": "On the admin settings page, sign-in card: the title of the row listing the addresses Valence accepts sign-ins from."
+  },
+  {
+    "handler": "screens.adminArea.signInCard.addressesAbout",
+    "text": "Valence refuses a browser or app signing in from an address it doesn’t trust. Add each address people reach it by, such as its domain and its address on your network. The server’s own IPv4 network addresses are trusted without being listed, and inside a container those are the container’s, not your network’s.",
+    "context": "On the admin settings page, sign-in card: what the info button beside the Addresses title says."
+  },
+  {
+    "handler": "screens.adminArea.signInCard.addressesDetail",
+    "text": "Sign-ins are accepted from {addresses}.",
+    "context": "On the admin settings page, sign-in card: under the Addresses title. {addresses} is the list of addresses, separated by commas."
+  },
+  {
+    "handler": "screens.adminArea.signInCard.addressesNone",
+    "text": "Sign-ins are only accepted from the server’s own network addresses.",
+    "context": "On the admin settings page, sign-in card: under the Addresses title when none are listed."
+  },
+  {
     "handler": "screens.adminArea.signInCard.apps",
     "text": "Apps",
     "context": "A setting: which apps people can sign in with."
@@ -28257,6 +28297,36 @@
     "handler": "screens.adminArea.transcoder",
     "text": "Transcodificador",
     "context": "Text shown in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.addressesSaved",
+    "text": "Addresses saved",
+    "context": "A notice after the addresses Valence accepts sign-ins from were saved."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.addressesValenceTrusts",
+    "text": "Addresses Valence trusts",
+    "context": "The title of the dialog for changing the addresses Valence accepts sign-ins from."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.signingInFromAnyOtherIsRefused",
+    "text": "Signing in from any other address is refused.",
+    "context": "Under the title of the dialog for changing the addresses Valence accepts sign-ins from."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.theAddressesCouldNotBeSaved",
+    "text": "The addresses couldn’t be saved",
+    "context": "A notice when saving the addresses Valence accepts sign-ins from failed."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.thisBrowserWillBeRefused",
+    "text": "Signing in from this browser will be refused",
+    "context": "In the dialog for changing trusted addresses: a warning title when the address this browser is on has been removed."
+  },
+  {
+    "handler": "screens.adminArea.trustedOriginsDialog.thisBrowserWillBeRefusedDetail",
+    "text": "{origin} is no longer listed. You stay signed in, but signing in again from here won’t work.",
+    "context": "In the dialog for changing trusted addresses: under the warning that this browser’s address was removed. {origin} is that address."
   },
   {
     "handler": "screens.adminArea.updatesPanel.aBackupIsTakenBeforeTheDatabaseChanges",
@@ -33465,6 +33535,16 @@
     "context": "The label of the button on the small music player shown on other pages that stops the music and puts the player away (from `MusicMiniPlayer`)."
   },
   {
+    "handler": "screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists",
+    "text": "Albums marked as compilations, or credited to Various Artists, appear here.",
+    "context": "Line under the title of the Compilations page in the music section when the library has none."
+  },
+  {
+    "handler": "screens.musicPage.albumsView.noCompilationsYet",
+    "text": "No compilations yet",
+    "context": "Title of the Compilations page in the music section when the library has none."
+  },
+  {
     "handler": "screens.musicPage.albumsView.readingYourAlbums",
     "text": "Cargando tus álbumes",
     "context": "The label of a skeleton in the albums view in the music page."
@@ -33498,6 +33578,16 @@
     "handler": "screens.musicPage.artistsView.readingYourArtists",
     "text": "Cargando tus artistas",
     "context": "The label of a skeleton in the artists view in the music page."
+  },
+  {
+    "handler": "screens.musicPage.artistView.choosingOneInYourLibraryMerges",
+    "text": "Choosing one already in your library merges the two.",
+    "context": "Line under the title of the dialog that matches an artist to MusicBrainz."
+  },
+  {
+    "handler": "screens.musicPage.artistView.mergeArtists",
+    "text": "Merge artists…",
+    "context": "Menu item on an artist's page, for an administrator, that opens a dialog to merge other artists into this one."
   },
   {
     "handler": "screens.musicPage.artistView.nothingOfTheirsYouCanHear",
@@ -33568,6 +33658,56 @@
     "handler": "screens.musicPage.likedView.yourLikedSongsCouldNotBeRead",
     "text": "No se pudieron cargar tus canciones que te gustan.",
     "context": "Shown where your liked songs could not be read from the server, followed by a sentence about why and a button to try again."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.alsoCreditedAs",
+    "text": "Also credited as",
+    "context": "Heading above the names already merged into an artist."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.merge",
+    "text": "Merge",
+    "context": "Button that merges the chosen artists into this one."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.mergeIntoName",
+    "text": "Merge into {name}",
+    "context": "Title of the dialog that merges other artists into one. {name} is the artist they are merged into."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.nameIsSeparated",
+    "text": "{name} is being separated. Its songs are being read again.",
+    "context": "Shown after a merged name is separated from an artist. {name} is that name."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.noArtistsMatch",
+    "text": "No artists match.",
+    "context": "Shown in the merge dialog when no other artist matches the search."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.searchArtists",
+    "text": "Search artists",
+    "context": "Placeholder of the search box listing the artists that could be merged."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.searchForTheOtherArtist",
+    "text": "Search for the other artist.",
+    "context": "Shown in the merge dialog when no artist in the library looks like another name for this one."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.separate",
+    "text": "Separate",
+    "context": "Button beside a merged name that makes it an artist of its own again."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.separateName",
+    "text": "Separate {name}",
+    "context": "Accessible name of the button that makes a merged name an artist of its own again. {name} is that name."
+  },
+  {
+    "handler": "screens.musicPage.mergeArtistsDialog.theirAlbumsSongsAndFollowersMove",
+    "text": "Their albums, songs and followers move here, and later scans file their names here too.",
+    "context": "Line under the title of the dialog that merges other artists into one."
   },
   {
     "handler": "screens.musicPage.mixView.requestTheMissingSongs",
@@ -34603,6 +34743,46 @@
     "handler": "screens.openInTheApp.openInTheValenceApp",
     "text": "Abrir en la app de Valence",
     "context": "Read aloud by screen readers as the name in the open in the app."
+  },
+  {
+    "handler": "screens.originList.addAnotherAddress",
+    "text": "Añadir otra dirección",
+    "context": "Wherever trusted addresses are listed: the label of the field for typing another trusted address."
+  },
+  {
+    "handler": "screens.originList.eachOriginMustBeAFull",
+    "text": "Cada origen debe ser una URL completa, como http://192.168.1.40:8420.",
+    "context": "Wherever trusted addresses are listed: shown under the field when what was typed is not a web address."
+  },
+  {
+    "handler": "screens.originList.enterAtLeastOneOrigin",
+    "text": "Introduce al menos un origen.",
+    "context": "Wherever trusted addresses are listed: shown in the list when it is empty."
+  },
+  {
+    "handler": "screens.originList.originExample",
+    "text": "https://valence.example.com",
+    "context": "Wherever trusted addresses are listed: an example address in the empty field for another trusted address."
+  },
+  {
+    "handler": "screens.originList.setByTheEnvironment",
+    "text": "Set in the server’s environment, so it can’t be removed here",
+    "context": "Wherever trusted addresses are listed: what the lock beside an address the server’s environment names (TRUSTED_ORIGINS or BETTER_AUTH_URL) says when pointed at."
+  },
+  {
+    "handler": "screens.originList.stopTrustingOrigin",
+    "text": "Quitar {origin}",
+    "context": "Wherever trusted addresses are listed: the label of the button that removes one. {origin} is the address."
+  },
+  {
+    "handler": "screens.originList.suggested",
+    "text": "Sugerido:",
+    "context": "Wherever trusted addresses are listed: shown before addresses Valence suggests trusting, each a button that adds it."
+  },
+  {
+    "handler": "screens.originList.thisBrowser",
+    "text": "Este navegador",
+    "context": "Wherever trusted addresses are listed, at first-run setup or in the admin sign-in settings: a badge on the address this browser reached Valence on."
   },
   {
     "handler": "screens.overviewPanel.loadRangeToggle.howFarBackToShowThe",
@@ -37315,11 +37495,6 @@
     "context": "On the account editor's signing-in tab. {name} is the account's name and {until} when its setup link stops working."
   },
   {
-    "handler": "screens.setupWizard.accessStep.addAnotherAddress",
-    "text": "Añadir otra dirección",
-    "context": "On the first-run setup page: the label of the field for typing another trusted address."
-  },
-  {
     "handler": "screens.setupWizard.accessStep.createMyAccount",
     "text": "Crear mi cuenta",
     "context": "On the first-run setup page: the button that makes the administrator account and saves the access settings."
@@ -37330,29 +37505,9 @@
     "context": "Shown in the access step of the setup wizard under the switch for sharing anonymous usage statistics. {link} is a link to the documentation, which says “What is sent, and why”."
   },
   {
-    "handler": "screens.setupWizard.accessStep.originExample",
-    "text": "https://valence.example.com",
-    "context": "On the first-run setup page: an example address in the empty field for another trusted address."
-  },
-  {
     "handler": "screens.setupWizard.accessStep.signingInHereStopsWorking",
     "text": "Con HTTPS activado, no podrás iniciar sesión desde esta dirección después de que Valence se reinicie. Déjalo desactivado a menos que Valence esté detrás de HTTPS.",
     "context": "On the first-run setup page: the warning shown when HTTPS is switched on but this page was opened without it."
-  },
-  {
-    "handler": "screens.setupWizard.accessStep.stopTrustingOrigin",
-    "text": "Quitar {origin}",
-    "context": "On the first-run setup page: the label of the button that removes a trusted address. {origin} is the address."
-  },
-  {
-    "handler": "screens.setupWizard.accessStep.suggested",
-    "text": "Sugerido:",
-    "context": "On the first-run setup page: shown before addresses Valence suggests trusting, each a button that adds it."
-  },
-  {
-    "handler": "screens.setupWizard.accessStep.thisBrowser",
-    "text": "Este navegador",
-    "context": "On the first-run setup page: a badge on the trusted address this browser reached Valence on."
   },
   {
     "handler": "screens.setupWizard.accessStep.thisBrowserReachedItOverPlainHttp",
@@ -37675,18 +37830,8 @@
     "context": "The label of a text field in the setup wizard."
   },
   {
-    "handler": "screens.setupWizard.validateSetupForm.eachOriginMustBeAFull",
-    "text": "Cada origen debe ser una URL completa, como http://192.168.1.40:8420.",
-    "context": "Shown in the setup wizard (from `validateSetupForm`)."
-  },
-  {
     "handler": "screens.setupWizard.validateSetupForm.enterANameForTheAdministrator",
     "text": "Introduce un nombre para la cuenta de administrador.",
-    "context": "Shown in the setup wizard (from `validateSetupForm`)."
-  },
-  {
-    "handler": "screens.setupWizard.validateSetupForm.enterAtLeastOneOrigin",
-    "text": "Introduce al menos un origen.",
     "context": "Shown in the setup wizard (from `validateSetupForm`)."
   },
   {

@@ -134,7 +134,8 @@ const tagsFromMetadata = (meta: IAudioMetadata, path: string): TrackTags => {
     picture: coverFrom(common.picture),
     albumMusicbrainzId: common.musicbrainz_albumid ?? null,
     releaseGroupMusicbrainzId: common.musicbrainz_releasegroupid ?? null,
-    artistMusicbrainzIds: common.musicbrainz_albumartistid ?? common.musicbrainz_artistid ?? [],
+    albumArtistMusicbrainzIds: common.musicbrainz_albumartistid ?? [],
+    artistMusicbrainzIds: common.musicbrainz_artistid ?? [],
     loudness: loudnessFromMetadata(meta),
   };
 };

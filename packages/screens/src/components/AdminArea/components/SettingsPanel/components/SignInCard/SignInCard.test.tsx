@@ -11,6 +11,7 @@ const saved = vi.hoisted(() => ({
   saveWayInMessage: vi.fn(() => Promise.resolve(true)),
   saveSplashscreen: vi.fn(() => Promise.resolve({ problem: 'That picture is too big.' })),
   removeSplashscreen: vi.fn(() => Promise.resolve(true)),
+  saveTrustedOrigins: vi.fn(() => Promise.resolve(true)),
 }));
 
 vi.mock('@ValenceClient/admin/fetchAdmin', () => saved);
@@ -43,6 +44,38 @@ describe('SignInCard', () => {
     renderWithAnswers(<SignInCard overview={anAdminOverview({ cookieSecure: false })} />);
 
     expect(screen.getByText("Sign-in isn't over HTTPS")).toBeInTheDocument();
-    expect(screen.getByText(/http:\/\/localhost:8420/)).toBeInTheDocument();
+    expect(screen.getByText(/Allowed addresses: http:\/\/localhost:8420/)).toBeInTheDocument();
+  });
+
+  it('says every address sign-ins are accepted from, the environment’s first', () => {
+    renderWithAnswers(
+      <SignInCard
+        overview={anAdminOverview({ configuredOrigins: ['https://valence.example.com'] })}
+      />,
+    );
+
+    expect(
+      screen.getByText(
+        'Sign-ins are accepted from https://valence.example.com, http://localhost:8420.',
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it('adds an address and saves the lot', async () => {
+    const user = userEvent.setup();
+
+    renderWithAnswers(<SignInCard overview={anAdminOverview()} />);
+
+    await user.click(screen.getByRole('button', { name: 'Change' }));
+    await user.type(
+      await screen.findByLabelText('Add another address'),
+      'http://192.168.1.40:8420{Enter}',
+    );
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(saved.saveTrustedOrigins).toHaveBeenCalledWith([
+      'http://localhost:8420',
+      'http://192.168.1.40:8420',
+    ]);
   });
 });

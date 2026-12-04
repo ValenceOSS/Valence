@@ -137,6 +137,28 @@ describe('signInAsProfile', () => {
     });
   });
 
+  it('says the address is not trusted, not the password wrong, where that is why', async () => {
+    answerWith(
+      JSON.stringify({ code: 'MISSING_OR_NULL_ORIGIN', message: 'Missing or null Origin' }),
+      false,
+    );
+
+    await expect(signInAsProfile('abc', 'a password')).resolves.toEqual({
+      kind: 'refused',
+      reason:
+        'This server doesn’t accept sign-ins from the address you’re using. An administrator can add it under Addresses in the admin settings.',
+    });
+  });
+
+  it('says it was the password where the refusal is not JSON at all', async () => {
+    answerWith('<html>Bad gateway</html>', false);
+
+    await expect(signInAsProfile('abc', 'a password')).resolves.toEqual({
+      kind: 'refused',
+      reason: 'That password didn’t work. Try again, or reset it if you’ve forgotten it.',
+    });
+  });
+
   it('says it was the server when it was', async () => {
     fetchMock.mockRejectedValue(new Error('offline'));
 

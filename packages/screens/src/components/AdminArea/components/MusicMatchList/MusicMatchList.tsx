@@ -15,7 +15,7 @@ import { say } from '@ValenceI18n/say';
 const MusicMatchList = ({ matches, onChoose }: MusicMatchListProps) => (
   <ul
     aria-label={say('screens.adminArea.musicMatchList.foundInMusicBrainz')}
-    className="flex max-h-[50vh] flex-col gap-2 overflow-y-auto"
+    className="flex flex-col gap-2"
   >
     {matches.map((match) => {
       const detail = describeMusicMatch(match);

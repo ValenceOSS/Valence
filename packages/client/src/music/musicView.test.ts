@@ -63,6 +63,7 @@ describe('musicView', () => {
   it('reads and writes the pages of the library', () => {
     for (const kind of [
       'albums',
+      'compilations',
       'artists',
       'playlists',
       'songs',

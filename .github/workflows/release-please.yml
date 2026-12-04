@@ -28,6 +28,7 @@ permissions:
 jobs:
   propose:
     name: Open or update the release pull request
+    if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
     outputs:
       released: ${{ steps.release.outputs.release_created }}
@@ -42,7 +43,7 @@ jobs:
   build:
     name: Build and publish the release
     needs: propose
-    if: needs.propose.outputs.released == 'true'
+    if: github.repository == 'ValenceOSS/Valence' && (needs.propose.outputs.released == 'true')
     uses: ./.github/workflows/release.yml
     with:
       tag: ${{ needs.propose.outputs.tag }}

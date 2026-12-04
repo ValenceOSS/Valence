@@ -176,6 +176,7 @@ const styles = StyleSheet.create({
  * @param onAllArtists - Told somebody wants every artist.
  * @param onPodcast - Told to open a podcast.
  * @param onAsk - Told to ask for an album or a book the library does not have.
+ * @param onAllCompilations - Told somebody wants every compilation.
  * @param onBook - Told to open a book.
  * @param onRead - Told to carry on reading a book.
  * @param onListen - Told to carry on listening to a book.
@@ -200,6 +201,7 @@ const TheLibrary = ({
   onAllArtists,
   onPodcast,
   onAsk,
+  onAllCompilations,
   onBook,
   onRead,
   onListen,
@@ -768,6 +770,7 @@ const TheLibrary = ({
             onAsk={onAsk}
             onAllAlbums={onAllAlbums}
             onAllArtists={onAllArtists}
+            {...(onAllCompilations === undefined ? {} : { onAllCompilations })}
             onScrolled={partScrolled}
           />
         ) : (

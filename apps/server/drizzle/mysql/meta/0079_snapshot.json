@@ -1,8 +1,8 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "16b51090-e581-459f-9b8d-6500a2ae26bf",
-  "prevId": "695c57a1-c4ac-49f9-98c2-7bd45cd41b1f",
+  "id": "85f814c7-43ad-4960-84ed-92e9ceff0cd3",
+  "prevId": "d453c924-8d14-4fd4-964b-2c8d4803be51",
   "tables": {
     "account": {
       "name": "account",
@@ -795,6 +795,191 @@
           "name": "apikey_id",
           "columns": [
             "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "audiobook_follow": {
+      "name": "audiobook_follow",
+      "columns": {
+        "profileId": {
+          "name": "profileId",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "key": {
+          "name": "key",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "mediumtext",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "followedAt": {
+          "name": "followedAt",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(current_timestamp(3))"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "audiobook_follow_profileId_viewer_profile_id_fk": {
+          "name": "audiobook_follow_profileId_viewer_profile_id_fk",
+          "tableFrom": "audiobook_follow",
+          "tableTo": "viewer_profile",
+          "columnsFrom": [
+            "profileId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "audiobook_follow_profileId_kind_key_pk": {
+          "name": "audiobook_follow_profileId_kind_key_pk",
+          "columns": [
+            "profileId",
+            "kind",
+            "key"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "audiobook_hidden": {
+      "name": "audiobook_hidden",
+      "columns": {
+        "profileId": {
+          "name": "profileId",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "key": {
+          "name": "key",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "mediumtext",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "hiddenAt": {
+          "name": "hiddenAt",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(current_timestamp(3))"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "audiobook_hidden_profileId_viewer_profile_id_fk": {
+          "name": "audiobook_hidden_profileId_viewer_profile_id_fk",
+          "tableFrom": "audiobook_hidden",
+          "tableTo": "viewer_profile",
+          "columnsFrom": [
+            "profileId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "audiobook_hidden_profileId_kind_key_pk": {
+          "name": "audiobook_hidden_profileId_kind_key_pk",
+          "columns": [
+            "profileId",
+            "kind",
+            "key"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "audiobook_series_seen": {
+      "name": "audiobook_series_seen",
+      "columns": {
+        "seriesAsin": {
+          "name": "seriesAsin",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "asin": {
+          "name": "asin",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "releaseDate": {
+          "name": "releaseDate",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "seenAt": {
+          "name": "seenAt",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(current_timestamp(3))"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "audiobook_series_seen_seriesAsin_asin_pk": {
+          "name": "audiobook_series_seen_seriesAsin_asin_pk",
+          "columns": [
+            "seriesAsin",
+            "asin"
           ]
         }
       },
@@ -6901,6 +7086,102 @@
           "name": "music_artist_id",
           "columns": [
             "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "music_artist_alias": {
+      "name": "music_artist_alias",
+      "columns": {
+        "libraryId": {
+          "name": "libraryId",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nameKey": {
+          "name": "nameKey",
+          "type": "varchar(512)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "mediumtext",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "musicbrainzId": {
+          "name": "musicbrainzId",
+          "type": "mediumtext",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "artistId": {
+          "name": "artistId",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mergedAt": {
+          "name": "mergedAt",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(current_timestamp(3))"
+        }
+      },
+      "indexes": {
+        "music_artist_alias_artist_idx": {
+          "name": "music_artist_alias_artist_idx",
+          "columns": [
+            "artistId"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "music_artist_alias_libraryId_library_id_fk": {
+          "name": "music_artist_alias_libraryId_library_id_fk",
+          "tableFrom": "music_artist_alias",
+          "tableTo": "library",
+          "columnsFrom": [
+            "libraryId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "music_artist_alias_artistId_music_artist_id_fk": {
+          "name": "music_artist_alias_artistId_music_artist_id_fk",
+          "tableFrom": "music_artist_alias",
+          "tableTo": "music_artist",
+          "columnsFrom": [
+            "artistId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "music_artist_alias_libraryId_nameKey_pk": {
+          "name": "music_artist_alias_libraryId_nameKey_pk",
+          "columns": [
+            "libraryId",
+            "nameKey"
           ]
         }
       },

@@ -165,6 +165,7 @@ async fn press_play(app: &axum::Router, input: &Path) {
         container: SegmentContainer::Fmp4,
         source_video_codec: None,
         source_pixel_format: None,
+        decoded_on: None,
         fallback_bitrate_kbps: None,
         track: Track::Both,
         source_range: None,

@@ -12,6 +12,7 @@ type MusicView =
   | { kind: 'chart'; chart: 'album' | 'artist' }
   | { kind: 'mix'; id: string; isRequestingMissing?: boolean }
   | { kind: 'albums' }
+  | { kind: 'compilations' }
   | { kind: 'artists' }
   | { kind: 'playlists' }
   | { kind: 'search'; query: string }
@@ -49,6 +50,7 @@ const readMusicView = (listen: string | null): MusicView => {
     kind === 'podcasts' ||
     kind === 'lyrics' ||
     kind === 'albums' ||
+    kind === 'compilations' ||
     kind === 'artists' ||
     kind === 'playlists'
   ) {
@@ -100,6 +102,7 @@ const writeMusicView = (view: MusicView): string | null => {
     view.kind === 'podcasts' ||
     view.kind === 'lyrics' ||
     view.kind === 'albums' ||
+    view.kind === 'compilations' ||
     view.kind === 'artists' ||
     view.kind === 'playlists'
   ) {

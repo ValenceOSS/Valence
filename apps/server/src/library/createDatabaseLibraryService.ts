@@ -1,4 +1,5 @@
 import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
+import { dirname } from 'node:path';
 import { firstAnswerOf } from '@ValenceServer/library/firstAnswerOf';
 import { createVersionChoices } from './createVersionChoices';
 import { createPatternRenames } from '@ValenceServer/rename/createPatternRenames';
@@ -794,6 +795,9 @@ const createDatabaseLibraryService = ({
    * again, not only these. A film kept as several files is handed over as every part, so it is read
    * as the one film it is rather than as its first part alone.
    *
+   * Music is read again a folder at a time, every track in each folder that holds one of these, the
+   * way a scan of part of a music library reads it.
+   *
    * @param libraryId - The library the files are in.
    * @param paths - The files to read again.
    * @param onProgress - The job to report progress against, where one is watching.
@@ -806,6 +810,14 @@ const createDatabaseLibraryService = ({
     onProgress?: (phase: ScanPhase, processed: number, total: number) => void,
     keepsMatches = false,
   ): Promise<void> => {
+    if ((await findLibrary(libraryId))?.kind === 'music') {
+      for (const folder of new Set(paths.map((path) => dirname(path)))) {
+        await scanMusic({ id: libraryId, path: folder }, true, undefined, true);
+      }
+
+      return;
+    }
+
     const items = await db
       .select({
         id: mediaItem.id,

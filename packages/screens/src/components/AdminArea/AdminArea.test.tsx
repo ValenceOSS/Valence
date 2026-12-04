@@ -37,6 +37,7 @@ const OVERVIEW: AdminOverview = {
     hasOmdbKey: false,
     hasFanartKey: false,
     trustedOrigins: ['http://localhost:5173'],
+    configuredOrigins: [],
     cookieSecure: false,
     hardwareAccel: '',
     spreadAcrossDevices: false,

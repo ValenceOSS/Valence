@@ -26,6 +26,7 @@
     "prepare": "husky && pnpm --filter @valence/lint build",
     "fixtures:sync": "tsx apps/transcoder/scripts/fixtures/syncFixtures.ts",
     "library:fill": "tsx --env-file-if-exists=.env apps/transcoder/scripts/library/fillLibrary.ts",
+    "xtream:fake": "tsx --env-file-if-exists=.env apps/transcoder/scripts/xtream/serveFakeXtream.ts",
     "ffmpeg:sync": "tsx apps/transcoder/scripts/ffmpeg/syncFfmpeg.ts",
     "brand:render": "tsx packages/brand/src/renderBrand.ts",
     "db:check": "tsx packages/database/src/drizzle/checkDrizzleSnapshot.ts",

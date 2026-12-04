@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "695c57a1-c4ac-49f9-98c2-7bd45cd41b1f",
+  "id": "d453c924-8d14-4fd4-964b-2c8d4803be51",
   "prevId": "3568b32e-8e63-45f6-820c-92e66952cd07",
   "tables": {
     "account": {
@@ -6907,6 +6907,102 @@
       "uniqueConstraints": {},
       "checkConstraint": {}
     },
+    "music_artist_alias": {
+      "name": "music_artist_alias",
+      "columns": {
+        "libraryId": {
+          "name": "libraryId",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nameKey": {
+          "name": "nameKey",
+          "type": "varchar(512)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "mediumtext",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "musicbrainzId": {
+          "name": "musicbrainzId",
+          "type": "mediumtext",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "artistId": {
+          "name": "artistId",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mergedAt": {
+          "name": "mergedAt",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(current_timestamp(3))"
+        }
+      },
+      "indexes": {
+        "music_artist_alias_artist_idx": {
+          "name": "music_artist_alias_artist_idx",
+          "columns": [
+            "artistId"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "music_artist_alias_libraryId_library_id_fk": {
+          "name": "music_artist_alias_libraryId_library_id_fk",
+          "tableFrom": "music_artist_alias",
+          "tableTo": "library",
+          "columnsFrom": [
+            "libraryId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "music_artist_alias_artistId_music_artist_id_fk": {
+          "name": "music_artist_alias_artistId_music_artist_id_fk",
+          "tableFrom": "music_artist_alias",
+          "tableTo": "music_artist",
+          "columnsFrom": [
+            "artistId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "music_artist_alias_libraryId_nameKey_pk": {
+          "name": "music_artist_alias_libraryId_nameKey_pk",
+          "columns": [
+            "libraryId",
+            "nameKey"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
     "music_play": {
       "name": "music_play",
       "columns": {
@@ -8893,182 +8989,6 @@
       "uniqueConstraints": {},
       "checkConstraint": {}
     },
-    "podcast_follow": {
-      "name": "podcast_follow",
-      "columns": {
-        "profileId": {
-          "name": "profileId",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "showKey": {
-          "name": "showKey",
-          "type": "varchar(255)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "feedUrl": {
-          "name": "feedUrl",
-          "type": "mediumtext",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "title": {
-          "name": "title",
-          "type": "mediumtext",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "author": {
-          "name": "author",
-          "type": "mediumtext",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "artworkUrl": {
-          "name": "artworkUrl",
-          "type": "mediumtext",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "followedAt": {
-          "name": "followedAt",
-          "type": "datetime(3)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": "(current_timestamp(3))"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "podcast_follow_profileId_viewer_profile_id_fk": {
-          "name": "podcast_follow_profileId_viewer_profile_id_fk",
-          "tableFrom": "podcast_follow",
-          "tableTo": "viewer_profile",
-          "columnsFrom": [
-            "profileId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "podcast_follow_profileId_showKey_pk": {
-          "name": "podcast_follow_profileId_showKey_pk",
-          "columns": [
-            "profileId",
-            "showKey"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "checkConstraint": {}
-    },
-    "podcast_progress": {
-      "name": "podcast_progress",
-      "columns": {
-        "profileId": {
-          "name": "profileId",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "episodeKey": {
-          "name": "episodeKey",
-          "type": "varchar(255)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "showKey": {
-          "name": "showKey",
-          "type": "varchar(255)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "positionSeconds": {
-          "name": "positionSeconds",
-          "type": "int",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": 0
-        },
-        "durationSeconds": {
-          "name": "durationSeconds",
-          "type": "int",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": 0
-        },
-        "isFinished": {
-          "name": "isFinished",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": false
-        },
-        "updatedAt": {
-          "name": "updatedAt",
-          "type": "datetime(3)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": "(current_timestamp(3))"
-        }
-      },
-      "indexes": {
-        "podcast_progress_show_idx": {
-          "name": "podcast_progress_show_idx",
-          "columns": [
-            "profileId",
-            "showKey"
-          ],
-          "isUnique": false
-        }
-      },
-      "foreignKeys": {
-        "podcast_progress_profileId_viewer_profile_id_fk": {
-          "name": "podcast_progress_profileId_viewer_profile_id_fk",
-          "tableFrom": "podcast_progress",
-          "tableTo": "viewer_profile",
-          "columnsFrom": [
-            "profileId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "podcast_progress_profileId_episodeKey_pk": {
-          "name": "podcast_progress_profileId_episodeKey_pk",
-          "columns": [
-            "profileId",
-            "episodeKey"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "checkConstraint": {}
-    },
     "pre_transcode_refusal": {
       "name": "pre_transcode_refusal",
       "columns": {
@@ -9711,127 +9631,6 @@
           "name": "queued_job_id",
           "columns": [
             "id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "checkConstraint": {}
-    },
-    "radio_station": {
-      "name": "radio_station",
-      "columns": {
-        "profileId": {
-          "name": "profileId",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "stationKey": {
-          "name": "stationKey",
-          "type": "varchar(255)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "name": {
-          "name": "name",
-          "type": "mediumtext",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "streamUrl": {
-          "name": "streamUrl",
-          "type": "mediumtext",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "logoUrl": {
-          "name": "logoUrl",
-          "type": "mediumtext",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "country": {
-          "name": "country",
-          "type": "varchar(255)",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "tags": {
-          "name": "tags",
-          "type": "mediumtext",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "isFavourite": {
-          "name": "isFavourite",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": false
-        },
-        "isOwn": {
-          "name": "isOwn",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": false
-        },
-        "playedAt": {
-          "name": "playedAt",
-          "type": "datetime(3)",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "keptAt": {
-          "name": "keptAt",
-          "type": "datetime(3)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": "(current_timestamp(3))"
-        }
-      },
-      "indexes": {
-        "radio_station_played_idx": {
-          "name": "radio_station_played_idx",
-          "columns": [
-            "profileId",
-            "playedAt"
-          ],
-          "isUnique": false
-        }
-      },
-      "foreignKeys": {
-        "radio_station_profileId_viewer_profile_id_fk": {
-          "name": "radio_station_profileId_viewer_profile_id_fk",
-          "tableFrom": "radio_station",
-          "tableTo": "viewer_profile",
-          "columnsFrom": [
-            "profileId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "radio_station_profileId_stationKey_pk": {
-          "name": "radio_station_profileId_stationKey_pk",
-          "columns": [
-            "profileId",
-            "stationKey"
           ]
         }
       },

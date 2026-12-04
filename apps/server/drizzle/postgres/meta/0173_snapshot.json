@@ -1,6 +1,6 @@
 {
-  "id": "5de8b635-9e54-4af1-9f5b-491adbfbfcb8",
-  "prevId": "6ab53924-c4f4-4b3e-a907-3d56266cd728",
+  "id": "8cde7b8d-bf07-41da-83e7-3a36f068b4b4",
+  "prevId": "883a21f0-186c-4151-8fab-1a22e84ed986",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -779,6 +779,186 @@
         }
       },
       "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.audiobook_follow": {
+      "name": "audiobook_follow",
+      "schema": "",
+      "columns": {
+        "profileId": {
+          "name": "profileId",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "followedAt": {
+          "name": "followedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "audiobook_follow_profileId_viewer_profile_id_fk": {
+          "name": "audiobook_follow_profileId_viewer_profile_id_fk",
+          "tableFrom": "audiobook_follow",
+          "tableTo": "viewer_profile",
+          "columnsFrom": [
+            "profileId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "audiobook_follow_profileId_kind_key_pk": {
+          "name": "audiobook_follow_profileId_kind_key_pk",
+          "columns": [
+            "profileId",
+            "kind",
+            "key"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.audiobook_hidden": {
+      "name": "audiobook_hidden",
+      "schema": "",
+      "columns": {
+        "profileId": {
+          "name": "profileId",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hiddenAt": {
+          "name": "hiddenAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "audiobook_hidden_profileId_viewer_profile_id_fk": {
+          "name": "audiobook_hidden_profileId_viewer_profile_id_fk",
+          "tableFrom": "audiobook_hidden",
+          "tableTo": "viewer_profile",
+          "columnsFrom": [
+            "profileId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "audiobook_hidden_profileId_kind_key_pk": {
+          "name": "audiobook_hidden_profileId_kind_key_pk",
+          "columns": [
+            "profileId",
+            "kind",
+            "key"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.audiobook_series_seen": {
+      "name": "audiobook_series_seen",
+      "schema": "",
+      "columns": {
+        "seriesAsin": {
+          "name": "seriesAsin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "asin": {
+          "name": "asin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "releaseDate": {
+          "name": "releaseDate",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "seenAt": {
+          "name": "seenAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "audiobook_series_seen_seriesAsin_asin_pk": {
+          "name": "audiobook_series_seen_seriesAsin_asin_pk",
+          "columns": [
+            "seriesAsin",
+            "asin"
+          ]
+        }
+      },
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
@@ -7267,6 +7447,107 @@
         }
       },
       "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.music_artist_alias": {
+      "name": "music_artist_alias",
+      "schema": "",
+      "columns": {
+        "libraryId": {
+          "name": "libraryId",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nameKey": {
+          "name": "nameKey",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "musicbrainzId": {
+          "name": "musicbrainzId",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "artistId": {
+          "name": "artistId",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mergedAt": {
+          "name": "mergedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "music_artist_alias_artist_idx": {
+          "name": "music_artist_alias_artist_idx",
+          "columns": [
+            {
+              "expression": "artistId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "music_artist_alias_libraryId_library_id_fk": {
+          "name": "music_artist_alias_libraryId_library_id_fk",
+          "tableFrom": "music_artist_alias",
+          "tableTo": "library",
+          "columnsFrom": [
+            "libraryId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "music_artist_alias_artistId_music_artist_id_fk": {
+          "name": "music_artist_alias_artistId_music_artist_id_fk",
+          "tableFrom": "music_artist_alias",
+          "tableTo": "music_artist",
+          "columnsFrom": [
+            "artistId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "music_artist_alias_libraryId_nameKey_pk": {
+          "name": "music_artist_alias_libraryId_nameKey_pk",
+          "columns": [
+            "libraryId",
+            "nameKey"
+          ]
+        }
+      },
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
