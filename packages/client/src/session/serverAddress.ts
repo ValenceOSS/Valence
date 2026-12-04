@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import { APPEARANCE_KEPT_AS } from '@ValenceClient/appearance/APPEARANCE_KEPT_AS';
 import { SERVER_NAMES_KEY } from '@ValenceClient/session/SERVER_NAMES_KEY';
 import { heldServerNames } from '@ValenceClient/session/heldServerNames';
 
@@ -56,11 +57,16 @@ const recentServerAddresses = (): string[] => {
  * among the ones they have used, so it can be offered again after they move to another.
  *
  * Only an address something answered at is ever handed here, so nothing mistyped is kept. A server
- * no longer among the ones used lately has its name let go of too.
+ * no longer among the ones used lately has its name let go of too. Moving to another server, or to
+ * none, lets go of how the last one looked, so its name and logo are never shown for the next.
  *
  * @param address - Where their Valence is, or nothing to forget it.
  */
 const rememberServerAddress = (address: string | null): void => {
+  if (platformInUse().store.read(KEY) !== address) {
+    platformInUse().store.forget(APPEARANCE_KEPT_AS);
+  }
+
   if (address === null || address === '') {
     platformInUse().store.forget(KEY);
 
