@@ -11,6 +11,7 @@ import type { MakeReply } from '@ValenceDesktop/main/MakeReply';
 type ServersFound = {
   alreadyFound: string[];
   reach: (address: string) => Promise<boolean>;
+  brandOf: (address: string) => Promise<{ name: string | null; logo: string | null } | null>;
   whenFound: (listener: (address: string) => void) => () => void;
   alreadyNearby: NearbyValence[];
   whenNearbyChanges: (listener: (nearby: NearbyValence[]) => void) => () => void;

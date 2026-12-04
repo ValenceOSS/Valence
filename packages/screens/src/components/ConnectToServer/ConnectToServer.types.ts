@@ -8,6 +8,7 @@ type ConnectToServerProps = {
   found?: readonly string[];
   nearby?: readonly NearbyValence[];
   recent?: readonly string[];
+  recentNames?: ReadonlyMap<string, string | null>;
   build?: string | null;
 };
 

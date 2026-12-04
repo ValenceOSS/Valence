@@ -38,6 +38,7 @@ import {
   FOUND_A_VALENCE,
   IS_THIS_A_VALENCE,
   NEARBY_CHANGED,
+  WHAT_IS_IT_CALLED,
   WHAT_IS_NEARBY,
   WHAT_WAS_FOUND,
 } from '@ValenceDesktop/main/discoveryChannels';
@@ -83,6 +84,7 @@ import { answerAboutTheFrame } from '@ValenceDesktop/main/answerAboutTheFrame';
 import { answerAboutTheScreen } from '@ValenceDesktop/main/answerAboutTheScreen';
 import { z } from 'zod';
 import { say } from '@ValenceI18n/say';
+import { readServerBrand } from '@ValenceClient/session/readServerBrand';
 
 const WHERE_IT_HAS_ALWAYS_BEEN = say('common.valence');
 
@@ -338,6 +340,14 @@ const start = async (): Promise<void> => {
 
   ipcMain.handle(IS_THIS_A_VALENCE, async (_event, address: JsonValue) =>
     typeof address === 'string' ? isAValence(address, GIVE_ONE_NAMED_MILLISECONDS) : false,
+  );
+
+  ipcMain.handle(WHAT_IS_IT_CALLED, async (_event, address: JsonValue) =>
+    typeof address === 'string'
+      ? readServerBrand(address, (input, init) =>
+          net.fetch(input instanceof Request ? input : input.toString(), init),
+        )
+      : null,
   );
 
   const changeServer = () => {

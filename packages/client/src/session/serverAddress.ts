@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import { SERVER_NAMES_KEY } from '@ValenceClient/session/SERVER_NAMES_KEY';
+import { heldServerNames } from '@ValenceClient/session/heldServerNames';
 
 const KEY = 'valence.server.address';
 
@@ -53,7 +55,8 @@ const recentServerAddresses = (): string[] => {
  * Remembers the server a viewer named, so they are asked once rather than at every launch, and
  * among the ones they have used, so it can be offered again after they move to another.
  *
- * Only an address something answered at is ever handed here, so nothing mistyped is kept.
+ * Only an address something answered at is ever handed here, so nothing mistyped is kept. A server
+ * no longer among the ones used lately has its name let go of too.
  *
  * @param address - Where their Valence is, or nothing to forget it.
  */
@@ -68,7 +71,15 @@ const rememberServerAddress = (address: string | null): void => {
 
   const recent = [address, ...recentServerAddresses().filter((one) => one !== address)];
 
-  platformInUse().store.write(RECENT_KEY, JSON.stringify(recent.slice(0, RECENT_KEPT)));
+  const kept = recent.slice(0, RECENT_KEPT);
+
+  platformInUse().store.write(RECENT_KEY, JSON.stringify(kept));
+  platformInUse().store.write(
+    SERVER_NAMES_KEY,
+    JSON.stringify(
+      Object.fromEntries(Object.entries(heldServerNames()).filter(([one]) => kept.includes(one))),
+    ),
+  );
 };
 
 export { RECENT_KEPT, recentServerAddresses, rememberServerAddress, serverAddress };

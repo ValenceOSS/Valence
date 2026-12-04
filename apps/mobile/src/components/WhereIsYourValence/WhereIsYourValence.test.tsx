@@ -1,9 +1,17 @@
 import { render, userEvent, waitFor } from '@testing-library/react-native';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import { whicheverAnswers } from '@ValenceMobile/platform/whicheverAnswers';
+import { rememberServerAddress } from '@ValenceClient/session/serverAddress';
+import { rememberServerName } from '@ValenceClient/session/rememberServerName';
+import { recentServerNames } from '@ValenceClient/session/recentServerNames';
+import { useNearbyValences } from '@ValenceMobile/hooks/useNearbyValences';
 import { WhereIsYourValence } from './WhereIsYourValence';
 
 jest.mock('@ValenceMobile/platform/whicheverAnswers');
+
+jest.mock('@ValenceMobile/hooks/useNearbyValences', () => ({
+  useNearbyValences: jest.fn(() => []),
+}));
 
 beforeEach(() => {
   jest.mocked(whicheverAnswers).mockReset().mockResolvedValue('http://one.local:8420');
@@ -103,5 +111,32 @@ describe('WhereIsYourValence', () => {
     });
 
     expect(drawn.queryByText(/did not answer/)).toBeNull();
+  });
+
+  it('offers a server used before by the name it was known by, with its address beneath', async () => {
+    rememberServerAddress('http://192.168.1.36:8433');
+    rememberServerName('http://192.168.1.36:8433', 'Home Cinema on studio (8433)', true);
+
+    const drawn = await render(<WhereIsYourValence onChosen={jest.fn()} />, {
+      wrapper: CacheScope,
+    });
+
+    expect(drawn.getByText('Home Cinema on studio')).toBeOnTheScreen();
+    expect(drawn.getByText('192.168.1.36:8433')).toBeOnTheScreen();
+  });
+
+  it('remembers the name a server was heard by on the network once it is chosen', async () => {
+    jest
+      .mocked(useNearbyValences)
+      .mockReturnValue([{ name: 'Valence on studio (8431)', address: 'http://192.168.1.36:8431' }]);
+    const onChosen = jest.fn();
+    const drawn = await render(<WhereIsYourValence onChosen={onChosen} />, {
+      wrapper: CacheScope,
+    });
+
+    await userEvent.press(drawn.getByLabelText(/Valence on studio/u));
+
+    expect(onChosen).toHaveBeenCalledWith('http://192.168.1.36:8431');
+    expect(recentServerNames().get('http://192.168.1.36:8431')).toBe('Valence on studio (8431)');
   });
 });

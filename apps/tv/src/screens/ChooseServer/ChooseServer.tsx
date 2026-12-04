@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { History, Plus, Server } from '@keyline-icons/react-native';
+import { Plus } from '@keyline-icons/react-native';
 import { readServerAddress } from '@ValenceClient/session/readServerAddress';
 import { recentServerAddresses } from '@ValenceClient/session/serverAddress';
+import { useServerBrands } from '@ValenceClient/session/useServerBrands';
+import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
+import { nameTheChosenServer } from '@ValenceClient/session/nameTheChosenServer';
 import { Button } from '@ValenceTv/components/Button/Button';
 import { TextField } from '@ValenceTv/components/TextField/TextField';
 import { isAValence } from '@ValenceTv/native/isAValence';
@@ -62,6 +65,8 @@ const withoutScheme = (address: string): string => address.replace(/^https?:\/\/
  * is all anybody wants to do with a remote. What this television used before comes next, and the
  * box last, for a server that is on another network or does not announce itself. A server typed or
  * remembered is asked before it is kept; one heard on the network answered before it was offered.
+ * One used before is offered by the name it was heard by, or the brand it shows where it was typed
+ * in, with its address beneath.
  * Typing an address is a tile of its own, which swaps the row for the box to type it in.
  *
  * @param onChosen - Told the address, once something answered at it.
@@ -70,6 +75,7 @@ const withoutScheme = (address: string): string => address.replace(/^https?:\/\/
 const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
   const [nearby, setNearby] = useState<NearbyValence[]>([]);
   const [recent] = useState(recentServerAddresses);
+
   const [typed, setTyped] = useState(couldNotReach ?? '');
   const [problem, setProblem] = useState<string | null>(
     couldNotReach === undefined
@@ -80,6 +86,8 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
   const [isTyping, setIsTyping] = useState(couldNotReach !== undefined && recent.length === 0);
 
   useEffect(() => listenForValences(setNearby), []);
+
+
 
   const backToTheServers = useCallback(() => {
     setIsTyping(false);
@@ -93,8 +101,15 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
     setProblem(null);
 
     for (const address of addresses) {
-      if ((await recogniseJellyfinAt(address).catch(() => false)) || (await isAValence(address))) {
+      const isJellyfin = await recogniseJellyfinAt(address).catch(() => false);
+
+      if (isJellyfin || (await isAValence(address))) {
         setIsAsking(false);
+
+        if (!isJellyfin) {
+          nameTheChosenServer(address, nearby);
+        }
+
         onChosen(address);
 
         return;
@@ -123,6 +138,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
 
   const heard = new Set(nearby.map((one) => one.address));
   const used = recent.filter((address) => !heard.has(address));
+  const { names, logos } = useServerBrands([...heard, ...used]);
 
   return (
     <View style={styles.screen}>
@@ -183,12 +199,13 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
             {nearby.map((one, index) => (
               <FadeIn key={one.address} isFilling={false} delayMs={STAGGER_MS * index}>
                 <ServerCard
-                  name={one.name}
+                  name={nameWithoutItsPort(one.name, one.address)}
                   address={withoutScheme(one.address)}
-                  icon={Server}
+                  logo={logos.get(one.address) ?? null}
                   isAvailable
                   hasPreferredFocus={index === 0}
                   onPress={() => {
+                    nameTheChosenServer(one.address, nearby);
                     onChosen(one.address);
                   }}
                 />
@@ -202,9 +219,15 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
                 delayMs={STAGGER_MS * (nearby.length + index)}
               >
                 <ServerCard
-                  name={withoutScheme(address)}
-                  address={say('tv.chooseServer.usedBefore')}
-                  icon={History}
+                  name={
+                    names.has(address)
+                      ? nameWithoutItsPort(names.get(address) ?? say('common.valence'), address)
+                      : withoutScheme(address)
+                  }
+                  address={
+                    names.has(address) ? withoutScheme(address) : say('tv.chooseServer.usedBefore')
+                  }
+                  logo={logos.get(address) ?? null}
                   isDisabled={isAsking}
                   hasPreferredFocus={nearby.length === 0 && index === 0}
                   onPress={() => {

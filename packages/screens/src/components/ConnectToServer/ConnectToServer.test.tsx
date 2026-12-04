@@ -239,6 +239,28 @@ describe('what it was pointed at before', () => {
     );
   });
 
+  it('offers one by the name it was known by, its address beneath, and Valence for one unbranded', () => {
+    render(
+      <ConnectToServer
+        onConnected={vi.fn()}
+        recent={['http://192.168.1.36:8433', 'http://localhost:8431']}
+        recentNames={
+          new Map([
+            ['http://192.168.1.36:8433', 'Home Cinema on studio (8433)'],
+            ['http://localhost:8431', null],
+          ])
+        }
+      />,
+    );
+
+    const recent = screen.getByRole('region', { name: 'Recently used' });
+
+    expect(recent).toHaveTextContent('Home Cinema on studio192.168.1.36:8433');
+    expect(recent).toHaveTextContent('192.168.1.36:8433');
+    expect(recent).toHaveTextContent('Valence');
+    expect(recent).toHaveTextContent('localhost:8431');
+  });
+
   it('tries one when pressed, since it may not have answered in a while', async () => {
     const onConnected = vi.fn();
     const reach = answering();

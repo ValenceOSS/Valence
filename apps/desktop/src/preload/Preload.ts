@@ -7,6 +7,7 @@ import {
   FOUND_A_VALENCE,
   IS_THIS_A_VALENCE,
   NEARBY_CHANGED,
+  WHAT_IS_IT_CALLED,
   WHAT_IS_NEARBY,
   WHAT_WAS_FOUND,
 } from '@ValenceDesktop/main/discoveryChannels';
@@ -309,6 +310,14 @@ contextBridge.exposeInMainWorld('valence', {
         .boolean()
         .catch(false)
         .parse(await ipcRenderer.invoke(IS_THIS_A_VALENCE, address)),
+    brandOf: async (
+      address: string,
+    ): Promise<{ name: string | null; logo: string | null } | null> =>
+      z
+        .object({ name: z.string().nullable(), logo: z.string().nullable() })
+        .nullable()
+        .catch(null)
+        .parse(await ipcRenderer.invoke(WHAT_IS_IT_CALLED, address)),
     whenFound: (listener: (address: string) => void) => {
       const told = (_event: IpcRendererEvent, address: string) => {
         listener(address);

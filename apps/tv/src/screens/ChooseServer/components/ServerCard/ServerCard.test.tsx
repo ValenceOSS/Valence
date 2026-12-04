@@ -62,4 +62,27 @@ describe('ServerCard', () => {
 
     expect(onPress).not.toHaveBeenCalled();
   });
+
+  it('shows Valence’s layers for a server with no logo', async () => {
+    const drawn = await render(
+      <ServerCard name="Valence" address="localhost:8431" logo={null} onPress={jest.fn()} />,
+    );
+
+    expect(drawn.getByLabelText('Valence')).toBeTruthy();
+  });
+
+  it('shows the logo a server was given in place of Valence’s', async () => {
+    const drawn = await render(
+      <ServerCard
+        name="Home Cinema"
+        address="localhost:8433"
+        logo="http://localhost:8433/api/brand/logo?v=a.png"
+        onPress={jest.fn()}
+      />,
+    );
+
+    expect(drawn.getByLabelText('Home Cinema’s logo')).toBeTruthy();
+    expect(drawn.queryByLabelText('Valence')).toBeNull();
+  });
 });
+

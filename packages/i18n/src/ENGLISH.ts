@@ -1140,6 +1140,7 @@ const ENGLISH = {
   'common.loading': 'Loading',
   'common.loadingTitle': 'Loading {title}',
   'common.login': 'Login',
+  'common.logoOfName': '{name}’s logo',
   'common.loose': 'Loose',
   'common.lossless': 'Lossless',
   'common.lyrics': 'Lyrics',

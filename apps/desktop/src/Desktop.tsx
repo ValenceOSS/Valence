@@ -19,6 +19,9 @@ import {
   rememberServerAddress,
   serverAddress,
 } from '@ValenceClient/session/serverAddress';
+import { nameTheChosenServer } from '@ValenceClient/session/nameTheChosenServer';
+import { useServerBrands } from '@ValenceClient/session/useServerBrands';
+import type { ServerBrand } from '@ValenceClient/session/ServerBrand';
 import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
 import { describeTheBuild } from '@ValenceClient/about/describeTheBuild';
 import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
@@ -31,6 +34,17 @@ import { Ban as BanIcon } from '@keyline-icons/react';
 import { say } from '@ValenceI18n/say';
 
 const router = buildRouter(say('common.valence'));
+
+const NONE: readonly string[] = [];
+
+/**
+ * Asks a server for its brand through the window, which reaches servers a page cannot.
+ *
+ * @param address - Where the server is.
+ * @returns What it answered, or nothing where it could not be asked.
+ */
+const brandOf = (address: string): Promise<ServerBrand | null> =>
+  window.valence.servers?.brandOf(address) ?? Promise.resolve(null);
 
 /**
  * Valence, drawn by this client rather than fetched from a server as pages.
@@ -123,6 +137,7 @@ const Desktop = () => {
 
   const chosen = server === null || server === '' ? null : server;
   const isInside = chosen !== null && !isLost;
+  const { names: recentNames } = useServerBrands(isInside ? NONE : recent, brandOf);
   const isTurnedOff = useThisAppIsTurnedOff(isInside);
   const who = useQuery({ ...sessionQueries.who(), enabled: isInside });
   const inbox = useTheInbox(isInside && who.data !== null && who.data !== undefined);
@@ -165,10 +180,12 @@ const Desktop = () => {
           found={found}
           nearby={nearby}
           recent={recent}
+          recentNames={recentNames}
           build={describeTheBuild(theBuildInfo(), null)}
           {...(window.valence.servers === undefined ? {} : { reach: window.valence.servers.reach })}
           {...(chosen === null ? {} : { startWith: chosen, couldNotReach: chosen })}
           onConnected={(address) => {
+            nameTheChosenServer(address, nearby, brandOf);
             rememberServerAddress(address);
             setServer(address);
           }}

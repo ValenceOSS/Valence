@@ -11,6 +11,8 @@ import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { TextField } from '@ValenceMobile/components/TextField/TextField';
 import { AServerChoice } from '@ValenceMobile/components/WhereIsYourValence/components/AServerChoice/AServerChoice';
 import { recentServerAddresses } from '@ValenceClient/session/serverAddress';
+import { useServerBrands } from '@ValenceClient/session/useServerBrands';
+import { nameTheChosenServer } from '@ValenceClient/session/nameTheChosenServer';
 import { useNearbyValences } from '@ValenceMobile/hooks/useNearbyValences';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { theAddressesToTry } from '@ValenceMobile/platform/theAddressesToTry';
@@ -41,7 +43,9 @@ const styles = StyleSheet.create({
  * mark, the question and the field rising in, and what this phone's copy of Valence is at the foot.
  * Any Valence announcing itself on the network is offered above the field, as the desktop offers
  * them, so nobody on the same network as their server has to type anything, and so is every server
- * this phone has used before — each tried before it is kept, since it may have moved or gone.
+ * this phone has used before — each tried before it is kept, since it may have moved or gone — by
+ * the name it was heard by on the network, or the brand it shows where it was typed in, with its
+ * address beneath.
  *
  * @param onChosen - Told the address that answered.
  * @param refusal - Why the last address did not answer, where one did not.
@@ -57,6 +61,12 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
   const [recent] = useState(recentServerAddresses);
   const offered = new Set(nearby.map((one) => one.address));
   const usedBefore = recent.filter((address) => !offered.has(address));
+  const { names, logos } = useServerBrands([...offered, ...usedBefore]);
+
+  const choose = (address: string) => {
+    nameTheChosenServer(address, nearby);
+    onChosen(address);
+  };
 
   const tryIt = (address: string = typed) => {
     const candidates = theAddressesToTry(address);
@@ -77,7 +87,7 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
         return;
       }
 
-      onChosen(answered);
+      choose(answered);
     });
   };
 
@@ -122,7 +132,8 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
                   key={found.address}
                   name={found.name}
                   address={found.address}
-                  onChoose={onChosen}
+                  logo={logos.get(found.address) ?? null}
+                  onChoose={choose}
                 />
               ))}
             </View>
@@ -139,8 +150,13 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
               {usedBefore.map((address) => (
                 <AServerChoice
                   key={address}
-                  name={address.replace(/^https?:\/\//u, '')}
+                  name={
+                    names.has(address)
+                      ? (names.get(address) ?? say('common.valence'))
+                      : address.replace(/^https?:\/\//u, '')
+                  }
                   address={address}
+                  logo={logos.get(address) ?? null}
                   onChoose={(chosen) => {
                     setTyped(chosen);
                     tryIt(chosen);

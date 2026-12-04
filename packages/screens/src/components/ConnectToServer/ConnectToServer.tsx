@@ -11,6 +11,7 @@ import { reachServer } from './reachServer';
 import { ServerChoices } from './components/ServerChoices/ServerChoices';
 import type { ConnectToServerProps } from './ConnectToServer.types';
 import { say } from '@ValenceI18n/say';
+import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
 
 /**
  * An address as somebody would say it, without the part a browser adds for them.
@@ -61,6 +62,8 @@ const withoutScheme = (address: string): string => address.replace(/^https?:\/\/
  * @param found - Servers already found on this machine, which have answered before being offered.
  * @param nearby - Servers heard on the network, which have answered before being offered.
  * @param recent - Servers this client was pointed at before, the latest first.
+ * @param recentNames - What each of those is called where it is known, by the name it was heard by
+ *   on the network or the brand it shows, which is offered with its address beneath.
  * @param build - What this build is, in the one line a bug report wants.
  */
 const ConnectToServer = ({
@@ -71,6 +74,7 @@ const ConnectToServer = ({
   found = [],
   nearby = [],
   recent = [],
+  recentNames = new Map<string, string | null>(),
   build = null,
 }: ConnectToServerProps) => {
   useUnderTheWindowBar();
@@ -156,7 +160,7 @@ const ConnectToServer = ({
           title={say('common.foundOnYourNetwork')}
           choices={nearby.map((one) => ({
             address: one.address,
-            label: one.name,
+            label: nameWithoutItsPort(one.name, one.address),
             detail: withoutScheme(one.address),
           }))}
           onChoose={onConnected}
@@ -167,7 +171,15 @@ const ConnectToServer = ({
           title={say('common.recentlyUsed')}
           choices={recent
             .filter((address) => !offered.has(address))
-            .map((address) => ({ address, label: withoutScheme(address) }))}
+            .map((address) =>
+              recentNames.has(address)
+                ? {
+                    address,
+                    label: nameWithoutItsPort(recentNames.get(address) ?? say('common.valence'), address),
+                    detail: withoutScheme(address),
+                  }
+                : { address, label: withoutScheme(address) },
+            )}
           onChoose={(address) => {
             setTyped(address);
             void tryAddress(address);
