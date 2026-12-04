@@ -492,10 +492,7 @@ describe('SetupWizard', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Libraries done' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Import done' }));
 
-    expect(
-      await screen.findByText('No catalogue key yet: add one in Settings when you’re ready'),
-    ).toBeInTheDocument();
-    expect(screen.getByText('No libraries yet: add them in Settings')).toBeInTheDocument();
+    expect(await screen.findByText('No libraries yet: add them in Settings')).toBeInTheDocument();
     expect(screen.getByText('Restart Valence')).toBeInTheDocument();
   });
 

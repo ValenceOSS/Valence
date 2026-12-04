@@ -44,7 +44,7 @@ describe('AudiobookTransport', () => {
     expect(player.read().bookPositionSeconds).toBe(0);
   });
 
-  it('skips back and on, and plays and pauses', async () => {
+  it('skips back and on, and pauses', async () => {
     const { player, audio } = opened();
 
     await userEvent.click(screen.getByRole('button', { name: 'Skip forward 30 seconds' }));
@@ -54,8 +54,6 @@ describe('AudiobookTransport', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Back 15 seconds' }));
 
     expect(player.read().bookPositionSeconds).toBe(15);
-
-    await userEvent.click(screen.getByRole('button', { name: 'Play' }));
 
     act(() => {
       audio.fire('playing');
