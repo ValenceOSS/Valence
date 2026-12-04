@@ -111,13 +111,14 @@ const words = (...values: number[]): Buffer => {
 };
 
 /**
- * Writes an M4A whose one sound track is in the given codec, two seconds long at 48 kHz, with its
+ * Writes an M4A whose one track is in the given codec, two seconds long at 48 kHz, with its
  * headers and empty sample tables only: enough for its format and length to be read.
  *
  * @param path - Where to write it.
  * @param codec - The sample entry's four-letter codec, such as `ec-3` for Dolby Digital Plus.
+ * @param handler - What kind of track it is: `soun` for sound, `vide` for a picture.
  */
-const writeM4a = async (path: string, codec: string): Promise<void> => {
+const writeM4a = async (path: string, codec: string, handler = 'soun'): Promise<void> => {
   const rate = 48_000;
   const identity = words(0x1_00_00, 0, 0, 0, 0x1_00_00, 0, 0, 0, 0x40_00_00_00);
   const entry = box(
@@ -134,7 +135,7 @@ const writeM4a = async (path: string, codec: string): Promise<void> => {
     box(
       'mdia',
       box('mdhd', words(0, 0, 0, rate, 2 * rate), Buffer.from([0x55, 0xc4, 0, 0])),
-      box('hdlr', words(0, 0), Buffer.from('soun'), Buffer.alloc(13)),
+      box('hdlr', words(0, 0), Buffer.from(handler), Buffer.alloc(13)),
       box(
         'minf',
         box(
@@ -250,7 +251,16 @@ describe('readTrackTags', () => {
     const why = await reasonAt(path);
 
     expect(why.code).toBe('server.music.couldNotReadTrackForItsSoundIsUnknown');
-    expect(why.values?.container).toMatch(/M4A/u);
+    expect(why.values?.container).toBe('M4A');
+  });
+
+  it('says there is no sound in an MP4 whose only track is a picture', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'valence-music-'));
+    const path = join(directory, '08 - Track.m4a');
+
+    await writeM4a(path, 'avc1', 'vide');
+
+    expect((await reasonAt(path)).code).toBe('server.music.couldNotReadTrackForItHasNoSound');
   });
 
   it('says why a file that is not audio is not a track', async () => {

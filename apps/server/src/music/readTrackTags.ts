@@ -12,7 +12,9 @@ import type { TrackTags } from './TrackTags';
  *
  * Where the file is not a track, it says why, in words an administrator can act on: what reading it
  * failed on, or that it holds no sound, sound in a format Valence cannot name, or sound with no
- * length.
+ * length. A file has no sound where none of the tracks it lists carries any, which is the only way
+ * to tell a video's picture with no sound beside it, since the reader takes every MP4 for audio.
+ * The kind of file is named as its extension names it, as a person would.
  *
  * @param path - The track.
  * @returns Its tags, or why the file could not be read as a track.
@@ -28,14 +30,17 @@ const readTrackTags = async (path: string): Promise<TrackTags | Said> => {
   }
 
   const { format } = read.meta;
+  const hasSound =
+    format.hasAudio !== false &&
+    (format.trackInfo.length === 0 || format.trackInfo.some((track) => track.audio !== undefined));
 
-  if (format.hasAudio === false) {
+  if (!hasSound) {
     return saying('server.music.couldNotReadTrackForItHasNoSound');
   }
 
   if (format.codec === undefined) {
     return saying('server.music.couldNotReadTrackForItsSoundIsUnknown', {
-      container: format.container ?? extname(path).slice(1).toUpperCase(),
+      container: extname(path).slice(1).toUpperCase() || (format.container ?? ''),
     });
   }
 
