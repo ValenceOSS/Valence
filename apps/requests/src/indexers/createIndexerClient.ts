@@ -1,5 +1,7 @@
 import { readBodyOrFail } from '@ValenceRequests/network/readBodyOrFail';
 import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink';
+import { fetchReleaseLink } from '@ValenceRequests/indexers/fetchReleaseLink';
+import type { ReleaseLink } from '@ValenceRequests/indexers/fetchReleaseLink';
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
 import { indexerEndpoint } from '@ValenceRequests/indexers/indexerEndpoint';
 import { readCapabilities } from '@ValenceRequests/indexers/readCapabilities';
@@ -302,18 +304,29 @@ const createIndexerClient = ({
 
       await pacer.turn(indexer.id, indexer.requestsPerMinute);
 
-      let response: Response;
+      let link: ReleaseLink;
 
       try {
-        response = await (guard === undefined ? fetch : guard([new URL(indexer.url).host]))(url, {
-          headers: {},
-          signal: AbortSignal.timeout(indexer.timeoutSeconds * 1000),
-        });
+        link = await fetchReleaseLink(
+          guard === undefined ? fetch : guard([new URL(indexer.url).host]),
+          url,
+          AbortSignal.timeout(indexer.timeoutSeconds * 1000),
+        );
       } catch {
         throw new IndexerFailure(
           saying('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
         );
       }
+
+      if (link.kind === 'magnet') {
+        if (!isSingleMagnetLink(link.url)) {
+          throw new Error('That is not one magnet link');
+        }
+
+        return { kind: 'magnet', url: link.url };
+      }
+
+      const { response } = link;
 
       const bytes = await readBodyOrFail(response, MOST_FEED_BYTES);
 
