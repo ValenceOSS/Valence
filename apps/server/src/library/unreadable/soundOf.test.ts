@@ -33,6 +33,20 @@ describe('soundOf', () => {
     );
   });
 
+  it('names a codec the reader has no name for, where the file holds sound in it', () => {
+    expect(() =>
+      soundOf(
+        metaOf({
+          duration: 165,
+          hasAudio: true,
+          trackInfo: [{ codecName: '<ec-3>', audio: { samplingFrequency: 48_000, channels: 2 } }],
+        }),
+      ),
+    ).toThrow(
+      'This file holds sound in a format Valence doesn’t recognise (ec-3), so it couldn’t be read.',
+    );
+  });
+
   it('says its length could not be told where it does not say', () => {
     expect(() => soundOf(metaOf({ codec: 'MPEG 1 Layer 3' }))).toThrow(
       'This file opens, but Valence couldn’t tell how long it is. It may be damaged or cut short.',

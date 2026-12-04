@@ -39550,6 +39550,11 @@
     "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
   },
   {
+    "handler": "server.library.unreadable.unknownCodec",
+    "text": "This file holds sound in a format Valence doesn’t recognise ({codec}), so it couldn’t be read.",
+    "context": "Why a scan couldn't read an audio file: it has sound, but its codec has no name Valence knows. {codec} is the codec's short code from inside the file, such as \"ec-3\", and stays as it is."
+  },
+  {
     "handler": "server.library.unreadable.unknownKind",
     "text": "Valence couldn’t tell what kind of file this is. It may be damaged, or not really a .{extension} file. ({detail})",
     "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {extension} is the file's extension; {detail} is the reader's own error, kept for whoever looks into it."

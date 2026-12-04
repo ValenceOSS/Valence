@@ -10027,6 +10027,8 @@ const ENGLISH = {
   'server.library.unreadable.noLength':
     'This file opens, but Valence couldn’t tell how long it is. It may be damaged or cut short.',
   'server.library.unreadable.noSound': 'This file opens, but there’s no sound in it.',
+  'server.library.unreadable.unknownCodec':
+    'This file holds sound in a format Valence doesn’t recognise ({codec}), so it couldn’t be read.',
   'server.library.unreadable.unknownKind':
     'Valence couldn’t tell what kind of file this is. It may be damaged, or not really a .{extension} file. ({detail})',
   'server.library.unreadable.unsupported':
