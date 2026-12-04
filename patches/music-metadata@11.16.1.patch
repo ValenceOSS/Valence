@@ -1,0 +1,17 @@
+diff --git a/lib/ogg/vorbis/Vorbis.js b/lib/ogg/vorbis/Vorbis.js
+index 27fe01c89cf382542fd772d3b07b1df68d8fb729..de100719e8fabd4725a9611217b39bc2f7f736ea 100644
+--- a/lib/ogg/vorbis/Vorbis.js
++++ b/lib/ogg/vorbis/Vorbis.js
+@@ -8,7 +8,11 @@ import { AttachedPictureType } from '../../id3v2/ID3v2Token.js';
+  */
+ export class VorbisPictureToken {
+     static fromBase64(base64str) {
+-        return VorbisPictureToken.fromBuffer(Uint8Array.from(atob(base64str), c => c.charCodeAt(0)));
++        // Valence: decode as forgivingly as FFmpeg does. Some taggers leave a stray character or
++        // misplaced padding at the end, which atob rejects although the picture before it is whole.
++        const digits = base64str.replace(/[^A-Za-z0-9+/]/g, '');
++        const whole = digits.length % 4 === 1 ? digits.slice(0, -1) : digits;
++        return VorbisPictureToken.fromBuffer(Uint8Array.from(atob(whole), c => c.charCodeAt(0)));
+     }
+     static fromBuffer(buffer) {
+         const pic = new VorbisPictureToken(buffer.length);

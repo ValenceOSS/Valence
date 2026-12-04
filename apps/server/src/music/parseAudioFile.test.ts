@@ -89,6 +89,29 @@ const writeFlac = async (comments: readonly string[]): Promise<string> => {
   return path;
 };
 
+/**
+ * Writes a picture as a FLAC picture block, then as base64 the way a careless tagger does: with a
+ * stray character after the picture's last digit.
+ *
+ * @returns The comment's value.
+ */
+const pictureWithStrayCharacter = (): string => {
+  const mime = Buffer.from('image/png');
+  const head = Buffer.alloc(8);
+  const sizes = Buffer.alloc(24);
+
+  head.writeUInt32BE(3, 0);
+  head.writeUInt32BE(mime.length, 4);
+  sizes.writeUInt32BE(1, 8);
+  sizes.writeUInt32BE(1, 12);
+  sizes.writeUInt32BE(24, 16);
+  sizes.writeUInt32BE(1, 20);
+
+  const block = Buffer.concat([head, mime, sizes, Buffer.from([0x89])]);
+
+  return `${block.toString('base64').replace(/=+$/u, '')}z=`;
+};
+
 describe('parseAudioFile', () => {
   it('reads a file as it is', async () => {
     const meta = await parseAudioFile(await writeFlac(['TITLE=Opening']), { duration: true });
@@ -97,7 +120,23 @@ describe('parseAudioFile', () => {
     expect(meta.format.duration).toBe(1);
   });
 
-  it('reads a file whose embedded picture is broken, without the picture', async () => {
+  it('keeps an embedded picture whose base64 ends with a stray character', async () => {
+    const value = pictureWithStrayCharacter();
+
+    expect(value.replace(/=+$/u, '').length % 4).toBe(1);
+
+    const meta = await parseAudioFile(
+      await writeFlac(['TITLE=Opening', `METADATA_BLOCK_PICTURE=${value}`]),
+      { duration: true },
+    );
+
+    expect(meta.common.title).toBe('Opening');
+    expect(meta.common.picture).toMatchObject([
+      { format: 'image/png', data: new Uint8Array([0x89]) },
+    ]);
+  });
+
+  it('reads a file whose embedded picture cannot be mended, without the picture', async () => {
     const path = await writeFlac(['TITLE=Opening', 'METADATA_BLOCK_PICTURE=AAAAA/9lz=']);
 
     const meta = await parseAudioFile(path, { duration: true });
