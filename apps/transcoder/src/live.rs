@@ -632,7 +632,8 @@ mod tests {
     }
 
     /// Puts a channel in the registry last read a while ago, kept as asked, run by a process that
-    /// waits as long as asked.
+    /// waits as long as asked; one asked to wait no time has ended before it is put there, since a
+    /// process can take seconds to start and stop on Windows.
     async fn held(
         registry: &LiveRegistry,
         address: &str,
@@ -640,11 +641,15 @@ mod tests {
         keeping: Keeping,
         lasting: &str,
     ) {
-        let child = Command::new("sleep")
+        let mut child = Command::new("sleep")
             .arg(lasting)
             .kill_on_drop(true)
             .spawn()
             .expect("sleep runs");
+
+        if lasting == "0" {
+            child.wait().await.expect("sleep ends");
+        }
 
         registry.channels.lock().await.insert(
             id_of(address),
