@@ -806,7 +806,7 @@ const mediaSegment = pgTable(
     createdAt: timestamp('createdAt').notNull().defaultNow(),
   },
   (table) => [
-    uniqueIndex('media_segment_kind_idx').on(table.mediaItemId, table.kind),
+    uniqueIndex('media_segment_kind_source_idx').on(table.mediaItemId, table.kind, table.source),
     index('media_segment_item_idx').on(table.mediaItemId),
   ],
 );

@@ -778,11 +778,11 @@ const mediaSegment = mysqlTable(
     kind: varchar('kind', { length: 64 }).notNull(),
     startSeconds: float('startSeconds').notNull(),
     endSeconds: float('endSeconds').notNull(),
-    source: mediumtext('source').notNull(),
+    source: varchar('source', { length: 32 }).notNull(),
     createdAt: momentNow('createdAt').notNull(),
   },
   (table) => [
-    uniqueIndex('media_segment_kind_idx').on(table.mediaItemId, table.kind),
+    uniqueIndex('media_segment_kind_source_idx').on(table.mediaItemId, table.kind, table.source),
     index('media_segment_item_idx').on(table.mediaItemId),
   ],
 );
