@@ -28,7 +28,7 @@ const NUMBERS = {
 const USAGE = [
   'Usage: pnpm xtream:fake [options]',
   '',
-  'Serves a stand-in Xtream provider on this machine: the account, live categories and channels',
+  'Serves a stand-in Xtream provider on 127.0.0.1: the account, live categories and channels',
   'through player_api.php, a guide through xmltv.php, a logo for most channels, and every channel',
   'as a live MPEG-TS test pattern that names it and shows the time. Add it to Valence with the',
   'address it prints and the username and password below.',
