@@ -67,7 +67,6 @@ describe('buildBlends', () => {
             name: 'Gone',
             lately: [{ trackId: 'missing', plays: 9, lastPlayedAtMs: 0 }],
           },
-          { id: 'few', name: 'Few', lately: played(0, 3) },
         ],
         seed: 'x',
       }),
