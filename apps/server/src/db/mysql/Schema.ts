@@ -241,6 +241,7 @@ const viewerProfile = mysqlTable(
     discordPresence: jsonColumn('discordPresence').$type<DiscordPresence>(),
     prefersBestCopy: boolean('prefersBestCopy').notNull().default(false),
     showsSeasonalRows: boolean('showsSeasonalRows').notNull().default(true),
+    skipsIntros: boolean('skipsIntros').notNull().default(false),
     language: varchar('language', { length: 16 }),
     isOwner: boolean('isOwner').notNull().default(false),
     pinHash: mediumtext('pinHash'),

@@ -19,6 +19,7 @@ const SERVER_FEATURES = [
   'history.forgetTitle',
   'playback.remoteVolume',
   'music.compilations',
+  'playback.skipsIntros',
 ] as const;
 
 export { SERVER_FEATURES };

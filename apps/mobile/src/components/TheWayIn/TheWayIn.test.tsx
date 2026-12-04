@@ -24,6 +24,7 @@ const A_FACE: WayIn['profiles'][number] = {
   discordPresence: DEFAULT_DISCORD_PRESENCE,
   prefersBestCopy: false,
   showsSeasonalRows: true,
+  skipsIntros: false,
   language: null,
   isOwner: true,
   hasPin: false,

@@ -235,6 +235,7 @@ const viewerProfile = pgTable(
     discordPresence: jsonb('discordPresence').$type<DiscordPresence>(),
     prefersBestCopy: boolean('prefersBestCopy').notNull().default(false),
     showsSeasonalRows: boolean('showsSeasonalRows').notNull().default(true),
+    skipsIntros: boolean('skipsIntros').notNull().default(false),
     language: text('language'),
     isOwner: boolean('isOwner').notNull().default(false),
     pinHash: text('pinHash'),
