@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { X as XIcon } from '@keyline-icons/react/fill';
 import { FileArrowUp as FileArrowUpIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
@@ -11,11 +10,8 @@ import { FilePicker } from '@ValenceUI/FilePicker';
 import { Form } from '@ValenceUI/Form';
 import { Icon } from '@ValenceUI/Icon';
 import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SelectField } from '@ValenceUI/SelectField';
 import { TextField } from '@ValenceUI/TextField';
 import { changeLiveSource } from '@ValenceClient/live/changeLiveSource';
-import { aboutQueries } from '@ValenceClient/query/aboutQueries';
-import { valenceUserAgent } from '@ValenceCore/network/valenceUserAgent';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { say } from '@ValenceI18n/say';
@@ -25,25 +21,8 @@ import type {
   LiveSourceKind,
   XtreamStreamFormat,
 } from '@ValenceContracts/schemas/LiveTv';
-import { XTREAM_USER_AGENTS } from './XTREAM_USER_AGENTS';
+import { XtreamUserAgentField } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamUserAgentField/XtreamUserAgentField';
 import type { EditLiveSourceDialogProps } from './EditLiveSourceDialog.types';
-
-type UserAgentChoice = 'valence' | 'vlc' | 'chrome' | 'custom';
-
-/**
- * Which of the offered user agents a source's is, or that it is one of its own.
- *
- * @param userAgent - The user agent the source asks as, or nothing for Valence's own.
- * @returns The choice it is.
- */
-const userAgentChoiceOf = (userAgent: string | null): UserAgentChoice =>
-  userAgent === null
-    ? 'valence'
-    : userAgent === XTREAM_USER_AGENTS.vlc
-      ? 'vlc'
-      : userAgent === XTREAM_USER_AGENTS.chrome
-        ? 'chrome'
-        : 'custom';
 
 const ADDRESS_LABELS = {
   stream: 'screens.adminArea.liveTvPanel.streamAddress',
@@ -67,16 +46,13 @@ const ADDRESS_LABELS = {
  * @param onChanged - Told once the source is changed.
  */
 const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDialogProps) => {
-  const about = useQuery(aboutQueries.server());
-  const ourVersion = about.data?.version ?? null;
   const [editing, setEditing] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [address, setAddress] = useState('');
   const [playlist, setPlaylist] = useState<{ name: string; text: string } | null>(null);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [userAgentChoice, setUserAgentChoice] = useState<UserAgentChoice>('valence');
-  const [userAgent, setUserAgent] = useState('');
+  const [askingAs, setAskingAs] = useState<string | null>(null);
   const [streamFormat, setStreamFormat] = useState<XtreamStreamFormat>('ts');
   const [problem, setProblem] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -87,8 +63,7 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
     setAddress(source.address ?? '');
     setUsername(source.username ?? '');
     setPassword('');
-    setUserAgentChoice(userAgentChoiceOf(source.userAgent));
-    setUserAgent(userAgentChoiceOf(source.userAgent) === 'custom' ? (source.userAgent ?? '') : '');
+    setAskingAs(source.userAgent);
     setStreamFormat(source.streamFormat ?? 'ts');
     setPlaylist(null);
     setProblem(null);
@@ -111,14 +86,6 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
       return;
     }
 
-    const askingAs =
-      userAgentChoice === 'valence'
-        ? null
-        : userAgentChoice === 'custom'
-          ? userAgent.trim() === ''
-            ? null
-            : userAgent.trim()
-          : XTREAM_USER_AGENTS[userAgentChoice];
     const change: LiveSourceChange = {
       ...(name.trim() === source.name ? {} : { name: name.trim() }),
       ...(source.kind === 'playlistFile' || address.trim() === (source.address ?? '')
@@ -264,49 +231,11 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
                 <h3 className="pt-2 text-sm font-semibold text-text">
                   {say('screens.adminArea.editLiveSourceDialog.advanced')}
                 </h3>
-                <SelectField
-                  label={say('screens.adminArea.editLiveSourceDialog.userAgent')}
-                  description={say(
-                    'screens.adminArea.editLiveSourceDialog.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn',
-                  )}
-                  options={[
-                    {
-                      id: 'valence',
-                      label: say('common.valence'),
-                      ...(ourVersion === null ? {} : { detail: valenceUserAgent(ourVersion) }),
-                    },
-                    {
-                      id: 'vlc',
-                      label: say('screens.adminArea.editLiveSourceDialog.vlc'),
-                      detail: XTREAM_USER_AGENTS.vlc,
-                    },
-                    {
-                      id: 'chrome',
-                      label: say('common.chrome'),
-                      detail: (
-                        <span className="block max-w-60 truncate" title={XTREAM_USER_AGENTS.chrome}>
-                          {XTREAM_USER_AGENTS.chrome}
-                        </span>
-                      ),
-                    },
-                    { id: 'custom', label: say('screens.adminArea.addLibraryDialog.custom') },
-                  ]}
-                  value={userAgentChoice}
-                  showsDetail
-                  onSelect={(next) => {
-                    setUserAgentChoice(
-                      next === 'vlc' || next === 'chrome' || next === 'custom' ? next : 'valence',
-                    );
-                  }}
+                <XtreamUserAgentField
+                  key={source.id}
+                  initial={source.userAgent}
+                  onChange={setAskingAs}
                 />
-                {userAgentChoice === 'custom' ? (
-                  <TextField
-                    label={say('screens.adminArea.editLiveSourceDialog.userAgentToSend')}
-                    value={userAgent}
-                    onValueChange={setUserAgent}
-                    autoComplete="off"
-                  />
-                ) : null}
                 <div className="flex flex-col gap-1.5">
                   <span className="text-sm font-medium text-text">
                     {say('screens.adminArea.editLiveSourceDialog.streamFormat')}

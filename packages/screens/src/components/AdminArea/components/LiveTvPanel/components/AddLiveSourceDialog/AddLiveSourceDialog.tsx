@@ -37,6 +37,7 @@ import { readXtreamCategories } from '@ValenceClient/live/readXtreamCategories';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
 import { NewLiveSourceSchema, XtreamLoginSchema } from '@ValenceContracts/schemas/LiveTv';
 import { GuideSuggestions } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/GuideSuggestions/GuideSuggestions';
+import { XtreamUserAgentField } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamUserAgentField/XtreamUserAgentField';
 import { XtreamCategoryPicker } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamCategoryPicker/XtreamCategoryPicker';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
@@ -116,6 +117,8 @@ const hostOf = (address: string): string => {
  * An Xtream account is added in two steps. The provider is signed in to first and its categories
  * listed, and only the categories ticked are brought in, since a provider's tens of thousands of
  * channels would swamp the guide. Changing the server or the account goes back to the first step.
+ * The user agent it asks as is chosen with the account, so a provider that only lets certain apps in
+ * can be signed in to from the start.
  *
  * @param isOpen - Whether the dialog is raised.
  * @param onClose - Told to lower it.
@@ -136,6 +139,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
   const [iptvPick, setIptvPick] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [userAgent, setUserAgent] = useState<string | null>(null);
   const [xtream, setXtream] = useState<XtreamCategories | null>(null);
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
   const [problem, setProblem] = useState<string | null>(null);
@@ -171,6 +175,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
     setIptvPick('');
     setUsername('');
     setPassword('');
+    setUserAgent(null);
     setXtream(null);
     setChosen(new Set());
     setProblem(null);
@@ -207,7 +212,11 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
     setUsername(signingInAs.username);
     setPassword(signingInAs.password);
 
-    const login = XtreamLoginSchema.safeParse({ address: address.trim(), ...signingInAs });
+    const login = XtreamLoginSchema.safeParse({
+      address: address.trim(),
+      ...signingInAs,
+      ...(userAgent === null ? {} : { userAgent }),
+    });
 
     if (!login.success) {
       setProblem(say('screens.adminArea.liveTvPanel.fillInTheServerAndAccount'));
@@ -266,6 +275,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
           address: address.trim(),
           username: username.trim(),
           password,
+          ...(userAgent === null ? {} : { userAgent }),
           categoryIds: xtream === null || xtream.categories.length === 0 ? null : [...chosen],
         };
       case 'iptvOrg':
@@ -486,6 +496,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                           type="password"
                           autoComplete="new-password"
                         />
+                        <XtreamUserAgentField initial={userAgent} onChange={setUserAgent} />
                       </>
                     ) : null}
 

@@ -462,6 +462,7 @@ const createLiveTvService = ({
                 password: asked.password,
                 categoryIds: asked.categoryIds,
                 account: null,
+                userAgent: asked.userAgent ?? null,
               }
             : null,
         createdAt: now(),
@@ -553,7 +554,11 @@ const createLiveTvService = ({
     },
 
     xtreamCategories: (login) =>
-      categoriesOf({ ...login, address: xtreamServerOf(login.address) ?? login.address }, null),
+      categoriesOf(
+        { ...login, address: xtreamServerOf(login.address) ?? login.address },
+        null,
+        sendingAsAgent(login.userAgent ?? ourUserAgent),
+      ),
 
     xtreamCategoriesOf: async (id) => {
       const source = await store.readSource(id);

@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AddLiveSourceDialog } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/AddLiveSourceDialog/AddLiveSourceDialog';
+import { XTREAM_USER_AGENTS } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamUserAgentField/XTREAM_USER_AGENTS';
 
 const readXtreamCategories = vi.hoisted(() => vi.fn());
 const addLiveSource = vi.hoisted(() => vi.fn());
@@ -117,6 +118,39 @@ describe('AddLiveSourceDialog with an Xtream provider', () => {
       password: 'secret',
       categoryIds: ['2'],
       guideUrl: null,
+    });
+  });
+
+  it('signs in and adds as the user agent chosen with the account', async () => {
+    readXtreamCategories.mockResolvedValue({ value: CATEGORIES, refusal: null });
+    addLiveSource.mockResolvedValue({
+      value: { id: 'new', name: 'line.example.com', channelCount: 12, isAdult: false },
+      refusal: null,
+    });
+    drawn();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Xtream' }));
+    await userEvent.type(
+      screen.getByRole('textbox', { name: 'Server address' }),
+      'http://line.example.com:8080',
+    );
+    await userEvent.type(screen.getByRole('textbox', { name: 'Username' }), 'someone');
+    await userEvent.type(screen.getByLabelText('Password'), 'secret');
+    await userEvent.click(screen.getByRole('button', { name: 'User agent' }));
+    await userEvent.click(await screen.findByRole('menuitemradio', { name: /^VLC/u }));
+    await userEvent.click(screen.getByRole('button', { name: 'Choose categories' }));
+
+    expect(readXtreamCategories).toHaveBeenCalledWith(
+      expect.objectContaining({ userAgent: XTREAM_USER_AGENTS.vlc }),
+    );
+
+    await userEvent.click(await screen.findByRole('checkbox', { name: /UK \| Sport/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Add' }));
+
+    await waitFor(() => {
+      expect(addLiveSource).toHaveBeenCalledWith(
+        expect.objectContaining({ userAgent: XTREAM_USER_AGENTS.vlc }),
+      );
     });
   });
 

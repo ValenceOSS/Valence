@@ -65,10 +65,18 @@ const XtreamAccountSchema = z.object({
   activeConnections: z.number().int().nonnegative().nullable().default(null),
 });
 
+const XtreamUserAgentSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(500)
+  .regex(/^[\x20-\x7E]+$/u);
+
 const XtreamLoginSchema = z.object({
   address: PageAddressSchema,
   username: z.string().trim().min(1).max(200),
   password: z.string().min(1).max(200),
+  userAgent: XtreamUserAgentSchema.nullable().optional(),
 });
 
 const XtreamCategoryIdsSchema = z.array(z.string().min(1).max(64)).max(20_000);
@@ -76,13 +84,6 @@ const XtreamCategoryIdsSchema = z.array(z.string().min(1).max(64)).max(20_000);
 const XTREAM_STREAM_FORMATS = ['ts', 'hls'] as const;
 
 const XtreamStreamFormatSchema = z.enum(XTREAM_STREAM_FORMATS);
-
-const XtreamUserAgentSchema = z
-  .string()
-  .trim()
-  .min(1)
-  .max(500)
-  .regex(/^[\x20-\x7E]+$/u);
 
 const XtreamCategorySchema = z.object({
   id: z.string(),

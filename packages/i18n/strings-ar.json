@@ -21517,11 +21517,6 @@
     "context": "Under the button that replaces a live TV source's playlist file."
   },
   {
-    "handler": "screens.adminArea.editLiveSourceDialog.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn",
-    "text": "Leave it as Valence unless your provider only lets certain apps in.",
-    "context": "Help under the user agent choice of an Xtream source: most providers accept Valence as it is, and one that only lets certain apps in usually lets VLC in."
-  },
-  {
     "handler": "screens.adminArea.editLiveSourceDialog.mpegTs",
     "text": "MPEG-TS",
     "context": "The MPEG transport stream format, one choice of how an Xtream provider sends each channel. Usually left as it is."
@@ -21540,21 +21535,6 @@
     "handler": "screens.adminArea.editLiveSourceDialog.tryTheOtherIfChannelsWontStartOrKeepStopping",
     "text": "Try the other one if channels won’t start or keep stopping.",
     "context": "Help under the stream format choice of an Xtream source: some providers send one format better than the other."
-  },
-  {
-    "handler": "screens.adminArea.editLiveSourceDialog.userAgent",
-    "text": "User agent",
-    "context": "Label of the field naming what Valence calls itself when it asks an Xtream provider for its channels, guide and streams."
-  },
-  {
-    "handler": "screens.adminArea.editLiveSourceDialog.userAgentToSend",
-    "text": "User agent to send",
-    "context": "Label of the field for typing a user agent of your own for an Xtream source, shown once Custom is chosen."
-  },
-  {
-    "handler": "screens.adminArea.editLiveSourceDialog.vlc",
-    "text": "VLC",
-    "context": "The VLC media player, offered as a user agent an Xtream source can ask its provider as, since most providers let VLC in."
   },
   {
     "handler": "screens.adminArea.emailCard.aPasswordIsSavedLeaveIt",
@@ -32980,6 +32960,26 @@
     "handler": "screens.adminArea.workUnderWay.workingOn.other",
     "text": "يعمل Valence على {count} شيء",
     "context": "On the panel at the foot of the admin pages that shows what Valence is working on. {count} is how many jobs are running or waiting."
+  },
+  {
+    "handler": "screens.adminArea.xtreamUserAgentField.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn",
+    "text": "Leave it as Valence unless your provider only lets certain apps in.",
+    "context": "Help under the user agent choice of an Xtream source: most providers accept Valence as it is, and one that only lets certain apps in usually lets VLC in."
+  },
+  {
+    "handler": "screens.adminArea.xtreamUserAgentField.userAgent",
+    "text": "User agent",
+    "context": "Label of the field naming what Valence calls itself when it asks an Xtream provider for its channels, guide and streams."
+  },
+  {
+    "handler": "screens.adminArea.xtreamUserAgentField.userAgentToSend",
+    "text": "User agent to send",
+    "context": "Label of the field for typing a user agent of your own for an Xtream source, shown once Custom is chosen."
+  },
+  {
+    "handler": "screens.adminArea.xtreamUserAgentField.vlc",
+    "text": "VLC",
+    "context": "The VLC media player, offered as a user agent an Xtream source can ask its provider as, since most providers let VLC in."
   },
   {
     "handler": "screens.adminPage.adminSearch.findAPage",

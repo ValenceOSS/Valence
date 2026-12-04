@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createLiveTvService } from '@ValenceServer/live/createLiveTvService';
 import { aLiveTvStore } from '@ValenceServer/testing/aLiveTvStore';
 import { aStoredLiveSource } from '@ValenceServer/testing/aStoredLiveSource';
-import type { StoredLiveChannel } from '@ValenceServer/live/LiveTvStore';
+import type { StoredLiveChannel, StoredLiveSource } from '@ValenceServer/live/LiveTvStore';
 
 const addressOf = (input: string | URL | Request): string =>
   input instanceof Request ? input.url : input.toString();
@@ -421,6 +421,52 @@ describe('createLiveTvService with an Xtream provider', () => {
         password: 'wrong',
       }),
     ).resolves.toMatchObject({ code: 'server.live.theProviderRefusedTheLogin' });
+  });
+
+  it('asks for the categories as the user agent chosen before a source is added, and keeps it', async () => {
+    const heard: (string | null)[] = [];
+    const provider = aProvider();
+    const held = aLiveTvStore(XTREAM);
+    let added: StoredLiveSource | null = null;
+
+    held.store.addSource = (source) => {
+      added = source;
+
+      return Promise.resolve();
+    };
+
+    const service = createLiveTvService({
+      store: held.store,
+      now: () => AT,
+      fetcher: (input, init) => {
+        heard.push(new Headers(init?.headers).get('user-agent'));
+
+        return provider(input);
+      },
+    });
+
+    await service.xtreamCategories({
+      address: 'http://line.example.com',
+      username: 'someone',
+      password: 'secret',
+      userAgent: 'VLC/3.0.21 LibVLC/3.0.21',
+    });
+
+    expect(heard.length).toBeGreaterThan(0);
+    expect(heard.every((userAgent) => userAgent === 'VLC/3.0.21 LibVLC/3.0.21')).toBe(true);
+
+    await service.add({
+      kind: 'xtream',
+      name: 'Provider',
+      address: 'http://line.example.com',
+      username: 'someone',
+      password: 'secret',
+      userAgent: 'VLC/3.0.21 LibVLC/3.0.21',
+      categoryIds: null,
+      guideUrl: null,
+    });
+
+    expect(added).toMatchObject({ xtream: { userAgent: 'VLC/3.0.21 LibVLC/3.0.21' } });
   });
 
   it('lists a source’s categories with the ones it keeps, and nothing for a source with no login', async () => {

@@ -3,7 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { EditLiveSourceDialog } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/EditLiveSourceDialog/EditLiveSourceDialog';
-import { XTREAM_USER_AGENTS } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/EditLiveSourceDialog/XTREAM_USER_AGENTS';
+import { XTREAM_USER_AGENTS } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamUserAgentField/XTREAM_USER_AGENTS';
 import { aboutQueries } from '@ValenceClient/query/aboutQueries';
 import type { LiveSource } from '@ValenceContracts/schemas/LiveTv';
 

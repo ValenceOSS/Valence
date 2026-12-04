@@ -4802,16 +4802,11 @@ const ENGLISH = {
   'screens.adminArea.editLiveSourceDialog.giveItAName': 'Give it a name.',
   'screens.adminArea.editLiveSourceDialog.itsChannelsAreReadAgainFromTheNewFile':
     'Its channels are read again from the new file.',
-  'screens.adminArea.editLiveSourceDialog.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn':
-    'Leave it as Valence unless your provider only lets certain apps in.',
   'screens.adminArea.editLiveSourceDialog.mpegTs': 'MPEG-TS',
   'screens.adminArea.editLiveSourceDialog.replaceThePlaylist': 'Replace the playlist',
   'screens.adminArea.editLiveSourceDialog.streamFormat': 'Stream format',
   'screens.adminArea.editLiveSourceDialog.tryTheOtherIfChannelsWontStartOrKeepStopping':
     'Try the other one if channels won’t start or keep stopping.',
-  'screens.adminArea.editLiveSourceDialog.userAgent': 'User agent',
-  'screens.adminArea.editLiveSourceDialog.userAgentToSend': 'User agent to send',
-  'screens.adminArea.editLiveSourceDialog.vlc': 'VLC',
   'screens.adminArea.emailCard.aPasswordIsSavedLeaveIt':
     'A password is saved. Leave the field empty to keep it, or type a new one to replace it.',
   'screens.adminArea.emailCard.aPortFrom1To65535': 'Enter a port from 1 to 65535.',
@@ -7520,6 +7515,11 @@ const ENGLISH = {
   'screens.adminArea.workUnderWay.whatValenceIsDoing': 'What Valence is doing',
   'screens.adminArea.workUnderWay.workingOn.one': 'Valence is working on {count} thing',
   'screens.adminArea.workUnderWay.workingOn.other': 'Valence is working on {count} things',
+  'screens.adminArea.xtreamUserAgentField.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn':
+    'Leave it as Valence unless your provider only lets certain apps in.',
+  'screens.adminArea.xtreamUserAgentField.userAgent': 'User agent',
+  'screens.adminArea.xtreamUserAgentField.userAgentToSend': 'User agent to send',
+  'screens.adminArea.xtreamUserAgentField.vlc': 'VLC',
   'screens.adminPage.adminSearch.findAPage': 'Find a page',
   'screens.adminPage.adminSearch.general': 'General',
   'screens.adminPage.adminSearch.searchTheAdminArea': 'Search the admin area',
