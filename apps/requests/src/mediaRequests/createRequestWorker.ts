@@ -662,6 +662,7 @@ const createRequestWorker = ({
     }
 
     await downloads.update(sent.id, { requestId: request.id, isUnneeded: false, updatedAt: at() });
+    print(`${request.title}: sent ${release.title} to ${sent.clientName}.`);
 
     for (const item of holding) {
       await update(item, {

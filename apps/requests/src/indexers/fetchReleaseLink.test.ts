@@ -45,15 +45,23 @@ describe('fetchReleaseLink', () => {
       'https://tracker.example/get/1.torrent': () => new Response('d8:announce'),
     });
 
+    const redirects: string[] = [];
     const link = await fetchReleaseLink(
       reach,
       'http://prowlarr:9696/1/download?link=a',
       AbortSignal.timeout(1000),
+      (to) => {
+        redirects.push(to.toString());
+      },
     );
 
     expect(link.kind).toBe('answer');
     expect(link.kind === 'answer' ? await link.response.text() : null).toBe('d8:announce');
     expect(reach).toHaveBeenCalledTimes(3);
+    expect(redirects).toEqual([
+      'http://prowlarr:9696/files/1.torrent',
+      'https://tracker.example/get/1.torrent',
+    ]);
   });
 
   it('hands back an answer that is not a redirect as it is', async () => {

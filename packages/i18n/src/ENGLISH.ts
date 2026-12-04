@@ -3143,6 +3143,9 @@ const ENGLISH = {
     'Enter the characters in the image to log in',
   'requests.indexers.indexerAnsweredAnError': 'The indexer returned an error without a code',
   'requests.indexers.indexerAnsweredError': 'The indexer returned error {code}',
+  'requests.indexers.indexerClient.afterARedirectTo': '{detail}, after a redirect to {address}',
+  'requests.indexers.indexerClient.afterARedirectToALink':
+    '{detail}, after a redirect to a {scheme} link',
   'requests.indexers.indexerClient.theDefinitionForThisIndexerIs':
     'The definition for this indexer is no longer in the catalogue',
   'requests.indexers.indexerClient.theIndexerAnsweredStatus': 'The indexer returned {status}',
@@ -3152,6 +3155,8 @@ const ENGLISH = {
     'The indexer didn’t respond within {timeoutSeconds} seconds',
   'requests.indexers.indexerClient.theIndexerSaysItHasBeen':
     'The indexer is rate-limiting requests',
+  'requests.indexers.indexerClient.theReleaseFileCouldNotBeFetched':
+    'Couldn’t fetch the release’s file from the indexer ({detail})',
   'requests.indexers.indexerSaid': 'The indexer said: {said}',
   'requests.indexers.indexerService.failing': 'Failing',
   'requests.indexers.indexerService.restingAfterFailuresFailuresIn':

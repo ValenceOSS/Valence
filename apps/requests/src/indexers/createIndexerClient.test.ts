@@ -243,7 +243,30 @@ describe('createIndexerClient', () => {
           fetch: () => Promise.reject(new TypeError('offline')),
           pacer: createPacer(),
         }).download(JACKETT, 'http://j/1'),
-      ).rejects.toThrow('Couldn’t connect to the indexer');
+      ).rejects.toThrow('Couldn’t fetch the release’s file from the indexer (TypeError: offline)');
+    });
+
+    it('says where a redirect led when following it failed', async () => {
+      const guard = () =>
+        vi.fn((url: string) =>
+          url.startsWith('http://jackett:9117/')
+            ? Promise.resolve(
+                new Response(null, {
+                  status: 302,
+                  headers: { location: 'https://tracker.example/get/1.torrent?passkey=secret' },
+                }),
+              )
+            : Promise.reject(new TypeError('offline')),
+        );
+
+      await expect(
+        createIndexerClient({ fetch: answering(''), pacer: createPacer(), guard }).download(
+          JACKETT,
+          'http://jackett:9117/1/download?link=a',
+        ),
+      ).rejects.toThrow(
+        'Couldn’t fetch the release’s file from the indexer (TypeError: offline, after a redirect to https://tracker.example)',
+      );
     });
   });
 

@@ -17,12 +17,14 @@ const MOST_REDIRECTS = 5;
  * @param reach - What asks for an address, without following its redirects.
  * @param url - The release's link.
  * @param signal - What gives up on it.
+ * @param onRedirect - What hears where each redirect leads, so a failure can say where it was.
  * @returns The magnet link it led to, or the answer at the end of its redirects.
  */
 const fetchReleaseLink = async (
   reach: Reach,
   url: string,
   signal: AbortSignal,
+  onRedirect: (to: URL) => void = () => undefined,
 ): Promise<ReleaseLink> => {
   let current = url;
 
@@ -41,6 +43,7 @@ const fetchReleaseLink = async (
     }
 
     current = new URL(location, current).toString();
+    onRedirect(new URL(current));
   }
 
   throw new Error('That went through too many redirects');

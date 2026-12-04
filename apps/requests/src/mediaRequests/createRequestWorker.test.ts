@@ -167,6 +167,7 @@ const aWorker = ({
   const recheck = vi.fn((_id: string) => Promise.resolve(rechecks));
   const layoutOf = vi.fn((_id: string) => Promise.resolve(layout));
   const scheduled: Array<{ run: () => void; afterMs: number }> = [];
+  const printed: string[] = [];
 
   const worker = createRequestWorker({
     requests: requestStore,
@@ -198,6 +199,9 @@ const aWorker = ({
     profiles: { list: () => Promise.resolve(profiles) },
     events,
     log: log.store,
+    print: (line) => {
+      printed.push(line);
+    },
     file: filed,
     fileMusic: filedMusic,
     fileBooks: filedBooks,
@@ -233,6 +237,7 @@ const aWorker = ({
     filed,
     requests: requestStore,
     said: log.said,
+    printed,
   };
 };
 
@@ -994,6 +999,16 @@ describe('createRequestWorker', () => {
       expect((await downloads.list()).map((download) => download.requestId)).toEqual([
         aMediaRequest().id,
       ]);
+    });
+
+    it('logs which client a release was sent to', async () => {
+      const { worker, printed } = aWorker();
+
+      await worker.tick();
+
+      expect(printed).toContainEqual(
+        expect.stringMatching(/^Dune: sent Dune\.2021\..* to qBittorrent\.$/),
+      );
     });
 
     it('keeps a film wanted, saying why, when the client will not take it', async () => {
