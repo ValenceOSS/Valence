@@ -33,7 +33,10 @@ const StreamQuerySchema = z.object({ url: z.string().url().max(2000) });
  * @param app - The app to add the routes to.
  * @param context - What the routes need.
  */
-const serveRadio = (app: OpenAPIHono, context: AppContext): void => {
+const serveRadio = (
+  app: OpenAPIHono,
+  context: Pick<AppContext, 'radio' | 'readProfileId'>,
+): void => {
   const { radio, readProfileId } = context;
 
   if (radio === undefined) {

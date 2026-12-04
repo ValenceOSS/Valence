@@ -289,7 +289,7 @@ const buildSuggestedMixes = async ({
       id: `radio-${(at + 1).toString()}`,
       kind: 'radio',
       title: say('server.music.mixes.artistRadio', { artist: artist.name }),
-      detail: say('server.music.mixes.artistRadioDetail', {
+      detail: say('server.music.mixes.withArtistsAndMore', {
         artists: related.slice(0, RADIO_NAMED).join(', '),
       }),
     });

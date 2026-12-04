@@ -18,7 +18,10 @@ import type { AppContext } from '@ValenceServer/api/AppContext';
  * @param app - The app to add the routes to.
  * @param context - What the routes need.
  */
-const serveAudiobookDiscovery = (app: OpenAPIHono, context: AppContext): void => {
+const serveAudiobookDiscovery = (
+  app: OpenAPIHono,
+  context: Pick<AppContext, 'audiobookDiscovery' | 'viewerOf' | 'readProfileId'>,
+): void => {
   const { audiobookDiscovery, viewerOf, readProfileId } = context;
 
   if (audiobookDiscovery === undefined) {

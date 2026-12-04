@@ -25,7 +25,10 @@ const PASSED_ON = ['content-type', 'content-length', 'content-range', 'accept-ra
  * @param app - The app to add the routes to.
  * @param context - What the routes need.
  */
-const servePodcasts = (app: OpenAPIHono, context: AppContext): void => {
+const servePodcasts = (
+  app: OpenAPIHono,
+  context: Pick<AppContext, 'podcasts' | 'readProfileId'>,
+): void => {
   const { podcasts, readProfileId } = context;
 
   if (podcasts === undefined) {
