@@ -1,4 +1,4 @@
-import { DEEZER_ID_PREFIX } from '@ValenceServer/requests/catalogue/DEEZER_ID_PREFIX';
+import { chartedTitles } from '@ValenceServer/requests/catalogue/chartedTitles';
 import type { UnstoodTitle } from '@ValenceServer/requests/catalogue/UnstoodTitle';
 import type {
   CatalogueBrowsing,
@@ -7,7 +7,7 @@ import type {
 } from '@ValenceServer/library/MetadataProvider';
 import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
 import type { OpenLibraryShelf } from '@ValenceServer/requests/openLibrary/readOpenLibraryShelves';
-import type { DeezerCharts } from '@ValenceServer/requests/deezer/readDeezerCharts';
+import type { MusicCharts } from '@ValenceServer/requests/catalogue/MusicCharts';
 import type {
   CatalogueBrowse,
   CatalogueList,
@@ -25,9 +25,11 @@ type UnstoodShelf = {
 type ShelfSources = {
   browse: (browsing: CatalogueBrowsing) => Promise<CataloguePaged>;
   studios: () => Promise<CatalogueStudio[]>;
-  charts: () => Promise<DeezerCharts>;
+  charts: (genre?: number) => Promise<MusicCharts>;
   bookShelves: () => Promise<OpenLibraryShelf[]>;
 };
+
+const ON_A_SHELF = 20;
 
 const VIDEO_SHELVES: readonly {
   id: string;
@@ -148,29 +150,13 @@ const discoverShelves = async (
       id: 'popular-albums',
       title: say('server.catalogue.discoverShelves.popularAlbums'),
       browse: null,
-      titles: charts.albums.map((album) => ({
-        kind: 'album' as const,
-        id: `${DEEZER_ID_PREFIX}${album.deezerId.toString()}`,
-        title: album.title,
-        subtitle: album.artist,
-        year: null,
-        overview: null,
-        posterUrl: album.coverUrl,
-      })),
+      titles: chartedTitles(charts, 'album').slice(0, ON_A_SHELF),
     },
     {
       id: 'popular-artists',
       title: say('server.catalogue.discoverShelves.popularArtists'),
       browse: null,
-      titles: charts.artists.map((artist) => ({
-        kind: 'artist' as const,
-        id: `${DEEZER_ID_PREFIX}${artist.deezerId.toString()}`,
-        title: artist.name,
-        subtitle: null,
-        year: null,
-        overview: null,
-        posterUrl: artist.pictureUrl,
-      })),
+      titles: chartedTitles(charts, 'artist').slice(0, ON_A_SHELF),
     },
     ...bookShelves.map((shelf) => ({
       id: shelf.id,

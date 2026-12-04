@@ -49,6 +49,7 @@ const createProfile = async (
  * @param discordPresence - How their status looks on Discord, from the desktop app.
  * @param language - The language they speak wherever they watch, or nothing to follow the server.
  * @param showsSeasonalRows - Whether their home page shows the films of the season, such as Christmas.
+ * @param skipsIntros - Whether the player skips an episode's intro by itself as it reaches it.
  * @returns Whether the change was written.
  */
 const saveProfile = async (
@@ -62,6 +63,7 @@ const saveProfile = async (
   discordPresence?: DiscordPresence,
   language?: Language | null,
   showsSeasonalRows?: boolean,
+  skipsIntros?: boolean,
 ): Promise<boolean> => {
   const response = await fetch(`/api/profiles/${profileId}`, {
     method: 'PATCH',
@@ -76,6 +78,7 @@ const saveProfile = async (
       ...(discordPresence === undefined ? {} : { discordPresence }),
       ...(language === undefined ? {} : { language }),
       ...(showsSeasonalRows === undefined ? {} : { showsSeasonalRows }),
+      ...(skipsIntros === undefined ? {} : { skipsIntros }),
     }),
   }).catch(() => null);
 

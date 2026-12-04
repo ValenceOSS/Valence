@@ -1,3 +1,5 @@
+import { fetchMusicReleases } from '@ValenceClient/requests/fetchMusicReleases';
+import { fetchMusicChart } from '@ValenceClient/requests/fetchMusicChart';
 import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
 import {
   fetchRequestsAvailability,
@@ -26,6 +28,7 @@ import {
   fetchMediaRequestReleases,
   fetchMediaRequests,
   fetchSeriesSeasons,
+  searchMusicCatalogue,
 } from '@ValenceClient/requests/fetchMediaRequests';
 import {
   fetchAskable,
@@ -386,6 +389,50 @@ const seriesSeasons = (tmdbId: number | null) =>
  * @param isEnabled - Whether to ask at all, which only makes sense once asking is allowed.
  * @returns The query.
  */
+/**
+ * The albums or artists most listened to now, of every genre or of one, kept for as long as the
+ * shelves are.
+ *
+ * @param kind - Whether the albums or the artists.
+ * @param genre - Deezer's id for the genre, or 0 for every genre.
+ * @returns The query.
+ */
+const musicChart = (kind: 'album' | 'artist', genre: number) =>
+  queryOptions({
+    queryKey: [...REQUESTS, 'musicChart', kind, genre],
+    queryFn: () => fetchMusicChart(kind, genre),
+    staleTime: DISCOVER_KEPT_MS,
+  });
+
+/**
+ * The records the artists in the library have just put out or have on the way, kept for as long as
+ * the shelves are.
+ *
+ * @returns The query.
+ */
+const musicReleases = () =>
+  queryOptions({
+    queryKey: [...REQUESTS, 'musicReleases'],
+    queryFn: () => fetchMusicReleases(),
+    staleTime: DISCOVER_KEPT_MS,
+  });
+
+/**
+ * The artists or albums MusicBrainz finds for what was typed, whether or not this server has them,
+ * kept for as long as the shelves are.
+ *
+ * @param query - What was typed.
+ * @param kind - Whether artists or albums are looked for.
+ * @returns The query.
+ */
+const musicCatalogue = (query: string, kind: 'artist' | 'album') =>
+  queryOptions({
+    queryKey: [...REQUESTS, 'musicCatalogue', kind, query],
+    queryFn: () => searchMusicCatalogue(query, kind),
+    staleTime: DISCOVER_KEPT_MS,
+    enabled: query.trim() !== '',
+  });
+
 const discover = (isEnabled = true) =>
   queryOptions({
     queryKey: [...REQUESTS, 'discover'],
@@ -636,6 +683,9 @@ const requestsQueries = {
   seriesSeasons,
   discover,
   catalogueBrowse,
+  musicCatalogue,
+  musicChart,
+  musicReleases,
   personWork,
   similarTitles,
   bookAbout,

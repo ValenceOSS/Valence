@@ -50,6 +50,7 @@ type ProfileRow = {
   discordPresence: DiscordPresence | null;
   prefersBestCopy: boolean;
   showsSeasonalRows: boolean;
+  skipsIntros: boolean;
   language: string | null;
   isOwner: boolean;
   pinHash: string | null;
@@ -136,6 +137,7 @@ const toProfile = (row: ProfileRow): ViewerProfile => ({
   ),
   prefersBestCopy: row.prefersBestCopy,
   showsSeasonalRows: row.showsSeasonalRows,
+  skipsIntros: row.skipsIntros,
   language: SpokenLanguageSchema.nullable().catch(null).parse(row.language),
   isOwner: row.isOwner,
   hasPin: row.pinHash !== null,
@@ -197,6 +199,7 @@ const COLUMNS = {
   discordPresence: viewerProfile.discordPresence,
   prefersBestCopy: viewerProfile.prefersBestCopy,
   showsSeasonalRows: viewerProfile.showsSeasonalRows,
+  skipsIntros: viewerProfile.skipsIntros,
   language: viewerProfile.language,
   isOwner: viewerProfile.isOwner,
   pinHash: viewerProfile.pinHash,
@@ -298,6 +301,7 @@ const createDatabaseProfileService = (
         discordPresence: DEFAULT_DISCORD_PRESENCE,
         prefersBestCopy: false,
         showsSeasonalRows: true,
+        skipsIntros: false,
         language: null,
         isOwner: created.isOwner,
         hasPin: false,
@@ -329,6 +333,7 @@ const createDatabaseProfileService = (
             ...(request.showsSeasonalRows === undefined
               ? {}
               : { showsSeasonalRows: request.showsSeasonalRows }),
+            ...(request.skipsIntros === undefined ? {} : { skipsIntros: request.skipsIntros }),
             ...(request.language === undefined ? {} : { language: request.language }),
             name: request.name,
             colour: request.colour,

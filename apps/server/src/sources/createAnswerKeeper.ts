@@ -1,4 +1,7 @@
 import { createExpiringCache } from '@ValenceServer/library/createExpiringCache';
+import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import type { z } from 'zod';
+import type { DiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
 import { troubleWatch } from './troubleWatch';
 import type { Watched } from './createTroubleWatch';
 import type { TroubleReason } from './SourceTrouble';
@@ -10,9 +13,10 @@ type AnswerKeeper<Answer> = {
   clear: () => void;
 };
 
-type AnswerKeeperOptions = {
+type AnswerKeeperOptions<Answer> = {
   holds?: number;
   now?: () => number;
+  stored?: { answers: DiskAnswers; schema: z.ZodType<Answer>; livesForMs: number };
 };
 
 const TROUBLE_LASTS_MS = 60_000;
@@ -31,13 +35,16 @@ const PASSING: ReadonlySet<TroubleReason> = new Set(['rateLimited', 'faulty', 'u
  * key is fixed and should work the moment it is. A read that threw is not kept either.
  *
  * @param livesForMs - How long an answer is kept.
- * @param options - How many answers to hold at most, and what the time is.
+ * @param options - How many answers to hold at most, what the time is, and where on disk answers
+ *   are kept to outlive a restart — read back only where they still match what they should be, and
+ *   only an answer that came without trouble kept.
  * @returns The keeper.
  */
 const createAnswerKeeper = <Answer>(
   livesForMs: number,
-  options: AnswerKeeperOptions = {},
+  options: AnswerKeeperOptions<Answer> = {},
 ): AnswerKeeper<Answer> => {
+  const { stored } = options;
   const kept = createExpiringCache<Promise<Watched<Answer>>>(livesForMs, options);
   const troubled = createExpiringCache<Promise<Watched<Answer>>>(TROUBLE_LASTS_MS, options);
 
@@ -47,14 +54,34 @@ const createAnswerKeeper = <Answer>(
     }
   };
 
+  const readOrRecall = async (key: string, read: () => Promise<Answer>): Promise<Answer> => {
+    if (stored === undefined) {
+      return read();
+    }
+
+    const recalled = stored.schema.safeParse(await stored.answers.read(key, stored.livesForMs));
+
+    return recalled.success ? recalled.data : read();
+  };
+
+  const remember = (key: string, value: Answer) => {
+    const kept = JsonValueSchema.safeParse(value);
+
+    if (stored !== undefined && kept.success) {
+      void stored.answers.write(key, kept.data);
+    }
+  };
+
   const start = (key: string, read: () => Promise<Answer>) => {
-    const reading = troubleWatch.during(read);
+    const reading = troubleWatch.during(async () => readOrRecall(key, read));
 
     kept.set(key, reading);
 
     void reading.then(
-      ({ trouble }) => {
+      ({ value, trouble }) => {
         if (trouble === null) {
+          remember(key, value);
+
           return;
         }
 

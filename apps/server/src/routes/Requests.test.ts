@@ -2481,7 +2481,7 @@ describe('requests for films and series, through the server', () => {
       ]),
     charts: () =>
       Promise.resolve({
-        albums: [{ deezerId: 7, title: 'Pylon', artist: 'Band', coverUrl: null }],
+        albums: [{ id: 'deezer-7', title: 'Pylon', artist: 'Band', coverUrl: null }],
         artists: [],
       }),
     describeTitle: (tmdbId) =>

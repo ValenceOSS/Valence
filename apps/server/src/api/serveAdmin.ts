@@ -1,3 +1,4 @@
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { isShownAsASession } from '@ValenceServer/presence/isShownAsASession';
 import { stopPlayingOn } from '@ValenceServer/presence/stopPlayingOn';
 import { SETTINGS_FOLD_WITHIN_MS } from '@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS';
@@ -297,6 +298,9 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
           hasAudioDbKey: current.audioDbKey !== '',
           hasOmdbKey: current.omdbKey !== '',
           hasFanartKey: current.fanartKey !== '',
+          hasLastFmKey: current.lastFmKey !== '',
+          hasYouTubeKey: current.youTubeKey !== '',
+          hasHardcoverKey: current.hardcoverKey !== '',
           hardwareAccel: current.hardwareAccel,
           spreadAcrossDevices: current.spreadAcrossDevices,
           hardwareDevices: current.hardwareDevices,
@@ -308,6 +312,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
           allowedApps: current.allowedApps,
           fetchesCatalogueTrailers: current.fetchesCatalogueTrailers,
           playsCatalogueTrailers: current.playsCatalogueTrailers,
+          showsCalendar: current.showsCalendar,
           usesShortSegments: current.usesShortSegments,
           playsEpisodesGapless: current.playsEpisodesGapless,
           fetchesMusicDetails: current.fetchesMusicDetails,
@@ -372,6 +377,9 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
       ...(patch.audioDbKey === undefined ? {} : { audioDbKey: patch.audioDbKey }),
       ...(patch.omdbKey === undefined ? {} : { omdbKey: patch.omdbKey }),
       ...(patch.fanartKey === undefined ? {} : { fanartKey: patch.fanartKey }),
+      ...(patch.lastFmKey === undefined ? {} : { lastFmKey: patch.lastFmKey }),
+      ...(patch.youTubeKey === undefined ? {} : { youTubeKey: patch.youTubeKey }),
+      ...(patch.hardcoverKey === undefined ? {} : { hardcoverKey: patch.hardcoverKey }),
       ...(patch.hardwareAccel === undefined ? {} : { hardwareAccel: patch.hardwareAccel }),
       ...(patch.spreadAcrossDevices === undefined
         ? {}
@@ -395,6 +403,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
       ...(patch.playsCatalogueTrailers === undefined
         ? {}
         : { playsCatalogueTrailers: patch.playsCatalogueTrailers }),
+      ...(patch.showsCalendar === undefined ? {} : { showsCalendar: patch.showsCalendar }),
       ...(patch.usesShortSegments === undefined
         ? {}
         : { usesShortSegments: patch.usesShortSegments }),
@@ -455,7 +464,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
 
       await Promise.all(
         libraries
-          .filter((entry) => entry.kind !== 'books')
+          .filter((entry) => !isBookKind(entry.kind))
           .map((entry) => library.remakePreviews(entry.id)),
       );
     }
@@ -466,6 +475,9 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
         hasAudioDbKey: updated.audioDbKey !== '',
         hasOmdbKey: updated.omdbKey !== '',
         hasFanartKey: updated.fanartKey !== '',
+        hasLastFmKey: updated.lastFmKey !== '',
+        hasYouTubeKey: updated.youTubeKey !== '',
+        hasHardcoverKey: updated.hardcoverKey !== '',
         trustedOrigins: updated.trustedOrigins,
         configuredOrigins: [...configuredOrigins],
         cookieSecure: updated.cookieSecure,
@@ -480,6 +492,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
         allowedApps: updated.allowedApps,
         fetchesCatalogueTrailers: updated.fetchesCatalogueTrailers,
         playsCatalogueTrailers: updated.playsCatalogueTrailers,
+        showsCalendar: updated.showsCalendar,
         usesShortSegments: updated.usesShortSegments,
         playsEpisodesGapless: updated.playsEpisodesGapless,
         fetchesMusicDetails: updated.fetchesMusicDetails,

@@ -113,6 +113,7 @@ const BookSchema = z.object({
     .object({ name: z.string().min(1), position: z.number().nonnegative().nullable() })
     .nullable()
     .optional(),
+  narrators: z.array(z.string()).nullable().optional(),
   addedAt: z.string(),
   updatedAt: z.string(),
 });

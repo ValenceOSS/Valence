@@ -20,6 +20,8 @@ const SECTIONS = [
 
 const SectionSchema = z.enum(SECTIONS);
 
+const PATH_OF_MUSIC = 'audio';
+
 type Place = {
   section: (typeof SECTIONS)[number];
   search: string;
@@ -72,6 +74,8 @@ const HOME: Place = {
  * Anything unrecognised lands on the home page rather than failing: an address is something people
  * edit, share and keep, and a bad one should arrive somewhere sensible.
  *
+ * The music section lives at `/audio`; `/music`, where it used to be, still arrives there.
+ *
  * An account is a dialog rather than a section, so `/account` arrives at the home page with the
  * dialog open. Search is a page of its own, and `?search=open` links arrive there. `/admin` is a
  * real page of its own, handled by the router before this is ever asked.
@@ -82,7 +86,7 @@ const HOME: Place = {
  */
 const placeIn = (pathname: string, query: Record<string, string>): Place => {
   const [, first = '', second = ''] = pathname.split('/');
-  const section = SectionSchema.safeParse(first);
+  const section = SectionSchema.safeParse(first === PATH_OF_MUSIC ? 'music' : first);
   const said = readSearch(query);
 
   const named = section.success && section.data !== 'account' ? section.data : 'home';
@@ -103,7 +107,7 @@ const placeIn = (pathname: string, query: Record<string, string>): Place => {
     library: said.library ?? null,
     account: said.account ?? (first === 'account' ? ACCOUNT_OPENS_ON : null),
     downloads: said.downloads === 'open' || first === 'downloads',
-    listen: first === 'music' ? (said.listen ?? null) : null,
+    listen: first === 'music' || first === PATH_OF_MUSIC ? (said.listen ?? null) : null,
     asking: said.ask ?? null,
     requestsView: first === 'requests' ? (said.view ?? null) : null,
     calendarView: first === 'calendar' ? (said.view ?? null) : null,
@@ -222,7 +226,10 @@ const writeLocation = (place: Place): string => {
 
   const rest = query.toString();
 
-  return `/${place.section === 'home' ? '' : place.section}${rest === '' ? '' : `?${rest}`}`;
+  const path =
+    place.section === 'home' ? '' : place.section === 'music' ? PATH_OF_MUSIC : place.section;
+
+  return `/${path}${rest === '' ? '' : `?${rest}`}`;
 };
 
 export type { Place };

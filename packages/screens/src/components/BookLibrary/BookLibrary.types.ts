@@ -3,6 +3,7 @@ import type { Book } from '@ValenceContracts/schemas/Book';
 type BookLibraryProps = {
   libraryId: string;
   title: string;
+  keeps?: 'read' | 'heard';
   onOpen: (book: Book) => void;
 };
 

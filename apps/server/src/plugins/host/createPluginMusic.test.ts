@@ -69,6 +69,8 @@ const built = () => {
       Promise.resolve(ids.includes(A_MUSIC_TRACK_FOR_TEST.id) ? [A_MUSIC_TRACK_FOR_TEST] : []),
     ),
     listLiked: unused,
+    listSongs: unused,
+    readArtistLinks: unused,
     listPicks: vi.fn(() => Promise.resolve([A_MUSIC_TRACK_FOR_TEST])),
     listCatalogue: unused,
     listGenres: unused,

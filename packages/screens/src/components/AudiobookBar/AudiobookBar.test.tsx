@@ -11,6 +11,7 @@ import { AudiobookBar } from './AudiobookBar';
 
 beforeEach(() => {
   installATestClient();
+  window.history.replaceState(null, '', '/music');
   vi.stubGlobal(
     'fetch',
     vi.fn(() => Promise.resolve(new Response('{}', { status: 404 }))),
@@ -20,6 +21,7 @@ beforeEach(() => {
 afterEach(() => {
   forgetPlatform();
   vi.unstubAllGlobals();
+  window.history.replaceState(null, '', '/');
 });
 
 /**
@@ -73,23 +75,30 @@ describe('AudiobookBar', () => {
     expect(audio.pause).toHaveBeenCalled();
   });
 
-  it('opens every chapter to go straight to, and the speed', async () => {
+  it('opens every chapter to go straight to', async () => {
     const { player } = listening();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Open the player' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Chapters' }));
     await userEvent.click(await screen.findByRole('button', { name: /The Passage/ }));
 
     expect(player.read().bookPositionSeconds).toBe(900);
-    expect(screen.getByRole('button', { name: /The Passage/ })).toHaveAttribute(
-      'aria-current',
-      'true',
-    );
+  });
+
+  it('turns the sound down, and off and on again', async () => {
+    const { player } = listening();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Mute' }));
+
+    expect(player.read().isMuted).toBe(true);
+    expect(screen.getByRole('button', { name: 'Unmute' })).toBeInTheDocument();
   });
 
   it('keeps where somebody was as they stop listening, and goes', async () => {
     const { save } = listening();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Stop listening' }));
+    const [stop] = screen.getAllByRole('button', { name: 'Stop listening' });
+
+    await userEvent.click(stop ?? document.body);
 
     expect(save).toHaveBeenCalled();
     await vi.waitFor(
@@ -98,6 +107,19 @@ describe('AudiobookBar', () => {
       },
       { timeout: 5_000 },
     );
+  });
+
+  it('shrinks to the small player off the music pages', async () => {
+    window.history.replaceState(null, '', '/');
+
+    const { audio } = listening();
+
+    expect(screen.queryByRole('region', { name: 'Listening to' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Red Rising' })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Pause' }));
+
+    expect(audio.pause).toHaveBeenCalled();
   });
 
   it('sets a display name so devtools can identify it', () => {

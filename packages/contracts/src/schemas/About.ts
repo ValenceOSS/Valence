@@ -7,6 +7,7 @@ const AboutSchema = z.object({
   features: z.array(z.string()).default([]),
   isDemo: z.boolean().optional(),
   closedApps: z.array(ClientKindSchema).optional(),
+  showsCalendar: z.boolean().optional(),
 });
 
 export type About = z.infer<typeof AboutSchema>;

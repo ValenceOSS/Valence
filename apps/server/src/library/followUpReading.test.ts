@@ -22,13 +22,14 @@ const aLibrary = () => {
 };
 
 describe('followUpReading', () => {
-  it('fetches lettering, then previews and scrubbing thumbnails, for films', async () => {
+  it('fetches lettering, the intros and credits chapters name, then previews and scrubbing thumbnails, for films', async () => {
     const { asked, work } = aLibrary();
 
     await followUpReading(work, 'films', 'movies');
 
-    expect(asked).toEqual(['logos', 'previews', 'trickplay']);
+    expect(asked).toEqual(['logos', 'segments', 'previews', 'trickplay']);
     expect(work.fetchLogos).toHaveBeenCalledWith('films');
+    expect(work.detectSegments).toHaveBeenCalledWith('films', true);
   });
 
   it('also looks for intros and credits in a library of programmes', async () => {

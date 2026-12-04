@@ -186,6 +186,7 @@ const LIBRARY_KIND_WORDS: Record<LibraryKind, string> = {
   anime: 'anime',
   music: 'music',
   books: 'books',
+  audiobooks: 'audiobooks',
 };
 
 const within = async <Answer>(work: Promise<Answer>, fallback: Answer): Promise<Answer> =>
@@ -252,6 +253,9 @@ const createAppContext = (options: CreateAppOptions) => {
     downloads,
     favourites,
     liveTv,
+    radio,
+    podcasts,
+    audiobookDiscovery,
     hiding = createMemoryHiddenService(),
     ratings,
     shares,
@@ -2106,6 +2110,9 @@ const createAppContext = (options: CreateAppOptions) => {
     downloads,
     favourites,
     liveTv,
+    radio,
+    podcasts,
+    audiobookDiscovery,
     hiding,
     ratings,
     shares,

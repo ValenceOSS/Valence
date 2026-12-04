@@ -44,6 +44,7 @@ const WEBHOOK_EVENTS = [
   'session.ended',
   'media.added',
   'media.removed',
+  'audiobooks.seriesNews',
   'playback.started',
   'playback.stopped',
   'plugin.event',
@@ -107,6 +108,7 @@ const WEBHOOK_EVENT_LABELS: Record<WebhookEvent, string> = {
   'session.ended': say('contracts.schemas.webhook.leftValence'),
   'media.added': say('contracts.schemas.webhook.somethingArrived'),
   'media.removed': say('contracts.schemas.webhook.somethingLeft'),
+  'audiobooks.seriesNews': say('contracts.schemas.webhook.audiobookSeriesNews'),
   'playback.started': say('contracts.schemas.webhook.startedWatching'),
   'playback.stopped': say('contracts.schemas.webhook.stoppedWatching'),
   'plugin.event': say('contracts.schemas.webhook.pluginReported'),
@@ -186,7 +188,7 @@ const WEBHOOK_EVENT_GROUPS: readonly WebhookEventGroup[] = [
   {
     id: 'library',
     label: say('common.theLibrary'),
-    events: ['media.added', 'media.removed'],
+    events: ['media.added', 'media.removed', 'audiobooks.seriesNews'],
   },
   {
     id: 'watching',
@@ -561,6 +563,19 @@ const WebhookPayloadSchema = z.discriminatedUnion('event', [
     ...WebhookEnvelopeSchema,
     event: z.literal('media.removed'),
     data: WebhookMediaSchema,
+  }),
+  z.object({
+    ...WebhookEnvelopeSchema,
+    event: z.literal('audiobooks.seriesNews'),
+    data: z.object({
+      seriesAsin: z.string(),
+      series: z.string(),
+      asin: z.string(),
+      title: z.string(),
+      author: z.string().nullable(),
+      releaseDate: z.string().nullable(),
+      change: z.enum(['added', 'dated']),
+    }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,

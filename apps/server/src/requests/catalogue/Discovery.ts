@@ -1,3 +1,4 @@
+import type { FoundRelease } from '@ValenceServer/requests/catalogue/FoundRelease';
 import type { CatalogueGenre } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
 import type { OpenLibraryAbout } from '@ValenceServer/requests/openLibrary/readOpenLibraryAbout';
@@ -20,6 +21,7 @@ type Discovery = ShelfSources &
     aboutBook: (title: string, author: string | null) => Promise<OpenLibraryAbout | null>;
     personWork: (personId: number) => Promise<CataloguePersonWork>;
     similarTitles: (externalId: string, kind: 'tv' | 'movie') => Promise<CatalogueMatch[]>;
+    musicReleases: () => Promise<FoundRelease[]>;
   };
 
 export type { Discovery };

@@ -1,3 +1,4 @@
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
 import { AWrittenName } from '@ValenceMobile/components/AWrittenName/AWrittenName';
 import { Film, SearchX, Tv } from '@keyline-icons/react-native';
@@ -5,7 +6,7 @@ import {
   BookOpen as BookOpenFilled,
   Film as FilmFilled,
   Home as HomeFilled,
-  MusicNote as MusicNoteFilled,
+  Headphones as HeadphonesFilled,
   Broadcast as BroadcastFilled,
   Tv as TvFilled,
 } from '@keyline-icons/react-native/fill';
@@ -173,6 +174,8 @@ const styles = StyleSheet.create({
  * @param onMix - Told to open a mix Valence made.
  * @param onAllAlbums - Told somebody wants every album.
  * @param onAllArtists - Told somebody wants every artist.
+ * @param onPodcast - Told to open a podcast.
+ * @param onAsk - Told to ask for an album or a book the library does not have.
  * @param onAllCompilations - Told somebody wants every compilation.
  * @param onBook - Told to open a book.
  * @param onRead - Told to carry on reading a book.
@@ -196,6 +199,8 @@ const TheLibrary = ({
   onMix,
   onAllAlbums,
   onAllArtists,
+  onPodcast,
+  onAsk,
   onAllCompilations,
   onBook,
   onRead,
@@ -352,7 +357,7 @@ const TheLibrary = ({
       programmes: programmeLibraries,
       hasMusic: every.some((library) => library.kind === 'music'),
       bookLibraries: every
-        .filter((library) => library.kind === 'books')
+        .filter((library) => isBookKind(library.kind))
         .map((library) => library.id),
       watchable: [...filmLibraries, ...programmeLibraries].map((library) => library.id),
     };
@@ -378,7 +383,7 @@ const TheLibrary = ({
       : []),
     ...(hasLiveTv ? [{ id: 'live', label: say('common.liveTv'), icon: BroadcastFilled }] : []),
     ...(hasMusic && stock?.music !== false
-      ? [{ id: 'music', label: say('common.music'), icon: MusicNoteFilled }]
+      ? [{ id: 'music', label: say('common.audio'), icon: HeadphonesFilled }]
       : []),
     ...(bookLibraries.length > 0 && stock?.books !== false
       ? [{ id: 'books', label: say('common.books'), icon: BookOpenFilled }]
@@ -760,6 +765,9 @@ const TheLibrary = ({
             onPlaylist={onPlaylist}
             onLiked={onLiked}
             onMix={onMix}
+            onBook={onBook}
+            onPodcast={onPodcast}
+            onAsk={onAsk}
             onAllAlbums={onAllAlbums}
             onAllArtists={onAllArtists}
             {...(onAllCompilations === undefined ? {} : { onAllCompilations })}

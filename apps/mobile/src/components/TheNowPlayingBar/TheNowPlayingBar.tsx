@@ -134,7 +134,9 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
   const listening = book.state.book;
   const isBook = heard === 'book' && listening !== null;
   const isStill = usePrefersStillness();
-  const isPaused = isBook ? !book.state.isPlaying : track !== null && !isPlaying;
+  const isPaused = isBook
+    ? !book.state.isPlaying
+    : (track !== null || shown !== null) && !isPlaying;
   const [slid] = useState(() => new Animated.Value(0));
   const [isChoosingDevice, setIsChoosingDevice] = useState(false);
   const [latest] = useState(
@@ -329,7 +331,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
   );
 
   if (isRoomOnly) {
-    return isBook || track !== null ? <View style={styles.room} /> : null;
+    return isBook || track !== null || shown !== null ? <View style={styles.room} /> : null;
   }
 
   if (isBook) {
@@ -433,7 +435,47 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
   };
 
   if (track === null) {
-    return null;
+    return shown === null ? null : (
+      <View style={styles.row}>
+        <AGlass roundness={ROUND} />
+
+        <View style={styles.opens}>
+          <Button
+            tone="bare"
+            label={say('common.openThePlayer')}
+            onPress={() => {
+              onOpen('music');
+            }}
+          >
+            <View style={[styles.row, styles.flush]}>
+              <View style={[styles.art, { backgroundColor: colours.surfaceRaised }]}>
+                <AFadingCover uri={shown.artworkUrl ?? null} />
+              </View>
+
+              <View style={styles.said}>
+                <AMarquee key={`title-${shown.trackId}`}>
+                  <Words lines={1}>{shown.title}</Words>
+                </AMarquee>
+                <Words size="small" tone="muted" lines={1}>
+                  {shown.artists.map((artist) => artist.name).join(', ')}
+                </Words>
+                {shown.live === undefined || shown.live === null ? <ASongProgress /> : null}
+              </View>
+            </View>
+          </Button>
+        </View>
+
+        <Button
+          tone="bare"
+          label={isPlaying ? say('common.pause') : say('common.play')}
+          onPress={() => player.toggle()}
+        >
+          <View style={styles.button}>
+            <Icon of={isPlaying ? PauseFilled : PlayFilled} size={24} colour={colours.text} />
+          </View>
+        </Button>
+      </View>
+    );
   }
 
   return (

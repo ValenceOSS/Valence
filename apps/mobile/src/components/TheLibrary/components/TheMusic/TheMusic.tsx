@@ -1,64 +1,68 @@
-import { Heart, ListMusic, MusicNote, Plus, Sparkles, User } from '@keyline-icons/react-native';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
+import { ListMusic, Plus, User } from '@keyline-icons/react-native';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { albumArtworkUrl, artistImageUrl } from '@ValenceClient/music/fetchMusic';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { AFilterChips } from '@ValenceMobile/components/AFilterChips/AFilterChips';
-import { AQuickCard } from '@ValenceMobile/components/AQuickCard/AQuickCard';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import { AnArrival } from '@ValenceMobile/components/AnArrival/AnArrival';
-import { APlaylistDetails } from '@ValenceMobile/components/APlaylistDetails/APlaylistDetails';
-import { useAskAboutAnAlbum } from '@ValenceMobile/music/useAskAboutAnAlbum';
 import { coverAlbumsOf } from '@ValenceClient/music/coverAlbumsOf';
 import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
-import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
+import { musicQueries } from '@ValenceClient/query/musicQueries';
+import { AFilterChips } from '@ValenceMobile/components/AFilterChips/AFilterChips';
+import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
+import { APlaylistDetails } from '@ValenceMobile/components/APlaylistDetails/APlaylistDetails';
+import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
+import { Screen } from '@ValenceMobile/components/Screen/Screen';
+import { TheAudioHome } from '@ValenceMobile/components/TheLibrary/components/TheMusic/components/TheAudioHome/TheAudioHome';
+import { TheSongs } from '@ValenceMobile/components/TheLibrary/components/TheMusic/components/TheSongs/TheSongs';
+import { useAudiobooksPart } from '@ValenceMobile/components/TheLibrary/components/TheMusic/useAudiobooksPart';
+import { usePodcastsPart } from '@ValenceMobile/components/TheLibrary/components/TheMusic/usePodcastsPart';
+import { useRadioPart } from '@ValenceMobile/components/TheLibrary/components/TheMusic/useRadioPart';
+import { useAskAboutAnAlbum } from '@ValenceMobile/music/useAskAboutAnAlbum';
+import { tileRowsOf } from '@ValenceMobile/music/tileRowsOf';
+import { onThisServer } from '@ValenceMobile/platform/onThisServer';
+import { useTheColours } from '@ValenceMobile/theme/useTheColours';
+import type { PartOfAudio } from '@ValenceMobile/music/PartOfAudio';
 import type { TheMusicProps } from './TheMusic.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
-const RECENT = 18;
+const SECTIONS = [
+  'home',
+  'songs',
+  'albums',
+  'artists',
+  'playlists',
+  'podcasts',
+  'radio',
+  'audiobooks',
+] as const;
 
-const ARTISTS = 18;
-
-const QUICK = 8;
-
-const BIG = 168;
-
-type Filter = 'all' | 'playlists' | 'albums' | 'artists';
+type Section = (typeof SECTIONS)[number];
 
 const styles = StyleSheet.create({
-  arriving: { gap: 24 },
+  above: { gap: 24, paddingBottom: 16 },
   chips: { marginHorizontal: -SCREEN_EDGE },
-  quick: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  quickOne: { width: '48.8%' },
 });
 
 /**
- * The music part of the library, laid out as a music app's home is: a row of filters to narrow it
- * to playlists, albums or artists; at the top of everything, a grid of the few things to go straight
- * back to — the songs this profile has liked, its own playlists, the artists it follows and what was
- * added last — two to a row; and beneath, shelves of the mixes Valence made for it today and of large
- * artwork for what was added most recently,
- * the playlists, the artists and the playlists others have shared.
+ * The audio tab, laid out as the web's audio section is: a row of chips along the top to move
+ * between its parts — the front page of everything somebody listens to, every song, every album,
+ * every artist, the playlists, podcasts, radio and audiobooks — each drawn beneath the chips in
+ * place. A part's long grid of albums, artists, shows, stations or books is laid out two to a row
+ * and drawn only as it comes near the screen, as every song is, so the tab stays quick however much
+ * is in the library; and a part reads nothing until it is chosen.
  *
  * @param header - What sits above it, which the library draws.
  * @param onAlbum - Told to open an album.
  * @param onArtist - Told to open an artist.
  * @param onPlaylist - Told to open a playlist.
- * @param onAllAlbums - Told somebody wants every album, not only the latest.
- * @param onAllArtists - Told somebody wants every artist, not only the first few.
- * @param onAllCompilations - Told somebody wants every compilation, not only the latest.
  * @param onLiked - Told to open the songs this profile has liked.
  * @param onMix - Told to open a mix Valence made.
+ * @param onBook - Told to open an audiobook.
+ * @param onPodcast - Told to open a podcast.
+ * @param onAsk - Told to ask for an album or a book the library does not have.
+ * @param onAllAlbums - Told somebody wants every album, not only the latest.
+ * @param onAllCompilations - Told somebody wants every compilation, not only the latest.
  * @param onScrolled - Told whether it has been scrolled from its top.
  */
 const TheMusic = ({
@@ -68,273 +72,220 @@ const TheMusic = ({
   onPlaylist,
   onLiked,
   onMix,
+  onBook,
+  onPodcast,
+  onAsk,
   onAllAlbums,
-  onAllArtists,
   onAllCompilations,
   onScrolled,
 }: TheMusicProps) => {
   const askAboutAnAlbum = useAskAboutAnAlbum(onPlaylist);
   const colours = useTheColours();
   const cache = useQueryClient();
+  const { width } = useWindowDimensions();
   const [isMaking, setIsMaking] = useState(false);
-  const [filter, setFilter] = useState<Filter>('all');
-  const albums = useQuery(musicQueries.albums('recent'));
-  const artists = useQuery(musicQueries.artists());
-  const hasCompilations = useServerHas('music.compilations') === true;
-  const compilations = useQuery({
-    ...musicQueries.albums('recent', true),
-    enabled: hasCompilations,
-  });
-  const playlists = useQuery(musicQueries.playlists());
-  const liked = useQuery(musicQueries.liked());
-  const mixes = useQuery(musicQueries.mixes());
-  const mine = (playlists.data ?? []).filter((playlist) => playlist.isMine);
-  const shared = (playlists.data ?? []).filter((playlist) => !playlist.isMine);
-  const recent = albums.data ?? [];
-  const likedCount = (liked.data ?? []).length;
-
-  /**
-   * One playlist on a shelf.
-   *
-   * @param playlist - The playlist.
-   * @returns Its tile.
-   */
-  const aPlaylist = (playlist: PlaylistSummary) => {
-    const ownCover = playlistArtworkUrl(playlist);
-
-    return (
-      <AMusicTile
-        key={playlist.id}
-        title={playlist.name}
-        detail={
-          playlist.isMine || playlist.owner === null
-            ? sayCount('common.count.songs', playlist.entryCount)
-            : playlist.owner.name
-        }
-        artwork={ownCover === null ? null : onThisServer(ownCover)}
-        {...(ownCover === null ? { albumIds: playlist.artworkAlbumIds } : {})}
-        onPress={() => {
-          onPlaylist(playlist.id);
-        }}
-      />
-    );
+  const [section, setSection] = useState<Section>('home');
+  const albums = useQuery({ ...musicQueries.albums('title'), enabled: section === 'albums' });
+  const artists = useQuery({ ...musicQueries.artists(), enabled: section === 'artists' });
+  const playlists = useQuery({ ...musicQueries.playlists(), enabled: section === 'playlists' });
+  const liked = useQuery({ ...musicQueries.liked(), enabled: section === 'playlists' });
+  const podcasts = usePodcastsPart(onPodcast, section === 'podcasts');
+  const radio = useRadioPart(section === 'radio');
+  const audiobooks = useAudiobooksPart(onBook, onAsk, section === 'audiobooks');
+  const names: Record<Section, string> = {
+    home: say('common.home'),
+    songs: say('common.songs2'),
+    albums: say('common.albums'),
+    artists: say('common.artists'),
+    playlists: say('common.playlists'),
+    podcasts: say('common.podcasts'),
+    radio: say('screens.mixArtwork.station'),
+    audiobooks: say('screens.adminArea.cataloguePanel.audiobooks'),
+  };
+  const makePlaylist = () => {
+    setIsMaking(true);
   };
 
-  const followed = (artists.data ?? []).filter((artist) => artist.isFavourite);
-  const quick = [
-    <AQuickCard
-      key="liked"
-      title={say('common.likedSongs')}
-      artwork={null}
-      albumIds={coverAlbumsOf(liked.data ?? [])}
-      standIn={Heart}
-      onPress={onLiked}
-    />,
-    ...mine.map((playlist) => {
-      const ownCover = playlistArtworkUrl(playlist);
-
-      return (
-        <AQuickCard
-          key={`playlist-${playlist.id}`}
-          title={playlist.name}
-          artwork={ownCover === null ? null : onThisServer(ownCover)}
-          {...(ownCover === null ? { albumIds: playlist.artworkAlbumIds } : {})}
-          standIn={ListMusic}
-          onPress={() => {
-            onPlaylist(playlist.id);
+  const top = (
+    <>
+      {header}
+      <View style={styles.chips}>
+        <AFilterChips
+          label={say('phone.audio.partsOfTheAudioTab')}
+          chips={SECTIONS.map((one) => ({ id: one, label: names[one] }))}
+          value={section}
+          onSelect={(chosen) => {
+            setSection(SECTIONS.find((one) => one === chosen) ?? 'home');
           }}
         />
-      );
-    }),
-    ...followed.map((artist) => (
-      <AQuickCard
-        key={`artist-${artist.id}`}
-        title={artist.name}
-        artwork={artist.hasImage ? onThisServer(artistImageUrl(artist.id)) : null}
-        isRound
-        standIn={User}
-        onPress={() => {
-          onArtist(artist.id);
-        }}
+      </View>
+    </>
+  );
+
+  if (section === 'songs') {
+    return (
+      <TheSongs
+        header={top}
+        onAlbum={onAlbum}
+        onArtist={onArtist}
+        onPlaylist={onPlaylist}
+        {...(onScrolled === undefined ? {} : { onScrolled })}
       />
-    )),
-    ...recent.map((album) => (
-      <AQuickCard
-        key={`album-${album.id}`}
-        title={album.title}
-        artwork={album.hasArtwork ? onThisServer(albumArtworkUrl(album.id)) : null}
-        standIn={MusicNote}
-        onPress={() => {
-          onAlbum(album.id);
-        }}
-        onLongPress={() => {
-          askAboutAnAlbum(album);
-        }}
-      />
-    )),
-  ].slice(0, QUICK);
-  const shows = (what: Filter) => filter === 'all' || filter === what;
+    );
+  }
+
+  const waiting = (isPending: boolean) =>
+    isPending ? <ASpinner colour={colours.textMuted} /> : null;
+
+  const part: PartOfAudio =
+    section === 'podcasts'
+      ? podcasts
+      : section === 'radio'
+        ? radio
+        : section === 'audiobooks'
+          ? audiobooks
+          : section === 'albums'
+            ? {
+                above: waiting(albums.isPending),
+                tiles: (albums.data ?? []).map((album) => ({
+                  key: album.id,
+                  draw: (side) => (
+                    <AMusicTile
+                      side={side}
+                      title={album.title}
+                      detail={album.artist.name}
+                      artwork={album.hasArtwork ? onThisServer(albumArtworkUrl(album.id)) : null}
+                      onPress={() => {
+                        onAlbum(album.id);
+                      }}
+                      onLongPress={() => {
+                        askAboutAnAlbum(album);
+                      }}
+                    />
+                  ),
+                })),
+              }
+            : section === 'artists'
+              ? {
+                  above: waiting(artists.isPending),
+                  tiles: (artists.data ?? []).map((artist) => ({
+                    key: artist.id,
+                    draw: (side) => (
+                      <AMusicTile
+                        side={side}
+                        title={artist.name}
+                        artwork={artist.hasImage ? onThisServer(artistImageUrl(artist.id)) : null}
+                        isRound
+                        standIn={User}
+                        onPress={() => {
+                          onArtist(artist.id);
+                        }}
+                      />
+                    ),
+                  })),
+                }
+              : section === 'playlists'
+                ? {
+                    above: waiting(playlists.isPending),
+                    tiles: [
+                      {
+                        key: 'liked',
+                        draw: (side) => (
+                          <AMusicTile
+                            side={side}
+                            title={say('common.likedSongs')}
+                            detail={sayCount('common.count.songs', (liked.data ?? []).length)}
+                            artwork={null}
+                            albumIds={coverAlbumsOf(liked.data ?? [])}
+                            onPress={onLiked}
+                          />
+                        ),
+                      },
+                      ...(playlists.data ?? []).map((playlist) => {
+                        const ownCover = playlistArtworkUrl(playlist);
+
+                        return {
+                          key: playlist.id,
+                          draw: (side: number) => (
+                            <AMusicTile
+                              side={side}
+                              title={playlist.name}
+                              detail={
+                                playlist.isMine || playlist.owner === null
+                                  ? sayCount('common.count.songs', playlist.entryCount)
+                                  : playlist.owner.name
+                              }
+                              artwork={ownCover === null ? null : onThisServer(ownCover)}
+                              {...(ownCover === null ? { albumIds: playlist.artworkAlbumIds } : {})}
+                              standIn={ListMusic}
+                              onPress={() => {
+                                onPlaylist(playlist.id);
+                              }}
+                            />
+                          ),
+                        };
+                      }),
+                      {
+                        key: 'new',
+                        draw: (side) => (
+                          <AMusicTile
+                            side={side}
+                            title={say('common.newPlaylist')}
+                            artwork={null}
+                            standIn={Plus}
+                            onPress={makePlaylist}
+                          />
+                        ),
+                      },
+                    ],
+                  }
+                : {
+                    above: (
+                      <TheAudioHome
+                        onAlbum={onAlbum}
+                        onArtist={onArtist}
+                        onPlaylist={onPlaylist}
+                        onLiked={onLiked}
+                        onMix={onMix}
+                        onBook={onBook}
+                        onPodcast={onPodcast}
+                        onAsk={onAsk}
+                        onAllAlbums={onAllAlbums}
+                        {...(onAllCompilations === undefined ? {} : { onAllCompilations })}
+                        onMakePlaylist={makePlaylist}
+                      />
+                    ),
+                    tiles: [],
+                  };
 
   return (
-    <Screen scrolls isSeeThrough {...(onScrolled === undefined ? {} : { onScrolled })}>
-      {header}
-
-      <AnArrival style={styles.arriving}>
-        <View style={styles.chips}>
-          <AFilterChips
-            label={say('common.music')}
-            chips={[
-              { id: 'all', label: say('common.all') },
-              { id: 'playlists', label: say('common.playlists') },
-              { id: 'albums', label: say('common.albums') },
-              { id: 'artists', label: say('common.artists') },
-            ]}
-            value={filter}
-            onSelect={(chosen) => {
-              setFilter(
-                chosen === 'playlists' || chosen === 'albums' || chosen === 'artists'
-                  ? chosen
-                  : 'all',
-              );
+    <Screen
+      scrolls
+      isSeeThrough
+      {...(onScrolled === undefined ? {} : { onScrolled })}
+      rows={tileRowsOf(part.tiles, width - SCREEN_EDGE * 2)}
+      afterRows={
+        <>
+          {part.below}
+          <APlaylistDetails
+            isOpen={isMaking}
+            editing={null}
+            onClose={() => {
+              setIsMaking(false);
+            }}
+            onDone={(playlistId) => {
+              setIsMaking(false);
+              void cache.invalidateQueries({ queryKey: musicQueries.key });
+              onPlaylist(playlistId);
             }}
           />
-        </View>
-
-        {filter === 'all' && quick.length > 0 ? (
-          <View style={styles.quick}>
-            {quick.map((card) => (
-              <View key={card.key} style={styles.quickOne}>
-                {card}
-              </View>
-            ))}
-          </View>
-        ) : null}
-
-        {albums.isPending ? <ASpinner colour={colours.textMuted} /> : null}
-
-        {!albums.isPending && recent.length === 0 && mine.length === 0 && shared.length === 0 ? (
-          <ANothingHere
-            of={MusicNote}
-            title={say('common.noMusicYet')}
-            detail={say('common.onceAMusicLibraryHasBeen3')}
-          />
-        ) : null}
-
-        {(mixes.data ?? []).length === 0 || !shows('playlists') ? null : (
-          <AShelf title={say('common.madeForYou')}>
-            {(mixes.data ?? []).map((mix) => (
-              <AMusicTile
-                key={mix.id}
-                side={BIG}
-                title={mix.title}
-                detail={mix.detail}
-                artwork={null}
-                albumIds={mix.coverAlbumIds}
-                standIn={Sparkles}
-                onPress={() => {
-                  onMix(mix.id);
-                }}
-              />
-            ))}
-          </AShelf>
-        )}
-
-        {shows('playlists') ? (
-          <AShelf title={say('common.yourPlaylists')}>
-            <AMusicTile
-              title={say('common.likedSongs')}
-              detail={sayCount('common.count.songs', likedCount)}
-              artwork={null}
-              albumIds={coverAlbumsOf(liked.data ?? [])}
-              onPress={onLiked}
-            />
-            {mine.map(aPlaylist)}
-            <AMusicTile
-              title={say('common.newPlaylist')}
-              artwork={null}
-              standIn={Plus}
-              onPress={() => {
-                setIsMaking(true);
-              }}
-            />
-          </AShelf>
-        ) : null}
-
-        {recent.length === 0 || !shows('albums') ? null : (
-          <AShelf title={say('common.recentlyAdded')} onSeeAll={onAllAlbums}>
-            {recent.slice(0, RECENT).map((album) => (
-              <AMusicTile
-                key={album.id}
-                side={BIG}
-                title={album.title}
-                detail={album.artist.name}
-                artwork={album.hasArtwork ? onThisServer(albumArtworkUrl(album.id)) : null}
-                onPress={() => {
-                  onAlbum(album.id);
-                }}
-                onLongPress={() => {
-                  askAboutAnAlbum(album);
-                }}
-              />
-            ))}
-          </AShelf>
-        )}
-
-        {(artists.data ?? []).length === 0 || !shows('artists') ? null : (
-          <AShelf title={say('common.artists')} onSeeAll={onAllArtists}>
-            {(artists.data ?? []).slice(0, ARTISTS).map((artist) => (
-              <AMusicTile
-                key={artist.id}
-                title={artist.name}
-                artwork={artist.hasImage ? onThisServer(artistImageUrl(artist.id)) : null}
-                isRound
-                onPress={() => {
-                  onArtist(artist.id);
-                }}
-              />
-            ))}
-          </AShelf>
-        )}
-
-        {!hasCompilations || (compilations.data ?? []).length === 0 || !shows('albums') ? null : (
-          <AShelf
-            title={say('client.requests.releaseTypeNames.compilations')}
-            {...(onAllCompilations === undefined ? {} : { onSeeAll: onAllCompilations })}
-          >
-            {(compilations.data ?? []).slice(0, RECENT).map((album) => (
-              <AMusicTile
-                key={album.id}
-                side={BIG}
-                title={album.title}
-                artwork={album.hasArtwork ? onThisServer(albumArtworkUrl(album.id)) : null}
-                onPress={() => {
-                  onAlbum(album.id);
-                }}
-                onLongPress={() => {
-                  askAboutAnAlbum(album);
-                }}
-              />
-            ))}
-          </AShelf>
-        )}
-
-        {shared.length === 0 || !shows('playlists') ? null : (
-          <AShelf title={say('common.sharedWithYou')}>{shared.map(aPlaylist)}</AShelf>
-        )}
-
-        <APlaylistDetails
-          isOpen={isMaking}
-          editing={null}
-          onClose={() => {
-            setIsMaking(false);
-          }}
-          onDone={(playlistId) => {
-            setIsMaking(false);
-            void cache.invalidateQueries({ queryKey: musicQueries.key });
-            onPlaylist(playlistId);
-          }}
-        />
-      </AnArrival>
+        </>
+      }
+    >
+      {top}
+      <View key={section} style={styles.above}>
+        {part.above}
+      </View>
     </Screen>
   );
 };

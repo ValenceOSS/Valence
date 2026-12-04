@@ -1,3 +1,4 @@
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { MINUTE_MS } from '@ValenceCore/tokens/MINUTE_MS';
 import { isAskingNarration } from '@ValenceContracts/functions/isAskingNarration';
 import { sayingList } from '@ValenceI18n/sayingList';
@@ -1765,7 +1766,7 @@ const createRequestWorker = ({
                 path,
                 keepsItsFiles(download.protocol, client),
               )
-            : download.libraryKind === 'books'
+            : isBookKind(download.libraryKind)
               ? await fileSentBook(
                   parsed.title,
                   into.libraryPath,
@@ -1785,7 +1786,7 @@ const createRequestWorker = ({
           await couldNot(
             download.libraryKind === 'music'
               ? saying('requests.mediaRequests.requestWorker.noTrackInItCouldBe')
-              : download.libraryKind === 'books'
+              : isBookKind(download.libraryKind)
                 ? saying('requests.mediaRequests.requestWorker.noBookInItCouldBe')
                 : saying('requests.mediaRequests.requestWorker.noVideoInItCouldBe'),
           );

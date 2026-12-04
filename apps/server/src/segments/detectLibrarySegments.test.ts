@@ -6,7 +6,9 @@ import {
   mergeDetected,
 } from './detectLibrarySegments';
 import { createMemorySegmentService } from './createMemorySegmentService';
+import { createChapterSegmentProvider } from './createChapterSegmentProvider';
 import type { GroupedCandidate } from './detectLibrarySegments';
+import type { HeldSegment } from './HeldSegment';
 import type { SegmentCandidate, SegmentProvider } from './SegmentProvider';
 import type { MediaProbe } from '@ValenceServer/transcoder/TranscoderClient';
 import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
@@ -547,17 +549,157 @@ describe('groupForCredits', () => {
 });
 
 describe('mergeDetected', () => {
-  it('keeps what another server told Valence over what it found itself', () => {
+  it('keeps what another server told Valence beside what it found itself, for that to win', () => {
     const imported: MediaSegment = { ...credits, startSeconds: 1290, source: 'imported' };
 
-    expect(mergeDetected([imported], [credits])).toEqual([imported]);
+    expect(mergeDetected([imported], [credits])).toEqual([imported, credits]);
+  });
+
+  it('never touches a marker set by hand', () => {
+    const manual: MediaSegment = { ...credits, startSeconds: 1250, source: 'manual' };
+    const before: MediaSegment = { ...credits, startSeconds: 1200 };
+
+    expect(mergeDetected([manual, before], [credits])).toEqual([manual, credits]);
   });
 
   it('keeps an intro found before beside credits found now', () => {
     expect(mergeDetected([intro], [credits])).toEqual([intro, credits]);
   });
 
-  it('replaces what it found before with what it found now', () => {
+  it('replaces what it found before with what it found now, the same way', () => {
     expect(mergeDetected([{ ...credits, startSeconds: 1200 }], [credits])).toEqual([credits]);
+  });
+
+  it('keeps what the chapters said beside what listening found', () => {
+    const named = { ...intro, startSeconds: 0, source: 'chapter' as const };
+
+    expect(mergeDetected([named], [intro])).toEqual([named, intro]);
+  });
+});
+
+describe('detectLibrarySegments, reading chapters', () => {
+  const named = (
+    mediaId: string,
+    chapters: MediaProbe['chapters'],
+    seriesId: string | null = null,
+  ): GroupedCandidate => ({
+    ...episode(mediaId, seriesId, seriesId === null ? null : 1),
+    probe: { ...probe, chapters },
+  });
+
+  const OPENING = [
+    { title: 'Prologue', startSeconds: 0, endSeconds: 95 },
+    { title: 'Opening', startSeconds: 95, endSeconds: 185 },
+    { title: 'Part A', startSeconds: 185, endSeconds: 1330 },
+    { title: 'Ending', startSeconds: 1330, endSeconds: 1420 },
+    { title: 'Preview', startSeconds: 1420, endSeconds: 1440 },
+  ];
+
+  it('reads a film’s and a short season’s chapters, marking each file read, even where nothing listens', async () => {
+    const segments = createMemorySegmentService();
+    const read = vi.fn((_mediaId: string) => Promise.resolve());
+
+    await detectLibrarySegments({
+      libraryId: LIBRARY_ID,
+      chapterProviders: [createChapterSegmentProvider()],
+      providers: [providerThat(() => new Map())],
+      segments,
+      markChaptersRead: read,
+      markComplete: () => Promise.resolve(),
+      listCandidates: () =>
+        Promise.resolve([
+          named('film', OPENING),
+          named('episode', OPENING, 'Some Show'),
+          { ...named('extra', OPENING), isExtra: true },
+          { ...named('done', OPENING), isChaptersRead: true },
+        ]),
+    });
+
+    for (const mediaId of ['film', 'episode']) {
+      await expect(segments.list(mediaId)).resolves.toEqual([
+        { kind: 'intro', startSeconds: 95, endSeconds: 185, source: 'fingerprint' },
+        { kind: 'credits', startSeconds: 1330, endSeconds: 1420, source: 'fingerprint' },
+        { kind: 'preview', startSeconds: 1420, endSeconds: 1440, source: 'fingerprint' },
+      ]);
+    }
+
+    expect(segments.state['film']?.map((one) => one.source)).toEqual([
+      'chapter',
+      'chapter',
+      'chapter',
+    ]);
+    expect(segments.state['extra']).toBeUndefined();
+    expect(segments.state['done']).toBeUndefined();
+    expect(read.mock.calls.map(([mediaId]) => mediaId)).toEqual(['film', 'episode']);
+  });
+
+  it('reads only the chapters where only they are asked for', async () => {
+    const listening = vi.fn(() => new Map<string, MediaSegment[]>());
+    const segments = createMemorySegmentService();
+
+    await detectLibrarySegments({
+      libraryId: LIBRARY_ID,
+      chapterProviders: [createChapterSegmentProvider()],
+      providers: [providerThat(listening)],
+      creditProviders: [providerThat(listening)],
+      isChaptersOnly: true,
+      segments,
+      markComplete: () => Promise.resolve(),
+      listCandidates: () =>
+        Promise.resolve([
+          named('a', OPENING, 'Some Show'),
+          named('b', OPENING, 'Some Show'),
+          named('c', OPENING, 'Some Show'),
+        ]),
+    });
+
+    expect(listening).not.toHaveBeenCalled();
+    await expect(segments.list('a')).resolves.toHaveLength(3);
+  });
+
+  it('never overwrites an intro set by hand, which wins over the chapters', async () => {
+    const manual: MediaSegment = {
+      kind: 'intro',
+      startSeconds: 90,
+      endSeconds: 180,
+      source: 'manual',
+    };
+    const segments = createMemorySegmentService({ film: [manual] });
+
+    await detectLibrarySegments({
+      libraryId: LIBRARY_ID,
+      chapterProviders: [createChapterSegmentProvider()],
+      providers: [],
+      segments,
+      markComplete: () => Promise.resolve(),
+      listCandidates: () => Promise.resolve([named('film', OPENING)]),
+    });
+
+    expect(segments.state['film']).toContainEqual(manual);
+    await expect(segments.list('film')).resolves.toContainEqual(manual);
+  });
+
+  it('forgets what a replaced file’s old chapters named, and nothing else', async () => {
+    const heard: HeldSegment = {
+      kind: 'intro',
+      startSeconds: 30,
+      endSeconds: 90,
+      source: 'fingerprint',
+    };
+    const segments = createMemorySegmentService({
+      film: [{ kind: 'intro', startSeconds: 0, endSeconds: 60, source: 'chapter' }, heard],
+    });
+
+    await detectLibrarySegments({
+      libraryId: LIBRARY_ID,
+      chapterProviders: [createChapterSegmentProvider()],
+      providers: [],
+      segments,
+      markComplete: () => Promise.resolve(),
+      listCandidates: () =>
+        Promise.resolve([named('film', [{ title: 'Story', startSeconds: 0, endSeconds: 1440 }])]),
+    });
+
+    expect(segments.state['film']).toEqual([heard]);
   });
 });

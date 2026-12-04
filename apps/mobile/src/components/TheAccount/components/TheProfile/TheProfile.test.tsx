@@ -49,6 +49,7 @@ describe('TheProfile', () => {
       undefined,
       undefined,
       aProfile().showsSeasonalRows,
+      aProfile().skipsIntros,
     );
   });
 
@@ -70,6 +71,7 @@ describe('TheProfile', () => {
       undefined,
       undefined,
       false,
+      aProfile().skipsIntros,
     );
   });
 
@@ -80,5 +82,36 @@ describe('TheProfile', () => {
     await drawn.findByLabelText('Name');
 
     expect(drawn.queryByLabelText('Seasonal rows')).toBeNull();
+  });
+
+  it('saves choosing to skip intros once somebody presses Save', async () => {
+    jest.mocked(saveProfile).mockResolvedValue(true);
+    const drawn = await render(<TheProfile />, { wrapper: CacheScope });
+
+    await fireEvent(await drawn.findByLabelText('Skip intros automatically'), 'valueChange', true);
+    await userEvent.press(drawn.getByText('Save'));
+
+    expect(saveProfile).toHaveBeenCalledWith(
+      aProfile().id,
+      aProfile().name,
+      aProfile().colour,
+      aProfile().avatar,
+      aProfile().askStillWatchingAfter,
+      undefined,
+      aProfile().prefersBestCopy,
+      undefined,
+      undefined,
+      aProfile().showsSeasonalRows,
+      true,
+    );
+  });
+
+  it('offers no choice about intros on a server too old to keep it', async () => {
+    jest.mocked(useServerHas).mockImplementation((feature) => feature !== 'playback.skipsIntros');
+    const drawn = await render(<TheProfile />, { wrapper: CacheScope });
+
+    await drawn.findByLabelText('Name');
+
+    expect(drawn.queryByLabelText('Skip intros automatically')).toBeNull();
   });
 });

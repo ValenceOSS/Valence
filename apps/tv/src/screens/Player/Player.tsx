@@ -5,7 +5,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { moveTheVideoTo } from '@ValenceTv/playback/moveTheVideoTo';
 import { playTheVideoAt } from '@ValenceTv/playback/playTheVideoAt';
-import { SkipForward } from '@keyline-icons/react-native';
+import { SkipForward, Undo } from '@keyline-icons/react-native';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { playbackQueries } from '@ValenceClient/query/playbackQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
@@ -15,6 +15,7 @@ import { useTheProgrammeOfEpisode } from '@ValenceClient/library/useTheProgramme
 import { summariseDetail } from '@ValenceClient/library/summariseDetail';
 import { decideWhatFollows } from '@ValenceClient/playback/decideWhatFollows';
 import { describeSkip, skippableAt } from '@ValenceClient/playback/fetchSegments';
+import { useSkippingIntros } from '@ValenceClient/playback/useSkippingIntros';
 import { nextEpisodeOfferAt } from '@ValenceClient/playback/nextEpisodeOfferAt';
 import { hasReachedTheEnd } from '@ValenceClient/playback/hasReachedTheEnd';
 import { isTimeToReadyAhead } from '@ValenceClient/playback/isTimeToReadyAhead';
@@ -806,7 +807,19 @@ const Player = ({
     scrubBy((degrees / 360) * A_TURN_SCRUBS);
   });
 
-  const skippable = skippableAt(segments.data ?? [], position);
+  const introSkipping = useSkippingIntros({
+    mediaId,
+    opensAt: startFrom,
+    segments: segments.data ?? NO_SEGMENTS,
+    positionSeconds: position,
+    isPlaying,
+    isOn: watching.data?.skipsIntros === true,
+    party,
+    onMoveTo: moveTo,
+  });
+  const skippedIntro = introSkipping.skipped;
+  const skippable =
+    skippedIntro === null ? skippableAt(segments.data ?? NO_SEGMENTS, position) : null;
   const runsFor = detail.data?.durationSeconds ?? 0;
   const length = runsFor > 0 ? runsFor : duration;
   const nextOffer =
@@ -1341,6 +1354,23 @@ const Player = ({
         />
       ) : null}
 
+      {skippedIntro === null || isAnythingOpen || isOfferingNext ? null : (
+        <View style={styles.skip}>
+          <Text style={styles.skipped}>{say('common.introSkipped')}</Text>
+          <Button
+            label={say('common.watchTheIntro')}
+            icon={Undo}
+            variant="secondary"
+            size="md"
+            hasPreferredFocus={!isShowing}
+            onPress={() => {
+              introSkipping.onWatchIt();
+              touch();
+            }}
+          />
+        </View>
+      )}
+
       {skippable === null || isAnythingOpen || isOfferingNext ? null : (
         <View style={styles.skip}>
           <Button
@@ -1666,6 +1696,14 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: 'black' },
   waiting: { alignItems: 'center', justifyContent: 'center' },
   skip: { position: 'absolute', right: tokens.space.edge, bottom: tokens.space.xl * 3 },
+  skipped: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    fontWeight: '600',
+    marginBottom: tokens.space.sm,
+    textAlign: 'right',
+  },
   said: {
     position: 'absolute',
     top: tokens.space.xl,

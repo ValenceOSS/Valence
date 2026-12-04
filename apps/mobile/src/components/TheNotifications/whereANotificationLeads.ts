@@ -26,7 +26,8 @@ const readLead = (
   | { kind: 'series'; seriesId: string }
   | { kind: 'book'; bookId: string }
   | null => {
-  const listening = link?.startsWith('/music?') === true ? A_MUSIC_VIEW.exec(link)?.[1] : undefined;
+  const listening =
+    link !== null && /^\/(?:music|audio)\?/u.test(link) ? A_MUSIC_VIEW.exec(link)?.[1] : undefined;
 
   if (listening !== undefined) {
     const view = readMusicView(decodeURIComponent(listening));

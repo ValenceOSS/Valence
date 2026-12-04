@@ -8,6 +8,9 @@ import { SettingRow } from '@ValenceUI/SettingRow';
 import { Switch } from '@ValenceUI/Switch';
 import {
   saveAudioDbKey,
+  saveLastFmKey,
+  saveYouTubeKey,
+  saveHardcoverKey,
   saveCatalogueKey,
   saveFetchesCatalogueTrailers,
   saveFetchesMusicDetails,
@@ -149,6 +152,39 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
           save={saveFanartKey}
           done={say('screens.adminArea.settingsPanel.fanartTvKeySaved')}
           failed={say('screens.adminArea.settingsPanel.theFanartTvKeyCouldNotBe')}
+          onSaved={reread}
+        />
+
+        <ServiceKeyRow
+          title={say('common.lastFm')}
+          about={say('screens.adminArea.onlineServicesCard.lastFmAbout')}
+          description={say('screens.adminArea.onlineServicesCard.lastFmDetail')}
+          isSet={settings?.hasLastFmKey ?? false}
+          save={saveLastFmKey}
+          done={say('screens.adminArea.onlineServicesCard.lastFmKeySaved')}
+          failed={say('screens.adminArea.onlineServicesCard.lastFmKeyCouldNotBeSaved')}
+          onSaved={reread}
+        />
+
+        <ServiceKeyRow
+          title={say('screens.adminArea.onlineServicesCard.youTube')}
+          about={say('screens.adminArea.onlineServicesCard.youTubeAbout')}
+          description={say('screens.adminArea.onlineServicesCard.youTubeDetail')}
+          isSet={settings?.hasYouTubeKey ?? false}
+          save={saveYouTubeKey}
+          done={say('screens.adminArea.onlineServicesCard.youTubeKeySaved')}
+          failed={say('screens.adminArea.onlineServicesCard.youTubeKeyCouldNotBeSaved')}
+          onSaved={reread}
+        />
+
+        <ServiceKeyRow
+          title={say('screens.adminArea.onlineServicesCard.hardcover')}
+          about={say('screens.adminArea.onlineServicesCard.hardcoverAbout')}
+          description={say('screens.adminArea.onlineServicesCard.hardcoverDetail')}
+          isSet={settings?.hasHardcoverKey ?? false}
+          save={saveHardcoverKey}
+          done={say('screens.adminArea.onlineServicesCard.hardcoverKeySaved')}
+          failed={say('screens.adminArea.onlineServicesCard.hardcoverKeyCouldNotBeSaved')}
           onSaved={reread}
         />
 

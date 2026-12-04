@@ -2,11 +2,12 @@ import { FormattedNumber } from '@ValenceUI/FormattedNumber';
 import { Rail } from '@ValenceUI/Rail';
 import { RevealItem } from '@ValenceUI/RevealItem';
 import { VirtualGrid } from '@ValenceUI/VirtualGrid';
+import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
 import type { MusicShelfProps } from './MusicShelf.types';
 
-const LEAST_TILE_WIDTH = 168;
+const TILE_WIDTHS: Record<MediaGridSize, number> = { small: 136, medium: 168, large: 224 };
 
-const TILE_HEIGHT = 230;
+const BENEATH_THE_TILE = 62;
 
 const GAP = 24;
 
@@ -21,16 +22,19 @@ const GAP = 24;
  *
  * @param heading - What the shelf holds.
  * @param layout - A rail to page through, or a grid to scroll down.
- * @param size - How big a rail's tiles are; large for pictures that carry their own words.
+ * @param size - How big a rail's tiles are: large, the same on every row of the music section,
+ *   unless a row asks for the smaller ones.
  * @param count - How many there are, where that is worth saying.
+ * @param gridSize - How big a grid's tiles are.
  * @param action - Anything to do with the whole shelf, beside its heading.
  * @param tiles - The tiles, each under the key it is known by.
  */
 const MusicShelf = ({
   heading,
   layout = 'rail',
-  size = 'regular',
+  size = 'large',
   count,
+  gridSize = 'medium',
   action,
   tiles,
 }: MusicShelfProps) => {
@@ -67,8 +71,8 @@ const MusicShelf = ({
 
       <VirtualGrid
         count={tiles.length}
-        leastCardWidth={LEAST_TILE_WIDTH}
-        rowHeight={TILE_HEIGHT}
+        leastCardWidth={TILE_WIDTHS[gridSize]}
+        rowHeight={TILE_WIDTHS[gridSize] + BENEATH_THE_TILE}
         gap={GAP}
         label={heading}
       >

@@ -11,13 +11,19 @@ import { say } from '@ValenceI18n/say';
  *
  * @param title - The album or artist.
  * @param onAsk - Told what was chosen, in the form the address knows it by.
+ * @param badge - A word over its picture, such as whether it is out yet.
+ * @param detail - A line beneath in place of who it is by and where it stands.
  */
-const AskableMusicTile = ({ title, onAsk }: AskableMusicTileProps) => (
+const AskableMusicTile = ({ title, onAsk, badge, detail }: AskableMusicTileProps) => (
   <MusicTile
     title={title.title}
-    detail={[title.subtitle, describeStanding(title.standing)?.label ?? null]
-      .filter((part) => part !== null)
-      .join(' · ')}
+    {...(badge === undefined ? {} : { badge })}
+    detail={
+      detail ??
+      [title.subtitle, describeStanding(title.standing)?.label ?? null]
+        .filter((part) => part !== null)
+        .join(' · ')
+    }
     shape={title.kind === 'artist' ? 'round' : 'square'}
     artwork={
       <MusicArtwork

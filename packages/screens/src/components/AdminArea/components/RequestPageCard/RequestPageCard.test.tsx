@@ -7,6 +7,7 @@ import { RequestPageCard } from './RequestPageCard';
 
 const saved = vi.hoisted(() => ({
   savePlaysCatalogueTrailers: vi.fn(() => Promise.resolve(true)),
+  saveShowsCalendar: vi.fn(() => Promise.resolve(true)),
 }));
 
 vi.mock('@ValenceClient/admin/fetchAdmin', () => saved);

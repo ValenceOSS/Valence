@@ -11,6 +11,7 @@ describe('readPartyInvitation', () => {
   });
 
   it('reads an invitation to listen along', () => {
+    expect(readPartyInvitation('/audio?party=p-2')).toEqual({ kind: 'listen', partyId: 'p-2' });
     expect(readPartyInvitation('/music?party=p-2')).toEqual({ kind: 'listen', partyId: 'p-2' });
   });
 

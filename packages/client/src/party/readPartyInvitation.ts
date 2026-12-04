@@ -1,6 +1,6 @@
 const TO_WATCH = /^\/watch\/([^/?#]+)\?(?:[^#]*&)?party=([^&#]+)/u;
 
-const TO_LISTEN = /^\/music\?(?:[^#]*&)?party=([^&#]+)/u;
+const TO_LISTEN = /^\/(?:music|audio)\?(?:[^#]*&)?party=([^&#]+)/u;
 
 type PartyInvitation =
   | { kind: 'watch'; partyId: string; mediaId: string }

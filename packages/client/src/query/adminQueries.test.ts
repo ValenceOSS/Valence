@@ -46,6 +46,7 @@ const reencodeReaders = vi.hoisted(() => ({ fetchReencodes: vi.fn(), fetchRendit
 const fetchPreTranscoding = vi.hoisted(() => vi.fn());
 const fetchEmailSetup = vi.hoisted(() => vi.fn());
 const access = vi.hoisted(() => ({ fetchLibraryAccess: vi.fn(), fetchExceptionsOn: vi.fn() }));
+const fetchSegmentMarkers = vi.hoisted(() => vi.fn());
 
 vi.mock('@ValenceClient/admin/fetchAdmin', () => admin);
 vi.mock('@ValenceClient/admin/fetchLogs', () => ({ fetchLogs }));
@@ -73,6 +74,7 @@ vi.mock('@ValenceClient/admin/fetchReencodes', () => reencodeReaders);
 vi.mock('@ValenceClient/admin/fetchPreTranscoding', () => ({ fetchPreTranscoding }));
 vi.mock('@ValenceClient/admin/fetchEmailSetup', () => ({ fetchEmailSetup }));
 vi.mock('@ValenceClient/admin/fetchLibraryAccess', () => access);
+vi.mock('@ValenceClient/admin/fetchSegmentMarkers', () => ({ fetchSegmentMarkers }));
 
 const aCache = (): QueryClient =>
   new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } });
@@ -458,5 +460,12 @@ describe('adminQueries', () => {
 
   it('reads no books where there are no book libraries', () => {
     expect(adminQueries.books([]).enabled).toBe(false);
+  });
+
+  it('reads what was detected and set by hand for a file’s stretches', async () => {
+    fetchSegmentMarkers.mockResolvedValue([]);
+
+    await expect(aCache().fetchQuery(adminQueries.segmentMarkers('file'))).resolves.toEqual([]);
+    expect(fetchSegmentMarkers).toHaveBeenCalledWith('file');
   });
 });

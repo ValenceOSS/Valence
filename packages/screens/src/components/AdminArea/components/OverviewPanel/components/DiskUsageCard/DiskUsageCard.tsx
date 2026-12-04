@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   BookOpen as BookOpenIcon,
+  Headphones as HeadphonesIcon,
   File as FileIcon,
   Film as FilmIcon,
   HardDrive as HardDriveIcon,
@@ -34,6 +35,7 @@ const COLOURS = {
   anime: 'var(--color-danger)',
   music: 'var(--color-highlight)',
   books: 'var(--color-busy)',
+  audiobooks: 'var(--color-inbound)',
   valence: 'var(--color-text)',
   else: 'var(--color-text-muted)',
   free: 'var(--color-border)',
@@ -45,6 +47,7 @@ const ICONS = {
   anime: SparklesIcon,
   music: MusicIcon,
   books: BookOpenIcon,
+  audiobooks: HeadphonesIcon,
   valence: LayersIcon,
   else: FileIcon,
   free: HardDriveIcon,

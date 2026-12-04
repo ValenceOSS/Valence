@@ -29,6 +29,7 @@ import { fetchTheirActivity } from '@ValenceClient/admin/fetchTheirActivity';
 import { fetchTheirLibraries } from '@ValenceClient/admin/fetchTheirLibraries';
 import { fetchAlbums } from '@ValenceClient/music/fetchMusic';
 import { fetchBooks } from '@ValenceClient/books/fetchBooks';
+import { fetchSegmentMarkers } from '@ValenceClient/admin/fetchSegmentMarkers';
 import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/react-query';
 import {
   fetchAdminOverview,
@@ -610,6 +611,18 @@ const libraryFolder = (path: string | null) =>
   });
 
 /**
+ * What detection found and what was set by hand for each kind of stretch of a file.
+ *
+ * @param mediaId - The file.
+ * @returns The query.
+ */
+const segmentMarkers = (mediaId: string) =>
+  queryOptions({
+    queryKey: [...ADMIN, 'segmentMarkers', mediaId],
+    queryFn: () => fetchSegmentMarkers(mediaId),
+  });
+
+/**
  * Where each of some library files came from and whether it is linked to a download now.
  *
  * @param paths - The files.
@@ -1071,6 +1084,7 @@ const adminQueries = {
   albums,
   books,
   shares,
+  segmentMarkers,
   key: ADMIN,
 };
 

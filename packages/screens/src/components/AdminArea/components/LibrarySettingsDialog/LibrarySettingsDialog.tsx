@@ -1,3 +1,5 @@
+import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
 import type { HigherProfileAsks } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
@@ -177,7 +179,11 @@ const LibrarySettingsDialog = ({
       const defaultAudioLanguage = selected === NONE_ID ? null : selected;
       const changed = defaultAudioLanguage !== (library.defaultAudioLanguage ?? null);
       const updated = await updateLibrary(library.id, {
-        ...(kind !== library.kind && isEpisodicKind(kind) ? { kind } : {}),
+        ...(kind !== library.kind &&
+        mayBecomeKind(library.kind, kind) &&
+        (kind === 'shows' || kind === 'anime' || kind === 'books' || kind === 'audiobooks')
+          ? { kind }
+          : {}),
         defaultAudioLanguage,
         filesAtOnce: atOnce === SERVER_ID ? null : Number.parseInt(atOnce, 10),
         takesRequests,
@@ -252,6 +258,49 @@ const LibrarySettingsDialog = ({
       {confirming === null ? (
         <>
           <DialogContent className="flex flex-col gap-6">
+            {isBookKind(library.kind) ? (
+              <fieldset className="flex flex-col gap-2">
+                <legend className="text-sm font-medium text-text">{say('common.holds')}</legend>
+
+                <p className="text-xs text-text-muted">
+                  {say('screens.adminArea.librarySettingsDialog.audiobookLibrariesAreListenedTo')}
+                </p>
+
+                <OptionMenu
+                  label={say('common.holds')}
+                  groups={[
+                    {
+                      name: say('common.holds'),
+                      selectedId: holds ?? library.kind,
+                      onSelect: (chosen) => {
+                        setHolds(chosen === 'audiobooks' ? 'audiobooks' : 'books');
+                      },
+                      options: [
+                        { id: 'books', label: say('common.books') },
+                        {
+                          id: 'audiobooks',
+                          label: say('screens.adminArea.cataloguePanel.audiobooks'),
+                        },
+                      ],
+                    },
+                  ]}
+                  trigger={
+                    <>
+                      <span className="truncate">
+                        {(holds ?? library.kind) === 'audiobooks'
+                          ? say('screens.adminArea.cataloguePanel.audiobooks')
+                          : say('common.books')}
+                      </span>
+                      <Icon of={ChevronsUpDownIcon} size={15} tone="muted" className="shrink-0" />
+                    </>
+                  }
+                  triggerShape="field"
+                  align="start"
+                  matchTriggerWidth
+                />
+              </fieldset>
+            ) : null}
+
             {isEpisodicKind(library.kind) ? (
               <fieldset className="flex flex-col gap-2">
                 <legend className="text-sm font-medium text-text">{say('common.holds')}</legend>
@@ -305,7 +354,7 @@ const LibrarySettingsDialog = ({
               </fieldset>
             ) : null}
 
-            {library.kind === 'music' || library.kind === 'books' ? null : (
+            {library.kind === 'music' || isBookKind(library.kind) ? null : (
               <fieldset className="flex flex-col gap-2">
                 <legend className="text-sm font-medium text-text">
                   {say('screens.adminArea.librarySettingsDialog.metadataLanguage')}

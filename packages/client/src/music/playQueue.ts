@@ -3,7 +3,7 @@ import type { MusicTrack } from '@ValenceContracts/schemas/Music';
 type RepeatMode = 'off' | 'all' | 'one';
 
 type QueueSource = {
-  kind: 'album' | 'artist' | 'playlist' | 'liked' | 'search' | 'tracks';
+  kind: 'album' | 'artist' | 'playlist' | 'liked' | 'search' | 'tracks' | 'radio';
   id: string | null;
   name: string;
 };

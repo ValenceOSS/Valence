@@ -79,7 +79,7 @@ describe('ListeningPartyPanel', () => {
     });
 
     expect(screen.getByText(/Dan/)).toBeInTheDocument();
-    expect(screen.getByText(/\/music\?party=p1/)).toBeInTheDocument();
+    expect(screen.getByText(/\/audio\?party=p1/)).toBeInTheDocument();
   });
 
   it('leaves the party', async () => {

@@ -1,6 +1,6 @@
 import { askersOf } from '@ValenceContracts/functions/askersOf';
 import { nameKey } from '@ValenceServer/music/nameKey';
-import { DEEZER_ID_PREFIX } from '@ValenceServer/requests/catalogue/DEEZER_ID_PREFIX';
+import { isNamedTitleId } from '@ValenceServer/requests/catalogue/isNamedTitleId';
 import type { CatalogueStanding, CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { UnstoodTitle } from '@ValenceServer/requests/catalogue/UnstoodTitle';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
@@ -37,7 +37,7 @@ const bookKey = (title: string, author: string | null): string =>
 
 /**
  * Whether a request is for a title: a film or series by its TMDB id, a book by its Open Library id,
- * an artist or album by its MusicBrainz id — or, for one known only from Deezer's charts, by its
+ * an artist or album by its MusicBrainz id — or, for one known only from a chart, by its
  * name.
  *
  * @param request - The request.
@@ -57,7 +57,7 @@ const isFor = (request: MediaRequest, title: UnstoodTitle): boolean => {
     return request.openLibraryId?.toString() === title.id;
   }
 
-  if (!title.id.startsWith(DEEZER_ID_PREFIX)) {
+  if (!isNamedTitleId(title.id)) {
     return request.musicBrainzId === title.id;
   }
 
@@ -71,7 +71,7 @@ const isFor = (request: MediaRequest, title: UnstoodTitle): boolean => {
  * on a linked server, with which, so nobody asks for what they can already watch — though they may
  * still want a copy here; asked for, with where the request has got to and everybody who asked; or
  * there to be asked for.
- * A title known only from Deezer's charts is found by its name, having no MusicBrainz id to be
+ * A title known only from a chart is found by its name, having no MusicBrainz id to be
  * found by.
  *
  * @param titles - The titles.
@@ -86,10 +86,10 @@ const standTitles = async (
 ): Promise<CatalogueTitle[]> => {
   const idsOf = (kind: UnstoodTitle['kind'], isNamed: boolean) =>
     titles
-      .filter((title) => title.kind === kind && title.id.startsWith(DEEZER_ID_PREFIX) === isNamed)
+      .filter((title) => title.kind === kind && isNamedTitleId(title.id) === isNamed)
       .map((title) => title.id);
   const namedOf = (kind: UnstoodTitle['kind']) =>
-    titles.filter((title) => title.kind === kind && title.id.startsWith(DEEZER_ID_PREFIX));
+    titles.filter((title) => title.kind === kind && isNamedTitleId(title.id));
   const [films, series, artists, albums, artistsNamed, albumsNamed, books, elsewhere] =
     await Promise.all([
       lookup.films(idsOf('film', false)),
@@ -107,7 +107,7 @@ const standTitles = async (
     ]);
 
   const inLibrary = (title: UnstoodTitle): string | undefined => {
-    const isNamed = title.id.startsWith(DEEZER_ID_PREFIX);
+    const isNamed = isNamedTitleId(title.id);
 
     switch (title.kind) {
       case 'book':

@@ -14,15 +14,17 @@ vi.mock('@ValenceClient/music/theMusicPlayer', () => ({
 
 let fake = aFakeMusicPlayer();
 
-const MIX: MusicMixSummary = {
+const MIX = {
   id: 'decade-2020',
   kind: 'decade',
   title: '2020s Mix',
   detail: 'Music from the 2020s',
   trackCount: 1,
+  ownedCount: 1,
   coverAlbumIds: [],
+  coverUrls: [],
   faces: [],
-};
+} satisfies MusicMixSummary;
 
 beforeEach(() => {
   fake = aFakeMusicPlayer();

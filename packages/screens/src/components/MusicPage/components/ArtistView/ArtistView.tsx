@@ -40,6 +40,7 @@ import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
+import { ArtistDiscography } from '@ValenceScreens/components/MusicPage/components/ArtistView/components/ArtistDiscography/ArtistDiscography';
 import { ArtistStory } from '@ValenceScreens/components/MusicPage/components/ArtistView/components/ArtistStory/ArtistStory';
 import type { ArtistViewProps } from './ArtistView.types';
 import { say } from '@ValenceI18n/say';
@@ -48,7 +49,9 @@ import { sayCount } from '@ValenceI18n/sayCount';
 /**
  * An artist's page: their picture, a button to follow them, the songs of theirs this household
  * likes most, every album of theirs, and the ones they turn up on as a guest — which is what
- * crediting each track's artists separately is for.
+ * crediting each track's artists separately is for. Where MusicBrainz knows the artist, the head
+ * says how many of their albums the library holds, and the albums can be widened to everything they
+ * have put out, the missing ones dimmed and there to ask for.
  *
  * @param artistId - The artist.
  */
@@ -60,6 +63,10 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
   });
   const { player } = useMusicPlayer();
   const [following, setFollowing] = useState<boolean | null>(null);
+  const [isWhole, setIsWhole] = useState(false);
+  const discography = useQuery(musicQueries.discography(artistId));
+  const releases = discography.data?.releases ?? [];
+  const albumsOut = releases.filter((release) => release.type === 'album');
   const [isMerging, setIsMerging] = useState(false);
   const [isMatching, setIsMatching] = useState(false);
   const { open } = useMusicNavigation();
@@ -118,8 +125,13 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
         }
         details={
           <span>
-            {sayCount('common.count.albums', artist.albumCount)} ·{' '}
-            {sayCount('common.count.songs', artist.trackCount)}
+            {albumsOut.length === 0
+              ? sayCount('common.count.albums', artist.albumCount)
+              : say('common.ownedOfAlbumsInYourLibrary', {
+                  owned: albumsOut.filter((release) => release.albumId !== null).length.toString(),
+                  count: albumsOut.length.toString(),
+                })}{' '}
+            · {sayCount('common.count.songs', artist.trackCount)}
           </span>
         }
         actions={
@@ -218,18 +230,42 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
           </section>
         )}
 
-        <AlbumShelf
-          heading={say('common.albums')}
-          albums={albums}
-          detailOf={(album) =>
-            [
-              album.year?.toString(),
-              album.isCompilation ? say('common.compilation') : say('common.album'),
-            ]
-              .filter((part) => part !== undefined)
-              .join(' · ')
-          }
-        />
+        {isWhole && releases.length > 0 ? (
+          <ArtistDiscography
+            releases={releases}
+            onLibraryOnly={() => {
+              setIsWhole(false);
+            }}
+          />
+        ) : (
+          <AlbumShelf
+            heading={say('common.albums')}
+            albums={albums}
+            detailOf={(album) =>
+              [
+                album.year?.toString(),
+                album.isCompilation ? say('common.compilation') : say('common.album'),
+              ]
+                .filter((part) => part !== undefined)
+                .join(' · ')
+            }
+            {...(releases.length === 0
+              ? {}
+              : {
+                  action: (
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => {
+                        setIsWhole(true);
+                      }}
+                    >
+                      {say('common.fullDiscography')}
+                    </Button>
+                  ),
+                })}
+          />
+        )}
 
         <AlbumShelf heading={say('common.appearsOn')} albums={appearsOn} />
 

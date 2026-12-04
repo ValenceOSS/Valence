@@ -14,10 +14,12 @@ const NO_DISCOVERY: Discovery = {
   aboutBook: () => Promise.resolve(null),
   describeBook: () => Promise.resolve(null),
   charts: () => Promise.resolve({ albums: [], artists: [] }),
+  musicReleases: () => Promise.resolve([]),
   describeTitle: () => Promise.resolve(null),
   describeMusic: () => Promise.resolve(null),
   describeAppleAlbum: () => Promise.resolve(null),
   findOnMusicBrainz: () => Promise.resolve(null),
+  findAppleOnMusicBrainz: () => Promise.resolve(null),
   lookup: {
     films: NOTHING_FOUND,
     series: NOTHING_FOUND,

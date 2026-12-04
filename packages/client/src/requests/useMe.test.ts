@@ -25,6 +25,7 @@ const KID: ViewerProfile = {
   discordPresence: DEFAULT_DISCORD_PRESENCE,
   prefersBestCopy: false,
   showsSeasonalRows: true,
+  skipsIntros: false,
   language: null,
   isOwner: false,
   hasPin: false,
