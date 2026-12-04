@@ -1071,6 +1071,7 @@ const ENGLISH = {
   'common.install': 'Install',
   'common.inSync': 'In sync',
   'common.inTheLibrary': 'In the library',
+  'common.introSkipped': 'Intro skipped',
   'common.inYourLibrary': 'In your library',
   'common.iPad': 'iPad',
   'common.iPhone': 'iPhone',
@@ -1816,6 +1817,7 @@ const ENGLISH = {
   'common.watching': 'Watching',
   'common.watchingOnAddress': 'Watching on {address}',
   'common.watchOnName': 'Watch on {name}',
+  'common.watchTheIntro': 'Watch the intro',
   'common.watchTheTrailer': 'Watch the trailer',
   'common.watchTheVideo': 'Watch music video',
   'common.webhooks': 'Webhooks',
@@ -3503,6 +3505,8 @@ const ENGLISH = {
   'screens.accountArea.profileSettings.followingTheMachineUsesWhateverYour':
     'System uses your device’s motion setting. Reduced cuts animation in Valence only.',
   'screens.accountArea.profileSettings.hls': 'HLS',
+  'screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro':
+    'Jumps past an episode’s intro as it starts, wherever you watch. In a watch party, the host’s choice counts for everyone.',
   'screens.accountArea.profileSettings.keptOnThisDeviceRatherThan':
     'Saved on this device, not your account, and applied immediately.',
   'screens.accountArea.profileSettings.languageFollowsThisProfile':
@@ -3518,6 +3522,7 @@ const ENGLISH = {
   'screens.accountArea.profileSettings.showsChristmasFilmsOnTheHomePage':
     'Shows Christmas films on the home page from November to Boxing Day, and Halloween films through October.',
   'screens.accountArea.profileSettings.showWhatIAmPlayingOn': 'Show what I’m playing on Discord',
+  'screens.accountArea.profileSettings.skipIntrosAutomatically': 'Skip intros automatically',
   'screens.accountArea.profileSettings.streamingFormat': 'Streaming format',
   'screens.accountArea.profileSettings.theBackgroundBehindYourInitialAnd':
     'The background behind your initial and the tint on your illustrated avatar.',

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { usePartyPlayback } from './usePartyPlayback';
 import { aWatchParty } from '@ValenceClient/testing/aWatchParty';
 import { aWatchPartyState } from '@ValenceClient/testing/aWatchPartyState';
+import { aPartyMember } from '@ValenceClient/testing/aPartyMember';
 import type { WatchPartyState } from './useWatchParty';
 import type { WatchParty } from '@ValenceContracts/schemas/WatchParty';
 
@@ -52,6 +53,34 @@ describe('usePartyPlayback', () => {
     expect(
       renderHook(() => usePartyPlayback(following, 'film-1')).result.current?.isTimekeeper,
     ).toBe(false);
+  });
+
+  it('says whether this client is the host of the party', () => {
+    const hosting = aWatchPartyState({
+      party: aWatchParty({ members: [aPartyMember({ connectionId: 'me', role: 'host' })] }),
+      meConnectionId: 'me',
+    });
+    const guesting = aWatchPartyState({
+      party: aWatchParty({
+        members: [
+          aPartyMember({ connectionId: 'someone-else', role: 'host' }),
+          aPartyMember({ connectionId: 'me', role: 'coHost' }),
+        ],
+      }),
+      meConnectionId: 'me',
+    });
+    const unnamed = aWatchPartyState({
+      party: aWatchParty({ members: [aPartyMember({ connectionId: 'me', role: 'host' })] }),
+      meConnectionId: null,
+    });
+
+    expect(renderHook(() => usePartyPlayback(hosting, 'film-1')).result.current?.isHost).toBe(true);
+    expect(renderHook(() => usePartyPlayback(guesting, 'film-1')).result.current?.isHost).toBe(
+      false,
+    );
+    expect(renderHook(() => usePartyPlayback(unnamed, 'film-1')).result.current?.isHost).toBe(
+      false,
+    );
   });
 
   it('hands nothing for a party listening to music, or none', () => {

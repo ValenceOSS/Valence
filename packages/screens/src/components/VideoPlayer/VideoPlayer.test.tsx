@@ -4022,6 +4022,7 @@ describe('when the player is in a watch party', () => {
       jitterMs: 0,
       isPlaying: true,
       isTimekeeper: false,
+      isHost: false,
       isHeld: false,
       waitingFor: [],
       members: 2,

@@ -5147,6 +5147,11 @@
     "context": "Where a title stands, on the web, the phone and the television: it is already in the server's library, for anybody in the household. Shown on request cards, search results and the discover page, in the season standing names in the requests, and in the ask page of the television app."
   },
   {
+    "handler": "common.introSkipped",
+    "text": "Intro skipped",
+    "context": "A short notice over the video player, on the web, the phone and the television, when the player jumped past an episode's intro by itself because the profile chose to skip intros automatically."
+  },
+  {
     "handler": "common.inYourLibrary",
     "text": "In your library",
     "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: a badge on a book already on the server."
@@ -8738,6 +8743,11 @@
     "handler": "common.watchOnName",
     "text": "Oglądaj na {name}",
     "context": "Button opening a title a linked Valence server already has, rather than asking for a copy here. {name} is that server."
+  },
+  {
+    "handler": "common.watchTheIntro",
+    "text": "Watch the intro",
+    "context": "A button beside the Intro skipped notice in the video player. Pressing it goes back to the start of the intro that was just skipped automatically."
   },
   {
     "handler": "common.watchTheTrailer",
@@ -15055,6 +15065,11 @@
     "context": "A choice of streaming format: Apple's HTTP Live Streaming. A technical name, usually left untranslated."
   },
   {
+    "handler": "screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro",
+    "text": "Jumps past an episode’s intro as it starts, wherever you watch. In a watch party, the host’s choice counts for everyone.",
+    "context": "The description under the Skip intros automatically profile setting."
+  },
+  {
     "handler": "screens.accountArea.profileSettings.keptOnThisDeviceRatherThan",
     "text": "Zapisywane na tym urządzeniu, a nie na koncie, i stosowane od razu.",
     "context": "The description of a setting row in the profile settings in the account area."
@@ -15103,6 +15118,11 @@
     "handler": "screens.accountArea.profileSettings.showWhatIAmPlayingOn",
     "text": "Pokazuj, co odtwarzam, na Discordzie",
     "context": "The label of a switch in the profile settings in the account area."
+  },
+  {
+    "handler": "screens.accountArea.profileSettings.skipIntrosAutomatically",
+    "text": "Skip intros automatically",
+    "context": "Profile setting, on the web, the desktop app, the phone and the television: the player jumps past an episode's intro by itself instead of offering Skip Intro."
   },
   {
     "handler": "screens.accountArea.profileSettings.streamingFormat",

@@ -76,6 +76,7 @@ const aParty = (change: Partial<PartyPlayback> = {}): PartyPlayback => ({
   jitterMs: 0,
   isPlaying: true,
   isTimekeeper: false,
+  isHost: false,
   isHeld: false,
   waitingFor: [],
   members: 2,
