@@ -40985,6 +40985,21 @@
     "context": "Why a music file was skipped while scanning, with the reader's own reason. Shown with the scan's issues on the admin area's jobs page."
   },
   {
+    "handler": "server.music.couldNotReadTrackForItHasNoLength",
+    "text": "Diese Datei konnte nicht als Titel gelesen werden: ihr Ton hat keine Länge.",
+    "context": "Why a music scan left a file out: its sound has no length."
+  },
+  {
+    "handler": "server.music.couldNotReadTrackForItHasNoSound",
+    "text": "Diese Datei konnte nicht als Titel gelesen werden: sie enthält keinen Ton.",
+    "context": "Why a music scan left a file out: the file holds no sound."
+  },
+  {
+    "handler": "server.music.couldNotReadTrackForItsSoundIsUnknown",
+    "text": "Diese Datei konnte nicht als Titel gelesen werden: Valence erkennt den Ton in dieser {container}-Datei nicht.",
+    "context": "Why a music scan left a file out: its sound is in a format Valence cannot name. {container} is the kind of file it is, such as FLAC or M4A, as the file says."
+  },
+  {
     "handler": "server.music.mixes.artistRadio",
     "text": "{artist} Radio",
     "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The name of the mix of one artist the profile plays most and artists like them. {artist} is the artist."

@@ -1,3 +1,4 @@
+import { saying } from '@ValenceI18n/saying';
 import { describe, expect, it, vi } from 'vitest';
 import { scanMusicLibrary } from './scanMusicLibrary';
 import type {
@@ -774,6 +775,27 @@ describe('scanMusicLibrary', () => {
         values: { reason: 'Unexpected end of the ID3 tag' },
       }),
     );
+  });
+
+  it('records why the reader said a file is not a track, as it said it', async () => {
+    const onProblem = vi.fn();
+    const { store } = memoryStore();
+    const why = saying('server.music.couldNotReadTrackForItHasNoSound');
+
+    await scanMusicLibrary({
+      libraryId: 'lib',
+      root: '/music',
+      store,
+      artwork: keptArtwork(),
+      files: filesWith(
+        [fileAt('/music/silent.flac')],
+        {},
+        { readTags: () => Promise.resolve(why) },
+      ),
+      onProblem,
+    });
+
+    expect(onProblem).toHaveBeenCalledWith('/music/silent.flac', why);
   });
 
   it('says why the reader could not read a track, where it gave no error to read', async () => {

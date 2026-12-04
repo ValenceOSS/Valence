@@ -10362,6 +10362,12 @@ const ENGLISH = {
   'server.music.couldNotKeepTrack': 'The file was read but couldn’t be saved: {reason}',
   'server.music.couldNotReadTrack': 'Couldn’t read this file as a track.',
   'server.music.couldNotReadTrackBecause': 'Couldn’t read this file as a track: {reason}',
+  'server.music.couldNotReadTrackForItHasNoLength':
+    'Couldn’t read this file as a track: its sound has no length.',
+  'server.music.couldNotReadTrackForItHasNoSound':
+    'Couldn’t read this file as a track: there’s no sound in it.',
+  'server.music.couldNotReadTrackForItsSoundIsUnknown':
+    'Couldn’t read this file as a track: Valence doesn’t recognise the sound in this {container} file.',
   'server.music.mixes.artistRadio': '{artist} Radio',
   'server.music.mixes.blend': 'Blend with {name}',
   'server.music.mixes.blendDetail': 'What you and {name} play most',

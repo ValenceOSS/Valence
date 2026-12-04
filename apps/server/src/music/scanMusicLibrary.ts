@@ -35,7 +35,7 @@ type ArtworkSource = { picture: TrackPicture } | { path: string } | { bytes: Uin
 
 type MusicFileSystem = {
   listFiles: (root: string) => Promise<ScanFindings>;
-  readTags: (path: string) => Promise<TrackTags | null>;
+  readTags: (path: string) => Promise<TrackTags | Said | null>;
   readSidecarLyrics: (path: string) => Promise<string | null>;
   findFolderArt: (folder: string) => Promise<string | null>;
   findArtistImage: (albumFolder: string) => Promise<string | null>;
@@ -262,24 +262,15 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
     processed += 1;
     onProgress?.(processed, changed.length);
 
-    let read: { tags: TrackTags | null; why: string | null };
+    const tags = await files.readTags(file.path).catch((error: Error | string) =>
+      saying('server.music.couldNotReadTrackBecause', {
+        reason: typeof error === 'string' ? error : error.message,
+      }),
+    );
 
-    try {
-      read = { tags: await files.readTags(file.path), why: null };
-    } catch (error) {
-      read = { tags: null, why: error instanceof Error ? error.message : String(error) };
-    }
-
-    const { tags } = read;
-
-    if (tags === null) {
+    if (tags === null || 'code' in tags) {
       failed += 1;
-      onProblem?.(
-        file.path,
-        read.why === null
-          ? saying('server.music.couldNotReadTrack')
-          : saying('server.music.couldNotReadTrackBecause', { reason: read.why }),
-      );
+      onProblem?.(file.path, tags ?? saying('server.music.couldNotReadTrack'));
 
       continue;
     }
