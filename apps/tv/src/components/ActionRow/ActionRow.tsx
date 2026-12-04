@@ -17,6 +17,7 @@ const ICON_SIZE = 30;
  *
  * @param label - What pressing it does.
  * @param detail - A quieter word after the label, where there is more to say about it.
+ * @param note - A quieter line or two beneath the label, such as what a programme is about.
  * @param icon - What leads the line, or nothing for a line that keeps its place in a list beside
  *   lines that have one.
  * @param face - Somebody's face to lead the line in place of an icon, for a line about a person.
@@ -28,6 +29,7 @@ const ICON_SIZE = 30;
 const ActionRow = ({
   label,
   detail,
+  note,
   icon,
   face,
   onPress,
@@ -55,9 +57,23 @@ const ActionRow = ({
               <Icon of={icon} colour={ink} size={ICON_SIZE} />
             ))}
 
-          <Text numberOfLines={1} style={[styles.label, { color: ink }]}>
-            {label}
-          </Text>
+          {note === undefined ? (
+            <Text numberOfLines={1} style={[styles.label, { color: ink }]}>
+              {label}
+            </Text>
+          ) : (
+            <View style={styles.lines}>
+              <Text numberOfLines={1} style={[styles.labelLine, { color: ink }]}>
+                {label}
+              </Text>
+              <Text
+                numberOfLines={2}
+                style={[styles.note, { color: isFocused ? ink : tokens.colours.muted }]}
+              >
+                {note}
+              </Text>
+            </View>
+          )}
 
           {detail === undefined ? null : (
             <Text
@@ -92,6 +108,9 @@ const styles = StyleSheet.create({
   focused: { backgroundColor: '#ffffff', borderRadius: tokens.radii.sm },
   disabled: { opacity: 0.5 },
   label: { fontFamily: FONT_FAMILIES.sans, flex: 1, fontSize: tokens.type.body, fontWeight: '500' },
+  lines: { flex: 1, gap: 2 },
+  labelLine: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: '500' },
+  note: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small },
   detail: { fontFamily: FONT_FAMILIES.sans, flexShrink: 1, fontSize: tokens.type.small },
   blank: { width: ICON_SIZE, height: ICON_SIZE },
 });

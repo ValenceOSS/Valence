@@ -195,6 +195,60 @@ describe('createTranscoderClient', () => {
     ).resolves.toStrictEqual({ id: null, others: 2 });
   });
 
+  it('says how many streams the provider allows and what the viewer is leaving, where known', async () => {
+    const bodies: (string | undefined)[] = [];
+    const client = createTranscoderClient({
+      baseUrl: 'http://127.0.0.1:8477',
+      fetchImpl: (_url, init) => {
+        bodies.push(typeof init?.body === 'string' ? init.body : undefined);
+
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          headers: { get: () => null },
+          json: () => Promise.resolve({ id: null, others: 0 }),
+          arrayBuffer: () => Promise.resolve(new ArrayBuffer(0)),
+        });
+      },
+    });
+
+    await client.joinLive?.('http://a.example/2.ts', 1, 'http://a.example/1.ts');
+    await client.joinLive?.('http://a.example/2.ts');
+
+    expect(bodies).toStrictEqual([
+      '{"address":"http://a.example/2.ts","roomFor":1,"leaving":"http://a.example/1.ts"}',
+      '{"address":"http://a.example/2.ts"}',
+    ]);
+  });
+
+  it('asks for every segment of a recording to be kept', async () => {
+    const bodies: (string | undefined)[] = [];
+    const client = createTranscoderClient({
+      baseUrl: 'http://127.0.0.1:8477',
+      fetchImpl: (_url, init) => {
+        bodies.push(typeof init?.body === 'string' ? init.body : undefined);
+
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          headers: { get: () => null },
+          json: () => Promise.resolve({ id: '5933577e48c1f086e38fc370' }),
+          arrayBuffer: () => Promise.resolve(new ArrayBuffer(0)),
+        });
+      },
+    });
+
+    await expect(
+      client.startLive?.('http://a.example/timeshift/u/p/60/2026-12-04:09-00/1.ts', {
+        userAgent: null,
+        referrer: null,
+        proxy: null,
+        keepsEverything: true,
+      }),
+    ).resolves.toBe('5933577e48c1f086e38fc370');
+    expect(bodies[0]).toContain('"keepsEverything":true');
+  });
+
   it('says nothing of what is playing where an older media service cannot join', async () => {
     const client = createTranscoderClient({
       baseUrl: 'http://127.0.0.1:8477',

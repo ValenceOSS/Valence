@@ -575,6 +575,13 @@
       "when": 1796418948440,
       "tag": "0081_segments_kept_by_source",
       "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "5",
+      "when": 1796427006782,
+      "tag": "0082_live_tv_keeps_xtream_accounts",
+      "breakpoints": true
     }
   ]
 }

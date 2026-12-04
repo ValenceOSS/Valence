@@ -1,7 +1,10 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { EditLiveSourceDialog } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/EditLiveSourceDialog/EditLiveSourceDialog';
+import { XTREAM_USER_AGENTS } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamUserAgentField/XTREAM_USER_AGENTS';
+import { aboutQueries } from '@ValenceClient/query/aboutQueries';
 import type { LiveSource } from '@ValenceContracts/schemas/LiveTv';
 
 const changeLiveSource = vi.hoisted(() => vi.fn());
@@ -19,15 +22,39 @@ const SOURCE: LiveSource = {
   channelCount: 12,
   refreshedAt: null,
   problem: null,
+  username: null,
+  categoryIds: null,
+  account: null,
+  userAgent: null,
+  streamFormat: null,
 };
 
 const PLAYLIST_FILE: LiveSource = { ...SOURCE, kind: 'playlistFile', address: null };
+
+const XTREAM: LiveSource = {
+  ...SOURCE,
+  name: 'Provider',
+  kind: 'xtream',
+  address: 'http://line.example.com',
+  username: 'someone',
+  categoryIds: ['1'],
+  account: { status: 'active', expiresAt: null, maxConnections: 2, activeConnections: null },
+  streamFormat: 'ts',
+};
 
 const drawn = (source: LiveSource) => {
   const onClose = vi.fn();
   const onChanged = vi.fn();
 
-  render(<EditLiveSourceDialog source={source} onClose={onClose} onChanged={onChanged} />);
+  const cache = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } });
+
+  cache.setQueryData(aboutQueries.server().queryKey, { version: '1.4.0', features: [] });
+
+  render(
+    <QueryClientProvider client={cache}>
+      <EditLiveSourceDialog source={source} onClose={onClose} onChanged={onChanged} />
+    </QueryClientProvider>,
+  );
 
   return { onClose, onChanged };
 };
@@ -98,5 +125,96 @@ describe('EditLiveSourceDialog', () => {
 
     expect(screen.queryByRole('textbox', { name: /address/ })).not.toBeInTheDocument();
     expect(screen.getByText('Its channels are read again from the new file.')).toBeInTheDocument();
+  });
+
+  it('shows an Xtream source’s username, never its password, and keeps the password left empty', async () => {
+    changeLiveSource.mockResolvedValue({ value: XTREAM, refusal: null });
+    drawn(XTREAM);
+
+    expect(screen.getByRole('textbox', { name: 'Username' })).toHaveValue('someone');
+    expect(screen.getByLabelText('Password')).toHaveValue('');
+
+    await userEvent.clear(screen.getByRole('textbox', { name: 'Username' }));
+    await userEvent.type(screen.getByRole('textbox', { name: 'Username' }), 'another');
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => {
+      expect(changeLiveSource).toHaveBeenCalledWith(XTREAM.id, { username: 'another' });
+    });
+  });
+
+  it('sends a new password once one is typed', async () => {
+    changeLiveSource.mockResolvedValue({ value: XTREAM, refusal: null });
+    drawn(XTREAM);
+
+    await userEvent.type(screen.getByLabelText('Password'), 'new secret');
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => {
+      expect(changeLiveSource).toHaveBeenCalledWith(XTREAM.id, { password: 'new secret' });
+    });
+  });
+
+  it('sends VLC’s user agent and the other stream format once they are chosen', async () => {
+    changeLiveSource.mockResolvedValue({ value: XTREAM, refusal: null });
+    drawn(XTREAM);
+
+    expect(screen.getByRole('button', { name: 'User agent' })).toHaveTextContent('Valence/1.4.0');
+
+    await userEvent.click(screen.getByRole('button', { name: 'User agent' }));
+    expect(await screen.findByText(XTREAM_USER_AGENTS.vlc)).toBeInTheDocument();
+
+    await userEvent.click(await screen.findByRole('menuitemradio', { name: /^VLC/u }));
+
+    expect(screen.getByRole('button', { name: 'User agent' })).toHaveTextContent(
+      XTREAM_USER_AGENTS.vlc,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'HLS' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => {
+      expect(changeLiveSource).toHaveBeenCalledWith(XTREAM.id, {
+        userAgent: XTREAM_USER_AGENTS.vlc,
+        streamFormat: 'hls',
+      });
+    });
+  });
+
+  it('sends a user agent typed in once Custom is chosen', async () => {
+    changeLiveSource.mockResolvedValue({ value: XTREAM, refusal: null });
+    drawn(XTREAM);
+
+    expect(screen.queryByLabelText('User agent to send')).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'User agent' }));
+    await userEvent.click(await screen.findByRole('menuitemradio', { name: /^Custom/u }));
+    await userEvent.type(screen.getByLabelText('User agent to send'), 'SomePlayer/1.0');
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => {
+      expect(changeLiveSource).toHaveBeenCalledWith(XTREAM.id, { userAgent: 'SomePlayer/1.0' });
+    });
+  });
+
+  it('shows a user agent of the source’s own as Custom, and goes back to Valence’s', async () => {
+    changeLiveSource.mockResolvedValue({ value: XTREAM, refusal: null });
+    drawn({ ...XTREAM, userAgent: 'SomePlayer/1.0' });
+
+    expect(screen.getByLabelText('User agent to send')).toHaveValue('SomePlayer/1.0');
+
+    await userEvent.click(screen.getByRole('button', { name: 'User agent' }));
+    await userEvent.click(await screen.findByRole('menuitemradio', { name: /^Valence/u }));
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => {
+      expect(changeLiveSource).toHaveBeenCalledWith(XTREAM.id, { userAgent: null });
+    });
+  });
+
+  it('offers no user agent or stream format for a source that is not Xtream', () => {
+    drawn(SOURCE);
+
+    expect(screen.queryByLabelText('User agent')).not.toBeInTheDocument();
   });
 });

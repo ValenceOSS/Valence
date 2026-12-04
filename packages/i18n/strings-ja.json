@@ -1015,6 +1015,56 @@
     "context": "Shown in the library (from `whereItFalls`). {seasonNumber} is filled in by the app; {episodeNumber} is filled in by the app."
   },
   {
+    "handler": "client.live.describeXtreamAccount.active",
+    "text": "Active",
+    "context": "An Xtream account's state in the list of live TV sources, where the provider gives no end date."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.activeUntilDate",
+    "text": "Active until {date}",
+    "context": "An Xtream account's state in the list of live TV sources. {date} is the day it runs out, such as \"3 Jan 2027\"."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.count.streamsAtOnce.one",
+    "text": "{count} stream at once",
+    "context": "How many streams an Xtream account may have open at the same time. {count} is the number."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.count.streamsAtOnce.other",
+    "text": "{count} streams at once",
+    "context": "How many streams an Xtream account may have open at the same time. {count} is the number."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.count.streamsInUse.one",
+    "text": "{inUse} of {count} stream in use",
+    "context": "How many of the streams an Xtream account may have open at once are open now, as the provider says. {inUse} is how many are open, {count} how many it may have, which decides the plural."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.count.streamsInUse.other",
+    "text": "{inUse} of {count} streams in use",
+    "context": "How many of the streams an Xtream account may have open at once are open now, as the provider says. {inUse} is how many are open, {count} how many it may have, which decides the plural."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.disabled",
+    "text": "Disabled by the provider",
+    "context": "An Xtream account's state in the list of live TV sources: the provider has disabled or banned it."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.expired",
+    "text": "Expired",
+    "context": "An Xtream account's state in the list of live TV sources, where the provider gives no end date."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.expiredOnDate",
+    "text": "Expired on {date}",
+    "context": "An Xtream account's state in the list of live TV sources. {date} is the day it ran out."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.unknown",
+    "text": "Account state unknown",
+    "context": "An Xtream account's state in the list of live TV sources, where the provider's answer isn't one Valence knows."
+  },
+  {
     "handler": "client.music.crossfadeChoices.crossfade",
     "text": "クロスフェード",
     "context": "The heading of the music player's choice of how long one song fades into the next."
@@ -10380,6 +10430,16 @@
     "context": "An error the server answers with (HTTP 404) in the books on the server (from `registerListeningRoutes`)."
   },
   {
+    "handler": "error.live.count.allStreamsAreInUse.one",
+    "text": "This provider’s only stream is in use on another channel. Try again once it’s free.",
+    "context": "Why a live TV channel from an Xtream provider would not play: the account allows one stream at once and this server is already playing another channel from it, for anybody on the server. The viewer may not be the one watching it, so this says the stream is in use and to try again, rather than asking them to stop something."
+  },
+  {
+    "handler": "error.live.count.allStreamsAreInUse.other",
+    "text": "All {count} of this provider’s streams are in use on other channels. Try again once one is free.",
+    "context": "Why a live TV channel from an Xtream provider would not play: the account allows {count} streams at once and this server is already playing that many other channels from it, for anybody on the server. The viewer may not be watching any of them, so this says the streams are in use and to try again, rather than asking them to stop something."
+  },
+  {
     "handler": "error.live.everyStreamMayBeInUse",
     "text": "The provider refused another stream. Every stream it allows may already be in use on other channels, so this one may play once nobody is watching one of those.",
     "context": "Why a live TV channel would not play: the stream answered 403 or 451 while this server was already playing other channels from the same host, which is usually the same provider, so its limit on streams at once is a likely cause. A channel several people watch uses one stream until all of them stop."
@@ -10415,6 +10475,16 @@
     "context": "Refusal when a live TV channel’s logo is asked for and it has none."
   },
   {
+    "handler": "error.live.thatChannelHasNothingToCatchUpOn",
+    "text": "That channel has nothing to catch up on.",
+    "context": "Why a live TV channel's earlier programmes can't be listed or played: its provider keeps no recordings of it."
+  },
+  {
+    "handler": "error.live.thatChannelIsForAdults",
+    "text": "That channel is for adults, and this profile has an age limit.",
+    "context": "Why a live TV channel won't play: the provider marks it as adult, and the person watching has an age limit below 18 on a library."
+  },
+  {
     "handler": "error.live.thatIsNotAStream",
     "text": "アドレスからストリームではなく、ウェブページが返されました。",
     "context": "Why a live TV channel would not play: the stream address returned HTML."
@@ -10428,6 +10498,11 @@
     "handler": "error.live.thatPageWillNotBeShownHere",
     "text": "そのページは他のサイトでの表示を許可していないため、ここでは再生できません。",
     "context": "Why an embedded live TV channel would not play: the web page forbids being shown in a frame on another site."
+  },
+  {
+    "handler": "error.live.thatProgrammeCannotBeCaughtUpOn",
+    "text": "That programme can’t be caught up on. The provider may no longer keep it.",
+    "context": "Why an earlier live TV programme won't play: it is outside the days the provider keeps, hasn't begun, or is longer than a programme can be."
   },
   {
     "handler": "error.live.theBroadcasterRefusedIt",
@@ -19115,6 +19190,11 @@
     "context": "The label of a tab row in the downloads panel in the admin area."
   },
   {
+    "handler": "screens.adminArea.editLiveSourceDialog.advanced",
+    "text": "Advanced",
+    "context": "Heading over the settings of an Xtream source that most people never need to change, in the dialog that edits the source."
+  },
+  {
     "handler": "screens.adminArea.editLiveSourceDialog.changingItReadsTheChannelsAgain",
     "text": "変更すると、チャンネルが再度読み込まれます。",
     "context": "Under a live TV source's address field."
@@ -19140,9 +19220,24 @@
     "context": "Under the button that replaces a live TV source's playlist file."
   },
   {
+    "handler": "screens.adminArea.editLiveSourceDialog.mpegTs",
+    "text": "MPEG-TS",
+    "context": "The MPEG transport stream format, one choice of how an Xtream provider sends each channel. Usually left as it is."
+  },
+  {
     "handler": "screens.adminArea.editLiveSourceDialog.replaceThePlaylist",
     "text": "プレイリストを置き換え",
     "context": "Button that picks a new playlist file for a live TV source."
+  },
+  {
+    "handler": "screens.adminArea.editLiveSourceDialog.streamFormat",
+    "text": "Stream format",
+    "context": "Label of the choice of how an Xtream source asks its provider to send each channel: as MPEG-TS or as HLS."
+  },
+  {
+    "handler": "screens.adminArea.editLiveSourceDialog.tryTheOtherIfChannelsWontStartOrKeepStopping",
+    "text": "Try the other one if channels won’t start or keep stopping.",
+    "context": "Help under the stream format choice of an Xtream source: some providers send one format better than the other."
   },
   {
     "handler": "screens.adminArea.emailCard.aPasswordIsSavedLeaveIt",
@@ -21965,9 +22060,24 @@
     "context": "Toast after a live TV source is added. {name} is the source, {count} how many channels it gave."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.aLinkToOneOrAPlaylistFileToUpload",
+    "text": "A link to one, or a playlist file to upload.",
+    "context": "Under M3U playlist in the list of kinds of live TV source to add."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.anHdhomerunOnYourNetworkOrAnythingThatWorksLikeOne",
+    "text": "An HDHomeRun on your network, or anything that works like one.",
+    "context": "Under Tuner in the list of kinds of live TV source to add: a tuner, or software, that offers the HDHomeRun’s list of channels."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.anHlsAddressOrAnyStream",
     "text": ".m3u8 で終わる HLS アドレスはそのまま再生されます。それ以外のストリームは、ブラウザ向けに変換されます。",
     "context": "Under the stream address field when adding a single live stream."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.anIptvProvidersServerWithTheAccountItGaveYou",
+    "text": "An IPTV provider’s server, with the username and password it gave you.",
+    "context": "Under Xtream in the list of kinds of live TV source to add."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.anM3uPlaylistEachStream",
@@ -21985,6 +22095,16 @@
     "context": "Under the page address field when adding an embedded page as a live TV source."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.aSingleChannelFromItsStreamAddress",
+    "text": "A single channel, from its stream address.",
+    "context": "Under One stream in the list of kinds of live TV source to add."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.aWebPageWithItsOwnPlayerShownInAFrame",
+    "text": "A web page with its own player, shown in a frame.",
+    "context": "Under Embedded page in the list of kinds of live TV source to add."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.byCategory",
     "text": "カテゴリー別",
     "context": "Option: pick an iptv-org playlist by category, such as News or Sports."
@@ -21995,14 +22115,49 @@
     "context": "Option: pick an iptv-org playlist by country."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.categories",
+    "text": "Categories…",
+    "context": "Menu item on an Xtream live TV source that opens the dialog for choosing which of the provider's channel categories it brings in."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.channels",
     "text": "チャンネル",
     "context": "Column heading in the admin’s live TV sources table."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.channelsForAdults",
+    "text": "{channels} · for adults",
+    "context": "Under an Xtream provider's category in the category list, when the provider marks its channels as for adults. {channels} reads like \"10 channels\"."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.channelsFromCategories",
+    "text": "{channels} from {categories}",
+    "context": "How many channels the ticked categories bring in. {channels} reads like \"120 channels\" and {categories} like \"12 categories\"."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.chooseAPlaylist",
     "text": "プレイリストを選択",
     "context": "Button that picks an M3U file to upload as a live TV source."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.chooseAtLeastOneCategory",
+    "text": "Choose at least one category.",
+    "context": "Shown when an admin tries to add an Xtream source with no category ticked."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.chooseCategories",
+    "text": "Choose categories",
+    "context": "Button and dialog title: pick which of an Xtream provider's channel categories to bring in."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.count.categories.one",
+    "text": "{count} category",
+    "context": "How many of an Xtream provider's categories are ticked. {count} is the number."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.count.categories.other",
+    "text": "{count} categories",
+    "context": "How many of an Xtream provider's categories are ticked. {count} is the number."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.edit",
@@ -22015,14 +22170,44 @@
     "context": "A kind of live TV source: a web page with its own video player, shown inside Valence. Option in the add source dialog and badge in the sources table."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.everyCategoryShown",
+    "text": "Every category shown",
+    "context": "A checkbox above the list of an Xtream provider's categories that ticks or clears every category the search shows."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.fillInANameAndAnAddress",
     "text": "名前と動作するアドレスを入力するか、プレイリストを選択してください。",
     "context": "Shown in the add live TV source dialog when something required is missing or not an address."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.fillInTheServerAndAccount",
+    "text": "Fill in the server address, username and password.",
+    "context": "Shown when an admin asks for an Xtream provider's categories without filling in all three."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.findACategory",
+    "text": "Find a category",
+    "context": "Label of the search box above an Xtream provider's list of channel categories."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.freeGuidesThatCoverManyChannels",
     "text": "無料のプレイリストで多くのチャンネルをカバーする無料のガイドです。複数追加できます。それぞれが他に不足している情報を補います。",
     "context": "Above the suggested programme guide buttons when setting up a live TV source."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.freePubliclyAvailableChannelsByCountryOrCategory",
+    "text": "Free, publicly available channels, by country or category.",
+    "context": "Under iptv-org in the list of kinds of live TV source to add: iptv-org lists publicly available channels."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.fromAFile",
+    "text": "From a file",
+    "context": "One of two ways to give an M3U playlist when adding a live TV source: uploaded from this computer."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.fromALink",
+    "text": "From a link",
+    "context": "One of two ways to give an M3U playlist when adding a live TV source: by its address."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.guideAddresses",
@@ -22060,6 +22245,11 @@
     "context": "Explanation in the confirmation before removing a live TV source."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.leaveEmptyToKeepThePassword",
+    "text": "Leave empty to keep the current password.",
+    "context": "Help under the password field when editing an Xtream source."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.leftEmptyItIsNamedForYou",
     "text": "空欄のままにすると、自動で名前が付けられます。",
     "context": "Under the name field when adding a playlist file or iptv-org playlist."
@@ -22068,6 +22258,16 @@
     "handler": "screens.adminArea.liveTvPanel.logoAddressOptional",
     "text": "ロゴのアドレス（任意）",
     "context": "Label of the field holding a single stream’s logo address."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.m3uPlaylist",
+    "text": "M3U playlist",
+    "context": "A kind of live TV source to add: a playlist of channels in the M3U format, from a link or a file."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.noCategoryMatches",
+    "text": "No category matches that.",
+    "context": "Shown in place of the category list when the search matches none of an Xtream provider's categories."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.noSourcesYet",
@@ -22130,9 +22330,19 @@
     "context": "Menu item that reads a live TV source again now."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.signedInAsUsername",
+    "text": "Signed in as {username}",
+    "context": "Above the category list while adding an Xtream source, once the provider has accepted the account. {username} is the account's username."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.streamAddress",
     "text": "ストリームのアドレス",
     "context": "Label of the field holding a single live stream’s address."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.theAddressYourProviderGaveYou",
+    "text": "The address your provider gave you, such as http://example.com:8080. A playlist link with the account in it works too.",
+    "context": "Help under the Xtream server address field. Keep the example address as it is."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.theHdHomeRunsAddress",
@@ -22178,6 +22388,16 @@
     "handler": "screens.adminArea.liveTvPanel.whatToAdd",
     "text": "追加する内容",
     "context": "Label of the choice between kinds of live TV source in the add dialog."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.whereThePlaylistIs",
+    "text": "Where the playlist is",
+    "context": "Read out for the choice between giving an M3U playlist by its link or as a file."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.xtream",
+    "text": "Xtream",
+    "context": "A kind of live TV source: an IPTV provider's account, signed in to with a server address, username and password through the Xtream API. A product name, left as it is."
   },
   {
     "handler": "screens.adminArea.matchPicker.forgetTheCorrection",
@@ -29430,6 +29650,26 @@
     "context": "On the panel at the foot of the admin pages that shows what Valence is working on. {count} is how many jobs are running or waiting."
   },
   {
+    "handler": "screens.adminArea.xtreamUserAgentField.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn",
+    "text": "Leave it as Valence unless your provider only lets certain apps in.",
+    "context": "Help under the user agent choice of an Xtream source: most providers accept Valence as it is, and one that only lets certain apps in usually lets VLC in."
+  },
+  {
+    "handler": "screens.adminArea.xtreamUserAgentField.userAgent",
+    "text": "User agent",
+    "context": "Label of the field naming what Valence calls itself when it asks an Xtream provider for its channels, guide and streams."
+  },
+  {
+    "handler": "screens.adminArea.xtreamUserAgentField.userAgentToSend",
+    "text": "User agent to send",
+    "context": "Label of the field for typing a user agent of your own for an Xtream source, shown once Custom is chosen."
+  },
+  {
+    "handler": "screens.adminArea.xtreamUserAgentField.vlc",
+    "text": "VLC",
+    "context": "The VLC media player, offered as a user agent an Xtream source can ask its provider as, since most providers let VLC in."
+  },
+  {
     "handler": "screens.adminPage.adminSearch.findAPage",
     "text": "ページを検索",
     "context": "The search at the head of the admin area's sidebar, which opens a command palette of its pages."
@@ -33011,6 +33251,11 @@
     "context": "Option in the live TV guide’s filter showing every channel."
   },
   {
+    "handler": "screens.liveTvPage.backToLive",
+    "text": "Back to live",
+    "context": "Button that stops watching an earlier programme and plays the channel live again."
+  },
+  {
     "handler": "screens.liveTvPage.blockedEvenThroughTheVpn",
     "text": "VPN 経由でもブロック",
     "context": "Badge on a live TV channel whose broadcaster refused this server both directly and through its VPN proxy when last checked."
@@ -33026,9 +33271,19 @@
     "context": "Tooltip on a geo-blocked live TV channel whose country is unknown."
   },
   {
+    "handler": "screens.liveTvPage.catchUp",
+    "text": "Catch up",
+    "context": "Heading of the list of a channel's earlier programmes that its provider keeps and can be watched again."
+  },
+  {
     "handler": "screens.liveTvPage.channel",
     "text": "チャンネル",
     "context": "Column heading in the live TV channel table."
+  },
+  {
+    "handler": "screens.liveTvPage.dayStartToEnd",
+    "text": "{day}, {start} – {end}",
+    "context": "When an earlier programme being caught up on was broadcast. {day} is like \"Today\" or \"Tuesday 2 December\", {start} and {end} are clock times."
   },
   {
     "handler": "screens.liveTvPage.findAChannel",
@@ -33101,6 +33356,11 @@
     "context": "Shown along a live TV channel’s row in the guide, from the time now onwards, when nothing is known of what is on it."
   },
   {
+    "handler": "screens.liveTvPage.nameCatchUp",
+    "text": "{name} – Catch up",
+    "context": "Title of the phone's sheet listing a channel's earlier programmes that can be caught up on, opened by holding the channel in the list. {name} is the channel."
+  },
+  {
     "handler": "screens.liveTvPage.nextTimeTitle",
     "text": "次は {time}: {title}",
     "context": "Under the live TV player, what follows on the channel. {time} is a clock time, {title} the programme."
@@ -33124,6 +33384,11 @@
     "handler": "screens.liveTvPage.notAllDay",
     "text": "24時間放送ではない",
     "context": "Badge on a live TV channel that does not broadcast all day."
+  },
+  {
+    "handler": "screens.liveTvPage.nothingToCatchUpOnYet",
+    "text": "Nothing to catch up on yet.",
+    "context": "Shown in place of a channel's earlier programmes when its provider keeps none yet."
   },
   {
     "handler": "screens.liveTvPage.notWorking",
@@ -33156,11 +33421,6 @@
     "context": "Label of the choice between a list and a timeline guide on the live TV page."
   },
   {
-    "handler": "screens.liveTvPage.startingName",
-    "text": "{name} を開始しています…",
-    "context": "Shown over the live TV player while a channel is starting. {name} is the channel."
-  },
-  {
     "handler": "screens.liveTvPage.stopKeepingName",
     "text": "{name} をお気に入りから削除",
     "context": "Label of the star that removes a live TV channel from favourites. {name} is the channel."
@@ -33174,6 +33434,11 @@
     "handler": "screens.liveTvPage.thatCouldNotBeKept",
     "text": "お気に入りのチャンネルを変更できませんでした。",
     "context": "Toast when keeping a live TV channel as a favourite failed."
+  },
+  {
+    "handler": "screens.liveTvPage.tuningInName",
+    "text": "Tuning in to {name}…",
+    "context": "Shown over the live TV player while a channel is starting, until there is enough of it to play without stopping. {name} is the channel."
   },
   {
     "handler": "screens.liveTvPage.watchName",
@@ -40472,6 +40737,16 @@
     "context": "Shown in the library on the server (from `withRottenTomatoes`). {imdbId} is filled in by the app."
   },
   {
+    "handler": "server.live.theAccountHasExpired",
+    "text": "The provider says this account has expired. Its channels stay as they were until it’s renewed and read again.",
+    "context": "Why an Xtream live TV source could not be read: the provider reports the account as expired."
+  },
+  {
+    "handler": "server.live.theAccountIsDisabled",
+    "text": "The provider says this account is disabled. Its channels stay as they were until it’s turned back on and read again.",
+    "context": "Why an Xtream live TV source could not be read: the provider reports the account as disabled or banned."
+  },
+  {
     "handler": "server.live.theGuideCouldNotBeRead",
     "text": "番組表を読み込めなかったため、チャンネルは放送内容なしで表示されます。",
     "context": "Shown on an admin’s live TV source when its XMLTV programme guide could not be fetched; the channels still work."
@@ -40485,6 +40760,26 @@
     "handler": "server.live.thePlaylistHasNoChannels",
     "text": "プレイリストにチャンネルがありません。",
     "context": "Shown on an admin’s live TV source when its M3U playlist was read but listed no streams."
+  },
+  {
+    "handler": "server.live.theProviderCouldNotBeReached",
+    "text": "The provider’s server didn’t answer. Check its address, or try again later.",
+    "context": "Why an Xtream live TV source could not be read: its server gave no usable answer."
+  },
+  {
+    "handler": "server.live.theProviderRefusedTheLogin",
+    "text": "The provider didn’t accept that username and password.",
+    "context": "Why an Xtream live TV source could not be read: the provider refused the account's username or password."
+  },
+  {
+    "handler": "server.live.theProvidersChannelsCouldNotBeRead",
+    "text": "The provider’s list of channels couldn’t be read.",
+    "context": "Why an Xtream live TV source could not be read: the account was accepted, but its categories or channels could not be fetched or understood."
+  },
+  {
+    "handler": "server.live.theProvidersRecordingsCouldNotBeRead",
+    "text": "The provider’s list of programmes to catch up on couldn’t be read.",
+    "context": "Why a live TV channel's earlier programmes can't be listed: its Xtream provider didn't give a readable list."
   },
   {
     "handler": "server.live.theTunerCouldNotBeReached",
@@ -42687,9 +42982,9 @@
     "context": "What a screen reader says for a cell of the Live TV guide on the television. The app fills in the channel's name, the time the programme starts, and its title, which may instead be the words for no guide or for a channel that is live with no guide."
   },
   {
-    "handler": "tv.liveGuide.holdToKeep",
-    "text": "番組で決定ボタンを長押しすると、そのチャンネルをお気に入りに追加または削除できます。",
-    "context": "A hint at the top of the Live TV guide on the television, saying how to make a channel a favourite with the remote by holding the select button on any programme in its row."
+    "handler": "tv.liveGuide.holdToKeepOrLeftForEarlier",
+    "text": "Hold select on a programme to add its channel to your favourites or remove it, and press left from now for earlier programmes.",
+    "context": "Hint at the top of the TV's live guide: holding select on a programme adds its channel to favourites or takes it off, and pressing left from the programme on now opens the list of the channel's earlier programmes, where its provider keeps them."
   },
   {
     "handler": "tv.liveGuide.noGuide",
@@ -42700,6 +42995,16 @@
     "handler": "tv.livePlayer.changeChannelHint",
     "text": "上下でチャンネルを切り替え",
     "context": "A hint in the corner of the television's live TV player, saying the remote's up and down buttons change channel."
+  },
+  {
+    "handler": "tv.livePlayer.changeChannelOrListEarlier",
+    "text": "Up and down change the channel, and right lists earlier programmes",
+    "context": "The hint at the top of the TV's live player, on a channel whose provider keeps earlier programmes to catch up on: right on the remote opens the list of them."
+  },
+  {
+    "handler": "tv.livePlayer.moveThroughItOrGoBackToLive",
+    "text": "Left and right move through it, and Back returns to live",
+    "context": "The hint at the top of the TV's live player while an earlier programme is being caught up on."
   },
   {
     "handler": "tv.livePlayer.playsOnAComputerOrPhone",

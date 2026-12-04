@@ -1,4 +1,4 @@
-import type { LiveChannel, LiveProgramme } from '@ValenceContracts/schemas/LiveTv';
+import type { LiveChannel, LiveProgramme, LiveRecording } from '@ValenceContracts/schemas/LiveTv';
 
 type ALivePlayerProps = {
   channel: LiveChannel;
@@ -9,6 +9,7 @@ type ALivePlayerProps = {
   onNext?: (() => void) | undefined;
   onToggleFavourite: () => void;
   onClose: () => void;
+  startsOn?: LiveRecording | null;
 };
 
 export type { ALivePlayerProps };

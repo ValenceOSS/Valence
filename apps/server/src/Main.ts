@@ -676,6 +676,7 @@ import { isANarrowedKey } from '@ValenceServer/realtime/isANarrowedKey';
 import { isASocketFromHere } from '@ValenceServer/realtime/isASocketFromHere';
 import { isStillSignedIn } from '@ValenceServer/auth/isStillSignedIn';
 import { createBetterAuthApiKeyService } from '@ValenceServer/auth/createBetterAuthApiKeyService';
+import { valenceUserAgent } from '@ValenceCore/network/valenceUserAgent';
 const READS_THE_REQUESTS_CONSOLE_EVERY_MS = 10_000;
 
 const MEASURES_THIS_PROCESS_EVERY_MS = 5_000;
@@ -1754,7 +1755,7 @@ const musicArtwork = createMusicArtwork(musicArtworkDir);
 const AUDIO_DB_FREE_KEY = '123';
 
 const musicWeb = createMusicWeb({
-  userAgent: `Valence/${SERVER_VERSION} ( https://github.com/ValenceOSS/Valence )`,
+  userAgent: valenceUserAgent(SERVER_VERSION, true),
   spacingMs: {
     'musicbrainz.org': 1100,
     'coverartarchive.org': 250,
@@ -1776,7 +1777,7 @@ const musicWeb = createMusicWeb({
 const musicWebNow = musicWeb.urgent ?? musicWeb;
 
 const askedWeb = createMusicWeb({
-  userAgent: `Valence/${SERVER_VERSION} ( https://github.com/ValenceOSS/Valence )`,
+  userAgent: valenceUserAgent(SERVER_VERSION, true),
   spacingMs: { 'openlibrary.org': 1000, 'covers.openlibrary.org': 250 },
 });
 
@@ -2543,6 +2544,7 @@ const liveTvService = createLiveTvService({
   store: createDatabaseLiveTvStore(db),
   routes: liveRoutes,
   fetcher: liveRoutes.readings,
+  userAgent: valenceUserAgent(SERVER_VERSION),
   warn: (message) => {
     log.warn('server', message);
   },
@@ -2563,18 +2565,20 @@ const liveTv: LiveTvOptions = {
   iptvOrg: createIptvOrgCatalogue(),
   routes: liveRoutes,
   pictures: livePictures,
-  startTranscoded: async (channel, proxy) => {
+  startTranscoded: async (channel, proxy, keepsEverything = false) => {
     const liveId =
       (await transcoder.startLive?.(channel.streamUrl, {
         userAgent: channel.userAgent,
         referrer: channel.referrer,
         proxy,
+        ...(keepsEverything ? { keepsEverything } : {}),
       })) ?? null;
 
     return liveId === null ? null : transcodedManifestOf(liveId);
   },
-  joinTranscoded: async (channel) => {
-    const joined = (await transcoder.joinLive?.(channel.streamUrl)) ?? null;
+  joinTranscoded: async (channel, roomFor = null, leaving = null, viewer = null) => {
+    const joined =
+      (await transcoder.joinLive?.(channel.streamUrl, roomFor, leaving, viewer)) ?? null;
 
     return joined === null
       ? null
@@ -2583,7 +2587,8 @@ const liveTv: LiveTvOptions = {
           others: joined.others,
         };
   },
-  readTranscoded: async (liveId, name) => (await transcoder.readLiveFile?.(liveId, name)) ?? null,
+  readTranscoded: async (liveId, name, viewer = null) =>
+    (await transcoder.readLiveFile?.(liveId, name, viewer)) ?? null,
 };
 
 const parties = createPartyRegistry(() => randomUUID());

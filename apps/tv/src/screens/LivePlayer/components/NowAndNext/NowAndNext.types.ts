@@ -1,4 +1,4 @@
-import type { LiveChannel, LiveProgramme } from '@ValenceContracts/schemas/LiveTv';
+import type { LiveChannel, LiveProgramme, LiveRecording } from '@ValenceContracts/schemas/LiveTv';
 
 type NowAndNextProps = {
   channel: LiveChannel;
@@ -6,6 +6,7 @@ type NowAndNextProps = {
   upNext: LiveProgramme | null;
   now: number;
   problem: string | null;
+  recording?: { item: LiveRecording; played: number } | null;
 };
 
 export type { NowAndNextProps };

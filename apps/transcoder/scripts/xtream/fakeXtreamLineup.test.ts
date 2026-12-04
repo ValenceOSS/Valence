@@ -15,8 +15,8 @@ describe('fakeXtreamLineup', () => {
       'UK | Films',
       'UK | Music',
       'UK | Documentaries',
+      'UK | Adult',
       'US | News',
-      'US | Sport',
     ]);
     expect(categories[0]).toStrictEqual({
       category_id: '1',
@@ -26,7 +26,7 @@ describe('fakeXtreamLineup', () => {
   });
 
   it('numbers category names once every region has had every genre', () => {
-    const { categories } = fakeXtreamLineup(71, 71, ORIGIN);
+    const { categories } = fakeXtreamLineup(81, 81, ORIGIN);
 
     expect(categories.at(-1)?.category_name).toBe('UK | News 2');
   });
@@ -57,10 +57,29 @@ describe('fakeXtreamLineup', () => {
       category_id: '1',
       category_ids: [1],
       custom_sid: '',
-      tv_archive: 0,
+      tv_archive: 1,
       direct_source: '',
-      tv_archive_duration: 0,
+      tv_archive_duration: 3,
     });
+  });
+
+  it('flags the channels in an Adult category as adult', () => {
+    const { streams } = fakeXtreamLineup(16, 8, ORIGIN);
+
+    expect(
+      streams.filter((stream) => stream.is_adult === '1').map((stream) => stream.name),
+    ).toStrictEqual(['UK Adult 1', 'UK Adult 2']);
+  });
+
+  it('keeps an archive of every third channel', () => {
+    const { streams } = fakeXtreamLineup(4, 1, ORIGIN);
+
+    expect(streams.map((stream) => [stream.tv_archive, stream.tv_archive_duration])).toStrictEqual([
+      [1, 3],
+      [0, 0],
+      [0, 0],
+      [1, 3],
+    ]);
   });
 
   it('leaves some channels with no logo, a logo that is not there, or no guide id', () => {

@@ -22,6 +22,20 @@ describe('ActionRow', () => {
     expect(drawn.getByRole('button', { name: '720p, 1.4 Mbps' })).toBeTruthy();
   });
 
+  it('says a line or two more beneath its label where there is a note', async () => {
+    const drawn = await render(
+      <ActionRow
+        label="The Briefing"
+        note="The headlines, with weather and travel."
+        icon={Play}
+        onPress={jest.fn()}
+      />,
+    );
+
+    expect(drawn.getByText('The Briefing')).toBeOnTheScreen();
+    expect(drawn.getByText('The headlines, with weather and travel.')).toBeOnTheScreen();
+  });
+
   it('leads with a face in place of an icon, for a line about a person', async () => {
     const drawn = await render(
       <ActionRow label="Invite Kim" icon={Play} face={<Text>K</Text>} onPress={jest.fn()} />,

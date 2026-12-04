@@ -21,7 +21,18 @@ type FakeXtreamLineup = { categories: FakeXtreamCategory[]; streams: FakeXtreamS
 
 const REGIONS = ['UK', 'US', 'DE', 'FR', 'ES', 'IT', 'NL', 'CA', 'AU', 'IE'] as const;
 
-const GENRES = ['News', 'Sport', 'Entertainment', 'Kids', 'Films', 'Music', 'Documentaries'];
+const GENRES = [
+  'News',
+  'Sport',
+  'Entertainment',
+  'Kids',
+  'Films',
+  'Music',
+  'Documentaries',
+  'Adult',
+];
+
+const ARCHIVE_DAYS = 3;
 
 const ADDED = '1764547200';
 
@@ -48,7 +59,8 @@ const categoryNameOf = (at: number): string => {
  * The live categories and channels a stand-in Xtream provider lists, the same every time for the
  * same counts, shaped the way real panels answer: ids as strings where they send strings, stream
  * ids that do not count up from one, and a few channels with no logo, a logo that is not there, or
- * no guide id, since real lists always have some.
+ * no guide id, since real lists always have some. Channels in an Adult category are flagged as
+ * adult, and every third channel keeps a few days of programmes to catch up on.
  *
  * @param channels - How many channels.
  * @param categories - How many categories they are spread over.
@@ -92,13 +104,13 @@ const fakeXtreamLineup = (
       stream_icon: icon,
       epg_channel_id: number % 7 === 0 ? '' : `${name.toLowerCase().replaceAll(' ', '-')}.fake`,
       added: ADDED,
-      is_adult: '0',
+      is_adult: categoryNameOf(category).includes('| Adult') ? '1' : '0',
       category_id: (category + 1).toString(),
       category_ids: [category + 1],
       custom_sid: '',
-      tv_archive: 0,
+      tv_archive: number % 3 === 1 ? 1 : 0,
       direct_source: '',
-      tv_archive_duration: 0,
+      tv_archive_duration: number % 3 === 1 ? ARCHIVE_DAYS : 0,
     };
   });
 
