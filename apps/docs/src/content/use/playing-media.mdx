@@ -191,6 +191,19 @@ What Whisper writes is kept in the media service's cache, never beside the film:
 
 Valence detects intros and recaps in series, and end credits in series and films. When you reach one, a **Skip Intro**, **Skip Recap** or **Skip Credits** button appears for the first 12 seconds of the marked stretch. Press it to jump to the end of that stretch.
 
+#### Skip intros automatically
+
+Rather than press **Skip Intro** every episode, turn on **Skip intros automatically**. It is a profile setting, kept by the server, so it follows you to every device you watch on: in your profile settings on the web and the desktop app, under **Edit profile** on the phone, and on the television's account page, reached from your face in the top bar. It needs a server new enough to keep it; on an older one the setting isn't shown.
+
+With it on, the player jumps to the end of an intro as soon as playback reaches it, and says **Intro skipped** for a few seconds, with **Watch the intro** to go back to its start. An intro is only skipped once:
+
+- Go back into an intro, or press **Watch the intro**, and it plays. The player takes it that you meant to watch it.
+- Start an episode partway through its intro, such as picking up where you left off, and the intro plays, with the **Skip Intro** button as usual. An intro at the very start of an episode is skipped when the episode starts there.
+- Move straight into the middle of an intro and it plays too. Only an intro you play into is skipped.
+- In a watch party, only the host's setting counts. When the host's player skips the intro, it moves the whole party past it, so everybody stays together. Everybody else's player leaves it to the room, and still shows **Skip Intro**.
+
+Recaps and credits are never skipped automatically. Their buttons work as before.
+
 Detection runs as a background job, **Detect intros and credits**. Each film and episode is looked at once for intros and once for credits, so a library whose intros were found before still has its credits looked for the next time the job runs.
 
 - **Intros** are found by comparing the audio of several episodes of the same season. Valence listens to the first stretch of each episode (roughly a third of it, and between three and ten minutes) and looks for the section they share. It needs at least three episodes in a season.
