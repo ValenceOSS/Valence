@@ -194,7 +194,8 @@ const alreadyIn = (card: APage | undefined, page: APage): APage | undefined => {
  * Waits for the session before drawing any of it, because every request they make depends on being
  * signed in and a library drawn first would ask a question it cannot have the answer to.
  *
- * @param onElsewhere - Told that somebody wants to point this phone at a different server.
+ * @param onElsewhere - Told that somebody wants to point this phone at a different server, once
+ *   they are signed out of this one.
  * @param onOut - Told once they have signed out.
  * @param onFaceAt - Told where their face is shown once they are in, for it to fly to on the way
  *   in: the account tab, or their tile where the phone first asks who is watching.
@@ -508,7 +509,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     setWatching({ mediaId: decided.episode.id, startSeconds: 0 });
   };
 
-  const latest = useRef<(TheWaysOut & { onOut: () => void }) | null>(null);
+  const latest = useRef<(TheWaysOut & { onOut: () => void; onElsewhere: () => void }) | null>(null);
 
   const leave = useCallback(() => {
     heldCookies.forget();
@@ -518,6 +519,18 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
       .then(forgetThePictures)
       .then(() => {
         latest.current?.onOut();
+      });
+  }, []);
+
+  const leaveForElsewhere = useCallback(() => {
+    heldCookies.forget();
+    void stopWakingThisPhone()
+      .catch(() => undefined)
+      .then(signOut)
+      .catch(() => undefined)
+      .then(forgetThePictures)
+      .then(() => {
+        latest.current?.onElsewhere();
       });
   }, []);
 
@@ -551,8 +564,9 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
       toTheListeningPlayer,
       openWhatIsHeard,
       signOut: leave,
-      goElsewhere: onElsewhere,
+      goElsewhere: leaveForElsewhere,
       onOut,
+      onElsewhere,
     };
   });
 

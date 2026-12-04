@@ -341,6 +341,14 @@ const start = async (): Promise<void> => {
   );
 
   const changeServer = () => {
+    const leaving = URL.parse(theServerAddress());
+
+    if (leaving !== null && theWindow !== null) {
+      void theWindow.webContents.session
+        .clearStorageData({ origin: leaving.origin, storages: ['cookies'] })
+        .catch(() => undefined);
+    }
+
     forgetTheServerAddress();
 
     void findAValence();

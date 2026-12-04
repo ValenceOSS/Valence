@@ -198,6 +198,32 @@ describe('SignedIn', () => {
     });
   });
 
+  it('signs out before pointing the phone at a different server', async () => {
+    const onElsewhere = jest.fn();
+    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={onElsewhere} />));
+
+    await userEvent.press(await drawn.findByText('Account'));
+    await userEvent.press(await drawn.findByText('Use a different server'));
+
+    await waitFor(() => {
+      expect(onElsewhere).toHaveBeenCalled();
+    });
+    expect(signOut).toHaveBeenCalled();
+  });
+
+  it('points the phone at a different server even where the one it leaves cannot be reached', async () => {
+    jest.mocked(signOut).mockRejectedValue(new Error('unreachable'));
+    const onElsewhere = jest.fn();
+    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={onElsewhere} />));
+
+    await userEvent.press(await drawn.findByText('Account'));
+    await userEvent.press(await drawn.findByText('Use a different server'));
+
+    await waitFor(() => {
+      expect(onElsewhere).toHaveBeenCalled();
+    });
+  });
+
   it('forgets the pictures it kept before saying somebody has signed out', async () => {
     const happened: string[] = [];
     jest.spyOn(Image, 'clearDiskCache').mockImplementationOnce(
