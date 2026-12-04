@@ -732,8 +732,16 @@ mod tests {
         )
         .await;
         held(&registry, live, Duration::ZERO, Keeping::Rolling, "0").await;
-        tokio::time::sleep(Duration::from_millis(300)).await;
-        registry.sweep().await;
+
+        for _ in 0..100 {
+            registry.sweep().await;
+
+            if !registry.channels.lock().await.contains_key(&id_of(live)) {
+                break;
+            }
+
+            tokio::time::sleep(Duration::from_millis(100)).await;
+        }
 
         let channels = registry.channels.lock().await;
 
