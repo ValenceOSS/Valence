@@ -3774,6 +3774,31 @@ async fn start_live(
     }
 }
 
+/// What joining a live channel asks for.
+#[derive(Debug, Deserialize)]
+struct JoinLiveRequest {
+    address: String,
+}
+
+/// The channel that was joined, if it was running, and how many others run from its host.
+#[derive(Debug, Serialize)]
+struct JoinedLive {
+    id: Option<String>,
+    others: usize,
+}
+
+async fn join_live(
+    State(state): State<AppState>,
+    Json(request): Json<JoinLiveRequest>,
+) -> Json<JoinedLive> {
+    let joined = state.registry.live().join(&request.address).await;
+
+    Json(JoinedLive {
+        id: joined.id,
+        others: joined.others,
+    })
+}
+
 async fn live_file(
     State(state): State<AppState>,
     AxumPath((id, name)): AxumPath<(String, String)>,
@@ -3856,6 +3881,7 @@ pub fn create_router(state: AppState) -> Router {
         .route("/trickplay/{id}/{name}", get(trickplay_file))
         .route("/renders/stop", post(stop_renders))
         .route("/live", post(start_live))
+        .route("/live/join", post(join_live))
         .route("/live/{id}/{name}", get(live_file))
         .with_state(state)
 }

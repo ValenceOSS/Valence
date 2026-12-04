@@ -96,6 +96,14 @@ const MediaProbeSchema = z.object({
 
 const LiveStartedSchema = z.object({ id: z.string().regex(/^[0-9a-f]{24}$/u) });
 
+const LiveJoinedSchema = z.object({
+  id: z
+    .string()
+    .regex(/^[0-9a-f]{24}$/u)
+    .nullable(),
+  others: z.number().int().nonnegative(),
+});
+
 const SessionResponseSchema = z.object({
   id: z.string().min(1),
   manifest: z.string().min(1),
@@ -287,6 +295,8 @@ const TrickplayIndexSchema = z.object({
 
 type MediaProbe = z.infer<typeof MediaProbeSchema>;
 
+type LiveJoined = z.infer<typeof LiveJoinedSchema>;
+
 const RemoteStateSchema = z.object({ isRegistered: z.boolean(), hasExpired: z.boolean() });
 
 type MediaPart = { path: string; durationSeconds: number };
@@ -436,6 +446,7 @@ type Transcoder = {
     address: string,
     asking: { userAgent: string | null; referrer: string | null; proxy: string | null },
   ) => Promise<string | null>;
+  joinLive?: (address: string) => Promise<LiveJoined | null>;
   readLiveFile?: (liveId: string, name: string) => Promise<TranscoderStreamedFile | null>;
   locateSessionFile?: (sessionId: string, name: string) => Promise<LocatedSessionFile | null>;
   readFile: (path: string, range: string | null) => Promise<TranscoderStreamedFile | null>;
@@ -973,6 +984,17 @@ const createTranscoderClient = ({
       return read.success ? read.data.id : null;
     },
 
+    joinLive: async (address) => {
+      const response = await call2(`${origin}/live/join`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ address }),
+      }).catch(() => null);
+      const read = LiveJoinedSchema.safeParse(response?.ok === true ? await response.json() : null);
+
+      return read.success ? read.data : null;
+    },
+
     readLiveFile: async (liveId, name) =>
       openStream(
         `${origin}/live/${encodeURIComponent(liveId)}/${encodeURIComponent(name)}`,
@@ -1227,6 +1249,7 @@ export type {
   RemoteFile,
   RemoteInput,
   MeasuredLoudness,
+  LiveJoined,
   MediaProbe,
   Placement,
   SessionResponse,

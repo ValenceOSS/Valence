@@ -2115,6 +2115,15 @@ const liveTvService = createLiveTvService({
   },
 });
 
+/**
+ * Where a viewer reads a live channel the media service is making.
+ *
+ * @param liveId - The channel's id in the media service.
+ * @returns Its playlist's address on this server.
+ */
+const transcodedManifestOf = (liveId: string): string =>
+  `/api/live/session/${encodeURIComponent(liveId)}/index.m3u8`;
+
 const liveTv: LiveTvOptions = {
   service: liveTvService,
   relay: createLiveRelay(),
@@ -2129,7 +2138,17 @@ const liveTv: LiveTvOptions = {
         proxy,
       })) ?? null;
 
-    return liveId === null ? null : `/api/live/session/${encodeURIComponent(liveId)}/index.m3u8`;
+    return liveId === null ? null : transcodedManifestOf(liveId);
+  },
+  joinTranscoded: async (channel) => {
+    const joined = (await transcoder.joinLive?.(channel.streamUrl)) ?? null;
+
+    return joined === null
+      ? null
+      : {
+          manifestUrl: joined.id === null ? null : transcodedManifestOf(joined.id),
+          others: joined.others,
+        };
   },
   readTranscoded: async (liveId, name) => (await transcoder.readLiveFile?.(liveId, name)) ?? null,
 };
