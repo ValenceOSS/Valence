@@ -235,10 +235,20 @@ const signInWithUsernameOrEmail = async (
  * this device, and leaving their face — or a credential that still works — on it is the failure that
  * matters.
  *
+ * Somebody leaving for another server may already be signed in there by the time the profile has
+ * been let go of, and the request would go to wherever this client now points. So it is asked
+ * whether the sign-out is still wanted just before the request, and where it is not, nothing more
+ * is done: neither the request nor forgetting what is kept, which may by then be the new server's.
+ *
+ * @param isStillWanted - Whether to go on, asked once the profile has been let go of.
  * @returns Whether the session was ended.
  */
-const signOut = async (): Promise<boolean> => {
+const signOut = async (isStillWanted: () => boolean = () => true): Promise<boolean> => {
   await letGoOfTheProfile().catch(() => undefined);
+
+  if (!isStillWanted()) {
+    return false;
+  }
 
   try {
     const { error } = await client.signOut();

@@ -25,6 +25,7 @@ import { notificationQueries } from '@ValenceClient/query/notificationQueries';
 import { byMediaId } from '@ValenceClient/playback/watchProgress';
 import { resumeFor } from '@ValenceClient/playback/resumeFor';
 import { signOut } from '@ValenceClient/session/auth';
+import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { stopWakingThisPhone } from '@ValenceMobile/push/stopWakingThisPhone';
 import { useWakingThisPhone } from '@ValenceMobile/push/useWakingThisPhone';
 import { forgetThePictures } from '@ValenceMobile/platform/forgetThePictures';
@@ -517,7 +518,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     heldCookies.forget();
     void stopWakingThisPhone()
       .catch(() => undefined)
-      .then(signOut)
+      .then(() => signOut())
       .then(forgetThePictures)
       .then(() => {
         latest.current?.onOut();
@@ -534,18 +535,22 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     isLeaving.current = true;
     heldCookies.forget();
 
+    const leaving = platformInUse().serverAddress();
+    let hasMovedOn = false;
+    const isStillWanted = () => !hasMovedOn && platformInUse().serverAddress() === leaving;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     void Promise.race([
       stopWakingThisPhone()
         .catch(() => undefined)
-        .then(signOut)
+        .then(() => (isStillWanted() ? signOut(isStillWanted) : false))
         .catch(() => undefined),
       new Promise<void>((resolve) => {
         timer = setTimeout(resolve, LEAVES_WITHIN_MS);
       }),
     ])
       .then(() => {
+        hasMovedOn = true;
         clearTimeout(timer);
 
         return forgetThePictures();
