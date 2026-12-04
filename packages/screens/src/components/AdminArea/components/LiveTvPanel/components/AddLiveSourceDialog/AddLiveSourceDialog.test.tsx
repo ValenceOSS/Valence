@@ -42,6 +42,44 @@ const signIn = async (password = 'secret') => {
   await userEvent.click(screen.getByRole('button', { name: 'Choose categories' }));
 };
 
+describe('AddLiveSourceDialog', () => {
+  it('gives a playlist one row, and its form a choice of a link or a file', async () => {
+    drawn();
+
+    expect(screen.queryByRole('button', { name: 'Playlist file' })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'M3U playlist' }));
+
+    expect(screen.getByRole('textbox', { name: 'Playlist address' })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'From a file' }));
+
+    expect(screen.queryByRole('textbox', { name: 'Playlist address' })).not.toBeInTheDocument();
+    expect(screen.getAllByText('Choose a playlist').length).toBeGreaterThan(0);
+  });
+
+  it('opens on what can be added, each saying what it is for, and opens the form of the one chosen', async () => {
+    drawn();
+
+    const kinds = screen.getByRole('group', { name: 'What to add' });
+
+    expect(kinds).toHaveTextContent('A link to one, or a file saved on this computer.');
+    expect(screen.queryByRole('textbox', { name: 'Name' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add' })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Tuner' }));
+
+    expect(screen.getByRole('textbox', { name: 'Tuner address' })).toBeInTheDocument();
+
+    expect(screen.queryByRole('button', { name: 'Cancel' })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Back' }));
+
+    expect(screen.getByRole('group', { name: 'What to add' })).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: 'Tuner address' })).not.toBeInTheDocument();
+  });
+});
+
 describe('AddLiveSourceDialog with an Xtream provider', () => {
   beforeEach(() => {
     readXtreamCategories.mockReset();
@@ -124,15 +162,17 @@ describe('AddLiveSourceDialog with an Xtream provider', () => {
     expect(readXtreamCategories).not.toHaveBeenCalled();
   });
 
-  it('goes back to the sign-in when the account is changed', async () => {
+  it('goes back from the categories to the sign-in, not to what to add', async () => {
     readXtreamCategories.mockResolvedValue({ value: CATEGORIES, refusal: null });
     drawn();
 
     await signIn();
-    await userEvent.click(await screen.findByRole('button', { name: 'Change' }));
+    await screen.findByText('Signed in as someone');
+    await userEvent.click(screen.getByRole('button', { name: 'Back' }));
 
     expect(screen.getByRole('textbox', { name: 'Username' })).toHaveValue('someone');
     expect(screen.queryByText('Signed in as someone')).not.toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'What to add' })).not.toBeInTheDocument();
   });
 
   it('takes the account from a pasted playlist link where none is typed', async () => {

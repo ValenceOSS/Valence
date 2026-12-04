@@ -1,7 +1,21 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { X as XIcon } from '@keyline-icons/react/fill';
-import { FileArrowUp as FileArrowUpIcon, Image as ImageIcon } from '@keyline-icons/react';
+import {
+  AppWindow as AppWindowIcon,
+  ChevronRight as ChevronRightIcon,
+  Earth as EarthIcon,
+  FileArrowUp as FileArrowUpIcon,
+  Image as ImageIcon,
+  List as ListIcon,
+  Play as PlayIcon,
+  Server as ServerIcon,
+  Signal as SignalIcon,
+} from '@keyline-icons/react';
+import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
+import { revealTransition } from '@ValenceUI/animations/reveal';
+import { stepSlide } from '@ValenceUI/animations/stepSlide';
 import { Button } from '@ValenceUI/Button';
 import { Dialog } from '@ValenceUI/Dialog';
 import { DialogContent } from '@ValenceUI/DialogContent';
@@ -32,14 +46,43 @@ import type { AddLiveSourceDialogProps } from './AddLiveSourceDialog.types';
 
 type Way = 'stream' | 'embed' | 'playlistUrl' | 'playlistFile' | 'xtream' | 'tuner' | 'iptvOrg';
 
-const WAYS: readonly { id: Way; label: string }[] = [
-  { id: 'stream', label: say('screens.adminArea.liveTvPanel.oneStream') },
-  { id: 'embed', label: say('screens.adminArea.liveTvPanel.embeddedPage') },
-  { id: 'playlistUrl', label: say('screens.adminArea.liveTvPanel.playlistAddress') },
-  { id: 'playlistFile', label: say('screens.adminArea.liveTvPanel.playlistFile') },
-  { id: 'xtream', label: say('screens.adminArea.liveTvPanel.xtream') },
-  { id: 'tuner', label: say('screens.adminArea.liveTvPanel.tuner') },
-  { id: 'iptvOrg', label: say('screens.adminArea.liveTvPanel.iptvOrg') },
+const WAYS: readonly { id: Way; label: string; about: string; icon: typeof ListIcon }[] = [
+  {
+    id: 'xtream',
+    label: say('screens.adminArea.liveTvPanel.xtream'),
+    about: say('screens.adminArea.liveTvPanel.anIptvProvidersServerWithTheAccountItGaveYou'),
+    icon: ServerIcon,
+  },
+  {
+    id: 'playlistUrl',
+    label: say('screens.adminArea.liveTvPanel.m3uPlaylist'),
+    about: say('screens.adminArea.liveTvPanel.aLinkToOneOrAFileSavedOnThisComputer'),
+    icon: ListIcon,
+  },
+  {
+    id: 'iptvOrg',
+    label: say('screens.adminArea.liveTvPanel.iptvOrg'),
+    about: say('screens.adminArea.liveTvPanel.freeChannelsSharedPubliclyByCountryOrCategory'),
+    icon: EarthIcon,
+  },
+  {
+    id: 'tuner',
+    label: say('screens.adminArea.liveTvPanel.tuner'),
+    about: say('screens.adminArea.liveTvPanel.anHdhomerunTunerOnYourNetwork'),
+    icon: SignalIcon,
+  },
+  {
+    id: 'stream',
+    label: say('screens.adminArea.liveTvPanel.oneStream'),
+    about: say('screens.adminArea.liveTvPanel.oneChannelsStreamAddress'),
+    icon: PlayIcon,
+  },
+  {
+    id: 'embed',
+    label: say('screens.adminArea.liveTvPanel.embeddedPage'),
+    about: say('screens.adminArea.liveTvPanel.aWebPageWithItsOwnPlayerShownInAFrame'),
+    icon: AppWindowIcon,
+  },
 ];
 
 /**
@@ -57,15 +100,12 @@ const hostOf = (address: string): string => {
 };
 
 /**
- * Whether a choice of way in is one of the seven on offer.
- *
- * @param id - The choice.
- * @returns Whether it is a way in.
- */
-const isWay = (id: string): id is Way => WAYS.some((way) => way.id === id);
-
-/**
- * Adds a live TV source, one of seven ways: a single stream by its address, such as a sports
+ * Adds a live TV source. It opens on what can be added, a row each with what it is for, the most
+ * asked for first, a playlist one row whether it is linked to or uploaded, and the one chosen opens its form, which says what it is adding; Back goes back a
+ * step, to the provider's sign-in from its categories or else to choose again, and the close button
+ * at its head is how it is left. Each step slides in from the side it was reached from as the one
+ * before slides out the other way, the dialog easing to its height and its buttons easing in and
+ * out with the step that has them. One of seven ways: a single stream by its address, such as a sports
  * channel's; a web page whose own player is shown in a frame; a playlist of channels by address, or
  * uploaded as a file; an Xtream provider's account; an HDHomeRun tuner on the network; or a
  * country's or category's playlist from iptv-org, picked from a list. A guide's address can go with
@@ -83,6 +123,9 @@ const isWay = (id: string): id is Way => WAYS.some((way) => way.id === id);
  */
 const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogProps) => {
   const [way, setWay] = useState<Way>('stream');
+  const [isChoosing, setIsChoosing] = useState(true);
+  const [direction, setDirection] = useState(1);
+  const prefersReducedMotion = useReducedMotionConfig();
   const [name, setName] = useState('');
   const [address, setAddress] = useState('');
   const [logoUrl, setLogoUrl] = useState('');
@@ -97,6 +140,13 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
   const [problem, setProblem] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const stepKey = isChoosing
+    ? 'whatToAdd'
+    : way === 'xtream' && xtream !== null
+      ? 'categories'
+      : way === 'playlistFile'
+        ? 'playlistUrl'
+        : way;
   const catalogue = useQuery({ ...liveQueries.iptvOrg(), enabled: isOpen && way === 'iptvOrg' });
 
   const iptvOptions =
@@ -124,12 +174,27 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
     setXtream(null);
     setChosen(new Set());
     setProblem(null);
+    setIsChoosing(true);
+    setDirection(1);
     onClose();
   };
 
   const signInAgain = () => {
     setXtream(null);
     setChosen(new Set());
+  };
+
+  const back = () => {
+    setProblem(null);
+    setDirection(-1);
+
+    if (way === 'xtream' && xtream !== null) {
+      signInAgain();
+
+      return;
+    }
+
+    setIsChoosing(true);
   };
 
   const readCategories = () => {
@@ -161,6 +226,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
           return;
         }
 
+        setDirection(1);
         setXtream(sent.value);
         setChosen(new Set());
       })
@@ -288,233 +354,342 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
         label={say('screens.adminArea.liveTvPanel.addALiveTvSource')}
         onSubmit={(event) => {
           event.preventDefault();
-          save();
+
+          if (!isChoosing) {
+            save();
+          }
         }}
         isDialog
       >
         <DialogContent>
-          <div className="flex flex-col gap-4">
-            <SegmentedRow
-              label={say('screens.adminArea.liveTvPanel.whatToAdd')}
-              items={WAYS}
-              value={way}
-              size="sm"
-              onSelect={(next) => {
-                if (isWay(next)) {
-                  setWay(next);
-                  setProblem(null);
-                }
-              }}
-            />
+          <AnimatedHeight>
+            <AnimatePresence mode="popLayout" custom={direction} initial={false}>
+              <motion.div
+                key={stepKey}
+                custom={direction}
+                variants={stepSlide(prefersReducedMotion)}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={revealTransition(prefersReducedMotion)}
+              >
+                {isChoosing ? (
+                  <div
+                    role="group"
+                    aria-label={say('screens.adminArea.liveTvPanel.whatToAdd')}
+                    className="flex flex-col gap-1"
+                  >
+                    {WAYS.map((one) => (
+                      <Button
+                        key={one.id}
+                        variant="row"
+                        size="none"
+                        label={one.label}
+                        className="items-center gap-3.5 px-3 py-3"
+                        onClick={() => {
+                          setWay(one.id);
+                          setDirection(1);
+                          setIsChoosing(false);
+                          setProblem(null);
+                        }}
+                      >
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-hover)] text-text">
+                          <Icon of={one.icon} size={18} />
+                        </span>
+                        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                          <span className="text-sm font-medium text-text">{one.label}</span>
+                          <span className="text-xs text-text-muted">{one.about}</span>
+                        </span>
+                        <Icon of={ChevronRightIcon} size={15} tone="muted" className="shrink-0" />
+                      </Button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-6">
+                    <div className="flex items-center gap-3 rounded-xl bg-[var(--surface-hover)] px-3 py-2.5">
+                      <Icon
+                        of={
+                          WAYS.find(
+                            (one) => one.id === (way === 'playlistFile' ? 'playlistUrl' : way),
+                          )?.icon ?? PlayIcon
+                        }
+                        size={18}
+                      />
+                      <span className="flex-1 text-sm font-medium text-text">
+                        {
+                          WAYS.find(
+                            (one) => one.id === (way === 'playlistFile' ? 'playlistUrl' : way),
+                          )?.label
+                        }
+                      </span>
+                    </div>
 
-            <TextField
-              label={say('common.name')}
-              value={name}
-              onValueChange={setName}
-              {...(way === 'playlistFile' || way === 'iptvOrg' || way === 'xtream'
-                ? { description: say('screens.adminArea.liveTvPanel.leftEmptyItIsNamedForYou') }
-                : {})}
-            />
+                    {way === 'playlistUrl' || way === 'playlistFile' ? (
+                      <SegmentedRow
+                        label={say('screens.adminArea.liveTvPanel.whereThePlaylistIs')}
+                        size="sm"
+                        className="self-start"
+                        items={[
+                          {
+                            id: 'playlistUrl',
+                            label: say('screens.adminArea.liveTvPanel.fromALink'),
+                          },
+                          {
+                            id: 'playlistFile',
+                            label: say('screens.adminArea.liveTvPanel.fromAFile'),
+                          },
+                        ]}
+                        value={way}
+                        onSelect={(next) => {
+                          setWay(next === 'playlistFile' ? 'playlistFile' : 'playlistUrl');
+                          setProblem(null);
+                        }}
+                      />
+                    ) : null}
 
-            {way === 'xtream' && xtream === null ? (
-              <>
-                <TextField
-                  label={say('common.serverAddress')}
-                  value={address}
-                  onValueChange={setAddress}
-                  type="url"
-                  description={say('screens.adminArea.liveTvPanel.theAddressYourProviderGaveYou')}
-                />
-                <TextField
-                  label={say('common.username')}
-                  value={username}
-                  onValueChange={setUsername}
-                  autoComplete="off"
-                />
-                <TextField
-                  label={say('common.password')}
-                  value={password}
-                  onValueChange={setPassword}
-                  type="password"
-                  autoComplete="new-password"
-                />
-              </>
-            ) : null}
+                    {way === 'xtream' && xtream !== null ? null : (
+                      <TextField
+                        label={say('common.name')}
+                        value={name}
+                        onValueChange={setName}
+                        {...(way === 'playlistFile' || way === 'iptvOrg' || way === 'xtream'
+                          ? {
+                              description: say(
+                                'screens.adminArea.liveTvPanel.leftEmptyItIsNamedForYou',
+                              ),
+                            }
+                          : {})}
+                      />
+                    )}
 
-            {way === 'xtream' && xtream !== null ? (
-              <div className="flex flex-col gap-4">
-                <div className="flex items-start justify-between gap-3">
-                  <span className="flex min-w-0 flex-col gap-0.5">
-                    <span className="truncate text-sm font-medium text-text">
-                      {say('screens.adminArea.liveTvPanel.signedInAsUsername', {
-                        username: username.trim(),
-                      })}
-                    </span>
-                    <span className="text-xs text-text-muted">
-                      {describeXtreamAccount(xtream.account)}
-                    </span>
-                  </span>
-                  <Button variant="ghost" size="sm" onClick={signInAgain} disabled={isSaving}>
-                    {say('common.change')}
-                  </Button>
-                </div>
-                <XtreamCategoryPicker
-                  categories={xtream.categories}
-                  chosen={chosen}
-                  onChange={(next) => {
-                    setChosen(next);
-                    setProblem(null);
-                  }}
-                  isDisabled={isSaving}
-                />
-              </div>
-            ) : null}
+                    {way === 'xtream' && xtream === null ? (
+                      <>
+                        <TextField
+                          label={say('common.serverAddress')}
+                          value={address}
+                          onValueChange={setAddress}
+                          type="url"
+                          description={say(
+                            'screens.adminArea.liveTvPanel.theAddressYourProviderGaveYou',
+                          )}
+                        />
+                        <TextField
+                          label={say('common.username')}
+                          value={username}
+                          onValueChange={setUsername}
+                          autoComplete="off"
+                        />
+                        <TextField
+                          label={say('common.password')}
+                          value={password}
+                          onValueChange={setPassword}
+                          type="password"
+                          autoComplete="new-password"
+                        />
+                      </>
+                    ) : null}
 
-            {way === 'stream' || way === 'embed' || way === 'playlistUrl' || way === 'tuner' ? (
-              <TextField
-                label={
-                  way === 'stream'
-                    ? say('screens.adminArea.liveTvPanel.streamAddress')
-                    : way === 'embed'
-                      ? say('screens.adminArea.liveTvPanel.pageAddress')
-                      : way === 'tuner'
-                        ? say('screens.adminArea.liveTvPanel.tunerAddress')
-                        : say('screens.adminArea.liveTvPanel.playlistAddress')
-                }
-                value={address}
-                onValueChange={setAddress}
-                type="url"
-                description={
-                  way === 'stream'
-                    ? say('screens.adminArea.liveTvPanel.anHlsAddressOrAnyStream')
-                    : way === 'embed'
-                      ? say('screens.adminArea.liveTvPanel.aPageWithItsOwnPlayer')
-                      : way === 'tuner'
-                        ? say('screens.adminArea.liveTvPanel.theHdHomeRunsAddress')
-                        : say('screens.adminArea.liveTvPanel.anM3uPlaylistEachStream')
-                }
-              />
-            ) : null}
+                    {way === 'xtream' && xtream !== null ? (
+                      <div className="flex flex-col gap-6">
+                        <span className="flex min-w-0 flex-col gap-0.5">
+                          <span className="truncate text-sm font-medium text-text">
+                            {say('screens.adminArea.liveTvPanel.signedInAsUsername', {
+                              username: username.trim(),
+                            })}
+                          </span>
+                          <span className="text-xs text-text-muted">
+                            {describeXtreamAccount(xtream.account)}
+                          </span>
+                        </span>
+                        <XtreamCategoryPicker
+                          categories={xtream.categories}
+                          chosen={chosen}
+                          onChange={(next) => {
+                            setChosen(next);
+                            setProblem(null);
+                          }}
+                          isDisabled={isSaving}
+                        />
+                      </div>
+                    ) : null}
 
-            {way === 'stream' || way === 'embed' ? (
-              <TextField
-                label={say('screens.adminArea.liveTvPanel.logoAddressOptional')}
-                value={logoUrl}
-                onValueChange={setLogoUrl}
-                type="url"
-              />
-            ) : null}
+                    {way === 'stream' ||
+                    way === 'embed' ||
+                    way === 'playlistUrl' ||
+                    way === 'tuner' ? (
+                      <TextField
+                        label={
+                          way === 'stream'
+                            ? say('screens.adminArea.liveTvPanel.streamAddress')
+                            : way === 'embed'
+                              ? say('screens.adminArea.liveTvPanel.pageAddress')
+                              : way === 'tuner'
+                                ? say('screens.adminArea.liveTvPanel.tunerAddress')
+                                : say('screens.adminArea.liveTvPanel.playlistAddress')
+                        }
+                        value={address}
+                        onValueChange={setAddress}
+                        type="url"
+                        description={
+                          way === 'stream'
+                            ? say('screens.adminArea.liveTvPanel.anHlsAddressOrAnyStream')
+                            : way === 'embed'
+                              ? say('screens.adminArea.liveTvPanel.aPageWithItsOwnPlayer')
+                              : way === 'tuner'
+                                ? say('screens.adminArea.liveTvPanel.theHdHomeRunsAddress')
+                                : say('screens.adminArea.liveTvPanel.anM3uPlaylistEachStream')
+                        }
+                      />
+                    ) : null}
 
-            {way === 'stream' || way === 'embed' ? (
-              <div className="flex items-center gap-3">
-                <FilePicker
-                  label={say('screens.adminArea.liveTvPanel.uploadAChannelPicture')}
-                  accept="image/png,image/jpeg,image/webp,image/avif,image/gif"
-                  size="sm"
-                  onPick={setPicture}
-                >
-                  <Icon of={ImageIcon} size={15} />
-                  {picture === null
-                    ? say('screens.adminArea.liveTvPanel.uploadAChannelPicture')
-                    : say('common.chooseAnother')}
-                </FilePicker>
-                <span className="truncate text-xs text-text-muted">{picture?.name ?? ''}</span>
-              </div>
-            ) : null}
+                    {way === 'stream' || way === 'embed' ? (
+                      <TextField
+                        label={say('screens.adminArea.liveTvPanel.logoAddressOptional')}
+                        value={logoUrl}
+                        onValueChange={setLogoUrl}
+                        type="url"
+                      />
+                    ) : null}
 
-            {way === 'playlistFile' ? (
-              <div className="flex items-center gap-3">
-                <FilePicker
-                  label={say('screens.adminArea.liveTvPanel.chooseAPlaylist')}
-                  accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl"
-                  size="sm"
-                  onPick={(file) => {
-                    void file.text().then((text) => {
-                      setPlaylist({ name: file.name.replace(/\.m3u8?$/iu, ''), text });
-                    });
-                  }}
-                >
-                  <Icon of={FileArrowUpIcon} size={15} />
-                  {say('screens.adminArea.liveTvPanel.chooseAPlaylist')}
-                </FilePicker>
-                <span className="truncate text-xs text-text-muted">{playlist?.name ?? ''}</span>
-              </div>
-            ) : null}
+                    {way === 'stream' || way === 'embed' ? (
+                      <div className="flex items-center gap-3">
+                        <FilePicker
+                          label={say('screens.adminArea.liveTvPanel.uploadAChannelPicture')}
+                          accept="image/png,image/jpeg,image/webp,image/avif,image/gif"
+                          size="sm"
+                          onPick={setPicture}
+                        >
+                          <Icon of={ImageIcon} size={15} />
+                          {picture === null
+                            ? say('screens.adminArea.liveTvPanel.uploadAChannelPicture')
+                            : say('common.chooseAnother')}
+                        </FilePicker>
+                        <span className="truncate text-xs text-text-muted">
+                          {picture?.name ?? ''}
+                        </span>
+                      </div>
+                    ) : null}
 
-            {way === 'iptvOrg' ? (
-              catalogue.isPending ? (
-                <Spinner size="sm" label={say('common.reading')} />
-              ) : catalogue.isError ? (
-                <p className="text-sm text-danger">{say('error.live.iptvOrgCouldNotBeReached')}</p>
-              ) : (
-                <div className="flex flex-col gap-3">
-                  <SegmentedRow
-                    label={say('screens.adminArea.liveTvPanel.pickBy')}
-                    items={[
-                      { id: 'country', label: say('screens.adminArea.liveTvPanel.byCountry') },
-                      { id: 'category', label: say('screens.adminArea.liveTvPanel.byCategory') },
-                    ]}
-                    value={iptvBy}
-                    size="sm"
-                    onSelect={(next) => {
-                      setIptvBy(next === 'category' ? 'category' : 'country');
-                      setIptvPick('');
-                    }}
-                  />
-                  <SelectField
-                    label={
-                      iptvBy === 'country'
-                        ? say('screens.adminArea.settingsPanel.country')
-                        : say('screens.adminArea.indexerCatalogueDialog.category')
-                    }
-                    options={iptvOptions}
-                    value={iptvPick}
-                    onSelect={setIptvPick}
-                    placeholder={say('screens.adminArea.librarySettingsDialog.chooseOne')}
-                  />
-                  <p className="text-xs text-text-muted">
-                    {say('screens.adminArea.liveTvPanel.iptvOrgListsFreeChannels')}
-                  </p>
-                </div>
-              )
-            ) : null}
+                    {way === 'playlistFile' ? (
+                      <div className="flex items-center gap-3">
+                        <FilePicker
+                          label={say('screens.adminArea.liveTvPanel.chooseAPlaylist')}
+                          accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl"
+                          size="sm"
+                          onPick={(file) => {
+                            void file.text().then((text) => {
+                              setPlaylist({ name: file.name.replace(/\.m3u8?$/iu, ''), text });
+                            });
+                          }}
+                        >
+                          <Icon of={FileArrowUpIcon} size={15} />
+                          {say('screens.adminArea.liveTvPanel.chooseAPlaylist')}
+                        </FilePicker>
+                        <span className="truncate text-xs text-text-muted">
+                          {playlist?.name ?? ''}
+                        </span>
+                      </div>
+                    ) : null}
 
-            {way === 'xtream' ? null : (
-              <>
-                <TextField
-                  label={say('screens.adminArea.liveTvPanel.guideAddressOptional')}
-                  value={guideUrl}
-                  onValueChange={setGuideUrl}
-                  description={say('screens.adminArea.liveTvPanel.anXmltvGuideSaysWhatsOn')}
-                />
-                <GuideSuggestions
-                  chosen={guideUrl}
-                  onAdd={(address) => {
-                    setGuideUrl((was) => `${was.trim()} ${address}`.trim());
-                  }}
-                />
-              </>
-            )}
+                    {way === 'iptvOrg' ? (
+                      catalogue.isPending ? (
+                        <Spinner size="sm" label={say('common.reading')} />
+                      ) : catalogue.isError ? (
+                        <p className="text-sm text-danger">
+                          {say('error.live.iptvOrgCouldNotBeReached')}
+                        </p>
+                      ) : (
+                        <div className="flex flex-col gap-3">
+                          <SegmentedRow
+                            label={say('screens.adminArea.liveTvPanel.pickBy')}
+                            items={[
+                              {
+                                id: 'country',
+                                label: say('screens.adminArea.liveTvPanel.byCountry'),
+                              },
+                              {
+                                id: 'category',
+                                label: say('screens.adminArea.liveTvPanel.byCategory'),
+                              },
+                            ]}
+                            value={iptvBy}
+                            size="sm"
+                            onSelect={(next) => {
+                              setIptvBy(next === 'category' ? 'category' : 'country');
+                              setIptvPick('');
+                            }}
+                          />
+                          <SelectField
+                            label={
+                              iptvBy === 'country'
+                                ? say('screens.adminArea.settingsPanel.country')
+                                : say('screens.adminArea.indexerCatalogueDialog.category')
+                            }
+                            options={iptvOptions}
+                            value={iptvPick}
+                            onSelect={setIptvPick}
+                            placeholder={say('screens.adminArea.librarySettingsDialog.chooseOne')}
+                          />
+                          <p className="text-xs text-text-muted">
+                            {say('screens.adminArea.liveTvPanel.iptvOrgListsFreeChannels')}
+                          </p>
+                        </div>
+                      )
+                    ) : null}
 
-            {problem === null ? null : (
-              <p role="alert" className="text-sm text-danger">
-                {problem}
-              </p>
-            )}
-          </div>
+                    {way === 'xtream' ? null : (
+                      <>
+                        <TextField
+                          label={say('screens.adminArea.liveTvPanel.guideAddressOptional')}
+                          value={guideUrl}
+                          onValueChange={setGuideUrl}
+                          description={say('screens.adminArea.liveTvPanel.anXmltvGuideSaysWhatsOn')}
+                        />
+                        <GuideSuggestions
+                          chosen={guideUrl}
+                          onAdd={(address) => {
+                            setGuideUrl((was) => `${was.trim()} ${address}`.trim());
+                          }}
+                        />
+                      </>
+                    )}
+
+                    {problem === null ? null : (
+                      <p role="alert" className="text-sm text-danger">
+                        {problem}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </AnimatedHeight>
         </DialogContent>
 
-        <DialogFooter
-          dismiss={{ onChoose: close }}
-          confirm={{
-            label:
-              way === 'xtream' && xtream === null
-                ? say('screens.adminArea.liveTvPanel.chooseCategories')
-                : say('common.add'),
-            isSubmit: true,
-            isLoading: isSaving,
-          }}
-        />
+        <AnimatePresence initial={false}>
+          {isChoosing ? null : (
+            <motion.div
+              key="footer"
+              className="shrink-0 overflow-hidden"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={revealTransition(prefersReducedMotion)}
+            >
+              <DialogFooter
+                dismiss={{ label: say('common.back'), onChoose: back }}
+                confirm={{
+                  label:
+                    way === 'xtream' && xtream === null
+                      ? say('screens.adminArea.liveTvPanel.chooseCategories')
+                      : say('common.add'),
+                  isSubmit: true,
+                  isLoading: isSaving,
+                }}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </Form>
     </Dialog>
   );

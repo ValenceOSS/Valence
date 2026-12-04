@@ -1,12 +1,12 @@
 import { isVideoKind } from '@ValenceContracts/functions/isVideoKind';
 import { useCallback, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import type { Variants } from 'motion/react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Logo } from '@ValenceUI/Logo';
 import { SegmentedRow } from '@ValenceUI/SegmentedRow';
 import { Stepper } from '@ValenceUI/Stepper';
-import { revealTransition, easeOut } from '@ValenceUI/animations/reveal';
+import { revealTransition } from '@ValenceUI/animations/reveal';
+import { stepSlide } from '@ValenceUI/animations/stepSlide';
 import { useTravelDirection } from '@ValenceUI/useTravelDirection';
 import { readTheme } from '@ValenceClient/shell/theme';
 import { useTheme } from '@ValenceClient/shell/useTheme';
@@ -101,33 +101,6 @@ const STEPS = [
     detail: say('screens.setupWizard.steps.intoValence'),
   },
 ] as const;
-
-const SLIDE = 56;
-
-/**
- * How a step arrives and leaves: from the side it was reached from and out the other, or simply
- * fading for somebody who asked for less movement.
- *
- * @param prefersReducedMotion - What the system reports.
- * @returns The variants, which take the direction of travel.
- */
-const slideVariants = (prefersReducedMotion: boolean | null): Variants =>
-  prefersReducedMotion === true
-    ? { enter: { opacity: 0 }, center: { opacity: 1 }, exit: { opacity: 0 } }
-    : {
-        enter: (direction: number) => ({
-          opacity: 0,
-          x: direction * SLIDE,
-          filter: 'blur(6px)',
-        }),
-        center: { opacity: 1, x: 0, filter: 'blur(0px)' },
-        exit: (direction: number) => ({
-          opacity: 0,
-          x: direction * -SLIDE,
-          filter: 'blur(6px)',
-          transition: { duration: 0.18, ease: easeOut },
-        }),
-      };
 
 /**
  * Walks whoever opened Valence first through making it theirs, one step at a time: what setup does
@@ -416,7 +389,7 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
               <motion.div
                 key={step}
                 custom={direction}
-                variants={slideVariants(prefersReducedMotion)}
+                variants={stepSlide(prefersReducedMotion)}
                 initial="enter"
                 animate="center"
                 exit="exit"
