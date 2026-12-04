@@ -13,6 +13,9 @@ type LiveTvOptions = {
   routes: LiveRoutes;
   pictures?: ServerPictures;
   startTranscoded?: (channel: StoredLiveChannel, proxy: string | null) => Promise<string | null>;
+  joinTranscoded?: (
+    channel: StoredLiveChannel,
+  ) => Promise<{ manifestUrl: string | null; others: number } | null>;
   readTranscoded?: (liveId: string, name: string) => Promise<TranscoderStreamedFile | null>;
 };
 

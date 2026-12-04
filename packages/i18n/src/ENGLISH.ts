@@ -2397,6 +2397,8 @@ const ENGLISH = {
   'error.linking.yourServerMayNotFindSubtitlesHere':
     'This server doesn’t let yours find subtitles for its titles.',
   'error.listening.noSuchTrackInThatBook': 'No such track in that book.',
+  'error.live.everyStreamMayBeInUse':
+    'The provider refused another stream. Every stream it allows may already be in use on other channels, so this one may play once nobody is watching one of those.',
   'error.live.iptvOrgCouldNotBeReached': 'iptv-org couldn’t be reached.',
   'error.live.noSuchChannel': 'There’s no such channel.',
   'error.live.noSuchSource': 'There’s no such live TV source.',

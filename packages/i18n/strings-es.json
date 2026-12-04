@@ -10199,6 +10199,11 @@
     "context": "An error the server answers with (HTTP 404) in the books on the server (from `registerListeningRoutes`)."
   },
   {
+    "handler": "error.live.everyStreamMayBeInUse",
+    "text": "The provider refused another stream. Every stream it allows may already be in use on other channels, so this one may play once nobody is watching one of those.",
+    "context": "Why a live TV channel would not play: the stream answered 403 or 451 while this server was already playing other channels from the same host, which is usually the same provider, so its limit on streams at once is a likely cause. A channel several people watch uses one stream until all of them stop."
+  },
+  {
     "handler": "error.live.iptvOrgCouldNotBeReached",
     "text": "No se pudo conectar con iptv-org.",
     "context": "Refusal when the list of iptv-org playlists could not be fetched. iptv-org is a project’s name; keep it as is."

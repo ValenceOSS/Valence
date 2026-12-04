@@ -2101,15 +2101,19 @@ impl SessionRegistry {
         self.sessions.lock().await.keys().cloned().collect()
     }
 
-    /// Stops every session.
+    /// Stops every session and every live channel.
     pub async fn stop_all(&self) {
-        let mut sessions = self.sessions.lock().await;
+        {
+            let mut sessions = self.sessions.lock().await;
 
-        for session in sessions.values_mut() {
-            session.stop();
+            for session in sessions.values_mut() {
+                session.stop();
+            }
+
+            sessions.clear();
         }
 
-        sessions.clear();
+        self.live().stop_all().await;
     }
 }
 

@@ -40,6 +40,17 @@ const FIRST_SEGMENT_WITHIN: Duration = Duration::from_secs(25);
 /// How long the stream is given to say what it carries.
 const PROBE_WITHIN: Duration = Duration::from_secs(15);
 
+/// How much of a stream `ffmpeg` reads before it starts, in microseconds: the three seconds
+/// Jellyfin gives a live stream, enough to find a sound track that starts a little late, and no
+/// more, since a live stream arrives no faster than it plays and every second read is a second the
+/// viewer waits.
+const ANALYSES_FOR_US: &str = "3000000";
+
+/// How much of a stream the codec check reads, in microseconds. A transport stream names its codecs
+/// in its first packets, and a check that misses the name only means the video is encoded rather
+/// than copied.
+const CODEC_CHECK_ANALYSES_FOR_US: &str = "500000";
+
 /// Why a channel could not be started.
 #[derive(Debug, thiserror::Error)]
 pub enum LiveError {
@@ -58,6 +69,15 @@ struct Channel {
     directory: PathBuf,
     child: Child,
     last_read: Instant,
+    host: String,
+}
+
+/// What joining a channel found: the channel, where it is already running, and otherwise how many
+/// other channels are running from the same host.
+#[derive(Debug, PartialEq, Eq)]
+pub struct Joined {
+    pub id: Option<String>,
+    pub others: usize,
 }
 
 /// The channels being made into HLS right now.
@@ -88,6 +108,27 @@ fn id_of(address: &str) -> String {
 
         id
     })
+}
+
+/// The host a stream comes from, without its scheme, any account in it, or its path, so two
+/// channels from one provider are known to be from one provider.
+fn host_of(address: &str) -> String {
+    let after_scheme = address.split_once("://").map_or(address, |(_, rest)| rest);
+    let authority = after_scheme
+        .split(['/', '?', '#'])
+        .next()
+        .unwrap_or_default();
+
+    authority
+        .rsplit_once('@')
+        .map_or(authority, |(_, host)| host)
+        .to_ascii_lowercase()
+}
+
+/// Whether `ffprobe` named the video H.264. A transport stream lists its video once under its
+/// program and once on its own, so only the first name counts.
+fn names_h264(said: &str) -> bool {
+    said.lines().next().map(str::trim) == Some("h264")
 }
 
 /// What a stream insists on being asked with, as its playlist said.
@@ -166,6 +207,7 @@ fn ffmpeg_arguments(
         .to_vec();
 
     arguments.extend(reading_options(address, asking));
+    arguments.extend(["-analyzeduration".into(), ANALYSES_FOR_US.into()]);
     arguments.extend(["-i".into(), address.into()]);
     arguments.extend(["-map", "0:v:0?", "-map", "0:a:0?"].map(String::from));
 
@@ -206,9 +248,9 @@ fn ffmpeg_arguments(
             "-f",
             "hls",
             "-hls_time",
-            "4",
+            "2",
             "-hls_list_size",
-            "8",
+            "16",
             "-hls_flags",
             "delete_segments+independent_segments+omit_endlist",
         ]
@@ -244,6 +286,7 @@ impl LiveRegistry {
         command
             .args(["-v", "error"])
             .args(reading_options(address, asking))
+            .args(["-analyzeduration", CODEC_CHECK_ANALYSES_FOR_US])
             .args([
                 "-select_streams",
                 "v:0",
@@ -261,7 +304,36 @@ impl LiveRegistry {
             return false;
         };
 
-        String::from_utf8_lossy(&output.stdout).trim() == "h264"
+        names_h264(&String::from_utf8_lossy(&output.stdout))
+    }
+
+    /// Joins a channel where it is already running, without asking its stream for anything, so a
+    /// second viewer never costs the provider a second connection; and otherwise counts the
+    /// channels running from the same host, since a provider that refuses another stream while
+    /// some are running is most likely at its limit.
+    pub async fn join(&self, address: &str) -> Joined {
+        self.sweep().await;
+
+        let id = id_of(address);
+        let host = host_of(address);
+        let mut channels = self.channels.lock().await;
+
+        if let Some(channel) = channels.get_mut(&id) {
+            channel.last_read = Instant::now();
+
+            return Joined {
+                id: Some(id),
+                others: 0,
+            };
+        }
+
+        Joined {
+            id: None,
+            others: channels
+                .values()
+                .filter(|channel| channel.host == host)
+                .count(),
+        }
     }
 
     /// Starts a channel, or joins it where it is already running.
@@ -313,6 +385,7 @@ impl LiveRegistry {
                 directory: directory.clone(),
                 child,
                 last_read: Instant::now(),
+                host: host_of(address),
             },
         );
 
@@ -363,6 +436,15 @@ impl LiveRegistry {
         Some(channel.directory.join(name))
     }
 
+    /// Stops every channel, so none is left reading from its provider once the service has gone.
+    pub async fn stop_all(&self) {
+        let ids: Vec<String> = self.channels.lock().await.keys().cloned().collect();
+
+        for id in ids {
+            self.stop(&id).await;
+        }
+    }
+
     /// Stops one channel and clears away what it wrote.
     async fn stop(&self, id: &str) {
         let removed = self.channels.lock().await.remove(id);
@@ -398,8 +480,142 @@ impl LiveRegistry {
 
 #[cfg(test)]
 mod tests {
-    use super::{ffmpeg_arguments, id_of, is_one_file, Asking, LiveRegistry};
+    use super::{
+        ffmpeg_arguments, host_of, id_of, is_one_file, names_h264, Asking, Channel, Joined,
+        LiveRegistry,
+    };
     use std::path::{Path, PathBuf};
+    use std::time::Instant;
+    use tokio::process::Command;
+
+    /// Puts a channel in the registry as if it had started, run by a process that waits a while.
+    async fn running(registry: &LiveRegistry, address: &str) {
+        let child = Command::new("sleep")
+            .arg("30")
+            .kill_on_drop(true)
+            .spawn()
+            .expect("sleep runs");
+
+        registry.channels.lock().await.insert(
+            id_of(address),
+            Channel {
+                directory: PathBuf::from("/nonexistent/valence-live-test"),
+                child,
+                last_read: Instant::now(),
+                host: host_of(address),
+            },
+        );
+    }
+
+    #[test]
+    fn reads_h264_from_a_transport_stream_that_names_it_twice() {
+        assert!(names_h264("h264\nh264\n"));
+        assert!(names_h264("h264\n"));
+        assert!(!names_h264("mpeg2video\nmpeg2video\n"));
+        assert!(!names_h264(""));
+    }
+
+    #[test]
+    fn starts_after_three_seconds_of_the_stream_in_two_second_segments() {
+        let arguments = ffmpeg_arguments(
+            "http://provider.example/live/u/p/1.ts",
+            &Asking::default(),
+            Path::new("/tmp/x"),
+            true,
+        );
+        let analyses = arguments
+            .windows(2)
+            .position(|pair| pair == ["-analyzeduration", "3000000"])
+            .expect("an analysis window");
+
+        assert!(
+            analyses
+                < arguments
+                    .iter()
+                    .position(|argument| argument == "-i")
+                    .expect("an input")
+        );
+        assert!(!arguments
+            .iter()
+            .any(|argument| argument == "-hls_init_time"));
+        assert!(arguments.windows(2).any(|pair| pair == ["-hls_time", "2"]));
+        assert!(arguments
+            .windows(2)
+            .any(|pair| pair == ["-hls_list_size", "16"]));
+    }
+
+    #[test]
+    fn knows_a_stream_by_its_host_alone() {
+        assert_eq!(
+            host_of("http://Provider.example:8080/live/u/p/1.ts"),
+            "provider.example:8080"
+        );
+        assert_eq!(
+            host_of("https://user:secret@a.example/x.m3u8?token=1"),
+            "a.example"
+        );
+        assert_eq!(host_of("udp://239.0.0.1:1234"), "239.0.0.1:1234");
+        assert_eq!(host_of("rtsp://b.example#x"), "b.example");
+    }
+
+    #[tokio::test]
+    async fn joins_a_running_channel_without_starting_one() {
+        let registry = LiveRegistry::new("ffmpeg".into(), "ffprobe".into(), PathBuf::from("/tmp"));
+        let address = "http://provider.example/live/u/p/1.ts";
+
+        running(&registry, address).await;
+
+        assert_eq!(
+            registry.join(address).await,
+            Joined {
+                id: Some(id_of(address)),
+                others: 0
+            }
+        );
+    }
+
+    #[tokio::test]
+    async fn stops_every_channel_so_none_outlives_the_service() {
+        let registry = LiveRegistry::new("ffmpeg".into(), "ffprobe".into(), PathBuf::from("/tmp"));
+
+        running(&registry, "http://provider.example/live/u/p/1.ts").await;
+        running(&registry, "http://elsewhere.example/live.ts").await;
+
+        registry.stop_all().await;
+
+        assert!(registry.channels.lock().await.is_empty());
+        assert_eq!(
+            registry.join("http://provider.example/live/u/p/2.ts").await,
+            Joined {
+                id: None,
+                others: 0
+            }
+        );
+    }
+
+    #[tokio::test]
+    async fn counts_the_channels_running_from_the_same_host() {
+        let registry = LiveRegistry::new("ffmpeg".into(), "ffprobe".into(), PathBuf::from("/tmp"));
+
+        running(&registry, "http://provider.example/live/u/p/1.ts").await;
+        running(&registry, "http://provider.example/live/u/p/2.ts").await;
+        running(&registry, "http://elsewhere.example/live.ts").await;
+
+        assert_eq!(
+            registry.join("http://provider.example/live/u/p/3.ts").await,
+            Joined {
+                id: None,
+                others: 2
+            }
+        );
+        assert_eq!(
+            registry.join("http://quiet.example/live.ts").await,
+            Joined {
+                id: None,
+                others: 0
+            }
+        );
+    }
 
     #[test]
     fn lets_tls_open_the_http_proxy_protocol() {
