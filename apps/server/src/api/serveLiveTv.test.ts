@@ -263,6 +263,22 @@ describe('watching a channel', () => {
     });
   });
 
+  it('asks the stream as before when asking the media service throws before it answers', async () => {
+    const { response, asked } = await watch(
+      {
+        joinTranscoded: () => {
+          throw new Error('The media service could not be asked.');
+        },
+      },
+      new Response(null, { status: 403 }),
+    );
+
+    expect(asked).toHaveBeenCalled();
+    await expect(response.json()).resolves.toMatchObject({
+      code: 'error.live.theBroadcasterRefusedIt',
+    });
+  });
+
   it('starts a channel that is not playing yet', async () => {
     const { response } = await watch(
       {

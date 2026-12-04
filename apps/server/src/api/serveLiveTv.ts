@@ -218,7 +218,9 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
         : context.json({ embedUrl: channel.streamUrl }, 200);
     }
 
-    const joined = (await liveTv.joinTranscoded?.(channel).catch(() => null)) ?? null;
+    const joined = await Promise.resolve()
+      .then(async () => (await liveTv.joinTranscoded?.(channel)) ?? null)
+      .catch(() => null);
 
     if (joined !== null && joined.manifestUrl !== null) {
       return context.json({ manifestUrl: joined.manifestUrl }, 200);
