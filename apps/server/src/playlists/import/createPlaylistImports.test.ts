@@ -1,0 +1,180 @@
+import { describe, expect, it, vi } from 'vitest';
+import { createPlaylistImports } from './createPlaylistImports';
+import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
+import type { PlaylistImportSource } from '@ValenceContracts/schemas/PlaylistImportSource';
+import type { PlaylistService } from '@ValenceServer/playlists/PlaylistService';
+import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import type { ImportedList } from './ImportedSong';
+import type { PlaylistImportStore } from './PlaylistImportStore';
+
+const VIEWER: Viewer = { kind: 'account', accountId: 'a', profileId: 'p', isAdministrator: false };
+
+const PLAYLIST_ID = '6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0b0b';
+
+const SPOTIFY: PlaylistImportSource = {
+  kind: 'spotify',
+  url: 'https://open.spotify.com/playlist/x',
+};
+
+const LIST: ImportedList = {
+  name: 'From Spotify',
+  songs: [
+    { title: ' One ', artist: 'A', album: '' },
+    { title: 'Two', artist: 'B', album: 'Beta' },
+    { title: '   ', artist: 'Nobody', album: null },
+  ],
+  skipped: 2,
+};
+
+const SUMMARY: PlaylistSummary = {
+  id: PLAYLIST_ID,
+  name: 'Made',
+  description: null,
+  isShared: false,
+  isOrdered: false,
+  isMine: true,
+  owner: null,
+  entryCount: 0,
+  lostCount: 0,
+  missingCount: 0,
+  durationSeconds: 0,
+  artworkAlbumIds: [],
+  hasOwnArtwork: false,
+  isSmart: false,
+  rules: null,
+  updatedAt: '2026-12-04T00:00:00.000Z',
+};
+
+const somePlaylists = (made: PlaylistSummary | null = SUMMARY) =>
+  ({
+    list: vi.fn(),
+    read: vi.fn(),
+    fillsItself: vi.fn(),
+    create: vi.fn((_viewer: Viewer, input: { name: string }) =>
+      Promise.resolve(made === null ? null : { ...made, name: input.name }),
+    ),
+    update: vi.fn(),
+    remove: vi.fn(),
+    findSongs: vi.fn(() => Promise.resolve(['track-1', null])),
+    replaceEntries: vi.fn(() => Promise.resolve(2)),
+    add: vi.fn(() => Promise.resolve(2)),
+    move: vi.fn(),
+    drop: vi.fn(),
+    dropMany: vi.fn(),
+    readArtwork: vi.fn(),
+    saveArtwork: vi.fn(),
+    dropArtwork: vi.fn(),
+  }) satisfies PlaylistService;
+
+const aStore = (kept: Awaited<ReturnType<PlaylistImportStore['read']>> = null) =>
+  ({
+    read: vi.fn(() => Promise.resolve(kept)),
+    keep: vi.fn(() => Promise.resolve()),
+  }) satisfies PlaylistImportStore;
+
+const imports = (overrides: Partial<Parameters<typeof createPlaylistImports>[0]> = {}) =>
+  createPlaylistImports({
+    playlists: somePlaylists(),
+    store: aStore(),
+    read: () => Promise.resolve(LIST),
+    listenBrainz: () => Promise.resolve([]),
+    ...overrides,
+  });
+
+describe('createPlaylistImports', () => {
+  it('makes a playlist of the songs read, the library’s where it has them and asked for where not', async () => {
+    const playlists = somePlaylists();
+    const store = aStore();
+
+    await expect(
+      imports({ playlists, store }).start(VIEWER, { source: SPOTIFY, keepsSynced: true }),
+    ).resolves.toEqual({
+      playlistId: PLAYLIST_ID,
+      name: 'From Spotify',
+      songs: 2,
+      matched: 1,
+      skipped: 3,
+    });
+    expect(playlists.findSongs).toHaveBeenCalledWith(VIEWER, [
+      { title: 'One', artist: 'A', album: null },
+      { title: 'Two', artist: 'B', album: 'Beta' },
+    ]);
+    expect(playlists.add).toHaveBeenCalledWith(VIEWER, PLAYLIST_ID, [
+      'track-1',
+      { title: 'Two', artist: 'B', album: 'Beta', releaseId: null },
+    ]);
+    expect(store.keep).toHaveBeenCalledWith(PLAYLIST_ID, SPOTIFY);
+  });
+
+  it('names the playlist as asked, or after where it came from, and keeps a file in step with nothing', async () => {
+    const playlists = somePlaylists();
+    const store = aStore();
+    const file: PlaylistImportSource = { kind: 'file', fileName: 'a.m3u', text: '' };
+
+    await imports({ playlists, store }).start(VIEWER, { source: SPOTIFY, name: 'Mine' });
+    await imports({ playlists, store, read: () => Promise.resolve({ ...LIST, name: null }) }).start(
+      VIEWER,
+      { source: file, keepsSynced: true },
+    );
+
+    expect(playlists.create).toHaveBeenNthCalledWith(1, VIEWER, { name: 'Mine' });
+    expect(playlists.create).toHaveBeenNthCalledWith(2, VIEWER, { name: 'file' });
+    expect(store.keep).not.toHaveBeenCalled();
+  });
+
+  it('says why nothing was made: the list could not be read, needs a key, or the playlist could not be', async () => {
+    await expect(
+      imports({ read: () => Promise.resolve(null) }).start(VIEWER, { source: SPOTIFY }),
+    ).resolves.toBe('unread');
+    await expect(
+      imports({ read: () => Promise.resolve('noKey') }).start(VIEWER, { source: SPOTIFY }),
+    ).resolves.toBe('noKey');
+    await expect(
+      imports({ playlists: somePlaylists(null) }).start(VIEWER, { source: SPOTIFY }),
+    ).resolves.toBeNull();
+  });
+
+  it('brings a kept playlist up to date once it is six hours old', async () => {
+    const playlists = somePlaylists();
+    const store = aStore({ source: SPOTIFY, syncedAt: new Date(0) });
+
+    await imports({ playlists, store, now: () => 7 * 60 * 60 * 1000 }).bringUpToDate(
+      VIEWER,
+      PLAYLIST_ID,
+    );
+
+    expect(playlists.replaceEntries).toHaveBeenCalledWith(VIEWER, PLAYLIST_ID, [
+      'track-1',
+      { title: 'Two', artist: 'B', album: 'Beta', releaseId: null },
+    ]);
+    expect(store.keep).toHaveBeenCalledWith(PLAYLIST_ID, SPOTIFY);
+  });
+
+  it('leaves alone a playlist that is not kept in step, or was brought up to date lately', async () => {
+    const playlists = somePlaylists();
+
+    await imports({ playlists }).bringUpToDate(VIEWER, PLAYLIST_ID);
+    await imports({
+      playlists,
+      store: aStore({ source: SPOTIFY, syncedAt: new Date(0) }),
+      now: () => 60 * 1000,
+    }).bringUpToDate(VIEWER, PLAYLIST_ID);
+
+    expect(playlists.replaceEntries).not.toHaveBeenCalled();
+  });
+
+  it('still notes the time where the list could not be read, so it is not asked for again at once', async () => {
+    const store = aStore({ source: SPOTIFY, syncedAt: new Date(0) });
+    const playlists = somePlaylists();
+
+    await imports({
+      playlists,
+      store,
+      read: () => Promise.resolve(null),
+      now: () => 7 * 60 * 60 * 1000,
+    }).bringUpToDate(VIEWER, PLAYLIST_ID);
+
+    expect(playlists.replaceEntries).not.toHaveBeenCalled();
+    expect(store.keep).toHaveBeenCalledWith(PLAYLIST_ID, SPOTIFY);
+  });
+});

@@ -146,7 +146,7 @@ const summariseNewMedia = (items: AddedItem[]): NewMediaSummary | null => {
           ? `/?show=${onlySeries}`
           : onlyAlbum === undefined
             ? null
-            : `/music?listen=album:${onlyAlbum}`,
+            : `/audio?listen=album:${onlyAlbum}`,
   };
 };
 

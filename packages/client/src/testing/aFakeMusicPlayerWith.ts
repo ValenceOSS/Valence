@@ -15,6 +15,8 @@ const IDLE: MusicPlayerState = {
   crossfadeSeconds: 0,
   problem: null,
   remote: null,
+  live: null,
+  episode: null,
 };
 
 /**
@@ -62,6 +64,8 @@ const aFakeMusicPlayerWith = (
     setLevelling: spy(),
     setCrossfade: spy(),
     stop: spy(),
+    playStation: spy(),
+    playEpisode: spy(),
     follow: spy(),
     leave: spy(),
     playOn: spy(),

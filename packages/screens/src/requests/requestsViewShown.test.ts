@@ -15,8 +15,8 @@ describe('requestsViewShown', () => {
     expect(requestsViewShown('series:trending')).toBe('series:popular');
   });
 
-  it('keeps music, books and your own requests as they are', () => {
-    expect(requestsViewShown('music')).toBe('music');
+  it('keeps books and your own requests as they are, and files music under Discover', () => {
+    expect(requestsViewShown('music')).toBe('discover');
     expect(requestsViewShown('books')).toBe('books');
     expect(requestsViewShown('mine')).toBe('mine');
   });

@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowDownWideNarrow as SortIcon } from '@keyline-icons/react';
 import { FilterBar } from '@ValenceUI/FilterBar';
@@ -6,10 +6,11 @@ import { cn } from '@ValenceUI/cn';
 import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
 import { GridSizeChooser } from '@ValenceScreens/components/GridSizeChooser/GridSizeChooser';
 import { readGridSize, saveGridSize } from '@ValenceScreens/library/gridSizePreference';
+import { isToHear } from '@ValenceClient/books/isToHear';
+import { isToRead } from '@ValenceClient/books/isToRead';
 import { bookFilterGroups } from '@ValenceScreens/components/BookLibrary/bookFilterGroups';
 import { booksPassing } from '@ValenceScreens/components/BookLibrary/booksPassing';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
 import { Icon } from '@ValenceUI/Icon';
 import { OptionMenu } from '@ValenceUI/OptionMenu';
 import { Rail } from '@ValenceUI/Rail';
@@ -55,15 +56,18 @@ const sortedBy = (books: readonly Book[], sort: BookSort): Book[] => {
  *
  * @param libraryId - The library.
  * @param title - What the library is called.
+ * @param keeps - Whether it shows the books to read or the books to hear.
  * @param onOpen - Told which book somebody wants to read.
  */
-const BookLibrary = ({ libraryId, title, onOpen }: BookLibraryProps) => {
+const BookLibrary = ({ libraryId, title, keeps = 'read', onOpen }: BookLibraryProps) => {
   const asked = useQuery(bookQueries.inLibrary(libraryId));
-  const headingId = useId();
   const [sort, setSort] = useState<BookSort>('title');
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
   const [size, setSize] = useState(readGridSize);
-  const books = useMemo(() => asked.data ?? [], [asked.data]);
+  const books = useMemo(
+    () => (asked.data ?? []).filter(keeps === 'heard' ? isToHear : isToRead),
+    [asked.data, keeps],
+  );
   const filterGroups = useMemo(() => bookFilterGroups(books), [books]);
   const shown = useMemo(() => sortedBy(booksPassing(books, chosen), sort), [books, chosen, sort]);
   const sortNames: Record<BookSort, string> = {
@@ -102,17 +106,9 @@ const BookLibrary = ({ libraryId, title, onOpen }: BookLibraryProps) => {
   }
 
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-8">
+    <section aria-label={title} className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
         <header className="flex flex-col gap-3">
-          <h2
-            id={headingId}
-            className="flex items-baseline gap-2 text-2xl font-semibold tracking-[-0.01em] text-text"
-          >
-            {say('phone.theLibrary.theBooks.everyBook')}
-            <FormattedNumber value={shown.length} className="text-sm font-normal text-text-muted" />
-          </h2>
-
           <div className="flex items-center gap-3">
             {filterGroups.length === 0 ? (
               <span className="flex-1" />

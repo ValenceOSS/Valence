@@ -1,3 +1,4 @@
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
 import type { MediaKind } from '@ValenceContracts/schemas/MediaKind';
 
@@ -24,7 +25,7 @@ const mediaKindOf = (
   item: { seriesTitle: string | null; extraKind?: string | null },
   libraryKind: LibraryKind,
 ): MediaKind => {
-  if (libraryKind === 'books') {
+  if (isBookKind(libraryKind)) {
     return 'book';
   }
 

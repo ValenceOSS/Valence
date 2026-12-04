@@ -25,7 +25,11 @@ const useWhatIsHeard = (
   const listening = useMusicPlayer(music).state;
   const last = useSyncExternalStore(heardLast.subscribe, heardLast.read, heardLast.read);
   const hasBook = reading.book !== null;
-  const hasMusic = listening.current !== null || listening.remote !== null;
+  const hasMusic =
+    listening.current !== null ||
+    listening.remote !== null ||
+    listening.episode !== null ||
+    listening.live !== null;
 
   if (reading.isPlaying) {
     return 'book';

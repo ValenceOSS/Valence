@@ -108,7 +108,7 @@ type CreateLibraryInput = {
 };
 
 type UpdateLibraryInput = {
-  kind?: 'shows' | 'anime';
+  kind?: 'shows' | 'anime' | 'books' | 'audiobooks';
   defaultAudioLanguage: string | null;
   filesAtOnce?: number | null;
   takesRequests?: boolean;

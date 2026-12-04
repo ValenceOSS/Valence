@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -36,6 +36,16 @@ const draw = (overrides: Partial<AppShellProps> = {}) => {
   const view = render(<AppShell {...props} />, { wrapper: CacheScope });
 
   return { props, view };
+};
+
+/**
+ * Has the server say it shows the calendar.
+ */
+const showsTheCalendar = () => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => Promise.resolve(Response.json({ showsCalendar: true }))),
+  );
 };
 
 afterEach(() => {
@@ -515,7 +525,9 @@ describe('the places the bar offers', () => {
     expect(offered()).toEqual(['Home']);
   });
 
-  it('offers Discover and the calendar only to somebody who may ask for things', () => {
+  it('offers Discover and the calendar only to somebody who may ask for things', async () => {
+    showsTheCalendar();
+
     const asking = (): string[] =>
       ['Discover', 'Calendar'].filter(
         (name) =>
@@ -529,15 +541,40 @@ describe('the places the bar offers', () => {
 
     view.rerender(<AppShell {...props} mayRequest />);
 
-    expect(asking()).toEqual(['Discover', 'Calendar']);
+    await waitFor(() => {
+      expect(asking()).toEqual(['Discover', 'Calendar']);
+    });
+  });
+
+  it('offers the calendar only where the server shows it', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(Response.json({}))),
+    );
+
+    draw({ mayRequest: true });
+
+    expect(
+      await within(screen.getByRole('navigation', { name: 'Sections' })).findByRole('button', {
+        name: 'Discover',
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('navigation', { name: 'Sections' })).queryByRole('button', {
+        name: 'Calendar',
+      }),
+    ).not.toBeInTheDocument();
   });
 
   it('goes to the calendar from the bar', async () => {
     const user = userEvent.setup();
+
+    showsTheCalendar();
+
     const { props } = draw({ mayRequest: true });
 
     await user.click(
-      within(screen.getByRole('navigation', { name: 'Sections' })).getByRole('button', {
+      await within(screen.getByRole('navigation', { name: 'Sections' })).findByRole('button', {
         name: 'Calendar',
       }),
     );

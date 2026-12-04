@@ -116,6 +116,8 @@ const SEND_MEDIA_DIGEST_JOB = 'server.sendMediaDigest';
 
 const SEND_TELEMETRY_JOB = 'server.sendTelemetry';
 
+const CHECK_FOLLOWED_SERIES_JOB = 'books.checkFollowedSeries';
+
 const READ_ANIME_IDS_JOB = 'library.readAnimeIds';
 
 const CHECK_EDITED_METADATA_JOB = 'library.checkEditedMetadata';
@@ -287,6 +289,7 @@ export {
   CHECK_REQUESTS_JOB,
   SEND_MEDIA_DIGEST_JOB,
   SEND_TELEMETRY_JOB,
+  CHECK_FOLLOWED_SERIES_JOB,
   READ_ANIME_IDS_JOB,
   READ_LIKENESS_JOB,
   MEASURE_LOUDNESS_JOB,

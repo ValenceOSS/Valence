@@ -1,3 +1,4 @@
+import type { MusicSongPage, MusicSongsQuery } from '@ValenceContracts/schemas/MusicSongs';
 import type {
   Lyrics,
   MusicAlbum,
@@ -37,11 +38,18 @@ type TrackFile = {
 
 type CatalogueSong = {
   id: string;
+  title: string;
   albumId: string;
   hasArtwork: boolean;
   year: number | null;
   genres: readonly string[];
   artists: readonly { id: string; name: string }[];
+};
+
+type ArtistLinks = {
+  name: string;
+  musicBrainzId: string | null;
+  albums: { id: string; title: string; releaseGroupId: string | null }[];
 };
 
 type MusicSearch = {
@@ -55,8 +63,10 @@ type MusicService = {
   listArtists: (viewer: Viewer, options?: ListArtistsOptions) => Promise<MusicArtist[]>;
   readAlbum: (viewer: Viewer, albumId: string) => Promise<MusicAlbumDetail | null>;
   readArtist: (viewer: Viewer, artistId: string) => Promise<MusicArtistDetail | null>;
+  readArtistLinks: (viewer: Viewer, artistId: string) => Promise<ArtistLinks | null>;
   listTracks: (viewer: Viewer, ids: readonly string[]) => Promise<MusicTrack[]>;
   listLiked: (viewer: Viewer) => Promise<MusicTrack[]>;
+  listSongs: (viewer: Viewer, query: MusicSongsQuery) => Promise<MusicSongPage>;
   listPicks: (viewer: Viewer, seedIds: readonly string[], limit: number) => Promise<MusicTrack[]>;
   listCatalogue: (viewer: Viewer) => Promise<CatalogueSong[]>;
   listGenres: (viewer: Viewer) => Promise<string[]>;
@@ -77,6 +87,7 @@ type MusicService = {
 };
 
 export type {
+  ArtistLinks,
   AlbumOrder,
   CatalogueSong,
   GenreCount,

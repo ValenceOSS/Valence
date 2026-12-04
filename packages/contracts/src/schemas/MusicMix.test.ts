@@ -13,7 +13,7 @@ const SUMMARY = {
 describe('MusicMix', () => {
   it('reads a mix as the server lists it', () => {
     expect(MusicMixListSchema.parse({ mixes: [SUMMARY] })).toEqual({
-      mixes: [{ ...SUMMARY, faces: [] }],
+      mixes: [{ ...SUMMARY, faces: [], coverUrls: [] }],
     });
   });
 

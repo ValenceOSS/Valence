@@ -268,6 +268,24 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
       });
     }
 
+    case 'audiobooks.seriesNews': {
+      const { title, series, releaseDate, change } = payload.data;
+
+      return releaseDate === null
+        ? say('server.webhooks.formatWebhookBody.titleIsNewInSeries', { title, series })
+        : change === 'added'
+          ? say('server.webhooks.formatWebhookBody.titleIsNewInSeriesOutOn', {
+              title,
+              series,
+              date: releaseDate,
+            })
+          : say('server.webhooks.formatWebhookBody.titleInSeriesIsNowOutOn', {
+              title,
+              series,
+              date: releaseDate,
+            });
+    }
+
     case 'disk.low': {
       return say('server.webhooks.formatWebhookBody.mountPointIsRunningOutOfRoom', {
         mountPoint: payload.data.mountPoint,

@@ -1,4 +1,8 @@
-import { queryOptions } from '@tanstack/react-query';
+import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
+import { fetchSongs } from '@ValenceClient/music/fetchSongs';
+import { fetchArtistDiscography } from '@ValenceClient/music/fetchArtistDiscography';
+import type { SongsWanted } from '@ValenceClient/music/SongsWanted';
+import { SUGGESTED_MIX_KINDS } from '@ValenceClient/music/SUGGESTED_MIX_KINDS';
 import {
   fetchAlbum,
   fetchAlbums,
@@ -16,6 +20,10 @@ import { fetchMix, fetchMixes } from '@ValenceClient/music/fetchMixes';
 import { fetchMusicGenres } from '@ValenceClient/music/fetchMusicGenres';
 import type { AlbumOrder } from '@ValenceClient/music/fetchMusic';
 import { readEveryPage } from '@ValenceClient/query/readEveryPage';
+
+const MIXES_ASKED_EVERY_MS = 15_000;
+
+const MIXES_ASKED_AGAIN = 12;
 
 const MOST_ALBUMS_ON_A_PAGE = 500;
 
@@ -119,6 +127,41 @@ const tracks = (ids: readonly string[]) =>
 const liked = () => queryOptions({ queryKey: [...MUSIC, 'liked'], queryFn: fetchLiked });
 
 /**
+ * Everything an artist has put out, and which of it is in the library. Not retried: an artist
+ * MusicBrainz does not know is an answer, and the page shows the library alone.
+ *
+ * @param artistId - The artist.
+ * @returns The query.
+ */
+const discography = (artistId: string) =>
+  queryOptions({
+    queryKey: [...MUSIC, 'discography', artistId],
+    queryFn: () => fetchArtistDiscography(artistId),
+    retry: false,
+    staleTime: 60 * 60_000,
+  });
+
+const SONGS_A_PAGE = 100;
+
+/**
+ * Every song this profile may hear, a page at a time, in the order and narrowed the way asked.
+ *
+ * @param wanted - The order, and what to narrow the songs to.
+ * @returns The query.
+ */
+const songs = (wanted: SongsWanted) =>
+  infiniteQueryOptions({
+    queryKey: [...MUSIC, 'songs', wanted],
+    queryFn: ({ pageParam }) => fetchSongs(wanted, pageParam, SONGS_A_PAGE),
+    initialPageParam: 0,
+    getNextPageParam: (last, all) => {
+      const read = all.reduce((sum, page) => sum + page.tracks.length, 0);
+
+      return read < last.total && last.tracks.length > 0 ? read : undefined;
+    },
+  });
+
+/**
  * What a search matched.
  *
  * @param query - What was typed.
@@ -172,12 +215,25 @@ const devices = () =>
   queryOptions({ queryKey: [...MUSIC, 'devices'], queryFn: () => fetchMusicDevices() });
 
 /**
- * The mixes Valence has made for this profile today, which change once a day.
+ * The mixes Valence has made for this profile today, which change once a day. The ones reaching
+ * beyond the library are made on the server after the rest, so until any of them has arrived the
+ * mixes are asked for again now and then — for a few minutes at most, in case the server cannot
+ * reach the web to make them.
  *
  * @returns The query.
  */
 const mixes = () =>
-  queryOptions({ queryKey: [...MUSIC, 'mixes'], queryFn: fetchMixes, staleTime: 15 * 60_000 });
+  queryOptions({
+    queryKey: [...MUSIC, 'mixes'],
+    queryFn: fetchMixes,
+    staleTime: 15 * 60_000,
+    refetchInterval: ({ state }) =>
+      state.data === undefined ||
+      state.data.some((mix) => SUGGESTED_MIX_KINDS.has(mix.kind)) ||
+      state.dataUpdateCount > MIXES_ASKED_AGAIN
+        ? false
+        : MIXES_ASKED_EVERY_MS,
+  });
 
 /**
  * One of today's mixes, with its songs. Not retried: a mix that is not there today is an answer.
@@ -215,6 +271,8 @@ const musicQueries = {
   genres,
   key: MUSIC,
   liked,
+  songs,
+  discography,
   lyrics,
   mix,
   mixes,

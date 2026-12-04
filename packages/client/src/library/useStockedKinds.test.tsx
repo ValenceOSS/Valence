@@ -38,7 +38,13 @@ describe('useStockedKinds', () => {
     const { result } = renderHookInACache(() => useStockedKinds());
 
     await waitFor(() => {
-      expect(result.current).toEqual({ films: true, shows: false, books: false, music: true });
+      expect(result.current).toEqual({
+        films: true,
+        shows: false,
+        books: false,
+        music: true,
+        audiobooks: false,
+      });
     });
   });
 

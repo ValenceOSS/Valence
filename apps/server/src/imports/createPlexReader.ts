@@ -56,6 +56,7 @@ const CATALOGUE_TYPES: Readonly<Record<LibraryKind, readonly number[]>> = {
   anime: [2, 4],
   music: [9, 10],
   books: [],
+  audiobooks: [],
 };
 
 const STATE_TYPES: Readonly<Record<LibraryKind, readonly number[]>> = {
@@ -64,6 +65,7 @@ const STATE_TYPES: Readonly<Record<LibraryKind, readonly number[]>> = {
   anime: [2, 4],
   music: [10],
   books: [],
+  audiobooks: [],
 };
 
 const ITEM_KINDS: Readonly<Record<string, SourceItemKind>> = {

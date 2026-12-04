@@ -10,6 +10,7 @@ const MIX: MusicMixSummary = {
   detail: 'Sleep Token, Bring Me the Horizon and more',
   trackCount: 50,
   coverAlbumIds: [COVER],
+  coverUrls: [],
   faces: [],
 };
 

@@ -27,6 +27,7 @@ const WANTED: Readonly<Record<LibraryKind, ReadonlySet<string>>> = {
     'jpeg',
     'png',
   ]),
+  audiobooks: new Set([...AUDIOBOOK_FILE_EXTENSIONS, 'cue', 'jpg', 'jpeg', 'png']),
 };
 
 const ALONGSIDE: ReadonlySet<string> = new Set([

@@ -12,6 +12,8 @@ import {
   MusicTrackListSchema,
 } from '@ValenceContracts/schemas/Music';
 import { MusicSearchSchema } from '@ValenceContracts/schemas/MusicSearch';
+import { ArtistDiscographySchema } from '@ValenceContracts/schemas/ArtistDiscography';
+import { MusicSongPageSchema, MusicSongsQuerySchema } from '@ValenceContracts/schemas/MusicSongs';
 import { MusicMixListSchema, MusicMixSchema } from '@ValenceContracts/schemas/MusicMix';
 import {
   MusicDeviceListSchema,
@@ -129,6 +131,20 @@ const readArtistRoute = createRoute({
   },
 });
 
+const readDiscographyRoute = createRoute({
+  method: 'get',
+  path: '/api/music/artists/{artistId}/discography',
+  tags: ['Music'],
+  summary: 'Everything an artist has put out, and which of it is in the library',
+  description:
+    'Every release group MusicBrainz lists for the artist, newest first, each with the album in the library it matches where there is one: by its release group, or else by its title once what an edition adds is taken off.',
+  request: { params: z.object({ artistId: z.string().uuid() }) },
+  responses: {
+    200: json('The discography', ArtistDiscographySchema.openapi('ArtistDiscography')),
+    ...refused,
+  },
+});
+
 const readArtistImageRoute = createRoute({
   method: 'get',
   path: '/api/music/artists/{artistId}/image',
@@ -202,6 +218,20 @@ const listPicksRoute = createRoute({
   },
   responses: {
     200: json('The songs, best first', MusicTrackListSchema),
+    401: json('Not signed in', MusicError),
+  },
+});
+
+const listSongsRoute = createRoute({
+  method: 'get',
+  path: '/api/music/songs',
+  tags: ['Music'],
+  summary: 'Every song you may hear, a page at a time',
+  description:
+    'Sorted by title, artist, album, year, when it was added, length or how often this profile has played it, and narrowed by words in the title, album or artist, a genre, liked songs only, or lossless or lossy files. Says how many songs match in all and how long they last together.',
+  request: { query: MusicSongsQuerySchema },
+  responses: {
+    200: json('A page of songs', MusicSongPageSchema.openapi('MusicSongPage')),
     401: json('Not signed in', MusicError),
   },
 });
@@ -471,6 +501,8 @@ export {
   listArtistsRoute,
   listDevicesRoute,
   listLikedRoute,
+  listSongsRoute,
+  readDiscographyRoute,
   listGenresRoute,
   listMixesRoute,
   listPicksRoute,

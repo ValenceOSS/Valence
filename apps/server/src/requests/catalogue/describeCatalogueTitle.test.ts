@@ -54,6 +54,7 @@ const sources = () => {
         tracks: [{ disc: 1, number: 1, title: 'In the Flesh?', seconds: 199 }],
       }),
     ),
+    findAppleOnMusicBrainz: vi.fn(() => Promise.resolve(null)),
     findOnMusicBrainz: vi.fn<DescriptionSources['findOnMusicBrainz']>((_kind, deezerId) =>
       Promise.resolve(deezerId === 2 ? PINK_FLOYD : null),
     ),

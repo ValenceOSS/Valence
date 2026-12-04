@@ -202,6 +202,7 @@ const COUNTED_KEYS = [
   'screens.observabilityPage.jobTraceDialog.issuesWereRecorded',
   'screens.observabilityPage.logExplorer.levelToggles.countEvents',
   'screens.partyPanel.countOutOfStep',
+  'screens.radio.count.stationsAdded',
   'screens.railCard.episodesLeft',
   'screens.ratingPanel.fromCountRating',
   'screens.reencodeDialog.everythingShown',

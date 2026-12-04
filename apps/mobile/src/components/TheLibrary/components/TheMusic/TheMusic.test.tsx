@@ -61,6 +61,9 @@ describe('TheMusic', () => {
         onMix={jest.fn()}
         onAllAlbums={jest.fn()}
         onAllArtists={jest.fn()}
+        onBook={jest.fn()}
+        onPodcast={jest.fn()}
+        onAsk={jest.fn()}
       />,
       { wrapper: CacheScope },
     );
@@ -89,6 +92,9 @@ describe('TheMusic', () => {
         onAllAlbums={jest.fn()}
         onAllArtists={jest.fn()}
         onAllCompilations={onAllCompilations}
+        onBook={jest.fn()}
+        onPodcast={jest.fn()}
+        onAsk={jest.fn()}
       />,
       { wrapper: CacheScope },
     );
@@ -109,6 +115,9 @@ describe('TheMusic', () => {
         onAllAlbums={jest.fn()}
         onAllArtists={jest.fn()}
         onAllCompilations={jest.fn()}
+        onBook={jest.fn()}
+        onPodcast={jest.fn()}
+        onAsk={jest.fn()}
       />,
       { wrapper: CacheScope },
     );
@@ -119,7 +128,7 @@ describe('TheMusic', () => {
     expect(fetchAlbums).not.toHaveBeenCalledWith('recent', expect.any(Number), 0, true);
   });
 
-  it('offers the mixes made for this profile today, under Made for you', async () => {
+  it('offers the mixes of the genres and decades this profile plays, under Your top mixes', async () => {
     jest.mocked(fetchMixes).mockResolvedValue([
       {
         id: 'decade-2020',
@@ -128,6 +137,7 @@ describe('TheMusic', () => {
         detail: 'Music from the 2020s',
         trackCount: 30,
         coverAlbumIds: [],
+        coverUrls: [],
         faces: [],
       },
     ]);
@@ -142,11 +152,14 @@ describe('TheMusic', () => {
         onMix={onMix}
         onAllAlbums={jest.fn()}
         onAllArtists={jest.fn()}
+        onBook={jest.fn()}
+        onPodcast={jest.fn()}
+        onAsk={jest.fn()}
       />,
       { wrapper: CacheScope },
     );
 
-    expect(await drawn.findByText('Made for you')).toBeTruthy();
+    expect(await drawn.findByText('Your top mixes')).toBeTruthy();
 
     await userEvent.press(drawn.getByText('2020s Mix'));
 

@@ -43,6 +43,7 @@ import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
 import { TheLyrics } from '@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/TheLyrics';
+import { TheEpisodePlayer } from '@ValenceMobile/components/TheMusicPlayer/components/TheEpisodePlayer/TheEpisodePlayer';
 import { ThePlaceInTheSong } from '@ValenceMobile/components/TheMusicPlayer/components/ThePlaceInTheSong/ThePlaceInTheSong';
 import { TheUpNext } from '@ValenceMobile/components/TheMusicPlayer/components/TheUpNext/TheUpNext';
 import { Words } from '@ValenceMobile/components/Words/Words';
@@ -452,6 +453,10 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
 
     Animated.spring(folding, { ...FOLDS, toValue }).start();
   }, [isFolded, isStill, folding]);
+
+  if (track === null && whatIsPlaying !== null) {
+    return <TheEpisodePlayer shown={whatIsPlaying} onBack={onBack} />;
+  }
 
   if (track === null) {
     return (

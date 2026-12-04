@@ -36,11 +36,14 @@ import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwo
 import { MusicMiniPlayer } from '@ValenceScreens/components/MusicMiniPlayer/MusicMiniPlayer';
 import { setMusicImmersive, useMusicImmersive } from '@ValenceScreens/music/musicImmersive';
 import { keepBarRoom } from '@ValenceScreens/music/keepBarRoom';
+import { useKeepEpisodeProgress } from '@ValenceClient/podcasts/useKeepEpisodeProgress';
+import { StationHeart } from '@ValenceScreens/components/StationHeart/StationHeart';
 import { setMusicPanel, useMusicPanel } from '@ValenceScreens/music/musicPanel';
 import { useListeningParty } from '@ValenceClient/party/listeningParty';
 import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
+import { useAudiobookInFront } from '@ValenceScreens/listening/useAudiobookInFront';
 import { useMusicSession } from '@ValenceScreens/music/useMusicSession';
 import { useDiscordMusicPresence } from '@ValenceScreens/playback/useDiscordMusicPresence';
 import { idleWhatIsPlaying } from '@ValenceScreens/music/idleWhatIsPlaying';
@@ -109,8 +112,10 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
   const isStill = prefersReducedMotion === true;
   const arriving = revealTransition(prefersReducedMotion, 'heavy');
   const whoIsWatching = useQuery(profileQueries.watching());
+  const isBookInFront = useAudiobookInFront();
 
   useMusicSession(state, player);
+  useKeepEpisodeProgress(state);
 
   useDiscordMusicPresence({
     playing,
@@ -123,7 +128,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
   const isIdle = playing === null;
   const isFollowing = listening !== null && !listening.mayChoose;
 
-  if (isImmersive || (isIdle && place.section !== 'music')) {
+  if (isImmersive || isBookInFront || (isIdle && place.section !== 'music')) {
     return <AnimatePresence>{null}</AnimatePresence>;
   }
 
@@ -212,7 +217,10 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                       }}
                     >
                       <MusicArtwork
-                        src={shown.hasArtwork ? albumArtworkUrl(shown.albumId) : null}
+                        src={
+                          shown.artworkUrl ??
+                          (shown.hasArtwork ? albumArtworkUrl(shown.albumId) : null)
+                        }
                         label={shown.albumTitle ?? shown.title}
                         {...(isIdle ? {} : { travelsAs: 'now-playing' })}
                         className="size-12"
@@ -252,12 +260,20 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                   </motion.div>
                 </AnimatePresence>
 
-                <LikeTrackButton
-                  trackId={shown.trackId}
-                  title={shown.title}
-                  isDisabled={isIdle}
-                  className="hidden shrink-0 sm:inline-flex"
-                />
+                {shown.isEpisode === true ? null : shown.live === undefined ||
+                  shown.live === null ? (
+                  <LikeTrackButton
+                    trackId={shown.trackId}
+                    title={shown.title}
+                    isDisabled={isIdle}
+                    className="hidden shrink-0 sm:inline-flex"
+                  />
+                ) : (
+                  <StationHeart
+                    station={shown.live.station}
+                    className="hidden shrink-0 sm:inline-flex"
+                  />
+                )}
               </div>
 
               <div className="col-span-2 mx-auto w-full max-w-[42rem] lg:col-span-1">

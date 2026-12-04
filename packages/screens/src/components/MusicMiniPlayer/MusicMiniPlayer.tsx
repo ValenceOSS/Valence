@@ -62,7 +62,7 @@ const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlay
               onClick={onOpen}
             >
               <MusicArtwork
-                src={shown.hasArtwork ? albumArtworkUrl(shown.albumId) : null}
+                src={shown.artworkUrl ?? (shown.hasArtwork ? albumArtworkUrl(shown.albumId) : null)}
                 label={shown.albumTitle ?? shown.title}
                 className="size-10 shrink-0"
               />

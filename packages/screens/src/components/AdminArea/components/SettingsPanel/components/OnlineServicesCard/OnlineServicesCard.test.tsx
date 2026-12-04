@@ -9,6 +9,9 @@ const saved = vi.hoisted(() => ({
   saveCatalogueKey: vi.fn(() => Promise.resolve(true)),
   saveOmdbKey: vi.fn(() => Promise.resolve(true)),
   saveAudioDbKey: vi.fn(() => Promise.resolve(true)),
+  saveLastFmKey: vi.fn(() => Promise.resolve(true)),
+  saveYouTubeKey: vi.fn(() => Promise.resolve(true)),
+  saveHardcoverKey: vi.fn(() => Promise.resolve(true)),
   saveFetchesCatalogueTrailers: vi.fn(() => Promise.resolve(true)),
   saveFetchesMusicDetails: vi.fn(() => Promise.resolve(true)),
   saveUsesPushRelay: vi.fn(() => Promise.resolve(true)),
@@ -24,7 +27,7 @@ describe('OnlineServicesCard', () => {
     renderWithAnswers(<OnlineServicesCard overview={anAdminOverview({ hasCatalogueKey: true })} />);
 
     expect(screen.getByText('Key set')).toBeInTheDocument();
-    expect(screen.getAllByText('No key')).toHaveLength(3);
+    expect(screen.getAllByText('No key')).toHaveLength(6);
 
     await user.click(screen.getByRole('switch', { name: 'Trailers' }));
 

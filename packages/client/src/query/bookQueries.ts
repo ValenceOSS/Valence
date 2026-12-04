@@ -1,3 +1,5 @@
+import { fetchAudiobookDiscovery } from '@ValenceClient/books/fetchAudiobookDiscovery';
+import { fetchAudiobookPreferences } from '@ValenceClient/books/fetchAudiobookPreferences';
 import { queryOptions } from '@tanstack/react-query';
 import {
   fetchBook,
@@ -144,6 +146,31 @@ const listeningPlace = (bookId: string) =>
     queryFn: () => fetchListeningProgress(bookId),
   });
 
+const DISCOVERY_KEPT_MS = 30 * 60_000;
+
+/**
+ * The audiobooks to listen to next, worked out from what this profile has listened to.
+ *
+ * @returns The query.
+ */
+const discover = () =>
+  queryOptions({
+    queryKey: [...BOOKS, 'discover'],
+    queryFn: fetchAudiobookDiscovery,
+    staleTime: DISCOVERY_KEPT_MS,
+  });
+
+/**
+ * The series and authors this profile follows, and what it does not want suggested.
+ *
+ * @returns The query.
+ */
+const discoverPreferences = () =>
+  queryOptions({
+    queryKey: [...BOOKS, 'discover', 'preferences'],
+    queryFn: fetchAudiobookPreferences,
+  });
+
 const bookQueries = {
   inLibrary,
   one,
@@ -155,6 +182,8 @@ const bookQueries = {
   reading,
   listening,
   listeningPlace,
+  discover,
+  discoverPreferences,
   key: BOOKS,
 };
 

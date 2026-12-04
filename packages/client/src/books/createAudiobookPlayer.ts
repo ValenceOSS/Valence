@@ -6,6 +6,8 @@ type ListeningAudio = {
   currentTime: number;
   duration: number;
   playbackRate: number;
+  volume?: number;
+  muted?: boolean;
   paused: boolean;
   play: () => Promise<void>;
   pause: () => void;
@@ -43,6 +45,8 @@ type AudiobookPlayerState = {
   isPlaying: boolean;
   isLoading: boolean;
   speed: number;
+  volume: number;
+  isMuted: boolean;
   sleep: SleepTimer;
   problem: string | null;
 };
@@ -72,6 +76,8 @@ type AudiobookPlayer = {
   skip: (seconds: number) => void;
   goToChapter: (at: number) => void;
   setSpeed: (speed: number) => void;
+  setVolume: (volume: number) => void;
+  toggleMute: () => void;
   setSleep: (choice: 'off' | 'endOfChapter' | number) => void;
   close: (keepsThePlace?: boolean) => void;
 };
@@ -90,6 +96,8 @@ const IDLE: AudiobookPlayerState = {
   isPlaying: false,
   isLoading: false,
   speed: 1,
+  volume: 1,
+  isMuted: false,
   sleep: { kind: 'off' },
   problem: null,
 };
@@ -383,6 +391,8 @@ const createAudiobookPlayer = ({
       change({
         ...IDLE,
         speed: state.speed,
+        volume: state.volume,
+        isMuted: state.isMuted,
         book,
         tracks,
         chapters: chaptersOf(tracks),
@@ -440,6 +450,19 @@ const createAudiobookPlayer = ({
       change({ speed });
     },
 
+    setVolume: (volume) => {
+      const level = Math.min(Math.max(volume, 0), 1);
+
+      audio.volume = level;
+      audio.muted = false;
+      change({ volume: level, isMuted: false });
+    },
+
+    toggleMute: () => {
+      audio.muted = !state.isMuted;
+      change({ isMuted: !state.isMuted });
+    },
+
     setSleep: (choice) => {
       if (choice === 'off') {
         change({ sleep: { kind: 'off' } });
@@ -473,7 +496,7 @@ const createAudiobookPlayer = ({
       audio.src = '';
       resumeAt = null;
       isSwitching = false;
-      change({ ...IDLE, speed: state.speed });
+      change({ ...IDLE, speed: state.speed, volume: state.volume, isMuted: state.isMuted });
     },
   };
 };

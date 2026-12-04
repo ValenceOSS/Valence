@@ -89,8 +89,11 @@ const MusicTransport = ({
   const shuffling = shuffleModeOf(queue);
   const controls = listenerControls(listening, shown, player);
   const { isFollowing } = controls;
+  const live = shown.live ?? null;
+  const isLive = live !== null;
+  const isSingle = isLive || shown.isEpisode === true;
   const mayPlayPause = !isIdle && controls.mayPlayPause;
-  const maySeek = !isIdle && controls.maySeek;
+  const maySeek = !isIdle && !isLive && controls.maySeek;
   const iconSize = isImmersive ? 24 : 20;
   const [scrubbedTo, setScrubbedTo] = useState<number | null>(null);
   const position = scrubbedTo ?? shown.positionSeconds;
@@ -125,7 +128,7 @@ const MusicTransport = ({
       {...(shuffling === 'smart' ? { badge: SparkleFilledIcon } : {})}
       gesture="tumble"
       isLit={shuffling !== 'off'}
-      isDisabled={isIdle || isOrdered || shown.remote !== null || isFollowing}
+      isDisabled={isIdle || isSingle || isOrdered || shown.remote !== null || isFollowing}
       className={isImmersive ? '' : 'hidden md:inline-flex'}
       onClick={() => {
         player.cycleShuffle();
@@ -140,7 +143,7 @@ const MusicTransport = ({
       litGlyph={repeat === 'one' ? Repeat1FilledIcon : RepeatFilledIcon}
       gesture="spin"
       isLit={repeat !== 'off'}
-      isDisabled={isIdle || isOrdered || shown.remote !== null || isFollowing}
+      isDisabled={isIdle || isSingle || isOrdered || shown.remote !== null || isFollowing}
       className={isImmersive ? '' : 'hidden md:inline-flex'}
       onClick={() => {
         player.cycleRepeat();
@@ -154,7 +157,7 @@ const MusicTransport = ({
         label={say('common.previous')}
         glyph={SkipBackFilledIcon}
         iconSize={iconSize}
-        isDisabled={isIdle || isFollowing}
+        isDisabled={isIdle || isSingle || isFollowing}
         onClick={() => {
           player.previous();
         }}
@@ -200,7 +203,7 @@ const MusicTransport = ({
         label={say('common.next')}
         glyph={SkipForwardFilledIcon}
         iconSize={iconSize}
-        isDisabled={isIdle || isFollowing}
+        isDisabled={isIdle || isSingle || isFollowing}
         onClick={() => {
           player.next();
         }}
@@ -211,7 +214,7 @@ const MusicTransport = ({
   if (isImmersive) {
     return (
       <div className="flex w-full flex-col gap-4">
-        <div className="flex flex-col gap-1">
+        <div className={isLive ? 'hidden' : 'flex flex-col gap-1'}>
           {scrubber}
           <div className="flex justify-between text-xs tabular-nums text-on-scrim/60">
             <span>{formatDuration(position)}</span>
@@ -236,15 +239,24 @@ const MusicTransport = ({
         {repeating}
       </div>
 
-      <div className="flex w-full items-center gap-2">
-        <span className="w-10 text-end text-xs tabular-nums text-text-muted">
-          {formatDuration(position)}
-        </span>
-        {scrubber}
-        <span className="w-10 text-xs tabular-nums text-text-muted">
-          {formatDuration(shown.durationSeconds)}
-        </span>
-      </div>
+      {isLive ? (
+        <div className="flex h-5 items-center gap-2 text-xs text-text-muted">
+          <span className="font-semibold uppercase tracking-[0.12em] text-text">
+            {say('common.live')}
+          </span>
+          {live.how === null ? null : <span>{live.how}</span>}
+        </div>
+      ) : (
+        <div className="flex w-full items-center gap-2">
+          <span className="w-10 text-end text-xs tabular-nums text-text-muted">
+            {formatDuration(position)}
+          </span>
+          {scrubber}
+          <span className="w-10 text-xs tabular-nums text-text-muted">
+            {formatDuration(shown.durationSeconds)}
+          </span>
+        </div>
+      )}
     </div>
   );
 };

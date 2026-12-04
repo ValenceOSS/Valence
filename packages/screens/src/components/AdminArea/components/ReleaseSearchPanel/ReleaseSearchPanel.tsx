@@ -44,6 +44,7 @@ const SEND_AS = {
   anime: 'screens.adminArea.releaseSearchPanel.sendToNameAsAnime',
   music: 'screens.adminArea.releaseSearchPanel.sendToNameAsMusic',
   books: 'screens.adminArea.releaseSearchPanel.sendToNameAsABook',
+  audiobooks: 'screens.adminArea.releaseSearchPanel.sendToNameAsAnAudiobook',
 } as const satisfies Readonly<Record<LibraryKind, StringKey>>;
 
 const MODES: readonly { id: IndexerSearchMode; label: string }[] = [

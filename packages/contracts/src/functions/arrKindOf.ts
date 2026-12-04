@@ -7,11 +7,12 @@ const ARR_KINDS: Readonly<Record<LibraryKind, FulfillingArrAppKind | null>> = {
   anime: null,
   music: 'lidarr',
   books: null,
+  audiobooks: null,
 };
 
 /**
  * Which kind of connected app can fulfil requests for a kind of library: Radarr for films, Sonarr
- * for series and Lidarr for music. Anime and books have none, and are always Valence's own.
+ * for series and Lidarr for music. Anime, books and audiobooks have none, and are always Valence's own.
  *
  * @param kind - The kind of library.
  * @returns The kind of app, or null where none can.

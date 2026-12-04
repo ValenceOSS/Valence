@@ -38,6 +38,10 @@ import { rememberFor } from '@ValenceServer/smart/rememberFor';
 import { songsMatching } from '@ValenceServer/smart/songsMatching';
 import { STEP, positionBetween } from './positionBetween';
 import { isTheTrackNamed } from '@ValenceServer/music/isTheTrackNamed';
+import { chooseTrack } from '@ValenceServer/playlists/import/chooseTrack';
+import { leadArtist } from '@ValenceServer/playlists/import/leadArtist';
+import { titleCore } from '@ValenceServer/playlists/import/titleCore';
+import type { ImportedSong } from '@ValenceServer/playlists/import/ImportedSong';
 import { missingCoverUrl } from '@ValenceServer/music/web/missingCoverUrl';
 import { ARTWORK_LIMITS } from '@ValenceServer/playlists/ARTWORK_LIMITS';
 import {
@@ -488,23 +492,25 @@ const createDatabasePlaylistService = (
         .where(
           and(
             entryVisible(viewer),
-            or(...looking.map((entry) => isTheTrackNamed(entry.title ?? '', entry.artist ?? ''))),
+            or(
+              ...looking.map((entry) =>
+                isTheTrackNamed(titleCore(entry.title ?? ''), leadArtist(entry.artist ?? '')),
+              ),
+            ),
           ),
         );
 
       for (const entry of looking) {
-        const same = (left: string | null, right: string | null) =>
-          left !== null && right !== null && left.toLowerCase() === right.toLowerCase();
-        const candidates = found.filter(
-          (track) => same(track.title, entry.title) && same(track.artist, entry.artist),
+        const chosen = chooseTrack(
+          { title: entry.title ?? '', artist: entry.artist ?? '', album: entry.album },
+          found,
         );
-        const chosen = candidates.find((track) => same(track.album, entry.album)) ?? candidates[0];
 
-        if (chosen !== undefined) {
+        if (chosen !== null) {
           await db
             .update(playlistEntry)
             .set({
-              mediaItemId: chosen.id,
+              mediaItemId: chosen,
               missingTitle: null,
               missingArtist: null,
               missingAlbum: null,
@@ -753,6 +759,51 @@ const createDatabasePlaylistService = (
       remembered.forget(playlistId);
 
       return true;
+    },
+
+    findSongs: async (viewer, songs) => {
+      const chosen: (string | null)[] = [];
+
+      for (let at = 0; at < songs.length; at += MISSING_LOOKED_FOR_AT_ONCE) {
+        const looking = songs.slice(at, at + MISSING_LOOKED_FOR_AT_ONCE);
+        const found = await db
+          .select({
+            id: mediaItem.id,
+            title: mediaItem.title,
+            artist: musicArtist.name,
+            album: musicAlbum.title,
+          })
+          .from(mediaItem)
+          .innerJoin(library, eq(library.id, mediaItem.libraryId))
+          .innerJoin(musicTrack, eq(musicTrack.mediaItemId, mediaItem.id))
+          .innerJoin(musicAlbum, eq(musicAlbum.id, musicTrack.albumId))
+          .innerJoin(musicTrackArtist, eq(musicTrackArtist.mediaItemId, mediaItem.id))
+          .innerJoin(musicArtist, eq(musicArtist.id, musicTrackArtist.artistId))
+          .where(
+            and(
+              entryVisible(viewer),
+              or(
+                ...looking.map((song: ImportedSong) =>
+                  isTheTrackNamed(titleCore(song.title), leadArtist(song.artist)),
+                ),
+              ),
+            ),
+          );
+
+        chosen.push(...looking.map((song) => chooseTrack(song, found)));
+      }
+
+      return chosen;
+    },
+
+    replaceEntries: async (viewer, playlistId, items) => {
+      if (!(await owned(viewer, playlistId)) || (await isSmart(playlistId))) {
+        return null;
+      }
+
+      await db.delete(playlistEntry).where(eq(playlistEntry.playlistId, playlistId));
+
+      return append(viewer, playlistId, items);
     },
 
     add: async (viewer, playlistId, items) =>

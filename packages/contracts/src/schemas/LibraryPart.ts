@@ -39,6 +39,7 @@ const LIBRARY_PARTS_BY_KIND: Record<LibraryKind, readonly LibraryPart[]> = {
   anime: WATCHABLE_PARTS,
   music: ['albumCovers', 'artistPictures', 'lyrics', 'musicVideos'],
   books: [],
+  audiobooks: [],
 };
 
 export type { LibraryPart };
