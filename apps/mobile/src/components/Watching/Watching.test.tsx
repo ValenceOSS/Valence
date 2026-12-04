@@ -48,6 +48,8 @@ import type { ReactNode } from 'react';
 import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
 import { isTheServerUp } from '@ValenceClient/session/isTheServerUp';
 import { reportWhatStopped } from '@ValenceClient/playback/reportWhatStopped';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { aProfile } from '@ValenceMobile/testing/aProfile';
 
 jest.mock('@ValenceClient/playback/startPlaybackSession');
 jest.mock('@ValenceClient/playback/beginReadiedSession', () => ({
@@ -1909,6 +1911,31 @@ describe('Watching', () => {
     await waitFor(() => {
       expect(drawn.getByLabelText('Skip Intro')).toBeTruthy();
     });
+  });
+
+  it('moves past an intro by itself for a profile that skips them, and says so', async () => {
+    jest
+      .mocked(fetchSegments)
+      .mockResolvedValue([
+        { kind: 'intro', startSeconds: 0, endSeconds: 90, source: 'manual' as const },
+      ]);
+    jest.mocked(startPlaybackSession).mockResolvedValue(started({ kind: 'direct', url: '/file' }));
+    theFakePlayer.currentTime = 0;
+
+    const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+
+    cache.setQueryData(profileQueries.watching().queryKey, aProfile({ skipsIntros: true }));
+
+    const drawn = await render(
+      <QueryClientProvider client={cache}>
+        <Watching mediaId="a-film" onDone={jest.fn()} />
+      </QueryClientProvider>,
+    );
+
+    await waitFor(() => {
+      expect(theFakePlayer.currentTime).toBe(90);
+    });
+    expect(drawn.getByText('Intro skipped')).toBeTruthy();
   });
 
   it('holds at the end with the next episode offered, for somebody who moved there by hand', async () => {

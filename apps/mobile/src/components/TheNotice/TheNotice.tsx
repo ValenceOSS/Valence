@@ -16,6 +16,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.sans.semibold,
     opacity: 0.75,
   },
+  act: { color: OVER_THE_PICTURE, fontSize: 14, fontFamily: FONTS.sans.semibold },
   place: { alignItems: 'center', left: 0, position: 'absolute', right: 0 },
   said: { color: OVER_THE_PICTURE, flexShrink: 1, fontFamily: FONTS.sans.semibold, fontSize: 15 },
   sitting: {
@@ -38,14 +39,20 @@ const styles = StyleSheet.create({
  *
  * @param says - What was said.
  * @param onDismiss - Told it has been read.
+ * @param action - Something to do about it, offered beside the dismissal, where there is one.
  */
-const TheNotice = ({ says, onDismiss }: TheNoticeProps) => {
+const TheNotice = ({ says, onDismiss, action }: TheNoticeProps) => {
   const room = useSafeAreaInsets();
 
   return (
     <View style={[styles.place, { top: Math.max(room.top, 16) + 8 }]} pointerEvents="box-none">
       <View style={styles.sitting}>
         <Text style={styles.said}>{says}</Text>
+        {action === undefined ? null : (
+          <Button tone="bare" label={action.label} onPress={action.onPress}>
+            <Text style={styles.act}>{action.label}</Text>
+          </Button>
+        )}
         <Button tone="bare" label={say('common.dismiss')} onPress={onDismiss}>
           <Text style={styles.dismiss}>{say('common.dismiss')}</Text>
         </Button>
