@@ -206,15 +206,13 @@ const createLiveTvService = ({
     source?.kind === 'xtream' ? (source.xtream?.userAgent ?? ourUserAgent) : null;
 
   /**
-   * How the server asks for a source's lists and guide: as the user agent it asks its provider as.
+   * How the server asks as a user agent, or as it would anyway where there is none.
    *
-   * @param source - The source.
-   * @returns How to send its requests.
+   * @param userAgent - The user agent.
+   * @returns How to send requests.
    */
-  const sendingAs = (source: StoredLiveSource | null): typeof fetch => {
-    const userAgent = askingAsOf(source);
-
-    return userAgent === null
+  const sendingAsAgent = (userAgent: string | null): typeof fetch =>
+    userAgent === null
       ? fetcher
       : (input, init) => {
           const headers = new Headers(init?.headers);
@@ -223,7 +221,15 @@ const createLiveTvService = ({
 
           return fetcher(input, { ...init, headers });
         };
-  };
+
+  /**
+   * How the server asks for a source's lists and guide: as the user agent it asks its provider as.
+   *
+   * @param source - The source.
+   * @returns How to send its requests.
+   */
+  const sendingAs = (source: StoredLiveSource | null): typeof fetch =>
+    sendingAsAgent(askingAsOf(source));
 
   const readXtream = async (
     source: StoredLiveSource,
@@ -391,7 +397,7 @@ const createLiveTvService = ({
   const categoriesOf = async (
     login: XtreamLogin,
     chosen: string[] | null,
-    send: typeof fetch = fetcher,
+    send: typeof fetch = sendingAsAgent(ourUserAgent),
   ): Promise<XtreamCategories | Said> => {
     const read = await readXtreamAccount(login, now(), send);
 

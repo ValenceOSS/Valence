@@ -292,6 +292,30 @@ describe('createLiveTvService with an Xtream provider', () => {
     expect(held.channels[0]?.[0]?.userAgent).toBe('Valence/1.4.0');
   });
 
+  it('asks as Valence when signing in to a provider before it is added', async () => {
+    const heard: (string | null)[] = [];
+    const provider = aProvider();
+    const service = createLiveTvService({
+      store: aLiveTvStore(XTREAM).store,
+      now: () => AT,
+      userAgent: 'Valence/1.4.0',
+      fetcher: (input, init) => {
+        heard.push(new Headers(init?.headers).get('user-agent'));
+
+        return provider(input);
+      },
+    });
+
+    await service.xtreamCategories({
+      address: 'http://line.example.com',
+      username: 'someone',
+      password: 'secret',
+    });
+
+    expect(heard.length).toBeGreaterThan(0);
+    expect(heard.every((userAgent) => userAgent === 'Valence/1.4.0')).toBe(true);
+  });
+
   it('keeps a new user agent and format, and reads the source again with them', async () => {
     const held = aLiveTvStore(XTREAM);
     const service = createLiveTvService({ store: held.store, now: () => AT, fetcher: aProvider() });
