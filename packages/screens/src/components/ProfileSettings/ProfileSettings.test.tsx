@@ -14,6 +14,12 @@ import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPrese
 import { readPlaybackPreferences } from '@ValenceScreens/playback/playbackPreferences';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
+const held = vi.hoisted(() => ({ canSkipIntros: true }));
+
+vi.mock('@ValenceClient/about/useServerHas', () => ({
+  useServerHas: (feature: string) => feature !== 'playback.skipsIntros' || held.canSkipIntros,
+}));
+
 const PROFILE: ViewerProfile = {
   id: '00000000-0000-4000-8000-000000000002',
   name: 'Marques',
@@ -66,6 +72,7 @@ const DRAFT: ProfileDraft = {
 };
 
 beforeEach(() => {
+  held.canSkipIntros = true;
   chooseTheme('system');
   platformInUse().store.forget(LANGUAGES_IN_USE_KEY);
 });
@@ -266,5 +273,29 @@ describe('ProfileSettings', () => {
     await userEvent.click(seasonal);
 
     expect(onDraft).toHaveBeenCalledWith({ showsSeasonalRows: false });
+  });
+
+  it('writes choosing to skip intros into the draft', async () => {
+    const onDraft = vi.fn();
+
+    renderInAnAddress(<ProfileSettings profile={PROFILE} draft={DRAFT} onDraft={onDraft} />);
+
+    const skipping = screen.getByRole('switch', { name: 'Skip intros automatically' });
+
+    expect(skipping).not.toBeChecked();
+
+    await userEvent.click(skipping);
+
+    expect(onDraft).toHaveBeenCalledWith({ skipsIntros: true });
+  });
+
+  it('offers no choice about intros on a server too old to keep it', () => {
+    held.canSkipIntros = false;
+
+    renderInAnAddress(<ProfileSettings profile={PROFILE} draft={DRAFT} onDraft={vi.fn()} />);
+
+    expect(
+      screen.queryByRole('switch', { name: 'Skip intros automatically' }),
+    ).not.toBeInTheDocument();
   });
 });

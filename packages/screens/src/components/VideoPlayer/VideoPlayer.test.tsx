@@ -15,6 +15,7 @@ import { VideoPlayer } from './VideoPlayer';
 import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
 import { writePlaybackPreferences } from '@ValenceScreens/playback/playbackPreferences';
 import { fakeMediaElement } from '@ValenceScreens/testing/fakeMediaElement';
+import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import { emitPresenceEvent } from '@ValenceClient/presence/presenceEvents';
 import type { PlaybackPlan, Reason } from '@ValenceContracts/schemas/PlaybackPlan';
 import type * as SegmentsModule from '@ValenceClient/playback/fetchSegments';
@@ -36,6 +37,7 @@ const trickplayMock = vi.hoisted(() => vi.fn());
 const captureMock = vi.hoisted(() => vi.fn());
 const subtitlesMock = vi.hoisted(() => vi.fn());
 const segmentsMock = vi.hoisted(() => vi.fn());
+const profileListMock = vi.hoisted(() => vi.fn());
 const detailMock = vi.hoisted(() => vi.fn());
 const aboutMock = vi.hoisted(() => vi.fn());
 const detectMock = vi.hoisted(() =>
@@ -164,6 +166,10 @@ vi.mock('@ValenceClient/playback/fetchSegments', async () => {
 
   return { ...actual, fetchSegments: segmentsMock };
 });
+
+vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({
+  fetchProfileList: profileListMock,
+}));
 
 vi.mock('@ValenceClient/playback/fetchChapters', () => ({
   fetchChapters: () => Promise.resolve([]),
@@ -328,6 +334,8 @@ beforeEach(() => {
   subtitlesMock.mockResolvedValue([]);
   segmentsMock.mockReset();
   segmentsMock.mockResolvedValue([]);
+  profileListMock.mockReset();
+  profileListMock.mockRejectedValue(new Error('Nobody is watching here.'));
   detailMock.mockReset();
   detailMock.mockResolvedValue(null);
   aboutMock.mockReset();
@@ -2512,6 +2520,144 @@ describe('VideoPlayer', () => {
     await waitFor(() => {
       expect(screen.queryByRole('button', { name: /Skip Intro/ })).not.toBeInTheDocument();
     });
+  });
+
+  describe('for a profile that skips intros by itself', () => {
+    const skipping = async (party?: Parameters<typeof VideoPlayer>[0]['party']) => {
+      const actor = userEvent.setup();
+
+      profileListMock.mockResolvedValue({
+        profiles: [aViewerProfile({ id: 'skipper', skipsIntros: true })],
+        chosenProfileId: 'skipper',
+      });
+      segmentsMock.mockResolvedValue([
+        { kind: 'intro', startSeconds: 0, endSeconds: 90, source: 'fingerprint' },
+      ]);
+      renderInAnAddress(
+        <VideoPlayer media={media} onClose={vi.fn()} {...(party === undefined ? {} : { party })} />,
+      );
+
+      const element = await screen.findByLabelText('Arrival');
+
+      await settled();
+
+      const stream = fakeMediaElement(element);
+
+      stream.loaded({ duration: 7200, seekableTo: 7200 });
+      await waitFor(() => {
+        expect(segmentsMock).toHaveBeenCalled();
+      });
+      await act(async () => {
+        await new Promise((settle) => setTimeout(settle, 0));
+      });
+      Object.defineProperty(element, 'paused', {
+        configurable: true,
+        writable: true,
+        value: false,
+      });
+      fireEvent.play(element);
+      fireEvent.playing(element);
+
+      return { actor, element, stream };
+    };
+
+    it('skips the intro playback starts in, and says so', async () => {
+      const { element } = await skipping();
+
+      await waitFor(() => {
+        expect(element).toHaveProperty('currentTime', 90);
+      });
+      expect(await screen.findByText('Intro skipped')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /Skip Intro/ })).not.toBeInTheDocument();
+    });
+
+    it('goes back to the intro when asked, and does not skip it again', async () => {
+      const { actor, element, stream } = await skipping();
+
+      await actor.click(await screen.findByRole('button', { name: 'Watch the intro' }));
+
+      expect(element).toHaveProperty('currentTime', 0);
+
+      stream.playTo(0.5);
+      stream.playTo(1);
+
+      await waitFor(() => {
+        expect(element).toHaveProperty('currentTime', 1);
+      });
+    });
+
+    it('skips for everybody in a watch party it hosts, through the room', async () => {
+      const onCommand = vi.fn();
+
+      await skipping({
+        id: 'a-party',
+        command: null,
+        meConnectionId: 'me',
+        referenceSeconds: null,
+        jitterMs: 0,
+        isPlaying: true,
+        isTimekeeper: false,
+        isHost: true,
+        isHeld: false,
+        waitingFor: [],
+        members: 2,
+        onReport: vi.fn(),
+        onCommand,
+      });
+
+      await waitFor(() => {
+        expect(onCommand).toHaveBeenCalledWith({ kind: 'seek', atSeconds: 90 });
+      });
+    });
+
+    it('leaves the intro to the room in a watch party somebody else hosts', async () => {
+      const onCommand = vi.fn();
+
+      await skipping({
+        id: 'a-party',
+        command: null,
+        meConnectionId: 'me',
+        referenceSeconds: null,
+        jitterMs: 0,
+        isPlaying: true,
+        isTimekeeper: false,
+        isHost: false,
+        isHeld: false,
+        waitingFor: [],
+        members: 2,
+        onReport: vi.fn(),
+        onCommand,
+      });
+
+      expect(await screen.findByRole('button', { name: /Skip Intro/ })).toBeInTheDocument();
+      expect(onCommand).not.toHaveBeenCalledWith(expect.objectContaining({ kind: 'seek' }));
+    });
+  });
+
+  it('skips nothing by itself for a profile that did not choose to', async () => {
+    profileListMock.mockResolvedValue({
+      profiles: [aViewerProfile({ id: 'watcher', skipsIntros: false })],
+      chosenProfileId: 'watcher',
+    });
+    segmentsMock.mockResolvedValue([
+      { kind: 'intro', startSeconds: 0, endSeconds: 90, source: 'fingerprint' },
+    ]);
+    renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
+
+    const element = await screen.findByLabelText('Arrival');
+
+    await settled();
+
+    const stream = fakeMediaElement(element);
+
+    stream.loaded({ duration: 7200, seekableTo: 7200 });
+    Object.defineProperty(element, 'paused', { configurable: true, writable: true, value: false });
+    fireEvent.play(element);
+    fireEvent.playing(element);
+    stream.playTo(0.25);
+
+    expect(await screen.findByRole('button', { name: /Skip Intro/ })).toBeInTheDocument();
+    expect(element).toHaveProperty('currentTime', 0.25);
   });
 
   it('names what it is skipping', async () => {
