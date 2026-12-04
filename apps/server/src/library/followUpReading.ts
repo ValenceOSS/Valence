@@ -3,17 +3,18 @@ import type { LibraryKind } from '@ValenceContracts/schemas/Library';
 
 type FollowUps = {
   fetchLogos: (libraryId: string) => Promise<object | null | undefined>;
-  detectSegments: (libraryId: string) => Promise<object | null | undefined>;
+  detectSegments: (
+    libraryId: string,
+    isChaptersOnly?: boolean,
+  ) => Promise<object | null | undefined>;
   regeneratePreviews: (libraryId: string) => Promise<object | null | undefined>;
   regenerateTrickplay: (libraryId: string) => Promise<object | null | undefined>;
 };
 
 /**
  * Asks for everything a library needs once new files have been read into it — the title lettering,
- * the intros and credits to skip, the hover previews and the scrubbing thumbnails — however those
- * files arrived. A full scan and a download being filed both read files and both follow up here, so
- * anything that came in through a request gets the same lettering, previews and thumbnails as a
- * scanned file.
+ * the intros and credits to skip, or for films only those their chapters name, the hover previews
+ * and the scrubbing thumbnails — however those files arrived.
  *
  * @param work - What can be asked of the library.
  * @param libraryId - The library that has just been read.
@@ -32,6 +33,8 @@ const followUpReading = async (
 
   if (kind !== undefined && isEpisodicKind(kind)) {
     await work.detectSegments(libraryId);
+  } else if (kind === 'movies') {
+    await work.detectSegments(libraryId, true);
   }
 
   await work.regeneratePreviews(libraryId);

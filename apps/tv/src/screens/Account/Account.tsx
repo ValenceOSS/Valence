@@ -22,6 +22,7 @@ import { signOutHere } from '@ValenceTv/session/signOutHere';
 import { forgetWhatWasRead } from '@ValenceClient/session/forgetWhatWasRead';
 import { YourRequests } from '@ValenceTv/screens/Account/components/YourRequests/YourRequests';
 import { ThemeChoice } from '@ValenceTv/screens/Account/components/ThemeChoice/ThemeChoice';
+import { SkipIntrosChoice } from '@ValenceTv/screens/Account/components/SkipIntrosChoice/SkipIntrosChoice';
 import { LanguageChoice } from '@ValenceTv/screens/Account/components/LanguageChoice/LanguageChoice';
 import { ChoicePanel } from '@ValenceTv/components/ChoicePanel/ChoicePanel';
 import { changeLanguage } from '@ValenceClient/language/changeLanguage';
@@ -50,7 +51,8 @@ import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
  * and everything asked for, as wide buttons with an icon to each — and the rarer ways out under
  * those: signing out, moving to another server altogether, and the desktop layout. Down the right,
  * with the width of the screen to itself, is what is going on for them: their own latest requests
- * each saying where it has got to, what they have lately watched, any themes plugins offer, and
+ * each saying where it has got to, what they have lately watched, whether intros are skipped by
+ * themselves, any themes plugins offer, and
  * the language Valence speaks here, chosen from a list over the page, with this build and the server's named at its foot, as the desktop app's account dialog does. On
  * a shared demo account it says so beneath the server. Where the account is signed in, like what it
  * has been told, is left to the phone and the web, which manage both properly.
@@ -221,6 +223,8 @@ const AccountPage = ({
             ) : null}
 
             <YourHistory onOpen={onOpenNamed} onFocus={upToBar.leave} onLight={setRestingOn} />
+
+            <SkipIntrosChoice onFocus={upToBar.leave} />
 
             <ThemeChoice onFocus={upToBar.leave} />
 

@@ -60,6 +60,29 @@ describe('createDatabaseProfileService', () => {
   );
 
   it(
+    'starts everybody watching intros, and keeps somebody choosing to skip them',
+    async () => {
+      const service = await aService();
+      const made = await service.create('ada', { name: 'Ada', colour: COLOUR });
+
+      expect(made.skipsIntros).toBe(false);
+
+      await service.rename('ada', made.id, { name: 'Ada', colour: COLOUR, skipsIntros: true });
+
+      const [kept] = await service.list('ada');
+
+      expect(kept?.skipsIntros).toBe(true);
+
+      await service.rename('ada', made.id, { name: 'Countess', colour: COLOUR });
+
+      const [renamed] = await service.list('ada');
+
+      expect(renamed?.skipsIntros).toBe(true);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
     'renames a profile of one’s own, and not somebody else’s',
     async () => {
       const service = await aService();

@@ -63,6 +63,18 @@ describe('createMemoryProfileService', () => {
     await expect(profiles.list('marques')).resolves.toMatchObject([{ name: 'Samuel' }]);
   });
 
+  it('starts somebody watching intros, and keeps them skipping once they choose to', async () => {
+    const profiles = createMemoryProfileService();
+    const made = await profiles.create('marques', REQUEST);
+
+    expect(made.skipsIntros).toBe(false);
+
+    await profiles.rename('marques', made.id, { ...REQUEST, skipsIntros: true });
+    await profiles.rename('marques', made.id, { ...REQUEST, name: 'Samuel' });
+
+    await expect(profiles.list('marques')).resolves.toMatchObject([{ skipsIntros: true }]);
+  });
+
   it('changes when a profile last changed, since its picture is addressed by that', async () => {
     const profiles = createMemoryProfileService();
     const made = await profiles.create('marques', REQUEST);

@@ -129,6 +129,7 @@ import type { PlaybackStartReason } from '@ValenceContracts/schemas/PlaybackStar
 import type { Converted } from '@ValenceContracts/schemas/Converted';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { placeToCarryOnFrom } from '@ValenceClient/offline/placeToCarryOnFrom';
 
@@ -367,6 +368,7 @@ const Watching = ({
 }: WatchingProps) => {
   const cache = useQueryClient();
   const watcher = useWatchingProfile();
+  const skipsIntros = useQuery(profileQueries.watching()).data?.skipsIntros === true;
   const watcherNow = useRef(watcher);
 
   useEffect(() => {
@@ -1586,6 +1588,7 @@ const Watching = ({
           screen={screen}
           areControlsDrawn={areControlsDrawn && !isLocked && panel === null}
           castAt={chromecast.at}
+          intros={{ mediaId, opensAt: seekTo, isOn: skipsIntros, party }}
           onMoveTo={(seconds) => {
             keepThemUp();
 

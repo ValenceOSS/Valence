@@ -29,6 +29,7 @@ import { languageChoices } from '@ValenceClient/language/languageChoices';
 import { readLanguagesInUse } from '@ValenceClient/language/readLanguagesInUse';
 import { languageName } from '@ValenceI18n/languageName';
 import { SAME_AS_THE_DEVICE } from '@ValenceClient/language/SAME_AS_THE_DEVICE';
+import { useServerHas } from '@ValenceClient/about/useServerHas';
 
 const FORMAT_CHOICES = [
   { id: 'hls', label: say('screens.accountArea.profileSettings.hls') },
@@ -75,6 +76,7 @@ const ProfileSettings = ({ profile, draft, onDraft }: ProfileSettingsProps) => {
 
   const [isEditing, setIsEditing] = useState(false);
   const isReady = profile !== null && draft !== null;
+  const canSkipIntros = useServerHas('playback.skipsIntros') === true;
 
   return (
     <>
@@ -338,6 +340,23 @@ const ProfileSettings = ({ profile, draft, onDraft }: ProfileSettingsProps) => {
           }}
         />
       </SettingRow>
+
+      {canSkipIntros ? (
+        <SettingRow
+          title={say('screens.accountArea.profileSettings.skipIntrosAutomatically')}
+          description={say('screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro')}
+        >
+          <Switch
+            label={say('screens.accountArea.profileSettings.skipIntrosAutomatically')}
+            isLabelHidden
+            isOn={draft?.skipsIntros ?? false}
+            disabled={!isReady}
+            onToggle={() => {
+              onDraft({ skipsIntros: !(draft?.skipsIntros ?? false) });
+            }}
+          />
+        </SettingRow>
+      ) : null}
 
       <SettingRow
         title={say('screens.accountArea.profileSettings.seasonalRows')}

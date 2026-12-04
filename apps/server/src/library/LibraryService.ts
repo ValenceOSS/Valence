@@ -234,7 +234,10 @@ type LibraryService = ShowService & {
   ) => Promise<{ jobId: string; state: string } | null>;
   regenerateTrickplay: (libraryId: string) => Promise<{ jobId: string; state: string } | null>;
   fetchLogos: (libraryId: string) => Promise<{ jobId: string; state: string } | null>;
-  detectSegments: (libraryId: string) => Promise<{ jobId: string; state: string } | null>;
+  detectSegments: (
+    libraryId: string,
+    isChaptersOnly?: boolean,
+  ) => Promise<{ jobId: string; state: string } | null>;
   readScanState: (jobId: string) => Promise<{
     state: string;
     phase: Said | null;

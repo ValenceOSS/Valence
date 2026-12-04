@@ -47,6 +47,7 @@ const aProfile = (
   discordPresence,
   prefersBestCopy: false,
   showsSeasonalRows: true,
+  skipsIntros: false,
   language: null,
   isOwner: true,
   hasPin: false,

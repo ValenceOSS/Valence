@@ -36,6 +36,7 @@ const saveProfileDraft = async (
     draft.discordPresence,
     draft.language,
     draft.showsSeasonalRows,
+    draft.skipsIntros,
   );
 
   if (!saved) {

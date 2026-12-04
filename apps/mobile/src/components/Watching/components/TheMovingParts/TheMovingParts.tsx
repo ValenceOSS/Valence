@@ -1,6 +1,9 @@
 import { useEvent } from 'expo';
 import { useEffect, useState } from 'react';
 import { describeSkip, skippableAt } from '@ValenceClient/playback/fetchSegments';
+import { useSkippingIntros } from '@ValenceClient/playback/useSkippingIntros';
+import { TheNotice } from '@ValenceMobile/components/TheNotice/TheNotice';
+import { say } from '@ValenceI18n/say';
 import { nextEpisodeOfferAt } from '@ValenceClient/playback/nextEpisodeOfferAt';
 import { TheNextEpisode } from '@ValenceMobile/components/Watching/components/TheNextEpisode/TheNextEpisode';
 import { TheControls } from '@ValenceMobile/components/Watching/components/TheControls/TheControls';
@@ -31,6 +34,8 @@ import type { TheMovingPartsProps } from './TheMovingParts.types';
  *   next now; or null where there is no next episode,
  *   or nothing is to be offered just now.
  * @param castAt - How far in a Chromecast has got, while it is cast, in place of the phone's own.
+ * @param intros - What is playing, where it was asked to begin, whether the profile watching skips
+ *   intros by itself and the party it is watching in, so each intro played into is skipped and said.
  * @param controls - What the controls are told, apart from where the film is.
  */
 const TheMovingParts = ({
@@ -46,6 +51,7 @@ const TheMovingParts = ({
   next,
   controls,
   castAt = null,
+  intros,
 }: TheMovingPartsProps) => {
   const [isNextAway, setIsNextAway] = useState(false);
   const ticking = useEvent(player, 'timeUpdate', {
@@ -71,7 +77,18 @@ const TheMovingParts = ({
       setIsNextAway(false);
     }
   }, [isInTheEnd]);
-  const skippable = offer === null ? skippableAt(segments, ticking.currentTime) : null;
+  const skipping = useSkippingIntros({
+    mediaId: intros.mediaId,
+    opensAt: intros.opensAt,
+    segments,
+    positionSeconds: ticking.currentTime,
+    isPlaying: moving.isPlaying && castAt === null,
+    isOn: intros.isOn,
+    party: intros.party,
+    onMoveTo,
+  });
+  const skippable =
+    offer === null && skipping.skipped === null ? skippableAt(segments, ticking.currentTime) : null;
 
   return (
     <>
@@ -83,6 +100,14 @@ const TheMovingParts = ({
           onWatchCredits={() => {
             setIsNextAway(true);
           }}
+        />
+      )}
+
+      {skipping.skipped === null ? null : (
+        <TheNotice
+          says={say('common.introSkipped')}
+          onDismiss={skipping.onForget}
+          action={{ label: say('common.watchTheIntro'), onPress: skipping.onWatchIt }}
         />
       )}
 

@@ -1,6 +1,7 @@
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import type { Said } from '@ValenceI18n/SaidSchema';
-import type { MediaSegment, SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
+import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
+import type { HeldSegment } from './HeldSegment';
 import type { MediaProbe } from '@ValenceServer/transcoder/TranscoderClient';
 import { saying } from '@ValenceI18n/saying';
 
@@ -19,7 +20,7 @@ type SegmentProvider = {
     group: SegmentCandidate[],
     onItemDone?: () => void,
     correlationId?: string,
-  ) => Promise<Map<string, MediaSegment[]>>;
+  ) => Promise<Map<string, HeldSegment[]>>;
 };
 
 const INTRO_BOUNDS = {
@@ -74,7 +75,7 @@ const isPlausible = (
 };
 
 type Detection = {
-  segments: Map<string, MediaSegment[]>;
+  segments: Map<string, HeldSegment[]>;
   wasAsked: boolean;
 };
 
@@ -99,12 +100,12 @@ const resolveSegments = async (
   onItemDone?: () => void,
   correlationId?: string,
 ): Promise<Detection> => {
-  const resolved = new Map<string, MediaSegment[]>();
+  const resolved = new Map<string, HeldSegment[]>();
   const durations = new Map(group.map((item) => [item.mediaId, item.durationSeconds]));
   let answered = false;
 
   for (const provider of providers) {
-    let found: Map<string, MediaSegment[]>;
+    let found: Map<string, HeldSegment[]>;
 
     try {
       found = await provider.detect(group, onItemDone, correlationId);

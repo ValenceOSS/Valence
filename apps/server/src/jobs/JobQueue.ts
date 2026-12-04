@@ -68,8 +68,11 @@ const DETECT_SEGMENTS_JOB = 'library.detectSegments';
 
 const DETECTED_CREDITS_MARK = 'library.detectSegments.credits';
 
+const READ_CHAPTERS_MARK = 'library.detectSegments.chapters';
+
 const DetectSegmentsJobSchema = z.object({
   libraryId: z.string().uuid(),
+  isChaptersOnly: z.boolean().optional(),
 });
 
 const CLEAR_LIBRARY_PARTS_JOB = 'library.clearParts';
@@ -269,6 +272,7 @@ export {
   FetchLogosJobSchema,
   DETECT_SEGMENTS_JOB,
   DETECTED_CREDITS_MARK,
+  READ_CHAPTERS_MARK,
   DetectSegmentsJobSchema,
   CLEAR_LIBRARY_PARTS_JOB,
   ClearLibraryPartsJobSchema,
