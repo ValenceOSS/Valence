@@ -580,16 +580,6 @@
     "context": "Shown in the books (from `listenLabel`)."
   },
   {
-    "handler": "client.calendar.describeCalendarEntry.inCinemas",
-    "text": "Στους κινηματογράφους",
-    "context": "The line under a film's title on the release calendar, on the day it opens in cinemas."
-  },
-  {
-    "handler": "client.calendar.describeCalendarEntry.onDisc",
-    "text": "Σε δίσκο",
-    "context": "The line under a film's title on the release calendar, on the day it comes out on DVD or Blu-ray."
-  },
-  {
     "handler": "client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber",
     "text": "S{seasonNumber} E{episodeNumber}",
     "context": "Which episode something is, by season and number alone, on the release calendar, where the catalogue has no real title for it yet. {seasonNumber} and {episodeNumber} are numbers."
@@ -4437,6 +4427,11 @@
     "context": "The strip of every colour of the rainbow in a colour picker, which picks which colour; read out by screen readers."
   },
   {
+    "handler": "common.inCinemas",
+    "text": "Στους κινηματογράφους",
+    "context": "Used in several places: the line under a film's title on the release calendar, on the day it opens in cinemas, and a choice in the profile editor in the admin area, after \"Search for films once they're\"."
+  },
+  {
     "handler": "common.indexers",
     "text": "Indexers",
     "context": "The label, used in several places, among them the admin area (from `adminSections`) and the indexers panel in the admin area."
@@ -5525,6 +5520,11 @@
     "handler": "common.onceAMusicLibraryHasBeen3",
     "text": "Μόλις προστεθεί και σαρωθεί μια μουσική βιβλιοθήκη, τα άλμπουμ και οι καλλιτέχνες της θα εμφανιστούν εδώ.",
     "context": "The detail of a nothing here, used in the music in the library of the phone app and in the music home in the music page."
+  },
+  {
+    "handler": "common.onDisc",
+    "text": "Σε δίσκο",
+    "context": "Used in several places: the line under a film's title on the release calendar, on the day it comes out on DVD or Blu-ray, and a choice in the profile editor in the admin area, after \"Search for films once they're\"."
   },
   {
     "handler": "common.onForwardSecondsSeconds",
@@ -23728,11 +23728,6 @@
     "context": "Shown in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.aFilmIsHeldUntilThen",
-    "text": "Οι ταινίες δεν αναζητούνται μέχρι τότε, οπότε οι κινηματογραφικές κυκλοφορίες δεν κατεβαίνουν.",
-    "context": "The detail of a section in the profile editor in the admin area."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.alwaysUseThisProfile",
     "text": "Χρησιμοποίησε πάντα αυτό το προφίλ",
     "context": "The label of a switch in the profile editor in the admin area."
@@ -23763,6 +23758,11 @@
     "context": "The label of a text field in the profile editor in the admin area."
   },
   {
+    "handler": "screens.adminArea.profileEditor.digitally",
+    "text": "Digitally",
+    "context": "A choice in the profile editor in the admin area, after \"Search for films once they're\": once a film can be bought or streamed at home."
+  },
+  {
     "handler": "screens.adminArea.profileEditor.eachOneAReleaseHasAdds",
     "text": "Κάθε μία που περιέχει μια κυκλοφορία προσθέτει στη βαθμολογία της. Χώρισέ τες με κόμματα· μια λέξη ανάμεσα σε κάθετους, όπως /hdr10\\+?/, είναι κανονική έκφραση.",
     "context": "The description of a text field in the profile editor in the admin area."
@@ -23791,6 +23791,11 @@
     "handler": "screens.adminArea.profileEditor.formats",
     "text": "Μορφές",
     "context": "The label of a ranked choices in the profile editor in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.profileEditor.fromTheDayItOpensInCinemas",
+    "text": "From the day a film opens, which can find recordings made in a cinema. Leave cam and telesync out of the qualities to keep those out.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"In cinemas\" is chosen."
   },
   {
     "handler": "screens.adminArea.profileEditor.hD",
@@ -23838,14 +23843,14 @@
     "context": "Shown under the switch that makes a music quality profile the one used when a request doesn't choose one, in the admin's quality profile editor."
   },
   {
-    "handler": "screens.adminArea.profileEditor.outDigitally",
-    "text": "Κυκλοφόρησε ψηφιακά",
-    "context": "The label in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.onceItCanBeBoughtOrStreamed",
+    "text": "Once a film can be bought or streamed at home, so recordings made in a cinema aren’t downloaded.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"Digitally\" is chosen."
   },
   {
-    "handler": "screens.adminArea.profileEditor.outOnDisc",
-    "text": "Κυκλοφόρησε σε δίσκο",
-    "context": "The label in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.onceItIsOutOnBluRayOrDvd",
+    "text": "Once a film is out on Blu-ray or DVD, usually weeks after it can be streamed.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"On disc\" is chosen."
   },
   {
     "handler": "screens.adminArea.profileEditor.preferredLanguage",
@@ -23878,9 +23883,9 @@
     "context": "The label of a text field in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.searchFilmsOnceTheyAre",
-    "text": "Αναζήτησε ταινίες μόλις κυκλοφορήσουν",
-    "context": "The label of a segmented row in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut",
+    "text": "Search for films once they’re out",
+    "context": "A label in the profile editor in the admin area, read together with the choice after it: \"In cinemas\", \"Digitally\" or \"On disc\"."
   },
   {
     "handler": "screens.adminArea.profileEditor.sizes",

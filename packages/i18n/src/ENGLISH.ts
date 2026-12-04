@@ -157,8 +157,6 @@ const ENGLISH = {
   'client.books.listeningChoices.minutesMinutes': '{minutes} minutes',
   'client.books.listenLabel.listen': 'Listen',
   'client.books.listenLabel.listenAgain': 'Listen again',
-  'client.calendar.describeCalendarEntry.inCinemas': 'In cinemas',
-  'client.calendar.describeCalendarEntry.onDisc': 'On disc',
   'client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber':
     'S{seasonNumber} E{episodeNumber}',
   'client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumberTitle':
@@ -1057,6 +1055,7 @@ const ENGLISH = {
   'common.howFarTitleHasDownloaded': 'Download progress for {title}',
   'common.howToFixThis': 'How to fix this',
   'common.hue': 'Hue',
+  'common.inCinemas': 'In cinemas',
   'common.indexers': 'Indexers',
   'common.indigo': 'Indigo',
   'common.inProgress': 'In progress',
@@ -1292,6 +1291,7 @@ const ENGLISH = {
     'Once a music library has been scanned, its artists will appear here.',
   'common.onceAMusicLibraryHasBeen3':
     'Once a music library has been added and scanned, its albums and artists will appear here.',
+  'common.onDisc': 'On disc',
   'common.onForwardSecondsSeconds': 'Skip forward {forwardSeconds} seconds',
   'common.online': 'Online',
   'common.onlyWhatYouHaveNotWatched': 'Unwatched only',
@@ -6011,8 +6011,6 @@ const ENGLISH = {
     'Quiet hours are in the {timezone} time zone used by scheduled jobs. Any copy still being made stops when they end.',
   'screens.adminArea.processor': 'CPU',
   'screens.adminArea.profileEditor.addProfile': 'Add profile',
-  'screens.adminArea.profileEditor.aFilmIsHeldUntilThen':
-    'Films aren’t searched for until then, so cinema releases aren’t downloaded.',
   'screens.adminArea.profileEditor.alwaysUseThisProfile': 'Always use this profile',
   'screens.adminArea.profileEditor.animeSpeech': 'Speech',
   'screens.adminArea.profileEditor.anyRole': 'Any role',
@@ -6020,6 +6018,7 @@ const ENGLISH = {
   'screens.adminArea.profileEditor.aReleaseWithAnyIsRefused':
     'Releases containing any of these are rejected.',
   'screens.adminArea.profileEditor.bannedWords': 'Banned words',
+  'screens.adminArea.profileEditor.digitally': 'Digitally',
   'screens.adminArea.profileEditor.eachOneAReleaseHasAdds':
     'Each one a release contains adds to its score. Separate them with commas; a word between slashes, such as /hdr10\\+?/, is a regular expression.',
   'screens.adminArea.profileEditor.everyFilmAndSeriesRequestUsesThis':
@@ -6030,6 +6029,8 @@ const ENGLISH = {
     'Every release a search finds is checked against a profile: releases that break its rules are rejected, and the rest are ranked by how well they match.',
   'screens.adminArea.profileEditor.for': 'For',
   'screens.adminArea.profileEditor.formats': 'Formats',
+  'screens.adminArea.profileEditor.fromTheDayItOpensInCinemas':
+    'From the day a film opens, which can find recordings made in a cinema. Leave cam and telesync out of the qualities to keep those out.',
   'screens.adminArea.profileEditor.hD': 'HD',
   'screens.adminArea.profileEditor.howAnimeIsFetchedWhen':
     'How anime is fetched where its own page doesn’t say',
@@ -6044,8 +6045,10 @@ const ENGLISH = {
   'screens.adminArea.profileEditor.matching': 'Matching',
   'screens.adminArea.profileEditor.musicRequestsThatChooseNoQuality':
     "Music requests that don't choose a quality use this profile, unless their library has one of its own. Only one music profile can do this.",
-  'screens.adminArea.profileEditor.outDigitally': 'Released digitally',
-  'screens.adminArea.profileEditor.outOnDisc': 'Released on disc',
+  'screens.adminArea.profileEditor.onceItCanBeBoughtOrStreamed':
+    'Once a film can be bought or streamed at home, so recordings made in a cinema aren’t downloaded.',
+  'screens.adminArea.profileEditor.onceItIsOutOnBluRayOrDvd':
+    'Once a film is out on Blu-ray or DVD, usually weeks after it can be streamed.',
   'screens.adminArea.profileEditor.preferredLanguage': 'Preferred language',
   'screens.adminArea.profileEditor.preferredWords': 'Preferred words',
   'screens.adminArea.profileEditor.prefersReleasesThatSayTheyAre':
@@ -6054,7 +6057,7 @@ const ENGLISH = {
   'screens.adminArea.profileEditor.releasesThatDoNotSayTheirSource':
     'A release that doesn’t give its source counts as the lowest quality allowed at its resolution.',
   'screens.adminArea.profileEditor.requiredWords': 'Required words',
-  'screens.adminArea.profileEditor.searchFilmsOnceTheyAre': 'Search for films once they’re',
+  'screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut': 'Search for films once they’re out',
   'screens.adminArea.profileEditor.sizes': 'Sizes',
   'screens.adminArea.profileEditor.smallestMBAnAlbum': 'Minimum (MB per album)',
   'screens.adminArea.profileEditor.theBestThereIs': 'Highest available',

@@ -361,7 +361,9 @@ const groupedByDownload = (
  * been searched for, follows what is downloading, and files what has finished. Every few hours it
  * searches again for everything still wanted, and for anything its profile would still upgrade —
  * the search for what is missing, which also catches what came out while the service was down —
- * and every quarter of an hour it reads the newest releases on every indexer for any of those.
+ * and every quarter of an hour it reads the newest releases on every indexer for any of those, and
+ * for any episode still waiting for its air date, as Sonarr's RSS sync takes one: a streamer can put
+ * a whole season out while the catalogue lists it as airing weekly.
  *
  * A download that fails, or stalls for hours, blocklists its release for that request and the next
  * best is looked for at once. Filing that fails is tried again a few times before the film or
@@ -1148,7 +1150,7 @@ const createRequestWorker = ({
   const letGo = (item: RequestItemRecord, problem: Said): Partial<Omit<RequestItemRecord, 'id'>> =>
     item.filePath === null
       ? {
-          state: 'wanted',
+          state: item.airDate !== null && item.airDate > today() ? 'waiting' : 'wanted',
           problem,
           downloadId: null,
           releaseTitle: null,
@@ -1957,6 +1959,7 @@ const createRequestWorker = ({
       return (
         item.isFollowed &&
         (item.state === 'wanted' ||
+          (found.request.kind === 'series' && item.state === 'waiting' && item.season !== null) ||
           (profile !== undefined && isUpgradable(profile, item, found.request)))
       );
     };
@@ -2328,7 +2331,9 @@ const createRequestWorker = ({
 
   /**
    * Points a series' episodes at a torrent by what its files turn out to hold rather than what its
-   * name said: every episode still wanted that one of its videos numbers is fetched from it too, and
+   * name said: every episode still wanted that one of its videos numbers is fetched from it too, as
+   * is every one still waiting for its air date, since a season a streamer put out at once is packed
+   * whole while the catalogue lists it as airing weekly, and
    * any it was chosen for but holds no video of is let go to be searched for again, remembered as
    * missing from it so it is never chosen for them again. Where it holds nothing still wanted, it
    * is refused. Videos of episodes already in the library are left out of a torrent from a public
@@ -2384,7 +2389,7 @@ const createRequestWorker = ({
       (item) =>
         held.has(item.id) &&
         item.downloadId === null &&
-        item.state === 'wanted' &&
+        (item.state === 'wanted' || item.state === 'waiting') &&
         item.isFollowed &&
         (item.versionProfileId ?? null) === version,
     );

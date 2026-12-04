@@ -595,16 +595,6 @@
     "context": "Shown in the books (from `listenLabel`)."
   },
   {
-    "handler": "client.calendar.describeCalendarEntry.inCinemas",
-    "text": "בבתי הקולנוע",
-    "context": "The line under a film's title on the release calendar, on the day it opens in cinemas."
-  },
-  {
-    "handler": "client.calendar.describeCalendarEntry.onDisc",
-    "text": "בדיסק",
-    "context": "The line under a film's title on the release calendar, on the day it comes out on DVD or Blu-ray."
-  },
-  {
     "handler": "client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber",
     "text": "S{seasonNumber} E{episodeNumber}",
     "context": "Which episode something is, by season and number alone, on the release calendar, where the catalogue has no real title for it yet. {seasonNumber} and {episodeNumber} are numbers."
@@ -4753,6 +4743,11 @@
     "context": "The strip of every colour of the rainbow in a colour picker, which picks which colour; read out by screen readers."
   },
   {
+    "handler": "common.inCinemas",
+    "text": "בבתי הקולנוע",
+    "context": "Used in several places: the line under a film's title on the release calendar, on the day it opens in cinemas, and a choice in the profile editor in the admin area, after \"Search for films once they're\"."
+  },
+  {
     "handler": "common.indexers",
     "text": "אינדקסרים",
     "context": "The label, used in several places, among them the admin area (from `adminSections`) and the indexers panel in the admin area."
@@ -5851,6 +5846,11 @@
     "handler": "common.onceAMusicLibraryHasBeen3",
     "text": "אחרי שספריית מוזיקה נוספה ונסרקה, האלבומים והאמנים שלה יופיעו כאן.",
     "context": "The detail of a nothing here, used in the music in the library of the phone app and in the music home in the music page."
+  },
+  {
+    "handler": "common.onDisc",
+    "text": "בדיסק",
+    "context": "Used in several places: the line under a film's title on the release calendar, on the day it comes out on DVD or Blu-ray, and a choice in the profile editor in the admin area, after \"Search for films once they're\"."
   },
   {
     "handler": "common.onForwardSecondsSeconds",
@@ -24423,11 +24423,6 @@
     "context": "Shown in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.aFilmIsHeldUntilThen",
-    "text": "עד אז לא מחפשים סרטים, כך שמהדורות קולנוע לא יורדות.",
-    "context": "The detail of a section in the profile editor in the admin area."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.alwaysUseThisProfile",
     "text": "השתמש תמיד בפרופיל הזה",
     "context": "The label of a switch in the profile editor in the admin area."
@@ -24458,6 +24453,11 @@
     "context": "The label of a text field in the profile editor in the admin area."
   },
   {
+    "handler": "screens.adminArea.profileEditor.digitally",
+    "text": "Digitally",
+    "context": "A choice in the profile editor in the admin area, after \"Search for films once they're\": once a film can be bought or streamed at home."
+  },
+  {
     "handler": "screens.adminArea.profileEditor.eachOneAReleaseHasAdds",
     "text": "כל אחת שמהדורה מכילה מוסיפה לציון שלה. הפרד ביניהן בפסיקים; מילה בין לוכסנים, כמו /hdr10\\+?/, היא ביטוי רגולרי.",
     "context": "The description of a text field in the profile editor in the admin area."
@@ -24486,6 +24486,11 @@
     "handler": "screens.adminArea.profileEditor.formats",
     "text": "פורמטים",
     "context": "The label of a ranked choices in the profile editor in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.profileEditor.fromTheDayItOpensInCinemas",
+    "text": "From the day a film opens, which can find recordings made in a cinema. Leave cam and telesync out of the qualities to keep those out.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"In cinemas\" is chosen."
   },
   {
     "handler": "screens.adminArea.profileEditor.hD",
@@ -24533,14 +24538,14 @@
     "context": "Shown under the switch that makes a music quality profile the one used when a request doesn't choose one, in the admin's quality profile editor."
   },
   {
-    "handler": "screens.adminArea.profileEditor.outDigitally",
-    "text": "יצא דיגיטלית",
-    "context": "The label in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.onceItCanBeBoughtOrStreamed",
+    "text": "Once a film can be bought or streamed at home, so recordings made in a cinema aren’t downloaded.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"Digitally\" is chosen."
   },
   {
-    "handler": "screens.adminArea.profileEditor.outOnDisc",
-    "text": "יצא על דיסק",
-    "context": "The label in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.onceItIsOutOnBluRayOrDvd",
+    "text": "Once a film is out on Blu-ray or DVD, usually weeks after it can be streamed.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"On disc\" is chosen."
   },
   {
     "handler": "screens.adminArea.profileEditor.preferredLanguage",
@@ -24573,9 +24578,9 @@
     "context": "The label of a text field in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.searchFilmsOnceTheyAre",
-    "text": "חפש סרטים כשהם",
-    "context": "The label of a segmented row in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut",
+    "text": "Search for films once they’re out",
+    "context": "A label in the profile editor in the admin area, read together with the choice after it: \"In cinemas\", \"Digitally\" or \"On disc\"."
   },
   {
     "handler": "screens.adminArea.profileEditor.sizes",

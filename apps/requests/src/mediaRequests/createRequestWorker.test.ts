@@ -1875,6 +1875,38 @@ describe('createRequestWorker', () => {
         );
       });
 
+      it('fetches an episode still waiting to air that its files hold, as a streamer puts out a season at once', async () => {
+        const { worker, items } = aShowWorker(
+          [chosen(1), episode(2, { state: 'waiting', airDate: '2099-01-08' })],
+          'public',
+        );
+
+        expect(await worker.judgeFiles(download, [1, 2].map(video))).toEqual(NOTHING_JUDGED);
+        expect(await items.find('episode-2')).toMatchObject({
+          state: 'downloading',
+          downloadId: download.id,
+          releaseTitle: PACK,
+        });
+      });
+
+      it('lets an episode its files lack wait for its air date again where it has not aired', async () => {
+        const { worker, items } = aShowWorker(
+          [
+            chosen(1),
+            episode(2, { state: 'downloading', downloadId: download.id, airDate: '2099-01-08' }),
+          ],
+          'public',
+        );
+
+        await worker.judgeFiles(download, [video(1)]);
+
+        expect(await items.find('episode-2')).toMatchObject({
+          state: 'waiting',
+          downloadId: null,
+          missingFrom: [{ title: PACK, infoHash: download.remoteId }],
+        });
+      });
+
       it('fetches the whole of a torrent from a private tracker, to seed as it asks', async () => {
         const { worker } = aShowWorker([episode(1, { state: 'available' }), chosen(2)], 'private');
 
@@ -2190,6 +2222,40 @@ describe('createRequestWorker', () => {
 
       expect(searched).toEqual([{ query: '', mode: 'search' }]);
       expect(send).toHaveBeenCalled();
+    });
+
+    it('fetches an episode that turns up before the day it is listed to air', async () => {
+      const { worker, send, items } = aWorker({
+        requests: [SEVERANCE],
+        items: [
+          aRequestItem({
+            requestId: SEVERANCE.id,
+            season: 2,
+            episode: 3,
+            airDate: '2099-01-01',
+            state: 'waiting',
+          }),
+        ],
+        found: () => [aRelease('Severance.S02E03.1080p.WEB-DL.x264-GRP')],
+      });
+
+      await worker.pollFeeds();
+
+      expect(send).toHaveBeenCalledWith(
+        expect.objectContaining({ title: 'Severance.S02E03.1080p.WEB-DL.x264-GRP' }),
+      );
+      expect(await theItem(items)).toMatchObject({ state: 'downloading' });
+    });
+
+    it('leaves a film that is not out yet for the day its profile waits for', async () => {
+      const { worker, searched, send } = aWorker({
+        items: [aRequestItem({ airDate: '2099-01-01', state: 'waiting' })],
+      });
+
+      await worker.pollFeeds();
+
+      expect(searched).toEqual([]);
+      expect(send).not.toHaveBeenCalled();
     });
   });
 
