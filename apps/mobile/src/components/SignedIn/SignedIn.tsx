@@ -541,7 +541,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     void Promise.race([
-      stopWakingThisPhone()
+      stopWakingThisPhone(isStillWanted)
         .catch(() => undefined)
         .then(() => (isStillWanted() ? signOut(isStillWanted) : false))
         .catch(() => undefined),

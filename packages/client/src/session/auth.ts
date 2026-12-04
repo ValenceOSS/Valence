@@ -244,7 +244,7 @@ const signInWithUsernameOrEmail = async (
  * @returns Whether the session was ended.
  */
 const signOut = async (isStillWanted: () => boolean = () => true): Promise<boolean> => {
-  await letGoOfTheProfile().catch(() => undefined);
+  await letGoOfTheProfile(undefined, isStillWanted).catch(() => undefined);
 
   if (!isStillWanted()) {
     return false;

@@ -22,4 +22,15 @@ describe('stopWakingThisPhone', () => {
     expect(forgetThisPhone).toHaveBeenCalledWith('a'.repeat(64));
     expect(mockForgetSignIn).toHaveBeenCalled();
   });
+
+  it('does nothing once it is no longer wanted, for a phone already signed in elsewhere', async () => {
+    jest.mocked(getPermissionsAsync).mockResolvedValueOnce(NOTIFICATIONS_ALLOWED);
+    jest.mocked(forgetThisPhone).mockClear();
+    mockForgetSignIn.mockClear();
+
+    await stopWakingThisPhone(() => false);
+
+    expect(forgetThisPhone).not.toHaveBeenCalled();
+    expect(mockForgetSignIn).not.toHaveBeenCalled();
+  });
 });
