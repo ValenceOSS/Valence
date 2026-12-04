@@ -736,6 +736,8 @@ fn main() {
         env::set_var(name, order);
     }
 
+    valence_transcoder::children_end_with_the_service::end_children_with_the_service();
+
     match tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()

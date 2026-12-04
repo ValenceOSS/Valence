@@ -14,6 +14,7 @@ pub mod cache_usage;
 pub mod capability;
 pub mod cgroup;
 pub mod chains;
+pub mod children_end_with_the_service;
 pub mod codec_string;
 pub mod concurrency;
 pub mod credit_frames;
