@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { pictureAsADataAddress } from './pictureAsADataAddress';
 
 const MOST = 2 * 1024 * 1024;
@@ -44,21 +44,16 @@ describe('pictureAsADataAddress', () => {
   });
 
   it('reads nothing a server says is too large, without reading it', async () => {
-    const body = new ReadableStream<Uint8Array>({
-      pull: () => {
-        throw new Error('read');
-      },
+    const answered = new Response(new Uint8Array(8), {
+      headers: { 'content-type': 'image/png', 'content-length': String(MOST + 1) },
     });
+    const reading = vi.spyOn(ReadableStream.prototype, 'getReader');
 
     await expect(
-      pictureAsADataAddress('http://localhost:8433/x', MOST, () =>
-        Promise.resolve(
-          new Response(body, {
-            headers: { 'content-type': 'image/png', 'content-length': String(MOST + 1) },
-          }),
-        ),
-      ),
+      pictureAsADataAddress('http://localhost:8433/x', MOST, () => Promise.resolve(answered)),
     ).resolves.toBeNull();
+    expect(reading).not.toHaveBeenCalled();
+    reading.mockRestore();
   });
 
   it('stops reading once a picture sent without its size passes the most it may be', async () => {
