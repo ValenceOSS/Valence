@@ -15,6 +15,8 @@ import {
   saveBrowseArrangement,
 } from '@ValenceClient/library/browseArrangementPreference';
 import { fetchSession } from '@ValenceClient/session/auth';
+import { fetchBooks } from '@ValenceClient/books/fetchBooks';
+import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
 import { fetchCollections } from '@ValenceClient/collections/fetchCollections';
 import { CollectionSchema } from '@ValenceContracts/schemas/Collection';
 import { useTheSideStrip } from '@ValenceMobile/hooks/useTheSideStrip';
@@ -27,6 +29,10 @@ import type { Library, MediaSummary } from '@ValenceContracts/schemas/Library';
 jest.mock('@ValenceClient/library/fetchLibrary');
 jest.mock('@ValenceClient/library/fetchShows');
 jest.mock('@ValenceClient/session/auth');
+jest.mock('@ValenceClient/books/fetchBooks', () => ({
+  ...jest.requireActual<object>('@ValenceClient/books/fetchBooks'),
+  fetchBooks: jest.fn(() => Promise.resolve([])),
+}));
 jest.mock('@ValenceClient/collections/fetchCollections', () => ({
   ...jest.requireActual<object>('@ValenceClient/collections/fetchCollections'),
   fetchCollections: jest.fn(),
@@ -441,7 +447,10 @@ describe('TheLibrary', () => {
     expect(drawn.queryByText('No films yet')).toBeNull();
   });
 
-  it('offers music and books where there are some', async () => {
+  it('offers the audio section and books where there are some', async () => {
+    const { book } = anAudiobook();
+
+    jest.mocked(fetchBooks).mockResolvedValue([{ ...book, layout: 'reflow' }]);
     jest
       .mocked(fetchLibraries)
       .mockResolvedValue([
@@ -453,8 +462,8 @@ describe('TheLibrary', () => {
 
     const drawn = await theLibrary();
 
-    expect(await drawn.findByText('Music')).toBeTruthy();
-    expect(drawn.getByText('Books')).toBeTruthy();
+    expect(await drawn.findByText('Audio')).toBeTruthy();
+    expect(await drawn.findByText('Books')).toBeTruthy();
   });
 
   it('says there are no libraries on a server that has none, rather than a blank home', async () => {
