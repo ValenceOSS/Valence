@@ -610,16 +610,6 @@
     "context": "Shown in the books (from `listenLabel`)."
   },
   {
-    "handler": "client.calendar.describeCalendarEntry.inCinemas",
-    "text": "У кінотеатрах",
-    "context": "The line under a film's title on the release calendar, on the day it opens in cinemas."
-  },
-  {
-    "handler": "client.calendar.describeCalendarEntry.onDisc",
-    "text": "На диску",
-    "context": "The line under a film's title on the release calendar, on the day it comes out on DVD or Blu-ray."
-  },
-  {
     "handler": "client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber",
     "text": "S{seasonNumber} E{episodeNumber}",
     "context": "Which episode something is, by season and number alone, on the release calendar, where the catalogue has no real title for it yet. {seasonNumber} and {episodeNumber} are numbers."
@@ -5077,6 +5067,11 @@
     "context": "The strip of every colour of the rainbow in a colour picker, which picks which colour; read out by screen readers."
   },
   {
+    "handler": "common.inCinemas",
+    "text": "У кінотеатрах",
+    "context": "Used in several places: the line under a film's title on the release calendar, on the day it opens in cinemas, and a choice in the profile editor in the admin area, after \"Search for films once they're\"."
+  },
+  {
     "handler": "common.indexers",
     "text": "Індексатори",
     "context": "The label, used in several places, among them the admin area (from `adminSections`) and the indexers panel in the admin area."
@@ -6185,6 +6180,11 @@
     "handler": "common.onceAMusicLibraryHasBeen3",
     "text": "Щойно музичну бібліотеку буде додано й проскановано, її альбоми та виконавці зʼявляться тут.",
     "context": "The detail of a nothing here, used in the music in the library of the phone app and in the music home in the music page."
+  },
+  {
+    "handler": "common.onDisc",
+    "text": "На диску",
+    "context": "Used in several places: the line under a film's title on the release calendar, on the day it comes out on DVD or Blu-ray, and a choice in the profile editor in the admin area, after \"Search for films once they're\"."
   },
   {
     "handler": "common.onForwardSecondsSeconds",
@@ -13424,9 +13424,9 @@
     "context": "Why a download client could not be used: it answered with an HTTP error. Shown with the download client in the admin area's downloads panel. {name} is the download client's name; {status} is the HTTP status number."
   },
   {
-    "handler": "requests.downloads.clientCaller.nameCouldNotBeReached",
-    "text": "Не вдалося підключитися до {name}",
-    "context": "Shown in the downloads in the requests service (from `createClientCaller`). {name} is filled in by the app."
+    "handler": "requests.downloads.clientCaller.nameCouldNotBeReachedBecause",
+    "text": "Couldn’t connect to {name} ({detail})",
+    "context": "Shown when the requests service couldn't reach a download client or an app such as Sonarr, Radarr or Prowlarr. {name} is what the operator called it; {detail} is the underlying error in English, such as \"TypeError: fetch failed (connect ECONNREFUSED 10.0.0.5:8080)\", kept for whoever looks into it."
   },
   {
     "handler": "requests.downloads.clientCaller.nameDidNotAnswerWithinWaitSeconds",
@@ -13699,6 +13699,16 @@
     "context": "Why an indexer refused a search, when it gave only an error number. Shown with the indexer in the admin area. {code} is the indexer's error number."
   },
   {
+    "handler": "requests.indexers.indexerClient.afterARedirectTo",
+    "text": "{detail}, after a redirect to {address}",
+    "context": "Detail kept in brackets when a release's file couldn't be fetched: {detail} is the underlying error in English, and {address} is the scheme and host the indexer's link redirected to, such as https://tracker.example."
+  },
+  {
+    "handler": "requests.indexers.indexerClient.afterARedirectToALink",
+    "text": "{detail}, after a redirect to a {scheme} link",
+    "context": "Detail kept in brackets when a release's file couldn't be fetched: {detail} is the underlying error in English, and {scheme} is the kind of link the indexer's link redirected to, such as magnet:, which has no host."
+  },
+  {
     "handler": "requests.indexers.indexerClient.theDefinitionForThisIndexerIs",
     "text": "Визначення для цього індексатора більше немає в каталозі",
     "context": "Shown in the indexers in the requests service (from `createIndexerClient`)."
@@ -13714,6 +13724,11 @@
     "context": "Shown in the indexers in the requests service (from `createIndexerClient`). {status} is filled in by the app."
   },
   {
+    "handler": "requests.indexers.indexerClient.theIndexerCouldNotBeAskedBecause",
+    "text": "Couldn’t connect to the indexer ({detail})",
+    "context": "Shown when the requests service couldn't reach an indexer to search it or read what it can do. {detail} is the underlying error in English, such as \"TypeError: fetch failed (getaddrinfo ENOTFOUND prowlarr)\", kept for whoever looks into it."
+  },
+  {
     "handler": "requests.indexers.indexerClient.theIndexerDidNotAnswerWithin",
     "text": "Індексатор не відповів протягом {timeoutSeconds} с",
     "context": "Shown in the indexers in the requests service (from `createIndexerClient`). {timeoutSeconds} is filled in by the app."
@@ -13722,6 +13737,11 @@
     "handler": "requests.indexers.indexerClient.theIndexerSaysItHasBeen",
     "text": "Індексатор обмежує кількість запитів",
     "context": "Shown in the indexers in the requests service (from `createIndexerClient`)."
+  },
+  {
+    "handler": "requests.indexers.indexerClient.theReleaseFileCouldNotBeFetched",
+    "text": "Couldn’t fetch the release’s file from the indexer ({detail})",
+    "context": "Shown in a request’s activity and the requests service’s log when the file for a chosen release couldn’t be downloaded from the indexer that found it. {detail} is the underlying error in English, kept for whoever looks into it, such as \"PinnedRequestRefusal: notHttps, after a redirect to a magnet: link\"."
   },
   {
     "handler": "requests.indexers.indexerSaid",
@@ -25134,11 +25154,6 @@
     "context": "Shown in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.aFilmIsHeldUntilThen",
-    "text": "До того часу фільми не шукаються, тож релізи з кінотеатрів не завантажуються.",
-    "context": "The detail of a section in the profile editor in the admin area."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.alwaysUseThisProfile",
     "text": "Завжди використовувати цей профіль",
     "context": "The label of a switch in the profile editor in the admin area."
@@ -25169,6 +25184,11 @@
     "context": "The label of a text field in the profile editor in the admin area."
   },
   {
+    "handler": "screens.adminArea.profileEditor.digitally",
+    "text": "Digitally",
+    "context": "A choice in the profile editor in the admin area, after \"Search for films once they're\": once a film can be bought or streamed at home."
+  },
+  {
     "handler": "screens.adminArea.profileEditor.eachOneAReleaseHasAdds",
     "text": "Кожне слово, яке є в релізі, додає до його оцінки. Розділяй їх комами; слово між косими, наприклад /hdr10\\+?/, є регулярним виразом.",
     "context": "The description of a text field in the profile editor in the admin area."
@@ -25197,6 +25217,11 @@
     "handler": "screens.adminArea.profileEditor.formats",
     "text": "Формати",
     "context": "The label of a ranked choices in the profile editor in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.profileEditor.fromTheDayItOpensInCinemas",
+    "text": "From the day a film opens, which can find recordings made in a cinema. Leave cam and telesync out of the qualities to keep those out.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"In cinemas\" is chosen."
   },
   {
     "handler": "screens.adminArea.profileEditor.hD",
@@ -25244,14 +25269,14 @@
     "context": "Shown under the switch that makes a music quality profile the one used when a request doesn't choose one, in the admin's quality profile editor."
   },
   {
-    "handler": "screens.adminArea.profileEditor.outDigitally",
-    "text": "Вийшло в цифровому вигляді",
-    "context": "The label in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.onceItCanBeBoughtOrStreamed",
+    "text": "Once a film can be bought or streamed at home, so recordings made in a cinema aren’t downloaded.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"Digitally\" is chosen."
   },
   {
-    "handler": "screens.adminArea.profileEditor.outOnDisc",
-    "text": "Вийшло на диску",
-    "context": "The label in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.onceItIsOutOnBluRayOrDvd",
+    "text": "Once a film is out on Blu-ray or DVD, usually weeks after it can be streamed.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"On disc\" is chosen."
   },
   {
     "handler": "screens.adminArea.profileEditor.preferredLanguage",
@@ -25284,9 +25309,9 @@
     "context": "The label of a text field in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.searchFilmsOnceTheyAre",
-    "text": "Шукати фільми, щойно вони стануть",
-    "context": "The label of a segmented row in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut",
+    "text": "Search for films once they’re out",
+    "context": "A label in the profile editor in the admin area, read together with the choice after it: \"In cinemas\", \"Digitally\" or \"On disc\"."
   },
   {
     "handler": "screens.adminArea.profileEditor.sizes",

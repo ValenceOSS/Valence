@@ -440,6 +440,48 @@ describe('createIndexerService', () => {
     );
   });
 
+  it('reads an indexer’s capabilities before its first search, keeps them, and asks by id', async () => {
+    const byId: IndexerCapabilities = {
+      ...CAPS,
+      modes: [...CAPS.modes, { mode: 'movie', parameters: ['q', 'imdbid'] }],
+    };
+    const client = aClient({ capabilities: byId });
+
+    client.search = vi.fn((_indexer: IndexerConnection, search: ReleaseSearch) =>
+      Promise.resolve(
+        search.imdbId === undefined ? [] : [aRelease(anIndexer(), 'Dune.2021.1080p')],
+      ),
+    );
+
+    const { service, store } = aService([anIndexer({ capabilities: null })], client);
+    const asked: ReleaseSearch = { query: 'Dune 2021', mode: 'movie', imdbId: 'tt1160419' };
+
+    expect((await service.search(asked)).releases).toMatchObject([{ isFoundById: true }]);
+    expect(client.search).toHaveBeenCalledWith(
+      expect.objectContaining({ capabilities: byId }),
+      asked,
+      false,
+    );
+    expect((await store.list())[0]?.capabilities).toEqual(byId);
+
+    await service.search(asked);
+
+    expect(client.capabilities).toHaveBeenCalledTimes(1);
+  });
+
+  it('searches as before where an indexer’s capabilities can’t be read', async () => {
+    const { service, client } = aService(
+      [anIndexer({ capabilities: null })],
+      aClient({
+        capabilities: new Error('no caps'),
+        search: (indexer) => [aRelease(indexer, 'Dune.2021.1080p')],
+      }),
+    );
+
+    expect((await service.search({ query: 'Dune 2021' })).releases).toHaveLength(1);
+    expect(client.search).toHaveBeenCalledTimes(1);
+  });
+
   it('judges what it found against a profile, and puts it in the order it would be chosen', async () => {
     const { service } = aService(
       [anIndexer()],

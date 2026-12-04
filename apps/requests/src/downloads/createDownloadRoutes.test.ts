@@ -218,6 +218,7 @@ describe('createDownloadRoutes', () => {
       queue.send.mockResolvedValueOnce({
         refused: sayVerbatim('No torrent client is set up and turned on'),
         problemCode: null,
+        isTheRelease: false,
       });
 
       const refused = await ask('/downloads', 'POST', SEND);

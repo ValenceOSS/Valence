@@ -168,6 +168,7 @@ const createGuardedFetch =
 
         await response.body?.cancel().catch(() => undefined);
         current = new URL(location, current).toString();
+        init.onRedirect?.(new URL(current));
 
         if (
           response.status === 303 ||

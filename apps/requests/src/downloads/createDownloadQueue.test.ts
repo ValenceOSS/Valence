@@ -487,10 +487,12 @@ describe('createDownloadQueue', () => {
       expect(await aQueue({ clients: [] }).queue.send(SEND)).toEqual({
         refused: 'No torrent client is set up and turned on',
         problemCode: null,
+        isTheRelease: false,
       });
       expect(await aQueue().queue.send({ ...SEND, protocol: 'usenet' })).toEqual({
         refused: 'No usenet client is set up and turned on',
         problemCode: null,
+        isTheRelease: false,
       });
       expect(
         await aQueue({ clients: [aDownloadClient({ isEnabled: false })] }).queue.send({
@@ -500,10 +502,15 @@ describe('createDownloadQueue', () => {
       ).toEqual({
         refused: 'That download client isn’t set up, or is turned off',
         problemCode: null,
+        isTheRelease: false,
       });
       expect(
         await aQueue().queue.send({ ...SEND, protocol: 'usenet', clientId: QBITTORRENT.id }),
-      ).toEqual({ refused: 'qBittorrent can’t download usenet releases', problemCode: null });
+      ).toEqual({
+        refused: 'qBittorrent can’t download usenet releases',
+        problemCode: null,
+        isTheRelease: false,
+      });
     });
 
     it('says why the release could not be fetched', async () => {
@@ -513,6 +520,7 @@ describe('createDownloadQueue', () => {
       expect(await failing(new IndexerFailure(sayVerbatim('The site returned 410')))).toEqual({
         refused: 'The site returned 410',
         problemCode: null,
+        isTheRelease: true,
       });
       expect(
         await failing(
@@ -524,14 +532,17 @@ describe('createDownloadQueue', () => {
       ).toEqual({
         refused: 'The site’s Cloudflare refuses this address outright',
         problemCode: 'CloudflareRefusesAddress',
+        isTheRelease: true,
       });
       expect(await failing(new Error('boom'))).toEqual({
         refused: 'Couldn’t download the release.',
         problemCode: null,
+        isTheRelease: true,
       });
       expect(await aQueue({ fetchRelease: () => Promise.resolve(null) }).queue.send(SEND)).toEqual({
         refused: 'The indexer that found it has been removed',
         problemCode: null,
+        isTheRelease: true,
       });
     });
 
@@ -554,14 +565,17 @@ describe('createDownloadQueue', () => {
       expect(await queue.send(SEND)).toEqual({
         refused: 'qBittorrent rejected the torrent',
         problemCode: null,
+        isTheRelease: false,
       });
       expect(await queue.send(SEND)).toEqual({
         refused: 'Couldn’t reach the download client',
         problemCode: null,
+        isTheRelease: false,
       });
       expect(await queue.send(SEND)).toEqual({
         refused: 'Couldn’t connect to qBittorrent',
         problemCode: 'DownloadClientUnreachable',
+        isTheRelease: false,
       });
     });
 

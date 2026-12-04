@@ -4,6 +4,7 @@ type GuardedInit = {
   body?: string | undefined;
   redirect?: 'manual' | 'follow' | undefined;
   signal?: AbortSignal | undefined;
+  onRedirect?: ((to: URL) => void) | undefined;
 };
 
 type GuardedFetch = (url: string, init: GuardedInit) => Promise<Response>;
