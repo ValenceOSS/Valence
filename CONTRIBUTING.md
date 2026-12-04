@@ -60,6 +60,12 @@ pnpm library:fill ~/Media/Books "An Author/A Book (1965)/A Book.epub"
 
 `pnpm library:fill --help` lists its options.
 
+Working on live TV? `pnpm xtream:fake` runs a stand-in Xtream provider on
+`http://127.0.0.1:8440`, with username and password `valence`. Each channel
+is a live test pattern showing its name and the time. Options set how many
+channels and streams it allows, the account's state, and whether it redirects
+streams; `pnpm xtream:fake --help` lists them.
+
 Working on the media pipeline? You will need fixtures:
 
 ```bash
