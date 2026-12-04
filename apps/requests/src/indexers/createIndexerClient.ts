@@ -34,6 +34,7 @@ import type {
 import type { SearchResultsReader } from '@ValenceRequests/cardigann/SearchResultsReader';
 import { say } from '@ValenceI18n/say';
 import { saying } from '@ValenceI18n/saying';
+import { describeNetworkFailure } from '@ValenceRequests/network/describeNetworkFailure';
 
 type IndexerConnection = {
   id: string;
@@ -180,7 +181,9 @@ const createIndexerClient = ({
           ? saying('requests.indexers.indexerClient.theIndexerDidNotAnswerWithin', {
               timeoutSeconds: indexer.timeoutSeconds.toString(),
             })
-          : saying('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
+          : saying('requests.indexers.indexerClient.theIndexerCouldNotBeAskedBecause', {
+              detail: error instanceof Error ? describeNetworkFailure(error) : String(error),
+            }),
       );
     }
 
@@ -318,7 +321,7 @@ const createIndexerClient = ({
           },
         );
       } catch (error) {
-        const said = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+        const said = error instanceof Error ? describeNetworkFailure(error) : String(error);
         const to = redirect.to;
 
         throw new IndexerFailure(

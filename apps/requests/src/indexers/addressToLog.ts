@@ -14,6 +14,14 @@ const addressToLog = (address: string): string => {
 
   const url = new URL(address);
 
+  if (url.username !== '') {
+    url.username = '***';
+  }
+
+  if (url.password !== '') {
+    url.password = '***';
+  }
+
   for (const name of url.searchParams.keys()) {
     if (SECRET.test(name)) {
       url.searchParams.set(name, '***');

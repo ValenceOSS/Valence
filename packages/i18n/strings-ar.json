@@ -14152,9 +14152,9 @@
     "context": "Why a download client could not be used: it answered with an HTTP error. Shown with the download client in the admin area's downloads panel. {name} is the download client's name; {status} is the HTTP status number."
   },
   {
-    "handler": "requests.downloads.clientCaller.nameCouldNotBeReached",
-    "text": "تعذّر الاتصال بـ{name}",
-    "context": "Shown in the downloads in the requests service (from `createClientCaller`). {name} is filled in by the app."
+    "handler": "requests.downloads.clientCaller.nameCouldNotBeReachedBecause",
+    "text": "Couldn’t connect to {name} ({detail})",
+    "context": "Shown when the requests service couldn't reach a download client or an app such as Sonarr, Radarr or Prowlarr. {name} is what the operator called it; {detail} is the underlying error in English, such as \"TypeError: fetch failed (connect ECONNREFUSED 10.0.0.5:8080)\", kept for whoever looks into it."
   },
   {
     "handler": "requests.downloads.clientCaller.nameDidNotAnswerWithinWaitSeconds",
@@ -14450,6 +14450,11 @@
     "handler": "requests.indexers.indexerClient.theIndexerAnsweredTheDownloadWith",
     "text": "أعاد المفهرس {status} للتنزيل",
     "context": "Shown in the indexers in the requests service (from `createIndexerClient`). {status} is filled in by the app."
+  },
+  {
+    "handler": "requests.indexers.indexerClient.theIndexerCouldNotBeAskedBecause",
+    "text": "Couldn’t connect to the indexer ({detail})",
+    "context": "Shown when the requests service couldn't reach an indexer to search it or read what it can do. {detail} is the underlying error in English, such as \"TypeError: fetch failed (getaddrinfo ENOTFOUND prowlarr)\", kept for whoever looks into it."
   },
   {
     "handler": "requests.indexers.indexerClient.theIndexerDidNotAnswerWithin",

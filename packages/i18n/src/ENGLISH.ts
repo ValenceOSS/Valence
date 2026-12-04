@@ -3050,7 +3050,8 @@ const ENGLISH = {
   'requests.definitions.describeDefinition.thisSiteSitsBehindCloudflaresBrowser':
     'This site is behind Cloudflare’s browser check. The requests service passes it with its own browser, so the first search can take a few seconds longer.',
   'requests.downloads.clientAnsweredStatus': '{name} returned {status}',
-  'requests.downloads.clientCaller.nameCouldNotBeReached': 'Couldn’t connect to {name}',
+  'requests.downloads.clientCaller.nameCouldNotBeReachedBecause':
+    'Couldn’t connect to {name} ({detail})',
   'requests.downloads.clientCaller.nameDidNotAnswerWithinWaitSeconds':
     '{name} didn’t respond within {waitSeconds} seconds',
   'requests.downloads.clientSaid': '{name} said: {said}',
@@ -3151,6 +3152,8 @@ const ENGLISH = {
   'requests.indexers.indexerClient.theIndexerAnsweredStatus': 'The indexer returned {status}',
   'requests.indexers.indexerClient.theIndexerAnsweredTheDownloadWith':
     'The indexer returned {status} for the download',
+  'requests.indexers.indexerClient.theIndexerCouldNotBeAskedBecause':
+    'Couldn’t connect to the indexer ({detail})',
   'requests.indexers.indexerClient.theIndexerDidNotAnswerWithin':
     'The indexer didn’t respond within {timeoutSeconds} seconds',
   'requests.indexers.indexerClient.theIndexerSaysItHasBeen':
