@@ -180,6 +180,7 @@ patchedDependencies:
   expo-glass-tabs@0.1.1: 606af01e3bf3d06989f3def95dd5c5d95b74de62671d3c2438db4145c86ca466
   expo-video@57.0.4: 71f95119ba3dec49ec5b599ef312e5abb4ce1264fadf8bc5c3ab59815fee4bb5
   mediabunny@1.62.0: 2fa90e108a260e4ef4b4aae3cd4dfe2fdcdcf29814dafafa5ccbb1eb9dbaa469
+  music-metadata@11.16.1: 76b7d90246341ca9602c1f03648fb964426e8265f52750b8e94659f81a6c69e2
   react-native-web@0.21.3: bebd075d39fcc6e9153483f5f1c23434710e1321318ebfb5faa02a689d94f1ea
 
 importers:
@@ -808,7 +809,7 @@ importers:
         version: 0.7.3
       music-metadata:
         specifier: 11.16.1
-        version: 11.16.1(supports-color@8.1.1)
+        version: 11.16.1(patch_hash=76b7d90246341ca9602c1f03648fb964426e8265f52750b8e94659f81a6c69e2)(supports-color@8.1.1)
       mysql2:
         specifier: 3.24.5
         version: 3.24.5(@types/node@24.13.4)
@@ -914,7 +915,7 @@ importers:
         version: 1.28.1
       music-metadata:
         specifier: 11.16.1
-        version: 11.16.1(supports-color@8.1.1)
+        version: 11.16.1(patch_hash=76b7d90246341ca9602c1f03648fb964426e8265f52750b8e94659f81a6c69e2)(supports-color@8.1.1)
       mysql2:
         specifier: 3.24.5
         version: 3.24.5(@types/node@24.13.4)
@@ -24770,7 +24771,7 @@ snapshots:
 
   mupdf@1.28.1: {}
 
-  music-metadata@11.16.1(supports-color@8.1.1):
+  music-metadata@11.16.1(patch_hash=76b7d90246341ca9602c1f03648fb964426e8265f52750b8e94659f81a6c69e2)(supports-color@8.1.1):
     dependencies:
       '@borewit/text-codec': 0.2.2
       '@tokenizer/token': 0.3.0

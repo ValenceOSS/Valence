@@ -1,4 +1,4 @@
-import { parseFile } from 'music-metadata';
+import { parseAudioFile } from './parseAudioFile';
 import { tagsFromMetadata } from './tagsFromMetadata';
 import type { TrackTags } from './TrackTags';
 
@@ -11,7 +11,7 @@ import type { TrackTags } from './TrackTags';
  * @returns Its tags, or nothing where the file could not be read as audio.
  */
 const readTrackTags = async (path: string): Promise<TrackTags | null> => {
-  const meta = await parseFile(path, { duration: true }).catch(() => null);
+  const meta = await parseAudioFile(path, { duration: true }).catch(() => null);
 
   const isAudio =
     meta !== null &&
