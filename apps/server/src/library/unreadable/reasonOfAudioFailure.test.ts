@@ -56,4 +56,45 @@ describe('reasonOfAudioFailure', () => {
       values: { detail: 'Something odd' },
     });
   });
+
+  it('names a failure from outside the reader, and counts a broken encoding as damage', () => {
+    expect(
+      reasonOfAudioFailure('/music/a.flac', named('InvalidCharacterError', 'Invalid character')),
+    ).toMatchObject({
+      code: 'server.library.unreadable.damaged',
+      values: { detail: 'InvalidCharacterError: Invalid character' },
+    });
+  });
+
+  it('says where in the reader it gave up, and blames an embedded picture where that is where', () => {
+    const error = Object.assign(named('InvalidCharacterError', 'Invalid character'), {
+      stack: [
+        'InvalidCharacterError: Invalid character',
+        '    at atob (node:buffer:1416:13)',
+        '    at VorbisPictureToken.fromBase64 (file:///app/node_modules/music-metadata/lib/ogg/vorbis/Vorbis.js:11:62)',
+      ].join('\n'),
+    });
+
+    expect(reasonOfAudioFailure('/music/a.flac', error)).toMatchObject({
+      code: 'server.library.unreadable.damagedPicture',
+      values: {
+        detail:
+          'InvalidCharacterError: Invalid character, in VorbisPictureToken.fromBase64 (ogg/vorbis/Vorbis.js:11)',
+      },
+    });
+  });
+
+  it('keeps where in the reader a failure was thrown for any other reason too', () => {
+    const error = Object.assign(named('EndOfStreamError', 'End-Of-Stream'), {
+      stack: [
+        'EndOfStreamError: End-Of-Stream',
+        '    at FlacParser.parseDataBlock (file:///app/node_modules/music-metadata/lib/flac/FlacParser.js:60:13)',
+      ].join('\n'),
+    });
+
+    expect(reasonOfAudioFailure('/music/a.flac', error)).toMatchObject({
+      code: 'server.library.unreadable.damaged',
+      values: { detail: 'End-Of-Stream, in FlacParser.parseDataBlock (flac/FlacParser.js:60)' },
+    });
+  });
 });

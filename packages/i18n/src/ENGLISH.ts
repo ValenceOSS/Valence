@@ -10003,6 +10003,9 @@ const ENGLISH = {
     'This scan was stopped before it finished. Files already read were saved, nothing was deleted, and the library is still marked as not scanned.',
   'server.library.unreadable.damaged':
     'This file looks damaged, so it couldn’t be read. ({detail})',
+  'server.library.unreadable.damagedPicture':
+    'This file’s embedded picture looks damaged, so it couldn’t be read. Tagging it with its cover again usually mends it. ({detail})',
+  'server.library.unreadable.detailInReader': '{detail}, in {frame}',
   'server.library.unreadable.failed': 'This file couldn’t be read. ({detail})',
   'server.library.unreadable.fileNotAllowed':
     'Valence isn’t allowed to read this file. Check its permissions, and those of every folder above it.',

@@ -1,19 +1,50 @@
 import { extname } from 'node:path';
+import { say } from '@ValenceI18n/say';
 import { saying } from '@ValenceI18n/saying';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import { SoundlessFileError } from './SoundlessFileError';
+import { readerFrameOf } from './readerFrameOf';
 
-const DAMAGED = new Set([
+const READERS_DAMAGED = [
   'UnexpectedFileContentError',
   'FieldDecodingError',
   'InternalParserError',
   'EndOfStreamError',
+];
+
+const DAMAGED = new Set([...READERS_DAMAGED, 'InvalidCharacterError']);
+
+const READERS_OWN = new Set([
+  ...READERS_DAMAGED,
+  'CouldNotDetermineFileTypeError',
+  'UnsupportedFileTypeError',
 ]);
 
 /**
+ * What a failure said, for the brackets after the reason: its words, its name where that is not
+ * one of the reader's own the reason already explains — `InvalidCharacterError: Invalid character`
+ * says more than `Invalid character` — and where in the reader it was thrown.
+ *
+ * @param error - What reading the file threw.
+ * @param frame - Where in the reader it was thrown, where that is known.
+ * @returns The detail.
+ */
+const detailOf = (error: Error, frame: string | null): string => {
+  const named =
+    error.name === '' || error.name === 'Error' || READERS_OWN.has(error.name)
+      ? error.message
+      : `${error.name}: ${error.message}`;
+
+  return frame === null
+    ? named
+    : say('server.library.unreadable.detailInReader', { detail: named, frame });
+};
+
+/**
  * Says why a file could not be read as audio, from what reading it threw: no sound in it, a kind of
- * file that could not be told, a format that is not read, or contents that do not hold together.
- * What the reader said is kept in brackets, for whoever has to look into it.
+ * file that could not be told, a format that is not read, an embedded picture that does not hold
+ * together, or contents that do not. What the reader said, and where in the reader it gave up, are
+ * kept in brackets for whoever has to look into it, and so reach the server's log as well.
  *
  * @param path - The file.
  * @param error - What reading it threw.
@@ -24,7 +55,8 @@ const reasonOfAudioFailure = (path: string, error: Error): Said => {
     return error.reason;
   }
 
-  const detail = error.message;
+  const frame = readerFrameOf(error);
+  const detail = detailOf(error, frame);
 
   if (error.name === 'CouldNotDetermineFileTypeError') {
     return saying('server.library.unreadable.unknownKind', {
@@ -35,6 +67,10 @@ const reasonOfAudioFailure = (path: string, error: Error): Said => {
 
   if (error.name === 'UnsupportedFileTypeError') {
     return saying('server.library.unreadable.unsupported', { detail });
+  }
+
+  if (frame !== null && /picture/iu.test(frame)) {
+    return saying('server.library.unreadable.damagedPicture', { detail });
   }
 
   return DAMAGED.has(error.name)

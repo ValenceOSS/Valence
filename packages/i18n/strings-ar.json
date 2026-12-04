@@ -43908,6 +43908,16 @@
     "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {detail} is the reader's own error, kept for whoever looks into it."
   },
   {
+    "handler": "server.library.unreadable.damagedPicture",
+    "text": "This file’s embedded picture looks damaged, so it couldn’t be read. Tagging it with its cover again usually mends it. ({detail})",
+    "context": "Why a scan couldn't read an audio file: the reader gave up on the cover picture stored inside the file. {detail} is the reader's own words and where it stopped, kept for whoever looks into it."
+  },
+  {
+    "handler": "server.library.unreadable.detailInReader",
+    "text": "{detail}, in {frame}",
+    "context": "The technical detail kept in brackets after why an audio file couldn't be read. {detail} is the reader's own error, {frame} is the function and file inside the reader where it stopped, such as \"FlacParser.parse (flac/FlacParser.js:40)\". Both stay in English."
+  },
+  {
     "handler": "server.library.unreadable.failed",
     "text": "This file couldn’t be read. ({detail})",
     "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {detail} is the reader's own error, kept for whoever looks into it."
