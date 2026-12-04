@@ -42,8 +42,13 @@ const RECORDING_IDLE_FOR: Duration = Duration::from_secs(15 * 60);
 /// is made for another channel from the same provider. A player asks every segment or so.
 const LEFT_AFTER: Duration = Duration::from_secs(10);
 
-/// How long a viewer waits for the first segment before the channel is said to have failed.
-const FIRST_SEGMENT_WITHIN: Duration = Duration::from_secs(25);
+/// How long a viewer waits for the channel to be ready before it is said to have failed.
+const READY_WITHIN: Duration = Duration::from_secs(25);
+
+/// How many segments a channel's playlist lists before a player is pointed at it. HLS asks players
+/// not to start less than three segments from the live end; one played on the first segment alone
+/// runs out before the next is written, and stalls.
+const READY_WITH_SEGMENTS: usize = 3;
 
 /// How long the stream is given to say what it carries.
 const PROBE_WITHIN: Duration = Duration::from_secs(15);
@@ -123,6 +128,17 @@ pub struct LiveRegistry {
     ffprobe: String,
     root: PathBuf,
     channels: Arc<Mutex<HashMap<String, Channel>>>,
+}
+
+/// Whether a channel's playlist is ready to be played: it lists enough segments to stay ahead of
+/// the player, or the stream has ended with fewer.
+fn is_ready(playlist: &str) -> bool {
+    playlist.contains("#EXT-X-ENDLIST")
+        || playlist
+            .lines()
+            .filter(|line| line.starts_with("#EXTINF"))
+            .count()
+            >= READY_WITH_SEGMENTS
 }
 
 /// Whether a name is one file in a channel's directory, and nothing that climbs out of it.
@@ -433,7 +449,7 @@ impl LiveRegistry {
     /// # Errors
     ///
     /// Returns [`LiveError`] when the address is not a network stream, or the
-    /// stream does not give a first segment in time.
+    /// stream does not give enough segments to play in time.
     pub async fn start(
         &self,
         address: &str,
@@ -493,12 +509,12 @@ impl LiveRegistry {
             },
         );
 
-        let deadline = Instant::now() + FIRST_SEGMENT_WITHIN;
+        let deadline = Instant::now() + READY_WITHIN;
 
         loop {
-            if tokio::fs::try_exists(directory.join("index.m3u8"))
+            if tokio::fs::read_to_string(directory.join("index.m3u8"))
                 .await
-                .unwrap_or(false)
+                .is_ok_and(|playlist| is_ready(&playlist))
             {
                 return Ok(id);
             }
@@ -584,12 +600,31 @@ impl LiveRegistry {
 #[cfg(test)]
 mod tests {
     use super::{
-        ffmpeg_arguments, host_of, id_of, is_one_file, names_h264, Asking, Channel, Joined,
-        Keeping, LiveRegistry,
+        ffmpeg_arguments, host_of, id_of, is_one_file, is_ready, names_h264, Asking, Channel,
+        Joined, Keeping, LiveRegistry,
     };
     use std::path::{Path, PathBuf};
     use std::time::{Duration, Instant};
     use tokio::process::Command;
+
+    #[test]
+    fn waits_for_three_segments_before_a_live_channel_is_played() {
+        let one = "#EXTM3U\n#EXT-X-TARGETDURATION:2\n#EXTINF:2.000000,\nsegment000000.ts\n";
+        let two = format!("{one}#EXTINF:2.000000,\nsegment000001.ts\n");
+        let three = format!("{two}#EXTINF:2.000000,\nsegment000002.ts\n");
+
+        assert!(!is_ready("#EXTM3U\n"));
+        assert!(!is_ready(one));
+        assert!(!is_ready(&two));
+        assert!(is_ready(&three));
+    }
+
+    #[test]
+    fn plays_a_stream_that_ended_with_fewer_segments() {
+        assert!(is_ready(
+            "#EXTM3U\n#EXTINF:1.200000,\nsegment000000.ts\n#EXT-X-ENDLIST\n"
+        ));
+    }
 
     /// Puts a channel in the registry as if it had started, run by a process that waits a while.
     async fn running(registry: &LiveRegistry, address: &str) {
