@@ -31,6 +31,8 @@ const lineup = fakeXtreamLineup(serving.channels, serving.categories, origin);
 
 const tokens = new Set<string>();
 
+const MOST_TOKENS = 1000;
+
 const logos = new Map<number, Buffer>();
 
 let open = 0;
@@ -86,7 +88,7 @@ const sendGuide = async (response: ServerResponse): Promise<void> => {
     }
 
     if (!response.write(piece)) {
-      await once(response, 'drain');
+      await Promise.race([once(response, 'drain'), once(response, 'close')]);
     }
   }
 
@@ -179,6 +181,15 @@ const answer = async (request: IncomingMessage, response: ServerResponse): Promi
       return;
     case 'redirect':
       tokens.add(answered.token);
+
+      for (const oldest of tokens) {
+        if (tokens.size <= MOST_TOKENS) {
+          break;
+        }
+
+        tokens.delete(oldest);
+      }
+
       response.writeHead(302, { location: answered.location });
       response.end();
 
@@ -205,12 +216,23 @@ const answer = async (request: IncomingMessage, response: ServerResponse): Promi
   }
 };
 
-createServer((request, response) => {
+const server = createServer((request, response) => {
   answer(request, response).catch((error: Error) => {
     say(`  failed: ${error.message}`);
     response.destroy();
   });
-}).listen(serving.port, '127.0.0.1', () => {
+});
+
+server.on('error', (error: NodeJS.ErrnoException) => {
+  process.stderr.write(
+    error.code === 'EADDRINUSE'
+      ? `Something is already listening on port ${serving.port.toString()}. Stop it, or pass --port.\n`
+      : `The stand-in provider could not listen: ${error.message}\n`,
+  );
+  process.exit(1);
+});
+
+server.listen(serving.port, '127.0.0.1', () => {
   say(`A stand-in Xtream provider is listening on ${origin}`);
   say(`  Username ${serving.username}, password ${serving.password}`);
   say(
