@@ -436,6 +436,15 @@ impl LiveRegistry {
         Some(channel.directory.join(name))
     }
 
+    /// Stops every channel, so none is left reading from its provider once the service has gone.
+    pub async fn stop_all(&self) {
+        let ids: Vec<String> = self.channels.lock().await.keys().cloned().collect();
+
+        for id in ids {
+            self.stop(&id).await;
+        }
+    }
+
     /// Stops one channel and clears away what it wrote.
     async fn stop(&self, id: &str) {
         let removed = self.channels.lock().await.remove(id);
@@ -560,6 +569,25 @@ mod tests {
             registry.join(address).await,
             Joined {
                 id: Some(id_of(address)),
+                others: 0
+            }
+        );
+    }
+
+    #[tokio::test]
+    async fn stops_every_channel_so_none_outlives_the_service() {
+        let registry = LiveRegistry::new("ffmpeg".into(), "ffprobe".into(), PathBuf::from("/tmp"));
+
+        running(&registry, "http://provider.example/live/u/p/1.ts").await;
+        running(&registry, "http://elsewhere.example/live.ts").await;
+
+        registry.stop_all().await;
+
+        assert!(registry.channels.lock().await.is_empty());
+        assert_eq!(
+            registry.join("http://provider.example/live/u/p/2.ts").await,
+            Joined {
+                id: None,
                 others: 0
             }
         );

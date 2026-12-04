@@ -383,6 +383,72 @@ async fn install_remote_inputs(cache_root: &std::path::Path) {
     }
 }
 
+/// How long the transcodes being stopped are given to end their `ffmpeg` before the service exits.
+/// Each is told at once and ends its process within a moment, but on a task of its own.
+const TRANSCODES_END_WITHIN: Duration = Duration::from_secs(1);
+
+/// Waits until the service is told to stop: Ctrl-C, or a terminate signal such as launchd and
+/// Docker send.
+#[cfg(unix)]
+async fn told_to_stop() {
+    let Ok(mut terminate) =
+        tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
+    else {
+        tracing::warn!(target: "service", "could not listen for the terminate signal");
+        std::future::pending::<()>().await;
+        return;
+    };
+
+    tokio::select! {
+        _ = tokio::signal::ctrl_c() => {}
+        _ = terminate.recv() => {}
+    }
+}
+
+/// Waits until the service is told to stop: Ctrl-C, its console closing, or Windows shutting down.
+#[cfg(windows)]
+async fn told_to_stop() {
+    let (Ok(mut closing), Ok(mut shutting_down)) = (
+        tokio::signal::windows::ctrl_close(),
+        tokio::signal::windows::ctrl_shutdown(),
+    ) else {
+        tracing::warn!(target: "service", "could not listen for the console closing");
+        let _ = tokio::signal::ctrl_c().await;
+        return;
+    };
+
+    tokio::select! {
+        _ = tokio::signal::ctrl_c() => {}
+        _ = closing.recv() => {}
+        _ = shutting_down.recv() => {}
+    }
+}
+
+/// Stops every transcode and live channel when the service is told to stop, then exits.
+///
+/// The processes they run are its children, not part of it: a service that simply ended left each
+/// `ffmpeg` running, and a live channel's never ends of its own accord, so it went on reading from
+/// its provider and holding one of the streams the provider allows.
+fn spawn_stopper(registry: SessionRegistry) {
+    tokio::spawn(async move {
+        told_to_stop().await;
+
+        tracing::info!(target: "service", "told to stop: ending every transcode and live channel");
+        registry.stop_all().await;
+        tokio::time::sleep(TRANSCODES_END_WITHIN).await;
+        std::process::exit(0);
+    });
+}
+
+/// Starts what runs beside the service for as long as it does: the reaper, the sweeper, the
+/// stopper and the memory giver-back.
+fn spawn_housekeeping(registry: &SessionRegistry) {
+    spawn_reaper(registry.clone());
+    spawn_sweeper(registry.clone());
+    spawn_stopper(registry.clone());
+    spawn_giver_back();
+}
+
 async fn serve(registry: SessionRegistry, ffmpeg: String, ffprobe: String) {
     let journal = valence_transcoder::monitor::Journal::new();
 
@@ -453,9 +519,7 @@ async fn serve(registry: SessionRegistry, ffmpeg: String, ffprobe: String) {
 
     let router = shared_secret::require(create_router(state), secret);
 
-    spawn_reaper(registry.clone());
-    spawn_sweeper(registry.clone());
-    spawn_giver_back();
+    spawn_housekeeping(&registry);
 
     let result = match target {
         ListenTarget::Address(address) => {
