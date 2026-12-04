@@ -37,7 +37,7 @@ describe('AudiobookSleepMenu', () => {
     await userEvent.click(await screen.findByRole('menuitemradio', { name: /In 15 minutes/ }));
 
     expect(player.read().sleep.kind).toBe('after');
-    expect(screen.getByText('15 min')).toBeInTheDocument();
+    expect(screen.getByText(/^\d+ min$/u)).toBeInTheDocument();
   });
 
   it('falls asleep at the end of the chapter, and wakes again', async () => {

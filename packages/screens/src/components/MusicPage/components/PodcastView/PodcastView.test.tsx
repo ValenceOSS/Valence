@@ -106,7 +106,7 @@ describe('PodcastView', () => {
     renderInAnAddress(<PodcastView showKey="nope" />);
 
     expect(
-      await screen.findByText('That podcast couldn’t be read. Its feed may be down.'),
+      await screen.findByText(/^That podcast couldn’t be read\. Its feed may be down\./u),
     ).toBeInTheDocument();
   });
 

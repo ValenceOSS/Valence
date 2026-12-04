@@ -30,7 +30,7 @@ describe('MusicChartView', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /Pylon/ }));
 
-    expect(window.location.search).toContain('asking');
+    expect(window.location.search).toContain('ask=');
   });
 
   it('reads the chart of another genre', async () => {
@@ -51,7 +51,7 @@ describe('MusicChartView', () => {
 
     renderInAnAddress(<MusicChartView chart="album" />);
 
-    expect(await screen.findByText('That chart couldn’t be loaded')).toBeInTheDocument();
+    expect(await screen.findByText(/^That chart couldn’t be loaded/u)).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

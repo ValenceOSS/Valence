@@ -6,10 +6,10 @@ import { fetchPodcast, followPodcast } from '@ValenceClient/podcasts/fetchPodcas
 import { APodcast } from '@ValenceMobile/components/APodcast/APodcast';
 import type { PodcastEpisode } from '@ValenceContracts/schemas/Podcast';
 
-const play = jest.fn();
+const mockPlay = jest.fn();
 
 jest.mock('@ValenceClient/podcasts/fetchPodcasts');
-jest.mock('@ValenceClient/podcasts/usePlayEpisode', () => ({ usePlayEpisode: () => play }));
+jest.mock('@ValenceClient/podcasts/usePlayEpisode', () => ({ usePlayEpisode: () => mockPlay }));
 
 const anEpisode = (key: string, isFinished: boolean): PodcastEpisode => ({
   key,
@@ -37,7 +37,7 @@ const SHOW = {
 
 beforeEach(() => {
   installPlatform(aFakePlatform());
-  play.mockReset();
+  mockPlay.mockReset();
 });
 
 describe('APodcast', () => {
@@ -55,7 +55,7 @@ describe('APodcast', () => {
 
     await userEvent.press(drawn.getByText('Play'));
 
-    expect(play).toHaveBeenCalledWith(anEpisode('e2', false));
+    expect(mockPlay).toHaveBeenCalledWith(anEpisode('e2', false));
   });
 
   it('follows the show, going back where the server did not agree', async () => {

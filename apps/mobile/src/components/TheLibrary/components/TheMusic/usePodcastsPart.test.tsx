@@ -7,10 +7,10 @@ import { fetchMyPodcasts, fetchTopPodcasts } from '@ValenceClient/podcasts/fetch
 import { usePodcastsPart } from '@ValenceMobile/components/TheLibrary/components/TheMusic/usePodcastsPart';
 import type { PodcastEpisode } from '@ValenceContracts/schemas/Podcast';
 
-const play = jest.fn();
+const mockPlay = jest.fn();
 
 jest.mock('@ValenceClient/podcasts/fetchPodcasts');
-jest.mock('@ValenceClient/podcasts/usePlayEpisode', () => ({ usePlayEpisode: () => play }));
+jest.mock('@ValenceClient/podcasts/usePlayEpisode', () => ({ usePlayEpisode: () => mockPlay }));
 
 const aShow = (key: string, title: string) => ({
   key,
@@ -52,7 +52,7 @@ const Probe = ({ onPodcast }: { onPodcast: (showKey: string) => void }) => {
 
 beforeEach(() => {
   installPlatform(aFakePlatform());
-  play.mockReset();
+  mockPlay.mockReset();
 });
 
 describe('usePodcastsPart', () => {
@@ -64,14 +64,12 @@ describe('usePodcastsPart', () => {
       continuing: [EPISODE],
       newest: [{ ...EPISODE, key: 'e2', title: 'Newest' }],
     });
-    jest
-      .mocked(fetchTopPodcasts)
-      .mockImplementation((page) =>
-        Promise.resolve({
-          shows: [aShow(`top-${page.toString()}`, `Top ${page.toString()}`)],
-          hasMore: page === 0,
-        }),
-      );
+    jest.mocked(fetchTopPodcasts).mockImplementation((page) =>
+      Promise.resolve({
+        shows: [aShow(`top-${page.toString()}`, `Top ${page.toString()}`)],
+        hasMore: page === 0,
+      }),
+    );
 
     const drawn = await render(<Probe onPodcast={onPodcast} />, { wrapper: CacheScope });
 
@@ -89,7 +87,7 @@ describe('usePodcastsPart', () => {
 
     await userEvent.press(drawn.getByText('An Episode'));
 
-    expect(play).toHaveBeenCalledWith(EPISODE);
+    expect(mockPlay).toHaveBeenCalledWith(EPISODE);
   });
 
   it('says so where the top podcasts could not be read', async () => {

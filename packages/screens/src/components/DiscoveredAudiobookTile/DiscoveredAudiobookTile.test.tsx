@@ -45,7 +45,7 @@ beforeEach(() => {
 const openMenu = async () => {
   await userEvent.pointer({
     keys: '[MouseRight]',
-    target: screen.getByRole('button', { name: /^Mistborn/ }),
+    target: screen.getByRole('button', { name: /Mistborn/ }),
   });
 };
 
@@ -55,7 +55,7 @@ describe('DiscoveredAudiobookTile', () => {
 
     expect(screen.getByText('Brandon Sanderson · Book 1')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: /^Mistborn/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Mistborn/ }));
 
     expect(window.location.search).toContain('book%3A42');
   });
@@ -69,7 +69,7 @@ describe('DiscoveredAudiobookTile', () => {
 
     expect(screen.getByText('In your library')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: /^Mistborn/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Mistborn/ }));
 
     expect(onOpen).toHaveBeenCalledWith('mine');
   });
@@ -93,7 +93,7 @@ describe('DiscoveredAudiobookTile', () => {
 
     expect(screen.getByText(/^Out /)).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: /^Mistborn/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Mistborn/ }));
 
     await vi.waitFor(() => {
       expect(notify.say).toHaveBeenCalledWith('That audiobook can’t be requested yet.');

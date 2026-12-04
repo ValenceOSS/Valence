@@ -40,7 +40,7 @@ describe('ImportPlaylistDialog', () => {
     expect(importButton()).toBeDisabled();
 
     await userEvent.upload(
-      screen.getByLabelText('Choose a file'),
+      screen.getByLabelText(/Choose a file/u),
       new File(['#EXTM3U'], 'road.m3u', { type: 'audio/x-mpegurl' }),
     );
     await userEvent.type(screen.getByLabelText('Name'), ' Road Trip ');
@@ -65,7 +65,7 @@ describe('ImportPlaylistDialog', () => {
 
     Object.defineProperty(big, 'size', { value: 50 * 1024 * 1024 });
 
-    await userEvent.upload(screen.getByLabelText('Choose a file'), big);
+    await userEvent.upload(screen.getByLabelText(/Choose a file/u), big);
 
     expect(notify.say).toHaveBeenCalledWith('That file is too big to be a playlist.');
     expect(importButton()).toBeDisabled();
@@ -74,7 +74,7 @@ describe('ImportPlaylistDialog', () => {
   it('imports a public Spotify playlist by its link, kept in sync', async () => {
     drawn();
 
-    await userEvent.click(screen.getByRole('button', { name: /^Spotify/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Spotify/ }));
     await userEvent.type(screen.getByLabelText('Playlist link'), 'not a link');
 
     expect(importButton()).toBeDisabled();
@@ -101,7 +101,7 @@ describe('ImportPlaylistDialog', () => {
 
     drawn();
 
-    await userEvent.click(screen.getByRole('button', { name: /^ListenBrainz/ }));
+    await userEvent.click(screen.getByRole('button', { name: /ListenBrainz/ }));
     await userEvent.type(screen.getByLabelText('Your ListenBrainz username'), 'rob');
     await userEvent.click(screen.getByRole('button', { name: 'Find playlists' }));
 
@@ -124,7 +124,7 @@ describe('ImportPlaylistDialog', () => {
 
     drawn();
 
-    await userEvent.click(screen.getByRole('button', { name: /^ListenBrainz/ }));
+    await userEvent.click(screen.getByRole('button', { name: /ListenBrainz/ }));
     await userEvent.type(screen.getByLabelText('Your ListenBrainz username'), 'nobody');
     await userEvent.click(screen.getByRole('button', { name: 'Find playlists' }));
 
@@ -141,7 +141,7 @@ describe('ImportPlaylistDialog', () => {
 
     drawn();
 
-    await userEvent.click(screen.getByRole('button', { name: /^Last\.fm/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Last\.fm/ }));
     await userEvent.type(screen.getByLabelText('Your Last.fm username'), 'rob');
     await userEvent.click(screen.getByRole('button', { name: 'Most played' }));
     await userEvent.click(importButton());

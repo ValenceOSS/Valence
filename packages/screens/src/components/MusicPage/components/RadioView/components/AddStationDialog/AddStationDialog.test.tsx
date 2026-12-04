@@ -103,7 +103,7 @@ describe('AddStationDialog', () => {
 
     renderInAnAddress(<AddStationDialog isOpen onClose={onClose} />);
 
-    await userEvent.upload(screen.getByLabelText('Import a file'), aFile('#EXTM3U'));
+    await userEvent.upload(screen.getByLabelText(/Import a file/u), aFile('#EXTM3U'));
 
     await vi.waitFor(() => {
       expect(notify.say).toHaveBeenCalledWith('Added 3 stations.');
@@ -116,13 +116,13 @@ describe('AddStationDialog', () => {
 
     renderInAnAddress(<AddStationDialog isOpen onClose={vi.fn()} />);
 
-    await userEvent.upload(screen.getByLabelText('Import a file'), aFile('nothing'));
+    await userEvent.upload(screen.getByLabelText(/Import a file/u), aFile('nothing'));
 
     await vi.waitFor(() => {
       expect(notify.say).toHaveBeenCalledWith('No stations were found in that file.');
     });
 
-    await userEvent.upload(screen.getByLabelText('Import a file'), aFile('x', 600 * 1024));
+    await userEvent.upload(screen.getByLabelText(/Import a file/u), aFile('x', 600 * 1024));
 
     expect(notify.say).toHaveBeenCalledWith('That file is too big to be a list of stations.');
   });

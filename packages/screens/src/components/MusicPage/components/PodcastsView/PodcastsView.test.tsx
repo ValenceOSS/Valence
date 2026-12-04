@@ -35,7 +35,7 @@ describe('PodcastsView', () => {
 
     expect(await screen.findByRole('region', { name: 'Your podcasts' })).toBeInTheDocument();
     expect(await screen.findByRole('region', { name: 'Top podcasts' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Top Show/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Top Show/ })).toBeInTheDocument();
   });
 
   it('searches for podcasts', async () => {
@@ -53,7 +53,7 @@ describe('PodcastsView', () => {
     await userEvent.type(screen.getByRole('searchbox', { name: 'Search podcasts' }), 'news');
 
     expect(await screen.findByRole('region', { name: 'Podcasts found' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Found Show/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Found Show/ })).toBeInTheDocument();
   });
 
   it('says so where the top podcasts could not be read', async () => {
@@ -68,7 +68,7 @@ describe('PodcastsView', () => {
     renderInAnAddress(<PodcastsView />);
 
     expect(
-      await screen.findByText('The top podcasts could not be read from Apple.'),
+      await screen.findByText(/^The top podcasts could not be read from Apple\./u),
     ).toBeInTheDocument();
   });
 

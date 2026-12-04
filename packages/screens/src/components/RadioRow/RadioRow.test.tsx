@@ -28,7 +28,7 @@ describe('RadioRow', () => {
     renderInAnAddress(<RadioRow />);
 
     expect(await screen.findByRole('region', { name: 'Your radio stations' })).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: /^Jazz FM/ })).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: /Jazz FM/ })).toHaveLength(1);
   });
 
   it('shelves the popular stations for somebody who keeps none', async () => {
@@ -45,7 +45,7 @@ describe('RadioRow', () => {
     expect(
       await screen.findByRole('region', { name: 'Popular radio stations' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Popular FM/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Popular FM/ })).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

@@ -7,10 +7,10 @@ import { fetchMyRadio, searchRadio } from '@ValenceClient/radio/fetchRadio';
 import { useRadioPart } from '@ValenceMobile/components/TheLibrary/components/TheMusic/useRadioPart';
 import type { RadioStation } from '@ValenceContracts/schemas/RadioStation';
 
-const play = jest.fn();
+const mockPlay = jest.fn();
 
 jest.mock('@ValenceClient/radio/fetchRadio');
-jest.mock('@ValenceClient/radio/usePlayStation', () => ({ usePlayStation: () => play }));
+jest.mock('@ValenceClient/radio/usePlayStation', () => ({ usePlayStation: () => mockPlay }));
 
 const aStation = (key: string, name: string): RadioStation => ({
   key,
@@ -41,7 +41,7 @@ const Probe = () => {
 
 beforeEach(() => {
   installPlatform(aFakePlatform());
-  play.mockReset();
+  mockPlay.mockReset();
 });
 
 describe('useRadioPart', () => {
@@ -66,7 +66,7 @@ describe('useRadioPart', () => {
 
     await userEvent.press(await drawn.findByText('clickcount FM'));
 
-    expect(play).toHaveBeenCalledWith(aStation('clickcount', 'clickcount FM'));
+    expect(mockPlay).toHaveBeenCalledWith(aStation('clickcount', 'clickcount FM'));
   });
 
   it('says so where the stations could not be read, and tries again', async () => {

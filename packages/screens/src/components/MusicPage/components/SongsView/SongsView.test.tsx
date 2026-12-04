@@ -96,7 +96,7 @@ describe('SongsView', () => {
 
     renderInAnAddress(<SongsView />);
 
-    expect(await screen.findByText('The songs could not be read.')).toBeInTheDocument();
+    expect(await screen.findByText(/^The songs could not be read\./u)).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

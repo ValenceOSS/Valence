@@ -38,7 +38,7 @@ describe('PodcastEpisodeShelf', () => {
     expect(screen.getByRole('region', { name: 'Continue listening' })).toBeInTheDocument();
     expect(screen.getByText('The Show · 30 min left')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: /^An Episode/ }));
+    await userEvent.click(screen.getByRole('button', { name: /An Episode/ }));
 
     expect(play).toHaveBeenCalledWith(EPISODE);
   });

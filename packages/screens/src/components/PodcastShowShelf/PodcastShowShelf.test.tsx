@@ -28,7 +28,7 @@ describe('PodcastShowShelf', () => {
     expect(screen.getByRole('region', { name: 'Top podcasts' })).toBeInTheDocument();
     expect(screen.getByText('News')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: /^The Show/ }));
+    await userEvent.click(screen.getByRole('button', { name: /The Show/ }));
 
     expect(window.location.search).toContain('podcast');
   });

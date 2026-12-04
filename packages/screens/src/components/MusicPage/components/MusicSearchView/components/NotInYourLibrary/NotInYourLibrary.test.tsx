@@ -53,7 +53,7 @@ describe('NotInYourLibrary', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /Origin/ }));
 
-    expect(window.location.search).toContain('asking');
+    expect(window.location.search).toContain('ask=');
   });
 
   it('offers nothing to somebody no library takes music requests from', () => {

@@ -5,9 +5,9 @@ import { followPodcast } from '@ValenceClient/podcasts/fetchPodcasts';
 import { PodcastPage } from '@ValenceTv/screens/PodcastPage/PodcastPage';
 import type { PodcastDetail, PodcastEpisode } from '@ValenceContracts/schemas/Podcast';
 
-const play = jest.fn();
+const mockPlay = jest.fn();
 
-jest.mock('@ValenceClient/podcasts/usePlayEpisode', () => ({ usePlayEpisode: () => play }));
+jest.mock('@ValenceClient/podcasts/usePlayEpisode', () => ({ usePlayEpisode: () => mockPlay }));
 jest.mock('@ValenceClient/podcasts/fetchPodcasts', () => ({
   ...jest.requireActual<object>('@ValenceClient/podcasts/fetchPodcasts'),
   followPodcast: jest.fn(),
@@ -72,7 +72,7 @@ const draw = async (detail: PodcastDetail | null) => {
 };
 
 beforeEach(() => {
-  play.mockReset();
+  mockPlay.mockReset();
 });
 
 describe('PodcastPage', () => {
@@ -86,7 +86,7 @@ describe('PodcastPage', () => {
 
     await userEvent.press(drawn.getByRole('button', { name: 'Play' }));
 
-    expect(play).toHaveBeenCalledWith(anEpisode('e2', false));
+    expect(mockPlay).toHaveBeenCalledWith(anEpisode('e2', false));
     expect(onPlayed).toHaveBeenCalled();
   });
 
@@ -95,7 +95,7 @@ describe('PodcastPage', () => {
 
     await userEvent.press(drawn.getByRole('button', { name: 'Episode e1' }));
 
-    expect(play).toHaveBeenCalledWith(anEpisode('e1', true));
+    expect(mockPlay).toHaveBeenCalledWith(anEpisode('e1', true));
   });
 
   it('follows the show, and goes back where the server did not agree', async () => {

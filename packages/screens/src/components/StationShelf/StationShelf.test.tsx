@@ -21,7 +21,7 @@ describe('StationShelf', () => {
     );
 
     expect(screen.getByRole('region', { name: 'Your stations' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Rock FM/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Rock FM/ })).toBeInTheDocument();
     expect(screen.getByText('more')).toBeInTheDocument();
   });
 

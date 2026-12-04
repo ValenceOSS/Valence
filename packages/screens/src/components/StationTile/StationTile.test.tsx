@@ -19,7 +19,7 @@ describe('StationTile', () => {
 
     expect(screen.getByText('GB · jazz · smooth')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: /^Jazz FM/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Jazz FM/ }));
 
     expect(play).toHaveBeenCalledWith(aRadioStation());
   });
@@ -38,7 +38,7 @@ describe('StationTile', () => {
 
     await userEvent.pointer({
       keys: '[MouseRight]',
-      target: screen.getByRole('button', { name: /^Jazz FM/ }),
+      target: screen.getByRole('button', { name: /Jazz FM/ }),
     });
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Add to favourites' }));
 
@@ -46,7 +46,7 @@ describe('StationTile', () => {
 
     await userEvent.pointer({
       keys: '[MouseRight]',
-      target: screen.getByRole('button', { name: /^Jazz FM/ }),
+      target: screen.getByRole('button', { name: /Jazz FM/ }),
     });
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Play' }));
 

@@ -5,10 +5,13 @@ import { aListening } from '@ValenceClient/testing/aListening';
 import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { answerMusicRequests } from '@ValenceScreens/testing/answerMusicRequests';
 import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import { aFakeSocket } from '@ValenceClient/testing/aFakeSocket';
 import { useListeningRows } from './useListeningRows';
 
 vi.mock('@ValenceClient/library/useStockedKinds', () => ({ useStockedKinds: vi.fn() }));
-vi.mock('@ValenceClient/realtime/getRealtimeClient', () => ({ getRealtimeClient: () => null }));
+vi.mock('@ValenceClient/realtime/getRealtimeClient', () => ({
+  getRealtimeClient: () => aFakeSocket().client,
+}));
 
 const ALBUM = {
   id: '00000000-0000-4000-8000-000000000001',

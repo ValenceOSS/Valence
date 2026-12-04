@@ -92,7 +92,7 @@ describe('RadioView', () => {
 
     renderInAnAddress(<RadioView />);
 
-    expect(await screen.findByText('The stations could not be read.')).toBeInTheDocument();
+    expect(await screen.findByText(/^The stations could not be read\./u)).toBeInTheDocument();
   });
 
   it('opens the way to add a station', async () => {

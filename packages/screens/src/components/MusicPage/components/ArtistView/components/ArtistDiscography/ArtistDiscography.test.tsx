@@ -32,20 +32,22 @@ describe('ArtistDiscography', () => {
     renderInAnAddress(<ArtistDiscography releases={RELEASES} onLibraryOnly={vi.fn()} />);
 
     expect(screen.getByRole('region', { name: /Full discography/ })).toBeInTheDocument();
-    expect(screen.getByText('Owned Album')).toBeInTheDocument();
-    expect(screen.getByText('Missing Album')).toBeInTheDocument();
-    expect(screen.queryByText('An EP')).not.toBeInTheDocument();
-    expect(screen.getByText('In your library')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Owned Album/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Missing Album/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /An EP/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Owned Album/ })).toHaveTextContent(
+      'In your library',
+    );
   });
 
   it('opens an album in the library, and asks for one that is not', async () => {
     renderInAnAddress(<ArtistDiscography releases={RELEASES} onLibraryOnly={vi.fn()} />);
 
-    await userEvent.click(screen.getByRole('button', { name: /^Missing Album/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Missing Album/ }));
 
-    expect(window.location.search).toContain('asking');
+    expect(window.location.search).toContain('ask=');
 
-    await userEvent.click(screen.getByRole('button', { name: /^Owned Album/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Owned Album/ }));
 
     expect(window.location.search).toContain('album-1');
   });
@@ -60,7 +62,7 @@ describe('ArtistDiscography', () => {
       />,
     );
 
-    expect(screen.getByText('An EP')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /An EP/ })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Library only' }));
 
