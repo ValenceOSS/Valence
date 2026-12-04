@@ -1,0 +1,226 @@
+import type { FakeXtream } from './fakeXtreamArguments';
+import type { FakeXtreamLineup, FakeXtreamStream } from './fakeXtreamLineup';
+import { fakeXtreamPlaylist } from './fakeXtreamPlaylist';
+
+type FakeXtreamAnswer =
+  | { kind: 'json'; body: string }
+  | { kind: 'guide' }
+  | { kind: 'playlist'; body: string }
+  | { kind: 'stream'; stream: FakeXtreamStream; token: string | null }
+  | { kind: 'redirect'; location: string; token: string }
+  | { kind: 'logo'; stream: FakeXtreamStream }
+  | { kind: 'refused'; status: number };
+
+type FakeXtreamAsking = {
+  url: URL;
+  serving: Extract<FakeXtream, { kind: 'serve' }>;
+  lineup: FakeXtreamLineup;
+  open: number;
+  tokens: ReadonlySet<string>;
+  newToken: string;
+  now: Date;
+};
+
+const DAY_S = 24 * 60 * 60;
+
+const STATUSES = { active: 'Active', expired: 'Expired', disabled: 'Disabled' } as const;
+
+const STREAM_PATH = /^\/(?:live\/)?([^/]+)\/([^/]+)\/(\d+)(\.ts|\.m3u8)?$/u;
+
+const LOGO_PATH = /^\/images\/(\d+)\.png$/u;
+
+/**
+ * Writes a moment the way panels write their clock, to the second in UTC.
+ *
+ * @param at - The moment.
+ * @returns It, as `YYYY-MM-DD hh:mm:ss`.
+ */
+const panelTimeOf = (at: Date): string => at.toISOString().slice(0, 19).replace('T', ' ');
+
+/**
+ * What player_api.php says of the account and the server when asked with no action, with numbers
+ * written as strings where panels write them so.
+ *
+ * @param asking - The request and the provider's state.
+ * @returns The answer's body.
+ */
+const accountOf = ({ url, serving, open, now }: FakeXtreamAsking): string => {
+  const seconds = Math.floor(now.getTime() / 1000);
+  const expiresAt = serving.account === 'expired' ? seconds - 3 * DAY_S : seconds + 30 * DAY_S;
+
+  return JSON.stringify({
+    user_info: {
+      username: serving.username,
+      password: serving.password,
+      message: '',
+      auth: 1,
+      status: STATUSES[serving.account],
+      exp_date: expiresAt.toString(),
+      is_trial: '0',
+      active_cons: open.toString(),
+      created_at: (seconds - 200 * DAY_S).toString(),
+      max_connections: serving.connections.toString(),
+      allowed_output_formats: ['ts'],
+    },
+    server_info: {
+      url: url.hostname,
+      port: url.port,
+      https_port: '',
+      server_protocol: 'http',
+      rtmp_port: '',
+      timezone: 'UTC',
+      timestamp_now: seconds,
+      time_now: panelTimeOf(now),
+      process: true,
+    },
+  });
+};
+
+/**
+ * What player_api.php answers: the account where no action is named, the live categories, the
+ * live channels, all of them or one category's, and an empty list for any other action, as panels
+ * answer one they do not know. A wrong username or password is told so in the body, with a 200,
+ * as panels do.
+ *
+ * @param asking - The request and the provider's state.
+ * @returns The answer.
+ */
+const apiAnswerOf = (asking: FakeXtreamAsking): FakeXtreamAnswer => {
+  const { url, serving, lineup } = asking;
+
+  if (
+    url.searchParams.get('username') !== serving.username ||
+    url.searchParams.get('password') !== serving.password
+  ) {
+    return { kind: 'json', body: JSON.stringify({ user_info: { auth: 0 } }) };
+  }
+
+  const action = url.searchParams.get('action');
+
+  if (action === null) {
+    return { kind: 'json', body: accountOf(asking) };
+  }
+
+  if (serving.account !== 'active') {
+    return { kind: 'json', body: '[]' };
+  }
+
+  if (action === 'get_live_categories') {
+    return { kind: 'json', body: JSON.stringify(lineup.categories) };
+  }
+
+  if (action === 'get_live_streams') {
+    const category = url.searchParams.get('category_id');
+
+    return {
+      kind: 'json',
+      body: JSON.stringify(
+        category === null
+          ? lineup.streams
+          : lineup.streams.filter((stream) => stream.category_id === category),
+      ),
+    };
+  }
+
+  return { kind: 'json', body: '[]' };
+};
+
+/**
+ * What a stream address answers: refused for a wrong account, one that is not active, or one with
+ * every stream it may have already open; sent on to a one-time address first where the provider
+ * does that; and otherwise the channel, played as MPEG-TS, the only format this provider offers.
+ *
+ * @param asking - The request and the provider's state.
+ * @param match - The address, read into its account, channel and format.
+ * @returns The answer.
+ */
+const streamAnswerOf = (asking: FakeXtreamAsking, match: RegExpExecArray): FakeXtreamAnswer => {
+  const { url, serving, lineup, open, tokens, newToken } = asking;
+  const [, username, password, id, format] = match;
+
+  if (username !== serving.username || password !== serving.password) {
+    return { kind: 'refused', status: 403 };
+  }
+
+  const stream = lineup.streams.find((one) => one.stream_id.toString() === id);
+
+  if (stream === undefined || format === '.m3u8') {
+    return { kind: 'refused', status: 404 };
+  }
+
+  if (serving.account !== 'active') {
+    return { kind: 'refused', status: 403 };
+  }
+
+  const token = url.searchParams.get('token');
+
+  if (serving.redirects && token === null) {
+    const onward = new URL(url);
+
+    onward.searchParams.set('token', newToken);
+
+    return { kind: 'redirect', location: onward.toString(), token: newToken };
+  }
+
+  if (token !== null && !tokens.has(token)) {
+    return { kind: 'refused', status: 403 };
+  }
+
+  return open >= serving.connections
+    ? { kind: 'refused', status: 403 }
+    : { kind: 'stream', stream, token };
+};
+
+/**
+ * What a stand-in Xtream provider answers a request with: player_api.php, the guide from
+ * xmltv.php, the playlist from get.php, a channel's stream, a channel's logo, or a refusal, from the account it was started
+ * with and the streams it has open.
+ *
+ * @param asking - The request and the provider's state.
+ * @returns The answer.
+ */
+const fakeXtreamAnswer = (asking: FakeXtreamAsking): FakeXtreamAnswer => {
+  const { url, serving, lineup } = asking;
+
+  if (url.pathname === '/player_api.php') {
+    return apiAnswerOf(asking);
+  }
+
+  if (url.pathname === '/xmltv.php' || url.pathname === '/get.php') {
+    if (
+      url.searchParams.get('username') !== serving.username ||
+      url.searchParams.get('password') !== serving.password
+    ) {
+      return { kind: 'refused', status: 401 };
+    }
+
+    if (serving.account !== 'active') {
+      return { kind: 'refused', status: 403 };
+    }
+
+    return url.pathname === '/xmltv.php'
+      ? { kind: 'guide' }
+      : {
+          kind: 'playlist',
+          body: fakeXtreamPlaylist(lineup, url.origin, serving.username, serving.password),
+        };
+  }
+
+  const logo = LOGO_PATH.exec(url.pathname);
+
+  if (logo !== null) {
+    const stream = lineup.streams.find(
+      (one) => one.stream_id.toString() === logo[1] && one.stream_icon.endsWith(url.pathname),
+    );
+
+    return stream === undefined ? { kind: 'refused', status: 404 } : { kind: 'logo', stream };
+  }
+
+  const streamed = STREAM_PATH.exec(url.pathname);
+
+  return streamed === null ? { kind: 'refused', status: 404 } : streamAnswerOf(asking, streamed);
+};
+
+export type { FakeXtreamAnswer, FakeXtreamAsking };
+
+export { fakeXtreamAnswer };
