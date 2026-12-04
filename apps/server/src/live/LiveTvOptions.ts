@@ -21,8 +21,13 @@ type LiveTvOptions = {
     channel: StoredLiveChannel,
     roomFor?: number | null,
     leaving?: string | null,
+    viewer?: string | null,
   ) => Promise<{ manifestUrl: string | null; others: number } | null>;
-  readTranscoded?: (liveId: string, name: string) => Promise<TranscoderStreamedFile | null>;
+  readTranscoded?: (
+    liveId: string,
+    name: string,
+    viewer?: string | null,
+  ) => Promise<TranscoderStreamedFile | null>;
 };
 
 export type { LiveTvOptions };

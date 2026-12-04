@@ -93,12 +93,32 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
    *
    * @param channel - The channel, or a recording of it.
    * @param roomFor - How many streams its provider allows, where it says.
+   * @param leaving - The address of what the viewer is leaving, where they said.
+   * @param viewer - Who is asking, so what they leave is not stopped under somebody else.
    * @returns The channel's playlist if it was joined, and how many others from its provider run.
    */
-  const joinedOf = (channel: StoredLiveChannel, roomFor: number | null, leaving: string | null) =>
+  const joinedOf = (
+    channel: StoredLiveChannel,
+    roomFor: number | null,
+    leaving: string | null,
+    viewer: string | null,
+  ) =>
     Promise.resolve()
-      .then(async () => (await liveTv?.joinTranscoded?.(channel, roomFor, leaving)) ?? null)
+      .then(async () => (await liveTv?.joinTranscoded?.(channel, roomFor, leaving, viewer)) ?? null)
       .catch(() => null);
+
+  /**
+   * Who is watching, told apart by their account and profile, so the channel one of them leaves
+   * is never stopped while another is still watching it.
+   *
+   * @param headers - The request's headers.
+   * @returns Who they are, or nothing where nobody is signed in.
+   */
+  const viewerOf = async (headers: Headers): Promise<string | null> => {
+    const [account, profileId] = await Promise.all([readAccount(headers), readProfileId(headers)]);
+
+    return account === null ? null : `${account.id}:${profileId ?? ''}`;
+  };
 
   /**
    * Where the channel or recording a viewer is leaving streams from, where they said, so its stream
@@ -168,18 +188,20 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
    * @param channel - The channel.
    * @param roomFor - How many streams its provider allows, where it says.
    * @param leaving - The address of what the viewer is leaving, where they said.
+   * @param viewer - Who is asking.
    * @returns Where to play it from, or why it cannot be played.
    */
   const startLive = async (
     channel: StoredLiveChannel,
     roomFor: number | null,
     leaving: string | null,
+    viewer: string | null,
   ): Promise<Started> => {
     if (liveTv === undefined) {
       return refuse('error.live.noSuchChannel');
     }
 
-    const joined = await joinedOf(channel, roomFor, leaving);
+    const joined = await joinedOf(channel, roomFor, leaving, viewer);
 
     if (joined !== null && joined.manifestUrl !== null) {
       return { manifestUrl: joined.manifestUrl };
@@ -247,14 +269,16 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
    * @param recording - The channel, with the recording's address in place of its stream's.
    * @param roomFor - How many streams its provider allows, where it says.
    * @param leaving - The address of what the viewer is leaving, where they said.
+   * @param viewer - Who is asking.
    * @returns Where to play it from, or why it cannot be played.
    */
   const startRecording = async (
     recording: StoredLiveChannel,
     roomFor: number | null,
     leaving: string | null,
+    viewer: string | null,
   ): Promise<Started> => {
-    const joined = await joinedOf(recording, roomFor, leaving);
+    const joined = await joinedOf(recording, roomFor, leaving, viewer);
 
     if (joined !== null && joined.manifestUrl !== null) {
       return { manifestUrl: joined.manifestUrl };
@@ -425,7 +449,10 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
     const recording = { ...channel, streamUrl: address };
     const roomFor = await liveTv.service.roomFor(channel);
     const leavingAddress = roomFor === null ? null : await leavingAddressOf(leaving);
-    const started = await once(address, () => startRecording(recording, roomFor, leavingAddress));
+    const viewer = await viewerOf(context.req.raw.headers);
+    const started = await once(address, () =>
+      startRecording(recording, roomFor, leavingAddress, viewer),
+    );
 
     return 'manifestUrl' in started ? context.json(started, 200) : context.json(started, 502);
   });
@@ -554,7 +581,10 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
     const asked = LiveWatchAskSchema.safeParse(await context.req.json().catch(() => ({})));
     const leaving =
       roomFor === null ? null : await leavingAddressOf(asked.success ? asked.data.leaving : null);
-    const started = await once(channel.streamUrl, () => startLive(channel, roomFor, leaving));
+    const viewer = await viewerOf(context.req.raw.headers);
+    const started = await once(channel.streamUrl, () =>
+      startLive(channel, roomFor, leaving, viewer),
+    );
 
     return 'manifestUrl' in started ? context.json(started, 200) : context.json(started, 502);
   });
@@ -575,12 +605,14 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.get('/api/live/session/:liveId/:name', async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
     const file =
-      (await readAccount(context.req.raw.headers)) === null
+      viewer === null
         ? null
         : ((await liveTv?.readTranscoded?.(
             context.req.param('liveId'),
             context.req.param('name'),
+            viewer,
           )) ?? null);
 
     if (file === null) {

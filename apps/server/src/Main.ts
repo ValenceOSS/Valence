@@ -2558,8 +2558,9 @@ const liveTv: LiveTvOptions = {
 
     return liveId === null ? null : transcodedManifestOf(liveId);
   },
-  joinTranscoded: async (channel, roomFor = null, leaving = null) => {
-    const joined = (await transcoder.joinLive?.(channel.streamUrl, roomFor, leaving)) ?? null;
+  joinTranscoded: async (channel, roomFor = null, leaving = null, viewer = null) => {
+    const joined =
+      (await transcoder.joinLive?.(channel.streamUrl, roomFor, leaving, viewer)) ?? null;
 
     return joined === null
       ? null
@@ -2568,7 +2569,8 @@ const liveTv: LiveTvOptions = {
           others: joined.others,
         };
   },
-  readTranscoded: async (liveId, name) => (await transcoder.readLiveFile?.(liveId, name)) ?? null,
+  readTranscoded: async (liveId, name, viewer = null) =>
+    (await transcoder.readLiveFile?.(liveId, name, viewer)) ?? null,
 };
 
 const parties = createPartyRegistry(() => randomUUID());

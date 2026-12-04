@@ -45,7 +45,7 @@ type BuildOptions = {
 };
 
 const build = (
-  transcoding: Pick<LiveTvOptions, 'joinTranscoded' | 'startTranscoded'> = {},
+  transcoding: Pick<LiveTvOptions, 'joinTranscoded' | 'startTranscoded' | 'readTranscoded'> = {},
   { source = SOURCE, channel = CHANNEL, maximumAge = null }: BuildOptions = {},
 ) => {
   const { auth, settings, store } = createMemoryAuth();
@@ -364,6 +364,23 @@ describe('an Xtream provider’s categories', () => {
   });
 });
 
+describe('reading a live channel’s files', () => {
+  it('names who is reading, so a channel they leave is never stopped under somebody else', async () => {
+    const readTranscoded = vi.fn(() => Promise.resolve(null));
+    const { viewer } = build({ readTranscoded });
+
+    await viewer.request(`${TEST_ORIGIN}/api/live/session/5933577e48c1f086e38fc370/index.m3u8`, {
+      headers: { origin: TEST_ORIGIN },
+    });
+
+    expect(readTranscoded).toHaveBeenCalledWith(
+      '5933577e48c1f086e38fc370',
+      'index.m3u8',
+      expect.stringMatching(/^.+:/u),
+    );
+  });
+});
+
 describe('watching an Xtream provider’s channels', () => {
   const XTREAM = aStoredLiveSource({
     kind: 'xtream',
@@ -424,7 +441,12 @@ describe('watching an Xtream provider’s channels', () => {
       code: 'error.live.count.allStreamsAreInUse',
       values: { count: 2 },
     });
-    expect(joinTranscoded).toHaveBeenCalledWith(ON_XTREAM, 2, ON_XTREAM.streamUrl);
+    expect(joinTranscoded).toHaveBeenCalledWith(
+      ON_XTREAM,
+      2,
+      ON_XTREAM.streamUrl,
+      expect.stringMatching(/^.+:/u),
+    );
   });
 
   it('starts a channel asked for twice at once only once, and gives both the same playlist', async () => {
