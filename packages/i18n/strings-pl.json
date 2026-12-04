@@ -23305,14 +23305,14 @@
     "context": "Toast after a live TV source is added. {name} is the source, {count} how many channels it gave."
   },
   {
-    "handler": "screens.adminArea.liveTvPanel.aLinkToOneOrAFileSavedOnThisComputer",
-    "text": "A link to one, or a file saved on this computer.",
+    "handler": "screens.adminArea.liveTvPanel.aLinkToOneOrAPlaylistFileToUpload",
+    "text": "A link to one, or a playlist file to upload.",
     "context": "Under M3U playlist in the list of kinds of live TV source to add."
   },
   {
-    "handler": "screens.adminArea.liveTvPanel.anHdhomerunTunerOnYourNetwork",
-    "text": "An HDHomeRun tuner on your network, for aerial or cable TV.",
-    "context": "Under Tuner in the list of kinds of live TV source to add."
+    "handler": "screens.adminArea.liveTvPanel.anHdhomerunOnYourNetworkOrAnythingThatWorksLikeOne",
+    "text": "An HDHomeRun on your network, or anything that works like one.",
+    "context": "Under Tuner in the list of kinds of live TV source to add: a tuner, or software, that offers the HDHomeRun’s list of channels."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.anHlsAddressOrAnyStream",
@@ -23338,6 +23338,11 @@
     "handler": "screens.adminArea.liveTvPanel.aPageWithItsOwnPlayer",
     "text": "Strona internetowa z własnym odtwarzaczem, np. link do osadzenia. Jest pokazywana bez zmian, z własnym sterowaniem.",
     "context": "Under the page address field when adding an embedded page as a live TV source."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.aSingleChannelFromItsStreamAddress",
+    "text": "A single channel, from its stream address.",
+    "context": "Under One stream in the list of kinds of live TV source to add."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.aWebPageWithItsOwnPlayerShownInAFrame",
@@ -23430,14 +23435,14 @@
     "context": "Label of the search box above an Xtream provider's list of channel categories."
   },
   {
-    "handler": "screens.adminArea.liveTvPanel.freeChannelsSharedPubliclyByCountryOrCategory",
-    "text": "Free channels shared publicly, by country or category.",
-    "context": "Under iptv-org in the list of kinds of live TV source to add: iptv-org lists publicly available channels."
-  },
-  {
     "handler": "screens.adminArea.liveTvPanel.freeGuidesThatCoverManyChannels",
     "text": "Darmowe przewodniki obejmujące wiele kanałów w darmowych listach odtwarzania. Dodaj kilka; każdy uzupełnia to, czego brakuje innym.",
     "context": "Above the suggested programme guide buttons when setting up a live TV source."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.freePubliclyAvailableChannelsByCountryOrCategory",
+    "text": "Free, publicly available channels, by country or category.",
+    "context": "Under iptv-org in the list of kinds of live TV source to add: iptv-org lists publicly available channels."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.fromAFile",
@@ -23513,11 +23518,6 @@
     "handler": "screens.adminArea.liveTvPanel.noSourcesYet",
     "text": "Brak telewizji na żywo. Dodaj strumień, listę odtwarzania, tuner albo listę odtwarzania z iptv-org.",
     "context": "Shown in the admin’s live TV sources table when there are none."
-  },
-  {
-    "handler": "screens.adminArea.liveTvPanel.oneChannelsStreamAddress",
-    "text": "One channel’s stream address, such as a sports channel’s.",
-    "context": "Under One stream in the list of kinds of live TV source to add."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.oneOrMoreXmltvGuides",

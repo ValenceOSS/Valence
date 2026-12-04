@@ -56,25 +56,25 @@ const WAYS: readonly { id: Way; label: string; about: string; icon: typeof ListI
   {
     id: 'playlistUrl',
     label: say('screens.adminArea.liveTvPanel.m3uPlaylist'),
-    about: say('screens.adminArea.liveTvPanel.aLinkToOneOrAFileSavedOnThisComputer'),
+    about: say('screens.adminArea.liveTvPanel.aLinkToOneOrAPlaylistFileToUpload'),
     icon: ListIcon,
   },
   {
     id: 'iptvOrg',
     label: say('screens.adminArea.liveTvPanel.iptvOrg'),
-    about: say('screens.adminArea.liveTvPanel.freeChannelsSharedPubliclyByCountryOrCategory'),
+    about: say('screens.adminArea.liveTvPanel.freePubliclyAvailableChannelsByCountryOrCategory'),
     icon: EarthIcon,
   },
   {
     id: 'tuner',
     label: say('screens.adminArea.liveTvPanel.tuner'),
-    about: say('screens.adminArea.liveTvPanel.anHdhomerunTunerOnYourNetwork'),
+    about: say('screens.adminArea.liveTvPanel.anHdhomerunOnYourNetworkOrAnythingThatWorksLikeOne'),
     icon: SignalIcon,
   },
   {
     id: 'stream',
     label: say('screens.adminArea.liveTvPanel.oneStream'),
-    about: say('screens.adminArea.liveTvPanel.oneChannelsStreamAddress'),
+    about: say('screens.adminArea.liveTvPanel.aSingleChannelFromItsStreamAddress'),
     icon: PlayIcon,
   },
   {

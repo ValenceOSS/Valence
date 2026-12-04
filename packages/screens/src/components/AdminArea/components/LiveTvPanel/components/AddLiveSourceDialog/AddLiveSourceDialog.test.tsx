@@ -63,7 +63,7 @@ describe('AddLiveSourceDialog', () => {
 
     const kinds = screen.getByRole('group', { name: 'What to add' });
 
-    expect(kinds).toHaveTextContent('A link to one, or a file saved on this computer.');
+    expect(kinds).toHaveTextContent('A link to one, or a playlist file to upload.');
     expect(screen.queryByRole('textbox', { name: 'Name' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Add' })).not.toBeInTheDocument();
 

@@ -5566,10 +5566,10 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.addALiveTvSource': 'Add a live TV source',
   'screens.adminArea.liveTvPanel.addASource': 'Add a source',
   'screens.adminArea.liveTvPanel.addedNameWithCountChannels': 'Added {name} with {count} channels.',
-  'screens.adminArea.liveTvPanel.aLinkToOneOrAFileSavedOnThisComputer':
-    'A link to one, or a file saved on this computer.',
-  'screens.adminArea.liveTvPanel.anHdhomerunTunerOnYourNetwork':
-    'An HDHomeRun tuner on your network, for aerial or cable TV.',
+  'screens.adminArea.liveTvPanel.aLinkToOneOrAPlaylistFileToUpload':
+    'A link to one, or a playlist file to upload.',
+  'screens.adminArea.liveTvPanel.anHdhomerunOnYourNetworkOrAnythingThatWorksLikeOne':
+    'An HDHomeRun on your network, or anything that works like one.',
   'screens.adminArea.liveTvPanel.anHlsAddressOrAnyStream':
     'An HLS address ending in .m3u8 plays as it is; other streams are converted for the browser.',
   'screens.adminArea.liveTvPanel.anIptvProvidersServerWithTheAccountItGaveYou':
@@ -5580,6 +5580,8 @@ const ENGLISH = {
     'An XMLTV guide, which says what’s on each channel. A playlist that names its own guide uses that.',
   'screens.adminArea.liveTvPanel.aPageWithItsOwnPlayer':
     'A web page with its own player, such as an embed link. It is shown as it is, with its own controls.',
+  'screens.adminArea.liveTvPanel.aSingleChannelFromItsStreamAddress':
+    'A single channel, from its stream address.',
   'screens.adminArea.liveTvPanel.aWebPageWithItsOwnPlayerShownInAFrame':
     'A web page with its own player, shown in a frame.',
   'screens.adminArea.liveTvPanel.byCategory': 'By category',
@@ -5601,10 +5603,10 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.fillInTheServerAndAccount':
     'Fill in the server address, username and password.',
   'screens.adminArea.liveTvPanel.findACategory': 'Find a category',
-  'screens.adminArea.liveTvPanel.freeChannelsSharedPubliclyByCountryOrCategory':
-    'Free channels shared publicly, by country or category.',
   'screens.adminArea.liveTvPanel.freeGuidesThatCoverManyChannels':
     'Free guides that cover many channels in free playlists. Add several; each fills in what the others miss.',
+  'screens.adminArea.liveTvPanel.freePubliclyAvailableChannelsByCountryOrCategory':
+    'Free, publicly available channels, by country or category.',
   'screens.adminArea.liveTvPanel.fromAFile': 'From a file',
   'screens.adminArea.liveTvPanel.fromALink': 'From a link',
   'screens.adminArea.liveTvPanel.guideAddresses': 'Guide addresses',
@@ -5624,8 +5626,6 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.noCategoryMatches': 'No category matches that.',
   'screens.adminArea.liveTvPanel.noSourcesYet':
     'No live TV yet. Add a stream, a playlist, a tuner or a playlist from iptv-org.',
-  'screens.adminArea.liveTvPanel.oneChannelsStreamAddress':
-    'One channel’s stream address, such as a sports channel’s.',
   'screens.adminArea.liveTvPanel.oneOrMoreXmltvGuides':
     'One or more XMLTV guide addresses, separated by spaces.',
   'screens.adminArea.liveTvPanel.oneStream': 'One stream',
