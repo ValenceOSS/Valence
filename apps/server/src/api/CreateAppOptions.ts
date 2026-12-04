@@ -239,6 +239,7 @@ type CreateAppOptions = {
   households?: HouseholdService;
   splashscreen?: SplashscreenStore;
   brandLogo?: PictureStore;
+  onBrandRenamed?: (name: string | null) => void;
   unlockSecret?: string;
   buckets?: BucketMounts;
   books?: BookService;

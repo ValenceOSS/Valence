@@ -9689,6 +9689,8 @@ const ENGLISH = {
   'server.devices.deviceRegistry.anotherDevice': 'Another device',
   'server.discovery.announceOnTheNetwork.couldNotAnnounceThisServerOn':
     'Couldn’t announce this server on the network: {message}',
+  'server.discovery.brandOnHost': '{brand} on {host}',
+  'server.discovery.nameWithItsPort': '{name} ({port})',
   'server.discovery.valenceOnHost': 'Valence on {host}',
   'server.downloads.downloadService.biggerThanTheOriginal': 'bigger than the original',
   'server.downloads.downloadService.itIsNoLongerInThe':

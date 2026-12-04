@@ -5585,6 +5585,39 @@ const titleMetadataService = createTitleMetadataService({
   },
 });
 
+const onTheNetwork: { stop: ((done?: () => void) => void) | null; port: number | null } = {
+  stop: null,
+  port: null,
+};
+
+/**
+ * Announces this server on the local network under its brand, saying goodbye under the name it
+ * had first where it was already announced, so a renamed server is offered by its new name at once.
+ *
+ * @param port - Where the server listens.
+ * @param brand - The name it was given in place of Valence, where it was given one.
+ */
+const announceAs = (port: number, brand: string | null): void => {
+  const announce = () => {
+    onTheNetwork.stop = announceOnTheNetwork(
+      port,
+      (message) => {
+        log.warn('server', message);
+      },
+      undefined,
+      brand,
+    );
+  };
+
+  onTheNetwork.port = port;
+
+  if (onTheNetwork.stop === null) {
+    announce();
+  } else {
+    onTheNetwork.stop(announce);
+  }
+};
+
 const app = createApp({
   stringsFolder: fileURLToPath(new URL('../../../packages/i18n', import.meta.url)),
   serverFolders,
@@ -5777,6 +5810,11 @@ const app = createApp({
   households: householdService,
   splashscreen,
   brandLogo,
+  onBrandRenamed: (name) => {
+    if (onTheNetwork.port !== null) {
+      announceAs(onTheNetwork.port, name);
+    }
+  },
   unlockSecret: `${env.BETTER_AUTH_SECRET}:library-locks`,
   books: createLinkedBooks(bookService, db, linkedAsker),
   titleList: titleListService,
@@ -7021,13 +7059,17 @@ const server = serve(serving, (info) => {
   log.info('server', `Media service dialled at ${env.TRANSCODER_URL}`);
 
   if (env.ANNOUNCE_ON_NETWORK) {
-    stopAnnouncingOnExit(
-      announceOnTheNetwork(info.port, (message) => {
-        log.warn('server', message);
-      }),
-    );
-
-    log.info('server', 'Announced on the local network, for clients there to find');
+    void settings.read().then(({ brand }) => {
+      announceAs(info.port, brand.name);
+      log.info('server', 'Announced on the local network, for clients there to find');
+    });
+    stopAnnouncingOnExit((done) => {
+      if (onTheNetwork.stop === null) {
+        done();
+      } else {
+        onTheNetwork.stop(done);
+      }
+    });
   }
 });
 

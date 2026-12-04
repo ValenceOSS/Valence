@@ -38377,6 +38377,16 @@
     "context": "Shown in the discovery on the server (from `announceOnTheNetwork`). {message} is filled in by the app."
   },
   {
+    "handler": "server.discovery.brandOnHost",
+    "text": "{brand} on {host}",
+    "context": "The name a Valence server announces on the local network where it was given a brand name, for the apps to offer when choosing a server. {brand} is the brand name the operator chose, such as \"Home Cinema\"; {host} is the machine's name."
+  },
+  {
+    "handler": "server.discovery.nameWithItsPort",
+    "text": "{name} ({port})",
+    "context": "The name a Valence server announces on the local network when it listens on a port other than the usual 8420, so two servers on one machine can both be found. {name} is the server's name on the network, such as \"Valence on studio\"; {port} is the port number."
+  },
+  {
     "handler": "server.discovery.valenceOnHost",
     "text": "{host}의 Valence",
     "context": "Shown in the discovery on the server (from `announceOnTheNetwork`). {host} is filled in by the app."
