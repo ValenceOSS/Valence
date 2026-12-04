@@ -1,7 +1,7 @@
 import { MediaCard } from '@ValenceUI/MediaCard';
 import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import { usePlayEpisode } from '@ValenceScreens/podcasts/usePlayEpisode';
-import { describeEpisode } from '@ValenceScreens/podcasts/describeEpisode';
+import { usePlayEpisode } from '@ValenceClient/podcasts/usePlayEpisode';
+import { describeEpisode } from '@ValenceClient/podcasts/describeEpisode';
 import type { PodcastEpisodeShelfProps } from './PodcastEpisodeShelf.types';
 
 /**

@@ -1,3 +1,4 @@
+import { mixShelvesOf } from '@ValenceClient/music/mixShelvesOf';
 import { useFreshMixes } from '@ValenceClient/music/useFreshMixes';
 import { useQuery } from '@tanstack/react-query';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
@@ -29,7 +30,6 @@ import { AudiobookDiscoverRows } from '@ValenceScreens/components/AudiobookDisco
 import type { Book } from '@ValenceContracts/schemas/Book';
 import { MusicFeature } from './components/MusicFeature/MusicFeature';
 import type { MusicView } from '@ValenceClient/music/musicView';
-import type { MixKind } from '@ValenceContracts/schemas/MusicMix';
 import { say } from '@ValenceI18n/say';
 
 const RECENT = 18;
@@ -37,19 +37,6 @@ const RECENT = 18;
 const QUICK_PICKS = 8;
 
 const QUICK_PLAYLISTS = 3;
-
-const MADE_FOR_THEM: readonly MixKind[] = [
-  'daily',
-  'blend',
-  'newToYou',
-  'genreDiscovery',
-  'deepCuts',
-  'newReleases',
-  'throwback',
-  'mood',
-  'onRepeat',
-  'rediscover',
-];
 
 /**
  * The front of the audio section, everything somebody listens to on one page: the newest record,
@@ -109,6 +96,7 @@ const MusicHome = () => {
 
   const recent = albums.data ?? [];
   const made = mixes.data ?? [];
+  const shelved = mixShelvesOf(made);
 
   if (recent.length === 0 && mine.length === 0 && shared.length === 0) {
     return hasAudiobooks ? (
@@ -188,17 +176,10 @@ const MusicHome = () => {
             ? say('common.madeForYou')
             : say('screens.musicPage.musicHome.madeForName', { name: watching.data.name })
         }
-        mixes={made
-          .filter((mix) => MADE_FOR_THEM.includes(mix.kind))
-          .toSorted(
-            (one, other) => MADE_FOR_THEM.indexOf(one.kind) - MADE_FOR_THEM.indexOf(other.kind),
-          )}
+        mixes={shelved.madeFor}
       />
 
-      <MixShelf
-        heading={say('screens.musicPage.musicHome.yourTopMixes')}
-        mixes={made.filter((mix) => mix.kind === 'genre' || mix.kind === 'decade')}
-      />
+      <MixShelf heading={say('screens.musicPage.musicHome.yourTopMixes')} mixes={shelved.top} />
 
       <AlbumShelf
         heading={say('screens.musicPage.musicHome.recents')}
@@ -207,7 +188,7 @@ const MusicHome = () => {
 
       <MixShelf
         heading={say('screens.musicPage.musicHome.recommendedStations')}
-        mixes={made.filter((mix) => mix.kind === 'radio' || mix.kind === 'station')}
+        mixes={shelved.stations}
       />
 
       <MusicDiscoverRows

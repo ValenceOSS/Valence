@@ -11235,6 +11235,16 @@
     "context": "A message in an alert in the artist story in the artist of the phone app. {title} is filled in by the app."
   },
   {
+    "handler": "phone.anArtist.notInYourLibrary",
+    "text": "Not in your library",
+    "context": "On an artist's page on the phone: the heading of the shelf of the artist's albums and EPs the library does not have."
+  },
+  {
+    "handler": "phone.anArtist.ownedOfAlbumsInYourLibrary",
+    "text": "{owned} of {count} albums in your library",
+    "context": "At the top of an artist's page on the phone: how many of the artist's albums the library has. {owned} is how many it has, {count} how many the artist has put out."
+  },
+  {
     "handler": "phone.anArtist.showAll",
     "text": "Näytä kaikki",
     "context": "Shown in the artist of the phone app."
@@ -11623,6 +11633,161 @@
     "handler": "phone.aTitleHead.noTrailer",
     "text": "Ei traileria",
     "context": "Read out for the mark at the top of a title's page when it has no trailer that can be played."
+  },
+  {
+    "handler": "phone.audio.becauseYouFinishedName",
+    "text": "Because you finished {name}",
+    "context": "In the audio tab of the phone app: the heading of audiobooks like one somebody finished. {name} is that book."
+  },
+  {
+    "handler": "phone.audio.comingSoon",
+    "text": "Coming soon",
+    "context": "In the audio tab of the phone app: the heading of a row of audiobooks not out yet, in series or by authors somebody follows."
+  },
+  {
+    "handler": "phone.audio.count.episodes.one",
+    "text": "{count} episode",
+    "context": "In the audio tab of the phone app: how many episodes a podcast has. {count} is the number."
+  },
+  {
+    "handler": "phone.audio.count.episodes.other",
+    "text": "{count} episodes",
+    "context": "In the audio tab of the phone app: how many episodes a podcast has. {count} is the number."
+  },
+  {
+    "handler": "phone.audio.everyAudiobook",
+    "text": "Every audiobook",
+    "context": "In the audio tab of the phone app: the heading of every audiobook on the server."
+  },
+  {
+    "handler": "phone.audio.follow",
+    "text": "Follow",
+    "context": "In the audio tab of the phone app: the button on a podcast's page that follows it."
+  },
+  {
+    "handler": "phone.audio.following",
+    "text": "Following",
+    "context": "In the audio tab of the phone app: the button on a podcast's page while it is followed; pressing it stops."
+  },
+  {
+    "handler": "phone.audio.live",
+    "text": "Live",
+    "context": "On the phone's full player while an internet radio station plays: the word saying it is live, where a song would show how far through it is."
+  },
+  {
+    "handler": "phone.audio.moreFromName",
+    "text": "More from {name}",
+    "context": "In the audio tab of the phone app: the heading of audiobooks by an author somebody likes. {name} is the author."
+  },
+  {
+    "handler": "phone.audio.mostListenedTo",
+    "text": "Most listened to",
+    "context": "In the audio tab of the phone app: the heading of the radio stations with the most listeners."
+  },
+  {
+    "handler": "phone.audio.mostPlayed",
+    "text": "Most played",
+    "context": "In the audio tab of the phone app: one of the orders the songs can be put in, by how often this profile has played each."
+  },
+  {
+    "handler": "phone.audio.newEpisodes",
+    "text": "New episodes",
+    "context": "In the audio tab of the phone app: the heading of the newest episodes of the podcasts somebody follows."
+  },
+  {
+    "handler": "phone.audio.nextInYourSeries",
+    "text": "Next in your series",
+    "context": "In the audio tab of the phone app: the heading of a row of the next audiobooks in the series somebody listens to."
+  },
+  {
+    "handler": "phone.audio.partsOfTheAudioTab",
+    "text": "Parts of the audio tab",
+    "context": "In the audio tab of the phone app: the label of the row of chips moving between home, songs, albums, artists, playlists, podcasts, radio and audiobooks."
+  },
+  {
+    "handler": "phone.audio.playedLately",
+    "text": "Played lately",
+    "context": "In the audio tab of the phone app: the heading of the radio stations somebody played lately."
+  },
+  {
+    "handler": "phone.audio.podcast",
+    "text": "Podcast",
+    "context": "In the audio tab of the phone app: the word over a podcast's page, saying what kind of thing it is."
+  },
+  {
+    "handler": "phone.audio.popularAudiobooks",
+    "text": "Popular audiobooks",
+    "context": "In the audio tab of the phone app: the heading of the audiobooks most listened to, in the genres somebody likes."
+  },
+  {
+    "handler": "phone.audio.putTheSongsInOrderBy",
+    "text": "Put the songs in order by",
+    "context": "In the audio tab of the phone app: the label of the choice of order for the list of every song."
+  },
+  {
+    "handler": "phone.audio.readByName",
+    "text": "Read by {name}",
+    "context": "In the audio tab of the phone app: the heading of audiobooks read by a narrator somebody likes. {name} is the narrator."
+  },
+  {
+    "handler": "phone.audio.recommendedStations",
+    "text": "Recommended stations",
+    "context": "In the audio tab of the phone app: the heading of a row of radio mixes built around the artists somebody plays."
+  },
+  {
+    "handler": "phone.audio.rising",
+    "text": "Rising",
+    "context": "In the audio tab of the phone app: the heading of the radio stations gaining listeners fastest."
+  },
+  {
+    "handler": "phone.audio.seriesLikeYours",
+    "text": "Series like yours",
+    "context": "In the audio tab of the phone app: the heading of the first books of series like those somebody finishes."
+  },
+  {
+    "handler": "phone.audio.showMore",
+    "text": "Show more",
+    "context": "In the audio tab of the phone app: the button reading the next page of top podcasts."
+  },
+  {
+    "handler": "phone.audio.thatPodcastCouldNotBeRead",
+    "text": "That podcast could not be read.",
+    "context": "In the audio tab of the phone app: shown when a podcast's page could not be loaded."
+  },
+  {
+    "handler": "phone.audio.theSongsCouldNotBeRead",
+    "text": "The songs could not be read.",
+    "context": "In the audio tab of the phone app: shown when the list of every song could not be loaded."
+  },
+  {
+    "handler": "phone.audio.theStationsCouldNotBeRead",
+    "text": "The stations could not be read.",
+    "context": "In the audio tab of the phone app: shown when the radio directory could not be reached, above a button to try again."
+  },
+  {
+    "handler": "phone.audio.theTopPodcastsCouldNotBeRead",
+    "text": "The top podcasts could not be read from Apple.",
+    "context": "In the audio tab of the phone app: shown when Apple's podcast charts could not be read, above a button to try again."
+  },
+  {
+    "handler": "phone.audio.topPodcasts",
+    "text": "Top podcasts",
+    "context": "In the audio tab of the phone app: the heading of Apple's chart of the most listened to podcasts."
+  },
+  {
+    "handler": "phone.audio.yourShows",
+    "text": "Your shows",
+    "context": "In the audio tab of the phone app: the heading of the podcasts somebody follows."
+  },
+  {
+    "handler": "phone.audio.yourStations",
+    "text": "Your stations",
+    "context": "In the audio tab of the phone app: the heading of the internet radio stations somebody keeps."
+  },
+  {
+    "handler": "phone.audio.yourTopMixes",
+    "text": "Your top mixes",
+    "context": "In the audio tab of the phone app: the heading of a row of mixes of the genres and decades somebody listens to most."
   },
   {
     "handler": "phone.carPlay.shelvesForTheCar.listenNow",
@@ -42519,6 +42684,96 @@
     "handler": "tv.askPage.thisTitleCouldNotBeFound",
     "text": "Tätä nimikettä ei löytynyt.",
     "context": "Text shown in the ask page of the television app."
+  },
+  {
+    "handler": "tv.audio.becauseYouFinishedName",
+    "text": "Because you finished {name}",
+    "context": "In the audio section of the television app: the heading of audiobooks like one somebody finished. {name} is that book."
+  },
+  {
+    "handler": "tv.audio.comingSoon",
+    "text": "Coming soon",
+    "context": "In the audio section of the television app: the heading of a shelf of audiobooks not out yet, in series or by authors somebody follows."
+  },
+  {
+    "handler": "tv.audio.count.episodes.one",
+    "text": "{count} episode",
+    "context": "In the audio section of the television app: how many episodes a podcast has. {count} is the number."
+  },
+  {
+    "handler": "tv.audio.count.episodes.other",
+    "text": "{count} episodes",
+    "context": "In the audio section of the television app: how many episodes a podcast has. {count} is the number."
+  },
+  {
+    "handler": "tv.audio.follow",
+    "text": "Follow",
+    "context": "In the audio section of the television app: the button on a podcast's page that follows it."
+  },
+  {
+    "handler": "tv.audio.following",
+    "text": "Following",
+    "context": "In the audio section of the television app: the button on a podcast's page while it is followed; choosing it stops."
+  },
+  {
+    "handler": "tv.audio.moreFromName",
+    "text": "More from {name}",
+    "context": "In the audio section of the television app: the heading of audiobooks by an author somebody likes. {name} is the author."
+  },
+  {
+    "handler": "tv.audio.newEpisodes",
+    "text": "New episodes",
+    "context": "In the audio section of the television app: the heading of the newest episodes of the podcasts somebody follows."
+  },
+  {
+    "handler": "tv.audio.nextInYourSeries",
+    "text": "Next in your series",
+    "context": "In the audio section of the television app: the heading of a shelf of the next audiobooks in the series somebody listens to."
+  },
+  {
+    "handler": "tv.audio.playedLately",
+    "text": "Played lately",
+    "context": "In the audio section of the television app: the heading of the radio stations somebody played lately."
+  },
+  {
+    "handler": "tv.audio.podcast",
+    "text": "Podcast",
+    "context": "In the audio section of the television app: the word over a podcast's page, saying what kind of thing it is."
+  },
+  {
+    "handler": "tv.audio.popularAudiobooks",
+    "text": "Popular audiobooks",
+    "context": "In the audio section of the television app: the heading of the audiobooks most listened to."
+  },
+  {
+    "handler": "tv.audio.readByName",
+    "text": "Read by {name}",
+    "context": "In the audio section of the television app: the heading of audiobooks read by a narrator somebody likes. {name} is the narrator."
+  },
+  {
+    "handler": "tv.audio.rising",
+    "text": "Rising",
+    "context": "In the audio section of the television app: the heading of the radio stations gaining listeners fastest."
+  },
+  {
+    "handler": "tv.audio.seriesLikeYours",
+    "text": "Series like yours",
+    "context": "In the audio section of the television app: the heading of the first books of series like those somebody finishes."
+  },
+  {
+    "handler": "tv.audio.thatPodcastCouldNotBeRead",
+    "text": "That podcast could not be read.",
+    "context": "In the audio section of the television app: shown when a podcast's page could not be loaded."
+  },
+  {
+    "handler": "tv.audio.yourShows",
+    "text": "Your shows",
+    "context": "In the audio section of the television app: the heading of the podcasts somebody follows."
+  },
+  {
+    "handler": "tv.audio.yourStations",
+    "text": "Your stations",
+    "context": "In the audio section of the television app: the heading of the internet radio stations somebody keeps."
   },
   {
     "handler": "tv.bookPage.thisBookHasNothingToListen",

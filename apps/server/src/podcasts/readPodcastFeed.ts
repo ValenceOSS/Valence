@@ -131,13 +131,21 @@ const readPodcastFeed = async (web: MusicWeb, feedUrl: string): Promise<PodcastF
   const firstItem = xml.search(/<item[\s>]/iu);
   const channel = firstItem === -1 ? xml : xml.slice(0, firstItem);
   const showArtwork = attributeOf(channel, 'itunes:image', 'href') ?? textOf(channel, 'url');
-  const items = [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/giu)].slice(0, MOST_EPISODES);
+  const items: string[] = [];
+
+  for (const [item] of xml.matchAll(/<item[\s>][\s\S]*?<\/item>/giu)) {
+    if (items.length >= MOST_EPISODES) {
+      break;
+    }
+
+    items.push(item);
+  }
 
   return {
     title: textOf(channel, 'title') ?? feedUrl,
     author: textOf(channel, 'itunes:author'),
     artworkUrl: showArtwork,
-    episodes: items.flatMap(([item]) => {
+    episodes: items.flatMap((item) => {
       const audioUrl = attributeOf(item, 'enclosure', 'url');
 
       if (audioUrl === null) {

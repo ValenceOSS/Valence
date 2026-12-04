@@ -4,7 +4,7 @@ import { ContextMenu } from '@ValenceUI/ContextMenu';
 import { Icon } from '@ValenceUI/Icon';
 import { MediaCard } from '@ValenceUI/MediaCard';
 import { useFavouriteStation } from '@ValenceScreens/radio/useFavouriteStation';
-import { usePlayStation } from '@ValenceScreens/radio/usePlayStation';
+import { usePlayStation } from '@ValenceClient/radio/usePlayStation';
 import type { StationTileProps } from './StationTile.types';
 import { say } from '@ValenceI18n/say';
 

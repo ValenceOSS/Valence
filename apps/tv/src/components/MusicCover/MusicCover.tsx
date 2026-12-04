@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { MusicNote, Sparkles, User } from '@keyline-icons/react-native';
+import { BookOpen, MusicNote, Podcast, Radio, Sparkles, User } from '@keyline-icons/react-native';
 import { Heart } from '@keyline-icons/react-native/fill';
 import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
 import { Icon } from '@ValenceTv/components/Icon/Icon';
@@ -43,7 +43,19 @@ const MusicCover = ({ kind, art, size, isUrgent = false, crossfadeMs, style }: M
     <View style={[styles.cover, shape, style]}>
       {art === null || isMissing ? (
         <Icon
-          of={isRound ? User : kind === 'mix' ? Sparkles : MusicNote}
+          of={
+            isRound
+              ? User
+              : kind === 'mix'
+                ? Sparkles
+                : kind === 'podcast' || kind === 'episode'
+                  ? Podcast
+                  : kind === 'station'
+                    ? Radio
+                    : kind === 'book'
+                      ? BookOpen
+                      : MusicNote
+          }
           size={mark}
           colour={tokens.colours.muted}
         />

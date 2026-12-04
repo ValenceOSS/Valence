@@ -35,19 +35,22 @@ const POPULAR_AT_FIRST = 5;
  * One artist, as the web's artist page draws them: their picture, a way to follow them, their
  * most-played tracks — a handful, and the rest on asking — and their albums and the albums they
  * appear on, lit from behind in the colours of their picture. Playing them plays their popular
- * tracks.
+ * tracks. Where MusicBrainz knows them, the head says how many of their albums the library holds,
+ * and a shelf shows the albums and EPs it does not, each opening the page for asking for it.
  *
  * @param artistId - Which artist.
  * @param onAlbum - Told to open an album.
  * @param onArtist - Told to open another artist, from a track's menu.
  * @param onPlaylist - Told to open a playlist made from a track's menu.
+ * @param onAsk - Told to ask for an album the library does not have.
  * @param onBack - Told somebody is done with them.
  */
-const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onBack }: AnArtistProps) => {
+const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: AnArtistProps) => {
   const askAboutAnAlbum = useAskAboutAnAlbum(onPlaylist);
   const colours = useTheColours();
   const cache = useQueryClient();
   const read = useQuery(musicQueries.artist(artistId));
+  const discography = useQuery(musicQueries.discography(artistId));
   const player = thePhonesMusicPlayer();
   const [isAllOfIt, setIsAllOfIt] = useState(false);
 
@@ -70,6 +73,12 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onBack }: AnArtistP
   const { artist, albums, appearsOn, popular } = read.data;
   const source = { kind: 'artist' as const, id: artist.id, name: artist.name };
   const shown = isAllOfIt ? popular : popular.slice(0, POPULAR_AT_FIRST);
+  const albumsOut = (discography.data?.releases ?? []).filter(
+    (release) => release.type === 'album',
+  );
+  const missing = (discography.data?.releases ?? []).filter(
+    (release) => release.albumId === null && (release.type === 'album' || release.type === 'ep'),
+  );
 
   /**
    * A shelf of albums, each opening its page.
@@ -107,7 +116,14 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onBack }: AnArtistP
     >
       <AMusicHead
         kind={say('common.artist')}
-        detail={sayCount('common.count.albums', artist.albumCount)}
+        detail={
+          albumsOut.length === 0
+            ? sayCount('common.count.albums', artist.albumCount)
+            : say('phone.anArtist.ownedOfAlbumsInYourLibrary', {
+                owned: albumsOut.filter((release) => release.albumId !== null).length.toString(),
+                count: albumsOut.length.toString(),
+              })
+        }
         canPlay={popular.length > 0}
         onPlay={() => {
           player.play(popular, 0, { source });
@@ -155,6 +171,21 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onBack }: AnArtistP
       )}
 
       {shelf(say('common.albums'), albums)}
+      {missing.length === 0 ? null : (
+        <AShelf title={say('phone.anArtist.notInYourLibrary')}>
+          {missing.map((release) => (
+            <AMusicTile
+              key={release.id}
+              title={release.title}
+              detail={release.year === null ? null : release.year.toString()}
+              artwork={release.coverUrl}
+              onPress={() => {
+                onAsk?.(release.id);
+              }}
+            />
+          ))}
+        </AShelf>
+      )}
       {shelf(say('common.appearsOn'), appearsOn)}
 
       <AnArtistStory artistId={artist.id} name={artist.name} />

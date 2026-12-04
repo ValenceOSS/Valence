@@ -1,3 +1,4 @@
+import { PodcastPage } from '@ValenceTv/screens/PodcastPage/PodcastPage';
 import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Linking, StyleSheet, View } from 'react-native';
@@ -607,7 +608,15 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
 
   const openMusic = useCallback(
     (item: MusicItem) => {
-      open({ kind: 'music', view: item.view, mood: item.art });
+      if (item.act !== undefined) {
+        item.act();
+
+        return;
+      }
+
+      if (item.view !== null) {
+        open({ kind: 'music', view: item.view, mood: item.art });
+      }
     },
     [open],
   );
@@ -817,6 +826,13 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
                     {part === 'music' ? (
                       <Music
                         onOpen={openMusic}
+                        onOpenBook={(bookId) => {
+                          open({ kind: 'book', bookId, mood: null });
+                        }}
+                        onOpenPodcast={(showKey) => {
+                          open({ kind: 'podcast', showKey, mood: null });
+                        }}
+                        onPlayed={openNowPlaying}
                         onFeature={featureMusic}
                         upTo={items.get('music') ?? null}
                       />
@@ -979,6 +995,17 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
       {top?.kind === 'book' ? (
         <View style={styles.over}>
           <BookPage key={top.bookId} bookId={top.bookId} onListen={openListening} />
+        </View>
+      ) : null}
+
+      {top?.kind === 'podcast' ? (
+        <View style={styles.over}>
+          <PodcastPage
+            key={top.showKey}
+            showKey={top.showKey}
+            onPlayed={openNowPlaying}
+            onLight={lightTheTop}
+          />
         </View>
       ) : null}
 

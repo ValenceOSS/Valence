@@ -9,8 +9,8 @@ import { followPodcast } from '@ValenceClient/podcasts/fetchPodcasts';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
-import { describeEpisode } from '@ValenceScreens/podcasts/describeEpisode';
-import { usePlayEpisode } from '@ValenceScreens/podcasts/usePlayEpisode';
+import { describeEpisode } from '@ValenceClient/podcasts/describeEpisode';
+import { usePlayEpisode } from '@ValenceClient/podcasts/usePlayEpisode';
 import type { PodcastViewProps } from './PodcastView.types';
 import { say } from '@ValenceI18n/say';
 

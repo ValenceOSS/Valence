@@ -132,6 +132,8 @@ const theLibrary = (overrides: Partial<TheLibraryProps> = {}) =>
       onMix={jest.fn()}
       onAllAlbums={jest.fn()}
       onAllArtists={jest.fn()}
+      onPodcast={jest.fn()}
+      onAsk={jest.fn()}
       onBook={jest.fn()}
       onRead={jest.fn()}
       onListen={jest.fn()}

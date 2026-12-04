@@ -124,7 +124,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
   const trackId = shown?.trackId ?? null;
   const lyrics = useQuery({
     ...musicQueries.lyrics(trackId ?? ''),
-    enabled: trackId !== null && state.current?.hasLyrics !== false,
+    enabled: trackId !== null && state.current !== null && state.current.hasLyrics,
   });
   const [wantsWords, setWantsWords] = useState(true);
   const [panel, setPanel] = useState<'queue' | 'devices' | 'party' | 'sound' | null>(null);
@@ -250,7 +250,8 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
     return <View style={styles.screen} />;
   }
 
-  const cover = shown.hasArtwork ? albumArtworkUrl(shown.albumId) : null;
+  const cover = shown.artworkUrl ?? (shown.hasArtwork ? albumArtworkUrl(shown.albumId) : null);
+  const isASong = shown.isEpisode !== true && (shown.live === undefined || shown.live === null);
   const isLiked = favourites.isKept(shown.trackId);
   const repeat = state.queue?.repeat ?? 'off';
   const shuffling = shuffleModeOf(state.queue);
@@ -351,26 +352,28 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
                 <View style={styles.titleWords}>
                   <Marquee text={shown.title} style={styles.title} />
                 </View>
-                <View style={styles.heart}>
-                  <Button
-                    label={
-                      isLiked
-                        ? say('common.unlikeTitle', { title: shown.title })
-                        : say('common.likeTitle', { title: shown.title })
-                    }
-                    icon={isLiked ? Heart : HeartOutline}
-                    variant="ghost"
-                    size="md"
-                    isIconOnly
-                    iconSize={34}
-                    isRingHidden={isResting}
-                    ref={setHeart}
-                    onFocus={atTheHeart}
-                    onPress={() => {
-                      favourites.toggle(shown.trackId);
-                    }}
-                  />
-                </View>
+                {isASong ? (
+                  <View style={styles.heart}>
+                    <Button
+                      label={
+                        isLiked
+                          ? say('common.unlikeTitle', { title: shown.title })
+                          : say('common.likeTitle', { title: shown.title })
+                      }
+                      icon={isLiked ? Heart : HeartOutline}
+                      variant="ghost"
+                      size="md"
+                      isIconOnly
+                      iconSize={34}
+                      isRingHidden={isResting}
+                      ref={setHeart}
+                      onFocus={atTheHeart}
+                      onPress={() => {
+                        favourites.toggle(shown.trackId);
+                      }}
+                    />
+                  </View>
+                ) : null}
               </View>
               <Marquee text={whoAndWhere} style={styles.artists} />
               {quality.length === 0 ? null : (

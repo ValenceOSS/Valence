@@ -1,3 +1,4 @@
+import { APodcast } from '@ValenceMobile/components/APodcast/APodcast';
 import { memo } from 'react';
 import { ABook } from '@ValenceMobile/components/ABook/ABook';
 import { ACatalogueList } from '@ValenceMobile/components/ACatalogueList/ACatalogueList';
@@ -189,6 +190,9 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onAlbum={ways.toAlbum}
           onArtist={ways.toArtist}
           onPlaylist={ways.toPlaylist}
+          onAsk={(albumId) => {
+            ways.askAbout('album', albumId);
+          }}
           onBack={ways.back}
         />
       );
@@ -248,6 +252,8 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           onBack={ways.back}
         />
       );
+    case 'podcast':
+      return <APodcast showKey={page.showKey} onBack={ways.back} />;
     case 'playing':
       return (
         <TheMusicPlayer

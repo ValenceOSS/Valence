@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
+import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import type { PodcastEpisode } from '@ValenceContracts/schemas/Podcast';
 
 /**
@@ -9,7 +9,7 @@ import type { PodcastEpisode } from '@ValenceContracts/schemas/Podcast';
  * @returns What plays an episode.
  */
 const usePlayEpisode = () => {
-  const { player } = useMusicPlayer();
+  const player = theMusicPlayer();
 
   return useCallback(
     (episode: PodcastEpisode) => {

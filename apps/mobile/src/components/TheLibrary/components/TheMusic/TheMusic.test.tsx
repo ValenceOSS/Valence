@@ -52,6 +52,9 @@ describe('TheMusic', () => {
         onMix={jest.fn()}
         onAllAlbums={jest.fn()}
         onAllArtists={jest.fn()}
+        onBook={jest.fn()}
+        onPodcast={jest.fn()}
+        onAsk={jest.fn()}
       />,
       { wrapper: CacheScope },
     );
@@ -66,7 +69,7 @@ describe('TheMusic', () => {
     expect(onAlbum).toHaveBeenCalledWith(anAlbum().id);
   });
 
-  it('offers the mixes made for this profile today, under Made for you', async () => {
+  it('offers the mixes of the genres and decades this profile plays, under Your top mixes', async () => {
     jest.mocked(fetchMixes).mockResolvedValue([
       {
         id: 'decade-2020',
@@ -90,11 +93,14 @@ describe('TheMusic', () => {
         onMix={onMix}
         onAllAlbums={jest.fn()}
         onAllArtists={jest.fn()}
+        onBook={jest.fn()}
+        onPodcast={jest.fn()}
+        onAsk={jest.fn()}
       />,
       { wrapper: CacheScope },
     );
 
-    expect(await drawn.findByText('Made for you')).toBeTruthy();
+    expect(await drawn.findByText('Your top mixes')).toBeTruthy();
 
     await userEvent.press(drawn.getByText('2020s Mix'));
 

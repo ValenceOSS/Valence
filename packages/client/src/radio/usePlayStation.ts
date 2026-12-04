@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
+import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
 import { notePlayedStation } from '@ValenceClient/radio/fetchRadio';
 import type { RadioStation } from '@ValenceContracts/schemas/RadioStation';
@@ -12,7 +12,7 @@ import type { RadioStation } from '@ValenceContracts/schemas/RadioStation';
  * @returns What plays a station.
  */
 const usePlayStation = () => {
-  const { player } = useMusicPlayer();
+  const player = theMusicPlayer();
   const cache = useQueryClient();
 
   return useCallback(

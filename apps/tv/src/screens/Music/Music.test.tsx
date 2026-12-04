@@ -81,7 +81,14 @@ const draw = async (seed: Seed = {}) => {
 
   const drawn = await render(
     <QueryClientProvider client={cache}>
-      <Music onOpen={onOpen} onFeature={onFeature} upTo={null} />
+      <Music
+        onOpen={onOpen}
+        onOpenBook={jest.fn()}
+        onOpenPodcast={jest.fn()}
+        onPlayed={jest.fn()}
+        onFeature={onFeature}
+        upTo={null}
+      />
     </QueryClientProvider>,
   );
 

@@ -750,6 +750,12 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
           onAllArtists={() => {
             open({ kind: 'artists' });
           }}
+          onPodcast={(showKey) => {
+            open({ kind: 'podcast', showKey });
+          }}
+          onAsk={(about, id) => {
+            open({ kind: 'asking', about, id });
+          }}
           onBook={(bookId) => {
             open({ kind: 'book', bookId });
           }}
