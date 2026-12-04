@@ -243,6 +243,7 @@ describe('createDatabaseMusicService', { timeout: STARTING_POSTGRES_MS }, () => 
     expect(songs).toHaveLength(5);
     expect(white).toEqual({
       id: seed,
+      title: '/music/white horses.flac',
       albumId: newest,
       hasArtwork: true,
       year: 2021,

@@ -184,7 +184,7 @@ describe('Music', () => {
 
     expect(drawn.getByText('Recently added')).toBeTruthy();
     expect(drawn.getByText('Your playlists')).toBeTruthy();
-    expect(drawn.getByText('Artists')).toBeTruthy();
+    expect(drawn.getAllByText('Artists')).toHaveLength(2);
     expect(drawn.getByRole('button', { name: 'Artist 1, Artist' })).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Liked Songs, All your liked songs' })).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Playlist 1, Playlist' })).toBeTruthy();
@@ -251,7 +251,7 @@ describe('Music', () => {
   it('leaves out a shelf with nothing on it', async () => {
     const { drawn } = await draw({ artists: [], playlists: [] });
 
-    expect(drawn.queryByText('Artists')).toBeNull();
+    expect(drawn.getAllByText('Artists')).toHaveLength(1);
     expect(drawn.queryByText('Shared with you')).toBeNull();
     expect(drawn.queryByText('Recents')).toBeNull();
     expect(drawn.queryByText('Made for you')).toBeNull();

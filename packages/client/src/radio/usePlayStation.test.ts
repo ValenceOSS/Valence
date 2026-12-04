@@ -12,7 +12,13 @@ import type { ReactNode } from 'react';
 const theMusicPlayer = vi.hoisted(() => vi.fn());
 
 vi.mock('@ValenceClient/music/theMusicPlayer', () => ({ theMusicPlayer }));
-vi.mock('@ValenceClient/radio/fetchRadio', () => ({ notePlayedStation: vi.fn() }));
+vi.mock('@ValenceClient/radio/fetchRadio', () => ({
+  fetchMyRadio: vi.fn(),
+  fetchRadioBrowse: vi.fn(),
+  fetchRadioNowPlaying: vi.fn(),
+  notePlayedStation: vi.fn(),
+  searchRadio: vi.fn(),
+}));
 
 const STATION: RadioStation = {
   key: 'rb:1',

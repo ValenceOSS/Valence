@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
+import type { AudiobookPlayer } from '@ValenceClient/books/createAudiobookPlayer';
 import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { isAudiobookInFront } from './isAudiobookInFront';
 import { setFrontPlayer, useFrontPlayer } from './frontPlayer';
@@ -8,10 +9,10 @@ import { setFrontPlayer, useFrontPlayer } from './frontPlayer';
  * Whether the audiobook's bar, rather than the music's, is the one at the foot of the page — the one
  * started last, so long as it has something to show. Whichever starts playing comes to the front.
  *
+ * @param book - The audiobook player, the app's own unless another is given.
  * @returns Whether the audiobook is in front.
  */
-const useAudiobookInFront = (): boolean => {
-  const book = theAudiobookPlayer();
+const useAudiobookInFront = (book: AudiobookPlayer = theAudiobookPlayer()): boolean => {
   const music = theMusicPlayer();
   const hasBook = useSyncExternalStore(
     book.subscribe,

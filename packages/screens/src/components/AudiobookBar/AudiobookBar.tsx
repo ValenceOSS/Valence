@@ -55,7 +55,7 @@ const ARRIVING: Variants = {
  */
 const AudiobookBar = ({ player: given }: AudiobookBarProps) => {
   const { state, player } = useAudiobookPlayer(given ?? theAudiobookPlayer());
-  const isInFront = useAudiobookInFront();
+  const isInFront = useAudiobookInFront(player);
   const { place, go } = usePlace();
   const prefersReducedMotion = useReducedMotionConfig();
   const arriving = revealTransition(prefersReducedMotion, 'heavy');

@@ -13,7 +13,11 @@ import { NowPlayingBar } from './NowPlayingBar';
 
 const favourites = vi.hoisted(() => ({ fetchFavourites: vi.fn(), setFavourite: vi.fn() }));
 
-const devices = vi.hoisted(() => ({ fetchMusicDevices: vi.fn() }));
+const devices = vi.hoisted(() => ({
+  fetchMusicDevices: vi.fn(),
+  reportNowPlaying: vi.fn(),
+  sendMusicCommand: vi.fn(),
+}));
 
 vi.mock('@ValenceClient/library/fetchFavourites', () => favourites);
 

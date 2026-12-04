@@ -18,12 +18,21 @@ describe('createDatabasePlaylistImportStore', () => {
 
       expect(await store.read(PLAYLIST_ID)).toBeNull();
 
-      await store.keep(PLAYLIST_ID, { kind: 'listenbrainz', playlistId: 'one' });
-      await store.keep(PLAYLIST_ID, { kind: 'listenbrainz', playlistId: 'two' });
+      await store.keep(PLAYLIST_ID, {
+        kind: 'listenbrainz',
+        playlistId: '0b9a8a1c-1b2c-4d3e-8f4a-5b6c7d8e9f01',
+      });
+      await store.keep(PLAYLIST_ID, {
+        kind: 'listenbrainz',
+        playlistId: '0b9a8a1c-1b2c-4d3e-8f4a-5b6c7d8e9f02',
+      });
 
       const kept = await store.read(PLAYLIST_ID);
 
-      expect(kept?.source).toEqual({ kind: 'listenbrainz', playlistId: 'two' });
+      expect(kept?.source).toEqual({
+        kind: 'listenbrainz',
+        playlistId: '0b9a8a1c-1b2c-4d3e-8f4a-5b6c7d8e9f02',
+      });
       expect(kept?.syncedAt).toBeInstanceOf(Date);
     },
     STARTING_POSTGRES_MS,

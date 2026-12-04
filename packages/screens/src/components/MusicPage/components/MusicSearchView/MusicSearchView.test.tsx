@@ -44,7 +44,7 @@ describe('MusicSearchView', () => {
   it('says so where nothing matches', async () => {
     renderInAnAddress(<MusicSearchView query="zzz" />);
 
-    expect(await screen.findByText('Nothing matches “zzz”')).toBeInTheDocument();
+    expect(await screen.findByText('Nothing in your library matches “zzz”')).toBeInTheDocument();
   });
 
   it('keeps what was typed in the box', async () => {
