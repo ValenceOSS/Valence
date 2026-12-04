@@ -1,0 +1,111 @@
+import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
+import { answerMusicRequests } from '@ValenceScreens/testing/answerMusicRequests';
+import { aRadioStation } from '@ValenceScreens/testing/aRadioStation';
+import { RadioView } from './RadioView';
+
+vi.mock('@ValenceClient/radio/usePlayStation', () => ({ usePlayStation: () => vi.fn() }));
+vi.mock('@ValenceScreens/radio/useFavouriteStation', () => ({
+  useFavouriteStation: () => vi.fn(),
+}));
+
+const ALBUM = {
+  id: '00000000-0000-4000-8000-000000000001',
+  libraryId: '00000000-0000-4000-8000-000000000002',
+  title: 'Album',
+  artist: { id: '00000000-0000-4000-8000-000000000003', name: 'Artist' },
+  year: 2023,
+  genres: ['Jazz', 'jazz', 'Soul'],
+  hasArtwork: true,
+  isCompilation: false,
+  trackCount: 1,
+  durationSeconds: 60,
+  sizeBytes: 1,
+  isExplicit: false,
+  addedAt: '2026-09-23T00:00:00.000Z',
+};
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('RadioView', () => {
+  it('lays out a profile’s stations, ones for the genres it plays, and the directory’s', async () => {
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/radio/mine': {
+          favourites: [aRadioStation({ key: 'f', name: 'Fave FM', isFavourite: true })],
+          recent: [],
+          own: [aRadioStation({ key: 'o', name: 'Own FM', isOwn: true })],
+        },
+        '/api/radio/browse': {
+          tags: ['jazz'],
+          countries: [{ code: 'GB', name: 'United Kingdom' }],
+        },
+        '/api/music/albums': { albums: [ALBUM] },
+        '/api/radio/stations': { stations: [aRadioStation({ key: 'p', name: 'Popular FM' })] },
+      }),
+    );
+
+    renderInAnAddress(<RadioView />);
+
+    expect(
+      await screen.findByRole('region', { name: 'Your favourite stations' }),
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByRole('region', { name: 'jazz stations for you' }),
+    ).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Most listened to' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Rising' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Stations you added' })).toBeInTheDocument();
+  });
+
+  it('searches the directory', async () => {
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/radio/mine': { favourites: [], recent: [], own: [] },
+        '/api/radio/browse': { tags: [], countries: [] },
+        '/api/music/albums': { albums: [] },
+        '/api/radio/stations': { stations: [aRadioStation({ name: 'Found FM' })] },
+      }),
+    );
+
+    renderInAnAddress(<RadioView />);
+
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search stations' }), 'found');
+
+    expect(await screen.findByRole('region', { name: 'Stations found' })).toBeInTheDocument();
+  });
+
+  it('says so where the stations could not be read', async () => {
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/radio/mine': { favourites: [], recent: [], own: [] },
+        '/api/radio/stations': { status: 502, body: {} },
+      }),
+    );
+
+    renderInAnAddress(<RadioView />);
+
+    expect(await screen.findByText('The stations could not be read.')).toBeInTheDocument();
+  });
+
+  it('opens the way to add a station', async () => {
+    vi.stubGlobal('fetch', answerMusicRequests());
+
+    renderInAnAddress(<RadioView />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Add station' }));
+
+    expect(await screen.findByRole('dialog', { name: 'Add a station' })).toBeInTheDocument();
+  });
+
+  it('sets a display name so devtools can identify it', () => {
+    expect(RadioView.displayName).toBe('RadioView');
+  });
+});
