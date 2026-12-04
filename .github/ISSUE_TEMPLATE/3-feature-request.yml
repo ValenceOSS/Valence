@@ -1,0 +1,50 @@
+name: Feature request
+description: Suggest something new for Valence, or a change to something that's there.
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search the existing issues first — if someone has already asked, give it a 👍 instead. That's how we see what matters most.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Tell us what you're trying to do and what gets in the way, rather than the solution.
+      placeholder: When I …, I can't …
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to happen?
+      description: How you imagine it working. Sketches and screenshots are welcome.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Valence?
+      multiple: true
+      options:
+        - Web app
+        - Desktop app
+        - Phone app
+        - TV app
+        - Server or admin settings
+        - Libraries and scanning
+        - Music, podcasts or radio
+        - Books and audiobooks
+        - Requests
+        - Live TV
+        - Plugins or themes
+        - Sign-in, profiles or sharing
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried instead?
+      description: Workarounds, or how another app does it.
