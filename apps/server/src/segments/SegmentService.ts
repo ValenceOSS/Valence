@@ -1,10 +1,13 @@
 import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
 import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
+import type { HeldSegment } from './HeldSegment';
 
 type SegmentService = {
   list: (mediaId: string) => Promise<MediaSegment[]>;
-  replace: (mediaId: string, segments: MediaSegment[]) => Promise<void>;
+  held: (mediaId: string) => Promise<HeldSegment[]>;
+  replace: (mediaId: string, segments: readonly HeldSegment[]) => Promise<void>;
   chapters: (mediaId: string) => Promise<VideoChapter[]>;
+  seasonOf: (mediaId: string) => Promise<string[]>;
 };
 
 export type { SegmentService };

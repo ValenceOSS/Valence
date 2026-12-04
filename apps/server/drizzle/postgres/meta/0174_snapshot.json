@@ -1,5 +1,5 @@
 {
-  "id": "e5c5050f-d7df-4847-a6a9-7012d4184e65",
+  "id": "664fcbf6-4153-431e-97ba-2cbef34dde6b",
   "prevId": "8cde7b8d-bf07-41da-83e7-3a36f068b4b4",
   "version": "7",
   "dialect": "postgresql",
@@ -4791,19 +4791,6 @@
           "type": "timestamp",
           "primaryKey": false,
           "notNull": false
-        },
-        "adult": {
-          "name": "adult",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "archiveDays": {
-          "name": "archiveDays",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {
@@ -5102,12 +5089,6 @@
         },
         "problem": {
           "name": "problem",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "xtream": {
-          "name": "xtream",
           "type": "jsonb",
           "primaryKey": false,
           "notNull": false
@@ -13904,6 +13885,13 @@
           "primaryKey": false,
           "notNull": true,
           "default": true
+        },
+        "skipsIntros": {
+          "name": "skipsIntros",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
         },
         "language": {
           "name": "language",

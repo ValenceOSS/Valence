@@ -68,6 +68,7 @@ const aProfile = (id: string, name: string, hasPin = false): ViewerProfile => ({
   discordPresence: DEFAULT_DISCORD_PRESENCE,
   prefersBestCopy: false,
   showsSeasonalRows: true,
+  skipsIntros: false,
   language: null,
   isOwner: name === 'Operator',
   hasPin,

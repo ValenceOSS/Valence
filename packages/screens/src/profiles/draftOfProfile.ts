@@ -22,6 +22,7 @@ const draftOfProfile = (profile: ViewerProfile): ProfileDraft => {
     discordPresence: profile.discordPresence,
     prefersBestCopy: profile.prefersBestCopy,
     showsSeasonalRows: profile.showsSeasonalRows,
+    skipsIntros: profile.skipsIntros,
     language: profile.language,
     ...device,
     deviceWas: device,

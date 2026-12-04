@@ -35,11 +35,16 @@ const createLinkedSegments = (
     return read?.success === true ? read.data.segments : [];
   },
 
+  held: async (mediaId) => ((await linkedTitleOf(mediaId)) === null ? local.held(mediaId) : []),
+
   replace: async (mediaId, segments) => {
     if ((await linkedTitleOf(mediaId)) === null) {
       await local.replace(mediaId, segments);
     }
   },
+
+  seasonOf: async (mediaId) =>
+    (await linkedTitleOf(mediaId)) === null ? local.seasonOf(mediaId) : [],
 
   chapters: async (mediaId) => {
     const linked = await linkedTitleOf(mediaId);

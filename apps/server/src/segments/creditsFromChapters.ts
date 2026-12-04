@@ -1,20 +1,12 @@
 import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
 import { CREDITS_BOUNDS } from './SegmentProvider';
+import { kindOfChapter } from './kindOfChapter';
 
 type ChapterCredits = { startSeconds: number; endSeconds: number; isSettled: boolean };
 
-const CREDITS_NAME =
-  /(^|\s)(credits?|ed|ending|outro)(?![\s:]+end)(\s|:|$)|\[sponsorblock\]:\s*(outro|endcards\/credits)/iu;
-
-const PREVIEW_NAME =
-  /(^|\s)(preview|pv|sneak\s?peek|coming\s?(up|soon)|next\s+(time|on|episode)|teaser|trailer)(?![\s:]+end)(\s|:|$)/iu;
-
 /**
- * Finds a film's credits from its chapters, where one is named for them — "Credits", "Ending",
- * "ED", "Outro", or SponsorBlock's outro — reading from the last chapter back, as Intro Skipper
- * does. The credits run from that chapter to the next. A chapter followed by less than a credits'
- * worth of story before a preview or the end settles where the credits are; one followed by more,
- * an epilogue, leaves the frames to say.
+ * Finds a film's credits from the last chapter named for them, running to the next chapter, settled
+ * where less than a credits' worth of story follows before a preview or the end.
  *
  * @param chapters - The film's chapters, in order.
  * @param durationSeconds - How long it runs.
@@ -35,7 +27,7 @@ const creditsFromChapters = (
       continue;
     }
 
-    if (!CREDITS_NAME.test(chapter.title ?? '')) {
+    if (kindOfChapter(chapter.title, chapter.startSeconds, durationSeconds) !== 'credits') {
       continue;
     }
 
@@ -46,8 +38,11 @@ const creditsFromChapters = (
     }
 
     const previewAt =
-      chapters.slice(index + 1).find((later) => PREVIEW_NAME.test(later.title ?? ''))
-        ?.startSeconds ?? durationSeconds;
+      chapters
+        .slice(index + 1)
+        .find(
+          (later) => kindOfChapter(later.title, later.startSeconds, durationSeconds) === 'preview',
+        )?.startSeconds ?? durationSeconds;
 
     return {
       startSeconds: chapter.startSeconds,

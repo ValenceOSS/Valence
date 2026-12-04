@@ -3415,12 +3415,17 @@ const createDatabaseLibraryService = ({
       return askForLibraryWork(jobs, REGENERATE_TRICKPLAY_JOB, libraryId, { libraryId });
     },
 
-    detectSegments: async (libraryId) => {
+    detectSegments: async (libraryId, isChaptersOnly = false) => {
       if ((await findLibrary(libraryId)) === null) {
         return null;
       }
 
-      return askForLibraryWork(jobs, DETECT_SEGMENTS_JOB, libraryId, { libraryId });
+      return askForLibraryWork(
+        jobs,
+        DETECT_SEGMENTS_JOB,
+        libraryId,
+        isChaptersOnly ? { libraryId, isChaptersOnly } : { libraryId },
+      );
     },
 
     readScanState: async (jobId) => {

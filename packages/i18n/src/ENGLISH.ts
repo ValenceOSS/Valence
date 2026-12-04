@@ -146,6 +146,7 @@ const ENGLISH = {
   'client.admin.logsAsText.titlesOnTheDiskReadWhat':
     '# titles on disk. Check what you’re sending before you share it.',
   'client.admin.logsAsText.valenceLogExport': '# Valence log export',
+  'client.admin.markSegment.theMarkerCouldNotBeSaved': 'The marker could not be saved.',
   'client.admin.readRefusal.thatCouldNotBeDoneTry': 'Couldn’t do that. Try again in a moment.',
   'client.admin.readTitlesTogether.theTitlesCouldNotBeRead': 'The titles could not be read.',
   'client.admin.undoTitlesTogether.theChangeCouldNotBeUndone': 'The change could not be undone.',
@@ -1081,6 +1082,7 @@ const ENGLISH = {
   'common.install': 'Install',
   'common.inSync': 'In sync',
   'common.inTheLibrary': 'In the library',
+  'common.introSkipped': 'Intro skipped',
   'common.inYourLibrary': 'In your library',
   'common.iPad': 'iPad',
   'common.iPhone': 'iPhone',
@@ -1826,6 +1828,7 @@ const ENGLISH = {
   'common.watching': 'Watching',
   'common.watchingOnAddress': 'Watching on {address}',
   'common.watchOnName': 'Watch on {name}',
+  'common.watchTheIntro': 'Watch the intro',
   'common.watchTheTrailer': 'Watch the trailer',
   'common.watchTheVideo': 'Watch music video',
   'common.webhooks': 'Webhooks',
@@ -2592,8 +2595,7 @@ const ENGLISH = {
   'error.role.theRolesChangedWhileYouWere':
     'The roles changed while you were moving them. Have another go with the list as it is now.',
   'error.samples.thatIsForSomebodyWhoMay': 'Only people allowed to request music can do that.',
-  'error.segments.thoseMarkersCouldNotBeRead':
-    'Those skip markers couldn’t be read: each ends after it starts, and a file has at most 16.',
+  'error.segments.thatRunsPastTheEnd': 'That marker runs past the end of the file.',
   'error.server.aFolderCannotBeMovedInto': 'A folder can’t be moved into itself.',
   'error.server.aNameIsOnePlainName': 'Names can’t contain slashes or start or end with a space.',
   'error.server.noLibraryOfKind': 'There’s no {kind} library to put it in.',
@@ -3522,6 +3524,8 @@ const ENGLISH = {
   'screens.accountArea.profileSettings.followingTheMachineUsesWhateverYour':
     'System uses your device’s motion setting. Reduced cuts animation in Valence only.',
   'screens.accountArea.profileSettings.hls': 'HLS',
+  'screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro':
+    'Jumps past an episode’s intro as it starts, wherever you watch. In a watch party, the host’s choice counts for everyone.',
   'screens.accountArea.profileSettings.keptOnThisDeviceRatherThan':
     'Saved on this device, not your account, and applied immediately.',
   'screens.accountArea.profileSettings.languageFollowsThisProfile':
@@ -3537,6 +3541,7 @@ const ENGLISH = {
   'screens.accountArea.profileSettings.showsChristmasFilmsOnTheHomePage':
     'Shows Christmas films on the home page from November to Boxing Day, and Halloween films through October.',
   'screens.accountArea.profileSettings.showWhatIAmPlayingOn': 'Show what I’m playing on Discord',
+  'screens.accountArea.profileSettings.skipIntrosAutomatically': 'Skip intros automatically',
   'screens.accountArea.profileSettings.streamingFormat': 'Streaming format',
   'screens.accountArea.profileSettings.theBackgroundBehindYourInitialAnd':
     'The background behind your initial and the tint on your illustrated avatar.',
@@ -6798,17 +6803,27 @@ const ENGLISH = {
   'screens.adminArea.signInCard.signInScreen': 'Sign-in screen',
   'screens.adminArea.signInCard.tv': 'TV',
   'screens.adminArea.signInCard.welcomeHome': 'Welcome home',
-  'screens.adminArea.skipMarkers.addAMarker': 'Add a marker',
+  'screens.adminArea.skipMarkers.chapterRunsFromTo': '{name}, {start} to {end}',
+  'screens.adminArea.skipMarkers.detected': 'Detected',
+  'screens.adminArea.skipMarkers.detectionFoundStartToEnd': 'Detection found {start} to {end}',
   'screens.adminArea.skipMarkers.endsAt': 'Marker ends at',
+  'screens.adminArea.skipMarkers.everyEpisodeOfThisSeason': 'Every episode of this season',
+  'screens.adminArea.skipMarkers.fillFromAChapter': 'Fill from a chapter',
+  'screens.adminArea.skipMarkers.forASeasonWhoseIntrosLineUp':
+    'For a season whose intros or credits fall at the same times. An episode they run past the end of is left as it was.',
+  'screens.adminArea.skipMarkers.fromChapters': 'From chapters',
+  'screens.adminArea.skipMarkers.goBackToDetection': 'Go back to detection',
   'screens.adminArea.skipMarkers.markersSaved': 'Markers saved',
-  'screens.adminArea.skipMarkers.noMarkersYet': 'No markers yet.',
-  'screens.adminArea.skipMarkers.removeThisMarker': 'Remove this marker',
-  'screens.adminArea.skipMarkers.saveMarkers': 'Save markers',
+  'screens.adminArea.skipMarkers.nothingDetected': 'Nothing detected',
+  'screens.adminArea.skipMarkers.runsFromTo': '{start} to {end}',
+  'screens.adminArea.skipMarkers.savedOnEpisodes.one': 'Saved on {count} episode',
+  'screens.adminArea.skipMarkers.savedOnEpisodes.other': 'Saved on {count} episodes',
+  'screens.adminArea.skipMarkers.setByHand': 'Set by hand',
   'screens.adminArea.skipMarkers.skipMarkers': 'Skip markers',
   'screens.adminArea.skipMarkers.startsAt': 'Marker starts at',
-  'screens.adminArea.skipMarkers.whatItIs': 'What it marks',
+  'screens.adminArea.skipMarkers.turnedOffNothingIsSkipped': 'Turned off, nothing is skipped',
   'screens.adminArea.skipMarkers.whereThePlayerOffersToSkip':
-    'Where the player offers to skip. Detection finds intros and credits on its own; markers saved here are kept through every detection run after.',
+    'Where the player offers to skip. Intros and credits are read from chapters named for them and detected by listening to each season; a marker set by hand wins over both, stays through every detection after, and going back to detection brings back what was found.',
   'screens.adminArea.skipMarkers.writeAsAClock':
     'Write times like 1:23 or 1:02:03, each ending after it starts.',
   'screens.adminArea.someCouldNotBeConfirmed':

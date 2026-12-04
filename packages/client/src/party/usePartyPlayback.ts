@@ -44,6 +44,11 @@ const usePartyPlayback = (
             jitterMs,
             isPlaying: party.isPlaying,
             isTimekeeper: meConnectionId !== null && party.timekeeperId === meConnectionId,
+            isHost:
+              meConnectionId !== null &&
+              party.members.some(
+                (member) => member.connectionId === meConnectionId && member.role === 'host',
+              ),
             isHeld: party.isHeld,
             waitingFor,
             members: party.members.length,

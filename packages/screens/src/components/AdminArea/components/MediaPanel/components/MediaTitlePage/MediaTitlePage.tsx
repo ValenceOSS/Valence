@@ -804,7 +804,7 @@ const MediaTitlePage = ({
         filesLabel={say('desktop.main.theApplicationMenu.file')}
         files={
           <div className="flex flex-col gap-4">
-            <SkipMarkers mediaId={episodeId} />
+            <SkipMarkers mediaId={episodeId} isEpisode />
             <PanelCard title={say('desktop.main.theApplicationMenu.file')} isFlush>
               {place === null || file === null ? (
                 <DataTable

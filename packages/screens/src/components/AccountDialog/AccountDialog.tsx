@@ -87,6 +87,7 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
       draft.showsWhatIamWatching !== profile.showsWhatIamWatching ||
       draft.prefersBestCopy !== profile.prefersBestCopy ||
       draft.showsSeasonalRows !== profile.showsSeasonalRows ||
+      draft.skipsIntros !== profile.skipsIntros ||
       draft.language !== profile.language ||
       areDeviceChoicesChanged(draft) ||
       JSON.stringify(draft.discordPresence) !== JSON.stringify(profile.discordPresence) ||

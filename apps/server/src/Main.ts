@@ -457,6 +457,7 @@ import { createPlaybackSessions } from '@ValenceServer/playback/createPlaybackSe
 import { createDatabaseSegmentService } from '@ValenceServer/segments/createDatabaseSegmentService';
 import { createFingerprintSegmentProvider } from '@ValenceServer/segments/createFingerprintSegmentProvider';
 import { createCreditsSegmentProvider } from '@ValenceServer/segments/createCreditsSegmentProvider';
+import { createChapterSegmentProvider } from '@ValenceServer/segments/createChapterSegmentProvider';
 import { createThreadedAudioMatcher } from '@ValenceServer/segments/createThreadedAudioMatcher';
 import { createSidecarSubtitleService } from '@ValenceServer/subtitles/createSidecarSubtitleService';
 import { createDatabaseProfileService } from '@ValenceServer/profiles/createDatabaseProfileService';
@@ -500,6 +501,7 @@ import {
   FetchLogosJobSchema,
   DETECT_SEGMENTS_JOB,
   DETECTED_CREDITS_MARK,
+  READ_CHAPTERS_MARK,
   DetectSegmentsJobSchema,
   CLEAR_LIBRARY_PARTS_JOB,
   ClearLibraryPartsJobSchema,
@@ -2125,22 +2127,36 @@ const keepMakingMixes = (): void => {
 setTimeout(keepMakingMixes, MIXES_MADE_AFTER_MS);
 
 /**
- * Finds intros, outros and recaps across a library's already-scanned files by fingerprinting their
- * audio and looking for stretches every episode of a season shares. Runs against what has been
- * scanned rather than as part of a scan, since it compares episodes against each other and so needs
- * them all present.
+ * Finds intros, outros and recaps across a library's already-scanned files from their named
+ * chapters and, unless only chapters are asked for, by listening for what each season shares.
  *
  * @param libraryId - The library to work through.
  * @param jobId - The job to report progress against.
+ * @param isChaptersOnly - Whether only the chapters are read, as after a film library's scan.
  */
-const runDetectSegments = async (libraryId: string, jobId: string): Promise<void> => {
+const runDetectSegments = async (
+  libraryId: string,
+  jobId: string,
+  isChaptersOnly: boolean,
+): Promise<void> => {
   const marked = await detectLibrarySegments({
     correlationId: jobId,
     libraryId,
+    chapterProviders: [createChapterSegmentProvider()],
     providers: segmentProviders,
     creditProviders: creditProviders,
+    isChaptersOnly,
     segments: segmentService,
     listCandidates: async (id) => {
+      const chaptersRead = new Set(
+        (
+          await db
+            .select({ mediaId: mediaItemJob.mediaItemId })
+            .from(mediaItemJob)
+            .innerJoin(mediaItem, eq(mediaItem.id, mediaItemJob.mediaItemId))
+            .where(and(eq(mediaItem.libraryId, id), eq(mediaItemJob.kind, READ_CHAPTERS_MARK)))
+        ).map((row) => row.mediaId),
+      );
       const creditsLookedFor = new Set(
         (
           await db
@@ -2182,6 +2198,7 @@ const runDetectSegments = async (libraryId: string, jobId: string): Promise<void
         isExtra: row.extraKind !== null,
         isComplete: row.completedAt !== null,
         isCreditsComplete: creditsLookedFor.has(row.mediaId),
+        isChaptersRead: chaptersRead.has(row.mediaId),
         probe: {
           container: row.container,
           durationSeconds: row.durationSeconds,
@@ -2193,6 +2210,7 @@ const runDetectSegments = async (libraryId: string, jobId: string): Promise<void
         },
       }));
     },
+    markChaptersRead: (mediaId) => markJobComplete(db, mediaId, READ_CHAPTERS_MARK),
     markComplete: (mediaId) => markJobComplete(db, mediaId, DETECT_SEGMENTS_JOB),
     markCreditsComplete: (mediaId) => markJobComplete(db, mediaId, DETECTED_CREDITS_MARK),
     onProblem: (provider, reason) => {
@@ -3552,7 +3570,7 @@ const jobs = createJobQueue({
         }
 
         await runLibraryWork(DETECT_SEGMENTS_JOB, parsed.data.libraryId, payload, () =>
-          runDetectSegments(parsed.data.libraryId, jobId),
+          runDetectSegments(parsed.data.libraryId, jobId, parsed.data.isChaptersOnly === true),
         );
       },
       [NARROW_ARTWORK_JOB]: async (jobId) => {

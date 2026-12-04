@@ -162,6 +162,7 @@ const COUNTED_KEYS = [
   'screens.adminArea.runLibraryJobDialog.actionOnCountLibraries',
   'screens.adminArea.runLibraryJobDialog.runOnCountLibraries',
   'screens.adminArea.sharesPanel.count.endsInCountDays',
+  'screens.adminArea.skipMarkers.savedOnEpisodes',
   'screens.adminArea.titleDetails.count.savedChanges',
   'screens.adminArea.titlePage.askerStrip.countMorePeopleWantIt',
   'screens.adminArea.titlePage.askerStrip.countPeopleWantThis',

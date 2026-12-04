@@ -12,6 +12,7 @@ type ProfileRequest = {
   discordPresence?: DiscordPresence;
   prefersBestCopy?: boolean;
   showsSeasonalRows?: boolean;
+  skipsIntros?: boolean;
   language?: Language | null;
 };
 

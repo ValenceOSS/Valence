@@ -3,21 +3,33 @@ import type { Said } from '@ValenceI18n/SaidSchema';
 import { resolveSegments } from './SegmentProvider';
 import type { SegmentCandidate, SegmentProvider } from './SegmentProvider';
 import type { SegmentService } from './SegmentService';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
+import type { HeldSegment } from './HeldSegment';
+import type { SegmentOrigin } from '@ValenceContracts/schemas/SegmentMarker';
+
+type Phase = {
+  asking: SegmentProvider[];
+  mark: ((mediaId: string) => Promise<void>) | undefined;
+  groups: GroupedCandidate[][];
+  rereads?: SegmentOrigin;
+};
 
 type GroupedCandidate = SegmentCandidate & {
   seriesId: string | null;
   seasonNumber: number | null;
   isExtra?: boolean;
+  isChaptersRead?: boolean;
 };
 
 type DetectLibrarySegmentsOptions = {
   libraryId: string;
   correlationId?: string;
+  chapterProviders?: SegmentProvider[];
   providers: SegmentProvider[];
   creditProviders?: SegmentProvider[];
+  isChaptersOnly?: boolean;
   segments: SegmentService;
   listCandidates: (libraryId: string) => Promise<GroupedCandidate[]>;
+  markChaptersRead?: (mediaId: string) => Promise<void>;
   markComplete: (mediaId: string) => Promise<void>;
   markCreditsComplete?: (mediaId: string) => Promise<void>;
   onProblem?: (provider: string, reason: Said) => void;
@@ -62,34 +74,31 @@ const groupForCredits = (candidates: GroupedCandidate[]): GroupedCandidate[][] =
 ];
 
 /**
- * Keeps what somebody marked or another server told Valence beside what detection just found,
- * replacing only what detection found before, and never adding a stretch of a kind already marked
- * by other means.
+ * Puts what detection just found beside everything else kept for an item, each found stretch
+ * replacing only the one found the same way before, so a marker set by hand or imported is never
+ * touched and comes second to nothing detection does.
  *
- * @param existing - The item's segments now.
+ * @param existing - The item's stretches now.
  * @param detected - What detection found.
- * @returns The segments to keep.
+ * @returns The stretches to keep.
  */
 const mergeDetected = (
-  existing: readonly MediaSegment[],
-  detected: readonly MediaSegment[],
-): MediaSegment[] => {
-  const found = new Set(detected.map((segment) => segment.kind));
-  const marked = new Set(
-    existing.filter((segment) => segment.source !== 'fingerprint').map((segment) => segment.kind),
-  );
+  existing: readonly HeldSegment[],
+  detected: readonly HeldSegment[],
+): HeldSegment[] => {
+  const found = new Set(detected.map((segment) => `${segment.kind}:${segment.source}`));
 
   return [
-    ...existing.filter((segment) => segment.source !== 'fingerprint' || !found.has(segment.kind)),
-    ...detected.filter((segment) => !marked.has(segment.kind)),
+    ...existing.filter((segment) => !found.has(`${segment.kind}:${segment.source}`)),
+    ...detected,
   ];
 };
 
 /**
- * Finds and records the intros, recaps and credits across a library: intros by listening to the
- * episodes of each season, credits in every season and film. Each is done once per item and marked
- * so, apart, so a library whose intros were found long ago still has its credits looked for.
- * Reports progress as it goes, since reading a season is minutes of work.
+ * Finds and records the intros, recaps and credits across a library — from every file's named
+ * chapters, then intros by listening to each season and credits in every season and film — each
+ * done once per item and marked so apart, a file read again keeping only what its chapters name
+ * now, and reporting progress as it goes.
  *
  * @param options - The library to work through, the providers to ask, where to record what is
  *   found, and where to report progress.
@@ -98,10 +107,13 @@ const mergeDetected = (
 const detectLibrarySegments = async ({
   libraryId,
   correlationId,
+  chapterProviders = [],
   providers,
   creditProviders = [],
+  isChaptersOnly = false,
   segments,
   listCandidates,
+  markChaptersRead,
   markComplete,
   markCreditsComplete,
   onProblem,
@@ -109,25 +121,41 @@ const detectLibrarySegments = async ({
   isCancelled,
 }: DetectLibrarySegmentsOptions): Promise<number> => {
   const candidates = await listCandidates(libraryId);
-  const phases = [
+  const looked: Phase[] = [
     {
-      asking: providers,
-      mark: markComplete,
-      groups: [...groupBySeason(candidates).values()].filter((group) =>
-        group.some((candidate) => !candidate.isComplete),
-      ),
-    },
-    {
-      asking: creditProviders,
-      mark: markCreditsComplete,
+      asking: chapterProviders,
+      mark: markChaptersRead,
+      rereads: 'chapter',
       groups:
-        creditProviders.length === 0
+        chapterProviders.length === 0
           ? []
-          : groupForCredits(candidates).filter((group) =>
-              group.some((candidate) => !candidate.isCreditsComplete),
-            ),
+          : candidates
+              .filter((one) => one.isExtra !== true && one.isChaptersRead !== true)
+              .map((one) => [one]),
     },
   ];
+  const phases: Phase[] = isChaptersOnly
+    ? looked
+    : [
+        ...looked,
+        {
+          asking: providers,
+          mark: markComplete,
+          groups: [...groupBySeason(candidates).values()].filter((group) =>
+            group.some((candidate) => !candidate.isComplete),
+          ),
+        },
+        {
+          asking: creditProviders,
+          mark: markCreditsComplete,
+          groups:
+            creditProviders.length === 0
+              ? []
+              : groupForCredits(candidates).filter((group) =>
+                  group.some((candidate) => !candidate.isCreditsComplete),
+                ),
+        },
+      ];
   const total = phases.reduce(
     (sum, phase) => sum + phase.groups.reduce((count, group) => count + group.length, 0),
     0,
@@ -137,7 +165,7 @@ const detectLibrarySegments = async ({
 
   onProgress?.(processed, total);
 
-  for (const { asking, mark, groups } of phases) {
+  for (const { asking, mark, groups, rereads } of phases) {
     for (const group of groups) {
       if (isCancelled?.() === true) {
         return marked.size;
@@ -156,9 +184,26 @@ const detectLibrarySegments = async ({
         correlationId,
       );
 
-      for (const [mediaId, detected] of found) {
-        await segments.replace(mediaId, mergeDetected(await segments.list(mediaId), detected));
-        marked.add(mediaId);
+      for (const { mediaId } of group) {
+        const detected = found.get(mediaId);
+        const isReread = wasAsked && rereads !== undefined;
+
+        if (detected === undefined && !isReread) {
+          continue;
+        }
+
+        const held = await segments.held(mediaId);
+        const kept = isReread ? held.filter((one) => one.source !== rereads) : held;
+
+        if (detected === undefined && kept.length === held.length) {
+          continue;
+        }
+
+        await segments.replace(mediaId, mergeDetected(kept, detected ?? []));
+
+        if (detected !== undefined) {
+          marked.add(mediaId);
+        }
       }
 
       if (wasAsked && mark !== undefined) {

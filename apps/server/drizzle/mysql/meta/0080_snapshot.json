@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "7457ee31-0945-4ea0-9503-198d32b8a70a",
+  "id": "d11e9892-c077-4829-9e57-b0a868957f1f",
   "prevId": "85f814c7-43ad-4960-84ed-92e9ceff0cd3",
   "tables": {
     "account": {
@@ -4595,21 +4595,6 @@
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
-        },
-        "adult": {
-          "name": "adult",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": false
-        },
-        "archiveDays": {
-          "name": "archiveDays",
-          "type": "int",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
         }
       },
       "indexes": {
@@ -4895,13 +4880,6 @@
         },
         "problem": {
           "name": "problem",
-          "type": "json",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "xtream": {
-          "name": "xtream",
           "type": "json",
           "primaryKey": false,
           "notNull": false,
@@ -13364,6 +13342,14 @@
           "notNull": true,
           "autoincrement": false,
           "default": true
+        },
+        "skipsIntros": {
+          "name": "skipsIntros",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
         },
         "language": {
           "name": "language",

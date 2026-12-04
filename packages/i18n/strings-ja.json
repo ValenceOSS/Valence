@@ -530,6 +530,11 @@
     "context": "Shown in the admin (from `logsAsText`)."
   },
   {
+    "handler": "client.admin.markSegment.theMarkerCouldNotBeSaved",
+    "text": "The marker could not be saved.",
+    "context": "Shown when the server would not save a skip marker and gave no reason."
+  },
+  {
     "handler": "client.admin.readRefusal.thatCouldNotBeDoneTry",
     "text": "処理できませんでした。しばらくしてからもう一度お試しください。",
     "context": "Shown in the admin (from `readRefusal`)."
@@ -4557,6 +4562,11 @@
     "context": "Where a title stands, on the web, the phone and the television: it is already in the server's library, for anybody in the household. Shown on request cards, search results and the discover page, in the season standing names in the requests, and in the ask page of the television app."
   },
   {
+    "handler": "common.introSkipped",
+    "text": "Intro skipped",
+    "context": "A short notice over the video player, on the web, the phone and the television, when the player jumped past an episode's intro by itself because the profile chose to skip intros automatically."
+  },
+  {
     "handler": "common.inYourLibrary",
     "text": "In your library",
     "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: a badge on a book already on the server."
@@ -8080,6 +8090,11 @@
     "context": "Button opening a title a linked Valence server already has, rather than asking for a copy here. {name} is that server."
   },
   {
+    "handler": "common.watchTheIntro",
+    "text": "Watch the intro",
+    "context": "A button beside the Intro skipped notice in the video player. Pressing it goes back to the start of the intro that was just skipped automatically."
+  },
+  {
     "handler": "common.watchTheTrailer",
     "text": "予告編を見る",
     "context": "The label of a button, used in several places, among them the askable dialog and the media detail dialog."
@@ -11005,9 +11020,9 @@
     "context": "An error the server answers with (HTTP 403) in the app on the server (from `serveSamples`)."
   },
   {
-    "handler": "error.segments.thoseMarkersCouldNotBeRead",
-    "text": "そのスキップマーカーを読み取れませんでした。各マーカーは開始より後に終わる必要があり、1つのファイルに設定できるのは最大16件です。",
-    "context": "Refusal when a file's intro, recap, credits or preview markers are set by hand with times the server can't take."
+    "handler": "error.segments.thatRunsPastTheEnd",
+    "text": "That marker runs past the end of the file.",
+    "context": "An error the server answers with (HTTP 400) when a skip marker set by hand ends after the file does."
   },
   {
     "handler": "error.server.aFolderCannotBeMovedInto",
@@ -14290,6 +14305,11 @@
     "context": "A choice of streaming format: Apple's HTTP Live Streaming. A technical name, usually left untranslated."
   },
   {
+    "handler": "screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro",
+    "text": "Jumps past an episode’s intro as it starts, wherever you watch. In a watch party, the host’s choice counts for everyone.",
+    "context": "The description under the Skip intros automatically profile setting."
+  },
+  {
     "handler": "screens.accountArea.profileSettings.keptOnThisDeviceRatherThan",
     "text": "アカウントではなくこのデバイスに保存され、すぐに適用されます。",
     "context": "The description of a setting row in the profile settings in the account area."
@@ -14338,6 +14358,11 @@
     "handler": "screens.accountArea.profileSettings.showWhatIAmPlayingOn",
     "text": "再生中の内容を Discord に表示",
     "context": "The label of a switch in the profile settings in the account area."
+  },
+  {
+    "handler": "screens.accountArea.profileSettings.skipIntrosAutomatically",
+    "text": "Skip intros automatically",
+    "context": "Profile setting, on the web, the desktop app, the phone and the television: the player jumps past an episode's intro by itself instead of offering Skip Intro."
   },
   {
     "handler": "screens.accountArea.profileSettings.streamingFormat",
@@ -26755,9 +26780,19 @@
     "context": "Example shown in the empty sign-in message field."
   },
   {
-    "handler": "screens.adminArea.skipMarkers.addAMarker",
-    "text": "マーカーを追加",
-    "context": "Button adding a skip marker to a file."
+    "handler": "screens.adminArea.skipMarkers.chapterRunsFromTo",
+    "text": "{name}, {start} to {end}",
+    "context": "A chapter in the menu filling a skip marker from it; {name} is the chapter's name, {start} and {end} times written like 1:23."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.detected",
+    "text": "Detected",
+    "context": "Badge beside a skip marker found by listening to the audio or reading the picture."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.detectionFoundStartToEnd",
+    "text": "Detection found {start} to {end}",
+    "context": "Shown under a skip marker set by hand: what detection found beneath it, which comes back if the hand-set one is cleared. {start} and {end} are times written like 1:23."
   },
   {
     "handler": "screens.adminArea.skipMarkers.endsAt",
@@ -26765,24 +26800,59 @@
     "context": "Field holding when a skip marker ends, written like 2:45."
   },
   {
+    "handler": "screens.adminArea.skipMarkers.everyEpisodeOfThisSeason",
+    "text": "Every episode of this season",
+    "context": "Checkbox setting a skip marker on every episode of the season, not only this one."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.fillFromAChapter",
+    "text": "Fill from a chapter",
+    "context": "Menu filling a skip marker's start and end from one of the file's chapters."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.forASeasonWhoseIntrosLineUp",
+    "text": "For a season whose intros or credits fall at the same times. An episode they run past the end of is left as it was.",
+    "context": "Description under the checkbox setting a skip marker on a whole season."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.fromChapters",
+    "text": "From chapters",
+    "context": "Badge beside a skip marker read from a chapter of the file named for it, such as \"Intro\" or \"End Credits\"."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.goBackToDetection",
+    "text": "Go back to detection",
+    "context": "Button forgetting a skip marker set by hand, so the player uses what detection found again."
+  },
+  {
     "handler": "screens.adminArea.skipMarkers.markersSaved",
     "text": "マーカーを保存しました",
     "context": "Notice after a file's skip markers were saved."
   },
   {
-    "handler": "screens.adminArea.skipMarkers.noMarkersYet",
-    "text": "マーカーはまだありません。",
-    "context": "What the Skip markers card says for a file with none."
+    "handler": "screens.adminArea.skipMarkers.nothingDetected",
+    "text": "Nothing detected",
+    "context": "Shown for a kind of skip marker (intro, credits, recap or preview) detection has not found in this file."
   },
   {
-    "handler": "screens.adminArea.skipMarkers.removeThisMarker",
-    "text": "このマーカーを削除",
-    "context": "Button taking one skip marker off a file."
+    "handler": "screens.adminArea.skipMarkers.runsFromTo",
+    "text": "{start} to {end}",
+    "context": "Where a skip marker runs on a film's or an episode's Files tab; {start} and {end} are times written like 1:23."
   },
   {
-    "handler": "screens.adminArea.skipMarkers.saveMarkers",
-    "text": "マーカーを保存",
-    "context": "Button saving a file's skip markers."
+    "handler": "screens.adminArea.skipMarkers.savedOnEpisodes.one",
+    "text": "Saved on {count} episode",
+    "context": "Notice after a skip marker was set on a whole season."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.savedOnEpisodes.other",
+    "text": "Saved on {count} episodes",
+    "context": "Notice after a skip marker was set on a whole season."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.setByHand",
+    "text": "Set by hand",
+    "context": "Badge beside a skip marker an administrator set by hand, which wins over whatever detection found."
   },
   {
     "handler": "screens.adminArea.skipMarkers.skipMarkers",
@@ -26795,9 +26865,9 @@
     "context": "Field holding when a skip marker starts, written like 1:23."
   },
   {
-    "handler": "screens.adminArea.skipMarkers.whatItIs",
-    "text": "マーク対象",
-    "context": "Field choosing whether a skip marker is an intro, recap, credits or preview, for a screen reader."
+    "handler": "screens.adminArea.skipMarkers.turnedOffNothingIsSkipped",
+    "text": "Turned off, nothing is skipped",
+    "context": "Shown for a skip marker an administrator turned off, so the player offers nothing to skip."
   },
   {
     "handler": "screens.adminArea.skipMarkers.whereThePlayerOffersToSkip",
