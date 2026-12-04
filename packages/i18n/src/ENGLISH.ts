@@ -670,6 +670,7 @@ const ENGLISH = {
   'common.anime': 'Anime',
   'common.anonymousStatisticsAreTurnedOffByTheEnvironment':
     'Turned off on this server by VALENCE_TELEMETRY or DO_NOT_TRACK, so nothing is sent.',
+  'common.anotherAddress': 'Another address',
   'common.any': 'Any',
   'common.anybody': 'Anyone',
   'common.anySize': 'Any size',
@@ -1152,6 +1153,7 @@ const ENGLISH = {
   'common.loading': 'Loading',
   'common.loadingTitle': 'Loading {title}',
   'common.login': 'Login',
+  'common.logoOfName': '{name}’s logo',
   'common.loose': 'Loose',
   'common.lossless': 'Lossless',
   'common.lyrics': 'Lyrics',
@@ -1688,6 +1690,7 @@ const ENGLISH = {
   'common.thatTitleCouldNotBeRead': 'Couldn’t load that title.',
   'common.thatTrackWouldNotPlay': 'Couldn’t play that track.',
   'common.theAddressNeedsToBeA': 'Enter a full http or https address.',
+  'common.theAddressYouWouldOpenIn': 'The address you’d open in a browser.',
   'common.theCalendarLinkCouldNotBeChanged': 'Couldn’t change the calendar link. Try again.',
   'common.theCalendarLinkCouldNotBeMade': 'Couldn’t create the calendar link.',
   'common.theCatalogue': 'The catalogue',
@@ -2964,8 +2967,6 @@ const ENGLISH = {
   'phone.whereIsYourValence.aServerChoice.useName': 'Use {name}',
   'phone.whereIsYourValence.nothingAnsweredAtThatAddress':
     'Couldn’t connect to a server at that address.',
-  'phone.whereIsYourValence.theAddressYouOpenItOn':
-    'Your server’s address, such as valence.example.com',
   'phone.whereIsYourValence.whereIsYourValence': 'Connect to your server',
   'requests.annas.annasArchive.aBotCheckStoodInTheWay':
     'Anna’s Archive answered with a bot check instead of results. Add your account key so Valence searches signed in.',
@@ -7694,9 +7695,7 @@ const ENGLISH = {
   'screens.collectionEditDialog.whatTheseHaveInCommon': 'What these have in common',
   'screens.colourChoice.customColour': 'Custom colour',
   'screens.confirmHiding.hideThis': 'Hide this?',
-  'screens.connectToServer.foundOnThisMachine': 'Found on this machine',
   'screens.connectToServer.lookingForIt': 'Looking for it',
-  'screens.connectToServer.theAddressYouWouldOpenIn': 'The address you’d open in a browser.',
   'screens.connectToServer.valenceAtCouldNotReachCouldNotBe':
     'Couldn’t reach Valence at {couldNotReach}. Check that the server is running.',
   'screens.decideForSomebody.allow': 'Allow',
@@ -9919,6 +9918,8 @@ const ENGLISH = {
   'server.devices.deviceRegistry.anotherDevice': 'Another device',
   'server.discovery.announceOnTheNetwork.couldNotAnnounceThisServerOn':
     'Couldn’t announce this server on the network: {message}',
+  'server.discovery.brandOnHost': '{brand} on {host}',
+  'server.discovery.nameWithItsPort': '{name} ({port})',
   'server.discovery.valenceOnHost': 'Valence on {host}',
   'server.downloads.downloadService.biggerThanTheOriginal': 'bigger than the original',
   'server.downloads.downloadService.itIsNoLongerInThe':

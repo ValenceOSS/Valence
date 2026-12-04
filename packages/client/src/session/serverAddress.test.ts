@@ -1,7 +1,14 @@
+import { APPEARANCE_KEPT_AS } from '@ValenceClient/appearance/APPEARANCE_KEPT_AS';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
+import {
+  forgetPlatform,
+  installPlatform,
+  platformInUse,
+} from '@ValenceClient/platform/installPlatform';
 import type { Platform } from '@ValenceClient/platform/Platform.types';
+import { rememberServerName } from '@ValenceClient/session/rememberServerName';
+import { recentServerNames } from '@ValenceClient/session/recentServerNames';
 import {
   RECENT_KEPT,
   recentServerAddresses,
@@ -93,5 +100,34 @@ describe('recentServerAddresses', () => {
     platform.store.write('valence.server.recent', JSON.stringify({ address: 'x' }));
 
     expect(recentServerAddresses()).toEqual([]);
+  });
+
+  it('lets go of how the last server looked once it is left, and keeps it while it is not', () => {
+    rememberServerAddress('http://localhost:8431');
+    platformInUse().store.write(APPEARANCE_KEPT_AS, '{"brand":{"name":"Xtream Test"}}');
+
+    rememberServerAddress('http://localhost:8431');
+    expect(platformInUse().store.read(APPEARANCE_KEPT_AS)).not.toBeNull();
+
+    rememberServerAddress(null);
+    expect(platformInUse().store.read(APPEARANCE_KEPT_AS)).toBeNull();
+
+    rememberServerAddress('http://localhost:8431');
+    platformInUse().store.write(APPEARANCE_KEPT_AS, '{"brand":{"name":"Xtream Test"}}');
+    rememberServerAddress('http://localhost:8433');
+    expect(platformInUse().store.read(APPEARANCE_KEPT_AS)).toBeNull();
+  });
+
+  it('lets go of the names of servers no longer among the ones used lately', () => {
+    rememberServerName('http://old.example.com', 'Old', false);
+    rememberServerAddress('http://old.example.com');
+
+    for (const port of [1, 2, 3, 4, 5]) {
+      rememberServerName(`http://new.example.com:${port.toString()}`, 'New', false);
+      rememberServerAddress(`http://new.example.com:${port.toString()}`);
+    }
+
+    expect(recentServerNames().has('http://old.example.com')).toBe(false);
+    expect(recentServerNames().get('http://new.example.com:5')).toBe('New');
   });
 });

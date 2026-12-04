@@ -2620,6 +2620,11 @@
     "context": "Shown in the setup wizard and the admin area where an environment variable forbids sending anonymous usage statistics. VALENCE_TELEMETRY and DO_NOT_TRACK are the names of environment variables and stay as they are."
   },
   {
+    "handler": "common.anotherAddress",
+    "text": "Altă adresă",
+    "context": "The choice, below the servers offered for picking, that opens the box to type a server's address, on the desktop, the phone and the television."
+  },
+  {
     "handler": "common.any",
     "text": "Oricare",
     "context": "The name, used in the starter profiles in the profiles in the requests service and in the indexer catalogue dialog in the admin area."
@@ -5207,6 +5212,11 @@
     "context": "The label of a form field, used in the download client dialog in the admin area and in the profile gate."
   },
   {
+    "handler": "common.logoOfName",
+    "text": "Sigla {name}",
+    "context": "What a server's logo beside its name, where its server is chosen on the phone or television, is read out as. {name} is filled in by the app."
+  },
+  {
     "handler": "common.loose",
     "text": "Larg",
     "context": "Shown, used in the text reader in the reader of the phone app and in the text reader."
@@ -7783,6 +7793,11 @@
     "handler": "common.theAddressNeedsToBeA",
     "text": "Introdu o adresă http sau https completă.",
     "context": "The problem, used in the download client dialog (from `readDownloadClientForm`) and in the indexer dialog (from `readIndexerForm`)."
+  },
+  {
+    "handler": "common.theAddressYouWouldOpenIn",
+    "text": "Adresa pe care ai deschide-o într-un browser.",
+    "context": "Text shown in the connect to server."
   },
   {
     "handler": "common.theCalendarLinkCouldNotBeChanged",
@@ -12868,11 +12883,6 @@
     "handler": "phone.whereIsYourValence.nothingAnsweredAtThatAddress",
     "text": "Nu s-a putut conecta la un server de la această adresă.",
     "context": "Shown in the where is your valence of the phone app."
-  },
-  {
-    "handler": "phone.whereIsYourValence.theAddressYouOpenItOn",
-    "text": "Adresa serverului tău, de exemplu valence.example.com",
-    "context": "Text shown in the where is your valence of the phone app."
   },
   {
     "handler": "phone.whereIsYourValence.whereIsYourValence",
@@ -31315,19 +31325,9 @@
     "context": "Shown in the confirm hiding."
   },
   {
-    "handler": "screens.connectToServer.foundOnThisMachine",
-    "text": "Găsite pe acest calculator",
-    "context": "The title of a server choices in the connect to server."
-  },
-  {
     "handler": "screens.connectToServer.lookingForIt",
     "text": "Se caută",
     "context": "Shown in the connect to server."
-  },
-  {
-    "handler": "screens.connectToServer.theAddressYouWouldOpenIn",
-    "text": "Adresa pe care ai deschide-o într-un browser.",
-    "context": "Text shown in the connect to server."
   },
   {
     "handler": "screens.connectToServer.valenceAtCouldNotReachCouldNotBe",
@@ -40478,6 +40478,16 @@
     "handler": "server.discovery.announceOnTheNetwork.couldNotAnnounceThisServerOn",
     "text": "Nu s-a putut anunța acest server în rețea: {message}",
     "context": "Shown in the discovery on the server (from `announceOnTheNetwork`). {message} is filled in by the app."
+  },
+  {
+    "handler": "server.discovery.brandOnHost",
+    "text": "{brand} on {host}",
+    "context": "The name a Valence server announces on the local network where it was given a brand name, for the apps to offer when choosing a server. {brand} is the brand name the operator chose, such as \"Home Cinema\"; {host} is the machine's name."
+  },
+  {
+    "handler": "server.discovery.nameWithItsPort",
+    "text": "{name} ({port})",
+    "context": "The name a Valence server announces on the local network when it listens on a port other than the usual 8420, so two servers on one machine can both be found. {name} is the server's name on the network, such as \"Valence on studio\"; {port} is the port number."
   },
   {
     "handler": "server.discovery.valenceOnHost",

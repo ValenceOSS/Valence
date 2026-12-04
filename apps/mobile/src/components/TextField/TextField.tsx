@@ -91,6 +91,9 @@ const whatItFills = (
  * @param isOffScreen - Whether it is kept out of sight, for the account name a password belongs
  *   to on a screen that only asks for the password, so a saved password has a name to be saved
  *   under.
+ * @param hasFocusOnMount - Whether it takes the keyboard as it appears, for a field somebody asked
+ *   to see.
+ * @param hint - A line under it saying what goes in it, read out with it.
  */
 const TextField = ({
   label,
@@ -105,6 +108,8 @@ const TextField = ({
   isBare = false,
   fills,
   isOffScreen = false,
+  hasFocusOnMount = false,
+  hint,
 }: TextFieldProps) => {
   const holds = whatItFills(fills, keyboard, isSecret);
   const colours = useTheColours();
@@ -117,6 +122,8 @@ const TextField = ({
   const typing = (
     <TextInput
       accessibilityLabel={label}
+      {...(hint === undefined ? {} : { accessibilityHint: hint })}
+      autoFocus={hasFocusOnMount}
       autoCapitalize="none"
       autoCorrect={false}
       keyboardType={keyboard === 'url' ? 'url' : keyboard === 'code' ? 'number-pad' : 'default'}
@@ -177,6 +184,11 @@ const TextField = ({
         {label}
       </Words>
       {boxed}
+      {hint === undefined ? null : (
+        <Words size="small" tone="muted">
+          {hint}
+        </Words>
+      )}
     </View>
   );
 };

@@ -1,7 +1,12 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { rememberServerName } from '@ValenceClient/session/rememberServerName';
 import { ConnectToServer } from './ConnectToServer';
+
+vi.mock('@ValenceClient/session/readServerBrand', () => ({
+  readServerBrand: () => Promise.resolve(null),
+}));
 
 const shown = (reach: (address: string) => Promise<boolean>) => {
   const onConnected = vi.fn();
@@ -181,13 +186,50 @@ describe('what it found on this machine', () => {
   it('offers nothing where nothing was found, rather than an empty heading', () => {
     render(<ConnectToServer onConnected={vi.fn()} />);
 
-    expect(screen.queryByText('Found on this machine')).not.toBeInTheDocument();
+    expect(screen.queryByText('Found on your network')).not.toBeInTheDocument();
   });
 
-  it('still lets somebody give an address of their own', () => {
+  it('still lets somebody give an address of their own, once they ask to', async () => {
     render(<ConnectToServer onConnected={vi.fn()} found={['http://localhost:8420']} />);
 
+    expect(screen.queryByLabelText('Server address')).not.toBeInTheDocument();
+    expect(screen.queryByText('The address you’d open in a browser.')).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Another address' }));
+
+    const field = await screen.findByLabelText('Server address');
+
+    expect(field).toHaveFocus();
+    expect(field).toHaveAccessibleDescription('The address you’d open in a browser.');
+  });
+
+  it('keeps the box open once somebody has typed in it, even after a server turns up', async () => {
+    const { rerender } = render(<ConnectToServer onConnected={vi.fn()} />);
+
+    await userEvent.type(screen.getByLabelText('Server address'), 'valence.home');
+    rerender(<ConnectToServer onConnected={vi.fn()} found={['http://localhost:8420']} />);
+    await userEvent.clear(screen.getByLabelText('Server address'));
+
     expect(screen.getByLabelText('Server address')).toBeInTheDocument();
+  });
+
+  it('shows the box at once where there is nothing to choose, or an address to correct', () => {
+    const { unmount } = render(<ConnectToServer onConnected={vi.fn()} />);
+
+    expect(screen.getByLabelText('Server address')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Another address' })).not.toBeInTheDocument();
+    unmount();
+
+    render(
+      <ConnectToServer
+        onConnected={vi.fn()}
+        found={['http://localhost:8420']}
+        startWith="valence.example.com"
+        couldNotReach="valence.example.com"
+      />,
+    );
+
+    expect(screen.getByLabelText('Server address')).toHaveValue('valence.example.com');
   });
 });
 
@@ -215,7 +257,7 @@ describe('what it heard on the network', () => {
     expect(reach).not.toHaveBeenCalled();
   });
 
-  it('keeps it apart from the one on this machine', () => {
+  it('lists it with the one on this machine, which comes first, under one heading', () => {
     render(
       <ConnectToServer
         onConnected={vi.fn()}
@@ -224,9 +266,36 @@ describe('what it heard on the network', () => {
       />,
     );
 
-    expect(screen.getByRole('region', { name: 'Found on this machine' })).not.toHaveTextContent(
-      'media-box',
+    const found = screen.getByRole('region', { name: 'Found on your network' });
+
+    expect(found).toHaveTextContent(/localhost:8420.*Valence on media-box/u);
+    expect(screen.getAllByRole('region')).toHaveLength(1);
+  });
+});
+
+describe('how it is laid out', () => {
+  it('splits what it found from what was used before only where there are both', () => {
+    const both = render(
+      <ConnectToServer
+        onConnected={vi.fn()}
+        found={['http://localhost:8420']}
+        recent={['https://demo.getvalence.app']}
+      />,
     );
+
+    expect(screen.getByRole('separator')).toBeInTheDocument();
+    both.unmount();
+
+    const alone = render(
+      <ConnectToServer onConnected={vi.fn()} found={['http://localhost:8420']} />,
+    );
+
+    expect(screen.queryByRole('separator')).not.toBeInTheDocument();
+    alone.unmount();
+
+    render(<ConnectToServer onConnected={vi.fn()} recent={['https://demo.getvalence.app']} />);
+
+    expect(screen.queryByRole('separator')).not.toBeInTheDocument();
   });
 });
 
@@ -237,6 +306,77 @@ describe('what it was pointed at before', () => {
     expect(screen.getByRole('region', { name: 'Recently used' })).toHaveTextContent(
       'demo.getvalence.app',
     );
+  });
+
+  it('offers one by the name it was known by, its address beneath, and Valence for one unbranded', () => {
+    rememberServerName('http://192.168.1.36:8433', 'Home Cinema on studio', true);
+    rememberServerName('http://localhost:8431', null, false);
+
+    render(
+      <ConnectToServer
+        onConnected={vi.fn()}
+        recent={['http://192.168.1.36:8433', 'http://localhost:8431']}
+      />,
+    );
+
+    const recent = screen.getByRole('region', { name: 'Recently used' });
+
+    expect(recent).toHaveTextContent('Home Cinema on studio192.168.1.36:8433');
+    expect(recent).toHaveTextContent('Valence');
+    expect(recent).toHaveTextContent('localhost:8431');
+  });
+
+  it('draws each server’s sign-in picture behind its own choice, and none for one without', async () => {
+    render(
+      <ConnectToServer
+        onConnected={vi.fn()}
+        recent={['http://localhost:8431', 'http://localhost:8433']}
+        readBackdrop={(address) =>
+          Promise.resolve(address.endsWith('8431') ? `${address}/picture` : null)
+        }
+      />,
+    );
+
+    const withOne = screen.getByRole('button', { name: 'localhost:8431' });
+
+    await waitFor(() => {
+      expect(withOne.querySelector('[data-backdrop]')).toHaveAttribute(
+        'data-backdrop',
+        'http://localhost:8431/picture',
+      );
+    });
+    expect(
+      screen.getByRole('button', { name: 'localhost:8433' }).querySelector('[data-backdrop]'),
+    ).toBeNull();
+  });
+
+  it('keeps a brand whole that happens to end in its port', () => {
+    rememberServerName('http://studio:8433', 'Cinema (8433)', false);
+
+    render(<ConnectToServer onConnected={vi.fn()} recent={['http://studio:8433']} />);
+
+    expect(screen.getByRole('region', { name: 'Recently used' })).toHaveTextContent(
+      'Cinema (8433)studio:8433',
+    );
+  });
+
+  it('names a server found on this machine by its brand, with its logo, once it answers', async () => {
+    render(
+      <ConnectToServer
+        onConnected={vi.fn()}
+        found={['http://localhost:8433']}
+        readBrand={() =>
+          Promise.resolve({ name: 'Home Cinema', logo: 'data:image/png;base64,cG5n' })
+        }
+      />,
+    );
+
+    const found = screen.getByRole('region', { name: 'Found on your network' });
+
+    await waitFor(() => {
+      expect(found).toHaveTextContent('Home Cinemalocalhost:8433');
+    });
+    expect(screen.getByRole('img', { name: 'Home Cinema’s logo' })).toBeInTheDocument();
   });
 
   it('tries one when pressed, since it may not have answered in a while', async () => {

@@ -78,6 +78,13 @@ describe('letGoOfTheProfile', () => {
     expect(whoIsListening()).toBeNull();
   });
 
+  it('leaves whoever is listening by then where it is no longer wanted', async () => {
+    listenAs('dan');
+    await letGoOfTheProfile(3000, () => false);
+
+    expect(whoIsListening()).toBe('dan');
+  });
+
   it('forgets the television this device was the remote for', async () => {
     controlDevice({ clientId: 'tv', label: 'Living room' });
     await letGoOfTheProfile();

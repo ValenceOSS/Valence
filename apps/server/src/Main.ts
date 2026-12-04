@@ -6172,6 +6172,51 @@ const titleMetadataService = createTitleMetadataService({
   },
 });
 
+const onTheNetwork: {
+  stop: ((done?: () => void) => void) | null;
+  port: number | null;
+  brand: string | null;
+  isChanging: boolean;
+  renamedTo: { name: string | null } | null;
+} = { stop: null, port: null, brand: null, isChanging: false, renamedTo: null };
+
+/**
+ * Announces this server on the local network under its brand, saying goodbye under the name it
+ * had first where it was already announced, so a renamed server is offered by its new name at once.
+ * A rename that comes while the goodbye is still being said only changes the name the next
+ * announcement uses, so the old one is never said goodbye to twice.
+ *
+ * @param port - Where the server listens.
+ * @param brand - The name it was given in place of Valence, where it was given one.
+ */
+const announceAs = (port: number, brand: string | null): void => {
+  onTheNetwork.port = port;
+  onTheNetwork.brand = brand;
+
+  if (onTheNetwork.isChanging) {
+    return;
+  }
+
+  const announce = () => {
+    onTheNetwork.isChanging = false;
+    onTheNetwork.stop = announceOnTheNetwork(
+      port,
+      (message) => {
+        log.warn('server', message);
+      },
+      undefined,
+      onTheNetwork.brand,
+    );
+  };
+
+  if (onTheNetwork.stop === null) {
+    announce();
+  } else {
+    onTheNetwork.isChanging = true;
+    onTheNetwork.stop(announce);
+  }
+};
+
 const app = createApp({
   stringsFolder: fileURLToPath(new URL('../../../packages/i18n', import.meta.url)),
   serverFolders,
@@ -6367,6 +6412,13 @@ const app = createApp({
   households: householdService,
   splashscreen,
   brandLogo,
+  onBrandRenamed: (name) => {
+    if (onTheNetwork.port === null) {
+      onTheNetwork.renamedTo = { name };
+    } else {
+      announceAs(onTheNetwork.port, name);
+    }
+  },
   unlockSecret: `${env.BETTER_AUTH_SECRET}:library-locks`,
   books: createLinkedBooks(bookService, db, linkedAsker),
   titleList: titleListService,
@@ -7611,13 +7663,31 @@ const server = serve(serving, (info) => {
   log.info('server', `Media service dialled at ${env.TRANSCODER_URL}`);
 
   if (env.ANNOUNCE_ON_NETWORK) {
-    stopAnnouncingOnExit(
-      announceOnTheNetwork(info.port, (message) => {
-        log.warn('server', message);
-      }),
-    );
+    void settings
+      .read()
+      .then(({ brand }) => brand.name)
+      .catch((error: Error) => {
+        log.warn(
+          'server',
+          `The brand could not be read for the network announcement, so it says Valence: ${String(error)}`,
+        );
 
-    log.info('server', 'Announced on the local network, for clients there to find');
+        return null;
+      })
+      .then((brand) => {
+        announceAs(
+          info.port,
+          onTheNetwork.renamedTo === null ? brand : onTheNetwork.renamedTo.name,
+        );
+        log.info('server', 'Announced on the local network, for clients there to find');
+      });
+    stopAnnouncingOnExit((done) => {
+      if (onTheNetwork.stop === null) {
+        done();
+      } else {
+        onTheNetwork.stop(done);
+      }
+    });
   }
 });
 

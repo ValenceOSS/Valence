@@ -13,10 +13,18 @@ const WAITS_AT_MOST_MS = 3000;
  * server slow to answer holds things up for a few seconds at most, since somebody signing out has
  * walked away whether or not their place was kept.
  *
+ * Somebody leaving for another server may be signed in there by the time their place is saved, and
+ * whoever is listening by then is the new server's, so it is only left as nobody while it is still
+ * wanted.
+ *
  * @param waitsAtMostMs - How long to wait for their place to be saved.
+ * @param isStillWanted - Whether to go on, asked once their place is saved or the wait is over.
  * @returns Once their place is saved, could not be, or took too long.
  */
-const letGoOfTheProfile = async (waitsAtMostMs = WAITS_AT_MOST_MS): Promise<void> => {
+const letGoOfTheProfile = async (
+  waitsAtMostMs = WAITS_AT_MOST_MS,
+  isStillWanted: () => boolean = () => true,
+): Promise<void> => {
   forgetTheControlledDevice();
   profileLetGo.tell();
 
@@ -29,7 +37,10 @@ const letGoOfTheProfile = async (waitsAtMostMs = WAITS_AT_MOST_MS): Promise<void
     }),
   ]);
   clearTimeout(timer);
-  listenAs(null);
+
+  if (isStillWanted()) {
+    listenAs(null);
+  }
 };
 
 export { letGoOfTheProfile };
