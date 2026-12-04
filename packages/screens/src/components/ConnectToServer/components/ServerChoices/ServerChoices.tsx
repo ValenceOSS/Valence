@@ -1,5 +1,5 @@
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
+import { ServerChoice } from './components/ServerChoice/ServerChoice';
 import { revealTransition, revealVariants } from '@ValenceUI/animations/reveal';
 import type { ServerChoicesProps } from './ServerChoices.types';
 
@@ -12,7 +12,8 @@ import type { ServerChoicesProps } from './ServerChoices.types';
  * so an empty heading never sits above the box.
  *
  * @param title - Where these came from.
- * @param choices - What to offer, each with what to call it and, where it helps, where it is.
+ * @param choices - What to offer, each with what to call it, where it helps where it is, and its
+ *   logo.
  * @param onChoose - Told the address pressed.
  * @param isDisabled - Whether pressing is held off, while an address is already being tried.
  */
@@ -28,28 +29,17 @@ const ServerChoices = ({ title, choices, onChoose, isDisabled = false }: ServerC
       aria-label={title}
       variants={revealVariants(prefersReducedMotion)}
       transition={revealTransition(prefersReducedMotion)}
-      className="flex w-full max-w-sm flex-col items-center gap-3"
+      className="flex w-full max-w-sm flex-col gap-2"
     >
-      <p className="text-sm text-text-muted">{title}</p>
+      <p className="px-1 text-sm text-text-muted">{title}</p>
 
       {choices.map((choice) => (
-        <Button
+        <ServerChoice
           key={choice.address}
-          type="button"
-          variant="secondary"
-          size="lg"
-          className="w-full"
-          disabled={isDisabled}
-          onClick={() => {
-            onChoose(choice.address);
-          }}
-        >
-          <span className="truncate">{choice.label}</span>
-
-          {choice.detail === undefined ? null : (
-            <span className="truncate text-text-muted">{choice.detail}</span>
-          )}
-        </Button>
+          choice={choice}
+          onChoose={onChoose}
+          isDisabled={isDisabled}
+        />
       ))}
     </motion.section>
   );

@@ -8,7 +8,6 @@ import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemote
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
 import type { AServerChoiceProps } from './AServerChoice.types';
 import { say } from '@ValenceI18n/say';
 
@@ -32,7 +31,7 @@ const styles = StyleSheet.create({
 /**
  * One Valence to choose, as the desktop lists the ones it found on the network and the ones it has
  * used before: its logo, what it is called and the address it answers on, pressed to use it. Where
- * it is called by its address, the address is not said twice, nor is the port it announced. One with no logo, or whose logo
+ * it is called by its address, the address is not said twice. One with no logo, or whose logo
  * cannot be read, shows Valence's layers.
  *
  * @param name - What it is called.
@@ -40,9 +39,8 @@ const styles = StyleSheet.create({
  * @param logo - Where its logo is, or nothing where it has none or has not said.
  * @param onChoose - Told its address.
  */
-const AServerChoice = ({ name: called, address, logo, onChoose }: AServerChoiceProps) => {
+const AServerChoice = ({ name, address, logo, onChoose }: AServerChoiceProps) => {
   const colours = useTheColours();
-  const name = nameWithoutItsPort(called, address);
   const shown = address.replace(/^https?:\/\//u, '');
   const [missing, setMissing] = useState<string | null>(null);
 

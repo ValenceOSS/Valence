@@ -12,6 +12,7 @@ import { TextField } from '@ValenceMobile/components/TextField/TextField';
 import { AServerChoice } from '@ValenceMobile/components/WhereIsYourValence/components/AServerChoice/AServerChoice';
 import { recentServerAddresses } from '@ValenceClient/session/serverAddress';
 import { useServerBrands } from '@ValenceClient/session/useServerBrands';
+import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
 import { nameTheChosenServer } from '@ValenceClient/session/nameTheChosenServer';
 import { useNearbyValences } from '@ValenceMobile/hooks/useNearbyValences';
 import { Words } from '@ValenceMobile/components/Words/Words';
@@ -61,7 +62,7 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
   const [recent] = useState(recentServerAddresses);
   const offered = new Set(nearby.map((one) => one.address));
   const usedBefore = recent.filter((address) => !offered.has(address));
-  const { names, logos } = useServerBrands([...offered, ...usedBefore]);
+  const { names, brands } = useServerBrands([...offered, ...usedBefore]);
 
   const choose = (address: string) => {
     nameTheChosenServer(address, nearby);
@@ -130,9 +131,9 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
               {nearby.map((found) => (
                 <AServerChoice
                   key={found.address}
-                  name={found.name}
+                  name={nameWithoutItsPort(found.name, found.address)}
                   address={found.address}
-                  logo={logos.get(found.address) ?? null}
+                  logo={brands.get(found.address)?.logo ?? null}
                   onChoose={choose}
                 />
               ))}
@@ -156,7 +157,7 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
                       : address.replace(/^https?:\/\//u, '')
                   }
                   address={address}
-                  logo={logos.get(address) ?? null}
+                  logo={brands.get(address)?.logo ?? null}
                   onChoose={(chosen) => {
                     setTyped(chosen);
                     tryIt(chosen);

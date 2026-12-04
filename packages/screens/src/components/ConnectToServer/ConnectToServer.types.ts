@@ -1,3 +1,4 @@
+import type { ServerBrand } from '@ValenceClient/session/ServerBrand';
 import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
 
 type ConnectToServerProps = {
@@ -8,7 +9,7 @@ type ConnectToServerProps = {
   found?: readonly string[];
   nearby?: readonly NearbyValence[];
   recent?: readonly string[];
-  recentNames?: ReadonlyMap<string, string | null>;
+  readBrand?: (address: string) => Promise<ServerBrand | null>;
   build?: string | null;
 };
 

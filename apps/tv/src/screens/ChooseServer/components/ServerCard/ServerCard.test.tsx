@@ -85,4 +85,3 @@ describe('ServerCard', () => {
     expect(drawn.queryByLabelText('Valence')).toBeNull();
   });
 });
-

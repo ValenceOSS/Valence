@@ -20,7 +20,6 @@ import {
   serverAddress,
 } from '@ValenceClient/session/serverAddress';
 import { nameTheChosenServer } from '@ValenceClient/session/nameTheChosenServer';
-import { useServerBrands } from '@ValenceClient/session/useServerBrands';
 import type { ServerBrand } from '@ValenceClient/session/ServerBrand';
 import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
 import { describeTheBuild } from '@ValenceClient/about/describeTheBuild';
@@ -34,8 +33,6 @@ import { Ban as BanIcon } from '@keyline-icons/react';
 import { say } from '@ValenceI18n/say';
 
 const router = buildRouter(say('common.valence'));
-
-const NONE: readonly string[] = [];
 
 /**
  * Asks a server for its brand through the window, which reaches servers a page cannot.
@@ -137,7 +134,6 @@ const Desktop = () => {
 
   const chosen = server === null || server === '' ? null : server;
   const isInside = chosen !== null && !isLost;
-  const { names: recentNames } = useServerBrands(isInside ? NONE : recent, brandOf);
   const isTurnedOff = useThisAppIsTurnedOff(isInside);
   const who = useQuery({ ...sessionQueries.who(), enabled: isInside });
   const inbox = useTheInbox(isInside && who.data !== null && who.data !== undefined);
@@ -180,7 +176,7 @@ const Desktop = () => {
           found={found}
           nearby={nearby}
           recent={recent}
-          recentNames={recentNames}
+          readBrand={brandOf}
           build={describeTheBuild(theBuildInfo(), null)}
           {...(window.valence.servers === undefined ? {} : { reach: window.valence.servers.reach })}
           {...(chosen === null ? {} : { startWith: chosen, couldNotReach: chosen })}

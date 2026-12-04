@@ -85,6 +85,7 @@ import { answerAboutTheScreen } from '@ValenceDesktop/main/answerAboutTheScreen'
 import { z } from 'zod';
 import { say } from '@ValenceI18n/say';
 import { readServerBrand } from '@ValenceClient/session/readServerBrand';
+import { logoAsADataAddress } from '@ValenceDesktop/main/logoAsADataAddress';
 
 const WHERE_IT_HAS_ALWAYS_BEEN = say('common.valence');
 
@@ -342,13 +343,22 @@ const start = async (): Promise<void> => {
     typeof address === 'string' ? isAValence(address, GIVE_ONE_NAMED_MILLISECONDS) : false,
   );
 
-  ipcMain.handle(WHAT_IS_IT_CALLED, async (_event, address: JsonValue) =>
-    typeof address === 'string'
-      ? readServerBrand(address, (input, init) =>
-          net.fetch(input instanceof Request ? input : input.toString(), init),
-        )
-      : null,
-  );
+  ipcMain.handle(WHAT_IS_IT_CALLED, async (_event, address: JsonValue) => {
+    if (typeof address !== 'string') {
+      return null;
+    }
+
+    const brand = await readServerBrand(address, (input, init) =>
+      net.fetch(input instanceof Request ? input : input.toString(), init),
+    );
+
+    return brand === null || brand.logo === null
+      ? brand
+      : {
+          ...brand,
+          logo: await logoAsADataAddress(brand.logo, (logo, init) => net.fetch(logo, init)),
+        };
+  });
 
   const changeServer = () => {
     const leaving = URL.parse(theServerAddress());

@@ -87,8 +87,6 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
 
   useEffect(() => listenForValences(setNearby), []);
 
-
-
   const backToTheServers = useCallback(() => {
     setIsTyping(false);
     setProblem(null);
@@ -138,7 +136,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
 
   const heard = new Set(nearby.map((one) => one.address));
   const used = recent.filter((address) => !heard.has(address));
-  const { names, logos } = useServerBrands([...heard, ...used]);
+  const { names, brands } = useServerBrands([...heard, ...used]);
 
   return (
     <View style={styles.screen}>
@@ -201,7 +199,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
                 <ServerCard
                   name={nameWithoutItsPort(one.name, one.address)}
                   address={withoutScheme(one.address)}
-                  logo={logos.get(one.address) ?? null}
+                  logo={brands.get(one.address)?.logo ?? null}
                   isAvailable
                   hasPreferredFocus={index === 0}
                   onPress={() => {
@@ -221,13 +219,13 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
                 <ServerCard
                   name={
                     names.has(address)
-                      ? nameWithoutItsPort(names.get(address) ?? say('common.valence'), address)
+                      ? (names.get(address) ?? say('common.valence'))
                       : withoutScheme(address)
                   }
                   address={
                     names.has(address) ? withoutScheme(address) : say('tv.chooseServer.usedBefore')
                   }
-                  logo={logos.get(address) ?? null}
+                  logo={brands.get(address)?.logo ?? null}
                   isDisabled={isAsking}
                   hasPreferredFocus={nearby.length === 0 && index === 0}
                   onPress={() => {

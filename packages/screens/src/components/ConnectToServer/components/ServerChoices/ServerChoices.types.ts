@@ -2,6 +2,7 @@ type ServerChoice = {
   address: string;
   label: string;
   detail?: string;
+  logo?: string | null;
 };
 
 type ServerChoicesProps = {

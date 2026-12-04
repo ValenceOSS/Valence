@@ -12,6 +12,9 @@ import { ServerChoices } from './components/ServerChoices/ServerChoices';
 import type { ConnectToServerProps } from './ConnectToServer.types';
 import { say } from '@ValenceI18n/say';
 import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
+import { readServerBrand } from '@ValenceClient/session/readServerBrand';
+import { useServerBrands } from '@ValenceClient/session/useServerBrands';
+import type { ServerChoice } from './components/ServerChoices/ServerChoices.types';
 
 /**
  * An address as somebody would say it, without the part a browser adds for them.
@@ -62,8 +65,8 @@ const withoutScheme = (address: string): string => address.replace(/^https?:\/\/
  * @param found - Servers already found on this machine, which have answered before being offered.
  * @param nearby - Servers heard on the network, which have answered before being offered.
  * @param recent - Servers this client was pointed at before, the latest first.
- * @param recentNames - What each of those is called where it is known, by the name it was heard by
- *   on the network or the brand it shows, which is offered with its address beneath.
+ * @param readBrand - How each server listed is asked for its name and logo, which a client that
+ *   cannot ask another server from the page replaces.
  * @param build - What this build is, in the one line a bug report wants.
  */
 const ConnectToServer = ({
@@ -74,7 +77,7 @@ const ConnectToServer = ({
   found = [],
   nearby = [],
   recent = [],
-  recentNames = new Map<string, string | null>(),
+  readBrand = readServerBrand,
   build = null,
 }: ConnectToServerProps) => {
   useUnderTheWindowBar();
@@ -120,6 +123,31 @@ const ConnectToServer = ({
   };
 
   const offered = new Set([...found, ...nearby.map((one) => one.address)]);
+  const usedBefore = recent.filter((address) => !offered.has(address));
+  const isFoundOffered = offered.size > 0;
+  const { names, brands } = useServerBrands([...offered, ...usedBefore], readBrand);
+
+  /**
+   * A server as it is offered: called by its brand, or by its address until it answers.
+   *
+   * @param address - Where it is.
+   * @param name - What it is called, where that is known already.
+   * @returns The choice.
+   */
+  const choiceOf = (address: string, name?: string | null): ServerChoice => {
+    const brand = brands.get(address);
+    const called = name === undefined ? brand?.name : name;
+    const isKnown = name !== undefined || brand !== undefined;
+
+    return isKnown
+      ? {
+          address,
+          label: called ?? say('common.valence'),
+          detail: withoutScheme(address),
+          logo: brand?.logo ?? null,
+        }
+      : { address, label: withoutScheme(address), logo: null };
+  };
 
   return (
     <main className="relative flex min-h-svh flex-col items-center justify-center gap-8 overflow-y-auto px-6 pb-28 pt-16">
@@ -129,7 +157,7 @@ const ConnectToServer = ({
         variants={staggerVariants}
         initial="hidden"
         animate="shown"
-        className="flex w-full max-w-xl flex-col items-center gap-8"
+        className="flex w-full max-w-4xl flex-col items-center gap-8"
       >
         <motion.span variants={revealVariants(prefersReducedMotion)} transition={arrives}>
           <Logo size={44} hasEdge isAnimated label={say('common.valence')} />
@@ -149,43 +177,47 @@ const ConnectToServer = ({
           </p>
         </motion.div>
 
-        <ServerChoices
-          title={say('screens.connectToServer.foundOnThisMachine')}
-          choices={found.map((address) => ({ address, label: withoutScheme(address) }))}
-          onChoose={onConnected}
-          isDisabled={asking}
-        />
+        <div className="flex w-full flex-col items-center gap-8 md:flex-row md:items-stretch md:justify-center md:gap-10">
+          {isFoundOffered ? (
+            <div className="flex w-full max-w-sm flex-col gap-6">
+              <ServerChoices
+                title={say('screens.connectToServer.foundOnThisMachine')}
+                choices={found.map((address) => choiceOf(address))}
+                onChoose={onConnected}
+                isDisabled={asking}
+              />
 
-        <ServerChoices
-          title={say('common.foundOnYourNetwork')}
-          choices={nearby.map((one) => ({
-            address: one.address,
-            label: nameWithoutItsPort(one.name, one.address),
-            detail: withoutScheme(one.address),
-          }))}
-          onChoose={onConnected}
-          isDisabled={asking}
-        />
+              <ServerChoices
+                title={say('common.foundOnYourNetwork')}
+                choices={nearby.map((one) =>
+                  choiceOf(one.address, nameWithoutItsPort(one.name, one.address)),
+                )}
+                onChoose={onConnected}
+                isDisabled={asking}
+              />
+            </div>
+          ) : null}
 
-        <ServerChoices
-          title={say('common.recentlyUsed')}
-          choices={recent
-            .filter((address) => !offered.has(address))
-            .map((address) =>
-              recentNames.has(address)
-                ? {
-                    address,
-                    label: nameWithoutItsPort(recentNames.get(address) ?? say('common.valence'), address),
-                    detail: withoutScheme(address),
-                  }
-                : { address, label: withoutScheme(address) },
-            )}
-          onChoose={(address) => {
-            setTyped(address);
-            void tryAddress(address);
-          }}
-          isDisabled={asking}
-        />
+          {isFoundOffered && usedBefore.length > 0 ? (
+            <div aria-hidden className="hidden w-px shrink-0 bg-[var(--surface-line)] md:block" />
+          ) : null}
+
+          {usedBefore.length > 0 ? (
+            <div className="flex w-full max-w-sm flex-col gap-6">
+              <ServerChoices
+                title={say('common.recentlyUsed')}
+                choices={usedBefore.map((address) =>
+                  choiceOf(address, names.has(address) ? (names.get(address) ?? null) : undefined),
+                )}
+                onChoose={(address) => {
+                  setTyped(address);
+                  void tryAddress(address);
+                }}
+                isDisabled={asking}
+              />
+            </div>
+          ) : null}
+        </div>
 
         <motion.form
           noValidate

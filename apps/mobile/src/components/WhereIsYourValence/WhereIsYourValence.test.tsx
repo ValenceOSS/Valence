@@ -115,7 +115,7 @@ describe('WhereIsYourValence', () => {
 
   it('offers a server used before by the name it was known by, with its address beneath', async () => {
     rememberServerAddress('http://192.168.1.36:8433');
-    rememberServerName('http://192.168.1.36:8433', 'Home Cinema on studio (8433)', true);
+    rememberServerName('http://192.168.1.36:8433', 'Home Cinema on studio', true);
 
     const drawn = await render(<WhereIsYourValence onChosen={jest.fn()} />, {
       wrapper: CacheScope,
@@ -137,6 +137,6 @@ describe('WhereIsYourValence', () => {
     await userEvent.press(drawn.getByLabelText(/Valence on studio/u));
 
     expect(onChosen).toHaveBeenCalledWith('http://192.168.1.36:8431');
-    expect(recentServerNames().get('http://192.168.1.36:8431')).toBe('Valence on studio (8431)');
+    expect(recentServerNames().get('http://192.168.1.36:8431')).toBe('Valence on studio');
   });
 });

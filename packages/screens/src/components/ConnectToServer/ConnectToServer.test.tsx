@@ -1,7 +1,12 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { rememberServerName } from '@ValenceClient/session/rememberServerName';
 import { ConnectToServer } from './ConnectToServer';
+
+vi.mock('@ValenceClient/session/readServerBrand', () => ({
+  readServerBrand: () => Promise.resolve(null),
+}));
 
 const shown = (reach: (address: string) => Promise<boolean>) => {
   const onConnected = vi.fn();
@@ -240,25 +245,50 @@ describe('what it was pointed at before', () => {
   });
 
   it('offers one by the name it was known by, its address beneath, and Valence for one unbranded', () => {
+    rememberServerName('http://192.168.1.36:8433', 'Home Cinema on studio', true);
+    rememberServerName('http://localhost:8431', null, false);
+
     render(
       <ConnectToServer
         onConnected={vi.fn()}
         recent={['http://192.168.1.36:8433', 'http://localhost:8431']}
-        recentNames={
-          new Map([
-            ['http://192.168.1.36:8433', 'Home Cinema on studio (8433)'],
-            ['http://localhost:8431', null],
-          ])
-        }
       />,
     );
 
     const recent = screen.getByRole('region', { name: 'Recently used' });
 
     expect(recent).toHaveTextContent('Home Cinema on studio192.168.1.36:8433');
-    expect(recent).toHaveTextContent('192.168.1.36:8433');
     expect(recent).toHaveTextContent('Valence');
     expect(recent).toHaveTextContent('localhost:8431');
+  });
+
+  it('keeps a brand whole that happens to end in its port', () => {
+    rememberServerName('http://studio:8433', 'Cinema (8433)', false);
+
+    render(<ConnectToServer onConnected={vi.fn()} recent={['http://studio:8433']} />);
+
+    expect(screen.getByRole('region', { name: 'Recently used' })).toHaveTextContent(
+      'Cinema (8433)studio:8433',
+    );
+  });
+
+  it('names a server found on this machine by its brand, with its logo, once it answers', async () => {
+    render(
+      <ConnectToServer
+        onConnected={vi.fn()}
+        found={['http://localhost:8433']}
+        readBrand={() =>
+          Promise.resolve({ name: 'Home Cinema', logo: 'data:image/png;base64,cG5n' })
+        }
+      />,
+    );
+
+    const found = screen.getByRole('region', { name: 'Found on this machine' });
+
+    await waitFor(() => {
+      expect(found).toHaveTextContent('Home Cinemalocalhost:8433');
+    });
+    expect(screen.getByRole('img', { name: 'Home Cinema’s logo' })).toBeInTheDocument();
   });
 
   it('tries one when pressed, since it may not have answered in a while', async () => {

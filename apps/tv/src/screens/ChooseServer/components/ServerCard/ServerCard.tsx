@@ -45,65 +45,65 @@ const ServerCard = ({
   const [missing, setMissing] = useState<string | null>(null);
 
   return (
-  <Focusable
-    label={address === null ? name : `${name}, ${address}`}
-    scale={1.06}
-    shadow={{ height: TILE.height, cornerRadius: tokens.radii.xxl }}
-    isDisabled={isDisabled}
-    hasPreferredFocus={hasPreferredFocus}
-    onPress={onPress}
-  >
-    {(isFocused) => {
-      const ink = isFocused ? tokens.colours.onWhite : tokens.colours.text;
-      const quiet = isFocused ? tokens.colours.onWhite : tokens.colours.muted;
+    <Focusable
+      label={address === null ? name : `${name}, ${address}`}
+      scale={1.06}
+      shadow={{ height: TILE.height, cornerRadius: tokens.radii.xxl }}
+      isDisabled={isDisabled}
+      hasPreferredFocus={hasPreferredFocus}
+      onPress={onPress}
+    >
+      {(isFocused) => {
+        const ink = isFocused ? tokens.colours.onWhite : tokens.colours.text;
+        const quiet = isFocused ? tokens.colours.onWhite : tokens.colours.muted;
 
-      return (
-        <View style={[styles.tile, TILE, isFocused && styles.focused]}>
-          <View style={[styles.badge, isFocused && styles.badgeFocused]}>
-            {icon === undefined ? (
-              logo === null || logo === missing ? (
-                <LayersMark
-                  width={MARK.width}
-                  height={MARK.height}
-                  ink={ink}
-                  label={say('common.valence')}
-                />
+        return (
+          <View style={[styles.tile, TILE, isFocused && styles.focused]}>
+            <View style={[styles.badge, isFocused && styles.badgeFocused]}>
+              {icon === undefined ? (
+                logo === null || logo === missing ? (
+                  <LayersMark
+                    width={MARK.width}
+                    height={MARK.height}
+                    ink={ink}
+                    label={say('common.valence')}
+                  />
+                ) : (
+                  <Image
+                    source={{ uri: logo }}
+                    style={styles.logo}
+                    contentFit="contain"
+                    accessibilityLabel={say('common.logoOfName', {
+                      name,
+                    })}
+                    onError={() => {
+                      setMissing(logo);
+                    }}
+                  />
+                )
               ) : (
-                <Image
-                  source={{ uri: logo }}
-                  style={styles.logo}
-                  contentFit="contain"
-                  accessibilityLabel={say('common.logoOfName', {
-                    name,
-                  })}
-                  onError={() => {
-                    setMissing(logo);
-                  }}
-                />
-              )
-            ) : (
-              <Icon of={icon} size={52} colour={ink} />
-            )}
-          </View>
+                <Icon of={icon} size={52} colour={ink} />
+              )}
+            </View>
 
-          <View style={styles.words}>
-            <Text numberOfLines={1} style={[styles.name, { color: ink }]}>
-              {name}
-            </Text>
+            <View style={styles.words}>
+              <Text numberOfLines={1} style={[styles.name, { color: ink }]}>
+                {name}
+              </Text>
 
-            {address === null && !isAvailable ? null : (
-              <View style={styles.detail}>
-                {isAvailable ? <View style={styles.dot} /> : null}
-                <Text numberOfLines={1} style={[styles.address, { color: quiet }]}>
-                  {address ?? say('common.available')}
-                </Text>
-              </View>
-            )}
+              {address === null && !isAvailable ? null : (
+                <View style={styles.detail}>
+                  {isAvailable ? <View style={styles.dot} /> : null}
+                  <Text numberOfLines={1} style={[styles.address, { color: quiet }]}>
+                    {address ?? say('common.available')}
+                  </Text>
+                </View>
+              )}
+            </View>
           </View>
-        </View>
-      );
-    }}
-  </Focusable>
+        );
+      }}
+    </Focusable>
   );
 };
 

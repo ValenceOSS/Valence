@@ -35,13 +35,13 @@ describe('useServerBrands', () => {
     );
 
     await waitFor(() => {
-      expect(result.current.logos.get('http://localhost:8431')).toBe(
+      expect(result.current.brands.get('http://localhost:8431')?.logo).toBe(
         'http://localhost:8431/api/brand/logo',
       );
     });
     expect(result.current.names.get('http://localhost:8431')).toBe('Home Cinema');
     expect(recentServerNames().get('http://localhost:8431')).toBe('Home Cinema');
-    expect(result.current.logos.has('http://localhost:8420')).toBe(false);
+    expect(result.current.brands.has('http://localhost:8420')).toBe(false);
     expect(result.current.names.has('http://localhost:8420')).toBe(false);
   });
 
@@ -51,7 +51,7 @@ describe('useServerBrands', () => {
     const { result } = renderHook(() => useServerBrands(['http://192.168.1.36:8433'], readBrand));
 
     await waitFor(() => {
-      expect(result.current.logos.has('http://192.168.1.36:8433')).toBe(true);
+      expect(result.current.brands.has('http://192.168.1.36:8433')).toBe(true);
     });
     expect(result.current.names.get('http://192.168.1.36:8433')).toBe('Valence on studio (8433)');
   });
@@ -63,7 +63,7 @@ describe('useServerBrands', () => {
     );
 
     await waitFor(() => {
-      expect(result.current.logos.size).toBe(1);
+      expect(result.current.brands.size).toBe(1);
     });
     rerender();
 
@@ -78,7 +78,7 @@ describe('useServerBrands', () => {
     );
 
     await waitFor(() => {
-      expect(result.current.logos.has('http://192.168.1.50:8420')).toBe(true);
+      expect(result.current.brands.has('http://192.168.1.50:8420')).toBe(true);
     });
     expect(recentServerNames().has('http://192.168.1.50:8420')).toBe(false);
   });

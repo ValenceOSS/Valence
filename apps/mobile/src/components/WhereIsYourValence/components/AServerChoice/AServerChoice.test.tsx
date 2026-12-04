@@ -5,7 +5,9 @@ describe('AServerChoice', () => {
   it('names a server found nearby, and picks its address when pressed', async () => {
     const onChoose = jest.fn();
     const drawn = await render(
-      <AServerChoice name="Home" address="http://192.168.1.2:8420"
+      <AServerChoice
+        name="Home"
+        address="http://192.168.1.2:8420"
         logo={null}
         onChoose={onChoose}
       />,
@@ -20,7 +22,12 @@ describe('AServerChoice', () => {
 
   it('shows Valence’s layers for a server with no logo', async () => {
     const drawn = await render(
-      <AServerChoice name="Valence" address="http://localhost:8431" logo={null} onChoose={jest.fn()} />,
+      <AServerChoice
+        name="Valence"
+        address="http://localhost:8431"
+        logo={null}
+        onChoose={jest.fn()}
+      />,
     );
 
     expect(drawn.getByLabelText('Valence')).toBeTruthy();

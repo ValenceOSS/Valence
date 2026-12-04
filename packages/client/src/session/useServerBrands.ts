@@ -7,20 +7,20 @@ import type { ServerBrand } from '@ValenceClient/session/ServerBrand';
 
 /**
  * Asks each server a picker offers how it presents itself, once each and all at once, for the
- * picker to draw its logo; one used before keeps the brand's name it answered, so it is offered by
+ * picker to draw its name and logo; one used before keeps the brand's name it answered, so it is offered by
  * name even when it is away. One that does not answer keeps what was known of it.
  *
  * @param addresses - The servers offered.
  * @param readBrand - How a brand is asked for, which a client with no way to ask it itself
  *   replaces.
- * @returns What each server used before is called, and each logo answered so far.
+ * @returns What each server used before is called, and each brand answered so far.
  */
 const useServerBrands = (
   addresses: readonly string[],
   readBrand: (address: string) => Promise<ServerBrand | null> = readServerBrand,
-): { names: ReadonlyMap<string, string | null>; logos: ReadonlyMap<string, string | null> } => {
+): { names: ReadonlyMap<string, string | null>; brands: ReadonlyMap<string, ServerBrand> } => {
   const [names, setNames] = useState(recentServerNames);
-  const [logos, setLogos] = useState<ReadonlyMap<string, string | null>>(() => new Map());
+  const [brands, setBrands] = useState<ReadonlyMap<string, ServerBrand>>(() => new Map());
   const asked = useRef(new Set<string>());
   const isHere = useRef(true);
 
@@ -52,12 +52,12 @@ const useServerBrands = (
             setNames(recentServerNames());
           }
 
-          setLogos((was) => new Map(was).set(address, brand.logo));
+          setBrands((was) => new Map(was).set(address, brand));
         });
     }
   }, [addresses, readBrand]);
 
-  return { names, logos };
+  return { names, brands };
 };
 
 export { useServerBrands };
