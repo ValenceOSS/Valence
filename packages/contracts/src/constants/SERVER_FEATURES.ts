@@ -20,6 +20,7 @@ const SERVER_FEATURES = [
   'playback.remoteVolume',
   'music.compilations',
   'playback.skipsIntros',
+  'segments.setByHand',
 ] as const;
 
 export { SERVER_FEATURES };
