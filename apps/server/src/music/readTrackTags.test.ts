@@ -2,7 +2,9 @@ import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import type { Said } from '@ValenceI18n/SaidSchema';
 import { readTrackTags } from './readTrackTags';
+import type { TrackTags } from './TrackTags';
 
 /**
  * Writes a second of silence as a WAV, which is the one audio file simple enough to build by hand.
@@ -168,6 +170,38 @@ const writeM4a = async (path: string, codec: string): Promise<void> => {
   );
 };
 
+/**
+ * Reads a file's tags, failing the test where the reader said why it could not.
+ *
+ * @param path - The file.
+ * @returns Its tags.
+ */
+const tagsAt = async (path: string): Promise<TrackTags> => {
+  const read = await readTrackTags(path);
+
+  if ('code' in read) {
+    throw new Error(`It was not read: ${read.message}`);
+  }
+
+  return read;
+};
+
+/**
+ * Reads why a file is not a track, failing the test where it was read as one.
+ *
+ * @param path - The file.
+ * @returns Why.
+ */
+const reasonAt = async (path: string): Promise<Said> => {
+  const read = await readTrackTags(path);
+
+  if (!('code' in read)) {
+    throw new Error('It was read as a track.');
+  }
+
+  return read;
+};
+
 describe('readTrackTags', () => {
   it('reads a track whose tag carries lyrics with no timed lines', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'valence-music-'));
@@ -187,11 +221,11 @@ describe('readTrackTags', () => {
 
     await writeSilence(path);
 
-    await expect(readTrackTags(path)).resolves.toMatchObject({
-      title: 'Dangerous',
-      durationSeconds: expect.closeTo(1),
-      sampleRate: 8000,
-    });
+    const tags = await tagsAt(path);
+
+    expect(tags.title).toBe('Dangerous');
+    expect(tags.durationSeconds).toBeCloseTo(1);
+    expect(tags.sampleRate).toBe(8000);
   });
 
   it('reads a Dolby Digital Plus track in an M4A, as Dolby Atmos music comes', async () => {
@@ -213,10 +247,10 @@ describe('readTrackTags', () => {
 
     await writeM4a(path, 'zzzz');
 
-    await expect(readTrackTags(path)).resolves.toMatchObject({
-      code: 'server.music.couldNotReadTrackForItsSoundIsUnknown',
-      values: { container: expect.stringMatching(/M4A/u) },
-    });
+    const why = await reasonAt(path);
+
+    expect(why.code).toBe('server.music.couldNotReadTrackForItsSoundIsUnknown');
+    expect(why.values?.container).toMatch(/M4A/u);
   });
 
   it('says why a file that is not audio is not a track', async () => {
@@ -225,15 +259,13 @@ describe('readTrackTags', () => {
 
     await writeFile(path, 'not a track');
 
-    await expect(readTrackTags(path)).resolves.toMatchObject({
-      code: expect.stringMatching(/^server\.music\.couldNotReadTrack/u),
-    });
+    expect((await reasonAt(path)).code).toMatch(/^server\.music\.couldNotReadTrack/u);
   });
 
   it('says what reading a file that is not there failed on', async () => {
-    await expect(readTrackTags('/nowhere/at/all.flac')).resolves.toMatchObject({
-      code: 'server.music.couldNotReadTrackBecause',
-      values: { reason: expect.stringMatching(/ENOENT|no such file/iu) },
-    });
+    const why = await reasonAt('/nowhere/at/all.flac');
+
+    expect(why.code).toBe('server.music.couldNotReadTrackBecause');
+    expect(why.values?.reason).toMatch(/ENOENT|no such file/iu);
   });
 });
