@@ -1921,7 +1921,7 @@ const ENGLISH = {
   'contracts.schemas.share.thisLinkWasWithdrawn': 'This share link was revoked.',
   'contracts.schemas.webhook.accountDeleted': 'Account deleted',
   'contracts.schemas.webhook.accountMade': 'Account created',
-  'contracts.schemas.webhook.audiobookSeriesNews': 'A followed audiobook series has news',
+  'contracts.schemas.webhook.audiobookSeriesNews': 'Audiobook series news',
   'contracts.schemas.webhook.catalogueReachable': 'Catalogue reachable',
   'contracts.schemas.webhook.catalogueUnreachable': 'Catalogue unreachable',
   'contracts.schemas.webhook.diskHasRoom': 'Disk space OK',

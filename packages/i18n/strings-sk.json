@@ -9211,7 +9211,7 @@
   },
   {
     "handler": "contracts.schemas.webhook.audiobookSeriesNews",
-    "text": "A followed audiobook series has news",
+    "text": "Audiobook series news",
     "context": "The name of a webhook event, in the list of events a webhook can be sent for: a series somebody follows has a new book, or a book in it has a release date."
   },
   {
