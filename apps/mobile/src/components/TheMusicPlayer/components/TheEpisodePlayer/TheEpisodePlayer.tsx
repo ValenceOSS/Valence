@@ -87,7 +87,7 @@ const TheEpisodePlayer = ({ shown, onBack }: TheEpisodePlayerProps) => {
       <View style={styles.foot}>
         {isLive ? (
           <Words size="small" tone="accent" isStrong isCentred>
-            {say('phone.audio.live')}
+            {say('common.live')}
           </Words>
         ) : (
           <ThePlaceInTheSong

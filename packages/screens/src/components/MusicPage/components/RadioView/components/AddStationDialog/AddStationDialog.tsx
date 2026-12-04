@@ -52,14 +52,14 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
       <DialogContent className="flex flex-col gap-4">
         <TextField label={say('common.name')} value={name} onValueChange={setName} />
         <TextField
-          label={say('screens.radio.streamAddress')}
+          label={say('screens.adminArea.liveTvPanel.streamAddress')}
           type="url"
           value={streamUrl}
           onValueChange={setStreamUrl}
           placeholder="https://"
         />
         <TextField
-          label={say('screens.radio.logoAddress')}
+          label={say('screens.adminArea.liveTvPanel.logoAddressOptional')}
           type="url"
           value={logoUrl}
           onValueChange={setLogoUrl}
@@ -124,7 +124,7 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
               setIsSaving(false);
 
               if (added === null) {
-                notify.say(say('screens.radio.thatCouldNotBeSaved'));
+                notify.say(say('common.thatCouldNotBeSavedTryAgain'));
 
                 return;
               }

@@ -25,7 +25,7 @@ const useAudiobookWishes = () => {
   const after = useCallback(
     (isSaved: boolean, done: string) => {
       if (!isSaved) {
-        notify.say(say('screens.audiobookDiscover.thatCouldNotBeSaved'));
+        notify.say(say('common.thatCouldNotBeSavedTryAgain'));
 
         return;
       }

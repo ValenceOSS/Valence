@@ -105,7 +105,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
           <span>
             {albumsOut.length === 0
               ? sayCount('common.count.albums', artist.albumCount)
-              : say('screens.musicPage.artistView.ownedOfAlbumsInYourLibrary', {
+              : say('common.ownedOfAlbumsInYourLibrary', {
                   owned: albumsOut.filter((release) => release.albumId !== null).length.toString(),
                   count: albumsOut.length.toString(),
                 })}{' '}
@@ -210,7 +210,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
                         setIsWhole(true);
                       }}
                     >
-                      {say('screens.musicPage.artistView.fullDiscography')}
+                      {say('common.fullDiscography')}
                     </Button>
                   ),
                 })}

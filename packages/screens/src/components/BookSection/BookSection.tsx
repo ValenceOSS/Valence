@@ -36,7 +36,8 @@ const BookSection = ({ keeps, lanes, discover }: BookSectionProps) => {
     goTo({ book: book.id });
   };
   const prefersReducedMotion = useReducedMotionConfig();
-  const name = keeps === 'heard' ? say('common.audiobooks') : say('common.books');
+  const name =
+    keeps === 'heard' ? say('screens.adminArea.cataloguePanel.audiobooks') : say('common.books');
 
   const Holder = lanes === undefined ? motion.main : motion.div;
 

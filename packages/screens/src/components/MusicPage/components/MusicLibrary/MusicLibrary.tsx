@@ -131,7 +131,7 @@ const MusicLibrary = () => {
       lit: PodcastIcon,
     },
     {
-      label: say('common.radio'),
+      label: say('screens.mixArtwork.station'),
       to: { kind: 'radio' } as const,
       of: RadioIcon,
       lit: RadioIcon,
@@ -139,7 +139,7 @@ const MusicLibrary = () => {
     ...(stock?.audiobooks === true
       ? [
           {
-            label: say('common.audiobooks'),
+            label: say('screens.adminArea.cataloguePanel.audiobooks'),
             to: { kind: 'audiobooks' } as const,
             of: HeadphonesIcon,
             lit: HeadphonesFilledIcon,

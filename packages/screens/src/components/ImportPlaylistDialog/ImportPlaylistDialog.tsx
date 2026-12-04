@@ -27,7 +27,7 @@ type Source = (typeof SOURCES)[number];
 
 const ABOUT: Record<Source, { name: string; takes: string; about: string }> = {
   file: {
-    name: say('screens.playlistImport.playlistFile'),
+    name: say('screens.adminArea.liveTvPanel.playlistFile'),
     takes: say('screens.playlistImport.playlistFileTakes'),
     about: say('screens.playlistImport.playlistFileAbout'),
   },
@@ -52,7 +52,7 @@ const ABOUT: Record<Source, { name: string; takes: string; about: string }> = {
     about: say('screens.playlistImport.csvFileAbout'),
   },
   lastfm: {
-    name: say('screens.playlistImport.lastFm'),
+    name: say('common.lastFm'),
     takes: say('screens.playlistImport.lastFmTakes'),
     about: say('screens.playlistImport.lastFmAbout'),
   },
@@ -261,7 +261,7 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
               value={list}
               items={[
                 { id: 'loved', label: say('screens.playlistImport.lovedTracks') },
-                { id: 'top', label: say('screens.playlistImport.mostPlayed') },
+                { id: 'top', label: say('common.mostPlayed') },
               ]}
               onSelect={(id) => {
                 setList(id === 'top' ? 'top' : 'loved');
@@ -270,7 +270,7 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
           ) : null}
 
           <TextField
-            label={say('screens.playlistImport.playlistName')}
+            label={say('common.name')}
             description={say('screens.playlistImport.playlistNameDetail')}
             value={name}
             onValueChange={setName}
@@ -291,7 +291,7 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
       <DialogFooter
         dismiss={{ onChoose: onClose }}
         confirm={{
-          label: say('screens.playlistImport.import'),
+          label: say('screens.adminArea.adminSections.import'),
           isDisabled: asked === null,
           isLoading: isSaving,
           onChoose: () => {

@@ -156,7 +156,7 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
         />
 
         <ServiceKeyRow
-          title={say('screens.adminArea.onlineServicesCard.lastFm')}
+          title={say('common.lastFm')}
           about={say('screens.adminArea.onlineServicesCard.lastFmAbout')}
           description={say('screens.adminArea.onlineServicesCard.lastFmDetail')}
           isSet={settings?.hasLastFmKey ?? false}

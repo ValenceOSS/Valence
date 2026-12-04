@@ -25,7 +25,7 @@ const SORTS: readonly { id: MusicSongSort; label: string }[] = [
   { id: 'title', label: say('common.aZ') },
   { id: 'artist', label: say('common.artist') },
   { id: 'added', label: say('common.recentlyAdded') },
-  { id: 'plays', label: say('phone.audio.mostPlayed') },
+  { id: 'plays', label: say('common.mostPlayed') },
 ];
 
 /**
@@ -81,9 +81,7 @@ const TheSongs = ({ header, onAlbum, onArtist, onPlaylist, onScrolled }: TheSong
         </Words>
       )}
       {asked.isPending ? <ASpinner colour={colours.textMuted} /> : null}
-      {asked.isError ? (
-        <Words tone="danger">{say('phone.audio.theSongsCouldNotBeRead')}</Words>
-      ) : null}
+      {asked.isError ? <Words tone="danger">{say('common.theSongsCouldNotBeRead')}</Words> : null}
       {asked.isSuccess && tracks.length === 0 ? (
         <ANothingHere of={MusicNote} title={say('common.noMusicYet')} />
       ) : null}

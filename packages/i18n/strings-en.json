@@ -2720,11 +2720,6 @@
     "context": "Text shown, used in several places, among them the book page of the television app and the book dialog."
   },
   {
-    "handler": "common.audiobooks",
-    "text": "Audiobooks",
-    "context": "The name of a kind of library holding audiobooks, and the tab along the top that lists them."
-  },
-  {
     "handler": "common.audioOnly",
     "text": "Audio only",
     "context": "Shown, used in the encoding panel in the admin area and in the reencode dialog."
@@ -2793,6 +2788,11 @@
     "handler": "common.backupCode",
     "text": "Backup code",
     "context": "Shown, used in the ask for the code of the phone app and in the two factor challenge."
+  },
+  {
+    "handler": "common.becauseYouFinishedName",
+    "text": "Because you finished {name}",
+    "context": "In the audio tab of the phone app: the heading of audiobooks like one somebody finished. {name} is that book."
   },
   {
     "handler": "common.bitrate",
@@ -3009,6 +3009,11 @@
     "handler": "common.chooseACover",
     "text": "Choose a cover",
     "context": "The label, used in the playlist of the phone app and in the playlist view in the music page."
+  },
+  {
+    "handler": "common.chooseAGenre",
+    "text": "Choose a genre",
+    "context": "Read aloud for the menu that narrows a whole chart of music to one genre, on the music section's Discover."
   },
   {
     "handler": "common.chooseAnother",
@@ -4291,6 +4296,11 @@
     "context": "Text shown, used in the artist story in the artist of the phone app and in the artist story in the artist view."
   },
   {
+    "handler": "common.fullDiscography",
+    "text": "Full discography",
+    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The heading of the grid of every release."
+  },
+  {
     "handler": "common.generateMissingPreviews",
     "text": "Generate missing previews",
     "context": "The label, used in the jobs on the server (from `jobDefinitions`) and in the libraries panel in the admin area."
@@ -4482,6 +4492,11 @@
     "context": "Where a title stands, on the web, the phone and the television: it is already in the server's library, for anybody in the household. Shown on request cards, search results and the discover page, in the season standing names in the requests, and in the ask page of the television app."
   },
   {
+    "handler": "common.inYourLibrary",
+    "text": "In your library",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: a badge on a book already on the server."
+  },
+  {
     "handler": "common.iPad",
     "text": "iPad",
     "context": "Names a device signed in to Valence, in the sessions and devices lists and in notifications, where nothing better is known about it: an iPad. Apple's product name."
@@ -4615,6 +4630,11 @@
     "handler": "common.lastActiveWhen",
     "text": "Last active {lastActiveAt}",
     "context": "Under a device in the list of devices signed in to an account: when it was last used. {lastActiveAt} is a date and time."
+  },
+  {
+    "handler": "common.lastFm",
+    "text": "Last.fm",
+    "context": "The name of a music service in the admin area's online services, whose key finds artists like the ones somebody plays. A product name; keep it as is."
   },
   {
     "handler": "common.lastReadLastReadAt",
@@ -4997,6 +5017,16 @@
     "context": "The heading of a row on a film or show's page listing films and shows in your libraries that are like it."
   },
   {
+    "handler": "common.mostListenedTo",
+    "text": "Most listened to",
+    "context": "In the audio tab of the phone app: the heading of the radio stations with the most listeners."
+  },
+  {
+    "handler": "common.mostPlayed",
+    "text": "Most played",
+    "context": "In the audio tab of the phone app: one of the orders the songs can be put in, by how often this profile has played each."
+  },
+  {
     "handler": "common.move",
     "text": "Move",
     "context": "The label of a dialog companion, used in the move entry dialog in the files panel and in the sketch tools in the sketch studio."
@@ -5152,6 +5182,11 @@
     "context": "A button, and the title of the dialog it opens, for making a new collection of films and programmes."
   },
   {
+    "handler": "common.newEpisodes",
+    "text": "New episodes",
+    "context": "In the audio tab of the phone app: the heading of the newest episodes of the podcasts somebody follows."
+  },
+  {
     "handler": "common.newestFirst",
     "text": "Newest first",
     "context": "The label, used in the job history in the observability page and in the log explorer in the observability page."
@@ -5205,6 +5240,11 @@
     "handler": "common.nextFromName",
     "text": "Next from {name}",
     "context": "Shown, used in the up next in the music player of the phone app and in the queue panel in the music page. {name} is filled in by the app."
+  },
+  {
+    "handler": "common.nextInYourSeries",
+    "text": "Next in your series",
+    "context": "In the audio tab of the phone app: the heading of a row of the next audiobooks in the series somebody listens to."
   },
   {
     "handler": "common.nextPage",
@@ -5662,9 +5702,19 @@
     "context": "A caption setting, in the web player and on the phone and the television."
   },
   {
+    "handler": "common.outOn",
+    "text": "Out {date}",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: a badge on a book still to come out. {date} is its release date, such as 9 Dec 2026."
+  },
+  {
     "handler": "common.overseerr",
     "text": "Overseerr",
     "context": "The name of the request app Overseerr, which a setup can be brought in from."
+  },
+  {
+    "handler": "common.ownedOfAlbumsInYourLibrary",
+    "text": "{owned} of {count} albums in your library",
+    "context": "At the top of an artist's page on the phone: how many of the artist's albums the library has. {owned} is how many it has, {count} how many the artist has put out."
   },
   {
     "handler": "common.page",
@@ -6036,6 +6086,11 @@
     "context": "The detail of a nothing here, used in the lyrics panel in the music page and in the lyrics view in the music page."
   },
   {
+    "handler": "common.playedLately",
+    "text": "Played lately",
+    "context": "In the audio tab of the phone app: the heading of the radio stations somebody played lately."
+  },
+  {
     "handler": "common.playFrom",
     "text": "Play from",
     "context": "The heading of the menu under the Play button of a film or programme choosing which server's copy to play, where more than one server has it."
@@ -6139,6 +6194,11 @@
     "handler": "common.popular",
     "text": "Popular",
     "context": "The title, used in several places, among them the car play of the phone app (from `sectionsForAnArtist`) and the artist of the phone app."
+  },
+  {
+    "handler": "common.popularAudiobooks",
+    "text": "Popular audiobooks",
+    "context": "In the audio tab of the phone app: the heading of the audiobooks most listened to, in the genres somebody likes."
   },
   {
     "handler": "common.position",
@@ -6251,11 +6311,6 @@
     "context": "The name of Radarr, the films app Valence can hand requests to. A product name; usually left as it is."
   },
   {
-    "handler": "common.radio",
-    "text": "Radio",
-    "context": "The name of the live internet radio page in the Audio section, and its entry in the sidebar."
-  },
-  {
     "handler": "common.raised",
     "text": "Raised",
     "context": "A caption setting, in the web player and on the phone and the television."
@@ -6274,6 +6329,11 @@
     "handler": "common.readAgain",
     "text": "Read again",
     "context": "Shown, used in the book of the phone app and in the book dialog."
+  },
+  {
+    "handler": "common.readByName",
+    "text": "Read by {name}",
+    "context": "In the audio tab of the phone app: the heading of audiobooks read by a narrator somebody likes. {name} is the narrator."
   },
   {
     "handler": "common.reading",
@@ -6571,6 +6631,11 @@
     "context": "Text shown, used in the reader sheet in the reader of the phone app and in the page reader."
   },
   {
+    "handler": "common.rising",
+    "text": "Rising",
+    "context": "In the audio tab of the phone app: the heading of the radio stations gaining listeners fastest."
+  },
+  {
     "handler": "common.role",
     "text": "Role",
     "context": "Shown, used in the webhooks on the server (from `discordEmbedFor`) and in the roles panel in the admin area."
@@ -6744,6 +6809,11 @@
     "handler": "common.series",
     "text": "Series",
     "context": "Shown, used in several places, among them the feature in the featured of the phone app and the hero of the television app."
+  },
+  {
+    "handler": "common.seriesLikeYours",
+    "text": "Series like yours",
+    "context": "In the audio tab of the phone app: the heading of the first books of series like those somebody finishes."
   },
   {
     "handler": "common.serif",
@@ -7261,6 +7331,11 @@
     "context": "Shown, used in several places, among them the playlist details of the phone app and the download client dialog in the admin area."
   },
   {
+    "handler": "common.thatCouldNotBeSavedTryAgain",
+    "text": "That couldn’t be saved. Try again.",
+    "context": "In the rows of audiobooks to listen to next: shown when following or hiding something failed."
+  },
+  {
     "handler": "common.thatCouldNotBeSharedYou",
     "text": "Couldn’t create a share link. You may not have permission to share.",
     "context": "Shown, used in the share sheet of the phone app and in the share dialog."
@@ -7309,6 +7384,11 @@
     "handler": "common.thatPlugin",
     "text": "That plugin",
     "context": "Shown, used in several places, among them the account of the phone app and the plugin page of the television app."
+  },
+  {
+    "handler": "common.thatPodcastCouldNotBeRead",
+    "text": "That podcast could not be read.",
+    "context": "In the audio tab of the phone app: shown when a podcast's page could not be loaded."
   },
   {
     "handler": "common.thatTitleCouldNotBeRead",
@@ -7476,9 +7556,24 @@
     "context": "Shown, used in the downloads of the phone app and in the download dialog."
   },
   {
+    "handler": "common.theSongsCouldNotBeRead",
+    "text": "The songs could not be read.",
+    "context": "In the audio tab of the phone app: shown when the list of every song could not be loaded."
+  },
+  {
     "handler": "common.theSongsStayInTheLibrary",
     "text": "The songs stay in your library. The playlist is deleted for everyone it was shared with.",
     "context": "A message in an alert, used in the playlist of the phone app and in the playlist view in the music page."
+  },
+  {
+    "handler": "common.theStationsCouldNotBeRead",
+    "text": "The stations could not be read.",
+    "context": "In the audio tab of the phone app: shown when the radio directory could not be reached, above a button to try again."
+  },
+  {
+    "handler": "common.theTopPodcastsCouldNotBeRead",
+    "text": "The top podcasts could not be read from Apple.",
+    "context": "In the audio tab of the phone app: shown when Apple's podcast charts could not be read, above a button to try again."
   },
   {
     "handler": "common.theWholeProgramme",
@@ -7614,6 +7709,11 @@
     "handler": "common.took",
     "text": "Took",
     "context": "Shown, used in the background jobs in the admin area and in the job trace dialog in the observability page."
+  },
+  {
+    "handler": "common.topPodcasts",
+    "text": "Top podcasts",
+    "context": "In the audio tab of the phone app: the heading of Apple's chart of the most listened to podcasts."
   },
   {
     "handler": "common.torznab",
@@ -8219,6 +8319,16 @@
     "handler": "common.yourRating",
     "text": "Your rating",
     "context": "Text shown, used in the stars of the phone app and in the use library filters in the library."
+  },
+  {
+    "handler": "common.yourShows",
+    "text": "Your shows",
+    "context": "In the audio tab of the phone app: the heading of the podcasts somebody follows."
+  },
+  {
+    "handler": "common.yourStations",
+    "text": "Your stations",
+    "context": "In the audio tab of the phone app: the heading of the internet radio stations somebody keeps."
   },
   {
     "handler": "common.zoom",
@@ -11236,11 +11346,6 @@
     "context": "On an artist's page on the phone: the heading of the shelf of the artist's albums and EPs the library does not have."
   },
   {
-    "handler": "phone.anArtist.ownedOfAlbumsInYourLibrary",
-    "text": "{owned} of {count} albums in your library",
-    "context": "At the top of an artist's page on the phone: how many of the artist's albums the library has. {owned} is how many it has, {count} how many the artist has put out."
-  },
-  {
     "handler": "phone.anArtist.showAll",
     "text": "Show all",
     "context": "Shown in the artist of the phone app."
@@ -11631,69 +11736,9 @@
     "context": "Read out for the mark at the top of a title's page when it has no trailer that can be played."
   },
   {
-    "handler": "phone.audio.becauseYouFinishedName",
-    "text": "Because you finished {name}",
-    "context": "In the audio tab of the phone app: the heading of audiobooks like one somebody finished. {name} is that book."
-  },
-  {
-    "handler": "phone.audio.comingSoon",
-    "text": "Coming soon",
-    "context": "In the audio tab of the phone app: the heading of a row of audiobooks not out yet, in series or by authors somebody follows."
-  },
-  {
-    "handler": "phone.audio.count.episodes.one",
-    "text": "{count} episode",
-    "context": "In the audio tab of the phone app: how many episodes a podcast has. {count} is the number."
-  },
-  {
-    "handler": "phone.audio.count.episodes.other",
-    "text": "{count} episodes",
-    "context": "In the audio tab of the phone app: how many episodes a podcast has. {count} is the number."
-  },
-  {
     "handler": "phone.audio.everyAudiobook",
     "text": "Every audiobook",
     "context": "In the audio tab of the phone app: the heading of every audiobook on the server."
-  },
-  {
-    "handler": "phone.audio.follow",
-    "text": "Follow",
-    "context": "In the audio tab of the phone app: the button on a podcast's page that follows it."
-  },
-  {
-    "handler": "phone.audio.following",
-    "text": "Following",
-    "context": "In the audio tab of the phone app: the button on a podcast's page while it is followed; pressing it stops."
-  },
-  {
-    "handler": "phone.audio.live",
-    "text": "Live",
-    "context": "On the phone's full player while an internet radio station plays: the word saying it is live, where a song would show how far through it is."
-  },
-  {
-    "handler": "phone.audio.moreFromName",
-    "text": "More from {name}",
-    "context": "In the audio tab of the phone app: the heading of audiobooks by an author somebody likes. {name} is the author."
-  },
-  {
-    "handler": "phone.audio.mostListenedTo",
-    "text": "Most listened to",
-    "context": "In the audio tab of the phone app: the heading of the radio stations with the most listeners."
-  },
-  {
-    "handler": "phone.audio.mostPlayed",
-    "text": "Most played",
-    "context": "In the audio tab of the phone app: one of the orders the songs can be put in, by how often this profile has played each."
-  },
-  {
-    "handler": "phone.audio.newEpisodes",
-    "text": "New episodes",
-    "context": "In the audio tab of the phone app: the heading of the newest episodes of the podcasts somebody follows."
-  },
-  {
-    "handler": "phone.audio.nextInYourSeries",
-    "text": "Next in your series",
-    "context": "In the audio tab of the phone app: the heading of a row of the next audiobooks in the series somebody listens to."
   },
   {
     "handler": "phone.audio.partsOfTheAudioTab",
@@ -11701,89 +11746,9 @@
     "context": "In the audio tab of the phone app: the label of the row of chips moving between home, songs, albums, artists, playlists, podcasts, radio and audiobooks."
   },
   {
-    "handler": "phone.audio.playedLately",
-    "text": "Played lately",
-    "context": "In the audio tab of the phone app: the heading of the radio stations somebody played lately."
-  },
-  {
-    "handler": "phone.audio.podcast",
-    "text": "Podcast",
-    "context": "In the audio tab of the phone app: the word over a podcast's page, saying what kind of thing it is."
-  },
-  {
-    "handler": "phone.audio.popularAudiobooks",
-    "text": "Popular audiobooks",
-    "context": "In the audio tab of the phone app: the heading of the audiobooks most listened to, in the genres somebody likes."
-  },
-  {
     "handler": "phone.audio.putTheSongsInOrderBy",
     "text": "Put the songs in order by",
     "context": "In the audio tab of the phone app: the label of the choice of order for the list of every song."
-  },
-  {
-    "handler": "phone.audio.readByName",
-    "text": "Read by {name}",
-    "context": "In the audio tab of the phone app: the heading of audiobooks read by a narrator somebody likes. {name} is the narrator."
-  },
-  {
-    "handler": "phone.audio.recommendedStations",
-    "text": "Recommended stations",
-    "context": "In the audio tab of the phone app: the heading of a row of radio mixes built around the artists somebody plays."
-  },
-  {
-    "handler": "phone.audio.rising",
-    "text": "Rising",
-    "context": "In the audio tab of the phone app: the heading of the radio stations gaining listeners fastest."
-  },
-  {
-    "handler": "phone.audio.seriesLikeYours",
-    "text": "Series like yours",
-    "context": "In the audio tab of the phone app: the heading of the first books of series like those somebody finishes."
-  },
-  {
-    "handler": "phone.audio.showMore",
-    "text": "Show more",
-    "context": "In the audio tab of the phone app: the button reading the next page of top podcasts."
-  },
-  {
-    "handler": "phone.audio.thatPodcastCouldNotBeRead",
-    "text": "That podcast could not be read.",
-    "context": "In the audio tab of the phone app: shown when a podcast's page could not be loaded."
-  },
-  {
-    "handler": "phone.audio.theSongsCouldNotBeRead",
-    "text": "The songs could not be read.",
-    "context": "In the audio tab of the phone app: shown when the list of every song could not be loaded."
-  },
-  {
-    "handler": "phone.audio.theStationsCouldNotBeRead",
-    "text": "The stations could not be read.",
-    "context": "In the audio tab of the phone app: shown when the radio directory could not be reached, above a button to try again."
-  },
-  {
-    "handler": "phone.audio.theTopPodcastsCouldNotBeRead",
-    "text": "The top podcasts could not be read from Apple.",
-    "context": "In the audio tab of the phone app: shown when Apple's podcast charts could not be read, above a button to try again."
-  },
-  {
-    "handler": "phone.audio.topPodcasts",
-    "text": "Top podcasts",
-    "context": "In the audio tab of the phone app: the heading of Apple's chart of the most listened to podcasts."
-  },
-  {
-    "handler": "phone.audio.yourShows",
-    "text": "Your shows",
-    "context": "In the audio tab of the phone app: the heading of the podcasts somebody follows."
-  },
-  {
-    "handler": "phone.audio.yourStations",
-    "text": "Your stations",
-    "context": "In the audio tab of the phone app: the heading of the internet radio stations somebody keeps."
-  },
-  {
-    "handler": "phone.audio.yourTopMixes",
-    "text": "Your top mixes",
-    "context": "In the audio tab of the phone app: the heading of a row of mixes of the genres and decades somebody listens to most."
   },
   {
     "handler": "phone.carPlay.shelvesForTheCar.listenNow",
@@ -22956,11 +22921,6 @@
     "context": "Shown when the Hardcover key is saved in the admin area."
   },
   {
-    "handler": "screens.adminArea.onlineServicesCard.lastFm",
-    "text": "Last.fm",
-    "context": "The name of a music service in the admin area's online services, whose key finds artists like the ones somebody plays. A product name; keep it as is."
-  },
-  {
     "handler": "screens.adminArea.onlineServicesCard.lastFmAbout",
     "text": "Finds artists like the ones each person plays, for the New to You mix, from what millions of listeners play together.",
     "context": "What the Last.fm key is for, in the admin area's online services."
@@ -24979,11 +24939,6 @@
     "handler": "screens.adminArea.requestPageCard.backgroundTrailersDetail",
     "text": "Plays a muted trailer behind a title on its request page.",
     "context": "Under the background trailers setting."
-  },
-  {
-    "handler": "screens.adminArea.requestPageCard.calendar",
-    "text": "Calendar",
-    "context": "In the admin area, on the card about how requesting looks. The name of the setting that offers the release Calendar beside Discover."
   },
   {
     "handler": "screens.adminArea.requestPageCard.calendarDetail",
@@ -29741,11 +29696,6 @@
     "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of books like one somebody finished. {title} is that book."
   },
   {
-    "handler": "screens.audiobookDiscover.bookNumber",
-    "text": "Book {position}",
-    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: a book's place in its series. {position} is a number, possibly with a decimal, such as 2 or 2.5."
-  },
-  {
     "handler": "screens.audiobookDiscover.comingSoonInYourSeries",
     "text": "Coming soon in your series",
     "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of books still to come out in series somebody listens to."
@@ -29771,29 +29721,9 @@
     "context": "Read out while the suggested audiobooks on the Audiobooks page are loading."
   },
   {
-    "handler": "screens.audiobookDiscover.followName",
-    "text": "Follow {name}",
-    "context": "In the menu on a suggested audiobook: follow the book's series or author, to hear when it has new books. {name} is the series or author."
-  },
-  {
-    "handler": "screens.audiobookDiscover.inYourLibrary",
-    "text": "In your library",
-    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: a badge on a book already on the server."
-  },
-  {
-    "handler": "screens.audiobookDiscover.moreFrom",
-    "text": "More from {name}",
-    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of other books by an author somebody listens to. {name} is the author."
-  },
-  {
     "handler": "screens.audiobookDiscover.moreReadBy",
     "text": "More read by {name}",
     "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of other books read by a narrator somebody listens to. {name} is the narrator."
-  },
-  {
-    "handler": "screens.audiobookDiscover.nextInYourSeries",
-    "text": "Next in your series",
-    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of the next book in each series somebody has started."
   },
   {
     "handler": "screens.audiobookDiscover.noLongerFollowingName",
@@ -29811,21 +29741,6 @@
     "context": "In the rows of audiobooks to listen to next: shown after following a series or author. {name} is it."
   },
   {
-    "handler": "screens.audiobookDiscover.outOn",
-    "text": "Out {date}",
-    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: a badge on a book still to come out. {date} is its release date, such as 9 Dec 2026."
-  },
-  {
-    "handler": "screens.audiobookDiscover.popularAudiobooks",
-    "text": "Popular audiobooks",
-    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of the audiobooks selling best right now."
-  },
-  {
-    "handler": "screens.audiobookDiscover.seriesLikeYours",
-    "text": "Series like yours",
-    "context": "In the rows of audiobooks to listen to next: the heading of the first books of series like the ones somebody finishes."
-  },
-  {
     "handler": "screens.audiobookDiscover.stopFollowingName",
     "text": "Stop following {name}",
     "context": "In the menu on a suggested audiobook: stop following the book's series or author. {name} is the series or author."
@@ -29834,11 +29749,6 @@
     "handler": "screens.audiobookDiscover.thatCannotBeAskedFor",
     "text": "That audiobook can’t be requested yet.",
     "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: shown when a book not on the server could not be found to request."
-  },
-  {
-    "handler": "screens.audiobookDiscover.thatCouldNotBeSaved",
-    "text": "That couldn’t be saved. Try again.",
-    "context": "In the rows of audiobooks to listen to next: shown when following or hiding something failed."
   },
   {
     "handler": "screens.audiobookDiscover.willSuggestNameAgain",
@@ -32946,16 +32856,6 @@
     "context": "The label of a button in the library browser."
   },
   {
-    "handler": "screens.libraryBrowser.listeningRow.newMusic",
-    "text": "New music",
-    "context": "The heading of the row of records newest to the server, on the home page among the rows of films and series."
-  },
-  {
-    "handler": "screens.libraryBrowser.listeningRow.recentlyPlayed",
-    "text": "Recently played",
-    "context": "The heading of the row of records somebody played lately, on the home page among the rows of films and series."
-  },
-  {
     "handler": "screens.libraryBrowser.readingYourLibrary",
     "text": "Loading your library",
     "context": "The label of a splash screen in the library browser."
@@ -33437,11 +33337,6 @@
     "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
   },
   {
-    "handler": "screens.music.chartGenres.country",
-    "text": "Country",
-    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
-  },
-  {
     "handler": "screens.music.chartGenres.dance",
     "text": "Dance",
     "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
@@ -33450,11 +33345,6 @@
     "handler": "screens.music.chartGenres.electronic",
     "text": "Electronic",
     "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
-  },
-  {
-    "handler": "screens.music.chartGenres.everyGenre",
-    "text": "Every genre",
-    "context": "The choice in the genre menu above a chart of music that shows every genre together (from `MUSIC_CHART_GENRES`)."
   },
   {
     "handler": "screens.music.chartGenres.filmAndGame",
@@ -33522,11 +33412,6 @@
     "context": "A short message shown once something is done in the music (from `playlistGroupFor`). {name} is filled in by the app."
   },
   {
-    "handler": "screens.musicDiscover.comingSoon",
-    "text": "Coming soon",
-    "context": "The badge over a record on the music section's Discover that is announced but not out yet."
-  },
-  {
     "handler": "screens.musicDiscover.outNow",
     "text": "Out now",
     "context": "The badge over a record on the music section's Discover that has come out in the last few months."
@@ -33535,11 +33420,6 @@
     "handler": "screens.musicDiscover.recentAndUpcomingReleases",
     "text": "Recent & upcoming releases",
     "context": "The heading of the row of records the artists in the library have just put out or have on the way, on the music section's Discover."
-  },
-  {
-    "handler": "screens.musicDiscover.showAll",
-    "text": "Show all",
-    "context": "The button beside a row on the music section's Discover that opens the whole chart the row is the start of."
   },
   {
     "handler": "screens.musicHome.musicFeature.newestInYourLibrary",
@@ -33582,34 +33462,9 @@
     "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The label of the bar of filters."
   },
   {
-    "handler": "screens.musicPage.artistDiscography.fullDiscography",
-    "text": "Full discography",
-    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The heading of the grid of every release."
-  },
-  {
-    "handler": "screens.musicPage.artistDiscography.inTheLibrary",
-    "text": "In the library",
-    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The heading of the filters for whether a release is in the library."
-  },
-  {
-    "handler": "screens.musicPage.artistDiscography.inYourLibrary",
-    "text": "In your library",
-    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. A filter keeping only releases the library has, and the word laid over the corner of one it has."
-  },
-  {
-    "handler": "screens.musicPage.artistDiscography.kind",
-    "text": "Kind",
-    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The heading of the filters for the kind of release: albums, EPs, singles and so on."
-  },
-  {
     "handler": "screens.musicPage.artistDiscography.libraryOnly",
     "text": "Library only",
     "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The button going back to only the albums in the library."
-  },
-  {
-    "handler": "screens.musicPage.artistDiscography.missing",
-    "text": "Missing",
-    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. A filter keeping only releases the library does not have."
   },
   {
     "handler": "screens.musicPage.artistsView.readingYourArtists",
@@ -33617,19 +33472,9 @@
     "context": "The label of a skeleton in the artists view in the music page."
   },
   {
-    "handler": "screens.musicPage.artistView.fullDiscography",
-    "text": "Full discography",
-    "context": "On an artist's page in the music section: the button beside the Albums heading that widens it to everything the artist has put out, including what the library does not have."
-  },
-  {
     "handler": "screens.musicPage.artistView.nothingOfTheirsYouCanHear",
     "text": "No playable tracks by this artist",
     "context": "The title of a nothing here in the artist view in the music page."
-  },
-  {
-    "handler": "screens.musicPage.artistView.ownedOfAlbumsInYourLibrary",
-    "text": "{owned} of {count} albums in your library",
-    "context": "At the top of an artist's page in the music section: how many of the artist's albums the library has. {owned} is how many it has, {count} how many the artist has put out."
   },
   {
     "handler": "screens.musicPage.artistView.readingTheArtist",
@@ -33700,16 +33545,6 @@
     "handler": "screens.musicPage.mixView.requestTheMissingSongs",
     "text": "Request the missing songs",
     "context": "The label of the button beside Play at the top of a mix Valence made, such as an artist's radio, that asks for the songs in it the library does not have yet."
-  },
-  {
-    "handler": "screens.musicPage.musicChartView.chooseAGenre",
-    "text": "Choose a genre",
-    "context": "Read aloud for the menu that narrows a whole chart of music to one genre, on the music section's Discover."
-  },
-  {
-    "handler": "screens.musicPage.musicChartView.popularAlbums",
-    "text": "Popular albums",
-    "context": "The heading of the albums people are listening to most, on the music section's Discover and over the whole chart of them."
   },
   {
     "handler": "screens.musicPage.musicChartView.readingTheChart",
@@ -33922,16 +33757,6 @@
     "context": "The label of a button in the queue panel in the music page. {title} is filled in by the app."
   },
   {
-    "handler": "screens.musicPage.songsView.ascending",
-    "text": "Ascending",
-    "context": "On the Songs page of the music section, which lists every song in the library. A sort direction: A to Z, oldest, shortest or least first."
-  },
-  {
-    "handler": "screens.musicPage.songsView.descending",
-    "text": "Descending",
-    "context": "On the Songs page of the music section, which lists every song in the library. A sort direction: Z to A, newest, longest or most first."
-  },
-  {
     "handler": "screens.musicPage.songsView.direction",
     "text": "Direction",
     "context": "On the Songs page of the music section, which lists every song in the library. The heading of the part of the sort menu choosing whether the order runs up or down."
@@ -33940,16 +33765,6 @@
     "handler": "screens.musicPage.songsView.filterTheSongs",
     "text": "Filter the songs",
     "context": "On the Songs page of the music section, which lists every song in the library. The label of the bar of filters above the list."
-  },
-  {
-    "handler": "screens.musicPage.songsView.length",
-    "text": "Length",
-    "context": "On the Songs page of the music section, which lists every song in the library. One of the orders the songs can be sorted in: by how long each song lasts."
-  },
-  {
-    "handler": "screens.musicPage.songsView.lossless",
-    "text": "Lossless",
-    "context": "On the Songs page of the music section, which lists every song in the library. A filter keeping only songs whose files are lossless, such as FLAC."
   },
   {
     "handler": "screens.musicPage.songsView.lossy",
@@ -33965,11 +33780,6 @@
     "handler": "screens.musicPage.songsView.only",
     "text": "Only",
     "context": "On the Songs page of the music section, which lists every song in the library. The heading of a group of filters, such as keeping only liked songs."
-  },
-  {
-    "handler": "screens.musicPage.songsView.plays",
-    "text": "Plays",
-    "context": "On the Songs page of the music section, which lists every song in the library. One of the orders the songs can be sorted in: by how many times this profile has played each song."
   },
   {
     "handler": "screens.musicPage.songsView.readingTheSongs",
@@ -33990,11 +33800,6 @@
     "handler": "screens.musicPage.songsView.sortTheSongs",
     "text": "Sort the songs",
     "context": "On the Songs page of the music section, which lists every song in the library. The label of the menu choosing the order of the list."
-  },
-  {
-    "handler": "screens.musicPage.songsView.theSongsCouldNotBeRead",
-    "text": "The songs could not be read.",
-    "context": "On the Songs page of the music section, which lists every song in the library. Said when the list of songs could not be loaded."
   },
   {
     "handler": "screens.musicPage.songsView.titleArtistOrAlbum",
@@ -35267,11 +35072,6 @@
     "context": "In the dialog that imports a playlist into the Audio section: the label of the choice between a file, ListenBrainz and Last.fm."
   },
   {
-    "handler": "screens.playlistImport.import",
-    "text": "Import",
-    "context": "In the dialog that imports a playlist into the Audio section: the button that imports the playlist."
-  },
-  {
     "handler": "screens.playlistImport.importAPlaylist",
     "text": "Import a playlist",
     "context": "In the dialog that imports a playlist into the Audio section: its title; also the menu item and button that open it."
@@ -35290,11 +35090,6 @@
     "handler": "screens.playlistImport.keepInSync",
     "text": "Keep it in sync",
     "context": "In the dialog that imports a playlist into the Audio section: the switch that keeps a ListenBrainz or Last.fm playlist up to date with its source, checked every few hours."
-  },
-  {
-    "handler": "screens.playlistImport.lastFm",
-    "text": "Last.fm",
-    "context": "In the dialog that imports a playlist: the choice to import from Last.fm, a service's name."
   },
   {
     "handler": "screens.playlistImport.lastFmAbout",
@@ -35342,19 +35137,9 @@
     "context": "In the dialog that imports a playlist into the Audio section: under a ListenBrainz playlist that ListenBrainz made for the user, such as their weekly jams."
   },
   {
-    "handler": "screens.playlistImport.mostPlayed",
-    "text": "Most played",
-    "context": "In the dialog that imports a playlist into the Audio section: the choice to import a Last.fm user's most played tracks."
-  },
-  {
     "handler": "screens.playlistImport.noPublicPlaylists",
     "text": "No public playlists were found for that name.",
     "context": "In the dialog that imports a playlist into the Audio section: shown when a ListenBrainz user has no public playlists, or no such user."
-  },
-  {
-    "handler": "screens.playlistImport.playlistFile",
-    "text": "Playlist file",
-    "context": "In the dialog that imports a playlist, in the list of places to import from: a playlist file from another player."
   },
   {
     "handler": "screens.playlistImport.playlistFileAbout",
@@ -35370,11 +35155,6 @@
     "handler": "screens.playlistImport.playlistLink",
     "text": "Playlist link",
     "context": "In the dialog that imports a playlist, the field for a Spotify or YouTube Music playlist's link."
-  },
-  {
-    "handler": "screens.playlistImport.playlistName",
-    "text": "Name",
-    "context": "In the dialog that imports a playlist into the Audio section: the field for what to call the new playlist."
   },
   {
     "handler": "screens.playlistImport.playlistNameDetail",
@@ -35742,24 +35522,9 @@
     "context": "On the Audio home: a row of podcast episodes somebody is partway through."
   },
   {
-    "handler": "screens.podcasts.follow",
-    "text": "Follow",
-    "context": "On the Podcasts page of the Audio section: the button on a show somebody does not follow yet."
-  },
-  {
-    "handler": "screens.podcasts.following",
-    "text": "Following",
-    "context": "On the Podcasts page of the Audio section: the button on a show somebody follows; pressing it stops following."
-  },
-  {
     "handler": "screens.podcasts.loadingMorePodcasts",
     "text": "Loading more podcasts…",
     "context": "On the Podcasts page of the Audio section: shown at the end of the top podcasts while more are loaded."
-  },
-  {
-    "handler": "screens.podcasts.minutes",
-    "text": "{minutes} min",
-    "context": "On the Podcasts page of the Audio section: how long an episode lasts. {minutes} is a whole number."
   },
   {
     "handler": "screens.podcasts.minutesLeft",
@@ -35767,19 +35532,9 @@
     "context": "On the Podcasts page of the Audio section: how long is left of an episode somebody is partway through. {minutes} is a whole number."
   },
   {
-    "handler": "screens.podcasts.newEpisodes",
-    "text": "New episodes",
-    "context": "On the Podcasts page of the Audio section: a row of the newest episodes of the shows somebody follows; also on the Audio home."
-  },
-  {
     "handler": "screens.podcasts.played",
     "text": "Played",
     "context": "On the Podcasts page of the Audio section: said of an episode somebody has finished."
-  },
-  {
-    "handler": "screens.podcasts.playEpisode",
-    "text": "Play {title}",
-    "context": "On the Podcasts page of the Audio section: what pressing an episode does, for somebody who cannot see it. {title} is the episode."
   },
   {
     "handler": "screens.podcasts.readingThePodcast",
@@ -35805,21 +35560,6 @@
     "handler": "screens.podcasts.showsFound",
     "text": "Podcasts found",
     "context": "On the Podcasts page of the Audio section: the heading of the shows matching a search."
-  },
-  {
-    "handler": "screens.podcasts.thatCouldNotBeSaved",
-    "text": "That couldn’t be saved. Try again.",
-    "context": "On the Podcasts page of the Audio section: shown when following or unfollowing a show failed."
-  },
-  {
-    "handler": "screens.podcasts.theTopPodcastsCouldNotBeRead",
-    "text": "The top podcasts could not be read from Apple.",
-    "context": "Shown on the Podcasts page of the audio section when Apple's podcast charts could not be read, with a button to try again."
-  },
-  {
-    "handler": "screens.podcasts.topPodcasts",
-    "text": "Top podcasts",
-    "context": "On the Podcasts page of the Audio section: a row of the shows listened to most in the server's country."
   },
   {
     "handler": "screens.podcasts.yourShows",
@@ -36177,11 +35917,6 @@
     "context": "On the Radio page of the Audio section, of live internet radio stations: the button that opens the dialog to add a station, and confirms it."
   },
   {
-    "handler": "screens.radio.addToFavourites",
-    "text": "Add to favourites",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: the heart beside a station that is not a favourite."
-  },
-  {
     "handler": "screens.radio.aFavourite",
     "text": "A favourite",
     "context": "On the Radio page: the heart in the corner of a station's card that is one of somebody's favourites, for somebody who cannot see it."
@@ -36190,11 +35925,6 @@
     "handler": "screens.radio.chooseACountry",
     "text": "Choose a country",
     "context": "On the Radio page of the Audio section, of live internet radio stations: the menu keeping stations to one country, for somebody who cannot see it."
-  },
-  {
-    "handler": "screens.radio.chooseAGenre",
-    "text": "Choose a genre",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: the menu keeping stations to one genre, for somebody who cannot see it."
   },
   {
     "handler": "screens.radio.count.stationsAdded.one",
@@ -36207,19 +35937,9 @@
     "context": "On the Radio page of the Audio section, of live internet radio stations: shown after importing a file, several stations."
   },
   {
-    "handler": "screens.radio.country",
-    "text": "Country",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: the heading of the countries in the country menu."
-  },
-  {
     "handler": "screens.radio.everyCountry",
     "text": "Every country",
     "context": "On the Radio page of the Audio section, of live internet radio stations: the choice of no particular country."
-  },
-  {
-    "handler": "screens.radio.everyGenre",
-    "text": "Every genre",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: the choice of no particular genre."
   },
   {
     "handler": "screens.radio.genres",
@@ -36237,29 +35957,9 @@
     "context": "On the Radio page of the Audio section, of live internet radio stations: the button that adds every station in an M3U or PLS file."
   },
   {
-    "handler": "screens.radio.live",
-    "text": "Live",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: the label in the player while a live station plays, in place of how far through a song is."
-  },
-  {
-    "handler": "screens.radio.logoAddress",
-    "text": "Logo address (optional)",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: the field for the address of a station's logo picture."
-  },
-  {
-    "handler": "screens.radio.mostListenedTo",
-    "text": "Most listened to",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: the row of the stations listened to most everywhere."
-  },
-  {
     "handler": "screens.radio.noStationsWereFoundInIt",
     "text": "No stations were found in that file.",
     "context": "On the Radio page of the Audio section, of live internet radio stations: shown when an imported file held no station addresses."
-  },
-  {
-    "handler": "screens.radio.playStation",
-    "text": "Play {name}",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: what pressing a station's tile does, for somebody who cannot see it. {name} is the station."
   },
   {
     "handler": "screens.radio.popularStations",
@@ -36272,24 +35972,9 @@
     "context": "Read out while the Radio page of the audio section is loading."
   },
   {
-    "handler": "screens.radio.recentlyPlayed",
-    "text": "Recently played",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: the row of stations somebody played lately."
-  },
-  {
     "handler": "screens.radio.recentlyPlayedStations",
     "text": "Recently played stations",
     "context": "A row on the Audio home of the live radio stations somebody played lately."
-  },
-  {
-    "handler": "screens.radio.removeFromFavourites",
-    "text": "Remove from favourites",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: the heart beside a station that is a favourite."
-  },
-  {
-    "handler": "screens.radio.rising",
-    "text": "Rising",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: the row of stations being listened to more and more lately."
   },
   {
     "handler": "screens.radio.searchingStations",
@@ -36312,24 +35997,9 @@
     "context": "On the Radio page of the Audio section, of live internet radio stations: the heading of the stations matching a search, genre or country."
   },
   {
-    "handler": "screens.radio.streamAddress",
-    "text": "Stream address",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: the field for the address a station's sound streams from."
-  },
-  {
-    "handler": "screens.radio.thatCouldNotBeSaved",
-    "text": "That couldn’t be saved. Try again.",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: shown when favouriting or adding a station failed."
-  },
-  {
     "handler": "screens.radio.thatFileIsTooBig",
     "text": "That file is too big to be a list of stations.",
     "context": "On the Radio page of the Audio section, of live internet radio stations: shown when the file chosen to import is too large."
-  },
-  {
-    "handler": "screens.radio.theStationsCouldNotBeRead",
-    "text": "The stations could not be read.",
-    "context": "Shown on the Radio page of the audio section when the station directory could not be reached, with a button to try again."
   },
   {
     "handler": "screens.radio.yourFavourites",
@@ -40842,11 +40512,6 @@
     "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The line beneath Deep Cuts."
   },
   {
-    "handler": "server.music.mixes.focus",
-    "text": "Focus",
-    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The name of the mix of quiet, mostly instrumental music to work or study to."
-  },
-  {
     "handler": "server.music.mixes.focusDetail",
     "text": "Music to work and study to",
     "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The line beneath the Focus mix."
@@ -42307,11 +41972,6 @@
     "context": "In a notification about somebody opening Valence, when their profile is on someone else's account. {account} is the account's name."
   },
   {
-    "handler": "server.webhooks.notice.outOn",
-    "text": "Out {date}",
-    "context": "In a webhook message about an audiobook series somebody follows: when the book comes out. {date} is a date such as 2027-03-09."
-  },
-  {
     "handler": "server.webhooks.notice.percentFree",
     "text": "{percent}% free",
     "context": "In a notification about disk space. {percent} is a number."
@@ -42680,96 +42340,6 @@
     "handler": "tv.askPage.thisTitleCouldNotBeFound",
     "text": "Couldn’t find this title.",
     "context": "Text shown in the ask page of the television app."
-  },
-  {
-    "handler": "tv.audio.becauseYouFinishedName",
-    "text": "Because you finished {name}",
-    "context": "In the audio section of the television app: the heading of audiobooks like one somebody finished. {name} is that book."
-  },
-  {
-    "handler": "tv.audio.comingSoon",
-    "text": "Coming soon",
-    "context": "In the audio section of the television app: the heading of a shelf of audiobooks not out yet, in series or by authors somebody follows."
-  },
-  {
-    "handler": "tv.audio.count.episodes.one",
-    "text": "{count} episode",
-    "context": "In the audio section of the television app: how many episodes a podcast has. {count} is the number."
-  },
-  {
-    "handler": "tv.audio.count.episodes.other",
-    "text": "{count} episodes",
-    "context": "In the audio section of the television app: how many episodes a podcast has. {count} is the number."
-  },
-  {
-    "handler": "tv.audio.follow",
-    "text": "Follow",
-    "context": "In the audio section of the television app: the button on a podcast's page that follows it."
-  },
-  {
-    "handler": "tv.audio.following",
-    "text": "Following",
-    "context": "In the audio section of the television app: the button on a podcast's page while it is followed; choosing it stops."
-  },
-  {
-    "handler": "tv.audio.moreFromName",
-    "text": "More from {name}",
-    "context": "In the audio section of the television app: the heading of audiobooks by an author somebody likes. {name} is the author."
-  },
-  {
-    "handler": "tv.audio.newEpisodes",
-    "text": "New episodes",
-    "context": "In the audio section of the television app: the heading of the newest episodes of the podcasts somebody follows."
-  },
-  {
-    "handler": "tv.audio.nextInYourSeries",
-    "text": "Next in your series",
-    "context": "In the audio section of the television app: the heading of a shelf of the next audiobooks in the series somebody listens to."
-  },
-  {
-    "handler": "tv.audio.playedLately",
-    "text": "Played lately",
-    "context": "In the audio section of the television app: the heading of the radio stations somebody played lately."
-  },
-  {
-    "handler": "tv.audio.podcast",
-    "text": "Podcast",
-    "context": "In the audio section of the television app: the word over a podcast's page, saying what kind of thing it is."
-  },
-  {
-    "handler": "tv.audio.popularAudiobooks",
-    "text": "Popular audiobooks",
-    "context": "In the audio section of the television app: the heading of the audiobooks most listened to."
-  },
-  {
-    "handler": "tv.audio.readByName",
-    "text": "Read by {name}",
-    "context": "In the audio section of the television app: the heading of audiobooks read by a narrator somebody likes. {name} is the narrator."
-  },
-  {
-    "handler": "tv.audio.rising",
-    "text": "Rising",
-    "context": "In the audio section of the television app: the heading of the radio stations gaining listeners fastest."
-  },
-  {
-    "handler": "tv.audio.seriesLikeYours",
-    "text": "Series like yours",
-    "context": "In the audio section of the television app: the heading of the first books of series like those somebody finishes."
-  },
-  {
-    "handler": "tv.audio.thatPodcastCouldNotBeRead",
-    "text": "That podcast could not be read.",
-    "context": "In the audio section of the television app: shown when a podcast's page could not be loaded."
-  },
-  {
-    "handler": "tv.audio.yourShows",
-    "text": "Your shows",
-    "context": "In the audio section of the television app: the heading of the podcasts somebody follows."
-  },
-  {
-    "handler": "tv.audio.yourStations",
-    "text": "Your stations",
-    "context": "In the audio section of the television app: the heading of the internet radio stations somebody keeps."
   },
   {
     "handler": "tv.bookPage.thisBookHasNothingToListen",

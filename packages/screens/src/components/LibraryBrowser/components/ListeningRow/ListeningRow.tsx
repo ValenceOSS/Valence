@@ -61,14 +61,14 @@ const ListeningRow = ({ row }: ListeningRowProps) => {
     case 'played':
       return (
         <AlbumShelf
-          heading={say('screens.libraryBrowser.listeningRow.recentlyPlayed')}
+          heading={say('screens.musicPage.musicHome.recentlyPlayed')}
           albums={(played.data ?? []).slice(0, ROW_LENGTH)}
         />
       );
     case 'newMusic':
       return (
         <AlbumShelf
-          heading={say('screens.libraryBrowser.listeningRow.newMusic')}
+          heading={say('server.notifications.summariseNewMedia.somethingNewToListenTo')}
           albums={(recent.data ?? []).slice(0, ROW_LENGTH)}
         />
       );

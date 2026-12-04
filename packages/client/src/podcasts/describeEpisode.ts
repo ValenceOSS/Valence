@@ -20,7 +20,9 @@ const describeEpisode = (episode: PodcastEpisode, namesShow: boolean): string =>
       ? null
       : episode.positionSeconds > 0
         ? say('screens.podcasts.minutesLeft', { minutes: Math.max(Math.round(left / MINUTE), 1) })
-        : say('screens.podcasts.minutes', { minutes: Math.max(Math.round(left / MINUTE), 1) });
+        : say('screens.adminArea.titlePage.minutesLong', {
+            minutes: Math.max(Math.round(left / MINUTE), 1),
+          });
   const date =
     episode.publishedAt === null
       ? null

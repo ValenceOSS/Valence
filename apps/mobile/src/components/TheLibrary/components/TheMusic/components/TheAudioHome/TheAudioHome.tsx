@@ -270,13 +270,15 @@ const TheAudioHome = ({
       )}
 
       {shelfOf('nextInSeries').length === 0 ? null : (
-        <AShelf title={say('phone.audio.nextInYourSeries')}>
+        <AShelf title={say('common.nextInYourSeries')}>
           {shelfOf('nextInSeries').map(aDiscoveredBook)}
         </AShelf>
       )}
 
       {shelved.top.length === 0 ? null : (
-        <AShelf title={say('phone.audio.yourTopMixes')}>{shelved.top.map(aMix)}</AShelf>
+        <AShelf title={say('screens.musicPage.musicHome.yourTopMixes')}>
+          {shelved.top.map(aMix)}
+        </AShelf>
       )}
 
       {recent.length === 0 ? null : (
@@ -300,7 +302,9 @@ const TheAudioHome = ({
       )}
 
       {shelved.stations.length === 0 ? null : (
-        <AShelf title={say('phone.audio.recommendedStations')}>{shelved.stations.map(aMix)}</AShelf>
+        <AShelf title={say('screens.musicPage.musicHome.recommendedStations')}>
+          {shelved.stations.map(aMix)}
+        </AShelf>
       )}
 
       <AShelf title={say('common.yourPlaylists')}>
@@ -321,7 +325,7 @@ const TheAudioHome = ({
       </AShelf>
 
       {(podcasts.data?.newest ?? []).length === 0 ? null : (
-        <AShelf title={say('phone.audio.newEpisodes')}>
+        <AShelf title={say('common.newEpisodes')}>
           {(podcasts.data?.newest ?? []).map((episode) => (
             <AMusicTile
               key={episode.key}
@@ -341,13 +345,13 @@ const TheAudioHome = ({
       )}
 
       {shelfOf('upcoming').length === 0 ? null : (
-        <AShelf title={say('phone.audio.comingSoon')}>
+        <AShelf title={say('server.catalogue.discoverShelves.comingSoon')}>
           {shelfOf('upcoming').map(aDiscoveredBook)}
         </AShelf>
       )}
 
       {(radio.data?.favourites ?? []).length === 0 ? null : (
-        <AShelf title={say('phone.audio.yourStations')}>
+        <AShelf title={say('common.yourStations')}>
           {(radio.data?.favourites ?? []).map((station) => (
             <AMusicTile
               key={station.key}

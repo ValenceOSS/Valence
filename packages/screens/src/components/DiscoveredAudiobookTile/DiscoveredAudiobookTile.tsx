@@ -30,7 +30,7 @@ const DiscoveredAudiobookTile = ({ book, today, onOpen }: DiscoveredAudiobookTil
   const place =
     book.series?.position === null || book.series === null
       ? null
-      : say('screens.audiobookDiscover.bookNumber', { position: book.series.position });
+      : say('screens.bookRow.bookPosition', { position: book.series.position });
   const narrator = book.narrators[0] ?? null;
   const genre = book.genres[0] ?? null;
 
@@ -59,7 +59,9 @@ const DiscoveredAudiobookTile = ({ book, today, onOpen }: DiscoveredAudiobookTil
                       ? say('screens.audiobookDiscover.stopFollowingName', {
                           name: book.series.name,
                         })
-                      : say('screens.audiobookDiscover.followName', { name: book.series.name }),
+                      : say('screens.adminArea.titlePage.seasonList.followName', {
+                          name: book.series.name,
+                        }),
                     icon: <Icon of={FollowIcon} size={16} />,
                     onChoose: () => {
                       if (book.series !== null) {
@@ -78,7 +80,9 @@ const DiscoveredAudiobookTile = ({ book, today, onOpen }: DiscoveredAudiobookTil
                     id: 'author',
                     label: isFollowing('author', book.author)
                       ? say('screens.audiobookDiscover.stopFollowingName', { name: book.author })
-                      : say('screens.audiobookDiscover.followName', { name: book.author }),
+                      : say('screens.adminArea.titlePage.seasonList.followName', {
+                          name: book.author,
+                        }),
                     icon: <Icon of={FollowIcon} size={16} />,
                     onChoose: () => {
                       if (book.author !== null) {
@@ -155,11 +159,11 @@ const DiscoveredAudiobookTile = ({ book, today, onOpen }: DiscoveredAudiobookTil
         fitsWhole
         {...(book.coverUrl === null ? {} : { imageUrl: book.coverUrl })}
         {...(book.bookId !== null
-          ? { status: { label: say('screens.audiobookDiscover.inYourLibrary'), tone: 'success' } }
+          ? { status: { label: say('common.inYourLibrary'), tone: 'success' } }
           : isComing && book.releaseDate !== null
             ? {
                 status: {
-                  label: say('screens.audiobookDiscover.outOn', {
+                  label: say('common.outOn', {
                     date: new Date(book.releaseDate).toLocaleDateString(undefined, {
                       day: 'numeric',
                       month: 'short',

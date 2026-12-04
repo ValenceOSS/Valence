@@ -76,7 +76,9 @@ const RadioView = () => {
     <div className="flex flex-col gap-10 pt-6 pb-12">
       <header className={`flex flex-col gap-4 ${MUSIC_LANES.page}`}>
         <div className="flex items-end justify-between gap-4">
-          <h1 className="text-4xl font-bold tracking-tight text-text">{say('common.radio')}</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-text">
+            {say('screens.mixArtwork.station')}
+          </h1>
           <Button
             variant="ghost"
             size="sm"
@@ -102,14 +104,14 @@ const RadioView = () => {
             className="min-w-60 flex-1"
           />
           <OptionMenu
-            label={say('screens.radio.chooseAGenre')}
+            label={say('common.chooseAGenre')}
             triggerShape="button"
-            trigger={<>{tag === EVERY ? say('screens.radio.everyGenre') : tag}</>}
+            trigger={<>{tag === EVERY ? say('screens.bookLibrary.everyGenre') : tag}</>}
             groups={[
               {
                 name: say('common.genre'),
                 options: [
-                  { id: EVERY, label: say('screens.radio.everyGenre') },
+                  { id: EVERY, label: say('screens.bookLibrary.everyGenre') },
                   ...tags.map((one) => ({ id: one, label: one })),
                 ],
                 selectedId: tag,
@@ -123,7 +125,7 @@ const RadioView = () => {
             trigger={<>{countryName ?? say('screens.radio.everyCountry')}</>}
             groups={[
               {
-                name: say('screens.radio.country'),
+                name: say('screens.adminArea.settingsPanel.country'),
                 options: [
                   { id: EVERY, label: say('screens.radio.everyCountry') },
                   ...countries.map((one) => ({ id: one.code, label: one.name })),
@@ -150,7 +152,7 @@ const RadioView = () => {
         <Spinner isPageCentered label={say('screens.radio.readingTheStations')} />
       ) : popular.isError && rising.isError ? (
         <CouldNotRead
-          said={say('screens.radio.theStationsCouldNotBeRead')}
+          said={say('common.theStationsCouldNotBeRead')}
           isTryingAgain={popular.isFetching}
           onTryAgain={() => {
             void popular.refetch();
@@ -164,7 +166,7 @@ const RadioView = () => {
             stations={mine.data?.favourites ?? []}
           />
           <StationShelf
-            heading={say('screens.radio.recentlyPlayed')}
+            heading={say('screens.musicPage.musicHome.recentlyPlayed')}
             stations={mine.data?.recent ?? []}
           />
           {theirGenres[0] === undefined ? null : (
@@ -173,11 +175,8 @@ const RadioView = () => {
               stations={forThem.data ?? []}
             />
           )}
-          <StationShelf
-            heading={say('screens.radio.mostListenedTo')}
-            stations={popular.data ?? []}
-          />
-          <StationShelf heading={say('screens.radio.rising')} stations={rising.data ?? []} />
+          <StationShelf heading={say('common.mostListenedTo')} stations={popular.data ?? []} />
+          <StationShelf heading={say('common.rising')} stations={rising.data ?? []} />
           <StationShelf heading={say('screens.radio.yourOwn')} stations={mine.data?.own ?? []} />
         </>
       )}

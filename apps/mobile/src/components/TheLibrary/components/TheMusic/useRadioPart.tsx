@@ -54,13 +54,13 @@ const useRadioPart = (isWanted: boolean): PartOfAudio => {
     above: (
       <>
         {mine.isPending && popular.isPending ? <ASpinner colour={colours.textMuted} /> : null}
-        {shelfOf(say('phone.audio.yourStations'), mine.data?.favourites ?? [])}
-        {shelfOf(say('phone.audio.playedLately'), mine.data?.recent ?? [])}
-        {shelfOf(say('phone.audio.rising'), rising.data ?? [])}
-        <Words size="heading">{say('phone.audio.mostListenedTo')}</Words>
+        {shelfOf(say('common.yourStations'), mine.data?.favourites ?? [])}
+        {shelfOf(say('common.playedLately'), mine.data?.recent ?? [])}
+        {shelfOf(say('common.rising'), rising.data ?? [])}
+        <Words size="heading">{say('common.mostListenedTo')}</Words>
         {popular.isError ? (
           <>
-            <Words tone="muted">{say('phone.audio.theStationsCouldNotBeRead')}</Words>
+            <Words tone="muted">{say('common.theStationsCouldNotBeRead')}</Words>
             <Button
               tone="quiet"
               isBusy={popular.isFetching}

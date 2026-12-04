@@ -97,8 +97,8 @@ const TheMusic = ({
     artists: say('common.artists'),
     playlists: say('common.playlists'),
     podcasts: say('common.podcasts'),
-    radio: say('common.radio'),
-    audiobooks: say('common.audiobooks'),
+    radio: say('screens.mixArtwork.station'),
+    audiobooks: say('screens.adminArea.cataloguePanel.audiobooks'),
   };
   const makePlaylist = () => {
     setIsMaking(true);

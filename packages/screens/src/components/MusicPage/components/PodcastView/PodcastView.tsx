@@ -60,7 +60,7 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
               onClick={() => {
                 void followPodcast(show.key, !show.isFollowed).then((isSaved) => {
                   if (!isSaved) {
-                    notify.say(say('screens.podcasts.thatCouldNotBeSaved'));
+                    notify.say(say('common.thatCouldNotBeSavedTryAgain'));
 
                     return;
                   }
@@ -69,7 +69,7 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
                 });
               }}
             >
-              {show.isFollowed ? say('screens.podcasts.following') : say('screens.podcasts.follow')}
+              {show.isFollowed ? say('common.following') : say('common.follow')}
             </Button>
           </div>
         </div>
@@ -81,7 +81,7 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
             <Button
               variant="row"
               size="none"
-              label={say('screens.podcasts.playEpisode', { title: episode.title })}
+              label={say('common.playTitle', { title: episode.title })}
               hasTooltip={false}
               className="flex w-full items-start gap-4 text-start"
               onClick={() => {

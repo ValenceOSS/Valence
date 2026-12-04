@@ -54,7 +54,7 @@ const PodcastPage = ({ showKey, onPlayed, onLight }: PodcastPageProps) => {
   if (read.data === undefined) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.facts}>{say('tv.audio.thatPodcastCouldNotBeRead')}</Text>
+        <Text style={styles.facts}>{say('common.thatPodcastCouldNotBeRead')}</Text>
       </View>
     );
   }
@@ -68,7 +68,7 @@ const PodcastPage = ({ showKey, onPlayed, onLight }: PodcastPageProps) => {
       <MusicCover kind="podcast" art={show.artworkUrl} size={COVER} isUrgent />
 
       <View style={styles.about}>
-        <Text style={styles.kind}>{say('tv.audio.podcast')}</Text>
+        <Text style={styles.kind}>{say('common.podcast')}</Text>
         <Text numberOfLines={2} style={styles.title}>
           {show.title}
         </Text>
@@ -77,7 +77,7 @@ const PodcastPage = ({ showKey, onPlayed, onLight }: PodcastPageProps) => {
             {show.author}
           </Text>
         )}
-        <Text style={styles.facts}>{sayCount('tv.audio.count.episodes', episodes.length)}</Text>
+        <Text style={styles.facts}>{sayCount('common.count.episodes', episodes.length)}</Text>
 
         <View style={styles.actions}>
           <Button
@@ -94,7 +94,7 @@ const PodcastPage = ({ showKey, onPlayed, onLight }: PodcastPageProps) => {
             }}
           />
           <Button
-            label={isFollowed ? say('tv.audio.following') : say('tv.audio.follow')}
+            label={isFollowed ? say('common.following') : say('common.follow')}
             icon={isFollowed ? Check : Plus}
             variant="secondary"
             onPress={() => {

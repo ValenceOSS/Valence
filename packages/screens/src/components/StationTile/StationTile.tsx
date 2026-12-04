@@ -41,8 +41,8 @@ const StationTile = ({ station }: StationTileProps) => {
             {
               id: 'favourite',
               label: station.isFavourite
-                ? say('screens.radio.removeFromFavourites')
-                : say('screens.radio.addToFavourites'),
+                ? say('screens.bookDialog.stopKeeping')
+                : say('screens.bookDialog.keep'),
               icon: <Icon of={station.isFavourite ? HeartFilledIcon : HeartIcon} size={16} />,
               onChoose: () => {
                 favourite(station, !station.isFavourite);

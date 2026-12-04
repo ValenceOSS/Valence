@@ -39,7 +39,7 @@ const MusicDiscoverRows = ({ onAsk }: MusicDiscoverRowsProps) => {
         open({ kind: 'chart', chart });
       }}
     >
-      {say('screens.musicDiscover.showAll')}
+      {say('phone.anArtist.showAll')}
     </Button>
   );
 
@@ -61,8 +61,8 @@ const MusicDiscoverRows = ({ onAsk }: MusicDiscoverRowsProps) => {
 
       {(albums.data?.titles ?? []).length === 0 ? null : (
         <MusicShelf
-          heading={say('screens.musicPage.musicChartView.popularAlbums')}
-          action={showAll('album', say('screens.musicPage.musicChartView.popularAlbums'))}
+          heading={say('server.catalogue.discoverShelves.popularAlbums')}
+          action={showAll('album', say('server.catalogue.discoverShelves.popularAlbums'))}
           tiles={tilesOf(albums.data?.titles ?? [])}
         />
       )}
@@ -79,7 +79,7 @@ const MusicDiscoverRows = ({ onAsk }: MusicDiscoverRowsProps) => {
                 badge={
                   release.isOut
                     ? say('screens.musicDiscover.outNow')
-                    : say('screens.musicDiscover.comingSoon')
+                    : say('server.catalogue.discoverShelves.comingSoon')
                 }
                 detail={[
                   release.title.subtitle,

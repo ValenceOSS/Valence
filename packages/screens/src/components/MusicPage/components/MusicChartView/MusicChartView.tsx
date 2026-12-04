@@ -31,7 +31,7 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
   const asked = useQuery(requestsQueries.musicChart(chart, genre));
   const heading =
     chart === 'album'
-      ? say('screens.musicPage.musicChartView.popularAlbums')
+      ? say('server.catalogue.discoverShelves.popularAlbums')
       : say('screens.musicPage.musicChartView.trendingArtists');
   const genreName = MUSIC_CHART_GENRES.find((one) => one.id === genre)?.label ?? '';
 
@@ -39,7 +39,7 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
     <div className="flex items-center gap-3">
       <div className={cn(JOINED_LOOKS.track, 'shrink-0')}>
         <OptionMenu
-          label={say('screens.musicPage.musicChartView.chooseAGenre')}
+          label={say('common.chooseAGenre')}
           align="end"
           triggerShape="segment"
           trigger={

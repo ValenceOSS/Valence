@@ -59,7 +59,7 @@ const usePodcastsPart = (onPodcast: (showKey: string) => void, isWanted: boolean
 
         {(mine.data?.shows ?? []).length === 0 ? null : (
           <AShelf
-            title={say('phone.audio.yourShows')}
+            title={say('common.yourShows')}
             items={mine.data?.shows ?? []}
             keyOf={(show) => show.key}
             drawn={(show) => aShow(show)}
@@ -77,17 +77,17 @@ const usePodcastsPart = (onPodcast: (showKey: string) => void, isWanted: boolean
 
         {(mine.data?.newest ?? []).length === 0 ? null : (
           <View style={styles.part}>
-            <Words size="heading">{say('phone.audio.newEpisodes')}</Words>
+            <Words size="heading">{say('common.newEpisodes')}</Words>
             {(mine.data?.newest ?? []).slice(0, NEWEST).map((episode) => (
               <AEpisodeRow key={episode.key} episode={episode} namesShow onPlay={playEpisode} />
             ))}
           </View>
         )}
 
-        <Words size="heading">{say('phone.audio.topPodcasts')}</Words>
+        <Words size="heading">{say('common.topPodcasts')}</Words>
         {hasFailed ? (
           <>
-            <Words tone="muted">{say('phone.audio.theTopPodcastsCouldNotBeRead')}</Words>
+            <Words tone="muted">{say('common.theTopPodcastsCouldNotBeRead')}</Words>
             <Button
               tone="quiet"
               isBusy={top.isFetching}
@@ -112,7 +112,7 @@ const usePodcastsPart = (onPodcast: (showKey: string) => void, isWanted: boolean
           void top.fetchNextPage();
         }}
       >
-        {say('phone.audio.showMore')}
+        {say('common.showMore')}
       </Button>
     ) : null,
   };

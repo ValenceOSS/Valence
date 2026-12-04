@@ -277,7 +277,10 @@ const LibrarySettingsDialog = ({
                       },
                       options: [
                         { id: 'books', label: say('common.books') },
-                        { id: 'audiobooks', label: say('common.audiobooks') },
+                        {
+                          id: 'audiobooks',
+                          label: say('screens.adminArea.cataloguePanel.audiobooks'),
+                        },
                       ],
                     },
                   ]}
@@ -285,7 +288,7 @@ const LibrarySettingsDialog = ({
                     <>
                       <span className="truncate">
                         {(holds ?? library.kind) === 'audiobooks'
-                          ? say('common.audiobooks')
+                          ? say('screens.adminArea.cataloguePanel.audiobooks')
                           : say('common.books')}
                       </span>
                       <Icon of={ChevronsUpDownIcon} size={15} tone="muted" className="shrink-0" />

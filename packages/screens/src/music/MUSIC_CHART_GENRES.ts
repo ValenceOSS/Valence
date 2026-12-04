@@ -1,7 +1,7 @@
 import { say } from '@ValenceI18n/say';
 
 const MUSIC_CHART_GENRES: readonly { id: number; label: string }[] = [
-  { id: 0, label: say('screens.music.chartGenres.everyGenre') },
+  { id: 0, label: say('screens.bookLibrary.everyGenre') },
   { id: 14, label: say('screens.music.chartGenres.pop') },
   { id: 18, label: say('screens.music.chartGenres.hipHop') },
   { id: 21, label: say('screens.music.chartGenres.rock') },
@@ -10,7 +10,7 @@ const MUSIC_CHART_GENRES: readonly { id: number; label: string }[] = [
   { id: 7, label: say('screens.music.chartGenres.electronic') },
   { id: 15, label: say('screens.music.chartGenres.rAndB') },
   { id: 1153, label: say('screens.music.chartGenres.metal') },
-  { id: 6, label: say('screens.music.chartGenres.country') },
+  { id: 6, label: say('screens.adminArea.settingsPanel.country') },
   { id: 10, label: say('screens.music.chartGenres.folk') },
   { id: 11, label: say('screens.music.chartGenres.jazz') },
   { id: 2, label: say('screens.music.chartGenres.blues') },

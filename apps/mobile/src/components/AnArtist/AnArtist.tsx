@@ -119,7 +119,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
         detail={
           albumsOut.length === 0
             ? sayCount('common.count.albums', artist.albumCount)
-            : say('phone.anArtist.ownedOfAlbumsInYourLibrary', {
+            : say('common.ownedOfAlbumsInYourLibrary', {
                 owned: albumsOut.filter((release) => release.albumId !== null).length.toString(),
                 count: albumsOut.length.toString(),
               })

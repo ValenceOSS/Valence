@@ -80,7 +80,7 @@ const MOODS = [
   {
     id: 'focus',
     words: PLAYLIST_SEARCHES.focus,
-    title: () => say('server.music.mixes.focus'),
+    title: () => say('phone.aReader.aReadingLook.focus'),
     detail: () => say('server.music.mixes.focusDetail'),
   },
 ] as const;

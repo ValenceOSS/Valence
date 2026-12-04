@@ -18,7 +18,7 @@ const useFavouriteStation = () => {
     (station: RadioStation, isFavourite: boolean) => {
       void favouriteStation(station, isFavourite).then((isSaved) => {
         if (!isSaved) {
-          notify.say(say('screens.radio.thatCouldNotBeSaved'));
+          notify.say(say('common.thatCouldNotBeSavedTryAgain'));
 
           return;
         }

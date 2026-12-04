@@ -77,8 +77,8 @@ const SongsView = () => {
     album: say('common.album'),
     year: say('common.year'),
     added: say('common.recentlyAdded'),
-    length: say('screens.musicPage.songsView.length'),
-    plays: say('screens.musicPage.songsView.plays'),
+    length: say('screens.adminArea.titlePage.trackTable.length'),
+    plays: say('screens.importWizard.importReportView.plays'),
   };
   const filterGroups: FilterGroup[] = [
     {
@@ -89,7 +89,7 @@ const SongsView = () => {
       name: say('common.quality'),
       isSingle: true,
       options: [
-        { id: 'quality:lossless', label: say('screens.musicPage.songsView.lossless') },
+        { id: 'quality:lossless', label: say('common.lossless') },
         { id: 'quality:lossy', label: say('screens.musicPage.songsView.lossy') },
       ],
     },
@@ -107,7 +107,7 @@ const SongsView = () => {
   if (asked.isError) {
     return (
       <CouldNotRead
-        said={say('screens.musicPage.songsView.theSongsCouldNotBeRead')}
+        said={say('common.theSongsCouldNotBeRead')}
         isTryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
@@ -214,8 +214,14 @@ const SongsView = () => {
               {
                 name: say('screens.musicPage.songsView.direction'),
                 options: [
-                  { id: 'asc', label: say('screens.musicPage.songsView.ascending') },
-                  { id: 'desc', label: say('screens.musicPage.songsView.descending') },
+                  {
+                    id: 'asc',
+                    label: say('screens.definitionSettingsFields.describeOptionLabel.ascending'),
+                  },
+                  {
+                    id: 'desc',
+                    label: say('screens.definitionSettingsFields.describeOptionLabel.descending'),
+                  },
                 ],
                 selectedId: order,
                 onSelect: (id) => {

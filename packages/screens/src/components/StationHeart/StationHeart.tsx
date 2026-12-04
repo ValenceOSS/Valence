@@ -28,11 +28,7 @@ const StationHeart = ({ station, className }: StationHeartProps) => {
       variant="ghost"
       size="xs"
       isIconOnly
-      label={
-        isFavourite
-          ? say('screens.radio.removeFromFavourites')
-          : say('screens.radio.addToFavourites')
-      }
+      label={isFavourite ? say('screens.bookDialog.stopKeeping') : say('screens.bookDialog.keep')}
       {...(className === undefined ? {} : { className })}
       onClick={() => {
         favourite(

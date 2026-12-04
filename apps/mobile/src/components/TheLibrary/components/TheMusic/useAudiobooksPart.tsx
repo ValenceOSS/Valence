@@ -30,18 +30,18 @@ const headingOf = ({ kind, about }: AudiobookShelf): string => {
   const name = about ?? '';
 
   return kind === 'nextInSeries'
-    ? say('phone.audio.nextInYourSeries')
+    ? say('common.nextInYourSeries')
     : kind === 'upcoming'
-      ? say('phone.audio.comingSoon')
+      ? say('server.catalogue.discoverShelves.comingSoon')
       : kind === 'becauseYouFinished'
-        ? say('phone.audio.becauseYouFinishedName', { name })
+        ? say('common.becauseYouFinishedName', { name })
         : kind === 'narrator'
-          ? say('phone.audio.readByName', { name })
+          ? say('common.readByName', { name })
           : kind === 'author'
-            ? say('phone.audio.moreFromName', { name })
+            ? say('common.moreFromName', { name })
             : kind === 'similarSeries'
-              ? say('phone.audio.seriesLikeYours')
-              : say('phone.audio.popularAudiobooks');
+              ? say('common.seriesLikeYours')
+              : say('common.popularAudiobooks');
 };
 
 /**

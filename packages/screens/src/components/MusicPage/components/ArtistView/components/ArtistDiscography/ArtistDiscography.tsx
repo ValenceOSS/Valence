@@ -53,15 +53,15 @@ const ArtistDiscography = ({ releases, onLibraryOnly }: ArtistDiscographyProps) 
   const shown = releases.filter((release) => isShown(release, chosen));
   const groups: FilterGroup[] = [
     {
-      name: say('screens.musicPage.artistDiscography.inTheLibrary'),
+      name: say('common.inTheLibrary'),
       isSingle: true,
       options: [
-        { id: 'owned', label: say('screens.musicPage.artistDiscography.inYourLibrary') },
-        { id: 'missing', label: say('screens.musicPage.artistDiscography.missing') },
+        { id: 'owned', label: say('common.inYourLibrary') },
+        { id: 'missing', label: say('client.requests.titleStatusNames.missing') },
       ],
     },
     {
-      name: say('screens.musicPage.artistDiscography.kind'),
+      name: say('common.kind'),
       options: kinds.map((type) => ({ id: `type:${type}`, label: RELEASE_TYPE_NAMES[type].label })),
     },
   ];
@@ -72,7 +72,7 @@ const ArtistDiscography = ({ releases, onLibraryOnly }: ArtistDiscographyProps) 
 
   return (
     <MusicShelf
-      heading={say('screens.musicPage.artistDiscography.fullDiscography')}
+      heading={say('common.fullDiscography')}
       layout="grid"
       count={shown.length}
       action={
@@ -107,9 +107,7 @@ const ArtistDiscography = ({ releases, onLibraryOnly }: ArtistDiscographyProps) 
                   <MusicArtwork src={release.coverUrl} label={release.title} className="w-full" />
                 </div>
               }
-              {...(albumId === null
-                ? {}
-                : { badge: say('screens.musicPage.artistDiscography.inYourLibrary') })}
+              {...(albumId === null ? {} : { badge: say('common.inYourLibrary') })}
               onOpen={() => {
                 if (albumId === null) {
                   ask(release);

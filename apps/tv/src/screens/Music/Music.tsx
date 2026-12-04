@@ -224,18 +224,18 @@ const MusicPage = ({
         .map((shelf) => ({
           title:
             shelf.kind === 'nextInSeries'
-              ? say('tv.audio.nextInYourSeries')
+              ? say('common.nextInYourSeries')
               : shelf.kind === 'upcoming'
-                ? say('tv.audio.comingSoon')
+                ? say('server.catalogue.discoverShelves.comingSoon')
                 : shelf.kind === 'becauseYouFinished'
-                  ? say('tv.audio.becauseYouFinishedName', { name: shelf.about ?? '' })
+                  ? say('common.becauseYouFinishedName', { name: shelf.about ?? '' })
                   : shelf.kind === 'narrator'
-                    ? say('tv.audio.readByName', { name: shelf.about ?? '' })
+                    ? say('common.readByName', { name: shelf.about ?? '' })
                     : shelf.kind === 'author'
-                      ? say('tv.audio.moreFromName', { name: shelf.about ?? '' })
+                      ? say('common.moreFromName', { name: shelf.about ?? '' })
                       : shelf.kind === 'similarSeries'
-                        ? say('tv.audio.seriesLikeYours')
-                        : say('tv.audio.popularAudiobooks'),
+                        ? say('common.seriesLikeYours')
+                        : say('common.popularAudiobooks'),
           items: shelf.books.flatMap((book) =>
             book.bookId === null
               ? []
@@ -307,14 +307,14 @@ const MusicPage = ({
         items: [LIKED_SONGS, ...minePlaylists.map(playlistItem)],
       },
       {
-        title: say('tv.audio.newEpisodes'),
+        title: say('common.newEpisodes'),
         items: (podcasts.data?.newest ?? NOTHING).map((episode) =>
           episodeItem(episode, playEpisodeHere),
         ),
       },
       ...discoveredOf('upcoming'),
       {
-        title: say('tv.audio.yourStations'),
+        title: say('common.yourStations'),
         items: (radio.data?.favourites ?? NOTHING).map((station) =>
           stationItem(station, playStationHere),
         ),
@@ -375,7 +375,7 @@ const MusicPage = ({
         return {
           shelves: [
             {
-              title: say('tv.audio.yourShows'),
+              title: say('common.yourShows'),
               items: (podcasts.data?.shows ?? NOTHING).map((show) =>
                 podcastItem(show, onOpenPodcast),
               ),
@@ -387,7 +387,7 @@ const MusicPage = ({
               ),
             },
             {
-              title: say('tv.audio.newEpisodes'),
+              title: say('common.newEpisodes'),
               items: (podcasts.data?.newest ?? NOTHING).map((episode) =>
                 episodeItem(episode, playEpisodeHere),
               ),
@@ -402,19 +402,19 @@ const MusicPage = ({
         return {
           shelves: [
             {
-              title: say('tv.audio.yourStations'),
+              title: say('common.yourStations'),
               items: (radio.data?.favourites ?? NOTHING).map((station) =>
                 stationItem(station, playStationHere),
               ),
             },
             {
-              title: say('tv.audio.playedLately'),
+              title: say('common.playedLately'),
               items: (radio.data?.recent ?? NOTHING).map((station) =>
                 stationItem(station, playStationHere),
               ),
             },
             {
-              title: say('tv.audio.rising'),
+              title: say('common.rising'),
               items: (rising.data ?? NOTHING).map((station) =>
                 stationItem(station, playStationHere),
               ),
@@ -531,8 +531,8 @@ const MusicPage = ({
     artists: say('common.artists'),
     playlists: say('common.playlists'),
     podcasts: say('common.podcasts'),
-    radio: say('common.radio'),
-    audiobooks: say('common.audiobooks'),
+    radio: say('screens.mixArtwork.station'),
+    audiobooks: say('screens.adminArea.cataloguePanel.audiobooks'),
   };
 
   const top = (

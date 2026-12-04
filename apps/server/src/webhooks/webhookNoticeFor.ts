@@ -700,7 +700,7 @@ const seriesNewsParts = (
         : words('server.webhooks.notice.datedInSeries', { series: strong(series) }),
     context: [
       ...(author === null ? [] : [author]),
-      ...(releaseDate === null ? [] : [say('server.webhooks.notice.outOn', { date: releaseDate })]),
+      ...(releaseDate === null ? [] : [say('common.outOn', { date: releaseDate })]),
     ],
     tone: 'arrival',
   };

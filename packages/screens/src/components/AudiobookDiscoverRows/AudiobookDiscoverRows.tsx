@@ -17,7 +17,7 @@ import { say } from '@ValenceI18n/say';
 const headingOf = ({ kind, about }: AudiobookShelf): string => {
   switch (kind) {
     case 'nextInSeries':
-      return say('screens.audiobookDiscover.nextInYourSeries');
+      return say('common.nextInYourSeries');
     case 'upcoming':
       return say('screens.audiobookDiscover.comingSoonInYourSeries');
     case 'becauseYouFinished':
@@ -25,11 +25,11 @@ const headingOf = ({ kind, about }: AudiobookShelf): string => {
     case 'narrator':
       return say('screens.audiobookDiscover.moreReadBy', { name: about ?? '' });
     case 'author':
-      return say('screens.audiobookDiscover.moreFrom', { name: about ?? '' });
+      return say('common.moreFromName', { name: about ?? '' });
     case 'similarSeries':
-      return say('screens.audiobookDiscover.seriesLikeYours');
+      return say('common.seriesLikeYours');
     case 'trending':
-      return say('screens.audiobookDiscover.popularAudiobooks');
+      return say('common.popularAudiobooks');
   }
 };
 

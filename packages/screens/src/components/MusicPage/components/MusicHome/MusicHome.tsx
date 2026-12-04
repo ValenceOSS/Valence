@@ -198,7 +198,7 @@ const MusicHome = () => {
       />
 
       <PodcastEpisodeShelf
-        heading={say('screens.podcasts.newEpisodes')}
+        heading={say('common.newEpisodes')}
         episodes={myPodcasts.data?.newest ?? []}
       />
 
@@ -211,7 +211,7 @@ const MusicHome = () => {
       <StationShelf
         heading={say('screens.radio.yourFavourites')}
         stations={myRadio.data?.favourites ?? []}
-        action={seeAll({ kind: 'radio' }, say('common.radio'))}
+        action={seeAll({ kind: 'radio' }, say('screens.mixArtwork.station'))}
       />
 
       <StationShelf
@@ -222,7 +222,7 @@ const MusicHome = () => {
       <StationShelf
         heading={say('screens.radio.popularStations')}
         stations={popularStations.data ?? []}
-        action={seeAll({ kind: 'radio' }, say('common.radio'))}
+        action={seeAll({ kind: 'radio' }, say('screens.mixArtwork.station'))}
       />
 
       {hasAudiobooks ? <AudiobooksForYou onOpen={openBook} /> : null}

@@ -35,7 +35,7 @@ const RequestPageCard = ({ overview }: RequestPageCardProps) => {
     },
   );
 
-  const calendarTitle = say('screens.adminArea.requestPageCard.calendar');
+  const calendarTitle = say('common.calendar');
   const [showsCalendar, changeShowsCalendar] = useSavedSetting(
     overview?.settings.showsCalendar ?? false,
     saveShowsCalendar,

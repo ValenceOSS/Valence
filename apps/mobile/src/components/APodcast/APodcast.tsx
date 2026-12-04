@@ -42,7 +42,7 @@ const APodcast = ({ showKey, onBack }: APodcastProps) => {
   if (read.data === undefined) {
     return (
       <Screen centres onBack={onBack}>
-        <ANothingHere of={Podcast} title={say('phone.audio.thatPodcastCouldNotBeRead')} />
+        <ANothingHere of={Podcast} title={say('common.thatPodcastCouldNotBeRead')} />
       </Screen>
     );
   }
@@ -70,8 +70,8 @@ const APodcast = ({ showKey, onBack }: APodcastProps) => {
       }}
     >
       <AMusicHead
-        kind={say('phone.audio.podcast')}
-        detail={[show.author, sayCount('phone.audio.count.episodes', episodes.length)]
+        kind={say('common.podcast')}
+        detail={[show.author, sayCount('common.count.episodes', episodes.length)]
           .filter((part) => part !== null)
           .join(' · ')}
         canPlay={next !== undefined}
@@ -104,7 +104,7 @@ const APodcast = ({ showKey, onBack }: APodcastProps) => {
             });
           }}
         >
-          {isFollowed ? say('phone.audio.following') : say('phone.audio.follow')}
+          {isFollowed ? say('common.following') : say('common.follow')}
         </Button>
       </AMusicHead>
     </AMusicScreen>

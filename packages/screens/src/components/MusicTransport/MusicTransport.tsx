@@ -242,7 +242,7 @@ const MusicTransport = ({
       {isLive ? (
         <div className="flex h-5 items-center gap-2 text-xs text-text-muted">
           <span className="font-semibold uppercase tracking-[0.12em] text-text">
-            {say('screens.radio.live')}
+            {say('common.live')}
           </span>
           {live.how === null ? null : <span>{live.how}</span>}
         </div>

@@ -7,7 +7,12 @@ const LIBRARY_PRESETS = [
   { id: 'anime', label: say('common.anime'), kind: 'anime', flavour: null },
   { id: 'music', label: say('common.music'), kind: 'music', flavour: null },
   { id: 'books', label: say('common.books'), kind: 'books', flavour: null },
-  { id: 'audiobooks', label: say('common.audiobooks'), kind: 'audiobooks', flavour: null },
+  {
+    id: 'audiobooks',
+    label: say('screens.adminArea.cataloguePanel.audiobooks'),
+    kind: 'audiobooks',
+    flavour: null,
+  },
   {
     id: 'manga',
     label: say('screens.addLibraryDialog.libraryPresets.manga'),

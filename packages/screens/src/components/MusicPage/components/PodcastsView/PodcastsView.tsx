@@ -63,7 +63,7 @@ const PodcastsView = () => {
             episodes={mine.data?.continuing ?? []}
           />
           <PodcastEpisodeShelf
-            heading={say('screens.podcasts.newEpisodes')}
+            heading={say('common.newEpisodes')}
             episodes={mine.data?.newest ?? []}
           />
           <PodcastShowShelf
@@ -72,7 +72,7 @@ const PodcastsView = () => {
           />
           {top.isError || (top.data !== undefined && topShows.length === 0) ? (
             <CouldNotRead
-              said={say('screens.podcasts.theTopPodcastsCouldNotBeRead')}
+              said={say('common.theTopPodcastsCouldNotBeRead')}
               isTryingAgain={top.isFetching}
               onTryAgain={() => {
                 void top.refetch();
@@ -81,11 +81,7 @@ const PodcastsView = () => {
           ) : top.isPending ? (
             <Spinner isPageCentered label={say('screens.podcasts.readingThePodcasts')} />
           ) : (
-            <PodcastShowShelf
-              heading={say('screens.podcasts.topPodcasts')}
-              layout="grid"
-              shows={topShows}
-            />
+            <PodcastShowShelf heading={say('common.topPodcasts')} layout="grid" shows={topShows} />
           )}
           {top.hasNextPage ? (
             <div ref={endOfTop} className="flex justify-center">
