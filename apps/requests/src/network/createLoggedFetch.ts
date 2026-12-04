@@ -3,10 +3,13 @@ import { describeNetworkFailure } from '@ValenceRequests/network/describeNetwork
 
 type Reach<Init> = (url: string, init: Init) => Promise<Response>;
 
+const CONFLICT = 409;
+
 /**
  * Wraps how a service is asked so every request that fails, or is answered with an error, leaves a
  * line in the log: which service, what was asked of it, with any key or password masked, and what
- * came back or was thrown. Indexers, download clients and the arr apps are where an operator's own
+ * came back or was thrown. A 409 is left out: it says what was asked for is already there, as
+ * qBittorrent answers a category or a torrent added twice, which is no fault. Indexers, download clients and the arr apps are where an operator's own
  * setup meets this service, so that is where a log line is most often the only clue.
  *
  * @param reach - How the service is asked.
@@ -28,7 +31,7 @@ const createLoggedFetch =
     try {
       const response = await reach(url, init);
 
-      if (response.status >= 400) {
+      if (response.status >= 400 && response.status !== CONFLICT) {
         print(`${who}: ${asked} answered ${response.status.toString()}.`);
       }
 

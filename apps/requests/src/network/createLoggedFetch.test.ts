@@ -41,6 +41,18 @@ describe('createLoggedFetch', () => {
     ]);
   });
 
+  it('leaves out a 409, which says what was asked for is already there', async () => {
+    const { lines, print } = aLog();
+
+    await createLoggedFetch(
+      () => Promise.resolve(new Response('', { status: 409 })),
+      print,
+      'qBittorrent',
+    )('http://qbittorrent:8080/api/v2/torrents/createCategory', { method: 'POST' });
+
+    expect(lines).toEqual([]);
+  });
+
   it('names an unnamed service by the host it asked', async () => {
     const { lines, print } = aLog();
 
