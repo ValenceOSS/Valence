@@ -12,8 +12,8 @@ import type { ServerChoicesProps } from './ServerChoices.types';
  * so an empty heading never sits above the box.
  *
  * @param title - Where these came from.
- * @param choices - What to offer, each with what to call it, where it helps where it is, and its
- *   logo.
+ * @param choices - What to offer, each with what to call it, where it helps where it is, its logo
+ *   and the picture behind its sign-in screen.
  * @param onChoose - Told the address pressed.
  * @param isDisabled - Whether pressing is held off, while an address is already being tried.
  */
@@ -31,7 +31,7 @@ const ServerChoices = ({ title, choices, onChoose, isDisabled = false }: ServerC
       transition={revealTransition(prefersReducedMotion)}
       className="flex w-full max-w-sm flex-col gap-2"
     >
-      <p className="px-1 text-sm text-text-muted">{title}</p>
+      <p className="text-center text-sm text-text-muted">{title}</p>
 
       {choices.map((choice) => (
         <ServerChoice

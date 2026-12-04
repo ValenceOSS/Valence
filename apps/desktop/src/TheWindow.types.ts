@@ -12,6 +12,7 @@ type ServersFound = {
   alreadyFound: string[];
   reach: (address: string) => Promise<boolean>;
   brandOf: (address: string) => Promise<{ name: string | null; logo: string | null } | null>;
+  backdropOf: (address: string) => Promise<string | null>;
   whenFound: (listener: (address: string) => void) => () => void;
   alreadyNearby: NearbyValence[];
   whenNearbyChanges: (listener: (nearby: NearbyValence[]) => void) => () => void;

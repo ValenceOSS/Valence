@@ -46,4 +46,18 @@ describe('AServerChoice', () => {
     expect(drawn.getByLabelText('Home Cinema’s logo')).toBeTruthy();
     expect(drawn.queryByLabelText('Valence')).toBeNull();
   });
+
+  it('draws the picture behind the server’s sign-in screen, with its words light over it', async () => {
+    const drawn = await render(
+      <AServerChoice
+        name="Xtream Test"
+        address="http://localhost:8431"
+        logo={null}
+        backdrop="http://localhost:8431/api/splashscreen"
+        onChoose={jest.fn()}
+      />,
+    );
+
+    expect(drawn.getByText('Xtream Test')).toHaveStyle({ color: '#ffffff' });
+  });
 });

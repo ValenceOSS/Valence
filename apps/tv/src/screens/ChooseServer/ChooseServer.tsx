@@ -4,6 +4,7 @@ import { Plus } from '@keyline-icons/react-native';
 import { readServerAddress } from '@ValenceClient/session/readServerAddress';
 import { recentServerAddresses } from '@ValenceClient/session/serverAddress';
 import { useServerBrands } from '@ValenceClient/session/useServerBrands';
+import { useServerBackdrops } from '@ValenceClient/session/useServerBackdrops';
 import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
 import { nameTheChosenServer } from '@ValenceClient/session/nameTheChosenServer';
 import { Button } from '@ValenceTv/components/Button/Button';
@@ -137,6 +138,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
   const heard = new Set(nearby.map((one) => one.address));
   const used = recent.filter((address) => !heard.has(address));
   const { names, brands } = useServerBrands([...heard, ...used]);
+  const backdrops = useServerBackdrops([...heard, ...used]);
 
   return (
     <View style={styles.screen}>
@@ -162,6 +164,8 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
               keyboardType="url"
               hasPreferredFocus
             />
+
+            <Text style={styles.hint}>{say('common.theAddressYouWouldOpenIn')}</Text>
 
             {problem === null ? null : <Text style={styles.problem}>{problem}</Text>}
 
@@ -200,6 +204,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
                   name={nameWithoutItsPort(one.name, one.address)}
                   address={withoutScheme(one.address)}
                   logo={brands.get(one.address)?.logo ?? null}
+                  backdrop={backdrops.get(one.address) ?? null}
                   isAvailable
                   hasPreferredFocus={index === 0}
                   onPress={() => {
@@ -226,6 +231,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
                     names.has(address) ? withoutScheme(address) : say('tv.chooseServer.usedBefore')
                   }
                   logo={brands.get(address)?.logo ?? null}
+                  backdrop={backdrops.get(address) ?? null}
                   isDisabled={isAsking}
                   hasPreferredFocus={nearby.length === 0 && index === 0}
                   onPress={() => {
@@ -237,7 +243,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
 
             <FadeIn isFilling={false} delayMs={STAGGER_MS * (nearby.length + used.length)}>
               <ServerCard
-                name="Another address"
+                name={say('common.anotherAddress')}
                 address={say('tv.chooseServer.typeItIn')}
                 icon={Plus}
                 hasPreferredFocus={nearby.length === 0 && used.length === 0}
@@ -309,6 +315,11 @@ const styles = StyleSheet.create({
   typing: { width: 820, alignSelf: 'center', gap: tokens.space.md },
   typingActions: { flexDirection: 'row', gap: tokens.space.md },
   half: { flex: 1 },
+  hint: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+  },
   problem: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.danger,

@@ -3,6 +3,7 @@ type ServerChoice = {
   label: string;
   detail?: string;
   logo?: string | null;
+  backdrop?: string | null;
 };
 
 type ServerChoicesProps = {

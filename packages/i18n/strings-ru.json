@@ -2655,6 +2655,11 @@
     "context": "Shown in the setup wizard and the admin area where an environment variable forbids sending anonymous usage statistics. VALENCE_TELEMETRY and DO_NOT_TRACK are the names of environment variables and stay as they are."
   },
   {
+    "handler": "common.anotherAddress",
+    "text": "Другой адрес",
+    "context": "The choice, below the servers offered for picking, that opens the box to type a server's address, on the desktop, the phone and the television."
+  },
+  {
     "handler": "common.any",
     "text": "Любой",
     "context": "The name, used in the starter profiles in the profiles in the requests service and in the indexer catalogue dialog in the admin area."
@@ -8009,6 +8014,11 @@
     "context": "The problem, used in the download client dialog (from `readDownloadClientForm`) and in the indexer dialog (from `readIndexerForm`)."
   },
   {
+    "handler": "common.theAddressYouWouldOpenIn",
+    "text": "Адрес, который ты бы открыл в браузере.",
+    "context": "Text shown in the connect to server."
+  },
+  {
     "handler": "common.theCalendarLinkCouldNotBeChanged",
     "text": "Не удалось изменить ссылку на календарь. Попробуй ещё раз.",
     "context": "Said when making a new calendar link, or turning the link off, failed."
@@ -13022,11 +13032,6 @@
     "handler": "phone.whereIsYourValence.nothingAnsweredAtThatAddress",
     "text": "Не удалось подключиться к серверу по этому адресу.",
     "context": "Shown in the where is your valence of the phone app."
-  },
-  {
-    "handler": "phone.whereIsYourValence.theAddressYouOpenItOn",
-    "text": "Адрес твоего сервера, например valence.example.com",
-    "context": "Text shown in the where is your valence of the phone app."
   },
   {
     "handler": "phone.whereIsYourValence.whereIsYourValence",
@@ -31754,19 +31759,9 @@
     "context": "Shown in the confirm hiding."
   },
   {
-    "handler": "screens.connectToServer.foundOnThisMachine",
-    "text": "Найдено на этом компьютере",
-    "context": "The title of a server choices in the connect to server."
-  },
-  {
     "handler": "screens.connectToServer.lookingForIt",
     "text": "Ищем",
     "context": "Shown in the connect to server."
-  },
-  {
-    "handler": "screens.connectToServer.theAddressYouWouldOpenIn",
-    "text": "Адрес, который ты бы открыл в браузере.",
-    "context": "Text shown in the connect to server."
   },
   {
     "handler": "screens.connectToServer.valenceAtCouldNotReachCouldNotBe",

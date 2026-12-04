@@ -84,4 +84,19 @@ describe('ServerCard', () => {
     expect(drawn.getByLabelText('Home Cinema’s logo')).toBeTruthy();
     expect(drawn.queryByLabelText('Valence')).toBeNull();
   });
+
+  it('draws the picture behind the server’s sign-in screen, hidden from anybody reading the screen', async () => {
+    const drawn = await render(
+      <ServerCard
+        name="Xtream Test"
+        address="localhost:8431"
+        logo={null}
+        backdrop="http://localhost:8431/api/splashscreen"
+        onPress={jest.fn()}
+      />,
+    );
+
+    expect(drawn.getByRole('button', { name: 'Xtream Test, localhost:8431' })).toBeTruthy();
+    expect(drawn.getByTestId('backdrop', { includeHiddenElements: true })).toBeTruthy();
+  });
 });

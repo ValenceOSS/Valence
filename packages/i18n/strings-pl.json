@@ -2655,6 +2655,11 @@
     "context": "Shown in the setup wizard and the admin area where an environment variable forbids sending anonymous usage statistics. VALENCE_TELEMETRY and DO_NOT_TRACK are the names of environment variables and stay as they are."
   },
   {
+    "handler": "common.anotherAddress",
+    "text": "Inny adres",
+    "context": "The choice, below the servers offered for picking, that opens the box to type a server's address, on the desktop, the phone and the television."
+  },
+  {
     "handler": "common.any",
     "text": "Dowolny",
     "context": "The name, used in the starter profiles in the profiles in the requests service and in the indexer catalogue dialog in the admin area."
@@ -8005,6 +8010,11 @@
     "context": "The problem, used in the download client dialog (from `readDownloadClientForm`) and in the indexer dialog (from `readIndexerForm`)."
   },
   {
+    "handler": "common.theAddressYouWouldOpenIn",
+    "text": "Adres, który otworzyłbyś w przeglądarce.",
+    "context": "Text shown in the connect to server."
+  },
+  {
     "handler": "common.theCalendarLinkCouldNotBeChanged",
     "text": "Nie udało się zmienić linku do kalendarza. Spróbuj ponownie.",
     "context": "Said when making a new calendar link, or turning the link off, failed."
@@ -13018,11 +13028,6 @@
     "handler": "phone.whereIsYourValence.nothingAnsweredAtThatAddress",
     "text": "Nie udało się połączyć z serwerem pod tym adresem.",
     "context": "Shown in the where is your valence of the phone app."
-  },
-  {
-    "handler": "phone.whereIsYourValence.theAddressYouOpenItOn",
-    "text": "Adres twojego serwera, np. valence.example.com",
-    "context": "Text shown in the where is your valence of the phone app."
   },
   {
     "handler": "phone.whereIsYourValence.whereIsYourValence",
@@ -31750,19 +31755,9 @@
     "context": "Shown in the confirm hiding."
   },
   {
-    "handler": "screens.connectToServer.foundOnThisMachine",
-    "text": "Znaleziono na tym komputerze",
-    "context": "The title of a server choices in the connect to server."
-  },
-  {
     "handler": "screens.connectToServer.lookingForIt",
     "text": "Szukanie go",
     "context": "Shown in the connect to server."
-  },
-  {
-    "handler": "screens.connectToServer.theAddressYouWouldOpenIn",
-    "text": "Adres, który otworzyłbyś w przeglądarce.",
-    "context": "Text shown in the connect to server."
   },
   {
     "handler": "screens.connectToServer.valenceAtCouldNotReachCouldNotBe",

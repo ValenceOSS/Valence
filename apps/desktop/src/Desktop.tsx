@@ -44,6 +44,16 @@ const brandOf = (address: string): Promise<ServerBrand | null> =>
   window.valence.servers?.brandOf(address) ?? Promise.resolve(null);
 
 /**
+ * Reads the picture behind a server's sign-in screen through the window, which can draw it where a
+ * page could not read it.
+ *
+ * @param address - Where the server is.
+ * @returns The picture, or nothing where the server has none or could not be asked.
+ */
+const backdropOf = (address: string): Promise<string | null> =>
+  window.valence.servers?.backdropOf(address) ?? Promise.resolve(null);
+
+/**
  * Valence, drawn by this client rather than fetched from a server as pages.
  *
  * The application is a package and this is a host for it — the same one the browser is, with
@@ -177,6 +187,7 @@ const Desktop = () => {
           nearby={nearby}
           recent={recent}
           readBrand={brandOf}
+          readBackdrop={backdropOf}
           build={describeTheBuild(theBuildInfo(), null)}
           {...(window.valence.servers === undefined ? {} : { reach: window.valence.servers.reach })}
           {...(chosen === null ? {} : { startWith: chosen, couldNotReach: chosen })}

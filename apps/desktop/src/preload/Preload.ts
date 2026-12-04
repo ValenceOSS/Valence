@@ -7,6 +7,7 @@ import {
   FOUND_A_VALENCE,
   IS_THIS_A_VALENCE,
   NEARBY_CHANGED,
+  WHAT_IS_BEHIND_IT,
   WHAT_IS_IT_CALLED,
   WHAT_IS_NEARBY,
   WHAT_WAS_FOUND,
@@ -318,6 +319,12 @@ contextBridge.exposeInMainWorld('valence', {
         .nullable()
         .catch(null)
         .parse(await ipcRenderer.invoke(WHAT_IS_IT_CALLED, address)),
+    backdropOf: async (address: string): Promise<string | null> =>
+      z
+        .string()
+        .nullable()
+        .catch(null)
+        .parse(await ipcRenderer.invoke(WHAT_IS_BEHIND_IT, address)),
     whenFound: (listener: (address: string) => void) => {
       const told = (_event: IpcRendererEvent, address: string) => {
         listener(address);

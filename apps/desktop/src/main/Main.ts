@@ -38,6 +38,7 @@ import {
   FOUND_A_VALENCE,
   IS_THIS_A_VALENCE,
   NEARBY_CHANGED,
+  WHAT_IS_BEHIND_IT,
   WHAT_IS_IT_CALLED,
   WHAT_IS_NEARBY,
   WHAT_WAS_FOUND,
@@ -85,7 +86,9 @@ import { answerAboutTheScreen } from '@ValenceDesktop/main/answerAboutTheScreen'
 import { z } from 'zod';
 import { say } from '@ValenceI18n/say';
 import { readServerBrand } from '@ValenceClient/session/readServerBrand';
-import { logoAsADataAddress } from '@ValenceDesktop/main/logoAsADataAddress';
+import { pictureAsADataAddress } from '@ValenceDesktop/main/pictureAsADataAddress';
+import { backdropAddressOf } from '@ValenceClient/session/backdropAddressOf';
+import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
 
 const WHERE_IT_HAS_ALWAYS_BEEN = say('common.valence');
 
@@ -356,9 +359,23 @@ const start = async (): Promise<void> => {
       ? brand
       : {
           ...brand,
-          logo: await logoAsADataAddress(brand.logo, (logo, init) => net.fetch(logo, init)),
+          logo: await pictureAsADataAddress(
+            brand.logo,
+            PICTURE_LIMITS.brandLogo.mostBytes,
+            (logo, init) => net.fetch(logo, init),
+          ),
         };
   });
+
+  ipcMain.handle(WHAT_IS_BEHIND_IT, async (_event, address: JsonValue) =>
+    typeof address === 'string'
+      ? pictureAsADataAddress(
+          backdropAddressOf(address),
+          PICTURE_LIMITS.splashscreen.mostBytes,
+          (picture, init) => net.fetch(picture, init),
+        )
+      : null,
+  );
 
   const changeServer = () => {
     const leaving = URL.parse(theServerAddress());

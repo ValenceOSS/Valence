@@ -108,6 +108,7 @@ const theWindowOffers = (found: string[], nearby: NearbyValence[] = []): void =>
       alreadyFound: found,
       reach: () => Promise.resolve(true),
       brandOf: () => Promise.resolve(null),
+      backdropOf: () => Promise.resolve(null),
       whenFound: () => () => {},
       alreadyNearby: nearby,
       whenNearbyChanges: (listener) => {

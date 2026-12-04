@@ -125,6 +125,23 @@ describe('WhereIsYourValence', () => {
     expect(drawn.getByText('192.168.1.36:8433')).toBeOnTheScreen();
   });
 
+  it('keeps the field behind Another address where there are servers to choose', async () => {
+    rememberServerAddress('http://192.168.1.36:8433');
+
+    const drawn = await render(<WhereIsYourValence onChosen={jest.fn()} />, {
+      wrapper: CacheScope,
+    });
+
+    expect(drawn.queryByLabelText('Server address')).toBeNull();
+
+    expect(drawn.queryByText('The address you’d open in a browser.')).toBeNull();
+
+    await userEvent.press(drawn.getByText('Another address'));
+
+    expect(drawn.getByLabelText('Server address')).toBeOnTheScreen();
+    expect(drawn.getByText('The address you’d open in a browser.')).toBeOnTheScreen();
+  });
+
   it('remembers the name a server was heard by on the network once it is chosen', async () => {
     jest
       .mocked(useNearbyValences)

@@ -27,6 +27,8 @@ const MARK = { width: 56, height: 52 };
  * @param address - Its address, written beneath the name, or nothing where the name says it all.
  * @param icon - What the tile does, where it is not a server.
  * @param logo - Where the server's logo is, or nothing where it has none or has not said.
+ * @param backdrop - Where the picture behind the server's sign-in screen is, drawn blurred and
+ *   darkened behind the tile until the remote is on it, or nothing.
  * @param isAvailable - Whether it answered on the network just now.
  * @param isDisabled - Whether it can be chosen at the moment.
  * @param hasPreferredFocus - Whether the remote starts here.
@@ -37,12 +39,16 @@ const ServerCard = ({
   address,
   icon,
   logo = null,
+  backdrop = null,
   isAvailable = false,
   isDisabled = false,
   hasPreferredFocus = false,
   onPress,
 }: ServerCardProps) => {
-  const [missing, setMissing] = useState<string | null>(null);
+  const [missing, setMissing] = useState<ReadonlySet<string>>(() => new Set());
+  const isMissing = (picture: string) => () => {
+    setMissing((was) => new Set(was).add(picture));
+  };
 
   return (
     <Focusable
@@ -59,9 +65,27 @@ const ServerCard = ({
 
         return (
           <View style={[styles.tile, TILE, isFocused && styles.focused]}>
+            {isFocused || backdrop === null || missing.has(backdrop) ? null : (
+              <View
+                testID="backdrop"
+                style={styles.backdrop}
+                pointerEvents="none"
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              >
+                <Image
+                  source={{ uri: backdrop }}
+                  style={styles.picture}
+                  contentFit="cover"
+                  blurRadius={30}
+                  onError={isMissing(backdrop)}
+                />
+                <View style={styles.dims} />
+              </View>
+            )}
             <View style={[styles.badge, isFocused && styles.badgeFocused]}>
               {icon === undefined ? (
-                logo === null || logo === missing ? (
+                logo === null || missing.has(logo) ? (
                   <LayersMark
                     width={MARK.width}
                     height={MARK.height}
@@ -76,9 +100,7 @@ const ServerCard = ({
                     accessibilityLabel={say('common.logoOfName', {
                       name,
                     })}
-                    onError={() => {
-                      setMissing(logo);
-                    }}
+                    onError={isMissing(logo)}
                   />
                 )
               ) : (
@@ -116,11 +138,15 @@ const styles = StyleSheet.create({
     gap: tokens.space.md,
     padding: tokens.space.md,
     borderRadius: tokens.radii.xxl,
+    overflow: 'hidden',
     backgroundColor: 'rgba(255,255,255,0.07)',
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.08)',
   },
   focused: { backgroundColor: '#ffffff', borderColor: '#ffffff' },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: '#000000' },
+  picture: { position: 'absolute', top: -24, right: -24, bottom: -24, left: -24, opacity: 0.55 },
+  dims: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0, 0, 0, 0.4)' },
   badge: {
     width: BADGE,
     height: BADGE,

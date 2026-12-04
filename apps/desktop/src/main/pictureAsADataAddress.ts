@@ -1,23 +1,23 @@
-import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
-
 const ALLOW_MS = 4000;
 
 /**
- * Reads a server's logo into an address the window can draw without asking the server itself,
- * since the window draws pictures only from secure addresses or from itself, and a server on the
- * home network is usually neither.
+ * Reads a picture a server keeps, such as its logo, into an address the window can draw without
+ * asking the server itself, since the window draws pictures only from secure addresses or from
+ * itself, and a server on the home network is usually neither.
  *
- * @param logo - Where the logo is.
+ * @param picture - Where the picture is.
+ * @param mostBytes - The most the server would keep for a picture of its kind.
  * @param fetcher - How it is read, which the main process does through the network stack.
- * @returns The logo as a `data:` address, or nothing where it could not be read, is not a picture,
- *   or is larger than a server would keep as its logo.
+ * @returns The picture as a `data:` address, or nothing where it could not be read, is not a
+ *   picture, or is larger than a server would keep.
  */
-const logoAsADataAddress = async (
-  logo: string,
+const pictureAsADataAddress = async (
+  picture: string,
+  mostBytes: number,
   fetcher: (address: string, init: RequestInit) => Promise<Response>,
 ): Promise<string | null> => {
   try {
-    const answered = await fetcher(logo, { signal: AbortSignal.timeout(ALLOW_MS) });
+    const answered = await fetcher(picture, { signal: AbortSignal.timeout(ALLOW_MS) });
     const kind = answered.headers.get('content-type') ?? '';
 
     if (!answered.ok || !kind.startsWith('image/')) {
@@ -26,7 +26,7 @@ const logoAsADataAddress = async (
 
     const bytes = Buffer.from(await answered.arrayBuffer());
 
-    return bytes.length > PICTURE_LIMITS.brandLogo.mostBytes
+    return bytes.length > mostBytes
       ? null
       : `data:${kind.split(';')[0] ?? kind};base64,${bytes.toString('base64')}`;
   } catch {
@@ -34,4 +34,4 @@ const logoAsADataAddress = async (
   }
 };
 
-export { logoAsADataAddress };
+export { pictureAsADataAddress };

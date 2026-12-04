@@ -88,7 +88,12 @@ describe('ChooseServer', () => {
     const onChosen = jest.fn();
     const drawn = await render(<ChooseServer onChosen={onChosen} />);
 
+    expect(drawn.queryByText('The address you’d open in a browser.')).toBeNull();
+
     await userEvent.press(drawn.getByRole('button', { name: 'Another address, Enter address' }));
+
+    expect(drawn.getByText('The address you’d open in a browser.')).toBeTruthy();
+
     await userEvent.type(drawn.getByPlaceholderText('192.168.1.10:8420'), 'valence.home');
     await userEvent.press(drawn.getByRole('button', { name: 'Connect' }));
 

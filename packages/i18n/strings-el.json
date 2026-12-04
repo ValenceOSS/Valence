@@ -2525,6 +2525,11 @@
     "context": "Shown in the setup wizard and the admin area where an environment variable forbids sending anonymous usage statistics. VALENCE_TELEMETRY and DO_NOT_TRACK are the names of environment variables and stay as they are."
   },
   {
+    "handler": "common.anotherAddress",
+    "text": "Άλλη διεύθυνση",
+    "context": "The choice, below the servers offered for picking, that opens the box to type a server's address, on the desktop, the phone and the television."
+  },
+  {
     "handler": "common.any",
     "text": "Οποιοδήποτε",
     "context": "The name, used in the starter profiles in the profiles in the requests service and in the indexer catalogue dialog in the admin area."
@@ -7311,6 +7316,11 @@
     "handler": "common.theAddressNeedsToBeA",
     "text": "Εισήγαγε πλήρη διεύθυνση http ή https.",
     "context": "The problem, used in the download client dialog (from `readDownloadClientForm`) and in the indexer dialog (from `readIndexerForm`)."
+  },
+  {
+    "handler": "common.theAddressYouWouldOpenIn",
+    "text": "Η διεύθυνση που θα άνοιγες σε πρόγραμμα περιήγησης.",
+    "context": "Text shown in the connect to server."
   },
   {
     "handler": "common.theCalendarLinkCouldNotBeChanged",
@@ -12286,11 +12296,6 @@
     "handler": "phone.whereIsYourValence.nothingAnsweredAtThatAddress",
     "text": "Δεν ήταν δυνατή η σύνδεση με διακομιστή σε αυτή τη διεύθυνση.",
     "context": "Shown in the where is your valence of the phone app."
-  },
-  {
-    "handler": "phone.whereIsYourValence.theAddressYouOpenItOn",
-    "text": "Η διεύθυνση του διακομιστή σου, όπως valence.example.com",
-    "context": "Text shown in the where is your valence of the phone app."
   },
   {
     "handler": "phone.whereIsYourValence.whereIsYourValence",
@@ -29958,19 +29963,9 @@
     "context": "Shown in the confirm hiding."
   },
   {
-    "handler": "screens.connectToServer.foundOnThisMachine",
-    "text": "Βρέθηκαν σε αυτόν τον υπολογιστή",
-    "context": "The title of a server choices in the connect to server."
-  },
-  {
     "handler": "screens.connectToServer.lookingForIt",
     "text": "Γίνεται αναζήτηση",
     "context": "Shown in the connect to server."
-  },
-  {
-    "handler": "screens.connectToServer.theAddressYouWouldOpenIn",
-    "text": "Η διεύθυνση που θα άνοιγες σε πρόγραμμα περιήγησης.",
-    "context": "Text shown in the connect to server."
   },
   {
     "handler": "screens.connectToServer.valenceAtCouldNotReachCouldNotBe",
