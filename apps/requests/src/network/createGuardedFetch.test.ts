@@ -79,6 +79,28 @@ describe('createGuardedFetch', () => {
     expect(reach).toHaveBeenCalledTimes(2);
   });
 
+  it('tells the caller where each redirect leads, even one it then fails to follow', async () => {
+    const reach = vi.fn(() =>
+      Promise.resolve(
+        new Response(null, { status: 301, headers: { location: 'magnet:?xt=urn:btih:A' } }),
+      ),
+    );
+    const open = vi.fn(() => Promise.reject(new PinnedRequestRefusal('notHttps', '')));
+    const redirects: string[] = [];
+
+    await expect(
+      createGuardedFetch({ fetch: reach, open })(['prowlarr:9696'])(
+        'http://prowlarr:9696/1/download',
+        {
+          onRedirect: (to) => {
+            redirects.push(to.protocol);
+          },
+        },
+      ),
+    ).rejects.toBeInstanceOf(PinnedRequestRefusal);
+    expect(redirects).toEqual(['magnet:']);
+  });
+
   it('does not take a configured name on another scheme and port for the configured host', async () => {
     const open = vi.fn(() => Promise.reject(new PinnedRequestRefusal('host', 'mirror.example')));
     const guarded = createGuardedFetch({ fetch: plain(), open })(['mirror.example:8080']);

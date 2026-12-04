@@ -6,6 +6,7 @@ import { readDefinition } from '@ValenceRequests/cardigann/readDefinition';
 import { createSiteClient } from '@ValenceRequests/cardigann/createSiteClient';
 import type { SiteFetch } from '@ValenceRequests/cardigann/createSiteClient';
 import type { IndexerConnection } from './createIndexerClient';
+import type { GuardedInit } from '@ValenceRequests/network/GuardedFetch';
 
 const JACKETT: IndexerConnection = {
   id: '0f8fad5b-d9cb-469f-a165-70867728950e',
@@ -209,7 +210,25 @@ describe('createIndexerClient', () => {
           fetch: () => Promise.reject(new TypeError('offline')),
           pacer: createPacer(),
         }).download(JACKETT, 'http://j/1'),
-      ).rejects.toThrow('Couldn’t connect to the indexer');
+      ).rejects.toThrow('Couldn’t fetch the release’s file from the indexer (TypeError: offline)');
+    });
+
+    it('says where a redirect led when following it failed', async () => {
+      const guard = () =>
+        vi.fn((_url: string, init: GuardedInit) => {
+          init.onRedirect?.(new URL('magnet:?xt=urn:btih:A'));
+
+          return Promise.reject(new TypeError('notHttps'));
+        });
+
+      await expect(
+        createIndexerClient({ fetch: answering(''), pacer: createPacer(), guard }).download(
+          JACKETT,
+          'http://jackett:9117/1/download?link=a',
+        ),
+      ).rejects.toThrow(
+        'Couldn’t fetch the release’s file from the indexer (TypeError: notHttps, after a redirect to a magnet: link)',
+      );
     });
   });
 

@@ -30,6 +30,7 @@ import type {
   ReleaseSearch,
 } from '@ValenceContracts/schemas/Indexer';
 import type { SearchResultsReader } from '@ValenceRequests/cardigann/SearchResultsReader';
+import { say } from '@ValenceI18n/say';
 import { saying } from '@ValenceI18n/saying';
 
 type IndexerConnection = {
@@ -303,15 +304,39 @@ const createIndexerClient = ({
       await pacer.turn(indexer.id, indexer.requestsPerMinute);
 
       let response: Response;
+      const redirect: { to: URL | null } = { to: null };
+      const asked = {
+        headers: {},
+        signal: AbortSignal.timeout(indexer.timeoutSeconds * 1000),
+        onRedirect: (to: URL) => {
+          redirect.to = to;
+        },
+      };
 
       try {
-        response = await (guard === undefined ? fetch : guard([new URL(indexer.url).host]))(url, {
-          headers: {},
-          signal: AbortSignal.timeout(indexer.timeoutSeconds * 1000),
-        });
-      } catch {
+        response = await (guard === undefined ? fetch : guard([new URL(indexer.url).host]))(
+          url,
+          asked,
+        );
+      } catch (error) {
+        const said = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+        const to = redirect.to;
+
         throw new IndexerFailure(
-          saying('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
+          saying('requests.indexers.indexerClient.theReleaseFileCouldNotBeFetched', {
+            detail:
+              to === null
+                ? said
+                : to.host === ''
+                  ? say('requests.indexers.indexerClient.afterARedirectToALink', {
+                      detail: said,
+                      scheme: to.protocol,
+                    })
+                  : say('requests.indexers.indexerClient.afterARedirectTo', {
+                      detail: said,
+                      address: `${to.protocol}//${to.host}`,
+                    }),
+          }),
         );
       }
 

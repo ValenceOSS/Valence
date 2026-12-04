@@ -12955,6 +12955,16 @@
     "context": "Why an indexer refused a search, when it gave only an error number. Shown with the indexer in the admin area. {code} is the indexer's error number."
   },
   {
+    "handler": "requests.indexers.indexerClient.afterARedirectTo",
+    "text": "{detail}, after a redirect to {address}",
+    "context": "Detail kept in brackets when a release's file couldn't be fetched: {detail} is the underlying error in English, and {address} is the scheme and host the indexer's link redirected to, such as https://tracker.example."
+  },
+  {
+    "handler": "requests.indexers.indexerClient.afterARedirectToALink",
+    "text": "{detail}, after a redirect to a {scheme} link",
+    "context": "Detail kept in brackets when a release's file couldn't be fetched: {detail} is the underlying error in English, and {scheme} is the kind of link the indexer's link redirected to, such as magnet:, which has no host."
+  },
+  {
     "handler": "requests.indexers.indexerClient.theDefinitionForThisIndexerIs",
     "text": "이 인덱서의 정의가 더 이상 카탈로그에 없어요.",
     "context": "Shown in the indexers in the requests service (from `createIndexerClient`)."
@@ -12978,6 +12988,11 @@
     "handler": "requests.indexers.indexerClient.theIndexerSaysItHasBeen",
     "text": "인덱서가 요청 빈도를 제한하고 있어요.",
     "context": "Shown in the indexers in the requests service (from `createIndexerClient`)."
+  },
+  {
+    "handler": "requests.indexers.indexerClient.theReleaseFileCouldNotBeFetched",
+    "text": "Couldn’t fetch the release’s file from the indexer ({detail})",
+    "context": "Shown in a request’s activity and the requests service’s log when the file for a chosen release couldn’t be downloaded from the indexer that found it. {detail} is the underlying error in English, kept for whoever looks into it, such as \"PinnedRequestRefusal: notHttps, after a redirect to a magnet: link\"."
   },
   {
     "handler": "requests.indexers.indexerSaid",
