@@ -37,7 +37,7 @@ const ServerChoice = ({ choice, onChoose, isDisabled }: ServerChoiceProps) => {
       size="none"
       className={cn(
         'relative w-full items-center gap-3 overflow-hidden rounded-xl px-4 py-3 text-start',
-        hasBackdrop && 'text-white',
+        hasBackdrop && 'text-on-scrim',
       )}
       disabled={isDisabled}
       aria-label={choice.detail === undefined ? choice.label : `${choice.label}, ${choice.detail}`}
@@ -49,12 +49,12 @@ const ServerChoice = ({ choice, onChoose, isDisabled }: ServerChoiceProps) => {
         <span
           aria-hidden
           data-backdrop={backdrop}
-          className="pointer-events-none absolute inset-0 bg-black"
+          className="pointer-events-none absolute inset-0 bg-shade"
         >
           <span className="absolute -inset-4 opacity-55 blur-xl">
             <FramedPicture src={backdrop} frame={null} aspect={4} onError={isMissing(backdrop)} />
           </span>
-          <span className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/40 to-black/25" />
+          <span className="absolute inset-0 bg-gradient-to-r from-shade/50 via-shade/40 to-shade/25" />
         </span>
       )}
 
@@ -95,7 +95,7 @@ const ServerChoice = ({ choice, onChoose, isDisabled }: ServerChoiceProps) => {
             <span
               className={cn(
                 'truncate text-xs font-normal',
-                hasBackdrop ? 'text-white/70' : 'text-text-muted',
+                hasBackdrop ? 'text-on-scrim/70' : 'text-text-muted',
               )}
             >
               {choice.detail}
@@ -107,7 +107,7 @@ const ServerChoice = ({ choice, onChoose, isDisabled }: ServerChoiceProps) => {
       <Icon
         of={ChevronRight}
         tone={hasBackdrop ? 'inherit' : 'muted'}
-        className={cn('relative', hasBackdrop && 'text-white/70')}
+        className={cn('relative', hasBackdrop && 'text-on-scrim/70')}
       />
     </Button>
   );

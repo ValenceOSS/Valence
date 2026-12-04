@@ -26,14 +26,14 @@ import { useServerBrands } from '@ValenceClient/session/useServerBrands';
 import { useServerBackdrops } from '@ValenceClient/session/useServerBackdrops';
 import type { ServerChoice } from './components/ServerChoices/ServerChoices.types';
 
+const LEAVES_MS = 120;
+
 /**
  * An address as somebody would say it, without the part a browser adds for them.
  *
  * @param address - The address.
  * @returns It, less its scheme.
  */
-
-const LEAVES_MS = 120;
 
 const withoutScheme = (address: string): string => address.replace(/^https?:\/\//u, '');
 
@@ -274,7 +274,10 @@ const ConnectToServer = ({
                   <TextField
                     label={say('common.serverAddress')}
                     value={typed}
-                    onValueChange={setTyped}
+                    onValueChange={(value) => {
+                      setTyped(value);
+                      setIsTyping(true);
+                    }}
                     placeholder="valence.example.com"
                     size="lg"
                     hasFocusOnMount

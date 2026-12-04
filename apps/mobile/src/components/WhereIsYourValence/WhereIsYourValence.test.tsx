@@ -125,6 +125,22 @@ describe('WhereIsYourValence', () => {
     expect(drawn.getByText('192.168.1.36:8433')).toBeOnTheScreen();
   });
 
+  it('keeps the field open once somebody has typed in it, even after a server turns up', async () => {
+    const drawn = await render(<WhereIsYourValence onChosen={jest.fn()} />, {
+      wrapper: CacheScope,
+    });
+
+    await userEvent.type(drawn.getByLabelText('Server address'), 'valence.home');
+    jest
+      .mocked(useNearbyValences)
+      .mockReturnValue([{ name: 'Valence on studio', address: 'http://192.168.1.36:8420' }]);
+    await drawn.rerender(<WhereIsYourValence onChosen={jest.fn()} />);
+    await userEvent.clear(drawn.getByLabelText('Server address'));
+
+    expect(drawn.getByLabelText('Server address')).toBeOnTheScreen();
+    jest.mocked(useNearbyValences).mockReturnValue([]);
+  });
+
   it('keeps the field behind Another address where there are servers to choose', async () => {
     rememberServerAddress('http://192.168.1.36:8433');
 

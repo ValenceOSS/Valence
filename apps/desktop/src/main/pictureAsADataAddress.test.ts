@@ -42,4 +42,39 @@ describe('pictureAsADataAddress', () => {
       ),
     ).resolves.toBeNull();
   });
+
+  it('reads nothing a server says is too large, without reading it', async () => {
+    const body = new ReadableStream<Uint8Array>({
+      pull: () => {
+        throw new Error('read');
+      },
+    });
+
+    await expect(
+      pictureAsADataAddress('http://localhost:8433/x', MOST, () =>
+        Promise.resolve(
+          new Response(body, {
+            headers: { 'content-type': 'image/png', 'content-length': String(MOST + 1) },
+          }),
+        ),
+      ),
+    ).resolves.toBeNull();
+  });
+
+  it('stops reading once a picture sent without its size passes the most it may be', async () => {
+    let sent = 0;
+    const body = new ReadableStream<Uint8Array>({
+      pull: (controller) => {
+        sent += 1;
+        controller.enqueue(new Uint8Array(1024 * 1024));
+      },
+    });
+
+    await expect(
+      pictureAsADataAddress('http://localhost:8433/x', MOST, () =>
+        Promise.resolve(new Response(body, { headers: { 'content-type': 'image/png' } })),
+      ),
+    ).resolves.toBeNull();
+    expect(sent).toBeLessThan(5);
+  });
 });

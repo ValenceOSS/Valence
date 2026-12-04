@@ -203,6 +203,16 @@ describe('what it found on this machine', () => {
     expect(field).toHaveAccessibleDescription('The address you’d open in a browser.');
   });
 
+  it('keeps the box open once somebody has typed in it, even after a server turns up', async () => {
+    const { rerender } = render(<ConnectToServer onConnected={vi.fn()} />);
+
+    await userEvent.type(screen.getByLabelText('Server address'), 'valence.home');
+    rerender(<ConnectToServer onConnected={vi.fn()} found={['http://localhost:8420']} />);
+    await userEvent.clear(screen.getByLabelText('Server address'));
+
+    expect(screen.getByLabelText('Server address')).toBeInTheDocument();
+  });
+
   it('shows the box at once where there is nothing to choose, or an address to correct', () => {
     const { unmount } = render(<ConnectToServer onConnected={vi.fn()} />);
 

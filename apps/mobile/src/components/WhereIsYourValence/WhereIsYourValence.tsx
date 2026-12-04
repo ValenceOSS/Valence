@@ -189,7 +189,10 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
               <TextField
                 label={say('common.serverAddress')}
                 value={typed}
-                onValueChange={setTyped}
+                onValueChange={(value) => {
+                  setTyped(value);
+                  setIsTyping(true);
+                }}
                 placeholder="valence.example.com"
                 keyboard="url"
                 hasFocusOnMount={isTyping}
