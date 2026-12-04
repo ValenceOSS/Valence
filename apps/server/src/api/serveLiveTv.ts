@@ -218,7 +218,7 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
         : context.json({ embedUrl: channel.streamUrl }, 200);
     }
 
-    const joined = (await liveTv.joinTranscoded?.(channel)) ?? null;
+    const joined = (await liveTv.joinTranscoded?.(channel).catch(() => null)) ?? null;
 
     if (joined !== null && joined.manifestUrl !== null) {
       return context.json({ manifestUrl: joined.manifestUrl }, 200);
@@ -241,7 +241,7 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(
         refuse(
           joined !== null && joined.others > 0
-            ? 'error.live.everyStreamIsInUse'
+            ? 'error.live.everyStreamMayBeInUse'
             : 'error.live.theBroadcasterRefusedIt',
         ),
         502,

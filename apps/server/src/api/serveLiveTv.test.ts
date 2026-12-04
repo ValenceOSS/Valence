@@ -224,7 +224,7 @@ describe('watching a channel', () => {
 
     expect(response.status).toBe(502);
     await expect(response.json()).resolves.toMatchObject({
-      code: 'error.live.everyStreamIsInUse',
+      code: 'error.live.everyStreamMayBeInUse',
     });
   });
 
@@ -242,6 +242,18 @@ describe('watching a channel', () => {
   it('asks the stream as before when the media service cannot say what is playing', async () => {
     const { response, asked } = await watch(
       { joinTranscoded: () => Promise.resolve(null) },
+      new Response(null, { status: 403 }),
+    );
+
+    expect(asked).toHaveBeenCalled();
+    await expect(response.json()).resolves.toMatchObject({
+      code: 'error.live.theBroadcasterRefusedIt',
+    });
+  });
+
+  it('asks the stream as before when asking the media service fails', async () => {
+    const { response, asked } = await watch(
+      { joinTranscoded: () => Promise.reject(new Error('The media service is down.')) },
       new Response(null, { status: 403 }),
     );
 

@@ -247,12 +247,10 @@ fn ffmpeg_arguments(
             "2",
             "-f",
             "hls",
-            "-hls_init_time",
-            "1",
             "-hls_time",
-            "4",
+            "2",
             "-hls_list_size",
-            "8",
+            "16",
             "-hls_flags",
             "delete_segments+independent_segments+omit_endlist",
         ]
@@ -509,7 +507,7 @@ mod tests {
     }
 
     #[test]
-    fn starts_after_three_seconds_of_the_stream_with_a_short_first_segment() {
+    fn starts_after_three_seconds_of_the_stream_in_two_second_segments() {
         let arguments = ffmpeg_arguments(
             "http://provider.example/live/u/p/1.ts",
             &Asking::default(),
@@ -528,10 +526,13 @@ mod tests {
                     .position(|argument| argument == "-i")
                     .expect("an input")
         );
+        assert!(!arguments
+            .iter()
+            .any(|argument| argument == "-hls_init_time"));
+        assert!(arguments.windows(2).any(|pair| pair == ["-hls_time", "2"]));
         assert!(arguments
             .windows(2)
-            .any(|pair| pair == ["-hls_init_time", "1"]));
-        assert!(arguments.windows(2).any(|pair| pair == ["-hls_time", "4"]));
+            .any(|pair| pair == ["-hls_list_size", "16"]));
     }
 
     #[test]

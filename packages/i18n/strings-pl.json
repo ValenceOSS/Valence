@@ -10920,9 +10920,9 @@
     "context": "An error the server answers with (HTTP 404) in the books on the server (from `registerListeningRoutes`)."
   },
   {
-    "handler": "error.live.everyStreamIsInUse",
-    "text": "The provider refused another stream, most likely because every stream it allows is already in use on other channels. It can play once somebody stops watching one of them.",
-    "context": "Why a live TV channel would not play: the stream answered 403 or 451 while this server was already playing other channels from the same provider, so the provider's limit on streams at once is the likely cause."
+    "handler": "error.live.everyStreamMayBeInUse",
+    "text": "The provider refused another stream. Every stream it allows may already be in use on other channels, so this one may play once nobody is watching one of those.",
+    "context": "Why a live TV channel would not play: the stream answered 403 or 451 while this server was already playing other channels from the same host, which is usually the same provider, so its limit on streams at once is a likely cause. A channel several people watch uses one stream until all of them stop."
   },
   {
     "handler": "error.live.iptvOrgCouldNotBeReached",
