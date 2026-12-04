@@ -1,4 +1,5 @@
 import type { FakeXtreamStream } from './fakeXtreamLineup';
+import { fakeProgrammeAt } from './fakeProgrammeAt';
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -53,9 +54,9 @@ function* fakeXtreamGuide(streams: readonly FakeXtreamStream[], now: Date): Gene
     yield Array.from({ length: HOURS_BEHIND + HOURS_AHEAD }, (_, at) => {
       const start = new Date((first + at) * HOUR_MS);
       const stop = new Date((first + at + 1) * HOUR_MS);
-      const hour = start.toISOString().slice(11, 16);
+      const { title, description } = fakeProgrammeAt(stream.name, first + at);
 
-      return `  <programme start="${xmltvTimeOf(start)}" stop="${xmltvTimeOf(stop)}" channel="${id}"><title>${xmlOf(`${stream.name} at ${hour}`)}</title><desc>${xmlOf(`What is on ${stream.name} from ${hour} UTC.`)}</desc></programme>\n`;
+      return `  <programme start="${xmltvTimeOf(start)}" stop="${xmltvTimeOf(stop)}" channel="${id}"><title>${xmlOf(title)}</title><desc>${xmlOf(description)}</desc></programme>\n`;
     }).join('');
   }
 

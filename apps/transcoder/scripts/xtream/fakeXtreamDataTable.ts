@@ -1,4 +1,5 @@
 import type { FakeXtreamStream } from './fakeXtreamLineup';
+import { fakeProgrammeAt } from './fakeProgrammeAt';
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -59,18 +60,18 @@ const fakeXtreamDataTable = (
   const listings = Array.from({ length: last - first }, (_, at) => {
     const start = new Date((first + at) * HOUR_MS);
     const stop = new Date((first + at + 1) * HOUR_MS);
-    const hour = start.toISOString().slice(11, 16);
+    const { title, description } = fakeProgrammeAt(stream.name, first + at);
     const hasBegun = start.getTime() <= now.getTime();
     const isKept = start.getTime() >= now.getTime() - keptMs;
 
     return {
       id: `${stream.stream_id.toString()}-${(first + at).toString()}`,
       epg_id: stream.epg_channel_id,
-      title: Buffer.from(`${stream.name} at ${hour}`).toString('base64'),
+      title: Buffer.from(title).toString('base64'),
       lang: 'en',
       start: panelClockOf(start, timezone),
       end: panelClockOf(stop, timezone),
-      description: Buffer.from(`What was on ${stream.name} from ${hour} UTC.`).toString('base64'),
+      description: Buffer.from(description).toString('base64'),
       channel_id: stream.epg_channel_id,
       start_timestamp: Math.floor(start.getTime() / 1000).toString(),
       stop_timestamp: Math.floor(stop.getTime() / 1000).toString(),

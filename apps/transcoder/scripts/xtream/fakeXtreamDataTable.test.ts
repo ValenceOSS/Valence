@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { fakeXtreamDataTable } from './fakeXtreamDataTable';
 import { fakeXtreamLineup } from './fakeXtreamLineup';
+import { fakeProgrammeAt } from './fakeProgrammeAt';
 
 const NOW = new Date('2026-12-04T10:20:00Z');
 
@@ -34,7 +35,9 @@ describe('fakeXtreamDataTable', () => {
   it('writes titles in base64 and the clock in the panel’s time zone', () => {
     const [first] = listingsOf(fakeXtreamDataTable(ARCHIVED, NOW, 'America/New_York'));
 
-    expect(Buffer.from(first?.title ?? '', 'base64').toString()).toBe('UK News 1 at 10:00');
+    expect(Buffer.from(first?.title ?? '', 'base64').toString()).toBe(
+      fakeProgrammeAt('UK News 1', Date.parse('2026-12-01T10:00:00Z') / (60 * 60 * 1000)).title,
+    );
     expect(first?.start).toBe('2026-12-01 05:00:00');
   });
 
