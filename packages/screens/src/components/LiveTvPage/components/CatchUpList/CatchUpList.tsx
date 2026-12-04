@@ -60,11 +60,11 @@ const CatchUpList = ({ channel, now, playing, onPlay, onBackToLive }: CatchUpLis
                 return (
                   <Button
                     key={recording.startsAt}
-                    variant="ghost"
-                    size="sm"
+                    variant="row"
+                    size="none"
                     aria-current={isPlaying ? 'true' : undefined}
                     className={cn(
-                      'h-auto w-full justify-start gap-3 py-2 text-start font-normal',
+                      'items-start gap-3 px-3 py-2 text-sm font-normal',
                       isPlaying ? 'bg-[var(--surface-hover)]' : null,
                     )}
                     onClick={() => {
@@ -72,9 +72,16 @@ const CatchUpList = ({ channel, now, playing, onPlay, onBackToLive }: CatchUpLis
                     }}
                   >
                     <span className="shrink-0 tabular-nums text-text-muted">
-                      {liveClockTime(recording.startsAt)}
+                      {`${liveClockTime(recording.startsAt)} – ${liveClockTime(recording.endsAt)}`}
                     </span>
-                    <span className="truncate text-text">{recording.title}</span>
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <span className="truncate text-text">{recording.title}</span>
+                      {recording.description === null ? null : (
+                        <span className="line-clamp-2 whitespace-normal text-xs text-text-muted">
+                          {recording.description}
+                        </span>
+                      )}
+                    </span>
                   </Button>
                 );
               })}

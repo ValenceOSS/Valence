@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { aLiveChannel } from '@ValenceClient/testing/aLiveChannel';
+import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { CatchUpList } from '@ValenceScreens/components/LiveTvPage/components/CatchUpList/CatchUpList';
 
 const readFromServer = vi.hoisted(() => vi.fn());
@@ -54,6 +55,20 @@ describe('CatchUpList', () => {
 
     expect(onPlay).toHaveBeenCalledWith(recording(9, 'Breakfast'));
     expect(screen.queryByRole('button', { name: 'Back to live' })).not.toBeInTheDocument();
+  });
+
+  it('says when each programme ran and what it was about', async () => {
+    readFromServer.mockResolvedValue({
+      recordings: [{ ...recording(9, 'Breakfast'), description: 'The morning’s news.' }],
+    });
+    drawn();
+
+    const { startsAt, endsAt } = recording(9, 'Breakfast');
+
+    expect(
+      await screen.findByText(`${liveClockTime(startsAt)} – ${liveClockTime(endsAt)}`),
+    ).toBeInTheDocument();
+    expect(screen.getByText('The morning’s news.')).toBeInTheDocument();
   });
 
   it('marks the programme playing and offers the way back to live', async () => {

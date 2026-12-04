@@ -21,13 +21,22 @@ describe('groupRecordingsByDay', () => {
     expect(groups.map((group) => group.day)).toStrictEqual([
       'Today',
       'Yesterday',
-      new Date(2026, 11, 1).toLocaleDateString(undefined, {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-      }),
+      new Date(2026, 11, 1).toLocaleDateString(undefined, { weekday: 'long' }),
     ]);
     expect(groups[0]?.recordings.map((held) => held.title)).toStrictEqual(['4 at 13', '4 at 9']);
+  });
+
+  it('dates a day more than a week back, shortened to fit a menu', () => {
+    const now = new Date(2026, 11, 10, 15).getTime();
+    const [day] = groupRecordingsByDay([recording(2, 8)], now);
+
+    expect(day?.day).toBe(
+      new Date(2026, 11, 2).toLocaleDateString(undefined, {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+      }),
+    );
   });
 
   it('has no days where there are no programmes', () => {

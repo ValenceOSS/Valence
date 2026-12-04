@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { aLiveChannel } from '@ValenceClient/testing/aLiveChannel';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
@@ -11,6 +11,9 @@ const attachShaka = vi.hoisted(() => vi.fn());
 vi.mock('@ValenceClient/live/watchLiveChannel', () => ({ watchLiveChannel }));
 vi.mock('@ValenceClient/live/watchLiveRecording', () => ({ watchLiveRecording }));
 vi.mock('@ValenceScreens/playback/attachShaka', () => ({ attachShaka }));
+vi.mock('@ValenceClient/session/isTheServerUp', () => ({
+  isTheServerUp: () => Promise.resolve(true),
+}));
 
 const CHANNEL = aLiveChannel({ archiveDays: 3 });
 
@@ -83,13 +86,110 @@ describe('LivePlayer', () => {
   it('says why a recording could not be played', async () => {
     watchLiveRecording.mockResolvedValue({
       value: null,
-      refusal: { message: 'The provider’s only stream is in use on another channel.' },
+      refusal: {
+        message: 'This provider’s only stream is in use on another channel.',
+      },
     });
 
     render(drawn(RECORDING));
 
     expect(
-      await screen.findByText('The provider’s only stream is in use on another channel.'),
+      await screen.findByText('This provider’s only stream is in use on another channel.'),
     ).toBeInTheDocument();
+  });
+
+  it('tunes in again when a stream that was playing is lost, handing it over', async () => {
+    type Fault = { category: number; httpStatus: number | null };
+    const faults: { say: (fault: Fault) => void } = { say: () => undefined };
+
+    attachShaka.mockImplementation((options: { onFault: (fault: Fault) => void }) => {
+      faults.say = options.onFault;
+
+      return Promise.resolve({ detach: () => Promise.resolve() });
+    });
+
+    const { container } = render(drawn(null));
+
+    await waitFor(() => {
+      expect(attachShaka).toHaveBeenCalled();
+    });
+
+    container.querySelector('video')?.dispatchEvent(new Event('playing'));
+    faults.say({ category: 1, httpStatus: 404 });
+
+    await waitFor(() => {
+      expect(watchLiveChannel).toHaveBeenCalledTimes(2);
+    });
+    expect(watchLiveChannel).toHaveBeenLastCalledWith(CHANNEL.id, { channelId: CHANNEL.id });
+  });
+
+  it('starts a programme again where it is skipped past what has been made', async () => {
+    const { container } = render(drawn(RECORDING));
+
+    await waitFor(() => {
+      expect(attachShaka).toHaveBeenCalled();
+    });
+
+    container.querySelector('video')?.dispatchEvent(new Event('playing'));
+    fireEvent.click(await screen.findByRole('button', { name: /^Forward \d+ seconds$/ }));
+
+    await waitFor(() => {
+      expect(watchLiveRecording).toHaveBeenCalledTimes(2);
+    });
+    expect(watchLiveRecording).toHaveBeenLastCalledWith(CHANNEL.id, RECORDING, {
+      channelId: CHANNEL.id,
+      startsAt: RECORDING.startsAt,
+      endsAt: RECORDING.endsAt,
+    });
+  });
+
+  it('waits to be started, taking no stream until somebody asks to watch', async () => {
+    const onStart = vi.fn();
+
+    render(
+      <LivePlayer
+        channel={CHANNEL}
+        onNow={null}
+        upNext={null}
+        now={NOW}
+        onToggleFavourite={vi.fn()}
+        isWaiting
+        onStart={onStart}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: `Watch ${CHANNEL.name}` }));
+
+    expect(onStart).toHaveBeenCalled();
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(watchLiveChannel).not.toHaveBeenCalled();
+  });
+
+  it('tunes in again when a stream that was playing stops for too long', async () => {
+    const { container } = render(drawn(null));
+
+    await waitFor(() => {
+      expect(attachShaka).toHaveBeenCalled();
+    });
+
+    vi.useFakeTimers();
+
+    try {
+      const video = container.querySelector('video');
+
+      video?.dispatchEvent(new Event('playing'));
+      video?.dispatchEvent(new Event('waiting'));
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10_000);
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+
+    await waitFor(() => {
+      expect(watchLiveChannel).toHaveBeenCalledTimes(2);
+    });
   });
 });

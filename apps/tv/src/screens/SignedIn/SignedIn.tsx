@@ -85,6 +85,7 @@ import { say } from '@ValenceI18n/say';
 import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { giveFocusTo } from '@ValenceTv/navigation/giveFocusTo';
 import { nativeTagOf } from '@ValenceTv/navigation/nativeTagOf';
+import type { LiveRecording } from '@ValenceContracts/schemas/LiveTv';
 
 const WATCHABLE = new Set(['movies', 'shows', 'anime']);
 
@@ -709,11 +710,11 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
     liveShowing.current = channelId;
   }, []);
 
-  const watchLive = useCallback((channelId: string) => {
+  const watchLive = useCallback((channelId: string, startsOn?: LiveRecording) => {
     liveShowing.current = channelId;
     setOpened((was) => [
       ...(was.at(-1)?.kind === 'live' ? was.slice(0, -1) : was),
-      { kind: 'live', channelId },
+      startsOn === undefined ? { kind: 'live', channelId } : { kind: 'live', channelId, startsOn },
     ]);
   }, []);
 
@@ -1053,6 +1054,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
           <LivePlayer
             key={top.channelId}
             channelId={top.channelId}
+            startsOn={top.startsOn}
             onLeave={leaveLive}
             onShowing={showLive}
           />

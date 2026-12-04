@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Star as StarIcon } from '@keyline-icons/react';
-import { Star as StarFilledIcon } from '@keyline-icons/react/fill';
+import { Play as PlayIcon, Star as StarFilledIcon } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceUI/Button';
 import { EmbeddedVideo } from '@ValenceUI/EmbeddedVideo';
 import { Icon } from '@ValenceUI/Icon';
@@ -11,6 +11,8 @@ import { DEFAULT_CAPTION_STYLE } from '@ValenceClient/playback/captionStyle';
 import { groupRecordingsByDay } from '@ValenceClient/live/groupRecordingsByDay';
 import { watchLiveChannel } from '@ValenceClient/live/watchLiveChannel';
 import { watchLiveRecording } from '@ValenceClient/live/watchLiveRecording';
+import { liveLeftJustNow } from '@ValenceClient/live/liveLeftJustNow';
+import { rememberLiveLeft } from '@ValenceClient/live/rememberLiveLeft';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { PlayerControls } from '@ValenceScreens/components/VideoPlayer/components/PlayerControls/PlayerControls';
 import { ChannelTags } from '@ValenceScreens/components/LiveTvPage/components/ChannelTags/ChannelTags';
@@ -19,6 +21,10 @@ import { attachShaka } from '@ValenceScreens/playback/attachShaka';
 import { readLightsQuietly } from '@ValenceScreens/library/readLightsQuietly';
 import { setLiveLights } from '@ValenceScreens/library/liveLights';
 import { say } from '@ValenceI18n/say';
+import { recoverTheLiveStream } from '@ValenceClient/live/recoverTheLiveStream';
+import { seekInARecording } from '@ValenceClient/live/seekInARecording';
+import { LIVE_STALLS_AFTER_MS } from '@ValenceClient/live/LIVE_STALLS_AFTER_MS';
+import type { Recoveries } from '@ValenceClient/playback/recoverOrGiveUp';
 import type { LiveLeaving } from '@ValenceContracts/schemas/LiveTv';
 import type { LivePlayerProps } from './LivePlayer.types';
 
@@ -50,6 +56,9 @@ const MANIFEST = 4;
  * @param onToggleFavourite - Told to keep the channel, or stop.
  * @param hasProxy - Whether streams this server is refused are tried through a proxy too.
  * @param recording - The earlier programme being caught up on, or nothing to play the channel live.
+ * @param isWaiting - Whether it waits to be started rather than starting, so a page opened or
+ *   reloaded does not take one of the provider's streams until somebody asks to watch.
+ * @param onStart - Told when it is started from waiting.
  */
 const LivePlayer = ({
   channel,
@@ -59,6 +68,8 @@ const LivePlayer = ({
   onToggleFavourite,
   hasProxy = false,
   recording = null,
+  isWaiting = false,
+  onStart,
 }: LivePlayerProps) => {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -70,7 +81,41 @@ const LivePlayer = ({
   const [volume, setVolume] = useState(1);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [played, setPlayed] = useState(0);
-  const lastPlayed = useRef<LiveLeaving | null>(null);
+  const [leftJustNow] = useState(liveLeftJustNow);
+  const lastPlayed = useRef<LiveLeaving | null>(leftJustNow);
+  const [tunedAgain, setTunedAgain] = useState(0);
+  const [startedPartWay, setStartedPartWay] = useState<{
+    channelId: string;
+    startsAt: string;
+    from: number;
+  } | null>(null);
+  const from =
+    recording !== null &&
+    startedPartWay?.channelId === channel.id &&
+    startedPartWay.startsAt === recording.startsAt
+      ? startedPartWay.from
+      : 0;
+  const asked = useMemo(
+    () =>
+      recording === null || from === 0
+        ? recording
+        : {
+            ...recording,
+            startsAt: new Date(Date.parse(recording.startsAt) + from * 1000).toISOString(),
+          },
+    [recording, from],
+  );
+  const recoveries = useRef<Recoveries>({});
+  const resumeAt = useRef(0);
+
+  useEffect(
+    () => () => {
+      if (lastPlayed.current !== null) {
+        rememberLiveLeft(lastPlayed.current);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     const noticeFullscreen = () => {
@@ -85,10 +130,25 @@ const LivePlayer = ({
   }, []);
 
   useEffect(() => {
+    resumeAt.current = 0;
+  }, [channel.id, recording]);
+
+  useEffect(() => {
+    if (isWaiting) {
+      return undefined;
+    }
+
     const element = videoRef.current;
-    const life: { isGone: boolean; detach: (() => Promise<void>) | null } = {
+    const life: {
+      isGone: boolean;
+      hasPlayed: boolean;
+      detach: (() => Promise<void>) | null;
+      stopRecovering: (() => void) | null;
+    } = {
       isGone: false,
+      hasPlayed: false,
       detach: null,
+      stopRecovering: null,
     };
     const hasLeft = () => life.isGone;
     const fail = (reason: string) => {
@@ -104,8 +164,45 @@ const LivePlayer = ({
         fail(say('screens.liveTvPage.itSentNoPictures'));
       }
     }, GIVES_UP_AFTER_MS);
+    const stall: { timer: ReturnType<typeof setTimeout> | null } = { timer: null };
+    const stopWaitingForIt = () => {
+      if (stall.timer !== null) {
+        clearTimeout(stall.timer);
+        stall.timer = null;
+      }
+    };
     const noticePlaying = () => {
+      stopWaitingForIt();
+      life.hasPlayed = true;
       setState('playing');
+    };
+    const noticeWaiting = () => {
+      if (life.hasPlayed && stall.timer === null) {
+        stall.timer = setTimeout(() => {
+          stall.timer = null;
+          lose();
+        }, LIVE_STALLS_AFTER_MS);
+      }
+    };
+    const lose = () => {
+      if (hasLeft() || life.stopRecovering !== null) {
+        return;
+      }
+
+      resumeAt.current = recording === null ? 0 : (element?.currentTime ?? 0);
+      setState('starting');
+      void life.detach?.();
+      life.detach = null;
+      life.stopRecovering = recoverTheLiveStream({
+        recoveries: recoveries.current,
+        onTuneAgain: (next) => {
+          recoveries.current = next;
+          setTunedAgain((times) => times + 1);
+        },
+        onGaveUp: () => {
+          fail(say('screens.liveTvPage.thatChannelCouldNotBePlayed'));
+        },
+      });
     };
     const noticeTime = () => {
       if (element !== null) {
@@ -118,14 +215,24 @@ const LivePlayer = ({
     setEmbedUrl(null);
     setPlayed(0);
     element?.addEventListener('playing', noticePlaying);
+    element?.addEventListener('waiting', noticeWaiting);
     element?.addEventListener('timeupdate', noticeTime);
 
     const leaving = lastPlayed.current;
 
+    lastPlayed.current =
+      recording === null
+        ? { channelId: channel.id }
+        : {
+            channelId: channel.id,
+            startsAt: (asked ?? recording).startsAt,
+            endsAt: recording.endsAt,
+          };
+
     void (
       recording === null
         ? watchLiveChannel(channel.id, leaving)
-        : watchLiveRecording(channel.id, recording, leaving)
+        : watchLiveRecording(channel.id, asked ?? recording, leaving)
     ).then(async (sent) => {
       if (hasLeft() || element === null) {
         return;
@@ -150,6 +257,12 @@ const LivePlayer = ({
         manifestUrl: sent.value.manifestUrl,
         isSomeoneElses: true,
         onFault: (fault) => {
+          if (life.hasPlayed) {
+            lose();
+
+            return;
+          }
+
           fail(
             fault.httpStatus === 404 || fault.httpStatus === 410
               ? say('screens.liveTvPage.itIsNotBroadcastingNow')
@@ -177,21 +290,25 @@ const LivePlayer = ({
       }
 
       life.detach = attached.detach;
-      lastPlayed.current =
-        recording === null
-          ? { channelId: channel.id }
-          : { channelId: channel.id, startsAt: recording.startsAt, endsAt: recording.endsAt };
       void element.play().catch(() => undefined);
+
+      if (resumeAt.current > 0) {
+        element.currentTime = resumeAt.current;
+        resumeAt.current = 0;
+      }
     });
 
     return () => {
       life.isGone = true;
+      life.stopRecovering?.();
       clearTimeout(givingUp);
+      stopWaitingForIt();
       element?.removeEventListener('playing', noticePlaying);
+      element?.removeEventListener('waiting', noticeWaiting);
       element?.removeEventListener('timeupdate', noticeTime);
       void life.detach?.();
     };
-  }, [channel.id, recording]);
+  }, [channel.id, recording, asked, tunedAgain, isWaiting]);
 
   useEffect(() => {
     let isReading = false;
@@ -229,9 +346,26 @@ const LivePlayer = ({
   const seekTo = (seconds: number) => {
     const element = videoRef.current;
 
-    if (recording !== null && element !== null) {
-      element.currentTime = Math.max(0, seconds);
+    if (recording === null || element === null) {
+      return;
     }
+
+    const seek = seekInARecording({
+      to: seconds,
+      from,
+      made: element.seekable.length === 0 ? 0 : element.seekable.end(element.seekable.length - 1),
+      runsFor: (Date.parse(recording.endsAt) - Date.parse(recording.startsAt)) / 1000,
+    });
+
+    if (seek.kind === 'within') {
+      element.currentTime = seek.to;
+
+      return;
+    }
+
+    resumeAt.current = seek.to;
+    setStartedPartWay({ channelId: channel.id, startsAt: recording.startsAt, from: seek.from });
+    setTunedAgain((times) => times + 1);
   };
 
   return (
@@ -255,10 +389,22 @@ const LivePlayer = ({
           />
         )}
 
-        {state === 'playing' ? null : (
+        {isWaiting ? (
+          <div className="absolute inset-0 flex items-center justify-center bg-scrim/60 p-6">
+            <Button
+              variant="confirm"
+              size="lg"
+              label={say('screens.liveTvPage.watchName', { name: channel.name })}
+              onClick={onStart}
+            >
+              {say('screens.liveTvPage.watchName', { name: channel.name })}
+              <Icon of={PlayIcon} size={18} />
+            </Button>
+          </div>
+        ) : state === 'playing' ? null : (
           <div className="absolute inset-0 flex items-center justify-center bg-scrim/60 p-6 text-center text-sm text-on-scrim">
             {state === 'starting' ? (
-              <Spinner label={say('screens.liveTvPage.startingName', { name: channel.name })} />
+              <Spinner label={say('screens.liveTvPage.tuningInName', { name: channel.name })} />
             ) : (
               <span className="flex max-w-md flex-col gap-1">
                 <span className="font-medium">
@@ -288,7 +434,9 @@ const LivePlayer = ({
                   liveDetail: `${liveClockTime(onNow.startsAt)} – ${liveClockTime(onNow.endsAt)}`,
                 })}
             isPlaying={isPlaying}
-            position={recording !== null ? played : startsAt === null ? 0 : (now - startsAt) / 1000}
+            position={
+              recording !== null ? from + played : startsAt === null ? 0 : (now - startsAt) / 1000
+            }
             duration={startsAt === null || endsAt === null ? 0 : (endsAt - startsAt) / 1000}
             volume={volume}
             boost={1}
@@ -312,7 +460,7 @@ const LivePlayer = ({
             }}
             onSeek={seekTo}
             onSkip={(seconds) => {
-              seekTo(played + seconds);
+              seekTo(from + played + seconds);
             }}
             onPlaybackRateChange={() => undefined}
             onSubtitleChange={() => undefined}

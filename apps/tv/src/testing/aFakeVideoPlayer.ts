@@ -17,6 +17,7 @@ type FakeVideoPlayer = {
   availableAudioTracks: never[];
   play: jest.Mock;
   pause: jest.Mock;
+  seekBy: jest.Mock;
   replaceAsync: jest.Mock;
   replace: jest.Mock;
   release: jest.Mock;
@@ -49,6 +50,7 @@ const aFakeVideoPlayer = (): FakeVideoPlayer => {
     availableAudioTracks: [],
     play: jest.fn(),
     pause: jest.fn(),
+    seekBy: jest.fn(),
     replaceAsync: jest.fn(() => Promise.resolve()),
     replace: jest.fn(),
     release: jest.fn(),

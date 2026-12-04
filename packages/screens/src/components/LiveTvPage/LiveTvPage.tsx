@@ -1,6 +1,6 @@
 import { Tv as EmptyTvIcon } from '@keyline-icons/react/fill';
 import { NothingHere } from '@ValenceUI/NothingHere';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { ScopedField } from '@ValenceUI/ScopedField';
@@ -39,9 +39,11 @@ const failedToKeep = () => {
  * device — the guide of every channel over the next few hours, which can be searched loosely — `cb` finds CBBC,
  * best matches first — narrowed to favourites or to one group of channels, and from which any
  * channel is played. The channel last watched on this
- * device plays to begin with, or else the first favourite, or else the first channel. A channel
- * whose provider keeps its earlier programmes lists them under the player to catch up on; choosing
- * another channel goes back to live.
+ * device is chosen to begin with, or else the first favourite, or else the first channel, but waits
+ * to be started rather than playing, so a page opened or reloaded takes none of a provider's streams
+ * until somebody asks to watch. A channel whose provider keeps its earlier programmes is marked in
+ * the list and the guide, with a way to its earlier programmes that does not play it live first;
+ * they are listed under the player to catch up on, and choosing another channel goes back to live.
  */
 const LiveTvPage = () => {
   const { from, until, now } = useLiveWindow();
@@ -51,6 +53,8 @@ const LiveTvPage = () => {
   const [showing, setShowing] = useState<string>(ALL);
   const [search, setSearch] = useState('');
   const [view, setView] = useState(readLiveView);
+  const [isStarted, setIsStarted] = useState(false);
+  const catchUpList = useRef<HTMLDivElement | null>(null);
   const [caughtUp, setCaughtUp] = useState<{
     channelId: string;
     recording: LiveRecording;
@@ -70,6 +74,21 @@ const LiveTvPage = () => {
   const recording =
     caughtUp !== null && caughtUp.channelId === chosen?.id ? caughtUp.recording : null;
   const toggleFavourite = useKeepLiveChannel(failedToKeep);
+  const watchFromTheList = (channelId: string) => {
+    setChosenId(channelId);
+    saveLastChannel(channelId);
+    setIsStarted(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const catchUpFromTheList = (channelId: string) => {
+    setChosenId(channelId);
+    saveLastChannel(channelId);
+    setCaughtUp(null);
+    setIsStarted(false);
+    requestAnimationFrame(() => {
+      catchUpList.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  };
 
   if (guide.isError) {
     return (
@@ -111,15 +130,20 @@ const LiveTvPage = () => {
           }}
           hasProxy={guide.data.hasProxy}
           recording={recording}
+          isWaiting={!isStarted}
+          onStart={() => {
+            setIsStarted(true);
+          }}
         />
         {chosen.archiveDays === null ? null : (
-          <div className="mt-6">
+          <div ref={catchUpList} className="mt-6">
             <CatchUpList
               channel={chosen}
               now={now}
               playing={recording}
               onPlay={(next) => {
                 setCaughtUp({ channelId: chosen.id, recording: next });
+                setIsStarted(true);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               onBackToLive={() => {
@@ -191,11 +215,8 @@ const LiveTvPage = () => {
               programmes={guide.data.programmes}
               now={now}
               chosenId={chosen.id}
-              onChoose={(channelId) => {
-                setChosenId(channelId);
-                saveLastChannel(channelId);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              onChoose={watchFromTheList}
+              onCatchUp={catchUpFromTheList}
               onToggleFavourite={toggleFavourite}
               hasProxy={guide.data.hasProxy}
             />
@@ -207,11 +228,8 @@ const LiveTvPage = () => {
               until={until}
               now={now}
               chosenId={chosen.id}
-              onChoose={(channelId) => {
-                setChosenId(channelId);
-                saveLastChannel(channelId);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              onChoose={watchFromTheList}
+              onCatchUp={catchUpFromTheList}
               onToggleFavourite={toggleFavourite}
             />
           )}

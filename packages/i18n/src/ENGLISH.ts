@@ -2440,9 +2440,9 @@ const ENGLISH = {
     'This server doesn’t let yours find subtitles for its titles.',
   'error.listening.noSuchTrackInThatBook': 'No such track in that book.',
   'error.live.count.allStreamsAreInUse.one':
-    'The provider’s only stream is in use on another channel. Stop watching that one to watch this.',
+    'This provider’s only stream is in use on another channel. Try again once it’s free.',
   'error.live.count.allStreamsAreInUse.other':
-    'All {count} of the provider’s streams are in use on other channels. Stop watching one of them to watch this.',
+    'All {count} of this provider’s streams are in use on other channels. Try again once one is free.',
   'error.live.everyStreamMayBeInUse':
     'The provider refused another stream. Every stream it allows may already be in use on other channels, so this one may play once nobody is watching one of those.',
   'error.live.iptvOrgCouldNotBeReached': 'iptv-org couldn’t be reached.',
@@ -4794,6 +4794,7 @@ const ENGLISH = {
   'screens.adminArea.downloadsPanel.theDownloadsCouldNotBeRead': 'Couldn’t load downloads.',
   'screens.adminArea.downloadsPanel.untickThem': 'Clear selection',
   'screens.adminArea.downloadsPanel.whatToShowAboutDownloads': 'Download views',
+  'screens.adminArea.editLiveSourceDialog.advanced': 'Advanced',
   'screens.adminArea.editLiveSourceDialog.changingItReadsTheChannelsAgain':
     'Changing it reads the channels again.',
   'screens.adminArea.editLiveSourceDialog.editSource': 'Edit source',
@@ -4801,7 +4802,16 @@ const ENGLISH = {
   'screens.adminArea.editLiveSourceDialog.giveItAName': 'Give it a name.',
   'screens.adminArea.editLiveSourceDialog.itsChannelsAreReadAgainFromTheNewFile':
     'Its channels are read again from the new file.',
+  'screens.adminArea.editLiveSourceDialog.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn':
+    'Leave it as Valence unless your provider only lets certain apps in.',
+  'screens.adminArea.editLiveSourceDialog.mpegTs': 'MPEG-TS',
   'screens.adminArea.editLiveSourceDialog.replaceThePlaylist': 'Replace the playlist',
+  'screens.adminArea.editLiveSourceDialog.streamFormat': 'Stream format',
+  'screens.adminArea.editLiveSourceDialog.tryTheOtherIfChannelsWontStartOrKeepStopping':
+    'Try the other one if channels won’t start or keep stopping.',
+  'screens.adminArea.editLiveSourceDialog.userAgent': 'User agent',
+  'screens.adminArea.editLiveSourceDialog.userAgentToSend': 'User agent to send',
+  'screens.adminArea.editLiveSourceDialog.vlc': 'VLC',
   'screens.adminArea.emailCard.aPasswordIsSavedLeaveIt':
     'A password is saved. Leave the field empty to keep it, or type a new one to replace it.',
   'screens.adminArea.emailCard.aPortFrom1To65535': 'Enter a port from 1 to 65535.',
@@ -5556,14 +5566,22 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.addALiveTvSource': 'Add a live TV source',
   'screens.adminArea.liveTvPanel.addASource': 'Add a source',
   'screens.adminArea.liveTvPanel.addedNameWithCountChannels': 'Added {name} with {count} channels.',
+  'screens.adminArea.liveTvPanel.aLinkToOneOrAFileSavedOnThisComputer':
+    'A link to one, or a file saved on this computer.',
+  'screens.adminArea.liveTvPanel.anHdhomerunTunerOnYourNetwork':
+    'An HDHomeRun tuner on your network, for aerial or cable TV.',
   'screens.adminArea.liveTvPanel.anHlsAddressOrAnyStream':
     'An HLS address ending in .m3u8 plays as it is; other streams are converted for the browser.',
+  'screens.adminArea.liveTvPanel.anIptvProvidersServerWithTheAccountItGaveYou':
+    'An IPTV provider’s server, with the username and password it gave you.',
   'screens.adminArea.liveTvPanel.anM3uPlaylistEachStream':
     'An M3U playlist. Each stream in it becomes a numbered channel.',
   'screens.adminArea.liveTvPanel.anXmltvGuideSaysWhatsOn':
     'An XMLTV guide, which says what’s on each channel. A playlist that names its own guide uses that.',
   'screens.adminArea.liveTvPanel.aPageWithItsOwnPlayer':
     'A web page with its own player, such as an embed link. It is shown as it is, with its own controls.',
+  'screens.adminArea.liveTvPanel.aWebPageWithItsOwnPlayerShownInAFrame':
+    'A web page with its own player, shown in a frame.',
   'screens.adminArea.liveTvPanel.byCategory': 'By category',
   'screens.adminArea.liveTvPanel.byCountry': 'By country',
   'screens.adminArea.liveTvPanel.categories': 'Categories…',
@@ -5583,8 +5601,12 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.fillInTheServerAndAccount':
     'Fill in the server address, username and password.',
   'screens.adminArea.liveTvPanel.findACategory': 'Find a category',
+  'screens.adminArea.liveTvPanel.freeChannelsSharedPubliclyByCountryOrCategory':
+    'Free channels shared publicly, by country or category.',
   'screens.adminArea.liveTvPanel.freeGuidesThatCoverManyChannels':
     'Free guides that cover many channels in free playlists. Add several; each fills in what the others miss.',
+  'screens.adminArea.liveTvPanel.fromAFile': 'From a file',
+  'screens.adminArea.liveTvPanel.fromALink': 'From a link',
   'screens.adminArea.liveTvPanel.guideAddresses': 'Guide addresses',
   'screens.adminArea.liveTvPanel.guideAddressesMenu': 'Guide addresses…',
   'screens.adminArea.liveTvPanel.guideAddressOptional': 'Guide address (optional)',
@@ -5598,9 +5620,12 @@ const ENGLISH = {
     'Leave empty to keep the current password.',
   'screens.adminArea.liveTvPanel.leftEmptyItIsNamedForYou': 'Left empty, it’s named for you.',
   'screens.adminArea.liveTvPanel.logoAddressOptional': 'Logo address (optional)',
+  'screens.adminArea.liveTvPanel.m3uPlaylist': 'M3U playlist',
   'screens.adminArea.liveTvPanel.noCategoryMatches': 'No category matches that.',
   'screens.adminArea.liveTvPanel.noSourcesYet':
     'No live TV yet. Add a stream, a playlist, a tuner or a playlist from iptv-org.',
+  'screens.adminArea.liveTvPanel.oneChannelsStreamAddress':
+    'One channel’s stream address, such as a sports channel’s.',
   'screens.adminArea.liveTvPanel.oneOrMoreXmltvGuides':
     'One or more XMLTV guide addresses, separated by spaces.',
   'screens.adminArea.liveTvPanel.oneStream': 'One stream',
@@ -5628,6 +5653,7 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.ukGuideEpgShare': 'UK guide · epgshare01',
   'screens.adminArea.liveTvPanel.uploadAChannelPicture': 'Upload a channel picture',
   'screens.adminArea.liveTvPanel.whatToAdd': 'What to add',
+  'screens.adminArea.liveTvPanel.whereThePlaylistIs': 'Where the playlist is',
   'screens.adminArea.liveTvPanel.xtream': 'Xtream',
   'screens.adminArea.matchPicker.forgetTheCorrection': 'Remove correction',
   'screens.adminArea.matchPicker.searchForAFilm': 'Search for a film',
@@ -8412,6 +8438,7 @@ const ENGLISH = {
     'Most likely only plays in {country}. A live TV proxy in that country can play it.',
   'screens.liveTvPage.list': 'List',
   'screens.liveTvPage.liveNowNoGuide': 'Live now · no guide',
+  'screens.liveTvPage.nameCatchUp': '{name} – Catch up',
   'screens.liveTvPage.nextTimeTitle': 'Next at {time}: {title}',
   'screens.liveTvPage.noChannelsAndHowToAddThem':
     'An admin can add a stream, a playlist or a tuner under Server → Live TV.',
@@ -8426,10 +8453,10 @@ const ENGLISH = {
   'screens.liveTvPage.onAirNow': 'On air now',
   'screens.liveTvPage.onNow': 'On now',
   'screens.liveTvPage.showChannelsAs': 'Show channels as',
-  'screens.liveTvPage.startingName': 'Starting {name}…',
   'screens.liveTvPage.stopKeepingName': 'Remove {name} from favourites',
   'screens.liveTvPage.thatChannelCouldNotBePlayed': 'That channel couldn’t be played.',
   'screens.liveTvPage.thatCouldNotBeKept': 'Couldn’t change your favourite channels.',
+  'screens.liveTvPage.tuningInName': 'Tuning in to {name}…',
   'screens.liveTvPage.watchName': 'Watch {name}',
   'screens.liveTvPage.whichChannels': 'Which channels',
   'screens.liveTvPage.yourBrowserCannotPlayIt': 'This browser can’t play the stream’s format.',
@@ -10843,10 +10870,14 @@ const ENGLISH = {
   'tv.hero.resumeResume': 'Resume {resume}',
   'tv.listening.leftLeftInTheBook': '{left} left in the book',
   'tv.liveGuide.channelTimeTitle': '{channel}, {time}: {title}',
-  'tv.liveGuide.holdToKeep':
-    'Hold select on a programme to add its channel to your favourites, or to remove it.',
+  'tv.liveGuide.holdToKeepOrLeftForEarlier':
+    'Hold select on a programme to add its channel to your favourites or remove it, and press left from now for earlier programmes.',
   'tv.liveGuide.noGuide': 'No guide',
   'tv.livePlayer.changeChannelHint': 'Up and down change the channel',
+  'tv.livePlayer.changeChannelOrListEarlier':
+    'Up and down change the channel, and right lists earlier programmes',
+  'tv.livePlayer.moveThroughItOrGoBackToLive':
+    'Left and right move through it, and Back returns to live',
   'tv.livePlayer.playsOnAComputerOrPhone':
     'This channel plays on a computer or phone, not on a TV.',
   'tv.music.albumItem.nameAlbum': '{name} • Album',

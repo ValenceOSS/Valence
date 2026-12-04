@@ -9,6 +9,7 @@ type LiveGuideGridProps = {
   chosenId: string | null;
   onChoose: (channelId: string) => void;
   onToggleFavourite: (channel: LiveChannel) => void;
+  onCatchUp: (channelId: string) => void;
 };
 
 export type { LiveGuideGridProps };

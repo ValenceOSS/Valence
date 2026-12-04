@@ -11131,13 +11131,13 @@
   },
   {
     "handler": "error.live.count.allStreamsAreInUse.one",
-    "text": "The provider’s only stream is in use on another channel. Stop watching that one to watch this.",
-    "context": "Why a live TV channel from an Xtream provider would not play: the account allows one stream at once and this server is already playing another channel from it."
+    "text": "This provider’s only stream is in use on another channel. Try again once it’s free.",
+    "context": "Why a live TV channel from an Xtream provider would not play: the account allows one stream at once and this server is already playing another channel from it, for anybody on the server. The viewer may not be the one watching it, so this says the stream is in use and to try again, rather than asking them to stop something."
   },
   {
     "handler": "error.live.count.allStreamsAreInUse.other",
-    "text": "All {count} of the provider’s streams are in use on other channels. Stop watching one of them to watch this.",
-    "context": "Why a live TV channel from an Xtream provider would not play: the account allows {count} streams at once and this server is already playing that many other channels from it."
+    "text": "All {count} of this provider’s streams are in use on other channels. Try again once one is free.",
+    "context": "Why a live TV channel from an Xtream provider would not play: the account allows {count} streams at once and this server is already playing that many other channels from it, for anybody on the server. The viewer may not be watching any of them, so this says the streams are in use and to try again, rather than asking them to stop something."
   },
   {
     "handler": "error.live.everyStreamMayBeInUse",
@@ -20325,6 +20325,11 @@
     "context": "The label of a tab row in the downloads panel in the admin area."
   },
   {
+    "handler": "screens.adminArea.editLiveSourceDialog.advanced",
+    "text": "Advanced",
+    "context": "Heading over the settings of an Xtream source that most people never need to change, in the dialog that edits the source."
+  },
+  {
     "handler": "screens.adminArea.editLiveSourceDialog.changingItReadsTheChannelsAgain",
     "text": "Zmiana powoduje ponowne odczytanie kanałów.",
     "context": "Under a live TV source's address field."
@@ -20350,9 +20355,44 @@
     "context": "Under the button that replaces a live TV source's playlist file."
   },
   {
+    "handler": "screens.adminArea.editLiveSourceDialog.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn",
+    "text": "Leave it as Valence unless your provider only lets certain apps in.",
+    "context": "Help under the user agent choice of an Xtream source: most providers accept Valence as it is, and one that only lets certain apps in usually lets VLC in."
+  },
+  {
+    "handler": "screens.adminArea.editLiveSourceDialog.mpegTs",
+    "text": "MPEG-TS",
+    "context": "The MPEG transport stream format, one choice of how an Xtream provider sends each channel. Usually left as it is."
+  },
+  {
     "handler": "screens.adminArea.editLiveSourceDialog.replaceThePlaylist",
     "text": "Zastąp listę odtwarzania",
     "context": "Button that picks a new playlist file for a live TV source."
+  },
+  {
+    "handler": "screens.adminArea.editLiveSourceDialog.streamFormat",
+    "text": "Stream format",
+    "context": "Label of the choice of how an Xtream source asks its provider to send each channel: as MPEG-TS or as HLS."
+  },
+  {
+    "handler": "screens.adminArea.editLiveSourceDialog.tryTheOtherIfChannelsWontStartOrKeepStopping",
+    "text": "Try the other one if channels won’t start or keep stopping.",
+    "context": "Help under the stream format choice of an Xtream source: some providers send one format better than the other."
+  },
+  {
+    "handler": "screens.adminArea.editLiveSourceDialog.userAgent",
+    "text": "User agent",
+    "context": "Label of the field naming what Valence calls itself when it asks an Xtream provider for its channels, guide and streams."
+  },
+  {
+    "handler": "screens.adminArea.editLiveSourceDialog.userAgentToSend",
+    "text": "User agent to send",
+    "context": "Label of the field for typing a user agent of your own for an Xtream source, shown once Custom is chosen."
+  },
+  {
+    "handler": "screens.adminArea.editLiveSourceDialog.vlc",
+    "text": "VLC",
+    "context": "The VLC media player, offered as a user agent an Xtream source can ask its provider as, since most providers let VLC in."
   },
   {
     "handler": "screens.adminArea.emailCard.aPasswordIsSavedLeaveIt",
@@ -23265,9 +23305,24 @@
     "context": "Toast after a live TV source is added. {name} is the source, {count} how many channels it gave."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.aLinkToOneOrAFileSavedOnThisComputer",
+    "text": "A link to one, or a file saved on this computer.",
+    "context": "Under M3U playlist in the list of kinds of live TV source to add."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.anHdhomerunTunerOnYourNetwork",
+    "text": "An HDHomeRun tuner on your network, for aerial or cable TV.",
+    "context": "Under Tuner in the list of kinds of live TV source to add."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.anHlsAddressOrAnyStream",
     "text": "Adres HLS kończący się na .m3u8 jest odtwarzany bez zmian; inne strumienie są konwertowane dla przeglądarki.",
     "context": "Under the stream address field when adding a single live stream."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.anIptvProvidersServerWithTheAccountItGaveYou",
+    "text": "An IPTV provider’s server, with the username and password it gave you.",
+    "context": "Under Xtream in the list of kinds of live TV source to add."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.anM3uPlaylistEachStream",
@@ -23283,6 +23338,11 @@
     "handler": "screens.adminArea.liveTvPanel.aPageWithItsOwnPlayer",
     "text": "Strona internetowa z własnym odtwarzaczem, np. link do osadzenia. Jest pokazywana bez zmian, z własnym sterowaniem.",
     "context": "Under the page address field when adding an embedded page as a live TV source."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.aWebPageWithItsOwnPlayerShownInAFrame",
+    "text": "A web page with its own player, shown in a frame.",
+    "context": "Under Embedded page in the list of kinds of live TV source to add."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.byCategory",
@@ -23370,9 +23430,24 @@
     "context": "Label of the search box above an Xtream provider's list of channel categories."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.freeChannelsSharedPubliclyByCountryOrCategory",
+    "text": "Free channels shared publicly, by country or category.",
+    "context": "Under iptv-org in the list of kinds of live TV source to add: iptv-org lists publicly available channels."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.freeGuidesThatCoverManyChannels",
     "text": "Darmowe przewodniki obejmujące wiele kanałów w darmowych listach odtwarzania. Dodaj kilka; każdy uzupełnia to, czego brakuje innym.",
     "context": "Above the suggested programme guide buttons when setting up a live TV source."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.fromAFile",
+    "text": "From a file",
+    "context": "One of two ways to give an M3U playlist when adding a live TV source: uploaded from this computer."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.fromALink",
+    "text": "From a link",
+    "context": "One of two ways to give an M3U playlist when adding a live TV source: by its address."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.guideAddresses",
@@ -23425,6 +23500,11 @@
     "context": "Label of the field holding a single stream’s logo address."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.m3uPlaylist",
+    "text": "M3U playlist",
+    "context": "A kind of live TV source to add: a playlist of channels in the M3U format, from a link or a file."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.noCategoryMatches",
     "text": "No category matches that.",
     "context": "Shown in place of the category list when the search matches none of an Xtream provider's categories."
@@ -23433,6 +23513,11 @@
     "handler": "screens.adminArea.liveTvPanel.noSourcesYet",
     "text": "Brak telewizji na żywo. Dodaj strumień, listę odtwarzania, tuner albo listę odtwarzania z iptv-org.",
     "context": "Shown in the admin’s live TV sources table when there are none."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.oneChannelsStreamAddress",
+    "text": "One channel’s stream address, such as a sports channel’s.",
+    "context": "Under One stream in the list of kinds of live TV source to add."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.oneOrMoreXmltvGuides",
@@ -23548,6 +23633,11 @@
     "handler": "screens.adminArea.liveTvPanel.whatToAdd",
     "text": "Co dodać",
     "context": "Label of the choice between kinds of live TV source in the add dialog."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.whereThePlaylistIs",
+    "text": "Where the playlist is",
+    "context": "Read out for the choice between giving an M3U playlist by its link or as a file."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.xtream",
@@ -35120,6 +35210,11 @@
     "context": "Shown along a live TV channel’s row in the guide, from the time now onwards, when nothing is known of what is on it."
   },
   {
+    "handler": "screens.liveTvPage.nameCatchUp",
+    "text": "{name} – Catch up",
+    "context": "Title of the phone's sheet listing a channel's earlier programmes that can be caught up on, opened by holding the channel in the list. {name} is the channel."
+  },
+  {
     "handler": "screens.liveTvPage.nextTimeTitle",
     "text": "Następnie o {time}: {title}",
     "context": "Under the live TV player, what follows on the channel. {time} is a clock time, {title} the programme."
@@ -35180,11 +35275,6 @@
     "context": "Label of the choice between a list and a timeline guide on the live TV page."
   },
   {
-    "handler": "screens.liveTvPage.startingName",
-    "text": "Uruchamianie: {name}…",
-    "context": "Shown over the live TV player while a channel is starting. {name} is the channel."
-  },
-  {
     "handler": "screens.liveTvPage.stopKeepingName",
     "text": "Usuń {name} z ulubionych",
     "context": "Label of the star that removes a live TV channel from favourites. {name} is the channel."
@@ -35198,6 +35288,11 @@
     "handler": "screens.liveTvPage.thatCouldNotBeKept",
     "text": "Nie udało się zmienić twoich ulubionych kanałów.",
     "context": "Toast when keeping a live TV channel as a favourite failed."
+  },
+  {
+    "handler": "screens.liveTvPage.tuningInName",
+    "text": "Tuning in to {name}…",
+    "context": "Shown over the live TV player while a channel is starting, until there is enough of it to play without stopping. {name} is the channel."
   },
   {
     "handler": "screens.liveTvPage.watchName",
@@ -45131,9 +45226,9 @@
     "context": "What a screen reader says for a cell of the Live TV guide on the television. The app fills in the channel's name, the time the programme starts, and its title, which may instead be the words for no guide or for a channel that is live with no guide."
   },
   {
-    "handler": "tv.liveGuide.holdToKeep",
-    "text": "Przytrzymaj Wybierz przy programie, aby dodać jego kanał do ulubionych albo go usunąć.",
-    "context": "A hint at the top of the Live TV guide on the television, saying how to make a channel a favourite with the remote by holding the select button on any programme in its row."
+    "handler": "tv.liveGuide.holdToKeepOrLeftForEarlier",
+    "text": "Hold select on a programme to add its channel to your favourites or remove it, and press left from now for earlier programmes.",
+    "context": "Hint at the top of the TV's live guide: holding select on a programme adds its channel to favourites or takes it off, and pressing left from the programme on now opens the list of the channel's earlier programmes, where its provider keeps them."
   },
   {
     "handler": "tv.liveGuide.noGuide",
@@ -45144,6 +45239,16 @@
     "handler": "tv.livePlayer.changeChannelHint",
     "text": "Góra i dół zmieniają kanał",
     "context": "A hint in the corner of the television's live TV player, saying the remote's up and down buttons change channel."
+  },
+  {
+    "handler": "tv.livePlayer.changeChannelOrListEarlier",
+    "text": "Up and down change the channel, and right lists earlier programmes",
+    "context": "The hint at the top of the TV's live player, on a channel whose provider keeps earlier programmes to catch up on: right on the remote opens the list of them."
+  },
+  {
+    "handler": "tv.livePlayer.moveThroughItOrGoBackToLive",
+    "text": "Left and right move through it, and Back returns to live",
+    "context": "The hint at the top of the TV's live player while an earlier programme is being caught up on."
   },
   {
     "handler": "tv.livePlayer.playsOnAComputerOrPhone",
