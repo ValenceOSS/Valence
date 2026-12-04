@@ -84,6 +84,37 @@ describe('xtreamChannelsOf', () => {
     ]);
   });
 
+  it('keeps a stream listed under two categories once, under the one that was chosen', () => {
+    const twice = {
+      ...LINEUP,
+      streams: [
+        ...LINEUP.streams,
+        {
+          id: '12',
+          number: '2',
+          name: 'Sport One',
+          logoUrl: null,
+          guideId: null,
+          categoryId: '1',
+          isAdult: true,
+          archiveDays: null,
+        },
+      ],
+    };
+
+    expect(xtreamChannelsOf(twice, null, LOGIN).map((channel) => channel.name)).toStrictEqual([
+      'News One',
+      'Sport One',
+      'Loose',
+    ]);
+    expect(
+      xtreamChannelsOf(twice, ['1'], LOGIN).map((channel) => [channel.name, channel.group]),
+    ).toStrictEqual([
+      ['News One', 'UK | News'],
+      ['Sport One', 'UK | News'],
+    ]);
+  });
+
   it('keeps only the chosen categories, leaving out channels in none', () => {
     expect(xtreamChannelsOf(LINEUP, ['2'], LOGIN).map((channel) => channel.name)).toStrictEqual([
       'Sport One',

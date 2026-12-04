@@ -32,6 +32,7 @@ import { UPLOADED_LOGO } from './UPLOADED_LOGO';
 import type {
   LiveHealth,
   LiveSource,
+  XtreamAccount,
   XtreamCategories,
   XtreamLogin,
 } from '@ValenceContracts/schemas/LiveTv';
@@ -223,6 +224,22 @@ const createLiveTvService = ({
         };
 
   /**
+   * Keeps what a provider said about an account, over the source as it is now rather than as it was
+   * before the provider was asked, which can take a while: an administrator who saved a new
+   * password, categories or user agent meanwhile keeps them.
+   *
+   * @param sourceId - The source.
+   * @param account - What the provider said.
+   */
+  const keepAccount = async (sourceId: string, account: XtreamAccount): Promise<void> => {
+    const latest = await store.readSource(sourceId);
+
+    if (latest?.xtream !== null && latest?.xtream !== undefined) {
+      await store.changeSource(sourceId, { xtream: { ...latest.xtream, account } });
+    }
+  };
+
+  /**
    * How the server asks for a source's lists and guide: as the user agent it asks its provider as.
    *
    * @param source - The source.
@@ -249,7 +266,7 @@ const createLiveTvService = ({
 
     const { account } = read;
 
-    await store.changeSource(source.id, { xtream: { ...source.xtream, account } });
+    await keepAccount(source.id, account);
 
     if (account.status === 'expired' || account.status === 'disabled') {
       return account.status === 'expired'
@@ -522,7 +539,7 @@ const createLiveTvService = ({
         return read;
       }
 
-      await store.changeSource(sourceId, { xtream: { ...source.xtream, account: read.account } });
+      await keepAccount(sourceId, read.account);
 
       return read.account;
     },

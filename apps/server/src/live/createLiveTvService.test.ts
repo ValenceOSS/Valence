@@ -604,6 +604,24 @@ describe('createLiveTvService catching up, limits and adult channels', () => {
     await expect(service.accountOf('elsewhere')).resolves.toBeNull();
   });
 
+  it('keeps the account over the source as it is now, not as it was before the provider answered', async () => {
+    const { held, service } = serviceOf();
+    const changed = { ...XTREAM, xtream: { ...XTREAM.xtream!, userAgent: 'VLC/3.0.21' } };
+    let reads = 0;
+
+    held.store.readSource = () => {
+      reads += 1;
+
+      return Promise.resolve(reads === 1 ? XTREAM : changed);
+    };
+
+    await service.accountOf(XTREAM.id);
+
+    expect(held.changes.at(-1)).toMatchObject({
+      xtream: { userAgent: 'VLC/3.0.21', account: { activeConnections: 1 } },
+    });
+  });
+
   it('says how many streams a channel’s provider allows, and nothing for other sources', async () => {
     const { service } = serviceOf();
     const other = createLiveTvService({

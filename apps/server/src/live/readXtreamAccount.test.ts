@@ -55,6 +55,21 @@ describe('readXtreamAccount', () => {
     });
   });
 
+  it('takes a limit of no streams for no limit, as providers that set none send it', async () => {
+    await expect(
+      readXtreamAccount(
+        LOGIN,
+        NOW,
+        answering({
+          user_info: { auth: 1, status: 'Active', exp_date: null, max_connections: '0' },
+        }),
+      ),
+    ).resolves.toStrictEqual({
+      account: { status: 'active', expiresAt: null, maxConnections: null, activeConnections: null },
+      timezone: null,
+    });
+  });
+
   it('takes an account whose end has passed for expired, whatever the provider calls it', async () => {
     const read = await readXtreamAccount(
       LOGIN,

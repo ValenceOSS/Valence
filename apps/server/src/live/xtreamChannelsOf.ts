@@ -5,7 +5,8 @@ import type { XtreamLineup } from './readXtreamLineup';
 
 /**
  * An Xtream provider's live channels as Valence's: those in the chosen categories, or all of them
- * where none were chosen, in the provider's order, numbered as it numbers them and grouped by its
+ * where none were chosen, in the provider's order, each stream once though a provider may list it
+ * under several categories, numbered as it numbers them and grouped by its
  * categories, with its logos and guide ids, whether each is for adults and how long it keeps to catch
  * up on, each played from the provider in the format the source asks for, as the user agent it
  * names where it names one.
@@ -28,10 +29,19 @@ const xtreamChannelsOf = (
   const names = new Map(lineup.categories.map((category) => [category.id, category.name]));
   const kept = chosen === null ? null : new Set(chosen);
 
+  const seen = new Set<string>();
+
   return lineup.streams
     .filter(
       (stream) => kept === null || (stream.categoryId !== null && kept.has(stream.categoryId)),
     )
+    .filter((stream) => {
+      const isNew = !seen.has(stream.id);
+
+      seen.add(stream.id);
+
+      return isNew;
+    })
     .map((stream) => ({
       number: stream.number,
       name: stream.name,

@@ -65,7 +65,8 @@ const isRefusedAt = async (address: string, fetcher: typeof fetch): Promise<bool
  * Asks an Xtream provider about an account: whether it is active, when it runs out, how many
  * streams it may have open at once and how many it has open now, and the time zone the provider
  * keeps its clock in, which a recording is asked for by. An account whose end has passed is
- * expired whatever the provider calls it.
+ * expired whatever the provider calls it, and a limit of no streams is no limit, since that is what
+ * a provider that sets none sends.
  *
  * @param login - The server and the account.
  * @param now - When it is.
@@ -102,7 +103,7 @@ const readXtreamAccount = async (
       status,
       expiresAt: endsAt?.toISOString() ?? null,
       maxConnections:
-        info.max_connections === null || info.max_connections < 0
+        info.max_connections === null || info.max_connections < 1
           ? null
           : Math.floor(info.max_connections),
       activeConnections:

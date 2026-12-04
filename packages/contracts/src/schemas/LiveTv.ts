@@ -77,7 +77,12 @@ const XTREAM_STREAM_FORMATS = ['ts', 'hls'] as const;
 
 const XtreamStreamFormatSchema = z.enum(XTREAM_STREAM_FORMATS);
 
-const XtreamUserAgentSchema = z.string().trim().min(1).max(500);
+const XtreamUserAgentSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(500)
+  .regex(/^[\x20-\x7E]+$/u);
 
 const XtreamCategorySchema = z.object({
   id: z.string(),
