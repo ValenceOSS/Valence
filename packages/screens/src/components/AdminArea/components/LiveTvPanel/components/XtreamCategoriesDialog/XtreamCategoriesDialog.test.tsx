@@ -25,6 +25,8 @@ const SOURCE: LiveSource = {
   username: 'someone',
   categoryIds: ['1'],
   account: { status: 'active', expiresAt: null, maxConnections: 2, activeConnections: null },
+  userAgent: null,
+  streamFormat: 'ts',
 };
 
 const CATEGORIES = {

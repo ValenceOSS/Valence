@@ -158,7 +158,9 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
   /**
    * Plays a channel live through this server: joined where it is already playing, after making room
    * where its provider allows only so many streams; and otherwise checked, directly or through the
-   * proxy, then relayed as it is or made into HLS by the media service.
+   * proxy, then relayed as it is or made into HLS by the media service. An Xtream provider's channel
+   * always goes through the media service, even sent as HLS, so one stream from it is shared, kept
+   * to what the account allows and handed on when its viewer moves on.
    *
    * A provider can take a moment to see a stream Valence has just let go of as closed, so where one
    * that limits its streams refuses, it is asked once more after a short wait.
@@ -226,10 +228,11 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
       return refuse('error.live.thatIsNotAStream');
     }
 
-    const manifestUrl =
-      health === 'hls' || health === 'dash'
-        ? liveTv.relay.linkFor(channel.id, channel.streamUrl)
-        : ((await liveTv.startTranscoded?.(channel, usesProxy ? routes.proxy : null)) ?? null);
+    const isRelayed =
+      (health === 'hls' || health === 'dash') && !(await liveTv.service.isXtream(channel));
+    const manifestUrl = isRelayed
+      ? liveTv.relay.linkFor(channel.id, channel.streamUrl)
+      : ((await liveTv.startTranscoded?.(channel, usesProxy ? routes.proxy : null)) ?? null);
 
     return manifestUrl === null
       ? refuse('error.live.thatChannelCouldNotBeStarted')

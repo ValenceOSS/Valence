@@ -1,5 +1,5 @@
 import { xtreamStreamAddressOf } from './xtreamStreamAddressOf';
-import type { XtreamLogin } from '@ValenceContracts/schemas/LiveTv';
+import type { XtreamLogin, XtreamStreamFormat } from '@ValenceContracts/schemas/LiveTv';
 import type { ParsedChannel } from './ParsedChannel';
 import type { XtreamLineup } from './readXtreamLineup';
 
@@ -7,17 +7,23 @@ import type { XtreamLineup } from './readXtreamLineup';
  * An Xtream provider's live channels as Valence's: those in the chosen categories, or all of them
  * where none were chosen, in the provider's order, numbered as it numbers them and grouped by its
  * categories, with its logos and guide ids, whether each is for adults and how long it keeps to catch
- * up on, each played as MPEG-TS from the provider.
+ * up on, each played from the provider in the format the source asks for, as the user agent it
+ * names where it names one.
  *
  * @param lineup - The provider's categories and channels.
  * @param chosen - The ids of the categories to keep, or nothing to keep every channel.
  * @param login - The server and the account.
+ * @param asking - The user agent to ask as, and which format to ask for.
  * @returns The channels.
  */
 const xtreamChannelsOf = (
   lineup: XtreamLineup,
   chosen: readonly string[] | null,
   login: XtreamLogin,
+  asking: { userAgent: string | null; streamFormat: XtreamStreamFormat } = {
+    userAgent: null,
+    streamFormat: 'ts',
+  },
 ): ParsedChannel[] => {
   const names = new Map(lineup.categories.map((category) => [category.id, category.name]));
   const kept = chosen === null ? null : new Set(chosen);
@@ -32,8 +38,8 @@ const xtreamChannelsOf = (
       group: stream.categoryId === null ? null : (names.get(stream.categoryId) ?? null),
       logoUrl: stream.logoUrl,
       guideId: stream.guideId,
-      streamUrl: xtreamStreamAddressOf(login, stream.id),
-      userAgent: null,
+      streamUrl: xtreamStreamAddressOf(login, stream.id, asking.streamFormat),
+      userAgent: asking.userAgent,
       referrer: null,
       isAdult: stream.isAdult,
       archiveDays: stream.archiveDays,

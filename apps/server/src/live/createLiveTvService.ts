@@ -63,6 +63,7 @@ type LiveTvServiceOptions = {
   routes?: LiveRoutes;
   now?: () => Date;
   fetcher?: typeof fetch;
+  userAgent?: string | null;
   resolve?: Resolve;
   warn?: (message: string) => void;
 };
@@ -88,6 +89,8 @@ const shownOf = (source: StoredLiveSource): LiveSource => ({
   username: source.xtream?.username ?? null,
   categoryIds: source.xtream?.categoryIds ?? null,
   account: source.xtream?.account ?? null,
+  userAgent: source.xtream?.userAgent ?? null,
+  streamFormat: source.xtream === null ? null : (source.xtream.streamFormat ?? 'ts'),
 });
 
 /**
@@ -115,7 +118,8 @@ const loginOf = (source: StoredLiveSource): XtreamLogin | null =>
  * rather than standing empty with nothing said. A playlist address that turns out to be one HLS stream
  * rather than a list of channels is taken as one channel, since that is what it is.
  *
- * @param options - The store, the clock, how requests are sent, and where to warn.
+ * @param options - The store, the clock, how requests are sent, what Valence calls itself to
+ *   providers, and where to warn.
  * @returns The service.
  */
 const createLiveTvService = ({
@@ -123,6 +127,7 @@ const createLiveTvService = ({
   routes,
   now = () => new Date(),
   fetcher = fetch,
+  userAgent: ourUserAgent = null,
   resolve,
   warn = () => undefined,
 }: LiveTvServiceOptions): LiveTvService => {
@@ -189,6 +194,37 @@ const createLiveTvService = ({
     }
   };
 
+  /**
+   * The user agent a source asks its provider as: the one an Xtream source names, for a provider
+   * that turns away players it does not know, or else Valence's own, the same for its lists and its
+   * streams; a source of any other kind asks as its playlist says.
+   *
+   * @param source - The source.
+   * @returns The user agent, or nothing to ask as the request would anyway.
+   */
+  const askingAsOf = (source: StoredLiveSource | null): string | null =>
+    source?.kind === 'xtream' ? (source.xtream?.userAgent ?? ourUserAgent) : null;
+
+  /**
+   * How the server asks for a source's lists and guide: as the user agent it asks its provider as.
+   *
+   * @param source - The source.
+   * @returns How to send its requests.
+   */
+  const sendingAs = (source: StoredLiveSource | null): typeof fetch => {
+    const userAgent = askingAsOf(source);
+
+    return userAgent === null
+      ? fetcher
+      : (input, init) => {
+          const headers = new Headers(init?.headers);
+
+          headers.set('user-agent', userAgent);
+
+          return fetcher(input, { ...init, headers });
+        };
+  };
+
   const readXtream = async (
     source: StoredLiveSource,
   ): Promise<{ channels: ParsedChannel[]; guideUrl: string | null } | Said> => {
@@ -198,7 +234,8 @@ const createLiveTvService = ({
       return saying('server.live.theProviderRefusedTheLogin');
     }
 
-    const read = await readXtreamAccount(login, now(), fetcher);
+    const send = sendingAs(source);
+    const read = await readXtreamAccount(login, now(), send);
 
     if ('code' in read) {
       return read;
@@ -214,13 +251,16 @@ const createLiveTvService = ({
         : saying('server.live.theAccountIsDisabled');
     }
 
-    const lineup = await readXtreamLineup(login, fetcher);
+    const lineup = await readXtreamLineup(login, send);
 
     if ('code' in lineup) {
       return lineup;
     }
 
-    const channels = xtreamChannelsOf(lineup, source.xtream.categoryIds, login);
+    const channels = xtreamChannelsOf(lineup, source.xtream.categoryIds, login, {
+      userAgent: askingAsOf(source),
+      streamFormat: source.xtream.streamFormat ?? 'ts',
+    });
 
     return channels.length === 0
       ? saying('server.live.thePlaylistHasNoChannels')
@@ -267,7 +307,7 @@ const createLiveTvService = ({
     };
     const readGuides = await Promise.all(
       guideUrls.map(async (address) => {
-        const text = await readRemoteText(address, MOST_GUIDE_BYTES, fetcher);
+        const text = await readRemoteText(address, MOST_GUIDE_BYTES, sendingAs(source));
 
         return text === null ? null : parseXmltv(text, window);
       }),
@@ -328,6 +368,7 @@ const createLiveTvService = ({
   ): Promise<{
     channel: StoredLiveChannel;
     login: XtreamLogin;
+    send: typeof fetch;
     streamId: string;
     archiveDays: number;
   } | null> => {
@@ -341,6 +382,7 @@ const createLiveTvService = ({
       : {
           channel,
           login,
+          send: sendingAs(source),
           streamId: xtreamChannelKeyOf(channel.streamUrl).slice('xtream:'.length),
           archiveDays,
         };
@@ -349,8 +391,9 @@ const createLiveTvService = ({
   const categoriesOf = async (
     login: XtreamLogin,
     chosen: string[] | null,
+    send: typeof fetch = fetcher,
   ): Promise<XtreamCategories | Said> => {
-    const read = await readXtreamAccount(login, now(), fetcher);
+    const read = await readXtreamAccount(login, now(), send);
 
     if ('code' in read) {
       return read;
@@ -364,7 +407,7 @@ const createLiveTvService = ({
         : saying('server.live.theAccountIsDisabled');
     }
 
-    const lineup = await readXtreamLineup(login, fetcher);
+    const lineup = await readXtreamLineup(login, send);
 
     return 'code' in lineup ? lineup : { account, categories: xtreamCategoriesOf(lineup), chosen };
   };
@@ -423,7 +466,7 @@ const createLiveTvService = ({
 
       return held === null
         ? null
-        : readXtreamRecordings(held.login, held.streamId, held.archiveDays, now(), fetcher);
+        : readXtreamRecordings(held.login, held.streamId, held.archiveDays, now(), held.send);
     },
 
     recordingAddressOf: async (channelId, startsAt, endsAt) => {
@@ -445,7 +488,7 @@ const createLiveTvService = ({
         return saying('error.live.thatProgrammeCannotBeCaughtUpOn');
       }
 
-      const read = await readXtreamAccount(held.login, now(), fetcher);
+      const read = await readXtreamAccount(held.login, now(), held.send);
 
       if ('code' in read) {
         return read;
@@ -467,7 +510,7 @@ const createLiveTvService = ({
         return null;
       }
 
-      const read = await readXtreamAccount(login, now(), fetcher);
+      const read = await readXtreamAccount(login, now(), sendingAs(source));
 
       if ('code' in read) {
         return read;
@@ -477,6 +520,8 @@ const createLiveTvService = ({
 
       return read.account;
     },
+
+    isXtream: async (channel) => (await store.readSource(channel.sourceId))?.kind === 'xtream',
 
     roomFor: async (channel) => {
       const source = await store.readSource(channel.sourceId);
@@ -493,7 +538,7 @@ const createLiveTvService = ({
 
       return source === null || login === null
         ? null
-        : categoriesOf(login, source.xtream?.categoryIds ?? null);
+        : categoriesOf(login, source.xtream?.categoryIds ?? null, sendingAs(source));
     },
 
     changeLogo: async (id, logoUrl) => {
@@ -572,13 +617,17 @@ const createLiveTvService = ({
         source.xtream === null ||
         (change.username === undefined &&
           change.password === undefined &&
-          change.categoryIds === undefined)
+          change.categoryIds === undefined &&
+          change.userAgent === undefined &&
+          change.streamFormat === undefined)
           ? null
           : {
               ...source.xtream,
               ...(change.username === undefined ? {} : { username: change.username }),
               ...(change.password === undefined ? {} : { password: change.password }),
               ...(change.categoryIds === undefined ? {} : { categoryIds: change.categoryIds }),
+              ...(change.userAgent === undefined ? {} : { userAgent: change.userAgent }),
+              ...(change.streamFormat === undefined ? {} : { streamFormat: change.streamFormat }),
             };
 
       const next = {

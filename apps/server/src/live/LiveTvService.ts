@@ -26,6 +26,7 @@ type LiveTvService = {
   ) => Promise<string | Said | null>;
   accountOf: (sourceId: string) => Promise<XtreamAccount | Said | null>;
   roomFor: (channel: StoredLiveChannel) => Promise<number | null>;
+  isXtream: (channel: StoredLiveChannel) => Promise<boolean>;
   xtreamCategoriesOf: (id: string) => Promise<XtreamCategories | Said | null>;
   changeGuide: (id: string, guideUrl: string | null) => Promise<LiveSource | null>;
   change: (id: string, change: LiveSourceChange) => Promise<LiveSource | Said | null>;

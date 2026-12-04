@@ -11,6 +11,7 @@ type SelectFieldProps = {
   size?: 'sm' | 'md';
   isLabelHidden?: boolean;
   isDisabled?: boolean;
+  showsDetail?: boolean;
   className?: string;
 };
 

@@ -73,6 +73,12 @@ const XtreamLoginSchema = z.object({
 
 const XtreamCategoryIdsSchema = z.array(z.string().min(1).max(64)).max(20_000);
 
+const XTREAM_STREAM_FORMATS = ['ts', 'hls'] as const;
+
+const XtreamStreamFormatSchema = z.enum(XTREAM_STREAM_FORMATS);
+
+const XtreamUserAgentSchema = z.string().trim().min(1).max(500);
+
 const XtreamCategorySchema = z.object({
   id: z.string(),
   name: z.string(),
@@ -100,6 +106,8 @@ const LiveSourceSchema = z.object({
   username: z.string().nullable().default(null),
   categoryIds: z.array(z.string()).nullable().default(null),
   account: XtreamAccountSchema.nullable().default(null),
+  userAgent: z.string().nullable().default(null),
+  streamFormat: XtreamStreamFormatSchema.nullable().default(null),
 });
 
 const NewLiveSourceSchema = z.discriminatedUnion('kind', [
@@ -153,6 +161,8 @@ const LiveSourceChangeSchema = z.object({
   username: z.string().trim().min(1).max(200).optional(),
   password: z.string().min(1).max(200).optional(),
   categoryIds: XtreamCategoryIdsSchema.nullable().optional(),
+  userAgent: XtreamUserAgentSchema.nullable().optional(),
+  streamFormat: XtreamStreamFormatSchema.optional(),
 });
 
 const LiveChannelSchema = z.object({
@@ -219,6 +229,7 @@ const LiveStreamSchema = z.union([
 type LiveSourceKind = z.infer<typeof LiveSourceKindSchema>;
 type LiveHealth = z.infer<typeof LiveHealthSchema>;
 type LiveSource = z.infer<typeof LiveSourceSchema>;
+type XtreamStreamFormat = z.infer<typeof XtreamStreamFormatSchema>;
 type NewLiveSource = z.infer<typeof NewLiveSourceSchema>;
 type LiveChannel = z.infer<typeof LiveChannelSchema>;
 type LiveProgramme = z.infer<typeof LiveProgrammeSchema>;
@@ -249,6 +260,7 @@ export type {
   XtreamCategories,
   XtreamCategory,
   XtreamLogin,
+  XtreamStreamFormat,
 };
 
 export {
@@ -278,4 +290,7 @@ export {
   XtreamCategoriesSchema,
   XtreamCategoryIdsSchema,
   XtreamLoginSchema,
+  XTREAM_STREAM_FORMATS,
+  XtreamStreamFormatSchema,
+  XtreamUserAgentSchema,
 };

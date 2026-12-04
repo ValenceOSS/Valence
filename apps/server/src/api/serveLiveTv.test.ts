@@ -466,6 +466,46 @@ describe('watching an Xtream provider’s channels', () => {
     }
   });
 
+  it('plays a channel the provider sends as HLS through the media service, not the relay', async () => {
+    const startTranscoded = vi.fn(() =>
+      Promise.resolve('/api/live/session/5933577e48c1f086e38fc370/index.m3u8'),
+    );
+    const hls = { ...ON_XTREAM, streamUrl: 'http://line.example.com/live/someone/secret/11.m3u8' };
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() =>
+        Promise.resolve(
+          new Response('#EXTM3U\n#EXT-X-TARGETDURATION:2\n#EXTINF:2,\nsegment0.ts\n', {
+            status: 200,
+            headers: { 'content-type': 'application/vnd.apple.mpegurl' },
+          }),
+        ),
+      ),
+    );
+
+    try {
+      const { viewer } = build(
+        {
+          joinTranscoded: () => Promise.resolve({ manifestUrl: null, others: 0 }),
+          startTranscoded,
+        },
+        { source: XTREAM, channel: hls },
+      );
+      const response = await viewer.request(
+        `${TEST_ORIGIN}/api/live/channels/${CHANNEL_ID}/watch`,
+        post(),
+      );
+
+      await expect(response.json()).resolves.toStrictEqual({
+        manifestUrl: '/api/live/session/5933577e48c1f086e38fc370/index.m3u8',
+      });
+      expect(startTranscoded).toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('has nothing to catch up on for a channel that keeps no archive', async () => {
     const { viewer } = build({}, { source: XTREAM, channel: ON_XTREAM });
 

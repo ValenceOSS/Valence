@@ -244,6 +244,68 @@ describe('createLiveTvService with an Xtream provider', () => {
     });
   });
 
+  it('asks the provider as the user agent the source names, in the format it asks for', async () => {
+    const heard: (string | null)[] = [];
+    const provider = aProvider();
+    const held = aLiveTvStore({
+      ...XTREAM,
+      xtream: { ...XTREAM.xtream!, userAgent: 'SomePlayer/1.0', streamFormat: 'hls' },
+    });
+    const service = createLiveTvService({
+      store: held.store,
+      now: () => AT,
+      fetcher: (input, init) => {
+        heard.push(new Headers(init?.headers).get('user-agent'));
+
+        return provider(input);
+      },
+    });
+
+    await service.refresh(XTREAM.id);
+
+    expect(heard.length).toBeGreaterThan(0);
+    expect(heard.every((userAgent) => userAgent === 'SomePlayer/1.0')).toBe(true);
+    expect(held.channels[0]?.[0]).toMatchObject({
+      streamUrl: 'http://line.example.com/live/someone/secret/11.m3u8',
+      userAgent: 'SomePlayer/1.0',
+    });
+  });
+
+  it('asks as Valence where the source names no user agent of its own', async () => {
+    const heard: (string | null)[] = [];
+    const provider = aProvider();
+    const held = aLiveTvStore(XTREAM);
+    const service = createLiveTvService({
+      store: held.store,
+      now: () => AT,
+      userAgent: 'Valence/1.4.0',
+      fetcher: (input, init) => {
+        heard.push(new Headers(init?.headers).get('user-agent'));
+
+        return provider(input);
+      },
+    });
+
+    await service.refresh(XTREAM.id);
+
+    expect(heard.every((userAgent) => userAgent === 'Valence/1.4.0')).toBe(true);
+    expect(held.channels[0]?.[0]?.userAgent).toBe('Valence/1.4.0');
+  });
+
+  it('keeps a new user agent and format, and reads the source again with them', async () => {
+    const held = aLiveTvStore(XTREAM);
+    const service = createLiveTvService({ store: held.store, now: () => AT, fetcher: aProvider() });
+
+    await service.change(XTREAM.id, { userAgent: 'SomePlayer/1.0', streamFormat: 'hls' });
+
+    expect(held.changes[0]).toMatchObject({
+      xtream: { userAgent: 'SomePlayer/1.0', streamFormat: 'hls' },
+    });
+    expect(held.channels.at(-1)?.[0]?.streamUrl).toBe(
+      'http://line.example.com/live/someone/secret/11.m3u8',
+    );
+  });
+
   it('shows the username and the chosen categories, never the password', async () => {
     const service = createLiveTvService({
       store: aLiveTvStore(XTREAM).store,
@@ -253,7 +315,12 @@ describe('createLiveTvService with an Xtream provider', () => {
 
     const [shown] = await service.sources();
 
-    expect(shown).toMatchObject({ username: 'someone', categoryIds: ['1'] });
+    expect(shown).toMatchObject({
+      username: 'someone',
+      categoryIds: ['1'],
+      userAgent: null,
+      streamFormat: 'ts',
+    });
     expect(JSON.stringify(shown)).not.toContain('secret');
   });
 
