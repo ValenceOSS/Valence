@@ -14,6 +14,7 @@ import { MediaDetailSchema } from '@ValenceContracts/schemas/Library';
 import { Player } from '@ValenceTv/screens/Player/Player';
 import { aWatchParty } from '@ValenceClient/testing/aWatchParty';
 import { aWatchPartyStateWith } from '@ValenceClient/testing/aWatchPartyStateWith';
+import { aPartyMember } from '@ValenceClient/testing/aPartyMember';
 import type { WatchPartyState } from '@ValenceClient/party/useWatchParty';
 import { aFakeVideoPlayer as mockAFakeVideoPlayer } from '@ValenceTv/testing/aFakeVideoPlayer';
 import type { SubtitleCue } from '@ValenceClient/playback/fetchSubtitleCues';
@@ -1625,6 +1626,84 @@ describe('Player', () => {
       await userEvent.press(drawn.getByRole('button', { name: 'Settings' }));
 
       expect(drawn.queryByRole('button', { name: 'Skip Recap' })).toBeNull();
+    });
+  });
+
+  describe('skipping intros by itself', () => {
+    const AT_THE_START: MediaSegment = {
+      kind: 'intro',
+      startSeconds: 0,
+      endSeconds: 70,
+      source: 'manual',
+    };
+
+    const inAParty = (role: 'host' | 'guest') =>
+      aWatchPartyStateWith(jest.fn, {
+        party: aWatchParty({
+          mediaId: MEDIA_ID,
+          members: [aPartyMember({ connectionId: 'me', role })],
+        }),
+        meConnectionId: 'me',
+      });
+
+    it('moves past an intro playback starts in, and says so with a way back', async () => {
+      const { drawn } = await draw({
+        viewer: { ...aViewer(0), skipsIntros: true },
+        segments: [AT_THE_START],
+      });
+
+      await playingAt(0);
+
+      expect(mockVideo.current.currentTime).toBe(70);
+      expect(drawn.getByText('Intro skipped')).toBeTruthy();
+      expect(drawn.queryByRole('button', { name: 'Skip Intro' })).toBeNull();
+
+      await userEvent.press(drawn.getByRole('button', { name: 'Watch the intro' }));
+
+      expect(mockVideo.current.currentTime).toBe(0);
+      expect(drawn.queryByText('Intro skipped')).toBeNull();
+
+      await tell('timeUpdate', { currentTime: 1 });
+
+      expect(mockVideo.current.currentTime).toBe(0);
+    });
+
+    it('leaves the intro alone for a profile that watches them', async () => {
+      const { drawn } = await draw({ viewer: aViewer(0), segments: [AT_THE_START] });
+
+      await playingAt(0);
+
+      expect(mockVideo.current.currentTime).toBe(0);
+      expect(drawn.getByRole('button', { name: 'Skip Intro' })).toBeTruthy();
+    });
+
+    it('skips for the whole room from the television hosting the party', async () => {
+      const watchParty = inAParty('host');
+
+      await draw({
+        viewer: { ...aViewer(0), skipsIntros: true },
+        segments: [AT_THE_START],
+        watchParty,
+      });
+
+      await playingAt(0);
+
+      expect(watchParty.send).toHaveBeenCalledWith({ kind: 'seek', atSeconds: 70 });
+    });
+
+    it('leaves the intro to the room on a television that is not hosting the party', async () => {
+      const watchParty = inAParty('guest');
+
+      const { drawn } = await draw({
+        viewer: { ...aViewer(0), skipsIntros: true },
+        segments: [AT_THE_START],
+        watchParty,
+      });
+
+      await playingAt(0);
+
+      expect(watchParty.send).not.toHaveBeenCalledWith(expect.objectContaining({ kind: 'seek' }));
+      expect(drawn.getByRole('button', { name: 'Skip Intro' })).toBeTruthy();
     });
   });
 
