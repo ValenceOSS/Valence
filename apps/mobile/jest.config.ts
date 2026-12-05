@@ -97,6 +97,7 @@ const config: Config = {
     '<rootDir>/../../packages/native/src/**/*.test.tsx',
   ],
   testTimeout: 20_000,
+  cacheDirectory: '<rootDir>/.jest-cache',
   coverageReporters: ['text', 'json-summary'],
 };
 

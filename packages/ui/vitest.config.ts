@@ -4,6 +4,7 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   test: {
     environment: 'jsdom',
+    pool: 'threads',
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
     sequence: { hooks: 'list' },
