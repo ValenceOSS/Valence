@@ -21,6 +21,7 @@ const aDatabase = async () => {
     { id: 'lib', name: 'Films', kind: 'movies', path: '/lib' },
     { id: 'songs', name: 'Music', kind: 'music', path: '/songs' },
     { id: 'shelf', name: 'Audiobooks', kind: 'books', path: '/shelf' },
+    { id: 'heard', name: 'Listening', kind: 'audiobooks', path: '/heard' },
   ]);
   await db.insert(mediaItem).values([aMediaItemRow('heat', 'lib')]);
   await db.insert(book).values({
@@ -63,6 +64,8 @@ const aDatabase = async () => {
     { id: '9', jobRunId: 'late', path: '/shelf/Unread.m4b', reason: BROKEN, atMs: 2 },
     { id: '10', jobRunId: 'late', path: '/shelf/Read.m4b', reason: BROKEN, atMs: 1 },
     { id: '11', jobRunId: 'late', path: '/shelf/Locked', reason: BROKEN, atMs: 2 },
+    { id: '12', jobRunId: 'late', path: '/heard/Unheard.m4b', reason: BROKEN, atMs: 2 },
+    { id: '13', jobRunId: 'late', path: '/heard/Unread.epub', reason: BROKEN, atMs: 2 },
   ]);
 
   return db;
@@ -110,6 +113,13 @@ describe('readUnreadableFiles', { timeout: STARTING_DATABASE_MS }, () => {
     expect(paths).toContain('/shelf/Unread.m4b');
     expect(paths).not.toContain('/shelf/Read.m4b');
     expect(paths).not.toContain('/library/Other.mkv');
+  });
+
+  it('reads an audiobooks library by its audiobooks alone, as its scan does', async () => {
+    const paths = (await readUnreadableFiles(await aDatabase(), ON_DISK)).map((file) => file.path);
+
+    expect(paths).toContain('/heard/Unheard.m4b');
+    expect(paths).not.toContain('/heard/Unread.epub');
   });
 
   it('names a folder it could not open, whatever its library reads', async () => {

@@ -6,6 +6,8 @@ import { heldOnThisServer } from '@ValenceServer/visibility/heldOnThisServer';
 import { isMediaFile } from '@ValenceServer/library/isMediaFile';
 import { isAudioFile } from '@ValenceServer/music/isAudioFile';
 import { bookFormatOf } from '@ValenceServer/books/openBookFile';
+import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
+import type { BookFormat } from '@ValenceContracts/schemas/Book';
 import { bookChapter, jobRunIssue, library, mediaItem } from '#dialect/Schema';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
@@ -29,8 +31,19 @@ const lookAt = (path: string): Promise<Found> =>
   );
 
 /**
+ * Whether a book library of some kind reads a file of a format: books read every book and
+ * audiobook, and an audiobooks library only the audiobooks.
+ *
+ * @param kind - The kind of book library.
+ * @param format - The file's format, or nothing where it is no book at all.
+ * @returns Whether that library would have read it.
+ */
+const isReadAsBook = (kind: string, format: BookFormat | null): boolean =>
+  format !== null && (kind === 'books' || isAudiobookFormat(format));
+
+/**
  * Whether a file is one a library of some kind would read: a video for films and series, a track for
- * music, and a book or audiobook for books.
+ * music, a book or audiobook for books, and only an audiobook for an audiobooks library.
  *
  * @param kind - The kind of library.
  * @param path - The file.
@@ -39,8 +52,8 @@ const lookAt = (path: string): Promise<Found> =>
 const isReadBy = (kind: string, path: string): boolean =>
   kind === 'music'
     ? isAudioFile(path)
-    : kind === 'books'
-      ? bookFormatOf(path) !== null
+    : kind === 'books' || kind === 'audiobooks'
+      ? isReadAsBook(kind, bookFormatOf(path))
       : isMediaFile(path);
 
 /**
