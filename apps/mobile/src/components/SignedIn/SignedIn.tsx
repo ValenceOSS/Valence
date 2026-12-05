@@ -25,6 +25,7 @@ import { notificationQueries } from '@ValenceClient/query/notificationQueries';
 import { byMediaId } from '@ValenceClient/playback/watchProgress';
 import { resumeFor } from '@ValenceClient/playback/resumeFor';
 import { signOut } from '@ValenceClient/session/auth';
+import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { stopWakingThisPhone } from '@ValenceMobile/push/stopWakingThisPhone';
 import { useWakingThisPhone } from '@ValenceMobile/push/useWakingThisPhone';
 import { forgetThePictures } from '@ValenceMobile/platform/forgetThePictures';
@@ -90,6 +91,8 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import { say } from '@ValenceI18n/say';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
+
+const LEAVES_WITHIN_MS = 4000;
 
 const A_SERVER = /^[a-z][a-z0-9+.-]*:\/\/[^/?#\s]+/iu;
 
@@ -194,7 +197,8 @@ const alreadyIn = (card: APage | undefined, page: APage): APage | undefined => {
  * Waits for the session before drawing any of it, because every request they make depends on being
  * signed in and a library drawn first would ask a question it cannot have the answer to.
  *
- * @param onElsewhere - Told that somebody wants to point this phone at a different server.
+ * @param onElsewhere - Told that somebody wants to point this phone at a different server, once
+ *   they are signed out of this one, or a few seconds have passed where it is slow to answer.
  * @param onOut - Told once they have signed out.
  * @param onFaceAt - Told where their face is shown once they are in, for it to fly to on the way
  *   in: the account tab, or their tile where the phone first asks who is watching.
@@ -508,16 +512,51 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     setWatching({ mediaId: decided.episode.id, startSeconds: 0 });
   };
 
-  const latest = useRef<(TheWaysOut & { onOut: () => void }) | null>(null);
+  const latest = useRef<(TheWaysOut & { onOut: () => void; onElsewhere: () => void }) | null>(null);
 
   const leave = useCallback(() => {
     heldCookies.forget();
     void stopWakingThisPhone()
       .catch(() => undefined)
-      .then(signOut)
+      .then(() => signOut())
       .then(forgetThePictures)
       .then(() => {
         latest.current?.onOut();
+      });
+  }, []);
+
+  const isLeaving = useRef(false);
+
+  const leaveForElsewhere = useCallback(() => {
+    if (isLeaving.current) {
+      return;
+    }
+
+    isLeaving.current = true;
+    heldCookies.forget();
+
+    const leaving = platformInUse().serverAddress();
+    let hasMovedOn = false;
+    const isStillWanted = () => !hasMovedOn && platformInUse().serverAddress() === leaving;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    void Promise.race([
+      stopWakingThisPhone(isStillWanted)
+        .catch(() => undefined)
+        .then(() => (isStillWanted() ? signOut(isStillWanted) : false))
+        .catch(() => undefined),
+      new Promise<void>((resolve) => {
+        timer = setTimeout(resolve, LEAVES_WITHIN_MS);
+      }),
+    ])
+      .then(() => {
+        hasMovedOn = true;
+        clearTimeout(timer);
+
+        return forgetThePictures();
+      })
+      .then(() => {
+        latest.current?.onElsewhere();
       });
   }, []);
 
@@ -551,8 +590,9 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
       toTheListeningPlayer,
       openWhatIsHeard,
       signOut: leave,
-      goElsewhere: onElsewhere,
+      goElsewhere: leaveForElsewhere,
       onOut,
+      onElsewhere,
     };
   });
 
@@ -749,6 +789,12 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
           }}
           onAllArtists={() => {
             open({ kind: 'artists' });
+          }}
+          onPodcast={(showKey) => {
+            open({ kind: 'podcast', showKey });
+          }}
+          onAsk={(about, id) => {
+            open({ kind: 'asking', about, id });
           }}
           onAllCompilations={() => {
             open({ kind: 'compilations' });

@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Star } from '@keyline-icons/react-native/fill';
+import { History, Star } from '@keyline-icons/react-native/fill';
 import { ChannelLogo } from '@ValenceTv/components/ChannelLogo/ChannelLogo';
 import { Icon } from '@ValenceTv/components/Icon/Icon';
 import { giveFocusTo } from '@ValenceTv/navigation/giveFocusTo';
@@ -136,6 +136,9 @@ const GuideRowView = ({
             {name}
           </Text>
         </View>
+        {channel.archiveDays === null ? null : (
+          <Icon of={History} size={22} colour={tokens.colours.muted} />
+        )}
         {channel.isFavourite ? <Icon of={Star} size={26} colour={tokens.colours.accent} /> : null}
       </View>
 

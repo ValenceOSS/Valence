@@ -91,6 +91,7 @@ const PlaybackEventSchema = z.discriminatedUnion('kind', [
   }),
   z.object({ kind: z.literal('musicDevicesChanged') }),
   z.object({ kind: z.literal('videoDevicesChanged') }),
+  z.object({ kind: z.literal('mixesReady'), profileId: z.string() }),
 ]);
 
 type MusicNowPlaying = z.infer<typeof MusicNowPlayingSchema>;

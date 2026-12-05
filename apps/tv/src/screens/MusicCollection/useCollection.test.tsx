@@ -240,10 +240,12 @@ describe('useCollection', () => {
       cache.setQueryData(musicQueries.mix('daily-1').queryKey, {
         id: 'daily-1',
         kind: 'daily',
+        suggested: [],
         title: 'Daily Mix 1',
         detail: 'Sleep Token and more',
         trackCount: 2,
         coverAlbumIds: [ALBUM_ID],
+        coverUrls: [],
         faces: [],
         tracks,
       });

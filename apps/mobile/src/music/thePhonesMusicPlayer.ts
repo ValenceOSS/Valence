@@ -14,9 +14,9 @@ let unwire: (() => void) | null = null;
  * The one music player this phone has, made the first time it is asked for and kept for as long
  * as the app runs, so music carries on from screen to screen and with the app closed.
  *
- * It is the client's player, which plays through the phone's speaker. Whatever is playing is put on
- * the lock screen and in Control Centre with its album's cover, and their buttons — and a pair of
- * headphones' — do what the same buttons in the app do.
+ * It is the client's player, which plays through the phone's speaker. Whatever is playing — a song,
+ * a podcast episode or a radio station — is put on the lock screen and in Control Centre with its
+ * cover, and their buttons — and a pair of headphones' — do what the same buttons in the app do.
  *
  * The client's player is let go on signing out, and a new one made for whoever signs in next, so
  * this follows it: the old one's buttons are let go and the new one is wired in its place.
@@ -41,7 +41,25 @@ const thePhonesMusicPlayer = (): MusicPlayer => {
   let described: string | null = null;
 
   const unsubscribe = player.subscribe(() => {
-    const current = player.read().current;
+    const { current, episode, live } = player.read();
+
+    if (current === null && (episode !== null || live !== null)) {
+      const key = episode === null ? `live:${live?.key ?? ''}` : `episode:${episode.key}`;
+
+      if (key !== described) {
+        described = key;
+        speaker.describe('music', {
+          title: episode?.title ?? live?.name ?? '',
+          artist: episode?.showTitle ?? live?.name ?? '',
+          album: episode?.showTitle ?? '',
+          artwork: episode?.artworkUrl ?? live?.logoUrl ?? null,
+          from: null,
+          lasts: episode?.durationSeconds ?? null,
+        });
+      }
+
+      return;
+    }
 
     if (current === null || current.id === described) {
       described = current?.id ?? null;

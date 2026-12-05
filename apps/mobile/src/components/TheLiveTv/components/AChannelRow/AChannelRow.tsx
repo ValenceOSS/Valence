@@ -1,11 +1,12 @@
 import { Star } from '@keyline-icons/react-native';
-import { Star as StarFilled } from '@keyline-icons/react-native/fill';
+import { History, Star as StarFilled } from '@keyline-icons/react-native/fill';
 import { memo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
+import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
@@ -31,7 +32,8 @@ const styles = StyleSheet.create({
   },
   logoPicture: { height: LOGO - 14, width: LOGO - 14 },
   middle: { flex: 1, gap: 3 },
-  name: { fontFamily: FONTS.sans.bold, fontSize: 16 },
+  name: { flexShrink: 1, fontFamily: FONTS.sans.bold, fontSize: 16 },
+  nameLine: { alignItems: 'center', flexDirection: 'row', gap: 6 },
   next: { fontFamily: FONTS.sans.medium, fontSize: 12 },
   onNow: { fontFamily: FONTS.sans.medium, fontSize: 14 },
   card: {
@@ -50,13 +52,16 @@ const styles = StyleSheet.create({
 /**
  * One channel in the list, on a solid card of its own: its logo with a dot for whether it is on air, its number and name, what
  * it is showing now with how far through it is, what follows, and a star to keep it as a favourite.
- * The whole row plays it. It is drawn again only when its own channel or programmes change.
+ * A channel whose provider keeps its earlier programmes is marked as one that can be caught up on.
+ * The whole row plays it, and holding it asks whether to watch it, catch up on it where it can be,
+ * or keep it as a favourite or let it go. It is drawn again only when its own channel or programmes change.
  *
  * @param channel - The channel.
  * @param onNow - What it is showing now, where the guide says.
  * @param upNext - What follows, where the guide says.
  * @param now - The time now, to say how far through the programme it is.
  * @param onWatch - Told which channel to play.
+ * @param onCatchUp - Told which channel to open on what can be caught up on.
  * @param onToggleFavourite - Told to keep the channel as a favourite, or let it go.
  */
 const OneChannel = ({
@@ -65,6 +70,7 @@ const OneChannel = ({
   upNext,
   now,
   onWatch,
+  onCatchUp,
   onToggleFavourite,
 }: AChannelRowProps) => {
   const colours = useTheColours();
@@ -81,6 +87,46 @@ const OneChannel = ({
               Math.max(1, Date.parse(onNow.endsAt) - Date.parse(onNow.startsAt)),
           ),
         );
+  const canCatchUp = channel.archiveDays !== null;
+  const askWhatToDo = () => {
+    const choices = [
+      {
+        label: say('screens.liveTvPage.watchName', { name }),
+        run: () => {
+          onWatch(channel.id);
+        },
+      },
+      ...(canCatchUp
+        ? [
+            {
+              label: say('screens.liveTvPage.catchUp'),
+              run: () => {
+                onCatchUp(channel.id);
+              },
+            },
+          ]
+        : []),
+      {
+        label: channel.isFavourite
+          ? say('screens.liveTvPage.stopKeepingName', { name })
+          : say('screens.liveTvPage.keepName', { name }),
+        run: () => {
+          onToggleFavourite(channel);
+        },
+      },
+    ];
+
+    showActionSheet(
+      {
+        title: name,
+        options: [...choices.map((choice) => choice.label), say('common.cancel')],
+        cancelButtonIndex: choices.length,
+      },
+      (picked) => {
+        choices[picked]?.run();
+      },
+    );
+  };
   const health =
     channel.health === 'onAir'
       ? '#3fb950'
@@ -103,6 +149,7 @@ const OneChannel = ({
           onPress={() => {
             onWatch(channel.id);
           }}
+          onLongPress={askWhatToDo}
         >
           <View style={styles.row}>
             <View style={[styles.logo, { backgroundColor: colours.surfaceRaised }]}>
@@ -129,9 +176,12 @@ const OneChannel = ({
             </View>
 
             <View style={styles.middle}>
-              <Text style={[styles.name, { color: colours.text }]} numberOfLines={1}>
-                {channel.number === null ? name : `${channel.number} · ${name}`}
-              </Text>
+              <View style={styles.nameLine}>
+                <Text style={[styles.name, { color: colours.text }]} numberOfLines={1}>
+                  {channel.number === null ? name : `${channel.number} · ${name}`}
+                </Text>
+                {canCatchUp ? <Icon of={History} size={15} colour={colours.textMuted} /> : null}
+              </View>
 
               <Text style={[styles.onNow, { color: colours.text }]} numberOfLines={1}>
                 {onNow === null

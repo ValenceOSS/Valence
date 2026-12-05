@@ -9,13 +9,19 @@ import { DialogTitle } from '@ValenceUI/DialogTitle';
 import { FilePicker } from '@ValenceUI/FilePicker';
 import { Form } from '@ValenceUI/Form';
 import { Icon } from '@ValenceUI/Icon';
+import { SegmentedRow } from '@ValenceUI/SegmentedRow';
 import { TextField } from '@ValenceUI/TextField';
 import { changeLiveSource } from '@ValenceClient/live/changeLiveSource';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { say } from '@ValenceI18n/say';
 import type { StringKey } from '@ValenceI18n/StringKey';
-import type { LiveSourceChange, LiveSourceKind } from '@ValenceContracts/schemas/LiveTv';
+import type {
+  LiveSourceChange,
+  LiveSourceKind,
+  XtreamStreamFormat,
+} from '@ValenceContracts/schemas/LiveTv';
+import { XtreamUserAgentField } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamUserAgentField/XtreamUserAgentField';
 import type { EditLiveSourceDialogProps } from './EditLiveSourceDialog.types';
 
 const ADDRESS_LABELS = {
@@ -23,12 +29,17 @@ const ADDRESS_LABELS = {
   playlistUrl: 'screens.adminArea.liveTvPanel.playlistAddress',
   tuner: 'screens.adminArea.liveTvPanel.tunerAddress',
   embed: 'screens.adminArea.liveTvPanel.pageAddress',
+  xtream: 'common.serverAddress',
 } as const satisfies Record<Exclude<LiveSourceKind, 'playlistFile'>, StringKey>;
 
 /**
  * Renames a live TV source and changes where it reads its channels from: the address of its
- * stream, playlist, tuner or page, or a new copy of an uploaded playlist. Reads it again when
- * where it reads from changes.
+ * stream, playlist, tuner, page or Xtream server, or a new copy of an uploaded playlist, and an
+ * Xtream account's username and password. The password is never shown: it is left empty, and only
+ * a new one typed there is saved. An Xtream source also has, set apart as advanced, the user agent
+ * it asks its provider as — Valence's own, VLC's, which most providers let in, a browser's, or one
+ * typed in — and whether it asks for each channel as MPEG-TS or as HLS. Reads the
+ * source again when where or how it reads from changes.
  *
  * @param source - The source, or nothing while the dialog is lowered.
  * @param onClose - Told to lower it.
@@ -39,6 +50,10 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
   const [name, setName] = useState('');
   const [address, setAddress] = useState('');
   const [playlist, setPlaylist] = useState<{ name: string; text: string } | null>(null);
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [askingAs, setAskingAs] = useState<string | null>(null);
+  const [streamFormat, setStreamFormat] = useState<XtreamStreamFormat>('ts');
   const [problem, setProblem] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -46,6 +61,10 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
     setEditing(source.id);
     setName(source.name);
     setAddress(source.address ?? '');
+    setUsername(source.username ?? '');
+    setPassword('');
+    setAskingAs(source.userAgent);
+    setStreamFormat(source.streamFormat ?? 'ts');
     setPlaylist(null);
     setProblem(null);
   }
@@ -73,6 +92,16 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
         ? {}
         : { address: address.trim() }),
       ...(playlist === null ? {} : { playlist: playlist.text }),
+      ...(source.kind !== 'xtream' ||
+      username.trim() === '' ||
+      username.trim() === (source.username ?? '')
+        ? {}
+        : { username: username.trim() }),
+      ...(source.kind !== 'xtream' || password === '' ? {} : { password }),
+      ...(source.kind !== 'xtream' || askingAs === source.userAgent ? {} : { userAgent: askingAs }),
+      ...(source.kind !== 'xtream' || streamFormat === (source.streamFormat ?? 'ts')
+        ? {}
+        : { streamFormat }),
     };
 
     if (Object.keys(change).length === 0) {
@@ -81,7 +110,13 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
       return;
     }
 
-    const isReading = change.address !== undefined || change.playlist !== undefined;
+    const isReading =
+      change.address !== undefined ||
+      change.playlist !== undefined ||
+      change.username !== undefined ||
+      change.password !== undefined ||
+      change.userAgent !== undefined ||
+      change.streamFormat !== undefined;
 
     setIsSaving(true);
     setProblem(null);
@@ -175,6 +210,57 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
                 )}
               />
             )}
+
+            {source?.kind === 'xtream' ? (
+              <>
+                <TextField
+                  label={say('common.username')}
+                  value={username}
+                  onValueChange={setUsername}
+                  autoComplete="off"
+                />
+                <TextField
+                  label={say('common.password')}
+                  value={password}
+                  onValueChange={setPassword}
+                  type="password"
+                  autoComplete="new-password"
+                  description={say('screens.adminArea.liveTvPanel.leaveEmptyToKeepThePassword')}
+                />
+
+                <h3 className="pt-2 text-sm font-semibold text-text">
+                  {say('screens.adminArea.editLiveSourceDialog.advanced')}
+                </h3>
+                <XtreamUserAgentField
+                  key={source.id}
+                  initial={source.userAgent}
+                  onChange={setAskingAs}
+                />
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-sm font-medium text-text">
+                    {say('screens.adminArea.editLiveSourceDialog.streamFormat')}
+                  </span>
+                  <SegmentedRow
+                    label={say('screens.adminArea.editLiveSourceDialog.streamFormat')}
+                    size="sm"
+                    className="self-start"
+                    items={[
+                      { id: 'ts', label: say('screens.adminArea.editLiveSourceDialog.mpegTs') },
+                      { id: 'hls', label: say('screens.accountArea.profileSettings.hls') },
+                    ]}
+                    value={streamFormat}
+                    onSelect={(next) => {
+                      setStreamFormat(next === 'hls' ? 'hls' : 'ts');
+                    }}
+                  />
+                  <span className="text-xs text-text-muted">
+                    {say(
+                      'screens.adminArea.editLiveSourceDialog.tryTheOtherIfChannelsWontStartOrKeepStopping',
+                    )}
+                  </span>
+                </div>
+              </>
+            ) : null}
 
             {problem === null ? null : (
               <p role="alert" className="text-sm text-danger">

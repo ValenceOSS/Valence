@@ -50,6 +50,7 @@ const aMix = (id: string, kind: MusicMixSummary['kind'], title: string): MusicMi
   detail: 'Sleep Token and more',
   trackCount: 30,
   coverAlbumIds: [anId(101)],
+  coverUrls: [],
   faces: [],
 });
 
@@ -90,7 +91,14 @@ const draw = async (seed: Seed = {}) => {
 
   const drawn = await render(
     <QueryClientProvider client={cache}>
-      <Music onOpen={onOpen} onFeature={onFeature} upTo={null} />
+      <Music
+        onOpen={onOpen}
+        onOpenBook={jest.fn()}
+        onOpenPodcast={jest.fn()}
+        onPlayed={jest.fn()}
+        onFeature={onFeature}
+        upTo={null}
+      />
     </QueryClientProvider>,
   );
 
@@ -144,7 +152,7 @@ describe('Music', () => {
   it('names the page for music when there are only playlists', async () => {
     const { drawn, onFeature } = await draw({ albums: [] });
 
-    expect(drawn.getByText('Music')).toBeTruthy();
+    expect(drawn.getByText('Audio')).toBeTruthy();
     expect(onFeature).toHaveBeenLastCalledWith(null);
   });
 
@@ -186,7 +194,7 @@ describe('Music', () => {
 
     expect(drawn.getByText('Recently added')).toBeTruthy();
     expect(drawn.getByText('Your playlists')).toBeTruthy();
-    expect(drawn.getByText('Artists')).toBeTruthy();
+    expect(drawn.getAllByText('Artists')).toHaveLength(2);
     expect(drawn.getByRole('button', { name: 'Artist 1, Artist' })).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Liked Songs, All your liked songs' })).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Playlist 1, Playlist' })).toBeTruthy();
@@ -265,7 +273,7 @@ describe('Music', () => {
   it('leaves out a shelf with nothing on it', async () => {
     const { drawn } = await draw({ artists: [], playlists: [] });
 
-    expect(drawn.queryByText('Artists')).toBeNull();
+    expect(drawn.getAllByText('Artists')).toHaveLength(1);
     expect(drawn.queryByText('Shared with you')).toBeNull();
     expect(drawn.queryByText('Recents')).toBeNull();
     expect(drawn.queryByText('Made for you')).toBeNull();

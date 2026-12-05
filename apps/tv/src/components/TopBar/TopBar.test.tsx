@@ -18,6 +18,7 @@ const ADA: ViewerProfile = {
   discordPresence: DEFAULT_DISCORD_PRESENCE,
   prefersBestCopy: false,
   showsSeasonalRows: true,
+  skipsIntros: false,
   language: null,
   isOwner: true,
   hasPin: false,
@@ -103,11 +104,11 @@ describe('TopBar', () => {
   it('adds music only where there is music to listen to', async () => {
     const without = await render(<TopBar {...aBar()} />);
 
-    expect(without.queryByRole('button', { name: 'Music' })).toBeNull();
+    expect(without.queryByRole('button', { name: 'Audio' })).toBeNull();
 
     const withMusic = await render(<TopBar {...aBar({ hasMusic: true })} />);
 
-    expect(withMusic.getByRole('button', { name: 'Music' })).toBeOnTheScreen();
+    expect(withMusic.getByRole('button', { name: 'Audio' })).toBeOnTheScreen();
   });
 
   it('adds books only where there are audiobooks to listen to', async () => {
@@ -118,7 +119,7 @@ describe('TopBar', () => {
     const withBooks = await render(<TopBar {...aBar({ hasBooks: true })} />);
 
     expect(withBooks.getByRole('button', { name: 'Books' })).toBeOnTheScreen();
-    expect(withBooks.queryByRole('button', { name: 'Music' })).toBeNull();
+    expect(withBooks.queryByRole('button', { name: 'Audio' })).toBeNull();
   });
 
   it('adds live TV only where the server has channels to watch', async () => {

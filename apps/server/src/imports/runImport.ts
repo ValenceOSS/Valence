@@ -555,7 +555,7 @@ const bringMarkers = async (state: RunState, catalogue: SourceCatalogue): Promis
       const merged =
         markers.length === 0
           ? null
-          : mergeImportedSegments(await services.segments.list(match.mediaItemId), markers);
+          : mergeImportedSegments(await services.segments.held(match.mediaItemId), markers);
 
       if (merged !== null) {
         await services.segments.replace(match.mediaItemId, merged);

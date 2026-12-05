@@ -15,6 +15,7 @@ const PAT = {
 
 const SONGS: CatalogueSong[] = Array.from({ length: 30 }, (_, at) => ({
   id: `song-${at.toString()}`,
+  title: `Song ${at.toString()}`,
   albumId: 'album',
   hasArtwork: true,
   year: 2018,

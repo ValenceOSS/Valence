@@ -40,12 +40,12 @@ vi.mock('@ValenceScreens/components/ContinueListening/ContinueListening', () => 
 }));
 
 describe('BooksPage', () => {
-  it('leads with what somebody is partway through reading, then hearing, then the shelf', () => {
+  it('leads with what somebody is partway through reading, then the shelf, leaving hearing to the audio section', () => {
     renderInAShell(<BooksPage />);
 
     const order = [...document.querySelectorAll('p')].map((each) => each.textContent);
 
-    expect(order).toEqual(['reading', 'listening', 'shelf']);
+    expect(order).toEqual(['reading', 'shelf']);
   });
 
   it('names itself, as every other section does', () => {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Star as StarIcon } from '@keyline-icons/react';
+import { History as HistoryIcon, Star as StarIcon } from '@keyline-icons/react';
 import { Star as StarFilledIcon } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
@@ -63,6 +63,7 @@ const timeOf = (at: number): string =>
  * @param chosenId - The channel playing, if any.
  * @param onChoose - Told which channel to play.
  * @param onToggleFavourite - Told which channel to keep, or stop keeping.
+ * @param onCatchUp - Told which channel to list the earlier programmes of, without playing it.
  */
 const LiveGuideGrid = ({
   channels,
@@ -73,6 +74,7 @@ const LiveGuideGrid = ({
   chosenId,
   onChoose,
   onToggleFavourite,
+  onCatchUp,
 }: LiveGuideGridProps) => {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const [remPx] = useState(
@@ -243,6 +245,21 @@ const LiveGuideGrid = ({
                       )}
                     </span>
                   </Button>
+                  {channel.archiveDays === null ? null : (
+                    <Button
+                      variant="bare"
+                      size="none"
+                      isIconOnly
+                      label={say('screens.liveTvPage.nameCatchUp', { name: channel.name })}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onCatchUp(channel.id);
+                      }}
+                      className="size-7 shrink-0 text-text-muted"
+                    >
+                      <Icon of={HistoryIcon} size={14} />
+                    </Button>
+                  )}
                   <Button
                     variant="bare"
                     size="none"

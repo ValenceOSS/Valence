@@ -8,6 +8,7 @@ type BookRowProps = {
   onOpen: (book: Book) => void;
   onOpenSeries?: (series: BookSeries) => void;
   isNumbered?: boolean;
+  isSquare?: boolean;
 };
 
 export type { BookRowProps };

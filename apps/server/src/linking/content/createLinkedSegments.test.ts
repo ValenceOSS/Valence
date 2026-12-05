@@ -12,7 +12,9 @@ const INTRO = {
 
 const aLocal = () => ({
   list: vi.fn<SegmentService['list']>(() => Promise.resolve([])),
+  held: vi.fn<SegmentService['held']>(() => Promise.resolve([INTRO])),
   replace: vi.fn<SegmentService['replace']>(() => Promise.resolve()),
+  seasonOf: vi.fn<SegmentService['seasonOf']>((mediaId) => Promise.resolve([mediaId, 'next'])),
   chapters: vi.fn<SegmentService['chapters']>(() =>
     Promise.resolve([{ title: 'Ours', startSeconds: 0, endSeconds: 5 }]),
   ),
@@ -54,6 +56,19 @@ describe('createLinkedSegments', () => {
 
     expect(local.replace).toHaveBeenCalledExactlyOnceWith('mine', [INTRO]);
     expect(await segments.list('mine')).toEqual([]);
+  });
+
+  it('edits only this server’s own titles’ markers and seasons', async () => {
+    const segments = createLinkedSegments(
+      aLocal(),
+      linkedTitleOf,
+      aLinkedAskerAnswering(() => null),
+    );
+
+    expect(await segments.held('mine')).toEqual([INTRO]);
+    expect(await segments.held('theirs')).toEqual([]);
+    expect(await segments.seasonOf('mine')).toEqual(['mine', 'next']);
+    expect(await segments.seasonOf('theirs')).toEqual([]);
   });
 
   it('reads a linked title’s chapters from the server that has the file', async () => {

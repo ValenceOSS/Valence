@@ -1,4 +1,5 @@
 import type { ListenedView } from '@ValenceTv/music/ListenedView';
+import type { LiveRecording } from '@ValenceContracts/schemas/LiveTv';
 
 type Place =
   | { kind: 'film'; mediaId: string; mood: string | null }
@@ -10,8 +11,9 @@ type Place =
   | { kind: 'music'; view: ListenedView; mood: string | null }
   | { kind: 'nowPlaying'; mood: string | null }
   | { kind: 'book'; bookId: string; mood: string | null }
+  | { kind: 'podcast'; showKey: string; mood: string | null }
   | { kind: 'listening'; mood: string | null }
-  | { kind: 'live'; channelId: string }
+  | { kind: 'live'; channelId: string; startsOn?: LiveRecording }
   | {
       kind: 'play';
       mediaId: string;

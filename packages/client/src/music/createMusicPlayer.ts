@@ -18,6 +18,8 @@ import { playableQuality } from '@ValenceClient/music/playableQuality';
 import { gainFor } from '@ValenceCore/functions/gainFor';
 import { levelledVolume } from '@ValenceClient/music/levelledVolume';
 import type { PlayQueue, QueueSource } from '@ValenceClient/music/playQueue';
+import type { LiveStation } from '@ValenceClient/music/LiveStation';
+import type { PlayingEpisode } from '@ValenceClient/music/PlayingEpisode';
 import { MOST_CROSSFADE_SECONDS } from '@ValenceClient/music/musicPreferences';
 import type { MusicLevelling, MusicPreferences } from '@ValenceClient/music/musicPreferences';
 import type { AudioQuality, MusicTrack } from '@ValenceContracts/schemas/Music';
@@ -61,6 +63,8 @@ type MusicPlayerState = {
   crossfadeSeconds: number;
   problem: string | null;
   remote: RemoteDevice | null;
+  live: LiveStation | null;
+  episode: PlayingEpisode | null;
 };
 
 type PlayOptions = {
@@ -112,6 +116,8 @@ type MusicPlayer = {
   setLevelling: (levelling: MusicLevelling) => void;
   setCrossfade: (seconds: number) => void;
   stop: () => void;
+  playStation: (station: LiveStation) => void;
+  playEpisode: (episode: PlayingEpisode, positionSeconds: number) => void;
   leave: () => void;
   playOn: (device: RemoteDevice) => void;
   follow: (device: RemoteDevice) => void;
@@ -125,6 +131,41 @@ const RESTART_AFTER_SECONDS = 3;
 const REPORT_EVERY_MS = 1000;
 
 const COULD_NOT_PLAY = say('common.thatTrackWouldNotPlay');
+
+const RADIO_RUNS_LOW_AT = 3;
+
+const MOST_RECONNECTS = 3;
+
+const RECONNECT_AFTER_MS = 2000;
+
+const RECONNECTING = say('client.music.reconnectingToTheStation');
+
+const STATION_LOST = say('client.music.theStationStoppedAnswering');
+
+const EPISODE_LOST = say('client.music.thatEpisodeWouldNotPlay');
+
+/**
+ * Where an episode is played from: straight from where it is published where that is served
+ * securely, and through the server otherwise, which a page served securely cannot reach itself.
+ *
+ * @param episode - The episode.
+ * @returns The address to play it from.
+ */
+const episodeSource = (episode: PlayingEpisode): string =>
+  episode.audioUrl.startsWith('https://')
+    ? episode.audioUrl
+    : `/api/podcasts/audio?${new URLSearchParams({ url: episode.audioUrl }).toString()}`;
+
+/**
+ * Where a station is played from: through the server, which can reach stations a page cannot.
+ *
+ * @param station - The station.
+ * @returns Its address on the server.
+ */
+const stationSource = (station: LiveStation): string =>
+  `/api/radio/stream?${new URLSearchParams({ url: station.streamUrl }).toString()}`;
+
+const RADIO_SEEDS = 50;
 
 const UP_NEXT_REPORTED = 500;
 
@@ -148,6 +189,14 @@ const VOLUME_SETTLES_MS = 200;
  * goes there instead. A queue handed to another device is cut to the next thousand tracks, the most a
  * command may carry, here as well as there, so neither offers a track the other cannot reach, and
  * songs added to its queue go five hundred at a time, in the order they were added.
+ *
+ * A radio never runs out: as it nears the end of its queue, songs like the ones in it are added to
+ * the end — by the same artists, in the same genres, liked or by artists followed — never one
+ * already in it.
+ *
+ * A live radio station plays in place of the queue, through the server, and is opened again by
+ * itself a few times if its stream drops. A podcast's episode plays in place of the queue too, from
+ * where somebody left it.
  *
  * @param deps - The audio element, where tracks stream from, and how to reach the server.
  * @returns The player.
@@ -174,6 +223,8 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     crossfadeSeconds: kept.crossfadeSeconds,
     problem: null,
     remote: null,
+    live: null,
+    episode: null,
   };
 
   let lastReportMs = Number.NEGATIVE_INFINITY;
@@ -182,6 +233,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
   let mirroredQueue = '';
   let volumeTimer: ReturnType<typeof setTimeout> | null = null;
   let linedUp: LinedUp | null = null;
+  let reconnects = 0;
 
   /**
    * How loud a song plays at a volume chosen: on the perceptual curve, then levelled by its gain
@@ -350,6 +402,43 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     }
 
     tell(true);
+    keepTheRadioGoing(queue);
+  };
+
+  let isToppingUp = false;
+
+  const keepTheRadioGoing = (queue: PlayQueue): void => {
+    if (
+      queue.source?.kind !== 'radio' ||
+      isToppingUp ||
+      queue.order.length - 1 - queue.at > RADIO_RUNS_LOW_AT
+    ) {
+      return;
+    }
+
+    isToppingUp = true;
+    void (
+      deps.fetchPicks?.(queue.tracks.slice(-RADIO_SEEDS).map((track) => track.id)) ??
+      Promise.resolve([])
+    )
+      .then((picks) => {
+        const now = state.queue;
+
+        if (now === null || now.source?.kind !== 'radio') {
+          return;
+        }
+
+        const queued = new Set(now.tracks.map((track) => track.id));
+        const fresh = picks.filter((track) => !queued.has(track.id));
+
+        if (fresh.length > 0) {
+          change({ queue: addToQueue(now, fresh) });
+          tell(true);
+        }
+      })
+      .finally(() => {
+        isToppingUp = false;
+      });
   };
 
   const mixIn = (queue: PlayQueue): void => {
@@ -395,6 +484,11 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
   });
 
   audio.addEventListener('playing', () => {
+    if (state.live !== null) {
+      reconnects = 0;
+      change({ problem: null });
+    }
+
     change({ isPlaying: true, isLoading: false });
     tell(true);
   });
@@ -430,7 +524,47 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     load(moved, 0, true);
   };
 
-  audio.addEventListener('ended', moveOn);
+  /**
+   * Opens the station playing again after its stream dropped, a few times and a little later each
+   * time, before saying it could not be played.
+   *
+   * @param station - The station.
+   */
+  const reconnect = (station: LiveStation): void => {
+    if (reconnects >= MOST_RECONNECTS) {
+      change({ isPlaying: false, isLoading: false, problem: STATION_LOST });
+
+      return;
+    }
+
+    reconnects += 1;
+    change({ isLoading: true, problem: RECONNECTING });
+    setTimeout(() => {
+      if (state.live?.key !== station.key) {
+        return;
+      }
+
+      playFrom(stationSource(station));
+      audio.play().catch(() => undefined);
+    }, RECONNECT_AFTER_MS * reconnects);
+  };
+
+  audio.addEventListener('ended', () => {
+    if (state.live !== null) {
+      reconnect(state.live);
+
+      return;
+    }
+
+    if (state.episode !== null) {
+      change({ isPlaying: false, positionSeconds: state.durationSeconds });
+      tell(true);
+
+      return;
+    }
+
+    moveOn();
+  });
 
   audio.addEventListener('advanced', () => {
     const arrived = linedUp;
@@ -457,6 +591,18 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
   });
 
   audio.addEventListener('error', () => {
+    if (state.live !== null) {
+      reconnect(state.live);
+
+      return;
+    }
+
+    if (state.episode !== null) {
+      change({ isPlaying: false, isLoading: false, problem: EPISODE_LOST });
+
+      return;
+    }
+
     const { queue, playingQuality } = state;
 
     if (queue !== null && playingQuality === 'lossless') {
@@ -493,6 +639,10 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     play: (tracks, startAt, options = {}) => {
       if (tracks.length === 0) {
         return;
+      }
+
+      if (state.live !== null || state.episode !== null) {
+        change({ live: null, episode: null, problem: null });
       }
 
       const started = startQueue(tracks, startAt, {
@@ -545,6 +695,24 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
 
     resume: () => {
       if (remotely({ kind: 'resume' })) {
+        return;
+      }
+
+      if (state.live !== null) {
+        audio.play().catch(() => {
+          if (state.live !== null) {
+            reconnect(state.live);
+          }
+        });
+
+        return;
+      }
+
+      if (state.episode !== null) {
+        audio.play().catch(() => {
+          change({ isPlaying: false });
+        });
+
         return;
       }
 
@@ -782,15 +950,70 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
       }
 
       audio.pause();
-      change({ queue: null, current: null, isPlaying: false, positionSeconds: 0 });
+      change({
+        queue: null,
+        current: null,
+        live: null,
+        episode: null,
+        isPlaying: false,
+        positionSeconds: 0,
+      });
       tell(true);
+    },
+
+    playEpisode: (episode, positionSeconds) => {
+      linedUp = null;
+      resumeAt = positionSeconds > 0 ? positionSeconds : null;
+      change({
+        queue: null,
+        current: null,
+        live: null,
+        episode,
+        isLoading: true,
+        problem: null,
+        positionSeconds,
+        durationSeconds: episode.durationSeconds ?? 0,
+      });
+      tell(true);
+      playFrom(episodeSource(episode));
+      audio.play().catch(() => {
+        change({ isPlaying: false, isLoading: false });
+      });
+    },
+
+    playStation: (station) => {
+      linedUp = null;
+      reconnects = 0;
+      change({
+        queue: null,
+        current: null,
+        episode: null,
+        live: station,
+        isLoading: true,
+        problem: null,
+        positionSeconds: 0,
+        durationSeconds: 0,
+      });
+      tell(true);
+      playFrom(stationSource(station));
+      audio.play().catch(() => {
+        change({ isPlaying: false, isLoading: false });
+      });
     },
 
     leave: () => {
       mirrored = null;
       mirroredQueue = '';
       audio.pause();
-      change({ queue: null, current: null, isPlaying: false, positionSeconds: 0, remote: null });
+      change({
+        queue: null,
+        current: null,
+        live: null,
+        episode: null,
+        isPlaying: false,
+        positionSeconds: 0,
+        remote: null,
+      });
       tell(true);
     },
 

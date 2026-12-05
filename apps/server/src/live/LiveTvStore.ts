@@ -3,6 +3,7 @@ import type { LiveRoute } from './createLiveRoutes';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import type { ParsedChannel } from './ParsedChannel';
 import type { ParsedProgramme } from './ParsedProgramme';
+import type { XtreamSettings } from './XtreamSettings';
 
 type StoredLiveSource = {
   id: string;
@@ -15,6 +16,7 @@ type StoredLiveSource = {
   channelCount: number;
   refreshedAt: Date | null;
   problem: Said | null;
+  xtream: XtreamSettings | null;
   createdAt: Date;
 };
 
@@ -44,6 +46,7 @@ type LiveTvStore = {
       name?: string;
       address?: string | null;
       playlist?: string | null;
+      xtream?: XtreamSettings | null;
     },
   ) => Promise<void>;
   removeSource: (id: string) => Promise<boolean>;

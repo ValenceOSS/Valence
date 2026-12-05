@@ -37,8 +37,8 @@ const sources = () => {
     ),
     charts: vi.fn<ShelfSources['charts']>(() =>
       Promise.resolve({
-        albums: [{ deezerId: 7, title: 'Pylon', artist: 'Band', coverUrl: null }],
-        artists: [{ deezerId: 2, name: 'Taylor Swift', pictureUrl: null }],
+        albums: [{ id: 'deezer-7', title: 'Pylon', artist: 'Band', coverUrl: null }],
+        artists: [{ id: 'deezer-2', name: 'Taylor Swift', pictureUrl: null }],
       }),
     ),
     bookShelves: vi.fn<ShelfSources['bookShelves']>(() =>

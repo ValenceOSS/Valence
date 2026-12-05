@@ -8,10 +8,12 @@ type MusicTileProps = {
   artwork: ReactNode;
   onOpen: () => void;
   onPlay?: () => void;
+  onRequest?: () => void;
   isPlaying?: boolean;
   onPointingAt?: () => void;
   menu?: ActionMenuGroup[];
   shape?: 'square' | 'round';
+  badge?: string;
 };
 
 export type { MusicTileProps };

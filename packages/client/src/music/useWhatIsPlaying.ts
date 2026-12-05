@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
+import { radioQueries } from '@ValenceClient/query/radioQueries';
+import { say } from '@ValenceI18n/say';
+import type { LiveStation } from '@ValenceClient/music/LiveStation';
 import type { MusicPlayerState, RemoteDevice } from '@ValenceClient/music/createMusicPlayer';
 import type { AudioQuality } from '@ValenceContracts/schemas/Music';
 
@@ -20,6 +23,9 @@ type WhatIsPlaying = {
   volume: number;
   quality?: AudioQuality | null;
   remote: RemoteDevice | null;
+  live?: { station: LiveStation; artworkUrl: string | null; how: string | null } | null;
+  artworkUrl?: string | null;
+  isEpisode?: boolean;
 };
 
 const TICK_MS = 500;
@@ -27,7 +33,9 @@ const TICK_MS = 500;
 /**
  * What the player bar should show: the song this device is playing, or — while this device is
  * controlling another — the song that one says it is playing, moved on by however long it has been
- * since it said so, so the bar keeps time without asking every second.
+ * since it said so, so the bar keeps time without asking every second. A live radio station shows
+ * as the song it says is on, by the station, with its logo for a cover; a podcast's episode as itself,
+ * by its show, with its artwork.
  *
  * @param state - What this device's player is doing.
  * @param now - The time, for moving a report on.
@@ -37,8 +45,9 @@ const useWhatIsPlaying = (
   state: MusicPlayerState,
   now: () => number = Date.now,
 ): WhatIsPlaying | null => {
-  const { remote, current } = state;
+  const { remote, current, live, episode } = state;
   const devices = useQuery({ ...musicQueries.devices(), enabled: remote !== null });
+  const liveTitle = useQuery(radioQueries.nowPlaying(live?.streamUrl ?? null));
   const [, setTick] = useState(0);
   const reported =
     remote === null
@@ -59,6 +68,55 @@ const useWhatIsPlaying = (
       clearInterval(timer);
     };
   }, [isRemotePlaying]);
+
+  if (episode !== null) {
+    return {
+      trackId: `episode:${episode.key}`,
+      title: episode.title,
+      artists: [{ id: null, name: episode.showTitle }],
+      albumId: '',
+      albumTitle: episode.showTitle,
+      hasArtwork: false,
+      positionSeconds: state.positionSeconds,
+      durationSeconds: state.durationSeconds,
+      isPlaying: state.isPlaying,
+      isLoading: state.isLoading,
+      volume: state.volume,
+      quality: null,
+      remote: null,
+      artworkUrl: episode.artworkUrl,
+      isEpisode: true,
+    };
+  }
+
+  if (live !== null) {
+    const title = liveTitle.data ?? null;
+
+    return {
+      trackId: `live:${live.key}`,
+      title: title ?? live.name,
+      artists: [{ id: null, name: title === null ? say('client.music.liveRadio') : live.name }],
+      albumId: '',
+      albumTitle: live.name,
+      hasArtwork: false,
+      positionSeconds: 0,
+      durationSeconds: 0,
+      isPlaying: state.isPlaying,
+      isLoading: state.isLoading,
+      volume: state.volume,
+      quality: null,
+      remote: null,
+      artworkUrl: live.logoUrl,
+      live: {
+        station: live,
+        artworkUrl: live.logoUrl,
+        how:
+          [live.codec, live.bitrate === null ? null : `${live.bitrate.toString()} kbps`]
+            .filter((part) => part !== null && part !== '')
+            .join(' · ') || null,
+      },
+    };
+  }
 
   if (remote !== null) {
     if (reported === null) {

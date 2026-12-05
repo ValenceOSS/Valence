@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { SHEETS_UP } from '@ValenceMobile/components/ABottomSheet/SHEETS_UP';
+import { SHEETS_LEAVING } from '@ValenceMobile/components/ABottomSheet/SHEETS_LEAVING';
 import { X } from '@keyline-icons/react-native';
 import {
   Animated,
@@ -113,6 +114,31 @@ const ABottomSheet = ({
       SHEETS_UP.delete(sheet);
     };
   }, [isShowing, sheet]);
+
+  const wasOpen = useRef(isOpen);
+
+  useLayoutEffect(() => {
+    if (isOpen) {
+      SHEETS_LEAVING.delete(sheet);
+    } else if (wasOpen.current) {
+      SHEETS_LEAVING.add(sheet);
+    }
+
+    wasOpen.current = isOpen;
+  }, [isOpen, sheet]);
+
+  useEffect(() => {
+    if (!isShowing && Platform.OS !== 'ios') {
+      SHEETS_LEAVING.delete(sheet);
+    }
+  }, [isShowing, sheet]);
+
+  useEffect(
+    () => () => {
+      SHEETS_LEAVING.delete(sheet);
+    },
+    [sheet],
+  );
   const [lowered] = useState(() => new Animated.Value(height));
   const [dimmed] = useState(() => new Animated.Value(0));
   const [latest] = useState(() => new Map([['onClose', onClose]]));
@@ -244,6 +270,9 @@ const ABottomSheet = ({
       animationType="none"
       statusBarTranslucent
       onRequestClose={onClose}
+      onDismiss={() => {
+        SHEETS_LEAVING.delete(sheet);
+      }}
     >
       <Animated.View style={[StyleSheet.absoluteFill, styles.dim, { opacity: dimmed }]}>
         <Pressable

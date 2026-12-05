@@ -1,0 +1,3 @@
+const LIVE_STALLS_AFTER_MS = 10_000;
+
+export { LIVE_STALLS_AFTER_MS };

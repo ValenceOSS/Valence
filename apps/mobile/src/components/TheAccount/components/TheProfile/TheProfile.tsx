@@ -40,6 +40,7 @@ const TheProfile = () => {
   const cache = useQueryClient();
   const colours = useTheColours();
   const hasSeasons = useServerHas('library.seasonalFilms') === true;
+  const canSkipIntros = useServerHas('playback.skipsIntros') === true;
   const asked = useQuery(profileQueries.watching());
   const profile = asked.data ?? null;
   const [name, setName] = useState<string | null>(null);
@@ -48,6 +49,7 @@ const TheProfile = () => {
   const [askAfter, setAskAfter] = useState<number | null>(null);
   const [prefersBest, setPrefersBest] = useState<boolean | null>(null);
   const [showsSeasonal, setShowsSeasonal] = useState<boolean | null>(null);
+  const [skipsIntros, setSkipsIntros] = useState<boolean | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -69,6 +71,7 @@ const TheProfile = () => {
     askStillWatchingAfter: askAfter ?? profile.askStillWatchingAfter,
     prefersBestCopy: prefersBest ?? profile.prefersBestCopy,
     showsSeasonalRows: showsSeasonal ?? profile.showsSeasonalRows,
+    skipsIntros: skipsIntros ?? profile.skipsIntros,
   };
   const isChanged =
     picked !== null ||
@@ -77,6 +80,7 @@ const TheProfile = () => {
     draft.askStillWatchingAfter !== profile.askStillWatchingAfter ||
     draft.prefersBestCopy !== profile.prefersBestCopy ||
     draft.showsSeasonalRows !== profile.showsSeasonalRows ||
+    draft.skipsIntros !== profile.skipsIntros ||
     JSON.stringify(draft.avatar) !== JSON.stringify(profile.avatar);
 
   const save = async () => {
@@ -104,6 +108,7 @@ const TheProfile = () => {
       undefined,
       undefined,
       draft.showsSeasonalRows,
+      draft.skipsIntros,
     );
 
     setIsSaving(false);
@@ -120,6 +125,7 @@ const TheProfile = () => {
     setAskAfter(null);
     setPrefersBest(null);
     setShowsSeasonal(null);
+    setSkipsIntros(null);
     setPicked(null);
     await cache.invalidateQueries({ queryKey: profileQueries.key });
     await cache.invalidateQueries({ queryKey: sessionQueries.key });
@@ -190,6 +196,22 @@ const TheProfile = () => {
             onToggle={setPrefersBest}
           />
         </View>
+
+        {canSkipIntros ? (
+          <View style={styles.row}>
+            <View style={styles.asks}>
+              <Words>{say('screens.accountArea.profileSettings.skipIntrosAutomatically')}</Words>
+              <Words size="small" tone="muted">
+                {say('screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro')}
+              </Words>
+            </View>
+            <Toggle
+              label={say('screens.accountArea.profileSettings.skipIntrosAutomatically')}
+              isOn={draft.skipsIntros}
+              onToggle={setSkipsIntros}
+            />
+          </View>
+        ) : null}
 
         {hasSeasons ? (
           <View style={styles.row}>

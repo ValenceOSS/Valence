@@ -23,6 +23,7 @@ type TrackListProps = {
   onMove?: (index: number, direction: 'up' | 'down') => void;
   onReorder?: (from: number, to: number) => void;
   missing?: readonly TrackListMissingSong[];
+  isAlwaysVirtual?: boolean;
 };
 
 export type { TrackListMissingSong, TrackListProps };

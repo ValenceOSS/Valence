@@ -33,6 +33,7 @@ const sourceOf = (row: typeof liveSource.$inferSelect): StoredLiveSource[] => {
           channelCount: row.channelCount,
           refreshedAt: row.refreshedAt,
           problem: row.problem ?? null,
+          xtream: row.xtream ?? null,
           createdAt: row.createdAt,
         },
       ]
@@ -60,6 +61,8 @@ const channelOf = (row: typeof liveChannel.$inferSelect): StoredLiveChannel => (
   health: LiveHealthSchema.safeParse(row.health).data ?? null,
   route: row.route === 'proxy' ? 'proxy' : row.route === 'direct' ? 'direct' : null,
   checkedAt: row.checkedAt,
+  isAdult: row.adult,
+  archiveDays: row.archiveDays,
 });
 
 /**
@@ -128,6 +131,8 @@ const createDatabaseLiveTvStore = (db: AnyValenceDatabase): LiveTvStore => ({
           streamUrl: channel.streamUrl,
           userAgent: channel.userAgent,
           referrer: channel.referrer,
+          adult: channel.isAdult ?? false,
+          archiveDays: channel.archiveDays ?? null,
         })),
         target: liveChannel.id,
         set: setEverythingFrom(liveChannel, ['id', 'health', 'route', 'checkedAt']),

@@ -21,6 +21,8 @@ type TextFieldProps = {
   isLabelHidden?: boolean;
   fills?: TextFieldFills;
   isOffScreen?: boolean;
+  hasFocusOnMount?: boolean;
+  hint?: string;
 };
 
 export type { TextFieldAction, TextFieldFills, TextFieldProps };

@@ -248,7 +248,18 @@ const buildRouter = (title = say('common.valence')) => {
   const sections = [
     createRoute({ getParentRoute: () => shell, path: '/', component: HomePage, ...carries }),
     createRoute({ getParentRoute: () => shell, path: '/read', component: BooksPage, ...carries }),
-    createRoute({ getParentRoute: () => shell, path: '/music', component: MusicPage, ...carries }),
+    createRoute({ getParentRoute: () => shell, path: '/audio', component: MusicPage, ...carries }),
+    createRoute({
+      getParentRoute: () => shell,
+      path: '/music',
+      beforeLoad: ({ location }) => {
+        redirect({
+          href: location.href.replace(/^\/music/u, '/audio'),
+          replace: true,
+          throw: true,
+        });
+      },
+    }),
     createRoute({
       getParentRoute: () => shell,
       path: '/requests',

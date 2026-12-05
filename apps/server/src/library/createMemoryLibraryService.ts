@@ -1,5 +1,5 @@
+import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
 import { searchRankOf } from '@ValenceCore/functions/searchRankOf';
-import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
 import { randomUUID } from 'node:crypto';
 import { groupIntoShows, buildShowDetail } from './groupIntoShows';
 import { audioTracksWanted } from '@ValenceServer/library/audioTracksWanted';
@@ -496,7 +496,7 @@ const createMemoryLibraryService = (
 
     found.defaultAudioLanguage = input.defaultAudioLanguage;
 
-    if (input.kind !== undefined && isEpisodicKind(found.kind)) {
+    if (input.kind !== undefined && mayBecomeKind(found.kind, input.kind)) {
       found.kind = input.kind;
       found.flavour = null;
       found.fulfilment = input.kind === 'anime' ? null : found.fulfilment;

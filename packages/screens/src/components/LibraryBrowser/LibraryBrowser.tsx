@@ -1,4 +1,3 @@
-import type { RailOpens } from '@ValenceClient/library/groupIntoRails';
 import { cardArtworkOf } from '@ValenceClient/library/cardArtworkOf';
 import { useArtworkWarming } from '@ValenceScreens/library/useArtworkWarming';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -14,6 +13,7 @@ import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWi
 import { Spinner } from '@ValenceUI/Spinner';
 import { Hero } from '@ValenceScreens/components/Hero/Hero';
 import { groupIntoRails, RESUMING } from '@ValenceClient/library/groupIntoRails';
+import type { Rail, RailOpens } from '@ValenceClient/library/groupIntoRails';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { showIdOf } from '@ValenceClient/library/showIdOf';
@@ -23,6 +23,9 @@ import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { pickFeatured } from '@ValenceClient/library/pickFeatured';
 import { cn } from '@ValenceUI/cn';
+import { ListeningRow } from './components/ListeningRow/ListeningRow';
+import { LISTENING_ROWS } from '@ValenceScreens/library/LISTENING_ROWS';
+import { useListeningRows } from '@ValenceScreens/library/useListeningRows';
 import { LibraryRail } from '@ValenceScreens/components/LibraryBrowser/components/LibraryRail/LibraryRail';
 import { EmptyLibrary } from '@ValenceScreens/components/LibraryBrowser/components/EmptyLibrary/EmptyLibrary';
 import { byMediaId } from '@ValenceClient/playback/watchProgress';
@@ -55,13 +58,21 @@ const HERO_SAMPLE = 200;
 
 const WATCHABLE: ReadonlySet<LibraryKind> = new Set(['movies', 'shows', 'anime']);
 
+const LISTENING = 'listening:';
+
+const LISTENING_COMES_AFTER = 2;
+
 /**
  * The front of the server: a hero drawn from everything on it, and the rows beneath it.
  *
  * Every library holding something to watch, together — films and programmes on one page rather than
  * one library at a time behind a switch. Choosing between them is what the bar along the top is for,
- * and a second way of choosing on the page itself was the same question asked twice. Books are left
- * to their own section, since nothing in one can be played.
+ * and a second way of choosing on the page itself was the same question asked twice. Books to
+ * read are left to their own section.
+ *
+ * Things to hear stand among the rows on the front page, after the first two: the audiobooks
+ * somebody is partway through, the mixes made for them, the records they played lately and the
+ * newest records, each only where the server has something for it.
  *
  * Beneath the hero it is a handful of rows rather than the library laid end to end: carrying on,
  * what somebody is likely to want, what is new, what is well thought of, and a few genres. A server
@@ -175,7 +186,16 @@ const LibraryBrowser = ({
   const [openedAt] = useState(() => Date.now());
 
   const homeRails = home.rails;
+  const listening = useListeningRows();
+  const listeningAt = Math.min(LISTENING_COMES_AFTER, homeRails.length);
   const rails = isHome ? homeRails : groupIntoRails(items, openedAt, progress);
+  const drawnRails = isHome
+    ? [
+        ...homeRails.slice(0, listeningAt),
+        ...listening.map((row): Rail => ({ id: `${LISTENING}${row}`, title: '', items: [] })),
+        ...homeRails.slice(listeningAt),
+      ]
+    : rails;
 
   useEffect(() => {
     if (end === null) {
@@ -514,13 +534,18 @@ const LibraryBrowser = ({
                   {isHome && onShow !== undefined ? <ComingUp onOpenShow={onShow} /> : null}
 
                   <VirtualStack
-                    count={rails.length}
-                    keyOf={(at) => rails[at]?.id ?? at.toString()}
+                    count={drawnRails.length}
+                    keyOf={(at) => drawnRails[at]?.id ?? at.toString()}
                     estimatedHeight={RAIL_HEIGHT}
                     gap={RAIL_GAP}
                   >
                     {(at) => {
-                      const rail = rails[at];
+                      const rail = drawnRails[at];
+                      const heard = LISTENING_ROWS.find((row) => rail?.id === `${LISTENING}${row}`);
+
+                      if (heard !== undefined) {
+                        return <ListeningRow key={rail?.id} row={heard} />;
+                      }
 
                       return rail === undefined ? null : (
                         <LibraryRail

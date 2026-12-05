@@ -8,6 +8,9 @@ import { BookLibrary } from '@ValenceScreens/components/BookLibrary/BookLibrary'
 import { librariesChosen } from '@ValenceClient/library/librariesChosen';
 import type { BookShelfProps } from './BookShelf.types';
 import { say } from '@ValenceI18n/say';
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
+import { isToHear } from '@ValenceClient/books/isToHear';
+import { isToRead } from '@ValenceClient/books/isToRead';
 
 /**
  * Everything there is to read, a shelf at a time.
@@ -20,10 +23,13 @@ import { say } from '@ValenceI18n/say';
  *
  * @param onOpen - Told which book somebody wants to read.
  * @param libraryId - One library to keep the page to, or nothing for every one.
+ * @param keeps - Whether the shelves hold the books there are to read or the ones to hear; a book
+ *   with both is on each.
  */
-const BookShelf = ({ onOpen, onAddLibrary, libraryId = null }: BookShelfProps) => {
+const BookShelf = ({ onOpen, onAddLibrary, libraryId = null, keeps = 'read' }: BookShelfProps) => {
   const asked = useQuery(libraryQueries.all());
-  const every = (asked.data ?? []).filter((library) => library.kind === 'books');
+  const isKept = keeps === 'heard' ? isToHear : isToRead;
+  const every = (asked.data ?? []).filter((library) => isBookKind(library.kind));
   const shelves = librariesChosen(every, libraryId);
 
   const onEachShelf = useQueries({
@@ -34,13 +40,17 @@ const BookShelf = ({ onOpen, onAddLibrary, libraryId = null }: BookShelfProps) =
   const hasNothingOnAnyShelf =
     shelves.length > 0 &&
     !isCounting &&
-    onEachShelf.every((shelf) => (shelf.data ?? []).length === 0);
+    onEachShelf.every((shelf) => !(shelf.data ?? []).some(isKept));
 
   if (asked.data !== undefined && shelves.length === 0) {
     return (
       <NothingHere
         of={GalleryVerticalEndIcon}
-        title={say('screens.bookShelf.noBookLibrariesYet')}
+        title={
+          keeps === 'heard'
+            ? say('screens.bookShelf.noAudiobookLibrariesYet')
+            : say('screens.bookShelf.noBookLibrariesYet')
+        }
         detail={
           onAddLibrary === undefined
             ? say('common.askTheServerAdminToAdd')
@@ -63,7 +73,11 @@ const BookShelf = ({ onOpen, onAddLibrary, libraryId = null }: BookShelfProps) =
     return (
       <NothingHere
         of={GalleryVerticalEndIcon}
-        title={say('screens.bookShelf.nothingToReadYet')}
+        title={
+          keeps === 'heard'
+            ? say('screens.bookShelf.nothingToHearYet')
+            : say('screens.bookShelf.nothingToReadYet')
+        }
         detail={
           onAddLibrary === undefined
             ? say('common.askTheServerAdminToScan')
@@ -85,7 +99,13 @@ const BookShelf = ({ onOpen, onAddLibrary, libraryId = null }: BookShelfProps) =
   return (
     <div className="flex flex-col gap-8">
       {shelves.map((library) => (
-        <BookLibrary key={library.id} libraryId={library.id} title={library.name} onOpen={onOpen} />
+        <BookLibrary
+          key={library.id}
+          libraryId={library.id}
+          title={library.name}
+          keeps={keeps}
+          onOpen={onOpen}
+        />
       ))}
     </div>
   );

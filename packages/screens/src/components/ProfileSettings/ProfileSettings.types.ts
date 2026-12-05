@@ -25,6 +25,7 @@ type ProfileDraft = DeviceChoices & {
   discordPresence: DiscordPresence;
   prefersBestCopy: boolean;
   showsSeasonalRows: boolean;
+  skipsIntros: boolean;
   language: Language | null;
   deviceWas: DeviceChoices;
   photo: File | null;

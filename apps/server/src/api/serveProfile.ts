@@ -145,6 +145,7 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
       discordPresence,
       prefersBestCopy,
       showsSeasonalRows,
+      skipsIntros,
       language,
     } = context.req.valid('json');
 
@@ -160,6 +161,7 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
         ...(discordPresence === undefined ? {} : { discordPresence }),
         ...(prefersBestCopy === undefined ? {} : { prefersBestCopy }),
         ...(showsSeasonalRows === undefined ? {} : { showsSeasonalRows }),
+        ...(skipsIntros === undefined ? {} : { skipsIntros }),
         ...(language === undefined ? {} : { language }),
       },
     );

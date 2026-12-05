@@ -8,6 +8,7 @@ import { useKeepLiveChannel } from '@ValenceClient/live/useKeepLiveChannel';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { useHandOff } from '@ValenceTv/navigation/useHandOff';
 import { useRemote } from '@ValenceTv/remote/useRemote';
+import { GuideCatchUp } from '@ValenceTv/screens/LiveGuide/components/GuideCatchUp/GuideCatchUp';
 import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
 import { tokens } from '@ValenceTv/theme/tokens';
 import {
@@ -65,6 +66,8 @@ const stretchOf = (from: number, steps: number) => {
  * down move between channels and left and right between programmes; pressing on past either end
  * moves the guide an hour, never before the half hour now and never more than a day on. Choosing a
  * programme watches its channel, and holding it adds the channel to favourites or takes it off.
+ * Pressing left from what is on now, on a channel whose provider keeps its earlier programmes, goes
+ * back in time into them: a panel of what can be caught up on, the one chosen playing from its start.
  *
  * @param onWatch - Told which channel to watch.
  * @param upTo - The tab this page belongs under, which pressing up from the top row goes to.
@@ -80,7 +83,11 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
   const cache = useQueryClient();
   const screen = useTheScreen();
   const width = screen.width - tokens.space.edge * 2 - CHANNEL_WIDTH - CELL_GAP;
-  const { arrive, leave: leaveTheTop } = useHandOff('up', isCovered ? null : upTo);
+  const [catchingUpOn, setCatchingUpOn] = useState<LiveChannel | null>(null);
+  const { arrive, leave: leaveTheTop } = useHandOff(
+    'up',
+    isCovered || catchingUpOn !== null ? null : upTo,
+  );
   const landed = useRef<Landed | null>(null);
   const [aim, setAim] = useState<{ channelId: string; at: number } | null>(null);
   const list = useRef<FlatList<LiveChannel>>(null);
@@ -184,6 +191,10 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
     [onWatch],
   );
 
+  const stopCatchingUp = useCallback(() => {
+    setCatchingUpOn(null);
+  }, []);
+
   const land = useCallback(
     (channel: LiveChannel, cell: GuideCell) => {
       const isTop = channels[0]?.id === channel.id;
@@ -221,8 +232,21 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
     (event: HWEvent) => {
       const was = landed.current;
 
-      if (isCovered || was === null || Date.now() - was.at < SAME_PRESS_MS) {
+      if (
+        isCovered ||
+        catchingUpOn !== null ||
+        was === null ||
+        Date.now() - was.at < SAME_PRESS_MS
+      ) {
         return;
+      }
+
+      if (event.eventType === 'left' && was.startsAt <= starts && steps === 0) {
+        const channel = channels.find((one) => one.id === was.channelId);
+
+        if (channel !== undefined && channel.archiveDays !== null) {
+          setCatchingUpOn(channel);
+        }
       }
 
       if (event.eventType === 'right' && was.endsAt >= ends && steps < FURTHEST_STEPS) {
@@ -235,7 +259,7 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
         setAim({ channelId: was.channelId, at: starts - 1 });
       }
     },
-    [isCovered, starts, ends, steps],
+    [isCovered, catchingUpOn, channels, starts, ends, steps],
   );
 
   useRemote(hear);
@@ -263,7 +287,7 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
     <View style={styles.page}>
       <View style={styles.head}>
         <Text style={styles.title}>{say('common.liveTv')}</Text>
-        <Text style={styles.hint}>{say('tv.liveGuide.holdToKeep')}</Text>
+        <Text style={styles.hint}>{say('tv.liveGuide.holdToKeepOrLeftForEarlier')}</Text>
       </View>
 
       <View style={styles.times}>
@@ -311,6 +335,18 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
           )}
         />
       </FocusGuide>
+
+      {catchingUpOn === null ? null : (
+        <GuideCatchUp
+          channel={catchingUpOn}
+          now={now}
+          onPlay={(recording) => {
+            setCatchingUpOn(null);
+            onWatch(catchingUpOn.id, recording);
+          }}
+          onClose={stopCatchingUp}
+        />
+      )}
     </View>
   );
 };

@@ -12,6 +12,7 @@ const aProfile = (avatar: ViewerProfile['avatar']): ViewerProfile => ({
   askStillWatchingAfter: 4,
   showsWhatIamWatching: false,
   showsSeasonalRows: true,
+  skipsIntros: false,
   discordPresence: DEFAULT_DISCORD_PRESENCE,
   prefersBestCopy: false,
   language: null,

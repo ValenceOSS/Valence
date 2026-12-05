@@ -28,7 +28,7 @@ const aLogo = (): Promise<Uint8Array> =>
     .toBuffer()
     .then((made) => new Uint8Array(made));
 
-const build = () => {
+const build = (onBrandRenamed: (name: string | null) => void = () => undefined) => {
   const { auth, settings, store } = createMemoryAuth();
   const permissions = createMemoryPermissionService();
 
@@ -46,6 +46,7 @@ const build = () => {
     favourites: createMemoryFavouriteService(),
     ratings: createMemoryRatingService(),
     realtime: { publish: vi.fn(), recheck: vi.fn(), recheckAll: vi.fn() },
+    onBrandRenamed,
   });
 
   return {
@@ -84,6 +85,23 @@ describe('the server’s own brand', () => {
       accent: '#ff6600',
       description: 'Films at home',
     });
+  });
+
+  it('tells the network announcement of a new name, and of nothing else', async () => {
+    const renamed = vi.fn();
+    const { administrator } = build(renamed);
+    const put = (body: object) =>
+      administrator.request(`${TEST_ORIGIN}/api/admin/brand`, {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json', origin: TEST_ORIGIN },
+        body: JSON.stringify(body),
+      });
+
+    await put({ name: 'Home Cinema', accent: null, description: null });
+    await put({ name: 'Home Cinema', accent: '#ff6600', description: null });
+    await put({ name: null, accent: '#ff6600', description: null });
+
+    expect(renamed.mock.calls).toEqual([['Home Cinema'], [null]]);
   });
 
   it('serves a logo once one is uploaded, to anybody', async () => {

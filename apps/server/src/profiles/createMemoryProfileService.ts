@@ -68,6 +68,7 @@ const createMemoryProfileService = (
       discordPresence: DEFAULT_DISCORD_PRESENCE,
       prefersBestCopy: false,
       showsSeasonalRows: true,
+      skipsIntros: false,
       language: null,
       isOwner: listFor(userId).length === 0,
       hasPin: false,
@@ -122,6 +123,7 @@ const createMemoryProfileService = (
         discordPresence: request.discordPresence ?? held.profile.discordPresence,
         prefersBestCopy: request.prefersBestCopy ?? held.profile.prefersBestCopy,
         showsSeasonalRows: request.showsSeasonalRows ?? held.profile.showsSeasonalRows,
+        skipsIntros: request.skipsIntros ?? held.profile.skipsIntros,
         language: request.language === undefined ? held.profile.language : request.language,
         updatedAt: stamp(),
       };

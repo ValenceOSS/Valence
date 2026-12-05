@@ -20,6 +20,8 @@ import type { SelectFieldProps } from './SelectField.types';
  * @param size - How tall the field stands, to sit level with what is beside it.
  * @param isLabelHidden - Whether the label is only read out, for a field whose purpose is plain.
  * @param isDisabled - Whether the choice cannot be changed, such as where it is locked.
+ * @param showsDetail - Whether the field shows what the menu says beside the one taken, after its
+ *   name and quieter, cut short where there is no room, for a choice whose detail is what it is.
  * @param className - Extra classes for the caller's own layout.
  */
 const SelectField = ({
@@ -33,9 +35,11 @@ const SelectField = ({
   size = 'md',
   isLabelHidden = false,
   isDisabled = false,
+  showsDetail = false,
   className,
 }: SelectFieldProps) => {
   const labelId = useId();
+  const taken = options.find((option) => option.id === value);
 
   return (
     <div data-slot="field" className={cn('flex min-w-0 flex-col gap-2', className)}>
@@ -51,8 +55,13 @@ const SelectField = ({
         groups={[{ name: label, selectedId: value, onSelect, options }]}
         trigger={
           <>
-            <span className="truncate">
-              {options.find((option) => option.id === value)?.label ?? placeholder}
+            <span className="flex min-w-0 flex-1 items-baseline gap-3">
+              <span className="truncate">{taken?.label ?? placeholder}</span>
+              {showsDetail && taken?.detail !== undefined ? (
+                <span className="min-w-0 flex-1 truncate text-end text-[0.8125rem] text-text-muted">
+                  {taken.detail}
+                </span>
+              ) : null}
             </span>
             <Icon of={ChevronsUpDownIcon} size={15} tone="muted" className="shrink-0" />
           </>

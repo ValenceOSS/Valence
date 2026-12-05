@@ -199,6 +199,7 @@ const toBook = (
   hasText: chapterCount > heardCount,
   hasAudio: heardCount > 0,
   series: row.seriesName === null ? null : { name: row.seriesName, position: row.seriesPosition },
+  narrators: namesIn(JsonValueSchema.catch(null).parse(row.narrators ?? null)),
   addedAt: row.addedAt.toISOString(),
   updatedAt: row.updatedAt.toISOString(),
 });

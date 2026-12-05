@@ -226,7 +226,7 @@ const ValenceShell = () => {
           ...(stock.shows ? (['shows'] as const) : []),
           ...(hasLive ? (['live'] as const) : []),
           ...(stock.books ? (['read'] as const) : []),
-          ...(stock.music ? (['music'] as const) : []),
+          ...(stock.music || stock.audiobooks ? (['music'] as const) : []),
         ];
 
   const inspecting = place.inspecting === null ? null : (known.get(place.inspecting) ?? null);

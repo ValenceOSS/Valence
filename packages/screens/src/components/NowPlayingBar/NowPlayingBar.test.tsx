@@ -13,7 +13,11 @@ import { NowPlayingBar } from './NowPlayingBar';
 
 const favourites = vi.hoisted(() => ({ fetchFavourites: vi.fn(), setFavourite: vi.fn() }));
 
-const devices = vi.hoisted(() => ({ fetchMusicDevices: vi.fn() }));
+const devices = vi.hoisted(() => ({
+  fetchMusicDevices: vi.fn(),
+  reportNowPlaying: vi.fn(),
+  sendMusicCommand: vi.fn(),
+}));
 
 vi.mock('@ValenceClient/library/fetchFavourites', () => favourites);
 
@@ -109,7 +113,7 @@ describe('NowPlayingBar', () => {
     expect(music.player.pause).toHaveBeenCalled();
   });
 
-  it('takes somebody to the music page from the corner', async () => {
+  it('takes somebody to the audio pages from the corner', async () => {
     const actor = userEvent.setup();
 
     window.history.pushState(null, '', '/');
@@ -118,7 +122,7 @@ describe('NowPlayingBar', () => {
 
     await actor.click(screen.getByRole('button', { name: 'Open Track 1' }));
 
-    expect(window.location.pathname).toBe('/music');
+    expect(window.location.pathname).toBe('/audio');
   });
 
   it('carries the lyrics, queue and devices in a menu for a screen with no room for their buttons', async () => {

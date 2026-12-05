@@ -3,8 +3,8 @@ import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
 
 /**
  * The Requests views there is something to ask for in: Movies where a library takes films, Shows
- * where one takes series, Music where one takes artists or albums, Books where one takes books,
- * and Discover and your own requests always.
+ * where one takes series, Books where one takes books, and Discover and your own requests always.
+ * Music is discovered in the music section rather than here.
  *
  * @param kinds - The kinds that can be asked for.
  * @returns The views, in their order.
@@ -16,8 +16,6 @@ const requestsViewsFor = (kinds: ReadonlySet<MediaRequestKind>) =>
         return kinds.has('film');
       case 'series:popular':
         return kinds.has('series');
-      case 'music':
-        return kinds.has('artist') || kinds.has('album');
       case 'books':
         return kinds.has('book');
       case 'discover':

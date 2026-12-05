@@ -28,6 +28,7 @@ const faceBeforeAnyProfile = (
   discordPresence: DEFAULT_DISCORD_PRESENCE,
   prefersBestCopy: false,
   showsSeasonalRows: true,
+  skipsIntros: false,
   language: null,
   isOwner: true,
   hasPin: false,

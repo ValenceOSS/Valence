@@ -17,6 +17,7 @@ import {
 } from 'drizzle-orm/mysql-core';
 import type { AnyMySqlColumn } from 'drizzle-orm/mysql-core';
 import type { Said } from '@ValenceI18n/SaidSchema';
+import type { XtreamSettings } from '@ValenceServer/live/XtreamSettings';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
 import type { SongRules, TitleRules } from '@ValenceContracts/schemas/SmartRules';
 import type { Avatar, PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
@@ -241,6 +242,7 @@ const viewerProfile = mysqlTable(
     discordPresence: jsonColumn('discordPresence').$type<DiscordPresence>(),
     prefersBestCopy: boolean('prefersBestCopy').notNull().default(false),
     showsSeasonalRows: boolean('showsSeasonalRows').notNull().default(true),
+    skipsIntros: boolean('skipsIntros').notNull().default(false),
     language: varchar('language', { length: 16 }),
     isOwner: boolean('isOwner').notNull().default(false),
     pinHash: mediumtext('pinHash'),
@@ -777,11 +779,11 @@ const mediaSegment = mysqlTable(
     kind: varchar('kind', { length: 64 }).notNull(),
     startSeconds: float('startSeconds').notNull(),
     endSeconds: float('endSeconds').notNull(),
-    source: mediumtext('source').notNull(),
+    source: varchar('source', { length: 32 }).notNull(),
     createdAt: momentNow('createdAt').notNull(),
   },
   (table) => [
-    uniqueIndex('media_segment_kind_idx').on(table.mediaItemId, table.kind),
+    uniqueIndex('media_segment_kind_source_idx').on(table.mediaItemId, table.kind, table.source),
     index('media_segment_item_idx').on(table.mediaItemId),
   ],
 );
@@ -2388,6 +2390,7 @@ const liveSource = mysqlTable('live_source', {
   channelCount: int('channelCount').notNull().default(0),
   refreshedAt: moment('refreshedAt'),
   problem: jsonColumn('problem').$type<Said>(),
+  xtream: jsonColumn('xtream').$type<XtreamSettings>(),
   createdAt: momentNow('createdAt').notNull(),
 });
 
@@ -2410,6 +2413,8 @@ const liveChannel = mysqlTable(
     health: varchar('health', { length: 16 }),
     route: varchar('route', { length: 16 }),
     checkedAt: moment('checkedAt'),
+    adult: boolean('adult').notNull().default(false),
+    archiveDays: int('archiveDays'),
   },
   (table) => [index('live_channel_source_idx').on(table.sourceId, table.position)],
 );
@@ -2449,7 +2454,119 @@ const liveFavourite = mysqlTable(
   (table) => [primaryKey({ columns: [table.profileId, table.channelId] })],
 );
 
+const radioStation = mysqlTable(
+  'radio_station',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    stationKey: varchar('stationKey', { length: 255 }).notNull(),
+    name: mediumtext('name').notNull(),
+    streamUrl: mediumtext('streamUrl').notNull(),
+    logoUrl: mediumtext('logoUrl'),
+    country: varchar('country', { length: 255 }),
+    tags: mediumtext('tags').notNull(),
+    isFavourite: boolean('isFavourite').notNull().default(false),
+    isOwn: boolean('isOwn').notNull().default(false),
+    playedAt: moment('playedAt'),
+    keptAt: momentNow('keptAt').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.stationKey] }),
+    index('radio_station_played_idx').on(table.profileId, table.playedAt),
+  ],
+);
+
+const podcastFollow = mysqlTable(
+  'podcast_follow',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    showKey: varchar('showKey', { length: 255 }).notNull(),
+    feedUrl: mediumtext('feedUrl').notNull(),
+    title: mediumtext('title').notNull(),
+    author: mediumtext('author'),
+    artworkUrl: mediumtext('artworkUrl'),
+    followedAt: momentNow('followedAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.showKey] })],
+);
+
+const podcastProgress = mysqlTable(
+  'podcast_progress',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    episodeKey: varchar('episodeKey', { length: 255 }).notNull(),
+    showKey: varchar('showKey', { length: 255 }).notNull(),
+    positionSeconds: int('positionSeconds').notNull().default(0),
+    durationSeconds: int('durationSeconds').notNull().default(0),
+    isFinished: boolean('isFinished').notNull().default(false),
+    updatedAt: momentNow('updatedAt').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.episodeKey] }),
+    index('podcast_progress_show_idx').on(table.profileId, table.showKey),
+  ],
+);
+
+const playlistImport = mysqlTable('playlist_import', {
+  playlistId: identifier('playlistId')
+    .primaryKey()
+    .references(() => playlist.id, { onDelete: 'cascade' }),
+  source: mediumtext('source').notNull(),
+  syncedAt: momentNow('syncedAt').notNull(),
+});
+
+const audiobookFollow = mysqlTable(
+  'audiobook_follow',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    kind: varchar('kind', { length: 32 }).notNull(),
+    key: varchar('key', { length: 255 }).notNull(),
+    name: mediumtext('name').notNull(),
+    followedAt: momentNow('followedAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.kind, table.key] })],
+);
+
+const audiobookHidden = mysqlTable(
+  'audiobook_hidden',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    kind: varchar('kind', { length: 32 }).notNull(),
+    key: varchar('key', { length: 255 }).notNull(),
+    name: mediumtext('name').notNull(),
+    hiddenAt: momentNow('hiddenAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.kind, table.key] })],
+);
+
+const audiobookSeriesSeen = mysqlTable(
+  'audiobook_series_seen',
+  {
+    seriesAsin: varchar('seriesAsin', { length: 64 }).notNull(),
+    asin: varchar('asin', { length: 64 }).notNull(),
+    releaseDate: varchar('releaseDate', { length: 32 }),
+    seenAt: momentNow('seenAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.seriesAsin, table.asin] })],
+);
+
 export {
+  audiobookFollow,
+  audiobookHidden,
+  audiobookSeriesSeen,
+  playlistImport,
+  radioStation,
+  podcastFollow,
+  podcastProgress,
   streamedChoice,
   sessionProfile,
   apiKeyProfile,

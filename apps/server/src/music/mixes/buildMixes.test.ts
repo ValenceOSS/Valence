@@ -9,6 +9,7 @@ const NOW = 1_800_000_000_000;
 const songsBy = (artist: string, genre: string, year: number, count: number): CatalogueSong[] =>
   Array.from({ length: count }, (_, at) => ({
     id: `${artist}-${at.toString()}`,
+    title: `${artist} song ${at.toString()}`,
     albumId: `${artist}-album`,
     hasArtwork: true,
     year,

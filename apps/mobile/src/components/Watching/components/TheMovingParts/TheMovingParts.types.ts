@@ -5,6 +5,7 @@ import type { CaptionStyle } from '@ValenceClient/playback/captionStyle';
 import type { TheControlsProps } from '@ValenceMobile/components/Watching/components/TheControls/TheControls.types';
 import type { ABox } from '@ValenceMobile/components/Watching/howBigToDrawIt';
 import type { AFrame } from '@ValenceMobile/components/Watching/fittedTo';
+import type { PartyPlayback } from '@ValenceClient/party/PartyPlayback';
 
 type TheMovingPartsProps = {
   player: VideoPlayer;
@@ -23,6 +24,12 @@ type TheMovingPartsProps = {
     onPlay: () => void;
   } | null;
   castAt?: number | null;
+  intros: {
+    mediaId: string;
+    opensAt: number;
+    isOn: boolean;
+    party: Pick<PartyPlayback, 'isHost'> | undefined;
+  };
   controls: Omit<TheControlsProps, 'at' | 'runsFor' | 'buffered' | 'onSeek' | 'segments'>;
 };
 

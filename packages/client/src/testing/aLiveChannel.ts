@@ -18,6 +18,8 @@ const aLiveChannel = (overrides: Partial<LiveChannel> = {}): LiveChannel => ({
   hasLogo: false,
   isFavourite: false,
   isEmbedded: false,
+  isAdult: false,
+  archiveDays: null,
   ...overrides,
 });
 

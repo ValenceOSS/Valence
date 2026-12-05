@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Reanimated, { FadeInDown, FadeOut, LinearTransition } from 'react-native-reanimated';
 import { describeTheBuild } from '@ValenceClient/about/describeTheBuild';
 import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
 import { ALoginMark } from '@ValenceMobile/components/ALoginMark/ALoginMark';
@@ -11,12 +12,18 @@ import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { TextField } from '@ValenceMobile/components/TextField/TextField';
 import { AServerChoice } from '@ValenceMobile/components/WhereIsYourValence/components/AServerChoice/AServerChoice';
 import { recentServerAddresses } from '@ValenceClient/session/serverAddress';
+import { useServerBrands } from '@ValenceClient/session/useServerBrands';
+import { useServerBackdrops } from '@ValenceClient/session/useServerBackdrops';
+import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
+import { nameTheChosenServer } from '@ValenceClient/session/nameTheChosenServer';
 import { useNearbyValences } from '@ValenceMobile/hooks/useNearbyValences';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { theAddressesToTry } from '@ValenceMobile/platform/theAddressesToTry';
 import { whicheverAnswers } from '@ValenceMobile/platform/whicheverAnswers';
 import type { WhereIsYourValenceProps } from './WhereIsYourValence.types';
 import { say } from '@ValenceI18n/say';
+
+const SETTLES = LinearTransition.springify();
 
 const NOT_THERE = say('phone.whereIsYourValence.nothingAnsweredAtThatAddress');
 
@@ -41,7 +48,13 @@ const styles = StyleSheet.create({
  * mark, the question and the field rising in, and what this phone's copy of Valence is at the foot.
  * Any Valence announcing itself on the network is offered above the field, as the desktop offers
  * them, so nobody on the same network as their server has to type anything, and so is every server
- * this phone has used before — each tried before it is kept, since it may have moved or gone.
+ * this phone has used before — each tried before it is kept, since it may have moved or gone — by
+ * the name it was heard by on the network, or the brand it shows where it was typed in, with its
+ * address beneath.
+ *
+ * Where there are servers to choose from, the field waits behind Another address, since most people
+ * pick one; where there are none, or an address is already in the field or did not answer, it is
+ * shown as it is.
  *
  * @param onChosen - Told the address that answered.
  * @param refusal - Why the last address did not answer, where one did not.
@@ -50,6 +63,7 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
   const [typed, setTyped] = useState('');
   const [isTrying, setIsTrying] = useState(false);
   const [nothingThere, setNothingThere] = useState<string | null>(null);
+  const [isTyping, setIsTyping] = useState(false);
   const build = describeTheBuild(theBuildInfo(), null);
   const nearby = useNearbyValences();
   const isFirst = useIsTheFirstMark();
@@ -57,6 +71,14 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
   const [recent] = useState(recentServerAddresses);
   const offered = new Set(nearby.map((one) => one.address));
   const usedBefore = recent.filter((address) => !offered.has(address));
+  const hasChoices = offered.size > 0 || usedBefore.length > 0;
+  const { names, brands } = useServerBrands([...offered, ...usedBefore]);
+  const backdrops = useServerBackdrops([...offered, ...usedBefore]);
+
+  const choose = (address: string) => {
+    nameTheChosenServer(address, nearby);
+    onChosen(address);
+  };
 
   const tryIt = (address: string = typed) => {
     const candidates = theAddressesToTry(address);
@@ -77,7 +99,7 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
         return;
       }
 
-      onChosen(answered);
+      choose(answered);
     });
   };
 
@@ -96,16 +118,13 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
             ),
           })}
     >
-      <View style={styles.whole}>
+      <Reanimated.View style={styles.whole} layout={SETTLES}>
         <ALoginMark high={MARK_HIGH} isIntroducing={isFirst} settlesAfter={INTRODUCED_AFTER} />
 
         <ARising after={after} turn={1}>
           <View style={styles.said}>
             <Words size="title" isCentred>
               {say('phone.whereIsYourValence.whereIsYourValence')}
-            </Words>
-            <Words tone="muted" isCentred>
-              {say('phone.whereIsYourValence.theAddressYouOpenItOn')}
             </Words>
           </View>
         </ARising>
@@ -120,9 +139,11 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
               {nearby.map((found) => (
                 <AServerChoice
                   key={found.address}
-                  name={found.name}
+                  name={nameWithoutItsPort(found.name, found.address)}
                   address={found.address}
-                  onChoose={onChosen}
+                  logo={brands.get(found.address)?.logo ?? null}
+                  backdrop={backdrops.get(found.address) ?? null}
+                  onChoose={choose}
                 />
               ))}
             </View>
@@ -139,8 +160,14 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
               {usedBefore.map((address) => (
                 <AServerChoice
                   key={address}
-                  name={address.replace(/^https?:\/\//u, '')}
+                  name={
+                    names.has(address)
+                      ? (names.get(address) ?? say('common.valence'))
+                      : address.replace(/^https?:\/\//u, '')
+                  }
                   address={address}
+                  logo={brands.get(address)?.logo ?? null}
+                  backdrop={backdrops.get(address) ?? null}
                   onChoose={(chosen) => {
                     setTyped(chosen);
                     tryIt(chosen);
@@ -152,35 +179,58 @@ const WhereIsYourValence = ({ onChosen, refusal = null }: WhereIsYourValenceProp
         )}
 
         <ARising after={after} turn={4} stretches>
-          <View style={styles.asking}>
-            <TextField
-              label={say('common.serverAddress')}
-              value={typed}
-              onValueChange={setTyped}
-              placeholder="valence.example.com"
-              keyboard="url"
-              onSubmit={() => {
-                tryIt();
-              }}
-            />
-
-            {nothingThere === null && refusal === null ? null : (
-              <Words tone="danger">{nothingThere ?? refusal}</Words>
-            )}
-
-            <Button
-              tone="bold"
-              isBusy={isTrying}
-              isDisabled={typed.trim() === ''}
-              onPress={() => {
-                tryIt();
-              }}
+          {isTyping || !hasChoices || typed !== '' || nothingThere !== null || refusal !== null ? (
+            <Reanimated.View
+              key="box"
+              style={styles.asking}
+              entering={FadeInDown.springify()}
+              exiting={FadeOut}
             >
-              {say('common.connect')}
-            </Button>
-          </View>
+              <TextField
+                label={say('common.serverAddress')}
+                value={typed}
+                onValueChange={(value) => {
+                  setTyped(value);
+                  setIsTyping(true);
+                }}
+                placeholder="valence.example.com"
+                keyboard="url"
+                hasFocusOnMount={isTyping}
+                hint={say('common.theAddressYouWouldOpenIn')}
+                onSubmit={() => {
+                  tryIt();
+                }}
+              />
+
+              {nothingThere === null && refusal === null ? null : (
+                <Words tone="danger">{nothingThere ?? refusal}</Words>
+              )}
+
+              <Button
+                tone="bold"
+                isBusy={isTrying}
+                isDisabled={typed.trim() === ''}
+                onPress={() => {
+                  tryIt();
+                }}
+              >
+                {say('common.connect')}
+              </Button>
+            </Reanimated.View>
+          ) : (
+            <Reanimated.View key="another" exiting={FadeOut}>
+              <Button
+                tone="quiet"
+                onPress={() => {
+                  setIsTyping(true);
+                }}
+              >
+                {say('common.anotherAddress')}
+              </Button>
+            </Reanimated.View>
+          )}
         </ARising>
-      </View>
+      </Reanimated.View>
     </Screen>
   );
 };

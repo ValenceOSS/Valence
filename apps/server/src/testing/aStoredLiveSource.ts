@@ -17,6 +17,7 @@ const aStoredLiveSource = (overrides: Partial<StoredLiveSource> = {}): StoredLiv
   channelCount: 1,
   refreshedAt: null,
   problem: null,
+  xtream: null,
   createdAt: new Date('2026-11-04T12:00:00.000Z'),
   ...overrides,
 });

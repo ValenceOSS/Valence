@@ -96,14 +96,19 @@ const sendGuide = async (response: ServerResponse): Promise<void> => {
 };
 
 /**
- * Plays a channel for as long as its reader stays, holding one of the account's streams open while
- * it does.
+ * Plays a channel for as long as its reader stays, or a recording of it to its end, holding one of
+ * the account's streams open while it does.
  *
  * @param stream - The channel.
  * @param response - Where to send it.
+ * @param catchUp - Where a recording starts and how long it runs, or nothing for the live channel.
  */
-const sendChannel = (stream: FakeXtreamStream, response: ServerResponse): void => {
-  const child = spawn(ffmpeg, channelPictureArguments(stream.name), {
+const sendChannel = (
+  stream: FakeXtreamStream,
+  response: ServerResponse,
+  catchUp: { from: string; minutes: number } | null,
+): void => {
+  const child = spawn(ffmpeg, channelPictureArguments(stream.name, catchUp), {
     stdio: ['ignore', 'pipe', 'ignore'],
   });
   let closed = false;
@@ -207,7 +212,7 @@ const answer = async (request: IncomingMessage, response: ServerResponse): Promi
         tokens.delete(answered.token);
       }
 
-      sendChannel(answered.stream, response);
+      sendChannel(answered.stream, response, answered.catchUp);
 
       return;
     case 'refused':

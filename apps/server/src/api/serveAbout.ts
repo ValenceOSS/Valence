@@ -31,6 +31,7 @@ const serveAbout = (app: OpenAPIHono, context: AppContext): void => {
         features: [...SERVER_FEATURES],
         ...(demoAccounts.length > 0 ? { isDemo: true } : {}),
         ...(closedApps.length > 0 ? { closedApps } : {}),
+        ...(saved.showsCalendar ? { showsCalendar: true } : {}),
       },
       200,
     );

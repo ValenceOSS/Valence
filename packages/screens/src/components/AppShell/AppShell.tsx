@@ -1,8 +1,11 @@
+import { aboutQueries } from '@ValenceClient/query/aboutQueries';
+import { useQuery } from '@tanstack/react-query';
 import { Icon } from '@ValenceUI/Icon';
 import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
 import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
 import {
   BookOpen as BookOpenIcon,
+  Headphones as HeadphonesIcon,
   Broadcast as BroadcastIcon,
   Calendar as CalendarIcon,
   CircleUser as CircleUserIcon,
@@ -11,12 +14,12 @@ import {
   Flame as FlameIcon,
   Heart as HeartIcon,
   Home as HomeIcon,
-  MusicNote as MusicNoteIcon,
   Search as SearchIcon,
   Tv as TvIcon,
 } from '@keyline-icons/react/duotone';
 import {
   BookOpen as BookOpenFilledIcon,
+  Headphones as HeadphonesFilledIcon,
   Broadcast as BroadcastFilledIcon,
   Calendar as CalendarFilledIcon,
   CircleUser as CircleUserFilledIcon,
@@ -34,7 +37,6 @@ import {
   LogOut as LogOutFilledIcon,
   UserCog as UserCogFilledIcon,
   Users as UsersFilledIcon,
-  MusicNote as MusicNoteFilledIcon,
   CircleQuestion as CircleQuestionFilledIcon,
   Search as SearchFilledIcon,
   Settings as SettingsFilledIcon,
@@ -112,6 +114,7 @@ const SURPRISE_LABELS: Record<LibraryKind, string> = {
   anime: say('screens.appShell.someAnime'),
   music: say('screens.appShell.somethingToListenTo'),
   books: say('screens.appShell.somethingToRead'),
+  audiobooks: say('screens.appShell.somethingToListenTo'),
 };
 
 const SECTION_ICONS: Record<ShellSection, ReactNode> = {
@@ -122,7 +125,7 @@ const SECTION_ICONS: Record<ShellSection, ReactNode> = {
   new: <Icon of={FlameIcon} size={18} />,
   favourites: <Icon of={HeartIcon} size={18} />,
   read: <Icon of={BookOpenIcon} size={18} />,
-  music: <Icon of={MusicNoteIcon} size={18} />,
+  music: <Icon of={HeadphonesIcon} size={18} />,
   requests: <Icon of={CompassIcon} size={18} />,
   calendar: <Icon of={CalendarIcon} size={18} />,
   search: <Icon of={SearchIcon} size={18} />,
@@ -137,7 +140,7 @@ const ACTIVE_SECTION_ICONS: Record<ShellSection, ReactNode> = {
   new: <Icon of={FlameFilledIcon} size={18} />,
   favourites: <Icon of={HeartFilledIcon} size={18} />,
   read: <Icon of={BookOpenFilledIcon} size={18} />,
-  music: <Icon of={MusicNoteFilledIcon} size={18} />,
+  music: <Icon of={HeadphonesFilledIcon} size={18} />,
   requests: <Icon of={CompassFilledIcon} size={18} />,
   calendar: <Icon of={CalendarFilledIcon} size={18} />,
   search: <Icon of={SearchFilledIcon} size={18} />,
@@ -167,7 +170,7 @@ const SECTION_LABELS: Record<ShellSection, string> = {
   new: say('common.newPopular'),
   favourites: say('common.favourites'),
   read: say('common.books'),
-  music: say('common.music'),
+  music: say('common.audio'),
   requests: say('common.discover'),
   calendar: say('common.calendar'),
   search: say('common.search'),
@@ -221,7 +224,8 @@ const SECTION_LABELS: Record<ShellSection, string> = {
  *   in the bar is offered only where there is something to find there — an empty library is not a
  *   place to go — and every place is offered until the answer arrives, rather than places
  *   appearing one by one as it does.
- * @param mayRequest - Whether this viewer may ask for things, which is when Discover and the release
+ * @param mayRequest - Whether this viewer may ask for things, which is when Discover and — where an
+ *   administrator has turned it on — the release
  *   calendar are offered at all.
  * @param onOpenFavourites - Told to show what this viewer has kept, from the account menu.
  * @param onOpenMyRequests - Told to show what this viewer has asked for, from the account menu.
@@ -294,11 +298,13 @@ const AppShell = ({
   const [desktopApp] = useState(desktopAppOffer);
 
   const kinds = libraryKinds ?? [];
+  const showsCalendar = useQuery(aboutQueries.server()).data?.showsCalendar === true;
 
   const places = BROWSE_SECTIONS.filter(
     (id) =>
       (stocked === undefined || !STOCKED_ONLY.has(id) || stocked.includes(id)) &&
-      ((id !== 'requests' && id !== 'calendar') || mayRequest),
+      ((id !== 'requests' && id !== 'calendar') || mayRequest) &&
+      (id !== 'calendar' || showsCalendar),
   );
 
   const hrefOf = useHrefOf();

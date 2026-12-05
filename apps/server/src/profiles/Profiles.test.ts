@@ -42,6 +42,10 @@ const SeasonalRowsListSchema = z.object({
   profiles: z.array(z.object({ showsSeasonalRows: z.boolean() })),
 });
 
+const SkipsIntrosListSchema = z.object({
+  profiles: z.array(z.object({ skipsIntros: z.boolean() })),
+});
+
 const DiscordPresenceListSchema = z.object({
   profiles: z.array(z.object({ discordPresence: DiscordPresenceSchema })),
 });
@@ -224,6 +228,47 @@ describe('profiles over HTTP', () => {
 
     expect(response.status).toBe(204);
     expect(await listed()).toBe(false);
+  });
+
+  it('watches intros until somebody chooses to skip them, and remembers that', async () => {
+    const { app, auth } = build();
+    const cookie = await signUpForTest(app, auth, CREDENTIALS);
+    const [profile] = await read(app, cookie);
+    const listed = async () =>
+      SkipsIntrosListSchema.parse(
+        await (
+          await app.request(`${BASE}/api/profiles`, { headers: { cookie, origin: BASE } })
+        ).json(),
+      ).profiles[0]?.skipsIntros;
+
+    expect(await listed()).toBe(false);
+
+    const response = await app.request(`${BASE}/api/profiles/${profile?.id ?? ''}`, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', cookie, origin: BASE },
+      body: JSON.stringify({
+        name: profile?.name ?? '',
+        colour: '#3a8ee8',
+        skipsIntros: true,
+      }),
+    });
+
+    expect(response.status).toBe(204);
+    expect(await listed()).toBe(true);
+  });
+
+  it('turns away a choice about intros that is not yes or no', async () => {
+    const { app, auth } = build();
+    const cookie = await signUpForTest(app, auth, CREDENTIALS);
+    const [profile] = await read(app, cookie);
+
+    const response = await app.request(`${BASE}/api/profiles/${profile?.id ?? ''}`, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', cookie, origin: BASE },
+      body: JSON.stringify({ name: profile?.name ?? '', colour: '#3a8ee8', skipsIntros: 'yes' }),
+    });
+
+    expect(response.status).toBe(400);
   });
 
   it('remembers how somebody wants to look on Discord', async () => {
@@ -796,6 +841,7 @@ describe('giving a profile an account of its own', () => {
       discordPresence: DEFAULT_DISCORD_PRESENCE,
       prefersBestCopy: false,
       showsSeasonalRows: true,
+      skipsIntros: false,
       language: null,
       isOwner: true,
       hasPin: false,

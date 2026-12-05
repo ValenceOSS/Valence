@@ -1,12 +1,17 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ListFilter as ListFilterIcon, Plus as PlusIcon } from '@keyline-icons/react';
+import {
+  Download as ImportIcon,
+  ListFilter as ListFilterIcon,
+  Plus as PlusIcon,
+} from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { Skeleton } from '@ValenceUI/Skeleton';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { PlaylistDialog } from '@ValenceScreens/components/PlaylistDialog/PlaylistDialog';
+import { ImportPlaylistDialog } from '@ValenceScreens/components/ImportPlaylistDialog/ImportPlaylistDialog';
 import { PlaylistShelf } from '@ValenceScreens/components/PlaylistShelf/PlaylistShelf';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
@@ -21,6 +26,7 @@ import { say } from '@ValenceI18n/say';
  */
 const PlaylistsView = () => {
   const [making, setMaking] = useState<'byHand' | 'smart' | null>(null);
+  const [isImporting, setIsImporting] = useState(false);
   const canMakeSmart = useServerHas('library.smartLists') === true;
   const playlists = useQuery(musicQueries.playlists());
   const liked = useLikedSongsTile();
@@ -71,6 +77,17 @@ const PlaylistsView = () => {
                     {say('common.newSmartPlaylist')}
                   </Button>
                 ) : null}
+
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    setIsImporting(true);
+                  }}
+                >
+                  <Icon of={ImportIcon} size={16} />
+                  {say('screens.playlistImport.importAPlaylist')}
+                </Button>
               </div>
             }
           />
@@ -86,6 +103,16 @@ const PlaylistsView = () => {
           setMaking(null);
         }}
         onSaved={(playlistId) => {
+          open({ kind: 'playlist', id: playlistId });
+        }}
+      />
+
+      <ImportPlaylistDialog
+        isOpen={isImporting}
+        onClose={() => {
+          setIsImporting(false);
+        }}
+        onImported={(playlistId) => {
           open({ kind: 'playlist', id: playlistId });
         }}
       />

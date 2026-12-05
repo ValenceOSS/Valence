@@ -38,6 +38,8 @@ const useAudiobookPlayer = (
       drawn.isPlaying !== now.isPlaying ||
       drawn.isLoading !== now.isLoading ||
       drawn.speed !== now.speed ||
+      drawn.volume !== now.volume ||
+      drawn.isMuted !== now.isMuted ||
       drawn.sleep !== now.sleep ||
       drawn.problem !== now.problem
     ) {

@@ -138,20 +138,38 @@ describe('MusicLibrary', () => {
     expect(screen.getByRole('button', { name: /Even In Arcadia/ })).toBeInTheDocument();
   });
 
-  it('opens the search', async () => {
+  it('opens every song, the podcasts and the radio', async () => {
     renderInAnAddress(<MusicLibrary />);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Search' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Songs' }));
 
-    expect(window.location.search).toContain('listen=search');
+    expect(window.location.search).toContain('listen=songs');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Podcasts' }));
+
+    expect(window.location.search).toContain('listen=podcasts');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Radio' }));
+
+    expect(window.location.search).toContain('listen=radio');
   });
 
   it('opens a new playlist', async () => {
     renderInAnAddress(<MusicLibrary />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Create' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'New playlist' }));
 
     expect(await screen.findByRole('dialog', { name: 'New playlist' })).toBeInTheDocument();
+  });
+
+  it('opens the importer from the same menu', async () => {
+    renderInAnAddress(<MusicLibrary />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Create' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: /Import/ }));
+
+    expect(await screen.findByRole('dialog', { name: /Import/ })).toBeInTheDocument();
   });
 
   it('offers a smart playlist beside one made by hand, where the server can make one', async () => {

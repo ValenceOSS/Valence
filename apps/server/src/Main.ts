@@ -1,4 +1,67 @@
 import { z } from '@hono/zod-openapi';
+import type { AudibleMarket } from '@ValenceServer/books/discover/audibleMarketOf';
+import { audibleMarketOf } from '@ValenceServer/books/discover/audibleMarketOf';
+import { checkFollowedSeries } from '@ValenceServer/books/discover/checkFollowedSeries';
+import { createDatabaseAudiobookPreferenceStore } from '@ValenceServer/books/discover/createDatabaseAudiobookPreferenceStore';
+import { readHardcoverTrending } from '@ValenceServer/books/discover/readHardcoverTrending';
+import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
+import { bookKeyOf } from '@ValenceServer/books/discover/bookKeyOf';
+import { isSameBook } from '@ValenceServer/books/discover/isSameBook';
+import { createAudiobookDiscovery } from '@ValenceServer/books/discover/createAudiobookDiscovery';
+import { readAudibleBooks } from '@ValenceServer/books/discover/readAudibleBooks';
+import { readAudibleSeriesBooks } from '@ValenceServer/books/discover/readAudibleSeriesBooks';
+import { readAudibleSimilar } from '@ValenceServer/books/discover/readAudibleSimilar';
+import type { AudibleBook } from '@ValenceServer/books/discover/AudibleBook';
+import type { AudiobookDiscoveryService } from '@ValenceServer/books/discover/AudiobookDiscoveryService';
+import type { AudiobookDiscovery } from '@ValenceContracts/schemas/AudiobookDiscovery';
+import { createPlaylistImports } from '@ValenceServer/playlists/import/createPlaylistImports';
+import { createDatabasePlaylistImportStore } from '@ValenceServer/playlists/import/createDatabasePlaylistImportStore';
+import { readLastFmTracks } from '@ValenceServer/playlists/import/readLastFmTracks';
+import { readListenBrainzPlaylist } from '@ValenceServer/playlists/import/readListenBrainzPlaylist';
+import { readListenBrainzPlaylists } from '@ValenceServer/playlists/import/readListenBrainzPlaylists';
+import { readPlaylistFile } from '@ValenceServer/playlists/import/readPlaylistFile';
+import { readSpotifyPlaylist } from '@ValenceServer/playlists/import/readSpotifyPlaylist';
+import { readYouTubePlaylist } from '@ValenceServer/playlists/import/readYouTubePlaylist';
+import { createDatabasePodcastStore } from '@ValenceServer/podcasts/createDatabasePodcastStore';
+import { createPodcasts } from '@ValenceServer/podcasts/createPodcasts';
+import {
+  lookupApplePodcast,
+  readApplePodcastChart,
+  searchApplePodcasts,
+} from '@ValenceServer/podcasts/readApplePodcasts';
+import { readPodcastFeed } from '@ValenceServer/podcasts/readPodcastFeed';
+import type { PodcastFeed } from '@ValenceServer/podcasts/readPodcastFeed';
+import type { PodcastShow } from '@ValenceContracts/schemas/Podcast';
+import { createPublicOnlyFetch } from '@ValenceServer/live/createPublicOnlyFetch';
+import { createDatabaseRadioStore } from '@ValenceServer/radio/createDatabaseRadioStore';
+import { createRadioRelay } from '@ValenceServer/radio/createRadioRelay';
+import { readRadioBrowse } from '@ValenceServer/radio/readRadioBrowse';
+import { readRadioBrowser } from '@ValenceServer/radio/readRadioBrowser';
+import type { RadioOptions } from '@ValenceServer/radio/RadioOptions';
+import type { RadioBrowse, RadioStation } from '@ValenceContracts/schemas/RadioStation';
+import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { discographyOf } from '@ValenceServer/music/discography/discographyOf';
+import type { ArtistDiscography } from '@ValenceContracts/schemas/ArtistDiscography';
+import { findNamedOnMusicBrainz } from '@ValenceServer/requests/musicBrainz/findNamedOnMusicBrainz';
+import { APPLE_ID_PREFIX } from '@ValenceServer/requests/apple/APPLE_ID_PREFIX';
+import { createDiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
+import { MusicChartsSchema } from '@ValenceServer/requests/catalogue/MusicChartsSchema';
+import { readAppleChart } from '@ValenceServer/requests/apple/readAppleChart';
+import { readDeezerPlaylistSongs } from '@ValenceServer/music/web/deezer/readDeezerPlaylistSongs';
+import { readLastFmSimilarArtists } from '@ValenceServer/music/web/lastFm/readLastFmSimilarArtists';
+import { findAppleOnMusicBrainz } from '@ValenceServer/requests/apple/findAppleOnMusicBrainz';
+import { readAppleCharts } from '@ValenceServer/requests/apple/readAppleCharts';
+import type { MusicCharts } from '@ValenceServer/requests/catalogue/MusicCharts';
+import { matchFreshReleases } from '@ValenceServer/requests/catalogue/matchFreshReleases';
+import { readFreshReleases } from '@ValenceServer/requests/listenBrainz/readFreshReleases';
+import { buildSuggestedMixes } from '@ValenceServer/music/mixes/buildSuggestedMixes';
+import { findDeezerArtist } from '@ValenceServer/music/web/deezer/findDeezerArtist';
+import { readDeezerAlbumSongs } from '@ValenceServer/music/web/deezer/readDeezerAlbumSongs';
+import { readDeezerRelatedArtists } from '@ValenceServer/music/web/deezer/readDeezerRelatedArtists';
+import { readDeezerTopSongs } from '@ValenceServer/music/web/deezer/readDeezerTopSongs';
+import { findMusicReleases } from '@ValenceServer/requests/catalogue/findMusicReleases';
+import type { FoundRelease } from '@ValenceServer/requests/catalogue/FoundRelease';
+import { findArtistOnMusicBrainz } from '@ValenceServer/music/web/findArtistOnMusicBrainz';
 import { createDatabaseMediaOriginStore } from '@ValenceServer/origins/createDatabaseMediaOriginStore';
 import { createSetupCode } from '@ValenceServer/setup/createSetupCode';
 import { auditExpiry } from '@ValenceServer/audit/auditExpiry';
@@ -33,7 +96,10 @@ import { createSubtitleSweep } from '@ValenceServer/subtitles/finding/createSubt
 import { checkServerVersion } from '@ValenceDatabase/checkServerVersion';
 import { SEERR_DEFAULTS } from '@ValenceContracts/schemas/SeerrLink';
 import { EMAIL_DEFAULTS } from '@ValenceContracts/schemas/EmailSettings';
-import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
+import {
+  DEFAULT_RELEASE_TYPES,
+  RequestCatalogueSchema,
+} from '@ValenceContracts/schemas/MediaRequest';
 import { LINK_SETTINGS_DEFAULTS } from '@ValenceServer/linking/LinkSettings';
 import { PRE_ROLL_DEFAULTS } from '@ValenceContracts/schemas/PreRollSettings';
 import { databaseConnectionOf } from '@ValenceDatabase/databaseConnectionOf';
@@ -299,9 +365,7 @@ import { createDatabaseCatalogueLookup } from '@ValenceServer/requests/catalogue
 import { heldAlbumsOf } from '@ValenceServer/requests/arrivals/heldAlbumsOf';
 import { heldInLibraryOf } from '@ValenceServer/requests/arrivals/heldInLibraryOf';
 import { findOnMusicBrainz } from '@ValenceServer/requests/deezer/findOnMusicBrainz';
-import { readDeezerCharts } from '@ValenceServer/requests/deezer/readDeezerCharts';
 import type { Discovery } from '@ValenceServer/requests/catalogue/Discovery';
-import type { DeezerCharts } from '@ValenceServer/requests/deezer/readDeezerCharts';
 import type { CatalogueStudio } from '@ValenceContracts/schemas/CatalogueTitle';
 import { describeAppleAlbum } from '@ValenceServer/music/web/describeAppleAlbum';
 import type { AppleAlbumDetail } from '@ValenceServer/music/web/describeAppleAlbum';
@@ -370,6 +434,7 @@ import { withRottenTomatoes } from '@ValenceServer/library/withRottenTomatoes';
 import { createCatalogueMetadataProvider } from '@ValenceServer/library/createCatalogueMetadataProvider';
 import { createFilenameMetadataProvider } from '@ValenceServer/library/createFilenameMetadataProvider';
 import { createMediaFileSystem } from '@ValenceServer/library/createMediaFileSystem';
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { createTranscoderClient } from '@ValenceServer/transcoder/TranscoderClient';
 import { createImageCache } from '@ValenceServer/images/createImageCache';
 import { createArtworkNames } from '@ValenceServer/images/createArtworkNames';
@@ -392,6 +457,7 @@ import { createPlaybackSessions } from '@ValenceServer/playback/createPlaybackSe
 import { createDatabaseSegmentService } from '@ValenceServer/segments/createDatabaseSegmentService';
 import { createFingerprintSegmentProvider } from '@ValenceServer/segments/createFingerprintSegmentProvider';
 import { createCreditsSegmentProvider } from '@ValenceServer/segments/createCreditsSegmentProvider';
+import { createChapterSegmentProvider } from '@ValenceServer/segments/createChapterSegmentProvider';
 import { createThreadedAudioMatcher } from '@ValenceServer/segments/createThreadedAudioMatcher';
 import { createSidecarSubtitleService } from '@ValenceServer/subtitles/createSidecarSubtitleService';
 import { createDatabaseProfileService } from '@ValenceServer/profiles/createDatabaseProfileService';
@@ -435,6 +501,7 @@ import {
   FetchLogosJobSchema,
   DETECT_SEGMENTS_JOB,
   DETECTED_CREDITS_MARK,
+  READ_CHAPTERS_MARK,
   DetectSegmentsJobSchema,
   CLEAR_LIBRARY_PARTS_JOB,
   ClearLibraryPartsJobSchema,
@@ -453,6 +520,7 @@ import {
   CHECK_LIVE_CHANNELS_JOB,
   CHECK_REQUESTS_JOB,
   CHECK_DISK_SPACE_JOB,
+  CHECK_FOLLOWED_SERIES_JOB,
   TAKE_BACKUP_JOB,
   SEND_MEDIA_DIGEST_JOB,
   SEND_TELEMETRY_JOB,
@@ -608,6 +676,7 @@ import { isANarrowedKey } from '@ValenceServer/realtime/isANarrowedKey';
 import { isASocketFromHere } from '@ValenceServer/realtime/isASocketFromHere';
 import { isStillSignedIn } from '@ValenceServer/auth/isStillSignedIn';
 import { createBetterAuthApiKeyService } from '@ValenceServer/auth/createBetterAuthApiKeyService';
+import { valenceUserAgent } from '@ValenceCore/network/valenceUserAgent';
 const READS_THE_REQUESTS_CONSOLE_EVERY_MS = 10_000;
 
 const MEASURES_THIS_PROCESS_EVERY_MS = 5_000;
@@ -703,6 +772,7 @@ const settings = createDatabaseSettingsStore({
     certificationRegion: 'GB',
     fetchesCatalogueTrailers: false,
     playsCatalogueTrailers: false,
+    showsCalendar: false,
     usesShortSegments: true,
     playsEpisodesGapless: true,
     requestReleaseTypes: [...DEFAULT_RELEASE_TYPES],
@@ -711,6 +781,9 @@ const settings = createDatabaseSettingsStore({
     audioDbKey: '',
     omdbKey: '',
     fanartKey: '',
+    lastFmKey: '',
+    youTubeKey: '',
+    hardcoverKey: '',
     ownerAccountId: '',
     splashscreenFile: null,
     libraryLocks: {},
@@ -1682,13 +1755,15 @@ const musicArtwork = createMusicArtwork(musicArtworkDir);
 const AUDIO_DB_FREE_KEY = '123';
 
 const musicWeb = createMusicWeb({
-  userAgent: `Valence/${SERVER_VERSION} ( https://github.com/ValenceOSS/Valence )`,
+  userAgent: valenceUserAgent(SERVER_VERSION, true),
   spacingMs: {
     'musicbrainz.org': 1100,
     'coverartarchive.org': 250,
     'www.theaudiodb.com': 2100,
     'lrclib.net': 250,
     'api.deezer.com': 250,
+    'api.listenbrainz.org': 1000,
+    'ws.audioscrobbler.com': 250,
     'openlibrary.org': 1000,
     'covers.openlibrary.org': 250,
     'itunes.apple.com': 3000,
@@ -1699,8 +1774,10 @@ const musicWeb = createMusicWeb({
   },
 });
 
+const musicWebNow = musicWeb.urgent ?? musicWeb;
+
 const askedWeb = createMusicWeb({
-  userAgent: `Valence/${SERVER_VERSION} ( https://github.com/ValenceOSS/Valence )`,
+  userAgent: valenceUserAgent(SERVER_VERSION, true),
   spacingMs: { 'openlibrary.org': 1000, 'covers.openlibrary.org': 250 },
 });
 
@@ -1845,9 +1922,62 @@ const musicPlays = createDatabaseMusicPlays(db);
 
 const PLAY_COUNTS_AFTER_SECONDS = 30;
 
+const musicPlaylists = createDatabasePlaylistService(db, musicLibrary, playlistArtworkDir);
+
 const musicServices: MusicServices = {
   library: musicLibrary,
-  mixes: createMixes({ music: musicLibrary, plays: musicPlays }),
+  mixes: createMixes({
+    music: musicLibrary,
+    plays: musicPlays,
+    onSuggested: (accountId, profileId) => {
+      realtime.publish(
+        'playback',
+        { kind: 'mixesReady', profileId },
+        { kind: 'accounts', accountIds: [accountId] },
+      );
+    },
+    household: async (accountId) =>
+      db
+        .select({ id: viewerProfile.id, name: viewerProfile.name })
+        .from(viewerProfile)
+        .where(eq(viewerProfile.userId, accountId)),
+    suggest: (material) =>
+      buildSuggestedMixes({
+        ...material,
+        sources: {
+          findArtist: (name) => findDeezerArtist(musicWeb, name),
+          related: async (artist) => {
+            const { lastFmKey } = await settings.read();
+
+            return lastFmKey === ''
+              ? (await readDeezerRelatedArtists(musicWeb, artist.id, DEEZER_RELATED)).map(
+                  (one) => one.name,
+                )
+              : readLastFmSimilarArtists(musicWeb, lastFmKey, artist.name, DEEZER_RELATED);
+          },
+          topSongs: (artistId) => readDeezerTopSongs(musicWeb, artistId, DEEZER_TOP_SONGS),
+          albumSongs: (artist, title) => readDeezerAlbumSongs(musicWeb, artist, title),
+          genreSongs: async (appleGenre) => {
+            const country = (await settings.read()).certificationRegion.toLowerCase();
+
+            return (await readAppleChart(musicWeb, country, appleGenre, 'songs')).map((song) => ({
+              title: song.title,
+              artist: song.artist,
+              album: song.album,
+              coverUrl: song.artworkUrl,
+            }));
+          },
+          playlistSongs: (words) => readDeezerPlaylistSongs(musicWeb, words, PLAYLIST_SONGS_READ),
+          newRecords: async () =>
+            (await discovery.musicReleases())
+              .filter((release) => release.isOut)
+              .map((release) => ({
+                artist: release.title.subtitle ?? '',
+                title: release.title.title,
+              })),
+        },
+      }),
+  }),
   stories: createArtistStories(musicWeb),
   corrections: createAlbumCorrections({ store: musicStore, web: musicWeb, artwork: musicArtwork }),
   merges: createArtistMerges({
@@ -1860,7 +1990,37 @@ const musicServices: MusicServices = {
     web: musicWeb,
     readImage: (url) => cataloguePictureCache.read(url),
   }),
-  playlists: createDatabasePlaylistService(db, musicLibrary, playlistArtworkDir),
+  playlists: musicPlaylists,
+  imports: createPlaylistImports({
+    playlists: musicPlaylists,
+    store: createDatabasePlaylistImportStore(db),
+    listenBrainz: (user) => readListenBrainzPlaylists(musicWebNow, user),
+    read: async (source) => {
+      if (source.kind === 'file') {
+        return readPlaylistFile(source.fileName, source.text);
+      }
+
+      if (source.kind === 'listenbrainz') {
+        return readListenBrainzPlaylist(musicWebNow, source.playlistId);
+      }
+
+      if (source.kind === 'spotify') {
+        return readSpotifyPlaylist(musicWebNow, source.url);
+      }
+
+      const { lastFmKey, youTubeKey } = await settings.read();
+
+      if (source.kind === 'youtube') {
+        return youTubeKey === ''
+          ? 'noKey'
+          : readYouTubePlaylist(musicWebNow, youTubeKey, source.url);
+      }
+
+      return lastFmKey === ''
+        ? 'noKey'
+        : readLastFmTracks(musicWebNow, lastFmKey, source.user, source.list);
+    },
+  }),
   devices: createMusicDevices({
     presence,
     onChanged: (accountId) => {
@@ -1925,23 +2085,78 @@ const musicServices: MusicServices = {
   },
 };
 
+const MIXES_MADE_AFTER_MS = 60_000;
+
+const A_DAY_MS = 86_400_000;
+
 /**
- * Finds intros, outros and recaps across a library's already-scanned files by fingerprinting their
- * audio and looking for stretches every episode of a season shares. Runs against what has been
- * scanned rather than as part of a scan, since it compares episodes against each other and so needs
- * them all present.
+ * Makes today's mixes for every profile, so the "Made for" rows and the stations are ready before
+ * anybody opens the audio page rather than made while they wait. Each is made with every locked
+ * library kept out, since what is made is kept for the day whoever asks next.
+ */
+const makeEveryonesMixes = async (): Promise<void> => {
+  const locked = Object.keys(await readLibraryLocks(settings));
+  const profiles = await db
+    .select({ id: viewerProfile.id, accountId: viewerProfile.userId })
+    .from(viewerProfile);
+
+  for (const profile of profiles) {
+    await musicServices.mixes?.prepare({
+      kind: 'account',
+      accountId: profile.accountId,
+      profileId: profile.id,
+      isAdministrator: (await permissions.resolve(profile.accountId)).has(ADMINISTRATOR),
+      ...(locked.length === 0 ? {} : { lockedLibraries: locked }),
+    });
+  }
+};
+
+/**
+ * Makes everyone's mixes now, and again each time a new day's are due.
+ */
+const keepMakingMixes = (): void => {
+  void makeEveryonesMixes()
+    .catch((error: Error) => {
+      log.warn('playback', `making today's mixes failed: ${error.message}`);
+    })
+    .finally(() => {
+      setTimeout(keepMakingMixes, A_DAY_MS - (Date.now() % A_DAY_MS) + MIXES_MADE_AFTER_MS);
+    });
+};
+
+setTimeout(keepMakingMixes, MIXES_MADE_AFTER_MS);
+
+/**
+ * Finds intros, outros and recaps across a library's already-scanned files from their named
+ * chapters and, unless only chapters are asked for, by listening for what each season shares.
  *
  * @param libraryId - The library to work through.
  * @param jobId - The job to report progress against.
+ * @param isChaptersOnly - Whether only the chapters are read, as after a film library's scan.
  */
-const runDetectSegments = async (libraryId: string, jobId: string): Promise<void> => {
+const runDetectSegments = async (
+  libraryId: string,
+  jobId: string,
+  isChaptersOnly: boolean,
+): Promise<void> => {
   const marked = await detectLibrarySegments({
     correlationId: jobId,
     libraryId,
+    chapterProviders: [createChapterSegmentProvider()],
     providers: segmentProviders,
     creditProviders: creditProviders,
+    isChaptersOnly,
     segments: segmentService,
     listCandidates: async (id) => {
+      const chaptersRead = new Set(
+        (
+          await db
+            .select({ mediaId: mediaItemJob.mediaItemId })
+            .from(mediaItemJob)
+            .innerJoin(mediaItem, eq(mediaItem.id, mediaItemJob.mediaItemId))
+            .where(and(eq(mediaItem.libraryId, id), eq(mediaItemJob.kind, READ_CHAPTERS_MARK)))
+        ).map((row) => row.mediaId),
+      );
       const creditsLookedFor = new Set(
         (
           await db
@@ -1983,6 +2198,7 @@ const runDetectSegments = async (libraryId: string, jobId: string): Promise<void
         isExtra: row.extraKind !== null,
         isComplete: row.completedAt !== null,
         isCreditsComplete: creditsLookedFor.has(row.mediaId),
+        isChaptersRead: chaptersRead.has(row.mediaId),
         probe: {
           container: row.container,
           durationSeconds: row.durationSeconds,
@@ -1994,6 +2210,7 @@ const runDetectSegments = async (libraryId: string, jobId: string): Promise<void
         },
       }));
     },
+    markChaptersRead: (mediaId) => markJobComplete(db, mediaId, READ_CHAPTERS_MARK),
     markComplete: (mediaId) => markJobComplete(db, mediaId, DETECT_SEGMENTS_JOB),
     markCreditsComplete: (mediaId) => markJobComplete(db, mediaId, DETECTED_CREDITS_MARK),
     onProblem: (provider, reason) => {
@@ -2106,10 +2323,228 @@ const catalogueSync = createCatalogueSync({
 
 const liveRoutes = createLiveRoutes(env.LIVE_TV_PROXY);
 
+const RADIO_DIRECTORY_KEPT_MS = 60 * 60 * 1000;
+
+const radioFound = createAnswerKeeper<RadioStation[]>(RADIO_DIRECTORY_KEPT_MS);
+
+const radioBrowsed = createAnswerKeeper<RadioBrowse>(24 * RADIO_DIRECTORY_KEPT_MS);
+
+const radio: RadioOptions = {
+  store: createDatabaseRadioStore(db),
+  relay: createRadioRelay({
+    fetcher: createPublicOnlyFetch(fetch),
+    userAgent: `Valence/${SERVER_VERSION} ( https://github.com/ValenceOSS/Valence )`,
+  }),
+  search: (search) =>
+    radioFound.keep(JSON.stringify(search), () => readRadioBrowser(musicWebNow, search)),
+  browse: () => radioBrowsed.keep('browse', () => readRadioBrowse(musicWebNow)),
+};
+
+const AUDIOBOOKS_KEPT_MS = 24 * 60 * 60 * 1000;
+
+const AUDIOBOOK_SHELVES_KEPT_MS = 60 * 60 * 1000;
+
+const AUDIOBOOKS_LISTENED_LOOKED_AT = 100;
+
+const OWNED_AUDIOBOOKS_LOOKED_AT = 5000;
+
+const audibleFound = createAnswerKeeper<AudibleBook | null>(AUDIOBOOKS_KEPT_MS);
+
+const audibleLists = createAnswerKeeper<AudibleBook[]>(AUDIOBOOKS_KEPT_MS);
+
+const audiobookShelves = createAnswerKeeper<AudiobookDiscovery>(AUDIOBOOK_SHELVES_KEPT_MS);
+
+const audiobookRequestKeys = createAnswerKeeper<number | null>(AUDIOBOOKS_KEPT_MS);
+
+const openLibraryAuthors = createAnswerKeeper<OpenLibraryBook[]>(AUDIOBOOKS_KEPT_MS);
+
+const hardcoverTrending =
+  createAnswerKeeper<{ title: string; author: string | null }[]>(AUDIOBOOK_SHELVES_KEPT_MS);
+
+const audiobookPreferences = createDatabaseAudiobookPreferenceStore(db);
+
+/**
+ * Which of Audible's stores this server reads, from the country it is set to.
+ *
+ * @returns The store.
+ */
+const audibleMarket = async (): Promise<AudibleMarket> =>
+  audibleMarketOf((await settings.read()).certificationRegion);
+
+/**
+ * Every book of a series Audible sells, from this server's store, kept for a day.
+ *
+ * @param seriesAsin - The series.
+ * @returns Its books in order.
+ */
+const audibleSeries = async (seriesAsin: string): Promise<AudibleBook[]> => {
+  const market = await audibleMarket();
+
+  return audibleLists.keep(`${market.host}:series:${seriesAsin}`, () =>
+    readAudibleSeriesBooks(musicWeb, market, seriesAsin),
+  );
+};
+
+/**
+ * Finds a book on Audible by its title and author, from this server's store, kept for a day: by the
+ * whole title, then by each part of it either side of a colon, as stores file a book under either.
+ *
+ * @param title - The title.
+ * @param author - Who wrote it, where known.
+ * @returns The book, or null where Audible has none like it.
+ */
+const findOnAudible = async (title: string, author: string | null): Promise<AudibleBook | null> => {
+  const market = await audibleMarket();
+
+  return audibleFound.keep(`${market.host}:find:${bookKeyOf(title, author)}`, async () => {
+    const tries = [
+      ...new Set(
+        [title, ...title.split(':')].map((part) => part.trim()).filter((part) => part !== ''),
+      ),
+    ];
+
+    for (const tried of tries) {
+      const found = await readAudibleBooks(musicWeb, {
+        market,
+        title: tried,
+        ...(author === null ? {} : { author }),
+        limit: 10,
+        order: 'relevance',
+      });
+      const same = found.find((book) =>
+        isSameBook({ title, author }, { title: book.title, author: book.authors[0] }),
+      );
+
+      if (same !== undefined) {
+        return same;
+      }
+    }
+
+    return null;
+  });
+};
+
+/**
+ * Forgets one profile's shelves, so what it just asked for shows the next time they are read.
+ *
+ * @param profileId - The profile.
+ */
+const forgetShelvesOf = (profileId: string): void => {
+  audiobookShelves.forgetWhere((key) => key === profileId);
+};
+
+const audiobookDiscovery: AudiobookDiscoveryService = {
+  discover: (viewer, profileId) =>
+    audiobookShelves.keep(profileId, async () => {
+      const market = await audibleMarket();
+      const { hardcoverKey } = await settings.read();
+      const lists = (key: string, read: () => Promise<AudibleBook[]>) =>
+        audibleLists.keep(`${market.host}:${key}`, read);
+
+      return createAudiobookDiscovery({
+        owned: async () =>
+          (await bookService.find(viewer, { limit: OWNED_AUDIOBOOKS_LOOKED_AT })).filter(
+            (book) => book.hasAudio === true,
+          ),
+        listened: () => bookService.listListening(viewer, profileId, AUDIOBOOKS_LISTENED_LOOKED_AT),
+        preferences: await audiobookPreferences.read(profileId),
+        find: findOnAudible,
+        series: audibleSeries,
+        similar: (asin) =>
+          lists(`similar:${asin}`, () => readAudibleSimilar(musicWeb, market, asin)),
+        byAuthor: (name) =>
+          lists(`author:${name}`, () =>
+            readAudibleBooks(musicWeb, { market, author: name, limit: 40, order: 'relevance' }),
+          ),
+        byNarrator: (name) =>
+          lists(`narrator:${name}`, () =>
+            readAudibleBooks(musicWeb, { market, narrator: name, limit: 40, order: 'relevance' }),
+          ),
+        trending: async () => {
+          if (hardcoverKey === '') {
+            return lists('trending', () =>
+              readAudibleBooks(musicWeb, { market, order: 'bestSellers', limit: 50 }),
+            );
+          }
+
+          const reading = await hardcoverTrending.keep('trending', () =>
+            readHardcoverTrending(createPublicOnlyFetch(fetch), hardcoverKey, Date.now()),
+          );
+          const found = await Promise.all(
+            reading.map((book) => findOnAudible(book.title, book.author)),
+          );
+
+          return found.flatMap((book) => (book === null ? [] : [book]));
+        },
+        openLibraryByAuthor: (name) =>
+          openLibraryAuthors.keep(name, async () =>
+            (await searchOpenLibrary(musicWeb, name)).filter(
+              (book) => book.author !== null && bookKeyOf('', book.author) === bookKeyOf('', name),
+            ),
+          ),
+        now: Date.now(),
+      });
+    }),
+  requestKey: (title, author) =>
+    audiobookRequestKeys.keep(bookKeyOf(title, author), async () => {
+      const wanted = bookKeyOf(title, author);
+      const found = await searchOpenLibrary(
+        musicWeb,
+        author === null ? title : `${title} ${author}`,
+      );
+
+      return (
+        (found.find((book) => bookKeyOf(book.title, book.author) === wanted) ?? found[0] ?? null)
+          ?.openLibraryId ?? null
+      );
+    }),
+  preferences: (profileId) => audiobookPreferences.read(profileId),
+  follow: async (profileId, follow) => {
+    await audiobookPreferences.follow(profileId, follow);
+    forgetShelvesOf(profileId);
+  },
+  unfollow: async (profileId, kind, key) => {
+    await audiobookPreferences.unfollow(profileId, kind, key);
+    forgetShelvesOf(profileId);
+  },
+  hide: async (profileId, hidden) => {
+    await audiobookPreferences.hide(profileId, hidden);
+    forgetShelvesOf(profileId);
+  },
+  unhide: async (profileId, kind, key) => {
+    await audiobookPreferences.unhide(profileId, kind, key);
+    forgetShelvesOf(profileId);
+  },
+};
+
+const PODCAST_FEEDS_KEPT_MS = 30 * 60 * 1000;
+
+const podcastFeeds = createAnswerKeeper<PodcastFeed | null>(PODCAST_FEEDS_KEPT_MS);
+
+const podcastsFound = createAnswerKeeper<PodcastShow[]>(PODCAST_FEEDS_KEPT_MS);
+
+const podcastShows = createAnswerKeeper<PodcastShow | null>(24 * PODCAST_FEEDS_KEPT_MS);
+
+const podcasts = createPodcasts({
+  store: createDatabasePodcastStore(db),
+  search: (term) =>
+    podcastsFound.keep(`search:${term}`, () => searchApplePodcasts(musicWebNow, term)),
+  chart: async (genre) => {
+    const country = (await settings.read()).certificationRegion;
+
+    return podcastsFound.keep(`chart:${country}:${genre ?? 'all'}`, () =>
+      readApplePodcastChart(musicWebNow, country, genre),
+    );
+  },
+  lookup: (appleId) => podcastShows.keep(appleId, () => lookupApplePodcast(musicWebNow, appleId)),
+  feed: (feedUrl) => podcastFeeds.keep(feedUrl, () => readPodcastFeed(musicWebNow, feedUrl)),
+});
+
 const liveTvService = createLiveTvService({
   store: createDatabaseLiveTvStore(db),
   routes: liveRoutes,
   fetcher: liveRoutes.readings,
+  userAgent: valenceUserAgent(SERVER_VERSION),
   warn: (message) => {
     log.warn('server', message);
   },
@@ -2130,18 +2565,20 @@ const liveTv: LiveTvOptions = {
   iptvOrg: createIptvOrgCatalogue(),
   routes: liveRoutes,
   pictures: livePictures,
-  startTranscoded: async (channel, proxy) => {
+  startTranscoded: async (channel, proxy, keepsEverything = false) => {
     const liveId =
       (await transcoder.startLive?.(channel.streamUrl, {
         userAgent: channel.userAgent,
         referrer: channel.referrer,
         proxy,
+        ...(keepsEverything ? { keepsEverything } : {}),
       })) ?? null;
 
     return liveId === null ? null : transcodedManifestOf(liveId);
   },
-  joinTranscoded: async (channel) => {
-    const joined = (await transcoder.joinLive?.(channel.streamUrl)) ?? null;
+  joinTranscoded: async (channel, roomFor = null, leaving = null, viewer = null) => {
+    const joined =
+      (await transcoder.joinLive?.(channel.streamUrl, roomFor, leaving, viewer)) ?? null;
 
     return joined === null
       ? null
@@ -2150,7 +2587,8 @@ const liveTv: LiveTvOptions = {
           others: joined.others,
         };
   },
-  readTranscoded: async (liveId, name) => (await transcoder.readLiveFile?.(liveId, name)) ?? null,
+  readTranscoded: async (liveId, name, viewer = null) =>
+    (await transcoder.readLiveFile?.(liveId, name, viewer)) ?? null,
 };
 
 const parties = createPartyRegistry(() => randomUUID());
@@ -2666,7 +3104,7 @@ const jobs = createJobQueue({
             onRead: async () => {
               await followUpReading(libraryService, libraryId, scanned?.kind);
 
-              if (scanned?.kind === 'books') {
+              if (scanned !== undefined && isBookKind(scanned.kind)) {
                 matchBookCovers(libraryId);
               }
             },
@@ -3132,7 +3570,7 @@ const jobs = createJobQueue({
         }
 
         await runLibraryWork(DETECT_SEGMENTS_JOB, parsed.data.libraryId, payload, () =>
-          runDetectSegments(parsed.data.libraryId, jobId),
+          runDetectSegments(parsed.data.libraryId, jobId, parsed.data.isChaptersOnly === true),
         );
       },
       [NARROW_ARTWORK_JOB]: async (jobId) => {
@@ -3563,6 +4001,22 @@ const jobs = createJobQueue({
         diskWatch.record(mounts, findDisksUnderPressure(paths, disks));
 
         jobs.reportProgress(jobId, sayingCount('server.jobs.phase.checked', mounts.length), 1, 1);
+      },
+      [CHECK_FOLLOWED_SERIES_JOB]: async (jobId) => {
+        jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), 0, 1);
+
+        const told = await checkFollowedSeries({
+          store: audiobookPreferences,
+          series: audibleSeries,
+          tell: async (news) => {
+            await events.publish({ event: 'audiobooks.seriesNews', data: news });
+          },
+          onEach: (done, of) => {
+            jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), done, of);
+          },
+        });
+
+        jobs.reportProgress(jobId, sayingCount('server.jobs.phase.checked', told), 1, 1);
       },
       [SEND_MEDIA_DIGEST_JOB]: async (jobId) => {
         jobs.reportProgress(jobId, saying('server.jobs.phase.reading'), 0, 1);
@@ -4167,16 +4621,65 @@ const describeMusicForRequest = (
   musicBrainzId: string,
   kind: MusicRequestKind,
   mostPages?: number,
+  web: MusicWeb = musicWebNow,
 ): Promise<RequestCatalogue | null> =>
   kind === 'artist'
-    ? describeArtistForRequest(musicWeb, musicBrainzId, mostPages, mostPages === undefined)
-    : describeAlbumForRequest(musicWeb, musicBrainzId, true);
+    ? describeArtistForRequest(web, musicBrainzId, mostPages, mostPages === undefined)
+    : describeAlbumForRequest(web, musicBrainzId, true);
+
+const WARMED_ARTISTS = 20;
+
+const warmed = new Set<string>();
+
+/**
+ * Finds the artists at the top of a chart in MusicBrainz and reads what they have put out, one after
+ * another in the background and behind anything somebody is waiting on, so that opening one from the
+ * chart is answered from what is kept rather than after several slow calls to MusicBrainz.
+ *
+ * @param artists - The charted artists, most played first.
+ */
+const warmUpChartedArtists = async (artists: readonly { id: string }[]): Promise<void> => {
+  for (const artist of artists) {
+    const appleId = artist.id.slice(APPLE_ID_PREFIX.length);
+    const musicBrainzId = await foundOnMusicBrainz
+      .keep(`apple:artist:${appleId}`, () => findAppleOnMusicBrainz(musicWeb, 'artist', appleId))
+      .catch(() => null);
+
+    if (musicBrainzId !== null) {
+      await described
+        .keep(`artist:${musicBrainzId}`, () =>
+          describeMusicForRequest(musicBrainzId, 'artist', ALBUM_PAGES_SHOWN, musicWeb),
+        )
+        .catch(() => null);
+    }
+  }
+};
 
 const requestedAlbums = createDatabaseRequestedAlbumStore(db);
 
+const diskAnswers = createDiskAnswers(join(env.IMAGE_CACHE_DIR, 'answers'));
+
+const DESCRIPTIONS_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
+
+const IDS_KEPT_MS = 30 * 24 * 60 * 60 * 1000;
+
 const CHARTS_LIVE_FOR_MS = 6 * 60 * 60 * 1000;
 
-const charted = createAnswerKeeper<DeezerCharts>(CHARTS_LIVE_FOR_MS);
+const PLAYLIST_SONGS_READ = 50;
+
+const RELEASES_LIVE_FOR_MS = 12 * 60 * 60 * 1000;
+
+const DEEZER_RELATED = 10;
+
+const DEEZER_TOP_SONGS = 50;
+
+const ARTISTS_READ = 500;
+
+const RELEASING_ARTISTS = 12;
+
+const charted = createAnswerKeeper<MusicCharts>(CHARTS_LIVE_FOR_MS, {
+  stored: { answers: diskAnswers, schema: MusicChartsSchema, livesForMs: CHARTS_LIVE_FOR_MS },
+});
 
 const shelved = createAnswerKeeper<OpenLibraryShelf[]>(CHARTS_LIVE_FOR_MS);
 
@@ -4220,13 +4723,65 @@ const describeBookSeries = (seriesAsin: string): Promise<RequestCatalogue | null
 
 const studioed = createAnswerKeeper<CatalogueStudio[]>(CHARTS_LIVE_FOR_MS);
 
-const ALBUM_PAGES_SHOWN = 3;
+const ALBUM_PAGES_SHOWN = 1;
 
-const described = createAnswerKeeper<RequestCatalogue | null>(CHARTS_LIVE_FOR_MS);
+const described = createAnswerKeeper<RequestCatalogue | null>(CHARTS_LIVE_FOR_MS, {
+  stored: {
+    answers: diskAnswers,
+    schema: RequestCatalogueSchema.nullable(),
+    livesForMs: DESCRIPTIONS_KEPT_MS,
+  },
+});
 
 const logoed = createAnswerKeeper<string | null>(CHARTS_LIVE_FOR_MS);
 
-const foundOnMusicBrainz = createAnswerKeeper<string | null>(CHARTS_LIVE_FOR_MS);
+const foundOnMusicBrainz = createAnswerKeeper<string | null>(CHARTS_LIVE_FOR_MS, {
+  stored: { answers: diskAnswers, schema: z.string().nullable(), livesForMs: IDS_KEPT_MS },
+});
+
+/**
+ * Everything an artist in the library has put out, and which of it the library holds: the artist's
+ * MusicBrainz id from their tags, or else found by their name, and their release groups read as the
+ * request page reads them, so the two share what is kept.
+ *
+ * @param viewer - Who is asking, which decides the albums they can see.
+ * @param artistId - The artist, as the library knows them.
+ * @returns The discography, or nothing where the artist is not found on MusicBrainz.
+ */
+const readDiscography = async (
+  viewer: Viewer,
+  artistId: string,
+): Promise<ArtistDiscography | null> => {
+  const links = await musicLibrary.readArtistLinks(viewer, artistId);
+
+  if (links === null) {
+    return null;
+  }
+
+  const musicBrainzId =
+    links.musicBrainzId ??
+    (await foundOnMusicBrainz
+      .keep(`named:artist:${links.name}`, () =>
+        findNamedOnMusicBrainz(musicWebNow, 'artist', links.name, null),
+      )
+      .catch(() => null));
+
+  if (musicBrainzId === null) {
+    return null;
+  }
+
+  const catalogue = await described
+    .keep(`artist:${musicBrainzId}`, () =>
+      describeMusicForRequest(musicBrainzId, 'artist', ALBUM_PAGES_SHOWN),
+    )
+    .catch(() => null);
+
+  return catalogue === null
+    ? null
+    : { musicBrainzId, releases: discographyOf(catalogue.albums, links) };
+};
+
+musicServices.discography = readDiscography;
 
 const appleAlbums = createAnswerKeeper<AppleAlbumDetail | null>(CHARTS_LIVE_FOR_MS);
 
@@ -4238,7 +4793,29 @@ const bookSeriesFound = createAnswerKeeper<{
   position: string | null;
 } | null>(CHARTS_LIVE_FOR_MS);
 
+const released = createAnswerKeeper<FoundRelease[]>(RELEASES_LIVE_FOR_MS);
+
 const discovery: Discovery = {
+  musicReleases: () =>
+    released.keep('releases', async () => {
+      const artists = (await musicLibrary.listArtists(asTheServer, { limit: ARTISTS_READ }))
+        .toSorted((one, other) => other.trackCount - one.trackCount)
+        .map((artist) => artist.name);
+      const today = new Date().toISOString().slice(0, 10);
+      const fresh = await readFreshReleases(musicWeb);
+
+      return fresh === null
+        ? findMusicReleases(
+            musicWeb,
+            artists.slice(0, RELEASING_ARTISTS).map((name) => ({ name, musicBrainzId: null })),
+            (name) =>
+              foundOnMusicBrainz.keep(`artist-name:${name}`, () =>
+                findArtistOnMusicBrainz(musicWeb, name),
+              ),
+            today,
+          )
+        : matchFreshReleases(fresh, artists, today);
+    }),
   browse: (browsing) =>
     catalogueProvider.browse?.(browsing) ?? Promise.resolve({ matches: [], hasMore: false }),
   search: (searching) =>
@@ -4250,7 +4827,18 @@ const discovery: Discovery = {
     catalogueProvider.readSimilarTitles?.(externalId, kind) ?? Promise.resolve([]),
   studios: () =>
     studioed.keep('studios', () => catalogueProvider.studios?.() ?? Promise.resolve([])),
-  charts: () => charted.keep('charts', () => readDeezerCharts(musicWeb)),
+  charts: async (genre = 0) => {
+    const country = (await settings.read()).certificationRegion.toLowerCase();
+    const key = `charts:${country}:${genre.toString()}`;
+    const charts = await charted.keep(key, () => readAppleCharts(musicWeb, country, genre));
+
+    if (!warmed.has(key)) {
+      warmed.add(key);
+      void warmUpChartedArtists(charts.artists.slice(0, WARMED_ARTISTS));
+    }
+
+    return charts;
+  },
   describeTitle: (tmdbId, kind) =>
     catalogueProvider.describeTitle?.(tmdbId, kind) ?? Promise.resolve(null),
   readLogo: (tmdbId, kind) =>
@@ -4290,9 +4878,13 @@ const discovery: Discovery = {
     appleAlbums.keep(`${album.artistName}\n${album.title}`, () =>
       describeAppleAlbum(musicWeb, album),
     ),
+  findAppleOnMusicBrainz: (kind, appleId) =>
+    foundOnMusicBrainz.keep(`apple:${kind}:${appleId}`, () =>
+      findAppleOnMusicBrainz(musicWebNow, kind, appleId),
+    ),
   findOnMusicBrainz: (kind, deezerId) =>
     foundOnMusicBrainz.keep(`${kind}:${deezerId.toString()}`, () =>
-      findOnMusicBrainz(musicWeb, kind, deezerId),
+      findOnMusicBrainz(musicWebNow, kind, deezerId),
     ),
   lookup: createDatabaseCatalogueLookup(db),
 };
@@ -4331,8 +4923,8 @@ const webhookRequestFor = async (requestId: string): Promise<WebhookRequest | nu
 const LINKS_TO_ARRIVALS: Record<MediaRequestKind, (mediaId: string) => string> = {
   film: (mediaId) => `/?item=${mediaId}`,
   series: (mediaId) => `/?show=${mediaId}`,
-  artist: (mediaId) => `/music?listen=album:${mediaId}`,
-  album: (mediaId) => `/music?listen=album:${mediaId}`,
+  artist: (mediaId) => `/audio?listen=album:${mediaId}`,
+  album: (mediaId) => `/audio?listen=album:${mediaId}`,
   book: (mediaId) => `/?book=${mediaId}`,
   bookSeries: (mediaId) => `/?book=${mediaId}`,
 };
@@ -5585,6 +6177,51 @@ const titleMetadataService = createTitleMetadataService({
   },
 });
 
+const onTheNetwork: {
+  stop: ((done?: () => void) => void) | null;
+  port: number | null;
+  brand: string | null;
+  isChanging: boolean;
+  renamedTo: { name: string | null } | null;
+} = { stop: null, port: null, brand: null, isChanging: false, renamedTo: null };
+
+/**
+ * Announces this server on the local network under its brand, saying goodbye under the name it
+ * had first where it was already announced, so a renamed server is offered by its new name at once.
+ * A rename that comes while the goodbye is still being said only changes the name the next
+ * announcement uses, so the old one is never said goodbye to twice.
+ *
+ * @param port - Where the server listens.
+ * @param brand - The name it was given in place of Valence, where it was given one.
+ */
+const announceAs = (port: number, brand: string | null): void => {
+  onTheNetwork.port = port;
+  onTheNetwork.brand = brand;
+
+  if (onTheNetwork.isChanging) {
+    return;
+  }
+
+  const announce = () => {
+    onTheNetwork.isChanging = false;
+    onTheNetwork.stop = announceOnTheNetwork(
+      port,
+      (message) => {
+        log.warn('server', message);
+      },
+      undefined,
+      onTheNetwork.brand,
+    );
+  };
+
+  if (onTheNetwork.stop === null) {
+    announce();
+  } else {
+    onTheNetwork.isChanging = true;
+    onTheNetwork.stop(announce);
+  }
+};
+
 const app = createApp({
   stringsFolder: fileURLToPath(new URL('../../../packages/i18n', import.meta.url)),
   serverFolders,
@@ -5731,6 +6368,9 @@ const app = createApp({
   preTranscoding: preTranscodingService,
   favourites: createDatabaseFavouriteService(db),
   liveTv,
+  radio,
+  podcasts,
+  audiobookDiscovery,
   hiding: createDatabaseHiddenService(db),
   ratings: createDatabaseRatingService(db),
   shares: shareService,
@@ -5777,6 +6417,13 @@ const app = createApp({
   households: householdService,
   splashscreen,
   brandLogo,
+  onBrandRenamed: (name) => {
+    if (onTheNetwork.port === null) {
+      onTheNetwork.renamedTo = { name };
+    } else {
+      announceAs(onTheNetwork.port, name);
+    }
+  },
   unlockSecret: `${env.BETTER_AUTH_SECRET}:library-locks`,
   books: createLinkedBooks(bookService, db, linkedAsker),
   titleList: titleListService,
@@ -6180,7 +6827,7 @@ const app = createApp({
           body: sayingCount('server.main.count.foundAlbumsOfAll', tally.albums, {
             found: tally.found,
           }),
-          link: `/music?listen=playlist:${playlist.id}:request`,
+          link: `/audio?listen=playlist:${playlist.id}:request`,
           vapid: await readPushKeys(),
           phones,
           only: [viewer.accountId],
@@ -6524,7 +7171,7 @@ const askSomebodyToTheParty = async (
               : 'server.parties.invite.watchingTitle',
             { title: found.title },
           ),
-    link: isListening ? `/music?party=${party.id}` : `/watch/${party.mediaId}?party=${party.id}`,
+    link: isListening ? `/audio?party=${party.id}` : `/watch/${party.mediaId}?party=${party.id}`,
     vapid: await readPushKeys(),
     phones,
     only: [accountId],
@@ -7021,13 +7668,31 @@ const server = serve(serving, (info) => {
   log.info('server', `Media service dialled at ${env.TRANSCODER_URL}`);
 
   if (env.ANNOUNCE_ON_NETWORK) {
-    stopAnnouncingOnExit(
-      announceOnTheNetwork(info.port, (message) => {
-        log.warn('server', message);
-      }),
-    );
+    void settings
+      .read()
+      .then(({ brand }) => brand.name)
+      .catch((error: Error) => {
+        log.warn(
+          'server',
+          `The brand could not be read for the network announcement, so it says Valence: ${String(error)}`,
+        );
 
-    log.info('server', 'Announced on the local network, for clients there to find');
+        return null;
+      })
+      .then((brand) => {
+        announceAs(
+          info.port,
+          onTheNetwork.renamedTo === null ? brand : onTheNetwork.renamedTo.name,
+        );
+        log.info('server', 'Announced on the local network, for clients there to find');
+      });
+    stopAnnouncingOnExit((done) => {
+      if (onTheNetwork.stop === null) {
+        done();
+      } else {
+        onTheNetwork.stop(done);
+      }
+    });
   }
 });
 

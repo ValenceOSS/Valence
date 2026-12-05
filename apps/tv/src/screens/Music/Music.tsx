@@ -1,31 +1,52 @@
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
-import { useQuery } from '@tanstack/react-query';
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { stillListening } from '@ValenceClient/books/stillListening';
+import { useEveryBook } from '@ValenceClient/books/useEveryBook';
+import { isToHear } from '@ValenceClient/books/isToHear';
+import { mixShelvesOf } from '@ValenceClient/music/mixShelvesOf';
+import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
+import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
+import { usePlayEpisode } from '@ValenceClient/podcasts/usePlayEpisode';
+import { usePlayStation } from '@ValenceClient/radio/usePlayStation';
+import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
+import { podcastQueries } from '@ValenceClient/query/podcastQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { radioQueries } from '@ValenceClient/query/radioQueries';
 import { MusicShelf } from '@ValenceTv/components/MusicShelf/MusicShelf';
 import { MusicShortcut } from '@ValenceTv/components/MusicShortcut/MusicShortcut';
+import { MusicTile } from '@ValenceTv/components/MusicTile/MusicTile';
+import { SectionRow } from '@ValenceTv/components/SectionRow/SectionRow';
+import { TrackRow } from '@ValenceTv/components/TrackRow/TrackRow';
+import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
 import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
 import { LIKED_SONGS } from '@ValenceTv/music/LIKED_SONGS';
 import { albumItem } from '@ValenceTv/music/albumItem';
 import { albumsYouMightLike } from '@ValenceTv/music/albumsYouMightLike';
 import { artistItem } from '@ValenceTv/music/artistItem';
+import { bookItem } from '@ValenceTv/music/bookItem';
+import { episodeItem } from '@ValenceTv/music/episodeItem';
 import { mixItem } from '@ValenceTv/music/mixItem';
 import { playlistItem } from '@ValenceTv/music/playlistItem';
+import { podcastItem } from '@ValenceTv/music/podcastItem';
+import { stationItem } from '@ValenceTv/music/stationItem';
 import { topArtistsOf } from '@ValenceTv/music/topArtistsOf';
 import { useHandOff } from '@ValenceTv/navigation/useHandOff';
 import { tokens } from '@ValenceTv/theme/tokens';
-import type { MusicItem } from '@ValenceTv/music/MusicItem';
-import type { MixKind } from '@ValenceContracts/schemas/MusicMix';
-import type { MusicProps } from './Music.types';
-import { say } from '@ValenceI18n/say';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import type { MusicItem } from '@ValenceTv/music/MusicItem';
+import type { SongsWanted } from '@ValenceClient/music/SongsWanted';
+import type { MusicTrack } from '@ValenceContracts/schemas/Music';
+import type { MusicProps } from './Music.types';
+import { say } from '@ValenceI18n/say';
 
 const ACROSS = 4;
+
+const GRID_ACROSS = 6;
 
 const SHORTCUTS = ACROSS * 2;
 
@@ -35,11 +56,33 @@ const RESTS_AFTER_MS = 400;
 
 const HERO = 250;
 
-const FOR_THEM: ReadonlySet<MixKind> = new Set(['daily', 'onRepeat', 'rediscover']);
-
 const NOTHING: readonly never[] = [];
 
+const SECTIONS = [
+  'home',
+  'songs',
+  'albums',
+  'artists',
+  'playlists',
+  'podcasts',
+  'radio',
+  'audiobooks',
+] as const;
+
+type Section = (typeof SECTIONS)[number];
+
 type Shelf = { title: string; items: readonly MusicItem[] };
+
+const EVERY_SONG: SongsWanted = {
+  sort: 'title',
+  order: 'asc',
+  q: '',
+  genre: null,
+  isLiked: false,
+  quality: null,
+};
+
+const SONGS = { kind: 'tracks', id: null, name: say('common.songs2') } as const;
 
 /**
  * Leaves out a second way to the same album, artist or playlist, keeping the first.
@@ -64,24 +107,53 @@ const eachOnce = (items: readonly MusicItem[]): MusicItem[] => {
 };
 
 /**
- * The front of the music section, laid out as the television's music apps lay theirs out and as
- * the web and the phone fill theirs: the name of whatever the remote is on, large, over its
- * picture, then a grid of ways straight back to what is played most — liked songs, this profile's
- * playlists, the artists it follows, what it played lately and the newest albums — and beneath it
- * shelves of what Valence made for it today, stations built around the artists it plays, what it
- * played lately, its top artists, albums it might like, mixes of the genres and decades it has
- * plenty of, what was added lately, its playlists and those shared with it, its compilations, and
- * every artist.
+ * Cuts tiles into rows of a grid.
+ *
+ * @param items - The tiles.
+ * @returns The rows.
+ */
+const rowsOf = (items: readonly MusicItem[]): MusicItem[][] =>
+  Array.from({ length: Math.ceil(items.length / GRID_ACROSS) }, (_, at) =>
+    items.slice(at * GRID_ACROSS, at * GRID_ACROSS + GRID_ACROSS),
+  );
+
+/**
+ * The audio section, laid out as the television's music apps lay theirs out and as the web and the
+ * phone fill theirs: the name of whatever the remote is on, large, over its picture, then a row of
+ * its parts — the front page of everything somebody listens to, every song, every album, every
+ * artist, the playlists, podcasts, radio and audiobooks.
+ *
+ * The front page is a grid of ways straight back to what is played most, then shelves of the
+ * audiobooks and episodes somebody is partway through, what Valence made for them today, the next
+ * books in their series, stations built around the artists they play, what they played lately, their
+ * top artists, albums they might like, mixes of their genres and decades, what was added lately,
+ * their playlists, their compilations, the newest episodes of the shows they follow, the books coming out and the
+ * stations they keep. Each other part is a list drawn only as it comes near the screen — every song
+ * read a page at a time as it is scrolled — under shelves where it has them, and reads nothing until
+ * it is chosen.
  *
  * The page is lit by the picture of whatever the remote rests on, once it has rested there a moment
  * rather than at every step.
  *
- * @param onOpen - Told which album, artist, playlist or mix was chosen.
+ * @param onOpen - Told which album, artist, playlist, mix, show, episode, station or book was chosen.
+ * @param onOpenBook - Told to open an audiobook.
+ * @param onOpenPodcast - Told to open a podcast.
+ * @param onPlayed - Told once a song has started playing, to show it.
  * @param onFeature - Told which picture lights the page.
- * @param upTo - The tab this page belongs under, which pressing up from the grid goes to.
+ * @param upTo - The tab this page belongs under, which pressing up from its parts goes to.
  */
-const MusicPage = ({ onOpen, onFeature, upTo }: MusicProps) => {
+const MusicPage = ({
+  onOpen,
+  onOpenBook,
+  onOpenPodcast,
+  onPlayed,
+  onFeature,
+  upTo,
+}: MusicProps) => {
+  const [section, setSection] = useState<Section>('home');
+  const isHome = section === 'home';
   const albums = useQuery(musicQueries.albums('recent'));
+  const everyAlbum = useQuery({ ...musicQueries.albums('title'), enabled: section === 'albums' });
   const played = useQuery(musicQueries.albums('played'));
   const artists = useQuery(musicQueries.artists());
   const hasCompilations = useServerHas('music.compilations') === true;
@@ -92,6 +164,36 @@ const MusicPage = ({ onOpen, onFeature, upTo }: MusicProps) => {
   const playlists = useQuery(musicQueries.playlists());
   const mixes = useQuery(musicQueries.mixes());
   const watching = useQuery(profileQueries.watching());
+  const listening = useQuery(bookQueries.listening());
+  const discovered = useQuery({
+    ...bookQueries.discover(),
+    enabled: isHome || section === 'audiobooks',
+  });
+  const podcasts = useQuery({
+    ...podcastQueries.mine(),
+    enabled: isHome || section === 'podcasts',
+  });
+  const topPodcasts = useInfiniteQuery({
+    ...podcastQueries.top(),
+    enabled: section === 'podcasts',
+  });
+  const radio = useQuery({ ...radioQueries.mine(), enabled: isHome || section === 'radio' });
+  const popular = useQuery({
+    ...radioQueries.search({ order: 'clickcount' }),
+    enabled: section === 'radio',
+  });
+  const rising = useQuery({
+    ...radioQueries.search({ order: 'trend' }),
+    enabled: section === 'radio',
+  });
+  const songs = useInfiniteQuery({
+    ...musicQueries.songs(EVERY_SONG),
+    enabled: section === 'songs',
+  });
+  const every = useEveryBook();
+  const { state, player } = useMusicPlayer(theMusicPlayer());
+  const playEpisode = usePlayEpisode();
+  const playStation = usePlayStation();
   const screen = useTheScreen();
   const room = useRoomToFill();
   const upToBar = useHandOff('up', upTo);
@@ -100,26 +202,97 @@ const MusicPage = ({ onOpen, onFeature, upTo }: MusicProps) => {
 
   const recent = useMemo(() => (albums.data ?? []).slice(0, RECENT).map(albumItem), [albums.data]);
   const everyArtist = useMemo(() => (artists.data ?? []).map(artistItem), [artists.data]);
+  const tracks = useMemo(
+    (): MusicTrack[] => (songs.data?.pages ?? []).flatMap((page) => page.tracks),
+    [songs.data],
+  );
 
-  const shelves = useMemo((): Shelf[] => {
+  const playEpisodeHere = useCallback(
+    (...asked: Parameters<typeof playEpisode>) => {
+      playEpisode(...asked);
+      onPlayed();
+    },
+    [playEpisode, onPlayed],
+  );
+
+  const playStationHere = useCallback(
+    (...asked: Parameters<typeof playStation>) => {
+      playStation(...asked);
+      onPlayed();
+    },
+    [playStation, onPlayed],
+  );
+
+  const discoveredOf = useCallback(
+    (kind: 'nextInSeries' | 'upcoming' | null): Shelf[] =>
+      (discovered.data?.shelves ?? NOTHING)
+        .filter((shelf) => kind === null || shelf.kind === kind)
+        .map((shelf) => ({
+          title:
+            shelf.kind === 'nextInSeries'
+              ? say('common.nextInYourSeries')
+              : shelf.kind === 'upcoming'
+                ? say('server.catalogue.discoverShelves.comingSoon')
+                : shelf.kind === 'becauseYouFinished'
+                  ? say('common.becauseYouFinishedName', { name: shelf.about ?? '' })
+                  : shelf.kind === 'narrator'
+                    ? say('common.readByName', { name: shelf.about ?? '' })
+                    : shelf.kind === 'author'
+                      ? say('common.moreFromName', { name: shelf.about ?? '' })
+                      : shelf.kind === 'similarSeries'
+                        ? say('common.seriesLikeYours')
+                        : say('common.popularAudiobooks'),
+          items: shelf.books.flatMap((book) =>
+            book.bookId === null
+              ? []
+              : [
+                  {
+                    kind: 'book' as const,
+                    id: book.key,
+                    title: book.title,
+                    detail: book.author ?? '',
+                    art: book.coverUrl,
+                    view: null,
+                    act: () => {
+                      onOpenBook(book.bookId ?? '');
+                    },
+                  },
+                ],
+          ),
+        })),
+    [discovered.data, onOpenBook],
+  );
+
+  const homeShelves = useMemo((): Shelf[] => {
     const heard = played.data ?? NOTHING;
-    const everyAlbum = albums.data ?? NOTHING;
     const everyone = artists.data ?? NOTHING;
-    const made = mixes.data ?? NOTHING;
+    const shelved = mixShelvesOf(mixes.data ?? NOTHING);
     const name = watching.data?.name;
     const minePlaylists = (playlists.data ?? NOTHING).filter((playlist) => playlist.isMine);
 
     return [
       {
+        title: say('common.continueListening'),
+        items: [
+          ...stillListening(listening.data ?? NOTHING).map(({ book, detail }) =>
+            bookItem(book, detail, onOpenBook),
+          ),
+          ...(podcasts.data?.continuing ?? NOTHING).map((episode) =>
+            episodeItem(episode, playEpisodeHere),
+          ),
+        ],
+      },
+      {
         title:
           name === undefined
             ? say('common.madeForYou')
             : say('screens.musicPage.musicHome.madeForName', { name }),
-        items: made.filter((mix) => FOR_THEM.has(mix.kind)).map(mixItem),
+        items: shelved.madeFor.map(mixItem),
       },
+      ...discoveredOf('nextInSeries'),
       {
         title: say('screens.musicPage.musicHome.recommendedStations'),
-        items: made.filter((mix) => mix.kind === 'station').map(mixItem),
+        items: shelved.stations.map(mixItem),
       },
       {
         title: say('screens.musicPage.musicHome.recents'),
@@ -131,16 +304,26 @@ const MusicPage = ({ onOpen, onFeature, upTo }: MusicProps) => {
       },
       {
         title: say('tv.music.albumsYouMightLike'),
-        items: albumsYouMightLike(everyAlbum, heard, everyone, RECENT).map(albumItem),
+        items: albumsYouMightLike(albums.data ?? NOTHING, heard, everyone, RECENT).map(albumItem),
       },
-      {
-        title: say('screens.musicPage.musicHome.yourTopMixes'),
-        items: made.filter((mix) => mix.kind === 'genre' || mix.kind === 'decade').map(mixItem),
-      },
+      { title: say('screens.musicPage.musicHome.yourTopMixes'), items: shelved.top.map(mixItem) },
       { title: say('common.recentlyAdded'), items: recent },
       {
         title: say('common.yourPlaylists'),
         items: [LIKED_SONGS, ...minePlaylists.map(playlistItem)],
+      },
+      {
+        title: say('common.newEpisodes'),
+        items: (podcasts.data?.newest ?? NOTHING).map((episode) =>
+          episodeItem(episode, playEpisodeHere),
+        ),
+      },
+      ...discoveredOf('upcoming'),
+      {
+        title: say('common.yourStations'),
+        items: (radio.data?.favourites ?? NOTHING).map((station) =>
+          stationItem(station, playStationHere),
+        ),
       },
       {
         title: say('common.sharedWithYou'),
@@ -155,11 +338,18 @@ const MusicPage = ({ onOpen, onFeature, upTo }: MusicProps) => {
   }, [
     albums.data,
     artists.data,
+    discoveredOf,
     compilations.data,
     everyArtist,
+    listening.data,
     mixes.data,
+    onOpenBook,
+    playEpisodeHere,
+    playStationHere,
     played.data,
     playlists.data,
+    podcasts.data,
+    radio.data,
     recent,
     watching.data?.name,
   ]);
@@ -175,6 +365,119 @@ const MusicPage = ({ onOpen, onFeature, upTo }: MusicProps) => {
       ]).slice(0, SHORTCUTS),
     [artists.data, played.data, playlists.data, recent],
   );
+
+  const part = useMemo((): { shelves: Shelf[]; grid: readonly MusicItem[]; isWaiting: boolean } => {
+    switch (section) {
+      case 'albums':
+        return {
+          shelves: [],
+          grid: (everyAlbum.data ?? NOTHING).map(albumItem),
+          isWaiting: everyAlbum.isPending,
+        };
+      case 'artists':
+        return { shelves: [], grid: everyArtist, isWaiting: artists.isPending };
+      case 'playlists':
+        return {
+          shelves: [],
+          grid: [LIKED_SONGS, ...(playlists.data ?? NOTHING).map(playlistItem)],
+          isWaiting: playlists.isPending,
+        };
+      case 'podcasts':
+        return {
+          shelves: [
+            {
+              title: say('common.yourShows'),
+              items: (podcasts.data?.shows ?? NOTHING).map((show) =>
+                podcastItem(show, onOpenPodcast),
+              ),
+            },
+            {
+              title: say('common.continueListening'),
+              items: (podcasts.data?.continuing ?? NOTHING).map((episode) =>
+                episodeItem(episode, playEpisodeHere),
+              ),
+            },
+            {
+              title: say('common.newEpisodes'),
+              items: (podcasts.data?.newest ?? NOTHING).map((episode) =>
+                episodeItem(episode, playEpisodeHere),
+              ),
+            },
+          ].filter((shelf) => shelf.items.length > 0),
+          grid: (topPodcasts.data?.pages ?? NOTHING)
+            .flatMap((page) => page.shows)
+            .map((show) => podcastItem(show, onOpenPodcast)),
+          isWaiting: topPodcasts.isPending,
+        };
+      case 'radio':
+        return {
+          shelves: [
+            {
+              title: say('common.yourStations'),
+              items: (radio.data?.favourites ?? NOTHING).map((station) =>
+                stationItem(station, playStationHere),
+              ),
+            },
+            {
+              title: say('common.playedLately'),
+              items: (radio.data?.recent ?? NOTHING).map((station) =>
+                stationItem(station, playStationHere),
+              ),
+            },
+            {
+              title: say('common.rising'),
+              items: (rising.data ?? NOTHING).map((station) =>
+                stationItem(station, playStationHere),
+              ),
+            },
+          ].filter((shelf) => shelf.items.length > 0),
+          grid: (popular.data ?? NOTHING).map((station) => stationItem(station, playStationHere)),
+          isWaiting: popular.isPending,
+        };
+      case 'audiobooks':
+        return {
+          shelves: [
+            {
+              title: say('common.continueListening'),
+              items: stillListening(listening.data ?? NOTHING).map(({ book, detail }) =>
+                bookItem(book, detail, onOpenBook),
+              ),
+            },
+            ...discoveredOf(null),
+          ].filter((shelf) => shelf.items.length > 0),
+          grid: every.books
+            .filter(isToHear)
+            .map((book) => bookItem(book, book.authors?.join(', ') ?? '', onOpenBook)),
+          isWaiting: every.isPending,
+        };
+      case 'home':
+      case 'songs':
+        return { shelves: [], grid: NOTHING, isWaiting: false };
+    }
+  }, [
+    section,
+    everyAlbum.data,
+    everyAlbum.isPending,
+    everyArtist,
+    artists.isPending,
+    playlists.data,
+    playlists.isPending,
+    podcasts.data,
+    topPodcasts.data,
+    topPodcasts.isPending,
+    radio.data,
+    rising.data,
+    popular.data,
+    popular.isPending,
+    listening.data,
+    every.books,
+    every.isPending,
+    discoveredOf,
+    onOpenBook,
+    onOpenPodcast,
+    playEpisodeHere,
+    playStationHere,
+  ]);
 
   const shown = featured ?? recent[0] ?? null;
 
@@ -209,8 +512,11 @@ const MusicPage = ({ onOpen, onFeature, upTo }: MusicProps) => {
     [restOn, upToBar],
   );
 
-  const width = Math.floor(
+  const shortcutWidth = Math.floor(
     (screen.width - tokens.space.edge * 2 - tokens.space.md * (ACROSS - 1)) / ACROSS,
+  );
+  const tileSize = Math.floor(
+    (screen.width - tokens.space.edge * 2 - tokens.space.lg * (GRID_ACROSS - 1)) / GRID_ACROSS,
   );
 
   if (albums.isPending) {
@@ -221,7 +527,7 @@ const MusicPage = ({ onOpen, onFeature, upTo }: MusicProps) => {
     );
   }
 
-  if (recent.length === 0 && (playlists.data ?? NOTHING).length === 0) {
+  if (isHome && recent.length === 0 && (playlists.data ?? NOTHING).length === 0) {
     return (
       <View style={styles.waiting}>
         <Text style={styles.empty}>{say('common.noMusicYet')}</Text>
@@ -229,51 +535,134 @@ const MusicPage = ({ onOpen, onFeature, upTo }: MusicProps) => {
     );
   }
 
+  const names: Record<Section, string> = {
+    home: say('common.home'),
+    songs: say('common.songs2'),
+    albums: say('common.albums'),
+    artists: say('common.artists'),
+    playlists: say('common.playlists'),
+    podcasts: say('common.podcasts'),
+    radio: say('screens.mixArtwork.station'),
+    audiobooks: say('screens.adminArea.cataloguePanel.audiobooks'),
+  };
+
+  const top = (
+    <View style={styles.top}>
+      <SectionRow
+        sections={SECTIONS.map((id) => ({ id, label: names[id] }))}
+        chosen={section}
+        onChoose={setSection}
+        onFocus={() => {
+          upToBar.arrive();
+        }}
+      />
+
+      {isHome ? (
+        <FocusGuide isRemembering={rowsRememberTheirPlace} style={styles.grid}>
+          {shortcuts.map((item) => (
+            <MusicShortcut
+              key={`${item.kind}:${item.id}`}
+              item={item}
+              width={shortcutWidth}
+              onPress={onOpen}
+              onFocus={restOnShelf}
+            />
+          ))}
+        </FocusGuide>
+      ) : null}
+
+      {(isHome ? homeShelves : part.shelves).map((shelf) => (
+        <MusicShelf
+          key={shelf.title}
+          title={shelf.title}
+          items={shelf.items}
+          onOpen={onOpen}
+          onFocus={restOnShelf}
+        />
+      ))}
+
+      {part.isWaiting || (section === 'songs' && songs.isPending) ? (
+        section === 'home' ? null : (
+          <ActivityIndicator size="large" color={tokens.colours.text} />
+        )
+      ) : null}
+    </View>
+  );
+
   return (
     <View style={styles.page} onLayout={room.onLayout}>
       <View style={styles.hero}>
         <Text numberOfLines={1} style={styles.name}>
-          {shown?.title ?? say('common.music')}
+          {shown?.title ?? say('common.audio')}
         </Text>
         {shown === null ? null : <Text style={styles.detail}>{shown.detail}</Text>}
       </View>
 
-      {room.height === null ? null : (
-        <ScrollView
+      {room.height === null ? null : section === 'songs' ? (
+        <FlatList
           style={{ height: room.height - HERO }}
+          data={tracks}
+          keyExtractor={(track, at) => `${track.id}:${at.toString()}`}
           contentContainerStyle={styles.inside}
           showsVerticalScrollIndicator={false}
-        >
-          <FocusGuide isRemembering={rowsRememberTheirPlace} style={styles.grid}>
-            {shortcuts.map((item, at) => (
-              <MusicShortcut
-                key={`${item.kind}:${item.id}`}
-                item={item}
-                width={width}
-                onPress={onOpen}
-                onFocus={(on) => {
-                  restOn(on);
-
-                  if (at < ACROSS) {
-                    upToBar.arrive();
-                  } else {
-                    upToBar.leave();
-                  }
+          ListHeaderComponent={top}
+          onEndReachedThreshold={2}
+          onEndReached={() => {
+            if (songs.hasNextPage && !songs.isFetchingNextPage) {
+              void songs.fetchNextPage();
+            }
+          }}
+          renderItem={({ item, index }) => (
+            <View style={styles.track}>
+              <TrackRow
+                track={item}
+                place={index}
+                isCurrent={state.current?.id === item.id}
+                isPlaying={state.isPlaying}
+                showsAlbum
+                onFocus={() => {
+                  upToBar.leave();
+                }}
+                onPress={(at) => {
+                  player.play(tracks, at, { source: SONGS });
+                  onPlayed();
                 }}
               />
-            ))}
-          </FocusGuide>
-
-          {shelves.map((shelf) => (
-            <MusicShelf
-              key={shelf.title}
-              title={shelf.title}
-              items={shelf.items}
-              onOpen={onOpen}
-              onFocus={restOnShelf}
-            />
-          ))}
-        </ScrollView>
+            </View>
+          )}
+        />
+      ) : (
+        <FlatList
+          style={{ height: room.height - HERO }}
+          data={rowsOf(part.grid)}
+          keyExtractor={(row) => row.map((item) => `${item.kind}:${item.id}`).join('|')}
+          contentContainerStyle={styles.inside}
+          showsVerticalScrollIndicator={false}
+          ListHeaderComponent={top}
+          onEndReachedThreshold={2}
+          onEndReached={() => {
+            if (
+              section === 'podcasts' &&
+              topPodcasts.hasNextPage &&
+              !topPodcasts.isFetchingNextPage
+            ) {
+              void topPodcasts.fetchNextPage();
+            }
+          }}
+          renderItem={({ item: row }) => (
+            <View style={styles.gridRow}>
+              {row.map((item) => (
+                <MusicTile
+                  key={`${item.kind}:${item.id}`}
+                  item={item}
+                  size={tileSize}
+                  onPress={onOpen}
+                  onFocus={restOnShelf}
+                />
+              ))}
+            </View>
+          )}
+        />
       )}
     </View>
   );
@@ -310,14 +699,21 @@ const styles = StyleSheet.create({
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
   },
-  inside: { paddingBottom: tokens.space.xl, gap: tokens.space.lg },
+  top: { gap: tokens.space.lg, paddingTop: tokens.space.sm, paddingBottom: tokens.space.md },
+  inside: { paddingBottom: tokens.space.xl },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: tokens.space.md,
     paddingHorizontal: tokens.space.edge,
-    paddingTop: tokens.space.sm,
   },
+  gridRow: {
+    flexDirection: 'row',
+    gap: tokens.space.lg,
+    paddingHorizontal: tokens.space.edge,
+    paddingBottom: tokens.space.lg,
+  },
+  track: { paddingHorizontal: tokens.space.edge - tokens.space.md },
 });
 
 export { Music };

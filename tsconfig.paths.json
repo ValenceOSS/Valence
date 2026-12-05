@@ -295,6 +295,12 @@
       "@ValenceUI/SettingList.types": [
         "./packages/ui/src/components/SettingList/SettingList.types.ts"
       ],
+      "@ValenceUI/AnimatedHeight": [
+        "./packages/ui/src/components/AnimatedHeight/AnimatedHeight.tsx"
+      ],
+      "@ValenceUI/AnimatedHeight.types": [
+        "./packages/ui/src/components/AnimatedHeight/AnimatedHeight.types.ts"
+      ],
       "@ValenceUI/SettingRow": ["./packages/ui/src/components/SettingRow/SettingRow.tsx"],
       "@ValenceUI/SettingRow.types": [
         "./packages/ui/src/components/SettingRow/SettingRow.types.ts"
@@ -396,6 +402,7 @@
         "./packages/ui/src/components/VideoSurface/VideoSurface.types.ts"
       ],
       "@ValenceUI/animations/motion": ["./packages/ui/src/animations/motion.ts"],
+      "@ValenceUI/animations/stepSlide": ["./packages/ui/src/animations/stepSlide.ts"],
       "@ValenceUI/tokens/menu": ["./packages/ui/src/tokens/menu.ts"],
       "@ValenceUI/tokens/fieldTrigger": ["./packages/ui/src/tokens/fieldTrigger.ts"],
       "@ValenceUI/tokens/joinedLooks": ["./packages/ui/src/tokens/joinedLooks.ts"],

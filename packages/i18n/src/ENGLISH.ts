@@ -146,6 +146,7 @@ const ENGLISH = {
   'client.admin.logsAsText.titlesOnTheDiskReadWhat':
     '# titles on disk. Check what you’re sending before you share it.',
   'client.admin.logsAsText.valenceLogExport': '# Valence log export',
+  'client.admin.markSegment.theMarkerCouldNotBeSaved': 'The marker could not be saved.',
   'client.admin.readRefusal.thatCouldNotBeDoneTry': 'Couldn’t do that. Try again in a moment.',
   'client.admin.readTitlesTogether.theTitlesCouldNotBeRead': 'The titles could not be read.',
   'client.admin.undoTitlesTogether.theChangeCouldNotBeUndone': 'The change could not be undone.',
@@ -259,6 +260,16 @@ const ENGLISH = {
   'client.library.useLibraryFilters.channelLayout': 'Channel layout',
   'client.library.useLibraryFilters.holiday': 'Holiday',
   'client.library.whereItFalls.sSeasonNumberEEpisodeNumber': 'S{seasonNumber} · E{episodeNumber}  ',
+  'client.live.describeXtreamAccount.active': 'Account active',
+  'client.live.describeXtreamAccount.activeUntilDate': 'Active until {date}',
+  'client.live.describeXtreamAccount.count.streamsAtOnce.one': '{count} stream at once',
+  'client.live.describeXtreamAccount.count.streamsAtOnce.other': '{count} streams at once',
+  'client.live.describeXtreamAccount.count.streamsInUse.one': '{inUse} of {count} stream in use',
+  'client.live.describeXtreamAccount.count.streamsInUse.other': '{inUse} of {count} streams in use',
+  'client.live.describeXtreamAccount.disabled': 'Disabled by the provider',
+  'client.live.describeXtreamAccount.expired': 'Account expired',
+  'client.live.describeXtreamAccount.expiredOnDate': 'Expired on {date}',
+  'client.live.describeXtreamAccount.unknown': 'Account state unknown',
   'client.music.crossfadeChoices.crossfade': 'Crossfade',
   'client.music.crossfadeChoices.eachSongStartsAsTheLast': 'Each song starts as the last one ends',
   'client.music.crossfadeChoices.secondsSeconds': '{seconds} seconds',
@@ -274,6 +285,11 @@ const ENGLISH = {
   'client.music.levellingChoices.songsPlayAsTheyWereMastered': 'Songs play as they were mastered',
   'client.music.levellingChoices.volumeLevelling': 'Volume levelling',
   'client.music.levellingChoices.wholeAlbums': 'Whole albums',
+  'client.music.liveRadio': 'Live radio',
+  'client.music.radioOf': '{name} Radio',
+  'client.music.reconnectingToTheStation': 'Reconnecting to the station…',
+  'client.music.thatEpisodeWouldNotPlay': 'That episode wouldn’t play. Try again in a moment.',
+  'client.music.theStationStoppedAnswering': 'The station stopped answering. Try another station.',
   'client.party.describeCommand.byNamePaused': '{byName} paused',
   'client.party.describeCommand.byNamePressedPlay': '{byName} pressed play',
   'client.party.describeCommand.byNamePutSomethingElseOn': '{byName} changed what’s playing',
@@ -662,6 +678,7 @@ const ENGLISH = {
   'common.anime': 'Anime',
   'common.anonymousStatisticsAreTurnedOffByTheEnvironment':
     'Turned off on this server by VALENCE_TELEMETRY or DO_NOT_TRACK, so nothing is sent.',
+  'common.anotherAddress': 'Another address',
   'common.any': 'Any',
   'common.anybody': 'Anyone',
   'common.anySize': 'Any size',
@@ -714,6 +731,7 @@ const ENGLISH = {
   'common.backToLibraryResults': 'Back to library results',
   'common.backToName': 'Back to {name}',
   'common.backupCode': 'Backup code',
+  'common.becauseYouFinishedName': 'Because you finished {name}',
   'common.bitrate': 'Bitrate',
   'common.black': 'Black',
   'common.block': 'Block',
@@ -759,6 +777,7 @@ const ENGLISH = {
   'common.checkForUpdates': 'Check for updates…',
   'common.choose': 'Choose',
   'common.chooseACover': 'Choose a cover',
+  'common.chooseAGenre': 'Choose a genre',
   'common.chooseAnother': 'Choose another',
   'common.chooseAPicture': 'Choose a picture',
   'common.chooseEpisodes': 'Choose episodes',
@@ -1022,6 +1041,7 @@ const ENGLISH = {
   'common.fromName': 'From {name}',
   'common.fromPluginName': 'From {pluginName}',
   'common.fromWikipedia': 'From Wikipedia',
+  'common.fullDiscography': 'Full discography',
   'common.generateMissingPreviews': 'Generate missing previews',
   'common.genre': 'Genre',
   'common.genres': 'Genres',
@@ -1062,6 +1082,8 @@ const ENGLISH = {
   'common.install': 'Install',
   'common.inSync': 'In sync',
   'common.inTheLibrary': 'In the library',
+  'common.introSkipped': 'Intro skipped',
+  'common.inYourLibrary': 'In your library',
   'common.iPad': 'iPad',
   'common.iPhone': 'iPhone',
   'common.itAnswered': 'Connection succeeded.',
@@ -1091,6 +1113,7 @@ const ENGLISH = {
   'common.larger': 'Larger',
   'common.lastActive': 'Last active',
   'common.lastActiveWhen': 'Last active {lastActiveAt}',
+  'common.lastFm': 'Last.fm',
   'common.lastReadLastReadAt': 'Last synced {lastReadAt}',
   'common.lasts': 'Lasts',
   'common.layoutTurnsNextTime':
@@ -1139,6 +1162,7 @@ const ENGLISH = {
   'common.loading': 'Loading',
   'common.loadingTitle': 'Loading {title}',
   'common.login': 'Login',
+  'common.logoOfName': '{name}’s logo',
   'common.loose': 'Loose',
   'common.lossless': 'Lossless',
   'common.lyrics': 'Lyrics',
@@ -1171,6 +1195,8 @@ const ENGLISH = {
   'common.moreFromName': 'More from {name}',
   'common.moreInfo': 'More info',
   'common.moreLikeThis': 'More like this',
+  'common.mostListenedTo': 'Most listened to',
+  'common.mostPlayed': 'Most played',
   'common.move': 'Move',
   'common.moveDown': 'Move down',
   'common.movement': 'Movement',
@@ -1205,6 +1231,7 @@ const ENGLISH = {
   'common.never': 'Never',
   'common.neverUsed': 'Never used',
   'common.newCollection': 'New collection',
+  'common.newEpisodes': 'New episodes',
   'common.newestFirst': 'Newest first',
   'common.newFolder': 'New folder',
   'common.newPlaylist': 'New playlist',
@@ -1216,6 +1243,7 @@ const ENGLISH = {
   'common.nextChapter': 'Next chapter',
   'common.nextEpisode': 'Next Episode',
   'common.nextFromName': 'Next from {name}',
+  'common.nextInYourSeries': 'Next in your series',
   'common.nextPage': 'Next page',
   'common.nextSSeasonNumberEEpisodeNumberAirDate':
     'Next: S{seasonNumber} E{episodeNumber} · {airDate}',
@@ -1317,7 +1345,9 @@ const ENGLISH = {
   'common.othersStillWantIt.one': '{names} still wants it, so it stays requested for them.',
   'common.othersStillWantIt.other': '{names} still want it, so it stays requested for them.',
   'common.outline': 'Outline',
+  'common.outOn': 'Out {date}',
   'common.overseerr': 'Overseerr',
+  'common.ownedOfAlbumsInYourLibrary': '{owned} of {count} albums in your library',
   'common.page': 'Page',
   'common.pageAndPercent': 'Page {page} · {percent}%',
   'common.pages': 'Pages',
@@ -1402,6 +1432,7 @@ const ENGLISH = {
   'common.places': 'Places',
   'common.play': 'Play',
   'common.playASongToFollowIts': 'Play a song to see its lyrics here.',
+  'common.playedLately': 'Played lately',
   'common.playFrom': 'Play from',
   'common.playHere': 'Play here',
   'common.playing': 'Playing',
@@ -1420,7 +1451,10 @@ const ENGLISH = {
   'common.playTitleNow': 'Play {title} now',
   'common.plugin': 'Plugin',
   'common.plugins': 'Plugins',
+  'common.podcast': 'Podcast',
+  'common.podcasts': 'Podcasts',
   'common.popular': 'Popular',
+  'common.popularAudiobooks': 'Popular audiobooks',
   'common.position': 'Position',
   'common.preTranscoding': 'Pre-transcoding',
   'common.previewClips': 'Preview clips',
@@ -1447,6 +1481,7 @@ const ENGLISH = {
   'common.rating': 'Rating',
   'common.read': 'Read',
   'common.readAgain': 'Read again',
+  'common.readByName': 'Read by {name}',
   'common.reading': 'Reading',
   'common.readingDirection': 'Reading direction',
   'common.readingTheCatalogue': 'Loading catalogue',
@@ -1507,6 +1542,7 @@ const ENGLISH = {
   'common.resumeFromResume': 'Resume from {resume}',
   'common.resumeTitleFromResumeSeconds': 'Resume {title} from {resumeSeconds}',
   'common.rightToLeft': 'Right to left',
+  'common.rising': 'Rising',
   'common.role': 'Role',
   'common.roles': 'Roles',
   'common.rose': 'Rose',
@@ -1543,6 +1579,7 @@ const ENGLISH = {
   'common.selectTitle': 'Select {title}',
   'common.sepia': 'Sepia',
   'common.series': 'Series',
+  'common.seriesLikeYours': 'Series like yours',
   'common.serif': 'Serif',
   'common.server': 'Server',
   'common.serverAddress': 'Server address',
@@ -1647,6 +1684,7 @@ const ENGLISH = {
   'common.thatCouldNotBeRead': 'Couldn’t load that.',
   'common.thatCouldNotBeRequested': 'Couldn’t request that.',
   'common.thatCouldNotBeSaved': 'Couldn’t save that.',
+  'common.thatCouldNotBeSavedTryAgain': 'That couldn’t be saved. Try again.',
   'common.thatCouldNotBeSharedYou':
     'Couldn’t create a share link. You may not have permission to share.',
   'common.thatDidNotSignYouIn': 'Couldn’t sign you in. Try again.',
@@ -1658,9 +1696,11 @@ const ENGLISH = {
   'common.thatPictureCouldNotBeUsed': 'Couldn’t use that picture.',
   'common.thatPlaylistCouldNotBeMade': 'Couldn’t create the playlist.',
   'common.thatPlugin': 'That plugin',
+  'common.thatPodcastCouldNotBeRead': 'That podcast could not be read.',
   'common.thatTitleCouldNotBeRead': 'Couldn’t load that title.',
   'common.thatTrackWouldNotPlay': 'Couldn’t play that track.',
   'common.theAddressNeedsToBeA': 'Enter a full http or https address.',
+  'common.theAddressYouWouldOpenIn': 'The address you’d open in a browser.',
   'common.theCalendarLinkCouldNotBeChanged': 'Couldn’t change the calendar link. Try again.',
   'common.theCalendarLinkCouldNotBeMade': 'Couldn’t create the calendar link.',
   'common.theCatalogue': 'The catalogue',
@@ -1695,8 +1735,11 @@ const ENGLISH = {
   'common.theServerDidNotRespondCheck':
     'The server didn’t respond. Check that it’s running, then reload the page.',
   'common.theServerIsPreparingIt': 'Preparing on the server',
+  'common.theSongsCouldNotBeRead': 'The songs could not be read.',
   'common.theSongsStayInTheLibrary':
     'The songs stay in your library. The playlist is deleted for everyone it was shared with.',
+  'common.theStationsCouldNotBeRead': 'The stations could not be read.',
+  'common.theTopPodcastsCouldNotBeRead': 'The top podcasts could not be read from Apple.',
   'common.theWholeProgramme': 'The whole programme',
   'common.thingsYouHaveTakenOutOf':
     'Titles you’ve hidden from browsing. You can unhide anything here.',
@@ -1727,6 +1770,7 @@ const ENGLISH = {
   'common.today': 'Today',
   'common.tomorrow': 'Tomorrow',
   'common.took': 'Took',
+  'common.topPodcasts': 'Top podcasts',
   'common.torznab': 'Torznab',
   'common.trailer': 'Trailer',
   'common.transcode': 'Transcode',
@@ -1787,6 +1831,7 @@ const ENGLISH = {
   'common.watching': 'Watching',
   'common.watchingOnAddress': 'Watching on {address}',
   'common.watchOnName': 'Watch on {name}',
+  'common.watchTheIntro': 'Watch the intro',
   'common.watchTheTrailer': 'Watch the trailer',
   'common.watchTheVideo': 'Watch music video',
   'common.webhooks': 'Webhooks',
@@ -1853,6 +1898,8 @@ const ENGLISH = {
   'common.yourOtherDevices': 'Your other devices',
   'common.yourPlaylists': 'Your playlists',
   'common.yourRating': 'Your rating',
+  'common.yourShows': 'Your shows',
+  'common.yourStations': 'Your stations',
   'common.zoom': 'Zoom',
   'contracts.schemas.downloadClient.aCategoryCannotBeOnlyDots': 'A category can’t be only dots.',
   'contracts.schemas.downloadClient.chooseWhichPluginSendsTheDownloads':
@@ -1896,6 +1943,7 @@ const ENGLISH = {
   'contracts.schemas.share.thisLinkWasWithdrawn': 'This share link was revoked.',
   'contracts.schemas.webhook.accountDeleted': 'Account deleted',
   'contracts.schemas.webhook.accountMade': 'Account created',
+  'contracts.schemas.webhook.audiobookSeriesNews': 'Audiobook series news',
   'contracts.schemas.webhook.catalogueReachable': 'Catalogue reachable',
   'contracts.schemas.webhook.catalogueUnreachable': 'Catalogue unreachable',
   'contracts.schemas.webhook.diskHasRoom': 'Disk space OK',
@@ -2397,6 +2445,10 @@ const ENGLISH = {
   'error.linking.yourServerMayNotFindSubtitlesHere':
     'This server doesn’t let yours find subtitles for its titles.',
   'error.listening.noSuchTrackInThatBook': 'No such track in that book.',
+  'error.live.count.allStreamsAreInUse.one':
+    'This provider’s only stream is in use on another channel. Try again once it’s free.',
+  'error.live.count.allStreamsAreInUse.other':
+    'All {count} of this provider’s streams are in use on other channels. Try again once one is free.',
   'error.live.everyStreamMayBeInUse':
     'The provider refused another stream. Every stream it allows may already be in use on other channels, so this one may play once nobody is watching one of those.',
   'error.live.iptvOrgCouldNotBeReached': 'iptv-org couldn’t be reached.',
@@ -2405,10 +2457,15 @@ const ENGLISH = {
   'error.live.thatAddressCannotBeRead': 'That address isn’t one Valence can read.',
   'error.live.thatChannelCouldNotBeStarted': 'That channel couldn’t be started.',
   'error.live.thatChannelHasNoLogo': 'That channel has no logo.',
+  'error.live.thatChannelHasNothingToCatchUpOn': 'That channel has nothing to catch up on.',
+  'error.live.thatChannelIsForAdults':
+    'That channel is for adults, and this profile has an age limit.',
   'error.live.thatIsNotAStream': 'The address answered with a web page rather than a stream.',
   'error.live.thatLinkHasRunOut': 'That stream link has run out. Start the channel again.',
   'error.live.thatPageWillNotBeShownHere':
     'That page does not allow other sites to show it, so it cannot be played here.',
+  'error.live.thatProgrammeCannotBeCaughtUpOn':
+    'That programme can’t be caught up on. The provider may no longer keep it.',
   'error.live.theBroadcasterRefusedIt':
     'The broadcaster refused to send it to this server. It’s most likely geo-blocked; a live TV proxy in its country can play it.',
   'error.live.theStreamDidNotAnswer':
@@ -2424,8 +2481,10 @@ const ENGLISH = {
   'error.music.aSmartPlaylistFillsItself':
     'A smart playlist fills itself from its rules, so nothing can be added to it, moved or taken out.',
   'error.music.chooseAProfileFirst': 'Choose a profile first.',
+  'error.music.importNeedsAKey': 'Importing from there needs a key your admin hasn’t set up yet.',
   'error.music.noCoverForThatAlbum': 'No cover for that album.',
   'error.music.noCoverWasFoundForThat': 'No cover was found for that album.',
+  'error.music.noDiscographyForThatArtist': 'MusicBrainz has nothing listed for that artist.',
   'error.music.noLyricsForThatTrack': 'No lyrics for that track.',
   'error.music.noPictureOfThatArtist': 'No picture of that artist.',
   'error.music.noPictureWasFoundForThat': 'No picture was found for that artist.',
@@ -2434,6 +2493,8 @@ const ENGLISH = {
   'error.music.onlyASmartPlaylistHasRules': 'Only a smart playlist has rules.',
   'error.music.thatEntryCouldNotBeMoved': 'Couldn’t move that track.',
   'error.music.thatEntryIsNotInA': 'That track isn’t in one of your playlists.',
+  'error.music.thatPlaylistCouldNotBeRead':
+    'That playlist couldn’t be read. Check the file, or that the playlist is public.',
   'error.music.thatPlaylistHasNoCoverOf': 'That playlist has no cover of its own.',
   'error.music.thatPlaylistIsNotYoursTo': 'You can’t edit that playlist because it isn’t yours.',
   'error.music.thatPlaylistIsNotYoursTo2': 'You can’t delete that playlist because it isn’t yours.',
@@ -2472,6 +2533,8 @@ const ENGLISH = {
   'error.plugins.tooManyRequestsTryAgainSoon': 'Too many requests. Try again in a few minutes.',
   'error.plugins.youHaveAsManyAppPasswordsAsYouCan':
     'You have as many app passwords for this plugin as you can make. Remove one first.',
+  'error.podcasts.thatEpisodeCannotBePlayed': 'That episode can’t be played right now.',
+  'error.podcasts.thatShowCouldNotBeRead': 'That podcast couldn’t be read. Its feed may be down.',
   'error.preRoll.noSuchClip': 'That clip isn’t in the pre-roll folder.',
   'error.profile.noSuchProfileOrItIs': 'No such profile, or it’s the only one left.',
   'error.profile.sayWhichOrderToPut': 'Say which order to put the profiles in.',
@@ -2491,6 +2554,7 @@ const ENGLISH = {
   'error.profiles.theOwnerProfileStaysOnItsAccount':
     'The owner’s profile can’t be moved to an account of its own. Make another profile the owner first.',
   'error.profiles.tooManyWrongPins': 'Too many wrong PINs. Try again in a little while.',
+  'error.radio.thatStationCannotBePlayed': 'That station can’t be played right now.',
   'error.reencode.noSuchReEncode': 'No such re-encode.',
   'error.reencode.noSuchRendition': 'No such rendition.',
   'error.requests.askedButNotFetched':
@@ -2534,8 +2598,7 @@ const ENGLISH = {
   'error.role.theRolesChangedWhileYouWere':
     'The roles changed while you were moving them. Have another go with the list as it is now.',
   'error.samples.thatIsForSomebodyWhoMay': 'Only people allowed to request music can do that.',
-  'error.segments.thoseMarkersCouldNotBeRead':
-    'Those skip markers couldn’t be read: each ends after it starts, and a file has at most 16.',
+  'error.segments.thatRunsPastTheEnd': 'That marker runs past the end of the file.',
   'error.server.aFolderCannotBeMovedInto': 'A folder can’t be moved into itself.',
   'error.server.aNameIsOnePlainName': 'Names can’t contain slashes or start or end with a space.',
   'error.server.noLibraryOfKind': 'There’s no {kind} library to put it in.',
@@ -2655,6 +2718,7 @@ const ENGLISH = {
   'phone.anArtist.anArtistStory.itIsAddedToYourLibrary':
     'It’ll be added to your library once it’s downloaded.',
   'phone.anArtist.anArtistStory.requestTitle': 'Request {title}?',
+  'phone.anArtist.notInYourLibrary': 'Not in your library',
   'phone.anArtist.showAll': 'Show all',
   'phone.anArtist.showFewer': 'Show fewer',
   'phone.anArtist.thatArtistCouldNotBeRead': 'Couldn’t load that artist.',
@@ -2743,6 +2807,9 @@ const ENGLISH = {
   'phone.aTitle.version': 'Version',
   'phone.aTitleHead.findingTheTrailer': 'Finding the trailer',
   'phone.aTitleHead.noTrailer': 'No trailer',
+  'phone.audio.everyAudiobook': 'Every audiobook',
+  'phone.audio.partsOfTheAudioTab': 'Parts of the audio tab',
+  'phone.audio.putTheSongsInOrderBy': 'Put the songs in order by',
   'phone.carPlay.shelvesForTheCar.listenNow': 'Listen Now',
   'phone.carPlay.useCarPlay.openValenceOnYourIPhoneAnd':
     'Open Valence on your iPhone and sign in to play your music here.',
@@ -2919,8 +2986,6 @@ const ENGLISH = {
   'phone.whereIsYourValence.aServerChoice.useName': 'Use {name}',
   'phone.whereIsYourValence.nothingAnsweredAtThatAddress':
     'Couldn’t connect to a server at that address.',
-  'phone.whereIsYourValence.theAddressYouOpenItOn':
-    'Your server’s address, such as valence.example.com',
   'phone.whereIsYourValence.whereIsYourValence': 'Connect to your server',
   'requests.annas.annasArchive.aBotCheckStoodInTheWay':
     'Anna’s Archive answered with a bot check instead of results. Add your account key so Valence searches signed in.',
@@ -3468,6 +3533,8 @@ const ENGLISH = {
   'screens.accountArea.profileSettings.followingTheMachineUsesWhateverYour':
     'System uses your device’s motion setting. Reduced cuts animation in Valence only.',
   'screens.accountArea.profileSettings.hls': 'HLS',
+  'screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro':
+    'Jumps past an episode’s intro as it starts, wherever you watch. In a watch party, the host’s choice counts for everyone.',
   'screens.accountArea.profileSettings.keptOnThisDeviceRatherThan':
     'Saved on this device, not your account, and applied immediately.',
   'screens.accountArea.profileSettings.languageFollowsThisProfile':
@@ -3483,6 +3550,7 @@ const ENGLISH = {
   'screens.accountArea.profileSettings.showsChristmasFilmsOnTheHomePage':
     'Shows Christmas films on the home page from November to Boxing Day, and Halloween films through October.',
   'screens.accountArea.profileSettings.showWhatIAmPlayingOn': 'Show what I’m playing on Discord',
+  'screens.accountArea.profileSettings.skipIntrosAutomatically': 'Skip intros automatically',
   'screens.accountArea.profileSettings.streamingFormat': 'Streaming format',
   'screens.accountArea.profileSettings.theBackgroundBehindYourInitialAnd':
     'The background behind your initial and the tint on your illustrated avatar.',
@@ -4740,6 +4808,7 @@ const ENGLISH = {
   'screens.adminArea.downloadsPanel.theDownloadsCouldNotBeRead': 'Couldn’t load downloads.',
   'screens.adminArea.downloadsPanel.untickThem': 'Clear selection',
   'screens.adminArea.downloadsPanel.whatToShowAboutDownloads': 'Download views',
+  'screens.adminArea.editLiveSourceDialog.advanced': 'Advanced',
   'screens.adminArea.editLiveSourceDialog.changingItReadsTheChannelsAgain':
     'Changing it reads the channels again.',
   'screens.adminArea.editLiveSourceDialog.editSource': 'Edit source',
@@ -4747,7 +4816,11 @@ const ENGLISH = {
   'screens.adminArea.editLiveSourceDialog.giveItAName': 'Give it a name.',
   'screens.adminArea.editLiveSourceDialog.itsChannelsAreReadAgainFromTheNewFile':
     'Its channels are read again from the new file.',
+  'screens.adminArea.editLiveSourceDialog.mpegTs': 'MPEG-TS',
   'screens.adminArea.editLiveSourceDialog.replaceThePlaylist': 'Replace the playlist',
+  'screens.adminArea.editLiveSourceDialog.streamFormat': 'Stream format',
+  'screens.adminArea.editLiveSourceDialog.tryTheOtherIfChannelsWontStartOrKeepStopping':
+    'Try the other one if channels won’t start or keep stopping.',
   'screens.adminArea.emailCard.aPasswordIsSavedLeaveIt':
     'A password is saved. Leave the field empty to keep it, or type a new one to replace it.',
   'screens.adminArea.emailCard.aPortFrom1To65535': 'Enter a port from 1 to 65535.',
@@ -5250,6 +5323,8 @@ const ENGLISH = {
     'Anime libraries keep Japanese animation apart from other series. They don’t hand requests to Sonarr yet.',
   'screens.adminArea.librarySettingsDialog.askMe': 'Ask me',
   'screens.adminArea.librarySettingsDialog.atOnce': 'Immediately',
+  'screens.adminArea.librarySettingsDialog.audiobookLibrariesAreListenedTo':
+    'Audiobook libraries appear in Audio and are listened to. Book libraries appear under Read. Switching keeps every book and needs no rescan.',
   'screens.adminArea.librarySettingsDialog.chooseAMetadataProfileForLidarr':
     'Choose a metadata profile for Lidarr.',
   'screens.adminArea.librarySettingsDialog.chooseARootFolderAndA':
@@ -5500,24 +5575,49 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.addALiveTvSource': 'Add a live TV source',
   'screens.adminArea.liveTvPanel.addASource': 'Add a source',
   'screens.adminArea.liveTvPanel.addedNameWithCountChannels': 'Added {name} with {count} channels.',
+  'screens.adminArea.liveTvPanel.aLinkToOneOrAPlaylistFileToUpload':
+    'A link to one, or a playlist file to upload.',
+  'screens.adminArea.liveTvPanel.anHdhomerunOnYourNetworkOrAnythingThatWorksLikeOne':
+    'An HDHomeRun on your network, or anything that works like one.',
   'screens.adminArea.liveTvPanel.anHlsAddressOrAnyStream':
     'An HLS address ending in .m3u8 plays as it is; other streams are converted for the browser.',
+  'screens.adminArea.liveTvPanel.anIptvProvidersServerWithTheAccountItGaveYou':
+    'An IPTV provider’s server, with the username and password it gave you.',
   'screens.adminArea.liveTvPanel.anM3uPlaylistEachStream':
     'An M3U playlist. Each stream in it becomes a numbered channel.',
   'screens.adminArea.liveTvPanel.anXmltvGuideSaysWhatsOn':
     'An XMLTV guide, which says what’s on each channel. A playlist that names its own guide uses that.',
   'screens.adminArea.liveTvPanel.aPageWithItsOwnPlayer':
     'A web page with its own player, such as an embed link. It is shown as it is, with its own controls.',
+  'screens.adminArea.liveTvPanel.aSingleChannelFromItsStreamAddress':
+    'A single channel, from its stream address.',
+  'screens.adminArea.liveTvPanel.aWebPageWithItsOwnPlayerShownInAFrame':
+    'A web page with its own player, shown in a frame.',
   'screens.adminArea.liveTvPanel.byCategory': 'By category',
   'screens.adminArea.liveTvPanel.byCountry': 'By country',
+  'screens.adminArea.liveTvPanel.categories': 'Categories…',
   'screens.adminArea.liveTvPanel.channels': 'Channels',
+  'screens.adminArea.liveTvPanel.channelsForAdults': '{channels} · for adults',
+  'screens.adminArea.liveTvPanel.channelsFromCategories': '{channels} from {categories}',
   'screens.adminArea.liveTvPanel.chooseAPlaylist': 'Choose a playlist',
+  'screens.adminArea.liveTvPanel.chooseAtLeastOneCategory': 'Choose at least one category.',
+  'screens.adminArea.liveTvPanel.chooseCategories': 'Choose categories',
+  'screens.adminArea.liveTvPanel.count.categories.one': '{count} category',
+  'screens.adminArea.liveTvPanel.count.categories.other': '{count} categories',
   'screens.adminArea.liveTvPanel.edit': 'Edit…',
   'screens.adminArea.liveTvPanel.embeddedPage': 'Embedded page',
+  'screens.adminArea.liveTvPanel.everyCategoryShown': 'Every category shown',
   'screens.adminArea.liveTvPanel.fillInANameAndAnAddress':
     'Give it a name and a working address, or choose a playlist.',
+  'screens.adminArea.liveTvPanel.fillInTheServerAndAccount':
+    'Fill in the server address, username and password.',
+  'screens.adminArea.liveTvPanel.findACategory': 'Find a category',
   'screens.adminArea.liveTvPanel.freeGuidesThatCoverManyChannels':
     'Free guides that cover many channels in free playlists. Add several; each fills in what the others miss.',
+  'screens.adminArea.liveTvPanel.freePubliclyAvailableChannelsByCountryOrCategory':
+    'Free, publicly available channels, by country or category.',
+  'screens.adminArea.liveTvPanel.fromAFile': 'From a file',
+  'screens.adminArea.liveTvPanel.fromALink': 'From a link',
   'screens.adminArea.liveTvPanel.guideAddresses': 'Guide addresses',
   'screens.adminArea.liveTvPanel.guideAddressesMenu': 'Guide addresses…',
   'screens.adminArea.liveTvPanel.guideAddressOptional': 'Guide address (optional)',
@@ -5527,8 +5627,12 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.iptvOrgName': 'iptv-org · {name}',
   'screens.adminArea.liveTvPanel.itsChannelsAndGuideGoWithIt':
     'Its channels and guide go with it, and so does anyone’s favourite of those channels.',
+  'screens.adminArea.liveTvPanel.leaveEmptyToKeepThePassword':
+    'Leave empty to keep the current password.',
   'screens.adminArea.liveTvPanel.leftEmptyItIsNamedForYou': 'Left empty, it’s named for you.',
   'screens.adminArea.liveTvPanel.logoAddressOptional': 'Logo address (optional)',
+  'screens.adminArea.liveTvPanel.m3uPlaylist': 'M3U playlist',
+  'screens.adminArea.liveTvPanel.noCategoryMatches': 'No category matches that.',
   'screens.adminArea.liveTvPanel.noSourcesYet':
     'No live TV yet. Add a stream, a playlist, a tuner or a playlist from iptv-org.',
   'screens.adminArea.liveTvPanel.oneOrMoreXmltvGuides':
@@ -5543,7 +5647,10 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.removeThisSource': 'Remove this source?',
   'screens.adminArea.liveTvPanel.samsungTvPlusGuide': 'Samsung TV Plus guide',
   'screens.adminArea.liveTvPanel.scanNow': 'Scan now',
+  'screens.adminArea.liveTvPanel.signedInAsUsername': 'Signed in as {username}',
   'screens.adminArea.liveTvPanel.streamAddress': 'Stream address',
+  'screens.adminArea.liveTvPanel.theAddressYourProviderGaveYou':
+    'The address your provider gave you, such as http://example.com:8080. A playlist link with the account in it works too.',
   'screens.adminArea.liveTvPanel.theHdHomeRunsAddress':
     'The HDHomeRun’s address on your network, such as http://192.168.1.50.',
   'screens.adminArea.liveTvPanel.thoseAreNotAllAddresses':
@@ -5555,6 +5662,8 @@ const ENGLISH = {
   'screens.adminArea.liveTvPanel.ukGuideEpgShare': 'UK guide · epgshare01',
   'screens.adminArea.liveTvPanel.uploadAChannelPicture': 'Upload a channel picture',
   'screens.adminArea.liveTvPanel.whatToAdd': 'What to add',
+  'screens.adminArea.liveTvPanel.whereThePlaylistIs': 'Where the playlist is',
+  'screens.adminArea.liveTvPanel.xtream': 'Xtream',
   'screens.adminArea.matchPicker.forgetTheCorrection': 'Remove correction',
   'screens.adminArea.matchPicker.searchForAFilm': 'Search for a film',
   'screens.adminArea.matchPicker.searchForASeries': 'Search for a series',
@@ -5737,6 +5846,20 @@ const ENGLISH = {
     'More posters, backgrounds and logos to choose from',
   'screens.adminArea.onlineServicesCard.fanartTvDetail':
     "With a personal key from fanart.tv, a title's Artwork tab also offers fanart.tv's posters, backgrounds and logos beside TMDB's. Without one, it offers TMDB's alone.",
+  'screens.adminArea.onlineServicesCard.hardcover': 'Hardcover',
+  'screens.adminArea.onlineServicesCard.hardcoverAbout':
+    'Shows the books people are reading most right now on the Audiobooks page.',
+  'screens.adminArea.onlineServicesCard.hardcoverDetail':
+    'A free API key from your Hardcover account settings. Without one, Audible’s best sellers are shown instead.',
+  'screens.adminArea.onlineServicesCard.hardcoverKeyCouldNotBeSaved':
+    'Couldn’t save the Hardcover key.',
+  'screens.adminArea.onlineServicesCard.hardcoverKeySaved': 'Hardcover key saved.',
+  'screens.adminArea.onlineServicesCard.lastFmAbout':
+    'Finds artists like the ones each person plays, for the New to You mix, from what millions of listeners play together.',
+  'screens.adminArea.onlineServicesCard.lastFmDetail':
+    'A free API key from your Last.fm account. Without one, Valence asks Deezer instead.',
+  'screens.adminArea.onlineServicesCard.lastFmKeyCouldNotBeSaved': 'Couldn’t save the Last.fm key.',
+  'screens.adminArea.onlineServicesCard.lastFmKeySaved': 'Last.fm key saved.',
   'screens.adminArea.onlineServicesCard.musicDetails': 'Music details',
   'screens.adminArea.onlineServicesCard.musicDetailsAbout':
     'Album covers come from the Cover Art Archive, artist photos and music videos from TheAudioDB, and lyrics from LRCLIB. Each album, artist and song is looked up once, on the next scan, and nothing already in a file is replaced.',
@@ -5772,6 +5895,14 @@ const ENGLISH = {
     "Once a day: Valence's version and roughly how big its libraries are. Never names, titles, addresses or what anybody watched.",
   'screens.adminArea.onlineServicesCard.usageStatisticsDetail':
     'Sends a few anonymous facts about this server once a day.',
+  'screens.adminArea.onlineServicesCard.youTube': 'YouTube',
+  'screens.adminArea.onlineServicesCard.youTubeAbout':
+    'Imports public YouTube and YouTube Music playlists by their link.',
+  'screens.adminArea.onlineServicesCard.youTubeDetail':
+    'A free YouTube Data API key from the Google Cloud console. Without one, YouTube playlists can’t be imported.',
+  'screens.adminArea.onlineServicesCard.youTubeKeyCouldNotBeSaved':
+    'Couldn’t save the YouTube key.',
+  'screens.adminArea.onlineServicesCard.youTubeKeySaved': 'YouTube key saved.',
   'screens.adminArea.orphanedEditsDialog.attachToATitle': 'Attach to a title',
   'screens.adminArea.orphanedEditsDialog.count.movedEditsToName.one':
     'Moved {count} edit to {name}',
@@ -6205,6 +6336,7 @@ const ENGLISH = {
   'screens.adminArea.releaseSearchPanel.sendToName': 'Send to {name}',
   'screens.adminArea.releaseSearchPanel.sendToNameAsABook': 'Send to {name} as a book',
   'screens.adminArea.releaseSearchPanel.sendToNameAsAFilm': 'Send to {name} as a film',
+  'screens.adminArea.releaseSearchPanel.sendToNameAsAnAudiobook': 'Send to {name} as an audiobook',
   'screens.adminArea.releaseSearchPanel.sendToNameAsAnime': 'Send to {name} as anime',
   'screens.adminArea.releaseSearchPanel.sendToNameAsASeries': 'Send to {name} as a series',
   'screens.adminArea.releaseSearchPanel.sendToNameAsMusic': 'Send to {name} as music',
@@ -6275,9 +6407,14 @@ const ENGLISH = {
     "Valence finds each trailer on YouTube with yt-dlp and streams it through itself. YouTube's terms don't allow this, and YouTube may refuse a server it sees doing it.",
   'screens.adminArea.requestPageCard.backgroundTrailersDetail':
     'Plays a muted trailer behind a title on its request page.',
+  'screens.adminArea.requestPageCard.calendarDetail':
+    'Shows upcoming releases beside Discover, for anybody who may request.',
+  'screens.adminArea.requestPageCard.calendarSettingSaved': 'Calendar setting saved',
   'screens.adminArea.requestPageCard.needsTrailersTurnedOn':
     'Needs Trailers turned on in Settings › Online services.',
   'screens.adminArea.requestPageCard.requestPage': 'Request page',
+  'screens.adminArea.requestPageCard.theCalendarSettingCouldNotBeSaved':
+    'The Calendar setting could not be saved.',
   'screens.adminArea.requestsPanel.aboutTheVpn': 'About the VPN',
   'screens.adminArea.requestsPanel.atAddressLastCheckedWhen': 'At {address}. Last checked {when}.',
   'screens.adminArea.requestsPanel.atAddressLastCheckedWhenProblem':
@@ -6678,17 +6815,27 @@ const ENGLISH = {
   'screens.adminArea.signInCard.signInScreen': 'Sign-in screen',
   'screens.adminArea.signInCard.tv': 'TV',
   'screens.adminArea.signInCard.welcomeHome': 'Welcome home',
-  'screens.adminArea.skipMarkers.addAMarker': 'Add a marker',
+  'screens.adminArea.skipMarkers.chapterRunsFromTo': '{name}, {start} to {end}',
+  'screens.adminArea.skipMarkers.detected': 'Detected',
+  'screens.adminArea.skipMarkers.detectionFoundStartToEnd': 'Detection found {start} to {end}',
   'screens.adminArea.skipMarkers.endsAt': 'Marker ends at',
+  'screens.adminArea.skipMarkers.everyEpisodeOfThisSeason': 'Every episode of this season',
+  'screens.adminArea.skipMarkers.fillFromAChapter': 'Fill from a chapter',
+  'screens.adminArea.skipMarkers.forASeasonWhoseIntrosLineUp':
+    'For a season whose intros or credits fall at the same times. An episode they run past the end of is left as it was.',
+  'screens.adminArea.skipMarkers.fromChapters': 'From chapters',
+  'screens.adminArea.skipMarkers.goBackToDetection': 'Go back to detection',
   'screens.adminArea.skipMarkers.markersSaved': 'Markers saved',
-  'screens.adminArea.skipMarkers.noMarkersYet': 'No markers yet.',
-  'screens.adminArea.skipMarkers.removeThisMarker': 'Remove this marker',
-  'screens.adminArea.skipMarkers.saveMarkers': 'Save markers',
+  'screens.adminArea.skipMarkers.nothingDetected': 'Nothing detected',
+  'screens.adminArea.skipMarkers.runsFromTo': '{start} to {end}',
+  'screens.adminArea.skipMarkers.savedOnEpisodes.one': 'Saved on {count} episode',
+  'screens.adminArea.skipMarkers.savedOnEpisodes.other': 'Saved on {count} episodes',
+  'screens.adminArea.skipMarkers.setByHand': 'Set by hand',
   'screens.adminArea.skipMarkers.skipMarkers': 'Skip markers',
   'screens.adminArea.skipMarkers.startsAt': 'Marker starts at',
-  'screens.adminArea.skipMarkers.whatItIs': 'What it marks',
+  'screens.adminArea.skipMarkers.turnedOffNothingIsSkipped': 'Turned off, nothing is skipped',
   'screens.adminArea.skipMarkers.whereThePlayerOffersToSkip':
-    'Where the player offers to skip. Detection finds intros and credits on its own; markers saved here are kept through every detection run after.',
+    'Where the player offers to skip. Intros and credits are read from chapters named for them and detected by listening to each season; a marker set by hand wins over both, stays through every detection after, and going back to detection brings back what was found.',
   'screens.adminArea.skipMarkers.writeAsAClock':
     'Write times like 1:23 or 1:02:03, each ending after it starts.',
   'screens.adminArea.someCouldNotBeConfirmed':
@@ -7395,6 +7542,11 @@ const ENGLISH = {
   'screens.adminArea.workUnderWay.whatValenceIsDoing': 'What Valence is doing',
   'screens.adminArea.workUnderWay.workingOn.one': 'Valence is working on {count} thing',
   'screens.adminArea.workUnderWay.workingOn.other': 'Valence is working on {count} things',
+  'screens.adminArea.xtreamUserAgentField.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn':
+    'Leave it as Valence unless your provider only lets certain apps in.',
+  'screens.adminArea.xtreamUserAgentField.userAgent': 'User agent',
+  'screens.adminArea.xtreamUserAgentField.userAgentToSend': 'User agent to send',
+  'screens.adminArea.xtreamUserAgentField.vlc': 'VLC',
   'screens.adminPage.adminSearch.findAPage': 'Find a page',
   'screens.adminPage.adminSearch.general': 'General',
   'screens.adminPage.adminSearch.searchTheAdminArea': 'Search the admin area',
@@ -7485,7 +7637,24 @@ const ENGLISH = {
   'screens.audiobookBar.audiobookPanel.atTheEndOfThisChapter': 'At the end of this chapter',
   'screens.audiobookBar.audiobookPanel.inMinutesMinutes': 'In {minutes} minutes',
   'screens.audiobookBar.listeningTo': 'Listening to',
+  'screens.audiobookBar.moreListeningControls': 'More listening controls',
   'screens.audiobookBar.stopListening': 'Stop listening',
+  'screens.audiobookBar.whereTheBookIs': 'Where the book is up to',
+  'screens.audiobookDiscover.becauseYouFinished': 'Because you finished {title}',
+  'screens.audiobookDiscover.comingSoonInYourSeries': 'Coming soon in your series',
+  'screens.audiobookDiscover.dontSuggestBooksByName': 'Don’t suggest books by {name}',
+  'screens.audiobookDiscover.dontSuggestBooksReadByName': 'Don’t suggest books read by {name}',
+  'screens.audiobookDiscover.dontSuggestGenre': 'Don’t suggest {genre}',
+  'screens.audiobookDiscover.findingAudiobooks': 'Finding audiobooks for you',
+  'screens.audiobookDiscover.moreReadBy': 'More read by {name}',
+  'screens.audiobookDiscover.noLongerFollowingName': 'No longer following {name}.',
+  'screens.audiobookDiscover.notInterested': 'Not interested',
+  'screens.audiobookDiscover.nowFollowingName': 'Following {name}.',
+  'screens.audiobookDiscover.stopFollowingName': 'Stop following {name}',
+  'screens.audiobookDiscover.thatCannotBeAskedFor': 'That audiobook can’t be requested yet.',
+  'screens.audiobookDiscover.willSuggestNameAgain': '{name} can be suggested again.',
+  'screens.audiobookDiscover.wontSuggestName': '{name} won’t be suggested.',
+  'screens.audiobooksForYou.audiobooksForYou': 'Audiobooks for you',
   'screens.banDialog.keepItShorter': 'Keep it to 200 characters.',
   'screens.banDialog.whatTheyAreTold': 'Reason shown to them',
   'screens.bookDialog.aBook': 'A book',
@@ -7527,7 +7696,9 @@ const ENGLISH = {
   'screens.bookLibrary.standalone': 'Standalone',
   'screens.bookRail.thatShelfCouldNotBeRead': 'Couldn’t load that shelf.',
   'screens.bookRow.bookPosition': 'Book {position}',
+  'screens.bookShelf.noAudiobookLibrariesYet': 'No audiobook libraries yet',
   'screens.bookShelf.noBookLibrariesYet': 'No book libraries yet',
+  'screens.bookShelf.nothingToHearYet': 'Nothing to listen to yet',
   'screens.bookShelf.nothingToReadYet': 'Nothing to read yet',
   'screens.browseArea.filterTitle': 'Filter {title}',
   'screens.browseArea.nothingHasBeenFavouritedYet': 'Nothing has been favourited yet',
@@ -7598,9 +7769,7 @@ const ENGLISH = {
   'screens.collectionEditDialog.whatTheseHaveInCommon': 'What these have in common',
   'screens.colourChoice.customColour': 'Custom colour',
   'screens.confirmHiding.hideThis': 'Hide this?',
-  'screens.connectToServer.foundOnThisMachine': 'Found on this machine',
   'screens.connectToServer.lookingForIt': 'Looking for it',
-  'screens.connectToServer.theAddressYouWouldOpenIn': 'The address you’d open in a browser.',
   'screens.connectToServer.valenceAtCouldNotReachCouldNotBe':
     'Couldn’t reach Valence at {couldNotReach}. Check that the server is running.',
   'screens.decideForSomebody.allow': 'Allow',
@@ -8268,11 +8437,14 @@ const ENGLISH = {
   'screens.libraryBrowser.readingYourLibrary': 'Loading your library',
   'screens.libraryBrowser.thisServerHasNoFilmsOr': 'This server has no films or programmes yet.',
   'screens.liveTvPage.allChannels': 'All channels',
+  'screens.liveTvPage.backToLive': 'Back to live',
   'screens.liveTvPage.blockedEvenThroughTheVpn': 'Blocked, even through the VPN',
   'screens.liveTvPage.blockedHere': 'Blocked here',
   'screens.liveTvPage.blockedOutsideSomeCountries':
     'Only plays in some countries, and the playlist doesn’t say which.',
+  'screens.liveTvPage.catchUp': 'Catch up',
   'screens.liveTvPage.channel': 'Channel',
+  'screens.liveTvPage.dayStartToEnd': '{day}, {start} – {end}',
   'screens.liveTvPage.findAChannel': 'Find a channel',
   'screens.liveTvPage.geoBlocked': 'Geo-blocked',
   'screens.liveTvPage.geoBlockedCountry': 'Geo-blocked · {country}',
@@ -8291,6 +8463,7 @@ const ENGLISH = {
     'Most likely only plays in {country}. A live TV proxy in that country can play it.',
   'screens.liveTvPage.list': 'List',
   'screens.liveTvPage.liveNowNoGuide': 'Live now · no guide',
+  'screens.liveTvPage.nameCatchUp': '{name} – Catch up',
   'screens.liveTvPage.nextTimeTitle': 'Next at {time}: {title}',
   'screens.liveTvPage.noChannelsAndHowToAddThem':
     'An admin can add a stream, a playlist or a tuner under Server → Live TV.',
@@ -8298,16 +8471,17 @@ const ENGLISH = {
     'You haven’t added any favourite channels yet. Star one to find it here.',
   'screens.liveTvPage.noLiveChannelsYet': 'No live TV channels yet',
   'screens.liveTvPage.notAllDay': 'Not 24/7',
+  'screens.liveTvPage.nothingToCatchUpOnYet': 'Nothing to catch up on yet.',
   'screens.liveTvPage.notWorking': 'Not working',
   'screens.liveTvPage.offAir': 'Off air',
   'screens.liveTvPage.onAir': 'On air',
   'screens.liveTvPage.onAirNow': 'On air now',
   'screens.liveTvPage.onNow': 'On now',
   'screens.liveTvPage.showChannelsAs': 'Show channels as',
-  'screens.liveTvPage.startingName': 'Starting {name}…',
   'screens.liveTvPage.stopKeepingName': 'Remove {name} from favourites',
   'screens.liveTvPage.thatChannelCouldNotBePlayed': 'That channel couldn’t be played.',
   'screens.liveTvPage.thatCouldNotBeKept': 'Couldn’t change your favourite channels.',
+  'screens.liveTvPage.tuningInName': 'Tuning in to {name}…',
   'screens.liveTvPage.watchName': 'Watch {name}',
   'screens.liveTvPage.whichChannels': 'Which channels',
   'screens.liveTvPage.yourBrowserCannotPlayIt': 'This browser can’t play the stream’s format.',
@@ -8363,13 +8537,35 @@ const ENGLISH = {
   'screens.mediaPreview.turnSoundOff': 'Turn sound off',
   'screens.mediaPreview.turnSoundOn': 'Turn sound on',
   'screens.missingSongDialog.lookingForItsAlbum': 'Looking for its album',
+  'screens.mixAlbumsDialog.noneOfThisMixIsInYourLibrary':
+    'None of this mix is in your library yet. Pick an album its songs come from to request.',
+  'screens.mixAlbumsDialog.requestAnAlbum': 'Request an album',
   'screens.mixArtwork.dailyMix': 'Daily Mix',
-  'screens.mixArtwork.station': 'Station',
+  'screens.mixArtwork.station': 'Radio',
   'screens.motion.motionChoices.full': 'Full',
   'screens.motion.motionChoices.reduced': 'Reduced',
+  'screens.music.chartGenres.alternative': 'Alternative',
+  'screens.music.chartGenres.blues': 'Blues',
+  'screens.music.chartGenres.classical': 'Classical',
+  'screens.music.chartGenres.dance': 'Dance',
+  'screens.music.chartGenres.electronic': 'Electronic',
+  'screens.music.chartGenres.filmAndGame': 'Soundtracks',
+  'screens.music.chartGenres.folk': 'Singer-songwriter',
+  'screens.music.chartGenres.hipHop': 'Hip-hop',
+  'screens.music.chartGenres.jazz': 'Jazz',
+  'screens.music.chartGenres.kids': 'Children’s music',
+  'screens.music.chartGenres.latin': 'Latin',
+  'screens.music.chartGenres.metal': 'Metal',
+  'screens.music.chartGenres.pop': 'Pop',
+  'screens.music.chartGenres.rAndB': 'R&B and soul',
+  'screens.music.chartGenres.reggae': 'Reggae',
+  'screens.music.chartGenres.rock': 'Rock',
   'screens.music.nameOfOwner.removedProfile': 'A deleted profile',
   'screens.music.playlistGroupFor.addedToName': 'Added to {name}',
+  'screens.musicDiscover.outNow': 'Out now',
+  'screens.musicDiscover.recentAndUpcomingReleases': 'Recent & upcoming releases',
   'screens.musicHome.musicFeature.newestInYourLibrary': 'Newest in your library',
+  'screens.musicMenuFor.goToRadio': 'Go to radio',
   'screens.musicMiniPlayer.stopAndClose': 'Stop and close',
   'screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists':
     'Albums marked as compilations, or credited to Various Artists, appear here.',
@@ -8378,6 +8574,8 @@ const ENGLISH = {
   'screens.musicPage.albumView.nothingOnThisAlbumYouCan': 'No playable tracks on this album',
   'screens.musicPage.albumView.readingTheAlbum': 'Loading album',
   'screens.musicPage.albumView.thisAlbumCouldNotBeRead': 'Couldn’t load this album.',
+  'screens.musicPage.artistDiscography.filterTheDiscography': 'Filter the discography',
+  'screens.musicPage.artistDiscography.libraryOnly': 'Library only',
   'screens.musicPage.artistsView.readingYourArtists': 'Loading your artists',
   'screens.musicPage.artistView.choosingOneInYourLibraryMerges':
     'Choosing one already in your library merges the two.',
@@ -8409,6 +8607,10 @@ const ENGLISH = {
   'screens.musicPage.mergeArtistsDialog.separateName': 'Separate {name}',
   'screens.musicPage.mergeArtistsDialog.theirAlbumsSongsAndFollowersMove':
     'Their albums, songs and followers move here, and later scans file their names here too.',
+  'screens.musicPage.mixView.requestTheMissingSongs': 'Request the missing songs',
+  'screens.musicPage.musicChartView.readingTheChart': 'Loading the chart',
+  'screens.musicPage.musicChartView.thatChartCouldNotBeRead': 'That chart couldn’t be loaded',
+  'screens.musicPage.musicChartView.trendingArtists': 'Trending artists',
   'screens.musicPage.musicHome.madeForName': 'Made for {name}',
   'screens.musicPage.musicHome.readingYourMusic': 'Loading your music',
   'screens.musicPage.musicHome.recentlyPlayed': 'Recently played',
@@ -8420,6 +8622,10 @@ const ENGLISH = {
   'screens.musicPage.musicLibrary.playlistOfARemovedProfile': 'Playlist · a deleted profile',
   'screens.musicPage.musicLibrary.playlistOwner': 'Playlist · {owner}',
   'screens.musicPage.musicSearchView.everyAlbum': 'All albums',
+  'screens.musicPage.musicSearchView.hereIsWhatThereIsToAskFor':
+    'Here’s what you can ask for instead.',
+  'screens.musicPage.musicSearchView.nothingInYourLibraryMatchesQuery':
+    'Nothing in your library matches “{query}”',
   'screens.musicPage.musicSearchView.nothingMatchesQuery': 'Nothing matches “{query}”',
   'screens.musicPage.musicSearchView.readingEveryAlbum': 'Loading all albums',
   'screens.musicPage.musicSearchView.songsMatchingQuery': 'Songs matching {query}',
@@ -8453,6 +8659,19 @@ const ENGLISH = {
     'Play something and your Up Next queue will appear here.',
   'screens.musicPage.queuePanel.smartShuffle': 'Smart shuffle ·',
   'screens.musicPage.queuePanel.takeTitleOutOfTheQueue': 'Remove {title} from the queue',
+  'screens.musicPage.songsView.direction': 'Direction',
+  'screens.musicPage.songsView.filterTheSongs': 'Filter the songs',
+  'screens.musicPage.songsView.lossy': 'Lossy',
+  'screens.musicPage.songsView.noSongsMatch': 'No songs match',
+  'screens.musicPage.songsView.only': 'Only',
+  'screens.musicPage.songsView.readingTheSongs': 'Reading the songs',
+  'screens.musicPage.songsView.searchTheSongs': 'Search the songs',
+  'screens.musicPage.songsView.shuffleTheSongs': 'Shuffle the songs',
+  'screens.musicPage.songsView.sortTheSongs': 'Sort the songs',
+  'screens.musicPage.songsView.titleArtistOrAlbum': 'Title, artist or album',
+  'screens.musicPage.songsView.tryOtherWordsOrFilters': 'Try other words, or clear a filter.',
+  'screens.musicSearchView.albumsToAskFor': 'Albums not in your library',
+  'screens.musicSearchView.artistsToAskFor': 'Artists not in your library',
   'screens.musicTransport.whereTheSongIs': 'Song position',
   'screens.notificationBell.alsoSendTheseToThisDevice': 'Send push notifications to this device',
   'screens.notificationBell.everythingHasBeenRead': 'Everything has been read.',
@@ -8749,6 +8968,46 @@ const ENGLISH = {
   'screens.playback.useSubtitleFetching.couldNotFetch':
     '{language} subtitles could not be downloaded.',
   'screens.playback.useSubtitleFetching.noneFound': 'No {language} subtitles were found for this.',
+  'screens.playlistImport.chooseAFile': 'Choose a file',
+  'screens.playlistImport.csvFile': 'CSV file',
+  'screens.playlistImport.csvFileAbout':
+    'A CSV with a column for each song’s title and artist, such as Exportify makes of any Spotify playlist, however long.',
+  'screens.playlistImport.csvFileTakes': 'Exports such as Exportify',
+  'screens.playlistImport.findingPlaylists': 'Finding playlists…',
+  'screens.playlistImport.findPlaylists': 'Find playlists',
+  'screens.playlistImport.from': 'Import from',
+  'screens.playlistImport.importAPlaylist': 'Import a playlist',
+  'screens.playlistImport.importAPlaylistDetail':
+    'Bring in a playlist from another app. Songs you don’t have yet stay in it, ready to request.',
+  'screens.playlistImport.imported':
+    'Imported {songs} songs: {matched} in your library, {missing} to request.',
+  'screens.playlistImport.keepInSync': 'Keep it in sync',
+  'screens.playlistImport.lastFmAbout':
+    'Bring in your loved tracks or the tracks you’ve played most on Last.fm. This uses the Last.fm key your admin sets up under Online services.',
+  'screens.playlistImport.lastFmName': 'Your Last.fm username',
+  'screens.playlistImport.lastFmTakes': 'Loved or most played',
+  'screens.playlistImport.listenBrainz': 'ListenBrainz',
+  'screens.playlistImport.listenBrainzAbout':
+    'Choose one of your public ListenBrainz playlists, including the ones ListenBrainz makes for you each week.',
+  'screens.playlistImport.listenBrainzName': 'Your ListenBrainz username',
+  'screens.playlistImport.listenBrainzTakes': 'Your public playlists',
+  'screens.playlistImport.lovedTracks': 'Loved tracks',
+  'screens.playlistImport.madeByListenBrainz': 'Made for you by ListenBrainz',
+  'screens.playlistImport.noPublicPlaylists': 'No public playlists were found for that name.',
+  'screens.playlistImport.playlistFileAbout':
+    'Exported from another player, such as foobar2000, VLC or iTunes. Songs are matched by their artist and title, or by their file names.',
+  'screens.playlistImport.playlistFileTakes': 'M3U, M3U8, PLS or XSPF',
+  'screens.playlistImport.playlistLink': 'Playlist link',
+  'screens.playlistImport.playlistNameDetail': 'Leave it empty to keep the name it came with.',
+  'screens.playlistImport.publicPlaylistByLink': 'Public playlist, by link',
+  'screens.playlistImport.spotify': 'Spotify',
+  'screens.playlistImport.spotifyAbout':
+    'Paste the link to a public Spotify playlist. Spotify only shares the first 100 songs this way; for longer ones, export a CSV with Exportify.',
+  'screens.playlistImport.thatFileIsTooBig': 'That file is too big to be a playlist.',
+  'screens.playlistImport.whichTracks': 'Which tracks',
+  'screens.playlistImport.youTubeMusic': 'YouTube Music',
+  'screens.playlistImport.youTubeMusicAbout':
+    'Paste the link to a public YouTube or YouTube Music playlist. This needs a YouTube key, which your admin sets up under Online services.',
   'screens.playlistShelf.byARemovedProfile': 'By a removed profile',
   'screens.playlistShelf.byOwner': 'By {owner}',
   'screens.playOnDialog.notPlayingAnything': 'Not playing anything',
@@ -8832,6 +9091,16 @@ const ENGLISH = {
   'screens.pluginSurfaceView.askingThePlugin': 'Loading plugin',
   'screens.pluginSurfaceView.itMayBeTurnedOffOr': 'It may be disabled or still starting.',
   'screens.pluginSurfaceView.thisPluginCouldNotDrawIts': 'This plugin couldn’t load its page',
+  'screens.podcasts.continueThePodcasts': 'Continue your podcasts',
+  'screens.podcasts.loadingMorePodcasts': 'Loading more podcasts…',
+  'screens.podcasts.minutesLeft': '{minutes} min left',
+  'screens.podcasts.played': 'Played',
+  'screens.podcasts.readingThePodcast': 'Reading the podcast…',
+  'screens.podcasts.readingThePodcasts': 'Reading the podcasts',
+  'screens.podcasts.searchingPodcasts': 'Searching podcasts',
+  'screens.podcasts.searchPodcasts': 'Search podcasts',
+  'screens.podcasts.showsFound': 'Podcasts found',
+  'screens.podcasts.yourShows': 'Your podcasts',
   'screens.posterWall.empty': 'There’s nothing here to watch yet',
   'screens.posterWall.label': 'Poster wall',
   'screens.previewMomentPicker.backToAutomatic': 'Reset to automatic',
@@ -8908,6 +9177,30 @@ const ENGLISH = {
   'screens.profilesPanel.describeProfile.no': 'No',
   'screens.profilesPanel.describeProfile.toTheBestThereIs': 'To the best available',
   'screens.profilesPanel.describeProfile.untilUntil': 'Until {until}',
+  'screens.radio.addAStation': 'Add a station',
+  'screens.radio.addAStationDetail':
+    'Add any station by the address of its stream, or every station in an M3U or PLS file.',
+  'screens.radio.addStation': 'Add station',
+  'screens.radio.aFavourite': 'A favourite',
+  'screens.radio.chooseACountry': 'Choose a country',
+  'screens.radio.count.stationsAdded.one': 'Added {count} station.',
+  'screens.radio.count.stationsAdded.other': 'Added {count} stations.',
+  'screens.radio.everyCountry': 'Every country',
+  'screens.radio.genres': 'Genres (optional)',
+  'screens.radio.genresDetail': 'Separate them with commas, such as jazz, news.',
+  'screens.radio.importAFile': 'Import a file',
+  'screens.radio.noStationsWereFoundInIt': 'No stations were found in that file.',
+  'screens.radio.popularStations': 'Popular radio stations',
+  'screens.radio.readingTheStations': 'Reading the stations',
+  'screens.radio.recentlyPlayedStations': 'Recently played stations',
+  'screens.radio.searchingStations': 'Searching stations',
+  'screens.radio.searchStations': 'Search stations',
+  'screens.radio.stationsForGenre': '{genre} stations for you',
+  'screens.radio.stationsFound': 'Stations found',
+  'screens.radio.thatFileIsTooBig': 'That file is too big to be a list of stations.',
+  'screens.radio.yourFavourites': 'Your favourite stations',
+  'screens.radio.yourOwn': 'Stations you added',
+  'screens.radio.yourStations': 'Your radio stations',
   'screens.railCard.aboutSeriesTitle': 'About {seriesTitle}',
   'screens.railCard.allWatched': 'All watched',
   'screens.railCard.episodesLeft.one': '{count} left',
@@ -9024,6 +9317,10 @@ const ENGLISH = {
     'As a film, imported into {name} once it’s downloaded.',
   'screens.releaseSearchPanel.describeWhereItGoes.asAFilmNoLibrary':
     'As a film. There’s no film library to import it into, so it stays in the download client under {category}.',
+  'screens.releaseSearchPanel.describeWhereItGoes.asAnAudiobookFiledIntoName':
+    'As an audiobook, imported into {name} once it’s downloaded.',
+  'screens.releaseSearchPanel.describeWhereItGoes.asAnAudiobookNoLibrary':
+    'As an audiobook. There’s no audiobook library to import it into, so it stays in the download client under {category}.',
   'screens.releaseSearchPanel.describeWhereItGoes.asAnimeFiledIntoName':
     'As anime, imported into {name} once it’s downloaded.',
   'screens.releaseSearchPanel.describeWhereItGoes.asAnimeNoLibrary':
@@ -9254,7 +9551,7 @@ const ENGLISH = {
     'This is the administrator account, which can change every setting on this server. You can add other users afterwards.',
   'screens.setupWizard.addLibrariesStep.addAnother': 'Add another library',
   'screens.setupWizard.addLibrariesStep.aLibraryIsAFolderOfOneKind':
-    'A library is a folder of one type of media: films, series, music or books. Valence starts scanning each one as soon as you add it.',
+    'A library is a folder of one kind of media: films, series, anime, music, books or audiobooks. Valence starts scanning each one as soon as you add it.',
   'screens.setupWizard.addLibrariesStep.comingFromAnotherServer':
     'Moving from Jellyfin, Emby or Plex? You can skip this: the next step creates libraries from theirs.',
   'screens.setupWizard.addLibrariesStep.readingCarriesOn':
@@ -9265,11 +9562,11 @@ const ENGLISH = {
   'screens.setupWizard.catalogueStep.getAFreeKeyFromTmdb':
     '{link} from The Movie Database, then paste its API key above. It takes a minute.',
   'screens.setupWizard.catalogueStep.itCanBeChangedInSettings':
-    'Valence will use it to look up titles. You can change it in Settings.',
+    'Valence will use it to look up your films and series. You can change it in Settings.',
   'screens.setupWizard.catalogueStep.saveAndContinue': 'Save and continue',
-  'screens.setupWizard.catalogueStep.titlesAndArtwork': 'Titles and artwork',
+  'screens.setupWizard.catalogueStep.titlesAndArtwork': 'Film and series details',
   'screens.setupWizard.catalogueStep.valenceLooksTitlesUpInTmdb':
-    'Valence looks up titles, artwork, years and ratings on The Movie Database. Without a key, a library is just a list of file names, so add one before your first scan.',
+    'Valence looks up the titles, artwork, years and ratings of your films and series on The Movie Database. Without a key, those libraries are just a list of file names. Music, books and audiobooks don’t need it.',
   'screens.setupWizard.cookiesWillNotBeMarkedSecure':
     'Cookies won’t be marked secure, so Valence works over plain HTTP on your network.',
   'screens.setupWizard.doneStep.aCatalogueKeyIsSet': 'A catalogue key for titles and artwork',
@@ -9288,7 +9585,7 @@ const ENGLISH = {
     'Your requesting apps are connected',
   'screens.setupWizard.householdStep.addSomebody': 'Add a profile',
   'screens.setupWizard.householdStep.eachPersonGetsAProfile':
-    'Everyone who watches on this account gets their own profile, with their own watch history and progress. Add them now or later.',
+    'Everyone who uses Valence on this account gets their own profile, with their own history, progress and recommendations, whether they watch, listen or read. Add them now or later.',
   'screens.setupWizard.householdStep.thatPersonCouldNotBeAdded':
     'Couldn’t add that profile. Try again.',
   'screens.setupWizard.householdStep.whoWatchesHereHeading': 'People on this account',
@@ -9700,6 +9997,8 @@ const ENGLISH = {
   'server.devices.deviceRegistry.anotherDevice': 'Another device',
   'server.discovery.announceOnTheNetwork.couldNotAnnounceThisServerOn':
     'Couldn’t announce this server on the network: {message}',
+  'server.discovery.brandOnHost': '{brand} on {host}',
+  'server.discovery.nameWithItsPort': '{name} ({port})',
   'server.discovery.valenceOnHost': 'Valence on {host}',
   'server.downloads.downloadService.biggerThanTheOriginal': 'bigger than the original',
   'server.downloads.downloadService.itIsNoLongerInThe':
@@ -9838,6 +10137,7 @@ const ENGLISH = {
   'server.jobs.jobDefinitions.checkDiskSpace': 'Check disk space',
   'server.jobs.jobDefinitions.checkEditedTitlesWithTheCatalogue':
     'Check edited titles with the catalogue',
+  'server.jobs.jobDefinitions.checkFollowedAudiobookSeries': 'Check followed audiobook series',
   'server.jobs.jobDefinitions.checksTheRequestsServiceAndIts':
     'Checks the requests service and its VPN are running.',
   'server.jobs.jobDefinitions.checksTheTMDBKeyStillWorks': 'Checks the TMDB key still works.',
@@ -9933,6 +10233,8 @@ const ENGLISH = {
     'Sends one anonymous report about this server to the Valence project, unless sharing is turned off.',
   'server.jobs.jobDefinitions.sendsOneNotificationForEverythingNewly':
     'Sends one notification for everything newly added.',
+  'server.jobs.jobDefinitions.tellsOfNewBooksAndReleaseDates':
+    'Looks for new books and release dates in the audiobook series people follow, and sends a webhook for each.',
   'server.jobs.jobDefinitions.tellTheHouseholdAboutNewMedia': 'Notify users about new media',
   'server.jobs.jobDefinitions.warnsBeforeADiskFillsUp': 'Warns before a disk fills up.',
   'server.jobs.jobDefinitions.workThroughTheReEncodingQueue': 'Process the re-encoding queue',
@@ -10005,10 +10307,22 @@ const ENGLISH = {
   'server.library.withRottenTomatoes.oMDbAnsweredImdbIdWithAnError':
     'OMDb returned an error for {imdbId}',
   'server.library.withRottenTomatoes.oMDbCouldNotBeReachedFor': 'Couldn’t reach OMDb for {imdbId}',
+  'server.live.theAccountHasExpired':
+    'The provider says this account has expired. Its channels stay as they were until it’s renewed and read again.',
+  'server.live.theAccountIsDisabled':
+    'The provider says this account is disabled. Its channels stay as they were until it’s turned back on and read again.',
   'server.live.theGuideCouldNotBeRead':
     'The guide couldn’t be read, so the channels show without what’s on.',
   'server.live.thePlaylistCouldNotBeRead': 'The playlist couldn’t be read.',
   'server.live.thePlaylistHasNoChannels': 'The playlist has no channels in it.',
+  'server.live.theProviderCouldNotBeReached':
+    'The provider’s server didn’t answer. Check its address, or try again later.',
+  'server.live.theProviderRefusedTheLogin':
+    'The provider didn’t accept that username and password.',
+  'server.live.theProvidersChannelsCouldNotBeRead':
+    'The provider’s list of channels couldn’t be read.',
+  'server.live.theProvidersRecordingsCouldNotBeRead':
+    'The provider’s list of programmes to catch up on couldn’t be read.',
   'server.live.theTunerCouldNotBeReached': 'The tuner couldn’t be reached.',
   'server.logging.describeFailure.itFailedAndSaidNothingAbout':
     'It failed without giving a reason.',
@@ -10059,16 +10373,35 @@ const ENGLISH = {
   'server.music.couldNotKeepTrack': 'The file was read but couldn’t be saved: {reason}',
   'server.music.couldNotReadTrack': 'Couldn’t read this file as a track.',
   'server.music.couldNotReadTrackBecause': 'Couldn’t read this file as a track: {reason}',
+  'server.music.mixes.artistRadio': '{artist} Radio',
+  'server.music.mixes.blend': 'Blend with {name}',
+  'server.music.mixes.blendDetail': 'What you and {name} play most',
+  'server.music.mixes.chill': 'Chill',
+  'server.music.mixes.chillDetail': 'Something easy to unwind to',
   'server.music.mixes.dailyMix': 'Daily Mix {number}',
   'server.music.mixes.decadeMix': '{decade}s Mix',
   'server.music.mixes.decadeMixDetail': 'Music from the {decade}s',
+  'server.music.mixes.deepCuts': 'Deep Cuts',
+  'server.music.mixes.deepCutsDetail': 'Past the hits of the artists you play most',
+  'server.music.mixes.focusDetail': 'Music to work and study to',
+  'server.music.mixes.genreDiscovery': '{genre} Discovery',
+  'server.music.mixes.genreDiscoveryDetail': "New {genre} you haven't heard",
   'server.music.mixes.genreMix': '{genre} Mix',
   'server.music.mixes.genreMixDetail': '{genre} from your library',
+  'server.music.mixes.newReleases': 'New Releases',
+  'server.music.mixes.newReleasesDetail': 'Just out from the artists you play',
+  'server.music.mixes.newToYou': 'New to You',
+  'server.music.mixes.newToYouDetail': 'Artists like the ones you play, new to your library',
   'server.music.mixes.onRepeat': 'On Repeat',
   'server.music.mixes.onRepeatDetail': 'Your most played songs of the last 30 days',
   'server.music.mixes.rediscover': 'Rediscover',
   'server.music.mixes.rediscoverDetail': 'Songs you played a lot and haven’t heard lately',
+  'server.music.mixes.throwback': '{decade}s Throwback',
+  'server.music.mixes.throwbackDetail': 'The biggest songs of the {decade}s',
+  'server.music.mixes.withArtistsAndMore': 'With {artists} and more',
   'server.music.mixes.withNames': '{names} and more',
+  'server.music.mixes.workout': 'Workout',
+  'server.music.mixes.workoutDetail': 'High energy to keep you moving',
   'server.music.musicDevices.anAdministrator': 'An administrator',
   'server.notifications.digestBody': '{counts} — {names}',
   'server.notifications.noticesOfNewMedia.episodesOfShowAdded.one':
@@ -10399,6 +10732,11 @@ const ENGLISH = {
     'The transcoder is responding again. No action needed.',
   'server.webhooks.formatWebhookBody.titleFailedInClientProblem':
     '{title} failed in {client} — {problem}',
+  'server.webhooks.formatWebhookBody.titleInSeriesIsNowOutOn':
+    '{title} in {series} now comes out {date}.',
+  'server.webhooks.formatWebhookBody.titleIsNewInSeries': '{title} is new in {series}.',
+  'server.webhooks.formatWebhookBody.titleIsNewInSeriesOutOn':
+    '{title} is new in {series}, out {date}.',
   'server.webhooks.formatWebhookBody.titleIsReadyToListenToAsRequested':
     '{title} is ready to listen to, as requested by {requestedBy}.',
   'server.webhooks.formatWebhookBody.titleIsReadyToReadAsRequested':
@@ -10426,6 +10764,7 @@ const ENGLISH = {
   'server.webhooks.notice.catalogueBack': 'Metadata catalogue is back',
   'server.webhooks.notice.catalogueDown': 'Couldn’t reach the metadata catalogue',
   'server.webhooks.notice.catalogueDownLead': 'Scans will import files without matching them',
+  'server.webhooks.notice.datedInSeries': 'A new release date in {series}',
   'server.webhooks.notice.foundARelease': 'Found a release for {asker}’s request',
   'server.webhooks.notice.foundAReleaseForIt': 'Found a release',
   'server.webhooks.notice.freeOfTotal': '{mount} has {free} free of {total}',
@@ -10451,6 +10790,7 @@ const ENGLISH = {
   'server.webhooks.notice.libraryAdded.other': '{library} · {count} added',
   'server.webhooks.notice.libraryScanned': '{library} scanned',
   'server.webhooks.notice.newAccount': 'New account',
+  'server.webhooks.notice.newInSeries': 'A new book in {series}',
   'server.webhooks.notice.noActionNeeded': 'No action needed',
   'server.webhooks.notice.noLongerHasRole': '{name} no longer has the {role} role',
   'server.webhooks.notice.nowInTheLibrary': 'Now in the library',
@@ -10557,10 +10897,14 @@ const ENGLISH = {
   'tv.hero.resumeResume': 'Resume {resume}',
   'tv.listening.leftLeftInTheBook': '{left} left in the book',
   'tv.liveGuide.channelTimeTitle': '{channel}, {time}: {title}',
-  'tv.liveGuide.holdToKeep':
-    'Hold select on a programme to add its channel to your favourites, or to remove it.',
+  'tv.liveGuide.holdToKeepOrLeftForEarlier':
+    'Hold select on a programme to add its channel to your favourites or remove it, and press left from now for earlier programmes.',
   'tv.liveGuide.noGuide': 'No guide',
   'tv.livePlayer.changeChannelHint': 'Up and down change the channel',
+  'tv.livePlayer.changeChannelOrListEarlier':
+    'Up and down change the channel, and right lists earlier programmes',
+  'tv.livePlayer.moveThroughItOrGoBackToLive':
+    'Left and right move through it, and Back returns to live',
   'tv.livePlayer.playsOnAComputerOrPhone':
     'This channel plays on a computer or phone, not on a TV.',
   'tv.music.albumItem.nameAlbum': '{name} • Album',

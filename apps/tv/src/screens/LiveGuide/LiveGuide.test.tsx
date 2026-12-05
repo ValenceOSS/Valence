@@ -3,6 +3,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
 import { aLiveChannel } from '@ValenceClient/testing/aLiveChannel';
 import { aLiveProgramme } from '@ValenceClient/testing/aLiveProgramme';
+import { useState } from 'react';
+import { View } from 'react-native';
 import { LiveGuide } from '@ValenceTv/screens/LiveGuide/LiveGuide';
 import type { LiveGuide as LiveGuideData } from '@ValenceContracts/schemas/LiveTv';
 
@@ -11,6 +13,14 @@ const mockFocused = jest.fn<void, [string | undefined]>();
 jest.mock('@ValenceTv/navigation/giveFocusTo', () => ({
   giveFocusTo: (view: { props?: { accessibilityLabel?: string } } | null | undefined) => {
     mockFocused(view?.props?.accessibilityLabel);
+  },
+}));
+
+const mockMenu: { back: (() => void) | null } = { back: null };
+
+jest.mock('@ValenceTv/navigation/useMenuToClose', () => ({
+  useMenuToClose: (back: () => void) => {
+    mockMenu.back = back;
   },
 }));
 
@@ -194,6 +204,119 @@ describe('LiveGuide', () => {
 
     expect(drawn.getByLabelText(/: Headlines$/)).toBeOnTheScreen();
     expect(drawn.cache.getQueryState(keyFor(drawn.from - HOUR_MS))).toBeUndefined();
+  });
+
+  it('goes back in time into what can be caught up on, on a channel that keeps it', async () => {
+    const archived = { ...NEWS, archiveDays: 3 };
+    const earlier = {
+      startsAt: new Date(Date.now() - 3 * HOUR_MS).toISOString(),
+      endsAt: new Date(Date.now() - 2 * HOUR_MS).toISOString(),
+      title: 'The Briefing',
+      description: 'The headlines, with weather and travel.',
+    };
+    const from = halfHourNow();
+    const drawn = await drawGuide({ ...guideFrom(from), channels: [archived, FILMS, QUIET] });
+
+    drawn.cache.setQueryData(liveQueries.recordings(NEWS.id).queryKey, [earlier]);
+
+    await fireEvent(drawn.getByLabelText(/: Headlines$/), 'focus');
+    await restAMoment();
+    await press('left');
+
+    expect(await drawn.findByText('News 24 – Catch up')).toBeOnTheScreen();
+    expect(drawn.getByText('The headlines, with weather and travel.')).toBeOnTheScreen();
+
+    await fireEvent.press(drawn.getByLabelText(/^The Briefing, /));
+
+    expect(drawn.onWatch).toHaveBeenCalledWith(NEWS.id, earlier);
+  });
+
+  it('puts what can be caught up on away again with Menu, rather than leaving the app', async () => {
+    const archived = { ...NEWS, archiveDays: 3 };
+    const drawn = await drawGuide({
+      ...guideFrom(halfHourNow()),
+      channels: [archived, FILMS, QUIET],
+    });
+
+    drawn.cache.setQueryData(liveQueries.recordings(NEWS.id).queryKey, []);
+
+    await fireEvent(drawn.getByLabelText(/: Headlines$/), 'focus');
+    await restAMoment();
+    await press('left');
+
+    expect(await drawn.findByText('News 24 – Catch up')).toBeOnTheScreen();
+
+    await act(() => {
+      mockMenu.back?.();
+    });
+
+    expect(drawn.queryByText('News 24 – Catch up')).not.toBeOnTheScreen();
+  });
+
+  it('keeps the remote in what can be caught up on, rather than handing it up to the tabs', async () => {
+    const archived = { ...FILMS, archiveDays: 3 };
+    const from = halfHourNow();
+    const cache = new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } },
+    });
+
+    for (const steps of [0, 1, 2]) {
+      cache.setQueryData(keyFor(from + steps * HOUR_MS), {
+        ...guideFrom(from),
+        channels: [NEWS, archived, QUIET],
+      });
+    }
+
+    cache.setQueryData(liveQueries.recordings(FILMS.id).queryKey, []);
+
+    /**
+     * The guide beneath a stand-in for the tabs, which pressing up from its top row goes to.
+     */
+    const UnderTheTabs = () => {
+      const [tabs, setTabs] = useState<View | null>(null);
+
+      return (
+        <>
+          <View ref={setTabs} accessibilityLabel="The tabs" />
+          <LiveGuide onWatch={jest.fn()} upTo={tabs} cameBackTo={null} isCovered={false} />
+        </>
+      );
+    };
+
+    const drawn = await render(
+      <QueryClientProvider client={cache}>
+        <UnderTheTabs />
+      </QueryClientProvider>,
+    );
+
+    await fireEvent(drawn.getByLabelText(/: Arrival$/), 'focus');
+    await restAMoment();
+    mockFocused.mockClear();
+    await press('up');
+
+    expect(mockFocused).toHaveBeenCalledWith('The tabs');
+
+    await fireEvent(drawn.getByLabelText(/: Arrival$/), 'focus');
+    await restAMoment();
+    await press('left');
+
+    expect(await drawn.findByText('Film Four – Catch up')).toBeOnTheScreen();
+
+    mockFocused.mockClear();
+    await restAMoment();
+    await press('up');
+
+    expect(mockFocused).not.toHaveBeenCalledWith('The tabs');
+  });
+
+  it('offers nothing to catch up on, going left from now, on a channel that keeps nothing', async () => {
+    const drawn = await drawGuide();
+
+    await fireEvent(drawn.getByLabelText(/: Headlines$/), 'focus');
+    await restAMoment();
+    await press('left');
+
+    expect(drawn.queryByText(/– Catch up$/)).not.toBeOnTheScreen();
   });
 
   it('says so where the server has no channels', async () => {

@@ -186,6 +186,7 @@ const LIBRARY_KIND_WORDS: Record<LibraryKind, string> = {
   anime: 'anime',
   music: 'music',
   books: 'books',
+  audiobooks: 'audiobooks',
 };
 
 const within = async <Answer>(work: Promise<Answer>, fallback: Answer): Promise<Answer> =>
@@ -252,6 +253,9 @@ const createAppContext = (options: CreateAppOptions) => {
     downloads,
     favourites,
     liveTv,
+    radio,
+    podcasts,
+    audiobookDiscovery,
     hiding = createMemoryHiddenService(),
     ratings,
     shares,
@@ -270,6 +274,7 @@ const createAppContext = (options: CreateAppOptions) => {
       address: brandLogoAddress,
       limits: BRAND_LOGO_LIMITS,
     }),
+    onBrandRenamed = () => undefined,
     books,
     titleMetadata,
     titleList,
@@ -2105,6 +2110,9 @@ const createAppContext = (options: CreateAppOptions) => {
     downloads,
     favourites,
     liveTv,
+    radio,
+    podcasts,
+    audiobookDiscovery,
     hiding,
     ratings,
     shares,
@@ -2116,6 +2124,7 @@ const createAppContext = (options: CreateAppOptions) => {
     faces,
     splashscreen,
     brandLogo,
+    onBrandRenamed,
     unlockSecret,
     buckets,
     books,

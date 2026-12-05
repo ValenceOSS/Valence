@@ -530,6 +530,11 @@
     "context": "Shown in the admin (from `logsAsText`)."
   },
   {
+    "handler": "client.admin.markSegment.theMarkerCouldNotBeSaved",
+    "text": "The marker could not be saved.",
+    "context": "Shown when the server would not save a skip marker and gave no reason."
+  },
+  {
     "handler": "client.admin.readRefusal.thatCouldNotBeDoneTry",
     "text": "Dat kon niet worden uitgevoerd. Probeer het zo opnieuw.",
     "context": "Shown in the admin (from `readRefusal`)."
@@ -1000,6 +1005,56 @@
     "context": "Shown in the library (from `whereItFalls`). {seasonNumber} is filled in by the app; {episodeNumber} is filled in by the app."
   },
   {
+    "handler": "client.live.describeXtreamAccount.active",
+    "text": "Active",
+    "context": "An Xtream account's state in the list of live TV sources, where the provider gives no end date."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.activeUntilDate",
+    "text": "Active until {date}",
+    "context": "An Xtream account's state in the list of live TV sources. {date} is the day it runs out, such as \"3 Jan 2027\"."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.count.streamsAtOnce.one",
+    "text": "{count} stream at once",
+    "context": "How many streams an Xtream account may have open at the same time. {count} is the number."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.count.streamsAtOnce.other",
+    "text": "{count} streams at once",
+    "context": "How many streams an Xtream account may have open at the same time. {count} is the number."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.count.streamsInUse.one",
+    "text": "{inUse} of {count} stream in use",
+    "context": "How many of the streams an Xtream account may have open at once are open now, as the provider says. {inUse} is how many are open, {count} how many it may have, which decides the plural."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.count.streamsInUse.other",
+    "text": "{inUse} of {count} streams in use",
+    "context": "How many of the streams an Xtream account may have open at once are open now, as the provider says. {inUse} is how many are open, {count} how many it may have, which decides the plural."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.disabled",
+    "text": "Disabled by the provider",
+    "context": "An Xtream account's state in the list of live TV sources: the provider has disabled or banned it."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.expired",
+    "text": "Expired",
+    "context": "An Xtream account's state in the list of live TV sources, where the provider gives no end date."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.expiredOnDate",
+    "text": "Expired on {date}",
+    "context": "An Xtream account's state in the list of live TV sources. {date} is the day it ran out."
+  },
+  {
+    "handler": "client.live.describeXtreamAccount.unknown",
+    "text": "Account state unknown",
+    "context": "An Xtream account's state in the list of live TV sources, where the provider's answer isn't one Valence knows."
+  },
+  {
     "handler": "client.music.crossfadeChoices.crossfade",
     "text": "Crossfade",
     "context": "The heading of the music player's choice of how long one song fades into the next."
@@ -1063,6 +1118,31 @@
     "handler": "client.music.levellingChoices.wholeAlbums",
     "text": "Hele albums",
     "context": "A music volume levelling choice: each album is evened out as a whole."
+  },
+  {
+    "handler": "client.music.liveRadio",
+    "text": "Live radio",
+    "context": "In the player, beneath a live radio station's name while the station does not say what song is on."
+  },
+  {
+    "handler": "client.music.radioOf",
+    "text": "{name} Radio",
+    "context": "The name a radio started from something takes, shown as what is playing from. {name} is the artist, album or playlist it started from."
+  },
+  {
+    "handler": "client.music.reconnectingToTheStation",
+    "text": "Reconnecting to the station…",
+    "context": "Shown in the player while a live radio station whose stream dropped is being opened again."
+  },
+  {
+    "handler": "client.music.thatEpisodeWouldNotPlay",
+    "text": "That episode wouldn’t play. Try again in a moment.",
+    "context": "Shown in the player when a podcast episode's sound could not be played."
+  },
+  {
+    "handler": "client.music.theStationStoppedAnswering",
+    "text": "The station stopped answering. Try another station.",
+    "context": "Shown in the player when a live radio station could not be opened again after its stream dropped."
   },
   {
     "handler": "client.party.describeCommand.byNamePaused",
@@ -2515,6 +2595,11 @@
     "context": "Shown in the setup wizard and the admin area where an environment variable forbids sending anonymous usage statistics. VALENCE_TELEMETRY and DO_NOT_TRACK are the names of environment variables and stay as they are."
   },
   {
+    "handler": "common.anotherAddress",
+    "text": "Ander adres",
+    "context": "The choice, below the servers offered for picking, that opens the box to type a server's address, on the desktop, the phone and the television."
+  },
+  {
     "handler": "common.any",
     "text": "Elk",
     "context": "The name, used in the starter profiles in the profiles in the requests service and in the indexer catalogue dialog in the admin area."
@@ -2770,6 +2855,11 @@
     "context": "Shown, used in the ask for the code of the phone app and in the two factor challenge."
   },
   {
+    "handler": "common.becauseYouFinishedName",
+    "text": "Because you finished {name}",
+    "context": "In the audio tab of the phone app: the heading of audiobooks like one somebody finished. {name} is that book."
+  },
+  {
     "handler": "common.bitrate",
     "text": "Bitrate",
     "context": "Shown, used in the stream stats in the player of the television app and in the stream stats in the video player."
@@ -2984,6 +3074,11 @@
     "handler": "common.chooseACover",
     "text": "Kies een omslag",
     "context": "The label, used in the playlist of the phone app and in the playlist view in the music page."
+  },
+  {
+    "handler": "common.chooseAGenre",
+    "text": "Choose a genre",
+    "context": "Read aloud for the menu that narrows a whole chart of music to one genre, on the music section's Discover."
   },
   {
     "handler": "common.chooseAnother",
@@ -4266,6 +4361,11 @@
     "context": "Text shown, used in the artist story in the artist of the phone app and in the artist story in the artist view."
   },
   {
+    "handler": "common.fullDiscography",
+    "text": "Full discography",
+    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The heading of the grid of every release."
+  },
+  {
     "handler": "common.generateMissingPreviews",
     "text": "Ontbrekende voorbeelden genereren",
     "context": "The label, used in the jobs on the server (from `jobDefinitions`) and in the libraries panel in the admin area."
@@ -4462,6 +4562,16 @@
     "context": "Where a title stands, on the web, the phone and the television: it is already in the server's library, for anybody in the household. Shown on request cards, search results and the discover page, in the season standing names in the requests, and in the ask page of the television app."
   },
   {
+    "handler": "common.introSkipped",
+    "text": "Intro skipped",
+    "context": "A short notice over the video player, on the web, the phone and the television, when the player jumped past an episode's intro by itself because the profile chose to skip intros automatically."
+  },
+  {
+    "handler": "common.inYourLibrary",
+    "text": "In your library",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: a badge on a book already on the server."
+  },
+  {
     "handler": "common.iPad",
     "text": "iPad",
     "context": "Names a device signed in to Valence, in the sessions and devices lists and in notifications, where nothing better is known about it: an iPad. Apple's product name."
@@ -4595,6 +4705,11 @@
     "handler": "common.lastActiveWhen",
     "text": "Laatst actief {lastActiveAt}",
     "context": "Under a device in the list of devices signed in to an account: when it was last used. {lastActiveAt} is a date and time."
+  },
+  {
+    "handler": "common.lastFm",
+    "text": "Last.fm",
+    "context": "The name of a music service in the admin area's online services, whose key finds artists like the ones somebody plays. A product name; keep it as is."
   },
   {
     "handler": "common.lastReadLastReadAt",
@@ -4817,6 +4932,11 @@
     "context": "The label of a form field, used in the download client dialog in the admin area and in the profile gate."
   },
   {
+    "handler": "common.logoOfName",
+    "text": "Logo van {name}",
+    "context": "What a server's logo beside its name, where its server is chosen on the phone or television, is read out as. {name} is filled in by the app."
+  },
+  {
     "handler": "common.loose",
     "text": "Los",
     "context": "Shown, used in the text reader in the reader of the phone app and in the text reader."
@@ -4977,6 +5097,16 @@
     "context": "The heading of a row on a film or show's page listing films and shows in your libraries that are like it."
   },
   {
+    "handler": "common.mostListenedTo",
+    "text": "Most listened to",
+    "context": "In the audio tab of the phone app: the heading of the radio stations with the most listeners."
+  },
+  {
+    "handler": "common.mostPlayed",
+    "text": "Most played",
+    "context": "In the audio tab of the phone app: one of the orders the songs can be put in, by how often this profile has played each."
+  },
+  {
     "handler": "common.move",
     "text": "Verplaatsen",
     "context": "The label of a dialog companion, used in the move entry dialog in the files panel and in the sketch tools in the sketch studio."
@@ -5132,6 +5262,11 @@
     "context": "A button, and the title of the dialog it opens, for making a new collection of films and programmes."
   },
   {
+    "handler": "common.newEpisodes",
+    "text": "New episodes",
+    "context": "In the audio tab of the phone app: the heading of the newest episodes of the podcasts somebody follows."
+  },
+  {
     "handler": "common.newestFirst",
     "text": "Nieuwste eerst",
     "context": "The label, used in the job history in the observability page and in the log explorer in the observability page."
@@ -5185,6 +5320,11 @@
     "handler": "common.nextFromName",
     "text": "Volgende van {name}",
     "context": "Shown, used in the up next in the music player of the phone app and in the queue panel in the music page. {name} is filled in by the app."
+  },
+  {
+    "handler": "common.nextInYourSeries",
+    "text": "Next in your series",
+    "context": "In the audio tab of the phone app: the heading of a row of the next audiobooks in the series somebody listens to."
   },
   {
     "handler": "common.nextPage",
@@ -5647,9 +5787,19 @@
     "context": "A caption setting, in the web player and on the phone and the television."
   },
   {
+    "handler": "common.outOn",
+    "text": "Out {date}",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: a badge on a book still to come out. {date} is its release date, such as 9 Dec 2026."
+  },
+  {
     "handler": "common.overseerr",
     "text": "Overseerr",
     "context": "The name of the request app Overseerr, which a setup can be brought in from."
+  },
+  {
+    "handler": "common.ownedOfAlbumsInYourLibrary",
+    "text": "{owned} of {count} albums in your library",
+    "context": "At the top of an artist's page on the phone: how many of the artist's albums the library has. {owned} is how many it has, {count} how many the artist has put out."
   },
   {
     "handler": "common.page",
@@ -6025,6 +6175,11 @@
     "context": "The detail of a nothing here, used in the lyrics panel in the music page and in the lyrics view in the music page."
   },
   {
+    "handler": "common.playedLately",
+    "text": "Played lately",
+    "context": "In the audio tab of the phone app: the heading of the radio stations somebody played lately."
+  },
+  {
     "handler": "common.playFrom",
     "text": "Afspelen vanaf",
     "context": "The heading of the menu under the Play button of a film or programme choosing which server's copy to play, where more than one server has it."
@@ -6115,9 +6270,24 @@
     "context": "The label, used in several places, among them the webhook in the schemas and the account dialog."
   },
   {
+    "handler": "common.podcast",
+    "text": "Podcast",
+    "context": "Above a podcast's name on its own page, saying what it is."
+  },
+  {
+    "handler": "common.podcasts",
+    "text": "Podcasts",
+    "context": "The name of the podcasts page in the Audio section, and its entry in the sidebar."
+  },
+  {
     "handler": "common.popular",
     "text": "Populair",
     "context": "The title, used in several places, among them the car play of the phone app (from `sectionsForAnArtist`) and the artist of the phone app."
+  },
+  {
+    "handler": "common.popularAudiobooks",
+    "text": "Popular audiobooks",
+    "context": "In the audio tab of the phone app: the heading of the audiobooks most listened to, in the genres somebody likes."
   },
   {
     "handler": "common.position",
@@ -6248,6 +6418,11 @@
     "handler": "common.readAgain",
     "text": "Opnieuw lezen",
     "context": "Shown, used in the book of the phone app and in the book dialog."
+  },
+  {
+    "handler": "common.readByName",
+    "text": "Read by {name}",
+    "context": "In the audio tab of the phone app: the heading of audiobooks read by a narrator somebody likes. {name} is the narrator."
   },
   {
     "handler": "common.reading",
@@ -6545,6 +6720,11 @@
     "context": "Text shown, used in the reader sheet in the reader of the phone app and in the page reader."
   },
   {
+    "handler": "common.rising",
+    "text": "Rising",
+    "context": "In the audio tab of the phone app: the heading of the radio stations gaining listeners fastest."
+  },
+  {
     "handler": "common.role",
     "text": "Rol",
     "context": "Shown, used in the webhooks on the server (from `discordEmbedFor`) and in the roles panel in the admin area."
@@ -6718,6 +6898,11 @@
     "handler": "common.series",
     "text": "Series",
     "context": "Shown, used in several places, among them the feature in the featured of the phone app and the hero of the television app."
+  },
+  {
+    "handler": "common.seriesLikeYours",
+    "text": "Series like yours",
+    "context": "In the audio tab of the phone app: the heading of the first books of series like those somebody finishes."
   },
   {
     "handler": "common.serif",
@@ -7235,6 +7420,11 @@
     "context": "Shown, used in several places, among them the playlist details of the phone app and the download client dialog in the admin area."
   },
   {
+    "handler": "common.thatCouldNotBeSavedTryAgain",
+    "text": "That couldn’t be saved. Try again.",
+    "context": "In the rows of audiobooks to listen to next: shown when following or hiding something failed."
+  },
+  {
     "handler": "common.thatCouldNotBeSharedYou",
     "text": "Er kon geen deellink worden gemaakt. Mogelijk heb je geen toestemming om te delen.",
     "context": "Shown, used in the share sheet of the phone app and in the share dialog."
@@ -7285,6 +7475,11 @@
     "context": "Shown, used in several places, among them the account of the phone app and the plugin page of the television app."
   },
   {
+    "handler": "common.thatPodcastCouldNotBeRead",
+    "text": "That podcast could not be read.",
+    "context": "In the audio tab of the phone app: shown when a podcast's page could not be loaded."
+  },
+  {
     "handler": "common.thatTitleCouldNotBeRead",
     "text": "Die titel kon niet worden geladen.",
     "context": "Text shown, used in the title of the phone app and in the askable of the phone app."
@@ -7298,6 +7493,11 @@
     "handler": "common.theAddressNeedsToBeA",
     "text": "Voer een volledig http- of https-adres in.",
     "context": "The problem, used in the download client dialog (from `readDownloadClientForm`) and in the indexer dialog (from `readIndexerForm`)."
+  },
+  {
+    "handler": "common.theAddressYouWouldOpenIn",
+    "text": "Het adres dat je in een browser zou openen.",
+    "context": "Text shown in the connect to server."
   },
   {
     "handler": "common.theCalendarLinkCouldNotBeChanged",
@@ -7450,9 +7650,24 @@
     "context": "Shown, used in the downloads of the phone app and in the download dialog."
   },
   {
+    "handler": "common.theSongsCouldNotBeRead",
+    "text": "The songs could not be read.",
+    "context": "In the audio tab of the phone app: shown when the list of every song could not be loaded."
+  },
+  {
     "handler": "common.theSongsStayInTheLibrary",
     "text": "De nummers blijven in je bibliotheek. De afspeellijst wordt voor iedereen met wie hij was gedeeld verwijderd.",
     "context": "A message in an alert, used in the playlist of the phone app and in the playlist view in the music page."
+  },
+  {
+    "handler": "common.theStationsCouldNotBeRead",
+    "text": "The stations could not be read.",
+    "context": "In the audio tab of the phone app: shown when the radio directory could not be reached, above a button to try again."
+  },
+  {
+    "handler": "common.theTopPodcastsCouldNotBeRead",
+    "text": "The top podcasts could not be read from Apple.",
+    "context": "In the audio tab of the phone app: shown when Apple's podcast charts could not be read, above a button to try again."
   },
   {
     "handler": "common.theWholeProgramme",
@@ -7588,6 +7803,11 @@
     "handler": "common.took",
     "text": "Duur",
     "context": "Shown, used in the background jobs in the admin area and in the job trace dialog in the observability page."
+  },
+  {
+    "handler": "common.topPodcasts",
+    "text": "Top podcasts",
+    "context": "In the audio tab of the phone app: the heading of Apple's chart of the most listened to podcasts."
   },
   {
     "handler": "common.torznab",
@@ -7883,6 +8103,11 @@
     "handler": "common.watchOnName",
     "text": "Kijken op {name}",
     "context": "Button opening a title a linked Valence server already has, rather than asking for a copy here. {name} is that server."
+  },
+  {
+    "handler": "common.watchTheIntro",
+    "text": "Watch the intro",
+    "context": "A button beside the Intro skipped notice in the video player. Pressing it goes back to the start of the intro that was just skipped automatically."
   },
   {
     "handler": "common.watchTheTrailer",
@@ -8195,6 +8420,16 @@
     "context": "Text shown, used in the stars of the phone app and in the use library filters in the library."
   },
   {
+    "handler": "common.yourShows",
+    "text": "Your shows",
+    "context": "In the audio tab of the phone app: the heading of the podcasts somebody follows."
+  },
+  {
+    "handler": "common.yourStations",
+    "text": "Your stations",
+    "context": "In the audio tab of the phone app: the heading of the internet radio stations somebody keeps."
+  },
+  {
     "handler": "common.zoom",
     "text": "Zoomen",
     "context": "The label of a slider, used in the photo studio in the face editor and in the thermal in the variants."
@@ -8358,6 +8593,11 @@
     "handler": "contracts.schemas.webhook.accountMade",
     "text": "Account aangemaakt",
     "context": "Shown in the webhook in the schemas."
+  },
+  {
+    "handler": "contracts.schemas.webhook.audiobookSeriesNews",
+    "text": "Audiobook series news",
+    "context": "The name of a webhook event, in the list of events a webhook can be sent for: a series somebody follows has a new book, or a book in it has a release date."
   },
   {
     "handler": "contracts.schemas.webhook.catalogueReachable",
@@ -10190,6 +10430,16 @@
     "context": "An error the server answers with (HTTP 404) in the books on the server (from `registerListeningRoutes`)."
   },
   {
+    "handler": "error.live.count.allStreamsAreInUse.one",
+    "text": "This provider’s only stream is in use on another channel. Try again once it’s free.",
+    "context": "Why a live TV channel from an Xtream provider would not play: the account allows one stream at once and this server is already playing another channel from it, for anybody on the server. The viewer may not be the one watching it, so this says the stream is in use and to try again, rather than asking them to stop something."
+  },
+  {
+    "handler": "error.live.count.allStreamsAreInUse.other",
+    "text": "All {count} of this provider’s streams are in use on other channels. Try again once one is free.",
+    "context": "Why a live TV channel from an Xtream provider would not play: the account allows {count} streams at once and this server is already playing that many other channels from it, for anybody on the server. The viewer may not be watching any of them, so this says the streams are in use and to try again, rather than asking them to stop something."
+  },
+  {
     "handler": "error.live.everyStreamMayBeInUse",
     "text": "The provider refused another stream. Every stream it allows may already be in use on other channels, so this one may play once nobody is watching one of those.",
     "context": "Why a live TV channel would not play: the stream answered 403 or 451 while this server was already playing other channels from the same host, which is usually the same provider, so its limit on streams at once is a likely cause. A channel several people watch uses one stream until all of them stop."
@@ -10225,6 +10475,16 @@
     "context": "Refusal when a live TV channel’s logo is asked for and it has none."
   },
   {
+    "handler": "error.live.thatChannelHasNothingToCatchUpOn",
+    "text": "That channel has nothing to catch up on.",
+    "context": "Why a live TV channel's earlier programmes can't be listed or played: its provider keeps no recordings of it."
+  },
+  {
+    "handler": "error.live.thatChannelIsForAdults",
+    "text": "That channel is for adults, and this profile has an age limit.",
+    "context": "Why a live TV channel won't play: the provider marks it as adult, and the person watching has an age limit below 18 on a library."
+  },
+  {
     "handler": "error.live.thatIsNotAStream",
     "text": "Het adres gaf een webpagina terug in plaats van een stream.",
     "context": "Why a live TV channel would not play: the stream address returned HTML."
@@ -10238,6 +10498,11 @@
     "handler": "error.live.thatPageWillNotBeShownHere",
     "text": "Die pagina staat niet toe dat andere sites haar tonen, dus hij kan hier niet worden afgespeeld.",
     "context": "Why an embedded live TV channel would not play: the web page forbids being shown in a frame on another site."
+  },
+  {
+    "handler": "error.live.thatProgrammeCannotBeCaughtUpOn",
+    "text": "That programme can’t be caught up on. The provider may no longer keep it.",
+    "context": "Why an earlier live TV programme won't play: it is outside the days the provider keeps, hasn't begun, or is longer than a programme can be."
   },
   {
     "handler": "error.live.theBroadcasterRefusedIt",
@@ -10280,6 +10545,11 @@
     "context": "An error the server answers with in the music on the server (from `registerMusicRoutes`)."
   },
   {
+    "handler": "error.music.importNeedsAKey",
+    "text": "Importing from there needs a key your admin hasn’t set up yet.",
+    "context": "Refusal when a playlist import from Last.fm or YouTube Music is asked for but the server has no key for that service."
+  },
+  {
     "handler": "error.music.noCoverForThatAlbum",
     "text": "Geen omslag voor dat album.",
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
@@ -10288,6 +10558,11 @@
     "handler": "error.music.noCoverWasFoundForThat",
     "text": "Er is geen omslag gevonden voor dat album.",
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
+  },
+  {
+    "handler": "error.music.noDiscographyForThatArtist",
+    "text": "MusicBrainz has nothing listed for that artist.",
+    "context": "An error the server answers with (HTTP 404) when an artist's full discography is asked for but the artist could not be found on MusicBrainz, or is not in a library this profile can see (from registerMusicRoutes)."
   },
   {
     "handler": "error.music.noLyricsForThatTrack",
@@ -10328,6 +10603,11 @@
     "handler": "error.music.thatEntryIsNotInA",
     "text": "Die track staat niet in een van je afspeellijsten.",
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
+  },
+  {
+    "handler": "error.music.thatPlaylistCouldNotBeRead",
+    "text": "That playlist couldn’t be read. Check the file, or that the playlist is public.",
+    "context": "Refusal when a playlist to import could not be read: a file in no known format, a private or missing ListenBrainz playlist, or Last.fm unreachable or not set up."
   },
   {
     "handler": "error.music.thatPlaylistHasNoCoverOf",
@@ -10495,6 +10775,16 @@
     "context": "An error (from `servePlugins`) when somebody makes an app password for a plugin and already has the most they may."
   },
   {
+    "handler": "error.podcasts.thatEpisodeCannotBePlayed",
+    "text": "That episode can’t be played right now.",
+    "context": "Refusal when a podcast episode's sound could not be fetched."
+  },
+  {
+    "handler": "error.podcasts.thatShowCouldNotBeRead",
+    "text": "That podcast couldn’t be read. Its feed may be down.",
+    "context": "Refusal when a podcast's feed could not be read, or the show is not in the directory."
+  },
+  {
     "handler": "error.preRoll.noSuchClip",
     "text": "Die clip staat niet in de pre-roll-map.",
     "context": "Refusal when a player asks for a pre-roll clip, played before a film or episode, that is no longer in the folder the administrator chose."
@@ -10578,6 +10868,11 @@
     "handler": "error.profiles.tooManyWrongPins",
     "text": "Te veel verkeerde pincodes. Probeer het over een tijdje opnieuw.",
     "context": "An error the server answers with (HTTP 429) after five wrong PINs in a row for one profile, and again after every five more; it waits longer each time (from `createProfileManagement`)."
+  },
+  {
+    "handler": "error.radio.thatStationCannotBePlayed",
+    "text": "That station can’t be played right now.",
+    "context": "Refusal when a radio station's stream could not be opened, or answers with something other than sound."
   },
   {
     "handler": "error.reencode.noSuchReEncode",
@@ -10740,9 +11035,9 @@
     "context": "An error the server answers with (HTTP 403) in the app on the server (from `serveSamples`)."
   },
   {
-    "handler": "error.segments.thoseMarkersCouldNotBeRead",
-    "text": "Die overslagmarkeringen konden niet worden gelezen: elke eindigt na het begin, en een bestand heeft er maximaal 16.",
-    "context": "Refusal when a file's intro, recap, credits or preview markers are set by hand with times the server can't take."
+    "handler": "error.segments.thatRunsPastTheEnd",
+    "text": "That marker runs past the end of the file.",
+    "context": "An error the server answers with (HTTP 400) when a skip marker set by hand ends after the file does."
   },
   {
     "handler": "error.server.aFolderCannotBeMovedInto",
@@ -11175,6 +11470,11 @@
     "context": "A message in an alert in the artist story in the artist of the phone app. {title} is filled in by the app."
   },
   {
+    "handler": "phone.anArtist.notInYourLibrary",
+    "text": "Not in your library",
+    "context": "On an artist's page on the phone: the heading of the shelf of the artist's albums and EPs the library does not have."
+  },
+  {
     "handler": "phone.anArtist.showAll",
     "text": "Alles tonen",
     "context": "Shown in the artist of the phone app."
@@ -11563,6 +11863,21 @@
     "handler": "phone.aTitleHead.noTrailer",
     "text": "Geen trailer",
     "context": "Read out for the mark at the top of a title's page when it has no trailer that can be played."
+  },
+  {
+    "handler": "phone.audio.everyAudiobook",
+    "text": "Every audiobook",
+    "context": "In the audio tab of the phone app: the heading of every audiobook on the server."
+  },
+  {
+    "handler": "phone.audio.partsOfTheAudioTab",
+    "text": "Parts of the audio tab",
+    "context": "In the audio tab of the phone app: the label of the row of chips moving between home, songs, albums, artists, playlists, podcasts, radio and audiobooks."
+  },
+  {
+    "handler": "phone.audio.putTheSongsInOrderBy",
+    "text": "Put the songs in order by",
+    "context": "In the audio tab of the phone app: the label of the choice of order for the list of every song."
   },
   {
     "handler": "phone.carPlay.shelvesForTheCar.listenNow",
@@ -12273,11 +12588,6 @@
     "handler": "phone.whereIsYourValence.nothingAnsweredAtThatAddress",
     "text": "Kon geen verbinding maken met een server op dat adres.",
     "context": "Shown in the where is your valence of the phone app."
-  },
-  {
-    "handler": "phone.whereIsYourValence.theAddressYouOpenItOn",
-    "text": "Het adres van je server, bijvoorbeeld valence.example.com",
-    "context": "Text shown in the where is your valence of the phone app."
   },
   {
     "handler": "phone.whereIsYourValence.whereIsYourValence",
@@ -14025,6 +14335,11 @@
     "context": "A choice of streaming format: Apple's HTTP Live Streaming. A technical name, usually left untranslated."
   },
   {
+    "handler": "screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro",
+    "text": "Jumps past an episode’s intro as it starts, wherever you watch. In a watch party, the host’s choice counts for everyone.",
+    "context": "The description under the Skip intros automatically profile setting."
+  },
+  {
     "handler": "screens.accountArea.profileSettings.keptOnThisDeviceRatherThan",
     "text": "Wordt op dit apparaat opgeslagen, niet in je account, en direct toegepast.",
     "context": "The description of a setting row in the profile settings in the account area."
@@ -14073,6 +14388,11 @@
     "handler": "screens.accountArea.profileSettings.showWhatIAmPlayingOn",
     "text": "Laat zien wat ik speel op Discord",
     "context": "The label of a switch in the profile settings in the account area."
+  },
+  {
+    "handler": "screens.accountArea.profileSettings.skipIntrosAutomatically",
+    "text": "Skip intros automatically",
+    "context": "Profile setting, on the web, the desktop app, the phone and the television: the player jumps past an episode's intro by itself instead of offering Skip Intro."
   },
   {
     "handler": "screens.accountArea.profileSettings.streamingFormat",
@@ -18890,6 +19210,11 @@
     "context": "The label of a tab row in the downloads panel in the admin area."
   },
   {
+    "handler": "screens.adminArea.editLiveSourceDialog.advanced",
+    "text": "Advanced",
+    "context": "Heading over the settings of an Xtream source that most people never need to change, in the dialog that edits the source."
+  },
+  {
     "handler": "screens.adminArea.editLiveSourceDialog.changingItReadsTheChannelsAgain",
     "text": "Bij wijzigen worden de zenders opnieuw ingelezen.",
     "context": "Under a live TV source's address field."
@@ -18915,9 +19240,24 @@
     "context": "Under the button that replaces a live TV source's playlist file."
   },
   {
+    "handler": "screens.adminArea.editLiveSourceDialog.mpegTs",
+    "text": "MPEG-TS",
+    "context": "The MPEG transport stream format, one choice of how an Xtream provider sends each channel. Usually left as it is."
+  },
+  {
     "handler": "screens.adminArea.editLiveSourceDialog.replaceThePlaylist",
     "text": "De afspeellijst vervangen",
     "context": "Button that picks a new playlist file for a live TV source."
+  },
+  {
+    "handler": "screens.adminArea.editLiveSourceDialog.streamFormat",
+    "text": "Stream format",
+    "context": "Label of the choice of how an Xtream source asks its provider to send each channel: as MPEG-TS or as HLS."
+  },
+  {
+    "handler": "screens.adminArea.editLiveSourceDialog.tryTheOtherIfChannelsWontStartOrKeepStopping",
+    "text": "Try the other one if channels won’t start or keep stopping.",
+    "context": "Help under the stream format choice of an Xtream source: some providers send one format better than the other."
   },
   {
     "handler": "screens.adminArea.emailCard.aPasswordIsSavedLeaveIt",
@@ -20870,6 +21210,11 @@
     "context": "The name in the library settings dialog in the admin area."
   },
   {
+    "handler": "screens.adminArea.librarySettingsDialog.audiobookLibrariesAreListenedTo",
+    "text": "Audiobook libraries appear in Audio and are listened to. Book libraries appear under Read. Switching keeps every book and needs no rescan.",
+    "context": "In a book library's settings, under 'Holds': what choosing Books or Audiobooks changes."
+  },
+  {
     "handler": "screens.adminArea.librarySettingsDialog.chooseAMetadataProfileForLidarr",
     "text": "Kies een metadataprofiel voor Lidarr.",
     "context": "Shown in the admin area: shown when a music library is handed to Lidarr without a metadata profile."
@@ -21735,9 +22080,24 @@
     "context": "Toast after a live TV source is added. {name} is the source, {count} how many channels it gave."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.aLinkToOneOrAPlaylistFileToUpload",
+    "text": "A link to one, or a playlist file to upload.",
+    "context": "Under M3U playlist in the list of kinds of live TV source to add."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.anHdhomerunOnYourNetworkOrAnythingThatWorksLikeOne",
+    "text": "An HDHomeRun on your network, or anything that works like one.",
+    "context": "Under Tuner in the list of kinds of live TV source to add: a tuner, or software, that offers the HDHomeRun’s list of channels."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.anHlsAddressOrAnyStream",
     "text": "Een HLS-adres dat eindigt op .m3u8 wordt zoals het is afgespeeld; andere streams worden voor de browser geconverteerd.",
     "context": "Under the stream address field when adding a single live stream."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.anIptvProvidersServerWithTheAccountItGaveYou",
+    "text": "An IPTV provider’s server, with the username and password it gave you.",
+    "context": "Under Xtream in the list of kinds of live TV source to add."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.anM3uPlaylistEachStream",
@@ -21755,6 +22115,16 @@
     "context": "Under the page address field when adding an embedded page as a live TV source."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.aSingleChannelFromItsStreamAddress",
+    "text": "A single channel, from its stream address.",
+    "context": "Under One stream in the list of kinds of live TV source to add."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.aWebPageWithItsOwnPlayerShownInAFrame",
+    "text": "A web page with its own player, shown in a frame.",
+    "context": "Under Embedded page in the list of kinds of live TV source to add."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.byCategory",
     "text": "Op categorie",
     "context": "Option: pick an iptv-org playlist by category, such as News or Sports."
@@ -21765,14 +22135,49 @@
     "context": "Option: pick an iptv-org playlist by country."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.categories",
+    "text": "Categories…",
+    "context": "Menu item on an Xtream live TV source that opens the dialog for choosing which of the provider's channel categories it brings in."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.channels",
     "text": "Zenders",
     "context": "Column heading in the admin’s live TV sources table."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.channelsForAdults",
+    "text": "{channels} · for adults",
+    "context": "Under an Xtream provider's category in the category list, when the provider marks its channels as for adults. {channels} reads like \"10 channels\"."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.channelsFromCategories",
+    "text": "{channels} from {categories}",
+    "context": "How many channels the ticked categories bring in. {channels} reads like \"120 channels\" and {categories} like \"12 categories\"."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.chooseAPlaylist",
     "text": "Een afspeellijst kiezen",
     "context": "Button that picks an M3U file to upload as a live TV source."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.chooseAtLeastOneCategory",
+    "text": "Choose at least one category.",
+    "context": "Shown when an admin tries to add an Xtream source with no category ticked."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.chooseCategories",
+    "text": "Choose categories",
+    "context": "Button and dialog title: pick which of an Xtream provider's channel categories to bring in."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.count.categories.one",
+    "text": "{count} category",
+    "context": "How many of an Xtream provider's categories are ticked. {count} is the number."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.count.categories.other",
+    "text": "{count} categories",
+    "context": "How many of an Xtream provider's categories are ticked. {count} is the number."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.edit",
@@ -21785,14 +22190,44 @@
     "context": "A kind of live TV source: a web page with its own video player, shown inside Valence. Option in the add source dialog and badge in the sources table."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.everyCategoryShown",
+    "text": "Every category shown",
+    "context": "A checkbox above the list of an Xtream provider's categories that ticks or clears every category the search shows."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.fillInANameAndAnAddress",
     "text": "Geef het een naam en een werkend adres, of kies een afspeellijst.",
     "context": "Shown in the add live TV source dialog when something required is missing or not an address."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.fillInTheServerAndAccount",
+    "text": "Fill in the server address, username and password.",
+    "context": "Shown when an admin asks for an Xtream provider's categories without filling in all three."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.findACategory",
+    "text": "Find a category",
+    "context": "Label of the search box above an Xtream provider's list of channel categories."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.freeGuidesThatCoverManyChannels",
     "text": "Gratis gidsen die veel zenders in gratis afspeellijsten bestrijken. Voeg er meerdere toe; elk vult in wat de andere missen.",
     "context": "Above the suggested programme guide buttons when setting up a live TV source."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.freePubliclyAvailableChannelsByCountryOrCategory",
+    "text": "Free, publicly available channels, by country or category.",
+    "context": "Under iptv-org in the list of kinds of live TV source to add: iptv-org lists publicly available channels."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.fromAFile",
+    "text": "From a file",
+    "context": "One of two ways to give an M3U playlist when adding a live TV source: uploaded from this computer."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.fromALink",
+    "text": "From a link",
+    "context": "One of two ways to give an M3U playlist when adding a live TV source: by its address."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.guideAddresses",
@@ -21830,6 +22265,11 @@
     "context": "Explanation in the confirmation before removing a live TV source."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.leaveEmptyToKeepThePassword",
+    "text": "Leave empty to keep the current password.",
+    "context": "Help under the password field when editing an Xtream source."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.leftEmptyItIsNamedForYou",
     "text": "Als je het leeg laat, krijgt het automatisch een naam.",
     "context": "Under the name field when adding a playlist file or iptv-org playlist."
@@ -21838,6 +22278,16 @@
     "handler": "screens.adminArea.liveTvPanel.logoAddressOptional",
     "text": "Logoadres (optioneel)",
     "context": "Label of the field holding a single stream’s logo address."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.m3uPlaylist",
+    "text": "M3U playlist",
+    "context": "A kind of live TV source to add: a playlist of channels in the M3U format, from a link or a file."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.noCategoryMatches",
+    "text": "No category matches that.",
+    "context": "Shown in place of the category list when the search matches none of an Xtream provider's categories."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.noSourcesYet",
@@ -21900,9 +22350,19 @@
     "context": "Menu item that reads a live TV source again now."
   },
   {
+    "handler": "screens.adminArea.liveTvPanel.signedInAsUsername",
+    "text": "Signed in as {username}",
+    "context": "Above the category list while adding an Xtream source, once the provider has accepted the account. {username} is the account's username."
+  },
+  {
     "handler": "screens.adminArea.liveTvPanel.streamAddress",
     "text": "Stream-adres",
     "context": "Label of the field holding a single live stream’s address."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.theAddressYourProviderGaveYou",
+    "text": "The address your provider gave you, such as http://example.com:8080. A playlist link with the account in it works too.",
+    "context": "Help under the Xtream server address field. Keep the example address as it is."
   },
   {
     "handler": "screens.adminArea.liveTvPanel.theHdHomeRunsAddress",
@@ -21948,6 +22408,16 @@
     "handler": "screens.adminArea.liveTvPanel.whatToAdd",
     "text": "Wat toevoegen",
     "context": "Label of the choice between kinds of live TV source in the add dialog."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.whereThePlaylistIs",
+    "text": "Where the playlist is",
+    "context": "Read out for the choice between giving an M3U playlist by its link or as a file."
+  },
+  {
+    "handler": "screens.adminArea.liveTvPanel.xtream",
+    "text": "Xtream",
+    "context": "A kind of live TV source: an IPTV provider's account, signed in to with a server address, username and password through the Xtream API. A product name, left as it is."
   },
   {
     "handler": "screens.adminArea.matchPicker.forgetTheCorrection",
@@ -22725,6 +23195,51 @@
     "context": "Description of the fanart.tv key in the online services card."
   },
   {
+    "handler": "screens.adminArea.onlineServicesCard.hardcover",
+    "text": "Hardcover",
+    "context": "The name of a book-tracking service in the admin area's online services. A product name; keep it as is."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.hardcoverAbout",
+    "text": "Shows the books people are reading most right now on the Audiobooks page.",
+    "context": "What the Hardcover key is for, in the admin area's online services."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.hardcoverDetail",
+    "text": "A free API key from your Hardcover account settings. Without one, Audible’s best sellers are shown instead.",
+    "context": "Beneath the Hardcover key field in the admin area's online services."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.hardcoverKeyCouldNotBeSaved",
+    "text": "Couldn’t save the Hardcover key.",
+    "context": "Shown when the Hardcover key could not be saved in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.hardcoverKeySaved",
+    "text": "Hardcover key saved.",
+    "context": "Shown when the Hardcover key is saved in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.lastFmAbout",
+    "text": "Finds artists like the ones each person plays, for the New to You mix, from what millions of listeners play together.",
+    "context": "What the Last.fm key is for, in the admin area's online services."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.lastFmDetail",
+    "text": "A free API key from your Last.fm account. Without one, Valence asks Deezer instead.",
+    "context": "Beneath the Last.fm key field in the admin area's online services."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.lastFmKeyCouldNotBeSaved",
+    "text": "Couldn’t save the Last.fm key.",
+    "context": "Shown when the Last.fm key could not be saved in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.lastFmKeySaved",
+    "text": "Last.fm key saved.",
+    "context": "Shown when the Last.fm key is saved in the admin area."
+  },
+  {
     "handler": "screens.adminArea.onlineServicesCard.musicDetails",
     "text": "Muziekgegevens",
     "context": "An online feature: filling in album covers, artist photos and lyrics."
@@ -22828,6 +23343,31 @@
     "handler": "screens.adminArea.onlineServicesCard.usageStatisticsDetail",
     "text": "Stuurt één keer per dag een paar anonieme gegevens over deze server.",
     "context": "Under the usage statistics setting, followed by a link to see what is sent."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.youTube",
+    "text": "YouTube",
+    "context": "The name of a service in the admin area's online services, whose key imports public YouTube and YouTube Music playlists. A product name; keep it as is."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.youTubeAbout",
+    "text": "Imports public YouTube and YouTube Music playlists by their link.",
+    "context": "What the YouTube key is for, in the admin area's online services."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.youTubeDetail",
+    "text": "A free YouTube Data API key from the Google Cloud console. Without one, YouTube playlists can’t be imported.",
+    "context": "Beneath the YouTube key field in the admin area's online services."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.youTubeKeyCouldNotBeSaved",
+    "text": "Couldn’t save the YouTube key.",
+    "context": "Shown when the YouTube key could not be saved in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.youTubeKeySaved",
+    "text": "YouTube key saved.",
+    "context": "Shown when the YouTube key is saved in the admin area."
   },
   {
     "handler": "screens.adminArea.orphanedEditsDialog.attachToATitle",
@@ -24470,6 +25010,11 @@
     "context": "A menu item that sends a release found by hand to a download client, to be filed as a film. {name} is the download client."
   },
   {
+    "handler": "screens.adminArea.releaseSearchPanel.sendToNameAsAnAudiobook",
+    "text": "Send to {name} as an audiobook",
+    "context": "A menu item that sends a release found by hand to a download client, to be filed as an audiobook. {name} is the download client."
+  },
+  {
     "handler": "screens.adminArea.releaseSearchPanel.sendToNameAsAnime",
     "text": "Naar {name} versturen als anime",
     "context": "A menu item that sends a release found by hand to a download client, to be filed as anime. {name} is the download client."
@@ -24700,6 +25245,16 @@
     "context": "Under the background trailers setting."
   },
   {
+    "handler": "screens.adminArea.requestPageCard.calendarDetail",
+    "text": "Shows upcoming releases beside Discover, for anybody who may request.",
+    "context": "In the admin area, on the card about how requesting looks. Under the Calendar setting, saying what turning it on does."
+  },
+  {
+    "handler": "screens.adminArea.requestPageCard.calendarSettingSaved",
+    "text": "Calendar setting saved",
+    "context": "In the admin area, on the card about how requesting looks. Said once the Calendar setting has been saved."
+  },
+  {
     "handler": "screens.adminArea.requestPageCard.needsTrailersTurnedOn",
     "text": "Vereist dat Trailers is ingeschakeld onder Instellingen › Online diensten.",
     "context": "Under the background trailers setting while trailers are turned off."
@@ -24708,6 +25263,11 @@
     "handler": "screens.adminArea.requestPageCard.requestPage",
     "text": "Aanvraagpagina",
     "context": "Heading of the card for how a title's request page looks."
+  },
+  {
+    "handler": "screens.adminArea.requestPageCard.theCalendarSettingCouldNotBeSaved",
+    "text": "The Calendar setting could not be saved.",
+    "context": "In the admin area, on the card about how requesting looks. Said when saving the Calendar setting failed."
   },
   {
     "handler": "screens.adminArea.requestsPanel.aboutTheVpn",
@@ -26255,9 +26815,19 @@
     "context": "Example shown in the empty sign-in message field."
   },
   {
-    "handler": "screens.adminArea.skipMarkers.addAMarker",
-    "text": "Een markering toevoegen",
-    "context": "Button adding a skip marker to a file."
+    "handler": "screens.adminArea.skipMarkers.chapterRunsFromTo",
+    "text": "{name}, {start} to {end}",
+    "context": "A chapter in the menu filling a skip marker from it; {name} is the chapter's name, {start} and {end} times written like 1:23."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.detected",
+    "text": "Detected",
+    "context": "Badge beside a skip marker found by listening to the audio or reading the picture."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.detectionFoundStartToEnd",
+    "text": "Detection found {start} to {end}",
+    "context": "Shown under a skip marker set by hand: what detection found beneath it, which comes back if the hand-set one is cleared. {start} and {end} are times written like 1:23."
   },
   {
     "handler": "screens.adminArea.skipMarkers.endsAt",
@@ -26265,24 +26835,59 @@
     "context": "Field holding when a skip marker ends, written like 2:45."
   },
   {
+    "handler": "screens.adminArea.skipMarkers.everyEpisodeOfThisSeason",
+    "text": "Every episode of this season",
+    "context": "Checkbox setting a skip marker on every episode of the season, not only this one."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.fillFromAChapter",
+    "text": "Fill from a chapter",
+    "context": "Menu filling a skip marker's start and end from one of the file's chapters."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.forASeasonWhoseIntrosLineUp",
+    "text": "For a season whose intros or credits fall at the same times. An episode they run past the end of is left as it was.",
+    "context": "Description under the checkbox setting a skip marker on a whole season."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.fromChapters",
+    "text": "From chapters",
+    "context": "Badge beside a skip marker read from a chapter of the file named for it, such as \"Intro\" or \"End Credits\"."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.goBackToDetection",
+    "text": "Go back to detection",
+    "context": "Button forgetting a skip marker set by hand, so the player uses what detection found again."
+  },
+  {
     "handler": "screens.adminArea.skipMarkers.markersSaved",
     "text": "Markeringen opgeslagen",
     "context": "Notice after a file's skip markers were saved."
   },
   {
-    "handler": "screens.adminArea.skipMarkers.noMarkersYet",
-    "text": "Nog geen markeringen.",
-    "context": "What the Skip markers card says for a file with none."
+    "handler": "screens.adminArea.skipMarkers.nothingDetected",
+    "text": "Nothing detected",
+    "context": "Shown for a kind of skip marker (intro, credits, recap or preview) detection has not found in this file."
   },
   {
-    "handler": "screens.adminArea.skipMarkers.removeThisMarker",
-    "text": "Deze markering verwijderen",
-    "context": "Button taking one skip marker off a file."
+    "handler": "screens.adminArea.skipMarkers.runsFromTo",
+    "text": "{start} to {end}",
+    "context": "Where a skip marker runs on a film's or an episode's Files tab; {start} and {end} are times written like 1:23."
   },
   {
-    "handler": "screens.adminArea.skipMarkers.saveMarkers",
-    "text": "Markeringen opslaan",
-    "context": "Button saving a file's skip markers."
+    "handler": "screens.adminArea.skipMarkers.savedOnEpisodes.one",
+    "text": "Saved on {count} episode",
+    "context": "Notice after a skip marker was set on a whole season."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.savedOnEpisodes.other",
+    "text": "Saved on {count} episodes",
+    "context": "Notice after a skip marker was set on a whole season."
+  },
+  {
+    "handler": "screens.adminArea.skipMarkers.setByHand",
+    "text": "Set by hand",
+    "context": "Badge beside a skip marker an administrator set by hand, which wins over whatever detection found."
   },
   {
     "handler": "screens.adminArea.skipMarkers.skipMarkers",
@@ -26295,9 +26900,9 @@
     "context": "Field holding when a skip marker starts, written like 1:23."
   },
   {
-    "handler": "screens.adminArea.skipMarkers.whatItIs",
-    "text": "Wat het markeert",
-    "context": "Field choosing whether a skip marker is an intro, recap, credits or preview, for a screen reader."
+    "handler": "screens.adminArea.skipMarkers.turnedOffNothingIsSkipped",
+    "text": "Turned off, nothing is skipped",
+    "context": "Shown for a skip marker an administrator turned off, so the player offers nothing to skip."
   },
   {
     "handler": "screens.adminArea.skipMarkers.whereThePlayerOffersToSkip",
@@ -29070,6 +29675,26 @@
     "context": "On the panel at the foot of the admin pages that shows what Valence is working on. {count} is how many jobs are running or waiting."
   },
   {
+    "handler": "screens.adminArea.xtreamUserAgentField.leaveItAsValenceUnlessYourProviderOnlyLetsCertainAppsIn",
+    "text": "Leave it as Valence unless your provider only lets certain apps in.",
+    "context": "Help under the user agent choice of an Xtream source: most providers accept Valence as it is, and one that only lets certain apps in usually lets VLC in."
+  },
+  {
+    "handler": "screens.adminArea.xtreamUserAgentField.userAgent",
+    "text": "User agent",
+    "context": "Label of the field naming what Valence calls itself when it asks an Xtream provider for its channels, guide and streams."
+  },
+  {
+    "handler": "screens.adminArea.xtreamUserAgentField.userAgentToSend",
+    "text": "User agent to send",
+    "context": "Label of the field for typing a user agent of your own for an Xtream source, shown once Custom is chosen."
+  },
+  {
+    "handler": "screens.adminArea.xtreamUserAgentField.vlc",
+    "text": "VLC",
+    "context": "The VLC media player, offered as a user agent an Xtream source can ask its provider as, since most providers let VLC in."
+  },
+  {
     "handler": "screens.adminPage.adminSearch.findAPage",
     "text": "Zoek een pagina",
     "context": "The search at the head of the admin area's sidebar, which opens a command palette of its pages."
@@ -29470,9 +30095,94 @@
     "context": "Read aloud by screen readers as the name in the audiobook bar."
   },
   {
+    "handler": "screens.audiobookBar.moreListeningControls",
+    "text": "More listening controls",
+    "context": "The label of the button on a narrow audiobook player bar that opens the speed, the sleep timer and the chapters."
+  },
+  {
     "handler": "screens.audiobookBar.stopListening",
     "text": "Stoppen met luisteren",
     "context": "The label of a bar button in the audiobook bar."
+  },
+  {
+    "handler": "screens.audiobookBar.whereTheBookIs",
+    "text": "Where the book is up to",
+    "context": "The label of the slider on the audiobook player bar showing, and moving, how far through the whole book it is."
+  },
+  {
+    "handler": "screens.audiobookDiscover.becauseYouFinished",
+    "text": "Because you finished {title}",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of books like one somebody finished. {title} is that book."
+  },
+  {
+    "handler": "screens.audiobookDiscover.comingSoonInYourSeries",
+    "text": "Coming soon in your series",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of books still to come out in series somebody listens to."
+  },
+  {
+    "handler": "screens.audiobookDiscover.dontSuggestBooksByName",
+    "text": "Don’t suggest books by {name}",
+    "context": "In the menu on a suggested audiobook: never suggest books by this author. {name} is the author."
+  },
+  {
+    "handler": "screens.audiobookDiscover.dontSuggestBooksReadByName",
+    "text": "Don’t suggest books read by {name}",
+    "context": "In the menu on a suggested audiobook: never suggest books read by this narrator. {name} is the narrator."
+  },
+  {
+    "handler": "screens.audiobookDiscover.dontSuggestGenre",
+    "text": "Don’t suggest {genre}",
+    "context": "In the menu on a suggested audiobook: never suggest books in this genre. {genre} is the genre, such as Fantasy."
+  },
+  {
+    "handler": "screens.audiobookDiscover.findingAudiobooks",
+    "text": "Finding audiobooks for you",
+    "context": "Read out while the suggested audiobooks on the Audiobooks page are loading."
+  },
+  {
+    "handler": "screens.audiobookDiscover.moreReadBy",
+    "text": "More read by {name}",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: the heading of other books read by a narrator somebody listens to. {name} is the narrator."
+  },
+  {
+    "handler": "screens.audiobookDiscover.noLongerFollowingName",
+    "text": "No longer following {name}.",
+    "context": "In the rows of audiobooks to listen to next: shown after unfollowing a series or author. {name} is it."
+  },
+  {
+    "handler": "screens.audiobookDiscover.notInterested",
+    "text": "Not interested",
+    "context": "In the menu on a suggested audiobook: never suggest this book again."
+  },
+  {
+    "handler": "screens.audiobookDiscover.nowFollowingName",
+    "text": "Following {name}.",
+    "context": "In the rows of audiobooks to listen to next: shown after following a series or author. {name} is it."
+  },
+  {
+    "handler": "screens.audiobookDiscover.stopFollowingName",
+    "text": "Stop following {name}",
+    "context": "In the menu on a suggested audiobook: stop following the book's series or author. {name} is the series or author."
+  },
+  {
+    "handler": "screens.audiobookDiscover.thatCannotBeAskedFor",
+    "text": "That audiobook can’t be requested yet.",
+    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: shown when a book not on the server could not be found to request."
+  },
+  {
+    "handler": "screens.audiobookDiscover.willSuggestNameAgain",
+    "text": "{name} can be suggested again.",
+    "context": "In the rows of audiobooks to listen to next: shown after undoing a hide. {name} is the book, author, narrator or genre."
+  },
+  {
+    "handler": "screens.audiobookDiscover.wontSuggestName",
+    "text": "{name} won’t be suggested.",
+    "context": "In the rows of audiobooks to listen to next: shown after hiding a book, author, narrator or genre. {name} is it."
+  },
+  {
+    "handler": "screens.audiobooksForYou.audiobooksForYou",
+    "text": "Audiobooks for you",
+    "context": "The heading of a row on the Audio page of audiobooks on the server somebody has not started yet."
   },
   {
     "handler": "screens.banDialog.keepItShorter",
@@ -29675,9 +30385,19 @@
     "context": "Shown in the book row. {position} is filled in by the app."
   },
   {
+    "handler": "screens.bookShelf.noAudiobookLibrariesYet",
+    "text": "No audiobook libraries yet",
+    "context": "Shown on the Audiobooks page when the server has no library of books or audiobooks."
+  },
+  {
     "handler": "screens.bookShelf.noBookLibrariesYet",
     "text": "Nog geen boekbibliotheken",
     "context": "The title of a nothing here in the book shelf."
+  },
+  {
+    "handler": "screens.bookShelf.nothingToHearYet",
+    "text": "Nothing to listen to yet",
+    "context": "Shown on the Audiobooks page when the book and audiobook libraries hold no audiobooks."
   },
   {
     "handler": "screens.bookShelf.nothingToReadYet",
@@ -29970,19 +30690,9 @@
     "context": "Shown in the confirm hiding."
   },
   {
-    "handler": "screens.connectToServer.foundOnThisMachine",
-    "text": "Gevonden op deze computer",
-    "context": "The title of a server choices in the connect to server."
-  },
-  {
     "handler": "screens.connectToServer.lookingForIt",
     "text": "Zoeken ernaar",
     "context": "Shown in the connect to server."
-  },
-  {
-    "handler": "screens.connectToServer.theAddressYouWouldOpenIn",
-    "text": "Het adres dat je in een browser zou openen.",
-    "context": "Text shown in the connect to server."
   },
   {
     "handler": "screens.connectToServer.valenceAtCouldNotReachCouldNotBe",
@@ -32570,6 +33280,11 @@
     "context": "Option in the live TV guide’s filter showing every channel."
   },
   {
+    "handler": "screens.liveTvPage.backToLive",
+    "text": "Back to live",
+    "context": "Button that stops watching an earlier programme and plays the channel live again."
+  },
+  {
     "handler": "screens.liveTvPage.blockedEvenThroughTheVpn",
     "text": "Geblokkeerd, zelfs via de vpn",
     "context": "Badge on a live TV channel whose broadcaster refused this server both directly and through its VPN proxy when last checked."
@@ -32585,9 +33300,19 @@
     "context": "Tooltip on a geo-blocked live TV channel whose country is unknown."
   },
   {
+    "handler": "screens.liveTvPage.catchUp",
+    "text": "Catch up",
+    "context": "Heading of the list of a channel's earlier programmes that its provider keeps and can be watched again."
+  },
+  {
     "handler": "screens.liveTvPage.channel",
     "text": "Zender",
     "context": "Column heading in the live TV channel table."
+  },
+  {
+    "handler": "screens.liveTvPage.dayStartToEnd",
+    "text": "{day}, {start} – {end}",
+    "context": "When an earlier programme being caught up on was broadcast. {day} is like \"Today\" or \"Tuesday 2 December\", {start} and {end} are clock times."
   },
   {
     "handler": "screens.liveTvPage.findAChannel",
@@ -32660,6 +33385,11 @@
     "context": "Shown along a live TV channel’s row in the guide, from the time now onwards, when nothing is known of what is on it."
   },
   {
+    "handler": "screens.liveTvPage.nameCatchUp",
+    "text": "{name} – Catch up",
+    "context": "Title of the phone's sheet listing a channel's earlier programmes that can be caught up on, opened by holding the channel in the list. {name} is the channel."
+  },
+  {
     "handler": "screens.liveTvPage.nextTimeTitle",
     "text": "Hierna om {time}: {title}",
     "context": "Under the live TV player, what follows on the channel. {time} is a clock time, {title} the programme."
@@ -32683,6 +33413,11 @@
     "handler": "screens.liveTvPage.notAllDay",
     "text": "Niet 24/7",
     "context": "Badge on a live TV channel that does not broadcast all day."
+  },
+  {
+    "handler": "screens.liveTvPage.nothingToCatchUpOnYet",
+    "text": "Nothing to catch up on yet.",
+    "context": "Shown in place of a channel's earlier programmes when its provider keeps none yet."
   },
   {
     "handler": "screens.liveTvPage.notWorking",
@@ -32715,11 +33450,6 @@
     "context": "Label of the choice between a list and a timeline guide on the live TV page."
   },
   {
-    "handler": "screens.liveTvPage.startingName",
-    "text": "{name} starten…",
-    "context": "Shown over the live TV player while a channel is starting. {name} is the channel."
-  },
-  {
     "handler": "screens.liveTvPage.stopKeepingName",
     "text": "{name} verwijderen uit favorieten",
     "context": "Label of the star that removes a live TV channel from favourites. {name} is the channel."
@@ -32733,6 +33463,11 @@
     "handler": "screens.liveTvPage.thatCouldNotBeKept",
     "text": "Je favoriete zenders konden niet worden gewijzigd.",
     "context": "Toast when keeping a live TV channel as a favourite failed."
+  },
+  {
+    "handler": "screens.liveTvPage.tuningInName",
+    "text": "Tuning in to {name}…",
+    "context": "Shown over the live TV player while a channel is starting, until there is enough of it to play without stopping. {name} is the channel."
   },
   {
     "handler": "screens.liveTvPage.watchName",
@@ -32991,6 +33726,16 @@
     "context": "Read out while the dialog that finds a missing song's album is searching the catalogue."
   },
   {
+    "handler": "screens.mixAlbumsDialog.noneOfThisMixIsInYourLibrary",
+    "text": "None of this mix is in your library yet. Pick an album its songs come from to request.",
+    "context": "Beneath the title of the dialog that asks which album of a mix to request."
+  },
+  {
+    "handler": "screens.mixAlbumsDialog.requestAnAlbum",
+    "text": "Request an album",
+    "context": "The title of the dialog that asks which album to request, for a mix Valence made whose songs are none of them in the library yet."
+  },
+  {
     "handler": "screens.mixArtwork.dailyMix",
     "text": "Dagmix",
     "context": "Written on the picture Valence makes for a daily mix, beside its number. Keep it short."
@@ -33011,6 +33756,86 @@
     "context": "The label in the motion (from `motionChoices`)."
   },
   {
+    "handler": "screens.music.chartGenres.alternative",
+    "text": "Alternative",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.blues",
+    "text": "Blues",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.classical",
+    "text": "Classical",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.dance",
+    "text": "Dance",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.electronic",
+    "text": "Electronic",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.filmAndGame",
+    "text": "Film and game scores",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.folk",
+    "text": "Folk",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.hipHop",
+    "text": "Hip-hop",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.jazz",
+    "text": "Jazz",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.kids",
+    "text": "Kids",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.latin",
+    "text": "Latin",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.metal",
+    "text": "Metal",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.pop",
+    "text": "Pop",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.rAndB",
+    "text": "R&B",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.reggae",
+    "text": "Reggae",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.rock",
+    "text": "Rock",
+    "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
     "handler": "screens.music.nameOfOwner.removedProfile",
     "text": "Een verwijderd profiel",
     "context": "In place of the owner's name on a shared playlist whose owner's profile has been removed."
@@ -33021,9 +33846,24 @@
     "context": "A short message shown once something is done in the music (from `playlistGroupFor`). {name} is filled in by the app."
   },
   {
+    "handler": "screens.musicDiscover.outNow",
+    "text": "Out now",
+    "context": "The badge over a record on the music section's Discover that has come out in the last few months."
+  },
+  {
+    "handler": "screens.musicDiscover.recentAndUpcomingReleases",
+    "text": "Recent & upcoming releases",
+    "context": "The heading of the row of records the artists in the library have just put out or have on the way, on the music section's Discover."
+  },
+  {
     "handler": "screens.musicHome.musicFeature.newestInYourLibrary",
     "text": "Nieuwste in je bibliotheek",
     "context": "Shown in the music feature in the music home."
+  },
+  {
+    "handler": "screens.musicMenuFor.goToRadio",
+    "text": "Go to radio",
+    "context": "In the menu of an artist, an album or a playlist: starts a radio that plays songs like it, without end."
   },
   {
     "handler": "screens.musicMiniPlayer.stopAndClose",
@@ -33059,6 +33899,16 @@
     "handler": "screens.musicPage.albumView.thisAlbumCouldNotBeRead",
     "text": "Dit album kon niet worden geladen.",
     "context": "Shown where this album could not be read from the server, followed by a sentence about why and a button to try again."
+  },
+  {
+    "handler": "screens.musicPage.artistDiscography.filterTheDiscography",
+    "text": "Filter the discography",
+    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The label of the bar of filters."
+  },
+  {
+    "handler": "screens.musicPage.artistDiscography.libraryOnly",
+    "text": "Library only",
+    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The button going back to only the albums in the library."
   },
   {
     "handler": "screens.musicPage.artistsView.readingYourArtists",
@@ -33196,6 +34046,26 @@
     "context": "Line under the title of the dialog that merges other artists into one."
   },
   {
+    "handler": "screens.musicPage.mixView.requestTheMissingSongs",
+    "text": "Request the missing songs",
+    "context": "The label of the button beside Play at the top of a mix Valence made, such as an artist's radio, that asks for the songs in it the library does not have yet."
+  },
+  {
+    "handler": "screens.musicPage.musicChartView.readingTheChart",
+    "text": "Loading the chart",
+    "context": "Read aloud while a whole chart of music is loading."
+  },
+  {
+    "handler": "screens.musicPage.musicChartView.thatChartCouldNotBeRead",
+    "text": "That chart couldn’t be loaded",
+    "context": "Shown in place of a whole chart of music when the server could not read it."
+  },
+  {
+    "handler": "screens.musicPage.musicChartView.trendingArtists",
+    "text": "Trending artists",
+    "context": "The heading of the artists people are listening to most, on the music section's Discover and over the whole chart of them."
+  },
+  {
     "handler": "screens.musicPage.musicHome.madeForName",
     "text": "Gemaakt voor {name}",
     "context": "The heading of the row of mixes Valence made for this listener today, on the music home. {name} is the listener."
@@ -33249,6 +34119,16 @@
     "handler": "screens.musicPage.musicSearchView.everyAlbum",
     "text": "Alle albums",
     "context": "The heading of a album shelf in the music search view in the music page."
+  },
+  {
+    "handler": "screens.musicPage.musicSearchView.hereIsWhatThereIsToAskFor",
+    "text": "Here’s what you can ask for instead.",
+    "context": "Beneath the heading on a music search that found nothing the server holds, above the artists and albums there are to ask for."
+  },
+  {
+    "handler": "screens.musicPage.musicSearchView.nothingInYourLibraryMatchesQuery",
+    "text": "Nothing in your library matches “{query}”",
+    "context": "The heading on a music search that found nothing the server holds. {query} is what was searched for."
   },
   {
     "handler": "screens.musicPage.musicSearchView.nothingMatchesQuery",
@@ -33379,6 +34259,71 @@
     "handler": "screens.musicPage.queuePanel.takeTitleOutOfTheQueue",
     "text": "{title} uit de wachtrij halen",
     "context": "The label of a button in the queue panel in the music page. {title} is filled in by the app."
+  },
+  {
+    "handler": "screens.musicPage.songsView.direction",
+    "text": "Direction",
+    "context": "On the Songs page of the music section, which lists every song in the library. The heading of the part of the sort menu choosing whether the order runs up or down."
+  },
+  {
+    "handler": "screens.musicPage.songsView.filterTheSongs",
+    "text": "Filter the songs",
+    "context": "On the Songs page of the music section, which lists every song in the library. The label of the bar of filters above the list."
+  },
+  {
+    "handler": "screens.musicPage.songsView.lossy",
+    "text": "Lossy",
+    "context": "On the Songs page of the music section, which lists every song in the library. A filter keeping only songs whose files are lossy, such as MP3 or AAC."
+  },
+  {
+    "handler": "screens.musicPage.songsView.noSongsMatch",
+    "text": "No songs match",
+    "context": "On the Songs page of the music section, which lists every song in the library. Shown when the search and filters leave no songs."
+  },
+  {
+    "handler": "screens.musicPage.songsView.only",
+    "text": "Only",
+    "context": "On the Songs page of the music section, which lists every song in the library. The heading of a group of filters, such as keeping only liked songs."
+  },
+  {
+    "handler": "screens.musicPage.songsView.readingTheSongs",
+    "text": "Reading the songs",
+    "context": "On the Songs page of the music section, which lists every song in the library. Read out while the list of songs is loading."
+  },
+  {
+    "handler": "screens.musicPage.songsView.searchTheSongs",
+    "text": "Search the songs",
+    "context": "On the Songs page of the music section, which lists every song in the library. The label of the search box that narrows the list as you type."
+  },
+  {
+    "handler": "screens.musicPage.songsView.shuffleTheSongs",
+    "text": "Shuffle the songs",
+    "context": "On the Songs page of the music section, which lists every song in the library. The label of the button that plays the songs listed in a shuffled order."
+  },
+  {
+    "handler": "screens.musicPage.songsView.sortTheSongs",
+    "text": "Sort the songs",
+    "context": "On the Songs page of the music section, which lists every song in the library. The label of the menu choosing the order of the list."
+  },
+  {
+    "handler": "screens.musicPage.songsView.titleArtistOrAlbum",
+    "text": "Title, artist or album",
+    "context": "On the Songs page of the music section, which lists every song in the library. The placeholder in the search box, saying what it searches."
+  },
+  {
+    "handler": "screens.musicPage.songsView.tryOtherWordsOrFilters",
+    "text": "Try other words, or clear a filter.",
+    "context": "On the Songs page of the music section, which lists every song in the library. Shown under \"No songs match\", suggesting what to do."
+  },
+  {
+    "handler": "screens.musicSearchView.albumsToAskFor",
+    "text": "Albums not in your library",
+    "context": "The heading of the albums a music search finds beyond the library, any of which can be asked for."
+  },
+  {
+    "handler": "screens.musicSearchView.artistsToAskFor",
+    "text": "Artists not in your library",
+    "context": "The heading of the artists a music search finds beyond the library, any of which can be asked for."
   },
   {
     "handler": "screens.musicTransport.whereTheSongIs",
@@ -34636,6 +35581,166 @@
     "context": "Shown when the subtitle sites have nothing in the language picked in the player. {language} is the language’s name."
   },
   {
+    "handler": "screens.playlistImport.chooseAFile",
+    "text": "Choose a file",
+    "context": "In the dialog that imports a playlist into the Audio section: the button that picks a playlist file."
+  },
+  {
+    "handler": "screens.playlistImport.csvFile",
+    "text": "CSV file",
+    "context": "In the dialog that imports a playlist, in the list of places to import from: a spreadsheet file of songs."
+  },
+  {
+    "handler": "screens.playlistImport.csvFileAbout",
+    "text": "A CSV with a column for each song’s title and artist, such as Exportify makes of any Spotify playlist, however long.",
+    "context": "In the dialog that imports a playlist, beside the list: what importing a CSV file does."
+  },
+  {
+    "handler": "screens.playlistImport.csvFileTakes",
+    "text": "Exports such as Exportify",
+    "context": "In the dialog that imports a playlist, in the list of places to import from: under 'CSV file', saying what it takes."
+  },
+  {
+    "handler": "screens.playlistImport.findingPlaylists",
+    "text": "Finding playlists…",
+    "context": "In the dialog that imports a playlist into the Audio section: shown while a ListenBrainz user's playlists are listed."
+  },
+  {
+    "handler": "screens.playlistImport.findPlaylists",
+    "text": "Find playlists",
+    "context": "In the dialog that imports a playlist into the Audio section: the button that lists a ListenBrainz user's public playlists."
+  },
+  {
+    "handler": "screens.playlistImport.from",
+    "text": "Import from",
+    "context": "In the dialog that imports a playlist into the Audio section: the label of the choice between a file, ListenBrainz and Last.fm."
+  },
+  {
+    "handler": "screens.playlistImport.importAPlaylist",
+    "text": "Import a playlist",
+    "context": "In the dialog that imports a playlist into the Audio section: its title; also the menu item and button that open it."
+  },
+  {
+    "handler": "screens.playlistImport.importAPlaylistDetail",
+    "text": "Bring in a playlist from another app. Songs you don’t have yet stay in it, ready to request.",
+    "context": "In the dialog that imports a playlist into the Audio section: the line under its title."
+  },
+  {
+    "handler": "screens.playlistImport.imported",
+    "text": "Imported {songs} songs: {matched} in your library, {missing} to request.",
+    "context": "In the dialog that imports a playlist into the Audio section: shown once a playlist is imported. Each value is a whole number."
+  },
+  {
+    "handler": "screens.playlistImport.keepInSync",
+    "text": "Keep it in sync",
+    "context": "In the dialog that imports a playlist into the Audio section: the switch that keeps a ListenBrainz or Last.fm playlist up to date with its source, checked every few hours."
+  },
+  {
+    "handler": "screens.playlistImport.lastFmAbout",
+    "text": "Bring in your loved tracks or the tracks you’ve played most on Last.fm. This uses the Last.fm key your admin sets up under Online services.",
+    "context": "In the dialog that imports a playlist, beside the list: what importing from Last.fm does, and what it needs."
+  },
+  {
+    "handler": "screens.playlistImport.lastFmName",
+    "text": "Your Last.fm username",
+    "context": "In the dialog that imports a playlist into the Audio section: the field for whose Last.fm tracks to import."
+  },
+  {
+    "handler": "screens.playlistImport.lastFmTakes",
+    "text": "Loved or most played",
+    "context": "In the dialog that imports a playlist, in the list of places to import from: under Last.fm, saying what it takes."
+  },
+  {
+    "handler": "screens.playlistImport.listenBrainz",
+    "text": "ListenBrainz",
+    "context": "In the dialog that imports a playlist: the choice to import from ListenBrainz, a service's name."
+  },
+  {
+    "handler": "screens.playlistImport.listenBrainzAbout",
+    "text": "Choose one of your public ListenBrainz playlists, including the ones ListenBrainz makes for you each week.",
+    "context": "In the dialog that imports a playlist, beside the list: what importing from ListenBrainz does."
+  },
+  {
+    "handler": "screens.playlistImport.listenBrainzName",
+    "text": "Your ListenBrainz username",
+    "context": "In the dialog that imports a playlist into the Audio section: the field for whose ListenBrainz playlists to list."
+  },
+  {
+    "handler": "screens.playlistImport.listenBrainzTakes",
+    "text": "Your public playlists",
+    "context": "In the dialog that imports a playlist, in the list of places to import from: under ListenBrainz, saying what it takes."
+  },
+  {
+    "handler": "screens.playlistImport.lovedTracks",
+    "text": "Loved tracks",
+    "context": "In the dialog that imports a playlist into the Audio section: the choice to import a Last.fm user's loved tracks."
+  },
+  {
+    "handler": "screens.playlistImport.madeByListenBrainz",
+    "text": "Made for you by ListenBrainz",
+    "context": "In the dialog that imports a playlist into the Audio section: under a ListenBrainz playlist that ListenBrainz made for the user, such as their weekly jams."
+  },
+  {
+    "handler": "screens.playlistImport.noPublicPlaylists",
+    "text": "No public playlists were found for that name.",
+    "context": "In the dialog that imports a playlist into the Audio section: shown when a ListenBrainz user has no public playlists, or no such user."
+  },
+  {
+    "handler": "screens.playlistImport.playlistFileAbout",
+    "text": "Exported from another player, such as foobar2000, VLC or iTunes. Songs are matched by their artist and title, or by their file names.",
+    "context": "In the dialog that imports a playlist, beside the list: what importing a playlist file does."
+  },
+  {
+    "handler": "screens.playlistImport.playlistFileTakes",
+    "text": "M3U, M3U8, PLS or XSPF",
+    "context": "In the dialog that imports a playlist, in the list of places to import from: under 'Playlist file', the kinds of file it reads."
+  },
+  {
+    "handler": "screens.playlistImport.playlistLink",
+    "text": "Playlist link",
+    "context": "In the dialog that imports a playlist, the field for a Spotify or YouTube Music playlist's link."
+  },
+  {
+    "handler": "screens.playlistImport.playlistNameDetail",
+    "text": "Leave it empty to keep the name it came with.",
+    "context": "In the dialog that imports a playlist into the Audio section: under the name field."
+  },
+  {
+    "handler": "screens.playlistImport.publicPlaylistByLink",
+    "text": "Public playlist, by link",
+    "context": "In the dialog that imports a playlist, in the list of places to import from: under Spotify and YouTube Music, saying what they take."
+  },
+  {
+    "handler": "screens.playlistImport.spotify",
+    "text": "Spotify",
+    "context": "In the dialog that imports a playlist, in the list of places to import from: Spotify, a service's name."
+  },
+  {
+    "handler": "screens.playlistImport.spotifyAbout",
+    "text": "Paste the link to a public Spotify playlist. Spotify only shares the first 100 songs this way; for longer ones, export a CSV with Exportify.",
+    "context": "In the dialog that imports a playlist, beside the list: what importing from Spotify does, and its limit."
+  },
+  {
+    "handler": "screens.playlistImport.thatFileIsTooBig",
+    "text": "That file is too big to be a playlist.",
+    "context": "In the dialog that imports a playlist into the Audio section: shown when the file picked is over 4 MB."
+  },
+  {
+    "handler": "screens.playlistImport.whichTracks",
+    "text": "Which tracks",
+    "context": "In the dialog that imports a playlist into the Audio section: the label of the choice between Last.fm loved tracks and most played tracks."
+  },
+  {
+    "handler": "screens.playlistImport.youTubeMusic",
+    "text": "YouTube Music",
+    "context": "In the dialog that imports a playlist, in the list of places to import from: YouTube Music, a service's name."
+  },
+  {
+    "handler": "screens.playlistImport.youTubeMusicAbout",
+    "text": "Paste the link to a public YouTube or YouTube Music playlist. This needs a YouTube key, which your admin sets up under Online services.",
+    "context": "In the dialog that imports a playlist, beside the list: what importing from YouTube Music does, and what it needs."
+  },
+  {
     "handler": "screens.playlistShelf.byARemovedProfile",
     "text": "Door een verwijderd profiel",
     "context": "Under a shared playlist on a shelf, when the profile that made it has been removed."
@@ -34954,6 +36059,56 @@
     "handler": "screens.pluginSurfaceView.thisPluginCouldNotDrawIts",
     "text": "Deze plug-in kon zijn pagina niet laden",
     "context": "The title of a callout in the plugin surface view."
+  },
+  {
+    "handler": "screens.podcasts.continueThePodcasts",
+    "text": "Continue your podcasts",
+    "context": "On the Audio home: a row of podcast episodes somebody is partway through."
+  },
+  {
+    "handler": "screens.podcasts.loadingMorePodcasts",
+    "text": "Loading more podcasts…",
+    "context": "On the Podcasts page of the Audio section: shown at the end of the top podcasts while more are loaded."
+  },
+  {
+    "handler": "screens.podcasts.minutesLeft",
+    "text": "{minutes} min left",
+    "context": "On the Podcasts page of the Audio section: how long is left of an episode somebody is partway through. {minutes} is a whole number."
+  },
+  {
+    "handler": "screens.podcasts.played",
+    "text": "Played",
+    "context": "On the Podcasts page of the Audio section: said of an episode somebody has finished."
+  },
+  {
+    "handler": "screens.podcasts.readingThePodcast",
+    "text": "Reading the podcast…",
+    "context": "On the Podcasts page of the Audio section: shown while a show's feed is read."
+  },
+  {
+    "handler": "screens.podcasts.readingThePodcasts",
+    "text": "Reading the podcasts",
+    "context": "Read out while the Podcasts page of the audio section is loading."
+  },
+  {
+    "handler": "screens.podcasts.searchingPodcasts",
+    "text": "Searching podcasts",
+    "context": "Read out while a podcast search on the Podcasts page of the audio section is running."
+  },
+  {
+    "handler": "screens.podcasts.searchPodcasts",
+    "text": "Search podcasts",
+    "context": "On the Podcasts page of the Audio section: the search field over Apple's directory of podcasts."
+  },
+  {
+    "handler": "screens.podcasts.showsFound",
+    "text": "Podcasts found",
+    "context": "On the Podcasts page of the Audio section: the heading of the shows matching a search."
+  },
+  {
+    "handler": "screens.podcasts.yourShows",
+    "text": "Your podcasts",
+    "context": "On the Podcasts page of the Audio section: a row of the shows somebody follows; also on the Audio home."
   },
   {
     "handler": "screens.posterWall.empty",
@@ -35289,6 +36444,121 @@
     "handler": "screens.profilesPanel.describeProfile.untilUntil",
     "text": "Tot {until}",
     "context": "Shown in the profiles panel (from `describeProfile`). {until} is filled in by the app."
+  },
+  {
+    "handler": "screens.radio.addAStation",
+    "text": "Add a station",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: the title of the dialog that adds a station of somebody's own."
+  },
+  {
+    "handler": "screens.radio.addAStationDetail",
+    "text": "Add any station by the address of its stream, or every station in an M3U or PLS file.",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: beneath the title of the dialog that adds a station."
+  },
+  {
+    "handler": "screens.radio.addStation",
+    "text": "Add station",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: the button that opens the dialog to add a station, and confirms it."
+  },
+  {
+    "handler": "screens.radio.aFavourite",
+    "text": "A favourite",
+    "context": "On the Radio page: the heart in the corner of a station's card that is one of somebody's favourites, for somebody who cannot see it."
+  },
+  {
+    "handler": "screens.radio.chooseACountry",
+    "text": "Choose a country",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: the menu keeping stations to one country, for somebody who cannot see it."
+  },
+  {
+    "handler": "screens.radio.count.stationsAdded.one",
+    "text": "Added {count} station.",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: shown after importing a file, one station."
+  },
+  {
+    "handler": "screens.radio.count.stationsAdded.other",
+    "text": "Added {count} stations.",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: shown after importing a file, several stations."
+  },
+  {
+    "handler": "screens.radio.everyCountry",
+    "text": "Every country",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: the choice of no particular country."
+  },
+  {
+    "handler": "screens.radio.genres",
+    "text": "Genres (optional)",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: the field for a station's genres."
+  },
+  {
+    "handler": "screens.radio.genresDetail",
+    "text": "Separate them with commas, such as jazz, news.",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: beneath the genres field."
+  },
+  {
+    "handler": "screens.radio.importAFile",
+    "text": "Import a file",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: the button that adds every station in an M3U or PLS file."
+  },
+  {
+    "handler": "screens.radio.noStationsWereFoundInIt",
+    "text": "No stations were found in that file.",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: shown when an imported file held no station addresses."
+  },
+  {
+    "handler": "screens.radio.popularStations",
+    "text": "Popular radio stations",
+    "context": "A row on the home pages of the live radio stations listened to most everywhere."
+  },
+  {
+    "handler": "screens.radio.readingTheStations",
+    "text": "Reading the stations",
+    "context": "Read out while the Radio page of the audio section is loading."
+  },
+  {
+    "handler": "screens.radio.recentlyPlayedStations",
+    "text": "Recently played stations",
+    "context": "A row on the Audio home of the live radio stations somebody played lately."
+  },
+  {
+    "handler": "screens.radio.searchingStations",
+    "text": "Searching stations",
+    "context": "Read out while a station search on the Radio page of the audio section is running."
+  },
+  {
+    "handler": "screens.radio.searchStations",
+    "text": "Search stations",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: the search field over every station in the directory."
+  },
+  {
+    "handler": "screens.radio.stationsForGenre",
+    "text": "{genre} stations for you",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: a row of stations of the genre somebody listens to most. {genre} is the genre, lower case as stations tag it."
+  },
+  {
+    "handler": "screens.radio.stationsFound",
+    "text": "Stations found",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: the heading of the stations matching a search, genre or country."
+  },
+  {
+    "handler": "screens.radio.thatFileIsTooBig",
+    "text": "That file is too big to be a list of stations.",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: shown when the file chosen to import is too large."
+  },
+  {
+    "handler": "screens.radio.yourFavourites",
+    "text": "Your favourite stations",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: the row of stations somebody favourited; also on the Audio home."
+  },
+  {
+    "handler": "screens.radio.yourOwn",
+    "text": "Stations you added",
+    "context": "On the Radio page of the Audio section, of live internet radio stations: the row of stations somebody added themselves by address or file."
+  },
+  {
+    "handler": "screens.radio.yourStations",
+    "text": "Your radio stations",
+    "context": "A row on the home pages of the live radio stations somebody favourited or played lately."
   },
   {
     "handler": "screens.railCard.aboutSeriesTitle",
@@ -35748,6 +37018,16 @@
   {
     "handler": "screens.releaseSearchPanel.describeWhereItGoes.asAFilmNoLibrary",
     "text": "Als film. Er is geen filmbibliotheek om het in te importeren, dus het blijft in de downloadclient onder {category}.",
+    "context": "Under a choice of how to send a release found by hand, when there is no library for it. {category} is the download client's category."
+  },
+  {
+    "handler": "screens.releaseSearchPanel.describeWhereItGoes.asAnAudiobookFiledIntoName",
+    "text": "As an audiobook, imported into {name} once it’s downloaded.",
+    "context": "Under a choice of how to send a release found by hand. {name} is the library it will be filed into."
+  },
+  {
+    "handler": "screens.releaseSearchPanel.describeWhereItGoes.asAnAudiobookNoLibrary",
+    "text": "As an audiobook. There’s no audiobook library to import it into, so it stays in the download client under {category}.",
     "context": "Under a choice of how to send a release found by hand, when there is no library for it. {category} is the download client's category."
   },
   {
@@ -38406,6 +39686,16 @@
     "context": "Shown in the discovery on the server (from `announceOnTheNetwork`). {message} is filled in by the app."
   },
   {
+    "handler": "server.discovery.brandOnHost",
+    "text": "{brand} on {host}",
+    "context": "The name a Valence server announces on the local network where it was given a brand name, for the apps to offer when choosing a server. {brand} is the brand name the operator chose, such as \"Home Cinema\"; {host} is the machine's name."
+  },
+  {
+    "handler": "server.discovery.nameWithItsPort",
+    "text": "{name} ({port})",
+    "context": "The name a Valence server announces on the local network when it listens on a port other than the usual 8420, so two servers on one machine can both be found. {name} is the server's name on the network, such as \"Valence on studio\"; {port} is the port number."
+  },
+  {
     "handler": "server.discovery.valenceOnHost",
     "text": "Valence op {host}",
     "context": "Shown in the discovery on the server (from `announceOnTheNetwork`). {host} is filled in by the app."
@@ -38846,6 +40136,11 @@
     "context": "The name of the job that asks the catalogue what it now says of every film and programme an administrator has edited."
   },
   {
+    "handler": "server.jobs.jobDefinitions.checkFollowedAudiobookSeries",
+    "text": "Check followed audiobook series",
+    "context": "The name of a job in the admin area's jobs list."
+  },
+  {
     "handler": "server.jobs.jobDefinitions.checksTheRequestsServiceAndIts",
     "text": "Controleert of de verzoekservice en de vpn draaien.",
     "context": "The description in the jobs on the server (from `jobDefinitions`)."
@@ -39161,6 +40456,11 @@
     "context": "The description in the jobs on the server (from `jobDefinitions`)."
   },
   {
+    "handler": "server.jobs.jobDefinitions.tellsOfNewBooksAndReleaseDates",
+    "text": "Looks for new books and release dates in the audiobook series people follow, and sends a webhook for each.",
+    "context": "What the job that checks followed audiobook series does, in the admin area's jobs list."
+  },
+  {
     "handler": "server.jobs.jobDefinitions.tellTheHouseholdAboutNewMedia",
     "text": "Gebruikers melden over nieuwe media",
     "context": "The label in the jobs on the server (from `jobDefinitions`)."
@@ -39466,6 +40766,16 @@
     "context": "Shown in the library on the server (from `withRottenTomatoes`). {imdbId} is filled in by the app."
   },
   {
+    "handler": "server.live.theAccountHasExpired",
+    "text": "The provider says this account has expired. Its channels stay as they were until it’s renewed and read again.",
+    "context": "Why an Xtream live TV source could not be read: the provider reports the account as expired."
+  },
+  {
+    "handler": "server.live.theAccountIsDisabled",
+    "text": "The provider says this account is disabled. Its channels stay as they were until it’s turned back on and read again.",
+    "context": "Why an Xtream live TV source could not be read: the provider reports the account as disabled or banned."
+  },
+  {
     "handler": "server.live.theGuideCouldNotBeRead",
     "text": "De gids kon niet worden gelezen, dus de zenders worden getoond zonder wat er op is.",
     "context": "Shown on an admin’s live TV source when its XMLTV programme guide could not be fetched; the channels still work."
@@ -39479,6 +40789,26 @@
     "handler": "server.live.thePlaylistHasNoChannels",
     "text": "De afspeellijst bevat geen zenders.",
     "context": "Shown on an admin’s live TV source when its M3U playlist was read but listed no streams."
+  },
+  {
+    "handler": "server.live.theProviderCouldNotBeReached",
+    "text": "The provider’s server didn’t answer. Check its address, or try again later.",
+    "context": "Why an Xtream live TV source could not be read: its server gave no usable answer."
+  },
+  {
+    "handler": "server.live.theProviderRefusedTheLogin",
+    "text": "The provider didn’t accept that username and password.",
+    "context": "Why an Xtream live TV source could not be read: the provider refused the account's username or password."
+  },
+  {
+    "handler": "server.live.theProvidersChannelsCouldNotBeRead",
+    "text": "The provider’s list of channels couldn’t be read.",
+    "context": "Why an Xtream live TV source could not be read: the account was accepted, but its categories or channels could not be fetched or understood."
+  },
+  {
+    "handler": "server.live.theProvidersRecordingsCouldNotBeRead",
+    "text": "The provider’s list of programmes to catch up on couldn’t be read.",
+    "context": "Why a live TV channel's earlier programmes can't be listed: its Xtream provider didn't give a readable list."
   },
   {
     "handler": "server.live.theTunerCouldNotBeReached",
@@ -39676,6 +41006,31 @@
     "context": "Why a music file was skipped while scanning, with the reader's own reason. Shown with the scan's issues on the admin area's jobs page."
   },
   {
+    "handler": "server.music.mixes.artistRadio",
+    "text": "{artist} Radio",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The name of the mix of one artist the profile plays most and artists like them. {artist} is the artist."
+  },
+  {
+    "handler": "server.music.mixes.blend",
+    "text": "Blend with {name}",
+    "context": "A mix Valence makes for each profile from its music, shown on the music section under Made for you. The name of the mix of what this profile and another profile on the same account both play. {name} is the other profile's name."
+  },
+  {
+    "handler": "server.music.mixes.blendDetail",
+    "text": "What you and {name} play most",
+    "context": "A mix Valence makes for each profile from its music. The line beneath a Blend. {name} is the other profile's name."
+  },
+  {
+    "handler": "server.music.mixes.chill",
+    "text": "Chill",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The name of the mix of calm, relaxed songs."
+  },
+  {
+    "handler": "server.music.mixes.chillDetail",
+    "text": "Something easy to unwind to",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The line beneath the Chill mix."
+  },
+  {
     "handler": "server.music.mixes.dailyMix",
     "text": "Dagmix {number}",
     "context": "A mix Valence makes for each profile from its music, shown on the music home under Made for you. The name of one of up to four daily mixes, each a cluster of artists the profile plays together. {number} is 1 to 4."
@@ -39691,6 +41046,31 @@
     "context": "A mix Valence makes for each profile from its music, shown on the music home under Made for you. What a decade mix holds, beneath its name. {decade} is the decade as a year, such as 2010."
   },
   {
+    "handler": "server.music.mixes.deepCuts",
+    "text": "Deep Cuts",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The name of the mix of the less well-known songs of the artists the profile plays most."
+  },
+  {
+    "handler": "server.music.mixes.deepCutsDetail",
+    "text": "Past the hits of the artists you play most",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The line beneath Deep Cuts."
+  },
+  {
+    "handler": "server.music.mixes.focusDetail",
+    "text": "Music to work and study to",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The line beneath the Focus mix."
+  },
+  {
+    "handler": "server.music.mixes.genreDiscovery",
+    "text": "{genre} Discovery",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The name of the mix of what is charting in one genre the profile plays, that the library does not have. {genre} is the genre as the library files it, such as Hip-Hop."
+  },
+  {
+    "handler": "server.music.mixes.genreDiscoveryDetail",
+    "text": "New {genre} you haven't heard",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The line beneath a genre's discovery mix. {genre} is the genre."
+  },
+  {
     "handler": "server.music.mixes.genreMix",
     "text": "{genre}-mix",
     "context": "A mix Valence makes for each profile from its music, shown on the music home under Made for you. The name of a mix of one genre. {genre} is the genre as the library files it, such as Rock."
@@ -39699,6 +41079,26 @@
     "handler": "server.music.mixes.genreMixDetail",
     "text": "{genre} uit je bibliotheek",
     "context": "A mix Valence makes for each profile from its music, shown on the music home under Made for you. What a genre mix holds, beneath its name. {genre} is the genre."
+  },
+  {
+    "handler": "server.music.mixes.newReleases",
+    "text": "New Releases",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The name of the mix of songs from records the profile's artists have just put out."
+  },
+  {
+    "handler": "server.music.mixes.newReleasesDetail",
+    "text": "Just out from the artists you play",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The line beneath New Releases."
+  },
+  {
+    "handler": "server.music.mixes.newToYou",
+    "text": "New to You",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The name of the mix of songs by artists like the ones the profile plays, whom the library has nothing of."
+  },
+  {
+    "handler": "server.music.mixes.newToYouDetail",
+    "text": "Artists like the ones you play, new to your library",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The line beneath New to You."
   },
   {
     "handler": "server.music.mixes.onRepeat",
@@ -39721,9 +41121,34 @@
     "context": "A mix Valence makes for each profile from its music, shown on the music home under Made for you. What the Rediscover mix holds, beneath its name."
   },
   {
+    "handler": "server.music.mixes.throwback",
+    "text": "{decade}s Throwback",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The name of the mix of the hits of a decade the profile plays most. {decade} is the decade as a year, such as 2000, so it reads 2000s."
+  },
+  {
+    "handler": "server.music.mixes.throwbackDetail",
+    "text": "The biggest songs of the {decade}s",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The line beneath a decade's throwback mix. {decade} is the decade as a year, such as 2000."
+  },
+  {
+    "handler": "server.music.mixes.withArtistsAndMore",
+    "text": "With {artists} and more",
+    "context": "A mix Valence makes for each profile, which can hold songs the library does not have yet. The line beneath an artist's radio. {artists} is a few artists like the one it is built around, separated by commas."
+  },
+  {
     "handler": "server.music.mixes.withNames",
     "text": "{names} en meer",
     "context": "The line under a mix or station on the music home, where its picture already says its name. {names} is a list of artists in it, separated by commas."
+  },
+  {
+    "handler": "server.music.mixes.workout",
+    "text": "Workout",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The name of the mix of high-energy songs to exercise to."
+  },
+  {
+    "handler": "server.music.mixes.workoutDetail",
+    "text": "High energy to keep you moving",
+    "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The line beneath the Workout mix."
   },
   {
     "handler": "server.music.musicDevices.anAdministrator",
@@ -40816,6 +42241,21 @@
     "context": "Shown in the webhooks on the server (from `formatWebhookBody`). {title} is filled in by the app; {client} is filled in by the app; {problem} is filled in by the app."
   },
   {
+    "handler": "server.webhooks.formatWebhookBody.titleInSeriesIsNowOutOn",
+    "text": "{title} in {series} now comes out {date}.",
+    "context": "In a webhook message about an audiobook series somebody follows: a book in the series was given a new release date. {date} is a date such as 2027-03-09."
+  },
+  {
+    "handler": "server.webhooks.formatWebhookBody.titleIsNewInSeries",
+    "text": "{title} is new in {series}.",
+    "context": "In a webhook message about an audiobook series somebody follows: a new book in the series. {title} is the book, {series} the series."
+  },
+  {
+    "handler": "server.webhooks.formatWebhookBody.titleIsNewInSeriesOutOn",
+    "text": "{title} is new in {series}, out {date}.",
+    "context": "In a webhook message about an audiobook series somebody follows: a new book in the series, with its release date. {date} is a date such as 2027-03-09."
+  },
+  {
     "handler": "server.webhooks.formatWebhookBody.titleIsReadyToListenToAsRequested",
     "text": "{title} is klaar om naar te luisteren, zoals aangevraagd door {requestedBy}.",
     "context": "A webhook's message once requested music is in the library (from `formatWebhookBody`). {title} is the artist or album; {requestedBy} is who asked."
@@ -40924,6 +42364,11 @@
     "handler": "server.webhooks.notice.catalogueDownLead",
     "text": "Scans importeren bestanden zonder ze te koppelen",
     "context": "In a notification that the metadata catalogue isn't answering: what that means."
+  },
+  {
+    "handler": "server.webhooks.notice.datedInSeries",
+    "text": "A new release date in {series}",
+    "context": "In a webhook message about an audiobook series somebody follows: the line under the book's title when its release date was set or moved."
   },
   {
     "handler": "server.webhooks.notice.foundARelease",
@@ -41049,6 +42494,11 @@
     "handler": "server.webhooks.notice.newAccount",
     "text": "Nieuw account",
     "context": "The title of a notification that an account was made."
+  },
+  {
+    "handler": "server.webhooks.notice.newInSeries",
+    "text": "A new book in {series}",
+    "context": "In a webhook message about an audiobook series somebody follows: the line under the book's title when the series has a new book."
   },
   {
     "handler": "server.webhooks.notice.noActionNeeded",
@@ -41561,9 +43011,9 @@
     "context": "What a screen reader says for a cell of the Live TV guide on the television. The app fills in the channel's name, the time the programme starts, and its title, which may instead be the words for no guide or for a channel that is live with no guide."
   },
   {
-    "handler": "tv.liveGuide.holdToKeep",
-    "text": "Houd select ingedrukt op een programma om de zender toe te voegen aan of te verwijderen uit je favorieten.",
-    "context": "A hint at the top of the Live TV guide on the television, saying how to make a channel a favourite with the remote by holding the select button on any programme in its row."
+    "handler": "tv.liveGuide.holdToKeepOrLeftForEarlier",
+    "text": "Hold select on a programme to add its channel to your favourites or remove it, and press left from now for earlier programmes.",
+    "context": "Hint at the top of the TV's live guide: holding select on a programme adds its channel to favourites or takes it off, and pressing left from the programme on now opens the list of the channel's earlier programmes, where its provider keeps them."
   },
   {
     "handler": "tv.liveGuide.noGuide",
@@ -41574,6 +43024,16 @@
     "handler": "tv.livePlayer.changeChannelHint",
     "text": "Omhoog en omlaag wisselen van zender",
     "context": "A hint in the corner of the television's live TV player, saying the remote's up and down buttons change channel."
+  },
+  {
+    "handler": "tv.livePlayer.changeChannelOrListEarlier",
+    "text": "Up and down change the channel, and right lists earlier programmes",
+    "context": "The hint at the top of the TV's live player, on a channel whose provider keeps earlier programmes to catch up on: right on the remote opens the list of them."
+  },
+  {
+    "handler": "tv.livePlayer.moveThroughItOrGoBackToLive",
+    "text": "Left and right move through it, and Back returns to live",
+    "context": "The hint at the top of the TV's live player while an earlier programme is being caught up on."
   },
   {
     "handler": "tv.livePlayer.playsOnAComputerOrPhone",

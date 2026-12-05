@@ -22,6 +22,7 @@ import { signOutHere } from '@ValenceTv/session/signOutHere';
 import { forgetWhatWasRead } from '@ValenceClient/session/forgetWhatWasRead';
 import { YourRequests } from '@ValenceTv/screens/Account/components/YourRequests/YourRequests';
 import { ThemeChoice } from '@ValenceTv/screens/Account/components/ThemeChoice/ThemeChoice';
+import { SkipIntrosChoice } from '@ValenceTv/screens/Account/components/SkipIntrosChoice/SkipIntrosChoice';
 import { LanguageChoice } from '@ValenceTv/screens/Account/components/LanguageChoice/LanguageChoice';
 import { ChoicePanel } from '@ValenceTv/components/ChoicePanel/ChoicePanel';
 import { changeLanguage } from '@ValenceClient/language/changeLanguage';
@@ -50,7 +51,8 @@ import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
  * and everything asked for, as wide buttons with an icon to each — and the rarer ways out under
  * those: signing out, moving to another server altogether, and the desktop layout. Down the right,
  * with the width of the screen to itself, is what is going on for them: their own latest requests
- * each saying where it has got to, what they have lately watched, any themes plugins offer, and
+ * each saying where it has got to, what they have lately watched, whether intros are skipped by
+ * themselves, any themes plugins offer, and
  * the language Valence speaks here, chosen from a list over the page, with this build and the server's named at its foot, as the desktop app's account dialog does. On
  * a shared demo account it says so beneath the server. Where the account is signed in, like what it
  * has been told, is left to the phone and the web, which manage both properly.
@@ -112,7 +114,7 @@ const AccountPage = ({
 
   return (
     <View style={styles.page}>
-      <View style={styles.who}>
+      <FocusGuide isRemembering style={styles.who}>
         <View style={styles.head}>
           {profile === null ? null : <Face profile={profile} size={120} isRound />}
 
@@ -133,110 +135,116 @@ const AccountPage = ({
           </View>
         </View>
 
-        <FocusGuide isRemembering style={styles.catches}>
-          <View style={styles.actions}>
-            {canSwitch ? (
-              <Button
-                label={say('screens.appShell.switchProfile')}
-                icon={Users}
-                variant="secondary"
-                isWide
-                onFocus={upToBar.arrive}
-                onPress={() => {
-                  void switchProfile(cache);
-                }}
-              />
-            ) : null}
-            {mayRequest ? (
-              <Button
-                label={say('common.calendar')}
-                icon={CalendarDays}
-                variant="secondary"
-                isWide
-                onFocus={canSwitch ? upToBar.leave : upToBar.arrive}
-                onPress={onCalendar}
-              />
-            ) : null}
-            {mayRequest ? (
-              <Button
-                label={say('tv.account.allRequests')}
-                icon={ClipboardList}
-                variant="secondary"
-                isWide
-                onFocus={upToBar.leave}
-                onPress={onRequests}
-              />
-            ) : null}
-
+        <View style={styles.actions}>
+          {canSwitch ? (
             <Button
-              label={say('common.signOut')}
-              icon={LogOut}
-              variant="danger"
+              label={say('screens.appShell.switchProfile')}
+              icon={Users}
+              variant="secondary"
               isWide
-              onFocus={canSwitch || mayRequest ? upToBar.leave : upToBar.arrive}
+              onFocus={upToBar.arrive}
               onPress={() => {
-                void signOutHere().finally(() => {
-                  void forgetWhatWasRead(cache);
-                });
+                void switchProfile(cache);
               }}
             />
-            {canChangeServer() ? (
-              <Button
-                label={say('common.useADifferentServer')}
-                icon={Server}
-                variant="ghost"
-                isWide
+          ) : null}
+          {mayRequest ? (
+            <Button
+              label={say('common.calendar')}
+              icon={CalendarDays}
+              variant="secondary"
+              isWide
+              onFocus={canSwitch ? upToBar.leave : upToBar.arrive}
+              onPress={onCalendar}
+            />
+          ) : null}
+          {mayRequest ? (
+            <Button
+              label={say('tv.account.allRequests')}
+              icon={ClipboardList}
+              variant="secondary"
+              isWide
+              onFocus={upToBar.leave}
+              onPress={onRequests}
+            />
+          ) : null}
+
+          <Button
+            label={say('common.signOut')}
+            icon={LogOut}
+            variant="danger"
+            isWide
+            onFocus={canSwitch || mayRequest ? upToBar.leave : upToBar.arrive}
+            onPress={() => {
+              void signOutHere().finally(() => {
+                void forgetWhatWasRead(cache);
+              });
+            }}
+          />
+          {canChangeServer() ? (
+            <Button
+              label={say('common.useADifferentServer')}
+              icon={Server}
+              variant="ghost"
+              isWide
+              onFocus={upToBar.leave}
+              onPress={onChangeServer}
+            />
+          ) : null}
+          {toDesktop === null ? null : (
+            <Button
+              label={say('tv.account.useTheDesktopLayout')}
+              icon={Monitor}
+              variant="ghost"
+              isWide
+              onFocus={upToBar.leave}
+              onPress={() => {
+                Alert.alert(
+                  say('tv.account.switchToTheDesktopLayout'),
+                  say('tv.account.madeForComputersSomeTvs'),
+                  [
+                    { text: say('tv.account.stayOnTheTvLayout'), style: 'cancel' },
+                    { text: say('tv.account.useTheDesktopLayout'), onPress: toDesktop },
+                  ],
+                );
+              }}
+            />
+          )}
+        </View>
+      </FocusGuide>
+
+      <FocusGuide isRemembering style={styles.what}>
+        <EdgeFade edge="top" reach={0.06} style={styles.what}>
+          <EdgeFade edge="bottom" reach={0.08} style={styles.what}>
+            <ScrollView style={styles.what} contentContainerStyle={styles.whatInside}>
+              {mayRequest ? (
+                <YourRequests
+                  onOpen={onOpenRequest}
+                  onFocus={upToBar.leave}
+                  onLight={setRestingOn}
+                />
+              ) : null}
+
+              <YourHistory onOpen={onOpenNamed} onFocus={upToBar.leave} onLight={setRestingOn} />
+
+              <SkipIntrosChoice onFocus={upToBar.leave} />
+
+              <ThemeChoice onFocus={upToBar.leave} />
+
+              <LanguageChoice
+                chosen={language}
+                isTurningNextTime={isTurningNextTime}
                 onFocus={upToBar.leave}
-                onPress={onChangeServer}
-              />
-            ) : null}
-            {toDesktop === null ? null : (
-              <Button
-                label={say('tv.account.useTheDesktopLayout')}
-                icon={Monitor}
-                variant="ghost"
-                isWide
-                onFocus={upToBar.leave}
-                onPress={() => {
-                  Alert.alert(
-                    say('tv.account.switchToTheDesktopLayout'),
-                    say('tv.account.madeForComputersSomeTvs'),
-                    [
-                      { text: say('tv.account.stayOnTheTvLayout'), style: 'cancel' },
-                      { text: say('tv.account.useTheDesktopLayout'), onPress: toDesktop },
-                    ],
-                  );
+                onOpen={() => {
+                  setIsChoosingLanguage(true);
                 }}
               />
-            )}
-          </View>
-        </FocusGuide>
-      </View>
 
-      <EdgeFade edge="top" reach={0.06} style={styles.what}>
-        <EdgeFade edge="bottom" reach={0.08} style={styles.what}>
-          <ScrollView style={styles.what} contentContainerStyle={styles.whatInside}>
-            {mayRequest ? (
-              <YourRequests onOpen={onOpenRequest} onFocus={upToBar.leave} onLight={setRestingOn} />
-            ) : null}
-
-            <YourHistory onOpen={onOpenNamed} onFocus={upToBar.leave} onLight={setRestingOn} />
-
-            <ThemeChoice onFocus={upToBar.leave} />
-
-            <LanguageChoice
-              chosen={language}
-              isTurningNextTime={isTurningNextTime}
-              onFocus={upToBar.leave}
-              onOpen={() => {
-                setIsChoosingLanguage(true);
-              }}
-            />
-
-            <Text style={styles.build}>{describeThisBuild(server.data ?? null)}</Text>
-          </ScrollView>
+              <Text style={styles.build}>{describeThisBuild(server.data ?? null)}</Text>
+            </ScrollView>
+          </EdgeFade>
         </EdgeFade>
-      </EdgeFade>
+      </FocusGuide>
 
       {isChoosingLanguage ? (
         <ChoicePanel
@@ -262,11 +270,13 @@ const Account = memo(AccountPage);
 
 Account.displayName = 'Account';
 
+const ROOM_TO_GROW = tokens.space.md;
+
 const styles = StyleSheet.create({
   page: {
     flex: 1,
     flexDirection: 'row',
-    gap: tokens.space.lg,
+    gap: tokens.space.lg - ROOM_TO_GROW,
     paddingLeft: tokens.space.edge,
   },
   who: { paddingBottom: tokens.space.lg, paddingTop: tokens.space.xl, width: tokens.ACTION_WIDTH },
@@ -281,6 +291,7 @@ const styles = StyleSheet.create({
   whatInside: {
     gap: tokens.space.md,
     paddingBottom: tokens.space.xl,
+    paddingLeft: ROOM_TO_GROW,
     paddingRight: tokens.space.edge,
     paddingTop: tokens.space.lg,
   },
@@ -301,7 +312,6 @@ const styles = StyleSheet.create({
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 4,
   },
-  catches: { alignSelf: 'stretch' },
   actions: { alignSelf: 'stretch', gap: tokens.space.md, marginTop: tokens.space.xl },
 });
 

@@ -69,7 +69,7 @@ const createCatalogueReader =
       return null;
     }
 
-    if (shelf.kind === 'books') {
+    if (shelf.kind === 'books' || shelf.kind === 'audiobooks') {
       const books = await db
         .select()
         .from(book)

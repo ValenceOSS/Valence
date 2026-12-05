@@ -1,3 +1,4 @@
+import { chartedTitles } from '@ValenceServer/requests/catalogue/chartedTitles';
 import { isAskedByMe } from '@ValenceContracts/functions/isAskedByMe';
 import { findSayingWhy } from '@ValenceServer/sources/findSayingWhy';
 import { heldAlbumsOf } from '@ValenceServer/requests/arrivals/heldAlbumsOf';
@@ -37,6 +38,8 @@ import {
   musicCatalogueRoute,
   discoverRoute,
   catalogueBrowseRoute,
+  musicChartRoute,
+  musicReleasesRoute,
   personWorkRoute,
   similarTitlesRoute,
   bookAboutRoute,
@@ -603,6 +606,73 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
         ),
         page,
         hasMore: browsed.hasMore,
+      },
+      200,
+    );
+  });
+
+  app.openapi(musicChartRoute, async (context) => {
+    const { kind, genre } = context.req.valid('query');
+
+    if (requestsClient === null) {
+      return context.json(REQUESTING_OFF, 404);
+    }
+
+    const may = await whatMayBeAsked(context.req.raw.headers);
+
+    if (!may.music) {
+      return context.json(NOT_YOURS, 403);
+    }
+
+    if (!(await requestableKinds()).has(kind)) {
+      return context.json({ titles: [], page: 1, hasMore: false }, 200);
+    }
+
+    const charts = await discovery.charts(genre);
+
+    return context.json(
+      {
+        titles: await standTitles(
+          chartedTitles(charts, kind),
+          await lookupFor(context.req.raw.headers),
+          await everyRequest(),
+        ),
+        page: 1,
+        hasMore: false,
+      },
+      200,
+    );
+  });
+
+  app.openapi(musicReleasesRoute, async (context) => {
+    if (requestsClient === null) {
+      return context.json(REQUESTING_OFF, 404);
+    }
+
+    const may = await whatMayBeAsked(context.req.raw.headers);
+
+    if (!may.music) {
+      return context.json(NOT_YOURS, 403);
+    }
+
+    if (!(await requestableKinds()).has('album')) {
+      return context.json({ releases: [] }, 200);
+    }
+
+    const found = await discovery.musicReleases();
+    const stood = await standTitles(
+      found.map((one) => one.title),
+      await lookupFor(context.req.raw.headers),
+      await everyRequest(),
+    );
+
+    return context.json(
+      {
+        releases: found.flatMap((one, at) => {
+          const title = stood[at];
+
+          return title === undefined ? [] : [{ title, date: one.date, isOut: one.isOut }];
+        }),
       },
       200,
     );

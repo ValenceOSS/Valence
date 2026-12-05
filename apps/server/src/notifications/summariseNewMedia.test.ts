@@ -133,7 +133,7 @@ describe('summariseNewMedia', () => {
     expect(summary).toEqual({
       title: 'New music',
       body: '15 songs — Even In Arcadia',
-      link: '/music?listen=album:a1',
+      link: '/audio?listen=album:a1',
     });
   });
 

@@ -56,6 +56,9 @@ const answers = buildQueryClient();
  *
  * The phone is held upright from here on. Only a film is worth turning it for, and the screen
  * showing one asks for that itself.
+ *
+ * Asking for a different server forgets the one this phone was on, so it is asked where its Valence
+ * is again from then on, even after it is closed, rather than going back to the server it left.
  */
 const Phone = () => {
   const [isReady, setIsReady] = useState(false);
@@ -77,6 +80,11 @@ const Phone = () => {
 
   const splashGone = useCallback(() => {
     setIsSplashGone(true);
+  }, []);
+
+  const lookElsewhere = useCallback(() => {
+    rememberServerAddress(null);
+    setIsAsking(true);
   }, []);
 
   useEffect(() => {
@@ -124,16 +132,8 @@ const Phone = () => {
                   }}
                 />
               ) : (
-                <IfThisAppIsOn
-                  onElsewhere={() => {
-                    setIsAsking(true);
-                  }}
-                >
-                  <TheHousehold
-                    onElsewhere={() => {
-                      setIsAsking(true);
-                    }}
-                  />
+                <IfThisAppIsOn onElsewhere={lookElsewhere}>
+                  <TheHousehold onElsewhere={lookElsewhere} />
                 </IfThisAppIsOn>
               )}
               <TheChosenAppearance />

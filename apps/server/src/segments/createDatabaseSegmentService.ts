@@ -1,27 +1,28 @@
 import { randomUUID } from 'node:crypto';
-import { eq } from 'drizzle-orm';
-import { MediaSegmentSchema } from '@ValenceContracts/schemas/MediaSegment';
+import { and, eq, isNull } from 'drizzle-orm';
 import { VideoChapterListSchema } from '@ValenceContracts/schemas/VideoChapter';
+import { isStillThere } from '@ValenceServer/visibility/isStillThere';
 import { mediaItem, mediaSegment } from '#dialect/Schema';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { effectiveSegmentsOf } from './effectiveSegmentsOf';
+import { HeldSegmentSchema } from './HeldSegment';
+import type { HeldSegment } from './HeldSegment';
 import type { SegmentService } from './SegmentService';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
 
 /**
- * The marked stretches of each item — intros, outros, recaps — held in Postgres, so detection runs
- * once and every playback afterwards simply reads them, and the chapters the scan read from each
- * file, which mark the same timeline.
+ * Keeps every stretch of each item in the database, each by where it came from, so detection runs
+ * once, a marker set by hand sits over what detection found, and every playback simply reads them.
  *
  * @param db - The database to read and write.
  * @returns The segment service.
  */
-const createDatabaseSegmentService = (db: AnyValenceDatabase): SegmentService => ({
-  list: async (mediaId) => {
+const createDatabaseSegmentService = (db: AnyValenceDatabase): SegmentService => {
+  const held = async (mediaId: string): Promise<HeldSegment[]> => {
     const rows = await db.select().from(mediaSegment).where(eq(mediaSegment.mediaItemId, mediaId));
 
     return rows
       .map((row) =>
-        MediaSegmentSchema.safeParse({
+        HeldSegmentSchema.safeParse({
           kind: row.kind,
           startSeconds: row.startSeconds,
           endSeconds: row.endSeconds,
@@ -30,39 +31,72 @@ const createDatabaseSegmentService = (db: AnyValenceDatabase): SegmentService =>
       )
       .filter((parsed) => parsed.success)
       .map((parsed) => parsed.data);
-  },
+  };
 
-  replace: async (mediaId, segments) => {
-    await db.transaction(async (transaction) => {
-      await transaction.delete(mediaSegment).where(eq(mediaSegment.mediaItemId, mediaId));
+  return {
+    list: async (mediaId) => effectiveSegmentsOf(await held(mediaId)),
 
-      if (segments.length === 0) {
-        return;
+    held,
+
+    replace: async (mediaId, segments) => {
+      await db.transaction(async (transaction) => {
+        await transaction.delete(mediaSegment).where(eq(mediaSegment.mediaItemId, mediaId));
+
+        if (segments.length === 0) {
+          return;
+        }
+
+        await transaction.insert(mediaSegment).values(
+          segments.map((segment) => ({
+            id: randomUUID(),
+            mediaItemId: mediaId,
+            kind: segment.kind,
+            startSeconds: segment.startSeconds,
+            endSeconds: segment.endSeconds,
+            source: segment.source,
+          })),
+        );
+      });
+    },
+
+    chapters: async (mediaId) => {
+      const [row] = await db
+        .select({ chapters: mediaItem.chapters })
+        .from(mediaItem)
+        .where(eq(mediaItem.id, mediaId));
+
+      return VideoChapterListSchema.catch([]).parse(row?.chapters ?? []);
+    },
+
+    seasonOf: async (mediaId) => {
+      const [item] = await db
+        .select({ seriesId: mediaItem.seriesId, seasonNumber: mediaItem.seasonNumber })
+        .from(mediaItem)
+        .where(eq(mediaItem.id, mediaId));
+
+      if (item === undefined) {
+        return [];
       }
 
-      await transaction.insert(mediaSegment).values(
-        segments.map((segment) => ({
-          id: randomUUID(),
-          mediaItemId: mediaId,
-          kind: segment.kind,
-          startSeconds: segment.startSeconds,
-          endSeconds: segment.endSeconds,
-          source: segment.source,
-        })),
-      );
-    });
-  },
+      if (item.seriesId === null || item.seasonNumber === null) {
+        return [mediaId];
+      }
 
-  chapters: async (mediaId) => {
-    const [row] = await db
-      .select({ chapters: mediaItem.chapters })
-      .from(mediaItem)
-      .where(eq(mediaItem.id, mediaId));
+      const rows = await db
+        .select({ id: mediaItem.id })
+        .from(mediaItem)
+        .where(
+          and(
+            eq(mediaItem.seriesId, item.seriesId),
+            eq(mediaItem.seasonNumber, item.seasonNumber),
+            isNull(mediaItem.extraKind),
+            isStillThere(),
+          ),
+        );
 
-    return VideoChapterListSchema.catch([]).parse(row?.chapters ?? []);
-  },
-});
-
-export type { MediaSegment };
+      return [mediaId, ...rows.map((row) => row.id).filter((id) => id !== mediaId)];
+    },
+  };
+};
 
 export { createDatabaseSegmentService };

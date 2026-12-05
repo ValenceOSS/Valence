@@ -8,11 +8,19 @@ import {
   keepLiveChannelRoute,
   listLiveSourcesRoute,
   liveGuideRoute,
+  liveRecordingsRoute,
+  liveSourceCategoriesRoute,
   refreshLiveSourceRoute,
   removeLiveSourceRoute,
   watchLiveChannelRoute,
+  watchLiveRecordingRoute,
+  xtreamAccountRoute,
+  xtreamCategoriesRoute,
 } from '@ValenceServer/routes/LiveTvRoute';
 import { checkEmbed } from '@ValenceServer/live/checkEmbed';
+import { isKeptFromAdultChannels } from '@ValenceServer/live/isKeptFromAdultChannels';
+import { LiveWatchAskSchema } from '@ValenceContracts/schemas/LiveTv';
+import { sayingCount } from '@ValenceI18n/sayingCount';
 import { createPublicOnlyFetch } from '@ValenceServer/live/createPublicOnlyFetch';
 import { probeStream } from '@ValenceServer/live/probeStream';
 import { UPLOADED_LOGO } from '@ValenceServer/live/UPLOADED_LOGO';
@@ -20,10 +28,12 @@ import { describePictureFault } from '@ValenceServer/profiles/describePictureFau
 import { bodyOf } from '@ValenceI18n/bodyOf';
 import type { AppContext } from '@ValenceServer/api/AppContext';
 import type { StoredLiveChannel } from '@ValenceServer/live/LiveTvStore';
+import type { LiveLeaving } from '@ValenceContracts/schemas/LiveTv';
 import { sniffLogoType } from '@ValenceServer/live/sniffLogoType';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
 import { refuseWith } from '@ValenceI18n/refuseWith';
+import type { RefusalBody } from '@ValenceI18n/RefusalBody';
 
 const GUIDE_SHOWS_BEHIND_MS = 60 * 60 * 1000;
 
@@ -32,6 +42,10 @@ const GUIDE_SHOWS_AHEAD_MS = 12 * 60 * 60 * 1000;
 const MOST_GUIDE_MS = 8 * 24 * 60 * 60 * 1000;
 
 const MOST_LOGO_BYTES = 4 * 1024 * 1024;
+
+type Started = { manifestUrl: string } | RefusalBody;
+
+const PROVIDER_CATCHES_UP_MS = 1500;
 
 /**
  * Registers the live TV endpoints: the sources, which only an admin who may change the server's
@@ -46,6 +60,8 @@ const MOST_LOGO_BYTES = 4 * 1024 * 1024;
 const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
   const {
     liveTv,
+    library,
+    profileLimits,
     requires,
     readProfileId,
     readAccount,
@@ -53,6 +69,231 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
     neverKeep,
     tooBigToRead,
   } = context;
+
+  /**
+   * Whether whoever is asking is kept from channels for adults, by an age limit on their account or
+   * their profile.
+   *
+   * @param headers - The request's headers.
+   * @returns Whether they are kept from them.
+   */
+  const isKeptFromAdult = async (headers: Headers): Promise<boolean> => {
+    const [account, profileId] = await Promise.all([readAccount(headers), readProfileId(headers)]);
+    const [ofAccount, ofProfile] = await Promise.all([
+      account === null ? Promise.resolve([]) : library.ceilingsFor(account.id),
+      profileId === null ? Promise.resolve([]) : profileLimits.ceilingsFor(profileId),
+    ]);
+
+    return isKeptFromAdultChannels([...ofAccount, ...ofProfile]);
+  };
+
+  /**
+   * Joins a channel the media service is already making, first making room for it where its
+   * provider allows only so many streams; a media service that cannot be asked answers nothing.
+   *
+   * @param channel - The channel, or a recording of it.
+   * @param roomFor - How many streams its provider allows, where it says.
+   * @param leaving - The address of what the viewer is leaving, where they said.
+   * @param viewer - Who is asking, so what they leave is not stopped under somebody else.
+   * @returns The channel's playlist if it was joined, and how many others from its provider run.
+   */
+  const joinedOf = (
+    channel: StoredLiveChannel,
+    roomFor: number | null,
+    leaving: string | null,
+    viewer: string | null,
+  ) =>
+    Promise.resolve()
+      .then(async () => (await liveTv?.joinTranscoded?.(channel, roomFor, leaving, viewer)) ?? null)
+      .catch(() => null);
+
+  /**
+   * Who is watching, told apart by their account and profile, so the channel one of them leaves
+   * is never stopped while another is still watching it.
+   *
+   * @param headers - The request's headers.
+   * @returns Who they are, or nothing where nobody is signed in.
+   */
+  const viewerOf = async (headers: Headers): Promise<string | null> => {
+    const [account, profileId] = await Promise.all([readAccount(headers), readProfileId(headers)]);
+
+    return account === null ? null : `${account.id}:${profileId ?? ''}`;
+  };
+
+  /**
+   * Where the channel or recording a viewer is leaving streams from, where they said, so its stream
+   * can be given to what they are starting.
+   *
+   * @param leaving - What they are leaving, or nothing.
+   * @returns Its stream's address, or nothing where it cannot be told.
+   */
+  const leavingAddressOf = async (leaving: LiveLeaving | null): Promise<string | null> => {
+    const left =
+      leaving === null ? null : ((await liveTv?.service.channel(leaving.channelId)) ?? null);
+
+    if (leaving === null || left === null) {
+      return null;
+    }
+
+    if (leaving.startsAt === undefined || leaving.endsAt === undefined) {
+      return left.streamUrl;
+    }
+
+    const address = await liveTv?.service.recordingAddressOf(
+      leaving.channelId,
+      new Date(leaving.startsAt),
+      new Date(leaving.endsAt),
+    );
+
+    return typeof address === 'string' ? address : null;
+  };
+
+  const starting = new Map<string, Promise<Started>>();
+
+  /**
+   * Starts a stream once however many ask for it at the same moment: a second viewer, or a page
+   * that asks twice, waits for the start already under way and is given what it gave, rather than
+   * asking the provider again for a stream an account may have only one of.
+   *
+   * @param key - The stream's address.
+   * @param start - How to start it.
+   * @returns What starting it gave.
+   */
+  const once = (key: string, start: () => Promise<Started>): Promise<Started> => {
+    const held = starting.get(key);
+
+    if (held !== undefined) {
+      return held;
+    }
+
+    const started = start().finally(() => {
+      starting.delete(key);
+    });
+
+    starting.set(key, started);
+
+    return started;
+  };
+
+  /**
+   * Plays a channel live through this server: joined where it is already playing, after making room
+   * where its provider allows only so many streams; and otherwise checked, directly or through the
+   * proxy, then relayed as it is or made into HLS by the media service. An Xtream provider's channel
+   * always goes through the media service, even sent as HLS, so one stream from it is shared, kept
+   * to what the account allows and handed on when its viewer moves on.
+   *
+   * A provider can take a moment to see a stream Valence has just let go of as closed, so where one
+   * that limits its streams refuses, it is asked once more after a short wait.
+   *
+   * @param channel - The channel.
+   * @param roomFor - How many streams its provider allows, where it says.
+   * @param leaving - The address of what the viewer is leaving, where they said.
+   * @param viewer - Who is asking.
+   * @returns Where to play it from, or why it cannot be played.
+   */
+  const startLive = async (
+    channel: StoredLiveChannel,
+    roomFor: number | null,
+    leaving: string | null,
+    viewer: string | null,
+  ): Promise<Started> => {
+    if (liveTv === undefined) {
+      return refuse('error.live.noSuchChannel');
+    }
+
+    const joined = await joinedOf(channel, roomFor, leaving, viewer);
+
+    if (joined !== null && joined.manifestUrl !== null) {
+      return { manifestUrl: joined.manifestUrl };
+    }
+
+    if (roomFor !== null && joined !== null && joined.others >= roomFor) {
+      return refuseWith(sayingCount('error.live.count.allStreamsAreInUse', roomFor));
+    }
+
+    const { routes } = liveTv;
+    const firstLook = await probeStream(channel.streamUrl, channel, routes.fetcherOf('direct'));
+    const direct =
+      firstLook === 'refused' && roomFor !== null
+        ? await new Promise<void>((resolve) => {
+            setTimeout(resolve, PROVIDER_CATCHES_UP_MS);
+          }).then(() => probeStream(channel.streamUrl, channel, routes.fetcherOf('direct')))
+        : firstLook;
+    const isFailing = direct === 'refused' || direct === 'unreachable';
+    const proxied =
+      isFailing && routes.hasProxy
+        ? await probeStream(channel.streamUrl, channel, routes.fetcherOf('proxy'))
+        : null;
+    const usesProxy =
+      proxied !== null && proxied !== 'refused' && proxied !== 'unreachable' && proxied !== 'gone';
+    const health = usesProxy ? proxied : direct;
+
+    routes.choose(channel.id, usesProxy ? 'proxy' : 'direct');
+
+    if (health === 'refused') {
+      return refuse(
+        joined !== null && joined.others > 0
+          ? 'error.live.everyStreamMayBeInUse'
+          : 'error.live.theBroadcasterRefusedIt',
+      );
+    }
+
+    if (health === 'gone') {
+      return refuse('error.live.theStreamIsGone');
+    }
+
+    if (health === 'unreachable') {
+      return refuse('error.live.theStreamDidNotAnswer');
+    }
+
+    if (health === 'notAStream') {
+      return refuse('error.live.thatIsNotAStream');
+    }
+
+    const isRelayed =
+      (health === 'hls' || health === 'dash') && !(await liveTv.service.isXtream(channel));
+    const manifestUrl = isRelayed
+      ? liveTv.relay.linkFor(channel.id, channel.streamUrl)
+      : ((await liveTv.startTranscoded?.(channel, usesProxy ? routes.proxy : null)) ?? null);
+
+    return manifestUrl === null
+      ? refuse('error.live.thatChannelCouldNotBeStarted')
+      : { manifestUrl };
+  };
+
+  /**
+   * Plays a recording of an earlier programme through the media service, which keeps every segment
+   * so it plays from its start: joined where somebody is already watching it, after making room
+   * where its provider allows only so many streams.
+   *
+   * @param recording - The channel, with the recording's address in place of its stream's.
+   * @param roomFor - How many streams its provider allows, where it says.
+   * @param leaving - The address of what the viewer is leaving, where they said.
+   * @param viewer - Who is asking.
+   * @returns Where to play it from, or why it cannot be played.
+   */
+  const startRecording = async (
+    recording: StoredLiveChannel,
+    roomFor: number | null,
+    leaving: string | null,
+    viewer: string | null,
+  ): Promise<Started> => {
+    const joined = await joinedOf(recording, roomFor, leaving, viewer);
+
+    if (joined !== null && joined.manifestUrl !== null) {
+      return { manifestUrl: joined.manifestUrl };
+    }
+
+    if (roomFor !== null && joined !== null && joined.others >= roomFor) {
+      return refuseWith(sayingCount('error.live.count.allStreamsAreInUse', roomFor));
+    }
+
+    const manifestUrl = (await liveTv?.startTranscoded?.(recording, null, true)) ?? null;
+
+    return manifestUrl === null
+      ? refuse('error.live.thatChannelCouldNotBeStarted')
+      : { manifestUrl };
+  };
 
   /**
    * How to fetch for a channel: held to the public internet where its playlist came from there,
@@ -105,6 +346,115 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
     return source === null
       ? context.json(refuse('error.live.noSuchSource'), 404)
       : context.json(source, 200);
+  });
+
+  app.openapi(xtreamCategoriesRoute, async (context) => {
+    if (!(await isAdmin(context.req.raw.headers)) || liveTv === undefined) {
+      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    }
+
+    const read = await liveTv.service.xtreamCategories(context.req.valid('json'));
+
+    return 'code' in read ? context.json(refuseWith(read), 502) : context.json(read, 200);
+  });
+
+  app.openapi(liveSourceCategoriesRoute, async (context) => {
+    if (!(await isAdmin(context.req.raw.headers)) || liveTv === undefined) {
+      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    }
+
+    const read = await liveTv.service.xtreamCategoriesOf(context.req.valid('param').id);
+
+    if (read === null) {
+      return context.json(refuse('error.live.noSuchSource'), 404);
+    }
+
+    return 'code' in read ? context.json(refuseWith(read), 502) : context.json(read, 200);
+  });
+
+  app.openapi(xtreamAccountRoute, async (context) => {
+    if (!(await isAdmin(context.req.raw.headers)) || liveTv === undefined) {
+      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    }
+
+    const read = await liveTv.service.accountOf(context.req.valid('param').id);
+
+    if (read === null) {
+      return context.json(refuse('error.live.noSuchSource'), 404);
+    }
+
+    return 'code' in read ? context.json(refuseWith(read), 502) : context.json(read, 200);
+  });
+
+  app.openapi(liveRecordingsRoute, async (context) => {
+    if ((await readAccount(context.req.raw.headers)) === null) {
+      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+    }
+
+    const { id } = context.req.valid('param');
+    const channel = (await liveTv?.service.channel(id)) ?? null;
+
+    if (channel === null || liveTv === undefined) {
+      return context.json(refuse('error.live.noSuchChannel'), 404);
+    }
+
+    if (channel.isAdult === true && (await isKeptFromAdult(context.req.raw.headers))) {
+      return context.json(refuse('error.live.thatChannelIsForAdults'), 403);
+    }
+
+    const read = await liveTv.service.recordingsOf(id);
+
+    if (read === null) {
+      return context.json(refuse('error.live.thatChannelHasNothingToCatchUpOn'), 404);
+    }
+
+    return 'code' in read
+      ? context.json(refuseWith(read), 502)
+      : context.json({ recordings: read }, 200);
+  });
+
+  app.openapi(watchLiveRecordingRoute, async (context) => {
+    if ((await readAccount(context.req.raw.headers)) === null) {
+      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+    }
+
+    const { id } = context.req.valid('param');
+    const { startsAt, endsAt, leaving } = context.req.valid('json');
+    const channel = (await liveTv?.service.channel(id)) ?? null;
+
+    if (channel === null || liveTv === undefined) {
+      return context.json(refuse('error.live.noSuchChannel'), 404);
+    }
+
+    if (channel.isAdult === true && (await isKeptFromAdult(context.req.raw.headers))) {
+      return context.json(refuse('error.live.thatChannelIsForAdults'), 403);
+    }
+
+    const address = await liveTv.service.recordingAddressOf(
+      id,
+      new Date(startsAt),
+      new Date(endsAt),
+    );
+
+    if (address === null) {
+      return context.json(refuse('error.live.thatChannelHasNothingToCatchUpOn'), 404);
+    }
+
+    if (typeof address !== 'string') {
+      return address.code === 'error.live.thatProgrammeCannotBeCaughtUpOn'
+        ? context.json(refuseWith(address), 400)
+        : context.json(refuseWith(address), 502);
+    }
+
+    const recording = { ...channel, streamUrl: address };
+    const roomFor = await liveTv.service.roomFor(channel);
+    const leavingAddress = roomFor === null ? null : await leavingAddressOf(leaving);
+    const viewer = await viewerOf(context.req.raw.headers);
+    const started = await once(address, () =>
+      startRecording(recording, roomFor, leavingAddress, viewer),
+    );
+
+    return 'manifestUrl' in started ? context.json(started, 200) : context.json(started, 502);
   });
 
   app.openapi(changeLiveGuideRoute, async (context) => {
@@ -163,7 +513,12 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
     const end = new Date(Math.min(asked.getTime(), start.getTime() + MOST_GUIDE_MS));
 
     return context.json(
-      (await liveTv?.service.guide(await readProfileId(context.req.raw.headers), start, end)) ?? {
+      (await liveTv?.service.guide(
+        await readProfileId(context.req.raw.headers),
+        start,
+        end,
+        !(await isKeptFromAdult(context.req.raw.headers)),
+      )) ?? {
         channels: [],
         programmes: [],
       },
@@ -206,6 +561,10 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refuse('error.live.noSuchChannel'), 404);
     }
 
+    if (channel.isAdult === true && (await isKeptFromAdult(context.req.raw.headers))) {
+      return context.json(refuse('error.live.thatChannelIsForAdults'), 403);
+    }
+
     if (await liveTv.service.isEmbedded(channel)) {
       const page = await checkEmbed(channel.streamUrl, channel, fetch);
 
@@ -218,58 +577,16 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
         : context.json({ embedUrl: channel.streamUrl }, 200);
     }
 
-    const joined = await Promise.resolve()
-      .then(async () => (await liveTv.joinTranscoded?.(channel)) ?? null)
-      .catch(() => null);
+    const roomFor = await liveTv.service.roomFor(channel);
+    const asked = LiveWatchAskSchema.safeParse(await context.req.json().catch(() => ({})));
+    const leaving =
+      roomFor === null ? null : await leavingAddressOf(asked.success ? asked.data.leaving : null);
+    const viewer = await viewerOf(context.req.raw.headers);
+    const started = await once(channel.streamUrl, () =>
+      startLive(channel, roomFor, leaving, viewer),
+    );
 
-    if (joined !== null && joined.manifestUrl !== null) {
-      return context.json({ manifestUrl: joined.manifestUrl }, 200);
-    }
-
-    const { routes } = liveTv;
-    const direct = await probeStream(channel.streamUrl, channel, routes.fetcherOf('direct'));
-    const isFailing = direct === 'refused' || direct === 'unreachable';
-    const proxied =
-      isFailing && routes.hasProxy
-        ? await probeStream(channel.streamUrl, channel, routes.fetcherOf('proxy'))
-        : null;
-    const usesProxy =
-      proxied !== null && proxied !== 'refused' && proxied !== 'unreachable' && proxied !== 'gone';
-    const health = usesProxy ? proxied : direct;
-
-    routes.choose(channel.id, usesProxy ? 'proxy' : 'direct');
-
-    if (health === 'refused') {
-      return context.json(
-        refuse(
-          joined !== null && joined.others > 0
-            ? 'error.live.everyStreamMayBeInUse'
-            : 'error.live.theBroadcasterRefusedIt',
-        ),
-        502,
-      );
-    }
-
-    if (health === 'gone') {
-      return context.json(refuse('error.live.theStreamIsGone'), 502);
-    }
-
-    if (health === 'unreachable') {
-      return context.json(refuse('error.live.theStreamDidNotAnswer'), 502);
-    }
-
-    if (health === 'notAStream') {
-      return context.json(refuse('error.live.thatIsNotAStream'), 502);
-    }
-
-    const manifestUrl =
-      health === 'hls' || health === 'dash'
-        ? liveTv.relay.linkFor(channel.id, channel.streamUrl)
-        : ((await liveTv.startTranscoded?.(channel, usesProxy ? routes.proxy : null)) ?? null);
-
-    return manifestUrl === null
-      ? context.json(refuse('error.live.thatChannelCouldNotBeStarted'), 502)
-      : context.json({ manifestUrl }, 200);
+    return 'manifestUrl' in started ? context.json(started, 200) : context.json(started, 502);
   });
 
   app.get('/api/live/relay/:channelId', async (context) => {
@@ -288,12 +605,14 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.get('/api/live/session/:liveId/:name', async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
     const file =
-      (await readAccount(context.req.raw.headers)) === null
+      viewer === null
         ? null
         : ((await liveTv?.readTranscoded?.(
             context.req.param('liveId'),
             context.req.param('name'),
+            viewer,
           )) ?? null);
 
     if (file === null) {

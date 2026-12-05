@@ -12,11 +12,22 @@ type LiveTvOptions = {
   iptvOrg: IptvOrgCatalogueReader;
   routes: LiveRoutes;
   pictures?: ServerPictures;
-  startTranscoded?: (channel: StoredLiveChannel, proxy: string | null) => Promise<string | null>;
+  startTranscoded?: (
+    channel: StoredLiveChannel,
+    proxy: string | null,
+    keepsEverything?: boolean,
+  ) => Promise<string | null>;
   joinTranscoded?: (
     channel: StoredLiveChannel,
+    roomFor?: number | null,
+    leaving?: string | null,
+    viewer?: string | null,
   ) => Promise<{ manifestUrl: string | null; others: number } | null>;
-  readTranscoded?: (liveId: string, name: string) => Promise<TranscoderStreamedFile | null>;
+  readTranscoded?: (
+    liveId: string,
+    name: string,
+    viewer?: string | null,
+  ) => Promise<TranscoderStreamedFile | null>;
 };
 
 export type { LiveTvOptions };
