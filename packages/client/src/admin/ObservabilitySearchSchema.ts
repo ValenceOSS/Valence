@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { JOB_RUN_SORTS, JOB_RUN_STATUSES } from '@ValenceContracts/schemas/JobRun';
+import { JOB_RUN_FILTERS, JOB_RUN_SORTS } from '@ValenceContracts/schemas/JobRun';
 import { LOG_SORTS } from '@ValenceContracts/schemas/Log';
 
 const OBSERVABILITY_VIEWS = ['jobs', 'logs', 'health', 'run'] as const;
@@ -14,7 +14,7 @@ const ObservabilitySearchSchema = z.object({
   until: z.number().int().nonnegative().optional().catch(undefined),
   sort: z.enum(LOG_SORTS).optional().catch(undefined),
   rq: z.string().optional().catch(undefined),
-  rstatus: z.enum(JOB_RUN_STATUSES).optional().catch(undefined),
+  rstatus: z.enum(JOB_RUN_FILTERS).optional().catch(undefined),
   rsubject: z.string().max(64).optional().catch(undefined),
   rsort: z.enum(JOB_RUN_SORTS).optional().catch(undefined),
   rpage: z.number().int().min(2).optional().catch(undefined),

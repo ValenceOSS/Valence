@@ -1,25 +1,87 @@
+import { Button } from '@ValenceUI/Button';
 import { FormattedNumber } from '@ValenceUI/FormattedNumber';
 import { cn } from '@ValenceUI/cn';
+import { RUN_FILTER_LOOKS } from '@ValenceScreens/status/RUN_FILTER_LOOKS';
+import type { JobRunFilter } from '@ValenceContracts/schemas/JobRun';
 import type { JobRunMixProps } from './JobRunMix.types';
 import { Fragment } from 'react';
 import type { ReactNode } from 'react';
 import { say } from '@ValenceI18n/say';
+import { sayCount } from '@ValenceI18n/sayCount';
 import { sayCountParts } from '@ValenceI18n/sayCountParts';
 import { sayParts } from '@ValenceI18n/sayParts';
 
 const SEGMENTS = [
   {
     id: 'completed',
-    dot: 'bg-success',
+    dot: RUN_FILTER_LOOKS.completed.dot,
     counted: 'screens.observabilityPage.jobRunMix.countCompleted',
   },
-  { id: 'failed', dot: 'bg-danger', counted: 'screens.observabilityPage.jobRunMix.countFailed' },
+  {
+    id: 'withIssues',
+    dot: RUN_FILTER_LOOKS.withIssues.dot,
+    counted: 'screens.observabilityPage.jobRunMix.countWithIssues',
+  },
+  {
+    id: 'failed',
+    dot: RUN_FILTER_LOOKS.failed.dot,
+    counted: 'screens.observabilityPage.jobRunMix.countFailed',
+  },
   {
     id: 'stopped',
-    dot: 'bg-text-muted',
+    dot: RUN_FILTER_LOOKS.stopped.dot,
     counted: 'screens.observabilityPage.jobRunMix.countStopped',
   },
 ] as const;
+
+const FIGURE = 'flex items-center gap-2';
+
+/**
+ * One figure of the line: plain where the figures only tell, and a button that lists the runs it
+ * counts where they can be chosen, pressed while its runs are the ones listed.
+ *
+ * @param filter - Which runs the figure counts.
+ * @param label - The figure in words, read out for the button.
+ * @param chosen - Which runs are listed, if narrowed.
+ * @param onChoose - Told which runs to list, where the figures can be chosen.
+ * @param children - The dot and the counted words.
+ */
+const Figure = ({
+  filter,
+  label,
+  chosen,
+  onChoose,
+  children,
+}: {
+  filter: JobRunFilter;
+  label: string;
+  chosen: JobRunFilter | undefined;
+  onChoose: ((filter: JobRunFilter) => void) | undefined;
+  children: ReactNode;
+}) =>
+  onChoose === undefined ? (
+    <p className={FIGURE}>{children}</p>
+  ) : (
+    <Button
+      variant="subtle"
+      size="none"
+      label={label}
+      aria-pressed={chosen === filter}
+      className={cn(
+        FIGURE,
+        '-mx-2 -my-1 rounded-lg px-2 py-1 hover:bg-text/5',
+        chosen === filter ? 'bg-text/10 hover:bg-text/10' : '',
+        chosen !== undefined && chosen !== filter ? 'opacity-60 hover:opacity-100' : '',
+      )}
+      onClick={() => {
+        onChoose(filter);
+      }}
+    >
+      {children}
+    </Button>
+  );
+
+Figure.displayName = 'JobRunMixFigure';
 
 /**
  * Puts each run of words from a counted line in a quiet span of its own, so the words sit beside
@@ -41,20 +103,38 @@ const besideTheNumber = (parts: readonly ReactNode[]): ReactNode[] =>
 
 /**
  * How the job runs stand, in one line: how many are running now, with a dot that breathes while any
- * are, and how many completed, failed and stopped, then how many of those that finished succeeded.
+ * are, and how many completed cleanly, completed with issues, failed and stopped, then how many of
+ * those that finished succeeded, which a run with issues did.
  * A thin bar beneath splits the finished runs by how they ended, so a run of failures shows as red
  * at a glance rather than as a number to read.
  *
  * @param running - How many are running now, left out where that is not being told.
- * @param completed - How many completed.
+ * @param completed - How many completed without recording an issue.
+ * @param withIssues - How many completed but recorded issues along the way, left out where runs are
+ *   only told apart by whether they failed.
  * @param failed - How many failed.
  * @param stopped - How many were stopped.
  * @param extra - One more figure set beside the counts, such as the slowest run.
+ * @param chosen - Which runs are listed beside it, where the list is narrowed to one status.
+ * @param onChoose - Told which runs to list once a count is pressed, where the counts can be.
  */
-const JobRunMix = ({ running, completed, failed, stopped, extra }: JobRunMixProps) => {
-  const counts = { completed, failed, stopped };
-  const finished = completed + failed + stopped;
-  const succeeded = finished === 0 ? null : Math.round((completed / finished) * 100);
+const JobRunMix = ({
+  running,
+  completed,
+  withIssues,
+  failed,
+  stopped,
+  extra,
+  chosen,
+  onChoose,
+}: JobRunMixProps) => {
+  const issues = withIssues ?? 0;
+  const counts = { completed, withIssues: issues, failed, stopped };
+  const segments = SEGMENTS.filter(
+    (segment) => segment.id !== 'withIssues' || withIssues !== undefined,
+  );
+  const finished = completed + issues + failed + stopped;
+  const succeeded = finished === 0 ? null : Math.round(((completed + issues) / finished) * 100);
 
   return (
     <section
@@ -63,7 +143,12 @@ const JobRunMix = ({ running, completed, failed, stopped, extra }: JobRunMixProp
     >
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         {running === undefined ? null : (
-          <p className="flex items-center gap-2">
+          <Figure
+            filter="running"
+            label={sayCount('screens.observabilityPage.jobRunMix.countRunningNow', running)}
+            chosen={chosen}
+            onChoose={onChoose}
+          >
             <span
               aria-hidden
               className={cn(
@@ -80,11 +165,17 @@ const JobRunMix = ({ running, completed, failed, stopped, extra }: JobRunMixProp
                 ),
               }),
             )}
-          </p>
+          </Figure>
         )}
 
-        {SEGMENTS.map((segment) => (
-          <p key={segment.id} className="flex items-center gap-2">
+        {segments.map((segment) => (
+          <Figure
+            key={segment.id}
+            filter={segment.id}
+            label={sayCount(segment.counted, counts[segment.id])}
+            chosen={chosen}
+            onChoose={onChoose}
+          >
             <span aria-hidden className={cn('size-2 rounded-full', segment.dot)} />
             {besideTheNumber(
               sayCountParts(segment.counted, counts[segment.id], {
@@ -92,7 +183,11 @@ const JobRunMix = ({ running, completed, failed, stopped, extra }: JobRunMixProp
                   <span
                     className={cn(
                       'text-lg font-semibold tabular-nums',
-                      segment.id === 'failed' && failed > 0 ? 'text-danger' : 'text-text',
+                      segment.id === 'failed' && failed > 0
+                        ? 'text-danger'
+                        : segment.id === 'withIssues' && issues > 0
+                          ? 'text-warning'
+                          : 'text-text',
                     )}
                   >
                     <FormattedNumber value={counts[segment.id]} />
@@ -100,7 +195,7 @@ const JobRunMix = ({ running, completed, failed, stopped, extra }: JobRunMixProp
                 ),
               }),
             )}
-          </p>
+          </Figure>
         ))}
 
         {extra === undefined ? null : (
@@ -127,19 +222,28 @@ const JobRunMix = ({ running, completed, failed, stopped, extra }: JobRunMixProp
 
       <div
         role="img"
-        aria-label={say(
-          'screens.observabilityPage.jobRunMix.completedCompletedFailedFailedStoppedStopped',
-          {
-            completed: completed.toString(),
-            failed: failed.toString(),
-            stopped: stopped.toString(),
-          },
-        )}
+        aria-label={
+          withIssues === undefined
+            ? say(
+                'screens.observabilityPage.jobRunMix.completedCompletedFailedFailedStoppedStopped',
+                {
+                  completed: completed.toString(),
+                  failed: failed.toString(),
+                  stopped: stopped.toString(),
+                },
+              )
+            : say('screens.observabilityPage.jobRunMix.completedWithIssuesFailedStopped', {
+                completed: completed.toString(),
+                withIssues: withIssues.toString(),
+                failed: failed.toString(),
+                stopped: stopped.toString(),
+              })
+        }
         className="flex h-1.5 w-full gap-0.5 overflow-hidden rounded-full bg-[var(--color-track)]"
       >
         {finished === 0
           ? null
-          : SEGMENTS.map((segment) =>
+          : segments.map((segment) =>
               counts[segment.id] === 0 ? null : (
                 <span
                   key={segment.id}

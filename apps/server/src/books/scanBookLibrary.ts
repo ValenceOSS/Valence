@@ -1,3 +1,6 @@
+import type { UnreadableExplainer } from '@ValenceServer/library/unreadable/UnreadableExplainer';
+import { reasonOfAudioFailure } from '@ValenceServer/library/unreadable/reasonOfAudioFailure';
+import { reportUnreadablePaths } from '@ValenceServer/library/unreadable/reportUnreadablePaths';
 import { underAnyOf } from '@ValenceServer/library/underAnyOf';
 import { narratorsOf } from './narratorsOf';
 import type { Said } from '@ValenceI18n/SaidSchema';
@@ -60,7 +63,7 @@ type ChapterRow = {
   modifiedAtMs: number;
 };
 
-type BookFileSystem = {
+type BookFileSystem = UnreadableExplainer & {
   listFiles: (root: string) => Promise<ScanFindings>;
 };
 
@@ -93,6 +96,7 @@ type ScanBookLibraryOptions = {
   onAdded?: (book: ArrivedBook) => void;
   isCancelled?: () => boolean;
   readMarks?: (path: string, durationSeconds: number) => Promise<ChapterMark[]>;
+  within?: string;
 };
 
 /**
@@ -141,6 +145,10 @@ const bookPathFor = (root: string, path: string): string => {
  * meantime. One an administrator left out is removed at once, and nothing is set aside where the
  * whole library has gone. An audiobooks library takes only the files that are listened to.
  *
+ * Given a folder within the library, only that folder is read again: only what was there can be
+ * set aside as gone, books are still told apart from where the library starts, and nothing is done
+ * that only a read of the whole library may do, such as letting go of what has long been missing.
+ *
  * @param options - The library, where it is, what to read it with, and where to put it.
  * @returns What the scan changed.
  */
@@ -157,9 +165,13 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     onAdded,
     isCancelled,
     readMarks,
+    within,
   } = options;
 
-  const walked = await files.listFiles(root);
+  const isInside = (path: string) => within === undefined || path.startsWith(`${within}${sep}`);
+  const walked = await files.listFiles(within ?? root);
+
+  await reportUnreadablePaths(walked.unreadable, files.problemOfUnreadablePath, onProblem);
   const found = walked.files.filter((file) => {
     const format = bookFormatOf(file.path);
 
@@ -205,10 +217,15 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
 
     const format = bookFormatOf(file.path);
     const explained: Said[] = [];
+    const thrown: Error[] = [];
     const read = await openBookFile(file.path, undefined, (reason) => {
       explained.push(reason);
       onProblem?.(file.path, reason);
-    }).catch(() => null);
+    }).catch((error: Error) => {
+      thrown.push(error);
+
+      return null;
+    });
     const opened =
       read?.layout === 'audio' && read.marks.length <= 1 && readMarks !== undefined
         ? await readMarks(file.path, read.durationSeconds)
@@ -220,7 +237,17 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
       failed += 1;
 
       if (explained.length === 0) {
-        onProblem?.(file.path, saying('server.books.scanBookLibrary.thatFileCouldNotBeOpened'));
+        const [error] = thrown;
+
+        onProblem?.(
+          file.path,
+          (await files.accessProblemOf?.(file.path)) ??
+            (error === undefined
+              ? saying('server.books.scanBookLibrary.thatFileCouldNotBeOpened')
+              : format !== null && isAudiobookFormat(format)
+                ? reasonOfAudioFailure(file.path, error)
+                : saying('server.library.unreadable.failed', { detail: error.message })),
+        );
       }
 
       continue;
@@ -297,8 +324,10 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
 
   const present = new Set(found.map((file) => file.path));
   const isUnreadable = underAnyOf(walked.unreadable);
-  const gone = [...stored.keys()].filter((path) => !present.has(path) && !isUnreadable(path));
-  const hasVanished = found.length === 0 && gone.length > 0;
+  const gone = [...stored.keys()].filter(
+    (path) => isInside(path) && !present.has(path) && !isUnreadable(path),
+  );
+  const hasVanished = within === undefined && found.length === 0 && gone.length > 0;
 
   if (hasVanished) {
     onProblem?.(root, saying('server.library.scanLibrary.nothingWasFoundWhereThisLibrary'));
@@ -325,7 +354,7 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
   }
 
   const expired =
-    store.listMissingSince === undefined || hasVanished
+    store.listMissingSince === undefined || hasVanished || within !== undefined
       ? []
       : (
           await store.listMissingSince(libraryId, new Date(now.getTime() - KEPT_MISSING_FOR_MS))
@@ -336,7 +365,9 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     : [...new Set([...gone.filter((path) => !setAside.has(path)), ...expired])];
   const removed = leaving.length === 0 ? 0 : await store.removeByPaths(libraryId, leaving);
 
-  await store.markScanned(libraryId);
+  if (within === undefined) {
+    await store.markScanned(libraryId);
+  }
 
   return {
     added,

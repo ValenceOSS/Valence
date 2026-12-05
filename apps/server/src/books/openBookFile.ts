@@ -46,7 +46,7 @@ const openBookFile = async (
   const format = bookFormatOf(path);
 
   if (format === 'cbz') {
-    return openComicZip(path);
+    return openComicZip(path, onProblem);
   }
 
   if (format === 'cbr') {
@@ -54,11 +54,11 @@ const openBookFile = async (
   }
 
   if (format === 'pdf') {
-    return openPortableDocument(path);
+    return openPortableDocument(path, onProblem);
   }
 
   if (format === 'epub') {
-    return openEpub(path, addressFor);
+    return openEpub(path, addressFor, onProblem);
   }
 
   if (format !== null && isAudiobookFormat(format)) {

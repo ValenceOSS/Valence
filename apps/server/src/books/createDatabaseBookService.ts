@@ -168,7 +168,11 @@ const MarksSchema = z.array(ChapterMarkSchema).catch([]);
 const namesIn = (held: JsonValue): string[] | null => NamesSchema.parse(held);
 
 /**
- * A book as a shelf shows it, from its row and what its chapters add up to.
+ * A book as a shelf shows it, from its row and what its chapters add up to. One whose chapters
+ * are all listened to is an audiobook, whatever it was stored as: a scan never turns a book back
+ * into one, since an ebook beside its audiobook keeps the ebook's layout, so a book whose text was
+ * taken away, as an audiobooks library leaves an ebook out, would otherwise go on being drawn as a
+ * book to read.
  *
  * @param row - The book as stored.
  * @param chapterCount - How many chapters are in it.
@@ -185,7 +189,10 @@ const toBook = (
   id: row.id,
   libraryId: row.libraryId,
   title: row.title,
-  layout: BookLayoutSchema.catch('fixed').parse(row.layout),
+  layout:
+    chapterCount > 0 && heardCount === chapterCount
+      ? 'audio'
+      : BookLayoutSchema.catch('fixed').parse(row.layout),
   direction: ReadingDirectionSchema.catch('leftToRight').parse(row.direction),
   year: row.year,
   overview: row.overview,

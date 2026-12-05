@@ -86,4 +86,126 @@ describe('ShelfTable', () => {
   it('sets a display name so devtools can identify it', () => {
     expect(ShelfTable.displayName).toBe('ShelfTable');
   });
+
+  it('marks something a scan could not read, saying why, with a way to its folder', async () => {
+    const onOpenFolder = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <ShelfTable
+        label="Audiobooks"
+        items={[
+          album({
+            id: 'unreadable:/books/Locked',
+            name: 'Locked',
+            year: null,
+            detail: 'Not in the library. Valence isn’t allowed to open this folder.',
+            cover: null,
+            place: { shown: 'Locked', folder: '/books/Locked' },
+            unreadable: {
+              path: '/books/Locked',
+              libraryId: 'books',
+              libraryName: 'Audiobooks',
+              reason: { code: null, message: 'No.', values: {} },
+              atMs: 1,
+              isFolder: true,
+              sizeBytes: null,
+            },
+          }),
+        ]}
+        toolbar={null}
+        emptyMessage="None."
+        onOpenFolder={onOpenFolder}
+      />,
+    );
+
+    expect(screen.getByText('Couldn’t be read')).toBeInTheDocument();
+    expect(
+      screen.getByText('Not in the library. Valence isn’t allowed to open this folder.'),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/^Failed /u)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /\/books\/Locked/ }));
+
+    expect(onOpenFolder).toHaveBeenCalledWith('/books/Locked');
+  });
+
+  it('opens a folder of files that could not be read to show each, and reads them again', async () => {
+    const onReadAgain = vi.fn();
+    const user = userEvent.setup();
+    const file = (name: string, why: string): ShelfItem =>
+      album({
+        id: `unreadable:${name}`,
+        name,
+        detail: why,
+        cover: null,
+        readAgain: [`/a/${name}`],
+      });
+
+    render(
+      <ShelfTable
+        label="Music"
+        items={[
+          album({
+            id: 'unreadable-folder:/a',
+            name: 'Broken Album',
+            detail: 'Files that couldn’t be read: 2',
+            cover: null,
+            readAgain: ['/a/01.flac', '/a/02.m4a'],
+            children: [file('01.flac', 'Looks damaged.'), file('02.m4a', 'No sound in it.')],
+          }),
+        ]}
+        toolbar={null}
+        emptyMessage="None."
+        onReadAgain={onReadAgain}
+      />,
+    );
+
+    expect(screen.queryByText('01.flac')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Show the files in Broken Album' }));
+
+    expect(screen.getByText('01.flac')).toBeInTheDocument();
+    expect(screen.getByText('No sound in it.')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Actions for Broken Album' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Read again' }));
+
+    expect(onReadAgain).toHaveBeenCalledWith(['/a/01.flac', '/a/02.m4a']);
+  });
+
+  it('opens an album to its numbered tracks, saying so first', async () => {
+    const onOpen = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <ShelfTable
+        label="Music"
+        items={[
+          album({
+            childrenAre: 'tracks',
+            children: [
+              album({
+                id: 'track-1',
+                name: 'All I Want',
+                number: '1',
+                detail: '3:32 · FLAC',
+                cover: null,
+              }),
+            ],
+          }),
+        ]}
+        toolbar={null}
+        emptyMessage="None."
+        onOpen={onOpen}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Show the tracks of Blue' }));
+
+    expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ id: 'album-1' }));
+    expect(screen.getByText('All I Want')).toBeInTheDocument();
+    expect(screen.getByText('3:32 · FLAC')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Hide the tracks of Blue' })).toBeInTheDocument();
+  });
 });

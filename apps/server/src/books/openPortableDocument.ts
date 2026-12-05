@@ -1,3 +1,5 @@
+import type { Said } from '@ValenceI18n/SaidSchema';
+import { saying } from '@ValenceI18n/saying';
 import { readFile } from 'node:fs/promises';
 import { ColorSpace, Document, Matrix } from 'mupdf';
 import { say } from '@ValenceI18n/say';
@@ -32,9 +34,13 @@ const FEWEST_LETTERS_A_PAGE = 300;
  * turn would render the same page again and again.
  *
  * @param path - The document.
+ * @param onProblem - Told why, where the file is not a PDF it can read.
  * @returns The pages and how to draw one, or nothing where this is not a document that opens.
  */
-const openPortableDocument = async (path: string): Promise<FixedBook | ReflowBook | null> => {
+const openPortableDocument = async (
+  path: string,
+  onProblem?: (reason: Said) => void,
+): Promise<FixedBook | ReflowBook | null> => {
   const data = await readFile(path).catch(() => null);
 
   if (data === null) {
@@ -44,12 +50,24 @@ const openPortableDocument = async (path: string): Promise<FixedBook | ReflowBoo
   const opened = ((): Document | null => {
     try {
       return Document.openDocument(data, 'application/pdf');
-    } catch {
+    } catch (error) {
+      onProblem?.(
+        saying('server.library.unreadable.damaged', {
+          detail: error instanceof Error ? error.message : String(error),
+        }),
+      );
+
       return null;
     }
   })();
 
   if (opened === null) {
+    return null;
+  }
+
+  if (opened.needsPassword()) {
+    onProblem?.(saying('server.books.unreadable.pdfIsLocked'));
+
     return null;
   }
 
@@ -72,6 +90,8 @@ const openPortableDocument = async (path: string): Promise<FixedBook | ReflowBoo
   };
 
   if (pageCount === 0) {
+    onProblem?.(saying('server.books.unreadable.pdfHasNoPages'));
+
     return null;
   }
 

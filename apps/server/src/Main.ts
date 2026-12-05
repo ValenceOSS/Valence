@@ -124,6 +124,7 @@ import { seasonSourcesOfFile } from '@ValenceServer/library/seasonSourcesOfFile'
 import { existsSync, readFileSync } from 'node:fs';
 import { arch, cpus, platform, release, totalmem } from 'node:os';
 import { mkdir, readdir, readFile, rm, stat, unlink, utimes, writeFile } from 'node:fs/promises';
+import { createRetryWhileChanging } from '@ValenceServer/library/createRetryWhileChanging';
 import { serve } from '@hono/node-server';
 import { KEEPS_IDLE_CONNECTIONS_MS } from '@ValenceServer/web/KEEPS_IDLE_CONNECTIONS_MS';
 import { createNodeWebSocket } from '@hono/node-ws';
@@ -2313,11 +2314,8 @@ const catalogueSync = createCatalogueSync({
   links: linkStore,
   peers: linkPeers,
   pictures: serverPictures,
-  warn: (address) => {
-    log.warn(
-      'server',
-      `a request from ${address} said who it was forwarded for, but ${address} is not in TRUSTED_PROXIES, so it was counted as ${address}; if that is your reverse proxy, add it to TRUSTED_PROXIES`,
-    );
+  warn: (message) => {
+    log.warn('server', message);
   },
 });
 
@@ -2617,11 +2615,8 @@ const partyRelayClient = createPartyRelayClient({
   asker: linkedAsker,
   people: linkPeople,
   linkedTitleOf,
-  warn: (address) => {
-    log.warn(
-      'server',
-      `a request from ${address} said who it was forwarded for, but ${address} is not in TRUSTED_PROXIES, so it was counted as ${address}; if that is your reverse proxy, add it to TRUSTED_PROXIES`,
-    );
+  warn: (message) => {
+    log.warn('server', message);
   },
 });
 
@@ -4404,6 +4399,17 @@ const listArtworkUrls = async (): Promise<(string | null)[]> => {
   ];
 };
 
+const retryWhileChanging = createRetryWhileChanging({
+  modifiedAtMs: (path) =>
+    stat(path).then(
+      (details) => (details.isFile() ? details.mtimeMs : null),
+      () => null,
+    ),
+  libraries: () => db.select({ id: library.id, path: library.path }).from(library),
+  readAgainLater: (libraryId, path, seconds, folder) =>
+    jobs.enqueueAfter(READ_AGAIN_JOB, { libraryId, paths: [path] }, seconds, `settling:${folder}`),
+});
+
 const libraryService = createDatabaseLibraryService({
   db,
   artworkAddressOf,
@@ -4457,6 +4463,8 @@ const libraryService = createDatabaseLibraryService({
     if (jobRunId !== null) {
       void jobHistory.recordIssue({ jobRunId, path, reason }).catch(() => {});
     }
+
+    void retryWhileChanging(path).catch(() => false);
   },
   onArrived: (libraryId, item) => {
     remember(arrivals, libraryId, [item]);

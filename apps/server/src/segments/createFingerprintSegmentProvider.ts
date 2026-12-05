@@ -1,4 +1,3 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
 import { agreeRange } from '@ValenceCore/functions/findSharedAudio';
@@ -9,6 +8,7 @@ import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
 import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
 import type { AudioMatcher } from './AudioMatcher';
 import { saying } from '@ValenceI18n/saying';
+import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
 
 const LONGEST_WINDOW_SECONDS = 600;
 
@@ -136,7 +136,7 @@ const createFingerprintSegmentProvider = ({
         onProblem?.(
           item.path,
           error instanceof Error
-            ? sayVerbatim(error.message)
+            ? reasonOfMediaServiceFailure(error)
             : saying('server.segments.fingerprintSegmentProvider.couldNotBeListenedTo'),
         );
 

@@ -13265,6 +13265,16 @@
     "context": "Why an indexer refused a search, when it gave only an error number. Shown with the indexer in the admin area. {code} is the indexer's error number."
   },
   {
+    "handler": "requests.indexers.indexerClient.afterARedirectTo",
+    "text": "{detail}, after a redirect to {address}",
+    "context": "Detail kept in brackets when a release's file couldn't be fetched: {detail} is the underlying error in English, and {address} is the scheme and host the indexer's link redirected to, such as https://tracker.example."
+  },
+  {
+    "handler": "requests.indexers.indexerClient.afterARedirectToALink",
+    "text": "{detail}, after a redirect to a {scheme} link",
+    "context": "Detail kept in brackets when a release's file couldn't be fetched: {detail} is the underlying error in English, and {scheme} is the kind of link the indexer's link redirected to, such as magnet:, which has no host."
+  },
+  {
     "handler": "requests.indexers.indexerClient.theDefinitionForThisIndexerIs",
     "text": "De definitie voor deze indexer staat niet meer in de catalogus",
     "context": "Shown in the indexers in the requests service (from `createIndexerClient`)."
@@ -13288,6 +13298,11 @@
     "handler": "requests.indexers.indexerClient.theIndexerSaysItHasBeen",
     "text": "De indexer beperkt het aantal aanvragen",
     "context": "Shown in the indexers in the requests service (from `createIndexerClient`)."
+  },
+  {
+    "handler": "requests.indexers.indexerClient.theReleaseFileCouldNotBeFetched",
+    "text": "Couldn’t fetch the release’s file from the indexer ({detail})",
+    "context": "Shown in a request’s activity and the requests service’s log when the file for a chosen release couldn’t be downloaded from the indexer that found it. {detail} is the underlying error in English, kept for whoever looks into it, such as \"PinnedRequestRefusal: notHttps, after a redirect to a magnet: link\"."
   },
   {
     "handler": "requests.indexers.indexerSaid",
@@ -22650,6 +22665,16 @@
     "context": "Item in the media list's menu that downloads the titles shown, with their filters, as a CSV file."
   },
   {
+    "handler": "screens.adminArea.mediaPanel.failedWhen",
+    "text": "Mislukt: {when}",
+    "context": "In the admin's media list, when a scan last failed to read a file, shown where other rows say when they were added. {when} is a date or how long ago, such as \"3 days ago\"."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.filesThatCouldNotBeRead",
+    "text": "Bestanden die niet gelezen konden worden: {count}",
+    "context": "What a folder of files a scan couldn't read says on the admin's media shelf. {count} is how many."
+  },
+  {
     "handler": "screens.adminArea.mediaPanel.filterTheTitles",
     "text": "De titels filteren",
     "context": "The hidden label of the menu of filters above the admin's media list, such as by genre or what a title is missing."
@@ -22678,6 +22703,16 @@
     "handler": "screens.adminArea.mediaPanel.hideTheEpisodesOfName",
     "text": "De afleveringen van {name} verbergen",
     "context": "The label of the button that folds away a series' episodes in the admin's media table. {name} is the series' name."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.hideTheFilesInName",
+    "text": "Bestanden in {name} verbergen",
+    "context": "The label of the button that closes a folder of files a scan couldn't read on the media shelf. {name} is the folder."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.hideTheTracksOfName",
+    "text": "Nummers van {name} verbergen",
+    "context": "The label of the button that closes an album on the admin's media shelf, hiding its tracks. {name} is the album."
   },
   {
     "handler": "screens.adminArea.mediaPanel.howToShowTheMedia",
@@ -22720,6 +22755,11 @@
     "context": "Shown in the media panel in the admin area."
   },
   {
+    "handler": "screens.adminArea.mediaPanel.noneOfThoseFilesAreInThisLibrary",
+    "text": "Geen van die bestanden staat nog in deze bibliotheek.",
+    "context": "Said when files asked to be read again are no longer in the library."
+  },
+  {
     "handler": "screens.adminArea.mediaPanel.noPoster",
     "text": "Geen poster",
     "context": "A badge on a title in the media page in the admin area that is matched but has no poster."
@@ -22740,6 +22780,11 @@
     "context": "Said after a change made to many titles at once in the admin's media changed none of them, as they already held it."
   },
   {
+    "handler": "screens.adminArea.mediaPanel.notInTheLibraryReason",
+    "text": "Not in the library. {reason}",
+    "context": "Under the name of a video a scan could not add, in the admin's media list. It is listed so it can be found, but it is not a title anyone can watch. {reason} is why it could not be read, a full sentence."
+  },
+  {
     "handler": "screens.adminArea.mediaPanel.noTitleHereHasBeenEdited",
     "text": "Nog geen enkele titel in deze bibliotheek is bewerkt.",
     "context": "What the media list says under the Edited quick filter when no title has an edit."
@@ -22753,6 +22798,16 @@
     "handler": "screens.adminArea.mediaPanel.numberedMoreThanOnce",
     "text": "Meer dan één keer genummerd S{season} E{episode}: {files}",
     "context": "Under a title in the media page in the admin area, naming the episode files that share a season and episode number. {season} and {episode} are numbers; {files} is a list of file names."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.readAllAgain",
+    "text": "Alles opnieuw lezen",
+    "context": "A button above the admin's media list that reads again every file a scan couldn't read in this library, for another try."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.readingThemAgain",
+    "text": "Ze worden opnieuw gelezen. Wat nu wel gelezen kan worden, verdwijnt uit deze lijst.",
+    "context": "Said once files that couldn't be read are being read again."
   },
   {
     "handler": "screens.adminArea.mediaPanel.rebuildEveryEpisodesPreviews",
@@ -22838,6 +22893,16 @@
     "handler": "screens.adminArea.mediaPanel.showTheEpisodesOfName",
     "text": "De afleveringen van {name} tonen",
     "context": "The label of the button that unfolds a series' episodes in the admin's media table. {name} is the series' name."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.showTheFilesInName",
+    "text": "Bestanden in {name} tonen",
+    "context": "The label of the button that opens a folder of files a scan couldn't read on the media shelf. {name} is the folder."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.showTheTracksOfName",
+    "text": "Nummers van {name} tonen",
+    "context": "The label of the button that opens an album on the admin's media shelf to show its tracks. {name} is the album."
   },
   {
     "handler": "screens.adminArea.mediaPanel.theFileIsDeletedFromThe",
@@ -34592,8 +34657,13 @@
   },
   {
     "handler": "screens.observabilityPage.jobRunMix.completedCompletedFailedFailedStoppedStopped",
-    "text": "{completed} voltooid, {failed} mislukt, {stopped} gestopt",
+    "text": "{completed} completed, {failed} failed, {stopped} stopped",
     "context": "Read aloud by screen readers as the name in the job run mix in the observability page. {completed} is filled in by the app; {failed} is filled in by the app; {stopped} is filled in by the app."
+  },
+  {
+    "handler": "screens.observabilityPage.jobRunMix.completedWithIssuesFailedStopped",
+    "text": "{completed} completed, {withIssues} with issues, {failed} failed, {stopped} stopped",
+    "context": "Read aloud by screen readers as the name of the bar that splits finished job runs by how they ended. Each placeholder is a number."
   },
   {
     "handler": "screens.observabilityPage.jobRunMix.countCompleted.one",
@@ -34634,6 +34704,16 @@
     "handler": "screens.observabilityPage.jobRunMix.countStopped.other",
     "text": "{count} gestopt",
     "context": "How many job runs were stopped. {count} is a number that rolls as it changes."
+  },
+  {
+    "handler": "screens.observabilityPage.jobRunMix.countWithIssues.one",
+    "text": "{count} with issues",
+    "context": "How many job runs completed but recorded issues along the way, such as files a scan could not read. {count} is a number that rolls as it changes."
+  },
+  {
+    "handler": "screens.observabilityPage.jobRunMix.countWithIssues.other",
+    "text": "{count} with issues",
+    "context": "How many job runs completed but recorded issues along the way, such as files a scan could not read. {count} is a number that rolls as it changes."
   },
   {
     "handler": "screens.observabilityPage.jobRunMix.howTheJobRunsStand",
@@ -34699,11 +34779,6 @@
     "handler": "screens.observabilityPage.jobTraceDialog.openInTheLog",
     "text": "In het log openen",
     "context": "The label in the job trace dialog in the observability page."
-  },
-  {
-    "handler": "screens.observabilityPage.jobTraceDialog.openViewIssuesOnTheRun",
-    "text": "Open “Problemen bekijken” bij de uitvoering om elk overgeslagen bestand en de reden te zien.",
-    "context": "Text shown in the job trace dialog in the observability page."
   },
   {
     "handler": "screens.observabilityPage.jobTraceDialog.readingTheRun",
@@ -38576,6 +38651,21 @@
     "context": "In the rule editor of a smart playlist or smart collection, on the web: the rule for how many stars this profile gave a film or show."
   },
   {
+    "handler": "screens.status.doneWithIssues.one",
+    "text": "Done · {count} issue",
+    "context": "The status badge of a job run that finished but recorded issues along the way, such as files a library scan could not read. {count} is how many issues."
+  },
+  {
+    "handler": "screens.status.doneWithIssues.other",
+    "text": "Done · {count} issues",
+    "context": "The status badge of a job run that finished but recorded issues along the way, such as files a library scan could not read. {count} is how many issues."
+  },
+  {
+    "handler": "screens.status.doneWithIssuesFilter",
+    "text": "Done with issues",
+    "context": "A choice in the status filter of the job history, listing the runs that finished but recorded issues along the way."
+  },
+  {
     "handler": "screens.streamStats.planAxis.burnIn",
     "text": "inbranden",
     "context": "Shown in the plan axis in the stream stats."
@@ -39549,6 +39639,41 @@
     "handler": "server.books.scanBookLibrary.thatFileCouldNotBeOpened",
     "text": "Dat bestand kon niet als boek worden geopend.",
     "context": "Shown in the books on the server (from `scanBookLibrary`)."
+  },
+  {
+    "handler": "server.books.unreadable.comicHasNoPictures",
+    "text": "Deze strip bevat geen afbeeldingen om te lezen.",
+    "context": "Why a book scan left a comic out: it holds no pictures to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoChapters",
+    "text": "Deze EPUB noemt geen hoofdstukken om te lezen.",
+    "context": "Why a book scan left an EPUB out: it lists no chapters to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoContainer",
+    "text": "Deze EPUB mist META-INF/container.xml, dat aangeeft waar de inhoud staat.",
+    "context": "Why a book scan left an EPUB out: it lacks META-INF/container.xml, the file every EPUB has that says where its contents are. Keep the path as it is."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoPackage",
+    "text": "Deze EPUB mist het pakketbestand met de hoofdstukken.",
+    "context": "Why a book scan left an EPUB out: the package file its container.xml points to, which lists the book's chapters, is missing."
+  },
+  {
+    "handler": "server.books.unreadable.notAnArchive",
+    "text": "Dit bestand is geen {archive}-archief, zoals een .{extension}-bestand hoort te zijn, dus het is misschien beschadigd of eigenlijk geen.",
+    "context": "Why a book scan left a file out: it isn't the archive its kind of file should be. {archive} is ZIP or RAR, and {extension} is the file's extension, such as epub or cbz."
+  },
+  {
+    "handler": "server.books.unreadable.pdfHasNoPages",
+    "text": "Deze PDF heeft geen pagina’s.",
+    "context": "Why a book scan left a PDF out: it has no pages."
+  },
+  {
+    "handler": "server.books.unreadable.pdfIsLocked",
+    "text": "Deze PDF is beveiligd met een wachtwoord en kon daarom niet worden gelezen.",
+    "context": "Why a book scan left a PDF out: it is locked with a password."
   },
   {
     "handler": "server.buckets.bucketsCannotBeMountedHere",
@@ -40686,6 +40811,16 @@
     "context": "Shown in the metadata provider in the library on the server."
   },
   {
+    "handler": "server.library.reasonOfProbeFailure.thisFileCouldNotBeRead",
+    "text": "This file couldn’t be read. It may be damaged, or not a video.",
+    "context": "Why a library scan could not add a file: the media service opened it and found nothing it could play. Shown beside the file in the job's issues, the file browser and the admin's media list."
+  },
+  {
+    "handler": "server.library.reasonOfProbeFailure.thisFileCouldNotBeReadBecause",
+    "text": "This file couldn’t be read. It may be damaged, or not a video. ({detail})",
+    "context": "Why a library scan could not add a file: the media service opened it and found nothing it could play. Shown beside the file in the job's issues, the file browser and the admin's media list. {detail} is FFmpeg's own error, kept for whoever looks into it."
+  },
+  {
     "handler": "server.library.scanLibrary.metadataProviderNameFailedReason",
     "text": "Metadataprovider {name} is mislukt: {reason}",
     "context": "Shown in the library on the server (from `scanLibrary`). {name} is filled in by the app; {reason} is filled in by the app."
@@ -40729,6 +40864,96 @@
     "handler": "server.library.scanLibrary.thisScanWasStoppedBeforeIt",
     "text": "Deze scan is gestopt voordat hij klaar was. Bestanden die al waren gelezen, zijn opgeslagen, er is niets verwijderd, en de bibliotheek staat nog steeds als niet gescand.",
     "context": "Shown in the library on the server (from `scanLibrary`)."
+  },
+  {
+    "handler": "server.library.unreadable.damaged",
+    "text": "This file looks damaged, so it couldn’t be read. ({detail})",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {detail} is the reader's own error, kept for whoever looks into it."
+  },
+  {
+    "handler": "server.library.unreadable.damagedPicture",
+    "text": "This file’s embedded picture looks damaged, so it couldn’t be read. Tagging it with its cover again usually mends it. ({detail})",
+    "context": "Why a scan couldn't read an audio file: the reader gave up on the cover picture stored inside the file. {detail} is the reader's own words and where it stopped, kept for whoever looks into it."
+  },
+  {
+    "handler": "server.library.unreadable.detailInReader",
+    "text": "{detail}, in {frame}",
+    "context": "The technical detail kept in brackets after why an audio file couldn't be read. {detail} is the reader's own error, {frame} is the function and file inside the reader where it stopped, such as \"FlacParser.parse (flac/FlacParser.js:40)\". Both stay in English."
+  },
+  {
+    "handler": "server.library.unreadable.failed",
+    "text": "This file couldn’t be read. ({detail})",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {detail} is the reader's own error, kept for whoever looks into it."
+  },
+  {
+    "handler": "server.library.unreadable.fileNotAllowed",
+    "text": "Valence isn’t allowed to read this file. Check its permissions, and those of every folder above it.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.fileNotAllowedAs",
+    "text": "Valence isn’t allowed to read this file. Give user {uid} (group {gid}) permission to read it, and to open every folder above it.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {uid} and {gid} are the numeric user and group the server runs as."
+  },
+  {
+    "handler": "server.library.unreadable.folderFailed",
+    "text": "This folder couldn’t be opened, so nothing in it was read. ({detail})",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {detail} is the system's own error, kept for whoever looks into it."
+  },
+  {
+    "handler": "server.library.unreadable.folderIsGone",
+    "text": "This folder was moved or deleted while the scan was reading it.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.folderNotAllowed",
+    "text": "Valence isn’t allowed to open this folder, so nothing in it was read. Check its permissions.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.folderNotAllowedAs",
+    "text": "Valence isn’t allowed to open this folder, so nothing in it was read. Give user {uid} (group {gid}) permission to open it.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {uid} and {gid} are the numeric user and group the server runs as."
+  },
+  {
+    "handler": "server.library.unreadable.folderTooDeep",
+    "text": "This folder is too many folders deep, so nothing in it was read.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.isEmpty",
+    "text": "This file is empty.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.isGone",
+    "text": "This file was moved or deleted while the scan was reading it.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.noLength",
+    "text": "This file opens, but Valence couldn’t tell how long it is. It may be damaged or cut short.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.noSound",
+    "text": "This file opens, but there’s no sound in it.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.unknownCodec",
+    "text": "This file holds sound in a format Valence doesn’t recognise ({codec}), so it couldn’t be read.",
+    "context": "Why a scan couldn't read an audio file: it has sound, but its codec has no name Valence knows. {codec} is the codec's short code from inside the file, such as \"ec-3\", and stays as it is."
+  },
+  {
+    "handler": "server.library.unreadable.unknownKind",
+    "text": "Valence couldn’t tell what kind of file this is. It may be damaged, or not really a .{extension} file. ({detail})",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {extension} is the file's extension; {detail} is the reader's own error, kept for whoever looks into it."
+  },
+  {
+    "handler": "server.library.unreadable.unsupported",
+    "text": "This file is in a format Valence can’t read. ({detail})",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {detail} is the reader's own error, naming the format where it can."
   },
   {
     "handler": "server.library.withRottenTomatoes.oMDbAnsweredImdbIdWithAnError",
@@ -40974,11 +41199,6 @@
     "handler": "server.music.couldNotReadTrack",
     "text": "Kon dit bestand niet als track lezen.",
     "context": "Why a music file was skipped while scanning a music library. Shown with the scan's issues on the admin area's jobs page."
-  },
-  {
-    "handler": "server.music.couldNotReadTrackBecause",
-    "text": "Kon dit bestand niet als track lezen: {reason}",
-    "context": "Why a music file was skipped while scanning, with the reader's own reason. Shown with the scan's issues on the admin area's jobs page."
   },
   {
     "handler": "server.music.mixes.artistRadio",
@@ -41879,6 +42099,26 @@
     "handler": "server.surfaces.cleanSurface.thisCouldNotBeShown",
     "text": "Kon dit niet tonen",
     "context": "Shown in the surfaces on the server (from `cleanSurface`)."
+  },
+  {
+    "handler": "server.transcoder.reasonOfMediaServiceFailure.failed",
+    "text": "The media service couldn’t finish this file. It said: {detail}",
+    "context": "Why the media service couldn’t do something with a file: read it during a scan, make its seek-bar pictures or preview, find its intro and credits, or pull out its subtitles. Shown beside the file in the job's issues on the Jobs page, and in the server log. {detail} is the media service's own error, often FFmpeg's, kept for whoever looks into it."
+  },
+  {
+    "handler": "server.transcoder.reasonOfMediaServiceFailure.outsideTheMediaRoots",
+    "text": "The media service isn’t allowed to read this file, because its folder isn’t listed in VALENCE_MEDIA_ROOTS. Add the folder there and restart Valence.",
+    "context": "Why the media service couldn’t do something with a file: read it during a scan, make its seek-bar pictures or preview, find its intro and credits, or pull out its subtitles. Shown beside the file in the job's issues on the Jobs page, and in the server log. VALENCE_MEDIA_ROOTS is a setting name and stays as it is."
+  },
+  {
+    "handler": "server.transcoder.reasonOfMediaServiceFailure.tookTooLong",
+    "text": "The media service took too long to answer, so this file was skipped. Run the job again when the server is less busy.",
+    "context": "Why the media service couldn’t do something with a file: read it during a scan, make its seek-bar pictures or preview, find its intro and credits, or pull out its subtitles. Shown beside the file in the job's issues on the Jobs page, and in the server log."
+  },
+  {
+    "handler": "server.transcoder.reasonOfMediaServiceFailure.unreachable",
+    "text": "Valence couldn’t reach its media service, so this file was skipped. Check that the media service is running, then run the job again.",
+    "context": "Why the media service couldn’t do something with a file: read it during a scan, make its seek-bar pictures or preview, find its intro and credits, or pull out its subtitles. Shown beside the file in the job's issues on the Jobs page, and in the server log."
   },
   {
     "handler": "server.updates.checkDevBuild.githubAnsweredStatus",

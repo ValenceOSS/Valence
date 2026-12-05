@@ -831,6 +831,10 @@ const fetchJobHistory = async (query: Partial<JobRunQuery> = {}): Promise<JobRun
     parameters.set('runningFirst', 'true');
   }
 
+  if (query.hasIssues !== undefined && query.hasIssues !== null) {
+    parameters.set('hasIssues', query.hasIssues ? 'true' : 'false');
+  }
+
   if (query.offset !== undefined && query.offset > 0) {
     parameters.set('offset', query.offset.toString());
   }

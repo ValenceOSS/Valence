@@ -1,3 +1,5 @@
+import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
+
 type ShelfItem = {
   id: string;
   name: string;
@@ -9,6 +11,11 @@ type ShelfItem = {
   addedAt: string;
   onCorrect: (() => void) | null;
   place: { shown: string; folder: string } | null;
+  unreadable?: UnreadableFile;
+  readAgain?: readonly string[];
+  children?: ShelfItem[];
+  childrenAre?: 'files' | 'tracks';
+  number?: string;
 };
 
 export type { ShelfItem };

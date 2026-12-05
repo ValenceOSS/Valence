@@ -1,3 +1,4 @@
+import { soundOf } from '@ValenceServer/library/unreadable/soundOf';
 import { parseAudioFile } from './parseAudioFile';
 import { tagsFromMetadata } from './tagsFromMetadata';
 import type { TrackTags } from './TrackTags';
@@ -8,18 +9,15 @@ import type { TrackTags } from './TrackTags';
  * built from is in the tags and the pictures and lyrics beside them.
  *
  * @param path - The track.
- * @returns Its tags, or nothing where the file could not be read as audio.
+ * @returns Its tags. Where the file cannot be read as audio, what reading it threw is thrown, so a
+ *   scan can say why.
  */
 const readTrackTags = async (path: string): Promise<TrackTags | null> => {
-  const meta = await parseAudioFile(path, { duration: true }).catch(() => null);
+  const meta = await parseAudioFile(path, { duration: true });
 
-  const isAudio =
-    meta !== null &&
-    meta.format.hasAudio !== false &&
-    meta.format.codec !== undefined &&
-    (meta.format.duration ?? 0) > 0;
+  soundOf(meta);
 
-  return isAudio ? tagsFromMetadata(meta, path) : null;
+  return tagsFromMetadata(meta, path);
 };
 
 export { readTrackTags };

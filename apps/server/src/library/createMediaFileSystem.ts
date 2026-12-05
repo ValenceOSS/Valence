@@ -1,3 +1,5 @@
+import { accessProblemOf } from '@ValenceServer/library/unreadable/accessProblemOf';
+import { problemOfUnreadablePath } from '@ValenceServer/library/unreadable/problemOfUnreadablePath';
 import { readFile, readdir, realpath, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { MediaFileSystem, ScanFindings, ScannedFile } from './scanLibrary';
@@ -153,6 +155,8 @@ const walkInto = async (path: string, depth: number, seen: Set<string>): Promise
  */
 const createMediaFileSystem = (): MediaFileSystem => ({
   listFiles: (root) => walkInto(root, 0, new Set()),
+  accessProblemOf,
+  problemOfUnreadablePath,
   readText: async (path) => {
     const details = await stat(path).catch(() => null);
 

@@ -71,6 +71,9 @@ const build = async (
     (_viewer: object, _libraryIds: readonly string[], _options: object) =>
       Promise.resolve({ items: [], total: 7 }),
   );
+  const readFilesAgain = vi.fn((libraryId: string, _paths: string[]) =>
+    Promise.resolve(libraryId === READ_AGAIN_LIBRARY ? { jobId: 'job' } : null),
+  );
   const readImage = vi.fn((_url: string, _width?: number) =>
     Promise.resolve({ body: new TextEncoder().encode('picture').buffer, contentType: 'image/png' }),
   );
@@ -112,6 +115,7 @@ const build = async (
             : { source: null, canChoose: false },
         ),
       chooseSeasonSource,
+      readFilesAgain,
       readCatalogueSeasons: (externalId) =>
         Promise.resolve(
           externalId === '900'
@@ -148,10 +152,51 @@ const build = async (
     pinEpisode,
     chooseSeasonSource,
     listItemsAcross,
+    readFilesAgain,
   };
 };
 
+const READ_AGAIN_LIBRARY = '6b1f0000-0000-4000-8000-0000000000aa';
+
 describe('serveLibrary', () => {
+  it('queues the files given to be read again, for somebody who may run jobs', async () => {
+    const music = { ...aLibraryAt('/music'), id: READ_AGAIN_LIBRARY };
+    const { ask, readFilesAgain } = await build({ jobId: null }, [], [music], ['jobs.run']);
+    const paths = ['/music/Album/01 - Track.flac', '/music/Album/02 - Track.flac'];
+
+    const answered = await ask(`/api/libraries/${READ_AGAIN_LIBRARY}/read-again`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ paths }),
+    });
+
+    expect(answered.status).toBe(202);
+    await expect(answered.json()).resolves.toStrictEqual({ jobId: 'job' });
+    expect(readFilesAgain).toHaveBeenCalledWith(READ_AGAIN_LIBRARY, paths);
+
+    const nowhere = await ask('/api/libraries/6b1f0000-0000-4000-8000-0000000000bb/read-again', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ paths }),
+    });
+
+    expect(nowhere.status).toBe(404);
+  });
+
+  it('reads nothing again for somebody who may not run jobs', async () => {
+    const music = { ...aLibraryAt('/music'), id: READ_AGAIN_LIBRARY };
+    const { ask, readFilesAgain } = await build({ jobId: null }, [], [music], []);
+
+    const answered = await ask(`/api/libraries/${READ_AGAIN_LIBRARY}/read-again`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ paths: ['/music/Album/01 - Track.flac'] }),
+    });
+
+    expect(answered.status).toBe(403);
+    expect(readFilesAgain).not.toHaveBeenCalled();
+  });
+
   it('shows where each library is on the machine only to somebody who may change libraries', async () => {
     const films = { ...aLibraryAt('/mnt/nas/films'), requestPath: '/mnt/nas/requested' };
     const plain = await build({ jobId: null }, [], [films], []);
