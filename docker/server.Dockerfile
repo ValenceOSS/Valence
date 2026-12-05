@@ -18,6 +18,19 @@ RUN cargo build --release --bin valence-transcoder
 # The decoders the browser's own player uses for codecs no browser has — TrueHD and MPEG-2 —
 # built to WebAssembly and served beside the web app. A server built without them still plays
 # those films, by transcoding them as before.
+#
+# They are built in a stage of their own, from only the files they need, so that a change to the
+# transcoder does not build them again: compiling them takes minutes and most of a runner's memory,
+# and they change far less often. The workspace's other members are here only as their manifests
+# and empty sources, which is all cargo needs to read the workspace.
+FROM rust:1-bookworm AS decoders-build
+WORKDIR /build
+COPY Cargo.toml Cargo.lock rustfmt.toml ./
+COPY apps/transcoder/Cargo.toml ./apps/transcoder/Cargo.toml
+COPY apps/desktop/native/Cargo.toml ./apps/desktop/native/Cargo.toml
+RUN mkdir -p apps/transcoder/src apps/desktop/native/src \
+  && touch apps/transcoder/src/lib.rs apps/transcoder/src/main.rs apps/desktop/native/src/lib.rs
+COPY packages/browser-decoders ./packages/browser-decoders
 RUN rustup target add wasm32-unknown-unknown \
   && cargo build --release -p valence-browser-decoders --target wasm32-unknown-unknown
 
@@ -63,7 +76,7 @@ COPY apps/web ./apps/web
 COPY apps/tv ./apps/tv
 COPY apps/server ./apps/server
 RUN pnpm install --frozen-lockfile
-COPY --from=transcoder-build /build/target/wasm32-unknown-unknown/release/valence_browser_decoders.wasm ./apps/web/public/decoders/valence-browser-decoders.wasm
+COPY --from=decoders-build /build/target/wasm32-unknown-unknown/release/valence_browser_decoders.wasm ./apps/web/public/decoders/valence-browser-decoders.wasm
 RUN pnpm --filter @valence/web build
 RUN pnpm --filter @valence/tv build:web
 

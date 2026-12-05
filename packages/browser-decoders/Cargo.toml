@@ -11,7 +11,7 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-truehd = { version = "=0.7.2", default-features = false }
+truehd = { version = "=0.7.3", default-features = false }
 oxideav-mpeg12video = "=0.0.13"
 
 [lints]
