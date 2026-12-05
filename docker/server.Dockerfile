@@ -98,15 +98,6 @@ FROM node:24.21.0-bookworm-slim AS runtime
 ARG VALENCE_FFMPEG_VERSION=8.1.3-2.1
 ARG TARGETARCH
 
-# The release this image was built from. Left at its default for a local build, so a version
-# nobody set reads as the development build it is rather than as a release that does not exist.
-ARG VALENCE_VERSION=0.0.0
-
-# The commit this image was built from. An image carries no .git to read it from, so without this the
-# server could only ever say its commit is unknown. Left empty for a local build, which falls back to
-# asking git.
-ARG VALENCE_COMMIT=
-
 # Matches the postgres major the compose file runs, since pg_dump refuses a server newer than itself.
 # What takes the snapshot before a migration, and puts one back on a rollback.
 ARG POSTGRES_MAJOR=18
@@ -218,6 +209,19 @@ COPY --from=web-build /build/apps/server/dist ./apps/server/dist
 # /media is mounted read-only by compose. Flux never writes to a user's
 # library: no sidecars, no renames, nothing.
 RUN mkdir -p /config /config/profiles /cache/artefacts /cache/buckets /transcodes /media /buckets
+
+# The release this image was built from. Left at its default for a local build, so a version
+# nobody set reads as the development build it is rather than as a release that does not exist.
+ARG VALENCE_VERSION=0.0.0
+
+# The commit this image was built from. An image carries no .git to read it from, so without this the
+# server could only ever say its commit is unknown. Left empty for a local build, which falls back to
+# asking git.
+#
+# Both are declared here, just before they are used, rather than with the others above: a build
+# argument is part of the cache key of every RUN after it, and these change with every build, so
+# declared earlier they rebuilt every package install above on every build.
+ARG VALENCE_COMMIT=
 
 ENV NODE_ENV=production \
     PORT=8420 \
