@@ -68,13 +68,17 @@ const aDatabase = async () => {
   return db;
 };
 
-const ON_DISK = (path: string): Promise<'file' | 'folder' | null> =>
+const ON_DISK = (path: string): Promise<{ isFolder: boolean; sizeBytes: number | null } | null> =>
   Promise.resolve(
-    path === '/lib/Gone/Gone.mkv' ? null : path.endsWith('Locked') ? 'folder' : 'file',
+    path === '/lib/Gone/Gone.mkv'
+      ? null
+      : path.endsWith('Locked')
+        ? { isFolder: true, sizeBytes: null }
+        : { isFolder: false, sizeBytes: 4096 },
   );
 
 describe('readUnreadableFiles', { timeout: STARTING_DATABASE_MS }, () => {
-  it('names each video a scan could not add once, with the latest reason', async () => {
+  it('names each video a scan could not add once, with the latest reason and its size', async () => {
     const files = await readUnreadableFiles(await aDatabase(), ON_DISK);
 
     expect(files.filter((file) => file.path === '/lib/Broken/Broken.mkv')).toEqual([
@@ -85,6 +89,7 @@ describe('readUnreadableFiles', { timeout: STARTING_DATABASE_MS }, () => {
         reason: { ...BROKEN, message: 'Later.' },
         atMs: 2,
         isFolder: false,
+        sizeBytes: 4096,
       },
     ]);
   });
@@ -113,6 +118,7 @@ describe('readUnreadableFiles', { timeout: STARTING_DATABASE_MS }, () => {
     expect(files.find((file) => file.path === '/shelf/Locked')).toMatchObject({
       libraryId: 'shelf',
       isFolder: true,
+      sizeBytes: null,
     });
   });
 });

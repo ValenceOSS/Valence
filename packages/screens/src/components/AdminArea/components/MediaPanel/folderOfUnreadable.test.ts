@@ -8,6 +8,7 @@ const FILE = {
   reason: { code: null, message: 'No.', values: {} },
   atMs: 1,
   isFolder: false,
+  sizeBytes: null,
 };
 
 describe('folderOfUnreadable', () => {

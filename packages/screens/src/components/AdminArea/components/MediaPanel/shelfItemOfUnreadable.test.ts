@@ -8,6 +8,7 @@ const FILE = {
   reason: { code: null, message: 'This file is empty.', values: {} },
   atMs: Date.UTC(2026, 11, 3),
   isFolder: false,
+  sizeBytes: 52_428_800,
 };
 
 describe('shelfItemOfUnreadable', () => {
@@ -17,6 +18,7 @@ describe('shelfItemOfUnreadable', () => {
       name: 'Locked Book',
       detail: 'Not in the library. This file is empty.',
       cover: null,
+      sizeBytes: 52_428_800,
       onCorrect: null,
       place: { shown: 'Author/Locked Book/01.m4b', folder: '/books/Author/Locked Book' },
       unreadable: FILE,

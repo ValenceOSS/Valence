@@ -53,6 +53,9 @@ const shelfItemsOfUnreadable = (
         detail: say('screens.adminArea.mediaPanel.filesThatCouldNotBeRead', {
           count: held.length.toLocaleString(),
         }),
+        sizeBytes: held.some((file) => file.sizeBytes === null)
+          ? null
+          : held.reduce((sum, file) => sum + (file.sizeBytes ?? 0), 0),
         addedAt: new Date(Math.max(...held.map((file) => file.atMs))).toISOString(),
         place: { shown: pathInLibrary(folder, libraryPath), folder },
         readAgain: held.map((file) => file.path),

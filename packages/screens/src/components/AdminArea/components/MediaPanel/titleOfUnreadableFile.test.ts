@@ -8,6 +8,7 @@ const FILE = {
   reason: { code: null, message: 'That file could not be probed.', values: {} },
   atMs: Date.UTC(2026, 11, 3),
   isFolder: false,
+  sizeBytes: null,
 };
 
 describe('titleOfUnreadableFile', () => {

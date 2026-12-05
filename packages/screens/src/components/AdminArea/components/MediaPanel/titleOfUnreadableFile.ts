@@ -40,7 +40,7 @@ const titleOfUnreadableFile = (file: UnreadableFile, libraryPath: string | null)
     episodes: [],
     parts: [],
     seasons: 0,
-    sizeBytes: null,
+    sizeBytes: file.sizeBytes,
     addedAt: foundAt,
     posterFrom: null,
     isMatched: false,

@@ -1564,7 +1564,11 @@ const MediaPanel = ({
               dateStyle: 'medium',
             })}
           >
-            {describeSince(String(row.original.addedAt), Date.now())}
+            {row.original.unreadable === undefined
+              ? describeSince(String(row.original.addedAt), Date.now())
+              : say('screens.adminArea.mediaPanel.failedWhen', {
+                  when: describeSince(String(row.original.addedAt), Date.now()),
+                })}
           </span>
         ),
       },

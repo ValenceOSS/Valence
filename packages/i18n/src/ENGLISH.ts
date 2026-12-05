@@ -5718,6 +5718,7 @@ const ENGLISH = {
     'Everything here is matched and has a poster.',
   'screens.adminArea.mediaPanel.everythingInName': 'Everything in {name}',
   'screens.adminArea.mediaPanel.exportAsASpreadsheet': 'Export as a spreadsheet',
+  'screens.adminArea.mediaPanel.failedWhen': 'Failed {when}',
   'screens.adminArea.mediaPanel.filesThatCouldNotBeRead': 'Files that couldn’t be read: {count}',
   'screens.adminArea.mediaPanel.filterTheTitles': 'Filter the titles',
   'screens.adminArea.mediaPanel.findAProgrammeOrFilm': 'Find a series or film',

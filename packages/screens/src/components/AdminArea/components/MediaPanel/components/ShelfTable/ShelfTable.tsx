@@ -165,7 +165,15 @@ const ShelfTable = ({
         accessorFn: (item) => item.addedAt,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-text-muted">
-            {new Date(row.original.addedAt).toLocaleDateString(undefined, { dateStyle: 'medium' })}
+            {row.original.unreadable === undefined
+              ? new Date(row.original.addedAt).toLocaleDateString(undefined, {
+                  dateStyle: 'medium',
+                })
+              : say('screens.adminArea.mediaPanel.failedWhen', {
+                  when: new Date(row.original.addedAt).toLocaleDateString(undefined, {
+                    dateStyle: 'medium',
+                  }),
+                })}
           </span>
         ),
       },

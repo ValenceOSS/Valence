@@ -29,7 +29,7 @@ const shelfItemOfUnreadable = (
   }),
   cover: null,
   isSquare,
-  sizeBytes: null,
+  sizeBytes: file.sizeBytes,
   addedAt: new Date(file.atMs).toISOString(),
   onCorrect: null,
   place: { shown: pathInLibrary(file.path, libraryPath), folder: folderOfUnreadable(file) },

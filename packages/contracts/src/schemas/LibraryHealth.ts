@@ -27,6 +27,7 @@ const UnreadableFileSchema = z.object({
   reason: SaidSchema,
   atMs: z.number().int().nonnegative(),
   isFolder: z.boolean().default(false),
+  sizeBytes: z.number().int().nonnegative().nullable().default(null),
 });
 
 const UnreadableFilesSchema = z.object({

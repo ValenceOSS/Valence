@@ -8,6 +8,7 @@ const fileAt = (path: string, message: string, isFolder = false) => ({
   reason: { code: null, message, values: {} },
   atMs: Date.UTC(2026, 11, 3),
   isFolder,
+  sizeBytes: isFolder ? null : 1000,
 });
 
 describe('shelfItemsOfUnreadable', () => {
@@ -27,6 +28,7 @@ describe('shelfItemsOfUnreadable', () => {
       detail: 'Files that couldn’t be read: 2',
       place: { shown: 'Artist/Album', folder: '/music/Artist/Album' },
       readAgain: ['/music/Artist/Album/01 - One.flac', '/music/Artist/Album/02 - Two.m4a'],
+      sizeBytes: 2000,
     });
     expect(album?.children?.map((file) => [file.name, file.detail, file.place])).toStrictEqual([
       ['01 - One.flac', 'This file looks damaged.', null],

@@ -64,6 +64,7 @@ const BROKEN_FILE: UnreadableFile = {
   reason: { code: null, message: 'That file could not be probed.', values: {} },
   atMs: 1,
   isFolder: false,
+  sizeBytes: null,
 };
 
 /**

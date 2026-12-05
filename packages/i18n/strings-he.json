@@ -23348,6 +23348,11 @@
     "context": "Item in the media list's menu that downloads the titles shown, with their filters, as a CSV file."
   },
   {
+    "handler": "screens.adminArea.mediaPanel.failedWhen",
+    "text": "נכשל: {when}",
+    "context": "In the admin's media list, when a scan last failed to read a file, shown where other rows say when they were added. {when} is a date or how long ago, such as \"3 days ago\"."
+  },
+  {
     "handler": "screens.adminArea.mediaPanel.filesThatCouldNotBeRead",
     "text": "קבצים שלא ניתן היה לקרוא: {count}",
     "context": "What a folder of files a scan couldn't read says on the admin's media shelf. {count} is how many."

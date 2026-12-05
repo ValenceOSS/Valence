@@ -10,18 +10,22 @@ import { bookChapter, jobRunIssue, library, mediaItem } from '#dialect/Schema';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
 
-type Found = 'file' | 'folder' | null;
+type Found = { isFolder: boolean; sizeBytes: number | null } | null;
 
 /**
- * Whether something is still on disk, and whether it is a file or a folder.
+ * Whether something is still on disk, whether it is a file or a folder, and how big a file is.
  *
  * @param path - Where it was.
  * @returns What is there, or nothing where it has gone.
  */
 const lookAt = (path: string): Promise<Found> =>
   stat(path).then(
-    (details) => (details.isDirectory() ? 'folder' : 'file'),
-    (error: NodeJS.ErrnoException) => (error.code === 'ENOENT' ? null : 'folder'),
+    (details) =>
+      details.isDirectory()
+        ? { isFolder: true, sizeBytes: null }
+        : { isFolder: false, sizeBytes: details.size },
+    (error: NodeJS.ErrnoException) =>
+      error.code === 'ENOENT' ? null : { isFolder: true, sizeBytes: null },
   );
 
 /**
@@ -50,7 +54,7 @@ const trimmed = (path: string): string => path.replace(/\/+$/, '');
 /**
  * Finds what a scan could not read in this server's libraries: the files that never became a title,
  * book or track, and the folders it could not open, each with the last issue a job recorded against
- * it. A file a later scan read drops out, and so does anything deleted since.
+ * it, and how big a file is. A file a later scan read drops out, and so does anything deleted since.
  *
  * @param db - The database to read.
  * @param find - Whether something is still on disk, and what it is.
@@ -106,8 +110,9 @@ const readUnreadableFiles = async (
     const reason = SaidSchema.safeParse(issue.reason);
     const what = found[index];
     const isWanted =
-      what === 'folder' ||
-      (what === 'file' && home !== undefined && isReadBy(home.kind, issue.path));
+      what !== null &&
+      what !== undefined &&
+      (what.isFolder || (home !== undefined && isReadBy(home.kind, issue.path)));
 
     return isWanted && home !== undefined && reason.success
       ? [
@@ -117,7 +122,8 @@ const readUnreadableFiles = async (
             libraryName: home.name,
             reason: reason.data,
             atMs: issue.atMs,
-            isFolder: what === 'folder',
+            isFolder: what.isFolder,
+            sizeBytes: what.sizeBytes,
           },
         ]
       : [];

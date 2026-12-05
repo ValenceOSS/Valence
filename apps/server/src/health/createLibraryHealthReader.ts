@@ -23,14 +23,14 @@ const WATCHED_KINDS = ['movies', 'shows', 'anime'];
  *
  * @param db - The database to read.
  * @param now - The clock.
- * @param find - Whether something a scan could not read is still on disk, and what it is.
+ * @param find - Whether something a scan could not read is still on disk, what it is, and how big.
  * @returns The reader.
  */
 const createLibraryHealthReader =
   (
     db: AnyValenceDatabase,
     now: () => Date = () => new Date(),
-    find?: (path: string) => Promise<'file' | 'folder' | null>,
+    find?: (path: string) => Promise<{ isFolder: boolean; sizeBytes: number | null } | null>,
   ): LibraryHealthReader =>
   async () => {
     const topLevel = and(
