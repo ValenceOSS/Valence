@@ -5718,12 +5718,14 @@ const ENGLISH = {
     'Everything here is matched and has a poster.',
   'screens.adminArea.mediaPanel.everythingInName': 'Everything in {name}',
   'screens.adminArea.mediaPanel.exportAsASpreadsheet': 'Export as a spreadsheet',
+  'screens.adminArea.mediaPanel.filesThatCouldNotBeRead': 'Files that couldn’t be read: {count}',
   'screens.adminArea.mediaPanel.filterTheTitles': 'Filter the titles',
   'screens.adminArea.mediaPanel.findAProgrammeOrFilm': 'Find a series or film',
   'screens.adminArea.mediaPanel.hasSubtitles': 'Has subtitles',
   'screens.adminArea.mediaPanel.hideTheEditionsOfName': 'Hide the editions of {name}',
   'screens.adminArea.mediaPanel.hideTheEpisodesInName': 'Hide the episodes in {name}',
   'screens.adminArea.mediaPanel.hideTheEpisodesOfName': 'Hide the episodes of {name}',
+  'screens.adminArea.mediaPanel.hideTheFilesInName': 'Hide the files in {name}',
   'screens.adminArea.mediaPanel.howToShowTheMedia': 'How to show the media',
   'screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown':
     'Its previews and thumbnails are deleted and regenerated from the file. This takes a while and uses the server’s encoder.',
@@ -5733,6 +5735,8 @@ const ENGLISH = {
   'screens.adminArea.mediaPanel.moreForTheMedia': 'More for the media',
   'screens.adminArea.mediaPanel.moveToAnotherLibrary': 'Move to another library…',
   'screens.adminArea.mediaPanel.noCover': 'No cover',
+  'screens.adminArea.mediaPanel.noneOfThoseFilesAreInThisLibrary':
+    'None of those files are in this library now.',
   'screens.adminArea.mediaPanel.noPoster': 'No poster',
   'screens.adminArea.mediaPanel.noSubtitles': 'No subtitles',
   'screens.adminArea.mediaPanel.nothingHasBeenScannedIntoThis':
@@ -5744,6 +5748,9 @@ const ENGLISH = {
   'screens.adminArea.mediaPanel.noTitleIsHereTwice': 'No title in this library is here twice.',
   'screens.adminArea.mediaPanel.numberedMoreThanOnce':
     'Numbered S{season} E{episode} more than once: {files}',
+  'screens.adminArea.mediaPanel.readAllAgain': 'Read all again',
+  'screens.adminArea.mediaPanel.readingThemAgain':
+    'Reading them again. Any that can be read now will leave this list.',
   'screens.adminArea.mediaPanel.rebuildEveryEpisodesPreviews': 'Rebuild every episode’s previews…',
   'screens.adminArea.mediaPanel.rebuilding': 'Rebuilding…',
   'screens.adminArea.mediaPanel.rebuildPreviews': 'Rebuild previews',
@@ -5762,6 +5769,7 @@ const ENGLISH = {
   'screens.adminArea.mediaPanel.showTheEditionsOfName': 'Show the editions of {name}',
   'screens.adminArea.mediaPanel.showTheEpisodesInName': 'Show the episodes in {name}',
   'screens.adminArea.mediaPanel.showTheEpisodesOfName': 'Show the episodes of {name}',
+  'screens.adminArea.mediaPanel.showTheFilesInName': 'Show the files in {name}',
   'screens.adminArea.mediaPanel.theFileIsDeletedFromThe':
     'Deletes the file from disk, along with its subtitles and artwork, and removes it from the library. This can’t be undone.',
   'screens.adminArea.mediaPanel.theFilesAreDeletedFromTheDisk':

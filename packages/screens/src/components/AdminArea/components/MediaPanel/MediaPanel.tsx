@@ -50,6 +50,9 @@ import { Checkbox } from '@ValenceUI/Checkbox';
 import { SegmentedRow } from '@ValenceUI/SegmentedRow';
 import { SelectionBar } from '@ValenceUI/SelectionBar';
 import { notify } from '@ValenceUI/notify';
+import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
+import { readLibraryFilesAgain } from '@ValenceClient/admin/readLibraryFilesAgain';
+import { watchJob } from '@ValenceScreens/components/AdminArea/scanCoordinator';
 import { BulkEditDialog } from './components/BulkEditDialog/BulkEditDialog';
 import { OrphanedEditsDialog } from './components/OrphanedEditsDialog/OrphanedEditsDialog';
 import { RefreshTitleDialog } from './components/MediaTitlePage/components/RefreshTitleDialog/RefreshTitleDialog';
@@ -106,7 +109,7 @@ import { gatherTitles } from './gatherTitles';
 import { pathInLibrary } from '@ValenceScreens/components/AdminArea/pathInLibrary';
 import { titleOfUnreadableFile } from './titleOfUnreadableFile';
 import { folderOfUnreadable } from './folderOfUnreadable';
-import { shelfItemOfUnreadable } from './shelfItemOfUnreadable';
+import { shelfItemsOfUnreadable } from './shelfItemsOfUnreadable';
 import { titleFolderOf } from '@ValenceCore/functions/titleFolderOf';
 import { bookFolderOf } from './bookFolderOf';
 import type { ActionMenuItem } from '@ValenceUI/ActionMenu.types';
@@ -587,6 +590,38 @@ const MediaPanel = ({
         : [],
     [healthFiles, libraryId, libraryPath, list.filters.length, showing, soughtFile],
   );
+  const unreadableHere = (healthFiles ?? []).filter((file) => file.libraryId === libraryId);
+
+  /**
+   * Asks for files a scan could not read to be read again, and the folders they are in, saying so
+   * and refreshing the list once the reading is done, so those that can now be read leave it.
+   *
+   * @param paths - The files.
+   */
+  const readFilesAgain = (paths: readonly string[]) => {
+    void readLibraryFilesAgain(libraryId, paths).then((answer) => {
+      if (answer.kind === 'refused') {
+        notify.failed(
+          failureOfRefusal(answer.refusal) ?? say('client.admin.readRefusal.thatCouldNotBeDoneTry'),
+        );
+
+        return;
+      }
+
+      const { jobId } = answer.value;
+
+      if (jobId === null) {
+        notify.say(say('screens.adminArea.mediaPanel.noneOfThoseFilesAreInThisLibrary'));
+
+        return;
+      }
+
+      notify.say(say('screens.adminArea.mediaPanel.readingThemAgain'));
+      void watchJob(libraryId, 'library.readAgain', jobId).finally(() => {
+        void cache.invalidateQueries({ queryKey: adminQueries.key });
+      });
+    });
+  };
   const orphans = useQuery(
     adminQueries.orphanedEdits(asked.libraryId === '' ? null : asked.libraryId),
   );
@@ -705,9 +740,11 @@ const MediaPanel = ({
   const shelfUnreadable = useMemo(
     () =>
       isShelf
-        ? (healthFiles ?? [])
-            .filter((file) => file.libraryId === libraryId)
-            .map((file) => shelfItemOfUnreadable(file, libraryPath, isMusicShelf))
+        ? shelfItemsOfUnreadable(
+            (healthFiles ?? []).filter((file) => file.libraryId === libraryId),
+            libraryPath,
+            isMusicShelf,
+          )
         : [],
     [isShelf, healthFiles, libraryId, libraryPath, isMusicShelf],
   );
@@ -1531,6 +1568,14 @@ const MediaPanel = ({
                         icon: <Icon of={FolderOpenIcon} size={15} />,
                         onChoose: () => {
                           onOpenFolder(folderOfUnreadable(file));
+                        },
+                      },
+                      {
+                        id: 'read-again',
+                        label: say('common.readAgain'),
+                        icon: <Icon of={RefreshCwFilledIcon} size={15} />,
+                        onChoose: () => {
+                          readFilesAgain([file.path]);
                         },
                       },
                     ],
@@ -2616,6 +2661,18 @@ const MediaPanel = ({
                           }}
                         />
                       )}
+                      {picked.size > 0 || unreadableHere.length === 0 ? null : (
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          onClick={() => {
+                            readFilesAgain(unreadableHere.map((file) => file.path));
+                          }}
+                        >
+                          {say('screens.adminArea.mediaPanel.readAllAgain')}
+                          <Icon of={RefreshCwFilledIcon} size={15} />
+                        </Button>
+                      )}
                       {picked.size > 0 || isShelf ? null : listTools}
                     </div>
                     {isShelf || chosenFilters.size === 0 ? null : (
@@ -2650,6 +2707,7 @@ const MediaPanel = ({
                             items={library.id === libraryId ? shelfShown : []}
                             emptyMessage={emptyMessage}
                             {...(onOpenFolder === undefined ? {} : { onOpenFolder })}
+                            onReadAgain={readFilesAgain}
                           />
                         ) : library.id === libraryId && pages.isPending ? (
                           <Spinner isCentered label={say('common.readingTheLibraries')} size="sm" />

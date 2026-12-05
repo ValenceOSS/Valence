@@ -320,6 +320,39 @@ describe('scanBookLibrary', () => {
       expect(result).toMatchObject({ removed: 0, missing: 1 });
     });
 
+    it('is not set aside when only another folder of the library is read again', async () => {
+      held = [
+        { path: join(where, 'Elsewhere', 'Gone.cbz'), sizeBytes: 10, modifiedAtMs: 100 },
+        { path: join(where, 'Here', 'Volume.cbz'), sizeBytes: 10, modifiedAtMs: 100 },
+      ];
+      const kept = keeping();
+      const markScanned = vi.fn((_libraryId: string) => Promise.resolve());
+      const listed: string[] = [];
+
+      await scanBookLibrary({
+        libraryId: 'a-library',
+        root: where,
+        within: join(where, 'Here'),
+        files: {
+          listFiles: (folder) => {
+            listed.push(folder);
+
+            return Promise.resolve({ files: listing([]), unreadable: [] });
+          },
+        },
+        store: { ...store(), ...kept, markScanned },
+      });
+
+      expect(listed).toStrictEqual([join(where, 'Here')]);
+      expect(kept.setAside).toHaveBeenCalledWith(
+        'a-library',
+        [join(where, 'Here', 'Volume.cbz')],
+        expect.any(Date),
+      );
+      expect(kept.listMissingSince).not.toHaveBeenCalled();
+      expect(markScanned).not.toHaveBeenCalled();
+    });
+
     it('is no longer missing once it comes back', async () => {
       held = [
         { path: here(), sizeBytes: 10, modifiedAtMs: 100, missingSince: new Date('2026-10-01') },

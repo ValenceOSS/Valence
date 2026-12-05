@@ -127,4 +127,48 @@ describe('ShelfTable', () => {
 
     expect(onOpenFolder).toHaveBeenCalledWith('/books/Locked');
   });
+
+  it('opens a folder of files that could not be read to show each, and reads them again', async () => {
+    const onReadAgain = vi.fn();
+    const user = userEvent.setup();
+    const file = (name: string, why: string): ShelfItem =>
+      album({
+        id: `unreadable:${name}`,
+        name,
+        detail: why,
+        cover: null,
+        readAgain: [`/a/${name}`],
+      });
+
+    render(
+      <ShelfTable
+        label="Music"
+        items={[
+          album({
+            id: 'unreadable-folder:/a',
+            name: 'Broken Album',
+            detail: 'Files that couldn’t be read: 2',
+            cover: null,
+            readAgain: ['/a/01.flac', '/a/02.m4a'],
+            children: [file('01.flac', 'Looks damaged.'), file('02.m4a', 'No sound in it.')],
+          }),
+        ]}
+        toolbar={null}
+        emptyMessage="None."
+        onReadAgain={onReadAgain}
+      />,
+    );
+
+    expect(screen.queryByText('01.flac')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Show the files in Broken Album' }));
+
+    expect(screen.getByText('01.flac')).toBeInTheDocument();
+    expect(screen.getByText('No sound in it.')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Actions for Broken Album' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Read again' }));
+
+    expect(onReadAgain).toHaveBeenCalledWith(['/a/01.flac', '/a/02.m4a']);
+  });
 });

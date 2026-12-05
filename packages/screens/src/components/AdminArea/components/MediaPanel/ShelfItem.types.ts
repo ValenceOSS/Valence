@@ -12,6 +12,8 @@ type ShelfItem = {
   onCorrect: (() => void) | null;
   place: { shown: string; folder: string } | null;
   unreadable?: UnreadableFile;
+  readAgain?: readonly string[];
+  children?: ShelfItem[];
 };
 
 export type { ShelfItem };

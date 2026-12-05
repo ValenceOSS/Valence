@@ -40,6 +40,7 @@ import {
   getShowRoute,
   comingUpRoute,
   upNextRoute,
+  readLibraryFilesAgainRoute,
   scanLibraryRoute,
   scanStateRoute,
   runningScansRoute,
@@ -413,6 +414,23 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
       await auditedLibrary(context.req.valid('param').id),
       asked.force === 'true' ? { force: 'true' } : null,
     );
+
+    return context.json(queued, 202);
+  });
+
+  app.openapi(readLibraryFilesAgainRoute, async (context) => {
+    if (!(await requires(context.req.raw.headers, 'jobs.run'))) {
+      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    }
+
+    const queued = await library.readFilesAgain?.(
+      context.req.valid('param').id,
+      context.req.valid('json').paths,
+    );
+
+    if (queued === null || queued === undefined) {
+      return context.json(refuse('error.common.noSuchLibrary'), 404);
+    }
 
     return context.json(queued, 202);
   });

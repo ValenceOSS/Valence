@@ -8,7 +8,8 @@ import type { ShelfItem } from './ShelfItem.types';
 
 /**
  * A file a scan could not add to a shelf of books or albums, or a folder it could not open, as a row
- * of that shelf: saying it is not in the library and why, with a way to its folder.
+ * of that shelf: saying it is not in the library and why, with a way to its folder, and the file to
+ * read again for another try.
  *
  * @param file - What could not be read.
  * @param libraryPath - Where its library is.
@@ -33,6 +34,7 @@ const shelfItemOfUnreadable = (
   onCorrect: null,
   place: { shown: pathInLibrary(file.path, libraryPath), folder: folderOfUnreadable(file) },
   unreadable: file,
+  readAgain: [file.path],
 });
 
 export { shelfItemOfUnreadable };

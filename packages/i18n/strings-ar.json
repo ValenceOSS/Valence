@@ -25437,6 +25437,11 @@
     "context": "Item in the media list's menu that downloads the titles shown, with their filters, as a CSV file."
   },
   {
+    "handler": "screens.adminArea.mediaPanel.filesThatCouldNotBeRead",
+    "text": "ملفات تعذّرت قراءتها: {count}",
+    "context": "What a folder of files a scan couldn't read says on the admin's media shelf. {count} is how many."
+  },
+  {
     "handler": "screens.adminArea.mediaPanel.filterTheTitles",
     "text": "تصفية العناوين",
     "context": "The hidden label of the menu of filters above the admin's media list, such as by genre or what a title is missing."
@@ -25465,6 +25470,11 @@
     "handler": "screens.adminArea.mediaPanel.hideTheEpisodesOfName",
     "text": "إخفاء حلقات {name}",
     "context": "The label of the button that folds away a series' episodes in the admin's media table. {name} is the series' name."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.hideTheFilesInName",
+    "text": "إخفاء الملفات في {name}",
+    "context": "The label of the button that closes a folder of files a scan couldn't read on the media shelf. {name} is the folder."
   },
   {
     "handler": "screens.adminArea.mediaPanel.howToShowTheMedia",
@@ -25507,6 +25517,11 @@
     "context": "Shown in the media panel in the admin area."
   },
   {
+    "handler": "screens.adminArea.mediaPanel.noneOfThoseFilesAreInThisLibrary",
+    "text": "لم يعد أيٌّ من هذه الملفات في هذه المكتبة.",
+    "context": "Said when files asked to be read again are no longer in the library."
+  },
+  {
     "handler": "screens.adminArea.mediaPanel.noPoster",
     "text": "بلا ملصق",
     "context": "A badge on a title in the media page in the admin area that is matched but has no poster."
@@ -25545,6 +25560,16 @@
     "handler": "screens.adminArea.mediaPanel.numberedMoreThanOnce",
     "text": "مُرقّمة أكثر من مرة S{season} E{episode}: {files}",
     "context": "Under a title in the media page in the admin area, naming the episode files that share a season and episode number. {season} and {episode} are numbers; {files} is a list of file names."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.readAllAgain",
+    "text": "قراءة الكل مجددًا",
+    "context": "A button above the admin's media list that reads again every file a scan couldn't read in this library, for another try."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.readingThemAgain",
+    "text": "تجري قراءتها مجددًا. سيختفي من هذه القائمة كل ما يمكن قراءته الآن.",
+    "context": "Said once files that couldn't be read are being read again."
   },
   {
     "handler": "screens.adminArea.mediaPanel.rebuildEveryEpisodesPreviews",
@@ -25630,6 +25655,11 @@
     "handler": "screens.adminArea.mediaPanel.showTheEpisodesOfName",
     "text": "إظهار حلقات {name}",
     "context": "The label of the button that unfolds a series' episodes in the admin's media table. {name} is the series' name."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.showTheFilesInName",
+    "text": "إظهار الملفات في {name}",
+    "context": "The label of the button that opens a folder of files a scan couldn't read on the media shelf. {name} is the folder."
   },
   {
     "handler": "screens.adminArea.mediaPanel.theFileIsDeletedFromThe",
