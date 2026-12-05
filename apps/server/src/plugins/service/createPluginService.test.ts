@@ -1486,6 +1486,7 @@ describe('telling a plugin of its own changes', () => {
           ids: ['region', 'token'],
           settings: { region: 'eu', token: 's3cret' },
         });
+        expect(await store.readValue('tidy', 'told')).toBe(1);
       },
       { timeout: 20_000 },
     );

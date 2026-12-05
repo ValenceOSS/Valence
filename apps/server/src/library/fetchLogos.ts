@@ -1,6 +1,7 @@
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import { saying } from '@ValenceI18n/saying';
+import { describeFailure } from '@ValenceServer/logging/describeFailure';
 
 type LogolessItem = {
   id: string;
@@ -120,7 +121,7 @@ const fetchLogos = async ({
       onProblem?.(
         title.firstId,
         cause instanceof Error
-          ? sayVerbatim(cause.message)
+          ? sayVerbatim(describeFailure(cause))
           : saying('server.library.fetchLogos.theCatalogueDidNotAnswer'),
       );
     }

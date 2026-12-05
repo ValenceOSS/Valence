@@ -5721,12 +5721,16 @@ const ENGLISH = {
     'Everything here is matched and has a poster.',
   'screens.adminArea.mediaPanel.everythingInName': 'Everything in {name}',
   'screens.adminArea.mediaPanel.exportAsASpreadsheet': 'Export as a spreadsheet',
+  'screens.adminArea.mediaPanel.failedWhen': 'Failed {when}',
+  'screens.adminArea.mediaPanel.filesThatCouldNotBeRead': 'Files that couldn’t be read: {count}',
   'screens.adminArea.mediaPanel.filterTheTitles': 'Filter the titles',
   'screens.adminArea.mediaPanel.findAProgrammeOrFilm': 'Find a series or film',
   'screens.adminArea.mediaPanel.hasSubtitles': 'Has subtitles',
   'screens.adminArea.mediaPanel.hideTheEditionsOfName': 'Hide the editions of {name}',
   'screens.adminArea.mediaPanel.hideTheEpisodesInName': 'Hide the episodes in {name}',
   'screens.adminArea.mediaPanel.hideTheEpisodesOfName': 'Hide the episodes of {name}',
+  'screens.adminArea.mediaPanel.hideTheFilesInName': 'Hide the files in {name}',
+  'screens.adminArea.mediaPanel.hideTheTracksOfName': 'Hide the tracks of {name}',
   'screens.adminArea.mediaPanel.howToShowTheMedia': 'How to show the media',
   'screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown':
     'Its previews and thumbnails are deleted and regenerated from the file. This takes a while and uses the server’s encoder.',
@@ -5736,16 +5740,22 @@ const ENGLISH = {
   'screens.adminArea.mediaPanel.moreForTheMedia': 'More for the media',
   'screens.adminArea.mediaPanel.moveToAnotherLibrary': 'Move to another library…',
   'screens.adminArea.mediaPanel.noCover': 'No cover',
+  'screens.adminArea.mediaPanel.noneOfThoseFilesAreInThisLibrary':
+    'None of those files are in this library now.',
   'screens.adminArea.mediaPanel.noPoster': 'No poster',
   'screens.adminArea.mediaPanel.noSubtitles': 'No subtitles',
   'screens.adminArea.mediaPanel.nothingHasBeenScannedIntoThis':
     'Nothing has been scanned into this library yet.',
   'screens.adminArea.mediaPanel.nothingNeededChanging': 'Nothing needed changing.',
+  'screens.adminArea.mediaPanel.notInTheLibraryReason': 'Not in the library. {reason}',
   'screens.adminArea.mediaPanel.noTitleHereHasBeenEdited':
     'No title in this library has been edited yet.',
   'screens.adminArea.mediaPanel.noTitleIsHereTwice': 'No title in this library is here twice.',
   'screens.adminArea.mediaPanel.numberedMoreThanOnce':
     'Numbered S{season} E{episode} more than once: {files}',
+  'screens.adminArea.mediaPanel.readAllAgain': 'Read all again',
+  'screens.adminArea.mediaPanel.readingThemAgain':
+    'Reading them again. Any that can be read now will leave this list.',
   'screens.adminArea.mediaPanel.rebuildEveryEpisodesPreviews': 'Rebuild every episode’s previews…',
   'screens.adminArea.mediaPanel.rebuilding': 'Rebuilding…',
   'screens.adminArea.mediaPanel.rebuildPreviews': 'Rebuild previews',
@@ -5764,6 +5774,8 @@ const ENGLISH = {
   'screens.adminArea.mediaPanel.showTheEditionsOfName': 'Show the editions of {name}',
   'screens.adminArea.mediaPanel.showTheEpisodesInName': 'Show the episodes in {name}',
   'screens.adminArea.mediaPanel.showTheEpisodesOfName': 'Show the episodes of {name}',
+  'screens.adminArea.mediaPanel.showTheFilesInName': 'Show the files in {name}',
+  'screens.adminArea.mediaPanel.showTheTracksOfName': 'Show the tracks of {name}',
   'screens.adminArea.mediaPanel.theFileIsDeletedFromThe':
     'Deletes the file from disk, along with its subtitles and artwork, and removes it from the library. This can’t be undone.',
   'screens.adminArea.mediaPanel.theFilesAreDeletedFromTheDisk':
@@ -8737,6 +8749,8 @@ const ENGLISH = {
   'screens.observabilityPage.jobHistory.when': 'When',
   'screens.observabilityPage.jobRunMix.completedCompletedFailedFailedStoppedStopped':
     '{completed} completed, {failed} failed, {stopped} stopped',
+  'screens.observabilityPage.jobRunMix.completedWithIssuesFailedStopped':
+    '{completed} completed, {withIssues} with issues, {failed} failed, {stopped} stopped',
   'screens.observabilityPage.jobRunMix.countCompleted.one': '{count} completed',
   'screens.observabilityPage.jobRunMix.countCompleted.other': '{count} completed',
   'screens.observabilityPage.jobRunMix.countFailed.one': '{count} failed',
@@ -8745,6 +8759,8 @@ const ENGLISH = {
   'screens.observabilityPage.jobRunMix.countRunningNow.other': '{count} running now',
   'screens.observabilityPage.jobRunMix.countStopped.one': '{count} stopped',
   'screens.observabilityPage.jobRunMix.countStopped.other': '{count} stopped',
+  'screens.observabilityPage.jobRunMix.countWithIssues.one': '{count} with issues',
+  'screens.observabilityPage.jobRunMix.countWithIssues.other': '{count} with issues',
   'screens.observabilityPage.jobRunMix.howTheJobRunsStand': 'Job run summary',
   'screens.observabilityPage.jobRunMix.succeededPercent': 'succeeded {percent}',
   'screens.observabilityPage.jobTraceDialog.copiedTheTrace': 'Copied the trace.',
@@ -8760,8 +8776,6 @@ const ENGLISH = {
   'screens.observabilityPage.jobTraceDialog.labelProgress': '{label} progress',
   'screens.observabilityPage.jobTraceDialog.linesLogged': 'Lines logged',
   'screens.observabilityPage.jobTraceDialog.openInTheLog': 'Open in the log',
-  'screens.observabilityPage.jobTraceDialog.openViewIssuesOnTheRun':
-    'Open “View issues” on the run to see each skipped file and why it was skipped.',
   'screens.observabilityPage.jobTraceDialog.readingTheRun': 'Loading run…',
   'screens.observabilityPage.jobTraceDialog.readingWhatItLogged': 'Loading logs…',
   'screens.observabilityPage.jobTraceDialog.runJobRunId': 'Run {jobRunId}',
@@ -9729,6 +9743,9 @@ const ENGLISH = {
     'With no rules, it holds every film and show you can see.',
   'screens.smartRules.yes': 'Yes',
   'screens.smartRules.yourStars': 'Your stars',
+  'screens.status.doneWithIssues.one': 'Done · {count} issue',
+  'screens.status.doneWithIssues.other': 'Done · {count} issues',
+  'screens.status.doneWithIssuesFilter': 'Done with issues',
   'screens.streamStats.planAxis.burnIn': 'burn in',
   'screens.streamStats.statsSummary.atAGlance': 'At a glance',
   'screens.televisionHandoff.askForAnotherCode': 'Get a new code',
@@ -9968,6 +9985,17 @@ const ENGLISH = {
   'server.books.scanBookLibrary.thatBookAlreadyReadsAnotherWay':
     'That book is already in the library in another format, so this file was skipped.',
   'server.books.scanBookLibrary.thatFileCouldNotBeOpened': 'Couldn’t open that file as a book.',
+  'server.books.unreadable.comicHasNoPictures': 'This comic holds no pictures to read.',
+  'server.books.unreadable.epubHasNoChapters': 'This EPUB doesn’t list any chapters to read.',
+  'server.books.unreadable.epubHasNoContainer':
+    'This EPUB is missing META-INF/container.xml, which says where its contents are.',
+  'server.books.unreadable.epubHasNoPackage':
+    'This EPUB is missing the package file that lists its chapters.',
+  'server.books.unreadable.notAnArchive':
+    'This file isn’t a {archive} archive, as a .{extension} file should be, so it may be damaged or not really one.',
+  'server.books.unreadable.pdfHasNoPages': 'This PDF has no pages.',
+  'server.books.unreadable.pdfIsLocked':
+    'This PDF is locked with a password, so it couldn’t be read.',
   'server.buckets.bucketsCannotBeMountedHere': 'Buckets can’t be mounted here.',
   'server.buckets.rcloneDidNotMountTheBucketInTime':
     'rclone didn’t mount the bucket within 30 seconds.',
@@ -10288,6 +10316,10 @@ const ENGLISH = {
     'couldn’t look up its chapter names',
   'server.library.fetchLogos.theCatalogueDidNotAnswer': 'The metadata catalogue didn’t respond.',
   'server.library.metadataProvider.providerFailed': 'Provider failed.',
+  'server.library.reasonOfProbeFailure.thisFileCouldNotBeRead':
+    'This file couldn’t be read. It may be damaged, or not a video.',
+  'server.library.reasonOfProbeFailure.thisFileCouldNotBeReadBecause':
+    'This file couldn’t be read. It may be damaged, or not a video. ({detail})',
   'server.library.scanLibrary.metadataProviderNameFailedReason':
     'Metadata provider {name} failed: {reason}',
   'server.library.scanLibrary.noMetadataProviderCouldNameThis':
@@ -10304,6 +10336,38 @@ const ENGLISH = {
     'The parts of this film can’t be played as one because their pictures or tracks differ, so they’re kept as separate copies.',
   'server.library.scanLibrary.thisScanWasStoppedBeforeIt':
     'This scan was stopped before it finished. Files already read were saved, nothing was deleted, and the library is still marked as not scanned.',
+  'server.library.unreadable.damaged':
+    'This file looks damaged, so it couldn’t be read. ({detail})',
+  'server.library.unreadable.damagedPicture':
+    'This file’s embedded picture looks damaged, so it couldn’t be read. Tagging it with its cover again usually mends it. ({detail})',
+  'server.library.unreadable.detailInReader': '{detail}, in {frame}',
+  'server.library.unreadable.failed': 'This file couldn’t be read. ({detail})',
+  'server.library.unreadable.fileNotAllowed':
+    'Valence isn’t allowed to read this file. Check its permissions, and those of every folder above it.',
+  'server.library.unreadable.fileNotAllowedAs':
+    'Valence isn’t allowed to read this file. Give user {uid} (group {gid}) permission to read it, and to open every folder above it.',
+  'server.library.unreadable.folderFailed':
+    'This folder couldn’t be opened, so nothing in it was read. ({detail})',
+  'server.library.unreadable.folderIsGone':
+    'This folder was moved or deleted while the scan was reading it.',
+  'server.library.unreadable.folderNotAllowed':
+    'Valence isn’t allowed to open this folder, so nothing in it was read. Check its permissions.',
+  'server.library.unreadable.folderNotAllowedAs':
+    'Valence isn’t allowed to open this folder, so nothing in it was read. Give user {uid} (group {gid}) permission to open it.',
+  'server.library.unreadable.folderTooDeep':
+    'This folder is too many folders deep, so nothing in it was read.',
+  'server.library.unreadable.isEmpty': 'This file is empty.',
+  'server.library.unreadable.isGone':
+    'This file was moved or deleted while the scan was reading it.',
+  'server.library.unreadable.noLength':
+    'This file opens, but Valence couldn’t tell how long it is. It may be damaged or cut short.',
+  'server.library.unreadable.noSound': 'This file opens, but there’s no sound in it.',
+  'server.library.unreadable.unknownCodec':
+    'This file holds sound in a format Valence doesn’t recognise ({codec}), so it couldn’t be read.',
+  'server.library.unreadable.unknownKind':
+    'Valence couldn’t tell what kind of file this is. It may be damaged, or not really a .{extension} file. ({detail})',
+  'server.library.unreadable.unsupported':
+    'This file is in a format Valence can’t read. ({detail})',
   'server.library.withRottenTomatoes.oMDbAnsweredImdbIdWithAnError':
     'OMDb returned an error for {imdbId}',
   'server.library.withRottenTomatoes.oMDbCouldNotBeReachedFor': 'Couldn’t reach OMDb for {imdbId}',
@@ -10372,7 +10436,6 @@ const ENGLISH = {
     'You requested {title}. It’s available on {name}, and you can watch it there now.',
   'server.music.couldNotKeepTrack': 'The file was read but couldn’t be saved: {reason}',
   'server.music.couldNotReadTrack': 'Couldn’t read this file as a track.',
-  'server.music.couldNotReadTrackBecause': 'Couldn’t read this file as a track: {reason}',
   'server.music.mixes.artistRadio': '{artist} Radio',
   'server.music.mixes.blend': 'Blend with {name}',
   'server.music.mixes.blendDetail': 'What you and {name} play most',
@@ -10634,6 +10697,14 @@ const ENGLISH = {
   'server.surfaces.cleanSurface.thePluginSentSomethingValenceDoes':
     'The plugin sent something Valence can’t display. The details are in the server log.',
   'server.surfaces.cleanSurface.thisCouldNotBeShown': 'Couldn’t show this',
+  'server.transcoder.reasonOfMediaServiceFailure.failed':
+    'The media service couldn’t finish this file. It said: {detail}',
+  'server.transcoder.reasonOfMediaServiceFailure.outsideTheMediaRoots':
+    'The media service isn’t allowed to read this file, because its folder isn’t listed in VALENCE_MEDIA_ROOTS. Add the folder there and restart Valence.',
+  'server.transcoder.reasonOfMediaServiceFailure.tookTooLong':
+    'The media service took too long to answer, so this file was skipped. Run the job again when the server is less busy.',
+  'server.transcoder.reasonOfMediaServiceFailure.unreachable':
+    'Valence couldn’t reach its media service, so this file was skipped. Check that the media service is running, then run the job again.',
   'server.updates.checkDevBuild.githubAnsweredStatus':
     'GitHub answered {status} when asked to compare this build with main.',
   'server.updates.checkDevBuild.githubCouldNotBeReached':

@@ -770,8 +770,8 @@ describe('scanMusicLibrary', () => {
     expect(onProblem).toHaveBeenCalledWith(
       '/music/odd.mp3',
       expect.objectContaining({
-        code: 'server.music.couldNotReadTrackBecause',
-        values: { reason: 'Unexpected end of the ID3 tag' },
+        code: 'server.library.unreadable.failed',
+        values: { detail: 'Unexpected end of the ID3 tag' },
       }),
     );
   });
@@ -798,7 +798,10 @@ describe('scanMusicLibrary', () => {
 
     expect(onProblem).toHaveBeenCalledWith(
       '/music/odd.mp3',
-      expect.objectContaining({ values: { reason: 'no frames' } }),
+      expect.objectContaining({
+        code: 'server.library.unreadable.failed',
+        values: { detail: 'no frames' },
+      }),
     );
   });
 

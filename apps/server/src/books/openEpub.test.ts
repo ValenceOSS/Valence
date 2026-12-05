@@ -1,3 +1,4 @@
+import type { Said } from '@ValenceI18n/SaidSchema';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -134,16 +135,36 @@ describe('openEpub', () => {
 
   it('will not open an archive that is not a book', async () => {
     const wrong = await aBook('nothing.epub', { 'hello.txt': say('hello') });
+    const reasons: Said[] = [];
 
-    expect(await openEpub(wrong, address)).toBeNull();
+    expect(await openEpub(wrong, address, (reason) => reasons.push(reason))).toBeNull();
+    expect(reasons.map((reason) => reason.code)).toStrictEqual([
+      'server.books.unreadable.epubHasNoContainer',
+    ]);
   });
 
   it('will not open a book whose container points nowhere', async () => {
     const wrong = await aBook('lost.epub', {
       'META-INF/container.xml': say('<container></container>'),
     });
+    const reasons: Said[] = [];
 
-    expect(await openEpub(wrong, address)).toBeNull();
+    expect(await openEpub(wrong, address, (reason) => reasons.push(reason))).toBeNull();
+    expect(reasons.map((reason) => reason.code)).toStrictEqual([
+      'server.books.unreadable.epubHasNoPackage',
+    ]);
+  });
+
+  it('says a file that is not an archive at all is not the ZIP an EPUB should be', async () => {
+    const wrong = join(where, 'not.epub');
+    const reasons: Said[] = [];
+
+    await writeFile(wrong, 'this is not an archive');
+
+    expect(await openEpub(wrong, address, (reason) => reasons.push(reason))).toBeNull();
+    expect(reasons.map((reason) => [reason.code, reason.values])).toStrictEqual([
+      ['server.books.unreadable.notAnArchive', { archive: 'ZIP', extension: 'epub' }],
+    ]);
   });
 
   it('will not open a file that is not there', async () => {

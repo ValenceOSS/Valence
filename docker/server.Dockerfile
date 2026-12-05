@@ -18,6 +18,19 @@ RUN cargo build --release --bin valence-transcoder
 # The decoders the browser's own player uses for codecs no browser has — TrueHD and MPEG-2 —
 # built to WebAssembly and served beside the web app. A server built without them still plays
 # those films, by transcoding them as before.
+#
+# They are built in a stage of their own, from only the files they need, so that a change to the
+# transcoder does not build them again: compiling them takes minutes and most of a runner's memory,
+# and they change far less often. The workspace's other members are here only as their manifests
+# and empty sources, which is all cargo needs to read the workspace.
+FROM rust:1-bookworm AS decoders-build
+WORKDIR /build
+COPY Cargo.toml Cargo.lock rustfmt.toml ./
+COPY apps/transcoder/Cargo.toml ./apps/transcoder/Cargo.toml
+COPY apps/desktop/native/Cargo.toml ./apps/desktop/native/Cargo.toml
+RUN mkdir -p apps/transcoder/src apps/desktop/native/src \
+  && touch apps/transcoder/src/lib.rs apps/transcoder/src/main.rs apps/desktop/native/src/lib.rs
+COPY packages/browser-decoders ./packages/browser-decoders
 RUN rustup target add wasm32-unknown-unknown \
   && cargo build --release -p valence-browser-decoders --target wasm32-unknown-unknown
 
@@ -63,7 +76,7 @@ COPY apps/web ./apps/web
 COPY apps/tv ./apps/tv
 COPY apps/server ./apps/server
 RUN pnpm install --frozen-lockfile
-COPY --from=transcoder-build /build/target/wasm32-unknown-unknown/release/valence_browser_decoders.wasm ./apps/web/public/decoders/valence-browser-decoders.wasm
+COPY --from=decoders-build /build/target/wasm32-unknown-unknown/release/valence_browser_decoders.wasm ./apps/web/public/decoders/valence-browser-decoders.wasm
 RUN pnpm --filter @valence/web build
 RUN pnpm --filter @valence/tv build:web
 
@@ -97,15 +110,6 @@ FROM node:24.21.0-bookworm-slim AS runtime
 # renaming it here would ask this image to fetch something that does not exist.
 ARG VALENCE_FFMPEG_VERSION=8.1.3-2.1
 ARG TARGETARCH
-
-# The release this image was built from. Left at its default for a local build, so a version
-# nobody set reads as the development build it is rather than as a release that does not exist.
-ARG VALENCE_VERSION=0.0.0
-
-# The commit this image was built from. An image carries no .git to read it from, so without this the
-# server could only ever say its commit is unknown. Left empty for a local build, which falls back to
-# asking git.
-ARG VALENCE_COMMIT=
 
 # Matches the postgres major the compose file runs, since pg_dump refuses a server newer than itself.
 # What takes the snapshot before a migration, and puts one back on a rollback.
@@ -219,6 +223,19 @@ COPY --from=web-build /build/apps/server/dist ./apps/server/dist
 # library: no sidecars, no renames, nothing.
 RUN mkdir -p /config /config/profiles /cache/artefacts /cache/buckets /transcodes /media /buckets
 
+# The release this image was built from. Left at its default for a local build, so a version
+# nobody set reads as the development build it is rather than as a release that does not exist.
+ARG VALENCE_VERSION=0.0.0
+
+# The commit this image was built from. An image carries no .git to read it from, so without this the
+# server could only ever say its commit is unknown. Left empty for a local build, which falls back to
+# asking git.
+#
+# Both are declared here, just before they are used, rather than with the others above: a build
+# argument is part of the cache key of every RUN after it, and these change with every build, so
+# declared earlier they rebuilt every package install above on every build.
+ARG VALENCE_COMMIT=
+
 ENV NODE_ENV=production \
     PORT=8420 \
     VALENCE_VERSION=${VALENCE_VERSION} \
@@ -235,8 +252,7 @@ ENV NODE_ENV=production \
 
 EXPOSE 8420
 
-COPY docker/server-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+COPY --chmod=755 docker/server-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
   CMD node -e "fetch('http://127.0.0.1:8420/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"

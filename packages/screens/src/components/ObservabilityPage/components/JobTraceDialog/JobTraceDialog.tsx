@@ -27,7 +27,7 @@ import { describeLogDay, describeLogTime } from '@ValenceClient/admin/describeLo
 import { describeLogSpan, describeLogTick } from '@ValenceClient/admin/describeLogTick';
 import { logsAsText } from '@ValenceClient/admin/logsAsText';
 import { describeLogLevel } from '@ValenceScreens/admin/describeLogLevel';
-import { describeJobStatus } from '@ValenceScreens/status/describeJobStatus';
+import { describeRunStatus } from '@ValenceScreens/status/describeRunStatus';
 import type { JobTraceDialogProps } from './JobTraceDialog.types';
 import { say } from '@ValenceI18n/say';
 import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
@@ -125,14 +125,15 @@ const JobTraceDialog = ({
     run === null
       ? say('screens.observabilityPage.jobTraceDialog.jobRun')
       : describeJobKind(run.kind, labels);
-  const status = run === null ? null : describeJobStatus(run.status);
+  const status =
+    run === null ? null : describeRunStatus({ ...run, issueCount: askedIssues.data?.length });
   const startedAt = run?.startedAtMs ?? run?.createdAtMs ?? lines[0]?.atMs ?? 0;
   const tookMs =
     run === null || run.startedAtMs === null || run.finishedAtMs === null
       ? null
       : run.finishedAtMs - run.startedAtMs;
   const issues = askedIssues.data ?? [];
-  const progress = run?.progress ?? null;
+  const progress = run === null || run.status === 'completed' ? null : run.progress;
   const shownLines = lines.filter((line) => levels.includes(line.level));
 
   const toggleLevel = (level: LogLevel) => {
@@ -271,7 +272,14 @@ const JobTraceDialog = ({
                   )}
                   tone="warning"
                 >
-                  {say('screens.observabilityPage.jobTraceDialog.openViewIssuesOnTheRun')}
+                  <ul className="flex max-h-60 flex-col gap-2 overflow-y-auto">
+                    {issues.map((issue) => (
+                      <li key={issue.id} className="flex flex-col gap-0.5">
+                        <span className="break-all font-mono text-xs text-text">{issue.path}</span>
+                        <span className="text-xs">{sayAgain(issue.reason)}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </Callout>
               )}
             </>

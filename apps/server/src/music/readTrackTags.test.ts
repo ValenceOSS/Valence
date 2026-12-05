@@ -207,16 +207,19 @@ describe('readTrackTags', () => {
     expect(tags?.sampleRate).toBe(48_000);
   });
 
-  it('reads nothing out of a file that is not audio', async () => {
+  it('says there is no sound in a file that is not audio', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'valence-music-'));
     const path = join(directory, 'notes.mp3');
 
     await writeFile(path, 'not a track');
 
-    await expect(readTrackTags(path)).resolves.toBeNull();
+    await expect(readTrackTags(path)).rejects.toMatchObject({
+      name: 'SoundlessFileError',
+      reason: { code: 'server.library.unreadable.noSound' },
+    });
   });
 
-  it('reads nothing out of a file that is not there', async () => {
-    await expect(readTrackTags('/nowhere/at/all.flac')).resolves.toBeNull();
+  it('passes on why a file that is not there could not be read', async () => {
+    await expect(readTrackTags('/nowhere/at/all.flac')).rejects.toMatchObject({ code: 'ENOENT' });
   });
 });

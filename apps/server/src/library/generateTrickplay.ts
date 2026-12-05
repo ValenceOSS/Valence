@@ -1,8 +1,8 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
 import { askUntilReady } from './askUntilReady';
 import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
+import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
 
 type TrickplayStore = {
   listOutstanding: (libraryId: string) => Promise<{ id: string; path: string }[]>;
@@ -96,7 +96,7 @@ const generateTrickplay = async ({
         isCancelled,
       }).catch((error: Error) => {
         if (isCancelled?.() !== true) {
-          onProblem?.(item.path, sayVerbatim(error.message));
+          onProblem?.(item.path, reasonOfMediaServiceFailure(error));
         }
 
         return false;

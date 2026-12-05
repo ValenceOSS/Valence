@@ -9,7 +9,7 @@ import { FormattedNumber } from '@ValenceUI/FormattedNumber';
 import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
 import { DataTable } from '@ValenceUI/DataTable';
-import { JobRunStatusSchema } from '@ValenceContracts/schemas/JobRun';
+import { JOB_RUN_FILTERS, JobRunFilterSchema } from '@ValenceContracts/schemas/JobRun';
 import { FilterSplit } from '@ValenceUI/FilterSplit';
 import { ProgressBar } from '@ValenceUI/ProgressBar';
 import { ScopedField } from '@ValenceUI/ScopedField';
@@ -42,11 +42,13 @@ import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type {
   JobRunPage,
   JobRunRecord,
+  JobRunFilter,
   JobRunSort,
-  JobRunStatus,
 } from '@ValenceContracts/schemas/JobRun';
 import type { JobHistoryProps } from './JobHistory.types';
-import { describeJobStatus } from '@ValenceScreens/status/describeJobStatus';
+import { RUN_FILTER_LOOKS } from '@ValenceScreens/status/RUN_FILTER_LOOKS';
+import { queryOfRunFilter } from '@ValenceScreens/status/queryOfRunFilter';
+import { describeRunStatus } from '@ValenceScreens/status/describeRunStatus';
 import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
 import { say } from '@ValenceI18n/say';
 import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
@@ -61,21 +63,6 @@ const REFRESH_THROTTLE_MS = 1_000;
 const NOTHING_RUN: JobRunRecord[] = [];
 
 const runId = (record: JobRunRecord): string => record.id;
-
-const STATUSES_COUNTED = [
-  'running',
-  'completed',
-  'failed',
-  'stopped',
-] as const satisfies readonly JobRunStatus[];
-
-const STATUSES = [
-  'queued',
-  'running',
-  'completed',
-  'failed',
-  'stopped',
-] as const satisfies readonly JobRunStatus[];
 
 const SORTS: readonly { id: JobRunSort; label: string; detail: string }[] = [
   {
@@ -94,8 +81,6 @@ const SORTS: readonly { id: JobRunSort; label: string; detail: string }[] = [
     detail: say('screens.observabilityPage.jobHistory.whatTookTheMostTime'),
   },
 ];
-
-const STATUS_FILTER_OPTIONS = STATUSES.map((id) => ({ id, label: describeJobStatus(id).label }));
 
 /**
  * Says when something happened, or that it has not, without the caller working out which.
@@ -254,7 +239,7 @@ const JobHistoryPanel = ({
   const query = useMemo(
     () => ({
       ...narrowing,
-      status: rstatus ?? null,
+      ...queryOfRunFilter(rstatus),
       limit: ROWS_PER_PAGE,
       offset: page * ROWS_PER_PAGE,
       runningFirst: isAsOpened,
@@ -268,9 +253,14 @@ const JobHistoryPanel = ({
   const refreshHistory = useCallback(() => {
     void cache.invalidateQueries({ queryKey: adminQueries.jobHistory(query).queryKey.slice(0, 2) });
   }, [cache, query]);
-  const [askedRunning, askedCompleted, askedFailed, askedStopped] = useQueries({
-    queries: STATUSES_COUNTED.map((status) => ({
-      ...adminQueries.jobHistory({ ...narrowing, status, limit: 1, offset: 0 }),
+  const askedCounts = useQueries({
+    queries: JOB_RUN_FILTERS.map((filter) => ({
+      ...adminQueries.jobHistory({
+        ...narrowing,
+        ...queryOfRunFilter(filter),
+        limit: 1,
+        offset: 0,
+      }),
       placeholderData: keepPreviousData,
     })),
   });
@@ -306,38 +296,39 @@ const JobHistoryPanel = ({
   const failure = openRun?.errorMessage ?? null;
   const issuesText = describeRunIssues(failure === null ? null : sayAgain(failure), issues);
   const openWork = records.find((record) => record.id === openWorkFor);
-  const counts = {
-    running: askedRunning?.data?.total ?? 0,
-    completed: askedCompleted?.data?.total ?? 0,
-    failed: askedFailed?.data?.total ?? 0,
-    stopped: askedStopped?.data?.total ?? 0,
-  };
-  const groups = useMemo<FilterGroup[]>(
-    () => [
-      {
-        name: say('common.status'),
-        isSingle: true,
-        options: STATUS_FILTER_OPTIONS.map((option) => ({
-          id: `status:${option.id}`,
-          label: option.label,
-        })),
+  const countOf = (filter: JobRunFilter): number =>
+    askedCounts[JOB_RUN_FILTERS.indexOf(filter)]?.data?.total ?? 0;
+  const groups: FilterGroup[] = [
+    {
+      name: say('common.status'),
+      isSingle: true,
+      options: JOB_RUN_FILTERS.map((filter) => ({
+        id: `status:${filter}`,
+        label: RUN_FILTER_LOOKS[filter].label,
+        icon: <span className={cn('size-2 rounded-full', RUN_FILTER_LOOKS[filter].dot)} />,
+        detail: <FormattedNumber value={countOf(filter)} />,
+      })),
+      any: {
+        icon: <span className="size-2 rounded-full border border-text-muted" />,
+        detail: (
+          <FormattedNumber value={JOB_RUN_FILTERS.reduce((sum, one) => sum + countOf(one), 0)} />
+        ),
       },
-      {
-        name: say('common.job'),
-        isSingle: true,
-        options: definitions.map((definition) => ({
-          id: `kind:${definition.kind}`,
-          label: sayAgain(definition.label),
-        })),
-      },
-    ],
-    [definitions],
-  );
+    },
+    {
+      name: say('common.job'),
+      isSingle: true,
+      options: definitions.map((definition) => ({
+        id: `kind:${definition.kind}`,
+        label: sayAgain(definition.label),
+      })),
+    },
+  ];
   const filterView = shared.view;
   const filterText = shared.text;
   const changeFilters = useCallback(
     (next: ReadonlySet<string>) => {
-      const status = STATUSES.find((one) => next.has(`status:${one}`));
+      const status = JOB_RUN_FILTERS.find((one) => next.has(`status:${one}`));
       const kind = definitions.find((one) => next.has(`kind:${one.kind}`))?.kind;
 
       onSearchChange({
@@ -496,8 +487,8 @@ const JobHistoryPanel = ({
                 {say('common.paused')}
               </Badge>
             ) : (
-              <Badge size="sm" tone={describeJobStatus(row.original.status).tone}>
-                {describeJobStatus(row.original.status).label}
+              <Badge size="sm" tone={describeRunStatus(row.original).tone}>
+                {describeRunStatus(row.original).label}
               </Badge>
             )}
 
@@ -710,13 +701,17 @@ const JobHistoryPanel = ({
                         onViewLogs(row.original.id);
                       },
                     },
-                    {
-                      id: 'issues',
-                      label: say('screens.observabilityPage.jobHistory.viewIssues'),
-                      onChoose: () => {
-                        setOpenIssuesFor(row.original.id);
-                      },
-                    },
+                    ...(row.original.issueCount === 0 && row.original.errorMessage === null
+                      ? []
+                      : [
+                          {
+                            id: 'issues',
+                            label: say('screens.observabilityPage.jobHistory.viewIssues'),
+                            onChoose: () => {
+                              setOpenIssuesFor(row.original.id);
+                            },
+                          },
+                        ]),
                   ],
                 },
                 ...(row.original.status === 'running'
@@ -807,10 +802,15 @@ const JobHistoryPanel = ({
 
       <Well>
         <JobRunMix
-          running={counts.running}
-          completed={counts.completed}
-          failed={counts.failed}
-          stopped={counts.stopped}
+          running={countOf('running')}
+          completed={countOf('completed')}
+          withIssues={countOf('withIssues')}
+          failed={countOf('failed')}
+          stopped={countOf('stopped')}
+          chosen={rstatus}
+          onChoose={(filter) => {
+            onSearchChange({ rstatus: filter === rstatus ? undefined : filter, rpage: undefined });
+          }}
         />
       </Well>
 
@@ -852,7 +852,7 @@ const JobHistoryPanel = ({
         }}
         onFiltersChange={(id, value) => {
           if (id === 'status') {
-            const status = JobRunStatusSchema.safeParse(value);
+            const status = JobRunFilterSchema.safeParse(value);
 
             onSearchChange({ rstatus: status.success ? status.data : undefined, rpage: undefined });
           }

@@ -211,6 +211,24 @@ describe('createDatabaseBookService', { timeout: STARTING_POSTGRES_MS }, () => {
     });
   });
 
+  it('draws a book whose text has gone as an audiobook, whatever it was first stored as', async () => {
+    const { service } = await aShelf();
+
+    await service.upsertBook(DUNE);
+    await service.upsertChapter('books', chapterOf('/books/Dune/1.epub', 1));
+    await service.upsertChapter('books', chapterOf('/books/Dune/2.mp3', 2, 'mp3'));
+
+    expect((await service.find(SERVER, {}))[0]).toMatchObject({ layout: 'reflow' });
+
+    await service.setAside('books', ['/books/Dune/1.epub'], new Date('2026-09-01T00:00:00.000Z'));
+
+    expect((await service.find(SERVER, {}))[0]).toMatchObject({
+      layout: 'audio',
+      hasText: false,
+      hasAudio: true,
+    });
+  });
+
   it('keeps a book whose chapters go missing out of sight, without forgetting it, until they return', async () => {
     const { db, service } = await aShelf();
     const id = (await service.upsertBook(DUNE)) ?? '';

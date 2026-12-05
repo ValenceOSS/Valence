@@ -1,6 +1,7 @@
 import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { parseFile } from 'music-metadata';
 import { describe, expect, it } from 'vitest';
 import { parseAudioFile } from './parseAudioFile';
 
@@ -112,6 +113,145 @@ const pictureWithStrayCharacter = (): string => {
   return `${block.toString('base64').replace(/=+$/u, '')}z=`;
 };
 
+/**
+ * Writes an MP4 box: its length, its type and what it holds.
+ *
+ * @param type - Its four-letter type.
+ * @param parts - What it holds, in order.
+ * @returns The box.
+ */
+const box = (type: string, ...parts: readonly Buffer[]): Buffer => {
+  const body = Buffer.concat(parts);
+  const head = Buffer.alloc(8);
+
+  head.writeUInt32BE(body.length + 8, 0);
+  head.write(type, 4, 'latin1');
+
+  return Buffer.concat([head, body]);
+};
+
+/**
+ * Writes whole numbers as four bytes each, the way MP4 boxes store most of theirs.
+ *
+ * @param values - The numbers.
+ * @returns Their bytes.
+ */
+const words = (...values: readonly number[]): Buffer => {
+  const bytes = Buffer.alloc(values.length * 4);
+
+  values.forEach((value, at) => {
+    bytes.writeUInt32BE(value, at * 4);
+  });
+
+  return bytes;
+};
+
+/**
+ * Writes a track: its header, the handler that says what kind it is, and its sample tables.
+ *
+ * @param id - Its number.
+ * @param handler - What kind it is, `soun` or `text`.
+ * @param sampleTables - Its sample tables.
+ * @param chapters - The track holding its chapter titles, where it has one.
+ * @returns The track.
+ */
+const track = (
+  id: number,
+  handler: string,
+  sampleTables: readonly Buffer[],
+  chapters?: number,
+): Buffer => {
+  const header = Buffer.alloc(84);
+
+  header.writeUInt32BE(3, 0);
+  header.writeUInt32BE(id, 12);
+  header.writeUInt32BE(4000, 20);
+
+  return box(
+    'trak',
+    box('tkhd', header),
+    ...(chapters === undefined ? [] : [box('tref', box('chap', words(chapters)))]),
+    box(
+      'mdia',
+      box('mdhd', words(0, 0, 0, 1000, 4000), Buffer.alloc(4)),
+      box('hdlr', words(0, 0), Buffer.from(handler, 'latin1'), Buffer.alloc(13)),
+      box('minf', box('stbl', ...sampleTables)),
+    ),
+  );
+};
+
+/**
+ * Writes a four-second m4b whose two chapter titles share one chunk, the way FFmpeg writes them
+ * where the titles differ in length: two sample sizes, but one chunk offset. Its audio is never
+ * reached, since the reader checks the chapter tables first.
+ *
+ * @returns Where it was written.
+ */
+const writeAudiobookWithPackedChapters = async (): Promise<string> => {
+  const path = join(await mkdtemp(join(tmpdir(), 'valence-m4b-')), 'book.m4b');
+  const movieHeader = Buffer.alloc(100);
+
+  movieHeader.writeUInt32BE(1000, 12);
+  movieHeader.writeUInt32BE(4000, 16);
+  movieHeader.writeUInt32BE(0x00010000, 20);
+  movieHeader.writeUInt16BE(0x0100, 24);
+  movieHeader.writeUInt32BE(3, 96);
+
+  const sound = Buffer.alloc(20);
+
+  sound.writeUInt16BE(1, 8);
+  sound.writeUInt16BE(16, 10);
+  sound.writeUInt32BE(22_050 * 0x10000, 16);
+
+  const soundEntry = Buffer.concat([
+    words(36),
+    Buffer.from('mp4a', 'latin1'),
+    Buffer.alloc(6),
+    Buffer.from([0, 1]),
+    sound,
+  ]);
+  const textEntry = Buffer.concat([
+    words(16),
+    Buffer.from('text', 'latin1'),
+    Buffer.alloc(6),
+    Buffer.from([0, 1]),
+  ]);
+  const chapterTables = [
+    box('stsd', words(0, 1), textEntry),
+    box('stts', words(0, 1, 2, 2000)),
+    box('stsc', words(0, 1, 1, 2, 1)),
+    box('stsz', words(0, 0, 2, 9, 20)),
+    box('stco', words(0, 1, 0)),
+  ];
+
+  await writeFile(
+    path,
+    Buffer.concat([
+      box('ftyp', Buffer.from('M4B ', 'latin1'), words(0x200), Buffer.from('M4B isom', 'latin1')),
+      box(
+        'moov',
+        box('mvhd', movieHeader),
+        track(
+          1,
+          'soun',
+          [
+            box('stsd', words(0, 1), soundEntry),
+            box('stts', words(0, 1, 1, 4000)),
+            box('stsc', words(0, 1, 1, 1, 1)),
+            box('stsz', words(0, 0, 1, 64)),
+            box('stco', words(0, 1, 0)),
+          ],
+          2,
+        ),
+        track(2, 'text', chapterTables),
+      ),
+      box('mdat', Buffer.alloc(64)),
+    ]),
+  );
+
+  return path;
+};
+
 describe('parseAudioFile', () => {
   it('reads a file as it is', async () => {
     const meta = await parseAudioFile(await writeFlac(['TITLE=Opening']), { duration: true });
@@ -162,5 +302,26 @@ describe('parseAudioFile', () => {
         format: { duration: 1 },
       },
     );
+  });
+
+  it('reads an m4b whose chapter titles share a chunk, without its chapters', async () => {
+    const path = await writeAudiobookWithPackedChapters();
+
+    await expect(parseFile(path, { duration: true, includeChapters: true })).rejects.toThrow(
+      'Expected equal chunk-offset-table & sample-size-table length.',
+    );
+
+    const meta = await parseAudioFile(path, { duration: true, includeChapters: true });
+
+    expect(meta.format.duration).toBe(4);
+    expect(meta.format.chapters).toBeUndefined();
+  });
+
+  it('does not try again without chapters where they were not asked for', async () => {
+    const path = await writeAudiobookWithPackedChapters();
+
+    await expect(parseAudioFile(path, { duration: true })).resolves.toMatchObject({
+      format: { duration: 4 },
+    });
   });
 });
