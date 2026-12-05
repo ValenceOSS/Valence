@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fakeXtreamGuide } from './fakeXtreamGuide';
 import { fakeXtreamLineup } from './fakeXtreamLineup';
+import { fakeProgrammeAt } from './fakeProgrammeAt';
 
 const NOW = new Date('2026-12-04T10:20:00Z');
 
@@ -30,10 +31,13 @@ describe('fakeXtreamGuide', () => {
     );
   });
 
-  it('titles a programme by its channel and hour', () => {
-    expect(guideOf(1)).toContain(
-      '<title>UK News 1 at 10:00</title><desc>What is on UK News 1 from 10:00 UTC.</desc>',
+  it('names each programme from the schedule for its channel, hour by hour', () => {
+    const { title, description } = fakeProgrammeAt(
+      'UK News 1',
+      Date.parse('2026-12-04T10:00:00Z') / (60 * 60 * 1000),
     );
+
+    expect(guideOf(1)).toContain(`<title>${title}</title><desc>${description}</desc>`);
   });
 
   it('is a whole XMLTV document', () => {

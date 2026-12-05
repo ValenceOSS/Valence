@@ -1,0 +1,25 @@
+name: Question
+description: Ask how to do something, when the documentation doesn't answer it.
+title: '[Question]: '
+labels: ['question']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check [the documentation](https://docs.getvalence.app) first — many answers are already there.
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to know?
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?
+      description: What you've looked at or done so far.
+  - type: input
+    id: version
+    attributes:
+      label: Valence version
+      description: Shown at the bottom of your account menu, if it's relevant.

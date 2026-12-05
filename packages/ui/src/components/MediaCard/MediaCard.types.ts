@@ -46,6 +46,7 @@ type MediaCardProps = {
   onSelect: () => void;
   href?: string;
   isStill?: boolean;
+  fitsWhole?: boolean;
   className?: string;
 };
 

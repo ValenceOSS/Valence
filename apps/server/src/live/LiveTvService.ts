@@ -3,7 +3,11 @@ import type {
   LiveHealth,
   LiveSource,
   NewLiveSource,
+  LiveRecording,
   LiveSourceChange,
+  XtreamAccount,
+  XtreamCategories,
+  XtreamLogin,
 } from '@ValenceContracts/schemas/LiveTv';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import type { StoredLiveChannel } from './LiveTvStore';
@@ -13,6 +17,17 @@ type LiveTvService = {
   add: (source: NewLiveSource) => Promise<LiveSource>;
   remove: (id: string) => Promise<boolean>;
   refresh: (id: string) => Promise<LiveSource | null>;
+  xtreamCategories: (login: XtreamLogin) => Promise<XtreamCategories | Said>;
+  recordingsOf: (channelId: string) => Promise<LiveRecording[] | Said | null>;
+  recordingAddressOf: (
+    channelId: string,
+    startsAt: Date,
+    endsAt: Date,
+  ) => Promise<string | Said | null>;
+  accountOf: (sourceId: string) => Promise<XtreamAccount | Said | null>;
+  roomFor: (channel: StoredLiveChannel) => Promise<number | null>;
+  isXtream: (channel: StoredLiveChannel) => Promise<boolean>;
+  xtreamCategoriesOf: (id: string) => Promise<XtreamCategories | Said | null>;
   changeGuide: (id: string, guideUrl: string | null) => Promise<LiveSource | null>;
   change: (id: string, change: LiveSourceChange) => Promise<LiveSource | Said | null>;
   changeLogo: (id: string, logoUrl: string | null) => Promise<LiveSource | null>;
@@ -20,7 +35,12 @@ type LiveTvService = {
   isFromThePublicInternet: (channel: StoredLiveChannel) => Promise<boolean>;
   refreshAll: () => Promise<number>;
   checkAll: () => Promise<Record<LiveHealth, number>>;
-  guide: (profileId: string | null, from: Date, until: Date) => Promise<LiveGuide>;
+  guide: (
+    profileId: string | null,
+    from: Date,
+    until: Date,
+    showsAdult?: boolean,
+  ) => Promise<LiveGuide>;
   channel: (id: string) => Promise<StoredLiveChannel | null>;
   keep: (profileId: string, channelId: string) => Promise<boolean>;
   drop: (profileId: string, channelId: string) => Promise<void>;

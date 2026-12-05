@@ -19,7 +19,6 @@ import { Inbox as InboxIcon } from '@keyline-icons/react';
 import { CatalogueBrowser } from './components/CatalogueBrowser/CatalogueBrowser';
 import { DiscoverShelves } from './components/DiscoverShelves/DiscoverShelves';
 import { BooksDiscover } from './components/BooksDiscover/BooksDiscover';
-import { MusicDiscover } from './components/MusicDiscover/MusicDiscover';
 import { RequestsList } from './components/RequestsList/RequestsList';
 import { DiscoverResults } from './components/DiscoverResults/DiscoverResults';
 import { DiscoverSearchField } from './components/DiscoverSearchField/DiscoverSearchField';
@@ -193,8 +192,6 @@ const RequestsPage = () => {
 
                 <CatalogueBrowser key={browsing.kind} browsing={browsing} onAsk={ask} />
               </>
-            ) : showing === 'music' ? (
-              <MusicDiscover onAsk={ask} />
             ) : showing === 'books' ? (
               <BooksDiscover onAsk={ask} />
             ) : (

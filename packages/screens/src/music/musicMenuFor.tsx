@@ -1,6 +1,9 @@
+import { startRadio } from '@ValenceClient/music/startRadio';
+import { writeMusicView } from '@ValenceClient/music/musicView';
 import {
   Eye as EyeIcon,
   ListPlus as ListPlusIcon,
+  Radio as RadioIcon,
   Shuffle as ShuffleIcon,
 } from '@keyline-icons/react';
 import {
@@ -69,6 +72,16 @@ const musicMenuFor = (
                 source,
                 isShuffled: true,
               });
+            });
+          },
+        },
+        {
+          id: 'radio',
+          label: say('screens.musicMenuFor.goToRadio'),
+          icon: <Icon of={RadioIcon} size={16} />,
+          onChoose: () => {
+            withSongs(({ tracks }) => {
+              void startRadio(player, tracks, writeMusicView(view) ?? 'home', name);
             });
           },
         },

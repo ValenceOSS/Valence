@@ -27,6 +27,7 @@ const PROFILE: ViewerProfile = {
   discordPresence: DEFAULT_DISCORD_PRESENCE,
   prefersBestCopy: false,
   showsSeasonalRows: true,
+  skipsIntros: false,
   language: null,
   isOwner: true,
   hasPin: false,
@@ -44,6 +45,7 @@ const DRAFT: ProfileDraft = {
   discordPresence: DEFAULT_DISCORD_PRESENCE,
   prefersBestCopy: true,
   showsSeasonalRows: true,
+  skipsIntros: false,
   language: null,
   theme: 'system',
   motion: 'system',
@@ -89,6 +91,7 @@ describe('saveProfileDraft', () => {
       DRAFT.discordPresence,
       null,
       true,
+      false,
     );
   });
 
@@ -106,6 +109,7 @@ describe('saveProfileDraft', () => {
       DRAFT.discordPresence,
       null,
       true,
+      false,
     );
   });
 
@@ -123,6 +127,25 @@ describe('saveProfileDraft', () => {
       DRAFT.discordPresence,
       null,
       false,
+      false,
+    );
+  });
+
+  it('writes a profile choosing to skip intros', async () => {
+    await saveProfileDraft(PROFILE, { ...DRAFT, skipsIntros: true });
+
+    expect(saveProfile).toHaveBeenCalledWith(
+      PROFILE.id,
+      'Dan',
+      '#3ac47d',
+      { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
+      2,
+      true,
+      true,
+      DRAFT.discordPresence,
+      null,
+      true,
+      true,
     );
   });
 
@@ -192,6 +215,7 @@ describe('saveProfileDraft', () => {
       DRAFT.discordPresence,
       'de',
       true,
+      false,
     );
     expect(chosenLanguageHere()).toBeNull();
   });

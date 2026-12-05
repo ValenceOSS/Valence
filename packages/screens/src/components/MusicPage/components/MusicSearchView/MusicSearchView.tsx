@@ -10,17 +10,20 @@ import { ArtistShelf } from '@ValenceScreens/components/ArtistShelf/ArtistShelf'
 import { PlaylistShelf } from '@ValenceScreens/components/PlaylistShelf/PlaylistShelf';
 import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
 import { writeMusicView } from '@ValenceClient/music/musicView';
+import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
+import { NotInYourLibrary } from './components/NotInYourLibrary/NotInYourLibrary';
 import type { MusicSearchViewProps } from './MusicSearchView.types';
 import { say } from '@ValenceI18n/say';
 
 const SETTLE_MS = 250;
 
 /**
- * Searching the music: one box, and songs, artists, albums and playlists under it as they match.
+ * Searching the music: one box, and songs, artists, albums and playlists under it as they match,
+ * then the artists and albums there are to ask for beyond the library.
  *
  * What is typed goes into the address once somebody pauses, so a search can be gone back to and
  * the back button does not step through it a letter at a time. Before anything is typed, every
@@ -33,6 +36,8 @@ const MusicSearchView = ({ query }: MusicSearchViewProps) => {
   const { player } = useMusicPlayer();
   const [typed, setTyped] = useState(query);
   const asked = useQuery(musicQueries.search(query));
+  const requestable = useRequestableKinds();
+  const mayAskForMusic = requestable.has('artist') || requestable.has('album');
   const everything = useQuery({ ...musicQueries.albums('title'), enabled: query.trim() === '' });
 
   useLightTheMusic(null);
@@ -92,11 +97,21 @@ const MusicSearchView = ({ query }: MusicSearchViewProps) => {
           <Skeleton label={say('common.searching')} className="h-48 w-full" />
         </div>
       ) : isEmpty ? (
-        <NothingHere
-          of={SearchIcon}
-          title={say('screens.musicPage.musicSearchView.nothingMatchesQuery', { query })}
-          detail={say('common.tryFewerWords')}
-        />
+        <>
+          <NothingHere
+            of={SearchIcon}
+            title={say('screens.musicPage.musicSearchView.nothingInYourLibraryMatchesQuery', {
+              query,
+            })}
+            detail={
+              mayAskForMusic
+                ? say('screens.musicPage.musicSearchView.hereIsWhatThereIsToAskFor')
+                : say('common.tryFewerWords')
+            }
+          />
+
+          <NotInYourLibrary query={query} />
+        </>
       ) : (
         <>
           {(found?.tracks ?? []).length === 0 ? null : (
@@ -122,6 +137,8 @@ const MusicSearchView = ({ query }: MusicSearchViewProps) => {
           <ArtistShelf heading={say('common.artists')} artists={found?.artists ?? []} />
           <AlbumShelf heading={say('common.albums')} albums={found?.albums ?? []} />
           <PlaylistShelf heading={say('common.playlists')} playlists={found?.playlists ?? []} />
+
+          <NotInYourLibrary query={query} />
         </>
       )}
     </div>

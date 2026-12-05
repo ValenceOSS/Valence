@@ -1,3 +1,4 @@
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { RenameToPatternDialog } from './components/RenameToPatternDialog/RenameToPatternDialog';
 import { MergeTitlesDialog } from './components/MergeTitlesDialog/MergeTitlesDialog';
 import type { MergeFilm } from './components/MergeTitlesDialog/MergeTitlesDialog.types';
@@ -481,7 +482,7 @@ const MediaPanel = ({
 
   const chosen = tabs.find((library) => library.id === libraryId) ?? null;
   const libraryPath = chosen?.path ?? null;
-  const isShelf = chosen?.kind === 'music' || chosen?.kind === 'books';
+  const isShelf = chosen?.kind === 'music' || isBookKind(chosen?.kind);
   const asked = {
     libraryId: chosen === null || isShelf ? '' : libraryId,
     sort: list.sort,
@@ -664,7 +665,7 @@ const MediaPanel = ({
         });
     }
 
-    if (chosen?.kind === 'books') {
+    if (chosen !== null && isBookKind(chosen.kind)) {
       return books
         .filter((book) => book.libraryId === chosen.id)
         .map((book) => ({
@@ -2636,12 +2637,12 @@ const MediaPanel = ({
                         {(
                           library.kind === 'music'
                             ? stillReading.albums
-                            : library.kind === 'books'
+                            : isBookKind(library.kind)
                               ? stillReading.books
                               : stillReading.files
                         ) ? (
                           <Spinner isCentered label={say('common.readingTheLibraries')} size="sm" />
-                        ) : library.kind === 'music' || library.kind === 'books' ? (
+                        ) : library.kind === 'music' || isBookKind(library.kind) ? (
                           <ShelfTable
                             label={say('screens.adminArea.mediaPanel.everythingInName', {
                               name: library.name,

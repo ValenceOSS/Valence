@@ -10,12 +10,14 @@ import { ALivePlayer } from '@ValenceMobile/components/ALivePlayer/ALivePlayer';
 import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
 import { TheSearchBox } from '@ValenceMobile/components/TheSearch/components/TheSearchBox/TheSearchBox';
 import { AChannelRow } from '@ValenceMobile/components/TheLiveTv/components/AChannelRow/AChannelRow';
+import { ACatchUpSheet } from '@ValenceMobile/components/TheLiveTv/components/ACatchUpSheet/ACatchUpSheet';
+import { whenNoSheetIsLeaving } from '@ValenceMobile/components/ABottomSheet/whenNoSheetIsLeaving';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { groupsOf } from '@ValenceClient/live/groupsOf';
 import { LIVE_SHOWING } from '@ValenceClient/live/LIVE_SHOWING';
 import { narrowLiveChannels } from '@ValenceClient/live/narrowLiveChannels';
 import { onNowAndNext } from '@ValenceClient/live/onNowAndNext';
-import type { LiveChannel, LiveProgramme } from '@ValenceContracts/schemas/LiveTv';
+import type { LiveChannel, LiveProgramme, LiveRecording } from '@ValenceContracts/schemas/LiveTv';
 import { useKeepLiveChannel } from '@ValenceClient/live/useKeepLiveChannel';
 import { useLiveWindow } from '@ValenceClient/live/useLiveWindow';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
@@ -107,6 +109,8 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
   const [showing, setShowing] = useState<string>(LIVE_SHOWING.all);
   const [search, setSearch] = useState('');
   const [playing, setPlaying] = useState<string | null>(null);
+  const [startsOn, setStartsOn] = useState<LiveRecording | null>(null);
+  const [catchingUpOn, setCatchingUpOn] = useState<LiveChannel | null>(null);
   const toggleFavourite = useKeepLiveChannel(failedToKeep);
   const channels = useMemo(() => guide.data?.channels ?? [], [guide.data]);
   const programmes = guide.data?.programmes ?? NO_PROGRAMMES;
@@ -128,8 +132,19 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
     setPlaying(null);
   }, []);
   const watch = useCallback((channelId: string) => {
+    setStartsOn(null);
     setPlaying(channelId);
   }, []);
+  const catchUp = useCallback(
+    (channelId: string) => {
+      const asked = channels.find((channel) => channel.id === channelId) ?? null;
+
+      void whenNoSheetIsLeaving().then(() => {
+        setCatchingUpOn(asked);
+      });
+    },
+    [channels],
+  );
   const told = useRef({ toggleFavourite });
 
   useLayoutEffect(() => {
@@ -151,11 +166,12 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
           upNext={upNext}
           now={now}
           onWatch={watch}
+          onCatchUp={catchUp}
           onToggleFavourite={keep}
         />
       );
     },
-    [onChannel, now, watch, keep],
+    [onChannel, now, watch, catchUp, keep],
   );
 
   const tellTabs = useContext(TABS_FOLLOW_SCROLLING);
@@ -267,8 +283,22 @@ const TheLiveTv = ({ header, onScrolled }: TheLiveTvProps) => {
             toggleFavourite(chosen);
           }}
           onClose={close}
+          startsOn={startsOn}
         />
       )}
+
+      <ACatchUpSheet
+        channel={catchingUpOn}
+        now={now}
+        onPlay={(channel, recording) => {
+          setCatchingUpOn(null);
+          setStartsOn(recording);
+          setPlaying(channel.id);
+        }}
+        onClose={() => {
+          setCatchingUpOn(null);
+        }}
+      />
     </View>
   );
 };

@@ -14,4 +14,20 @@ describe('TheNotice', () => {
 
     expect(onDismiss).toHaveBeenCalled();
   });
+
+  it('offers something to do about it, beside the dismissal', async () => {
+    const onPress = jest.fn();
+    const drawn = await render(
+      <TheNotice
+        says="Intro skipped"
+        onDismiss={jest.fn()}
+        action={{ label: 'Watch the intro', onPress }}
+      />,
+    );
+
+    await userEvent.press(drawn.getByLabelText('Watch the intro'));
+
+    expect(onPress).toHaveBeenCalled();
+    expect(drawn.getByLabelText('Dismiss')).toBeTruthy();
+  });
 });

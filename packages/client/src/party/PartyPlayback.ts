@@ -8,6 +8,7 @@ type PartyPlayback = {
   jitterMs: number;
   isPlaying: boolean;
   isTimekeeper: boolean;
+  isHost: boolean;
   isHeld: boolean;
   waitingFor: readonly string[];
   members: number;

@@ -3749,6 +3749,9 @@ struct StartLiveRequest {
     referrer: Option<String>,
     #[serde(default)]
     proxy: Option<String>,
+    /// Whether every segment is kept, for a recording caught up on, rather than the last few.
+    #[serde(default)]
+    keeps_everything: bool,
 }
 
 /// The channel that was started or joined.
@@ -3767,7 +3770,18 @@ async fn start_live(
         proxy: request.proxy,
     };
 
-    match state.registry.live().start(&request.address, &asking).await {
+    let keeping = if request.keeps_everything {
+        crate::live::Keeping::Everything
+    } else {
+        crate::live::Keeping::Rolling
+    };
+
+    match state
+        .registry
+        .live()
+        .start(&request.address, &asking, keeping)
+        .await
+    {
         Ok(id) => Json(StartedLive { id }).into_response(),
         Err(crate::live::LiveError::NotAStream) => {
             error(StatusCode::BAD_REQUEST, "That is not a network stream.")
@@ -3782,8 +3796,19 @@ async fn start_live(
 
 /// What joining a live channel asks for.
 #[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
 struct JoinLiveRequest {
     address: String,
+    /// How many streams the provider allows at once, where it says, so room is made for another.
+    #[serde(default)]
+    room_for: Option<usize>,
+    /// The address of the channel the viewer is leaving, which is stopped first where room is needed
+    /// and nobody else is watching it.
+    #[serde(default)]
+    leaving: Option<String>,
+    /// Who is asking, so the channel they leave is told apart from one others are still watching.
+    #[serde(default)]
+    viewer: Option<String>,
 }
 
 /// The channel that was joined, if it was running, and how many others run from its host.
@@ -3797,7 +3822,16 @@ async fn join_live(
     State(state): State<AppState>,
     Json(request): Json<JoinLiveRequest>,
 ) -> Json<JoinedLive> {
-    let joined = state.registry.live().join(&request.address).await;
+    let joined = state
+        .registry
+        .live()
+        .join(
+            &request.address,
+            request.room_for,
+            request.leaving.as_deref(),
+            request.viewer.as_deref(),
+        )
+        .await;
 
     Json(JoinedLive {
         id: joined.id,
@@ -3805,11 +3839,18 @@ async fn join_live(
     })
 }
 
+/// The header the server names the viewer in when it reads a live channel's file for them.
+const LIVE_VIEWER_HEADER: &str = "x-valence-viewer";
+
 async fn live_file(
     State(state): State<AppState>,
     AxumPath((id, name)): AxumPath<(String, String)>,
+    headers: HeaderMap,
 ) -> Response {
-    let Some(path) = state.registry.live().file(&id, &name).await else {
+    let viewer = headers
+        .get(LIVE_VIEWER_HEADER)
+        .and_then(|value| value.to_str().ok());
+    let Some(path) = state.registry.live().file(&id, &name, viewer).await else {
         return error(StatusCode::NOT_FOUND, "No such channel.");
     };
 

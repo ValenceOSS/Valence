@@ -140,8 +140,16 @@ describe('writeLocation', () => {
   it('carries which page of the music section is open', () => {
     const place = { ...HOME, section: 'music', listen: 'album:abc' } as const;
 
-    expect(writeLocation(place)).toBe('/music?listen=album%3Aabc');
+    expect(writeLocation(place)).toBe('/audio?listen=album%3Aabc');
     expect(readLocation(`http://valence.local${writeLocation(place)}`)).toEqual(place);
+  });
+
+  it('still reads the music section where it used to live', () => {
+    expect(readLocation('http://valence.local/music?listen=album%3Aabc')).toEqual({
+      ...HOME,
+      section: 'music',
+      listen: 'album:abc',
+    });
   });
 
   it('carries a title to ask for over any section, and which view of the requests page is open', () => {
@@ -172,7 +180,7 @@ describe('writeLocation', () => {
   it('carries a listening party in the music section', () => {
     const place = { ...HOME, section: 'music', party: 'p1' } as const;
 
-    expect(writeLocation(place)).toBe('/music?party=p1');
+    expect(writeLocation(place)).toBe('/audio?party=p1');
     expect(readLocation(`http://valence.local${writeLocation(place)}`)).toEqual(place);
   });
 

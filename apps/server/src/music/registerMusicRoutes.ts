@@ -1,3 +1,4 @@
+import { registerPlaylistImportRoutes } from '@ValenceServer/music/registerPlaylistImportRoutes';
 import { frameFromQuery } from '@ValenceServer/pictures/frameFromQuery';
 import { tooBigToRead } from '@ValenceServer/api/tooBigToRead';
 import { bodyOf } from '@ValenceI18n/bodyOf';
@@ -15,6 +16,8 @@ import {
   listArtistsRoute,
   listDevicesRoute,
   listLikedRoute,
+  listSongsRoute,
+  readDiscographyRoute,
   listGenresRoute,
   listMixesRoute,
   listPicksRoute,
@@ -253,6 +256,30 @@ const registerMusicRoutes = (
     );
   });
 
+  app.openapi(readDiscographyRoute, async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const found = (await music.discography?.(viewer, context.req.valid('param').artistId)) ?? null;
+
+    return found === null
+      ? context.json(refuse('error.music.noDiscographyForThatArtist'), 404)
+      : context.json(found, 200);
+  });
+
+  app.openapi(listSongsRoute, async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    return context.json(await music.library.listSongs(viewer, context.req.valid('query')), 200);
+  });
+
   app.openapi(listLikedRoute, async (context) => {
     const viewer = await viewerOf(context.req.raw.headers);
 
@@ -284,7 +311,13 @@ const registerMusicRoutes = (
 
     return context.json(
       {
-        mixes: mixes.map(({ trackIds, ...mix }) => ({ ...mix, trackCount: trackIds.length })),
+        mixes: mixes.map(({ trackIds, suggested = [], coverUrls = [], faces, ...mix }) => ({
+          ...mix,
+          faces: faces.map((face) => ({ ...face, pictureUrl: face.pictureUrl ?? null })),
+          coverUrls,
+          trackCount: trackIds.length + suggested.length,
+          ownedCount: trackIds.length,
+        })),
       },
       200,
     );
@@ -303,12 +336,15 @@ const registerMusicRoutes = (
       return context.json(refuse('error.music.thereIsNoSuchMixToday'), 404);
     }
 
-    const { trackIds, ...rest } = mix;
+    const { trackIds, suggested = [], coverUrls = [], faces, ...rest } = mix;
 
     return context.json(
       {
         ...rest,
-        trackCount: trackIds.length,
+        faces: faces.map((face) => ({ ...face, pictureUrl: face.pictureUrl ?? null })),
+        coverUrls,
+        suggested,
+        trackCount: trackIds.length + suggested.length,
         tracks: await music.library.listTracks(viewer, trackIds),
       },
       200,
@@ -748,6 +784,10 @@ const registerMusicRoutes = (
     return context.json({ playlists: await music.playlists.list(viewer) }, 200);
   });
 
+  if (music.imports !== undefined) {
+    registerPlaylistImportRoutes(app, { viewerOf, imports: music.imports });
+  }
+
   app.openapi(createPlaylistRoute, async (context) => {
     const viewer = await viewerOf(context.req.raw.headers);
 
@@ -767,7 +807,11 @@ const registerMusicRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    const found = await music.playlists.read(viewer, context.req.valid('param').playlistId);
+    const { playlistId } = context.req.valid('param');
+
+    await music.imports?.bringUpToDate(viewer, playlistId);
+
+    const found = await music.playlists.read(viewer, playlistId);
 
     return found === null
       ? context.json(refuse('error.music.noSuchPlaylist'), 404)

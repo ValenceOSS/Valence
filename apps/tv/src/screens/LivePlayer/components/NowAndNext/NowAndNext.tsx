@@ -4,6 +4,7 @@ import { ChannelLogo } from '@ValenceTv/components/ChannelLogo/ChannelLogo';
 import { Icon } from '@ValenceTv/components/Icon/Icon';
 import { Shade } from '@ValenceTv/components/Shade/Shade';
 import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
+import { groupRecordingsByDay } from '@ValenceClient/live/groupRecordingsByDay';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { NowAndNextProps } from './NowAndNext.types';
@@ -23,15 +24,26 @@ const LOGO = { width: 144, height: 88 };
  * @param upNext - The programme after, if the guide knows.
  * @param now - The time now, in milliseconds.
  * @param problem - Why the channel will not play, if it will not.
+ * @param recording - The earlier programme being caught up on and how far into it, in seconds, in
+ *   place of what is on now, or nothing while the channel plays live.
  */
-const NowAndNext = ({ channel, onNow, upNext, now, problem }: NowAndNextProps) => {
+const NowAndNext = ({
+  channel,
+  onNow,
+  upNext,
+  now,
+  problem,
+  recording = null,
+}: NowAndNextProps) => {
   const { name } = channelTagsOf(channel.name);
-  const starts = onNow === null ? null : Date.parse(onNow.startsAt);
-  const ends = onNow === null ? null : Date.parse(onNow.endsAt);
+  const shown = recording?.item ?? onNow;
+  const starts = shown === null ? null : Date.parse(shown.startsAt);
+  const ends = shown === null ? null : Date.parse(shown.endsAt);
+  const at = recording === null ? now : (starts ?? 0) + recording.played * 1000;
   const through =
     starts === null || ends === null || ends <= starts
       ? null
-      : Math.min(Math.max((now - starts) / (ends - starts), 0), 1);
+      : Math.min(Math.max((at - starts) / (ends - starts), 0), 1);
 
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
@@ -42,7 +54,13 @@ const NowAndNext = ({ channel, onNow, upNext, now, problem }: NowAndNextProps) =
         style={StyleSheet.absoluteFill}
       />
 
-      <Text style={styles.hint}>{say('tv.livePlayer.changeChannelHint')}</Text>
+      <Text style={styles.hint}>
+        {recording !== null
+          ? say('tv.livePlayer.moveThroughItOrGoBackToLive')
+          : channel.archiveDays === null
+            ? say('tv.livePlayer.changeChannelHint')
+            : say('tv.livePlayer.changeChannelOrListEarlier')}
+      </Text>
 
       <View style={styles.panel}>
         <ChannelLogo
@@ -67,21 +85,31 @@ const NowAndNext = ({ channel, onNow, upNext, now, problem }: NowAndNextProps) =
           {problem === null ? (
             <>
               <Text numberOfLines={1} style={styles.title}>
-                {onNow?.title ?? say('screens.liveTvPage.liveNowNoGuide')}
+                {shown?.title ?? say('screens.liveTvPage.liveNowNoGuide')}
               </Text>
 
-              {onNow === null || through === null ? null : (
+              {shown === null || through === null ? null : (
                 <View style={styles.timeLine}>
-                  <Text style={styles.time}>{liveClockTime(onNow.startsAt)}</Text>
+                  <Text style={styles.time}>{liveClockTime(shown.startsAt)}</Text>
                   <View style={styles.track}>
                     <View style={[styles.through, { flex: through }]} />
                     <View style={{ flex: 1 - through }} />
                   </View>
-                  <Text style={styles.time}>{liveClockTime(onNow.endsAt)}</Text>
+                  <Text style={styles.time}>{liveClockTime(shown.endsAt)}</Text>
                 </View>
               )}
 
-              {upNext === null ? null : (
+              {recording === null ? null : (
+                <Text numberOfLines={1} style={styles.next}>
+                  {say('screens.liveTvPage.dayStartToEnd', {
+                    day: groupRecordingsByDay([recording.item], now)[0]?.day ?? '',
+                    start: liveClockTime(recording.item.startsAt),
+                    end: liveClockTime(recording.item.endsAt),
+                  })}
+                </Text>
+              )}
+
+              {upNext === null || recording !== null ? null : (
                 <Text numberOfLines={1} style={styles.next}>
                   {say('screens.liveTvPage.nextTimeTitle', {
                     time: liveClockTime(upNext.startsAt),

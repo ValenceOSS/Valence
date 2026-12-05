@@ -1,5 +1,9 @@
 import { Sparkles } from '@keyline-icons/react-native';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
+import { requestTheAlbumOf } from '@ValenceMobile/music/requestTheAlbumOf';
+import type { ATrackListMissingSong } from '@ValenceMobile/components/ATrackList/ATrackList.types';
 
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { AMusicHead } from '@ValenceMobile/components/AMusicHead/AMusicHead';
@@ -17,7 +21,9 @@ import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 /**
  * One of the mixes Valence makes for a profile, as the liked songs are drawn: its cover of the
- * albums in it, what it is, made by Valence, and its songs to play in order or shuffled.
+ * albums in it, what it is, made by Valence, and its songs to play in order or shuffled — with the
+ * songs it holds that the library does not have yet in their places, muted, each asking for its album
+ * when pressed by somebody who may.
  *
  * @param mixId - Which mix.
  * @param onAlbum - Told to open an album.
@@ -27,6 +33,8 @@ import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
  */
 const AMix = ({ mixId, onAlbum, onArtist, onPlaylist, onBack }: AMixProps) => {
   const colours = useTheColours();
+  const cache = useQueryClient();
+  const mayRequestMusic = useMayRequestMusic();
   const read = useQuery(musicQueries.mix(mixId));
   const player = thePhonesMusicPlayer();
   const mix = read.data;
@@ -50,6 +58,25 @@ const AMix = ({ mixId, onAlbum, onArtist, onPlaylist, onBack }: AMixProps) => {
   }
 
   const source = { kind: 'tracks' as const, id: mix.id, name: mix.title };
+  const missing: ATrackListMissingSong[] = mix.suggested.map((song, at) => ({
+    key: `suggested-${at.toString()}`,
+    before: song.before,
+    title: song.title,
+    artist: song.artist,
+    coverUrl: song.coverUrl,
+    ...(mayRequestMusic
+      ? {
+          onChoose: () => {
+            void requestTheAlbumOf(
+              { title: song.title, artist: song.artist, album: song.album, releaseId: null },
+              () => {
+                void cache.invalidateQueries({ queryKey: requestsQueries.key });
+              },
+            );
+          },
+        }
+      : {}),
+  }));
 
   return (
     <ATrackList
@@ -58,6 +85,7 @@ const AMix = ({ mixId, onAlbum, onArtist, onPlaylist, onBack }: AMixProps) => {
       onAlbum={onAlbum}
       onArtist={onArtist}
       {...(onPlaylist === undefined ? {} : { onPlaylist })}
+      missing={missing}
       drawnIn={(rows: ScreenRows) => (
         <AMusicScreen
           title={mix.title}
@@ -69,7 +97,13 @@ const AMix = ({ mixId, onAlbum, onArtist, onPlaylist, onBack }: AMixProps) => {
         >
           <AMusicHead
             kind={say('common.mixByValence')}
-            detail={`${mix.detail} · ${sayCount('common.count.songs', tracks.length)}`}
+            detail={[
+              mix.detail,
+              sayCount('common.count.songs', tracks.length),
+              ...(missing.length === 0
+                ? []
+                : [sayCount('common.count.songsNotInYourLibrary', missing.length)]),
+            ].join(' · ')}
             canPlay={tracks.length > 0}
             onPlay={() => {
               player.play(tracks, 0, { source });

@@ -1,7 +1,7 @@
 const SWEEP_ROUTES = [
   '/',
   '/search',
-  '/music',
+  '/audio',
   '/read',
   '/calendar',
   '/requests',

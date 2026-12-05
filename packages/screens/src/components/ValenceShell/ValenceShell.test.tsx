@@ -442,6 +442,23 @@ const A_FILM = {
   seriesId: null,
 };
 
+const A_BOOK = {
+  id: '4f2504e0-4f89-41d3-9a0c-0305e82c3399',
+  libraryId: '4f2504e0-4f89-41d3-9a0c-0305e82c3302',
+  title: 'Persuasion',
+  layout: 'reflow',
+  direction: 'leftToRight',
+  year: 1817,
+  overview: null,
+  genres: null,
+  authors: ['Jane Austen'],
+  rating: null,
+  hasCover: false,
+  chapterCount: 1,
+  addedAt: '2026-09-18T00:00:00.000Z',
+  updatedAt: '2026-09-18T00:00:00.000Z',
+};
+
 /**
  * Answers for the libraries this test needs, and the films in them, leaving everything else as
  * the suite answers it.
@@ -463,6 +480,10 @@ const serveLibraries = (libraries: object[], films: object[] = []) => {
 
     if (url.pathname === '/api/libraries') {
       return Promise.resolve(ok(libraries));
+    }
+
+    if (url.pathname.startsWith('/api/libraries/') && url.pathname.endsWith('/books')) {
+      return Promise.resolve(ok({ books: [A_BOOK] }));
     }
 
     if (url.pathname === '/api/library-facets') {

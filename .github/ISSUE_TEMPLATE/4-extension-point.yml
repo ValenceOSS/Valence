@@ -1,0 +1,34 @@
+name: Extension point request
+description: A plugin or theme needs something the plugin broker doesn't offer yet.
+title: '[Extension point]: '
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Extension point requests have a fast path. Tell us what your plugin or theme needs before you build a workaround — it's far easier to add the right hook than to undo one.
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin or theme
+      description: What you're building, with a link if it's public.
+    validations:
+      required: true
+  - type: textarea
+    id: needs
+    attributes:
+      label: What does it need to do?
+      description: What your plugin or theme is trying to do that it can't today.
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: What would the extension point look like?
+      description: The event, capability, API route or setting you'd want, and what it would receive or return. A rough sketch is fine.
+      render: typescript
+  - type: input
+    id: sdk
+    attributes:
+      label: Plugin SDK version
+      placeholder: e.g. 0.18.0

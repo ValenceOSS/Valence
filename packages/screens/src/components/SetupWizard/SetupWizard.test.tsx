@@ -448,9 +448,6 @@ describe('SetupWizard', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Household back' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Profile done' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Household done' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Catalogue back' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Household done' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Catalogue saved' }));
 
     expect(await screen.findByText('-1 held, 0 followed')).toBeInTheDocument();
 
@@ -461,10 +458,13 @@ describe('SetupWizard', () => {
     expect(screen.getByText('2 held, 1 followed')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Libraries back' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Household done' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Libraries done' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Catalogue back' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Libraries done' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Catalogue saved' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Libraries done' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Import back' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Libraries done' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Catalogue saved' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Import done' }));
 
     expect(await screen.findByText(/You’re all set/)).toBeInTheDocument();
@@ -476,7 +476,7 @@ describe('SetupWizard', () => {
     expect(screen.queryByText('Restart Valence')).not.toBeInTheDocument();
   });
 
-  it('says a skipped catalogue key and a needed restart at the end', async () => {
+  it('asks for no catalogue key where no library needs one, and says a needed restart at the end', async () => {
     completeSetup.mockResolvedValue({
       kind: 'answered',
       value: { isComplete: true, isSignedIn: true, restartRequired: true },
@@ -487,15 +487,29 @@ describe('SetupWizard', () => {
     await createAccount();
     await userEvent.click(await screen.findByRole('button', { name: 'Profile done' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Household done' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Catalogue skipped' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Libraries done' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Import back' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Libraries done' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Import done' }));
+
+    expect(await screen.findByText('No libraries yet: add them in Settings')).toBeInTheDocument();
+    expect(screen.getByText('Restart Valence')).toBeInTheDocument();
+  });
+
+  it('says a skipped catalogue key at the end', async () => {
+    renderWizard();
+
+    await createAccount();
+    await userEvent.click(await screen.findByRole('button', { name: 'Profile done' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Household done' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Add one being read' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Libraries done' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Catalogue skipped' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Import done' }));
 
     expect(
       await screen.findByText('No catalogue key yet: add one in Settings when you’re ready'),
     ).toBeInTheDocument();
-    expect(screen.getByText('No libraries yet: add them in Settings')).toBeInTheDocument();
-    expect(screen.getByText('Restart Valence')).toBeInTheDocument();
   });
 
   it('closes the setup flow and the household onboarding before opening Valence', async () => {
@@ -506,7 +520,6 @@ describe('SetupWizard', () => {
     await createAccount();
     await userEvent.click(await screen.findByRole('button', { name: 'Profile done' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Household done' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Catalogue saved' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Libraries done' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Import done' }));
 
@@ -532,7 +545,6 @@ describe('SetupWizard', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Profile done' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Household done' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Catalogue saved' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Libraries done' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Import done' }));
 

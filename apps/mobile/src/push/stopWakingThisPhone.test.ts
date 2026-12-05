@@ -22,4 +22,39 @@ describe('stopWakingThisPhone', () => {
     expect(forgetThisPhone).toHaveBeenCalledWith('a'.repeat(64));
     expect(mockForgetSignIn).toHaveBeenCalled();
   });
+
+  it('does nothing once it is no longer wanted, for a phone already signed in elsewhere', async () => {
+    jest.mocked(getPermissionsAsync).mockResolvedValueOnce(NOTIFICATIONS_ALLOWED);
+    jest.mocked(forgetThisPhone).mockClear();
+    mockForgetSignIn.mockClear();
+
+    await stopWakingThisPhone(() => false);
+
+    expect(forgetThisPhone).not.toHaveBeenCalled();
+    expect(mockForgetSignIn).not.toHaveBeenCalled();
+  });
+
+  it('keeps the extension’s sign-in where the phone moved on while the server was being told', async () => {
+    jest.mocked(getPermissionsAsync).mockResolvedValueOnce(NOTIFICATIONS_ALLOWED);
+    let told: (forgot: boolean) => void = () => undefined;
+    jest.mocked(forgetThisPhone).mockReturnValueOnce(
+      new Promise((resolve) => {
+        told = resolve;
+      }),
+    );
+    mockForgetSignIn.mockClear();
+    let isWanted = true;
+
+    const stopping = stopWakingThisPhone(() => isWanted);
+
+    await new Promise((resolve) => {
+      setTimeout(resolve, 0);
+    });
+    isWanted = false;
+    told(true);
+    await stopping;
+
+    expect(forgetThisPhone).toHaveBeenCalled();
+    expect(mockForgetSignIn).not.toHaveBeenCalled();
+  });
 });

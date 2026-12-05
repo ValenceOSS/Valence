@@ -1,4 +1,4 @@
-import { render, waitFor } from '@testing-library/react-native';
+import { render, userEvent, waitFor } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fetchSession } from '@ValenceClient/session/auth';
 import { Phone } from './Phone';
@@ -30,5 +30,18 @@ describe('Phone', () => {
     await waitFor(() => {
       expect(drawn.getByText('Who’s watching?')).toBeTruthy();
     });
+  });
+
+  it('forgets the server it was on once a different one is asked for, so it asks again next time', async () => {
+    await AsyncStorage.setItem('valence.server.address', 'http://192.168.1.36:8420');
+
+    const drawn = await render(<Phone />);
+
+    await userEvent.press(await drawn.findByText('Use a different server'));
+
+    await waitFor(() => {
+      expect(drawn.getByText('Connect to your server')).toBeTruthy();
+    });
+    await expect(AsyncStorage.getItem('valence.server.address')).resolves.toBeNull();
   });
 });

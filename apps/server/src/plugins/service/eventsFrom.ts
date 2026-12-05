@@ -166,6 +166,7 @@ const eventsFrom = (
     case 'account.deleted':
     case 'account.roleChanged':
     case 'plugin.event':
+    case 'audiobooks.seriesNews':
       return [];
   }
 };

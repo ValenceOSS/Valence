@@ -73,6 +73,30 @@ describe('SelectField', () => {
     expect(screen.getByRole('button', { name: 'Which requests' })).toBeInTheDocument();
   });
 
+  it('shows what the menu says beside the one taken, where it is asked to', () => {
+    const detailed = [
+      { id: 'none', label: 'None', detail: 'Plain text' },
+      { id: 'tls', label: 'TLS', detail: 'Encrypted' },
+    ];
+    const { rerender } = render(
+      <SelectField label="Security" options={detailed} value="tls" onSelect={vi.fn()} />,
+    );
+
+    expect(screen.getByRole('button', { name: 'Security' })).not.toHaveTextContent('Encrypted');
+
+    rerender(
+      <SelectField
+        label="Security"
+        options={detailed}
+        value="tls"
+        onSelect={vi.fn()}
+        showsDetail
+      />,
+    );
+
+    expect(screen.getByRole('button', { name: 'Security' })).toHaveTextContent('TLSEncrypted');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(SelectField.displayName).toBe('SelectField');
   });

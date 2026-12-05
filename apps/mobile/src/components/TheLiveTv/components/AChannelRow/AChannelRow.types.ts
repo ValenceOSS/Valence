@@ -6,6 +6,7 @@ type AChannelRowProps = {
   upNext: LiveProgramme | null;
   now: number;
   onWatch: (channelId: string) => void;
+  onCatchUp: (channelId: string) => void;
   onToggleFavourite: (channel: LiveChannel) => void;
 };
 

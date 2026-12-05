@@ -1,0 +1,92 @@
+name: Bug report
+description: Something in Valence isn't working as it should.
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. If the problem is with playing a film, show or song, use **Playback problem** instead — it asks for what we need to fix those.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What went wrong, as you saw it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+      description: The steps, from the start, that lead to the problem.
+      placeholder: |
+        1. Go to …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where in Valence?
+      multiple: true
+      options:
+        - Web app
+        - Desktop app
+        - Phone app
+        - TV app
+        - Server or admin settings
+        - Libraries and scanning
+        - Music, podcasts or radio
+        - Books and audiobooks
+        - Requests
+        - Live TV
+        - Plugins or themes
+        - Sign-in, profiles or sharing
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Valence version
+      description: Shown at the bottom of your account menu.
+      placeholder: e.g. 1.42.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run Valence?
+      options:
+        - Docker Compose
+        - Docker (other)
+        - Kubernetes
+        - Unraid, TrueNAS or another NAS app
+        - From source
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser or OS
+      description: Where you saw the problem.
+      placeholder: e.g. Chrome 131 on Windows 11, iPhone 16 on iOS 19, Apple TV 4K
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Anything relevant from the server logs or the browser console. Please remove anything private first.
+      render: shell
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Screenshots, recordings, or links that help explain it.

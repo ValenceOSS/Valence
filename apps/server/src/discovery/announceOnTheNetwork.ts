@@ -3,6 +3,8 @@ import { Bonjour } from 'bonjour-service';
 import { VALENCE_SERVICE_TYPE } from '@ValenceContracts/constants/VALENCE_SERVICE_TYPE';
 import { say } from '@ValenceI18n/say';
 
+const USUAL_PORT = 8420;
+
 type Announcement = {
   on: (event: 'error', listener: (error: Error) => void) => void;
 };
@@ -20,13 +22,29 @@ type Announcer = {
  * it — `.local`, `.localdomain`, a router's own — which says nothing to somebody picking a server,
  * and a dot inside an announced name is turned into something stranger still.
  *
+ * A server given a brand name announces that in place of Valence, such as "Home Cinema on studio",
+ * which is how its own people know it. A server on any port but the usual one says its port too,
+ * such as "Valence on studio (8431)".
+ * Two on one machine would otherwise share a name, which the network refuses to the second, and
+ * the library announcing it only writes that refusal to the console, so the second would never be
+ * offered at all.
+ *
  * @param host - The machine's own name.
+ * @param port - Where the server listens.
+ * @param brand - The name the server was given in place of Valence, where it was given one.
  * @returns The name to announce.
  */
-const nameOnTheNetwork = (host: string): string =>
-  say('server.discovery.valenceOnHost', {
-    host: host.split('.')[0] ?? host,
-  });
+const nameOnTheNetwork = (host: string, port = USUAL_PORT, brand: string | null = null): string => {
+  const machine = host.split('.')[0] ?? host;
+  const named =
+    brand === null
+      ? say('server.discovery.valenceOnHost', { host: machine })
+      : say('server.discovery.brandOnHost', { brand, host: machine });
+
+  return port === USUAL_PORT
+    ? named
+    : say('server.discovery.nameWithItsPort', { name: named, port: port.toString() });
+};
 
 /**
  * Tells machines on the same network that there is a Valence here, and on which port, so a client
@@ -48,6 +66,7 @@ const nameOnTheNetwork = (host: string): string =>
  * @param port - Where the server listens.
  * @param warn - Told what went wrong, where something did.
  * @param makeAnnouncer - What does the announcing, which a test replaces.
+ * @param brand - The name the server was given in place of Valence, where it was given one.
  * @returns How to stop announcing, told once the goodbye has been said.
  */
 const announceOnTheNetwork = (
@@ -55,6 +74,7 @@ const announceOnTheNetwork = (
   warn: (message: string) => void,
   makeAnnouncer: (onError: (error: Error) => void) => Announcer = (onError) =>
     new Bonjour({}, onError),
+  brand: string | null = null,
 ): ((done?: () => void) => void) => {
   const failed = (error: Error) => {
     warn(
@@ -67,7 +87,7 @@ const announceOnTheNetwork = (
   const announcer = makeAnnouncer(failed);
 
   announcer
-    .publish({ name: nameOnTheNetwork(hostname()), type: VALENCE_SERVICE_TYPE, port })
+    .publish({ name: nameOnTheNetwork(hostname(), port, brand), type: VALENCE_SERVICE_TYPE, port })
     .on('error', failed);
 
   return (done) => {

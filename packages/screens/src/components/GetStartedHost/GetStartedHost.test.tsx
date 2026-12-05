@@ -41,6 +41,7 @@ const aWatcher = (isOwner: boolean): ViewerProfile => ({
   discordPresence: DEFAULT_DISCORD_PRESENCE,
   prefersBestCopy: false,
   showsSeasonalRows: true,
+  skipsIntros: false,
   language: null,
   isOwner,
   hasPin: false,

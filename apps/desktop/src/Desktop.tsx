@@ -19,6 +19,8 @@ import {
   rememberServerAddress,
   serverAddress,
 } from '@ValenceClient/session/serverAddress';
+import { nameTheChosenServer } from '@ValenceClient/session/nameTheChosenServer';
+import type { ServerBrand } from '@ValenceClient/session/ServerBrand';
 import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
 import { describeTheBuild } from '@ValenceClient/about/describeTheBuild';
 import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
@@ -31,6 +33,25 @@ import { Ban as BanIcon } from '@keyline-icons/react';
 import { say } from '@ValenceI18n/say';
 
 const router = buildRouter(say('common.valence'));
+
+/**
+ * Asks a server for its brand through the window, which reaches servers a page cannot.
+ *
+ * @param address - Where the server is.
+ * @returns What it answered, or nothing where it could not be asked.
+ */
+const brandOf = (address: string): Promise<ServerBrand | null> =>
+  window.valence.servers?.brandOf(address) ?? Promise.resolve(null);
+
+/**
+ * Reads the picture behind a server's sign-in screen through the window, which can draw it where a
+ * page could not read it.
+ *
+ * @param address - Where the server is.
+ * @returns The picture, or nothing where the server has none or could not be asked.
+ */
+const backdropOf = (address: string): Promise<string | null> =>
+  window.valence.servers?.backdropOf(address) ?? Promise.resolve(null);
 
 /**
  * Valence, drawn by this client rather than fetched from a server as pages.
@@ -165,10 +186,13 @@ const Desktop = () => {
           found={found}
           nearby={nearby}
           recent={recent}
+          readBrand={brandOf}
+          readBackdrop={backdropOf}
           build={describeTheBuild(theBuildInfo(), null)}
           {...(window.valence.servers === undefined ? {} : { reach: window.valence.servers.reach })}
           {...(chosen === null ? {} : { startWith: chosen, couldNotReach: chosen })}
           onConnected={(address) => {
+            nameTheChosenServer(address, nearby, brandOf);
             rememberServerAddress(address);
             setServer(address);
           }}

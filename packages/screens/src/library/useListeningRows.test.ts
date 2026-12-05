@@ -1,0 +1,86 @@
+import { waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { renderHookInACache } from '@ValenceClient/testing/renderHookInACache';
+import { aListening } from '@ValenceClient/testing/aListening';
+import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
+import { answerMusicRequests } from '@ValenceScreens/testing/answerMusicRequests';
+import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import { aFakeSocket } from '@ValenceClient/testing/aFakeSocket';
+import { useListeningRows } from './useListeningRows';
+
+vi.mock('@ValenceClient/library/useStockedKinds', () => ({ useStockedKinds: vi.fn() }));
+vi.mock('@ValenceClient/realtime/getRealtimeClient', () => ({
+  getRealtimeClient: () => aFakeSocket().client,
+}));
+
+const ALBUM = {
+  id: '00000000-0000-4000-8000-000000000001',
+  libraryId: '00000000-0000-4000-8000-000000000002',
+  title: 'Album',
+  artist: { id: '00000000-0000-4000-8000-000000000003', name: 'Artist' },
+  year: 2023,
+  genres: [],
+  hasArtwork: true,
+  isCompilation: false,
+  trackCount: 1,
+  durationSeconds: 60,
+  sizeBytes: 1,
+  isExplicit: false,
+  addedAt: '2026-09-23T00:00:00.000Z',
+};
+
+const MIX = {
+  id: 'daily-1',
+  kind: 'daily',
+  title: 'Daily Mix 1',
+  detail: 'x',
+  trackCount: 1,
+  coverAlbumIds: [],
+  faces: [],
+};
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('useListeningRows', () => {
+  it('shows each row that has something in it, and the radio always', async () => {
+    vi.mocked(useStockedKinds).mockReturnValue({
+      films: false,
+      shows: false,
+      books: false,
+      music: true,
+      audiobooks: true,
+    });
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/listening': { listenings: [JsonValueSchema.parse(aListening())] },
+        '/api/music/mixes': { mixes: [MIX] },
+        '/api/music/albums': { albums: [ALBUM] },
+      }),
+    );
+
+    const { result } = renderHookInACache(() => useListeningRows());
+
+    await waitFor(() => {
+      expect(result.current).toEqual([
+        'audiobooks',
+        'nextInSeries',
+        'madeForYou',
+        'played',
+        'newMusic',
+        'radio',
+      ]);
+    });
+  });
+
+  it('shows only the radio where there is neither music nor audiobooks', () => {
+    vi.mocked(useStockedKinds).mockReturnValue(null);
+    vi.stubGlobal('fetch', answerMusicRequests());
+
+    const { result } = renderHookInACache(() => useListeningRows());
+
+    expect(result.current).toEqual(['radio']);
+  });
+});

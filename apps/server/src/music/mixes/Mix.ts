@@ -1,9 +1,32 @@
-type MixKind = 'daily' | 'onRepeat' | 'rediscover' | 'station' | 'genre' | 'decade';
+type MixKind =
+  | 'daily'
+  | 'onRepeat'
+  | 'rediscover'
+  | 'station'
+  | 'genre'
+  | 'decade'
+  | 'newToYou'
+  | 'deepCuts'
+  | 'newReleases'
+  | 'radio'
+  | 'genreDiscovery'
+  | 'throwback'
+  | 'mood'
+  | 'blend';
 
 type MixFace = {
   id: string;
   name: string;
   albumId: string | null;
+  pictureUrl?: string | null;
+};
+
+type SuggestedSong = {
+  title: string;
+  artist: string;
+  album: string | null;
+  coverUrl: string | null;
+  before: number;
 };
 
 type Mix = {
@@ -14,6 +37,8 @@ type Mix = {
   trackIds: string[];
   coverAlbumIds: string[];
   faces: MixFace[];
+  suggested?: SuggestedSong[];
+  coverUrls?: string[];
 };
 
-export type { Mix, MixFace, MixKind };
+export type { Mix, MixFace, MixKind, SuggestedSong };

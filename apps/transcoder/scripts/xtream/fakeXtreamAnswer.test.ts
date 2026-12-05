@@ -63,7 +63,7 @@ describe('fakeXtreamAnswer', () => {
             https_port: '',
             server_protocol: 'http',
             rtmp_port: '',
-            timezone: 'UTC',
+            timezone: 'Europe/London',
             timestamp_now: 1_796_378_400,
             time_now: '2026-12-04 10:00:00',
             process: true,
@@ -154,6 +154,7 @@ describe('fakeXtreamAnswer', () => {
         kind: 'stream',
         stream: first,
         token: null,
+        catchUp: null,
       });
       expect(ask('/valence/valence/10003').kind).toBe('stream');
     });
@@ -219,5 +220,40 @@ describe('fakeXtreamAnswer', () => {
 
   it('has nothing anywhere else', () => {
     expect(ask('/')).toStrictEqual({ kind: 'refused', status: 404 });
+  });
+
+  describe('catching up', () => {
+    it('plays a recording of a channel that keeps an archive, for as long as its programme', () => {
+      const [first] = fakeXtreamLineup(6, 2, ORIGIN).streams;
+
+      expect(ask('/timeshift/valence/valence/60/2026-12-04:09-00/10003.ts')).toStrictEqual({
+        kind: 'stream',
+        stream: first,
+        token: null,
+        catchUp: { from: '2026-12-04:09-00', minutes: 60 },
+      });
+    });
+
+    it('has no recording of a channel that keeps no archive, and refuses a wrong password', () => {
+      expect(ask('/timeshift/valence/valence/60/2026-12-04:09-00/10006.ts')).toStrictEqual({
+        kind: 'refused',
+        status: 404,
+      });
+      expect(ask('/timeshift/valence/nope/60/2026-12-04:09-00/10003.ts')).toStrictEqual({
+        kind: 'refused',
+        status: 403,
+      });
+    });
+
+    it('lists a channel’s programmes to catch up on', () => {
+      const body = bodyOf(
+        ask(`/player_api.php?${ACCOUNT}&action=get_simple_data_table&stream_id=10003`),
+      );
+
+      expect(body).toContain('"has_archive":1');
+      expect(
+        bodyOf(ask(`/player_api.php?${ACCOUNT}&action=get_simple_data_table&stream_id=1`)),
+      ).toBe('{"epg_listings":[]}');
+    });
   });
 });

@@ -1,7 +1,14 @@
 import { z } from 'zod';
 import { SaidSchema } from '@ValenceI18n/SaidSchema';
 
-const LIVE_SOURCE_KINDS = ['stream', 'playlistUrl', 'playlistFile', 'tuner', 'embed'] as const;
+const LIVE_SOURCE_KINDS = [
+  'stream',
+  'playlistUrl',
+  'playlistFile',
+  'tuner',
+  'embed',
+  'xtream',
+] as const;
 
 const LiveSourceKindSchema = z.enum(LIVE_SOURCE_KINDS);
 
@@ -49,6 +56,48 @@ const GuideAddressesSchema = z
     return listed.length === 0 ? null : listed.join(' ');
   });
 
+const XTREAM_STATUSES = ['active', 'expired', 'disabled', 'unknown'] as const;
+
+const XtreamAccountSchema = z.object({
+  status: z.enum(XTREAM_STATUSES),
+  expiresAt: z.string().datetime().nullable(),
+  maxConnections: z.number().int().nonnegative().nullable(),
+  activeConnections: z.number().int().nonnegative().nullable().default(null),
+});
+
+const XtreamUserAgentSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(500)
+  .regex(/^[\x20-\x7E]+$/u);
+
+const XtreamLoginSchema = z.object({
+  address: PageAddressSchema,
+  username: z.string().trim().min(1).max(200),
+  password: z.string().min(1).max(200),
+  userAgent: XtreamUserAgentSchema.nullable().optional(),
+});
+
+const XtreamCategoryIdsSchema = z.array(z.string().min(1).max(64)).max(20_000);
+
+const XTREAM_STREAM_FORMATS = ['ts', 'hls'] as const;
+
+const XtreamStreamFormatSchema = z.enum(XTREAM_STREAM_FORMATS);
+
+const XtreamCategorySchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  channelCount: z.number().int().nonnegative(),
+  isAdult: z.boolean().default(false),
+});
+
+const XtreamCategoriesSchema = z.object({
+  account: XtreamAccountSchema,
+  categories: z.array(XtreamCategorySchema),
+  chosen: z.array(z.string()).nullable(),
+});
+
 const LiveSourceSchema = z.object({
   id: z.string().uuid(),
   name: z.string().min(1).max(100),
@@ -60,6 +109,11 @@ const LiveSourceSchema = z.object({
   channelCount: z.number().int().nonnegative(),
   refreshedAt: z.string().datetime().nullable(),
   problem: SaidSchema.nullable(),
+  username: z.string().nullable().default(null),
+  categoryIds: z.array(z.string()).nullable().default(null),
+  account: XtreamAccountSchema.nullable().default(null),
+  userAgent: z.string().nullable().default(null),
+  streamFormat: XtreamStreamFormatSchema.nullable().default(null),
 });
 
 const NewLiveSourceSchema = z.discriminatedUnion('kind', [
@@ -95,6 +149,12 @@ const NewLiveSourceSchema = z.discriminatedUnion('kind', [
     logoUrl: PageAddressSchema.nullable().default(null),
     guideUrl: GuideAddressesSchema.nullable().default(null),
   }),
+  XtreamLoginSchema.extend({
+    kind: z.literal('xtream'),
+    name: z.string().trim().min(1).max(100),
+    categoryIds: XtreamCategoryIdsSchema.nullable().default(null),
+    guideUrl: GuideAddressesSchema.nullable().default(null),
+  }),
 ]);
 
 const LiveGuideChangeSchema = z.object({ guideUrl: GuideAddressesSchema.nullable() });
@@ -104,6 +164,11 @@ const LiveSourceChangeSchema = z.object({
   address: z.string().trim().min(1).max(2048).optional(),
   playlist: z.string().min(1).max(MOST_PLAYLIST_BYTES).optional(),
   logoUrl: z.string().trim().min(1).max(2048).nullable().optional(),
+  username: z.string().trim().min(1).max(200).optional(),
+  password: z.string().min(1).max(200).optional(),
+  categoryIds: XtreamCategoryIdsSchema.nullable().optional(),
+  userAgent: XtreamUserAgentSchema.nullable().optional(),
+  streamFormat: XtreamStreamFormatSchema.optional(),
 });
 
 const LiveChannelSchema = z.object({
@@ -118,6 +183,8 @@ const LiveChannelSchema = z.object({
   hasLogo: z.boolean(),
   isFavourite: z.boolean(),
   isEmbedded: z.boolean().default(false),
+  isAdult: z.boolean().default(false),
+  archiveDays: z.number().int().positive().nullable().default(null),
 });
 
 const LiveProgrammeSchema = z.object({
@@ -138,6 +205,28 @@ const LiveGuideSchema = z.object({
 
 const LiveSourcesSchema = z.object({ sources: z.array(LiveSourceSchema) });
 
+const LiveRecordingSchema = z.object({
+  startsAt: z.string().datetime(),
+  endsAt: z.string().datetime(),
+  title: z.string(),
+  description: z.string().nullable(),
+});
+
+const LiveRecordingsSchema = z.object({ recordings: z.array(LiveRecordingSchema) });
+
+const LiveLeavingSchema = z.object({
+  channelId: z.string().uuid(),
+  startsAt: z.string().datetime().optional(),
+  endsAt: z.string().datetime().optional(),
+});
+
+const LiveWatchAskSchema = z.object({ leaving: LiveLeavingSchema.nullable().default(null) });
+
+const LiveRecordingAskSchema = LiveWatchAskSchema.extend({
+  startsAt: z.string().datetime(),
+  endsAt: z.string().datetime(),
+});
+
 const LiveStreamSchema = z.union([
   z.object({ manifestUrl: z.string() }),
   z.object({ embedUrl: z.string() }),
@@ -146,24 +235,38 @@ const LiveStreamSchema = z.union([
 type LiveSourceKind = z.infer<typeof LiveSourceKindSchema>;
 type LiveHealth = z.infer<typeof LiveHealthSchema>;
 type LiveSource = z.infer<typeof LiveSourceSchema>;
+type XtreamStreamFormat = z.infer<typeof XtreamStreamFormatSchema>;
 type NewLiveSource = z.infer<typeof NewLiveSourceSchema>;
 type LiveChannel = z.infer<typeof LiveChannelSchema>;
 type LiveProgramme = z.infer<typeof LiveProgrammeSchema>;
 type LiveGuide = z.infer<typeof LiveGuideSchema>;
 type LiveStream = z.infer<typeof LiveStreamSchema>;
+type LiveRecording = z.infer<typeof LiveRecordingSchema>;
+type LiveLeaving = z.infer<typeof LiveLeavingSchema>;
 
 type LiveSourceChange = z.infer<typeof LiveSourceChangeSchema>;
+type XtreamAccount = z.infer<typeof XtreamAccountSchema>;
+type XtreamCategories = z.infer<typeof XtreamCategoriesSchema>;
+type XtreamCategory = z.infer<typeof XtreamCategorySchema>;
+type XtreamLogin = z.infer<typeof XtreamLoginSchema>;
 
 export type {
   LiveSourceChange,
   LiveChannel,
   LiveGuide,
   LiveHealth,
+  LiveLeaving,
   LiveProgramme,
+  LiveRecording,
   LiveSource,
   LiveSourceKind,
   LiveStream,
   NewLiveSource,
+  XtreamAccount,
+  XtreamCategories,
+  XtreamCategory,
+  XtreamLogin,
+  XtreamStreamFormat,
 };
 
 export {
@@ -177,11 +280,23 @@ export {
   LiveSourceChangeSchema,
   LiveGuideSchema,
   LiveProgrammeSchema,
+  LiveRecordingAskSchema,
+  LiveRecordingSchema,
+  LiveRecordingsSchema,
   LiveSourceKindSchema,
+  LiveWatchAskSchema,
   LiveSourceSchema,
   LiveSourcesSchema,
   LiveStreamSchema,
   MOST_PLAYLIST_BYTES,
   NewLiveSourceSchema,
   PageAddressSchema,
+  XTREAM_STATUSES,
+  XtreamAccountSchema,
+  XtreamCategoriesSchema,
+  XtreamCategoryIdsSchema,
+  XtreamLoginSchema,
+  XTREAM_STREAM_FORMATS,
+  XtreamStreamFormatSchema,
+  XtreamUserAgentSchema,
 };

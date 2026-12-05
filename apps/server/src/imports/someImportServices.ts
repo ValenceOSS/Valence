@@ -59,7 +59,11 @@ const libraryOf = (row: typeof libraryTable.$inferSelect): Library => ({
   id: row.id,
   name: row.name,
   kind:
-    row.kind === 'shows' || row.kind === 'anime' || row.kind === 'music' || row.kind === 'books'
+    row.kind === 'shows' ||
+    row.kind === 'anime' ||
+    row.kind === 'music' ||
+    row.kind === 'books' ||
+    row.kind === 'audiobooks'
       ? row.kind
       : 'movies',
   path: row.path,
@@ -179,6 +183,7 @@ const someImportServices = (
           discordPresence: DEFAULT_DISCORD_PRESENCE,
           prefersBestCopy: false,
           showsSeasonalRows: true,
+          skipsIntros: false,
           language: null,
           isOwner: true,
           hasPin: false,

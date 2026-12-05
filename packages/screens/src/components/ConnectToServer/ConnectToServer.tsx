@@ -1,16 +1,32 @@
 import { useState } from 'react';
 import { useUnderTheWindowBar } from '@ValenceScreens/desktop/useUnderTheWindowBar';
-import { motion, useReducedMotionConfig } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { Button } from '@ValenceUI/Button';
+import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
+import { Icon } from '@ValenceUI/Icon';
+import { Plus } from '@keyline-icons/react';
 import { TextField } from '@ValenceUI/TextField';
 import { Logo } from '@ValenceUI/Logo';
 import { MoodBackground } from '@ValenceUI/MoodBackground';
-import { revealVariants, revealTransition, staggerVariants } from '@ValenceUI/animations/reveal';
+import {
+  easeOut,
+  revealVariants,
+  revealTransition,
+  spring,
+  staggerVariants,
+} from '@ValenceUI/animations/reveal';
 import { readServerAddress } from '@ValenceClient/session/readServerAddress';
 import { reachServer } from './reachServer';
 import { ServerChoices } from './components/ServerChoices/ServerChoices';
 import type { ConnectToServerProps } from './ConnectToServer.types';
 import { say } from '@ValenceI18n/say';
+import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
+import { readServerBrand } from '@ValenceClient/session/readServerBrand';
+import { useServerBrands } from '@ValenceClient/session/useServerBrands';
+import { useServerBackdrops } from '@ValenceClient/session/useServerBackdrops';
+import type { ServerChoice } from './components/ServerChoices/ServerChoices.types';
+
+const LEAVES_MS = 120;
 
 /**
  * An address as somebody would say it, without the part a browser adds for them.
@@ -18,6 +34,7 @@ import { say } from '@ValenceI18n/say';
  * @param address - The address.
  * @returns It, less its scheme.
  */
+
 const withoutScheme = (address: string): string => address.replace(/^https?:\/\//u, '');
 
 /**
@@ -43,13 +60,21 @@ const withoutScheme = (address: string): string => address.replace(/^https?:\/\/
  * while watching another — so it is offered rather than assumed, and the box is still there for
  * anybody whose Valence is somewhere else.
  *
- * So is a server another machine on the network announced, under its own heading and by the name it
- * announced, since somebody choosing between the one on this machine and the one across the room
- * wants to know which is which. Both have answered before being offered, so pressing one connects.
+ * So is a server another machine on the network announced, by the name it announced, in the same
+ * list after the ones on this machine, since this machine is on the network too and somebody choosing
+ * wants one place to look. Both have answered before being offered, so pressing one connects.
+ *
+ * Found servers sit on one side and those used before on the other, split by a rule; where there
+ * is only one of them, it is a single column with no rule.
  *
  * So, too, is one this client was pointed at before, since typing an address twice is typing it once
  * too many. Those have not necessarily answered lately, so pressing one tries it the way the box
  * would, and says so where it no longer answers. One already offered as found is not offered again.
+ * Each server's choice carries the picture behind its sign-in screen, blurred, where it has one.
+ *
+ * Where there are servers to choose from, the box to type an address waits behind Another address,
+ * since most people pick one; where there are none, or an address is already in the box or did not
+ * answer, the box is shown as it is.
  *
  * The foot names this build, where the client has one, for whoever is about to report that something
  * here did not work.
@@ -61,6 +86,9 @@ const withoutScheme = (address: string): string => address.replace(/^https?:\/\/
  * @param found - Servers already found on this machine, which have answered before being offered.
  * @param nearby - Servers heard on the network, which have answered before being offered.
  * @param recent - Servers this client was pointed at before, the latest first.
+ * @param readBrand - How each server listed is asked for its name and logo, which a client that
+ *   cannot ask another server from the page replaces.
+ * @param readBackdrop - How the picture behind a server's sign-in screen is found, likewise.
  * @param build - What this build is, in the one line a bug report wants.
  */
 const ConnectToServer = ({
@@ -71,6 +99,8 @@ const ConnectToServer = ({
   found = [],
   nearby = [],
   recent = [],
+  readBrand = readServerBrand,
+  readBackdrop,
   build = null,
 }: ConnectToServerProps) => {
   useUnderTheWindowBar();
@@ -82,9 +112,12 @@ const ConnectToServer = ({
       : say('screens.connectToServer.valenceAtCouldNotReachCouldNotBe', { couldNotReach }),
   );
   const [asking, setAsking] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
   const prefersReducedMotion = useReducedMotionConfig();
 
   const arrives = revealTransition(prefersReducedMotion);
+  const swaps = prefersReducedMotion === true ? { duration: 0 } : spring;
+  const leaves = { duration: prefersReducedMotion === true ? 0 : LEAVES_MS / 1000, ease: easeOut };
 
   const tryAddress = async (address: string) => {
     setProblem(null);
@@ -95,6 +128,7 @@ const ConnectToServer = ({
     setAsking(false);
 
     if (!answered) {
+      setIsTyping(true);
       setProblem(say('common.nothingAnsweredAtAddressCheckThe', { address }));
 
       return;
@@ -116,6 +150,39 @@ const ConnectToServer = ({
   };
 
   const offered = new Set([...found, ...nearby.map((one) => one.address)]);
+  const usedBefore = recent.filter((address) => !offered.has(address));
+  const hasChoices = offered.size > 0 || usedBefore.length > 0;
+  const isFoundOffered = offered.size > 0;
+  const { names, brands } = useServerBrands([...offered, ...usedBefore], readBrand);
+  const backdrops = useServerBackdrops([...offered, ...usedBefore], readBackdrop);
+
+  /**
+   * A server as it is offered: called by its brand, or by its address until it answers.
+   *
+   * @param address - Where it is.
+   * @param name - What it is called, where that is known already.
+   * @returns The choice.
+   */
+  const choiceOf = (address: string, name?: string | null): ServerChoice => {
+    const brand = brands.get(address);
+    const called = name === undefined ? brand?.name : name;
+    const isKnown = name !== undefined || brand !== undefined;
+
+    return isKnown
+      ? {
+          address,
+          label: called ?? say('common.valence'),
+          detail: withoutScheme(address),
+          logo: brand?.logo ?? null,
+          backdrop: backdrops.get(address) ?? null,
+        }
+      : {
+          address,
+          label: withoutScheme(address),
+          logo: null,
+          backdrop: backdrops.get(address) ?? null,
+        };
+  };
 
   return (
     <main className="relative flex min-h-svh flex-col items-center justify-center gap-8 overflow-y-auto px-6 pb-28 pt-16">
@@ -125,7 +192,7 @@ const ConnectToServer = ({
         variants={staggerVariants}
         initial="hidden"
         animate="shown"
-        className="flex w-full max-w-xl flex-col items-center gap-8"
+        className="flex w-full max-w-4xl flex-col items-center gap-8"
       >
         <motion.span variants={revealVariants(prefersReducedMotion)} transition={arrives}>
           <Logo size={44} hasEdge isAnimated label={say('common.valence')} />
@@ -139,66 +206,116 @@ const ConnectToServer = ({
           <h1 className="text-balance text-[clamp(1.75rem,5vw,3rem)] font-semibold leading-tight tracking-[-0.04em] text-text">
             {say('common.whichValenceIsYours')}
           </h1>
-
-          <p className="text-sm text-text-muted">
-            {say('screens.connectToServer.theAddressYouWouldOpenIn')}
-          </p>
         </motion.div>
 
-        <ServerChoices
-          title={say('screens.connectToServer.foundOnThisMachine')}
-          choices={found.map((address) => ({ address, label: withoutScheme(address) }))}
-          onChoose={onConnected}
-          isDisabled={asking}
-        />
+        <div className="flex w-full flex-col items-center gap-8 md:flex-row md:items-stretch md:justify-center md:gap-10">
+          {isFoundOffered ? (
+            <div className="flex w-full max-w-sm flex-col gap-6">
+              <ServerChoices
+                title={say('common.foundOnYourNetwork')}
+                choices={[
+                  ...found.map((address) => choiceOf(address)),
+                  ...nearby.map((one) =>
+                    choiceOf(one.address, nameWithoutItsPort(one.name, one.address)),
+                  ),
+                ]}
+                onChoose={onConnected}
+                isDisabled={asking}
+              />
+            </div>
+          ) : null}
 
-        <ServerChoices
-          title={say('common.foundOnYourNetwork')}
-          choices={nearby.map((one) => ({
-            address: one.address,
-            label: one.name,
-            detail: withoutScheme(one.address),
-          }))}
-          onChoose={onConnected}
-          isDisabled={asking}
-        />
+          {isFoundOffered && usedBefore.length > 0 ? (
+            <div
+              role="separator"
+              aria-orientation="vertical"
+              className="hidden w-px shrink-0 bg-[var(--surface-line)] md:block"
+            />
+          ) : null}
 
-        <ServerChoices
-          title={say('common.recentlyUsed')}
-          choices={recent
-            .filter((address) => !offered.has(address))
-            .map((address) => ({ address, label: withoutScheme(address) }))}
-          onChoose={(address) => {
-            setTyped(address);
-            void tryAddress(address);
-          }}
-          isDisabled={asking}
-        />
+          {usedBefore.length > 0 ? (
+            <div className="flex w-full max-w-sm flex-col gap-6">
+              <ServerChoices
+                title={say('common.recentlyUsed')}
+                choices={usedBefore.map((address) =>
+                  choiceOf(address, names.has(address) ? (names.get(address) ?? null) : undefined),
+                )}
+                onChoose={(address) => {
+                  setTyped(address);
+                  void tryAddress(address);
+                }}
+                isDisabled={asking}
+              />
+            </div>
+          ) : null}
+        </div>
 
-        <motion.form
-          noValidate
+        <motion.div
           variants={revealVariants(prefersReducedMotion)}
           transition={arrives}
-          className="flex w-full max-w-sm flex-col gap-4"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void connect();
-          }}
+          className="w-full max-w-sm"
         >
-          <TextField
-            label={say('common.serverAddress')}
-            value={typed}
-            onValueChange={setTyped}
-            placeholder="valence.example.com"
-            size="lg"
-            hasFocusOnMount
-            {...(problem === null ? {} : { error: problem })}
-          />
+          <AnimatedHeight>
+            <AnimatePresence mode="wait" initial={false}>
+              {isTyping || !hasChoices || typed !== '' || problem !== null ? (
+                <motion.form
+                  key="box"
+                  noValidate
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, transition: leaves }}
+                  transition={swaps}
+                  className="flex w-full flex-col gap-4"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void connect();
+                  }}
+                >
+                  <TextField
+                    label={say('common.serverAddress')}
+                    value={typed}
+                    onValueChange={(value) => {
+                      setTyped(value);
+                      setIsTyping(true);
+                    }}
+                    placeholder="valence.example.com"
+                    size="lg"
+                    hasFocusOnMount
+                    description={say('common.theAddressYouWouldOpenIn')}
+                    descriptionPlacement="below"
+                    {...(problem === null ? {} : { error: problem })}
+                  />
 
-          <Button type="submit" variant="glossy" size="lg" isLoading={asking}>
-            {asking ? say('screens.connectToServer.lookingForIt') : say('common.connect')}
-          </Button>
-        </motion.form>
+                  <Button type="submit" variant="glossy" size="lg" isLoading={asking}>
+                    {asking ? say('screens.connectToServer.lookingForIt') : say('common.connect')}
+                  </Button>
+                </motion.form>
+              ) : (
+                <motion.div
+                  key="another"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0, scale: 0.97, transition: leaves }}
+                  transition={swaps}
+                  className="w-full"
+                >
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="lg"
+                    className="w-full justify-center"
+                    onClick={() => {
+                      setIsTyping(true);
+                    }}
+                  >
+                    {say('common.anotherAddress')}
+                    <Icon of={Plus} />
+                  </Button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </AnimatedHeight>
+        </motion.div>
       </motion.div>
 
       <p className="absolute inset-x-6 bottom-8 truncate text-center text-xs text-text-muted/60">

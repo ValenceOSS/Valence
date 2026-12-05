@@ -1,0 +1,1 @@
+ALTER TABLE `viewer_profile` ADD `skipsIntros` boolean DEFAULT false NOT NULL;

@@ -22,7 +22,7 @@ import {
   or,
   sql,
 } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
+import type { Column, SQL } from 'drizzle-orm';
 import {
   favourite,
   favouriteArtist,
@@ -53,6 +53,7 @@ import { parseLyrics } from './parseLyrics';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type { MusicAlbum, MusicArtist, MusicTrack } from '@ValenceContracts/schemas/Music';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import type { MusicSongsQuery } from '@ValenceContracts/schemas/MusicSongs';
 import type { AlbumOrder, GenreCount, MusicService } from './MusicService';
 import { loudnessOfRow } from '@ValenceServer/music/loudnessOfRow';
 import type { LoudnessColumns } from '@ValenceServer/music/loudnessOfRow';
@@ -495,6 +496,37 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
       };
     },
 
+    readArtistLinks: async (viewer, artistId) => {
+      const [artist] = await db
+        .select({ name: musicArtist.name, musicBrainzId: musicArtist.musicbrainzId })
+        .from(musicArtist)
+        .where(eq(musicArtist.id, artistId))
+        .limit(1);
+
+      if (artist === undefined) {
+        return null;
+      }
+
+      const albums = await db
+        .select({
+          id: musicAlbum.id,
+          title: musicAlbum.title,
+          releaseGroupId: musicAlbum.releaseGroupMusicbrainzId,
+        })
+        .from(musicAlbum)
+        .innerJoin(library, eq(library.id, musicAlbum.libraryId))
+        .where(
+          and(
+            eq(musicAlbum.artistId, artistId),
+            librariesVisibleToViewer(db, viewer),
+            eq(library.kind, 'music'),
+            albumHasVisibleTrack(viewer),
+          ),
+        );
+
+      return albums.length === 0 ? null : { ...artist, albums };
+    },
+
     readArtist: async (viewer, artistId) => {
       const [artist] = await artistsWhere(viewer, eq(musicArtist.id, artistId), [], 1);
 
@@ -595,6 +627,86 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
       );
     },
 
+    listSongs: async (viewer, query) => {
+      const profileId = profileOf(viewer);
+      const typed = query.q ?? '';
+      const like = typed === '' ? null : `%${likeLiterally(typed)}%`;
+      const named = jsonTextElements(musicAlbum.genres, 'genre');
+      const condition = and(
+        like === null
+          ? undefined
+          : or(
+              containsInsensitively(mediaItem.title, like),
+              containsInsensitively(musicAlbum.title, like),
+              exists(
+                db
+                  .select({ one: sql`1` })
+                  .from(musicTrackArtist)
+                  .innerJoin(musicArtist, eq(musicArtist.id, musicTrackArtist.artistId))
+                  .where(
+                    and(
+                      eq(musicTrackArtist.mediaItemId, mediaItem.id),
+                      containsInsensitively(musicArtist.name, like),
+                    ),
+                  ),
+              ),
+            ),
+        query.genre === undefined
+          ? undefined
+          : sql`(select count(*) from ${named.rows} where ${named.value} = ${query.genre}) > 0`,
+        query.liked === true
+          ? profileId === null
+            ? sql`1 = 0`
+            : isLikedBy(db, profileId)
+          : undefined,
+        query.quality === undefined
+          ? undefined
+          : eq(musicTrack.isLossless, query.quality === 'lossless'),
+      );
+      const sortedBy: Record<MusicSongsQuery['sort'], SQL | Column> = {
+        title: sql`lower(coalesce(${mediaItem.sortTitle}, ${mediaItem.title}))`,
+        artist: sql`(select ${musicArtist.nameKey} from ${musicArtist} where ${musicArtist.id} = ${musicAlbum.artistId})`,
+        album: musicAlbum.titleKey,
+        year: musicAlbum.year,
+        added: mediaItem.addedAt,
+        length: mediaItem.durationSeconds,
+        plays:
+          profileId === null
+            ? sql`0`
+            : sql`(select count(*) from ${musicPlay} where ${musicPlay.trackId} = ${mediaItem.id} and ${musicPlay.profileId} = ${profileId})`,
+      };
+      const [tracks, totals] = await Promise.all([
+        tracksWhere(
+          viewer,
+          condition,
+          [
+            nullsLast(sortedBy[query.sort], query.order),
+            asc(musicAlbum.titleKey),
+            ...inAlbumOrder,
+            asc(mediaItem.id),
+          ],
+          query.limit,
+          query.offset,
+        ),
+        db
+          .select({
+            total: count(),
+            seconds: sql<number>`coalesce(sum(${mediaItem.durationSeconds}), 0)`.mapWith(Number),
+          })
+          .from(musicTrack)
+          .innerJoin(mediaItem, eq(mediaItem.id, musicTrack.mediaItemId))
+          .innerJoin(musicAlbum, eq(musicAlbum.id, musicTrack.albumId))
+          .innerJoin(library, eq(library.id, mediaItem.libraryId))
+          .where(and(condition, trackVisible(viewer))),
+      ]);
+
+      return {
+        tracks,
+        total: totals[0]?.total ?? 0,
+        totalSeconds: totals[0]?.seconds ?? 0,
+      };
+    },
+
     listGenres: async (viewer) => {
       const genre = jsonTextElements(musicAlbum.genres, 'genre');
       const rows = await db
@@ -634,6 +746,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
       const songs = await db
         .select({
           id: mediaItem.id,
+          title: mediaItem.title,
           albumId: musicTrack.albumId,
           hasArtwork: truth(sql`${musicAlbum.artworkPath} is not null`),
           year: musicAlbum.year,
@@ -669,6 +782,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         await turn();
         catalogue.push({
           id: song.id,
+          title: song.title,
           albumId: song.albumId,
           hasArtwork: song.hasArtwork,
           year: song.year,

@@ -4,7 +4,13 @@ type MusicView =
   | { kind: 'artist'; id: string }
   | { kind: 'playlist'; id: string; isRequestingMissing?: boolean }
   | { kind: 'liked' }
-  | { kind: 'mix'; id: string }
+  | { kind: 'songs' }
+  | { kind: 'audiobooks' }
+  | { kind: 'radio' }
+  | { kind: 'podcasts' }
+  | { kind: 'podcast'; id: string }
+  | { kind: 'chart'; chart: 'album' | 'artist' }
+  | { kind: 'mix'; id: string; isRequestingMissing?: boolean }
   | { kind: 'albums' }
   | { kind: 'compilations' }
   | { kind: 'artists' }
@@ -38,6 +44,10 @@ const readMusicView = (listen: string | null): MusicView => {
 
   if (
     kind === 'liked' ||
+    kind === 'songs' ||
+    kind === 'audiobooks' ||
+    kind === 'radio' ||
+    kind === 'podcasts' ||
     kind === 'lyrics' ||
     kind === 'albums' ||
     kind === 'compilations' ||
@@ -51,12 +61,20 @@ const readMusicView = (listen: string | null): MusicView => {
     return { kind: 'search', query: rest };
   }
 
-  if (kind === 'playlist' && rest.endsWith(REQUESTING) && rest !== REQUESTING) {
+  if (kind === 'chart' && (rest === 'album' || rest === 'artist')) {
+    return { kind, chart: rest };
+  }
+
+  if ((kind === 'playlist' || kind === 'mix') && rest.endsWith(REQUESTING) && rest !== REQUESTING) {
     return { kind, id: rest.slice(0, -REQUESTING.length), isRequestingMissing: true };
   }
 
   if (
-    (kind === 'album' || kind === 'artist' || kind === 'playlist' || kind === 'mix') &&
+    (kind === 'album' ||
+      kind === 'artist' ||
+      kind === 'playlist' ||
+      kind === 'mix' ||
+      kind === 'podcast') &&
     rest !== ''
   ) {
     return { kind, id: rest };
@@ -78,6 +96,10 @@ const writeMusicView = (view: MusicView): string | null => {
 
   if (
     view.kind === 'liked' ||
+    view.kind === 'songs' ||
+    view.kind === 'audiobooks' ||
+    view.kind === 'radio' ||
+    view.kind === 'podcasts' ||
     view.kind === 'lyrics' ||
     view.kind === 'albums' ||
     view.kind === 'compilations' ||
@@ -91,8 +113,12 @@ const writeMusicView = (view: MusicView): string | null => {
     return `search:${view.query}`;
   }
 
-  if (view.kind === 'playlist' && view.isRequestingMissing === true) {
-    return `playlist:${view.id}${REQUESTING}`;
+  if (view.kind === 'chart') {
+    return `chart:${view.chart}`;
+  }
+
+  if ((view.kind === 'playlist' || view.kind === 'mix') && view.isRequestingMissing === true) {
+    return `${view.kind}:${view.id}${REQUESTING}`;
   }
 
   return `${view.kind}:${view.id}`;

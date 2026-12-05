@@ -34,8 +34,6 @@ import type { ListeningPanel } from '@ValenceClient/books/listeningChoices';
 import type { TheListeningPlayerProps } from './TheListeningPlayer.types';
 import { say } from '@ValenceI18n/say';
 
-const TALL = 1.5;
-
 const styles = StyleSheet.create({
   controls: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
   cover: {
@@ -61,7 +59,7 @@ const styles = StyleSheet.create({
 });
 
 /**
- * The whole audiobook player, laid out as Apple Books lays its own: the book's cover large, the
+ * The whole audiobook player, laid out as the music player is: the book's square cover large, the
  * chapter playing, the book and who wrote it, and at the foot where the chapter has got to and how
  * long is left of the book, the buttons — the chapter before, fifteen seconds back, play, thirty
  * on, the next chapter — the phone's own volume slider, and ways to change the speed, set a sleep
@@ -83,7 +81,7 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
   const lights = usePictureLights(
     book?.hasCover === true ? onThisServer(bookCoverUrl(book.id, 'small')) : null,
   );
-  const high = Math.max(Math.min((width - SCREEN_EDGE * 2) * TALL, topHigh - 90), 0);
+  const high = Math.max(Math.min(width - SCREEN_EDGE * 2, topHigh - 90), 0);
 
   if (book === null) {
     return (
@@ -111,10 +109,10 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
           <View
             style={[
               styles.floating,
-              { backgroundColor: colours.surfaceRaised, height: high, width: high / TALL },
+              { backgroundColor: colours.surfaceRaised, height: high, width: high },
             ]}
           >
-            <View style={[styles.cover, { height: high, width: high / TALL }]}>
+            <View style={[styles.cover, { height: high, width: high }]}>
               {cover === null ? (
                 <Icon of={BookOpen} size={64} colour={colours.textMuted} />
               ) : (

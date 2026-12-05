@@ -7,6 +7,7 @@ import { Image } from 'expo-image';
 import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { fetchSession, signOut } from '@ValenceClient/session/auth';
+import { stopWakingThisPhone } from '@ValenceMobile/push/stopWakingThisPhone';
 import {
   fetchItemsAcross,
   fetchLibraries,
@@ -41,6 +42,7 @@ import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFon
 jest.mock('@ValenceClient/session/auth');
 jest.mock('@ValenceMobile/platform/scanACode', () => ({ scanACode: jest.fn() }));
 jest.mock('@ValenceMobile/push/useNotificationTaps', () => ({ useNotificationTaps: jest.fn() }));
+jest.mock('@ValenceMobile/push/stopWakingThisPhone');
 jest.mock('@ValenceMobile/components/ATelevisionToSignIn/ATelevisionToSignIn', () => ({
   ATelevisionToSignIn: ({ code, askedFrom }: { code: string; askedFrom: string | null }) =>
     mockCreateElement(mockText, null, `Signing in ${code} from ${askedFrom ?? 'nowhere'}`),
@@ -136,6 +138,7 @@ const around = (children: ReactNode) => (
 
 beforeEach(() => {
   installPlatform(aFakePlatform({ serverAddress: () => 'http://one.local:8420' }));
+  jest.mocked(stopWakingThisPhone).mockReset().mockResolvedValue(undefined);
   jest.mocked(signOut).mockReset().mockResolvedValue(true);
   jest.mocked(fetchSession).mockReset().mockResolvedValue(A_SESSION);
   jest.mocked(fetchLibraries).mockReset().mockResolvedValue([]);
@@ -196,6 +199,107 @@ describe('SignedIn', () => {
       expect(signOut).toHaveBeenCalled();
       expect(onOut).toHaveBeenCalled();
     });
+  });
+
+  it('signs out before pointing the phone at a different server', async () => {
+    const onElsewhere = jest.fn();
+    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={onElsewhere} />));
+
+    await userEvent.press(await drawn.findByText('Account'));
+    await userEvent.press(await drawn.findByText('Use a different server'));
+
+    await waitFor(() => {
+      expect(onElsewhere).toHaveBeenCalled();
+    });
+    expect(signOut).toHaveBeenCalled();
+  });
+
+  it('points the phone at a different server even where the one it leaves cannot be reached', async () => {
+    jest.mocked(signOut).mockRejectedValue(new Error('unreachable'));
+    const onElsewhere = jest.fn();
+    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={onElsewhere} />));
+
+    await userEvent.press(await drawn.findByText('Account'));
+    await userEvent.press(await drawn.findByText('Use a different server'));
+
+    await waitFor(() => {
+      expect(onElsewhere).toHaveBeenCalled();
+    });
+  });
+
+  it('points the phone at a different server once however often it is pressed', async () => {
+    let signedOut: (done: boolean) => void = () => undefined;
+    jest.mocked(signOut).mockReturnValue(
+      new Promise((resolve) => {
+        signedOut = resolve;
+      }),
+    );
+    const onElsewhere = jest.fn();
+    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={onElsewhere} />));
+
+    await userEvent.press(await drawn.findByText('Account'));
+    await userEvent.press(await drawn.findByText('Use a different server'));
+    await userEvent.press(await drawn.findByText('Use a different server'));
+    signedOut(true);
+
+    await waitFor(() => {
+      expect(onElsewhere).toHaveBeenCalledTimes(1);
+    });
+    expect(signOut).toHaveBeenCalledTimes(1);
+  });
+
+  it('points the phone at a different server after a few seconds where the one it leaves does not answer', async () => {
+    jest.mocked(signOut).mockReturnValue(new Promise(() => undefined));
+    const onElsewhere = jest.fn();
+    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={onElsewhere} />));
+
+    await userEvent.press(await drawn.findByText('Account'));
+    jest.useFakeTimers();
+    await userEvent.press(await drawn.findByText('Use a different server'));
+
+    expect(onElsewhere).not.toHaveBeenCalled();
+
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(4000);
+    });
+    jest.useRealTimers();
+
+    await waitFor(() => {
+      expect(onElsewhere).toHaveBeenCalled();
+    });
+  });
+
+  it('never signs out of the server chosen next where leaving the last took too long', async () => {
+    let woken: () => void = () => undefined;
+    jest.mocked(stopWakingThisPhone).mockReturnValue(
+      new Promise((resolve) => {
+        woken = resolve;
+      }),
+    );
+    let current = 'http://one.local:8420';
+    installPlatform(aFakePlatform({ serverAddress: () => current }));
+    const onElsewhere = jest.fn();
+    const drawn = await render(around(<SignedIn onOut={jest.fn()} onElsewhere={onElsewhere} />));
+
+    await userEvent.press(await drawn.findByText('Account'));
+    jest.useFakeTimers();
+    await userEvent.press(await drawn.findByText('Use a different server'));
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(4000);
+    });
+    jest.useRealTimers();
+
+    await waitFor(() => {
+      expect(onElsewhere).toHaveBeenCalled();
+    });
+
+    current = 'http://two.local:8420';
+    await act(async () => {
+      woken();
+      await Promise.resolve();
+    });
+
+    expect(signOut).not.toHaveBeenCalled();
   });
 
   it('forgets the pictures it kept before saying somebody has signed out', async () => {

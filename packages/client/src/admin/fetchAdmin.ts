@@ -66,6 +66,9 @@ const AdminOverviewSchema = z.object({
     hasAudioDbKey: z.boolean().default(false),
     hasOmdbKey: z.boolean().default(false),
     hasFanartKey: z.boolean().default(false),
+    hasLastFmKey: z.boolean().optional(),
+    hasYouTubeKey: z.boolean().optional(),
+    hasHardcoverKey: z.boolean().optional(),
     trustedOrigins: z.array(z.string()),
     configuredOrigins: z.array(z.string()).default([]),
     cookieSecure: z.boolean(),
@@ -79,6 +82,7 @@ const AdminOverviewSchema = z.object({
     allowedApps: AllowedAppsSchema.optional(),
     fetchesCatalogueTrailers: z.boolean().default(false),
     playsCatalogueTrailers: z.boolean().default(false),
+    showsCalendar: z.boolean().optional(),
     usesShortSegments: z.boolean().default(true),
     playsEpisodesGapless: z.boolean().default(true),
     fetchesMusicDetails: z.boolean().default(false),
@@ -999,6 +1003,24 @@ const saveFetchesCatalogueTrailers = async (
 };
 
 /**
+ * Sets whether the Calendar is offered beside Discover, for those who may ask for titles. Off by
+ * default.
+ *
+ * @param showsCalendar - Whether to offer it.
+ * @returns Whether the setting was written.
+ */
+const saveShowsCalendar = async (showsCalendar: boolean): Promise<boolean> => {
+  const response = await fetch('/api/admin/settings', {
+    method: 'PATCH',
+    credentials: 'same-origin',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ showsCalendar }),
+  }).catch(() => null);
+
+  return response !== null && response.ok;
+};
+
+/**
  * Sets whether a film or programme somebody may ask for plays its trailer silently behind the top
  * of its page, streamed from YouTube through the server.
  *
@@ -1401,6 +1423,59 @@ const saveCatalogueKey = async (catalogueApiKey: string): Promise<boolean> => {
 };
 
 /**
+ * Saves the Last.fm key artists like the ones somebody plays are found with. Without one Deezer is
+ * asked instead.
+ *
+ * @param lastFmKey - The key.
+ * @returns Whether it was written.
+ */
+const saveLastFmKey = async (lastFmKey: string): Promise<boolean> => {
+  const response = await fetch('/api/admin/settings', {
+    method: 'PATCH',
+    credentials: 'same-origin',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ lastFmKey }),
+  }).catch(() => null);
+
+  return response !== null && response.ok;
+};
+
+/**
+ * Saves the YouTube Data API key public YouTube and YouTube Music playlists are imported with.
+ *
+ * @param youTubeKey - The key.
+ * @returns Whether it was written.
+ */
+const saveYouTubeKey = async (youTubeKey: string): Promise<boolean> => {
+  const response = await fetch('/api/admin/settings', {
+    method: 'PATCH',
+    credentials: 'same-origin',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ youTubeKey }),
+  }).catch(() => null);
+
+  return response !== null && response.ok;
+};
+
+/**
+ * Saves the Hardcover key the audiobooks people are reading now are found with. Without one, Audible's
+ * best sellers are shown instead.
+ *
+ * @param hardcoverKey - The key.
+ * @returns Whether it was written.
+ */
+const saveHardcoverKey = async (hardcoverKey: string): Promise<boolean> => {
+  const response = await fetch('/api/admin/settings', {
+    method: 'PATCH',
+    credentials: 'same-origin',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ hardcoverKey }),
+  }).catch(() => null);
+
+  return response !== null && response.ok;
+};
+
+/**
  * Saves the TheAudioDB key music is looked up with, in place of the free one, which answers with
  * only a single music video for each artist.
  *
@@ -1470,6 +1545,7 @@ export {
   saveShowsProfilesBeforeSignIn,
   saveFetchesCatalogueTrailers,
   savePlaysCatalogueTrailers,
+  saveShowsCalendar,
   saveHiddenAlerts,
   saveUsesShortSegments,
   savePlaysEpisodesGapless,
@@ -1480,6 +1556,7 @@ export {
   saveControlsConnectedApps,
   saveRequestReleaseTypes,
   saveAudioDbKey,
+  saveLastFmKey,
   saveOmdbKey,
   saveSplashscreen,
   removeSplashscreen,
@@ -1503,4 +1580,6 @@ export {
   addJobTrigger,
   removeJobTrigger,
   measureStorage,
+  saveYouTubeKey,
+  saveHardcoverKey,
 };

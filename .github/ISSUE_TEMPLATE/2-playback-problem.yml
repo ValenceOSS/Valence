@@ -1,0 +1,78 @@
+name: Playback problem
+description: A film, episode, song or stream won't play, stutters, or looks or sounds wrong.
+title: '[Playback]: '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Playback problems depend on the file, the device and the server's hardware. The more of the below you can fill in, the faster we can find it.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: For example — it won't start, it buffers, the picture is washed out, there's no sound, subtitles are missing.
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: What were you watching or listening on?
+      options:
+        - Web app
+        - Desktop app
+        - Phone app (iPhone)
+        - Phone app (Android)
+        - TV app (Apple TV)
+        - TV app (Android TV)
+        - Casting (Chromecast or AirPlay)
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser or OS
+      placeholder: e.g. Safari 19 on macOS, Apple TV 4K (3rd gen)
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: About the file
+      description: |
+        The container, video and audio codecs, resolution, and whether it's HDR or Dolby Vision. **Stats for nerds**, in the player's settings menu, shows most of this. Output from `ffprobe` or MediaInfo is even better.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: transcoding
+    attributes:
+      label: Was it playing directly or being converted?
+      description: Shown in **Stats for nerds**, in the player's settings menu.
+      options:
+        - Direct play
+        - Direct stream (remux)
+        - Transcoding
+        - I don't know
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Server hardware acceleration
+      description: The GPU and driver version, if Valence uses one to transcode.
+      placeholder: e.g. NVIDIA RTX 3060, driver 565.57 / Intel Quick Sync (N100) / none
+  - type: input
+    id: version
+    attributes:
+      label: Valence version
+      description: Shown at the bottom of your account menu.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The server log around the moment it went wrong, and the transcoder log if there is one. Please remove anything private first.
+      render: shell

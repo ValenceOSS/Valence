@@ -444,10 +444,24 @@ type Transcoder = {
   readSessionFile: (sessionId: string, name: string) => Promise<TranscoderStreamedFile | null>;
   startLive?: (
     address: string,
-    asking: { userAgent: string | null; referrer: string | null; proxy: string | null },
+    asking: {
+      userAgent: string | null;
+      referrer: string | null;
+      proxy: string | null;
+      keepsEverything?: boolean;
+    },
   ) => Promise<string | null>;
-  joinLive?: (address: string) => Promise<LiveJoined | null>;
-  readLiveFile?: (liveId: string, name: string) => Promise<TranscoderStreamedFile | null>;
+  joinLive?: (
+    address: string,
+    roomFor?: number | null,
+    leaving?: string | null,
+    viewer?: string | null,
+  ) => Promise<LiveJoined | null>;
+  readLiveFile?: (
+    liveId: string,
+    name: string,
+    viewer?: string | null,
+  ) => Promise<TranscoderStreamedFile | null>;
   locateSessionFile?: (sessionId: string, name: string) => Promise<LocatedSessionFile | null>;
   readFile: (path: string, range: string | null) => Promise<TranscoderStreamedFile | null>;
   readAudioRendition: (
@@ -821,8 +835,10 @@ const createTranscoderClient = ({
     url: string,
     range: string | null,
     fallbackContentType: string,
+    saying: Record<string, string> = {},
   ): Promise<TranscoderStreamedFile | null> => {
-    const response = await streamFrom(url, range === null ? {} : { headers: { range } });
+    const headers = { ...saying, ...(range === null ? {} : { range }) };
+    const response = await streamFrom(url, Object.keys(headers).length === 0 ? {} : { headers });
 
     if (!response.ok || response.body === null) {
       return null;
@@ -1007,22 +1023,28 @@ const createTranscoderClient = ({
       return read.success ? read.data.id : null;
     },
 
-    joinLive: async (address) => {
+    joinLive: async (address, roomFor = null, leaving = null, viewer = null) => {
       const response = await call2(`${origin}/live/join`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ address }),
+        body: JSON.stringify({
+          address,
+          ...(roomFor === null ? {} : { roomFor }),
+          ...(leaving === null ? {} : { leaving }),
+          ...(viewer === null ? {} : { viewer }),
+        }),
       }).catch(() => null);
       const read = LiveJoinedSchema.safeParse(response?.ok === true ? await response.json() : null);
 
       return read.success ? read.data : null;
     },
 
-    readLiveFile: async (liveId, name) =>
+    readLiveFile: async (liveId, name, viewer = null) =>
       openStream(
         `${origin}/live/${encodeURIComponent(liveId)}/${encodeURIComponent(name)}`,
         null,
         'application/octet-stream',
+        viewer === null ? {} : { 'x-valence-viewer': viewer },
       ),
 
     readSessionFile: async (sessionId, name) =>

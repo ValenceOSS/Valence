@@ -1,6 +1,16 @@
 import type { ListenedView } from '@ValenceTv/music/ListenedView';
 
-type MusicItemKind = 'album' | 'artist' | 'playlist' | 'liked' | 'mix' | 'song';
+type MusicItemKind =
+  | 'album'
+  | 'artist'
+  | 'playlist'
+  | 'liked'
+  | 'mix'
+  | 'song'
+  | 'podcast'
+  | 'episode'
+  | 'station'
+  | 'book';
 
 type MusicItem = {
   kind: MusicItemKind;
@@ -8,7 +18,8 @@ type MusicItem = {
   title: string;
   detail: string;
   art: string | null;
-  view: ListenedView;
+  view: ListenedView | null;
+  act?: () => void;
 };
 
 export type { MusicItem, MusicItemKind };

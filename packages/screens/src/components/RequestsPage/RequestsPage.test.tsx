@@ -130,14 +130,12 @@ describe('RequestsPage', () => {
     ).toBeInTheDocument();
   });
 
-  it('shows music to ask for where the address asks for it', async () => {
+  it('shows Discover where the address asks for music, which is asked for in the music section', async () => {
     window.history.replaceState(null, '', '/requests?view=music');
 
     renderInAShell(<RequestsPage />);
 
-    expect(
-      await screen.findByRole('status', { name: 'Loading music to request' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Walt Disney Pictures' })).toBeInTheDocument();
   });
 
   it('shows books to ask for where the address asks for them', async () => {

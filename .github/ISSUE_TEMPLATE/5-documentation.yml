@@ -1,0 +1,22 @@
+name: Documentation
+description: Something in the docs is wrong, missing or hard to follow.
+title: '[Docs]: '
+labels: ['documentation']
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      description: A link to the page on docs.getvalence.app, if there is one.
+      placeholder: https://docs.getvalence.app/…
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What should it say?
+      description: If you know, tell us. A pull request is welcome too.

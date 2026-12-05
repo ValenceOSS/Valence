@@ -1,3 +1,4 @@
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { WhatsNewInValence } from '@ValenceScreens/components/AdminArea/components/WhatsNewInValence/WhatsNewInValence';
 import { WorkUnderWay } from '@ValenceScreens/components/AdminArea/components/WorkUnderWay/WorkUnderWay';
 import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
@@ -439,7 +440,7 @@ const AdminArea = ({
       cache.invalidateQueries({ queryKey: adminQueries.albums().queryKey }),
       cache.invalidateQueries({
         queryKey: adminQueries.books(
-          libraries.filter((library) => library.kind === 'books').map((library) => library.id),
+          libraries.filter((library) => isBookKind(library.kind)).map((library) => library.id),
         ).queryKey,
       }),
     ]);

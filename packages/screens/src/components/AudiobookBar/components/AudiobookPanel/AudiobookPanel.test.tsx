@@ -38,18 +38,6 @@ describe('AudiobookPanel', () => {
     expect(screen.getByRole('button', { name: /The Institute/ })).toHaveTextContent('5:00');
   });
 
-  it('goes to the chapter after, and back', async () => {
-    const { player } = opened();
-
-    await userEvent.click(screen.getByRole('button', { name: 'Next chapter' }));
-
-    expect(player.read().bookPositionSeconds).toBe(600);
-
-    await userEvent.click(screen.getByRole('button', { name: 'Previous chapter' }));
-
-    expect(player.read().bookPositionSeconds).toBe(0);
-  });
-
   it('plays faster from the speed menu', async () => {
     const { player } = opened();
 

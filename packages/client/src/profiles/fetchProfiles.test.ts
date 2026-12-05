@@ -28,6 +28,7 @@ const PROFILE: ViewerProfile = {
   discordPresence: DEFAULT_DISCORD_PRESENCE,
   prefersBestCopy: false,
   showsSeasonalRows: true,
+  skipsIntros: false,
   language: null,
   isOwner: false,
   hasPin: false,
@@ -174,6 +175,24 @@ describe('saveProfile', () => {
     );
 
     expect(sentBody()).toEqual({ name: 'Sam', colour: '#3ac47d', showsSeasonalRows: false });
+  });
+
+  it('sends whether the player skips intros by itself, where it was given', async () => {
+    await saveProfile(
+      'abc',
+      'Sam',
+      '#3ac47d',
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      true,
+    );
+
+    expect(sentBody()).toEqual({ name: 'Sam', colour: '#3ac47d', skipsIntros: true });
   });
 });
 

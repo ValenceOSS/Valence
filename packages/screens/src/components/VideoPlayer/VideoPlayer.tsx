@@ -86,6 +86,7 @@ import {
   saveQualityPreference,
 } from '@ValenceClient/playback/qualityPreference';
 import { fetchSegments, skippableAt, describeSkip } from '@ValenceClient/playback/fetchSegments';
+import { useSkippingIntros } from '@ValenceClient/playback/useSkippingIntros';
 import { fetchChapters } from '@ValenceClient/playback/fetchChapters';
 import { ContentAdvisory } from '@ValenceScreens/components/VideoPlayer/components/ContentAdvisory/ContentAdvisory';
 import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
@@ -239,6 +240,8 @@ const BACK_WHERE_IT_WAS_WITHIN_SECONDS = 1;
 const ELEMENT_COULD_NOT_READ = 4;
 
 const PARTY_NOTICE = 'party-notice';
+
+const INTRO_NOTICE = 'intro-notice';
 
 const CAST_NOTICE = 'cast-notice';
 
@@ -2557,8 +2560,36 @@ const VideoPlayer = ({
       setNextHiddenFor(null);
     }
   }, [isInTheEnd]);
+  const introSkipping = useSkippingIntros({
+    mediaId: media.id,
+    opensAt: request.startSeconds,
+    segments,
+    positionSeconds: position,
+    isPlaying: state === 'playing' && isPlaying,
+    isOn: whoIsWatching.data?.skipsIntros === true,
+    party,
+    onMoveTo: seek,
+  });
+  const skippedIntro = introSkipping.skipped;
+  const watchTheIntro = introSkipping.onWatchIt;
+
+  useEffect(() => {
+    if (skippedIntro === null) {
+      return;
+    }
+
+    notify.say(say('common.introSkipped'), {
+      where: PLAYER_TOASTS,
+      isCompact: true,
+      id: INTRO_NOTICE,
+      action: { label: say('common.watchTheIntro'), onPress: watchTheIntro },
+    });
+  }, [skippedIntro, watchTheIntro]);
+
   const skippable =
-    state === 'playing' && nextOffer === null ? skippableAt(segments, position) : null;
+    state === 'playing' && nextOffer === null && skippedIntro === null
+      ? skippableAt(segments, position)
+      : null;
 
   const audioTracks = (keptSource === undefined ? (detail?.audioStreams ?? []) : []).map(
     (stream, position) => ({

@@ -10,6 +10,9 @@ import type { BookRowProps } from './BookRow.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 
+const SQUARE_LANES =
+  '[--rail-lane:var(--music-lane,1rem)] sm:[--rail-lane:var(--music-lane,1.5rem)]';
+
 /**
  * What goes above a book on a shelf: its place in its series, on a shelf of one series, and
  * otherwise the year it came out.
@@ -17,6 +20,8 @@ import { sayCount } from '@ValenceI18n/sayCount';
  * @param book - The book.
  * @param isNumbered - Whether the shelf is one series in order.
  * @returns The words, or nothing.
+ * @param isSquare - Whether to draw each cover on a square card, as audiobooks are, rather than a
+ *   tall one.
  */
 const eyebrowOf = (book: Book, isNumbered: boolean): string | null =>
   isNumbered && typeof book.series?.position === 'number'
@@ -52,11 +57,21 @@ const BookRow = ({
   onOpen,
   onOpenSeries,
   isNumbered = false,
+  isSquare = false,
 }: BookRowProps) => {
   const cardOrigin = useCardOrigin();
 
   return (
-    <Rail title={title}>
+    <Rail
+      title={title}
+      {...(isSquare
+        ? {
+            sizesCards: true,
+            cards: 'large' as const,
+            className: SQUARE_LANES,
+          }
+        : {})}
+    >
       {(onOpenSeries === undefined
         ? books.map((book) => ({ kind: 'book' as const, book }))
         : gatherSeries(books)
@@ -93,7 +108,8 @@ const BookRow = ({
           <RevealItem key={book.id} index={at} className="shrink-0">
             <MediaCard
               title={book.title}
-              shape="poster"
+              shape={isSquare ? 'square' : 'poster'}
+              {...(isSquare ? { fitsWhole: true } : {})}
               imageUrl={bookCoverUrl(book.id)}
               {...cardOrigin(book.libraryId)}
               subtitle={where?.detail ?? describeOnShelf(book)}
@@ -102,7 +118,7 @@ const BookRow = ({
               onSelect={() => {
                 onOpen(book);
               }}
-              className="w-40"
+              className={isSquare ? 'w-full' : 'w-40'}
             />
           </RevealItem>
         );

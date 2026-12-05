@@ -2,12 +2,12 @@ import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Search } from '@keyline-icons/react-native';
 import {
+  BookOpen,
   Broadcast,
   Film,
   Headphones,
   History,
   Home,
-  MusicNote,
   Tv,
 } from '@keyline-icons/react-native/fill';
 import { Face } from '@ValenceTv/components/Face/Face';
@@ -33,9 +33,9 @@ const FILMS: TopTab = { id: 'films', label: say('common.films'), icon: Film };
 
 const SHOWS: TopTab = { id: 'shows', label: say('common.shows'), icon: Tv };
 
-const MUSIC: TopTab = { id: 'music', label: say('common.music'), icon: MusicNote };
+const MUSIC: TopTab = { id: 'music', label: say('common.audio'), icon: Headphones };
 
-const BOOKS: TopTab = { id: 'books', label: say('common.books'), icon: Headphones };
+const BOOKS: TopTab = { id: 'books', label: say('common.books'), icon: BookOpen };
 
 const LIVE: TopTab = { id: 'live', label: say('common.liveTv'), icon: Broadcast };
 

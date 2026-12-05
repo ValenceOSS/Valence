@@ -1,7 +1,10 @@
 import { render, userEvent } from '@testing-library/react-native';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
+import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
 import { AChannelRow } from './AChannelRow';
+
+jest.mock('@ValenceMobile/platform/showActionSheet', () => ({ showActionSheet: jest.fn() }));
 
 const CHANNEL = {
   id: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
@@ -15,6 +18,8 @@ const CHANNEL = {
   hasLogo: false,
   isFavourite: false,
   isEmbedded: false,
+  isAdult: false,
+  archiveDays: null,
 };
 
 const ON_NOW = {
@@ -42,6 +47,7 @@ describe('AChannelRow', () => {
         upNext={null}
         now={Date.parse('2026-10-30T16:30:00.000Z')}
         onWatch={onWatch}
+        onCatchUp={jest.fn()}
         onToggleFavourite={onToggleFavourite}
       />,
     );
@@ -53,5 +59,56 @@ describe('AChannelRow', () => {
 
     expect(onWatch).toHaveBeenCalledWith(CHANNEL.id);
     expect(onToggleFavourite).toHaveBeenCalledWith(CHANNEL);
+  });
+
+  it('asks what to do when held, catching up on a channel that keeps its programmes', async () => {
+    const onCatchUp = jest.fn();
+    const asked: string[][] = [];
+
+    jest.mocked(showActionSheet).mockImplementation((sheet, onPicked) => {
+      asked.push([...sheet.options]);
+      onPicked(sheet.options.indexOf('Catch up'));
+    });
+
+    const drawn = await render(
+      <AChannelRow
+        channel={{ ...CHANNEL, archiveDays: 3 }}
+        onNow={ON_NOW}
+        upNext={null}
+        now={Date.parse('2026-10-30T16:30:00.000Z')}
+        onWatch={jest.fn()}
+        onCatchUp={onCatchUp}
+        onToggleFavourite={jest.fn()}
+      />,
+    );
+
+    await userEvent.longPress(drawn.getByLabelText('Watch Five'));
+
+    expect(asked).toEqual([['Watch Five', 'Catch up', 'Add Five to favourites', 'Cancel']]);
+    expect(onCatchUp).toHaveBeenCalledWith(CHANNEL.id);
+  });
+
+  it('offers no catching up when held on a channel that keeps nothing', async () => {
+    const asked: string[][] = [];
+
+    jest.mocked(showActionSheet).mockImplementation((sheet) => {
+      asked.push([...sheet.options]);
+    });
+
+    const drawn = await render(
+      <AChannelRow
+        channel={CHANNEL}
+        onNow={ON_NOW}
+        upNext={null}
+        now={Date.parse('2026-10-30T16:30:00.000Z')}
+        onWatch={jest.fn()}
+        onCatchUp={jest.fn()}
+        onToggleFavourite={jest.fn()}
+      />,
+    );
+
+    await userEvent.longPress(drawn.getByLabelText('Watch Five'));
+
+    expect(asked).toEqual([['Watch Five', 'Add Five to favourites', 'Cancel']]);
   });
 });

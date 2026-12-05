@@ -32,7 +32,7 @@ const isPlayingFrom = (
   }
 
   if (view.kind === 'mix') {
-    return source.kind === 'tracks' && source.id === view.id;
+    return (source.kind === 'tracks' || source.kind === 'radio') && source.id === view.id;
   }
 
   return (

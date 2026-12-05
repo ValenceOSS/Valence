@@ -38,6 +38,8 @@ import {
   FOUND_A_VALENCE,
   IS_THIS_A_VALENCE,
   NEARBY_CHANGED,
+  WHAT_IS_BEHIND_IT,
+  WHAT_IS_IT_CALLED,
   WHAT_IS_NEARBY,
   WHAT_WAS_FOUND,
 } from '@ValenceDesktop/main/discoveryChannels';
@@ -83,6 +85,10 @@ import { answerAboutTheFrame } from '@ValenceDesktop/main/answerAboutTheFrame';
 import { answerAboutTheScreen } from '@ValenceDesktop/main/answerAboutTheScreen';
 import { z } from 'zod';
 import { say } from '@ValenceI18n/say';
+import { readServerBrand } from '@ValenceClient/session/readServerBrand';
+import { pictureAsADataAddress } from '@ValenceDesktop/main/pictureAsADataAddress';
+import { backdropAddressOf } from '@ValenceClient/session/backdropAddressOf';
+import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
 
 const WHERE_IT_HAS_ALWAYS_BEEN = say('common.valence');
 
@@ -340,7 +346,46 @@ const start = async (): Promise<void> => {
     typeof address === 'string' ? isAValence(address, GIVE_ONE_NAMED_MILLISECONDS) : false,
   );
 
+  ipcMain.handle(WHAT_IS_IT_CALLED, async (_event, address: JsonValue) => {
+    if (typeof address !== 'string') {
+      return null;
+    }
+
+    const brand = await readServerBrand(address, (input, init) =>
+      net.fetch(input instanceof Request ? input : input.toString(), init),
+    );
+
+    return brand === null || brand.logo === null
+      ? brand
+      : {
+          ...brand,
+          logo: await pictureAsADataAddress(
+            brand.logo,
+            PICTURE_LIMITS.brandLogo.mostBytes,
+            (logo, init) => net.fetch(logo, init),
+          ),
+        };
+  });
+
+  ipcMain.handle(WHAT_IS_BEHIND_IT, async (_event, address: JsonValue) =>
+    typeof address === 'string'
+      ? pictureAsADataAddress(
+          backdropAddressOf(address),
+          PICTURE_LIMITS.splashscreen.mostBytes,
+          (picture, init) => net.fetch(picture, init),
+        )
+      : null,
+  );
+
   const changeServer = () => {
+    const leaving = URL.parse(theServerAddress());
+
+    if (leaving !== null && theWindow !== null) {
+      void theWindow.webContents.session
+        .clearStorageData({ origin: leaving.origin, storages: ['cookies'] })
+        .catch(() => undefined);
+    }
+
     forgetTheServerAddress();
 
     void findAValence();

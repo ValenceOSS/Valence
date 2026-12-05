@@ -66,12 +66,14 @@ const Playing = ({
   onMoveTo = jest.fn(),
   next = null,
   cues = [],
+  intros = { mediaId: 'film-1', opensAt: 0, isOn: false, party: undefined },
 }: {
   segments?: MediaSegment[];
   areControlsDrawn?: boolean;
   onMoveTo?: (seconds: number) => void;
   next?: TheMovingPartsProps['next'];
   cues?: SubtitleCue[];
+  intros?: TheMovingPartsProps['intros'];
 }) => {
   const player = useVideoPlayer({ uri: '/film' });
 
@@ -88,6 +90,7 @@ const Playing = ({
       onMoveTo={onMoveTo}
       next={next}
       controls={controls()}
+      intros={intros}
     />
   );
 };
@@ -293,5 +296,96 @@ describe('TheMovingParts', () => {
     const shown = await render(<Playing areControlsDrawn />);
 
     expect(shown.getByLabelText('Stop watching')).toBeTruthy();
+  });
+
+  describe('for a profile that skips intros by itself', () => {
+    const AT_THE_START: MediaSegment = { ...AN_INTRO, startSeconds: 0, endSeconds: 90 };
+
+    it('moves past an intro playback starts in, and says so', async () => {
+      theFakePlayer.currentTime = 0;
+      const onMoveTo = jest.fn();
+
+      const drawn = await render(
+        <Playing
+          segments={[AT_THE_START]}
+          onMoveTo={onMoveTo}
+          intros={{ mediaId: 'film-1', opensAt: 0, isOn: true, party: undefined }}
+        />,
+      );
+
+      expect(onMoveTo).toHaveBeenCalledWith(90);
+      expect(drawn.getByText('Intro skipped')).toBeTruthy();
+      expect(drawn.queryByLabelText('Skip Intro')).toBeNull();
+    });
+
+    it('goes back to the start of the intro when asked, and does not skip it again', async () => {
+      theFakePlayer.currentTime = 0;
+      const onMoveTo = jest.fn();
+
+      const drawn = await render(
+        <Playing
+          segments={[AT_THE_START]}
+          onMoveTo={onMoveTo}
+          intros={{ mediaId: 'film-1', opensAt: 0, isOn: true, party: undefined }}
+        />,
+      );
+
+      await userEvent.press(drawn.getByLabelText('Watch the intro'));
+
+      expect(onMoveTo).toHaveBeenLastCalledWith(0);
+      expect(drawn.queryByText('Intro skipped')).toBeNull();
+
+      await act(() => {
+        theFakePlayer.say('timeUpdate', {
+          currentTime: 1,
+          bufferedPosition: 20,
+          currentLiveTimestamp: null,
+          currentOffsetFromLive: null,
+        });
+      });
+
+      expect(onMoveTo).toHaveBeenCalledTimes(2);
+    });
+
+    it('leaves an intro to the room in a watch party somebody else hosts', async () => {
+      theFakePlayer.currentTime = 0;
+      const onMoveTo = jest.fn();
+
+      const drawn = await render(
+        <Playing
+          segments={[AT_THE_START]}
+          onMoveTo={onMoveTo}
+          intros={{ mediaId: 'film-1', opensAt: 0, isOn: true, party: { isHost: false } }}
+        />,
+      );
+
+      expect(onMoveTo).not.toHaveBeenCalled();
+      expect(drawn.getByLabelText('Skip Intro')).toBeTruthy();
+    });
+
+    it('skips for the room in a watch party it hosts', async () => {
+      theFakePlayer.currentTime = 0;
+      const onMoveTo = jest.fn();
+
+      await render(
+        <Playing
+          segments={[AT_THE_START]}
+          onMoveTo={onMoveTo}
+          intros={{ mediaId: 'film-1', opensAt: 0, isOn: true, party: { isHost: true } }}
+        />,
+      );
+
+      expect(onMoveTo).toHaveBeenCalledWith(90);
+    });
+
+    it('leaves an intro alone for a profile that watches them', async () => {
+      theFakePlayer.currentTime = 0;
+      const onMoveTo = jest.fn();
+
+      const drawn = await render(<Playing segments={[AT_THE_START]} onMoveTo={onMoveTo} />);
+
+      expect(onMoveTo).not.toHaveBeenCalled();
+      expect(drawn.getByLabelText('Skip Intro')).toBeTruthy();
+    });
   });
 });

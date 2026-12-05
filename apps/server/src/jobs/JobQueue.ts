@@ -68,8 +68,11 @@ const DETECT_SEGMENTS_JOB = 'library.detectSegments';
 
 const DETECTED_CREDITS_MARK = 'library.detectSegments.credits';
 
+const READ_CHAPTERS_MARK = 'library.detectSegments.chapters';
+
 const DetectSegmentsJobSchema = z.object({
   libraryId: z.string().uuid(),
+  isChaptersOnly: z.boolean().optional(),
 });
 
 const CLEAR_LIBRARY_PARTS_JOB = 'library.clearParts';
@@ -115,6 +118,8 @@ const CHECK_REQUESTS_JOB = 'server.checkRequests';
 const SEND_MEDIA_DIGEST_JOB = 'server.sendMediaDigest';
 
 const SEND_TELEMETRY_JOB = 'server.sendTelemetry';
+
+const CHECK_FOLLOWED_SERIES_JOB = 'books.checkFollowedSeries';
 
 const READ_ANIME_IDS_JOB = 'library.readAnimeIds';
 
@@ -267,6 +272,7 @@ export {
   FetchLogosJobSchema,
   DETECT_SEGMENTS_JOB,
   DETECTED_CREDITS_MARK,
+  READ_CHAPTERS_MARK,
   DetectSegmentsJobSchema,
   CLEAR_LIBRARY_PARTS_JOB,
   ClearLibraryPartsJobSchema,
@@ -287,6 +293,7 @@ export {
   CHECK_REQUESTS_JOB,
   SEND_MEDIA_DIGEST_JOB,
   SEND_TELEMETRY_JOB,
+  CHECK_FOLLOWED_SERIES_JOB,
   READ_ANIME_IDS_JOB,
   READ_LIKENESS_JOB,
   MEASURE_LOUDNESS_JOB,

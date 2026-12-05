@@ -681,6 +681,32 @@ const mediaParts = (
 };
 
 /**
+ * The notice's parts for news of an audiobook series somebody follows: a new book in it, or a book
+ * given a release date.
+ *
+ * @param payload - The event.
+ * @returns The notice's parts.
+ */
+const seriesNewsParts = (
+  payload: Extract<WebhookPayload, { event: 'audiobooks.seriesNews' }>,
+): NoticeParts => {
+  const { title, series, author, releaseDate, change } = payload.data;
+
+  return {
+    title,
+    lead:
+      change === 'added'
+        ? words('server.webhooks.notice.newInSeries', { series: strong(series) })
+        : words('server.webhooks.notice.datedInSeries', { series: strong(series) }),
+    context: [
+      ...(author === null ? [] : [author]),
+      ...(releaseDate === null ? [] : [say('common.outOn', { date: releaseDate })]),
+    ],
+    tone: 'arrival',
+  };
+};
+
+/**
  * The notice's parts for an event about the server, its services and its jobs.
  *
  * @param payload - The event.
@@ -1050,6 +1076,10 @@ const partsFor = (payload: WebhookPayload, serverName: string): NoticeParts => {
     case 'media.added':
     case 'media.removed': {
       return mediaParts(payload);
+    }
+
+    case 'audiobooks.seriesNews': {
+      return seriesNewsParts(payload);
     }
 
     case 'playback.started':

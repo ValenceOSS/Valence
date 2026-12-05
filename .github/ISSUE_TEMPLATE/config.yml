@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/ValenceOSS/Valence/security/advisories/new
+    about: Please don't open a public issue. Report it privately here instead.
+  - name: Documentation
+    url: https://docs.getvalence.app
+    about: Installing, setting up and using Valence. Your answer may already be here.
+  - name: Plugins
+    url: https://getvalence.app/plugins
+    about: Problems with a particular plugin belong with that plugin's author.

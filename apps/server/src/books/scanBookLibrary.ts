@@ -90,6 +90,7 @@ type ScanBookLibraryOptions = {
   files: BookFileSystem;
   store: BookStore;
   force?: boolean;
+  isListenedOnly?: boolean;
   onProblem?: (path: string, reason: Said) => void;
   onProgress?: (processed: number, total: number) => void;
   onAdded?: (book: ArrivedBook) => void;
@@ -141,7 +142,7 @@ const bookPathFor = (root: string, path: string): string => {
  * readers and listeners were at in it, and comes back as it was if the file does. It is removed
  * once it has been missing for 30 days, and a book with nothing left is no longer shown in the
  * meantime. One an administrator left out is removed at once, and nothing is set aside where the
- * whole library has gone.
+ * whole library has gone. An audiobooks library takes only the files that are listened to.
  *
  * @param options - The library, where it is, what to read it with, and where to put it.
  * @returns What the scan changed.
@@ -153,6 +154,7 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     files,
     store,
     force = false,
+    isListenedOnly = false,
     onProblem,
     onProgress,
     onAdded,
@@ -163,7 +165,11 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
   const walked = await files.listFiles(root);
 
   await reportUnreadablePaths(walked.unreadable, files.problemOfUnreadablePath, onProblem);
-  const found = walked.files.filter((file) => bookFormatOf(file.path) !== null);
+  const found = walked.files.filter((file) => {
+    const format = bookFormatOf(file.path);
+
+    return format !== null && (!isListenedOnly || isAudiobookFormat(format));
+  });
   const stored = new Map((await store.listStored(libraryId)).map((row) => [row.path, row]));
 
   const isHeard = (file: ScannedFile): boolean => {

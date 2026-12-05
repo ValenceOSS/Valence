@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
 
 type MusicShelfLayout = 'rail' | 'grid';
 
@@ -9,6 +10,7 @@ type MusicShelfProps = {
   layout?: MusicShelfLayout;
   size?: 'regular' | 'large';
   count?: number;
+  gridSize?: MediaGridSize;
   action?: ReactNode;
   tiles: readonly MusicShelfTile[];
 };

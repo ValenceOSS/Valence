@@ -16,7 +16,7 @@ import { refuse } from '@ValenceI18n/refuse';
  * @param context - What they are answered with.
  */
 const serveBrand = (app: OpenAPIHono, context: AppContext): void => {
-  const { requires, settings, brandLogo, tooBigToRead, recordAudit } = context;
+  const { requires, settings, brandLogo, tooBigToRead, recordAudit, onBrandRenamed } = context;
 
   const brandNow = async () => ({
     ...BrandSettingsSchema.catch(NO_BRAND).parse((await settings.read()).brand),
@@ -50,7 +50,14 @@ const serveBrand = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refuse('error.brand.thatBrandCouldNotBeRead'), 400);
     }
 
+    const was = (await settings.read()).brand.name;
+
     await settings.write({ brand: brand.data });
+
+    if (brand.data.name !== was) {
+      onBrandRenamed(brand.data.name);
+    }
+
     await recordAudit(
       context,
       'settings.changed',

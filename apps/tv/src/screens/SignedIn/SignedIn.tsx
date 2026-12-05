@@ -1,3 +1,5 @@
+import { PodcastPage } from '@ValenceTv/screens/PodcastPage/PodcastPage';
+import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Linking, StyleSheet, View } from 'react-native';
 import { useRemote } from '@ValenceTv/remote/useRemote';
@@ -83,6 +85,7 @@ import { say } from '@ValenceI18n/say';
 import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { giveFocusTo } from '@ValenceTv/navigation/giveFocusTo';
 import { nativeTagOf } from '@ValenceTv/navigation/nativeTagOf';
+import type { LiveRecording } from '@ValenceContracts/schemas/LiveTv';
 
 const WATCHABLE = new Set(['movies', 'shows', 'anime']);
 
@@ -289,7 +292,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
   const hasMusic = hasMusicLibrary && (albums.data?.length ?? 0) > 0;
 
   const bookLibraries = useMemo(
-    () => (libraries.data ?? []).filter((one) => one.kind === 'books').map((one) => one.id),
+    () => (libraries.data ?? []).filter((one) => isBookKind(one.kind)).map((one) => one.id),
     [libraries.data],
   );
   const audiobooks = useAudiobooks(bookLibraries);
@@ -606,7 +609,15 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
 
   const openMusic = useCallback(
     (item: MusicItem) => {
-      open({ kind: 'music', view: item.view, mood: item.art });
+      if (item.act !== undefined) {
+        item.act();
+
+        return;
+      }
+
+      if (item.view !== null) {
+        open({ kind: 'music', view: item.view, mood: item.art });
+      }
     },
     [open],
   );
@@ -699,11 +710,11 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
     liveShowing.current = channelId;
   }, []);
 
-  const watchLive = useCallback((channelId: string) => {
+  const watchLive = useCallback((channelId: string, startsOn?: LiveRecording) => {
     liveShowing.current = channelId;
     setOpened((was) => [
       ...(was.at(-1)?.kind === 'live' ? was.slice(0, -1) : was),
-      { kind: 'live', channelId },
+      startsOn === undefined ? { kind: 'live', channelId } : { kind: 'live', channelId, startsOn },
     ]);
   }, []);
 
@@ -816,6 +827,13 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
                     {part === 'music' ? (
                       <Music
                         onOpen={openMusic}
+                        onOpenBook={(bookId) => {
+                          open({ kind: 'book', bookId, mood: null });
+                        }}
+                        onOpenPodcast={(showKey) => {
+                          open({ kind: 'podcast', showKey, mood: null });
+                        }}
+                        onPlayed={openNowPlaying}
                         onFeature={featureMusic}
                         upTo={items.get('music') ?? null}
                       />
@@ -981,6 +999,17 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
         </View>
       ) : null}
 
+      {top?.kind === 'podcast' ? (
+        <View style={styles.over}>
+          <PodcastPage
+            key={top.showKey}
+            showKey={top.showKey}
+            onPlayed={openNowPlaying}
+            onLight={lightTheTop}
+          />
+        </View>
+      ) : null}
+
       {top?.kind === 'listening' ? (
         <View style={styles.over}>
           <Listening onEmpty={closeListening} onBack={back} />
@@ -1025,6 +1054,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
           <LivePlayer
             key={top.channelId}
             channelId={top.channelId}
+            startsOn={top.startsOn}
             onLeave={leaveLive}
             onShowing={showLive}
           />

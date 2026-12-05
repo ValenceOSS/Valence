@@ -13,6 +13,7 @@ import { AudioStreamSchema } from '@ValenceContracts/schemas/MediaItem';
 import {
   DETECT_SEGMENTS_JOB,
   DETECTED_CREDITS_MARK,
+  READ_CHAPTERS_MARK,
   REGENERATE_PREVIEWS_JOB,
   REGENERATE_TRICKPLAY_JOB,
 } from '@ValenceServer/jobs/JobQueue';
@@ -105,9 +106,15 @@ const createClearableLibrary = (db: AnyValenceDatabase): ClearableLibrary => {
         case 'intros':
           await db
             .delete(mediaSegment)
-            .where(inArray(mediaSegment.mediaItemId, itemsIn(libraryId)));
+            .where(
+              and(
+                inArray(mediaSegment.mediaItemId, itemsIn(libraryId)),
+                inArray(mediaSegment.source, ['chapter', 'fingerprint']),
+              ),
+            );
           await clearJobCompletions(db, libraryId, DETECT_SEGMENTS_JOB);
           await clearJobCompletions(db, libraryId, DETECTED_CREDITS_MARK);
+          await clearJobCompletions(db, libraryId, READ_CHAPTERS_MARK);
 
           return [];
 

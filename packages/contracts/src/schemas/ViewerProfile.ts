@@ -108,6 +108,7 @@ const ViewerProfileSchema = z.object({
   discordPresence: DiscordPresenceSchema.default(DEFAULT_DISCORD_PRESENCE),
   prefersBestCopy: z.boolean().default(false),
   showsSeasonalRows: z.boolean().default(true),
+  skipsIntros: z.boolean().default(false),
   language: SpokenLanguageSchema.nullable().default(null),
   isOwner: z.boolean().default(false),
   hasPin: z.boolean().default(false),
@@ -125,6 +126,7 @@ const ViewerProfileRequestSchema = z.object({
   discordPresence: DiscordPresenceSchema.optional(),
   prefersBestCopy: z.boolean().optional(),
   showsSeasonalRows: z.boolean().optional(),
+  skipsIntros: z.boolean().optional(),
   language: SpokenLanguageSchema.nullable().optional(),
 });
 

@@ -221,6 +221,19 @@ describe('signOut', () => {
     expect(fake.shelf.size).toBe(0);
   });
 
+  it('does nothing more once it is no longer wanted, neither asking nor forgetting what is kept', async () => {
+    const fake = aFakeKeptAnswers();
+
+    fake.put('account-1', 'key', 'text');
+    installPlatform(aFakePlatform({ kept: fake.kept }));
+    fetchMock.mockResolvedValue(said({ success: true }));
+
+    await expect(signOut(() => false)).resolves.toBe(false);
+
+    expect(fetchMock.mock.calls.some(([input]) => String(input).includes('/sign-out'))).toBe(false);
+    expect(fake.shelf.size).toBe(1);
+  });
+
   it('ends the session where it was issued', async () => {
     fetchMock.mockResolvedValue(said({ success: true }));
 

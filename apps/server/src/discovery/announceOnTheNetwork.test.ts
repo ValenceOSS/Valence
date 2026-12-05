@@ -75,6 +75,18 @@ describe('nameOnTheNetwork', () => {
     expect(nameOnTheNetwork('Mac.localdomain')).toBe('Valence on Mac');
     expect(nameOnTheNetwork('media-box.home.arpa')).toBe('Valence on media-box');
   });
+
+  it('names the server by its brand where it was given one', () => {
+    expect(nameOnTheNetwork('media-box', 8420, 'Home Cinema')).toBe('Home Cinema on media-box');
+    expect(nameOnTheNetwork('media-box', 8431, 'Home Cinema')).toBe(
+      'Home Cinema on media-box (8431)',
+    );
+  });
+
+  it('says its port where it is not the usual one, so two on one machine are both offered', () => {
+    expect(nameOnTheNetwork('media-box', 8420)).toBe('Valence on media-box');
+    expect(nameOnTheNetwork('media-box', 8431)).toBe('Valence on media-box (8431)');
+  });
 });
 
 describe('announceOnTheNetwork', () => {
@@ -101,7 +113,7 @@ describe('announceOnTheNetwork', () => {
     );
   });
 
-  it('says what went wrong when another Valence already holds the name', () => {
+  it('says what went wrong when the announcement itself fails', () => {
     const { make, heard } = anAnnouncer();
     const warn = vi.fn();
 

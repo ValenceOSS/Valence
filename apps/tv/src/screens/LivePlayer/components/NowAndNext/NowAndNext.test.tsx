@@ -49,4 +49,33 @@ describe('NowAndNext', () => {
     expect(drawn.getByText('That channel couldn’t be played.')).toBeOnTheScreen();
     expect(drawn.queryByText('Arrival')).not.toBeOnTheScreen();
   });
+
+  it('shows an earlier programme being caught up on, how far into it, and how to move through it', async () => {
+    const recording = {
+      startsAt: new Date(NOW - 4 * HALF_HOUR_MS).toISOString(),
+      endsAt: new Date(NOW - 2 * HALF_HOUR_MS).toISOString(),
+      title: 'Breakfast',
+      description: null,
+    };
+    const drawn = await render(
+      <NowAndNext
+        channel={aLiveChannel({ name: 'Film Four', archiveDays: 3 })}
+        onNow={ON_NOW}
+        upNext={UP_NEXT}
+        now={NOW}
+        problem={null}
+        recording={{ item: recording, played: 600 }}
+      />,
+    );
+
+    expect(drawn.getByText('Breakfast')).toBeOnTheScreen();
+    expect(drawn.queryByText('Arrival')).toBeNull();
+    expect(drawn.queryByText(/^Next at /)).toBeNull();
+    expect(
+      drawn.getByText(new RegExp(`${liveClockTime(recording.startsAt)} – `)),
+    ).toBeOnTheScreen();
+    expect(
+      drawn.getByText('Left and right move through it, and Back returns to live'),
+    ).toBeOnTheScreen();
+  });
 });

@@ -27,6 +27,7 @@ type MusicWeb = {
   bytes: (url: string) => Promise<Uint8Array | null>;
   text: (url: string) => Promise<string | null>;
   failures?: () => number;
+  urgent?: MusicWeb;
 };
 
 type QueryWeb = {
@@ -67,6 +68,10 @@ const LIMITS_WITH_503 = new Set(['musicbrainz.org']);
  * moment and asked again a couple of times before the answer is taken as nothing, and one that does
  * not answer within twenty seconds is given up on, so one slow picture cannot hold a whole scan.
  *
+ * What somebody is waiting on goes through `urgent`, which shares the same queues and pacing but is
+ * let through ahead of everything asked in the background, so opening a page is not held behind a
+ * library's worth of lookups.
+ *
  * Nothing it is asked can fail the caller: an unreachable site, a refusal or an answer that is not
  * what was asked for all come back as nothing. It counts the times nothing came back because a site
  * could not be reached or was failing, apart from a site saying it has nothing, so a caller can
@@ -81,7 +86,7 @@ const LIMITS_WITH_503 = new Set(['musicbrainz.org']);
  *   wait for an answer, and — for a test — how to fetch, wait and tell the time.
  * @returns A way to ask for JSON, and one that answers nothing at all where the site couldn't be
  *   reached, apart from null where it refused; to send a query for JSON; to ask for a picture and a page; and how many asks so
- *   far could not be answered.
+ *   far could not be answered; and the same, asked ahead of everything else.
  */
 const createMusicWeb = ({
   userAgent,
@@ -100,22 +105,31 @@ const createMusicWeb = ({
       () => new TypeError('that address is not on the public internet'),
     );
   const nextAllowed = new Map<string, number>();
-  const queues = new Map<string, Promise<void>>();
+  const waiting = new Map<string, { isUrgent: boolean; go: () => void }[]>();
+  const busy = new Set<string>();
   let failed = 0;
 
-  const inTurn = async <T>(host: string, work: () => Promise<T>): Promise<T> => {
-    const before = queues.get(host) ?? Promise.resolve();
-    let release = (): void => undefined;
-    const mine = new Promise<void>((resolve) => {
-      release = resolve;
+  const serveNext = (host: string) => {
+    const line = waiting.get(host) ?? [];
+
+    if (busy.has(host) || line.length === 0) {
+      return;
+    }
+
+    const urgent = line.findIndex((one) => one.isUrgent);
+    const [next] = line.splice(urgent === -1 ? 0 : urgent, 1);
+
+    if (next !== undefined) {
+      busy.add(host);
+      next.go();
+    }
+  };
+
+  const inTurn = async <T>(host: string, work: () => Promise<T>, isUrgent: boolean): Promise<T> => {
+    await new Promise<void>((go) => {
+      waiting.set(host, [...(waiting.get(host) ?? []), { isUrgent, go }]);
+      serveNext(host);
     });
-
-    queues.set(
-      host,
-      before.then(async () => mine),
-    );
-
-    await before;
 
     try {
       const gap = (nextAllowed.get(host) ?? 0) - now();
@@ -128,7 +142,8 @@ const createMusicWeb = ({
 
       return await work();
     } finally {
-      release();
+      busy.delete(host);
+      serveNext(host);
     }
   };
 
@@ -162,6 +177,7 @@ const createMusicWeb = ({
     accept: string,
     body: JsonValue | null = null,
     isChecked = false,
+    isUrgent = false,
   ): Promise<Response | null | undefined> => {
     const host = new URL(url).host;
     let status = 0;
@@ -180,11 +196,16 @@ const createMusicWeb = ({
           accept,
           ...(body === null ? {} : { 'content-type': 'application/json' }),
         },
-        signal: AbortSignal.timeout(timeoutMs),
         ...(body === null ? {} : { method: 'POST' as const, body: JSON.stringify(body) }),
       };
-      const answer = await inTurn(host, async () =>
-        (isChecked ? sentChecked(url, init) : plain(url, init)).catch(() => null),
+      const answer = await inTurn(
+        host,
+        async () => {
+          const sent = { ...init, signal: AbortSignal.timeout(timeoutMs) };
+
+          return (isChecked ? sentChecked(url, sent) : plain(url, sent)).catch(() => null);
+        },
+        isUrgent,
       );
 
       if (answer === null) {
@@ -216,8 +237,9 @@ const createMusicWeb = ({
     accept: string,
     body: JsonValue | null = null,
     isChecked = false,
+    isUrgent = false,
   ): Promise<Response | null> => {
-    const answer = await reach(url, accept, body, isChecked);
+    const answer = await reach(url, accept, body, isChecked, isUrgent);
 
     return answer ?? null;
   };
@@ -229,33 +251,35 @@ const createMusicWeb = ({
     return answer === null || !parsed.success ? null : parsed.data;
   };
 
-  return {
+  const facing = (isUrgent: boolean): MusicWeb & QueryWeb => ({
     failures: () => failed,
 
-    json: async (url) => readJson(await ask(url, 'application/json')),
+    json: async (url) => readJson(await ask(url, 'application/json', null, false, isUrgent)),
 
     reachJson: async (url) => {
-      const answer = await reach(url, 'application/json');
+      const answer = await reach(url, 'application/json', null, false, isUrgent);
 
       return answer === undefined ? undefined : readJson(answer);
     },
 
-    post: async (url, body) => readJson(await ask(url, 'application/json', body)),
+    post: async (url, body) => readJson(await ask(url, 'application/json', body, false, isUrgent)),
 
     bytes: async (url) => {
-      const answer = await ask(url, 'image/*', null, true);
+      const answer = await ask(url, 'image/*', null, true, isUrgent);
       const read = answer === null ? null : await readBodyUpTo(answer, MOST_BODY_BYTES);
 
       return read === null || read.byteLength === 0 ? null : read;
     },
 
     text: async (url) => {
-      const answer = await ask(url, 'text/html', null, true);
+      const answer = await ask(url, 'text/html', null, true, isUrgent);
       const read = answer === null ? null : await readBodyUpTo(answer, MOST_BODY_BYTES);
 
       return read === null ? null : new TextDecoder().decode(read);
     },
-  };
+  });
+
+  return { ...facing(false), urgent: facing(true) };
 };
 
 export type { MusicWeb, QueryWeb, WebFetch };

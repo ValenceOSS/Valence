@@ -1,5 +1,5 @@
-import { Star as StarIcon } from '@keyline-icons/react';
 import { Star as StarFilledIcon } from '@keyline-icons/react/fill';
+import { History as HistoryIcon, Star as StarIcon } from '@keyline-icons/react';
 import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
 import { DataTable } from '@ValenceUI/DataTable';
@@ -37,6 +37,7 @@ const timeOf = (at: string): string =>
  * @param chosenId - The channel playing, if any.
  * @param onChoose - Told which channel to play.
  * @param onToggleFavourite - Told which channel to keep, or stop keeping.
+ * @param onCatchUp - Told which channel to list the earlier programmes of, without playing it.
  * @param hasProxy - Whether streams this server is refused are tried through a proxy too.
  */
 const LiveChannelTable = ({
@@ -46,6 +47,7 @@ const LiveChannelTable = ({
   chosenId,
   onChoose,
   onToggleFavourite,
+  onCatchUp,
   hasProxy = false,
 }: LiveChannelTableProps) => {
   const onNow = new Map<string, LiveProgramme>();
@@ -139,6 +141,28 @@ const LiveChannelTable = ({
           </span>
         ) : (
           <ChannelTags channel={row.original} hasProxy={hasProxy} />
+        ),
+    },
+    {
+      id: 'catchUp',
+      header: '',
+      enableSorting: false,
+      meta: { shrinks: true },
+      cell: ({ row }) =>
+        row.original.archiveDays === null ? null : (
+          <Button
+            variant="bare"
+            size="none"
+            isIconOnly
+            label={say('screens.liveTvPage.nameCatchUp', { name: row.original.name })}
+            onClick={(event) => {
+              event.stopPropagation();
+              onCatchUp(row.original.id);
+            }}
+            className="size-8 text-text-muted"
+          >
+            <Icon of={HistoryIcon} size={15} />
+          </Button>
         ),
     },
     {
