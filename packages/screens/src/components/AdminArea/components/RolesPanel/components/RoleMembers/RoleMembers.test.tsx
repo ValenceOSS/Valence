@@ -79,7 +79,9 @@ describe('RoleMembers', () => {
   it('finds somebody by their username', async () => {
     render(<RoleMembers accounts={ACCOUNTS} heldIds={new Set()} onToggle={vi.fn()} />);
 
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Find someone' }), '@LOVE');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Find someone' }), '@LOVE', {
+      delay: null,
+    });
 
     expect(screen.getByText('Ada')).toBeVisible();
     expect(screen.queryByText('Bo')).not.toBeInTheDocument();
@@ -91,13 +93,13 @@ describe('RoleMembers', () => {
 
     const search = screen.getByRole('searchbox', { name: 'Find someone' });
 
-    await userEvent.type(search, 'example.com');
+    await userEvent.type(search, 'example.com', { delay: null });
 
     expect(screen.getByText('Bo')).toBeVisible();
     expect(screen.queryByText('Ada')).not.toBeInTheDocument();
 
     await userEvent.clear(search);
-    await userEvent.type(search, 'cy');
+    await userEvent.type(search, 'cy', { delay: null });
 
     expect(screen.getByText('Cy')).toBeVisible();
     expect(screen.queryByText('Bo')).not.toBeInTheDocument();
@@ -106,7 +108,9 @@ describe('RoleMembers', () => {
   it('says when nobody matches', async () => {
     render(<RoleMembers accounts={ACCOUNTS} heldIds={new Set()} onToggle={vi.fn()} />);
 
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Find someone' }), 'zed');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Find someone' }), 'zed', {
+      delay: null,
+    });
 
     expect(screen.getByText('No one matches your search.')).toBeVisible();
   });

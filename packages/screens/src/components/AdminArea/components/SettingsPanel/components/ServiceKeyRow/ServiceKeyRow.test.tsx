@@ -25,7 +25,7 @@ describe('ServiceKeyRow', () => {
   });
 
   it('saves a pasted key and says so', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const save = vi.fn(() => Promise.resolve(true));
     const onSaved = vi.fn();
 
@@ -53,7 +53,7 @@ describe('ServiceKeyRow', () => {
   });
 
   it('keeps the field open and says why where the key could not be saved', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<ServiceKeyRow {...props} isSet={false} save={() => Promise.resolve(false)} />);
 

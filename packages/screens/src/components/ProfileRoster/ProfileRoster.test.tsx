@@ -34,7 +34,9 @@ describe('ProfileRoster', () => {
 
     render(<ProfileRoster profiles={[OWNER]} onAdd={onAdd} />);
 
-    await userEvent.type(screen.getByRole('textbox', { name: 'Add a profile' }), '  Sam  ');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Add a profile' }), '  Sam  ', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Add' }));
 
     expect(onAdd).toHaveBeenCalledWith('Sam', PROFILE_COLOURS[1]);
@@ -46,7 +48,9 @@ describe('ProfileRoster', () => {
   it('keeps the name where it could not be added', async () => {
     render(<ProfileRoster profiles={[OWNER]} onAdd={() => Promise.resolve(false)} />);
 
-    await userEvent.type(screen.getByRole('textbox', { name: 'Add a profile' }), 'Sam');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Add a profile' }), 'Sam', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Add' }));
 
     await waitFor(() => {

@@ -326,7 +326,7 @@ describe('AccountsPanel', () => {
 
   describe('banning', () => {
     it('bans somebody', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await confirm(user, 'Dan', /^Ban$/, 'Ban');
@@ -348,7 +348,7 @@ describe('AccountsPanel', () => {
     it('offers to let a banned account back in rather than banning it again', async () => {
       accountMocks.fetchAccounts.mockResolvedValue([account({ isBanned: true })]);
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await choose(user, 'Dan', /Unban/);
@@ -362,7 +362,7 @@ describe('AccountsPanel', () => {
         message: 'That would leave no administrators on this server.',
       });
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await confirm(user, 'Dan', /^Ban$/, 'Ban');
@@ -375,7 +375,7 @@ describe('AccountsPanel', () => {
 
   describe('adding somebody', () => {
     it('will not add without a name', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await openInvite(user);
@@ -385,7 +385,7 @@ describe('AccountsPanel', () => {
     });
 
     it('adds somebody with only a name and hands over their setup link', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await openInvite(user);
@@ -406,7 +406,7 @@ describe('AccountsPanel', () => {
         }),
       );
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await openInvite(user);
@@ -428,7 +428,7 @@ describe('AccountsPanel', () => {
     });
 
     it('keeps the link it just made to copy again from the list', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
 
       accountMocks.fetchAccounts.mockResolvedValue([
         ...ACCOUNTS,
@@ -476,7 +476,7 @@ describe('AccountsPanel', () => {
     it('shows only those waiting when asked', async () => {
       accountMocks.fetchAccounts.mockResolvedValue([...ACCOUNTS, WAITING]);
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await user.click(await screen.findByRole('button', { name: 'Filter accounts' }));
@@ -491,7 +491,7 @@ describe('AccountsPanel', () => {
         account({ ...WAITING, setup: { state: 'expired', expiresAt: '2026-01-01T00:00:00.000Z' } }),
       ]);
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       expect(await screen.findByText('Link expired')).toBeInTheDocument();
@@ -503,7 +503,7 @@ describe('AccountsPanel', () => {
     });
 
     it('offers an account in use a link to choose a new password', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await choose(user, 'Dan', /Send a setup link/);
@@ -515,7 +515,7 @@ describe('AccountsPanel', () => {
       linkMocks.canEmailSetupLinks = true;
       accountMocks.fetchAccounts.mockResolvedValue([...ACCOUNTS, WAITING]);
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await choose(user, 'Dan', /Send by email/);
@@ -537,7 +537,7 @@ describe('AccountsPanel', () => {
   });
 
   it('changes a username from the editor', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     renderInAnAddress(<AccountsPanel />);
 
     await choose(user, 'Dan', /Edit account/);
@@ -555,7 +555,7 @@ describe('AccountsPanel', () => {
 
   describe('removing', () => {
     it('removes somebody', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await confirm(user, 'Dan', /Delete account/, 'Delete account');
@@ -568,7 +568,7 @@ describe('AccountsPanel', () => {
         message: 'You can’t do that to your own account.',
       });
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await confirm(user, 'Dan', /Delete account/, 'Delete account');
@@ -578,7 +578,7 @@ describe('AccountsPanel', () => {
   });
 
   it('opens somebody for editing, named as theirs', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     renderInAnAddress(<AccountsPanel />);
 
     await choose(user, 'Dan', /Edit account/);
@@ -587,7 +587,7 @@ describe('AccountsPanel', () => {
   });
 
   it('closes the editor without having to pick another account', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     renderInAnAddress(<AccountsPanel />);
 
     await choose(user, 'Dan', /Edit account/);
@@ -599,7 +599,7 @@ describe('AccountsPanel', () => {
   });
 
   it('keeps what is being changed when the account is read again behind it', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     renderInAnAddress(<AccountsPanel />);
 
     await editRoles(user);
@@ -643,7 +643,7 @@ describe('AccountsPanel', () => {
   it('reads the account again when a save stops part-way, so what did land shows', async () => {
     mocks.assignRole.mockResolvedValue({ message: 'That role is equal to or higher than yours.' });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     renderInAnAddress(<AccountsPanel />);
 
     await editRoles(user);
@@ -672,7 +672,7 @@ describe('AccountsPanel', () => {
       message: 'That role is equal to or higher than yours.',
     });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     renderInAnAddress(<AccountsPanel />);
 
     await editRoles(user);
@@ -709,7 +709,7 @@ describe('AccountsPanel', () => {
   it('offers no roles to somebody who may not give them', async () => {
     granted.withheld.add('account.roles');
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     renderInAnAddress(<AccountsPanel />);
 
     await choose(user, 'Dan', /Edit account/);
@@ -723,7 +723,7 @@ describe('AccountsPanel', () => {
   it('offers no ban to somebody who may not ban', async () => {
     granted.withheld.add('account.manage');
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     renderInAnAddress(<AccountsPanel />);
 
     await user.click(await screen.findByRole('button', { name: 'Actions for Dan' }));
@@ -733,7 +733,7 @@ describe('AccountsPanel', () => {
   });
 
   it('will not save until something has changed', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     renderInAnAddress(<AccountsPanel />);
 
     await editRoles(user);
@@ -743,7 +743,7 @@ describe('AccountsPanel', () => {
 
   describe('roles', () => {
     it('marks the ones they hold', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await editRoles(user);
@@ -755,7 +755,7 @@ describe('AccountsPanel', () => {
     });
 
     it('gives one they do not hold', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await editRoles(user);
@@ -768,7 +768,7 @@ describe('AccountsPanel', () => {
     });
 
     it('takes back one they do', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await editRoles(user);
@@ -781,7 +781,7 @@ describe('AccountsPanel', () => {
     });
 
     it('changes nothing until saved', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await editRoles(user);
@@ -791,7 +791,7 @@ describe('AccountsPanel', () => {
     });
 
     it('reads their permissions again once a change lands', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await editRoles(user);
@@ -810,7 +810,7 @@ describe('AccountsPanel', () => {
         message: 'That role is equal to or higher than yours.',
       });
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await editRoles(user);
@@ -825,7 +825,7 @@ describe('AccountsPanel', () => {
         message: 'That would leave no administrators on this server.',
       });
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await editRoles(user);
@@ -838,7 +838,7 @@ describe('AccountsPanel', () => {
     });
 
     it('says nothing when the server was happy', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
       await editRoles(user);
@@ -883,7 +883,7 @@ describe('which libraries an account may see', () => {
   });
 
   it('shows each one, and whether it may be seen', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AccountsPanel />);
 
@@ -897,7 +897,7 @@ describe('which libraries an account may see', () => {
   });
 
   it('says plainly that an untouched account sees everything', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AccountsPanel />);
 
@@ -909,7 +909,7 @@ describe('which libraries an account may see', () => {
   });
 
   it('takes one away when asked', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AccountsPanel />);
 
@@ -923,7 +923,7 @@ describe('which libraries an account may see', () => {
   });
 
   it('gives one back when asked', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     accessMocks.fetchLibraryAccess.mockResolvedValue([
       { id: FILMS, name: 'Films', mayView: false, maximumAge: null, allowsUnrated: false },
@@ -942,7 +942,7 @@ describe('which libraries an account may see', () => {
   });
 
   it('warns where an account has been left able to reach nothing', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     accessMocks.fetchLibraryAccess.mockResolvedValue([
       { id: FILMS, name: 'Films', mayView: false, maximumAge: null, allowsUnrated: false },
@@ -957,7 +957,7 @@ describe('which libraries an account may see', () => {
   });
 
   it('says nothing of the sort while they can still reach one', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AccountsPanel />);
 
@@ -968,7 +968,7 @@ describe('which libraries an account may see', () => {
   });
 
   it('copes with a server that has no libraries yet', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     accessMocks.fetchLibraryAccess.mockResolvedValue([]);
 
@@ -1005,7 +1005,7 @@ describe('the age an account is limited to', () => {
   });
 
   it('says there is no ceiling until somebody sets one', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AccountsPanel />);
 
@@ -1015,7 +1015,7 @@ describe('the age an account is limited to', () => {
   });
 
   it('sets one for that library alone', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AccountsPanel />);
 
@@ -1035,7 +1035,7 @@ describe('the age an account is limited to', () => {
   });
 
   it('lifts one again', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     accessMocks.fetchLibraryAccess.mockResolvedValue([
       { id: FILMS, name: 'Films', mayView: true, maximumAge: 12, allowsUnrated: false },
@@ -1056,7 +1056,7 @@ describe('the age an account is limited to', () => {
   });
 
   it('offers the unrated escape only once a ceiling exists', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AccountsPanel />);
 
@@ -1067,7 +1067,7 @@ describe('the age an account is limited to', () => {
   });
 
   it('turns the unrated escape on without losing the ceiling', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     accessMocks.fetchLibraryAccess.mockResolvedValue([
       { id: FILMS, name: 'Films', mayView: true, maximumAge: 15, allowsUnrated: false },
@@ -1088,7 +1088,7 @@ describe('the age an account is limited to', () => {
   });
 
   it('says a limit reaches every profile on the account, and to narrow a profile instead', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     accessMocks.fetchLibraryAccess.mockResolvedValue([
       { id: FILMS, name: 'Films', mayView: true, maximumAge: 12, allowsUnrated: false },
@@ -1103,7 +1103,7 @@ describe('the age an account is limited to', () => {
   });
 
   it('says nothing of the sort while no limit is set', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AccountsPanel />);
 

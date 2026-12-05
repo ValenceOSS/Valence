@@ -18,7 +18,7 @@ vi.mock('@ValenceClient/admin/fetchAdmin', () => saved);
 
 describe('SignInCard', () => {
   it('saves whether profiles are listed as it is switched', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderWithAnswers(<SignInCard overview={anAdminOverview()} />);
 
@@ -28,7 +28,7 @@ describe('SignInCard', () => {
   });
 
   it('says why a background picture was refused, under the setting', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderWithAnswers(<SignInCard overview={anAdminOverview()} />);
 
@@ -62,7 +62,7 @@ describe('SignInCard', () => {
   });
 
   it('adds an address and saves the lot', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderWithAnswers(<SignInCard overview={anAdminOverview()} />);
 

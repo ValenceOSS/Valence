@@ -17,7 +17,7 @@ describe('AddTagsDialog', () => {
   it('adds the tags typed to every title chosen', async () => {
     editing.mockResolvedValue({ changeSetId: 'set', changed: TARGETS, unchanged: 0, refused: 0 });
     const onDone = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<AddTagsDialog targets={TARGETS} libraryId="lib" onClose={vi.fn()} onDone={onDone} />);
 

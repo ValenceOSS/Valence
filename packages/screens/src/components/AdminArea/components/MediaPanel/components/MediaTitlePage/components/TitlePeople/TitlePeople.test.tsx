@@ -54,7 +54,7 @@ describe('TitlePeople', () => {
   });
 
   it('moves somebody down the billing, and takes somebody off', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<TitlePeople mediaId="a" />, { wrapper: CacheScope });
     await user.click(await screen.findByRole('button', { name: 'Move First Person down' }));
@@ -71,7 +71,7 @@ describe('TitlePeople', () => {
   });
 
   it('moves somebody to the top of the billing', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<TitlePeople mediaId="a" />, { wrapper: CacheScope });
     await user.click(await screen.findByRole('button', { name: 'Move Second Person to the top' }));
@@ -83,7 +83,7 @@ describe('TitlePeople', () => {
   });
 
   it('changes a part once typing is done', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<TitlePeople mediaId="a" />, { wrapper: CacheScope });
 
@@ -98,7 +98,7 @@ describe('TitlePeople', () => {
   });
 
   it('adds somebody from the catalogue, or by name alone', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<TitlePeople mediaId="a" />, { wrapper: CacheScope });
     await user.type(await screen.findByLabelText('Add a person'), 'Third');
@@ -123,7 +123,7 @@ describe('TitlePeople', () => {
   });
 
   it('puts the search away with Escape or Cancel', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<TitlePeople mediaId="a" />, { wrapper: CacheScope });
     await user.type(await screen.findByLabelText('Add a person'), 'Third');

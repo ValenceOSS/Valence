@@ -67,7 +67,7 @@ const answering = () => {
 
 describe('RequestReleasesTab', () => {
   it('leaves out the releases that are some other title until they are asked for', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     answering();
 
@@ -93,7 +93,7 @@ describe('RequestReleasesTab', () => {
   });
 
   it('searches again on only the indexers chosen', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const request = aMediaRequest({ kind: 'series', title: 'The Melancholy of Haruhi Suzumiya' });
 
     answering();
@@ -112,7 +112,7 @@ describe('RequestReleasesTab', () => {
   });
 
   it('searches by what is typed, and goes back to its own search', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const request = aMediaRequest({ kind: 'film', title: 'Star Trek' });
 
     answering();

@@ -21,7 +21,7 @@ describe('ForgotPassword', () => {
     render(<ForgotPassword />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Forgot your password?' }));
-    await userEvent.type(screen.getByLabelText('Username or email'), ' ada ');
+    await userEvent.type(screen.getByLabelText('Username or email'), ' ada ', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Send reset link' }));
 
     expect(

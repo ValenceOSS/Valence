@@ -49,7 +49,7 @@ const draw = (overrides: Partial<ApiKeyListProps> = {}) => {
     />,
   );
 
-  return { ...calls, user: userEvent.setup() };
+  return { ...calls, user: userEvent.setup({ delay: null }) };
 };
 
 describe('ApiKeyList', () => {

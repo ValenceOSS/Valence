@@ -58,7 +58,7 @@ describe('SkipMarkers', () => {
   });
 
   it('sets an intro by hand to the tenth of a second', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<SkipMarkers mediaId="file" />, { wrapper: CacheScope });
 
@@ -78,7 +78,7 @@ describe('SkipMarkers', () => {
   });
 
   it('gives an episode’s credits back to detection across its season', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<SkipMarkers mediaId="file" isEpisode />, { wrapper: CacheScope });
 

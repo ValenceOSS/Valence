@@ -119,13 +119,13 @@ describe('CataloguePanel', () => {
     expect(screen.getByRole('radio', { name: /Everything\s*2/ })).toBeChecked();
     expect(screen.getByRole('radio', { name: /To approve\s*1/ })).toBeInTheDocument();
 
-    await userEvent.setup().click(screen.getByRole('button', { name: /Held Film/ }));
+    await userEvent.setup({ delay: null }).click(screen.getByRole('button', { name: /Held Film/ }));
 
     expect(onOpen).toHaveBeenCalledWith('film:1');
   });
 
   it('narrows to a status from its tile', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     aPanel();
 
@@ -136,7 +136,7 @@ describe('CataloguePanel', () => {
   });
 
   it('switches to another kind of library', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onTab } = aPanel();
 
     await user.click(await screen.findByRole('button', { name: 'Kind of library' }));
@@ -146,7 +146,7 @@ describe('CataloguePanel', () => {
   });
 
   it('says which kind of library holds failed requests, counted as the badge counts them', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     const lost = aMediaRequest({ id: '6ba7b810-9dad-11d1-80b4-00c04fd43004', state: 'failed' });
     const gone = aMediaRequest({ id: '6ba7b810-9dad-11d1-80b4-00c04fd43005', state: 'failed' });
@@ -217,7 +217,7 @@ describe('CataloguePanel', () => {
   });
 
   it('approves several titles waiting on approval at once', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     aPanel();
 
@@ -231,7 +231,7 @@ describe('CataloguePanel', () => {
   });
 
   it('leaves out of a decision a chosen title the search has since hidden', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     aPanel();
 
@@ -245,7 +245,7 @@ describe('CataloguePanel', () => {
   it('searches for everything missing', async () => {
     aPanel();
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     await user.click(await screen.findByRole('button', { name: 'Search all missing' }));
     await user.click(await screen.findByRole('button', { name: 'Search' }));
@@ -256,7 +256,7 @@ describe('CataloguePanel', () => {
   });
 
   it('finds titles by name', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     aPanel();
 
@@ -267,7 +267,7 @@ describe('CataloguePanel', () => {
   });
 
   it('narrows a tab to one library where the server has several of its kind', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     held.kinds = ['movies', 'movies', 'shows'];
     catalogue.entries = [
@@ -292,7 +292,7 @@ describe('CataloguePanel', () => {
   });
 
   it('offers no kind of library the server lacks', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     aPanel();
 

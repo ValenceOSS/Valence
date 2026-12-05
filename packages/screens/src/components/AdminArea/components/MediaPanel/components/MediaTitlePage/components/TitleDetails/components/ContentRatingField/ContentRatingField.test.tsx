@@ -5,7 +5,7 @@ import { ContentRatingField } from './ContentRatingField';
 
 describe('ContentRatingField', () => {
   it('picks the server’s own country’s rating from those it knows, with the age each is for', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const onRatingsChange = vi.fn();
 
     render(
@@ -23,7 +23,7 @@ describe('ContentRatingField', () => {
   });
 
   it('folds other countries away, takes one’s rating away once emptied, and adds a country', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const onRatingsChange = vi.fn();
 
     render(

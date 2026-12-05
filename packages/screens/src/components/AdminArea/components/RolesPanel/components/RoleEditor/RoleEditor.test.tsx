@@ -153,7 +153,7 @@ describe('RoleEditor', () => {
   });
 
   it('raises the save bar once something changes, and tells the panel', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const props = draw();
 
     await user.type(screen.getByRole('textbox', { name: 'Name' }), 's');
@@ -164,7 +164,7 @@ describe('RoleEditor', () => {
   });
 
   it('saves only the name where only the name changed', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const props = draw();
 
     await user.type(screen.getByRole('textbox', { name: 'Name' }), 's');
@@ -180,7 +180,7 @@ describe('RoleEditor', () => {
   });
 
   it('saves only the permissions where only the permissions changed', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const props = draw();
 
     await user.click(screen.getByRole('switch', { name: 'Run and schedule jobs' }));
@@ -195,7 +195,7 @@ describe('RoleEditor', () => {
   });
 
   it('gives and takes the role as switched on its members tab, and no more', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const props = draw();
 
     await openTab(user, 'Members (1)');
@@ -213,7 +213,7 @@ describe('RoleEditor', () => {
   });
 
   it('counts members as the draft stands', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     draw();
 
@@ -224,7 +224,7 @@ describe('RoleEditor', () => {
   });
 
   it('saves only the streaming limit where only the limit changed', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const props = draw();
 
     await waitFor(() => {
@@ -248,7 +248,7 @@ describe('RoleEditor', () => {
   });
 
   it('counts a limit chosen and then put back as no change', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     draw();
 
@@ -270,7 +270,7 @@ describe('RoleEditor', () => {
   });
 
   it('drops every change on Reset', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const props = draw();
 
     await user.type(screen.getByRole('textbox', { name: 'Name' }), 's');
@@ -286,7 +286,7 @@ describe('RoleEditor', () => {
   });
 
   it('will not save a role with no name', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const props = draw();
 
     await user.clear(screen.getByRole('textbox', { name: 'Name' }));
@@ -302,7 +302,7 @@ describe('RoleEditor', () => {
   it('says why the server refused, keeping what was changed', async () => {
     mocks.updateRole.mockResolvedValue({ message: 'That role is equal to or higher than yours.' });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const props = draw();
 
     await user.type(screen.getByRole('textbox', { name: 'Name' }), 's');
@@ -318,7 +318,7 @@ describe('RoleEditor', () => {
   it('stops at the first refusal, saving nothing after it', async () => {
     mocks.updateRole.mockResolvedValue({ message: 'That role is equal to or higher than yours.' });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     draw();
 
@@ -345,7 +345,7 @@ describe('RoleEditor', () => {
     });
 
     it('is abandoned with Cancel', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       const props = draw({ role: null });
 
       await user.click(screen.getByRole('button', { name: 'Cancel' }));
@@ -355,7 +355,7 @@ describe('RoleEditor', () => {
     });
 
     it('will not make a role with no name', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
 
       draw({ role: null });
 
@@ -373,7 +373,7 @@ describe('RoleEditor', () => {
         refusal: null,
       });
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       const props = draw({ role: null });
 
       await user.type(screen.getByRole('textbox', { name: 'Name' }), ' Housemate ');
@@ -413,7 +413,7 @@ describe('RoleEditor', () => {
         refusal: null,
       });
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       const props = draw({ role: null });
 
       await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Housemate');
@@ -432,7 +432,7 @@ describe('RoleEditor', () => {
         refusal: { message: 'That role is equal to or higher than yours.' },
       });
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       const props = draw({ role: null });
 
       await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Housemate');
@@ -463,7 +463,7 @@ describe('RoleEditor', () => {
     });
 
     it('still lets its tabs be read', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
 
       draw({
         role: ADMINISTRATOR,

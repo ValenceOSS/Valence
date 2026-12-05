@@ -241,7 +241,7 @@ describe('RolesPanel', () => {
   });
 
   it('opens the role that was chosen', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     renderInAnAddress(<RolesPanel />);
 
     await waitForOpen('Administrator');
@@ -254,7 +254,7 @@ describe('RolesPanel', () => {
 
   describe('saving a role', () => {
     it('shows the save bar once something changes, and sends only what changed', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await choose(user, 'Member');
@@ -277,7 +277,7 @@ describe('RolesPanel', () => {
     });
 
     it('adds a permission the role did not have, once the change is saved', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await choose(user, 'Member');
@@ -296,7 +296,7 @@ describe('RolesPanel', () => {
     });
 
     it('gives the role to somebody and sets its limit without touching the rest', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await choose(user, 'Moderator');
@@ -323,7 +323,7 @@ describe('RolesPanel', () => {
     });
 
     it('reads the roles again once a save lands', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await waitForOpen('Administrator');
@@ -338,7 +338,7 @@ describe('RolesPanel', () => {
     it('says why the server refused, keeping what was typed', async () => {
       mocks.updateRole.mockResolvedValue(REFUSED);
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await choose(user, 'Member');
@@ -353,7 +353,7 @@ describe('RolesPanel', () => {
     });
 
     it('drops every change on Reset', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await choose(user, 'Member');
@@ -375,7 +375,7 @@ describe('RolesPanel', () => {
 
   describe('switching roles with changes unsaved', () => {
     it('asks before throwing the changes away', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await choose(user, 'Member');
@@ -389,7 +389,7 @@ describe('RolesPanel', () => {
     });
 
     it('stays on the role with its changes where the person cancels', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await choose(user, 'Member');
@@ -411,7 +411,7 @@ describe('RolesPanel', () => {
     });
 
     it('opens the other role, the changes gone, where the person discards', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await choose(user, 'Member');
@@ -434,7 +434,7 @@ describe('RolesPanel', () => {
 
   describe('creating a role', () => {
     it('opens an unsaved New role at the foot of the list', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await waitForOpen('Administrator');
@@ -454,7 +454,7 @@ describe('RolesPanel', () => {
     });
 
     it('makes the role, then gives it its members and limit, and opens it', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await waitForOpen('Administrator');
@@ -491,7 +491,7 @@ describe('RolesPanel', () => {
     });
 
     it('drops the role being made on Cancel', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await waitForOpen('Administrator');
@@ -508,7 +508,7 @@ describe('RolesPanel', () => {
 
   describe('putting the roles in order', () => {
     it('moves a role up, sending every role in its new order', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await pickFromMenu(user, 'Member', /Move up/);
@@ -519,7 +519,7 @@ describe('RolesPanel', () => {
     });
 
     it('moves a role down, sending every role in its new order', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await pickFromMenu(user, 'Administrator', /Move down/);
@@ -532,7 +532,7 @@ describe('RolesPanel', () => {
     it('keeps roles out of reach on top of the order it sends', async () => {
       mocks.fetchRoles.mockResolvedValue({ roles: ROLES, outOfReach: [ADMINISTRATOR.id] });
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await pickFromMenu(user, 'Member', /Move up/);
@@ -543,7 +543,7 @@ describe('RolesPanel', () => {
     });
 
     it('reads the roles again once the order is sent', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await pickFromMenu(user, 'Member', /Move up/);
@@ -571,7 +571,7 @@ describe('RolesPanel', () => {
     });
 
     it('open read-only, saying why', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await waitForOpen('Moderator');
@@ -592,7 +592,7 @@ describe('RolesPanel', () => {
 
   describe('deleting a role', () => {
     it('asks first, then deletes it and reads the roles again', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await pickFromMenu(user, 'Moderator', /Delete role/);
@@ -613,7 +613,7 @@ describe('RolesPanel', () => {
     });
 
     it('deletes nothing where the person cancels', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await pickFromMenu(user, 'Moderator', /Delete role/);
@@ -631,7 +631,7 @@ describe('RolesPanel', () => {
     });
 
     it('refuses for a role that grants everything', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
 
       await user.click(await screen.findByRole('button', { name: 'Actions for Administrator' }));

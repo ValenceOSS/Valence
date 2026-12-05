@@ -10,7 +10,7 @@ vi.mock('@ValenceClient/session/readServerBrand', () => ({
 
 const shown = (reach: (address: string) => Promise<boolean>) => {
   const onConnected = vi.fn();
-  const actor = userEvent.setup();
+  const actor = userEvent.setup({ delay: null });
 
   render(<ConnectToServer onConnected={onConnected} reach={reach} />);
 
@@ -206,7 +206,7 @@ describe('what it found on this machine', () => {
   it('keeps the box open once somebody has typed in it, even after a server turns up', async () => {
     const { rerender } = render(<ConnectToServer onConnected={vi.fn()} />);
 
-    await userEvent.type(screen.getByLabelText('Server address'), 'valence.home');
+    await userEvent.type(screen.getByLabelText('Server address'), 'valence.home', { delay: null });
     rerender(<ConnectToServer onConnected={vi.fn()} found={['http://localhost:8420']} />);
     await userEvent.clear(screen.getByLabelText('Server address'));
 

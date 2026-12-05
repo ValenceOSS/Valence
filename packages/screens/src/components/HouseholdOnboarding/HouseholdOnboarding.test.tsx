@@ -167,7 +167,7 @@ describe('setting a household up', () => {
     const field = screen.getByLabelText(/Display name/);
 
     await userEvent.clear(field);
-    await userEvent.type(field, '  The Morgans  ');
+    await userEvent.type(field, '  The Morgans  ', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     await waitFor(() => {
@@ -345,7 +345,7 @@ describe('setting a household up', () => {
     const field = screen.getByLabelText(/Display name/);
 
     await userEvent.clear(field);
-    await userEvent.type(field, 'The Morgans');
+    await userEvent.type(field, 'The Morgans', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await pastThePeople();
     await userEvent.click(await screen.findByRole('button', { name: 'Finish' }));

@@ -30,7 +30,7 @@ describe('PluginSettingsDialog', () => {
     expect(screen.getByPlaceholderText('Saved. Type to replace it.')).toBeInTheDocument();
 
     await userEvent.clear(screen.getByLabelText('Client id'));
-    await userEvent.type(screen.getByLabelText('Client id'), 'new-id');
+    await userEvent.type(screen.getByLabelText('Client id'), 'new-id', { delay: null });
     await userEvent.click(screen.getByRole('switch', { name: 'Send progress' }));
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
@@ -103,7 +103,7 @@ describe('PluginSettingsDialog', () => {
     expect(screen.getByText('From 1 to 100.')).toBeInTheDocument();
 
     await userEvent.clear(screen.getByLabelText('Pages'));
-    await userEvent.type(screen.getByLabelText('Pages'), '12');
+    await userEvent.type(screen.getByLabelText('Pages'), '12', { delay: null });
     await userEvent.clear(screen.getByLabelText('Retries'));
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
@@ -142,7 +142,7 @@ describe('PluginSettingsDialog', () => {
       />,
     );
 
-    await userEvent.type(screen.getByLabelText('Client secret'), 's3cret');
+    await userEvent.type(screen.getByLabelText('Client secret'), 's3cret', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {

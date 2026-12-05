@@ -89,7 +89,7 @@ describe('ProfileSettings', () => {
   });
 
   it('puts a theme into the draft, for the save button to keep', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onDraft = vi.fn();
 
     renderInAnAddress(<ProfileSettings profile={PROFILE} draft={DRAFT} onDraft={onDraft} />);
@@ -103,7 +103,7 @@ describe('ProfileSettings', () => {
   });
 
   it('puts a language for the profile into the draft', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onDraft = vi.fn();
 
     renderInAnAddress(<ProfileSettings profile={PROFILE} draft={DRAFT} onDraft={onDraft} />);
@@ -129,7 +129,7 @@ describe('ProfileSettings', () => {
   });
 
   it('writes a new name into the draft rather than saving it', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onDraft = vi.fn();
 
     renderInAnAddress(<ProfileSettings profile={PROFILE} draft={DRAFT} onDraft={onDraft} />);
@@ -230,7 +230,7 @@ describe('ProfileSettings', () => {
   });
 
   it('puts how this device streams into the draft', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onDraft = vi.fn();
 
     renderInAnAddress(<ProfileSettings profile={PROFILE} draft={DRAFT} onDraft={onDraft} />);

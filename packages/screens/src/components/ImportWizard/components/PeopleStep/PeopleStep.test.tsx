@@ -76,7 +76,7 @@ describe('PeopleStep', () => {
 
     expect(screen.getByRole('button', { name: 'Use PIN' })).toBeDisabled();
 
-    await userEvent.type(pin, '0000');
+    await userEvent.type(pin, '0000', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Use PIN' }));
 
     expect(await screen.findByText('That PIN is incorrect.')).toBeVisible();

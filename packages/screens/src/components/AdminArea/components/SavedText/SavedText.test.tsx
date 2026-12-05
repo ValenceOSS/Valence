@@ -6,7 +6,7 @@ import { SavedText } from './SavedText';
 describe('SavedText', () => {
   it('offers to save only once the value changes, and saves it trimmed', async () => {
     const onSave = vi.fn(() => Promise.resolve(true));
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<SavedText label="Name" saved="Alerts" onSave={onSave} />);
 
@@ -20,7 +20,7 @@ describe('SavedText', () => {
   });
 
   it('says what is wrong with what was typed instead of offering to save it', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(
       <SavedText
@@ -39,7 +39,7 @@ describe('SavedText', () => {
   });
 
   it('keeps what was typed where the save is refused', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<SavedText label="Name" saved="Alerts" onSave={() => Promise.resolve(false)} />);
 

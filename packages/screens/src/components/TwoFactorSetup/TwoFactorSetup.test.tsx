@@ -37,7 +37,7 @@ describe('TwoFactorSetup when disabled', () => {
   });
 
   it('asks for the password before revealing a secret', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorSetup isEnabled={false} onChanged={vi.fn()} />);
 
     await actor.click(screen.getByRole('button', { name: 'Set up' }));
@@ -47,7 +47,7 @@ describe('TwoFactorSetup when disabled', () => {
   });
 
   it('shows the qr code, the key as text, and the backup codes', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorSetup isEnabled={false} onChanged={vi.fn()} />);
 
     await startEnrollment(actor);
@@ -62,7 +62,7 @@ describe('TwoFactorSetup when disabled', () => {
 
   it('reports a wrong password without revealing a secret', async () => {
     enableTwoFactor.mockResolvedValue(null);
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorSetup isEnabled={false} onChanged={vi.fn()} />);
 
     await startEnrollment(actor);
@@ -73,7 +73,7 @@ describe('TwoFactorSetup when disabled', () => {
 
   it('does not enable until a generated code is confirmed', async () => {
     const onChanged = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorSetup isEnabled={false} onChanged={onChanged} />);
 
     await startEnrollment(actor);
@@ -83,7 +83,7 @@ describe('TwoFactorSetup when disabled', () => {
   });
 
   it('rejects a confirmation code that is not six digits', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorSetup isEnabled={false} onChanged={vi.fn()} />);
 
     await startEnrollment(actor);
@@ -98,7 +98,7 @@ describe('TwoFactorSetup when disabled', () => {
 
   it('completes enrollment when the code is accepted', async () => {
     const onChanged = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorSetup isEnabled={false} onChanged={onChanged} />);
 
     await startEnrollment(actor);
@@ -115,7 +115,7 @@ describe('TwoFactorSetup when disabled', () => {
 
   it('does not complete enrollment when the code is rejected', async () => {
     const onChanged = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorSetup isEnabled={false} onChanged={onChanged} />);
 
     await startEnrollment(actor);
@@ -138,7 +138,7 @@ describe('TwoFactorSetup when enabled', () => {
   });
 
   it('requires the password to turn it off', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorSetup isEnabled onChanged={vi.fn()} />);
 
     await actor.click(screen.getByRole('button', { name: 'Turn off' }));
@@ -149,7 +149,7 @@ describe('TwoFactorSetup when enabled', () => {
 
   it('asks for it to be turned off', async () => {
     const onChanged = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorSetup isEnabled onChanged={onChanged} />);
 
     await actor.click(screen.getByRole('button', { name: 'Turn off' }));
@@ -165,7 +165,7 @@ describe('TwoFactorSetup when enabled', () => {
   it('does not turn it off when the password is wrong', async () => {
     disableTwoFactor.mockResolvedValue(false);
     const onChanged = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorSetup isEnabled onChanged={onChanged} />);
 
     await actor.click(screen.getByRole('button', { name: 'Turn off' }));

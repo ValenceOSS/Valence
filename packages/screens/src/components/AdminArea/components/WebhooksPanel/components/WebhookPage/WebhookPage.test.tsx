@@ -79,7 +79,7 @@ describe('WebhookPage', () => {
   });
 
   it('starts a webhook turned Custom with the default setup', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onEdit } = drawn(aWebhook());
 
     await user.click(screen.getByRole('button', { name: 'Service' }));
@@ -92,7 +92,7 @@ describe('WebhookPage', () => {
   });
 
   it('turns the local network on and off for the webhook', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onEdit } = drawn(aWebhook());
 
     await user.click(screen.getByRole('switch', { name: 'Local network' }));
@@ -101,7 +101,7 @@ describe('WebhookPage', () => {
   });
 
   it('keeps a Custom setup already saved when turned back to Custom', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onEdit } = drawn(aWebhook({ custom: DEFAULT_CUSTOM_WEBHOOK }));
 
     await user.click(screen.getByRole('button', { name: 'Service' }));
@@ -111,7 +111,7 @@ describe('WebhookPage', () => {
   });
 
   it('saves the Custom message with the rest of its setup', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const custom = { ...DEFAULT_CUSTOM_WEBHOOK, format: 'text' as const, template: '{{title}}' };
     const { onEdit } = drawn(aWebhook({ preset: 'custom', custom }));
 
@@ -124,7 +124,7 @@ describe('WebhookPage', () => {
   });
 
   it('says under the address what is wrong with a new one rather than saving it', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onEdit } = drawn(aWebhook());
 
     await user.clear(screen.getByRole('textbox', { name: 'Address' }));
@@ -135,7 +135,7 @@ describe('WebhookPage', () => {
   });
 
   it('sends a failed delivery again', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onRedeliver } = drawn(aWebhook(), { deliveries: [FAILED] });
 
     expect(screen.getByText('The receiver answered 500.')).toBeInTheDocument();
@@ -146,7 +146,7 @@ describe('WebhookPage', () => {
   });
 
   it('goes back to every webhook', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onBack } = drawn(aWebhook());
 
     await user.click(screen.getByRole('button', { name: 'Back to Webhooks' }));

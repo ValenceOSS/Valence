@@ -6,7 +6,7 @@ import { FindReplace } from './FindReplace';
 describe('FindReplace', () => {
   it('asks for what was typed, and for nothing once the words to find are emptied', async () => {
     const onReplace = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(
       <FindReplace

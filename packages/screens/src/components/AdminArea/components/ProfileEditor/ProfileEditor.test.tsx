@@ -102,7 +102,7 @@ describe('ProfileEditor', () => {
   });
 
   it('adds a video profile, ranking what it takes and sizing each quality, for the libraries chosen', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onSaved, onClose } = open();
 
     await user.type(screen.getByRole('textbox', { name: 'Name' }), 'UHD');
@@ -158,7 +158,7 @@ describe('ProfileEditor', () => {
   });
 
   it('prefers releases in the language chosen, and takes the library’s otherwise', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -176,7 +176,7 @@ describe('ProfileEditor', () => {
   });
 
   it('says how anime is fetched, with subtitles until it is told otherwise', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -194,7 +194,7 @@ describe('ProfileEditor', () => {
   });
 
   it('leaves a profile naming no library, which offers it for all of them', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -212,7 +212,7 @@ describe('ProfileEditor', () => {
   });
 
   it('keeps a profile to the roles and people named on it', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -232,7 +232,7 @@ describe('ProfileEditor', () => {
   });
 
   it('stops asking who a profile is for once everything goes through it', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -255,7 +255,7 @@ describe('ProfileEditor', () => {
   });
 
   it('asks a music profile for formats, sizes an album, and offers music libraries', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -271,7 +271,7 @@ describe('ProfileEditor', () => {
   });
 
   it('says there are no libraries of the kind yet', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchLibraries.mockResolvedValue([]);
 
@@ -285,7 +285,7 @@ describe('ProfileEditor', () => {
   });
 
   it('asks how far to upgrade, from what the profile takes', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open(KEPT);
 
@@ -309,7 +309,7 @@ describe('ProfileEditor', () => {
   });
 
   it('asks a music profile how far to upgrade by format', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open({ ...KEPT, kind: 'music', isUpgrading: true });
 
@@ -328,7 +328,7 @@ describe('ProfileEditor', () => {
   });
 
   it('goes back to the tab holding whatever is wrong, so it is not hidden', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -349,7 +349,7 @@ describe('ProfileEditor', () => {
     });
     addProfile.mockResolvedValueOnce({ value: null, refusal: null });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 

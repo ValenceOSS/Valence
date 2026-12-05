@@ -5,7 +5,7 @@ import { Form } from './Form';
 
 describe('Form', () => {
   it('is sent by pressing Enter in a field, the same as by its button', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const onSubmit = vi.fn((event: { preventDefault: () => void }) => {
       event.preventDefault();
     });

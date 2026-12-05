@@ -78,7 +78,7 @@ const fillIn = async (user: ReturnType<typeof userEvent.setup>) => {
 
 describe('DownloadClientDialog', () => {
   it('adds a qBittorrent client, named for what it is, with its login', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onSaved, onClose } = open();
 
     await user.click(screen.getByRole('button', { name: 'qBittorrent' }));
@@ -118,7 +118,7 @@ describe('DownloadClientDialog', () => {
   });
 
   it('opens empty to add another, not on the one last added', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const handlers = { onClose: vi.fn(), onSaved: vi.fn() };
     const { rerender } = renderInAnAddress(
       <DownloadClientDialog isOpen client={null} {...handlers} />,
@@ -132,7 +132,7 @@ describe('DownloadClientDialog', () => {
   });
 
   it('says nothing of a test left running when it was closed, once it opens again', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const handlers = { onClose: vi.fn(), onSaved: vi.fn() };
     let answer: (value: Awaited<ReturnType<typeof Clients.tryDownloadClient>>) => void = () => {};
 
@@ -164,7 +164,7 @@ describe('DownloadClientDialog', () => {
   });
 
   it('asks SABnzbd for its API key instead of a login', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -185,7 +185,7 @@ describe('DownloadClientDialog', () => {
   });
 
   it('keeps a name somebody typed when the kind changes', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -199,7 +199,7 @@ describe('DownloadClientDialog', () => {
   });
 
   it('shows a tick once it answered', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -224,7 +224,7 @@ describe('DownloadClientDialog', () => {
       refusal: null,
     });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -251,7 +251,7 @@ describe('DownloadClientDialog', () => {
     });
     tryDownloadClient.mockResolvedValueOnce({ value: null, refusal: null });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -271,7 +271,7 @@ describe('DownloadClientDialog', () => {
   });
 
   it('forgets how the last try went once something changes', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -285,7 +285,7 @@ describe('DownloadClientDialog', () => {
   });
 
   it('says what is wrong before trying or saving anything', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -307,7 +307,7 @@ describe('DownloadClientDialog', () => {
     });
     addDownloadClient.mockResolvedValueOnce({ value: null, refusal: null });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onSaved } = open();
 
     await user.click(screen.getByRole('button', { name: 'qBittorrent' }));
@@ -323,7 +323,7 @@ describe('DownloadClientDialog', () => {
   });
 
   it('changes a kept client, keeping its password unless a new one is typed', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open(KEPT);
 
@@ -409,7 +409,7 @@ describe('DownloadClientDialog', () => {
         somePluginContributions({ downloadClients: [OFFERED] }),
       );
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
 
       open();
 

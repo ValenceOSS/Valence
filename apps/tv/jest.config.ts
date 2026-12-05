@@ -47,6 +47,7 @@ const whatNeedsCompiling = (): string[] =>
   );
 
 const EACH_TELEVISION: Config = {
+  cacheDirectory: '<rootDir>/.jest-cache',
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'mjs', 'json', 'node'],
   transform: {
     '^.+\\.[jt]sx?$': ['babel-jest', { presets: ['babel-preset-expo'] }],

@@ -317,7 +317,9 @@ describe('LogExplorer', () => {
   it('turns a finished field typed into the search into a filter chip', async () => {
     render(draw());
     await screen.findByText('Could not read file a');
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Search the log' }), 'job:abc123 ');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search the log' }), 'job:abc123 ', {
+      delay: null,
+    });
 
     await waitFor(() => {
       expect(lastLogQuery()).toMatchObject({ jobId: 'abc123', search: '' });
@@ -328,7 +330,9 @@ describe('LogExplorer', () => {
   it('searches for words that are not fields', async () => {
     render(draw());
     await screen.findByText('Could not read file a');
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Search the log' }), 'unreadable');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search the log' }), 'unreadable', {
+      delay: null,
+    });
 
     await waitFor(() => {
       expect(lastLogQuery()).toMatchObject({ search: 'unreadable' });
@@ -590,7 +594,9 @@ describe('LogExplorer', () => {
       'unreadable',
     );
 
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Search the log' }), ' file');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search the log' }), ' file', {
+      delay: null,
+    });
 
     await waitFor(() => {
       expect(onChange).toHaveBeenCalledWith(

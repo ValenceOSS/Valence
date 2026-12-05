@@ -94,7 +94,7 @@ describe('PasskeyStep', () => {
     drawIt();
 
     await userEvent.click(await screen.findByRole('button', { name: 'Use a password instead' }));
-    await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
+    await userEvent.type(screen.getByLabelText('Password'), PASSWORD, { delay: null });
 
     hasAPassword.mockResolvedValue(true);
     await userEvent.click(screen.getByRole('button', { name: 'Set a password' }));
@@ -112,7 +112,7 @@ describe('PasskeyStep', () => {
     drawIt();
 
     await userEvent.click(await screen.findByRole('button', { name: 'Use a password instead' }));
-    await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
+    await userEvent.type(screen.getByLabelText('Password'), PASSWORD, { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Set a password' }));
 
     expect(await screen.findByText('That account already has a password.')).toBeInTheDocument();

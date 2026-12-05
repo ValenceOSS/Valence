@@ -18,7 +18,7 @@ const SECTIONS = [
 describe('AdminSearch', () => {
   it('opens the palette from the bar, and goes to the page chosen', async () => {
     const onGo = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<AdminSearch sections={SECTIONS} isCompact={false} onGo={onGo} />);
 
@@ -40,7 +40,7 @@ describe('AdminSearch', () => {
 
   it('finds an action forgivingly, and asks its page to carry it out', async () => {
     const onGo = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<AdminSearch sections={SECTIONS} isCompact={false} onGo={onGo} />);
 
@@ -53,7 +53,7 @@ describe('AdminSearch', () => {
   });
 
   it('offers only actions whose page this admin can reach', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<AdminSearch sections={SECTIONS} isCompact={false} onGo={vi.fn()} />);
 

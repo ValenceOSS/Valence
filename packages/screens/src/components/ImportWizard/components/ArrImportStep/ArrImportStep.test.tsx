@@ -151,8 +151,9 @@ describe('ArrImportStep', () => {
     await userEvent.type(
       await screen.findByLabelText('Overseerr address'),
       'http://overseerr:5055',
+      { delay: null },
     );
-    await userEvent.type(screen.getByLabelText('Overseerr API key'), 'key');
+    await userEvent.type(screen.getByLabelText('Overseerr API key'), 'key', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Check setup' }));
 
     expect(planArrImport).toHaveBeenCalledWith({
@@ -162,7 +163,9 @@ describe('ArrImportStep', () => {
       choices: {},
     });
 
-    await userEvent.type(await screen.findByLabelText('Password for qBittorrent'), 'pw');
+    await userEvent.type(await screen.findByLabelText('Password for qBittorrent'), 'pw', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Valence downloads' }));
     await userEvent.click(screen.getByRole('button', { name: 'Import it' }));
 
@@ -189,8 +192,10 @@ describe('ArrImportStep', () => {
     });
     renderInAnAddress(<ArrImportStep />);
 
-    await userEvent.type(await screen.findByLabelText('Radarr address'), 'http://radarr:7878');
-    await userEvent.type(screen.getByLabelText('Radarr API key'), 'key');
+    await userEvent.type(await screen.findByLabelText('Radarr address'), 'http://radarr:7878', {
+      delay: null,
+    });
+    await userEvent.type(screen.getByLabelText('Radarr API key'), 'key', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Check setup' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Requests are turned off.');

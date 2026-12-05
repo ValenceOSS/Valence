@@ -6,7 +6,7 @@ import { WordRow } from './WordRow';
 describe('WordRow', () => {
   it('renames only once the name is changed, and on Enter', async () => {
     const onRename = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(
       <WordRow word="Drama" count={2} isBusy={false} onRename={onRename} onRemove={vi.fn()} />,

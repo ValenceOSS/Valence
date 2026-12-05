@@ -73,7 +73,7 @@ describe('CollectionEditDialog', () => {
       />,
     );
 
-    await userEvent.type(screen.getByLabelText('Name'), 'Saga');
+    await userEvent.type(screen.getByLabelText('Name'), 'Saga', { delay: null });
     await userEvent.click(screen.getByRole('switch', { name: 'The order matters' }));
     await userEvent.click(screen.getByRole('button', { name: 'Create' }));
 
@@ -102,7 +102,7 @@ describe('CollectionEditDialog', () => {
 
     renderInAnAddress(<CollectionEditDialog isOpen onClose={vi.fn()} />);
 
-    await userEvent.type(screen.getByLabelText('Name'), 'Saga');
+    await userEvent.type(screen.getByLabelText('Name'), 'Saga', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Create' }));
 
     expect(
@@ -115,7 +115,9 @@ describe('CollectionEditDialog', () => {
 
     renderInAnAddress(<CollectionEditDialog isOpen onClose={onClose} collection={SAGA} />);
 
-    await userEvent.type(screen.getByLabelText('Description'), 'Every one of them');
+    await userEvent.type(screen.getByLabelText('Description'), 'Every one of them', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
@@ -134,7 +136,7 @@ describe('CollectionEditDialog', () => {
     expect(screen.getByRole('heading', { name: 'New smart collection' })).toBeInTheDocument();
     expect(screen.queryByText('Who sees it')).not.toBeInTheDocument();
 
-    await userEvent.type(screen.getByLabelText('Name'), 'Unwatched');
+    await userEvent.type(screen.getByLabelText('Name'), 'Unwatched', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Add a rule' }));
     await userEvent.click(screen.getByRole('button', { name: 'Create' }));
 
@@ -158,7 +160,7 @@ describe('CollectionEditDialog', () => {
     mayEditLibraries.mockReturnValue(true);
     renderInAnAddress(<CollectionEditDialog isOpen isSmart onClose={vi.fn()} />);
 
-    await userEvent.type(screen.getByLabelText('Name'), 'For everyone');
+    await userEvent.type(screen.getByLabelText('Name'), 'For everyone', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Everyone' }));
     await userEvent.click(screen.getByRole('button', { name: 'Create' }));
 
@@ -184,7 +186,7 @@ describe('CollectionEditDialog', () => {
       />,
     );
 
-    await userEvent.type(screen.getByLabelText('Name'), 'Dramas');
+    await userEvent.type(screen.getByLabelText('Name'), 'Dramas', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Create' }));
 
     await waitFor(() => {

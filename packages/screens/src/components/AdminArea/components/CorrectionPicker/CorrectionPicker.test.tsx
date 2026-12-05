@@ -67,7 +67,7 @@ describe('CorrectionPicker', () => {
 
     await screen.findByRole('button', { name: 'The Black Parade' });
     await userEvent.clear(screen.getByLabelText('Album'));
-    await userEvent.type(screen.getByLabelText('Album'), 'Danger Days');
+    await userEvent.type(screen.getByLabelText('Album'), 'Danger Days', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Search' }));
 
     await waitFor(() => {

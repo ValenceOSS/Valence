@@ -31,7 +31,7 @@ describe('CustomFormats', () => {
 
   it('changes a format’s name and score, and adds and removes conditions', async () => {
     const onChange = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<CustomFormats formats={[HDR]} onChange={onChange} />);
 
@@ -58,7 +58,7 @@ describe('CustomFormats', () => {
 
   it('turns a condition round, or makes it required', async () => {
     const onChange = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<CustomFormats formats={[HDR]} onChange={onChange} />);
 

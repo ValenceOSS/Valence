@@ -13,7 +13,7 @@ beforeEach(() => {
 
 describe('LibraryLockRow', () => {
   it('locks the library with the secret typed, relocking after as long as asked', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<LibraryLockRow libraryId="kids" hasLock={false} />);
 
@@ -26,7 +26,7 @@ describe('LibraryLockRow', () => {
   });
 
   it('will not lock it with a secret too short to keep anybody out', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<LibraryLockRow libraryId="kids" hasLock={false} />);
 
@@ -36,7 +36,7 @@ describe('LibraryLockRow', () => {
   });
 
   it('takes a lock away, where there is one', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<LibraryLockRow libraryId="kids" hasLock />);
 
