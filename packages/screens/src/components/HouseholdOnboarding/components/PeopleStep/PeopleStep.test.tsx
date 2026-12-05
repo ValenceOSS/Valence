@@ -53,7 +53,7 @@ const holding = (profiles: ViewerProfile[]) => {
 const draw = (onDone = vi.fn()) => {
   render(<PeopleStep onDone={onDone} />, { wrapper: CacheScope });
 
-  return { onDone, actor: userEvent.setup() };
+  return { onDone, actor: userEvent.setup({ delay: null }) };
 };
 
 beforeEach(() => {

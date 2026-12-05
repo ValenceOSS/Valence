@@ -48,7 +48,7 @@ const fillForm = async (actor: ReturnType<typeof userEvent.setup>) => {
 
 describe('AddLibraryDialog', () => {
   it('fills the path with a folder found by browsing the server', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     fetchFoldersMock.mockImplementation((path: string | null) =>
       Promise.resolve(
@@ -95,7 +95,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('offers music, now that a music library is read from its tags', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await actor.click(screen.getByRole('button', { name: 'Music' }));
@@ -104,7 +104,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('switches kind on request', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await actor.click(screen.getByRole('button', { name: 'Shows' }));
@@ -114,7 +114,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('rejects an empty submission', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await actor.click(screen.getByRole('button', { name: 'Add library' }));
@@ -125,7 +125,7 @@ describe('AddLibraryDialog', () => {
 
   it('creates the library and reports it', async () => {
     const onCreated = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={onCreated} />);
 
     await fillForm(actor);
@@ -143,7 +143,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('adds anime as a library of its own kind', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await actor.click(screen.getByRole('button', { name: 'Anime' }));
@@ -160,7 +160,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('adds manga as a library of books under its own name', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await actor.click(screen.getByRole('button', { name: 'Manga' }));
@@ -178,7 +178,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('adds a custom type, read like one of the built-in kinds', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await actor.click(screen.getByRole('button', { name: 'Custom' }));
@@ -198,7 +198,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('asks for a name for a custom type before adding it', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await actor.click(screen.getByRole('button', { name: 'Custom' }));
@@ -218,7 +218,7 @@ describe('AddLibraryDialog', () => {
   it('shows the server error and keeps the dialog open', async () => {
     createLibraryMock.mockRejectedValue(new Error('The path is not a readable directory.'));
     const onCreated = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={onCreated} />);
 
     await fillForm(actor);
@@ -229,7 +229,7 @@ describe('AddLibraryDialog', () => {
   });
 
   it('resets the form on cancel', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
     await fillForm(actor);

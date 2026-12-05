@@ -181,21 +181,25 @@ const renderWizard = (props: Partial<SetupWizardProps> = {}) =>
 const SETUP_CODE = 'K7QD-3MXP-9RTA-WZ4H';
 
 const begin = async () => {
-  await userEvent.type(screen.getByLabelText('Setup code'), SETUP_CODE);
+  await userEvent.type(screen.getByLabelText('Setup code'), SETUP_CODE, { delay: null });
   await userEvent.click(screen.getByRole('button', { name: 'Create your account' }));
 };
 
 const reachAccess = async (email = '') => {
   await begin();
-  await userEvent.type(await screen.findByLabelText('Name'), '  Operator  ');
-  await userEvent.type(screen.getByLabelText('Username'), 'operator');
+  await userEvent.type(await screen.findByLabelText('Name'), '  Operator  ', { delay: null });
+  await userEvent.type(screen.getByLabelText('Username'), 'operator', { delay: null });
 
   if (email !== '') {
-    await userEvent.type(screen.getByLabelText('Email (optional)'), email);
+    await userEvent.type(screen.getByLabelText('Email (optional)'), email, { delay: null });
   }
 
-  await userEvent.type(screen.getByLabelText('Password'), 'a-long-enough-password');
-  await userEvent.type(screen.getByLabelText('Confirm password'), 'a-long-enough-password');
+  await userEvent.type(screen.getByLabelText('Password'), 'a-long-enough-password', {
+    delay: null,
+  });
+  await userEvent.type(screen.getByLabelText('Confirm password'), 'a-long-enough-password', {
+    delay: null,
+  });
   await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
   await screen.findByRole('button', { name: 'Create my account' });
 };
@@ -390,7 +394,7 @@ describe('SetupWizard', () => {
 
     await createAccount();
     await screen.findByText('That setup code doesn’t match the one in the server’s log.');
-    await userEvent.type(screen.getByLabelText('Setup code'), 'X');
+    await userEvent.type(screen.getByLabelText('Setup code'), 'X', { delay: null });
 
     expect(
       screen.queryByText('That setup code doesn’t match the one in the server’s log.'),

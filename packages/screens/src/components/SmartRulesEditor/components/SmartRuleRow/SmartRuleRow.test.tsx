@@ -36,7 +36,7 @@ describe('SmartRuleRow', () => {
 
     render(<SmartRuleRow {...aRow({ onChange })} />);
 
-    await userEvent.type(screen.getByLabelText('From'), '1');
+    await userEvent.type(screen.getByLabelText('From'), '1', { delay: null });
 
     expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ first: '1' }));
   });

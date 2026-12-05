@@ -57,14 +57,18 @@ describe('AddStationDialog', () => {
 
     expect(add).toBeDisabled();
 
-    await userEvent.type(screen.getByLabelText('Name'), ' Mine ');
-    await userEvent.type(screen.getByLabelText('Stream address'), 'not a web address');
+    await userEvent.type(screen.getByLabelText('Name'), ' Mine ', { delay: null });
+    await userEvent.type(screen.getByLabelText('Stream address'), 'not a web address', {
+      delay: null,
+    });
 
     expect(add).toBeDisabled();
 
     await userEvent.clear(screen.getByLabelText('Stream address'));
-    await userEvent.type(screen.getByLabelText('Stream address'), 'https://example.test/mine');
-    await userEvent.type(screen.getByLabelText(/^Genres/), 'jazz, , late');
+    await userEvent.type(screen.getByLabelText('Stream address'), 'https://example.test/mine', {
+      delay: null,
+    });
+    await userEvent.type(screen.getByLabelText(/^Genres/), 'jazz, , late', { delay: null });
     await userEvent.click(add);
 
     expect(addOwnStation).toHaveBeenCalledWith({
@@ -83,11 +87,14 @@ describe('AddStationDialog', () => {
 
     renderInAnAddress(<AddStationDialog isOpen onClose={vi.fn()} />);
 
-    await userEvent.type(screen.getByLabelText('Name'), 'Mine');
-    await userEvent.type(screen.getByLabelText('Stream address'), 'https://example.test/mine');
+    await userEvent.type(screen.getByLabelText('Name'), 'Mine', { delay: null });
+    await userEvent.type(screen.getByLabelText('Stream address'), 'https://example.test/mine', {
+      delay: null,
+    });
     await userEvent.type(
       screen.getByLabelText('Logo address (optional)'),
       'https://example.test/logo.png',
+      { delay: null },
     );
     await userEvent.click(screen.getByRole('button', { name: 'Add station' }));
 

@@ -74,7 +74,7 @@ describe('PasskeySetup when available', () => {
   });
 
   it('registers a passkey with the chosen name', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<PasskeySetup />);
 
     await screen.findByText('None yet');
@@ -88,7 +88,7 @@ describe('PasskeySetup when available', () => {
   });
 
   it('uses a default name when the field is cleared', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<PasskeySetup />);
 
     await screen.findByText('None yet');
@@ -101,7 +101,7 @@ describe('PasskeySetup when available', () => {
   });
 
   it('refreshes the list after registering', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<PasskeySetup />);
 
     await screen.findByText('None yet');
@@ -113,7 +113,7 @@ describe('PasskeySetup when available', () => {
 
   it('says nothing when the user dismisses the device prompt', async () => {
     registerPasskeyMock.mockResolvedValue({ kind: 'cancelled' });
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<PasskeySetup />);
 
     await screen.findByText('None yet');
@@ -127,7 +127,7 @@ describe('PasskeySetup when available', () => {
 
   it('reports a failure', async () => {
     registerPasskeyMock.mockResolvedValue({ kind: 'failed', reason: 'The server said no.' });
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<PasskeySetup />);
 
     await screen.findByText('None yet');
@@ -138,7 +138,7 @@ describe('PasskeySetup when available', () => {
 
   it('renames a passkey', async () => {
     listPasskeysMock.mockResolvedValue([{ id: 'pk_1', name: 'Laptop' }]);
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<PasskeySetup />);
 
     await screen.findByText('Laptop');
@@ -154,7 +154,7 @@ describe('PasskeySetup when available', () => {
 
   it('refuses to save an empty passkey name', async () => {
     listPasskeysMock.mockResolvedValue([{ id: 'pk_1', name: 'Laptop' }]);
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<PasskeySetup />);
 
     await screen.findByText('Laptop');
@@ -168,7 +168,7 @@ describe('PasskeySetup when available', () => {
 
   it('removes a passkey', async () => {
     listPasskeysMock.mockResolvedValue([{ id: 'pk_1', name: 'Laptop' }]);
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<PasskeySetup />);
 
     await screen.findByText('Laptop');
@@ -182,7 +182,7 @@ describe('PasskeySetup when available', () => {
   it('reports a failed removal', async () => {
     listPasskeysMock.mockResolvedValue([{ id: 'pk_1', name: 'Laptop' }]);
     deletePasskeyMock.mockResolvedValue(false);
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<PasskeySetup />);
 
     await screen.findByText('Laptop');
@@ -243,7 +243,9 @@ describe('PasskeySetup for a session signed in a while ago', () => {
     isConfirmedMock.mockResolvedValue(false);
     render(<PasskeySetup />);
 
-    await userEvent.type(await screen.findByLabelText('Password'), 'a-long-enough-password');
+    await userEvent.type(await screen.findByLabelText('Password'), 'a-long-enough-password', {
+      delay: null,
+    });
 
     expect(screen.queryByRole('button', { name: /Add a passkey/ })).not.toBeInTheDocument();
 

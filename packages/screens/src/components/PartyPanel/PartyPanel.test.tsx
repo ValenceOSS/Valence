@@ -218,7 +218,7 @@ describe('PartyPanel', () => {
   });
 
   it('lets the host promote somebody', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onSetRole = vi.fn();
 
     render(<PartyPanel party={party()} meConnectionId="dan" onSetRole={onSetRole} />);
@@ -241,7 +241,7 @@ describe('PartyPanel', () => {
   });
 
   it('lets the host withhold skipping while leaving pausing shared', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onLoosen = vi.fn();
 
     render(<PartyPanel party={party()} meConnectionId="dan" onLoosen={onLoosen} />);
@@ -251,7 +251,7 @@ describe('PartyPanel', () => {
   });
 
   it('offers a way out', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onLeave = vi.fn();
 
     render(<PartyPanel party={party()} meConnectionId="sam" onLeave={onLeave} />);
@@ -283,7 +283,7 @@ describe('PartyPanel', () => {
   });
 
   it('copies the link when asked', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onCopyInvitation = vi.fn(() => Promise.resolve());
 
     render(
@@ -315,7 +315,7 @@ describe('PartyPanel', () => {
   });
 
   it('lets the host put somebody out', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onRemove = vi.fn();
 
     render(<PartyPanel party={party()} meConnectionId="dan" onRemove={onRemove} />);
@@ -338,7 +338,7 @@ describe('PartyPanel', () => {
   });
 
   it('lets the host put a password on it', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onSetPassword = vi.fn();
 
     render(<PartyPanel party={party()} meConnectionId="dan" onSetPassword={onSetPassword} />);
@@ -355,7 +355,7 @@ describe('PartyPanel', () => {
   });
 
   it('offers to take an existing password off again', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onSetPassword = vi.fn();
 
     render(
@@ -421,7 +421,7 @@ describe('PartyPanel', () => {
   });
 
   it('offers to ask along somebody who is not here', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onAsk = vi.fn();
 
     render(
@@ -506,7 +506,7 @@ describe('PartyPanel', () => {
   });
 
   it('says somebody has been asked, so they are not asked five times over', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     render(
       <PartyPanel
@@ -540,7 +540,7 @@ describe('PartyPanel', () => {
 
   describe('chat', () => {
     it('lets the host turn chat on', async () => {
-      const actor = userEvent.setup();
+      const actor = userEvent.setup({ delay: null });
       const onLoosen = vi.fn();
 
       render(
@@ -558,7 +558,7 @@ describe('PartyPanel', () => {
     });
 
     it('shows everybody the chat once it is on, and passes on what they write', async () => {
-      const actor = userEvent.setup();
+      const actor = userEvent.setup({ delay: null });
       const onWrite = vi.fn();
 
       render(

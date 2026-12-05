@@ -133,7 +133,7 @@ beforeEach(() => {
 
 describe('IndexersPanel', () => {
   it('brings in a connected Prowlarr’s indexers, and says which came from it', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchArrApps.mockResolvedValue([PROWLARR]);
     fetchIndexers.mockResolvedValue([anIndexer({ sourceAppId: PROWLARR.id, sourceIndexerId: 1 })]);
@@ -150,7 +150,7 @@ describe('IndexersPanel', () => {
   });
 
   it('says why a Prowlarr’s indexers could not be brought in', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchArrApps.mockResolvedValue([PROWLARR]);
     importArrIndexers.mockResolvedValue({ value: null, refusal: { message: 'Unreachable.' } });
@@ -179,7 +179,7 @@ describe('IndexersPanel', () => {
   });
 
   it('searches one indexer alone from its menu', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -217,7 +217,7 @@ describe('IndexersPanel', () => {
   });
 
   it('opens the dialog to add one', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -227,7 +227,7 @@ describe('IndexersPanel', () => {
   });
 
   it('adds a site chosen from the catalogue, going back to the catalogue from it', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -245,7 +245,7 @@ describe('IndexersPanel', () => {
   });
 
   it('closes the catalogue without adding anything', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -268,7 +268,7 @@ describe('IndexersPanel', () => {
   });
 
   it('opens the dialog to change one', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -286,7 +286,7 @@ describe('IndexersPanel', () => {
   });
 
   it('tests one, and reads the list again', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -312,7 +312,7 @@ describe('IndexersPanel', () => {
       anIndexer({ id: 'switched-off', name: 'Torrents', isEnabled: false }),
     ]);
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -343,7 +343,7 @@ describe('IndexersPanel', () => {
       }),
     );
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -375,7 +375,7 @@ describe('IndexersPanel', () => {
           }),
     );
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -396,7 +396,7 @@ describe('IndexersPanel', () => {
     );
     testIndexer.mockImplementation(() => new Promise(() => undefined));
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -436,7 +436,7 @@ describe('IndexersPanel', () => {
           }),
     );
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -473,7 +473,7 @@ describe('IndexersPanel', () => {
       refusal: null,
     });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -496,7 +496,7 @@ describe('IndexersPanel', () => {
       refusal: null,
     });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -511,7 +511,7 @@ describe('IndexersPanel', () => {
       refusal: { message: 'Requests are turned off.' },
     });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -525,7 +525,7 @@ describe('IndexersPanel', () => {
       .mockResolvedValueOnce([anIndexer()])
       .mockResolvedValue([anIndexer({ isEnabled: false })]);
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -544,7 +544,7 @@ describe('IndexersPanel', () => {
   });
 
   it('removes one only once somebody confirms', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -562,7 +562,7 @@ describe('IndexersPanel', () => {
   it('says why a removal was refused', async () => {
     removeIndexer.mockResolvedValue({ message: 'No such indexer.' });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 
@@ -573,7 +573,7 @@ describe('IndexersPanel', () => {
   });
 
   it('keeps an indexer when the removal is thought better of', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<IndexersPanel />);
 

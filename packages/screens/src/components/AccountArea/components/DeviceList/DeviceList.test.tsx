@@ -104,7 +104,7 @@ describe('DeviceList', () => {
   });
 
   it('signs one out on request, and asks again afterwards', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchDevices.mockResolvedValue([device()]);
 
@@ -118,7 +118,7 @@ describe('DeviceList', () => {
   });
 
   it('offers to rename the device being used, but not to sign it out', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchDevices.mockResolvedValue([device({ isCurrent: true })]);
 
@@ -143,7 +143,7 @@ describe('DeviceList', () => {
   });
 
   it('renames a device on request, and asks again afterwards', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchDevices.mockResolvedValue([device()]);
 
@@ -158,7 +158,7 @@ describe('DeviceList', () => {
   });
 
   it('starts the rename with what the device was renamed to, and says what emptying it goes back to', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchDevices.mockResolvedValue([
       device({
@@ -182,7 +182,7 @@ describe('DeviceList', () => {
   });
 
   it('gives a device back its own name when the name is emptied', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchDevices.mockResolvedValue([device({ renamed: 'Work laptop' })]);
 
@@ -195,7 +195,7 @@ describe('DeviceList', () => {
   });
 
   it('says so when a device could not be renamed', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renameDevice.mockResolvedValue(false);
     fetchDevices.mockResolvedValue([device()]);
@@ -236,7 +236,7 @@ describe('DeviceList', () => {
   });
 
   it('signs out everywhere else on request', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchDevices.mockResolvedValue([device({ isCurrent: true }), device({ id: 'session-2' })]);
 

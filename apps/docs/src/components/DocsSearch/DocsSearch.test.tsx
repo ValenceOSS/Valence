@@ -21,7 +21,7 @@ describe('DocsSearch', () => {
   });
 
   it('opens a palette listing every page from the button', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     await renderInDocsRouter(() => (
       <DocsSearch pages={[page('/install/a', 'Alpha'), page('/install/b', 'Beta')]} sources={{}} />
@@ -36,7 +36,7 @@ describe('DocsSearch', () => {
   });
 
   it('opens from Ctrl and K', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     await renderInDocsRouter(() => (
       <DocsSearch pages={[page('/install/a', 'Alpha')]} sources={{}} />
@@ -48,7 +48,7 @@ describe('DocsSearch', () => {
 
   it('reads the pages on first use and finds a match in their text', async () => {
     const read = vi.fn(() => Promise.resolve('---\ntitle: X\n---\nPut nginx in front of it.'));
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     await renderInDocsRouter(() => (
       <DocsSearch

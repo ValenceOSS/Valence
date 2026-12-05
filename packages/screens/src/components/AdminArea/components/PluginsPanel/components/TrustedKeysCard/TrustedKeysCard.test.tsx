@@ -25,8 +25,8 @@ const KEYS = [
  */
 const typeAKey = async (id: string, publicKey: string) => {
   await userEvent.click(screen.getByRole('button', { name: 'Add key' }));
-  await userEvent.type(await screen.findByLabelText('Key id'), id);
-  await userEvent.type(screen.getByLabelText('Public key'), publicKey);
+  await userEvent.type(await screen.findByLabelText('Key id'), id, { delay: null });
+  await userEvent.type(screen.getByLabelText('Public key'), publicKey, { delay: null });
   await userEvent.click(screen.getByRole('button', { name: 'Trust key' }));
 };
 

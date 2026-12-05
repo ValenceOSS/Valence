@@ -27,14 +27,16 @@ describe('ResetPasswordPage', () => {
 
     const set = screen.getByRole('button', { name: 'Set password' });
 
-    await userEvent.type(screen.getByLabelText('New password'), NEW_PASSWORD);
-    await userEvent.type(screen.getByLabelText('Confirm password'), 'something else');
+    await userEvent.type(screen.getByLabelText('New password'), NEW_PASSWORD, { delay: null });
+    await userEvent.type(screen.getByLabelText('Confirm password'), 'something else', {
+      delay: null,
+    });
 
     expect(set).toBeDisabled();
     expect(screen.getByText('The passwords don’t match.')).toBeInTheDocument();
 
     await userEvent.clear(screen.getByLabelText('Confirm password'));
-    await userEvent.type(screen.getByLabelText('Confirm password'), NEW_PASSWORD);
+    await userEvent.type(screen.getByLabelText('Confirm password'), NEW_PASSWORD, { delay: null });
     await userEvent.click(set);
 
     expect(
@@ -47,8 +49,8 @@ describe('ResetPasswordPage', () => {
     resetPassword.mockResolvedValue({ kind: 'refused', reason: 'That link has expired.' });
     render(<ResetPasswordPage name="Valence" />);
 
-    await userEvent.type(screen.getByLabelText('New password'), NEW_PASSWORD);
-    await userEvent.type(screen.getByLabelText('Confirm password'), NEW_PASSWORD);
+    await userEvent.type(screen.getByLabelText('New password'), NEW_PASSWORD, { delay: null });
+    await userEvent.type(screen.getByLabelText('Confirm password'), NEW_PASSWORD, { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Set password' }));
 
     expect(await screen.findByText('That link has expired.')).toBeInTheDocument();

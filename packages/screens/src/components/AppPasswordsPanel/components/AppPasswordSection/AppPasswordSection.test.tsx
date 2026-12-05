@@ -56,7 +56,7 @@ describe('AppPasswordSection', () => {
   });
 
   it('makes a password for what somebody typed, and shows its address, username and secret once', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AppPasswordSection pluginId="music" pluginName="Music apps" />);
 
@@ -70,7 +70,7 @@ describe('AppPasswordSection', () => {
   });
 
   it('removes a password only once somebody says so', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchAppPasswords.mockResolvedValue({ address: ADDRESS, routes: [], passwords: [PHONE] });
     renderInAnAddress(<AppPasswordSection pluginId="music" pluginName="Music apps" />);
@@ -92,7 +92,7 @@ describe('AppPasswordSection', () => {
   });
 
   it('stops showing a password just made once it is removed', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AppPasswordSection pluginId="music" pluginName="Music apps" />);
 

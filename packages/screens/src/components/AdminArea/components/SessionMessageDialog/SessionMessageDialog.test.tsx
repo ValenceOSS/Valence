@@ -25,7 +25,7 @@ describe('SessionMessageDialog', () => {
   });
 
   it('sends what was typed', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onSend = vi.fn(() => Promise.resolve());
 
     render(<SessionMessageDialog {...props} onSend={onSend} />);
@@ -36,7 +36,7 @@ describe('SessionMessageDialog', () => {
   });
 
   it('trims what was typed, so a stray space is not the message', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onSend = vi.fn(() => Promise.resolve());
 
     render(<SessionMessageDialog {...props} onSend={onSend} />);
@@ -47,7 +47,7 @@ describe('SessionMessageDialog', () => {
   });
 
   it('will not send nothing, and says so', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onSend = vi.fn(() => Promise.resolve());
 
     render(<SessionMessageDialog {...props} onSend={onSend} />);
@@ -58,7 +58,7 @@ describe('SessionMessageDialog', () => {
   });
 
   it('will not send a line of only spaces', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onSend = vi.fn(() => Promise.resolve());
 
     render(<SessionMessageDialog {...props} onSend={onSend} />);
@@ -69,7 +69,7 @@ describe('SessionMessageDialog', () => {
   });
 
   it('says how much room is left rather than cutting the ending off', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     render(<SessionMessageDialog {...props} />);
     await actor.type(screen.getByLabelText('Message'), 'Tea');
@@ -80,7 +80,7 @@ describe('SessionMessageDialog', () => {
   });
 
   it('refuses to send one too long for the banner, rather than truncating it', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onSend = vi.fn(() => Promise.resolve());
 
     render(<SessionMessageDialog {...props} onSend={onSend} />);
@@ -92,7 +92,7 @@ describe('SessionMessageDialog', () => {
   });
 
   it('closes once the message has gone', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onClose = vi.fn();
 
     render(<SessionMessageDialog {...props} onClose={onClose} />);
@@ -105,7 +105,7 @@ describe('SessionMessageDialog', () => {
   });
 
   it('sends nothing when cancelled', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onSend = vi.fn(() => Promise.resolve());
 
     render(<SessionMessageDialog {...props} onSend={onSend} />);

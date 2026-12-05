@@ -18,7 +18,7 @@ const draw = (
     />,
   );
 
-  return { onRename, onClose, actor: userEvent.setup() };
+  return { onRename, onClose, actor: userEvent.setup({ delay: null }) };
 };
 
 describe('RenameDeviceDialog', () => {

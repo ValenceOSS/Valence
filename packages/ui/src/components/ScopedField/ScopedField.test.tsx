@@ -11,7 +11,7 @@ const KINDS = [
 describe('ScopedField', () => {
   it('takes what is typed, and shows the kind in force at its end', async () => {
     const onValueChange = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(
       <ScopedField
@@ -31,7 +31,7 @@ describe('ScopedField', () => {
   it('says which kind was chosen from each choice at its end', async () => {
     const onKind = vi.fn();
     const onLanguage = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(
       <ScopedField

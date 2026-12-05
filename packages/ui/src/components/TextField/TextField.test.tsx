@@ -27,7 +27,7 @@ describe('TextField', () => {
 
   it('reports each typed character', async () => {
     const onValueChange = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(<TextField label="Email" value="" onValueChange={onValueChange} />);
 
     await user.type(screen.getByLabelText('Email'), 'a');
@@ -36,7 +36,7 @@ describe('TextField', () => {
   });
 
   it('accumulates typed text when driven by state', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(<Harness />);
 
     await user.type(screen.getByLabelText('Email'), 'valence');
@@ -145,7 +145,7 @@ describe('TextField', () => {
 
   it('does not accept input when disabled', async () => {
     const onValueChange = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(<TextField label="Email" value="" onValueChange={onValueChange} disabled />);
 
     await user.type(screen.getByLabelText('Email'), 'a');
@@ -184,7 +184,7 @@ describe('TextField', () => {
 
     it('still reports what was typed', async () => {
       const onValueChange = vi.fn();
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       render(<TextField label="Search" value="" onValueChange={onValueChange} isBare />);
 
       await user.type(screen.getByLabelText('Search'), 'a');
@@ -374,7 +374,7 @@ describe('a control after the field', () => {
   });
 
   it('becomes a box for several lines where it is given rows, reaching the caller by its own ref', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const onValueChange = vi.fn();
     const areaRef = createRef<HTMLTextAreaElement>();
 

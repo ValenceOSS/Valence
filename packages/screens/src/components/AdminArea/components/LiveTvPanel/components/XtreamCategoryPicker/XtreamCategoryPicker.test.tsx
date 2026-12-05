@@ -40,7 +40,9 @@ describe('XtreamCategoryPicker', () => {
   it('ticks every category the search shows, and only those', async () => {
     const { onChange } = drawn(new Set(['1']));
 
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Find a category' }), 'sport');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Find a category' }), 'sport', {
+      delay: null,
+    });
 
     expect(screen.queryByRole('checkbox', { name: /UK \| News/ })).not.toBeInTheDocument();
 
@@ -52,7 +54,9 @@ describe('XtreamCategoryPicker', () => {
   it('says when the search matches nothing', async () => {
     drawn(new Set());
 
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Find a category' }), 'films');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Find a category' }), 'films', {
+      delay: null,
+    });
 
     expect(screen.getByText('No category matches that.')).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: 'Every category shown' })).toBeDisabled();

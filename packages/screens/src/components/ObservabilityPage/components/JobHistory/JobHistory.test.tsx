@@ -355,7 +355,7 @@ describe('JobHistory', () => {
   });
 
   it('opens the log filtered to a run when View logs is chosen', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onViewLogs = vi.fn();
 
     askedHistory.mockResolvedValue(page([record()]));
@@ -381,7 +381,7 @@ describe('JobHistory', () => {
   });
 
   it('lazily reads a run’s issues only once asked for them', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     askedHistory.mockResolvedValue(page([record()]));
     askedIssues.mockResolvedValue([issue()]);
@@ -412,7 +412,7 @@ describe('JobHistory', () => {
   });
 
   it('says a run has no issues rather than showing an empty list', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     askedHistory.mockResolvedValue(page([record()]));
     askedIssues.mockResolvedValue([]);
@@ -438,7 +438,7 @@ describe('JobHistory', () => {
   });
 
   it('shows the whole failure of a run that failed outright, rather than saying it has no issues', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const message =
       'Failed query: select "path", "sizeBytes" from "media_item" where "libraryId" = $1';
 
@@ -474,7 +474,7 @@ describe('JobHistory', () => {
   });
 
   it('lists the failure first and the itemised issues after it, where a run has both', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     askedHistory.mockResolvedValue(
       page([record({ status: 'failed', errorMessage: sayVerbatim('It stopped.') })]),
@@ -505,7 +505,7 @@ describe('JobHistory', () => {
   });
 
   it('opens what a running run is made of from the i beside its status', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     askedHistory.mockResolvedValue(page([record({ status: 'running', finishedAtMs: null })]));
 
@@ -612,7 +612,7 @@ describe('JobHistory', () => {
   });
 
   it('copies everything that went wrong as plain text', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const copied = vi.fn(() => Promise.resolve());
 
     vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText: copied } });
@@ -692,7 +692,9 @@ describe('JobHistory', () => {
 
       drawHistory();
       await screen.findByText('Generate missing previews');
-      await userEvent.type(screen.getByRole('searchbox', { name: 'Search job runs' }), 'run-9');
+      await userEvent.type(screen.getByRole('searchbox', { name: 'Search job runs' }), 'run-9', {
+        delay: null,
+      });
 
       await waitFor(() => {
         expect(askedHistory.mock.calls.at(-1)?.[0]).toMatchObject({ search: 'run-9' });

@@ -291,7 +291,9 @@ describe('ReencodeDialog', () => {
   it('hides what falls below the size rule once one is set', async () => {
     render(<ReencodeDialog {...props} media={[item({ sizeBytes: 2 * GIGABYTE })]} />);
 
-    await userEvent.type(screen.getByRole('spinbutton', { name: 'Larger than (GB)' }), '20');
+    await userEvent.type(screen.getByRole('spinbutton', { name: 'Larger than (GB)' }), '20', {
+      delay: null,
+    });
 
     expect(screen.queryByText('Harry Potter and the Prisoner of Azkaban')).toBeNull();
   });
@@ -355,7 +357,9 @@ describe('ReencodeDialog', () => {
     render(<ReencodeDialog {...props} onWeigh={onWeigh} />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Keep alongside' }));
-    await userEvent.type(screen.getByRole('spinbutton', { name: 'Bitrate ceiling' }), '3000');
+    await userEvent.type(screen.getByRole('spinbutton', { name: 'Bitrate ceiling' }), '3000', {
+      delay: null,
+    });
     await userEvent.click(theFilm());
 
     await waitFor(() => {

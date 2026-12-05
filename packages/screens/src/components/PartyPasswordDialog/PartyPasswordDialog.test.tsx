@@ -19,7 +19,7 @@ describe('PartyPasswordDialog', () => {
   });
 
   it('joins with what was typed', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onJoin = vi.fn();
 
     render(<PartyPasswordDialog isOpen wasWrong={false} onJoin={onJoin} onClose={vi.fn()} />);
@@ -48,7 +48,7 @@ describe('PartyPasswordDialog', () => {
   });
 
   it('offers a way out for somebody who does not have it', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onClose = vi.fn();
 
     render(<PartyPasswordDialog isOpen wasWrong={false} onJoin={vi.fn()} onClose={onClose} />);

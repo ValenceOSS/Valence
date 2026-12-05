@@ -6,7 +6,7 @@ import { DiscoverSearchField } from './DiscoverSearchField';
 describe('DiscoverSearchField', () => {
   it('searches for the words entered, and for nothing while there are none', async () => {
     const onSearch = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<DiscoverSearchField query="" onSearch={onSearch} />);
 

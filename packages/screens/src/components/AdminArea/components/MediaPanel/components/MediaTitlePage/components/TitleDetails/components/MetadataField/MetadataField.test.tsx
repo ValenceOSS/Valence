@@ -12,7 +12,7 @@ const saving = () => vi.fn(() => Promise.resolve({ isSaved: true, reason: '' }))
 
 describe('MetadataField', () => {
   it('tells the form of each change rather than saving it', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const change = saving();
     const onValueChange = vi.fn();
 
@@ -34,7 +34,7 @@ describe('MetadataField', () => {
   });
 
   it('puts an edited field back to what TMDB says', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const change = saving();
 
     render(

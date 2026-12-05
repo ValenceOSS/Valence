@@ -127,7 +127,7 @@ describe('ArrImportPlanView', () => {
       />,
     );
 
-    await userEvent.type(screen.getByLabelText('Password for qBittorrent'), 'x');
+    await userEvent.type(screen.getByLabelText('Password for qBittorrent'), 'x', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Valence downloads' }));
 
     expect(onSecretChange).toHaveBeenCalledWith('client:q:password', 'x');

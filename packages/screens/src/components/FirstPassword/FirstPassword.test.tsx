@@ -48,7 +48,7 @@ describe('FirstPassword', () => {
     drawIt(onChanged);
 
     await userEvent.click(await screen.findByRole('button', { name: 'Set up' }));
-    await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
+    await userEvent.type(screen.getByLabelText('Password'), PASSWORD, { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(giveFirstPassword).toHaveBeenCalledWith(PASSWORD);
@@ -59,7 +59,7 @@ describe('FirstPassword', () => {
     drawIt();
 
     await userEvent.click(await screen.findByRole('button', { name: 'Set up' }));
-    await userEvent.type(screen.getByLabelText('Password'), 'short');
+    await userEvent.type(screen.getByLabelText('Password'), 'short', { delay: null });
 
     expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
   });
@@ -70,7 +70,7 @@ describe('FirstPassword', () => {
     drawIt();
 
     await userEvent.click(await screen.findByRole('button', { name: 'Set up' }));
-    await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
+    await userEvent.type(screen.getByLabelText('Password'), PASSWORD, { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(await screen.findByText('That account already has a password.')).toBeInTheDocument();

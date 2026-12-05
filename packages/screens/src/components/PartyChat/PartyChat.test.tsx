@@ -25,7 +25,7 @@ describe('PartyChat', () => {
 
   it('passes on what was written and clears the field', async () => {
     const onWrite = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<PartyChat lines={[]} meConnectionId="sam" onWrite={onWrite} />);
 

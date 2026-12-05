@@ -88,7 +88,7 @@ describe('BooksDiscover', () => {
     renderInAnAddress(<BooksDiscover onAsk={vi.fn()} />);
 
     await screen.findByRole('heading', { name: 'Trending books' });
-    await userEvent.type(screen.getByLabelText('Search for a book'), 'found');
+    await userEvent.type(screen.getByLabelText('Search for a book'), 'found', { delay: null });
 
     expect(await screen.findByText('Found It')).toBeInTheDocument();
     expect(searchAskable).toHaveBeenLastCalledWith('found', 'book');
@@ -100,7 +100,7 @@ describe('BooksDiscover', () => {
 
     renderInAnAddress(<BooksDiscover onAsk={vi.fn()} />);
 
-    await userEvent.type(await screen.findByLabelText('Search for a book'), 'zzz');
+    await userEvent.type(await screen.findByLabelText('Search for a book'), 'zzz', { delay: null });
 
     expect(await screen.findByText('No books found')).toBeInTheDocument();
   });
@@ -117,7 +117,7 @@ describe('BooksDiscover', () => {
 
     renderInAnAddress(<BooksDiscover onAsk={vi.fn()} />);
 
-    await userEvent.type(await screen.findByLabelText('Search for a book'), 'zzz');
+    await userEvent.type(await screen.findByLabelText('Search for a book'), 'zzz', { delay: null });
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Couldn’t reach Open Library.');
   });

@@ -99,7 +99,9 @@ describe('EmailCard', () => {
     fetchEmailSetup.mockResolvedValue({ ...SETUP, isEnabled: true });
     renderInAnAddress(<EmailCard />);
 
-    await userEvent.type(await screen.findByLabelText('Send test email to'), 'ada@example.com');
+    await userEvent.type(await screen.findByLabelText('Send test email to'), 'ada@example.com', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Send' }));
 
     expect(

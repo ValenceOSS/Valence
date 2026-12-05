@@ -35,7 +35,7 @@ const props = () => ({
 
 describe('AnimeSettingsCard', () => {
   it('chooses the speech, or its profile’s', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const given = props();
 
     render(<AnimeSettingsCard {...given} />);
@@ -47,7 +47,7 @@ describe('AnimeSettingsCard', () => {
   });
 
   it('keeps the show to a release group', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const given = props();
 
     render(<AnimeSettingsCard {...given} />);
@@ -59,7 +59,7 @@ describe('AnimeSettingsCard', () => {
   });
 
   it('works its cours out by an episode group chosen', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const given = props();
 
     render(<AnimeSettingsCard {...given} />);
@@ -71,7 +71,7 @@ describe('AnimeSettingsCard', () => {
   });
 
   it('says the names it is searched by, and opens its films', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const given = props();
 
     render(<AnimeSettingsCard {...given} />);

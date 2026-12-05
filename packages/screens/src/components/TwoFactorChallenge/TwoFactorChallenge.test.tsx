@@ -31,7 +31,7 @@ describe('TwoFactorChallenge', () => {
   });
 
   it('rejects a code that is not six digits without contacting the server', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorChallenge onVerified={vi.fn()} />);
 
     await actor.type(screen.getByLabelText('Authenticator code'), '123');
@@ -42,7 +42,7 @@ describe('TwoFactorChallenge', () => {
   });
 
   it('checks a valid code against the authenticator', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorChallenge onVerified={vi.fn()} />);
 
     await actor.type(screen.getByLabelText('Authenticator code'), '123456');
@@ -55,7 +55,7 @@ describe('TwoFactorChallenge', () => {
 
   it('reports success to its parent', async () => {
     const onVerified = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorChallenge onVerified={onVerified} />);
 
     await actor.type(screen.getByLabelText('Authenticator code'), '123456');
@@ -69,7 +69,7 @@ describe('TwoFactorChallenge', () => {
   it('does not sign in when the code is rejected', async () => {
     respondWith(false);
     const onVerified = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorChallenge onVerified={onVerified} />);
 
     await actor.type(screen.getByLabelText('Authenticator code'), '123456');
@@ -80,7 +80,7 @@ describe('TwoFactorChallenge', () => {
   });
 
   it('switches to backup codes', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorChallenge onVerified={vi.fn()} />);
 
     await actor.click(screen.getByRole('button', { name: /Use a backup code/ }));
@@ -89,7 +89,7 @@ describe('TwoFactorChallenge', () => {
   });
 
   it('checks a backup code as a backup code', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorChallenge onVerified={vi.fn()} />);
 
     await actor.click(screen.getByRole('button', { name: /Use a backup code/ }));
@@ -103,7 +103,7 @@ describe('TwoFactorChallenge', () => {
   });
 
   it('does not apply the six digit rule to backup codes', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorChallenge onVerified={vi.fn()} />);
 
     await actor.click(screen.getByRole('button', { name: /Use a backup code/ }));
@@ -116,7 +116,7 @@ describe('TwoFactorChallenge', () => {
   });
 
   it('clears a typed code when switching modes', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorChallenge onVerified={vi.fn()} />);
 
     await actor.type(screen.getByLabelText('Authenticator code'), '123456');
@@ -133,7 +133,7 @@ describe('TwoFactorChallenge', () => {
 
   it('reports an unreachable server rather than failing silently', async () => {
     verifyTotp.mockRejectedValue(new Error('offline'));
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(<TwoFactorChallenge onVerified={vi.fn()} />);
 
     await actor.type(screen.getByLabelText('Authenticator code'), '123456');

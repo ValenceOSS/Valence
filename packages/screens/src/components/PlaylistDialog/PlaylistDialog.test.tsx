@@ -48,7 +48,7 @@ describe('PlaylistDialog', () => {
 
     renderInAnAddress(<PlaylistDialog isOpen onClose={vi.fn()} onSaved={onSaved} />);
 
-    await userEvent.type(screen.getByLabelText('Name'), 'Sunday morning');
+    await userEvent.type(screen.getByLabelText('Name'), 'Sunday morning', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Create' }));
 
     await waitFor(() => {
@@ -73,7 +73,7 @@ describe('PlaylistDialog', () => {
   it('marks a playlist whose order matters', async () => {
     renderInAnAddress(<PlaylistDialog isOpen onClose={vi.fn()} />);
 
-    await userEvent.type(screen.getByLabelText('Name'), 'Chapters');
+    await userEvent.type(screen.getByLabelText('Name'), 'Chapters', { delay: null });
     await userEvent.click(screen.getByRole('switch', { name: 'The order matters' }));
     await userEvent.click(screen.getByRole('button', { name: 'Create' }));
 
@@ -90,7 +90,7 @@ describe('PlaylistDialog', () => {
     const name = screen.getByLabelText('Name');
 
     await userEvent.clear(name);
-    await userEvent.type(name, 'Late night');
+    await userEvent.type(name, 'Late night', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
@@ -107,7 +107,7 @@ describe('PlaylistDialog', () => {
 
     renderInAnAddress(<PlaylistDialog isOpen onClose={vi.fn()} />);
 
-    await userEvent.type(screen.getByLabelText('Name'), 'x');
+    await userEvent.type(screen.getByLabelText('Name'), 'x', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Create' }));
 
     expect(await screen.findByText('Couldn’t create the playlist.')).toBeInTheDocument();
@@ -123,7 +123,7 @@ describe('PlaylistDialog', () => {
     expect(screen.getByRole('heading', { name: 'New smart playlist' })).toBeInTheDocument();
     expect(screen.queryByRole('switch', { name: 'The order matters' })).not.toBeInTheDocument();
 
-    await userEvent.type(screen.getByLabelText('Name'), 'Liked');
+    await userEvent.type(screen.getByLabelText('Name'), 'Liked', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Add a rule' }));
     await userEvent.click(screen.getByRole('button', { name: 'Create' }));
 
@@ -140,9 +140,9 @@ describe('PlaylistDialog', () => {
   it('will not make a smart playlist while it holds more than it may', async () => {
     renderInAnAddress(<PlaylistDialog isOpen isSmart onClose={vi.fn()} />);
 
-    await userEvent.type(screen.getByLabelText('Name'), 'Everything');
+    await userEvent.type(screen.getByLabelText('Name'), 'Everything', { delay: null });
     await userEvent.clear(screen.getByLabelText('Limit'));
-    await userEvent.type(screen.getByLabelText('Limit'), '5000');
+    await userEvent.type(screen.getByLabelText('Limit'), '5000', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Create' }));
 
     expect(

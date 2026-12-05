@@ -127,13 +127,17 @@ describe('PermissionEditor', () => {
       />,
     );
 
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Search permissions' }), 'in step');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search permissions' }), 'in step', {
+      delay: null,
+    });
 
     expect(screen.getByText('Sync lists')).toBeInTheDocument();
     expect(screen.queryByText('Import playlists')).toBeNull();
 
     await userEvent.clear(screen.getByRole('searchbox', { name: 'Search permissions' }));
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Search permissions' }), 'zzzz');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search permissions' }), 'zzzz', {
+      delay: null,
+    });
 
     expect(screen.getByText('Nothing matches your search.')).toBeInTheDocument();
   });

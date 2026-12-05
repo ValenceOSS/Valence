@@ -183,7 +183,7 @@ describe('ProfileGate', () => {
 
     it('signs in with the address and password', async () => {
       const onSignedIn = vi.fn();
-      const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
       serverWith('refused');
 
@@ -201,7 +201,7 @@ describe('ProfileGate', () => {
     });
 
     it('signs in with a username just the same', async () => {
-      const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
       serverWith('refused');
 
@@ -229,7 +229,7 @@ describe('ProfileGate', () => {
     });
 
     it('asks for whatever is missing rather than greying out the button', async () => {
-      const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
       serverWith('refused');
 
@@ -253,7 +253,7 @@ describe('ProfileGate', () => {
   });
 
   it('asks only for a password once a face is picked, never for an address', async () => {
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
@@ -266,7 +266,7 @@ describe('ProfileGate', () => {
 
   it('signs in as the face that was picked', async () => {
     const onSignedIn = vi.fn();
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={onSignedIn} />);
 
@@ -284,7 +284,7 @@ describe('ProfileGate', () => {
     serverWith(HOUSEHOLD, { ok: true, body: JSON.stringify({ twoFactorRedirect: true }) });
 
     const onSignedIn = vi.fn();
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={onSignedIn} />);
 
@@ -303,7 +303,7 @@ describe('ProfileGate', () => {
   it('keeps the portrait while asking for a code, so it is plainly the same person', async () => {
     serverWith(HOUSEHOLD, { ok: true, body: JSON.stringify({ twoFactorRedirect: true }) });
 
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
@@ -320,7 +320,7 @@ describe('ProfileGate', () => {
   it('says it was the password when it was, rather than failing silently', async () => {
     serverWith(HOUSEHOLD, { ok: false });
 
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
@@ -337,7 +337,7 @@ describe('ProfileGate', () => {
   });
 
   it('will not send an empty password, and says so where the password goes', async () => {
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
@@ -355,7 +355,7 @@ describe('ProfileGate', () => {
   });
 
   it('puts the cursor in the password as soon as a face is picked', async () => {
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
@@ -423,7 +423,7 @@ describe('ProfileGate', () => {
   });
 
   it('goes back to the wall when somebody picked the wrong person', async () => {
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
@@ -435,7 +435,7 @@ describe('ProfileGate', () => {
   });
 
   it('says in words how to go back, above the portrait', async () => {
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
@@ -450,7 +450,7 @@ describe('ProfileGate', () => {
   });
 
   it('goes back on escape, which is what everybody tries', async () => {
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
@@ -480,7 +480,7 @@ describe('ProfileGate', () => {
   it('scrolls on a whole page with the arrow', async () => {
     serverWith(many(15));
 
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
@@ -512,7 +512,7 @@ describe('ProfileGate', () => {
   });
 
   it('moves through the faces from the keyboard, for somebody holding a remote', async () => {
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
@@ -527,7 +527,7 @@ describe('ProfileGate', () => {
   it('follows the keyboard along the row rather than making somebody find the arrows', async () => {
     serverWith(many(15));
 
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
 
@@ -563,7 +563,7 @@ describe('ProfileGate', () => {
 
 describe('signing in with a passkey instead of a password', () => {
   const askedForAPassword = async () => {
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     passkeySupportedMock.mockReturnValue(true);
     serverWith(HOUSEHOLD);
@@ -585,7 +585,7 @@ describe('signing in with a passkey instead of a password', () => {
   });
 
   it('offers nothing of the sort when the browser has none', async () => {
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     passkeySupportedMock.mockReturnValue(false);
     serverWith(HOUSEHOLD);
@@ -600,7 +600,7 @@ describe('signing in with a passkey instead of a password', () => {
 
   it('lets somebody in when the passkey is accepted', async () => {
     const onSignedIn = vi.fn();
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     passkeySupportedMock.mockReturnValue(true);
     passkeyMock.mockResolvedValue({ kind: 'signedIn' });
@@ -629,7 +629,7 @@ describe('signing in with a passkey instead of a password', () => {
 
   it('says nothing at all when somebody changed their mind', async () => {
     const onSignedIn = vi.fn();
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     passkeySupportedMock.mockReturnValue(true);
     passkeyMock.mockResolvedValue({ kind: 'cancelled' });
@@ -680,7 +680,7 @@ describe('opened from the phone app, leading with a passkey', () => {
   });
 
   it('says what went wrong when a passkey asked for by hand is refused', async () => {
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     passkeySupportedMock.mockReturnValue(true);
     passkeyMock.mockReset().mockResolvedValue({ kind: 'failed', reason: 'Not allowed.' });
@@ -693,7 +693,7 @@ describe('opened from the phone app, leading with a passkey', () => {
   });
 
   it('goes to the usual ways in for somebody without one', async () => {
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     passkeySupportedMock.mockReturnValue(true);
     passkeyMock.mockReset().mockResolvedValue({ kind: 'cancelled' });
@@ -707,7 +707,7 @@ describe('opened from the phone app, leading with a passkey', () => {
   });
 
   it('says nothing of a passkey refused after somebody moved on to another way in', async () => {
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
     let refuse: (outcome: { kind: 'failed'; reason: string }) => void = () => undefined;
 
     passkeySupportedMock.mockReturnValue(true);
@@ -830,7 +830,7 @@ describe('choosing a theme before signing in', () => {
   });
 
   it('takes the theme somebody picks without making them sign in first', async () => {
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
     await arrive();
 

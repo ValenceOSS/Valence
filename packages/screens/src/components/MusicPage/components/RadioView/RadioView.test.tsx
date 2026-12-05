@@ -76,7 +76,9 @@ describe('RadioView', () => {
 
     renderInAnAddress(<RadioView />);
 
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Search stations' }), 'found');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search stations' }), 'found', {
+      delay: null,
+    });
 
     expect(await screen.findByRole('region', { name: 'Stations found' })).toBeInTheDocument();
   });

@@ -63,9 +63,11 @@ describe('WelcomePage', () => {
     expect(screen.getByLabelText('Username')).toHaveValue('ada');
 
     await userEvent.clear(screen.getByLabelText('Username'));
-    await userEvent.type(screen.getByLabelText('Username'), 'countess');
-    await userEvent.type(screen.getByLabelText('Email (optional)'), 'ada@example.com');
-    await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
+    await userEvent.type(screen.getByLabelText('Username'), 'countess', { delay: null });
+    await userEvent.type(screen.getByLabelText('Email (optional)'), 'ada@example.com', {
+      delay: null,
+    });
+    await userEvent.type(screen.getByLabelText('Password'), PASSWORD, { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(redeemSetupLink).toHaveBeenCalledWith('tok', {
@@ -98,7 +100,7 @@ describe('WelcomePage', () => {
   it('will not finish with a password too short', async () => {
     drawIt();
 
-    await userEvent.type(await screen.findByLabelText('Password'), 'short');
+    await userEvent.type(await screen.findByLabelText('Password'), 'short', { delay: null });
 
     expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
   });
@@ -112,7 +114,7 @@ describe('WelcomePage', () => {
     expect(screen.queryByLabelText('Username')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Email (optional)')).not.toBeInTheDocument();
 
-    await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
+    await userEvent.type(screen.getByLabelText('Password'), PASSWORD, { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(redeemSetupLink).toHaveBeenCalledWith('tok', { password: PASSWORD });
@@ -134,7 +136,7 @@ describe('WelcomePage', () => {
 
     drawIt();
 
-    await userEvent.type(await screen.findByLabelText('Password'), PASSWORD);
+    await userEvent.type(await screen.findByLabelText('Password'), PASSWORD, { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('already in use');
@@ -146,7 +148,7 @@ describe('WelcomePage', () => {
 
     drawIt();
 
-    await userEvent.type(await screen.findByLabelText('Password'), PASSWORD);
+    await userEvent.type(await screen.findByLabelText('Password'), PASSWORD, { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(await screen.findByRole('status')).toHaveTextContent('Your password is set');
@@ -178,7 +180,7 @@ describe('WelcomePage', () => {
       await screen.findByRole('heading', { name: 'Your passkey wasn’t created' }),
     ).toBeInTheDocument();
 
-    await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
+    await userEvent.type(screen.getByLabelText('Password'), PASSWORD, { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Use this password instead' }));
 
     expect(giveFirstPassword).toHaveBeenCalledWith(PASSWORD);

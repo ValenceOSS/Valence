@@ -26,10 +26,14 @@ const renderStep = (props: Parameters<typeof Held>[0] = {}) =>
   render(<Held {...props} />, { wrapper: CacheScope });
 
 const fill = async () => {
-  await userEvent.type(screen.getByLabelText('Name'), 'Operator');
-  await userEvent.type(screen.getByLabelText('Username'), 'operator');
-  await userEvent.type(screen.getByLabelText('Password'), 'a-long-enough-password');
-  await userEvent.type(screen.getByLabelText('Confirm password'), 'a-long-enough-password');
+  await userEvent.type(screen.getByLabelText('Name'), 'Operator', { delay: null });
+  await userEvent.type(screen.getByLabelText('Username'), 'operator', { delay: null });
+  await userEvent.type(screen.getByLabelText('Password'), 'a-long-enough-password', {
+    delay: null,
+  });
+  await userEvent.type(screen.getByLabelText('Confirm password'), 'a-long-enough-password', {
+    delay: null,
+  });
 };
 
 describe('AccountStep', () => {
@@ -77,7 +81,7 @@ describe('AccountStep', () => {
     renderStep({ onContinue });
 
     await fill();
-    await userEvent.type(screen.getByLabelText('Email (optional)'), 'nope');
+    await userEvent.type(screen.getByLabelText('Email (optional)'), 'nope', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(onContinue).not.toHaveBeenCalled();
@@ -91,11 +95,11 @@ describe('AccountStep', () => {
 
     const again = screen.getByLabelText('Confirm password');
 
-    await userEvent.type(again, 'a-long');
+    await userEvent.type(again, 'a-long', { delay: null });
 
     expect(screen.queryByText('The passwords don’t match.')).toBeNull();
 
-    await userEvent.type(again, '-enough-passwore');
+    await userEvent.type(again, '-enough-passwore', { delay: null });
 
     expect(screen.getByText('The passwords don’t match.')).toBeInTheDocument();
   });

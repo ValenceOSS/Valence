@@ -128,7 +128,7 @@ describe('LibrarySettingsDialog', () => {
   });
 
   it('pins the detected browser language to the top of the list', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(
       <LibrarySettingsDialog
         library={films()}
@@ -149,7 +149,7 @@ describe('LibrarySettingsDialog', () => {
     const onUpdated = vi.fn();
     const onClose = vi.fn();
     const onRegenerate = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(
       <LibrarySettingsDialog
         library={films({ itemCount: 0 })}
@@ -189,7 +189,7 @@ describe('LibrarySettingsDialog', () => {
     updateLibraryMock.mockResolvedValue(films());
     const onUpdated = vi.fn();
     const onRegenerate = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(
       <LibrarySettingsDialog
         library={films()}
@@ -212,7 +212,7 @@ describe('LibrarySettingsDialog', () => {
   it('asks before regenerating previews for a library with existing items', async () => {
     updateLibraryMock.mockResolvedValue(films({ defaultAudioLanguage: 'de' }));
     const onUpdated = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(
       <LibrarySettingsDialog
         library={films()}
@@ -236,7 +236,7 @@ describe('LibrarySettingsDialog', () => {
     const onUpdated = vi.fn();
     const onClose = vi.fn();
     const onRegenerate = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(
       <LibrarySettingsDialog
         library={films()}
@@ -262,7 +262,7 @@ describe('LibrarySettingsDialog', () => {
     const onUpdated = vi.fn();
     const onClose = vi.fn();
     const onRegenerate = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(
       <LibrarySettingsDialog
         library={films()}
@@ -286,7 +286,7 @@ describe('LibrarySettingsDialog', () => {
   it('shows the server error and keeps the dialog open', async () => {
     updateLibraryMock.mockRejectedValue(new Error('No such library.'));
     const onUpdated = vi.fn();
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     render(
       <LibrarySettingsDialog
         library={films()}
@@ -308,7 +308,7 @@ describe('LibrarySettingsDialog', () => {
   });
 
   it('files requested episodes apart from a show already held once told to', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const shows = films({ kind: 'shows', name: 'Shows', path: '/media/shows' });
 
     updateLibraryMock.mockResolvedValue({ ...shows, keepsShowsTogether: false });
@@ -340,7 +340,7 @@ describe('LibrarySettingsDialog', () => {
   });
 
   it('makes a series library added as anime an anime library, once told to', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const added = films({ kind: 'shows', name: 'Anime', path: '/media/anime', flavour: 'Anime' });
 
     updateLibraryMock.mockResolvedValue({ ...added, kind: 'anime', flavour: null });
@@ -384,7 +384,7 @@ describe('LibrarySettingsDialog', () => {
   });
 
   it('says what a later ask at a higher profile does', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     updateLibraryMock.mockResolvedValue(films({ higherProfileAsks: 'upgrade' }));
 
@@ -429,7 +429,7 @@ describe('LibrarySettingsDialog', () => {
   });
 
   it('asks for one file at a time when a library is told to', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     updateLibraryMock.mockResolvedValue(films({ filesAtOnce: 1 }));
 
@@ -456,7 +456,7 @@ describe('LibrarySettingsDialog', () => {
   });
 
   it('leaves it to the server unless somebody says otherwise', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     updateLibraryMock.mockResolvedValue(films());
 
@@ -497,7 +497,7 @@ describe('LibrarySettingsDialog', () => {
   });
 
   it('says whether a library takes requests, and where they are filed', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     updateLibraryMock.mockResolvedValue(films());
 
@@ -535,7 +535,7 @@ describe('LibrarySettingsDialog', () => {
   });
 
   it('puts the request settings away for a library that takes none', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     updateLibraryMock.mockResolvedValue(films());
 
@@ -566,7 +566,7 @@ describe('LibrarySettingsDialog', () => {
   });
 
   it('hands a library’s requests to a connected app of its kind, with its folder and profile', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     updateLibraryMock.mockResolvedValue(films());
     fetchArrAppChoicesMock.mockResolvedValue({
@@ -630,7 +630,7 @@ describe('LibrarySettingsDialog', () => {
   });
 
   it('asks Lidarr for a metadata profile too, and says where the choices could not be read', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchArrAppChoicesMock.mockResolvedValue({
       rootFolders: [{ id: 1, path: '/music', freeBytes: null, isAccessible: true }],

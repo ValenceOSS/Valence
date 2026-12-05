@@ -6,7 +6,7 @@ import { ProfilePinDialog } from './ProfilePinDialog';
 const draw = (onSave = vi.fn(() => Promise.resolve(true)), onClose = vi.fn()) => {
   render(<ProfilePinDialog name="Sam" isOpen onClose={onClose} onSave={onSave} />);
 
-  return { onSave, onClose, actor: userEvent.setup() };
+  return { onSave, onClose, actor: userEvent.setup({ delay: null }) };
 };
 
 const type = async (actor: ReturnType<typeof userEvent.setup>, pin: string, again: string) => {
@@ -77,7 +77,7 @@ describe('ProfilePinDialog', () => {
     const onClose = vi.fn();
     const drawn = render(<ProfilePinDialog name="Sam" isOpen onClose={onClose} onSave={vi.fn()} />);
 
-    await userEvent.type(screen.getByLabelText('New PIN'), '1357');
+    await userEvent.type(screen.getByLabelText('New PIN'), '1357', { delay: null });
 
     drawn.rerender(
       <ProfilePinDialog name="Sam" isOpen={false} onClose={onClose} onSave={vi.fn()} />,

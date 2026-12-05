@@ -15,7 +15,7 @@ const drawn = (refusal: Refusal = null) => {
 
 describe('NewWebhookDialog', () => {
   it('offers every service but Custom, which is chosen on the webhook’s page', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     drawn();
     await user.click(screen.getByRole('button', { name: 'Service' }));
@@ -25,7 +25,7 @@ describe('NewWebhookDialog', () => {
   });
 
   it('says under the address what is wrong with it, and sends nothing', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onCreate } = drawn();
 
     await user.click(screen.getByRole('button', { name: 'Create' }));
@@ -40,7 +40,7 @@ describe('NewWebhookDialog', () => {
   });
 
   it('names a webhook after its service where no name was given, starting with failed jobs', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onCreate, onClose } = drawn();
 
     await user.type(screen.getByRole('textbox', { name: 'Address' }), 'https://hooks.example/a');
@@ -58,7 +58,7 @@ describe('NewWebhookDialog', () => {
   });
 
   it('starts a webhook on the local network where the switch is turned on', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onCreate } = drawn();
 
     await user.type(screen.getByRole('textbox', { name: 'Address' }), 'http://192.168.1.5/hook');
@@ -69,7 +69,7 @@ describe('NewWebhookDialog', () => {
   });
 
   it('keeps a new webhook off the local network by default', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onCreate } = drawn();
 
     await user.type(screen.getByRole('textbox', { name: 'Address' }), 'https://hooks.example/a');
@@ -79,7 +79,7 @@ describe('NewWebhookDialog', () => {
   });
 
   it('stays open and says why where the server refuses', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onClose } = drawn({ message: 'That address points inside this network.' });
 
     await user.type(screen.getByRole('textbox', { name: 'Address' }), 'https://hooks.example/a');

@@ -16,7 +16,7 @@ beforeEach(() => {
 
 describe('AnnouncementCard', () => {
   it('posts what was written, as serious as chosen, for as long as chosen', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AnnouncementCard />);
 
@@ -32,7 +32,7 @@ describe('AnnouncementCard', () => {
   });
 
   it('sets an end where it is to stay up for a while', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AnnouncementCard />);
 
@@ -59,7 +59,7 @@ describe('AnnouncementCard', () => {
       endsAt: null,
       postedAt: '2026-10-15T09:00:00.000Z',
     });
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AnnouncementCard />);
 

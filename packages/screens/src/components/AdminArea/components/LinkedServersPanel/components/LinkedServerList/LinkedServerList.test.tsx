@@ -107,7 +107,9 @@ describe('LinkedServerList', () => {
 
     const dialog = await screen.findByRole('dialog', { name: 'Use an invite' });
 
-    await userEvent.type(within(dialog).getByRole('textbox'), ' valence-link:xyz ');
+    await userEvent.type(within(dialog).getByRole('textbox'), ' valence-link:xyz ', {
+      delay: null,
+    });
     await userEvent.click(within(dialog).getByRole('button', { name: 'Link' }));
 
     await waitFor(() => {

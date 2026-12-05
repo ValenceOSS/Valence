@@ -57,7 +57,9 @@ describe('CatalogueStep', () => {
 
     renderStep({ onSaved });
 
-    await userEvent.type(await screen.findByLabelText('Catalogue key'), '  abc123  ');
+    await userEvent.type(await screen.findByLabelText('Catalogue key'), '  abc123  ', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Save and continue' }));
 
     await waitFor(() => {
@@ -71,7 +73,9 @@ describe('CatalogueStep', () => {
 
     renderStep({ onSaved });
 
-    await userEvent.type(await screen.findByLabelText('Catalogue key'), 'abc123{Enter}');
+    await userEvent.type(await screen.findByLabelText('Catalogue key'), 'abc123{Enter}', {
+      delay: null,
+    });
 
     await waitFor(() => {
       expect(onSaved).toHaveBeenCalledOnce();
@@ -81,7 +85,7 @@ describe('CatalogueStep', () => {
   it('does nothing on Enter with no key typed', async () => {
     renderStep();
 
-    await userEvent.type(await screen.findByLabelText('Catalogue key'), '{Enter}');
+    await userEvent.type(await screen.findByLabelText('Catalogue key'), '{Enter}', { delay: null });
 
     expect(saveCatalogueKey).not.toHaveBeenCalled();
   });
@@ -92,7 +96,7 @@ describe('CatalogueStep', () => {
 
     renderStep({ onSaved });
 
-    await userEvent.type(await screen.findByLabelText('Catalogue key'), 'abc123');
+    await userEvent.type(await screen.findByLabelText('Catalogue key'), 'abc123', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Save and continue' }));
 
     expect(await screen.findByText('Couldn’t save the catalogue key.')).toBeInTheDocument();

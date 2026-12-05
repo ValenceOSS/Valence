@@ -137,7 +137,7 @@ const openFilms = async (actor: ReturnType<typeof userEvent.setup>) => {
 
 describe('FolderView', () => {
   it('offers to leave a folder out of its library, saying it takes everything in it', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     draw();
     await openFilms(actor);
@@ -150,7 +150,7 @@ describe('FolderView', () => {
   });
 
   it('offers to leave a file out even where nothing may be deleted', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     draw(false);
     await openFilms(actor);
@@ -170,7 +170,7 @@ describe('FolderView', () => {
   });
 
   it('opens a library, walks back along the trail, and says which files Valence knows', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     draw();
     await openFilms(actor);
@@ -195,7 +195,7 @@ describe('FolderView', () => {
   });
 
   it('renames a file, and tells the page something changed', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const { onChanged } = draw();
 
     await openFilms(actor);
@@ -220,7 +220,7 @@ describe('FolderView', () => {
   });
 
   it('deletes only after asking, and offers no delete to whoever may not', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     draw();
     await openFilms(actor);
@@ -239,7 +239,7 @@ describe('FolderView', () => {
   });
 
   it('deletes everything chosen, then says so once and reads the folder once', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     draw();
     await openFilms(actor);
@@ -264,7 +264,7 @@ describe('FolderView', () => {
       .mockResolvedValueOnce(null)
       .mockRejectedValueOnce(new Error('The file is in use.'));
 
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     draw();
     await openFilms(actor);
@@ -293,7 +293,7 @@ describe('FolderView', () => {
   });
 
   it('offers no delete to whoever may not delete media', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     draw(false);
     await openFilms(actor);
@@ -304,7 +304,7 @@ describe('FolderView', () => {
   });
 
   it('finds files by name in the folder it is in', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     searchLibraryFilesMock.mockResolvedValue({
       entries: [
@@ -325,7 +325,7 @@ describe('FolderView', () => {
   });
 
   it('names the title a file belongs to, opens it, and badges where each file stands', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchLibraryFolderMock.mockImplementation(() =>
       Promise.resolve({
@@ -365,7 +365,7 @@ describe('FolderView', () => {
   });
 
   it('shows only the files whose video has gone, when asked', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchLibraryFolderMock.mockImplementation(() =>
       Promise.resolve({

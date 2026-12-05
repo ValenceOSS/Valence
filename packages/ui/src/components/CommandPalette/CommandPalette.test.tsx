@@ -47,7 +47,7 @@ describe('CommandPalette', () => {
 
   it('says what was typed', async () => {
     const onQueryChange = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(palette({ onQueryChange }));
     await user.type(screen.getByRole('combobox'), 'u');
@@ -57,7 +57,7 @@ describe('CommandPalette', () => {
 
   it('chooses a result by its id', async () => {
     const onSelect = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(palette({ onSelect }));
     await user.click(screen.getByText('Updating'));

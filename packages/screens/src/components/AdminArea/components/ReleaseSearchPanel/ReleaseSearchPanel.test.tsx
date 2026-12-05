@@ -255,7 +255,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('searches every indexer, listing the most widely shared first', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -273,7 +273,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('searches one indexer alone, judged against a profile, from words already typed', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(
       <ReleaseSearchPanel
@@ -296,7 +296,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('says what each indexer found, and why one found nothing', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -309,7 +309,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('shows a usenet release by how often it was fetched', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -319,7 +319,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('searches for an episode of a series by season and number', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -339,7 +339,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('leaves out a season nobody typed', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -352,7 +352,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('searches nothing for no words', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -362,7 +362,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('copies a release’s magnet link', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -379,7 +379,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('saves a release fetched through Valence', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -400,7 +400,7 @@ describe('ReleaseSearchPanel', () => {
       refusal: null,
     });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -419,7 +419,7 @@ describe('ReleaseSearchPanel', () => {
   it('says why a release could not be saved', async () => {
     fetchRelease.mockResolvedValue({ value: null, refusal: { message: 'The site returned 410' } });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -439,7 +439,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('sends a release to the first torrent client that is on', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -472,7 +472,7 @@ describe('ReleaseSearchPanel', () => {
       pickedId: null,
     });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -490,7 +490,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('sends what was searched for as that kind', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -527,7 +527,7 @@ describe('ReleaseSearchPanel', () => {
       pickedId: 'Dune.Part.Two.2024.1080p.BluRay',
     });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -554,7 +554,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('asks no running time of a music profile, and leaves out an empty one', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -582,7 +582,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('offers only the profiles that judge what is being searched for', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -600,7 +600,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('offers no profile for a book, which none of them judge', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -621,7 +621,7 @@ describe('ReleaseSearchPanel', () => {
     });
     sendRelease.mockResolvedValueOnce({ value: null, refusal: null });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -641,7 +641,7 @@ describe('ReleaseSearchPanel', () => {
   });
 
   it('offers no client for a release nothing switched on can take', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -660,7 +660,7 @@ describe('ReleaseSearchPanel', () => {
 
     vi.stubGlobal('open', open);
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -685,7 +685,7 @@ describe('ReleaseSearchPanel', () => {
       pickedId: null,
     });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -702,7 +702,7 @@ describe('ReleaseSearchPanel', () => {
       pickedId: null,
     });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 
@@ -714,7 +714,7 @@ describe('ReleaseSearchPanel', () => {
   it('says it could not search, and offers to try again', async () => {
     searchReleases.mockRejectedValue(new Error('offline'));
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<ReleaseSearchPanel />);
 

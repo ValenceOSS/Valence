@@ -48,7 +48,7 @@ describe('PinField', () => {
 
   it('takes only digits, and no more than eight of them', async () => {
     const onValueChange = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<Typed onValueChange={onValueChange} />);
 

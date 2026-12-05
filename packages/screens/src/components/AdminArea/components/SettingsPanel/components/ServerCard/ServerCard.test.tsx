@@ -30,7 +30,7 @@ describe('ServerCard', () => {
 
   it('saves the name once the typing stops, not once a letter', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const user = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     renderWithAnswers(<ServerCard overview={anAdminOverview()} />);
 
@@ -47,7 +47,7 @@ describe('ServerCard', () => {
   });
 
   it('saves the corners as they are chosen', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderWithAnswers(<ServerCard overview={anAdminOverview()} />);
 
@@ -57,7 +57,7 @@ describe('ServerCard', () => {
   });
 
   it('saves the language the whole server speaks, and lets each device speak its own again', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderWithAnswers(<ServerCard overview={anAdminOverview({ language: 'fr' })} />);
 
