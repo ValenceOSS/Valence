@@ -105,7 +105,7 @@ import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
 import { libraryKindOf } from '@ValenceContracts/functions/libraryKindOf';
 import { libraryKindsFor } from '@ValenceContracts/functions/libraryKindsFor';
 import { bookFormatsFor } from '@ValenceContracts/functions/bookFormatsFor';
-import { bookFormatsHeldBy } from '@ValenceContracts/functions/bookFormatsHeldBy';
+import { libraryOrderFor } from '@ValenceContracts/functions/libraryOrderFor';
 import { catalogueForRequest } from '@ValenceServer/requests/catalogueForRequest';
 import { heldInLibraryOf } from '@ValenceServer/requests/arrivals/heldInLibraryOf';
 import { workOf } from '@ValenceServer/requests/workOf';
@@ -1442,8 +1442,9 @@ const createAppContext = (options: CreateAppOptions) => {
   /**
    * The library a request of a kind would be filed into: the one asked for, or else the first that
    * takes requests of the best kind for it — anime into an anime library before the shows or films,
-   * and a book into the library holding most of the formats asked for, so an audiobook can go to an
-   * audiobooks library where no books library takes requests.
+   * and a book into the library holding most of the formats asked for and fewest of those that were
+   * not, so an audiobook goes to an audiobooks library before the books, and can go to one where no
+   * books library takes requests.
    *
    * @param kind - What is being asked for.
    * @param libraryId - The library asked for, where one was.
@@ -1458,15 +1459,10 @@ const createAppContext = (options: CreateAppOptions) => {
     bookFormats: readonly BookFormat[] = ['ebook'],
   ) => {
     const kinds = libraryKindsFor(kind, isAnime);
-    const holds = (libraryKind: LibraryKind) =>
-      bookFormatsHeldBy(libraryKind).filter((format) => bookFormats.includes(format)).length;
+    const order = libraryOrderFor(kinds, bookFormats);
     const libraries = (await library.list(asTheServer))
       .filter((entry) => kinds.includes(entry.kind) && entry.takesRequests)
-      .toSorted(
-        (left, right) =>
-          holds(right.kind) - holds(left.kind) ||
-          kinds.indexOf(left.kind) - kinds.indexOf(right.kind),
-      );
+      .toSorted((left, right) => order(left.kind, right.kind));
 
     return libraryId === undefined
       ? libraries[0]
