@@ -41756,6 +41756,41 @@
     "context": "Shown in the books on the server (from `scanBookLibrary`)."
   },
   {
+    "handler": "server.books.unreadable.comicHasNoPictures",
+    "text": "Ten komiks nie zawiera obrazów do czytania.",
+    "context": "Why a book scan left a comic out: it holds no pictures to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoChapters",
+    "text": "Ten plik EPUB nie zawiera żadnych rozdziałów do czytania.",
+    "context": "Why a book scan left an EPUB out: it lists no chapters to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoContainer",
+    "text": "W tym pliku EPUB brakuje META-INF/container.xml, który wskazuje, gdzie jest jego zawartość.",
+    "context": "Why a book scan left an EPUB out: it lacks META-INF/container.xml, the file every EPUB has that says where its contents are. Keep the path as it is."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoPackage",
+    "text": "W tym pliku EPUB brakuje pliku pakietu z listą rozdziałów.",
+    "context": "Why a book scan left an EPUB out: the package file its container.xml points to, which lists the book's chapters, is missing."
+  },
+  {
+    "handler": "server.books.unreadable.notAnArchive",
+    "text": "Ten plik nie jest archiwum {archive}, jakim powinien być plik .{extension}, więc może być uszkodzony albo wcale nim nie jest.",
+    "context": "Why a book scan left a file out: it isn't the archive its kind of file should be. {archive} is ZIP or RAR, and {extension} is the file's extension, such as epub or cbz."
+  },
+  {
+    "handler": "server.books.unreadable.pdfHasNoPages",
+    "text": "Ten plik PDF nie ma stron.",
+    "context": "Why a book scan left a PDF out: it has no pages."
+  },
+  {
+    "handler": "server.books.unreadable.pdfIsLocked",
+    "text": "Ten plik PDF jest zablokowany hasłem, więc nie udało się go odczytać.",
+    "context": "Why a book scan left a PDF out: it is locked with a password."
+  },
+  {
     "handler": "server.buckets.bucketsCannotBeMountedHere",
     "text": "Zasobników nie można tutaj zamontować.",
     "context": "Why a bucket could not be tried, on a server started without the means to mount buckets."

@@ -39620,6 +39620,41 @@
     "context": "Shown in the books on the server (from `scanBookLibrary`)."
   },
   {
+    "handler": "server.books.unreadable.comicHasNoPictures",
+    "text": "Cette bande dessinée ne contient aucune image à lire.",
+    "context": "Why a book scan left a comic out: it holds no pictures to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoChapters",
+    "text": "Cet EPUB ne liste aucun chapitre à lire.",
+    "context": "Why a book scan left an EPUB out: it lists no chapters to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoContainer",
+    "text": "Il manque à cet EPUB META-INF/container.xml, qui indique où se trouve son contenu.",
+    "context": "Why a book scan left an EPUB out: it lacks META-INF/container.xml, the file every EPUB has that says where its contents are. Keep the path as it is."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoPackage",
+    "text": "Il manque à cet EPUB le fichier de paquet qui liste ses chapitres.",
+    "context": "Why a book scan left an EPUB out: the package file its container.xml points to, which lists the book's chapters, is missing."
+  },
+  {
+    "handler": "server.books.unreadable.notAnArchive",
+    "text": "Ce fichier n’est pas une archive {archive}, comme devrait l’être un fichier .{extension} : il est peut-être endommagé, ou n’en est pas vraiment un.",
+    "context": "Why a book scan left a file out: it isn't the archive its kind of file should be. {archive} is ZIP or RAR, and {extension} is the file's extension, such as epub or cbz."
+  },
+  {
+    "handler": "server.books.unreadable.pdfHasNoPages",
+    "text": "Ce PDF n’a aucune page.",
+    "context": "Why a book scan left a PDF out: it has no pages."
+  },
+  {
+    "handler": "server.books.unreadable.pdfIsLocked",
+    "text": "Ce PDF est protégé par un mot de passe, il n’a donc pas pu être lu.",
+    "context": "Why a book scan left a PDF out: it is locked with a password."
+  },
+  {
     "handler": "server.buckets.bucketsCannotBeMountedHere",
     "text": "Les buckets ne peuvent pas être montés ici.",
     "context": "Why a bucket could not be tried, on a server started without the means to mount buckets."

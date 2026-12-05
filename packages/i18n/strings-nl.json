@@ -39596,6 +39596,41 @@
     "context": "Shown in the books on the server (from `scanBookLibrary`)."
   },
   {
+    "handler": "server.books.unreadable.comicHasNoPictures",
+    "text": "Deze strip bevat geen afbeeldingen om te lezen.",
+    "context": "Why a book scan left a comic out: it holds no pictures to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoChapters",
+    "text": "Deze EPUB noemt geen hoofdstukken om te lezen.",
+    "context": "Why a book scan left an EPUB out: it lists no chapters to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoContainer",
+    "text": "Deze EPUB mist META-INF/container.xml, dat aangeeft waar de inhoud staat.",
+    "context": "Why a book scan left an EPUB out: it lacks META-INF/container.xml, the file every EPUB has that says where its contents are. Keep the path as it is."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoPackage",
+    "text": "Deze EPUB mist het pakketbestand met de hoofdstukken.",
+    "context": "Why a book scan left an EPUB out: the package file its container.xml points to, which lists the book's chapters, is missing."
+  },
+  {
+    "handler": "server.books.unreadable.notAnArchive",
+    "text": "Dit bestand is geen {archive}-archief, zoals een .{extension}-bestand hoort te zijn, dus het is misschien beschadigd of eigenlijk geen.",
+    "context": "Why a book scan left a file out: it isn't the archive its kind of file should be. {archive} is ZIP or RAR, and {extension} is the file's extension, such as epub or cbz."
+  },
+  {
+    "handler": "server.books.unreadable.pdfHasNoPages",
+    "text": "Deze PDF heeft geen pagina’s.",
+    "context": "Why a book scan left a PDF out: it has no pages."
+  },
+  {
+    "handler": "server.books.unreadable.pdfIsLocked",
+    "text": "Deze PDF is beveiligd met een wachtwoord en kon daarom niet worden gelezen.",
+    "context": "Why a book scan left a PDF out: it is locked with a password."
+  },
+  {
     "handler": "server.buckets.bucketsCannotBeMountedHere",
     "text": "Buckets kunnen hier niet worden gekoppeld.",
     "context": "Why a bucket could not be tried, on a server started without the means to mount buckets."

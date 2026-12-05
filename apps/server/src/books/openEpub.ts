@@ -1,3 +1,5 @@
+import type { Said } from '@ValenceI18n/SaidSchema';
+import { saying } from '@ValenceI18n/saying';
 import { linkToBookPlace } from '@ValenceContracts/schemas/Book';
 import { cleanBookDocument } from './cleanBookDocument';
 import { imageTypeFor } from './imageTypeFor';
@@ -46,15 +48,21 @@ const folderOf = (href: string): string =>
  *
  * @param path - The book.
  * @param addressFor - Turns a path inside the book into one this server serves, for its pictures.
+ * @param onProblem - Told why, where the file is not an ebook it can read.
  * @returns The book's parts and how to read one, or nothing where this is not an ebook.
  */
 const openEpub = async (
   path: string,
   addressFor: (href: string) => string | null,
+  onProblem?: (reason: Said) => void,
 ): Promise<ReflowBook | null> => {
   const entries = await readZipDirectory(path);
 
   if (entries === null) {
+    onProblem?.(
+      saying('server.books.unreadable.notAnArchive', { archive: 'ZIP', extension: 'epub' }),
+    );
+
     return null;
   }
 
@@ -69,6 +77,8 @@ const openEpub = async (
     containerEntry === undefined ? null : await readZipEntry(path, containerEntry, MOST_XML_BYTES);
 
   if (containerBytes === null) {
+    onProblem?.(saying('server.books.unreadable.epubHasNoContainer'));
+
     return null;
   }
 
@@ -78,12 +88,16 @@ const openEpub = async (
     packageEntry === undefined ? null : await readZipEntry(path, packageEntry, MOST_XML_BYTES);
 
   if (packageAt === null || packageBytes === null) {
+    onProblem?.(saying('server.books.unreadable.epubHasNoPackage'));
+
     return null;
   }
 
   const read = readEpubPackage(packageAt, new TextDecoder().decode(packageBytes));
 
   if (read.spine.length === 0) {
+    onProblem?.(saying('server.books.unreadable.epubHasNoChapters'));
+
     return null;
   }
 

@@ -39620,6 +39620,41 @@
     "context": "Shown in the books on the server (from `scanBookLibrary`)."
   },
   {
+    "handler": "server.books.unreadable.comicHasNoPictures",
+    "text": "Questo fumetto non contiene immagini da leggere.",
+    "context": "Why a book scan left a comic out: it holds no pictures to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoChapters",
+    "text": "Questo EPUB non elenca capitoli da leggere.",
+    "context": "Why a book scan left an EPUB out: it lists no chapters to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoContainer",
+    "text": "A questo EPUB manca META-INF/container.xml, che indica dove si trova il suo contenuto.",
+    "context": "Why a book scan left an EPUB out: it lacks META-INF/container.xml, the file every EPUB has that says where its contents are. Keep the path as it is."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoPackage",
+    "text": "A questo EPUB manca il file del pacchetto che elenca i suoi capitoli.",
+    "context": "Why a book scan left an EPUB out: the package file its container.xml points to, which lists the book's chapters, is missing."
+  },
+  {
+    "handler": "server.books.unreadable.notAnArchive",
+    "text": "Questo file non è un archivio {archive}, come dovrebbe essere un file .{extension}, quindi potrebbe essere danneggiato o non esserlo davvero.",
+    "context": "Why a book scan left a file out: it isn't the archive its kind of file should be. {archive} is ZIP or RAR, and {extension} is the file's extension, such as epub or cbz."
+  },
+  {
+    "handler": "server.books.unreadable.pdfHasNoPages",
+    "text": "Questo PDF non ha pagine.",
+    "context": "Why a book scan left a PDF out: it has no pages."
+  },
+  {
+    "handler": "server.books.unreadable.pdfIsLocked",
+    "text": "Questo PDF è protetto da password, quindi non è stato possibile leggerlo.",
+    "context": "Why a book scan left a PDF out: it is locked with a password."
+  },
+  {
     "handler": "server.buckets.bucketsCannotBeMountedHere",
     "text": "I bucket non possono essere montati qui.",
     "context": "Why a bucket could not be tried, on a server started without the means to mount buckets."

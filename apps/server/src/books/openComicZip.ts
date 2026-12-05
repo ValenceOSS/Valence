@@ -1,3 +1,6 @@
+import { extname } from 'node:path';
+import type { Said } from '@ValenceI18n/SaidSchema';
+import { saying } from '@ValenceI18n/saying';
 import { imageTypeFor } from './imageTypeFor';
 import { COMIC_INFO, readComicInfo } from './readComicInfo';
 import { inPageOrder } from './inPageOrder';
@@ -18,12 +21,23 @@ import type { FixedBook } from './BookFile';
  * whoever made it — because it is not a page and nobody turning pages wants to land on it.
  *
  * @param path - The archive.
+ * @param onProblem - Told why, where the file is not a comic it can read.
  * @returns The pages and how to read one, or nothing where this is not a comic archive.
  */
-const openComicZip = async (path: string): Promise<FixedBook | null> => {
+const openComicZip = async (
+  path: string,
+  onProblem?: (reason: Said) => void,
+): Promise<FixedBook | null> => {
   const entries = await readZipDirectory(path);
 
   if (entries === null) {
+    onProblem?.(
+      saying('server.books.unreadable.notAnArchive', {
+        archive: 'ZIP',
+        extension: extname(path).slice(1).toLowerCase(),
+      }),
+    );
+
     return null;
   }
 
@@ -44,6 +58,8 @@ const openComicZip = async (path: string): Promise<FixedBook | null> => {
   const ordered = inPageOrder([...pages.keys()]);
 
   if (ordered.length === 0) {
+    onProblem?.(saying('server.books.unreadable.comicHasNoPictures'));
+
     return null;
   }
 

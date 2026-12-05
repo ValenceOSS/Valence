@@ -39588,6 +39588,41 @@
     "context": "Shown in the books on the server (from `scanBookLibrary`)."
   },
   {
+    "handler": "server.books.unreadable.comicHasNoPictures",
+    "text": "此漫畫中沒有可讀的圖片。",
+    "context": "Why a book scan left a comic out: it holds no pictures to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoChapters",
+    "text": "此 EPUB 沒有列出任何可讀的章節。",
+    "context": "Why a book scan left an EPUB out: it lists no chapters to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoContainer",
+    "text": "此 EPUB 缺少說明其內容位置的 META-INF/container.xml。",
+    "context": "Why a book scan left an EPUB out: it lacks META-INF/container.xml, the file every EPUB has that says where its contents are. Keep the path as it is."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoPackage",
+    "text": "此 EPUB 缺少列出其章節的套件檔案。",
+    "context": "Why a book scan left an EPUB out: the package file its container.xml points to, which lists the book's chapters, is missing."
+  },
+  {
+    "handler": "server.books.unreadable.notAnArchive",
+    "text": "此檔案不是 .{extension} 檔案應有的 {archive} 壓縮檔，可能已損壞，或其實並不是這種檔案。",
+    "context": "Why a book scan left a file out: it isn't the archive its kind of file should be. {archive} is ZIP or RAR, and {extension} is the file's extension, such as epub or cbz."
+  },
+  {
+    "handler": "server.books.unreadable.pdfHasNoPages",
+    "text": "此 PDF 沒有頁面。",
+    "context": "Why a book scan left a PDF out: it has no pages."
+  },
+  {
+    "handler": "server.books.unreadable.pdfIsLocked",
+    "text": "此 PDF 受密碼保護，因此無法讀取。",
+    "context": "Why a book scan left a PDF out: it is locked with a password."
+  },
+  {
     "handler": "server.buckets.bucketsCannotBeMountedHere",
     "text": "此處無法掛載儲存桶。",
     "context": "Why a bucket could not be tried, on a server started without the means to mount buckets."

@@ -39596,6 +39596,41 @@
     "context": "Shown in the books on the server (from `scanBookLibrary`)."
   },
   {
+    "handler": "server.books.unreadable.comicHasNoPictures",
+    "text": "Tässä sarjakuvassa ei ole luettavia kuvia.",
+    "context": "Why a book scan left a comic out: it holds no pictures to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoChapters",
+    "text": "Tämä EPUB ei luettele yhtään luettavaa lukua.",
+    "context": "Why a book scan left an EPUB out: it lists no chapters to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoContainer",
+    "text": "Tästä EPUBista puuttuu META-INF/container.xml, joka kertoo, missä sen sisältö on.",
+    "context": "Why a book scan left an EPUB out: it lacks META-INF/container.xml, the file every EPUB has that says where its contents are. Keep the path as it is."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoPackage",
+    "text": "Tästä EPUBista puuttuu pakettitiedosto, joka luettelee sen luvut.",
+    "context": "Why a book scan left an EPUB out: the package file its container.xml points to, which lists the book's chapters, is missing."
+  },
+  {
+    "handler": "server.books.unreadable.notAnArchive",
+    "text": "Tämä tiedosto ei ole {archive}-arkisto, kuten .{extension}-tiedoston pitäisi olla, joten se voi olla vioittunut tai ei oikeasti sellainen.",
+    "context": "Why a book scan left a file out: it isn't the archive its kind of file should be. {archive} is ZIP or RAR, and {extension} is the file's extension, such as epub or cbz."
+  },
+  {
+    "handler": "server.books.unreadable.pdfHasNoPages",
+    "text": "Tässä PDF:ssä ei ole sivuja.",
+    "context": "Why a book scan left a PDF out: it has no pages."
+  },
+  {
+    "handler": "server.books.unreadable.pdfIsLocked",
+    "text": "Tämä PDF on lukittu salasanalla, joten sitä ei voitu lukea.",
+    "context": "Why a book scan left a PDF out: it is locked with a password."
+  },
+  {
     "handler": "server.buckets.bucketsCannotBeMountedHere",
     "text": "Säiliöitä ei voi liittää tähän.",
     "context": "Why a bucket could not be tried, on a server started without the means to mount buckets."

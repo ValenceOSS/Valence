@@ -9968,6 +9968,17 @@ const ENGLISH = {
   'server.books.scanBookLibrary.thatBookAlreadyReadsAnotherWay':
     'That book is already in the library in another format, so this file was skipped.',
   'server.books.scanBookLibrary.thatFileCouldNotBeOpened': 'Couldn’t open that file as a book.',
+  'server.books.unreadable.comicHasNoPictures': 'This comic holds no pictures to read.',
+  'server.books.unreadable.epubHasNoChapters': 'This EPUB doesn’t list any chapters to read.',
+  'server.books.unreadable.epubHasNoContainer':
+    'This EPUB is missing META-INF/container.xml, which says where its contents are.',
+  'server.books.unreadable.epubHasNoPackage':
+    'This EPUB is missing the package file that lists its chapters.',
+  'server.books.unreadable.notAnArchive':
+    'This file isn’t a {archive} archive, as a .{extension} file should be, so it may be damaged or not really one.',
+  'server.books.unreadable.pdfHasNoPages': 'This PDF has no pages.',
+  'server.books.unreadable.pdfIsLocked':
+    'This PDF is locked with a password, so it couldn’t be read.',
   'server.buckets.bucketsCannotBeMountedHere': 'Buckets can’t be mounted here.',
   'server.buckets.rcloneDidNotMountTheBucketInTime':
     'rclone didn’t mount the bucket within 30 seconds.',

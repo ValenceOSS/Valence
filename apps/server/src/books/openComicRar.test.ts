@@ -1,3 +1,4 @@
+import type { Said } from '@ValenceI18n/SaidSchema';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -20,7 +21,12 @@ describe('openComicRar', () => {
 
     await writeFile(path, 'this is not a RAR');
 
-    expect(await openComicRar(path)).toBeNull();
+    const reasons: Said[] = [];
+
+    expect(await openComicRar(path, (reason) => reasons.push(reason))).toBeNull();
+    expect(reasons.map((reason) => [reason.code, reason.values])).toStrictEqual([
+      ['server.books.unreadable.notAnArchive', { archive: 'RAR', extension: 'cbr' }],
+    ]);
   });
 
   it('will not open a file that is only pretending, signature and all', async () => {

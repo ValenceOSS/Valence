@@ -43908,6 +43908,41 @@
     "context": "Shown in the books on the server (from `scanBookLibrary`)."
   },
   {
+    "handler": "server.books.unreadable.comicHasNoPictures",
+    "text": "لا تحتوي هذه القصة المصورة على صور للقراءة.",
+    "context": "Why a book scan left a comic out: it holds no pictures to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoChapters",
+    "text": "لا يسرد ملف EPUB هذا أي فصول للقراءة.",
+    "context": "Why a book scan left an EPUB out: it lists no chapters to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoContainer",
+    "text": "ينقص ملف EPUB هذا META-INF/container.xml، الذي يحدد مكان محتوياته.",
+    "context": "Why a book scan left an EPUB out: it lacks META-INF/container.xml, the file every EPUB has that says where its contents are. Keep the path as it is."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoPackage",
+    "text": "ينقص ملف EPUB هذا ملفُّ الحزمة الذي يسرد فصوله.",
+    "context": "Why a book scan left an EPUB out: the package file its container.xml points to, which lists the book's chapters, is missing."
+  },
+  {
+    "handler": "server.books.unreadable.notAnArchive",
+    "text": "هذا الملف ليس أرشيف {archive} كما ينبغي لملف ‎.{extension}‎، فقد يكون تالفًا أو ليس منه حقًا.",
+    "context": "Why a book scan left a file out: it isn't the archive its kind of file should be. {archive} is ZIP or RAR, and {extension} is the file's extension, such as epub or cbz."
+  },
+  {
+    "handler": "server.books.unreadable.pdfHasNoPages",
+    "text": "لا يحتوي ملف PDF هذا على صفحات.",
+    "context": "Why a book scan left a PDF out: it has no pages."
+  },
+  {
+    "handler": "server.books.unreadable.pdfIsLocked",
+    "text": "ملف PDF هذا مقفل بكلمة مرور، لذا تعذّرت قراءته.",
+    "context": "Why a book scan left a PDF out: it is locked with a password."
+  },
+  {
     "handler": "server.buckets.bucketsCannotBeMountedHere",
     "text": "لا يمكن تركيب Buckets هنا.",
     "context": "Why a bucket could not be tried, on a server started without the means to mount buckets."

@@ -1,3 +1,4 @@
+import type { Said } from '@ValenceI18n/SaidSchema';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -80,15 +81,24 @@ describe('openComicZip', () => {
 
     await writeFile(path, 'this is not a zip');
 
-    expect(await openComicZip(path)).toBeNull();
+    const reasons: Said[] = [];
+
+    expect(await openComicZip(path, (reason) => reasons.push(reason))).toBeNull();
+    expect(reasons.map((reason) => [reason.code, reason.values])).toStrictEqual([
+      ['server.books.unreadable.notAnArchive', { archive: 'ZIP', extension: 'cbz' }],
+    ]);
   });
 
   it('will not open an archive with no pages in it', async () => {
     const path = await anArchive('empty.cbz', {
       'ComicInfo.xml': new TextEncoder().encode('<ComicInfo />'),
     });
+    const reasons: Said[] = [];
 
-    expect(await openComicZip(path)).toBeNull();
+    expect(await openComicZip(path, (reason) => reasons.push(reason))).toBeNull();
+    expect(reasons.map((reason) => reason.code)).toStrictEqual([
+      'server.books.unreadable.comicHasNoPictures',
+    ]);
   });
 
   it('will not open a file that is not there', async () => {
