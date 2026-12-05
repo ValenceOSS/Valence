@@ -18,6 +18,8 @@ import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
 import { libraryKindsFor } from '@ValenceContracts/functions/libraryKindsFor';
 import { ReleaseTypeChooser } from '@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser';
 import { BookFormatChooser } from '@ValenceScreens/components/BookFormatChooser/BookFormatChooser';
+import { bookFormatsFor } from '@ValenceContracts/functions/bookFormatsFor';
+import { bookFormatsHeldBy } from '@ValenceContracts/functions/bookFormatsHeldBy';
 import { SeasonChooser } from '@ValenceScreens/components/SeasonChooser/SeasonChooser';
 import type { BookFormat, ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
 import type { ApproveRequestDialogProps } from './ApproveRequestDialog.types';
@@ -81,6 +83,9 @@ const ApproveRequestDialog = ({
       .filter((profile) => profile.kind === (isMusic ? 'music' : 'video'))
       .map((profile) => ({ id: profile.id, label: profile.name })),
   ];
+
+  const into = (libraries.data ?? []).find((entry) => entry.id === libraryId);
+  const shownFormats = bookFormats ?? ['ebook'];
 
   const places =
     request === null
@@ -209,7 +214,11 @@ const ApproveRequestDialog = ({
         )}
 
         {request?.kind !== 'book' ? null : (
-          <BookFormatChooser value={bookFormats ?? ['ebook']} onChange={setBookFormats} />
+          <BookFormatChooser
+            value={into === undefined ? shownFormats : bookFormatsFor(shownFormats, into.kind)}
+            onChange={setBookFormats}
+            {...(into === undefined ? {} : { offered: bookFormatsHeldBy(into.kind) })}
+          />
         )}
 
         {request?.kind !== 'series' || request.tmdbId === null ? null : (

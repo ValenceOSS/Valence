@@ -508,78 +508,35 @@ const LibrarySettingsDialog = ({
 
               {!takesRequests || isHandedOff ? null : (
                 <>
-                  <OptionMenu
-                    label={say('screens.adminArea.librarySettingsDialog.qualityProfileForRequests')}
-                    groups={[
-                      {
-                        name: say('common.quality'),
-                        selectedId: requestProfileId,
-                        onSelect: setRequestProfileId,
-                        options: [
-                          {
-                            id: THE_BEST,
-                            label: say(
-                              'screens.adminArea.librarySettingsDialog.whicheverProfileNamesThisLibrary',
-                            ),
-                          },
-                          ...profiles
-                            .filter(
-                              (profile) =>
-                                profile.kind === (library.kind === 'music' ? 'music' : 'video'),
-                            )
-                            .map((profile) => ({ id: profile.id, label: profile.name })),
-                        ],
-                      },
-                    ]}
-                    trigger={
-                      <>
-                        <span className="truncate">{profileLabel}</span>
-                        <Icon of={ChevronsUpDownIcon} size={15} tone="muted" className="shrink-0" />
-                      </>
-                    }
-                    triggerShape="field"
-                    align="start"
-                    matchTriggerWidth
-                  />
-
-                  <TextField
-                    label={say('screens.adminArea.librarySettingsDialog.whereRequestsAreFiled')}
-                    value={requestPath}
-                    onValueChange={setRequestPath}
-                    placeholder={library.path}
-                    description={say('screens.adminArea.librarySettingsDialog.aFolderOfItsOwnFor')}
-                  />
-
-                  <div className="flex flex-col gap-1">
+                  {isBookKind(library.kind) ? null : (
                     <OptionMenu
-                      label={say('screens.adminArea.librarySettingsDialog.higherQualityRequests')}
+                      label={say(
+                        'screens.adminArea.librarySettingsDialog.qualityProfileForRequests',
+                      )}
                       groups={[
                         {
-                          name: say(
-                            'screens.adminArea.librarySettingsDialog.higherQualityRequests',
-                          ),
-                          selectedId: higherProfileAsks,
-                          onSelect: (next) => {
-                            const chosen = HIGHER_PROFILE_ASK_CHOICES.find(
-                              (choice) => choice.id === next,
-                            );
-
-                            if (chosen !== undefined) {
-                              setHigherProfileAsks(chosen.id);
-                            }
-                          },
-                          options: HIGHER_PROFILE_ASK_CHOICES.filter(
-                            (choice) => choice.id !== 'both' || library.kind === 'movies',
-                          ).map(({ id, label }) => ({ id, label })),
+                          name: say('common.quality'),
+                          selectedId: requestProfileId,
+                          onSelect: setRequestProfileId,
+                          options: [
+                            {
+                              id: THE_BEST,
+                              label: say(
+                                'screens.adminArea.librarySettingsDialog.whicheverProfileNamesThisLibrary',
+                              ),
+                            },
+                            ...profiles
+                              .filter(
+                                (profile) =>
+                                  profile.kind === (library.kind === 'music' ? 'music' : 'video'),
+                              )
+                              .map((profile) => ({ id: profile.id, label: profile.name })),
+                          ],
                         },
                       ]}
                       trigger={
                         <>
-                          <span className="truncate">
-                            {HIGHER_PROFILE_ASK_CHOICES.find(
-                              (choice) => choice.id === higherProfileAsks,
-                            )?.label ?? ''}
-                          </span>
+                          <span className="truncate">{profileLabel}</span>
                           <Icon
                             of={ChevronsUpDownIcon}
                             size={15}
@@ -592,10 +549,64 @@ const LibrarySettingsDialog = ({
                       align="start"
                       matchTriggerWidth
                     />
-                    <p className="text-xs text-text-muted">
-                      {say('screens.adminArea.librarySettingsDialog.whenSomebodyAsksForATitle')}
-                    </p>
-                  </div>
+                  )}
+
+                  <TextField
+                    label={say('screens.adminArea.librarySettingsDialog.whereRequestsAreFiled')}
+                    value={requestPath}
+                    onValueChange={setRequestPath}
+                    placeholder={library.path}
+                    description={say('screens.adminArea.librarySettingsDialog.aFolderOfItsOwnFor')}
+                  />
+
+                  {isBookKind(library.kind) ? null : (
+                    <div className="flex flex-col gap-1">
+                      <OptionMenu
+                        label={say('screens.adminArea.librarySettingsDialog.higherQualityRequests')}
+                        groups={[
+                          {
+                            name: say(
+                              'screens.adminArea.librarySettingsDialog.higherQualityRequests',
+                            ),
+                            selectedId: higherProfileAsks,
+                            onSelect: (next) => {
+                              const chosen = HIGHER_PROFILE_ASK_CHOICES.find(
+                                (choice) => choice.id === next,
+                              );
+
+                              if (chosen !== undefined) {
+                                setHigherProfileAsks(chosen.id);
+                              }
+                            },
+                            options: HIGHER_PROFILE_ASK_CHOICES.filter(
+                              (choice) => choice.id !== 'both' || library.kind === 'movies',
+                            ).map(({ id, label }) => ({ id, label })),
+                          },
+                        ]}
+                        trigger={
+                          <>
+                            <span className="truncate">
+                              {HIGHER_PROFILE_ASK_CHOICES.find(
+                                (choice) => choice.id === higherProfileAsks,
+                              )?.label ?? ''}
+                            </span>
+                            <Icon
+                              of={ChevronsUpDownIcon}
+                              size={15}
+                              tone="muted"
+                              className="shrink-0"
+                            />
+                          </>
+                        }
+                        triggerShape="field"
+                        align="start"
+                        matchTriggerWidth
+                      />
+                      <p className="text-xs text-text-muted">
+                        {say('screens.adminArea.librarySettingsDialog.whenSomebodyAsksForATitle')}
+                      </p>
+                    </div>
+                  )}
 
                   {isEpisodicKind(library.kind) ? (
                     <div className="flex flex-col gap-1">
