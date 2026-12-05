@@ -283,6 +283,8 @@ describe('ReleaseSearchPanel', () => {
       />,
     );
 
+    expect(await screen.findByText('Scored against HD')).toBeInTheDocument();
+
     await user.click(screen.getByRole('button', { name: 'Search' }));
 
     await waitFor(() => {

@@ -167,7 +167,9 @@ describe('PeopleStep', () => {
 
     await actor.click(await screen.findByRole('button', { name: 'Not now' }));
 
-    expect(onDone).toHaveBeenCalled();
+    await waitFor(() => {
+      expect(onDone).toHaveBeenCalled();
+    });
     expect(changed).not.toHaveBeenCalled();
   });
 
