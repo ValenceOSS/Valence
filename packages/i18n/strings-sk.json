@@ -24095,6 +24095,11 @@
     "context": "The label of the button that closes a folder of files a scan couldn't read on the media shelf. {name} is the folder."
   },
   {
+    "handler": "screens.adminArea.mediaPanel.hideTheTracksOfName",
+    "text": "Skryť skladby albumu {name}",
+    "context": "The label of the button that closes an album on the admin's media shelf, hiding its tracks. {name} is the album."
+  },
+  {
     "handler": "screens.adminArea.mediaPanel.howToShowTheMedia",
     "text": "Ako zobraziť médiá",
     "context": "The hidden label of the tabs in the admin's Media that switch between its titles and its folders."
@@ -24278,6 +24283,11 @@
     "handler": "screens.adminArea.mediaPanel.showTheFilesInName",
     "text": "Zobraziť súbory v {name}",
     "context": "The label of the button that opens a folder of files a scan couldn't read on the media shelf. {name} is the folder."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.showTheTracksOfName",
+    "text": "Zobraziť skladby albumu {name}",
+    "context": "The label of the button that opens an album on the admin's media shelf to show its tracks. {name} is the album."
   },
   {
     "handler": "screens.adminArea.mediaPanel.theFileIsDeletedFromThe",

@@ -14,6 +14,8 @@ type ShelfItem = {
   unreadable?: UnreadableFile;
   readAgain?: readonly string[];
   children?: ShelfItem[];
+  childrenAre?: 'files' | 'tracks';
+  number?: string;
 };
 
 export type { ShelfItem };

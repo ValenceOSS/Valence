@@ -20,8 +20,9 @@ import { say } from '@ValenceI18n/say';
  * A library of albums or books as the media panel lists it: each with its cover, its name and year,
  * marked where it is something a scan could not read rather than something on the shelf,
  * a line about it, where it is on the disk, its size where it has one, when it arrived, and a way to correct what it was
- * matched to. Files a scan could not read are kept together by folder, a folder opening to show each
- * file and why, and any of them can be read again.
+ * matched to. An album opens to show its tracks as a series opens to its episodes, numbered and
+ * without their covers. Files a scan could not read are kept together by folder, a folder opening
+ * to show each file and why, and any of them can be read again.
  *
  * @param label - What the table lists, read out to anybody who cannot see it.
  * @param items - What is on the shelf.
@@ -29,6 +30,7 @@ import { say } from '@ValenceI18n/say';
  * @param emptyMessage - What to say when nothing is listed.
  * @param onOpenFolder - Called with a folder to open in Files, where the file manager is offered.
  * @param onReadAgain - Called with the files to read again, from a row that could not be read.
+ * @param onOpen - Told when a row is opened, for what it holds to be fetched.
  */
 const ShelfTable = ({
   label,
@@ -37,6 +39,7 @@ const ShelfTable = ({
   emptyMessage,
   onOpenFolder,
   onReadAgain,
+  onOpen,
 }: ShelfTableProps) => {
   const columns = useMemo<DataTableColumn<ShelfItem>[]>(
     () => [
@@ -47,24 +50,52 @@ const ShelfTable = ({
         accessorFn: (item) => item.name,
         cell: ({ row }) =>
           row.depth > 0 ? (
-            <span className="flex min-w-0 flex-col gap-0.5 ps-9">
-              <span className="truncate text-sm text-text-muted">{row.original.name}</span>
-              <span className="text-xs text-text-muted [overflow-wrap:anywhere]">
-                {row.original.detail}
+            <span className="flex min-w-0 items-center gap-3 ps-9">
+              {row.original.number === undefined ? null : (
+                <span className="w-10 shrink-0 text-xs tabular-nums text-text-muted">
+                  {row.original.number}
+                </span>
+              )}
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span
+                  className={
+                    row.original.unreadable === undefined
+                      ? 'truncate text-sm text-text'
+                      : 'truncate text-sm text-text-muted'
+                  }
+                >
+                  {row.original.name}
+                </span>
+                <span className="text-xs text-text-muted [overflow-wrap:anywhere]">
+                  {row.original.detail}
+                </span>
               </span>
             </span>
           ) : (
             <span className="flex min-w-0 items-center gap-3">
               {row.getCanExpand() ? (
                 <RowFoldButton
-                  label={say(
-                    row.getIsExpanded()
-                      ? 'screens.adminArea.mediaPanel.hideTheFilesInName'
-                      : 'screens.adminArea.mediaPanel.showTheFilesInName',
-                    { name: row.original.name },
-                  )}
+                  label={
+                    row.original.childrenAre === 'tracks'
+                      ? say(
+                          row.getIsExpanded()
+                            ? 'screens.adminArea.mediaPanel.hideTheTracksOfName'
+                            : 'screens.adminArea.mediaPanel.showTheTracksOfName',
+                          { name: row.original.name },
+                        )
+                      : say(
+                          row.getIsExpanded()
+                            ? 'screens.adminArea.mediaPanel.hideTheFilesInName'
+                            : 'screens.adminArea.mediaPanel.showTheFilesInName',
+                          { name: row.original.name },
+                        )
+                  }
                   isOpen={row.getIsExpanded()}
                   onToggle={() => {
+                    if (!row.getIsExpanded()) {
+                      onOpen?.(row.original);
+                    }
+
                     row.toggleExpanded();
                   }}
                 />
@@ -181,7 +212,7 @@ const ShelfTable = ({
         },
       },
     ],
-    [onOpenFolder, onReadAgain],
+    [onOpenFolder, onReadAgain, onOpen],
   );
 
   return (

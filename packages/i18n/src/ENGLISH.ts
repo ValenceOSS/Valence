@@ -5726,6 +5726,7 @@ const ENGLISH = {
   'screens.adminArea.mediaPanel.hideTheEpisodesInName': 'Hide the episodes in {name}',
   'screens.adminArea.mediaPanel.hideTheEpisodesOfName': 'Hide the episodes of {name}',
   'screens.adminArea.mediaPanel.hideTheFilesInName': 'Hide the files in {name}',
+  'screens.adminArea.mediaPanel.hideTheTracksOfName': 'Hide the tracks of {name}',
   'screens.adminArea.mediaPanel.howToShowTheMedia': 'How to show the media',
   'screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown':
     'Its previews and thumbnails are deleted and regenerated from the file. This takes a while and uses the server’s encoder.',
@@ -5770,6 +5771,7 @@ const ENGLISH = {
   'screens.adminArea.mediaPanel.showTheEpisodesInName': 'Show the episodes in {name}',
   'screens.adminArea.mediaPanel.showTheEpisodesOfName': 'Show the episodes of {name}',
   'screens.adminArea.mediaPanel.showTheFilesInName': 'Show the files in {name}',
+  'screens.adminArea.mediaPanel.showTheTracksOfName': 'Show the tracks of {name}',
   'screens.adminArea.mediaPanel.theFileIsDeletedFromThe':
     'Deletes the file from disk, along with its subtitles and artwork, and removes it from the library. This can’t be undone.',
   'screens.adminArea.mediaPanel.theFilesAreDeletedFromTheDisk':

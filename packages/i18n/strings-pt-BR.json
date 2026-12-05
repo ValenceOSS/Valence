@@ -22718,6 +22718,11 @@
     "context": "The label of the button that closes a folder of files a scan couldn't read on the media shelf. {name} is the folder."
   },
   {
+    "handler": "screens.adminArea.mediaPanel.hideTheTracksOfName",
+    "text": "Ocultar as faixas de {name}",
+    "context": "The label of the button that closes an album on the admin's media shelf, hiding its tracks. {name} is the album."
+  },
+  {
     "handler": "screens.adminArea.mediaPanel.howToShowTheMedia",
     "text": "Como exibir a mídia",
     "context": "The hidden label of the tabs in the admin's Media that switch between its titles and its folders."
@@ -22901,6 +22906,11 @@
     "handler": "screens.adminArea.mediaPanel.showTheFilesInName",
     "text": "Mostrar os arquivos em {name}",
     "context": "The label of the button that opens a folder of files a scan couldn't read on the media shelf. {name} is the folder."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.showTheTracksOfName",
+    "text": "Mostrar as faixas de {name}",
+    "context": "The label of the button that opens an album on the admin's media shelf to show its tracks. {name} is the album."
   },
   {
     "handler": "screens.adminArea.mediaPanel.theFileIsDeletedFromThe",

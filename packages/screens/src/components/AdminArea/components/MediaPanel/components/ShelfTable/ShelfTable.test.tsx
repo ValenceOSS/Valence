@@ -171,4 +171,39 @@ describe('ShelfTable', () => {
 
     expect(onReadAgain).toHaveBeenCalledWith(['/a/01.flac', '/a/02.m4a']);
   });
+
+  it('opens an album to its numbered tracks, saying so first', async () => {
+    const onOpen = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <ShelfTable
+        label="Music"
+        items={[
+          album({
+            childrenAre: 'tracks',
+            children: [
+              album({
+                id: 'track-1',
+                name: 'All I Want',
+                number: '1',
+                detail: '3:32 · FLAC',
+                cover: null,
+              }),
+            ],
+          }),
+        ]}
+        toolbar={null}
+        emptyMessage="None."
+        onOpen={onOpen}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Show the tracks of Blue' }));
+
+    expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ id: 'album-1' }));
+    expect(screen.getByText('All I Want')).toBeInTheDocument();
+    expect(screen.getByText('3:32 · FLAC')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Hide the tracks of Blue' })).toBeInTheDocument();
+  });
 });

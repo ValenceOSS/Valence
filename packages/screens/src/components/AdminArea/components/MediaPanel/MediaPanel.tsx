@@ -117,6 +117,8 @@ import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { MusicAlbum } from '@ValenceContracts/schemas/Music';
+import { musicQueries } from '@ValenceClient/query/musicQueries';
+import { trackRowsOf } from './trackRowsOf';
 import type { ListPlace, MediaPanelProps, MediaView, MediaReading } from './MediaPanel.types';
 import { TITLE_SORTS } from '@ValenceContracts/schemas/TitleList';
 import type { TitleFiles, TitleShow, TitleSort } from '@ValenceContracts/schemas/TitleList';
@@ -669,6 +671,17 @@ const MediaPanel = ({
     }
   };
 
+  const [openAlbums, setOpenAlbums] = useState<ReadonlySet<string>>(() => new Set());
+  const tracksOf = useQueries({
+    queries: [...openAlbums].map((albumId) => musicQueries.album(albumId)),
+    combine: (asked) =>
+      new Map(
+        asked.flatMap((one) =>
+          one.data === undefined ? [] : [[one.data.album.id, one.data.tracks] as const],
+        ),
+      ),
+  });
+
   const shelved = useMemo((): ShelfItem[] => {
     if (chosen?.kind === 'music') {
       return albums
@@ -696,6 +709,12 @@ const MediaPanel = ({
                     onCorrectAlbum(album);
                   },
             place: folder === null ? null : { shown: pathInLibrary(folder, libraryPath), folder },
+            ...(album.trackCount === 0
+              ? {}
+              : {
+                  childrenAre: 'tracks' as const,
+                  children: trackRowsOf(album, tracksOf.get(album.id) ?? null),
+                }),
           };
         });
     }
@@ -734,7 +753,7 @@ const MediaPanel = ({
     }
 
     return [];
-  }, [albums, books, chosen, libraryPath, onCorrectAlbum, onCorrectBook, paths]);
+  }, [albums, books, chosen, libraryPath, onCorrectAlbum, onCorrectBook, paths, tracksOf]);
 
   const isMusicShelf = chosen?.kind === 'music';
   const shelfUnreadable = useMemo(
@@ -2708,6 +2727,11 @@ const MediaPanel = ({
                             emptyMessage={emptyMessage}
                             {...(onOpenFolder === undefined ? {} : { onOpenFolder })}
                             onReadAgain={readFilesAgain}
+                            onOpen={(item) => {
+                              if (item.childrenAre === 'tracks') {
+                                setOpenAlbums((was) => new Set(was).add(item.id));
+                              }
+                            }}
                           />
                         ) : library.id === libraryId && pages.isPending ? (
                           <Spinner isCentered label={say('common.readingTheLibraries')} size="sm" />
