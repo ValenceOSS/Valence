@@ -1,5 +1,36 @@
 # Changelog
 
+## [1.11.0](https://github.com/ValenceOSS/Valence/compare/v1.10.0...v1.11.0) (2026-12-05)
+
+
+### Added
+
+* change the addresses sign-ins are accepted from on the admin settings page ([#917](https://github.com/ValenceOSS/Valence/issues/917)) ([bd99a7e](https://github.com/ValenceOSS/Valence/commit/bd99a7e206cea29500d71cd492a305884618effd))
+* **plugin-sdk:** soulseek download clients, and reaching a service on your network ([#906](https://github.com/ValenceOSS/Valence/issues/906)) ([81fa03e](https://github.com/ValenceOSS/Valence/commit/81fa03e6117c3cbc1cec737137d542e63e9d8e28))
+* scans say why each file couldn't be read, and the jobs and media pages show it ([#926](https://github.com/ValenceOSS/Valence/issues/926)) ([7ac6f17](https://github.com/ValenceOSS/Valence/commit/7ac6f17bba67d18e0f7a0d140afd7f5b516d8518))
+* skip intros automatically, and skip markers set by hand or read from chapters ([#937](https://github.com/ValenceOSS/Valence/issues/937)) ([03b59b4](https://github.com/ValenceOSS/Valence/commit/03b59b4073832b93826786d77c22a8413ec18046))
+* **transcoder,docs,repo:** pnpm xtream:fake serves a stand-in iptv provider for working on live tv ([#929](https://github.com/ValenceOSS/Valence/issues/929)) ([31eb81b](https://github.com/ValenceOSS/Valence/commit/31eb81b48c390f3446f5e280a2583b0c499f3600))
+* **tv:** Apple TV polish — pages, look, player, history, music and the phone as its remote ([#900](https://github.com/ValenceOSS/Valence/issues/900)) ([4fa2dbf](https://github.com/ValenceOSS/Valence/commit/4fa2dbfbce4a5c9439013d31cae8bb1f7119032e))
+* **web:** podcasts, internet radio, playlist import and a richer audio home ([#927](https://github.com/ValenceOSS/Valence/issues/927)) ([2f8f741](https://github.com/ValenceOSS/Valence/commit/2f8f7414f90d8a5ea84d0fcdbb9befb55f247495))
+* xtream providers as live tv sources, with categories, catch-up, adult channels, stream limits ([#933](https://github.com/ValenceOSS/Valence/issues/933)) ([57e304b](https://github.com/ValenceOSS/Valence/commit/57e304bbaecc0731714e2cf5b633e0ca64323816))
+
+
+### Fixed
+
+* an artist tagged under several names is one entry, and admins can merge or match artists ([#919](https://github.com/ValenceOSS/Valence/issues/919)) ([a00b01a](https://github.com/ValenceOSS/Valence/commit/a00b01aa827c82216ee16edc14b4e4df11f03ebd))
+* **desktop:** the arm64 installer refuses to run on an x64 pc instead of installing nothing ([#916](https://github.com/ValenceOSS/Valence/issues/916)) ([bcd3703](https://github.com/ValenceOSS/Valence/commit/bcd37033c1711f3f3a6b48da3526c1ec0ab08908)), closes [#914](https://github.com/ValenceOSS/Valence/issues/914)
+* **docker:** the browser decoders build in seconds, and the image installs come from cache ([#951](https://github.com/ValenceOSS/Valence/issues/951)) ([e390109](https://github.com/ValenceOSS/Valence/commit/e39010943305f5a7ada3c845213d9523cc8e90a9))
+* joining a live channel no longer fails on a stream-limited provider, and channels start sooner ([#928](https://github.com/ValenceOSS/Valence/issues/928)) ([2f20f63](https://github.com/ValenceOSS/Valence/commit/2f20f6344a914e9ec6deed3c4582fc3bd2bd9575))
+* **landing,docs:** links straight to a page load it, not a 404 or a list of files ([#915](https://github.com/ValenceOSS/Valence/issues/915)) ([63542da](https://github.com/ValenceOSS/Valence/commit/63542da64efb5aa2e35561d7bf8ce7a7382ad40c))
+* **server:** music with a broken embedded cover, or in Dolby Atmos, is read ([#934](https://github.com/ValenceOSS/Valence/issues/934)) ([010a0f0](https://github.com/ValenceOSS/Valence/commit/010a0f0f4d59fff46754148e1641793c76bf544a))
+* **transcoder:** a file in a codec the graphics chip cannot decode is decoded by the processor ([#920](https://github.com/ValenceOSS/Valence/issues/920)) ([0d5ec66](https://github.com/ValenceOSS/Valence/commit/0d5ec66b8538483cb1cfcde4a3e23f60c8b9cb2c))
+* two servers on one machine are both found, and servers are offered by name and logo ([#936](https://github.com/ValenceOSS/Valence/issues/936)) ([6808f43](https://github.com/ValenceOSS/Valence/commit/6808f4335943bd24360ee326545d23f79917e17b))
+
+
+### Documentation
+
+* **landing:** the 1.10.0 changelog ([c599420](https://github.com/ValenceOSS/Valence/commit/c599420e2f84ad8ab2af80f30048b1b5d6c8f900))
+
 ## [1.10.0](https://github.com/ValenceOSS/Valence/compare/v1.9.0...v1.10.0) (2026-11-24)
 
 
