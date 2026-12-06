@@ -41,6 +41,8 @@ const buildRouter = (history?: RouterHistory) => {
 
   const ui = createRoute({ getParentRoute: () => root, path: '/ui', loader });
 
+  const filmsPreview = createRoute({ getParentRoute: () => root, path: '/films-preview', loader });
+
   const uiComponent = createRoute({ getParentRoute: () => root, path: '/ui/$component', loader });
 
   return createRouter({
@@ -55,6 +57,7 @@ const buildRouter = (history?: RouterHistory) => {
       privacy,
       terms,
       ui,
+      filmsPreview,
       uiComponent,
     ]),
     defaultErrorComponent: PageProblem,

@@ -3,6 +3,7 @@ import { HomePage } from '@ValenceLanding/components/HomePage/HomePage';
 import { PageProblem } from '@ValenceLanding/components/PageProblem/PageProblem';
 import { lazyNamed } from '@ValenceLanding/lazyNamed';
 import type { Preloadable } from '@ValenceLanding/lazyNamed';
+import { FilmsPreviewPage } from '@ValenceLanding/components/FilmsPreviewPage/FilmsPreviewPage';
 
 const ChangelogPage = lazyNamed(
   () => import('@ValenceLanding/components/ChangelogPage/ChangelogPage'),
@@ -51,6 +52,7 @@ const PAGES: Record<string, ComponentType | Preloadable> = {
   '/privacy': PrivacyPage,
   '/terms': TermsPage,
   '/ui': UiLibraryPage,
+  '/films-preview': FilmsPreviewPage,
 };
 
 /**

@@ -31,6 +31,7 @@ const LandingShell = () => {
     select: (state) => (state.resolvedLocation ?? state.location).pathname,
   });
   const prefersReducedMotion = useReducedMotionConfig();
+  const isFilmsPreview = pathname === '/films-preview';
 
   useEffect(() => {
     keepCanonical(pathname);
@@ -40,7 +41,7 @@ const LandingShell = () => {
 
   return (
     <div className="relative z-0 flex min-h-dvh flex-col bg-[var(--frame-back)] text-text">
-      <LandingNav />
+      {isFilmsPreview ? null : <LandingNav />}
 
       <AnimatePresence mode="wait">
         <Suspense key={isUiLibrary ? '/ui' : pathname} fallback={<div className="min-h-dvh" />}>
@@ -59,13 +60,13 @@ const LandingShell = () => {
         </Suspense>
       </AnimatePresence>
 
-      <SiteFooter here="landing" InSiteLink={LandingLink} />
+      {isFilmsPreview ? null : <SiteFooter here="landing" InSiteLink={LandingLink} />}
 
-      <PageFrame />
+      {isFilmsPreview ? null : <PageFrame />}
 
-      <SiteCursor />
+      {isFilmsPreview ? null : <SiteCursor />}
 
-      <LandingSplash />
+      {isFilmsPreview ? null : <LandingSplash />}
     </div>
   );
 };
