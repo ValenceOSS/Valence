@@ -44,7 +44,7 @@ afterEach(() => {
 });
 
 describe('useListeningRows', () => {
-  it('shows each row that has something in it, and the radio always', async () => {
+  it('shows each row that has something in it, and the radio with music', async () => {
     vi.mocked(useStockedKinds).mockReturnValue({
       films: false,
       shows: false,
@@ -75,12 +75,49 @@ describe('useListeningRows', () => {
     });
   });
 
-  it('shows only the radio where there is neither music nor audiobooks', () => {
+  it('shows no rows where there is neither music nor audiobooks', () => {
     vi.mocked(useStockedKinds).mockReturnValue(null);
     vi.stubGlobal('fetch', answerMusicRequests());
 
     const { result } = renderHookInACache(() => useListeningRows());
 
+    expect(result.current).toEqual([]);
+  });
+
+  it('shows the radio with a music library that has nothing played or new yet', () => {
+    vi.mocked(useStockedKinds).mockReturnValue({
+      films: true,
+      shows: false,
+      books: false,
+      music: true,
+      audiobooks: false,
+    });
+    vi.stubGlobal('fetch', answerMusicRequests());
+
+    const { result } = renderHookInACache(() => useListeningRows());
+
     expect(result.current).toEqual(['radio']);
+  });
+
+  it('leaves the radio out where there are audiobooks but no music', async () => {
+    vi.mocked(useStockedKinds).mockReturnValue({
+      films: true,
+      shows: true,
+      books: false,
+      music: false,
+      audiobooks: true,
+    });
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/listening': { listenings: [JsonValueSchema.parse(aListening())] },
+      }),
+    );
+
+    const { result } = renderHookInACache(() => useListeningRows());
+
+    await waitFor(() => {
+      expect(result.current).toEqual(['audiobooks', 'nextInSeries']);
+    });
   });
 });
