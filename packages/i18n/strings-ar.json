@@ -645,16 +645,6 @@
     "context": "Shown in the books (from `listenLabel`)."
   },
   {
-    "handler": "client.calendar.describeCalendarEntry.inCinemas",
-    "text": "في دور السينما",
-    "context": "The line under a film's title on the release calendar, on the day it opens in cinemas."
-  },
-  {
-    "handler": "client.calendar.describeCalendarEntry.onDisc",
-    "text": "على القرص",
-    "context": "The line under a film's title on the release calendar, on the day it comes out on DVD or Blu-ray."
-  },
-  {
     "handler": "client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber",
     "text": "S{seasonNumber} E{episodeNumber}",
     "context": "Which episode something is, by season and number alone, on the release calendar, where the catalogue has no real title for it yet. {seasonNumber} and {episodeNumber} are numbers."
@@ -5813,6 +5803,11 @@
     "context": "The strip of every colour of the rainbow in a colour picker, which picks which colour; read out by screen readers."
   },
   {
+    "handler": "common.inCinemas",
+    "text": "في دور السينما",
+    "context": "Used in several places: the line under a film's title on the release calendar, on the day it opens in cinemas, and a choice in the profile editor in the admin area, after \"Search for films once they're\"."
+  },
+  {
     "handler": "common.indexers",
     "text": "الفهارس",
     "context": "The label, used in several places, among them the admin area (from `adminSections`) and the indexers panel in the admin area."
@@ -6981,6 +6976,11 @@
     "handler": "common.onceAMusicLibraryHasBeen3",
     "text": "بعد إضافة مكتبة موسيقى وفحصها، ستظهر ألبوماتها وفنانوها هنا.",
     "context": "The detail of a nothing here, used in the music in the library of the phone app and in the music home in the music page."
+  },
+  {
+    "handler": "common.onDisc",
+    "text": "على القرص",
+    "context": "Used in several places: the line under a film's title on the release calendar, on the day it comes out on DVD or Blu-ray, and a choice in the profile editor in the admin area, after \"Search for films once they're\"."
   },
   {
     "handler": "common.onForwardSecondsSeconds",
@@ -14462,9 +14462,9 @@
     "context": "Why a download client could not be used: it answered with an HTTP error. Shown with the download client in the admin area's downloads panel. {name} is the download client's name; {status} is the HTTP status number."
   },
   {
-    "handler": "requests.downloads.clientCaller.nameCouldNotBeReached",
-    "text": "تعذّر الاتصال بـ{name}",
-    "context": "Shown in the downloads in the requests service (from `createClientCaller`). {name} is filled in by the app."
+    "handler": "requests.downloads.clientCaller.nameCouldNotBeReachedBecause",
+    "text": "Couldn’t connect to {name} ({detail})",
+    "context": "Shown when the requests service couldn't reach a download client or an app such as Sonarr, Radarr or Prowlarr. {name} is what the operator called it; {detail} is the underlying error in English, such as \"TypeError: fetch failed (connect ECONNREFUSED 10.0.0.5:8080)\", kept for whoever looks into it."
   },
   {
     "handler": "requests.downloads.clientCaller.nameDidNotAnswerWithinWaitSeconds",
@@ -14760,6 +14760,11 @@
     "handler": "requests.indexers.indexerClient.theIndexerAnsweredTheDownloadWith",
     "text": "أعاد المفهرس {status} للتنزيل",
     "context": "Shown in the indexers in the requests service (from `createIndexerClient`). {status} is filled in by the app."
+  },
+  {
+    "handler": "requests.indexers.indexerClient.theIndexerCouldNotBeAskedBecause",
+    "text": "Couldn’t connect to the indexer ({detail})",
+    "context": "Shown when the requests service couldn't reach an indexer to search it or read what it can do. {detail} is the underlying error in English, such as \"TypeError: fetch failed (getaddrinfo ENOTFOUND prowlarr)\", kept for whoever looks into it."
   },
   {
     "handler": "requests.indexers.indexerClient.theIndexerDidNotAnswerWithin",
@@ -27157,11 +27162,6 @@
     "context": "Shown in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.aFilmIsHeldUntilThen",
-    "text": "لا يُبحث عن الأفلام حتى ذلك الحين، فلا تُنزَّل إصدارات دور السينما.",
-    "context": "The detail of a section in the profile editor in the admin area."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.alwaysUseThisProfile",
     "text": "استخدم هذا الملف الشخصي دائمًا",
     "context": "The label of a switch in the profile editor in the admin area."
@@ -27192,6 +27192,11 @@
     "context": "The label of a text field in the profile editor in the admin area."
   },
   {
+    "handler": "screens.adminArea.profileEditor.digitally",
+    "text": "Digitally",
+    "context": "A choice in the profile editor in the admin area, after \"Search for films once they're\": once a film can be bought or streamed at home."
+  },
+  {
     "handler": "screens.adminArea.profileEditor.eachOneAReleaseHasAdds",
     "text": "كل كلمة يحتويها الإصدار تضيف إلى درجته. افصل بينها بفواصل؛ والكلمة المحصورة بين شرطتين مائلتين، مثل /hdr10\\+?/، تعبير نمطي.",
     "context": "The description of a text field in the profile editor in the admin area."
@@ -27220,6 +27225,11 @@
     "handler": "screens.adminArea.profileEditor.formats",
     "text": "الصيغ",
     "context": "The label of a ranked choices in the profile editor in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.profileEditor.fromTheDayItOpensInCinemas",
+    "text": "From the day a film opens, which can find recordings made in a cinema. Leave cam and telesync out of the qualities to keep those out.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"In cinemas\" is chosen."
   },
   {
     "handler": "screens.adminArea.profileEditor.hD",
@@ -27267,14 +27277,14 @@
     "context": "Shown under the switch that makes a music quality profile the one used when a request doesn't choose one, in the admin's quality profile editor."
   },
   {
-    "handler": "screens.adminArea.profileEditor.outDigitally",
-    "text": "صدر رقميًا",
-    "context": "The label in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.onceItCanBeBoughtOrStreamed",
+    "text": "Once a film can be bought or streamed at home, so recordings made in a cinema aren’t downloaded.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"Digitally\" is chosen."
   },
   {
-    "handler": "screens.adminArea.profileEditor.outOnDisc",
-    "text": "صدر على قرص",
-    "context": "The label in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.onceItIsOutOnBluRayOrDvd",
+    "text": "Once a film is out on Blu-ray or DVD, usually weeks after it can be streamed.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"On disc\" is chosen."
   },
   {
     "handler": "screens.adminArea.profileEditor.preferredLanguage",
@@ -27307,9 +27317,9 @@
     "context": "The label of a text field in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.searchFilmsOnceTheyAre",
-    "text": "ابحث عن الأفلام بعد أن تصبح",
-    "context": "The label of a segmented row in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut",
+    "text": "Search for films once they’re out",
+    "context": "A label in the profile editor in the admin area, read together with the choice after it: \"In cinemas\", \"Digitally\" or \"On disc\"."
   },
   {
     "handler": "screens.adminArea.profileEditor.sizes",

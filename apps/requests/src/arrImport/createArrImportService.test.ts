@@ -178,7 +178,7 @@ describe('createArrImportService', () => {
     });
 
     expect(applied.problems.map((one) => one.message)).toEqual([
-      'Couldn’t read Sonarr: Couldn’t connect to Sonarr',
+      'Couldn’t read Sonarr: Couldn’t connect to Sonarr (TypeError: fetch failed)',
     ]);
     expect(applied.clients).toEqual({ added: 0, kept: 0 });
   });

@@ -63,9 +63,22 @@ const LANGUAGES: readonly { id: string; label: string }[] = Object.entries(LANGU
   .map(([id, label]) => ({ id, label }))
   .toSorted((left, right) => left.label.localeCompare(right.label));
 
-const WAITS: readonly { id: ReleaseWait; label: string }[] = [
-  { id: 'digital', label: say('screens.adminArea.profileEditor.outDigitally') },
-  { id: 'physical', label: say('screens.adminArea.profileEditor.outOnDisc') },
+const WAITS: readonly { id: ReleaseWait; label: string; note: string }[] = [
+  {
+    id: 'cinemas',
+    label: say('common.inCinemas'),
+    note: say('screens.adminArea.profileEditor.fromTheDayItOpensInCinemas'),
+  },
+  {
+    id: 'digital',
+    label: say('screens.adminArea.profileEditor.digitally'),
+    note: say('screens.adminArea.profileEditor.onceItCanBeBoughtOrStreamed'),
+  },
+  {
+    id: 'physical',
+    label: say('common.onDisc'),
+    note: say('screens.adminArea.profileEditor.onceItIsOutOnBluRayOrDvd'),
+  },
 ];
 
 /**
@@ -352,13 +365,13 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
 
             <TabPanel value="matching" className="flex w-full flex-col gap-6">
               {isVideo ? (
-                <Section
-                  title={say('common.films')}
-                  detail={say('screens.adminArea.profileEditor.aFilmIsHeldUntilThen')}
-                >
-                  <FormField label={say('screens.adminArea.profileEditor.searchFilmsOnceTheyAre')}>
+                <Section title={say('common.films')}>
+                  <FormField
+                    label={say('screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut')}
+                    hint={WAITS.find((one) => one.id === values.releaseWait)?.note}
+                  >
                     <SegmentedRow
-                      label={say('screens.adminArea.profileEditor.searchFilmsOnceTheyAre')}
+                      label={say('screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut')}
                       size="sm"
                       items={WAITS}
                       value={values.releaseWait}

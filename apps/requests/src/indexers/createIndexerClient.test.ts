@@ -6,7 +6,6 @@ import { readDefinition } from '@ValenceRequests/cardigann/readDefinition';
 import { createSiteClient } from '@ValenceRequests/cardigann/createSiteClient';
 import type { SiteFetch } from '@ValenceRequests/cardigann/createSiteClient';
 import type { IndexerConnection } from './createIndexerClient';
-import type { GuardedInit } from '@ValenceRequests/network/GuardedFetch';
 
 const JACKETT: IndexerConnection = {
   id: '0f8fad5b-d9cb-469f-a165-70867728950e',
@@ -190,6 +189,40 @@ describe('createIndexerClient', () => {
       ).rejects.toThrow();
     });
 
+    it('hands back the magnet link a download link redirects to, as Prowlarr answers', async () => {
+      const magnet = 'magnet:?xt=urn:btih:8ecdddd1a683e58b23568a3664adb620a579b2d3';
+      const guarded = vi.fn(() =>
+        Promise.resolve(new Response(null, { status: 301, headers: { location: magnet } })),
+      );
+      const client = createIndexerClient({
+        fetch: answering(''),
+        pacer: createPacer(),
+        guard: () => guarded,
+      });
+
+      await expect(
+        client.download(JACKETT, 'http://jackett:9117/1/download?link=a'),
+      ).resolves.toEqual({ kind: 'magnet', url: magnet });
+    });
+
+    it('refuses a redirect to a magnet link that carries a second address', async () => {
+      const client = createIndexerClient({
+        fetch: vi.fn(() =>
+          Promise.resolve(
+            new Response(null, {
+              status: 302,
+              headers: { location: 'magnet:?xt=urn:btih:A http://10.0.0.5/x' },
+            }),
+          ),
+        ),
+        pacer: createPacer(),
+      });
+
+      await expect(client.download(JACKETT, 'http://jackett/dl/1')).rejects.toThrow(
+        'not one magnet link',
+      );
+    });
+
     it('refuses a magnet link that carries a second address', async () => {
       const client = createIndexerClient({ fetch: answering(''), pacer: createPacer() });
 
@@ -215,11 +248,16 @@ describe('createIndexerClient', () => {
 
     it('says where a redirect led when following it failed', async () => {
       const guard = () =>
-        vi.fn((_url: string, init: GuardedInit) => {
-          init.onRedirect?.(new URL('magnet:?xt=urn:btih:A'));
-
-          return Promise.reject(new TypeError('notHttps'));
-        });
+        vi.fn((url: string) =>
+          url.startsWith('http://jackett:9117/')
+            ? Promise.resolve(
+                new Response(null, {
+                  status: 302,
+                  headers: { location: 'https://tracker.example/get/1.torrent?passkey=secret' },
+                }),
+              )
+            : Promise.reject(new TypeError('offline')),
+        );
 
       await expect(
         createIndexerClient({ fetch: answering(''), pacer: createPacer(), guard }).download(
@@ -227,7 +265,7 @@ describe('createIndexerClient', () => {
           'http://jackett:9117/1/download?link=a',
         ),
       ).rejects.toThrow(
-        'Couldn’t fetch the release’s file from the indexer (TypeError: notHttps, after a redirect to a magnet: link)',
+        'Couldn’t fetch the release’s file from the indexer (TypeError: offline, after a redirect to https://tracker.example)',
       );
     });
   });

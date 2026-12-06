@@ -113,7 +113,7 @@ describe('ProfileEditor', () => {
 
     await goTo(user, 'Matching');
 
-    await user.click(screen.getByRole('button', { name: 'Released on disc' }));
+    await user.click(screen.getByRole('button', { name: 'On disc' }));
     await user.type(screen.getByRole('textbox', { name: 'Preferred words' }), 'HDR, Atmos');
 
     await goTo(user, 'Access');
@@ -154,6 +154,31 @@ describe('ProfileEditor', () => {
       resolution: '2160p',
       minMb: 1500,
       maxMb: 39_601,
+    });
+  });
+
+  it('searches films from the day they open in cinemas, where it is told to', async () => {
+    const user = userEvent.setup();
+
+    open();
+
+    await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Early');
+    await goTo(user, 'Matching');
+
+    expect(
+      screen.getByText(/so recordings made in a cinema aren’t downloaded/),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'In cinemas' }));
+
+    expect(screen.getByText(/Leave cam and telesync out of the qualities/)).toBeInTheDocument();
+
+    await goTo(user, 'Access');
+    await user.click(await screen.findByRole('checkbox', { name: /Films/ }));
+    await user.click(screen.getByRole('button', { name: 'Add profile' }));
+
+    await waitFor(() => {
+      expect(addProfile).toHaveBeenCalledWith(expect.objectContaining({ releaseWait: 'cinemas' }));
     });
   });
 

@@ -18,6 +18,13 @@ describe('BookFormatChooser', () => {
     expect(onChange.mock.calls).toEqual([[['ebook', 'audiobook']], [[]]]);
   });
 
+  it('offers only the formats that can be fetched', () => {
+    render(<BookFormatChooser value={['audiobook']} onChange={vi.fn()} offered={['audiobook']} />);
+
+    expect(screen.getByRole('checkbox', { name: 'Audiobook' })).toBeChecked();
+    expect(screen.queryByRole('checkbox', { name: 'Ebook' })).not.toBeInTheDocument();
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(BookFormatChooser.displayName).toBe('BookFormatChooser');
   });

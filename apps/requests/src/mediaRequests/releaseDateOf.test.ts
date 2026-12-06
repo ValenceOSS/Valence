@@ -9,6 +9,28 @@ describe('releaseDateOf', () => {
     expect(releaseDateOf({ kind: 'film', releaseDates: DATES }, 'physical')).toBe('2022-01-11');
   });
 
+  it('holds a film until it opens in cinemas, where its profile waits only for that', () => {
+    expect(releaseDateOf({ kind: 'film', releaseDates: DATES }, 'cinemas')).toBe('2021-10-22');
+  });
+
+  it('takes the first release at home where it waits for cinemas but none is known', () => {
+    expect(
+      releaseDateOf(
+        {
+          kind: 'film',
+          releaseDates: { theatrical: null, digital: '2022-02-01', physical: '2022-01-11' },
+        },
+        'cinemas',
+      ),
+    ).toBe('2022-01-11');
+    expect(
+      releaseDateOf(
+        { kind: 'film', releaseDates: { theatrical: null, digital: null, physical: null } },
+        'cinemas',
+      ),
+    ).toBeNull();
+  });
+
   it('takes the other release at home where the chosen one is not known', () => {
     expect(
       releaseDateOf(

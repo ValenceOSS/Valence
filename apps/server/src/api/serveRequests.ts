@@ -126,6 +126,8 @@ import { createTrailerParts } from '@ValenceServer/requests/trailers/createTrail
 import { rewritePlaylist } from '@ValenceServer/requests/trailers/rewritePlaylist';
 import { typedSegment } from '@ValenceServer/requests/trailers/typedSegment';
 import { requestableKindsOf } from '@ValenceContracts/functions/requestableKindsOf';
+import { requestableBookFormatsOf } from '@ValenceContracts/functions/requestableBookFormatsOf';
+import { bookFormatsFor } from '@ValenceContracts/functions/bookFormatsFor';
 import { withLibraryGone } from '@ValenceServer/requests/withLibraryGone';
 
 const NO_SUCH_PLUGIN_CLIENT = refuse('error.downloads.noPluginOffersThatDownloadClient');
@@ -241,6 +243,8 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       {
         isEnabled: requests !== null,
         kinds: requests === null ? [] : [...(await requestableKinds())],
+        bookFormats:
+          requests === null ? [] : requestableBookFormatsOf(await library.list(asTheServer)),
       },
       200,
     );
@@ -1149,7 +1153,11 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
           change.upgradesToLossless !== undefined ||
           change.courOrder !== undefined;
 
-        if (!asksTheCatalogue && change.libraryId === undefined) {
+        if (
+          !asksTheCatalogue &&
+          change.libraryId === undefined &&
+          change.bookFormats === undefined
+        ) {
           return client.changeRequest(id, { change: filedInto(change, undefined) });
         }
 
@@ -1170,6 +1178,17 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
           };
         }
 
+        const isBook = found.value.kind === 'book' || found.value.kind === 'bookSeries';
+        const fitted =
+          isBook && into !== undefined
+            ? {
+                ...change,
+                bookFormats: bookFormatsFor(
+                  change.bookFormats ?? found.value.bookFormats ?? ['ebook'],
+                  into.kind,
+                ),
+              }
+            : change;
         const catalogue = asksTheCatalogue
           ? await catalogueFor({
               ...found.value,
@@ -1179,7 +1198,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
           : null;
 
         return client.changeRequest(id, {
-          change: filedInto(change, change.libraryId === undefined ? undefined : into),
+          change: filedInto(fitted, change.libraryId === undefined ? undefined : into),
           ...(catalogue === null ? {} : { catalogue }),
           held:
             found.value.kind === 'series' && found.value.tmdbId !== null && into !== undefined
