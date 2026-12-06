@@ -26,13 +26,6 @@ const FILMS = [
   ['Monty Python and the Holy Grail', '1975', ['#ede0bc', '#b58a30']],
 ] as const;
 
-const posterFor = (title: string, colours: readonly [string, string]) => {
-  const safeTitle = title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${colours[0]}"/><stop offset="1" stop-color="${colours[1]}"/></linearGradient></defs><rect width="600" height="900" fill="url(#g)"/><circle cx="470" cy="180" r="180" fill="white" opacity=".14"/><path d="M0 720c140-120 250-40 600-220v400H0z" fill="#080b16" opacity=".52"/><text x="42" y="740" fill="white" font-family="Arial,sans-serif" font-size="34" font-weight="700">${safeTitle}</text><text x="42" y="800" fill="white" opacity=".72" font-family="Arial,sans-serif" font-size="18" letter-spacing="4">VALENCE FILMS</text></svg>`;
-
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-};
-
 const FILTERS = ['Genre', 'Rating', 'Decade', 'Your rating', 'Audio language', 'Audio', 'Channel layout'];
 
 const CookieConsent = () => {
@@ -201,12 +194,11 @@ const FilmsPreviewPage = () => (
       </div>
 
       <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-9 2xl:grid-cols-10">
-        {FILMS.map(([title, year, colours]) => (
+        {FILMS.map(([title, year]) => (
           <MediaCard
             key={title}
             title={title}
             subtitle={`★  ${title === 'Coyote vs. Acme' ? '8.2' : '7.8'}  ·  ${year}`}
-            imageUrl={posterFor(title, colours)}
             shape="poster"
             onSelect={() => undefined}
             isStill
