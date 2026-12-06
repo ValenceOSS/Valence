@@ -1,3 +1,4 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=clash-grotesk@400,500,600,700&display=swap');
 @import '@valence/ui/src/styles/valence.css';
 @import '@valence/ui/src/styles/showcase.css';
 @source '../../../../packages/screens/src';
@@ -8,15 +9,19 @@
   --color-phone-floor: #0a0d16;
 }
 
-.valence-hero-mark {
-  opacity: 0.32;
-  mix-blend-mode: screen;
-  mask-image: linear-gradient(to left, black 25%, transparent 85%);
-  -webkit-mask-image: linear-gradient(to left, black 25%, transparent 85%);
-}
-
 :root {
+  --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Clash Grotesk', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-sans);
+
+  --color-surface: #f2f2f4;
+  --color-surface-raised: #ffffff;
+  --color-border: #d7d7d9;
+  --color-text: #1e1e20;
+  --color-text-muted: #848486;
+  --color-accent: #315ef1;
+  --color-accent-hover: #2a51d6;
+  --color-accent-contrast: #ffffff;
   --site-nav: 6.5rem;
   --page-hero-top: 2.5rem;
   --page-hero-top-wide: 3rem;
@@ -58,8 +63,8 @@
 }
 
 .landing-nav-page-surface {
-  --color-text: oklch(0.3548 0.0401 261);
-  --color-text-muted: oklch(0.49 0.03 252);
+  --color-text: #1e1e20;
+  --color-text-muted: #848486;
   --color-foreground: var(--color-text);
   --color-muted-foreground: var(--color-text-muted);
   --surface-hover: color-mix(in oklab, var(--color-text) 6%, transparent);
@@ -67,8 +72,8 @@
 }
 
 :root[data-theme='dark'] .landing-nav-page-surface {
-  --color-text: oklch(0.9555 0.0118 170);
-  --color-text-muted: oklch(0.72 0 0);
+  --color-text: #ebebeb;
+  --color-text-muted: #b4b4b6;
   --surface-hover: color-mix(in oklab, white 10%, transparent);
   --surface-active: color-mix(in oklab, white 20%, transparent);
 }
@@ -143,4 +148,74 @@ body {
 html,
 body {
   overflow-x: clip;
+}
+
+:root[data-theme='dark'] {
+  --color-surface: #090909;
+  --color-surface-raised: #1a1a1a;
+  --color-border: #272727;
+  --color-text: #ebebeb;
+  --color-text-muted: #737373;
+  --color-accent: #396bff;
+  --color-accent-hover: #2f5fef;
+  --color-accent-contrast: #ffffff;
+  --card-face: #1a1a1a;
+  --card-face-line: #272727;
+  --card-title: #ebebeb;
+  --frame-back: #1a1a1a;
+  --frame-panel: #1a1a1a;
+  --frame-card: #090909;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-surface: #090909;
+    --color-surface-raised: #1a1a1a;
+    --color-border: #272727;
+    --color-text: #ebebeb;
+    --color-text-muted: #737373;
+    --color-accent: #396bff;
+    --color-accent-hover: #2f5fef;
+    --color-accent-contrast: #ffffff;
+    --card-face: #1a1a1a;
+    --card-face-line: #272727;
+    --card-title: #ebebeb;
+    --frame-back: #1a1a1a;
+    --frame-panel: #1a1a1a;
+    --frame-card: #090909;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+:root[data-theme='dark'] header {
+  --color-surface-raised: #121212;
+  --color-border: #272727;
+  --color-text-muted: #a3a3a3;
+  --surface-hover: color-mix(in oklab, white 8%, transparent);
+  --surface-active: color-mix(in oklab, white 14%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) header {
+    --color-surface-raised: #121212;
+    --color-border: #272727;
+    --color-text-muted: #a3a3a3;
+    --surface-hover: color-mix(in oklab, white 8%, transparent);
+    --surface-active: color-mix(in oklab, white 14%, transparent);
+  }
+}
+
+:root[data-framed] {
+  --page-frame: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  :root[data-framed] {
+    --page-frame: 0.75rem;
+  }
 }

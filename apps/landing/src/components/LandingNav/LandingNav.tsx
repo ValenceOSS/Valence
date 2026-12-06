@@ -26,6 +26,7 @@ const LandingNav = () => {
       starCount={STAR_COUNT}
       banner={<ReleaseBar />}
       dock={<DockedBand isShown={isBandGone && pathname === '/'} />}
+      isOverHero={pathname === '/'}
     />
   );
 };

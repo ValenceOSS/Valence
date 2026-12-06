@@ -27,6 +27,7 @@ type SiteNavProps = {
   starCount: number | null;
   banner?: ReactNode;
   dock?: ReactNode;
+  isOverHero?: boolean;
 };
 
 export type { NavGroup, NavItem, NavTarget, SiteNavProps };

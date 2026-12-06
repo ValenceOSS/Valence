@@ -1,24 +1,37 @@
 import { GradientAscii } from '@ValenceUI/GradientAscii';
-import { Logo } from '@ValenceUI/Logo';
+import { useSiteTheme } from '@ValenceUI/SiteNav/useSiteTheme';
+import { cn } from '@ValenceUI/cn';
+
+const ON_DARK = ['#1b2858', '#4470ff', '#3157e0', '#1b2858'] as const;
+
+const ON_LIGHT = ['#c9d6ff', '#4470ff', '#6f8dff', '#dde5ff'] as const;
 
 /**
- * The ground every hero on getvalence.app stands on: blue light written out in characters, with
- * the mark blown up and cropped off the top right corner, fading away before it reaches the words.
+ * The ground every hero on getvalence.app stands on: soft blue light, moving slowly, over the page's
+ * own grey in light mode and near black in dark.
  */
-const HeroGround = () => (
-  <div aria-hidden className="absolute inset-0 -z-10 bg-aurora">
-    <GradientAscii
-      gradientOpacity={0.4}
-      glyphOpacity={0.45}
-      glow={0.1}
-      className="absolute inset-0"
-    />
-    <Logo
-      isCurrentColour
-      className="valence-hero-mark absolute -right-[14%] -top-[18%] h-[118%] text-accent"
-    />
-  </div>
-);
+const HeroGround = () => {
+  const isLight = useSiteTheme() === 'light';
+
+  return (
+    <div
+      aria-hidden
+      className={cn(
+        'absolute inset-0 -z-10',
+        isLight ? 'bg-[var(--color-surface)]' : 'bg-[#090909]',
+      )}
+    >
+      <GradientAscii
+        colours={isLight ? ON_LIGHT : ON_DARK}
+        gradientOpacity={0.6}
+        glyphOpacity={0}
+        glow={0}
+        grain={0}
+        className="absolute inset-0"
+      />
+    </div>
+  );
+};
 
 HeroGround.displayName = 'HeroGround';
 

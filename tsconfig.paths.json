@@ -444,6 +444,9 @@
       "@ValenceUI/SiteNav/NavEntry": [
         "./packages/ui/src/components/SiteNav/components/NavEntry/NavEntry.tsx"
       ],
+      "@ValenceUI/SiteNav/useSiteTheme": [
+        "./packages/ui/src/components/SiteNav/components/ThemeToggle/useSiteTheme.ts"
+      ],
       "@ValenceUI/SiteNav/NavLink": [
         "./packages/ui/src/components/SiteNav/components/NavLink/NavLink.tsx"
       ],

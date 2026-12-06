@@ -11067,6 +11067,7 @@ const ENGLISH = {
   'ui.siteNav.downloadDetail': 'The desktop app, the server and the phone apps.',
   'ui.siteNav.features': 'Features',
   'ui.siteNav.featuresDetail': 'Everything Valence does, and what is on from the start.',
+  'ui.siteNav.getStarted': 'Get started',
   'ui.siteNav.gitHubDetail': 'Read the source, open an issue, or follow development.',
   'ui.siteNav.mobileNavigation': 'Mobile navigation',
   'ui.siteNav.navigation': 'Navigation',

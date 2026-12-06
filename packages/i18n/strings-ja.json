@@ -43802,6 +43802,11 @@
     "context": "In the bar across the top of Valence's websites (from `SiteNav`): the line under \"Features\"."
   },
   {
+    "handler": "ui.siteNav.getStarted",
+    "text": "Get started",
+    "context": "The button at the right of the bar across Valence's websites, leading to the quick start guide for setting Valence up."
+  },
+  {
     "handler": "ui.siteNav.gitHubDetail",
     "text": "ソースを読む、Issue を開く、開発を追いかける。",
     "context": "In the bar across the top of Valence's websites (from `SiteNav`): the line under \"GitHub\"."
