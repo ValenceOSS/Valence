@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Film as FilmIcon, Search as SearchIcon, Settings as SettingsIcon } from '@keyline-icons/react';
 import { MediaCard } from '@ValenceUI/MediaCard';
 import { Icon } from '@ValenceUI/Icon';
@@ -33,6 +34,127 @@ const posterFor = (title: string, colours: readonly [string, string]) => {
 };
 
 const FILTERS = ['Genre', 'Rating', 'Decade', 'Your rating', 'Audio language', 'Audio', 'Channel layout'];
+
+const CookieConsent = () => {
+  const [isCustomising, setIsCustomising] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [analytics, setAnalytics] = useState(false);
+  const [marketing, setMarketing] = useState(false);
+
+  if (!isVisible) {
+    return null;
+  }
+
+  const dismiss = () => {
+    setIsVisible(false);
+  };
+
+  return (
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/55 p-4 backdrop-blur-[2px] sm:p-8">
+      <section
+        aria-label="Cookie preferences"
+        aria-modal="true"
+        className={cn(
+          'w-full rounded-[1.7rem] bg-[#f8f7f3] p-7 text-[#191919] shadow-[0_24px_80px_rgb(0_0_0/0.42)] sm:p-8',
+          isCustomising ? 'max-w-[58rem]' : 'max-w-[90rem]',
+        )}
+        role="dialog"
+      >
+        {isCustomising ? (
+          <div className="flex flex-col gap-6">
+            <CookieChoice
+              title="Strictly necessary"
+              description="Sign-in, form security and your theme. The site can’t work without these, so they’re always on."
+              enabled
+              locked
+            />
+            <CookieChoice
+              title="Analytics"
+              description="See which pages get used and where people get stuck, including recordings of visits with anything typed hidden."
+              enabled={analytics}
+              onToggle={() => setAnalytics((was) => !was)}
+            />
+            <CookieChoice
+              title="Marketing"
+              description="Measure whether our campaigns work and show relevant ads on other sites."
+              enabled={marketing}
+              onToggle={() => setMarketing((was) => !was)}
+            />
+            <CookieActions onAccept={dismiss} onCustomise={() => setIsCustomising(false)} saveLabel="Save choices" />
+          </div>
+        ) : (
+          <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-center">
+            <p className="max-w-[48rem] text-[1.35rem] leading-[1.55] text-[#4f4f4f] sm:text-[1.65rem]">
+              We use cookies to keep you signed in and remember your theme. Anything else only if you say yes.{' '}
+              <a href="#cookie-policy" className="font-semibold text-[#191919] underline decoration-[#999] underline-offset-4">
+                Cookie policy
+              </a>
+            </p>
+            <CookieActions onAccept={dismiss} onCustomise={() => setIsCustomising(true)} />
+          </div>
+        )}
+      </section>
+    </div>
+  );
+};
+
+type CookieChoiceProps = {
+  title: string;
+  description: string;
+  enabled: boolean;
+  locked?: boolean;
+  onToggle?: () => void;
+};
+
+const CookieChoice = ({ title, description, enabled, locked = false, onToggle }: CookieChoiceProps) => (
+  <div className="flex items-start justify-between gap-8 border-b border-[#d8d7d2] pb-6 last:border-b-0 last:pb-0">
+    <div>
+      <h2 className="text-xl font-semibold sm:text-2xl">{title}</h2>
+      <p className="mt-2 max-w-5xl text-lg leading-relaxed text-[#696969] sm:text-xl">{description}</p>
+    </div>
+    <button
+      type="button"
+      aria-pressed={enabled}
+      aria-label={`${title}: ${enabled ? 'on' : 'off'}`}
+      disabled={locked}
+      onClick={onToggle}
+      className={cn(
+        'relative mt-1 h-13 w-26 shrink-0 rounded-full p-1 transition-colors',
+        enabled ? 'bg-[#91c6a9]' : 'bg-[#d7d7d3]',
+        locked ? 'cursor-default' : 'cursor-pointer',
+      )}
+    >
+      <span
+        className={cn(
+          'block size-11 rounded-full bg-white shadow-[0_2px_8px_rgb(0_0_0/0.2)] transition-transform',
+          enabled ? 'translate-x-13' : 'translate-x-0',
+        )}
+      />
+    </button>
+  </div>
+);
+
+type CookieActionsProps = {
+  onAccept: () => void;
+  onCustomise: () => void;
+  saveLabel?: string;
+};
+
+const CookieActions = ({ onAccept, onCustomise, saveLabel = 'Reject all' }: CookieActionsProps) => (
+  <div className="flex w-full shrink-0 flex-wrap items-center justify-end gap-4 lg:w-auto">
+    <button type="button" onClick={onCustomise} className="px-2 py-3 text-lg font-medium text-[#5c5c5c] sm:text-xl">
+      {saveLabel === 'Reject all' ? 'Customise' : 'Back'}
+    </button>
+    <button type="button" onClick={onAccept} className="rounded-xl bg-[#181818] px-7 py-4 text-lg font-medium text-white sm:text-xl">
+      {saveLabel}
+    </button>
+    {saveLabel === 'Reject all' ? (
+      <button type="button" onClick={onAccept} className="rounded-xl bg-[#181818] px-7 py-4 text-lg font-medium text-white sm:text-xl">
+        Accept all
+      </button>
+    ) : null}
+  </div>
+);
 
 const FilmsPreviewPage = () => (
   <main className="min-h-dvh bg-[#0d101b] text-[#f4f6ff]">
@@ -91,6 +213,8 @@ const FilmsPreviewPage = () => (
           />
         ))}
       </div>
+
+      <CookieConsent />
     </div>
   </main>
 );
