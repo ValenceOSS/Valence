@@ -24,7 +24,7 @@ const anEditor = (props: Partial<SkipMarkerEditorProps> = {}) => {
 
 describe('SkipMarkerEditor', () => {
   it('saves a stretch typed to the tenth of a second', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onSave } = anEditor();
 
     await user.type(screen.getByLabelText('Marker starts at'), '1:02.3');
@@ -38,7 +38,7 @@ describe('SkipMarkerEditor', () => {
   });
 
   it('will not save a stretch that ends before it starts', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onCancel } = anEditor({ span: { startSeconds: 90, endSeconds: 30 } });
 
     expect(
@@ -52,7 +52,7 @@ describe('SkipMarkerEditor', () => {
   });
 
   it('fills a marker from one of the file’s chapters', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onSave } = anEditor({
       chapters: [
         { title: 'Prologue', startSeconds: 0, endSeconds: 95 },
@@ -68,7 +68,7 @@ describe('SkipMarkerEditor', () => {
   });
 
   it('turns a marker off across a season, or gives it back to detection', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onSave, onClear } = anEditor({
       span: { startSeconds: 0, endSeconds: 45 },
       isEpisode: true,

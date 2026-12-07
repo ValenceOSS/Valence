@@ -138,7 +138,7 @@ describe('AskForMediaDialog', () => {
   it('searches the indexers instead, for something no catalogue knows', async () => {
     open();
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     await user.click(await screen.findByRole('button', { name: 'Search the indexers' }));
 
@@ -151,7 +151,7 @@ describe('AskForMediaDialog', () => {
   });
 
   it('finds a film in the catalogue and asks for it in the quality chosen', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onAsked, onClose } = open();
 
     await user.type(screen.getByRole('searchbox', { name: 'Search for a film' }), 'Dune');
@@ -178,7 +178,7 @@ describe('AskForMediaDialog', () => {
   });
 
   it('watches an artist found in MusicBrainz for the kinds of release ticked', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onAsked } = open();
 
     await pickKind(user, 'Artists');
@@ -213,7 +213,7 @@ describe('AskForMediaDialog', () => {
   });
 
   it('asks for one album, with no kinds of release to choose', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -236,7 +236,7 @@ describe('AskForMediaDialog', () => {
   });
 
   it('asks for every season once each regular one is ticked, leaving Specials out', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -267,7 +267,7 @@ describe('AskForMediaDialog', () => {
   });
 
   it('finds releases before asking, and asks only once one is picked', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onAsked } = open();
 
     await user.type(screen.getByRole('searchbox', { name: 'Search for a film' }), 'Dune');
@@ -295,7 +295,7 @@ describe('AskForMediaDialog', () => {
   });
 
   it('says why releases could not be found, making nothing', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     findReleasesFor.mockResolvedValue({
       value: null,
@@ -314,7 +314,7 @@ describe('AskForMediaDialog', () => {
   });
 
   it('says why it could not be asked for, and lets another be chosen', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     askForMedia.mockResolvedValue({
       value: null,
@@ -337,7 +337,7 @@ describe('AskForMediaDialog', () => {
   });
 
   it('says when the catalogue has nothing under a name', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     searchCatalogue.mockResolvedValue([]);
     open();
@@ -349,7 +349,7 @@ describe('AskForMediaDialog', () => {
   });
 
   it('says why the catalogue could not be searched', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     searchCatalogue.mockResolvedValue({
       problem: 'TMDB is limiting how often Valence can ask. Try again in a minute.',
@@ -366,7 +366,7 @@ describe('AskForMediaDialog', () => {
   });
 
   it('says why MusicBrainz could not be searched, rather than that it knows nothing', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     searchMusicCatalogue.mockRejectedValue(
       new RequestFailed('/api/requests/catalogue/music', 503, false, 'Couldn’t reach MusicBrainz.'),

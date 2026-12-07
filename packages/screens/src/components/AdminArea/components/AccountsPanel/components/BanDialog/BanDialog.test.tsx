@@ -12,7 +12,7 @@ describe('BanDialog', () => {
     const reason = screen.getByLabelText('Reason shown to them');
 
     await userEvent.clear(reason);
-    await userEvent.type(reason, 'Sharing the password around');
+    await userEvent.type(reason, 'Sharing the password around', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Ban' }));
 
     expect(onBan).toHaveBeenCalledWith('Sharing the password around');

@@ -87,7 +87,7 @@ const draw = (accountId?: string) => {
     accountId === undefined ? <HouseholdProfiles /> : <HouseholdProfiles accountId={accountId} />,
   );
 
-  return userEvent.setup();
+  return userEvent.setup({ delay: null });
 };
 
 const openTheMenuOf = async (actor: ReturnType<typeof userEvent.setup>, name: string) => {

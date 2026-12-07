@@ -57,7 +57,7 @@ const open = (app: ArrApp | null = null) => {
 
 describe('ArrAppDialog', () => {
   it('connects a Sonarr, named and addressed for what it is, with its key', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onSaved, onClose } = open();
 
     await user.click(screen.getByRole('button', { name: 'Sonarr' }));
@@ -80,7 +80,7 @@ describe('ArrAppDialog', () => {
   });
 
   it('asks a Prowlarr nothing of where its library is', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -93,7 +93,7 @@ describe('ArrAppDialog', () => {
   });
 
   it('says what is missing before connecting', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -104,7 +104,7 @@ describe('ArrAppDialog', () => {
   });
 
   it('changes an app, keeping its key, and tries it with the key it has', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onSaved } = open(KEPT);
 
     await user.click(screen.getByRole('button', { name: /^Test/ }));
@@ -126,7 +126,7 @@ describe('ArrAppDialog', () => {
   });
 
   it('says nothing of a try still answering once another app is opened', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     let answer: (given: Awaited<ReturnType<typeof Apps.tryArrApp>>) => void = () => undefined;
 
     tryArrApp.mockReturnValue(
@@ -158,7 +158,7 @@ describe('ArrAppDialog', () => {
   });
 
   it('says nothing of a try left running when it was closed, once the same app opens again', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     let answer: (given: Awaited<ReturnType<typeof Apps.tryArrApp>>) => void = () => undefined;
 
     tryArrApp.mockReturnValueOnce(
@@ -185,7 +185,7 @@ describe('ArrAppDialog', () => {
   });
 
   it('says why a try or a save did not go through', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     tryArrApp.mockResolvedValue({
       value: {

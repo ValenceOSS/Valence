@@ -84,7 +84,7 @@ describe('PluginSurface', () => {
     renderInAnAddress(<PluginSurface pluginId="anilist" surface={EVERY_BLOCK} onAct={onAct} />);
 
     await userEvent.clear(screen.getByLabelText('Username'));
-    await userEvent.type(screen.getByLabelText('Username'), 'ada');
+    await userEvent.type(screen.getByLabelText('Username'), 'ada', { delay: null });
     await userEvent.click(screen.getByRole('switch', { name: 'Send progress' }));
     await userEvent.click(screen.getByRole('switch', { name: 'Include adult titles' }));
     await userEvent.click(screen.getByRole('button', { name: /Import now/u }));

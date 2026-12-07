@@ -57,7 +57,7 @@ const draw = (household: Household) => {
   fetchOnboarding.mockResolvedValue({ isOnboarded: true, household });
   render(<AccountFaceCard ownerId="p-dan" ownerName="Dan" />, { wrapper: CacheScope });
 
-  return userEvent.setup();
+  return userEvent.setup({ delay: null });
 };
 
 beforeEach(() => {

@@ -18,7 +18,9 @@ describe('ConfirmItIsYou', () => {
     confirmItIsYouMock.mockResolvedValue({ kind: 'confirmed' });
     render(<ConfirmItIsYou onConfirmed={onConfirmed} />);
 
-    await userEvent.type(screen.getByLabelText('Password'), 'a-long-enough-password');
+    await userEvent.type(screen.getByLabelText('Password'), 'a-long-enough-password', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
 
     expect(confirmItIsYouMock).toHaveBeenCalledWith('a-long-enough-password');
@@ -31,7 +33,7 @@ describe('ConfirmItIsYou', () => {
     confirmItIsYouMock.mockResolvedValue({ kind: 'failed', reason: 'Incorrect password.' });
     render(<ConfirmItIsYou onConfirmed={onConfirmed} />);
 
-    await userEvent.type(screen.getByLabelText('Password'), 'wrong');
+    await userEvent.type(screen.getByLabelText('Password'), 'wrong', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
 
     expect(await screen.findByText('Incorrect password.')).toBeInTheDocument();

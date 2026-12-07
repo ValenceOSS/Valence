@@ -37,9 +37,12 @@ const signIn = async (password = 'secret') => {
   await userEvent.type(
     screen.getByRole('textbox', { name: 'Server address' }),
     'http://line.example.com:8080',
+    { delay: null },
   );
-  await userEvent.type(screen.getByRole('textbox', { name: 'Username' }), 'someone');
-  await userEvent.type(screen.getByLabelText('Password'), password);
+  await userEvent.type(screen.getByRole('textbox', { name: 'Username' }), 'someone', {
+    delay: null,
+  });
+  await userEvent.type(screen.getByLabelText('Password'), password, { delay: null });
   await userEvent.click(screen.getByRole('button', { name: 'Choose categories' }));
 };
 
@@ -133,9 +136,12 @@ describe('AddLiveSourceDialog with an Xtream provider', () => {
     await userEvent.type(
       screen.getByRole('textbox', { name: 'Server address' }),
       'http://line.example.com:8080',
+      { delay: null },
     );
-    await userEvent.type(screen.getByRole('textbox', { name: 'Username' }), 'someone');
-    await userEvent.type(screen.getByLabelText('Password'), 'secret');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Username' }), 'someone', {
+      delay: null,
+    });
+    await userEvent.type(screen.getByLabelText('Password'), 'secret', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'User agent' }));
     await userEvent.click(await screen.findByRole('menuitemradio', { name: /^VLC/u }));
     await userEvent.click(screen.getByRole('button', { name: 'Choose categories' }));
@@ -217,6 +223,7 @@ describe('AddLiveSourceDialog with an Xtream provider', () => {
     await userEvent.type(
       screen.getByRole('textbox', { name: 'Server address' }),
       'http://line.example.com:8080/get.php?username=someone&password=secret&type=m3u_plus',
+      { delay: null },
     );
     await userEvent.click(screen.getByRole('button', { name: 'Choose categories' }));
 

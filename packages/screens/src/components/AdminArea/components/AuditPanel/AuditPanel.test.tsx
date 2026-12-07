@@ -137,6 +137,7 @@ describe('AuditPanel', () => {
     await userEvent.type(
       await screen.findByRole('searchbox', { name: 'Search the audit log' }),
       'tom',
+      { delay: null },
     );
 
     await waitFor(() => {
@@ -202,7 +203,11 @@ describe('AuditPanel', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Next page' }));
     expect(await screen.findByText('Person 26')).toBeInTheDocument();
 
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Search the audit log' }), 'Person');
+    await userEvent.type(
+      screen.getByRole('searchbox', { name: 'Search the audit log' }),
+      'Person',
+      { delay: null },
+    );
 
     expect(await screen.findByText('Person 1')).toBeInTheDocument();
     expect(screen.queryByText('Person 26')).not.toBeInTheDocument();

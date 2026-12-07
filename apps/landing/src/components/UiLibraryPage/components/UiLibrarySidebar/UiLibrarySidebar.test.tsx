@@ -29,7 +29,9 @@ describe('UiLibrarySidebar', () => {
       <UiLibrarySidebar groups={GROUPS} selected={null} query="" onQueryChange={onQueryChange} />
     ));
 
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Find a component' }), 'b');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Find a component' }), 'b', {
+      delay: null,
+    });
 
     expect(onQueryChange).toHaveBeenCalledWith('b');
   });

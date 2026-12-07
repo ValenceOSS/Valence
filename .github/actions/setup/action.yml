@@ -1,0 +1,37 @@
+name: Set up the workspace
+description: Node, pnpm and the workspace's installed dependencies, the way every job that runs the code needs them.
+
+# One place for the steps every JavaScript job repeats, so the jobs in checks.yml and ci.yml cannot
+# drift apart on how they install. Checkout stays in each job: a composite action is read from the
+# checkout, so it cannot do that part itself.
+#
+# The installed node_modules folders are kept, rather than pnpm's store. Restoring the store and
+# installing from it cost every job about half a minute: a gigabyte unpacked, then pnpm checking the
+# lockfile against its supply-chain policies and linking two thousand packages again. With the
+# folders themselves kept, a lockfile that has not changed installs nothing at all. pnpm comes from
+# Corepack, which ships with Node and reads the version from package.json, rather than from an action
+# that installs it through npm every time.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      with:
+        node-version-file: .nvmrc
+
+    - run: corepack enable
+      shell: bash
+
+    # Keyed on everything that decides what is installed: the lockfile, the patches applied to it,
+    # the Node it was built for and the machine it runs on.
+    - id: modules
+      uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      with:
+        path: |
+          node_modules
+          apps/*/node_modules
+          packages/*/node_modules
+        key: modules-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'patches/**') }}
+
+    - if: steps.modules.outputs.cache-hit != 'true'
+      run: pnpm install --frozen-lockfile
+      shell: bash

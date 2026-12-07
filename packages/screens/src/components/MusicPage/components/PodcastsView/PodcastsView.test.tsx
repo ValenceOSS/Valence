@@ -50,7 +50,9 @@ describe('PodcastsView', () => {
 
     renderInAnAddress(<PodcastsView />);
 
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Search podcasts' }), 'news');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search podcasts' }), 'news', {
+      delay: null,
+    });
 
     expect(await screen.findByRole('region', { name: 'Podcasts found' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Found Show/ })).toBeInTheDocument();

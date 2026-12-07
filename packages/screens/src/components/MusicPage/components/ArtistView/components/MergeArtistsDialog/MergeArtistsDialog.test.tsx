@@ -65,7 +65,7 @@ const answers = (aliases: string[] = []) => {
 describe('MergeArtistsDialog', () => {
   it('offers only the library’s artists that look like another name, and merges the ones chosen', async () => {
     const onClose = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderWithAnswers(<MergeArtistsDialog artist={KEPT} onClose={onClose} />, answers());
 
@@ -83,7 +83,7 @@ describe('MergeArtistsDialog', () => {
   });
 
   it('narrows the artists to what is typed', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderWithAnswers(<MergeArtistsDialog artist={KEPT} onClose={vi.fn()} />, answers());
 
@@ -94,7 +94,7 @@ describe('MergeArtistsDialog', () => {
   });
 
   it('separates a name merged earlier, following the songs being read again', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderWithAnswers(
       <MergeArtistsDialog artist={KEPT} onClose={vi.fn()} />,

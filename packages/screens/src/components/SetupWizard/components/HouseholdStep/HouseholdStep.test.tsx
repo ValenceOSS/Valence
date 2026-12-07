@@ -135,7 +135,7 @@ describe('HouseholdStep', () => {
 
     expect(screen.getByRole('button', { name: 'Add' })).toBeDisabled();
 
-    await userEvent.type(field, '  Alex  {Enter}');
+    await userEvent.type(field, '  Alex  {Enter}', { delay: null });
 
     await waitFor(() => {
       expect(createProfile).toHaveBeenCalledWith('Alex', expect.stringMatching(/^#/));
@@ -148,7 +148,9 @@ describe('HouseholdStep', () => {
   it('does not add somebody with only spaces for a name', async () => {
     renderStep();
 
-    await userEvent.type(await screen.findByLabelText('Add a profile'), '   {Enter}');
+    await userEvent.type(await screen.findByLabelText('Add a profile'), '   {Enter}', {
+      delay: null,
+    });
 
     expect(createProfile).not.toHaveBeenCalled();
   });
@@ -160,7 +162,7 @@ describe('HouseholdStep', () => {
 
     const field = await screen.findByLabelText('Add a profile');
 
-    await userEvent.type(field, 'Alex');
+    await userEvent.type(field, 'Alex', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Add' }));
 
     expect(await screen.findByText('Couldn’t add that profile. Try again.')).toBeInTheDocument();

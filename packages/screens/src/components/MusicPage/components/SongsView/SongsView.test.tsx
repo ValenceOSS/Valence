@@ -68,7 +68,9 @@ describe('SongsView', () => {
 
     renderInAnAddress(<SongsView />);
 
-    await userEvent.type(screen.getByRole('textbox', { name: 'Search the songs' }), 'muse');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Search the songs' }), 'muse', {
+      delay: null,
+    });
 
     await waitFor(() => {
       expect(asked(fetchMock).some((url) => url.includes('q=muse'))).toBe(true);

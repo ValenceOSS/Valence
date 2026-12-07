@@ -64,7 +64,7 @@ describe('ThisServerCard', () => {
     const name = screen.getByRole('textbox', { name: 'Name' });
 
     await userEvent.clear(name);
-    await userEvent.type(name, 'Kai’s Valence');
+    await userEvent.type(name, 'Kai’s Valence', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {

@@ -107,6 +107,7 @@ describe('RequestsList', () => {
     await userEvent.type(
       await screen.findByRole('searchbox', { name: 'Search requests' }),
       'arriv',
+      { delay: null },
     );
 
     await waitFor(() => {
@@ -121,6 +122,7 @@ describe('RequestsList', () => {
     await userEvent.type(
       await screen.findByRole('searchbox', { name: 'Search requests' }),
       'nothing like this',
+      { delay: null },
     );
 
     expect(await screen.findByText('Nothing matches that')).toBeInTheDocument();

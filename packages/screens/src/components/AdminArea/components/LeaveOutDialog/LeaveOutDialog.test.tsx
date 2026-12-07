@@ -43,7 +43,7 @@ describe('LeaveOutDialog', () => {
   });
 
   it('leaves it out with why, then closes', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     leaveOutMock.mockResolvedValue({ leftOut: {}, jobId: null });
 
@@ -59,7 +59,7 @@ describe('LeaveOutDialog', () => {
   });
 
   it('sends no note where none was written', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     leaveOutMock.mockResolvedValue({ leftOut: {}, jobId: null });
     open(FILE);
@@ -72,7 +72,7 @@ describe('LeaveOutDialog', () => {
   });
 
   it('says why the server refused, and stays open', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     leaveOutMock.mockRejectedValue(new Error('That isn’t inside this library.'));
 

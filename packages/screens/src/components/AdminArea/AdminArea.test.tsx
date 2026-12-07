@@ -793,7 +793,7 @@ describe('AdminArea', () => {
     });
 
     it('says the VPN is down above everything else', async () => {
-      const actor = userEvent.setup();
+      const actor = userEvent.setup({ delay: null });
 
       renderInAnAddress(<TheAdmin />);
       await openTheBell(actor);
@@ -844,7 +844,7 @@ describe('AdminArea', () => {
         return otherwise(input, init);
       });
 
-      const actor = userEvent.setup();
+      const actor = userEvent.setup({ delay: null });
 
       renderInAnAddress(<TheAdmin />);
       await openTheBell(actor);
@@ -867,7 +867,7 @@ describe('AdminArea', () => {
   });
 
   it('tells the address when the panel changes, so a reload can return to it', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onPanel = vi.fn();
 
     renderInAnAddress(<TheAdmin onPanel={onPanel} />);
@@ -905,7 +905,7 @@ describe('AdminArea', () => {
         : otherwise(input, init),
     );
 
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -942,7 +942,7 @@ describe('AdminArea', () => {
         : otherwise(input, init),
     );
 
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const onPanel = vi.fn<(panel: string, search?: ObservabilitySearch) => void>();
 
     renderInAnAddress(<TheAdmin onPanel={onPanel} />);
@@ -960,7 +960,7 @@ describe('AdminArea', () => {
   });
 
   it('lets an admin start any job on demand from the Work tab', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -988,7 +988,7 @@ describe('AdminArea', () => {
         : respondWith()(input, init),
     );
 
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1014,7 +1014,7 @@ describe('AdminArea', () => {
   });
 
   it('asks for confirmation before running Reset and rebuild from the Work tab', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1031,7 +1031,7 @@ describe('AdminArea', () => {
   });
 
   it('opens a job schedule over the list from its schedule button', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1046,7 +1046,7 @@ describe('AdminArea', () => {
   });
 
   it('adds a trigger to a job from its own schedule page', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1072,7 +1072,7 @@ describe('AdminArea', () => {
   });
 
   it('removes a trigger from a job schedule page', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1094,7 +1094,7 @@ describe('AdminArea', () => {
   });
 
   it('closes a schedule without leaving the job list', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1109,7 +1109,7 @@ describe('AdminArea', () => {
   });
 
   it('lets an operator set the catalogue key', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1133,7 +1133,7 @@ describe('AdminArea', () => {
   });
 
   it('keeps who has an account out of settings, since Accounts is where they live', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1210,7 +1210,7 @@ describe('AdminArea', () => {
 
     fetchMock.mockImplementation(respondWith(OVERVIEW, [session]));
 
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     renderInAnAddress(<TheAdmin panel="activity" />);
 
     await actor.click(await screen.findByRole('button', { name: /^Actions for/ }));
@@ -1225,7 +1225,7 @@ describe('AdminArea', () => {
   });
 
   it('lists the library roots', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1236,7 +1236,7 @@ describe('AdminArea', () => {
   });
 
   it("opens a library's settings from its name", async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1248,7 +1248,7 @@ describe('AdminArea', () => {
   });
 
   it('adds a library from the dialog', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1272,7 +1272,7 @@ describe('AdminArea', () => {
   });
 
   it('scans a library on request', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1287,7 +1287,7 @@ describe('AdminArea', () => {
   });
 
   it('offers to scan every library at once, forcing a fresh probe of each', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1303,7 +1303,7 @@ describe('AdminArea', () => {
   });
 
   it('marks every library in one press as the same scan, so it is reported once', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1326,7 +1326,7 @@ describe('AdminArea', () => {
   });
 
   it('asks before resetting every library', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1343,7 +1343,7 @@ describe('AdminArea', () => {
   });
 
   it('clears and rebuilds every library once the operator confirms', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1364,7 +1364,7 @@ describe('AdminArea', () => {
   });
 
   it('does nothing when the operator backs out of the reset', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1394,7 +1394,7 @@ describe('AdminArea', () => {
       input === scanUrl ? new Promise(() => undefined) : respondWith()(input, init),
     );
 
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1407,7 +1407,7 @@ describe('AdminArea', () => {
 
   it('reports how many files have actually been probed as the scan goes', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     const scanUrl = `/api/libraries/${MOVIES_LIBRARY_ID}/scan`;
     let readings = 0;
@@ -1467,7 +1467,7 @@ describe('AdminArea', () => {
 
   it('moves the label on to the next stage once probing finishes', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
 
     const scanUrl = `/api/libraries/${MOVIES_LIBRARY_ID}/scan`;
     let readings = 0;
@@ -1547,7 +1547,7 @@ describe('AdminArea', () => {
       return respondWith()(input, init);
     });
 
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1566,7 +1566,7 @@ describe('AdminArea', () => {
         : respondWith()(input, init),
     );
 
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     renderInAnAddress(<TheAdmin />);
 
@@ -1635,7 +1635,7 @@ describe('AdminArea', () => {
       withNoLibraries();
       window.localStorage.setItem('valence.setupGuideVisited', 'true');
 
-      const actor = userEvent.setup();
+      const actor = userEvent.setup({ delay: null });
 
       renderInAnAddress(<TheAdmin panel="libraries" />);
 
@@ -1647,7 +1647,7 @@ describe('AdminArea', () => {
     });
 
     it('opens the settings from the guide, where the key is entered', async () => {
-      const actor = userEvent.setup();
+      const actor = userEvent.setup({ delay: null });
 
       renderInAnAddress(<TheAdmin />);
 
@@ -1657,7 +1657,7 @@ describe('AdminArea', () => {
     });
 
     it('can be put away, and stays away', async () => {
-      const actor = userEvent.setup();
+      const actor = userEvent.setup({ delay: null });
 
       renderInAnAddress(<TheAdmin />);
 
@@ -1702,7 +1702,7 @@ describe('AdminArea', () => {
     };
 
     it('reports what was found when nobody has insisted', async () => {
-      const actor = userEvent.setup();
+      const actor = userEvent.setup({ delay: null });
 
       renderInAnAddress(<TheAdmin />);
       await openGraphicsInfo(actor);
@@ -1712,7 +1712,7 @@ describe('AdminArea', () => {
 
     it('stops claiming hardware once software only is forced', async () => {
       fetchMock.mockImplementation(withAccel('none'));
-      const actor = userEvent.setup();
+      const actor = userEvent.setup({ delay: null });
 
       renderInAnAddress(<TheAdmin />);
       await openGraphicsInfo(actor);
@@ -1723,7 +1723,7 @@ describe('AdminArea', () => {
 
     it('reports the forced backend rather than the automatic pick', async () => {
       fetchMock.mockImplementation(withAccel('nvenc'));
-      const actor = userEvent.setup();
+      const actor = userEvent.setup({ delay: null });
 
       renderInAnAddress(<TheAdmin />);
       await openGraphicsInfo(actor);
@@ -1762,7 +1762,7 @@ describe('steering somebody else’s stream', () => {
   };
 
   const onTheSessionsTab = async (session: FakeSession = WATCHING) => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     fetchMock.mockImplementation(respondWith(OVERVIEW, [session]));
 

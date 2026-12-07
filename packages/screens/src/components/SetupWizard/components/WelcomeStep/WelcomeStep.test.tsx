@@ -51,7 +51,7 @@ describe('WelcomeStep', () => {
   it('asks for the code the server printed in its log, and says where to find it', async () => {
     const { onSetupCodeChange } = welcome();
 
-    await userEvent.type(screen.getByLabelText('Setup code'), 'K');
+    await userEvent.type(screen.getByLabelText('Setup code'), 'K', { delay: null });
 
     expect(onSetupCodeChange).toHaveBeenCalledWith('K');
     expect(screen.getByText(/printed it in its log/)).toBeInTheDocument();

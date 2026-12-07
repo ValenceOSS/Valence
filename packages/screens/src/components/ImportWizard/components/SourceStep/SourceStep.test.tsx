@@ -57,8 +57,8 @@ describe('SourceStep', () => {
 
     expect(screen.getByRole('button', { name: 'Connect' })).toBeDisabled();
 
-    await userEvent.type(screen.getByLabelText('Address'), ' http://den:8096 ');
-    await userEvent.type(screen.getByLabelText('API key'), 'key');
+    await userEvent.type(screen.getByLabelText('Address'), ' http://den:8096 ', { delay: null });
+    await userEvent.type(screen.getByLabelText('API key'), 'key', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Connect' }));
 
     expect(connectImportSource).toHaveBeenCalledWith({
@@ -76,8 +76,8 @@ describe('SourceStep', () => {
     });
     render(<SourceStep sources={[]} onConnected={vi.fn()} onForgotten={vi.fn()} />);
 
-    await userEvent.type(screen.getByLabelText('Address'), 'http://den');
-    await userEvent.type(screen.getByLabelText('API key'), 'bad');
+    await userEvent.type(screen.getByLabelText('Address'), 'http://den', { delay: null });
+    await userEvent.type(screen.getByLabelText('API key'), 'bad', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Connect' }));
 
     expect(await screen.findByText('Jellyfin refused the key.')).toBeVisible();

@@ -17,7 +17,7 @@ beforeEach(() => {
 });
 
 const typeTheCode = async (code = 'ABCD1234') => {
-  await userEvent.type(screen.getByLabelText('Code shown on your TV'), code);
+  await userEvent.type(screen.getByLabelText('Code shown on your TV'), code, { delay: null });
   await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 };
 
@@ -33,7 +33,9 @@ describe('saying yes to a television from a phone', () => {
   it('tidies a code somebody typed off a screen before asking about it', async () => {
     render(<DeviceApproval name="Valence" />);
 
-    await userEvent.type(screen.getByLabelText('Code shown on your TV'), 'abcd-1234');
+    await userEvent.type(screen.getByLabelText('Code shown on your TV'), 'abcd-1234', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     await waitFor(() => {
@@ -46,7 +48,9 @@ describe('saying yes to a television from a phone', () => {
 
     render(<DeviceApproval name="Valence" />);
 
-    await userEvent.type(screen.getByLabelText('Code shown on your TV'), 'ABCD1234');
+    await userEvent.type(screen.getByLabelText('Code shown on your TV'), 'ABCD1234', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(

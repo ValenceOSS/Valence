@@ -58,7 +58,7 @@ describe('AddAccountDialog', () => {
 
     const told = open();
 
-    await userEvent.type(screen.getByLabelText('Name'), 'Ada');
+    await userEvent.type(screen.getByLabelText('Name'), 'Ada', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: '30 days' }));
     await userEvent.click(screen.getByRole('button', { name: 'Add' }));
 
@@ -85,14 +85,18 @@ describe('AddAccountDialog', () => {
 
     const told = open();
 
-    await userEvent.type(screen.getByLabelText('Name'), 'Ada');
-    await userEvent.type(screen.getByLabelText('Email (optional)'), 'ada@example.com');
+    await userEvent.type(screen.getByLabelText('Name'), 'Ada', { delay: null });
+    await userEvent.type(screen.getByLabelText('Email (optional)'), 'ada@example.com', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Set a password for them' }));
     await userEvent.click(screen.getByRole('button', { name: 'Add' }));
 
     expect(inviteAccount).not.toHaveBeenCalled();
 
-    await userEvent.type(screen.getByLabelText('Password'), 'a-long-enough-password');
+    await userEvent.type(screen.getByLabelText('Password'), 'a-long-enough-password', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Add' }));
 
     expect(inviteAccount).toHaveBeenCalledWith({
@@ -111,8 +115,8 @@ describe('AddAccountDialog', () => {
 
     open();
 
-    await userEvent.type(screen.getByLabelText('Name'), 'Ada');
-    await userEvent.type(screen.getByLabelText('Username (optional)'), 'sam');
+    await userEvent.type(screen.getByLabelText('Name'), 'Ada', { delay: null });
+    await userEvent.type(screen.getByLabelText('Username (optional)'), 'sam', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Add' }));
 
     expect(await screen.findByText('That username is already in use.')).toBeInTheDocument();
@@ -128,7 +132,7 @@ describe('AddAccountDialog', () => {
 
     open(true);
 
-    await userEvent.type(screen.getByLabelText('Name'), 'Ada');
+    await userEvent.type(screen.getByLabelText('Name'), 'Ada', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Add' }));
     await userEvent.click(await screen.findByRole('button', { name: /Send by email/ }));
 
@@ -143,7 +147,7 @@ describe('AddAccountDialog', () => {
 
     const told = open();
 
-    await userEvent.type(screen.getByLabelText('Name'), 'Ada');
+    await userEvent.type(screen.getByLabelText('Name'), 'Ada', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Add' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Edit account' }));
 

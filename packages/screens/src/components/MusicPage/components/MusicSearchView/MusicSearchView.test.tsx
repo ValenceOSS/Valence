@@ -52,7 +52,7 @@ describe('MusicSearchView', () => {
 
     const box = screen.getByRole('searchbox', { name: 'Search music' });
 
-    await userEvent.type(box, 'sleep');
+    await userEvent.type(box, 'sleep', { delay: null });
 
     await waitFor(() => {
       expect(box).toHaveValue('sleep');

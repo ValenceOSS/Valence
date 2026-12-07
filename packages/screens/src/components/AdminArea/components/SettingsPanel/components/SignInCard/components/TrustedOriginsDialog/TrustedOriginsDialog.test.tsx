@@ -33,7 +33,9 @@ describe('TrustedOriginsDialog', () => {
 
     render(<TrustedOriginsDialog {...props} onSaved={onSaved} onClose={onClose} />);
 
-    await userEvent.type(screen.getByLabelText('Add another address'), `${PUBLIC}{Enter}`);
+    await userEvent.type(screen.getByLabelText('Add another address'), `${PUBLIC}{Enter}`, {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(saved.saveTrustedOrigins).toHaveBeenCalledWith([HERE, PUBLIC]);

@@ -25,7 +25,7 @@ describe('ArrSourcesForm', () => {
 
     expect(screen.getAllByLabelText('Radarr address')[0]).toHaveValue('http://radarr:7878');
 
-    await userEvent.type(screen.getByLabelText('Overseerr API key'), 'k');
+    await userEvent.type(screen.getByLabelText('Overseerr API key'), 'k', { delay: null });
 
     expect(onChange).toHaveBeenLastCalledWith(1, { apiKey: 'k' });
   });

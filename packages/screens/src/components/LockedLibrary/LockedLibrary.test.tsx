@@ -14,7 +14,7 @@ beforeEach(() => {
 describe('LockedLibrary', () => {
   it('unlocks the library with what was typed', async () => {
     vi.mocked(unlockLibrary).mockResolvedValue({ kind: 'unlocked', untilMs: 2000 });
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<LockedLibrary library={{ id: 'kids', name: 'Late night' }} />);
 
@@ -28,7 +28,7 @@ describe('LockedLibrary', () => {
 
   it('says so when it is not the right one', async () => {
     vi.mocked(unlockLibrary).mockResolvedValue({ kind: 'wrong' });
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<LockedLibrary library={{ id: 'kids', name: 'Late night' }} />);
 

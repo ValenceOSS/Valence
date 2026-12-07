@@ -20,7 +20,7 @@ const pick = async (
 
 describe('AddTriggerDialog', () => {
   it('offers every trigger type Valence can schedule on', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(build());
 
     await user.click(screen.getByRole('button', { name: 'Trigger type' }));
@@ -32,7 +32,7 @@ describe('AddTriggerDialog', () => {
 
   it('adds a daily trigger at the time given', async () => {
     const onAdd = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(build({ onAdd }));
 
     await user.clear(screen.getByLabelText('Time'));
@@ -44,7 +44,7 @@ describe('AddTriggerDialog', () => {
 
   it('asks for a day only once the trigger is weekly', async () => {
     const onAdd = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(build({ onAdd }));
 
     expect(screen.queryByRole('button', { name: 'Day' })).toBeNull();
@@ -58,7 +58,7 @@ describe('AddTriggerDialog', () => {
 
   it('adds an interval in hours', async () => {
     const onAdd = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(build({ onAdd }));
 
     await pick(user, 'Trigger type', 'On an interval');
@@ -71,7 +71,7 @@ describe('AddTriggerDialog', () => {
 
   it('adds an interval in minutes when the unit is switched', async () => {
     const onAdd = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(build({ onAdd }));
 
     await pick(user, 'Trigger type', 'On an interval');
@@ -85,7 +85,7 @@ describe('AddTriggerDialog', () => {
 
   it('will not add an interval cron could not express', async () => {
     const onAdd = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(build({ onAdd }));
 
     await pick(user, 'Trigger type', 'On an interval');
@@ -100,7 +100,7 @@ describe('AddTriggerDialog', () => {
 
   it('adds a startup trigger with nothing else to answer', async () => {
     const onAdd = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(build({ onAdd }));
 
     await pick(user, 'Trigger type', 'On application startup');
@@ -114,7 +114,7 @@ describe('AddTriggerDialog', () => {
 
   it('will not add a trigger whose time has been cleared', async () => {
     const onAdd = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(build({ onAdd }));
 
     await user.clear(screen.getByLabelText('Time'));
@@ -126,7 +126,7 @@ describe('AddTriggerDialog', () => {
 
   it('closes when Cancel is pressed', async () => {
     const onClose = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(build({ onClose }));
 
     await user.click(screen.getByRole('button', { name: 'Cancel' }));

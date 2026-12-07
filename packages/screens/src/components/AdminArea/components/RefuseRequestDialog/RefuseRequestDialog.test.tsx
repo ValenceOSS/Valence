@@ -26,7 +26,7 @@ beforeEach(() => {
 
 describe('RefuseRequestDialog', () => {
   it('refuses a request, saying why to whoever asked', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const handlers = { onClose: vi.fn(), onRefused: vi.fn() };
 
     renderInAnAddress(<RefuseRequestDialog request={aMediaRequest()} {...handlers} />);
@@ -44,7 +44,7 @@ describe('RefuseRequestDialog', () => {
   });
 
   it('says why it could not be refused', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     refuseMediaRequest.mockResolvedValue({ value: null, refusal: { message: 'Not yours' } });
     renderInAnAddress(

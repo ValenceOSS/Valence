@@ -33,7 +33,7 @@ beforeEach(() => {
 
 describe('WordsManagerDialog', () => {
   it('renames a genre on every title in the library that carries it, and on titles scanned later', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<WordsManagerDialog libraryId="lib" onClose={vi.fn()} />, { wrapper: CacheScope });
 
@@ -63,7 +63,7 @@ describe('WordsManagerDialog', () => {
   });
 
   it('takes a tag off every title once asked to, never at the first press', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<WordsManagerDialog libraryId="lib" onClose={vi.fn()} />, { wrapper: CacheScope });
     await user.click(await screen.findByRole('button', { name: 'Tags' }));

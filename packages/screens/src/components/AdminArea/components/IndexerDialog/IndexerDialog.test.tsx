@@ -188,7 +188,7 @@ beforeEach(() => {
 
 describe('IndexerDialog', () => {
   it('adds an indexer, and says it was kept', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onSaved, onClose } = open();
 
     await chooseKind(user, 'Newznab');
@@ -205,7 +205,7 @@ describe('IndexerDialog', () => {
   });
 
   it('says what is wrong with the form before sending anything', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -224,7 +224,7 @@ describe('IndexerDialog', () => {
       refusal: { message: 'That isn’t a valid indexer.' },
     });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onSaved } = open();
 
     await fillIn(user);
@@ -237,7 +237,7 @@ describe('IndexerDialog', () => {
   it('still says something where the server gave no reason', async () => {
     addIndexer.mockResolvedValue({ value: null, refusal: null });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -248,7 +248,7 @@ describe('IndexerDialog', () => {
   });
 
   it('tries an indexer before it is kept, saying what it can search', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -277,7 +277,7 @@ describe('IndexerDialog', () => {
       refusal: null,
     });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -299,7 +299,7 @@ describe('IndexerDialog', () => {
       }),
     );
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -328,7 +328,7 @@ describe('IndexerDialog', () => {
       refusal: null,
     });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -353,7 +353,7 @@ describe('IndexerDialog', () => {
   it('says where trying it was refused altogether', async () => {
     tryIndexer.mockResolvedValue({ value: null, refusal: { message: 'Requests are turned off.' } });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -364,7 +364,7 @@ describe('IndexerDialog', () => {
   });
 
   it('tries nothing that is not filled in properly', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -374,7 +374,7 @@ describe('IndexerDialog', () => {
   });
 
   it('changes a kept indexer without sending a key nobody typed', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open(KEPT);
 
@@ -397,7 +397,7 @@ describe('IndexerDialog', () => {
   });
 
   it('sends a new key where somebody typed one', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open(KEPT);
 
@@ -413,7 +413,7 @@ describe('IndexerDialog', () => {
   });
 
   it('tries a change with the key already kept', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open(KEPT);
 
@@ -425,7 +425,7 @@ describe('IndexerDialog', () => {
   });
 
   it('narrows the search to the categories chosen', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open(KEPT);
 
@@ -447,7 +447,7 @@ describe('IndexerDialog', () => {
   });
 
   it('keeps an indexer to the libraries chosen for it', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchLibraries.mockResolvedValue([
       aLibrary({ id: 'anime', name: 'Anime', kind: 'shows', takesRequests: true }),
@@ -557,7 +557,7 @@ describe('IndexerDialog', () => {
     });
 
     it('adds it with its definition, the address chosen, and its settings with their defaults', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
       const { onSaved } = openSite();
 
       await user.type(await screen.findByRole('textbox', { name: /Username/ }), 'ada');
@@ -592,7 +592,7 @@ describe('IndexerDialog', () => {
         }),
       );
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
 
       openSite();
 
@@ -614,7 +614,7 @@ describe('IndexerDialog', () => {
     });
 
     it('shows a kept secret as kept, and sends only what was changed', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
 
       openSite(KEPT_SITE);
 
@@ -648,7 +648,7 @@ describe('IndexerDialog', () => {
         refusal: null,
       });
 
-      const user = userEvent.setup();
+      const user = userEvent.setup({ delay: null });
 
       openSite();
 

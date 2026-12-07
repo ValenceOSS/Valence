@@ -341,7 +341,7 @@ describe('MediaPanel', () => {
   });
 
   it('switches to its folders, which the address keeps where it is asked to', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const onView = vi.fn();
 
     served([item()]);
@@ -363,7 +363,7 @@ describe('MediaPanel', () => {
   });
 
   it('narrows to what was searched for', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item(), item({ id: 'item-2', title: 'Heat' })]);
 
@@ -380,7 +380,7 @@ describe('MediaPanel', () => {
   });
 
   it('says nothing matched, rather than looking like an empty library', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -395,7 +395,7 @@ describe('MediaPanel', () => {
 
   it('asks for the item whose match is wrong', async () => {
     const onCorrect = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -411,7 +411,7 @@ describe('MediaPanel', () => {
 
   it('offers to choose the artwork of a matched title', async () => {
     const onChooseArtwork = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -428,7 +428,7 @@ describe('MediaPanel', () => {
   });
 
   it('has no artwork to choose for a title the catalogue never matched', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item({ externalId: null })]);
 
@@ -443,7 +443,7 @@ describe('MediaPanel', () => {
 
   it('asks for the item whose preview moment is to be chosen', async () => {
     const onChooseMoment = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -458,7 +458,7 @@ describe('MediaPanel', () => {
   });
 
   it('is in order by name, and can be turned the other way', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item({ id: 'z', title: 'Zodiac' }), item({ id: 'a', title: 'Alien' })]);
 
@@ -477,7 +477,7 @@ describe('MediaPanel', () => {
 
   it('offers to rebuild one item, for the case where a single preview is wrong', async () => {
     const onRebuildArtefacts = vi.fn().mockResolvedValue(true);
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -494,7 +494,7 @@ describe('MediaPanel', () => {
 
   it('asks before throwing the previews away, and does nothing if told not to', async () => {
     const onRebuildArtefacts = vi.fn().mockResolvedValue(true);
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -516,7 +516,7 @@ describe('MediaPanel', () => {
   });
 
   it('says it will rebuild rather than that it has, because nothing is made yet', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -533,7 +533,7 @@ describe('MediaPanel', () => {
   });
 
   it('leaves the offer standing when the server would not do it', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -556,7 +556,7 @@ describe('MediaPanel', () => {
   });
 
   it('offers no delete to whoever may not delete media', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -571,7 +571,7 @@ describe('MediaPanel', () => {
 
   it('keeps asking where the file could not be deleted, so it can be tried again', async () => {
     const onDelete = vi.fn().mockResolvedValue(false);
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -593,7 +593,7 @@ describe('MediaPanel', () => {
   });
 
   it('offers each library of films or series as its own choice', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item(), episode('e1', 1, 1, 'Pilot')]);
 
@@ -611,7 +611,7 @@ describe('MediaPanel', () => {
   });
 
   it('says which libraries have titles to fix, so each need not be opened to find them', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item(), { ...episode('e1', 1, 1, 'Pilot'), externalId: null, hasPoster: false }]);
 
@@ -668,7 +668,7 @@ describe('MediaPanel', () => {
   });
 
   it('lists a series once, sized by all its episodes rather than one', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([episode('e1', 1, 1, 'Pilot'), episode('e2', 1, 2, 'Choose Wisely')]);
 
@@ -686,7 +686,7 @@ describe('MediaPanel', () => {
   });
 
   it('opens a series onto its seasons, and a season onto its episodes, in the table’s own columns', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([
       episode('e3', 2, 1, 'Return'),
@@ -725,7 +725,7 @@ describe('MediaPanel', () => {
   });
 
   it('opens a series of one season straight onto its episodes', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([episode('e1', 1, 1, 'Pilot'), episode('e2', 1, 2, 'Choose Wisely')]);
 
@@ -742,7 +742,7 @@ describe('MediaPanel', () => {
 
   it('deletes one episode from its own menu without taking the series with it', async () => {
     const onDelete = vi.fn().mockResolvedValue(true);
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([episode('e1', 1, 1, 'Pilot'), episode('e2', 1, 2, 'Choose Wisely')]);
 
@@ -767,7 +767,7 @@ describe('MediaPanel', () => {
 
   it('deletes a series only once it has been asked twice, as a whole', async () => {
     const onDelete = vi.fn().mockResolvedValue(true);
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([episode('e1', 1, 1, 'Pilot')]);
 
@@ -794,7 +794,7 @@ describe('MediaPanel', () => {
   });
 
   it('offers no whole-series delete for episodes that belong to no series', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([{ ...episode('e1', 1, 1, 'Pilot'), seriesId: null }]);
 
@@ -816,7 +816,7 @@ describe('MediaPanel', () => {
 
   it('re-encodes every episode of a series from the series’ own menu', async () => {
     const onReencode = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([episode('e1', 1, 1, 'Pilot'), episode('e2', 1, 2, 'Choose Wisely')]);
 
@@ -842,7 +842,7 @@ describe('MediaPanel', () => {
 
   it('opens the copies kept of a film from its own menu', async () => {
     const onShowCopies = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -870,7 +870,7 @@ describe('MediaPanel', () => {
   });
 
   it('narrows to what is unmatched: no match, or no poster', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([
       item(),
@@ -949,7 +949,7 @@ describe('MediaPanel', () => {
 
   it('shows where a film’s file is, and opens its folder in Media’s folders', async () => {
     const onOpenFolder = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()], { paths: { 'item-1': '/media/films/Parasite (2019)/Parasite.mkv' } });
 
@@ -973,7 +973,7 @@ describe('MediaPanel', () => {
   });
 
   it('offers to leave a film’s file out of the library, and asks first', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()], { paths: { 'item-1': '/media/films/Parasite (2019)/Parasite.mkv' } });
 
@@ -996,7 +996,7 @@ describe('MediaPanel', () => {
   });
 
   it('leaves a whole series out by its folder', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([episode('e1', 1, 1, 'Pilot'), episode('e2', 2, 1, 'Return')], {
       paths: {
@@ -1027,7 +1027,7 @@ describe('MediaPanel', () => {
   });
 
   it('offers no way to leave out a file whose place on the disk is not known', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -1042,7 +1042,7 @@ describe('MediaPanel', () => {
 
   it('shows a series’ own folder, and each episode’s folder from its row', async () => {
     const onOpenFolder = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([episode('e1', 1, 1, 'Pilot'), episode('e2', 2, 1, 'Return')], {
       paths: {
@@ -1079,7 +1079,7 @@ describe('MediaPanel', () => {
 
   it('lists a music library’s albums with their covers, and corrects one', async () => {
     const onCorrectAlbum = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const blue = {
       id: '0f8fad5b-d9cb-469f-a165-70867728950e',
       libraryId: MUSIC.id,
@@ -1125,7 +1125,7 @@ describe('MediaPanel', () => {
 
   it('lists a book library’s books by title and author, with where each is', async () => {
     const onOpenFolder = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(
       <MediaPanel
@@ -1243,7 +1243,7 @@ describe('MediaPanel', () => {
 
   it('opens a film onto each of its editions, each with its own file actions', async () => {
     const onDelete = vi.fn().mockResolvedValue(true);
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([
       item(),
@@ -1286,7 +1286,7 @@ describe('MediaPanel', () => {
   });
 
   it('opens an episode onto its editions where it has more than one file', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([
       episode('e1', 1, 1, 'Pilot'),
@@ -1364,7 +1364,7 @@ describe('MediaPanel', () => {
 
   it('deletes every file of the titles selected, once asked', async () => {
     const onDelete = vi.fn().mockResolvedValue(true);
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item(), item({ id: 'item-2', title: 'Heat' })]);
 
@@ -1396,7 +1396,7 @@ describe('MediaPanel', () => {
   });
 
   it('selects one title at a time and clears the selection', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item(), item({ id: 'item-2', title: 'Heat' })]);
 
@@ -1415,7 +1415,7 @@ describe('MediaPanel', () => {
 
   it('opens a title on a page of its own, from its name or its menu', async () => {
     const onOpenTitle = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -1433,7 +1433,7 @@ describe('MediaPanel', () => {
 
   it('opens a title from anywhere on its row, as its name does', async () => {
     const onOpenTitle = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -1450,7 +1450,7 @@ describe('MediaPanel', () => {
 
   it('draws the open title’s page, and goes back to every title', async () => {
     const onOpenTitle = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -1464,7 +1464,7 @@ describe('MediaPanel', () => {
   });
 
   it('asks before deleting a file from a title’s own page', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item()]);
 
@@ -1490,7 +1490,7 @@ describe('MediaPanel', () => {
   });
 
   it('forgets the titles chosen once the library, search or filter changes', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     served([item(), item({ id: 'item-2', title: 'Heat' })]);
 

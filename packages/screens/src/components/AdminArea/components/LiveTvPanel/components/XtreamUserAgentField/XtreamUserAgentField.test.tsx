@@ -41,7 +41,9 @@ describe('XtreamUserAgentField', () => {
 
     expect(onChange).toHaveBeenLastCalledWith(null);
 
-    await userEvent.type(screen.getByLabelText('User agent to send'), 'SomePlayer/1.0');
+    await userEvent.type(screen.getByLabelText('User agent to send'), 'SomePlayer/1.0', {
+      delay: null,
+    });
 
     expect(onChange).toHaveBeenLastCalledWith('SomePlayer/1.0');
   });

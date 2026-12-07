@@ -6,7 +6,7 @@ import { SaveViewDialog } from './SaveViewDialog';
 describe('SaveViewDialog', () => {
   it('saves under the name typed, and not with none', async () => {
     const onSave = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<SaveViewDialog isOpen onClose={vi.fn()} onSave={onSave} />);
 

@@ -16,10 +16,10 @@ vi.mock('@ValenceClient/admin/fetchBuckets', () => ({
 }));
 
 const fillIn = async () => {
-  await userEvent.type(screen.getByLabelText(/^Name/u), 'Films');
-  await userEvent.type(screen.getByLabelText(/^Bucket/u), 'media');
-  await userEvent.type(screen.getByLabelText(/^Access key ID/u), 'key');
-  await userEvent.type(screen.getByLabelText(/^Secret access key/u), 'secret');
+  await userEvent.type(screen.getByLabelText(/^Name/u), 'Films', { delay: null });
+  await userEvent.type(screen.getByLabelText(/^Bucket/u), 'media', { delay: null });
+  await userEvent.type(screen.getByLabelText(/^Access key ID/u), 'key', { delay: null });
+  await userEvent.type(screen.getByLabelText(/^Secret access key/u), 'secret', { delay: null });
 };
 
 beforeEach(() => {

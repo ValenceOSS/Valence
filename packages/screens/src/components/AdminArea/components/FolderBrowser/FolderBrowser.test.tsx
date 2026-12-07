@@ -102,7 +102,7 @@ describe('FolderBrowser', () => {
   });
 
   it('opens a folder when it is pressed, and goes back up a level', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     draw('/media');
 
@@ -116,7 +116,7 @@ describe('FolderBrowser', () => {
   });
 
   it('steps back along the trail to a folder on the way down', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     draw('/media/films');
 
@@ -128,7 +128,7 @@ describe('FolderBrowser', () => {
   });
 
   it('chooses the folder it is looking at', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onChoose } = draw('/media');
 
     await user.click(await screen.findByRole('button', { name: 'films' }));
@@ -147,7 +147,7 @@ describe('FolderBrowser', () => {
   });
 
   it('closes without choosing when cancelled', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onChoose, onCancel } = draw();
 
     await user.click(screen.getByRole('button', { name: 'Cancel' }));
@@ -167,7 +167,7 @@ describe('making a folder', () => {
   });
 
   it('makes one inside the folder being looked at, and opens it', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     createFolderMock.mockResolvedValue({ name: 'anime', path: '/media/anime' });
     fetchFoldersMock.mockImplementation((path: string | null) =>
@@ -191,7 +191,7 @@ describe('making a folder', () => {
   });
 
   it("shows the server's own words where the disk would not allow it, and stays put", async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     createFolderMock.mockRejectedValue(new Error('That disk is read-only to Valence.'));
 
@@ -207,7 +207,7 @@ describe('making a folder', () => {
   });
 
   it('will not make a folder with no name', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     draw('/media');
 
@@ -218,7 +218,7 @@ describe('making a folder', () => {
   });
 
   it('puts the name away on cancel', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     draw('/media');
 
@@ -232,7 +232,7 @@ describe('making a folder', () => {
 
 describe('FolderBrowser, finding a folder', () => {
   it('finds folders by name below the one it is in, and opens the one chosen', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const { onChoose } = draw('/media');
 
     await screen.findByRole('button', { name: 'films' });
@@ -253,7 +253,7 @@ describe('FolderBrowser, finding a folder', () => {
   });
 
   it('says so where nothing here is called that', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     searchFoldersMock.mockResolvedValue({ folders: [], isTruncated: false });
     draw('/media');
@@ -264,7 +264,7 @@ describe('FolderBrowser, finding a folder', () => {
   });
 
   it('goes straight to a path typed whole, without searching', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     draw();
 
@@ -276,7 +276,7 @@ describe('FolderBrowser, finding a folder', () => {
   });
 
   it('waits for a second letter before it searches', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     draw('/media');
 

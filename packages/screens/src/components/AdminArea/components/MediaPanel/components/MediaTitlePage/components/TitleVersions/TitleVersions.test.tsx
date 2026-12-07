@@ -38,7 +38,7 @@ const PATHS = { one: '/films/A/a.mkv', two: '/films/A/a.extended.mkv' };
 
 describe('TitleVersions', () => {
   it('names a version once typing is done, and makes another play by default', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(
       <TitleVersions
@@ -70,7 +70,7 @@ describe('TitleVersions', () => {
 
   it('splits a version off through Fix match for that file alone', async () => {
     const onSplit = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const extended = aVersion('two', 'Extended');
 
     render(

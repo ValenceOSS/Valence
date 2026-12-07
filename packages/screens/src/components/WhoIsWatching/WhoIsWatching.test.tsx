@@ -50,7 +50,7 @@ const draw = (onChosen = vi.fn(), onSignOut = vi.fn()) => {
     />,
   );
 
-  return { onChosen, onSignOut, actor: userEvent.setup() };
+  return { onChosen, onSignOut, actor: userEvent.setup({ delay: null }) };
 };
 
 const pinField = () => screen.getByLabelText('PIN');

@@ -12,7 +12,9 @@ describe('CommandPaletteDemo', () => {
     render(<CommandPaletteDemo />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Open the command palette' }));
-    await userEvent.type(await screen.findByPlaceholderText('Search commands'), 'scan');
+    await userEvent.type(await screen.findByPlaceholderText('Search commands'), 'scan', {
+      delay: null,
+    });
 
     expect(await screen.findByText('Scan every library')).toBeInTheDocument();
     expect(screen.queryByText('Films')).not.toBeInTheDocument();

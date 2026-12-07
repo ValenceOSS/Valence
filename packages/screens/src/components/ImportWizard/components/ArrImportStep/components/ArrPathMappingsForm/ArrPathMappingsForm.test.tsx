@@ -11,7 +11,7 @@ describe('ArrPathMappingsForm', () => {
 
     render(<ArrPathMappingsForm mappings={MAPPINGS} isDisabled={false} onChange={onChange} />);
 
-    await userEvent.type(screen.getByLabelText('Folder as the apps see it'), 's');
+    await userEvent.type(screen.getByLabelText('Folder as the apps see it'), 's', { delay: null });
 
     expect(onChange).toHaveBeenLastCalledWith([{ from: '/moviess', to: '/media/Films' }]);
   });

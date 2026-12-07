@@ -36,7 +36,7 @@ const Held = ({ start, onChange }: { start: string[]; onChange: (values: string[
 describe('TagField', () => {
   it('adds what was typed on Enter, and each word before a comma', async () => {
     const onChange = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<Held start={[]} onChange={onChange} />);
 
@@ -48,7 +48,7 @@ describe('TagField', () => {
 
   it('suggests a word already in use, and keeps the library’s spelling of it', async () => {
     const onChange = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<Held start={[]} onChange={onChange} />);
 
@@ -63,7 +63,7 @@ describe('TagField', () => {
 
   it('never adds the same word twice, whatever its spelling', async () => {
     const onChange = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<Held start={['Science Fiction']} onChange={onChange} />);
 
@@ -74,7 +74,7 @@ describe('TagField', () => {
 
   it('takes the last word away on Backspace in an empty field, and one by its chip', async () => {
     const onChange = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<Held start={['Drama', 'Heist']} onChange={onChange} />);
 
@@ -87,7 +87,7 @@ describe('TagField', () => {
 
   it('moves a word with Alt and an arrow, and by dragging it onto another', async () => {
     const onValuesChange = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(
       <TagField

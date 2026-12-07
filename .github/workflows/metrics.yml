@@ -53,8 +53,10 @@ jobs:
             org.opencontainers.image.description=The public statistics site at metrics.getvalence.app
             org.opencontainers.image.licenses=MIT
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
-          cache-from: type=gha,scope=valence-metrics
-          cache-to: type=gha,mode=max,scope=valence-metrics
+          # Kept in the registry beside the image rather than in the Actions cache, which every
+          # workflow shares and which this image's layers crowded the CI's dependencies out of.
+          cache-from: type=registry,ref=ghcr.io/valenceoss/valence-metrics:buildcache
+          cache-to: type=registry,ref=ghcr.io/valenceoss/valence-metrics:buildcache,mode=max,image-manifest=true,oci-mediatypes=true
           provenance: false
 
   deploy:

@@ -14,7 +14,7 @@ const draw = (onSave = vi.fn(() => Promise.resolve(true)), onClose = vi.fn()) =>
     />,
   );
 
-  return { onSave, onClose, actor: userEvent.setup() };
+  return { onSave, onClose, actor: userEvent.setup({ delay: null }) };
 };
 
 describe('ProfileNameDialog', () => {

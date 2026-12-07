@@ -67,7 +67,9 @@ describe('ProfileStep', () => {
 
     renderStep(onContinue);
 
-    await userEvent.type(await screen.findByRole('textbox', { name: 'Display name' }), 'Dan');
+    await userEvent.type(await screen.findByRole('textbox', { name: 'Display name' }), 'Dan', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     await waitFor(() => {

@@ -143,7 +143,7 @@ describe('DefinitionSettingsFields', () => {
   });
 
   it('says what changed', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const onChange = draw({ freeleech: false, sort: 'size' });
 
     await user.type(screen.getByRole('textbox', { name: /Username/ }), 'g');

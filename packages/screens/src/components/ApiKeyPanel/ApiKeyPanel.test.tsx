@@ -89,7 +89,7 @@ describe('ApiKeyPanel', () => {
   });
 
   it('makes a key with the name it was given', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     createMock.mockReturnValue(Promise.resolve({ ...key(), key: 'valence_secret' }));
 
@@ -109,7 +109,7 @@ describe('ApiKeyPanel', () => {
   });
 
   it('shows the key itself once it is made, and warns that it will not be again', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     createMock.mockReturnValue(Promise.resolve({ ...key(), key: 'valence_secret' }));
 
@@ -123,7 +123,7 @@ describe('ApiKeyPanel', () => {
   });
 
   it('refuses to make one with no name, rather than making an unnamed key', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(<ApiKeyPanel />);
 
@@ -133,7 +133,7 @@ describe('ApiKeyPanel', () => {
   });
 
   it('turns a key off without revoking it', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchMock.mockReturnValue(Promise.resolve([key()]));
 
@@ -145,7 +145,7 @@ describe('ApiKeyPanel', () => {
   });
 
   it('turns one back on', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchMock.mockReturnValue(Promise.resolve([key({ enabled: false })]));
 
@@ -157,7 +157,7 @@ describe('ApiKeyPanel', () => {
   });
 
   it('revokes a key', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     fetchMock.mockReturnValue(Promise.resolve([key()]));
 

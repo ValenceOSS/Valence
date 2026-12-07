@@ -29,7 +29,7 @@ describe('BulkEditDialog', () => {
     });
     editing.mockResolvedValue({ changeSetId: 'set', changed: TARGETS, unchanged: 0, refused: 0 });
     const onDone = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(
       <BulkEditDialog
@@ -67,7 +67,7 @@ describe('BulkEditDialog', () => {
       titles: 2,
       fields: { tagline: { value: 'Same', isMixed: false, titles: 2 } },
     });
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(
       <BulkEditDialog
@@ -95,7 +95,7 @@ describe('BulkEditDialog', () => {
       },
     });
     editing.mockResolvedValue({ changeSetId: 'set', changed: TARGETS, unchanged: 0, refused: 0 });
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(
       <BulkEditDialog

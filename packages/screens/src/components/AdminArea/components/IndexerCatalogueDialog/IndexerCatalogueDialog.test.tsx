@@ -84,7 +84,7 @@ describe('IndexerCatalogueDialog', () => {
   });
 
   it('finds a site by name, and narrows by privacy, category and language', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -113,7 +113,7 @@ describe('IndexerCatalogueDialog', () => {
   });
 
   it('chooses a site from the catalogue', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onChoose } = open();
 
     await user.click(await screen.findByText('RussianTracker'));
@@ -126,7 +126,7 @@ describe('IndexerCatalogueDialog', () => {
   });
 
   it('chooses a generic Torznab or Newznab indexer', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onChoose } = open();
 
     await user.click(screen.getByRole('button', { name: /Generic Newznab/ }));
@@ -135,7 +135,7 @@ describe('IndexerCatalogueDialog', () => {
   });
 
   it('brings the catalogue up to date', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -153,7 +153,7 @@ describe('IndexerCatalogueDialog', () => {
       problem: sayVerbatim('The definitions could not be fetched'),
     });
 
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     open();
 
@@ -185,7 +185,7 @@ describe('IndexerCatalogueDialog', () => {
   });
 
   it('closes', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { onClose } = open();
 
     await user.click(screen.getByRole('button', { name: 'Close' }));

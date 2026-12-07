@@ -80,7 +80,9 @@ describe('EditLiveSourceDialog', () => {
     const { onChanged, onClose } = drawn(SOURCE);
 
     await userEvent.clear(screen.getByRole('textbox', { name: 'Name' }));
-    await userEvent.type(screen.getByRole('textbox', { name: 'Name' }), 'Loft aerial');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Name' }), 'Loft aerial', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
@@ -113,7 +115,9 @@ describe('EditLiveSourceDialog', () => {
     changeLiveSource.mockResolvedValue({ value: null, refusal: { message: 'No such tuner.' } });
     const { onChanged } = drawn(SOURCE);
 
-    await userEvent.type(screen.getByRole('textbox', { name: 'Tuner address' }), '0');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Tuner address' }), '0', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No such tuner.');
@@ -135,7 +139,9 @@ describe('EditLiveSourceDialog', () => {
     expect(screen.getByLabelText('Password')).toHaveValue('');
 
     await userEvent.clear(screen.getByRole('textbox', { name: 'Username' }));
-    await userEvent.type(screen.getByRole('textbox', { name: 'Username' }), 'another');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Username' }), 'another', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
@@ -147,7 +153,7 @@ describe('EditLiveSourceDialog', () => {
     changeLiveSource.mockResolvedValue({ value: XTREAM, refusal: null });
     drawn(XTREAM);
 
-    await userEvent.type(screen.getByLabelText('Password'), 'new secret');
+    await userEvent.type(screen.getByLabelText('Password'), 'new secret', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
@@ -189,7 +195,9 @@ describe('EditLiveSourceDialog', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'User agent' }));
     await userEvent.click(await screen.findByRole('menuitemradio', { name: /^Custom/u }));
-    await userEvent.type(screen.getByLabelText('User agent to send'), 'SomePlayer/1.0');
+    await userEvent.type(screen.getByLabelText('User agent to send'), 'SomePlayer/1.0', {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {

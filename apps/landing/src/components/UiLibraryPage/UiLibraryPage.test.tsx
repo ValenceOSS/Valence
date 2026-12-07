@@ -44,7 +44,7 @@ describe('UiLibraryPage', () => {
 
     const [search] = await screen.findAllByRole('searchbox', { name: 'Find a component' });
 
-    await userEvent.type(search ?? document.body, 'spinn');
+    await userEvent.type(search ?? document.body, 'spinn', { delay: null });
 
     const [list] = screen.getAllByRole('navigation', { name: 'Components' });
 

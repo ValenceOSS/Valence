@@ -12,7 +12,7 @@ vi.mock('@ValenceClient/admin/pinEpisode', () => ({ pinEpisode: pinning }));
 describe('EpisodeNumberDialog', () => {
   it('says which episodes a file holds, and follows the job reading it again', async () => {
     const onChanged = vi.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(
       <EpisodeNumberDialog
@@ -39,7 +39,7 @@ describe('EpisodeNumberDialog', () => {
   });
 
   it('refuses a last episode before the first, and goes by the file name again', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     render(
       <EpisodeNumberDialog

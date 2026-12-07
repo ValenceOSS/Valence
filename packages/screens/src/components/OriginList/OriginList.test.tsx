@@ -63,7 +63,9 @@ describe('OriginList', () => {
   it('adds a typed address as the origin a browser sends', async () => {
     render(<Held />);
 
-    await userEvent.type(screen.getByLabelText('Add another address'), `${PUBLIC}/home`);
+    await userEvent.type(screen.getByLabelText('Add another address'), `${PUBLIC}/home`, {
+      delay: null,
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Add' }));
 
     expect(screen.getByRole('list')).toHaveTextContent(PUBLIC);
@@ -73,7 +75,9 @@ describe('OriginList', () => {
   it('does not list an address twice', async () => {
     render(<Held />);
 
-    await userEvent.type(screen.getByLabelText('Add another address'), `${HERE}/{Enter}`);
+    await userEvent.type(screen.getByLabelText('Add another address'), `${HERE}/{Enter}`, {
+      delay: null,
+    });
 
     expect(screen.getAllByRole('button', { name: `Remove ${HERE}` })).toHaveLength(1);
   });
@@ -83,11 +87,11 @@ describe('OriginList', () => {
 
     const field = screen.getByLabelText('Add another address');
 
-    await userEvent.type(field, 'valence.local{Enter}');
+    await userEvent.type(field, 'valence.local{Enter}', { delay: null });
 
     expect(screen.getByText(NOT_AN_ADDRESS)).toBeInTheDocument();
 
-    await userEvent.type(field, 'x');
+    await userEvent.type(field, 'x', { delay: null });
 
     expect(screen.queryByText(NOT_AN_ADDRESS)).not.toBeInTheDocument();
   });
@@ -122,7 +126,9 @@ describe('OriginList', () => {
 
     render(<Held configuredOrigins={[PUBLIC]} onOriginsChange={onOriginsChange} />);
 
-    await userEvent.type(screen.getByLabelText('Add another address'), `${PUBLIC}{Enter}`);
+    await userEvent.type(screen.getByLabelText('Add another address'), `${PUBLIC}{Enter}`, {
+      delay: null,
+    });
 
     expect(onOriginsChange).not.toHaveBeenCalled();
   });

@@ -28,7 +28,7 @@ const draw = (onName = vi.fn().mockResolvedValue(null)) => {
 
 describe('NameEntryDialog', () => {
   it('starts on the name it was given, and will not save it unchanged or blank', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     const { onName } = draw();
 
@@ -43,7 +43,7 @@ describe('NameEntryDialog', () => {
   });
 
   it('says the new name, trimmed', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
     const { onName } = draw();
 
     await actor.clear(screen.getByLabelText('Name'));
@@ -54,7 +54,7 @@ describe('NameEntryDialog', () => {
   });
 
   it('shows why a name would not do, and keeps asking', async () => {
-    const actor = userEvent.setup();
+    const actor = userEvent.setup({ delay: null });
 
     draw(vi.fn().mockResolvedValue('Something with that name already exists.'));
 
