@@ -15,6 +15,7 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [react()],
   test: {
+    vmMemoryLimit: '512MB',
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./vitest.setup.ts'],

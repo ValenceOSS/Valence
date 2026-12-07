@@ -9,6 +9,7 @@ const ON_THE_REAL_GLOBALS = [
 export default defineConfig({
   resolve: { tsconfigPaths: true },
   test: {
+    vmMemoryLimit: '512MB',
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./vitest.setup.ts'],

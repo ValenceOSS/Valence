@@ -26,6 +26,7 @@ export default defineConfig({
     uiCatalogueContent(),
   ],
   test: {
+    vmMemoryLimit: '512MB',
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
