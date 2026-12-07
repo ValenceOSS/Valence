@@ -3,7 +3,6 @@ import { MotionConfig } from 'motion/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderWithRoutes } from '@ValenceLanding/testing/renderWithRoutes';
-import { CHANGELOG } from '@ValenceLanding/content/changelog/CHANGELOG';
 import { HERO_STEPS } from './HERO_STEPS';
 import { HomeHero } from './HomeHero';
 
@@ -33,34 +32,18 @@ describe('HomeHero', () => {
     ).toBeInTheDocument();
   });
 
-  it('says what it is, and that it is free, beneath the heading', async () => {
+  it('says what it is beneath the heading', async () => {
     await renderWithRoutes(HomeHero);
 
     expect(
-      screen.getByText(
-        /A self-hosted streaming platform for the whole house\. Free, with no subscription\./u,
-      ),
+      screen.getByText(/A self-hosted streaming platform for the whole house\./u),
     ).toBeInTheDocument();
   });
 
-  it('writes its light out in characters behind the words', async () => {
+  it('stands on the grained tide of light, behind the words', async () => {
     const { container } = await renderWithRoutes(HomeHero);
 
-    expect(container.querySelector('.bg-aurora canvas')).toBeInTheDocument();
-  });
-
-  it('leads to the newest release', async () => {
-    const user = userEvent.setup();
-    const { router } = await renderWithRoutes(HomeHero);
-    const newest = CHANGELOG[0];
-
-    await user.click(
-      screen.getByRole('link', { name: new RegExp(`New\\s*${newest?.version ?? ''}`, 'u') }),
-    );
-
-    await waitFor(() => {
-      expect(router.state.location.pathname).toBe(`/changelog/${newest?.slug ?? ''}`);
-    });
+    expect(container.querySelector('[aria-hidden].-z-10.pointer-events-none')).toBeInTheDocument();
   });
 
   it('takes somebody getting started down to the downloads', async () => {
@@ -101,7 +84,7 @@ describe('HomeHero', () => {
     const user = userEvent.setup();
     const { router } = await renderWithRoutes(HomeHero);
 
-    await user.click(screen.getByRole('button', { name: 'See every feature' }));
+    await user.click(screen.getByRole('button', { name: 'Every feature' }));
 
     await waitFor(() => {
       expect(router.state.location.pathname).toBe('/features');

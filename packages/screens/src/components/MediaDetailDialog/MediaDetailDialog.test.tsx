@@ -411,10 +411,10 @@ describe('MediaDetailDialog', () => {
     expect(screen.getByRole('dialog', { name: 'Arrival' })).toBeInTheDocument();
   });
 
-  it('offers to play in the white button a dialog answers with', () => {
+  it('offers to play in the confirming button a dialog answers with', () => {
     renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
 
-    expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('bg-white');
+    expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('bg-[var(--color-confirm)]');
   });
 
   it('asks for the full-size lettering, so a logo is not stretched soft across the artwork', () => {

@@ -89,7 +89,7 @@ describe('AFeature', () => {
     expect(onMoreInfo).toHaveBeenCalled();
   });
 
-  it('says a few lines about it, with its logo at full height and More info in words', async () => {
+  it('says a few lines about it, with its logo at full height and More info beside Play', async () => {
     const drawn = await render(
       <AFeature
         media={aTitle({ hasLogo: true })}
@@ -106,11 +106,11 @@ describe('AFeature', () => {
     );
 
     expect(await drawn.findByText(ABOUT)).toBeTruthy();
-    expect(drawn.getByText('More info')).toBeTruthy();
+    expect(drawn.getByRole('button', { name: 'More info' })).toBeTruthy();
     expect(theLogo()).toHaveStyle({ height: 76 });
   });
 
-  it('leaves the lines out, shortens its logo and keeps More info to its icon on a narrow card', async () => {
+  it('leaves the lines out and shortens its logo on a narrow card', async () => {
     const onMoreInfo = jest.fn();
     const drawn = await render(
       <AFeature
@@ -137,7 +137,7 @@ describe('AFeature', () => {
     expect(onMoreInfo).toHaveBeenCalled();
   });
 
-  it('folds the lines about it away once they have been read, moving rather than laying out', async () => {
+  it('folds the lines about it away once they have been read', async () => {
     jest.useFakeTimers();
     const timing = jest.spyOn(Animated, 'timing');
     const drawn = await render(

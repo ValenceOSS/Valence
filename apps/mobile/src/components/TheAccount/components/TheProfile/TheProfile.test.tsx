@@ -55,7 +55,7 @@ describe('TheProfile', () => {
 
   it('saves turning the seasonal rows off once somebody presses Save', async () => {
     jest.mocked(saveProfile).mockResolvedValue(true);
-    const drawn = await render(<TheProfile />, { wrapper: CacheScope });
+    const drawn = await render(<TheProfile part="playback" />, { wrapper: CacheScope });
 
     await fireEvent(await drawn.findByLabelText('Seasonal rows'), 'valueChange', false);
     await userEvent.press(drawn.getByText('Save'));
@@ -77,16 +77,16 @@ describe('TheProfile', () => {
 
   it('offers no seasonal rows switch on a server too old to have them', async () => {
     jest.mocked(useServerHas).mockReturnValue(false);
-    const drawn = await render(<TheProfile />, { wrapper: CacheScope });
+    const drawn = await render(<TheProfile part="playback" />, { wrapper: CacheScope });
 
-    await drawn.findByLabelText('Name');
+    await drawn.findByText('While watching');
 
     expect(drawn.queryByLabelText('Seasonal rows')).toBeNull();
   });
 
   it('saves choosing to skip intros once somebody presses Save', async () => {
     jest.mocked(saveProfile).mockResolvedValue(true);
-    const drawn = await render(<TheProfile />, { wrapper: CacheScope });
+    const drawn = await render(<TheProfile part="playback" />, { wrapper: CacheScope });
 
     await fireEvent(await drawn.findByLabelText('Skip intros automatically'), 'valueChange', true);
     await userEvent.press(drawn.getByText('Save'));
@@ -108,9 +108,9 @@ describe('TheProfile', () => {
 
   it('offers no choice about intros on a server too old to keep it', async () => {
     jest.mocked(useServerHas).mockImplementation((feature) => feature !== 'playback.skipsIntros');
-    const drawn = await render(<TheProfile />, { wrapper: CacheScope });
+    const drawn = await render(<TheProfile part="playback" />, { wrapper: CacheScope });
 
-    await drawn.findByLabelText('Name');
+    await drawn.findByText('While watching');
 
     expect(drawn.queryByLabelText('Skip intros automatically')).toBeNull();
   });

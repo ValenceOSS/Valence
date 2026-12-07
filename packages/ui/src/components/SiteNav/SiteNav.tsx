@@ -11,7 +11,6 @@ import {
   ChevronDown as ChevronDownIcon,
   Home as HomeIcon,
   Menu as MenuIcon,
-  Star as StarIcon,
 } from '@keyline-icons/react/fill';
 import { DISCORD_URL } from '@ValenceCore/project/DISCORD_URL';
 import { VALENCE_REPOSITORY_URL } from '@ValenceCore/project/VALENCE_REPOSITORY_URL';
@@ -37,7 +36,12 @@ import type { NavGroup, NavTarget, SiteNavProps } from './SiteNav.types';
 
 const HOME = { site: 'landing', path: '/' } as const satisfies NavTarget;
 
-const SOCIAL_BUTTON = 'hidden items-center gap-2 sm:inline-flex';
+const SOCIAL_BUTTON = 'hidden items-center gap-2 text-[0.9375rem] font-medium sm:inline-flex';
+
+const QUICK_START = { site: 'docs', path: '/start/quick-start' } as const satisfies NavTarget;
+
+const ON_HERO =
+  '[--color-text:var(--color-on-scrim)] [--color-foreground:var(--color-on-scrim)] [--color-text-muted:color-mix(in_oklab,var(--color-on-scrim)_74%,transparent)] [--color-border:color-mix(in_oklab,white_22%,transparent)] [--surface-line:color-mix(in_oklab,white_16%,transparent)] [--surface-hover:color-mix(in_oklab,white_14%,transparent)] [--surface-active:color-mix(in_oklab,white_22%,transparent)]';
 
 const SOCIAL_LINKS = [
   { href: VALENCE_REPOSITORY_URL, mark: 'github', label: 'ui.siteFooter.viewTheSourceOnGitHub' },
@@ -95,7 +99,15 @@ const FADE = { duration: 0.2, ease: 'easeOut' } as const;
  * @param banner - A line across the top of the bar, folded away once the page scrolls.
  * @param dock - What runs across the top of the bar in the row the banner folds out of.
  */
-const SiteNav = ({ here, pathname, InSiteLink, starCount, banner, dock }: SiteNavProps) => {
+const SiteNav = ({
+  here,
+  pathname,
+  InSiteLink,
+  starCount,
+  banner,
+  dock,
+  isOverHero = false,
+}: SiteNavProps) => {
   const isStill = useReducedMotionConfig() === true;
   const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -124,14 +136,16 @@ const SiteNav = ({ here, pathname, InSiteLink, starCount, banner, dock }: SiteNa
       : pathname === destination.to || pathname.startsWith(`${destination.to}/`);
   };
   const groupIsOn = (group: NavGroup) => group.items.some(isOn);
-  const theme = useSiteTheme();
 
   const [activeGroupId, setActiveGroupId] = useState<string | null>(null);
   const [direction, setDirection] = useState(0);
   const [showing, setShowing] = useState(0);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const activeGroup = NAV_GROUPS.find((group) => group.id === activeGroupId) ?? null;
+  const theme = useSiteTheme();
   const isExpanded = activeGroup !== null || isMobileOpen;
+  const onHero =
+    isOverHero && theme === 'dark' && !isScrolled && !isMobileOpen ? ON_HERO : undefined;
 
   const [panelHeight, setPanelHeight] = useState(0);
   const { measureRef: mobileMeasureRef, height: mobileHeight } = useFitHeight();
@@ -325,7 +339,10 @@ const SiteNav = ({ here, pathname, InSiteLink, starCount, banner, dock }: SiteNa
   return (
     <>
       <div aria-hidden className="h-[var(--site-nav,6.5rem)] shrink-0" />
-      <header ref={headerMeasureRef} className="fixed inset-x-0 top-0 z-40 flex flex-col">
+      <header
+        ref={headerMeasureRef}
+        className="fixed end-[var(--page-frame,0px)] start-[var(--page-frame,0px)] top-[var(--page-frame,0px)] z-40 flex flex-col motion-safe:transition-[top,inset-inline-start,inset-inline-end] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]"
+      >
         <AnimatePresence>
           {isExpanded ? (
             <motion.div
@@ -341,17 +358,21 @@ const SiteNav = ({ here, pathname, InSiteLink, starCount, banner, dock }: SiteNa
           ) : null}
         </AnimatePresence>
 
-        <div className="px-2 pt-2 sm:px-3 sm:pt-3">
+        <div
+          className={cn(
+            'w-full border-b transition-[background-color,border-color,backdrop-filter] duration-300 ease-[var(--ease-out)]',
+            isScrolled || isMobileOpen
+              ? 'border-border bg-[color-mix(in_oklab,var(--color-surface)_88%,transparent)] backdrop-blur-md'
+              : 'border-transparent bg-transparent',
+          )}
+        >
           <motion.nav
             aria-label={say('common.valence')}
             onMouseEnter={cancelTimer}
             onMouseLeave={closeSoon}
             onBlur={closeOnBlur}
             className={cn(
-              'relative grid w-full min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 overflow-hidden rounded-[1.25rem] border border-border bg-surface-raised px-2.5 py-2 shadow-[inset_0_1px_0_color-mix(in_oklab,white_6%,transparent)] transition-shadow duration-300 ease-[var(--ease-out)] sm:gap-x-8 sm:rounded-[1.5rem] sm:px-4',
-              isScrolled || isExpanded
-                ? 'shadow-[inset_0_1px_0_color-mix(in_oklab,white_6%,transparent),var(--shadow-cast)]'
-                : '',
+              'relative grid w-full min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 overflow-hidden px-5 py-3 sm:gap-x-10 sm:px-8 lg:px-12',
             )}
           >
             {banner === undefined ? null : (
@@ -364,7 +385,7 @@ const SiteNav = ({ here, pathname, InSiteLink, starCount, banner, dock }: SiteNa
                     setIsReleaseOpen(true);
                   }
                 }}
-                className="col-span-full grid grid-cols-subgrid overflow-hidden"
+                className={cn('col-span-full grid grid-cols-subgrid overflow-hidden', onHero)}
               >
                 {banner}
                 <span aria-hidden className="col-span-full mb-2 mt-1 h-px bg-border/60" />
@@ -377,7 +398,10 @@ const SiteNav = ({ here, pathname, InSiteLink, starCount, banner, dock }: SiteNa
               target={HOME}
               here={here}
               InSiteLink={InSiteLink}
-              className="relative z-10 flex items-baseline gap-[0.25em] justify-self-start rounded-md text-lg no-underline outline-none focus-visible:focus-ring"
+              className={cn(
+                'relative z-10 flex items-baseline gap-[0.25em] justify-self-start rounded-md text-[1.5rem] no-underline outline-none focus-visible:focus-ring',
+                onHero,
+              )}
               onClick={closeAll}
             >
               <motion.span className="flex text-text" {...popArrival(0, isStill)}>
@@ -386,7 +410,7 @@ const SiteNav = ({ here, pathname, InSiteLink, starCount, banner, dock }: SiteNa
               <span className="sr-only">{say('common.valence')}</span>
               <span
                 aria-hidden
-                className="flex whitespace-pre font-extrabold tracking-[-0.045em] text-text"
+                className="flex whitespace-pre font-wordmark font-[800] tracking-[-0.045em] text-text"
               >
                 {[...say('common.valence')].map((letter, at) => (
                   <motion.span
@@ -402,7 +426,10 @@ const SiteNav = ({ here, pathname, InSiteLink, starCount, banner, dock }: SiteNa
 
             <div
               ref={navHighlightRef}
-              className="relative z-10 hidden min-w-0 items-center justify-start gap-1 sm:flex"
+              className={cn(
+                'relative z-10 hidden min-w-0 items-center justify-start gap-1 sm:flex',
+                onHero,
+              )}
               onPointerEnter={() => {
                 isPointerInLinksRef.current = true;
               }}
@@ -433,7 +460,7 @@ const SiteNav = ({ here, pathname, InSiteLink, starCount, banner, dock }: SiteNa
                   }}
                   className={cn(
                     buttonStyles({ variant: 'subtle', size: 'md' }),
-                    'relative z-10 text-[0.9375rem] no-underline',
+                    'relative z-10 text-[0.9375rem] font-medium no-underline',
                     isOn(HOME) ? 'text-text' : 'text-text-muted hover-hover:hover:text-text',
                   )}
                   onClick={closeAll}
@@ -458,7 +485,7 @@ const SiteNav = ({ here, pathname, InSiteLink, starCount, banner, dock }: SiteNa
                       aria-expanded={isActive}
                       aria-controls="site-nav-panel"
                       className={cn(
-                        'relative z-10 gap-1.5 text-[0.9375rem] font-semibold',
+                        'relative z-10 gap-1.5 text-[0.9375rem] font-medium',
                         isActive || groupIsOn(group)
                           ? 'text-text'
                           : 'text-text-muted hover-hover:hover:text-text',
@@ -488,44 +515,61 @@ const SiteNav = ({ here, pathname, InSiteLink, starCount, banner, dock }: SiteNa
               })}
             </div>
 
-            <div className="relative z-10 col-start-3 flex items-center gap-2 justify-self-end">
+            <div
+              className={cn(
+                'relative z-10 col-start-3 flex items-center gap-1 justify-self-end',
+                onHero,
+              )}
+            >
               <motion.span className="flex" {...popArrival(SOCIAL_LEAD - STEP, isStill)}>
                 <ThemeToggle />
               </motion.span>
 
               <motion.span className="hidden sm:flex" {...popArrival(SOCIAL_LEAD, isStill)}>
                 <Button
-                  variant={theme === 'dark' ? 'secondary' : 'confirm'}
-                  size="sm"
+                  variant="ghost"
+                  size="md"
                   label={say('ui.siteFooter.viewTheSourceOnGitHub')}
-                  className={SOCIAL_BUTTON}
+                  className={cn(SOCIAL_BUTTON, 'text-text')}
                   onClick={() => {
                     window.open(VALENCE_REPOSITORY_URL, '_blank', 'noopener,noreferrer');
                   }}
                 >
-                  <BrandGlyph of="github" size={16} />
-                  {starCount === null ? null : (
-                    <>
-                      <Icon of={StarIcon} size={13} />
-                      <span>{STAR_COUNT_FORMAT.format(starCount)}</span>
-                    </>
-                  )}
+                  <BrandGlyph of="github" size={18} />
+                  {starCount === null ? null : <span>{STAR_COUNT_FORMAT.format(starCount)}</span>}
                 </Button>
               </motion.span>
 
               <motion.span className="hidden sm:flex" {...popArrival(SOCIAL_LEAD + STEP, isStill)}>
                 <Button
-                  variant="discord"
-                  size="sm"
+                  variant="ghost"
+                  size="md"
                   label={say('ui.siteFooter.joinTheDiscord')}
-                  className={SOCIAL_BUTTON}
+                  className={cn(SOCIAL_BUTTON, 'text-text')}
                   onClick={() => {
                     window.open(DISCORD_URL, '_blank', 'noopener,noreferrer');
                   }}
                 >
-                  <BrandGlyph of="discord" size={16} />
-                  <span>{say('screens.adminArea.webhookFields.discord')}</span>
+                  {say('screens.adminArea.webhookFields.discord')}
                 </Button>
+              </motion.span>
+
+              <motion.span
+                className="ms-2 hidden sm:flex"
+                {...popArrival(SOCIAL_LEAD + STEP * 2, isStill)}
+              >
+                <NavLink
+                  target={QUICK_START}
+                  here={here}
+                  InSiteLink={InSiteLink}
+                  onClick={closeAll}
+                  className={cn(
+                    buttonStyles({ variant: 'bare', size: 'none' }),
+                    'inline-flex h-9 items-center rounded-[0.625rem] border border-[var(--color-night-edge)] bg-[var(--color-night)] px-4 text-[0.9375rem] font-medium text-[var(--color-on-night)] no-underline shadow-[var(--shadow-lifted)] transition-colors hover:bg-[var(--color-night-hover)]',
+                  )}
+                >
+                  {say('ui.siteFooter.getStarted')}
+                </NavLink>
               </motion.span>
 
               <Button
@@ -557,17 +601,6 @@ const SiteNav = ({ here, pathname, InSiteLink, starCount, banner, dock }: SiteNa
               }}
               className="relative z-10 col-span-full grid grid-cols-subgrid overflow-hidden"
             >
-              <motion.span
-                aria-hidden
-                initial={false}
-                animate={{
-                  opacity: isExpanded ? 1 : 0,
-                  scaleX: isExpanded || isStill ? 1 : 0.96,
-                }}
-                transition={FADE}
-                className="absolute inset-x-0 top-2 h-px bg-border/70"
-              />
-
               <div className="col-start-2 col-end-4 hidden grid-cols-1 sm:grid">
                 <AnimatePresence initial={false} custom={direction}>
                   {activeGroup === null ? null : (

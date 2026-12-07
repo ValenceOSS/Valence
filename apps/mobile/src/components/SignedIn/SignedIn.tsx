@@ -63,6 +63,7 @@ import { TheCalendar } from '@ValenceMobile/components/TheCalendar/TheCalendar';
 import { TheSearch } from '@ValenceMobile/components/TheSearch/TheSearch';
 import { TheTabs } from '@ValenceMobile/components/TheTabs/TheTabs';
 import { UnderThePlayer } from '@ValenceMobile/components/SignedIn/components/UnderThePlayer/UnderThePlayer';
+import { CARDS_ARE_SHEETS } from '@ValenceMobile/components/APageStack/CARDS_ARE_SHEETS';
 import { APageStack } from '@ValenceMobile/components/APageStack/APageStack';
 import { pageToAskAbout } from '@ValenceMobile/components/SignedIn/pageToAskAbout';
 import { useTheProgrammeOfEpisode } from '@ValenceClient/library/useTheProgrammeOfEpisode';
@@ -875,12 +876,13 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
       />
     ) : null;
   const isCovered = covering !== null;
+  const isCoverOverASheet = CARDS_ARE_SHEETS && pages.some(isACard);
 
   const tabbed = (
     <>
       <TheTabs
         tabs={tabs}
-        value={part}
+        value={pages.some((page) => page.kind === 'me') ? 'account' : part}
         onSelect={(id) => {
           if (id === 'account') {
             open({ kind: 'me' });
@@ -924,6 +926,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
           ]}
           onBack={close}
           onStepBack={back}
+          {...(isCoverOverASheet && covering !== null ? { cover: covering } : {})}
         />
         <TheMusicRemote />
         <TheVideoFollower isBusy={isCovered} />
@@ -934,7 +937,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
           onOpen={openWhatIsHeard}
         />
       </View>
-      {covering === null ? null : (
+      {covering === null || isCoverOverASheet ? null : (
         <View style={styles.over} collapsable={false}>
           {covering}
         </View>

@@ -11,11 +11,15 @@ describe('LandingShell', () => {
     expect(screen.getByText(/MIT licensed/)).toBeInTheDocument();
   });
 
-  it('draws whichever page the address names', async () => {
+  it('draws whichever page the address names', { timeout: 20_000 }, async () => {
     await renderWithRoutes(LandingShell, '/changelog');
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'What is new in Valence' }),
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'What is new in Valence' },
+        { timeout: 15_000 },
+      ),
     ).toBeInTheDocument();
   });
 

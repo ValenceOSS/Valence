@@ -5,6 +5,7 @@ type Stat = {
   value: ReactNode;
   detail?: ReactNode;
   fraction?: number;
+  history?: ReactNode;
   info?: ReactNode;
 };
 

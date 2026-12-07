@@ -112,8 +112,8 @@ describe('SplashScreen', () => {
   it('keeps the space before the name inside the box that opens, so a closed name takes no room', () => {
     render(<SplashScreen name="Valence" />);
 
-    expect(nameBox('Valence')).not.toHaveClass('ps-5');
-    expect(screen.getByText('Valence')).toHaveClass('ps-5');
+    expect(nameBox('Valence')).not.toHaveClass('ps-[0.25em]');
+    expect(screen.getByText('Valence')).toHaveClass('ps-[0.25em]');
   });
 
   it('holds up the mark it is given in place of Valence’s', () => {
@@ -122,11 +122,11 @@ describe('SplashScreen', () => {
     expect(screen.getByText('their mark')).toBeInTheDocument();
   });
 
-  it('sets the name in semibold, the weight of the name in the bar', () => {
+  it('sets the name in the wordmark face, as the name in the bar is', () => {
     render(<SplashScreen name="Valence" />);
 
     expect(
-      screen.getAllByText('Valence').some((node) => node.closest('.font-semibold') !== null),
+      screen.getAllByText('Valence').some((node) => node.closest('.font-wordmark') !== null),
     ).toBe(true);
   });
 });

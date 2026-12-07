@@ -21,22 +21,28 @@ import { sendAPhoto } from '@ValenceMobile/platform/sendAPhoto';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { Avatar, ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
 import { say } from '@ValenceI18n/say';
+import type { TheProfileProps } from './TheProfile.types';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+
+const FACE = 120;
 
 const styles = StyleSheet.create({
   asks: { gap: 4 },
   head: { alignItems: 'center', gap: 14 },
+  round: { borderRadius: FACE / 2, height: FACE, overflow: 'hidden', width: FACE },
   row: { gap: 12, padding: 16 },
 });
 
 /**
- * The Edit profile page: the profile's picture, with the editor that changes it, its name, and how
- * playback behaves for it.
+ * One part of the profile: who it is — its picture in a circle, with the editor that changes it,
+ * and its name — or how playback behaves for it.
  *
  * Every change is a draft until Save, as on the web, so nobody sharing the server sees half of one.
  * A photo chosen in the editor is sent before the rest is saved.
+ *
+ * @param part - Which part it shows: who the profile is, or how playback behaves for it.
  */
-const TheProfile = () => {
+const TheProfile = ({ part = 'who' }: TheProfileProps) => {
   const cache = useQueryClient();
   const colours = useTheColours();
   const hasSeasons = useServerHas('library.seasonalFilms') === true;
@@ -134,101 +140,109 @@ const TheProfile = () => {
 
   return (
     <>
-      <View style={styles.head}>
-        <AFace profile={draft} picked={picked} isLarge />
+      {part !== 'who' ? null : (
+        <>
+          <View style={styles.head}>
+            <View style={styles.round}>
+              <AFace profile={draft} picked={picked} side={FACE} />
+            </View>
 
-        <Button
-          tone="quiet"
-          icon={ImagePlus}
-          onPress={() => {
-            setIsEditing(true);
-          }}
-        >
-          {say('phone.theAccount.theProfile.changePicture')}
-        </Button>
-      </View>
-
-      <AGroup title={say('common.name')}>
-        <View style={styles.row}>
-          <TextField
-            label={say('common.name')}
-            value={draft.name}
-            onValueChange={setName}
-            placeholder={say('common.yourName')}
-            isLabelHidden
-          />
-        </View>
-      </AGroup>
-
-      <AGroup title={say('phone.theAccount.theProfile.whileWatching')}>
-        <View style={styles.row}>
-          <View style={styles.asks}>
-            <Words>{say('common.askIfYouAreStillWatching')}</Words>
-            <Words size="small" tone="muted">
-              {say('phone.theAccount.theProfile.afterThisManyEpisodesPlayBy')}
-            </Words>
+            <Button
+              tone="quiet"
+              icon={ImagePlus}
+              onPress={() => {
+                setIsEditing(true);
+              }}
+            >
+              {say('phone.theAccount.theProfile.changePicture')}
+            </Button>
           </View>
 
-          <SegmentedRow
-            label={say('common.askIfYouAreStillWatching')}
-            items={STILL_WATCHING_CHOICES}
-            value={
-              draft.askStillWatchingAfter === STILL_WATCHING_OFF
-                ? 'off'
-                : draft.askStillWatchingAfter.toString()
-            }
-            onSelect={(chosen) => {
-              setAskAfter(chosen === 'off' ? STILL_WATCHING_OFF : Number(chosen));
-            }}
-          />
-        </View>
+          <AGroup title={say('common.name')}>
+            <View style={styles.row}>
+              <TextField
+                label={say('common.name')}
+                value={draft.name}
+                onValueChange={setName}
+                placeholder={say('common.yourName')}
+                isLabelHidden
+              />
+            </View>
+          </AGroup>
+        </>
+      )}
 
-        <View style={styles.row}>
-          <View style={styles.asks}>
-            <Words>{say('screens.accountArea.profileSettings.preferTheBestCopy')}</Words>
-            <Words size="small" tone="muted">
-              {say('screens.accountArea.profileSettings.whereALinkedServerHasABetter')}
-            </Words>
-          </View>
-          <Toggle
-            label={say('screens.accountArea.profileSettings.preferTheBestCopy')}
-            isOn={draft.prefersBestCopy}
-            onToggle={setPrefersBest}
-          />
-        </View>
-
-        {canSkipIntros ? (
+      {part !== 'playback' ? null : (
+        <AGroup title={say('phone.theAccount.theProfile.whileWatching')}>
           <View style={styles.row}>
             <View style={styles.asks}>
-              <Words>{say('screens.accountArea.profileSettings.skipIntrosAutomatically')}</Words>
+              <Words>{say('common.askIfYouAreStillWatching')}</Words>
               <Words size="small" tone="muted">
-                {say('screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro')}
+                {say('phone.theAccount.theProfile.afterThisManyEpisodesPlayBy')}
+              </Words>
+            </View>
+
+            <SegmentedRow
+              label={say('common.askIfYouAreStillWatching')}
+              items={STILL_WATCHING_CHOICES}
+              value={
+                draft.askStillWatchingAfter === STILL_WATCHING_OFF
+                  ? 'off'
+                  : draft.askStillWatchingAfter.toString()
+              }
+              onSelect={(chosen) => {
+                setAskAfter(chosen === 'off' ? STILL_WATCHING_OFF : Number(chosen));
+              }}
+            />
+          </View>
+
+          <View style={styles.row}>
+            <View style={styles.asks}>
+              <Words>{say('screens.accountArea.profileSettings.preferTheBestCopy')}</Words>
+              <Words size="small" tone="muted">
+                {say('screens.accountArea.profileSettings.whereALinkedServerHasABetter')}
               </Words>
             </View>
             <Toggle
-              label={say('screens.accountArea.profileSettings.skipIntrosAutomatically')}
-              isOn={draft.skipsIntros}
-              onToggle={setSkipsIntros}
+              label={say('screens.accountArea.profileSettings.preferTheBestCopy')}
+              isOn={draft.prefersBestCopy}
+              onToggle={setPrefersBest}
             />
           </View>
-        ) : null}
 
-        {hasSeasons ? (
-          <View style={styles.row}>
-            <View style={styles.asks}>
-              <Words>{say('screens.accountArea.profileSettings.seasonalRows')}</Words>
-              <Words size="small" tone="muted">
-                {say('screens.accountArea.profileSettings.showsChristmasFilmsOnTheHomePage')}
-              </Words>
+          {canSkipIntros ? (
+            <View style={styles.row}>
+              <View style={styles.asks}>
+                <Words>{say('screens.accountArea.profileSettings.skipIntrosAutomatically')}</Words>
+                <Words size="small" tone="muted">
+                  {say('screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro')}
+                </Words>
+              </View>
+              <Toggle
+                label={say('screens.accountArea.profileSettings.skipIntrosAutomatically')}
+                isOn={draft.skipsIntros}
+                onToggle={setSkipsIntros}
+              />
             </View>
-            <Toggle
-              label={say('screens.accountArea.profileSettings.seasonalRows')}
-              isOn={draft.showsSeasonalRows}
-              onToggle={setShowsSeasonal}
-            />
-          </View>
-        ) : null}
-      </AGroup>
+          ) : null}
+
+          {hasSeasons ? (
+            <View style={styles.row}>
+              <View style={styles.asks}>
+                <Words>{say('screens.accountArea.profileSettings.seasonalRows')}</Words>
+                <Words size="small" tone="muted">
+                  {say('screens.accountArea.profileSettings.showsChristmasFilmsOnTheHomePage')}
+                </Words>
+              </View>
+              <Toggle
+                label={say('screens.accountArea.profileSettings.seasonalRows')}
+                isOn={draft.showsSeasonalRows}
+                onToggle={setShowsSeasonal}
+              />
+            </View>
+          ) : null}
+        </AGroup>
+      )}
 
       {refusal === null ? null : <Words tone="danger">{refusal}</Words>}
 

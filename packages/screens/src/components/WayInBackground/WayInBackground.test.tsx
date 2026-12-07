@@ -32,4 +32,20 @@ describe('WayInBackground', () => {
 
     expect(container.firstElementChild).toHaveClass('absolute', 'inset-0', 'overflow-hidden');
   });
+
+  it('glows in the most vivid colour of the picture pointed at', () => {
+    const { container } = render(
+      <WayInBackground lights={[{ color: '#808080' }, { color: '#ff0000', weight: 1 }]} />,
+    );
+    const glow = container.querySelector('[style*="--way-in-glow"]');
+
+    expect(glow?.getAttribute('style')).toContain('--way-in-glow: #ff0000');
+  });
+
+  it("glows Valence's own blue where there is no picture to take a colour from", () => {
+    const { container } = render(<WayInBackground />);
+    const glow = container.querySelector('[style*="--way-in-glow"]');
+
+    expect(glow?.getAttribute('style')).toContain('--way-in-glow: var(--color-accent)');
+  });
 });

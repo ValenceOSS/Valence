@@ -14,7 +14,7 @@ import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY
 import { say } from '@ValenceI18n/say';
 import type { WhatsNewCardProps } from './WhatsNewCard.types';
 
-const SHOWN = 6;
+const SHOWN = 10;
 
 const WATCHED_KINDS = new Set(['movies', 'shows', 'anime']);
 
@@ -103,7 +103,7 @@ const WhatsNewCard = ({
         />
       ) : (
         <ScrollFade
-          className="min-h-0 flex-1"
+          className="min-h-[12.5rem] flex-1 basis-0"
           label={say('screens.adminArea.updatesPanel.whatsNew')}
         >
           <ul className="flex flex-col divide-y divide-[var(--surface-line)]">

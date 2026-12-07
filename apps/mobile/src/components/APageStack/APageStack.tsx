@@ -1,15 +1,22 @@
 import { Fragment, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Modal, StyleSheet, View, useWindowDimensions } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import { GestureDetector, GestureStateManager, usePanGesture } from 'react-native-gesture-handler';
+import {
+  GestureDetector,
+  GestureHandlerRootView,
+  GestureStateManager,
+  usePanGesture,
+} from 'react-native-gesture-handler';
 import { ReduceMotion, useSharedValue, withSpring } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ScreenContainer } from 'react-native-screens';
 import { scheduleOnRN } from 'react-native-worklets';
 import { ACardLayer } from '@ValenceMobile/components/APageStack/components/ACardLayer/ACardLayer';
+import { AGrabber } from '@ValenceMobile/components/APageStack/components/AGrabber/AGrabber';
 import { AStackLayer } from '@ValenceMobile/components/APageStack/components/AStackLayer/AStackLayer';
+import { CARDS_ARE_SHEETS } from '@ValenceMobile/components/APageStack/CARDS_ARE_SHEETS';
 import { PLACE } from '@ValenceMobile/components/APageStack/PLACE';
 import { howEachIsKept } from '@ValenceMobile/components/APageStack/howEachIsKept';
 import { stackAfter } from '@ValenceMobile/components/APageStack/stackAfter';
@@ -41,6 +48,8 @@ const MILLISECONDS_A_SECOND = 1000;
 const MOVE = { ...SPRINGS.liquid, overshootClamping: true, reduceMotion: ReduceMotion.Never };
 
 const FROZEN: AKeeping = { activity: 0, isFrozen: true };
+
+const EVERY_WAY_UP = ['portrait', 'landscape-left', 'landscape-right'] as const;
 
 const styles = StyleSheet.create({ whole: { ...StyleSheet.absoluteFill } });
 
@@ -159,6 +168,18 @@ const shareOf = (moved: number, across: number): number => {
 };
 
 /**
+ * The same way of following a finger, under another name, for a second place it is followed.
+ *
+ * @param hands - The way of following it.
+ * @param testID - The name.
+ * @returns It, named.
+ */
+const named = (
+  hands: Parameters<typeof usePanGesture>[0],
+  testID: string,
+): Parameters<typeof usePanGesture>[0] => ({ ...hands, testID });
+
+/**
  * The pages somebody has opened, one over another, moved between as an iPhone moves between them: a
  * page opened slides in from the right while the one beneath it drifts a little left and dims, and
  * going back runs the same the other way. The way back can also be dragged from the left edge, which
@@ -193,8 +214,10 @@ const shareOf = (moved: number, across: number): number => {
  * @param onBack - Told somebody dragged the top page away.
  * @param onStepBack - Told somebody swiped a card back to the one it took the place of, which a card
  *   can be swiped back to only where this is given.
+ * @param cover - What covers everything while it is up, such as a film playing, drawn over a sheet
+ *   where one is open so the sheet does not hide it.
  */
-const APageStack = ({ pages, onBack, onStepBack }: APageStackProps) => {
+const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const isStill = usePrefersStillness();
@@ -270,6 +293,18 @@ const APageStack = ({ pages, onBack, onStepBack }: APageStackProps) => {
 
   const topPlace = top === null ? null : placeOf(top.key);
   const beneathPlace = beneath === null ? null : placeOf(beneath.key);
+  const sheetAt = CARDS_ARE_SHEETS ? pages.findIndex((page) => page.isCard === true) : -1;
+  const sheet = pages[sheetAt] ?? null;
+  const [shownSheet, setShownSheet] = useState<AStackedPage | null>(sheet);
+
+  if (sheet !== null && sheet !== shownSheet) {
+    setShownSheet(sheet);
+  }
+  const beneathTheSheet = CARDS_ARE_SHEETS
+    ? drawn.filter((page, index) => (sheetAt === -1 || index < sheetAt) && page.isCard !== true)
+    : drawn;
+  const overTheSheet = sheet === null ? [] : drawn.slice(sheetAt + 1);
+  const isTopTheSheet = sheet !== null && top?.key === sheet.key;
   const isTopACard = top?.isCard === true;
   const swipedKey = top?.key ?? null;
   const dropsBeneath = isTopACard ? beneathPlace : null;
@@ -283,8 +318,13 @@ const APageStack = ({ pages, onBack, onStepBack }: APageStackProps) => {
         (top.trail?.length ?? 0) > 0 &&
         swap === null)) &&
     top.holdsTheEdge !== true &&
+    !isTopTheSheet &&
     leaving === null;
-  const drops = top !== null && (top.rises === true || top.isCard === true) && leaving === null;
+  const drops =
+    top !== null &&
+    (top.rises === true || top.isCard === true) &&
+    !isTopTheSheet &&
+    leaving === null;
 
   useLayoutEffect(() => {
     canSwipe.set(swipes);
@@ -365,7 +405,7 @@ const APageStack = ({ pages, onBack, onStepBack }: APageStackProps) => {
           hasRisen = true;
           springTo(arriving, PLACE.inPlace, 0, settle);
 
-          if (opened.isCard === true && underPlace !== null) {
+          if (opened.isCard === true && !CARDS_ARE_SHEETS && underPlace !== null) {
             springTo(underPlace, PLACE.under, 0);
           }
         };
@@ -469,7 +509,7 @@ const APageStack = ({ pages, onBack, onStepBack }: APageStackProps) => {
     },
   }));
 
-  const swipeBack = usePanGesture({
+  const swipeBackHands: Parameters<typeof usePanGesture>[0] = {
     testID: 'swipeBack',
     manualActivation: true,
     onTouchesDown: (event) => {
@@ -578,9 +618,9 @@ const APageStack = ({ pages, onBack, onStepBack }: APageStackProps) => {
         }
       });
     },
-  });
+  };
 
-  const dragDown = usePanGesture({
+  const dragDownHands: Parameters<typeof usePanGesture>[0] = {
     testID: 'dragDown',
     manualActivation: true,
     onTouchesDown: (event) => {
@@ -652,7 +692,12 @@ const APageStack = ({ pages, onBack, onStepBack }: APageStackProps) => {
         onBack,
       );
     },
-  });
+  };
+
+  const swipeBack = usePanGesture(swipeBackHands);
+  const swipeBackOverASheet = usePanGesture(named(swipeBackHands, 'swipeBackOverASheet'));
+  const dragDown = usePanGesture(dragDownHands);
+  const dragDownOverASheet = usePanGesture(named(dragDownHands, 'dragDownOverASheet'));
 
   /**
    * Draws a card's pages: the one it shows; the last few it took the place of, kept beneath it so
@@ -663,9 +708,10 @@ const APageStack = ({ pages, onBack, onStepBack }: APageStackProps) => {
    *
    * @param page - The card's page now.
    * @param kept - How the card itself is kept.
+   * @param isInASheet - Whether it is drawn in the phone's own sheet.
    * @returns Its layers.
    */
-  const cardLayers = (page: AStackedPage, kept: AKeeping): ReactNode => {
+  const cardLayers = (page: AStackedPage, kept: AKeeping, isInASheet: boolean): ReactNode => {
     const isSwapping = swap !== null && swap.toKey === page.key;
     const trail = (page.trail ?? [])
       .slice(-KEPT_BENEATH)
@@ -679,8 +725,10 @@ const APageStack = ({ pages, onBack, onStepBack }: APageStackProps) => {
     const stepsBackTo = trail.at(-1)?.key ?? null;
     const isTopCard = topKey === page.key;
 
+    const Holder = isInASheet ? View : ScreenContainer;
+
     return (
-      <ScreenContainer style={styles.whole}>
+      <Holder style={styles.whole}>
         {layers.map((layer) => {
           const isGoing = isSwapping && layer.key === swap.gone.key;
           const isShown = layer.key === page.key;
@@ -721,52 +769,104 @@ const APageStack = ({ pages, onBack, onStepBack }: APageStackProps) => {
               swapping={swapping}
               peeling={peeling}
               insets={cardInsets}
+              isInASheet={isInASheet}
               onAtTop={cardHands.onAtTop}
               pullDown={cardHands.pullDown}
               letGo={cardHands.letGo}
             />
           );
         })}
-      </ScreenContainer>
+      </Holder>
     );
   };
+
+  /**
+   * Draws pages of the stack, one over another.
+   *
+   * @param shown - The pages, bottom first.
+   * @returns Their layers.
+   */
+  const layersOf = (shown: readonly AStackedPage[]): ReactNode =>
+    shown.map((page, index) => {
+      const place = placeOf(page.key);
+      const kept = keeping.get(page.key) ?? FROZEN;
+
+      return place === null ? null : (
+        <AStackLayer
+          key={held.slots.get(page.key) ?? page.key}
+          place={place}
+          keeping={kept}
+          isTop={page.key === topKey}
+          isCard={page.isCard === true}
+          isUnderACard={shown[index + 1]?.isCard === true}
+          isUnderASheet={sheet !== null && shown === beneathTheSheet && index === shown.length - 1}
+          rises={page.rises === true}
+          isStill={isStill}
+          isMoving={page.key === arrivingKey || page.key === leaving?.key}
+          cardTop={Math.max(insets.top, STATUS_BAR_AT_LEAST) + CARD_GAP}
+          width={width}
+          height={height}
+        >
+          {page.isCard === true ? (
+            cardLayers(page, kept, false)
+          ) : (
+            <Fragment key={page.key}>{page.page}</Fragment>
+          )}
+        </AStackLayer>
+      );
+    });
 
   return (
     <GestureDetector gesture={swipeBack}>
       <View style={styles.whole} collapsable={false}>
         <GestureDetector gesture={dragDown}>
           <View style={styles.whole} collapsable={false}>
-            <ScreenContainer style={styles.whole}>
-              {drawn.map((page, index) => {
-                const place = placeOf(page.key);
-                const kept = keeping.get(page.key) ?? FROZEN;
-
-                return place === null ? null : (
-                  <AStackLayer
-                    key={held.slots.get(page.key) ?? page.key}
-                    place={place}
-                    keeping={kept}
-                    isTop={page.key === topKey}
-                    isCard={page.isCard === true}
-                    isUnderACard={drawn[index + 1]?.isCard === true}
-                    rises={page.rises === true}
-                    isStill={isStill}
-                    isMoving={page.key === arrivingKey || page.key === leaving?.key}
-                    cardTop={Math.max(insets.top, STATUS_BAR_AT_LEAST) + CARD_GAP}
-                    width={width}
-                    height={height}
-                  >
-                    {page.isCard === true ? (
-                      cardLayers(page, kept)
-                    ) : (
-                      <Fragment key={page.key}>{page.page}</Fragment>
-                    )}
-                  </AStackLayer>
-                );
-              })}
-            </ScreenContainer>
+            <ScreenContainer style={styles.whole}>{layersOf(beneathTheSheet)}</ScreenContainer>
           </View>
         </GestureDetector>
+        {shownSheet === null ? null : (
+          <Modal
+            visible={sheet !== null}
+            animationType="slide"
+            presentationStyle="pageSheet"
+            allowSwipeDismissal
+            supportedOrientations={EVERY_WAY_UP}
+            onRequestClose={onBack}
+            onDismiss={() => {
+              setShownSheet((was) => (sheet === null ? null : was));
+            }}
+          >
+            <GestureHandlerRootView style={styles.whole}>
+              {cardLayers(shownSheet, keeping.get(shownSheet.key) ?? FROZEN, true)}
+              <AGrabber />
+              {overTheSheet.length === 0 && cover === undefined ? null : (
+                <Modal
+                  visible
+                  transparent
+                  animationType="none"
+                  presentationStyle="overFullScreen"
+                  supportedOrientations={EVERY_WAY_UP}
+                  onRequestClose={onBack}
+                >
+                  <GestureHandlerRootView style={styles.whole}>
+                    <GestureDetector gesture={swipeBackOverASheet}>
+                      <View style={styles.whole} collapsable={false}>
+                        <GestureDetector gesture={dragDownOverASheet}>
+                          <View style={styles.whole} collapsable={false}>
+                            <ScreenContainer style={styles.whole}>
+                              {layersOf(overTheSheet)}
+                            </ScreenContainer>
+                          </View>
+                        </GestureDetector>
+                      </View>
+                    </GestureDetector>
+                    {cover}
+                  </GestureHandlerRootView>
+                </Modal>
+              )}
+            </GestureHandlerRootView>
+          </Modal>
+        )}
       </View>
     </GestureDetector>
   );

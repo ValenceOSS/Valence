@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "2559cffe-4b54-41e1-b0f5-5b2c7210aca1",
+  "id": "31772c89-deec-41b0-ac90-28fc3460eda4",
   "prevId": "ff653a6b-c78f-409a-8f63-bc636fd226d1",
   "tables": {
     "account": {
@@ -1231,48 +1231,6 @@
           "notNull": false,
           "autoincrement": false
         },
-        "subtitle": {
-          "name": "subtitle",
-          "type": "mediumtext",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "publisher": {
-          "name": "publisher",
-          "type": "mediumtext",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "language": {
-          "name": "language",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "keptFields": {
-          "name": "keptFields",
-          "type": "json",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "matchedChapters": {
-          "name": "matchedChapters",
-          "type": "json",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "matchState": {
-          "name": "matchState",
-          "type": "varchar(16)",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
         "isCorrected": {
           "name": "isCorrected",
           "type": "boolean",
@@ -1296,13 +1254,6 @@
           "notNull": true,
           "autoincrement": false,
           "default": "(current_timestamp(3))"
-        },
-        "isAbridged": {
-          "name": "isAbridged",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
         }
       },
       "indexes": {
@@ -11233,6 +11184,20 @@
         "streamedBytesPerSecond": {
           "name": "streamedBytesPerSecond",
           "type": "float",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "mediaUsedBytes": {
+          "name": "mediaUsedBytes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "mediaTotalBytes": {
+          "name": "mediaTotalBytes",
+          "type": "bigint",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false

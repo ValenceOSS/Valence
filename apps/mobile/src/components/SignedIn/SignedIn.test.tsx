@@ -40,6 +40,9 @@ import { aWatchPartyStateWith } from '@ValenceClient/testing/aWatchPartyStateWit
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
 jest.mock('@ValenceClient/session/auth');
+jest.mock('@ValenceMobile/components/APageStack/CARDS_ARE_SHEETS', () => ({
+  CARDS_ARE_SHEETS: false,
+}));
 jest.mock('@ValenceMobile/platform/scanACode', () => ({ scanACode: jest.fn() }));
 jest.mock('@ValenceMobile/push/useNotificationTaps', () => ({ useNotificationTaps: jest.fn() }));
 jest.mock('@ValenceMobile/push/stopWakingThisPhone');

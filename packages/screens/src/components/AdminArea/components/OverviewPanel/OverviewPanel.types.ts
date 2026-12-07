@@ -11,6 +11,7 @@ type OverviewPanelProps = {
   stillReading?: OverviewReading;
   readings: readonly LoadReading[];
   onOpenPanel: (panel: string) => void;
+  onOpenLibrary?: (libraryId: string) => void;
 };
 
 export type { OverviewPanelProps };

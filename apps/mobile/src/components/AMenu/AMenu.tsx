@@ -70,14 +70,17 @@ const AMenu = ({ label, title, items, children }: AMenuProps) => {
 
       <TheMenu
         style={StyleSheet.absoluteFill}
-        items={items.map(({ id, label: says, symbol, isChosen, isDestructive, startsAGroup }) => ({
-          id,
-          label: says,
-          ...(symbol === undefined ? {} : { symbol }),
-          ...(isChosen === undefined ? {} : { isChosen }),
-          ...(isDestructive === undefined ? {} : { isDestructive }),
-          ...(startsAGroup === undefined ? {} : { startsAGroup }),
-        }))}
+        items={items.map(
+          ({ id, label: says, symbol, picture, isChosen, isDestructive, startsAGroup }) => ({
+            id,
+            label: says,
+            ...(symbol === undefined ? {} : { symbol }),
+            ...(picture === undefined ? {} : { picture }),
+            ...(isChosen === undefined ? {} : { isChosen }),
+            ...(isDestructive === undefined ? {} : { isDestructive }),
+            ...(startsAGroup === undefined ? {} : { startsAGroup }),
+          }),
+        )}
         onChoose={({ nativeEvent }) => {
           items.find((item) => item.id === nativeEvent.id)?.onChoose();
         }}

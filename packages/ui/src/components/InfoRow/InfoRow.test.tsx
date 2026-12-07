@@ -17,7 +17,7 @@ describe('InfoRow', () => {
     expect(screen.getByText('Memory').parentElement).toHaveClass('min-h-7');
   });
 
-  it('draws a dotted key before the label where the fact is read off a line on a chart', () => {
+  it('draws a short solid key before the label where the fact is read off a line on a chart', () => {
     render(
       <InfoRow label="Processor" keyClassName="text-accent">
         42%
@@ -26,7 +26,8 @@ describe('InfoRow', () => {
 
     const key = screen.getByText('Processor').querySelector('[aria-hidden]');
 
-    expect(key).toHaveClass('border-dotted', 'text-accent');
+    expect(key).toHaveClass('bg-current', 'rounded-full', 'text-accent');
+    expect(key).not.toHaveClass('border-dotted');
   });
 
   it('draws no key where it is given none', () => {

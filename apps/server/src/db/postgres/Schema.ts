@@ -777,6 +777,8 @@ const resourceSample = pgTable(
     networkReceivedBytesPerSecond: real('networkReceivedBytesPerSecond'),
     networkSentBytesPerSecond: real('networkSentBytesPerSecond'),
     streamedBytesPerSecond: real('streamedBytesPerSecond'),
+    mediaUsedBytes: bigint('mediaUsedBytes', { mode: 'number' }),
+    mediaTotalBytes: bigint('mediaTotalBytes', { mode: 'number' }),
   },
   (table) => [index('resource_sample_at_idx').on(table.atMs)],
 );

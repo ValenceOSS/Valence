@@ -9,6 +9,12 @@
 
 @custom-variant coarse (@media (pointer: coarse));
 
+@property --way-in-glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #315ef1;
+}
+
 @property --color-surface {
   syntax: '<color>';
   inherits: true;
@@ -170,6 +176,22 @@
 }
 
 @font-face {
+  font-family: 'Satoshi';
+  src: url('../fonts/Satoshi-Variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Clash Grotesk';
+  src: url('../fonts/ClashGrotesk-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Valence Playfair';
   src: url('../fonts/letters/PlayfairDisplay.woff2') format('woff2');
   font-weight: 700;
@@ -235,24 +257,36 @@
   );
   --background-image-picker-wheel: conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
 
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --font-body: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --font-display: 'Clash Grotesk', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+
+  --font-wordmark:
+    'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --font-weight-medium: 450;
   --font-weight-semibold: 520;
   --font-weight-bold: 620;
   --font-weight-extrabold: 720;
 
-  --color-surface: oklch(0.985 0.006 170);
-  --color-surface-raised: oklch(0.9555 0.0118 170);
-  --color-border: oklch(0.87 0.016 200);
-  --color-text: oklch(0.3548 0.0401 261);
-  --color-text-muted: oklch(0.49 0.03 252);
-  --color-accent: oklch(0.5635 0.2408 260.8);
-  --color-accent-hover: oklch(0.52 0.2408 260.8);
-  --color-accent-contrast: oklch(0.99 0 0);
+  --color-surface: #f2f2f4;
+  --color-surface-raised: #ffffff;
+  --color-border: #d7d7d9;
+  --color-text: #1e1e20;
+  --color-text-muted: #848486;
+  --color-accent: #315ef1;
+  --color-accent-hover: #2a51d6;
+  --color-accent-contrast: #ffffff;
   --color-on-white: oklch(0.16 0 0);
+  --color-night: #1a1a1a;
+  --color-night-hover: #262626;
+  --color-night-edge: #2e2e2e;
+  --color-on-night: #ebebeb;
+  --color-confirm: #303c51;
+  --color-confirm-hover: #27324a;
+  --color-on-confirm: #ffffff;
   --color-white-hover: oklch(0.9765 0.0054 275);
   --color-plate: oklch(1 0 0);
   --color-highlight: oklch(0.54 0.115 85);
@@ -381,13 +415,19 @@
   :root[data-theme='dark'],
   :root:not([data-theme='light']) {
     @media (prefers-color-scheme: dark) {
-      --color-surface: oklch(0.1638 0 0);
-      --color-surface-raised: oklch(0.19 0 0);
-      --color-border: oklch(0.3 0 0);
-      --color-text: oklch(0.9555 0.0118 170);
-      --color-text-muted: oklch(0.72 0 0);
-      --color-accent: oklch(0.5635 0.2408 260.8);
-      --color-accent-hover: oklch(0.52 0.2408 260.8);
+      --color-surface: #090909;
+      --color-surface-raised: #1a1a1a;
+      --color-border: #272727;
+      --color-text: #ebebeb;
+      --color-text-muted: #737373;
+      --color-accent: #396bff;
+      --color-accent-hover: #2f5fef;
+
+      --color-confirm: #ffffff;
+
+      --color-confirm-hover: var(--color-white-hover);
+
+      --color-on-confirm: var(--color-on-white);
       --color-accent-contrast: oklch(0.99 0 0);
       --color-highlight: oklch(0.8834 0.1013 87);
       --color-highlight-contrast: oklch(0.14 0.012 265);
@@ -409,17 +449,17 @@
       --surface-active: color-mix(in oklab, white 20%, transparent);
       --surface-divider: color-mix(in oklab, white 24%, transparent);
       --card-shell: color-mix(in oklab, white 3%, transparent);
-      --card-face: #18181b;
+      --card-face: #1a1a1a;
       --card-line: transparent;
-      --card-face-line: #2a2a2c;
-      --surface-card-line: #2a2a2c;
-      --card-title: #e2e2e4;
+      --card-face-line: #272727;
+      --surface-card-line: #272727;
+      --card-title: #ebebeb;
       --menu-surface: #232327;
       --menu-line: #36363b;
       --shadow-overlay: 0 2px 8px rgb(0 0 0 / 0.45), 0 20px 48px -16px rgb(0 0 0 / 0.75);
-      --frame-back: #1a1a1d;
-      --frame-panel: #1e1e21;
-      --frame-card: #100f13;
+      --frame-back: #121212;
+      --frame-panel: #1a1a1a;
+      --frame-card: #090909;
       --frame-tint: color-mix(in oklab, white 3%, transparent);
       --mark-on-dark: block;
       --mark-on-light: none;
@@ -433,13 +473,19 @@
   }
 
   :root[data-theme='dark'] {
-    --color-surface: oklch(0.1638 0 0);
-    --color-surface-raised: oklch(0.19 0 0);
-    --color-border: oklch(0.3 0 0);
-    --color-text: oklch(0.9555 0.0118 170);
-    --color-text-muted: oklch(0.72 0 0);
-    --color-accent: oklch(0.5635 0.2408 260.8);
-    --color-accent-hover: oklch(0.52 0.2408 260.8);
+    --color-surface: #090909;
+    --color-surface-raised: #1a1a1a;
+    --color-border: #272727;
+    --color-text: #ebebeb;
+    --color-text-muted: #737373;
+    --color-accent: #396bff;
+    --color-accent-hover: #2f5fef;
+
+    --color-confirm: #ffffff;
+
+    --color-confirm-hover: var(--color-white-hover);
+
+    --color-on-confirm: var(--color-on-white);
     --color-accent-contrast: oklch(0.99 0 0);
     --color-highlight: oklch(0.8834 0.1013 87);
     --color-highlight-contrast: oklch(0.14 0.012 265);
@@ -461,17 +507,17 @@
     --surface-active: color-mix(in oklab, white 20%, transparent);
     --surface-divider: color-mix(in oklab, white 24%, transparent);
     --card-shell: color-mix(in oklab, white 3%, transparent);
-    --card-face: #18181b;
+    --card-face: #1a1a1a;
     --card-line: transparent;
-    --card-face-line: #2a2a2c;
-    --surface-card-line: #2a2a2c;
-    --card-title: #e2e2e4;
+    --card-face-line: #272727;
+    --surface-card-line: #272727;
+    --card-title: #ebebeb;
     --menu-surface: #232327;
     --menu-line: #36363b;
     --shadow-overlay: 0 2px 8px rgb(0 0 0 / 0.45), 0 20px 48px -16px rgb(0 0 0 / 0.75);
-    --frame-back: #1a1a1d;
-    --frame-panel: #1e1e21;
-    --frame-card: #100f13;
+    --frame-back: #121212;
+    --frame-panel: #1a1a1a;
+    --frame-card: #090909;
     --frame-tint: color-mix(in oklab, white 3%, transparent);
     --mark-on-dark: block;
     --mark-on-light: none;
@@ -489,6 +535,11 @@
 }
 
 @layer base {
+  h1,
+  h2 {
+    font-family: var(--font-display);
+  }
+
   p,
   figcaption,
   blockquote,
@@ -1286,4 +1337,20 @@ button:disabled,
     animation: none;
     stroke-dashoffset: 0;
   }
+}
+
+:root[data-theme='dark'] .valence-fades-in-the-dark {
+  mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .valence-fades-in-the-dark {
+    mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+  }
+}
+
+.valence-over-the-picture {
+  --color-confirm: #ffffff;
+  --color-confirm-hover: var(--color-white-hover);
+  --color-on-confirm: var(--color-on-white);
 }

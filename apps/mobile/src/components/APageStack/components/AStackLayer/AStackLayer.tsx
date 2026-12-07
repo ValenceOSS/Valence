@@ -1,6 +1,7 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import Animated, { Extrapolation, interpolate, useAnimatedStyle } from 'react-native-reanimated';
 import { Screen } from 'react-native-screens';
+import { AGrabber } from '@ValenceMobile/components/APageStack/components/AGrabber/AGrabber';
 import { IS_ON_TOP } from '@ValenceMobile/components/APageStack/IS_ON_TOP';
 import { PLACE } from '@ValenceMobile/components/APageStack/PLACE';
 import type { AStackLayerProps } from './AStackLayer.types';
@@ -15,10 +16,6 @@ const UNDER_A_CARD_DIM = 0.4;
 
 const CARD_CORNER = 38;
 
-const GRABBER_WIDE = 56;
-
-const GRABBER_HIGH = 5;
-
 const styles = StyleSheet.create({
   card: {
     borderTopLeftRadius: CARD_CORNER,
@@ -26,15 +23,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   dim: { backgroundColor: '#000000' },
-  grabber: {
-    alignSelf: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.55)',
-    borderRadius: GRABBER_HIGH / 2,
-    height: GRABBER_HIGH,
-    position: 'absolute',
-    top: 6,
-    width: GRABBER_WIDE,
-  },
   underACard: { borderRadius: CARD_CORNER, overflow: 'hidden' },
 });
 
@@ -48,6 +36,8 @@ const styles = StyleSheet.create({
  * @param keeping - Whether it is kept live, on screen, or frozen and off it.
  * @param isTop - Whether it is the page on top, the only one that can be touched or read aloud.
  * @param isUnderACard - Whether a card is laid over it, which shrinks it back rather than sliding it.
+ * @param isUnderASheet - Whether the phone's own sheet is laid over it, which moves it itself, so
+ *   the stack leaves it where it is.
  * @param rises - Whether it comes up from below rather than in from the side.
  * @param isStill - Whether to cross-fade rather than move, for somebody who asked for less motion.
  * @param isMoving - Whether it is arriving or leaving, which Android draws from a texture meanwhile.
@@ -59,6 +49,7 @@ const AStackLayer = ({
   isTop,
   isCard,
   isUnderACard,
+  isUnderASheet = false,
   rises,
   isStill,
   isMoving,
@@ -80,6 +71,10 @@ const AStackLayer = ({
           Extrapolation.CLAMP,
         ),
       };
+    }
+
+    if (isUnderASheet) {
+      return { opacity: 1, transform: [{ translateX: 0 }, { translateY: 0 }, { scale: 1 }] };
     }
 
     if (isUnderACard) {
@@ -125,12 +120,14 @@ const AStackLayer = ({
   });
 
   const dimmed = useAnimatedStyle(() => ({
-    opacity: interpolate(
-      place.get(),
-      [PLACE.under, PLACE.inPlace],
-      [isUnderACard ? UNDER_A_CARD_DIM : UNDER_DIM, 0],
-      Extrapolation.CLAMP,
-    ),
+    opacity: isUnderASheet
+      ? 0
+      : interpolate(
+          place.get(),
+          [PLACE.under, PLACE.inPlace],
+          [isUnderACard ? UNDER_A_CARD_DIM : UNDER_DIM, 0],
+          Extrapolation.CLAMP,
+        ),
   }));
 
   return (
@@ -155,7 +152,7 @@ const AStackLayer = ({
         >
           {children}
 
-          {isCard ? <View pointerEvents="none" style={styles.grabber} /> : null}
+          {isCard ? <AGrabber /> : null}
 
           {isStill ? null : (
             <Animated.View

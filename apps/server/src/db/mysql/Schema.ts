@@ -755,6 +755,8 @@ const resourceSample = mysqlTable(
     networkReceivedBytesPerSecond: float('networkReceivedBytesPerSecond'),
     networkSentBytesPerSecond: float('networkSentBytesPerSecond'),
     streamedBytesPerSecond: float('streamedBytesPerSecond'),
+    mediaUsedBytes: bigint('mediaUsedBytes', { mode: 'number' }),
+    mediaTotalBytes: bigint('mediaTotalBytes', { mode: 'number' }),
   },
   (table) => [index('resource_sample_at_idx').on(table.atMs)],
 );

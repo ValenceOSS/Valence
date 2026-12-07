@@ -1,5 +1,5 @@
 {
-  "id": "4dcc079d-6b7d-4db3-9ca6-42b4b5866a56",
+  "id": "c81a654c-2258-4533-aded-a43c01c5b6b8",
   "prevId": "e97fbd9b-9394-495d-b3e4-51d19a2a7b54",
   "version": "7",
   "dialect": "postgresql",
@@ -1204,42 +1204,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "subtitle": {
-          "name": "subtitle",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "publisher": {
-          "name": "publisher",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "language": {
-          "name": "language",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "keptFields": {
-          "name": "keptFields",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "matchedChapters": {
-          "name": "matchedChapters",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "matchState": {
-          "name": "matchState",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
         "isCorrected": {
           "name": "isCorrected",
           "type": "boolean",
@@ -1260,12 +1224,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
-        },
-        "isAbridged": {
-          "name": "isAbridged",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {
@@ -11825,6 +11783,18 @@
         "streamedBytesPerSecond": {
           "name": "streamedBytesPerSecond",
           "type": "real",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mediaUsedBytes": {
+          "name": "mediaUsedBytes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mediaTotalBytes": {
+          "name": "mediaTotalBytes",
+          "type": "bigint",
           "primaryKey": false,
           "notNull": false
         }

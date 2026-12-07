@@ -8,6 +8,7 @@ type AMenuItem = {
   id: string;
   label: string;
   symbol?: ASymbol;
+  picture?: string;
   isChosen?: boolean;
   isDestructive?: boolean;
   startsAGroup?: boolean;

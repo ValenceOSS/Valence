@@ -22,6 +22,32 @@ describe('MeterTile', () => {
     expect(container.querySelector('span[aria-hidden].flex')).toBeNull();
   });
 
+  it('draws a history in place of the ticks where it is given one', () => {
+    const { container } = render(
+      <MeterTile
+        label="Processor"
+        value="12%"
+        fraction={0.12}
+        history={<span data-testid="history">line</span>}
+      />,
+    );
+
+    expect(screen.getByTestId('history')).toBeInTheDocument();
+    expect(container.querySelector('span[aria-hidden].flex.items-stretch')).toBeNull();
+  });
+
+  it('keeps the history the same width whatever the figure, so it does not move as it changes', () => {
+    render(
+      <MeterTile
+        label="Network"
+        value="1 KB/s"
+        history={<span data-testid="history">line</span>}
+      />,
+    );
+
+    expect(screen.getByTestId('history').parentElement).toHaveClass('w-20', 'shrink-0');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(MeterTile.displayName).toBe('MeterTile');
   });

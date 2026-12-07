@@ -2816,6 +2816,9 @@ const ENGLISH = {
     'Open Valence on your iPhone and sign in to play your music here.',
   'phone.carPlay.useCarPlay.thisServerHasNoMusicLibrary':
     'This server has no music library set up.',
+  'phone.faceChooser.photoOrInitials': 'Photo or initials',
+  'phone.faceChooser.pickYourFace': 'Pick your face',
+  'phone.faceChooser.swipeForAnother': 'Swipe for another look',
   'phone.liveTv.nextChannel': 'Next channel',
   'phone.liveTv.previousChannel': 'Previous channel',
   'phone.makeTheNotificationChannel.fromYourServer': 'From your server',
@@ -2878,6 +2881,7 @@ const ENGLISH = {
   'phone.theAccount.theShares.withdrawTheLinkToTitle': 'Revoke the share link for {title}?',
   'phone.theAccount.theShares.youHaveNotSharedAnythingYet': 'You haven’t shared anything yet.',
   'phone.theAccount.watchingAndSharing': 'Watching and sharing',
+  'phone.theAccount.watchingSince': 'Watching since {when}',
   'phone.theBadges.shortenedForAPhone.atmos': 'Atmos',
   'phone.theBell.notificationsUnreadUnread': 'Notifications, {unread} unread',
   'phone.theDevices.signInATelevision.anotherTelevision': 'Sign in another TV',
@@ -2943,6 +2947,7 @@ const ENGLISH = {
   'phone.theNotifications.nothingNew': 'No new notifications',
   'phone.theNotifications.theyAreGoneForGood': 'They’ll be deleted permanently.',
   'phone.theNowPlayingBar.byArtists': ' · {artists}',
+  'phone.theRequests.showRequestsFrom': 'Show requests from',
   'phone.theSearch.asked.nothingAskedForYet': 'You haven’t requested anything yet.',
   'phone.theSearch.everythingInEveryLibrary': 'Search all libraries.',
   'phone.theSearch.theResults.nothingCalledAskedInTheLibrary':

@@ -12,10 +12,10 @@ const follows = (earlier: Element, later: Element): boolean =>
   (earlier.compareDocumentPosition(later) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
 
 describe('HomePage', () => {
-  it('opens with the hero, its light written out in characters', async () => {
+  it('opens with the hero, on its tide of light', async () => {
     const { container } = await renderWithRoutes(HomePage);
 
-    expect(container.querySelector('.bg-aurora canvas')).toBeInTheDocument();
+    expect(container.querySelector('[aria-hidden].-z-10.pointer-events-none')).toBeInTheDocument();
 
     expect(
       screen.getByRole('heading', { level: 1, name: /Your films, shows, music and books/u }),
@@ -32,14 +32,14 @@ describe('HomePage', () => {
     ).toHaveAttribute('src', '/tour/home.jpg');
   });
 
-  it('runs from the screens it plays on, to every feature group, to the phone and the television', async () => {
+  it('runs from what it is, to what it does, to the phone, to getting started', async () => {
     await renderWithRoutes(HomePage);
 
     const order = [
-      screen.getByRole('region', { name: 'Screens Valence plays on' }),
-      screen.getByRole('region', { name: 'Viewing' }),
+      screen.getByRole('region', { name: 'Valence' }),
+      screen.getByRole('region', { name: 'What Valence does' }),
       screen.getByRole('region', { name: 'Valence on a phone' }),
-      screen.getByRole('region', { name: 'Valence on a television' }),
+      screen.getByRole('region', { name: 'Get started' }),
     ];
 
     order.slice(1).forEach((section, at) => {

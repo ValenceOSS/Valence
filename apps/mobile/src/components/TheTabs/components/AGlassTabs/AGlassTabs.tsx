@@ -1,13 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { BlurView } from 'expo-blur';
 import { GlassTabBar, GlassTabButton } from 'expo-glass-tabs';
 import { setMinimized, useMinimizeState } from 'expo-glass-tabs/build/minimize-context';
-import { AFadedEdge } from '@ValenceMobile/components/AFadedEdge/AFadedEdge';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { ATabFace } from '@ValenceMobile/components/TheTabs/components/ATabFace/ATabFace';
 import { TABS_FOLLOW_SCROLLING } from '@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING';
-import { theColours } from '@ValenceMobile/theme/theColours';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { AGlassTabsProps } from './AGlassTabs.types';
@@ -16,12 +13,7 @@ const EXPANDED_NEAR_THE_TOP = 24;
 
 const TURNS_AFTER = 3;
 
-const BLUR_BLEEDS = 44;
-
-const BLUR_FADES_OVER = 0.8;
-
 const styles = StyleSheet.create({
-  blurs: { bottom: 0, left: 0, position: 'absolute', right: 0 },
   leftOut: { opacity: 0 },
 });
 
@@ -58,9 +50,6 @@ const AGlassTabs = ({
 }: AGlassTabsProps) => {
   const colours = useTheColours();
   const minimized = useMinimizeState();
-  const isDark = colours.surface === theColours.dark.surface;
-  const [barTall, setBarTall] = useState(0);
-  const blurTall = barTall + BLUR_BLEEDS;
   const [lastScrolledTo] = useState(() => new Map([['at', 0]]));
 
   useEffect(() => {
@@ -91,26 +80,6 @@ const AGlassTabs = ({
         {children}
       </TABS_FOLLOW_SCROLLING.Provider>
 
-      {barTall === 0 ? null : (
-        <View pointerEvents="none" style={[styles.blurs, { height: blurTall }]}>
-          <AFadedEdge leading={blurTall * BLUR_FADES_OVER} trailing={0} isUpright>
-            <BlurView
-              tint={isDark ? 'dark' : 'light'}
-              intensity={36}
-              style={StyleSheet.absoluteFill}
-            />
-            <View
-              style={[
-                StyleSheet.absoluteFill,
-                {
-                  experimental_backgroundImage: `linear-gradient(to top, ${withAlpha(colours.surface, 0.7)} 0%, ${withAlpha(colours.surface, 0.3)} 45%, ${withAlpha(colours.surface, 0)} 100%)`,
-                },
-              ]}
-            />
-          </AFadedEdge>
-        </View>
-      )}
-
       <GlassTabBar
         hasEdgeBlur={false}
         onIndexSelected={(index) => {
@@ -124,11 +93,10 @@ const AGlassTabs = ({
           activeTint: colours.text,
           inactiveTint: withAlpha(colours.text, 0.62),
           highlight: withAlpha(colours.text, 0.14),
-          glassTint: withAlpha(colours.surface, 0.55),
+          glassTint: 'transparent',
           solidFallback: withAlpha(colours.surfaceRaised, 0.96),
         }}
         onLayout={({ nativeEvent }) => {
-          setBarTall(nativeEvent.layout.height);
           onMeasure(nativeEvent.layout.height);
         }}
       >

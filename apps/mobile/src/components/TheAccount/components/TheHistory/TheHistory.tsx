@@ -1,47 +1,45 @@
-import { Bin } from '@keyline-icons/react-native';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
 import { useMemo } from 'react';
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, StyleSheet, View } from 'react-native';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { describeReadingPlace } from '@ValenceClient/books/describeReadingPlace';
-import { forgetReading } from '@ValenceClient/books/fetchBooks';
+import { bookCoverUrl, forgetReading } from '@ValenceClient/books/fetchBooks';
 import { describeWhen } from '@ValenceClient/history/describeWhen';
 import { forgetHistory, forgetViewing } from '@ValenceClient/history/fetchHistory';
 import { interleaveHistory } from '@ValenceClient/history/interleaveHistory';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
+import { onThisServer } from '@ValenceMobile/platform/onThisServer';
+import { byMediaId } from '@ValenceClient/playback/watchProgress';
+import { resumeFor } from '@ValenceClient/playback/resumeFor';
+import { AHistoryCard } from '@ValenceMobile/components/TheAccount/components/TheHistory/components/AHistoryCard/AHistoryCard';
+import type { TheHistoryProps } from './TheHistory.types';
 import type { BookReading } from '@ValenceContracts/schemas/Book';
 import { say } from '@ValenceI18n/say';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
-const styles = StyleSheet.create({
-  forget: { padding: 10 },
-  row: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-  },
-  words: { flex: 1, gap: 2 },
-});
+const styles = StyleSheet.create({ cards: { gap: 10 } });
 
 /**
  * What this viewer has watched and read, newest first, as the web's history panel lists it — a page
- * of viewings at a time, with the books read in the same span among them — and a way to forget any
- * one of it or all of it, the last asked first, since it cannot be undone. Forgetting a book takes
- * it off the shelf of what is being read, too.
+ * of viewings at a time, with the books read in the same span among them — each on a card as a
+ * request is, with its poster, how far through it is, and a button to carry on where it was left
+ * or start it again; and a way to forget any one of it or all of it, the last asked first, since it
+ * cannot be undone. Forgetting a book takes it off the shelf of what is being read, too.
+ *
+ * @param onWatch - Told to play something, and from where.
+ * @param onRead - Told to open a book to carry on reading it.
  */
-const TheHistory = () => {
+const TheHistory = ({ onWatch, onRead }: TheHistoryProps) => {
   const cache = useQueryClient();
   const colours = useTheColours();
   const history = useInfiniteQuery(viewingQueries.history());
   const reading = useQuery(bookQueries.reading());
+  const watched = useQuery(viewingQueries.progress());
+  const progress = useMemo(() => byMediaId(watched.data ?? []), [watched.data]);
   const entries = useMemo(
     () =>
       interleaveHistory(history.data?.pages.flat() ?? [], reading.data ?? [], history.hasNextPage),
@@ -94,6 +92,23 @@ const TheHistory = () => {
     );
   };
 
+  /**
+   * Asks before forgetting one thing, since it cannot be undone.
+   *
+   * @param name - What it is.
+   * @param forget - Forgets it.
+   */
+  const askToForget = (name: string, forget: () => void) => {
+    Alert.alert(
+      say('common.forgetTitle', { title: name }),
+      say('phone.theAccount.theHistory.itIsTakenOffYourHistory'),
+      [
+        { text: say('common.keepIt'), style: 'cancel' },
+        { text: say('common.forget'), style: 'destructive', onPress: forget },
+      ],
+    );
+  };
+
   if (history.isPending || reading.isPending) {
     return <ASpinner colour={colours.textMuted} />;
   }
@@ -110,78 +125,76 @@ const TheHistory = () => {
 
   return (
     <>
-      {entries.length === 0 ? null : (
-        <AGroup title={say('common.watchHistory')}>
-          {entries.map((entry) => {
-            const name =
-              entry.kind === 'reading'
-                ? entry.reading.book.title
-                : entry.viewing.seriesTitle === null
-                  ? (entry.viewing.title ?? say('common.something'))
-                  : `${entry.viewing.seriesTitle} — ${entry.viewing.title ?? ''}`;
-            const said =
-              entry.kind === 'reading'
-                ? [
-                    describeWhen(entry.at, now),
-                    entry.reading.isFinished
-                      ? say('common.finished')
-                      : describeReadingPlace(entry.reading),
-                  ]
-                : [
-                    describeWhen(entry.at, now),
-                    say('common.durationWatched', {
-                      duration: formatDuration(entry.viewing.secondsWatched),
-                    }),
-                    entry.viewing.isFinished ? say('common.finished') : null,
-                  ];
+      <View style={styles.cards}>
+        {entries.map((entry) => {
+          if (entry.kind === 'reading') {
+            const { book } = entry.reading;
+            const name = book.title;
 
             return (
-              <View
-                key={entry.kind === 'reading' ? `book-${entry.reading.book.id}` : entry.viewing.id}
-                style={styles.row}
-              >
-                <View style={styles.words}>
-                  <Words lines={2}>{name}</Words>
-                  <Words size="small" tone="muted">
-                    {said.filter((part) => part !== null).join(' · ')}
-                  </Words>
-                </View>
-
-                <Button
-                  tone="bare"
-                  label={say('common.forgetName', { name })}
-                  onPress={() => {
-                    Alert.alert(
-                      say('common.forgetTitle', { title: name }),
-                      say('phone.theAccount.theHistory.itIsTakenOffYourHistory'),
-                      [
-                        { text: say('common.keepIt'), style: 'cancel' },
-                        {
-                          text: say('common.forget'),
-                          style: 'destructive',
-                          onPress: () => {
-                            if (entry.kind === 'reading') {
-                              void forgetABook(entry.reading.book.id);
-
-                              return;
-                            }
-
-                            void forgetViewing(entry.viewing.id).then(reread);
-                          },
-                        },
-                      ],
-                    );
-                  }}
-                >
-                  <View style={styles.forget}>
-                    <Icon of={Bin} size={18} colour={colours.textMuted} />
-                  </View>
-                </Button>
-              </View>
+              <AHistoryCard
+                key={`book-${book.id}`}
+                name={name}
+                under={entry.reading.chapterTitle}
+                said={[
+                  describeWhen(entry.at, now),
+                  entry.reading.isFinished
+                    ? say('common.finished')
+                    : describeReadingPlace(entry.reading),
+                ].join(' · ')}
+                artwork={book.hasCover ? onThisServer(bookCoverUrl(book.id)) : null}
+                fraction={entry.reading.isFinished ? null : entry.reading.fraction}
+                action={say('common.read')}
+                onAction={() => {
+                  onRead(book.id);
+                }}
+                onForget={() => {
+                  askToForget(name, () => {
+                    void forgetABook(book.id);
+                  });
+                }}
+              />
             );
-          })}
-        </AGroup>
-      )}
+          }
+
+          const { viewing } = entry;
+          const name = viewing.seriesTitle ?? viewing.title ?? say('common.something');
+          const kept = progress.get(viewing.mediaItemId);
+          const resumeAt = resumeFor(progress, viewing.mediaItemId);
+
+          return (
+            <AHistoryCard
+              key={viewing.id}
+              name={name}
+              under={viewing.seriesTitle === null ? null : viewing.title}
+              said={[
+                describeWhen(entry.at, now),
+                say('common.durationWatched', {
+                  duration: formatDuration(viewing.secondsWatched),
+                }),
+                viewing.isFinished ? say('common.finished') : null,
+              ]
+                .filter((part) => part !== null)
+                .join(' · ')}
+              artwork={onThisServer(`/api/media/${viewing.mediaItemId}/image/poster`)}
+              fraction={
+                resumeAt === null || kept === undefined
+                  ? null
+                  : kept.positionSeconds / kept.durationSeconds
+              }
+              action={resumeAt === null ? say('common.play') : say('common.resume')}
+              onAction={() => {
+                onWatch(viewing.mediaItemId, resumeAt ?? 0);
+              }}
+              onForget={() => {
+                askToForget(name, () => {
+                  void forgetViewing(viewing.id).then(reread);
+                });
+              }}
+            />
+          );
+        })}
+      </View>
 
       {history.hasNextPage ? (
         <Button

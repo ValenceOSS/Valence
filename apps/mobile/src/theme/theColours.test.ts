@@ -6,8 +6,8 @@ describe('theColours', () => {
   });
 
   it('draws on a dark ground in the dark and a light one in the light', () => {
-    expect(theColours.dark.surface).toBe('#0e0e0e');
-    expect(theColours.light.surface).toBe('#f6fbf9');
+    expect(theColours.dark.surface).toBe('#090909');
+    expect(theColours.light.surface).toBe('#f2f2f4');
   });
 
   it('writes in ink that is not the ground it sits on', () => {
@@ -15,10 +15,10 @@ describe('theColours', () => {
     expect(theColours.light.text).not.toBe(theColours.light.surface);
   });
 
-  it('picks things out in the ink of the page, and cuts them out of it in the ground', () => {
+  it('picks things out in a colour that stands off the ground, with ink that reads on it', () => {
     for (const theme of [theColours.light, theColours.dark]) {
-      expect(theme.accent).toBe(theme.text);
-      expect(theme.accentContrast).toBe(theme.surface);
+      expect(theme.accent).not.toBe(theme.surface);
+      expect(theme.accentContrast).not.toBe(theme.accent);
     }
   });
 });
