@@ -71,11 +71,17 @@ jobs:
       native: ${{ steps.what.outputs.native }}
       expo: ${{ steps.what.outputs.expo }}
     steps:
+      # All of history, to compare the branch with main, but none of the files' contents until they
+      # are checked out, and none of the landing site's pictures at all.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
           filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/apps/landing/public/
 
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
 
@@ -179,9 +185,18 @@ jobs:
     env:
       PACKAGES: ${{ toJSON(matrix.packages) }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Everything but the landing site's pictures, which are three quarters of what a commit weighs
+      # and which nothing here reads. Without the blobs, so only the files checked out are fetched;
+      # a shallow clone would download every one of them first.
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/apps/landing/public/
 
       - uses: ./.github/actions/setup
 
@@ -231,9 +246,7 @@ jobs:
     env:
       VITEST_SHARD: ${{ matrix.shard }}/${{ matrix.of }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *checkout
 
       - uses: ./.github/actions/setup
 
@@ -293,9 +306,7 @@ jobs:
     steps:
       # Nothing here pushes, and cargo runs build scripts from every crate in the workspace, so the
       # token is not left behind in the checkout for them to find.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *checkout
 
       - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
         with:
@@ -335,9 +346,7 @@ jobs:
           - arch: arm64
             runner: windows-11-arm
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *checkout
 
       - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
         with:
@@ -373,9 +382,7 @@ jobs:
     steps:
       # Nothing here pushes, and cargo runs build scripts from every crate it builds, so the token
       # is not left behind in the checkout for them to find.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *checkout
 
       - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
         with:
@@ -412,9 +419,7 @@ jobs:
             app: tv
             tv: '1'
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - *checkout
 
       - uses: ./.github/actions/setup
 
