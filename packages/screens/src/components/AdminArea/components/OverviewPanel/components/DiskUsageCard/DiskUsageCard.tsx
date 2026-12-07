@@ -1,15 +1,10 @@
 import { useState } from 'react';
 import {
-  BookOpen as BookOpenIcon,
-  Headphones as HeadphonesIcon,
   File as FileIcon,
-  Film as FilmIcon,
   HardDrive as HardDriveIcon,
   Layers as LayersIcon,
-  MusicNote as MusicIcon,
-  Sparkles as SparklesIcon,
-  Tv as TvIcon,
 } from '@keyline-icons/react/fill';
+import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
 import { RefreshCw as RefreshIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { DotBar } from '@ValenceUI/DotBar';
@@ -30,24 +25,24 @@ import type { DiskShare } from './diskShares';
 import type { DiskUsageCardProps } from './DiskUsageCard.types';
 
 const COLOURS = {
-  movies: 'var(--color-accent)',
-  shows: 'var(--color-success)',
-  anime: 'var(--color-danger)',
-  music: 'var(--color-highlight)',
-  books: 'var(--color-busy)',
-  audiobooks: 'var(--color-inbound)',
+  movies: LIBRARY_KIND_NAMES.movies.colour,
+  shows: LIBRARY_KIND_NAMES.shows.colour,
+  anime: LIBRARY_KIND_NAMES.anime.colour,
+  music: LIBRARY_KIND_NAMES.music.colour,
+  books: LIBRARY_KIND_NAMES.books.colour,
+  audiobooks: LIBRARY_KIND_NAMES.audiobooks.colour,
   valence: 'var(--color-text)',
   else: 'var(--color-text-muted)',
   free: 'var(--color-border)',
 } as const;
 
 const ICONS = {
-  movies: FilmIcon,
-  shows: TvIcon,
-  anime: SparklesIcon,
-  music: MusicIcon,
-  books: BookOpenIcon,
-  audiobooks: HeadphonesIcon,
+  movies: LIBRARY_KIND_NAMES.movies.icon,
+  shows: LIBRARY_KIND_NAMES.shows.icon,
+  anime: LIBRARY_KIND_NAMES.anime.icon,
+  music: LIBRARY_KIND_NAMES.music.icon,
+  books: LIBRARY_KIND_NAMES.books.icon,
+  audiobooks: LIBRARY_KIND_NAMES.audiobooks.icon,
   valence: LayersIcon,
   else: FileIcon,
   free: HardDriveIcon,

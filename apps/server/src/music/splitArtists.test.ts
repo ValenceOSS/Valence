@@ -41,4 +41,32 @@ describe('splitArtists', () => {
 
     expect(performance.now() - started).toBeLessThan(500);
   });
+
+  it('splits on an ampersand where the library says one is between two artists', () => {
+    expect(splitArtists(['Artist A & Artist B'], 'ampersands')).toEqual(['Artist A', 'Artist B']);
+  });
+
+  it('keeps a comma inside a name unless the library splits on commas too', () => {
+    expect(splitArtists(['Artist A, Artist B & Artist C'], 'ampersands')).toEqual([
+      'Artist A, Artist B',
+      'Artist C',
+    ]);
+    expect(splitArtists(['Artist A, Artist B & Artist C'], 'ampersandsAndCommas')).toEqual([
+      'Artist A',
+      'Artist B',
+      'Artist C',
+    ]);
+  });
+
+  it('leaves an ampersand with no space around it alone, as in a name such as AC&DC', () => {
+    expect(splitArtists(['A&B'], 'ampersands')).toEqual(['A&B']);
+  });
+
+  it('finishes at once on a padded artist when splitting on commas too', () => {
+    const started = performance.now();
+
+    splitArtists([`a${' '.repeat(50_000)},b`, `a${' '.repeat(50_000)}&`], 'ampersandsAndCommas');
+
+    expect(performance.now() - started).toBeLessThan(500);
+  });
 });

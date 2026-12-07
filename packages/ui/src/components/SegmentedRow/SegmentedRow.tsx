@@ -1,5 +1,6 @@
 import { cn } from '@ValenceUI/cn';
 import { Button } from '@ValenceUI/Button';
+import { Icon } from '@ValenceUI/Icon';
 import { SlidingMark } from '@ValenceUI/SlidingMark';
 import { SEGMENTED } from '@ValenceUI/tokens/segmented';
 import type { SegmentedRowProps } from './SegmentedRow.types';
@@ -18,7 +19,8 @@ import type { SegmentedRowProps } from './SegmentedRow.types';
  * @param tone - How the chosen one is lit: inverted where the row is where you are, and tinted
  *   where it is a setting inside a dialog rather than a place to go.
  * @param items - The choices, in the order they should be offered; one marked absent is drawn
- *   fainter, for a choice that can be made but which this server has nothing behind.
+ *   fainter, for a choice that can be made but which this server has nothing behind, and one given an
+ *   icon carries it before its words, coloured as asked, for choices that each have a mark of their own.
  * @param value - Which one is chosen, so the mark can travel to it.
  * @param onSelect - Told which one was pressed.
  * @param fills - Whether the choices share the whole width of the track evenly, for a row that is
@@ -67,6 +69,9 @@ const SegmentedRow = ({
         {item.id === value ? (
           <SlidingMark group={`segmented-${label}`} className={SEGMENTED.tones[tone].mark} />
         ) : null}
+        {item.icon === undefined ? null : (
+          <Icon of={item.icon} size={14} className={cn('relative me-1.5', item.iconClassName)} />
+        )}
         {item.label}
       </Button>
     ))}

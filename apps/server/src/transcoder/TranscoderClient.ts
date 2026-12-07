@@ -63,6 +63,7 @@ const ProbeAudioSchema = z.object({
   title: z.string().nullable().default(null),
   isDefault: z.boolean().default(false),
   isAtmos: z.boolean(),
+  bitrateKbps: z.number().int().nullable().default(null),
 });
 
 const ProbeSubtitleSchema = z.object({

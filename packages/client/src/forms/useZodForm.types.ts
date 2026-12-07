@@ -7,6 +7,7 @@ type ZodFormHelpers<Values extends object> = {
 type TextFieldBinding = {
   value: string;
   onValueChange: (next: string) => void;
+  onBlur: () => void;
   error?: string;
 };
 

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
@@ -14,8 +14,43 @@ const uploadMediaMock = vi.hoisted(() => vi.fn());
 
 const giveUpUploadMock = vi.hoisted(() => vi.fn());
 
+const scans = vi.hoisted(() => {
+  const listeners = new Set<() => void>();
+  let snapshot = {
+    progress: new Map<string, { libraryId: string; kind: string }>(),
+    isScanningAll: false,
+    isResettingAll: false,
+  };
+
+  return {
+    subscribe: (listener: () => void) => {
+      listeners.add(listener);
+
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    getSnapshot: () => snapshot,
+    reading: (libraryId: string | null) => {
+      snapshot = {
+        ...snapshot,
+        progress: new Map(
+          libraryId === null ? [] : [[`${libraryId}:scan`, { libraryId, kind: 'scan' }]],
+        ),
+      };
+      listeners.forEach((listener) => {
+        listener();
+      });
+    },
+  };
+});
+
 vi.mock('@ValenceClient/library/uploadMedia', () => ({ uploadMedia: uploadMediaMock }));
 vi.mock('@ValenceClient/library/giveUpUpload', () => ({ giveUpUpload: giveUpUploadMock }));
+vi.mock('@ValenceScreens/components/AdminArea/scanCoordinator', () => ({
+  subscribe: scans.subscribe,
+  getSnapshot: scans.getSnapshot,
+}));
 
 const FILMS: Library = {
   id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
@@ -48,12 +83,21 @@ const fileAt = (name: string, relativePath = ''): File => {
   return file;
 };
 
+const sizedFileAt = (name: string, bytes: number): File => {
+  const file = new File(['x'.repeat(bytes)], name);
+
+  Object.defineProperty(file, 'webkitRelativePath', { value: '' });
+
+  return file;
+};
+
 beforeEach(() => {
   installPlatform(aFakePlatform());
   giveUpUploadMock.mockReset();
   giveUpUploadMock.mockResolvedValue(undefined);
   uploadMediaMock.mockReset();
   uploadMediaMock.mockResolvedValue({ path: '', bytes: 1 });
+  scans.reading(null);
 });
 
 const draw = (library: Library | null = FILMS) => {
@@ -176,7 +220,7 @@ describe('UploadMediaDialog', () => {
       },
     });
 
-    expect(await screen.findByText('Arrival (2016)/Arrival.mkv')).toBeInTheDocument();
+    expect(await screen.findByTitle('Arrival (2016)/Arrival.mkv')).toHaveTextContent('Arrival.mkv');
     expect(
       screen.getByText('1 file was skipped because this library doesn’t support its type.'),
     ).toBeInTheDocument();
@@ -191,7 +235,59 @@ describe('UploadMediaDialog', () => {
       fileAt('Arrival.mkv', 'Arrival (2016)/Arrival.mkv'),
     ]);
 
-    expect(screen.getByText('Arrival (2016)/Arrival.mkv')).toBeInTheDocument();
+    expect(screen.getByText('Arrival (2016)')).toBeInTheDocument();
+    expect(screen.getByTitle('Arrival (2016)/Arrival.mkv')).toHaveTextContent('Arrival.mkv');
+  });
+
+  it('groups files under the folder they are in, in the order their paths read', async () => {
+    const actor = userEvent.setup();
+
+    draw();
+
+    await actor.upload(screen.getByLabelText(/Choose a folder to upload/), [
+      fileAt('S02E01.mkv', 'Show/Season 2/S02E01.mkv'),
+      fileAt('S01E10.mkv', 'Show/Season 1/S01E10.mkv'),
+      fileAt('S01E02.mkv', 'Show/Season 1/S01E02.mkv'),
+    ]);
+
+    const list = screen.getByRole('list', { name: 'Files to upload' });
+
+    expect(within(list).getByText('Show / Season 1')).toBeInTheDocument();
+    expect(within(list).getByText('Show / Season 2')).toBeInTheDocument();
+    expect(
+      within(list)
+        .getAllByTitle(/\.mkv$/)
+        .map((row) => row.textContent),
+    ).toEqual(['S01E02.mkv', 'S01E10.mkv', 'S02E01.mkv']);
+  });
+
+  it('says how many files are queued and how large they are before anything is sent', async () => {
+    const actor = userEvent.setup();
+
+    draw();
+
+    await actor.upload(screen.getByLabelText(/Choose files to upload/), [
+      fileAt('Arrival.mkv'),
+      fileAt('Dune.mkv'),
+    ]);
+
+    expect(screen.getByText('2 files, 2 B')).toBeInTheDocument();
+    expect(screen.queryByRole('progressbar', { name: 'Uploaded' })).not.toBeInTheDocument();
+  });
+
+  it('names the skipped files where somebody points at the note', async () => {
+    const actor = userEvent.setup({ applyAccept: false });
+
+    draw();
+
+    await actor.upload(screen.getByLabelText(/Choose files to upload/), [
+      fileAt('Arrival.mkv'),
+      fileAt('cover.jpg'),
+    ]);
+    await actor.hover(screen.getByText(/was skipped/));
+
+    expect(await screen.findByText('Skipped files')).toBeInTheDocument();
+    expect(screen.getAllByText('cover.jpg').length).toBeGreaterThan(0);
   });
 
   it('uploads each file to where its path says, then reports the library', async () => {
@@ -305,6 +401,95 @@ describe('UploadMediaDialog', () => {
     await actor.click(screen.getByRole('button', { name: 'Upload' }));
 
     expect(await screen.findByText('Uploading 40%')).toBeInTheDocument();
+  });
+
+  it('pads a single figure so the badge keeps its width as it counts', async () => {
+    const actor = userEvent.setup();
+
+    draw();
+
+    uploadMediaMock.mockImplementationOnce(
+      (_library: string, _path: string, _file: File, { onProgress }: UploadOptions) => {
+        onProgress?.(0.05);
+
+        return new Promise(() => undefined);
+      },
+    );
+
+    await actor.upload(screen.getByLabelText(/Choose files to upload/), [fileAt('Arrival.mkv')]);
+    await actor.click(screen.getByRole('button', { name: 'Upload' }));
+
+    expect(
+      await screen.findAllByText((_, element) => element?.textContent === 'Uploading \u20075%'),
+    ).not.toHaveLength(0);
+  });
+
+  it('measures the whole run in bytes, with a bar under the file being sent', async () => {
+    const actor = userEvent.setup();
+
+    draw();
+
+    uploadMediaMock.mockImplementationOnce(
+      (_library: string, _path: string, _file: File, { onProgress }: UploadOptions) => {
+        onProgress?.(0.5);
+
+        return new Promise(() => undefined);
+      },
+    );
+
+    await actor.upload(screen.getByLabelText(/Choose files to upload/), [
+      sizedFileAt('Arrival.mkv', 4096),
+      sizedFileAt('Dune.mkv', 4096),
+    ]);
+    await actor.click(screen.getByRole('button', { name: 'Upload' }));
+
+    expect(await screen.findByText('Uploading file 1 of 2')).toBeInTheDocument();
+    expect(screen.getByText('2.00 KB of 8.00 KB')).toBeInTheDocument();
+    expect(screen.getByRole('progressbar', { name: 'Uploaded' })).toHaveAttribute(
+      'aria-valuenow',
+      '2048',
+    );
+    expect(screen.getByRole('progressbar', { name: 'Uploading' })).toHaveAttribute(
+      'aria-valuenow',
+      '50',
+    );
+  });
+
+  it('draws one bar, not two, when there is one file', async () => {
+    const actor = userEvent.setup();
+
+    draw();
+
+    uploadMediaMock.mockImplementationOnce(() => new Promise(() => undefined));
+
+    await actor.upload(screen.getByLabelText(/Choose files to upload/), [fileAt('Arrival.mkv')]);
+    await actor.click(screen.getByRole('button', { name: 'Upload' }));
+
+    expect(await screen.findByRole('progressbar', { name: 'Uploaded' })).toBeInTheDocument();
+    expect(screen.getByText('Uploading', { selector: 'span.font-medium' })).toBeInTheDocument();
+    expect(screen.queryByRole('progressbar', { name: 'Uploading' })).not.toBeInTheDocument();
+  });
+
+  it('says the library is being scanned, then that it has been', async () => {
+    const actor = userEvent.setup();
+
+    draw();
+
+    await actor.upload(screen.getByLabelText(/Choose files to upload/), [fileAt('Arrival.mkv')]);
+    await actor.click(screen.getByRole('button', { name: 'Upload' }));
+
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      '1 file uploaded. The library is being scanned.',
+    );
+
+    act(() => {
+      scans.reading(FILMS.id);
+    });
+    act(() => {
+      scans.reading(null);
+    });
+
+    expect(screen.getByRole('status')).toHaveTextContent('1 file uploaded and scanned into Films.');
   });
 
   it('stops part of the way, cancelling the file being sent and sending no more', async () => {

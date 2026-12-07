@@ -1,4 +1,5 @@
 import { compareVersions } from '@ValenceSDK/package/compareVersions';
+import { Tooltip } from '@ValenceUI/Tooltip';
 import { Puzzle as PuzzleIcon } from '@keyline-icons/react/fill';
 import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
@@ -36,9 +37,9 @@ const CatalogueEntryRow = ({ entry, isBusy, onInstall }: CatalogueEntryRowProps)
           {entry.kinds.includes('theme') ? <Badge size="sm">{say('common.theme')}</Badge> : null}
         </div>
 
-        <p className="line-clamp-1 text-xs text-text-muted" title={entry.description}>
-          {entry.description}
-        </p>
+        <Tooltip label={entry.description}>
+          <p className="line-clamp-1 text-xs text-text-muted">{entry.description}</p>
+        </Tooltip>
 
         <p className="flex flex-wrap items-center gap-x-3 text-xs text-text-muted/80">
           <span>{say('common.byAuthor', { author: entry.author })}</span>

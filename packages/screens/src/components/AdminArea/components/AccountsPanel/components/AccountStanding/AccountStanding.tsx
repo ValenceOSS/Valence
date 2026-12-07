@@ -11,7 +11,7 @@ const TONES: Record<AccountStandingKind, BadgeTone> = {
   waiting: 'accent',
   expired: 'warning',
   cannotSignIn: 'warning',
-  active: 'quiet',
+  active: 'success',
 };
 
 /**

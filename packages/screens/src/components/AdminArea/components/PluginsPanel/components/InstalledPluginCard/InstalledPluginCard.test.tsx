@@ -57,6 +57,48 @@ describe('InstalledPluginCard', () => {
     expect(said.onToggle).toHaveBeenCalled();
   });
 
+  it('says a plugin whose work keeps failing is having trouble, naming the latest failure', async () => {
+    const user = userEvent.setup();
+
+    renderInAnAddress(
+      <ul>
+        <InstalledPluginCard
+          plugin={aPlugin({ state: 'idle' })}
+          isBusy={false}
+          trouble="Could not sync a Trakt history"
+          {...handlers()}
+        />
+      </ul>,
+    );
+
+    expect(screen.queryByText('Ready')).not.toBeInTheDocument();
+
+    await user.hover(screen.getByText('Having trouble'));
+
+    expect(await screen.findByText('Could not sync a Trakt history')).toBeInTheDocument();
+  });
+
+  it('opens its own log from its menu', async () => {
+    const user = userEvent.setup();
+    const onOpenLogs = vi.fn();
+
+    renderInAnAddress(
+      <ul>
+        <InstalledPluginCard
+          plugin={aPlugin()}
+          isBusy={false}
+          onOpenLogs={onOpenLogs}
+          {...handlers()}
+        />
+      </ul>,
+    );
+
+    await user.click(screen.getByRole('button', { name: /Actions for/u }));
+    await user.click(await screen.findByRole('menuitem', { name: /View logs/u }));
+
+    expect(onOpenLogs).toHaveBeenCalledOnce();
+  });
+
   it('marks a plugin a trusted key signed, and one being updated', () => {
     renderInAnAddress(
       <ul>
@@ -68,7 +110,7 @@ describe('InstalledPluginCard', () => {
       </ul>,
     );
 
-    expect(screen.getByText('Key you trust')).toBeInTheDocument();
+    expect(screen.getByLabelText('Key you trust')).toBeInTheDocument();
     expect(screen.getByText('Updating')).toBeInTheDocument();
   });
 
@@ -89,7 +131,7 @@ describe('InstalledPluginCard', () => {
       </ul>,
     );
 
-    expect(screen.getByText('Not signed')).toBeInTheDocument();
+    expect(screen.getByLabelText('Not signed')).toBeInTheDocument();
     expect(screen.getByText('Failed')).toBeInTheDocument();
     expect(screen.getByText('It ran out of memory.')).toBeInTheDocument();
     expect(document.querySelector('img')).toBeNull();

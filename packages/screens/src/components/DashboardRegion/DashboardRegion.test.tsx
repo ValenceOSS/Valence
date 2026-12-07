@@ -27,4 +27,14 @@ describe('DashboardRegion', () => {
 
     expect(onAction).toHaveBeenCalledOnce();
   });
+
+  it('holds what it shows to its row where asked, rather than letting it stretch the row', () => {
+    render(
+      <DashboardRegion title="Recent warnings" fitsItsRow>
+        <p>A warning</p>
+      </DashboardRegion>,
+    );
+
+    expect(screen.getByText('A warning').parentElement).toHaveClass('lg:absolute', 'lg:inset-0');
+  });
 });

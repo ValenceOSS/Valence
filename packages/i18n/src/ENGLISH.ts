@@ -3629,8 +3629,7 @@ const ENGLISH = {
     'Enter a name for this library.',
   'screens.addLibraryDialog.validateAddLibraryForm.enterThePathToThisLibrary':
     'Enter the path to this library on the server running Valence.',
-  'screens.addLibraryDialog.validateAddLibraryForm.sayWhatKindOfLibraryThis':
-    'Choose a library type.',
+  'screens.addLibraryDialog.validateAddLibraryForm.sayWhatKindOfLibraryThis': 'Enter a media type.',
   'screens.addToCollectionDialog.addTitleToACollection': 'Add {title} to a collection',
   'screens.addToCollectionDialog.alreadyInIt': 'Already added',
   'screens.addToCollectionDialog.readingTheCollections': 'Loading collections',
@@ -3780,6 +3779,8 @@ const ENGLISH = {
   'screens.admin.reasonNames.videoResolutionAboveLimit':
     'The picture is larger than the device allows',
   'screens.admin.reasonNames.videoRotationNotSupported': 'The device can’t turn the video',
+  'screens.admin.sendWithProgress.theConnectionDropped': 'The connection dropped.',
+  'screens.admin.sendWithProgress.theUploadWasStopped': 'The upload was stopped.',
   'screens.admin.wordsOfOrigin.downloadedVia': 'Downloaded · {client}',
   'screens.admin.wordsOfOrigin.fetchedByAConnectedApp': 'Fetched by a connected app',
   'screens.admin.wordsOfOrigin.fetchedByApp': 'Fetched by {app}',
@@ -3850,6 +3851,7 @@ const ENGLISH = {
   'screens.adminArea.accountsPanel.leaveItEmptyForNoAddress':
     'Leave empty for an account without an email address.',
   'screens.adminArea.accountsPanel.letNameSeeName2': 'Give {name} access to {name2}',
+  'screens.adminArea.accountsPanel.listeningNow': 'Listening now',
   'screens.adminArea.accountsPanel.nameGoesAndSoDoesEvery':
     'Deletes {name}, every profile on the account and their watch history. Their API keys and share links are revoked immediately, so anything using them stops working. Shared playlists are kept and marked as belonging to a deleted profile. No media is removed from the library. This can’t be undone.',
   'screens.adminArea.accountsPanel.nameWillBeSignedOutAnd':
@@ -3857,7 +3859,9 @@ const ENGLISH = {
   'screens.adminArea.accountsPanel.newPassword': 'New password',
   'screens.adminArea.accountsPanel.nobodyHasAnAccountYet': 'There are no accounts yet.',
   'screens.adminArea.accountsPanel.noRoles': 'No roles',
+  'screens.adminArea.accountsPanel.onlineNow': 'Online now',
   'screens.adminArea.accountsPanel.passwordReset': 'Password reset.',
+  'screens.adminArea.accountsPanel.readingNow': 'Reading now',
   'screens.adminArea.accountsPanel.readingTheAccounts': 'Loading accounts',
   'screens.adminArea.accountsPanel.resetPassword': 'Reset password',
   'screens.adminArea.accountsPanel.resetThisAccountsPassword': 'Reset this account’s password?',
@@ -3873,6 +3877,7 @@ const ENGLISH = {
   'screens.adminArea.accountsPanel.theyCanReachNothingAtAll':
     'This account can’t access any library, so it will look broken rather than restricted.',
   'screens.adminArea.accountsPanel.waitingForSetupCount': 'Waiting for setup ({count})',
+  'screens.adminArea.accountsPanel.watchingNow': 'Watching now',
   'screens.adminArea.accountsPanel.whatTheyMaySeeAndHow':
     'Which libraries they can access and the maximum age rating. Everything is allowed until you change it.',
   'screens.adminArea.accountsPanel.whatToChangeAboutThisAccount': 'Account settings',
@@ -3901,6 +3906,20 @@ const ENGLISH = {
   'screens.adminArea.activityPanel.showAsATable': 'Show as a table',
   'screens.adminArea.activityPanel.showAsCards': 'Show as cards',
   'screens.adminArea.activityPanel.showSessionsAs': 'Show sessions as',
+  'screens.adminArea.addLibraryDialog.aboutAnime':
+    'Anime series, kept apart from your other shows.',
+  'screens.adminArea.addLibraryDialog.aboutAudiobooks':
+    'Books to listen to, with their chapters and narrators.',
+  'screens.adminArea.addLibraryDialog.aboutBooks': 'Ebooks, comics and PDFs to read.',
+  'screens.adminArea.addLibraryDialog.aboutCustom':
+    'A type of your own, such as documentaries, read like one of the others.',
+  'screens.adminArea.addLibraryDialog.aboutManga':
+    'Manga, read right to left, with chapter names looked up online.',
+  'screens.adminArea.addLibraryDialog.aboutMovies':
+    'Films, matched on TMDB, with their versions and collections.',
+  'screens.adminArea.addLibraryDialog.aboutMusic': 'Albums and songs, read from their tags.',
+  'screens.adminArea.addLibraryDialog.aboutShows':
+    'Series with seasons and episodes, matched on TMDB.',
   'screens.adminArea.addLibraryDialog.aFolderOnTheMachineRunning':
     'A folder on the server running Valence, not on your device.',
   'screens.adminArea.addLibraryDialog.browse': 'Browse',
@@ -3908,14 +3927,11 @@ const ENGLISH = {
   'screens.adminArea.addLibraryDialog.documentaries': 'Documentaries',
   'screens.adminArea.addLibraryDialog.path': 'Path',
   'screens.adminArea.addLibraryDialog.readsLike': 'Based on',
-  'screens.adminArea.addLibraryDialog.readsLikeKINDLABELS': 'Based on {KIND_LABELS}',
   'screens.adminArea.addLibraryDialog.theLibraryCouldNotBeAdded':
     'Couldn’t add the library. Try again.',
   'screens.adminArea.addLibraryDialog.type': 'Type',
-  'screens.adminArea.addLibraryDialog.typeName': 'Type name',
-  'screens.adminArea.addLibraryDialog.whatThisLibraryHoldsWhichDecides':
-    'The type of media in this library, which sets how it’s scanned and labelled.',
-  'screens.adminArea.addLibraryDialog.whatToCallThisKindOf': 'The name for this type of library.',
+  'screens.adminArea.addLibraryDialog.typeName': 'Media type',
+  'screens.adminArea.addLibraryDialog.whatToAdd': 'Which type of library to add',
   'screens.adminArea.addLibraryDialog.whichOfTheBuiltInKinds': 'The built-in type it’s scanned as.',
   'screens.adminArea.addTagsDialog.count.addTagsToTitles.one': 'Add tags to {count} title',
   'screens.adminArea.addTagsDialog.count.addTagsToTitles.other': 'Add tags to {count} titles',
@@ -4037,24 +4053,36 @@ const ENGLISH = {
   'screens.adminArea.alertsPanel.unreadableLibraries': 'Unreadable libraries',
   'screens.adminArea.alertsPanel.unscannedLibraries': 'Unscanned libraries',
   'screens.adminArea.alertsPanel.unsupportedFFmpeg': 'Unsupported FFmpeg',
+  'screens.adminArea.announcementCard.addALink': 'Add a link',
   'screens.adminArea.announcementCard.announcementCouldNotBeChanged':
     'The announcement could not be changed.',
   'screens.adminArea.announcementCard.announcementPosted': 'Announcement posted.',
   'screens.adminArea.announcementCard.announcementTakenDown': 'Announcement taken down.',
+  'screens.adminArea.announcementCard.bulletedList': 'Bulleted list',
+  'screens.adminArea.announcementCard.code': 'Code',
+  'screens.adminArea.announcementCard.forADay': 'For a day',
+  'screens.adminArea.announcementCard.forAnHour': 'For an hour',
+  'screens.adminArea.announcementCard.forAWeek': 'For a week',
+  'screens.adminArea.announcementCard.formatting': 'Formatting',
   'screens.adminArea.announcementCard.howSerious': 'How serious it is',
+  'screens.adminArea.announcementCard.italic': 'Italic',
   'screens.adminArea.announcementCard.messageDetail':
     'Shown at the top of every page. Posting replaces the one up now.',
   'screens.adminArea.announcementCard.news': 'News',
   'screens.adminArea.announcementCard.post': 'Post',
   'screens.adminArea.announcementCard.postIt': 'Post it',
+  'screens.adminArea.announcementCard.quote': 'Quote',
   'screens.adminArea.announcementCard.replacesAnyUpNow':
     'Posting a new one replaces any that is up now.',
   'screens.adminArea.announcementCard.serverRestarting': 'Server restarting at 10pm',
   'screens.adminArea.announcementCard.shownOverEveryPage':
     'Shown over every page on every device, the player included, until it ends, is taken down, or somebody puts it away on their own device.',
   'screens.adminArea.announcementCard.showsFor': 'Shows for',
+  'screens.adminArea.announcementCard.spoiler': 'Spoiler',
   'screens.adminArea.announcementCard.staysUpFor': 'Stays up for',
+  'screens.adminArea.announcementCard.strikethrough': 'Strikethrough',
   'screens.adminArea.announcementCard.takeItDown': 'Take it down',
+  'screens.adminArea.announcementCard.underline': 'Underline',
   'screens.adminArea.announcementCard.untilTakenDown': 'Until taken down',
   'screens.adminArea.announcementCard.upNow': 'Up now',
   'screens.adminArea.announcementCard.urgent': 'Urgent',
@@ -4962,7 +4990,10 @@ const ENGLISH = {
   'screens.adminArea.fileDetails.count.folders.other': '{count} folders',
   'screens.adminArea.fileDetails.count.selected.one': '{count} chosen',
   'screens.adminArea.fileDetails.count.selected.other': '{count} chosen',
+  'screens.adminArea.fileDetails.hardLink': 'Hard link',
   'screens.adminArea.fileDetails.resizeTheDetails': 'Resize the details',
+  'screens.adminArea.fileDetails.sharesItsSpaceWithAnotherCopy':
+    'Shares its space with another copy',
   'screens.adminArea.fileDetails.together': 'Together',
   'screens.adminArea.filesPanel.changed': 'Changed',
   'screens.adminArea.filesPanel.chooseEverythingHere': 'Choose everything here',
@@ -4997,6 +5028,19 @@ const ENGLISH = {
     'Deletes the folder and everything in it from disk, then rescans the library to remove its contents. This can’t be undone.',
   'screens.adminArea.filesPanel.thisFolderIsEmpty': 'This folder is empty.',
   'screens.adminArea.filesPanel.uploadHere': 'Upload here',
+  'screens.adminArea.fileStreams.audioNumbered': 'Audio {number}',
+  'screens.adminArea.fileStreams.bitDepth': 'Bit depth',
+  'screens.adminArea.fileStreams.bits': '{bits}-bit',
+  'screens.adminArea.fileStreams.codecAtBits': '{codec} · {bits}-bit',
+  'screens.adminArea.fileStreams.discAndTrack': 'Disc {disc}, track {track}',
+  'screens.adminArea.fileStreams.forced': 'Forced',
+  'screens.adminArea.fileStreams.framesASecond': '{rate} fps',
+  'screens.adminArea.fileStreams.kilohertz': '{rate} kHz',
+  'screens.adminArea.fileStreams.narrator': 'Narrator',
+  'screens.adminArea.fileStreams.rangeWithFallback': '{range}, with {base} as a fallback',
+  'screens.adminArea.fileStreams.sampleRate': 'Sample rate',
+  'screens.adminArea.fileStreams.seriesAndPosition': '{series}, book {position}',
+  'screens.adminArea.fileStreams.widthByHeight': '{width}×{height}',
   'screens.adminArea.findAndReplace.find': 'Find',
   'screens.adminArea.findAndReplace.findAndReplace': 'Find and replace',
   'screens.adminArea.findAndReplace.inAListOnlyWholeWords':
@@ -5280,13 +5324,14 @@ const ENGLISH = {
     '{path} is included again. The next scan adds it back.',
   'screens.adminArea.leftOutList.whatIsLeftOutCouldNot':
     'Couldn’t load this library’s excluded files and folders.',
+  'screens.adminArea.librariesPanel.count.audiobooks.one': '{count} audiobook',
+  'screens.adminArea.librariesPanel.count.audiobooks.other': '{count} audiobooks',
   'screens.adminArea.librariesPanel.deleteLibrary': 'Delete library',
   'screens.adminArea.librariesPanel.deleteThisLibrary': 'Delete this library?',
   'screens.adminArea.librariesPanel.everyFileIsProbedAgainRather':
     'Every file is analysed again, not just the ones that changed. Nothing is deleted, but on a large library this can take a long time and keep the server busy.',
   'screens.adminArea.librariesPanel.everyItemInEveryLibraryWill':
     'Deletes every item in every library, then scans and adds them again from scratch. Watch progress and marked intros for those items are deleted too. This can’t be undone.',
-  'screens.adminArea.librariesPanel.idle': 'Idle',
   'screens.adminArea.librariesPanel.lastRead': 'Last scanned',
   'screens.adminArea.librariesPanel.libraryActions': 'Library actions',
   'screens.adminArea.librariesPanel.libraryRoots': 'Library roots',
@@ -5311,14 +5356,17 @@ const ENGLISH = {
     "Hides this library's titles from home rows, search and browsing until somebody unlocks it with the password or PIN, on that device, for a while.",
   'screens.adminArea.libraryLockRow.locked': 'Library locked.',
   'screens.adminArea.libraryLockRow.lockIt': 'Lock it',
-  'screens.adminArea.libraryLockRow.locksAgainAfter': 'Locks again after (minutes)',
+  'screens.adminArea.libraryLockRow.locksAgainAfter': 'Locks again after',
   'screens.adminArea.libraryLockRow.newSecret': 'New password or PIN',
+  'screens.adminArea.libraryLockRow.setALock': 'Set a lock',
   'screens.adminArea.libraryLockRow.takeTheLockAway': 'Take the lock away',
   'screens.adminArea.libraryLockRow.unlockedForGood': 'Lock taken away.',
   'screens.adminArea.libraryPicker.chosenOfCount': '{chosen} of {count} chosen',
   'screens.adminArea.libraryPicker.selectAll': 'Select all',
   'screens.adminArea.librarySettingsDialog.aFolderOfItsOwnFor':
     'A separate folder for downloaded requests, if you want them kept apart. Otherwise, the library’s own folder is used.',
+  'screens.adminArea.librarySettingsDialog.alsoAmpersands': 'Also ampersands',
+  'screens.adminArea.librarySettingsDialog.alsoAmpersandsAndCommas': 'Also ampersands and commas',
   'screens.adminArea.librarySettingsDialog.animeLibrariesKeepJapaneseAnimation':
     'Anime libraries keep Japanese animation apart from other series. They don’t hand requests to Sonarr yet.',
   'screens.adminArea.librarySettingsDialog.askMe': 'Ask me',
@@ -5346,10 +5394,18 @@ const ENGLISH = {
     'Keep the profile asked first',
   'screens.adminArea.librarySettingsDialog.kindSearchesDownloadsAndImports':
     '{kind} searches, downloads and imports it.',
+  'screens.adminArea.librarySettingsDialog.looksForCoversAndPhotos':
+    'Looks up album covers and artist photos on the web when your files and folders don’t have them. Turn it off to keep only your own artwork. Music videos and lyrics are still looked up.',
+  'screens.adminArea.librarySettingsDialog.lookUpArtworkOnline': 'Look up artwork online',
+  'screens.adminArea.librarySettingsDialog.measureLoudness': 'Measure loudness',
+  'screens.adminArea.librarySettingsDialog.measuresSongsWithoutReplayGain':
+    'Measures how loud each song without ReplayGain tags is, so playback can keep the volume level between songs. It runs in the background and can take a while on a large library.',
   'screens.adminArea.librarySettingsDialog.metadataLanguage': 'Metadata language',
   'screens.adminArea.librarySettingsDialog.metadataProfile': 'Metadata profile',
+  'screens.adminArea.librarySettingsDialog.namesEachSeriesByItsOriginal':
+    'Names each series by the title it was released under, such as a Japanese series by its Japanese name rather than its English one, from the next scan or refresh.',
   'screens.adminArea.librarySettingsDialog.namesEachTitleByItsOriginal':
-    'Names each film and show by the title it was released under, such as a Japanese film by its Japanese name, from the next scan or refresh.',
+    'Names each film by the title it was released under, such as a Japanese film by its Japanese name, from the next scan or refresh.',
   'screens.adminArea.librarySettingsDialog.oneAtATime': 'One at a time',
   'screens.adminArea.librarySettingsDialog.previewsAndPlaybackPreferThisLanguage':
     'Previews and playback use this audio language when a file has it. Files without a matching track use their own default.',
@@ -5366,6 +5422,10 @@ const ENGLISH = {
   'screens.adminArea.librarySettingsDialog.rootFolder': 'Root folder',
   'screens.adminArea.librarySettingsDialog.savedTheSettingsOfName': 'Saved settings for {name}.',
   'screens.adminArea.librarySettingsDialog.searchAsSoonAsItIsAdded': 'Search as soon as it’s added',
+  'screens.adminArea.librarySettingsDialog.semicolonsAndSlashes': 'Semicolons and slashes',
+  'screens.adminArea.librarySettingsDialog.splitArtistsOn': 'Split artists on',
+  'screens.adminArea.librarySettingsDialog.splitsArtistsDetail':
+    'How a tag naming several artists is read. Semicolons, slashes and “feat.” always separate them. Ampersands and commas are kept by default, since some acts have one in their name. Changing this reads the whole library again.',
   'screens.adminArea.librarySettingsDialog.switchToTheHigherProfile':
     'Switch to the higher profile',
   'screens.adminArea.librarySettingsDialog.takesRequests': 'Accept requests',
@@ -6153,6 +6213,10 @@ const ENGLISH = {
   'screens.adminArea.preTranscodingCard.whenItRunsAbout':
     'Quiet hours are in the {timezone} time zone used by scheduled jobs. Any copy still being made stops when they end.',
   'screens.adminArea.processor': 'CPU',
+  'screens.adminArea.profileEditor.aboutMusicProfile':
+    'Judges album releases by their format, such as FLAC or MP3 320.',
+  'screens.adminArea.profileEditor.aboutVideoProfile':
+    'Judges film and series releases by their source and resolution, such as Blu-ray 1080p.',
   'screens.adminArea.profileEditor.addProfile': 'Add profile',
   'screens.adminArea.profileEditor.alwaysUseThisProfile': 'Always use this profile',
   'screens.adminArea.profileEditor.animeSpeech': 'Speech',
@@ -6165,9 +6229,9 @@ const ENGLISH = {
   'screens.adminArea.profileEditor.eachOneAReleaseHasAdds':
     'Each one a release contains adds to its score. Separate them with commas; a word between slashes, such as /hdr10\\+?/, is a regular expression.',
   'screens.adminArea.profileEditor.everyFilmAndSeriesRequestUsesThis':
-    'Every film and series request uses this profile. Only one video profile can do this.',
+    'Every film and series request uses this profile.',
   'screens.adminArea.profileEditor.everyMusicRequestUsesThis':
-    'Every music request uses this profile. Only one music profile can do this.',
+    'Every music request uses this profile.',
   'screens.adminArea.profileEditor.everyReleaseASearchFindsIs':
     'Every release a search finds is checked against a profile: releases that break its rules are rejected, and the rest are ranked by how well they match.',
   'screens.adminArea.profileEditor.for': 'For',
@@ -6187,11 +6251,14 @@ const ENGLISH = {
     'Leave off to let people choose a quality themselves.',
   'screens.adminArea.profileEditor.matching': 'Matching',
   'screens.adminArea.profileEditor.musicRequestsThatChooseNoQuality':
-    "Music requests that don't choose a quality use this profile, unless their library has one of its own. Only one music profile can do this.",
+    "Music requests that don't choose a quality use this profile, unless their library has one of its own.",
+  'screens.adminArea.profileEditor.nameHasThisNow':
+    '{name} has this now. Switching it on here moves it from {name}.',
   'screens.adminArea.profileEditor.onceItCanBeBoughtOrStreamed':
     'Once a film can be bought or streamed at home, so recordings made in a cinema aren’t downloaded.',
   'screens.adminArea.profileEditor.onceItIsOutOnBluRayOrDvd':
     'Once a film is out on Blu-ray or DVD, usually weeks after it can be streamed.',
+  'screens.adminArea.profileEditor.onlySomeRolesAndPeople': 'Only some roles and people',
   'screens.adminArea.profileEditor.preferredLanguage': 'Preferred language',
   'screens.adminArea.profileEditor.preferredWords': 'Preferred words',
   'screens.adminArea.profileEditor.prefersReleasesThatSayTheyAre':
@@ -6216,8 +6283,9 @@ const ENGLISH = {
   'screens.adminArea.profileEditor.useTheLibrarysLanguage': 'Use the library’s language',
   'screens.adminArea.profileEditor.useWhenNoQualityIsChosen': 'Use when no quality is chosen',
   'screens.adminArea.profileEditor.videoRequestsThatChooseNoQuality':
-    "Film and series requests that don't choose a quality use this profile, unless their library has one of its own. Only one video profile can do this.",
+    "Film and series requests that don't choose a quality use this profile, unless their library has one of its own.",
   'screens.adminArea.profileEditor.whatItTakes': 'Allowed qualities',
+  'screens.adminArea.profileEditor.whatToAdd': 'Which kind of profile to add',
   'screens.adminArea.profileEditor.whichLibrariesOfferThisProfileWhen':
     'Which libraries offer this profile when someone makes a request. Select none to offer it for all of them.',
   'screens.adminArea.profileEditor.whichPartOfTheProfileTo': 'Which part of the profile to edit',
@@ -7335,6 +7403,8 @@ const ENGLISH = {
   'screens.adminArea.updatesPanel.whatsNew': 'What’s new',
   'screens.adminArea.updatesPanel.whetherAnUpdateIsOutCouldNotBeRead':
     'Whether an update is out could not be read.',
+  'screens.adminArea.uploadMediaDialog.andCountMoreFiles.one': 'And {count} more file',
+  'screens.adminArea.uploadMediaDialog.andCountMoreFiles.other': 'And {count} more files',
   'screens.adminArea.uploadMediaDialog.chooseAFolder': 'Choose a folder',
   'screens.adminArea.uploadMediaDialog.chooseAFolderToUpload': 'Choose a folder to upload',
   'screens.adminArea.uploadMediaDialog.chooseFilesToUpload': 'Choose files to upload',
@@ -7342,6 +7412,12 @@ const ENGLISH = {
     'Couldn’t upload {count} file.',
   'screens.adminArea.uploadMediaDialog.countFilesCouldNotBeUploaded.other':
     'Couldn’t upload {count} files.',
+  'screens.adminArea.uploadMediaDialog.countFilesOfSize.one': '{count} file, {size}',
+  'screens.adminArea.uploadMediaDialog.countFilesOfSize.other': '{count} files, {size}',
+  'screens.adminArea.uploadMediaDialog.countFilesUploadedAndScannedIntoName.one':
+    '{count} file uploaded and scanned into {name}.',
+  'screens.adminArea.uploadMediaDialog.countFilesUploadedAndScannedIntoName.other':
+    '{count} files uploaded and scanned into {name}.',
   'screens.adminArea.uploadMediaDialog.countFilesUploadedTheLibraryIsBeingScanned.one':
     '{count} file uploaded. The library is being scanned.',
   'screens.adminArea.uploadMediaDialog.countFilesUploadedTheLibraryIsBeingScanned.other':
@@ -7364,6 +7440,8 @@ const ENGLISH = {
     'One upload didn’t finish. Choose the same file again to resume it.',
   'screens.adminArea.uploadMediaDialog.orPressToChooseFiles': 'or press to choose files',
   'screens.adminArea.uploadMediaDialog.saidPressUploadToCarryOn': '{said} Select Upload to resume.',
+  'screens.adminArea.uploadMediaDialog.skippedFiles': 'Skipped files',
+  'screens.adminArea.uploadMediaDialog.speedAndTimeLeft': '{speed}/s · {timeLeft}',
   'screens.adminArea.uploadMediaDialog.theFileCouldNotBeUploaded': 'Couldn’t upload the file.',
   'screens.adminArea.uploadMediaDialog.thisLibraryTakesExtensions':
     'This library accepts {extensions}',
@@ -7373,7 +7451,11 @@ const ENGLISH = {
     'Uploaded {count} file to {name}.',
   'screens.adminArea.uploadMediaDialog.uploadedCountFilesToName.other':
     'Uploaded {count} files to {name}.',
+  'screens.adminArea.uploadMediaDialog.uploadedDoneOfCount.one': 'Uploaded {done} of {count} file',
+  'screens.adminArea.uploadMediaDialog.uploadedDoneOfCount.other':
+    'Uploaded {done} of {count} files',
   'screens.adminArea.uploadMediaDialog.uploading': 'Uploading',
+  'screens.adminArea.uploadMediaDialog.uploadingFileAtOfCount': 'Uploading file {at} of {count}',
   'screens.adminArea.uploadMediaDialog.uploadingPercent': 'Uploading {percent}%',
   'screens.adminArea.uploadMediaDialog.uploadsLeftUnfinished.one':
     '{count} upload didn’t finish. Choose the same file again to resume it.',
@@ -7572,6 +7654,7 @@ const ENGLISH = {
   'screens.adminPage.valenceVersion': 'Valence {version}',
   'screens.albumTracks.discNumber': 'Disc {number}',
   'screens.announcementBanner.announcement': 'Announcement',
+  'screens.announcementNotice.showLess': 'Show less',
   'screens.apiKeyPanel.aKeyLetsSomethingThatIs':
     'A key lets something other than a browser act as you, such as a script, a dashboard or an assistant. It can do anything you can do, and nothing more.',
   'screens.apiKeyPanel.anythingUsingNameStops':
@@ -8375,6 +8458,7 @@ const ENGLISH = {
   'screens.importWizard.whoComesAcross': 'Users to import',
   'screens.indexerDialog.definitionSettingsFields.keptTypeANewOneTo':
     'Saved. Enter a new value to replace it, or leave this empty to keep it.',
+  'screens.indexerDialog.definitionSettingsFields.saved': 'Saved',
   'screens.indexerDialog.readIndexerForm.aRatioIsANumberFrom': 'Enter a ratio from 0 to 1000.',
   'screens.indexerDialog.readIndexerForm.giveTheIndexerAName': 'Give the indexer a name.',
   'screens.indexerDialog.readIndexerForm.seedTimeIsAWholeNumber':
@@ -9029,6 +9113,7 @@ const ENGLISH = {
     'Open Valence on your Apple TV and sign in with your account to see it here.',
   'screens.pluginsPanel.catalogueEntryRow.installed': 'Installed',
   'screens.pluginsPanel.catalogueEntryRow.needsANewerValence': 'Needs a newer Valence',
+  'screens.pluginsPanel.installedPluginCard.havingTrouble': 'Having trouble',
   'screens.pluginsPanel.installedPluginCard.itStoppedWorking': 'Plugin stopped working',
   'screens.pluginsPanel.installedPluginCard.ready': 'Ready',
   'screens.pluginsPanel.installedPluginCard.updateToUpdateAvailable': 'Update to {updateAvailable}',
@@ -9155,17 +9240,16 @@ const ENGLISH = {
   'screens.profileEditor.customFormats.value': 'Value',
   'screens.profileEditor.customFormats.videoCodec': 'Video codec',
   'screens.profileEditor.customFormats.wordsHint': 'Atmos, or /pattern/',
-  'screens.profileEditor.describeSizeAnHour.megabytesMBAnHour': '{megabytes} MB an hour',
-  'screens.profileEditor.describeSizeAnHour.valueGBAnHour': '{value} GB an hour',
   'screens.profileEditor.qualitySizes.allowAQualityToSetItsSize':
     'Allow a quality to set its size limits.',
-  'screens.profileEditor.qualitySizes.atLeastValue': 'At least {value}',
+  'screens.profileEditor.qualitySizes.gigabytesAnHour': 'GB/h',
+  'screens.profileEditor.qualitySizes.largest': 'Largest',
   'screens.profileEditor.qualitySizes.largestForName': 'Largest for {name}',
-  'screens.profileEditor.qualitySizes.minToMax': '{min} to {max}',
-  'screens.profileEditor.qualitySizes.noMoreThanMaxMb': 'No more than {maxMb}',
+  'screens.profileEditor.qualitySizes.megabytesAnHour': 'MB/h',
   'screens.profileEditor.qualitySizes.sizesForEachQuality': 'Sizes for each quality',
-  'screens.profileEditor.qualitySizes.sizesForName': 'Sizes for {name}',
+  'screens.profileEditor.qualitySizes.smallest': 'Smallest',
   'screens.profileEditor.qualitySizes.smallestForName': 'Smallest for {name}',
+  'screens.profileEditor.qualitySizes.unitForLabel': 'Unit for {label}',
   'screens.profileEditor.qualitySizes.useTRaSHsRecommendedSizes': 'Use TRaSH’s recommended sizes',
   'screens.profileEditor.readProfileForm.allowAtLeastOneFormat': 'Allow at least one format.',
   'screens.profileEditor.readProfileForm.allowAtLeastOneQuality': 'Allow at least one quality.',

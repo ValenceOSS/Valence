@@ -60,6 +60,8 @@ import { DiscordIdSchema } from '@ValenceContracts/schemas/Account';
 import { DEFAULT_SETUP_LINK_LIFETIME } from '@ValenceContracts/schemas/SetupLink';
 import type { IssuedSetupLink } from '@ValenceContracts/schemas/SetupLink';
 import { accountStandingOf } from './accountStandingOf';
+import { whatAccountsAreDoing } from './whatAccountsAreDoing';
+import type { Doing } from './whatAccountsAreDoing';
 import { AccountStanding } from './components/AccountStanding/AccountStanding';
 import { AddAccountDialog } from './components/AddAccountDialog/AddAccountDialog';
 import { BanDialog } from './components/BanDialog/BanDialog';
@@ -96,6 +98,13 @@ const SHOWINGS: readonly Showing[] = ['everyone', 'waiting', 'banned'];
 const SKELETON_ROWS = 4;
 
 const NO_LINKS: ReadonlyMap<string, IssuedSetupLink> = new Map();
+
+const DOING_WORDS: Readonly<Record<Doing, () => string>> = {
+  watching: () => say('screens.adminArea.accountsPanel.watchingNow'),
+  listening: () => say('screens.adminArea.accountsPanel.listeningNow'),
+  reading: () => say('screens.adminArea.accountsPanel.readingNow'),
+  online: () => say('screens.adminArea.accountsPanel.onlineNow'),
+};
 
 /**
  * Which part of the list an account belongs in, beyond everyone.
@@ -658,6 +667,8 @@ const AccountsPanel = () => {
     [accounts],
   );
 
+  const sessions = useQuery(adminQueries.sessions());
+  const doing = useMemo(() => whatAccountsAreDoing(sessions.data ?? []), [sessions.data]);
   const columns = useMemo<DataTableColumn<Account>[]>(
     () => [
       {
@@ -675,7 +686,15 @@ const AccountsPanel = () => {
               openEditor(row.original.id);
             }}
           >
-            <AccountFace account={row.original} />
+            <span className="relative flex shrink-0">
+              <AccountFace account={row.original} />
+              {doing.has(row.original.id) ? (
+                <span
+                  aria-hidden
+                  className="absolute -end-0.5 -bottom-0.5 size-3 rounded-full bg-success ring-2 ring-[var(--card-face)]"
+                />
+              ) : null}
+            </span>
 
             <span className="flex min-w-0 flex-col">
               <span className="truncate font-medium text-text">{row.original.name}</span>
@@ -724,23 +743,29 @@ const AccountsPanel = () => {
         id: 'signedIn',
         header: say('screens.adminArea.accountsPanel.lastSignedIn'),
         accessorFn: (account) => account.lastSignedInAt ?? '',
-        cell: ({ row }) => (
-          <span
-            className="text-xs text-text-muted"
-            title={
-              row.original.lastSignedInAt === null
-                ? undefined
-                : new Date(row.original.lastSignedInAt).toLocaleString(undefined, {
-                    dateStyle: 'medium',
-                    timeStyle: 'short',
-                  })
-            }
-          >
-            {row.original.lastSignedInAt === null
-              ? say('common.never')
-              : describeSince(row.original.lastSignedInAt, now)}
-          </span>
-        ),
+        cell: ({ row }) => {
+          const isDoing = doing.get(row.original.id);
+
+          return isDoing !== undefined ? (
+            <span className="text-xs font-medium text-success">{DOING_WORDS[isDoing]()}</span>
+          ) : (
+            <span
+              className="text-xs text-text-muted"
+              title={
+                row.original.lastSignedInAt === null
+                  ? undefined
+                  : new Date(row.original.lastSignedInAt).toLocaleString(undefined, {
+                      dateStyle: 'medium',
+                      timeStyle: 'short',
+                    })
+              }
+            >
+              {row.original.lastSignedInAt === null
+                ? say('common.never')
+                : describeSince(row.original.lastSignedInAt, now)}
+            </span>
+          );
+        },
       },
       {
         id: 'act',
@@ -893,6 +918,7 @@ const AccountsPanel = () => {
     ],
     [
       act,
+      doing,
       everyonesRoles,
       mayManageAccounts,
       roleColours,
@@ -1089,7 +1115,7 @@ const AccountsPanel = () => {
               columns={columns}
               rows={shown}
               getRowId={(account) => account.id}
-              pageSize={10}
+              pageSize={25}
               height="fills"
               emptyMessage={say('common.nobodyHereMatchesThat')}
             />

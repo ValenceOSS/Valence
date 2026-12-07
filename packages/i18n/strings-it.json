@@ -14666,7 +14666,7 @@
   {
     "handler": "screens.addLibraryDialog.validateAddLibraryForm.sayWhatKindOfLibraryThis",
     "text": "Scegli un tipo di libreria.",
-    "context": "Shown in the add library dialog (from `validateAddLibraryForm`)."
+    "context": "The error under the media type field when a custom library is added without one, in the admin area."
   },
   {
     "handler": "screens.addToCollectionDialog.addTitleToACollection",
@@ -15349,6 +15349,16 @@
     "context": "Why a play could not be sent to a device as the file lies, in the admin area's statistics."
   },
   {
+    "handler": "screens.admin.sendWithProgress.theConnectionDropped",
+    "text": "The connection dropped.",
+    "context": "Why a file being uploaded to the server stopped, shown beside the file in the admin area's upload dialog."
+  },
+  {
+    "handler": "screens.admin.sendWithProgress.theUploadWasStopped",
+    "text": "The upload was stopped.",
+    "context": "Why a file being uploaded to the server stopped when the person pressed Stop, in the admin area's upload dialog."
+  },
+  {
     "handler": "screens.admin.wordsOfOrigin.downloadedVia",
     "text": "Scaricato · {client}",
     "context": "A quiet badge in the admin's Media saying where a library file came from: a request downloaded it, and it no longer shares its data with the download. {client} is the download client, such as SABnzbd."
@@ -15629,6 +15639,11 @@
     "context": "Shown in the accounts panel in the admin area. {name} is filled in by the app; {name2} is filled in by the app."
   },
   {
+    "handler": "screens.adminArea.accountsPanel.listeningNow",
+    "text": "Listening now",
+    "context": "Shown in place of when somebody last signed in, on the accounts page of the admin area, while they are on the server right now."
+  },
+  {
     "handler": "screens.adminArea.accountsPanel.nameGoesAndSoDoesEvery",
     "text": "Elimina {name}, ogni profilo dell’account e la loro cronologia di visione. Le sue chiavi API e i suoi link di condivisione vengono revocati subito, quindi ciò che li usa smette di funzionare. Le playlist condivise vengono conservate e segnate come appartenenti a un account eliminato.",
     "context": "Shown in the accounts panel in the admin area. {name} is filled in by the app."
@@ -15654,9 +15669,19 @@
     "context": "Text shown in the accounts panel in the admin area."
   },
   {
+    "handler": "screens.adminArea.accountsPanel.onlineNow",
+    "text": "Online now",
+    "context": "Shown in place of when somebody last signed in, on the accounts page of the admin area, while they are on the server right now."
+  },
+  {
     "handler": "screens.adminArea.accountsPanel.passwordReset",
     "text": "Password reimpostata.",
     "context": "A short message shown once something is done in the accounts panel in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.accountsPanel.readingNow",
+    "text": "Reading now",
+    "context": "Shown in place of when somebody last signed in, on the accounts page of the admin area, while they are on the server right now."
   },
   {
     "handler": "screens.adminArea.accountsPanel.readingTheAccounts",
@@ -15722,6 +15747,11 @@
     "handler": "screens.adminArea.accountsPanel.waitingForSetupCount",
     "text": "In attesa di configurazione ({count})",
     "context": "A choice in the filter above the accounts list, showing accounts that have not been set up yet, including those whose link ran out. {count} is how many there are."
+  },
+  {
+    "handler": "screens.adminArea.accountsPanel.watchingNow",
+    "text": "Watching now",
+    "context": "Shown in place of when somebody last signed in, on the accounts page of the admin area, while they are on the server right now."
   },
   {
     "handler": "screens.adminArea.accountsPanel.whatTheyMaySeeAndHow",
@@ -15829,6 +15859,46 @@
     "context": "Read out for the pair of buttons on the admin sessions panel that switch between a table and cards."
   },
   {
+    "handler": "screens.adminArea.addLibraryDialog.aboutAnime",
+    "text": "Anime series, kept apart from your other shows.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
+    "handler": "screens.adminArea.addLibraryDialog.aboutAudiobooks",
+    "text": "Books to listen to, with their chapters and narrators.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
+    "handler": "screens.adminArea.addLibraryDialog.aboutBooks",
+    "text": "Ebooks, comics and PDFs to read.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
+    "handler": "screens.adminArea.addLibraryDialog.aboutCustom",
+    "text": "A type of your own, such as documentaries, read like one of the others.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
+    "handler": "screens.adminArea.addLibraryDialog.aboutManga",
+    "text": "Manga, read right to left, with chapter names looked up online.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
+    "handler": "screens.adminArea.addLibraryDialog.aboutMovies",
+    "text": "Films, matched on TMDB, with their versions and collections.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
+    "handler": "screens.adminArea.addLibraryDialog.aboutMusic",
+    "text": "Albums and songs, read from their tags.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
+    "handler": "screens.adminArea.addLibraryDialog.aboutShows",
+    "text": "Series with seasons and episodes, matched on TMDB.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
     "handler": "screens.adminArea.addLibraryDialog.aFolderOnTheMachineRunning",
     "text": "Una cartella sul server che esegue Valence, non sul tuo dispositivo.",
     "context": "The description of a text field in the add library dialog in the admin area."
@@ -15859,11 +15929,6 @@
     "context": "The label of a form field in the add library dialog in the admin area."
   },
   {
-    "handler": "screens.adminArea.addLibraryDialog.readsLikeKINDLABELS",
-    "text": "Basato su {KIND_LABELS}",
-    "context": "The label of a button in the add library dialog in the admin area. {KIND_LABELS} is filled in by the app."
-  },
-  {
     "handler": "screens.adminArea.addLibraryDialog.theLibraryCouldNotBeAdded",
     "text": "Impossibile aggiungere la libreria. Riprova.",
     "context": "Shown in the add library dialog in the admin area."
@@ -15876,17 +15941,12 @@
   {
     "handler": "screens.adminArea.addLibraryDialog.typeName",
     "text": "Scrivi il nome del tipo",
-    "context": "The label of a text field in the add library dialog in the admin area."
+    "context": "The label for the name of a custom type of library, such as Documentaries, shown in place of the built-in type's name, when adding a library in the admin area."
   },
   {
-    "handler": "screens.adminArea.addLibraryDialog.whatThisLibraryHoldsWhichDecides",
-    "text": "Il tipo di contenuto in questa libreria, che stabilisce come viene analizzata ed etichettata.",
-    "context": "The description of a form field in the add library dialog in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.addLibraryDialog.whatToCallThisKindOf",
-    "text": "Il nome per questo tipo di libreria.",
-    "context": "The description of a text field in the add library dialog in the admin area."
+    "handler": "screens.adminArea.addLibraryDialog.whatToAdd",
+    "text": "Which type of library to add",
+    "context": "The accessible name of the list of library types shown first when adding a library in the admin area."
   },
   {
     "handler": "screens.adminArea.addLibraryDialog.whichOfTheBuiltInKinds",
@@ -16349,6 +16409,11 @@
     "context": "An alert's name on the alerts page in the admin area."
   },
   {
+    "handler": "screens.adminArea.announcementCard.addALink",
+    "text": "Add a link",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
+  },
+  {
     "handler": "screens.adminArea.announcementCard.announcementCouldNotBeChanged",
     "text": "Impossibile modificare l’annuncio.",
     "context": "The announcement an administrator posts for everybody, from the admin area. Shown when posting or removing it failed."
@@ -16364,9 +16429,44 @@
     "context": "The announcement an administrator posts for everybody, from the admin area. Shown once it is removed."
   },
   {
+    "handler": "screens.adminArea.announcementCard.bulletedList",
+    "text": "Bulleted list",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
+  },
+  {
+    "handler": "screens.adminArea.announcementCard.code",
+    "text": "Code",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
+  },
+  {
+    "handler": "screens.adminArea.announcementCard.forADay",
+    "text": "For a day",
+    "context": "A choice in the dropdown for how long an announcement stays up, in the admin area; it reads on its own with no label beside it."
+  },
+  {
+    "handler": "screens.adminArea.announcementCard.forAnHour",
+    "text": "For an hour",
+    "context": "A choice in the dropdown for how long an announcement stays up, in the admin area; it reads on its own with no label beside it."
+  },
+  {
+    "handler": "screens.adminArea.announcementCard.forAWeek",
+    "text": "For a week",
+    "context": "A choice in the dropdown for how long an announcement stays up, in the admin area; it reads on its own with no label beside it."
+  },
+  {
+    "handler": "screens.adminArea.announcementCard.formatting",
+    "text": "Formatting",
+    "context": "Read out for the formatting toolbar above an announcement’s message in the admin area."
+  },
+  {
     "handler": "screens.adminArea.announcementCard.howSerious",
     "text": "Quanto è grave",
     "context": "The announcement an administrator posts for everybody, from the admin area. The label of the choice of severity."
+  },
+  {
+    "handler": "screens.adminArea.announcementCard.italic",
+    "text": "Italic",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
   },
   {
     "handler": "screens.adminArea.announcementCard.messageDetail",
@@ -16389,6 +16489,11 @@
     "context": "The announcement an administrator posts for everybody, from the admin area. The button that puts it up."
   },
   {
+    "handler": "screens.adminArea.announcementCard.quote",
+    "text": "Quote",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
+  },
+  {
     "handler": "screens.adminArea.announcementCard.replacesAnyUpNow",
     "text": "Pubblicarne uno nuovo sostituisce quello attualmente visibile.",
     "context": "The announcement an administrator posts for everybody, from the admin area. Beneath the field."
@@ -16409,14 +16514,29 @@
     "context": "A setting: how long the announcement shows."
   },
   {
+    "handler": "screens.adminArea.announcementCard.spoiler",
+    "text": "Spoiler",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
+  },
+  {
     "handler": "screens.adminArea.announcementCard.staysUpFor",
     "text": "Resta visibile per",
     "context": "The announcement an administrator posts for everybody, from the admin area. The label of the choice of how long it stays up."
   },
   {
+    "handler": "screens.adminArea.announcementCard.strikethrough",
+    "text": "Strikethrough",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
+  },
+  {
     "handler": "screens.adminArea.announcementCard.takeItDown",
     "text": "Rimuovilo",
     "context": "The announcement an administrator posts for everybody, from the admin area. The button that removes it."
+  },
+  {
+    "handler": "screens.adminArea.announcementCard.underline",
+    "text": "Underline",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
   },
   {
     "handler": "screens.adminArea.announcementCard.untilTakenDown",
@@ -19794,9 +19914,19 @@
     "context": "In the side of the admin’s file manager that says what is chosen. How many files and folders are chosen."
   },
   {
+    "handler": "screens.adminArea.fileDetails.hardLink",
+    "text": "Hard link",
+    "context": "The label for whether a file’s data is shared with another path on the disk, such as a download still seeding, in the details of a file in the admin area’s file manager."
+  },
+  {
     "handler": "screens.adminArea.fileDetails.resizeTheDetails",
     "text": "Ridimensiona i dettagli",
     "context": "In the side of the admin’s file manager that says what is chosen. Read out for the edge that is dragged to make the side wider or narrower."
+  },
+  {
+    "handler": "screens.adminArea.fileDetails.sharesItsSpaceWithAnotherCopy",
+    "text": "Shares its space with another copy",
+    "context": "Says a file is hard-linked: the same data sits at another path, so it takes no extra space and deleting one copy frees nothing until both are gone, in the details of a file in the admin area’s file manager."
   },
   {
     "handler": "screens.adminArea.fileDetails.together",
@@ -19947,6 +20077,71 @@
     "handler": "screens.adminArea.filesPanel.uploadHere",
     "text": "Carica qui",
     "context": "The label of a button in the files panel in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.audioNumbered",
+    "text": "Audio {number}",
+    "context": "The heading over one of several sound tracks, in the details of a file in the admin area’s file manager. {number} counts from 1."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.bitDepth",
+    "text": "Bit depth",
+    "context": "The label for how many bits each sample of a sound track carries, in the details of a file in the admin area’s file manager."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.bits",
+    "text": "{bits}-bit",
+    "context": "A sound track’s bit depth, in the details of a file in the admin area’s file manager. {bits} is a number such as 16 or 24."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.codecAtBits",
+    "text": "{codec} · {bits}-bit",
+    "context": "A video’s codec and how many bits each colour sample carries, in the details of a file in the admin area’s file manager. {codec} is such as HEVC; {bits} is such as 10."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.discAndTrack",
+    "text": "Disc {disc}, track {track}",
+    "context": "Where a song sits on an album of several discs, in the details of a file in the admin area’s file manager. {disc} and {track} are numbers."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.forced",
+    "text": "Forced",
+    "context": "Marks a subtitle track shown even when subtitles are off, usually for foreign-language lines, in the details of a file in the admin area’s file manager."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.framesASecond",
+    "text": "{rate} fps",
+    "context": "A video’s frame rate, in the details of a file in the admin area’s file manager. {rate} is a number such as 23.976."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.kilohertz",
+    "text": "{rate} kHz",
+    "context": "A sound track’s sample rate, in the details of a file in the admin area’s file manager. {rate} is a number such as 48 or 44.1."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.narrator",
+    "text": "Narrator",
+    "context": "The label for who reads an audiobook aloud, in the details of a file in the admin area’s file manager."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.rangeWithFallback",
+    "text": "{range}, with {base} as a fallback",
+    "context": "A video’s HDR type where it carries a second, simpler picture for screens that cannot show the first, in the details of a file in the admin area’s file manager. {range} is such as Dolby Vision; {base} is such as HDR10."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.sampleRate",
+    "text": "Sample rate",
+    "context": "The label for how many samples a second a sound track carries, in the details of a file in the admin area’s file manager."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.seriesAndPosition",
+    "text": "{series}, book {position}",
+    "context": "Which series a book belongs to and where it falls in it, in the details of a file in the admin area’s file manager. {series} is the series’ name; {position} is a number such as 3 or 2.5."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.widthByHeight",
+    "text": "{width}×{height}",
+    "context": "A video’s size in pixels, in the details of a file in the admin area’s file manager. {width} and {height} are numbers."
   },
   {
     "handler": "screens.adminArea.findAndReplace.find",
@@ -21049,6 +21244,16 @@
     "context": "Shown in a library's settings when the list of what is left out of it could not be read."
   },
   {
+    "handler": "screens.adminArea.librariesPanel.count.audiobooks.one",
+    "text": "{count} audiobook",
+    "context": "How many audiobooks a library holds, on the Libraries page of the admin area. {count} is a number."
+  },
+  {
+    "handler": "screens.adminArea.librariesPanel.count.audiobooks.other",
+    "text": "{count} audiobooks",
+    "context": "How many audiobooks a library holds, on the Libraries page of the admin area. {count} is a number."
+  },
+  {
     "handler": "screens.adminArea.librariesPanel.deleteLibrary",
     "text": "Elimina libreria",
     "context": "The confirm label of a confirm dialog in the libraries panel in the admin area."
@@ -21067,11 +21272,6 @@
     "handler": "screens.adminArea.librariesPanel.everyItemInEveryLibraryWill",
     "text": "Elimina ogni elemento in ogni libreria, poi analizza e aggiunge di nuovo tutto da zero. Anche l’avanzamento della visione e le intro segnate per quegli elementi vengono eliminati. Non si può annullare.",
     "context": "The detail of a confirm dialog in the libraries panel in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.librariesPanel.idle",
-    "text": "Inattiva",
-    "context": "Text shown in the libraries panel in the admin area."
   },
   {
     "handler": "screens.adminArea.librariesPanel.lastRead",
@@ -21171,12 +21371,17 @@
   {
     "handler": "screens.adminArea.libraryLockRow.locksAgainAfter",
     "text": "Si blocca di nuovo dopo (minuti)",
-    "context": "The field for how long an unlocking lasts (from `LibraryLockRow`)."
+    "context": "The label for how long an unlocked library stays unlocked before it locks itself again, chosen from a list of durations, on a library's settings in the admin area."
   },
   {
     "handler": "screens.adminArea.libraryLockRow.newSecret",
     "text": "Nuova password o PIN",
     "context": "The field for a library's new password or PIN (from `LibraryLockRow`)."
+  },
+  {
+    "handler": "screens.adminArea.libraryLockRow.setALock",
+    "text": "Set a lock",
+    "context": "A button on a library's settings in the admin area that opens a small form for putting a password or PIN on the library."
   },
   {
     "handler": "screens.adminArea.libraryLockRow.takeTheLockAway",
@@ -21202,6 +21407,16 @@
     "handler": "screens.adminArea.librarySettingsDialog.aFolderOfItsOwnFor",
     "text": "Una cartella separata per le richieste scaricate, se le vuoi tenere separate. Altrimenti viene usata la cartella della libreria.",
     "context": "The description of a text field in the library settings dialog in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.alsoAmpersands",
+    "text": "Also ampersands",
+    "context": "On a music library's settings in the admin area. An option for splitting artists: ampersands as well."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.alsoAmpersandsAndCommas",
+    "text": "Also ampersands and commas",
+    "context": "On a music library's settings in the admin area. An option for splitting artists: ampersands and commas as well."
   },
   {
     "handler": "screens.adminArea.librarySettingsDialog.animeLibrariesKeepJapaneseAnimation",
@@ -21294,6 +21509,26 @@
     "context": "Shown in the admin area: the detail of choosing a connected app to fulfil a library's requests. {kind} is Radarr, Sonarr or Lidarr."
   },
   {
+    "handler": "screens.adminArea.librarySettingsDialog.looksForCoversAndPhotos",
+    "text": "Looks up album covers and artist photos on the web when your files and folders don’t have them. Turn it off to keep only your own artwork. Music videos and lyrics are still looked up.",
+    "context": "On a music library's settings in the admin area. The explanation behind the info icon for looking up artwork online."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.lookUpArtworkOnline",
+    "text": "Look up artwork online",
+    "context": "On a music library's settings in the admin area. A switch for whether album covers and artist photos missing from the files are looked up on the web."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.measureLoudness",
+    "text": "Measure loudness",
+    "context": "On a music library's settings in the admin area. A switch for whether songs without volume-levelling tags are measured in the background."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.measuresSongsWithoutReplayGain",
+    "text": "Measures how loud each song without ReplayGain tags is, so playback can keep the volume level between songs. It runs in the background and can take a while on a large library.",
+    "context": "On a music library's settings in the admin area. The explanation behind the info icon for measuring loudness."
+  },
+  {
     "handler": "screens.adminArea.librarySettingsDialog.metadataLanguage",
     "text": "Lingua dei metadati",
     "context": "Setting of a library: which language TMDB is asked for its titles, overviews and logos in."
@@ -21304,9 +21539,14 @@
     "context": "Shown in the admin area: the label of the Lidarr metadata profile a music library's requests use."
   },
   {
+    "handler": "screens.adminArea.librarySettingsDialog.namesEachSeriesByItsOriginal",
+    "text": "Names each series by the title it was released under, such as a Japanese series by its Japanese name rather than its English one, from the next scan or refresh.",
+    "context": "The explanation behind the info icon for using original titles, on an anime library's settings in the admin area."
+  },
+  {
     "handler": "screens.adminArea.librarySettingsDialog.namesEachTitleByItsOriginal",
     "text": "Indica ogni film e serie con il titolo con cui è uscito, per esempio un film giapponese con il suo nome giapponese, a partire dalla prossima analisi o aggiornamento.",
-    "context": "Description under a library's Use original titles switch."
+    "context": "The explanation behind the info icon for using original titles, on a films library's settings in the admin area."
   },
   {
     "handler": "screens.adminArea.librarySettingsDialog.oneAtATime",
@@ -21367,6 +21607,21 @@
     "handler": "screens.adminArea.librarySettingsDialog.searchAsSoonAsItIsAdded",
     "text": "Cerca appena viene aggiunto",
     "context": "Shown in the admin area: a switch saying whether the connected app searches for a request the moment it is handed over."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.semicolonsAndSlashes",
+    "text": "Semicolons and slashes",
+    "context": "On a music library's settings in the admin area. An option for splitting artists: only the separators always used."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.splitArtistsOn",
+    "text": "Split artists on",
+    "context": "On a music library's settings in the admin area. A dropdown choosing which characters in an artist tag separate two artists."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.splitsArtistsDetail",
+    "text": "How a tag naming several artists is read. Semicolons, slashes and “feat.” always separate them. Ampersands and commas are kept by default, since some acts have one in their name. Changing this reads the whole library again.",
+    "context": "On a music library's settings in the admin area. The explanation behind the info icon for splitting artists."
   },
   {
     "handler": "screens.adminArea.librarySettingsDialog.switchToTheHigherProfile",
@@ -24314,6 +24569,16 @@
     "context": "The label in the admin area."
   },
   {
+    "handler": "screens.adminArea.profileEditor.aboutMusicProfile",
+    "text": "Judges album releases by their format, such as FLAC or MP3 320.",
+    "context": "One line under the choice of a music quality profile, shown first when adding one in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.profileEditor.aboutVideoProfile",
+    "text": "Judges film and series releases by their source and resolution, such as Blu-ray 1080p.",
+    "context": "One line under the choice of a films and series quality profile, shown first when adding one in the admin area."
+  },
+  {
     "handler": "screens.adminArea.profileEditor.addProfile",
     "text": "Aggiungi profilo",
     "context": "Shown in the profile editor in the admin area."
@@ -24434,6 +24699,11 @@
     "context": "Shown under the switch that makes a music quality profile the one used when a request doesn't choose one, in the admin's quality profile editor."
   },
   {
+    "handler": "screens.adminArea.profileEditor.nameHasThisNow",
+    "text": "{name} has this now. Switching it on here moves it from {name}.",
+    "context": "Under a setting a single quality profile of its kind can have, such as always being used, naming the profile that has it now; switching it on in the profile being edited takes it from that one, in the admin area."
+  },
+  {
     "handler": "screens.adminArea.profileEditor.onceItCanBeBoughtOrStreamed",
     "text": "Once a film can be bought or streamed at home, so recordings made in a cinema aren’t downloaded.",
     "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"Digitally\" is chosen."
@@ -24442,6 +24712,11 @@
     "handler": "screens.adminArea.profileEditor.onceItIsOutOnBluRayOrDvd",
     "text": "Once a film is out on Blu-ray or DVD, usually weeks after it can be streamed.",
     "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"On disc\" is chosen."
+  },
+  {
+    "handler": "screens.adminArea.profileEditor.onlySomeRolesAndPeople",
+    "text": "Only some roles and people",
+    "context": "An option for who may choose a quality profile when requesting, in the admin area: only the roles and people switched on below it."
   },
   {
     "handler": "screens.adminArea.profileEditor.preferredLanguage",
@@ -24542,6 +24817,11 @@
     "handler": "screens.adminArea.profileEditor.whatItTakes",
     "text": "Qualità consentite",
     "context": "The title of a section in the profile editor in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.profileEditor.whatToAdd",
+    "text": "Which kind of profile to add",
+    "context": "The accessible name of the choice shown first when adding a quality profile in the admin area: one for films and series, or one for music."
   },
   {
     "handler": "screens.adminArea.profileEditor.whichLibrariesOfferThisProfileWhen",
@@ -28889,6 +29169,16 @@
     "context": "Shown when the updates page failed to load."
   },
   {
+    "handler": "screens.adminArea.uploadMediaDialog.andCountMoreFiles.one",
+    "text": "And {count} more file",
+    "context": "The last line of the tooltip listing skipped files when there are too many to name, in the dialog for uploading media in the admin area. {count} is a number."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.andCountMoreFiles.other",
+    "text": "And {count} more files",
+    "context": "The last line of the tooltip listing skipped files when there are too many to name, in the dialog for uploading media in the admin area. {count} is a number."
+  },
+  {
     "handler": "screens.adminArea.uploadMediaDialog.chooseAFolder",
     "text": "Scegli una cartella",
     "context": "Text shown in the upload media dialog in the admin area."
@@ -28912,6 +29202,26 @@
     "handler": "screens.adminArea.uploadMediaDialog.countFilesCouldNotBeUploaded.other",
     "text": "Impossibile caricare {count} file.",
     "context": "Shown in the upload media dialog in the admin area. {count} is a number."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.countFilesOfSize.one",
+    "text": "{count} file, {size}",
+    "context": "How much is queued, before uploading starts, in the dialog for uploading media in the admin area. {count} is a number of files; {size} is their total size, such as 31.8 GB."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.countFilesOfSize.other",
+    "text": "{count} files, {size}",
+    "context": "How much is queued, before uploading starts, in the dialog for uploading media in the admin area. {count} is a number of files; {size} is their total size, such as 31.8 GB."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.countFilesUploadedAndScannedIntoName.one",
+    "text": "{count} file uploaded and scanned into {name}.",
+    "context": "Shown once the files are uploaded and the library has finished scanning, in the dialog for uploading media in the admin area. {count} is a number; {name} is the library."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.countFilesUploadedAndScannedIntoName.other",
+    "text": "{count} files uploaded and scanned into {name}.",
+    "context": "Shown once the files are uploaded and the library has finished scanning, in the dialog for uploading media in the admin area. {count} is a number; {name} is the library."
   },
   {
     "handler": "screens.adminArea.uploadMediaDialog.countFilesUploadedTheLibraryIsBeingScanned.one",
@@ -28989,6 +29299,16 @@
     "context": "Shown in the upload media dialog in the admin area. {said} is filled in by the app."
   },
   {
+    "handler": "screens.adminArea.uploadMediaDialog.skippedFiles",
+    "text": "Skipped files",
+    "context": "The heading of the tooltip listing the files left out of an upload, in the dialog for uploading media in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.speedAndTimeLeft",
+    "text": "{speed}/s · {timeLeft}",
+    "context": "Below the progress bar while files upload, in the dialog for uploading media in the admin area. {speed} is a size such as 48 MB; {timeLeft} is such as “about 9 min left”."
+  },
+  {
     "handler": "screens.adminArea.uploadMediaDialog.theFileCouldNotBeUploaded",
     "text": "Impossibile caricare il file.",
     "context": "Shown in the upload media dialog in the admin area."
@@ -29019,9 +29339,24 @@
     "context": "Shown in the upload media dialog in the admin area. {count} is a number; {name} is filled in by the app."
   },
   {
+    "handler": "screens.adminArea.uploadMediaDialog.uploadedDoneOfCount.one",
+    "text": "Uploaded {done} of {count} file",
+    "context": "Above the progress bar once uploading has finished or been stopped, in the dialog for uploading media in the admin area. {done} and {count} are numbers."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.uploadedDoneOfCount.other",
+    "text": "Uploaded {done} of {count} files",
+    "context": "Above the progress bar once uploading has finished or been stopped, in the dialog for uploading media in the admin area. {done} and {count} are numbers."
+  },
+  {
     "handler": "screens.adminArea.uploadMediaDialog.uploading",
     "text": "Caricamento",
     "context": "The label in the upload media dialog in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.uploadingFileAtOfCount",
+    "text": "Uploading file {at} of {count}",
+    "context": "Above the progress bar while files upload, in the dialog for uploading media in the admin area. {at} and {count} are numbers."
   },
   {
     "handler": "screens.adminArea.uploadMediaDialog.uploadingPercent",
@@ -29832,6 +30167,11 @@
     "handler": "screens.announcementBanner.announcement",
     "text": "Annuncio",
     "context": "The heading of the announcement an administrator posted, shown over every page, and of the card in the admin area where it is posted."
+  },
+  {
+    "handler": "screens.announcementNotice.showLess",
+    "text": "Show less",
+    "context": "Folds a long announcement back down to its first few lines, at the top of every page."
   },
   {
     "handler": "screens.apiKeyPanel.aKeyLetsSomethingThatIs",
@@ -33044,6 +33384,11 @@
     "context": "The description in the definition settings fields in the indexer dialog."
   },
   {
+    "handler": "screens.indexerDialog.definitionSettingsFields.saved",
+    "text": "Saved",
+    "context": "What an indexer site's secret setting, such as a password, shows in its empty box when one is already kept, in the admin area."
+  },
+  {
     "handler": "screens.indexerDialog.readIndexerForm.aRatioIsANumberFrom",
     "text": "Inserisci un rapporto da 0 a 1000.",
     "context": "The problem in the indexer dialog (from `readIndexerForm`)."
@@ -35855,6 +36200,11 @@
     "context": "Text shown in the catalogue entry row in the plugins panel."
   },
   {
+    "handler": "screens.pluginsPanel.installedPluginCard.havingTrouble",
+    "text": "Having trouble",
+    "context": "A plugin's status on the Plugins page of the admin area when its work has failed in the last hour; pointing at it shows the latest failure."
+  },
+  {
     "handler": "screens.pluginsPanel.installedPluginCard.itStoppedWorking",
     "text": "Il plugin ha smesso di funzionare",
     "context": "The title of a callout in the installed plugin card in the plugins panel."
@@ -36370,24 +36720,19 @@
     "context": "The placeholder of a 'Words' condition's value: a whole word, or a regular expression between slashes."
   },
   {
-    "handler": "screens.profileEditor.describeSizeAnHour.megabytesMBAnHour",
-    "text": "{megabytes} MB all’ora",
-    "context": "Shown in the profile editor (from `describeSizeAnHour`). {megabytes} is filled in by the app."
-  },
-  {
-    "handler": "screens.profileEditor.describeSizeAnHour.valueGBAnHour",
-    "text": "{value} GB all’ora",
-    "context": "Shown in the profile editor (from `describeSizeAnHour`). {value} is filled in by the app."
-  },
-  {
     "handler": "screens.profileEditor.qualitySizes.allowAQualityToSetItsSize",
     "text": "Consenti a una qualità di impostare i suoi limiti di dimensione.",
     "context": "Shown in the sizes section of the profile editor when the profile allows no quality with a resolution."
   },
   {
-    "handler": "screens.profileEditor.qualitySizes.atLeastValue",
-    "text": "Almeno {value}",
-    "context": "Shown in the quality sizes in the profile editor. {value} is filled in by the app."
+    "handler": "screens.profileEditor.qualitySizes.gigabytesAnHour",
+    "text": "GB/h",
+    "context": "A unit for a size an hour in gigabytes, shown inside a quality profile's size boxes and as a choice beside them, in the admin area. Keep it short."
+  },
+  {
+    "handler": "screens.profileEditor.qualitySizes.largest",
+    "text": "Largest",
+    "context": "The heading over the column of largest sizes an hour for each quality, on a quality profile in the admin area."
   },
   {
     "handler": "screens.profileEditor.qualitySizes.largestForName",
@@ -36395,14 +36740,9 @@
     "context": "Shown in the quality sizes in the profile editor. {name} is filled in by the app."
   },
   {
-    "handler": "screens.profileEditor.qualitySizes.minToMax",
-    "text": "Da {min} a {max}",
-    "context": "A range of sizes an hour of video may be. {min} and {max} are sizes such as 1.2 GB an hour."
-  },
-  {
-    "handler": "screens.profileEditor.qualitySizes.noMoreThanMaxMb",
-    "text": "Non più di {maxMb}",
-    "context": "Shown in the quality sizes in the profile editor. {maxMb} is filled in by the app."
+    "handler": "screens.profileEditor.qualitySizes.megabytesAnHour",
+    "text": "MB/h",
+    "context": "A unit for a size an hour in megabytes, shown inside a quality profile's size boxes and as a choice beside them, in the admin area. Keep it short."
   },
   {
     "handler": "screens.profileEditor.qualitySizes.sizesForEachQuality",
@@ -36410,14 +36750,19 @@
     "context": "Read aloud by screen readers as the name in the quality sizes in the profile editor."
   },
   {
-    "handler": "screens.profileEditor.qualitySizes.sizesForName",
-    "text": "Dimensioni per {name}",
-    "context": "The label of a range slider in the quality sizes in the profile editor. {name} is filled in by the app."
+    "handler": "screens.profileEditor.qualitySizes.smallest",
+    "text": "Smallest",
+    "context": "The heading over the column of smallest sizes an hour for each quality, on a quality profile in the admin area."
   },
   {
     "handler": "screens.profileEditor.qualitySizes.smallestForName",
     "text": "Il più piccolo per {name}",
     "context": "Shown in the quality sizes in the profile editor. {name} is filled in by the app."
+  },
+  {
+    "handler": "screens.profileEditor.qualitySizes.unitForLabel",
+    "text": "Unit for {label}",
+    "context": "The accessible name of the menu choosing whether one of a quality profile's size boxes is in gigabytes or megabytes an hour; {label} is what the box is, such as Smallest for WEB-DL 1080p. In the admin area."
   },
   {
     "handler": "screens.profileEditor.qualitySizes.useTRaSHsRecommendedSizes",

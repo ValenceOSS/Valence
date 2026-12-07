@@ -44,6 +44,35 @@ describe('useZodForm', () => {
     expect(result.current.errorOf('name')).toBeUndefined();
   });
 
+  it('says nothing about a field emptied while it is still being filled, until it is left', () => {
+    const { result } = renderHook(() => useZodForm(Schema, { ...EMPTY, name: 'Films' }, vi.fn()));
+
+    act(() => {
+      result.current.set('name', '');
+    });
+
+    expect(result.current.errorOf('name')).toBeUndefined();
+
+    act(() => {
+      result.current.text('name').onBlur();
+    });
+
+    expect(result.current.errorOf('name')).toBe('Give it a name.');
+  });
+
+  it('forgets which fields were left once it is emptied again', () => {
+    const { result } = renderHook(() => useZodForm(Schema, EMPTY, vi.fn()));
+
+    act(() => {
+      result.current.text('name').onBlur();
+    });
+    act(() => {
+      result.current.reset(EMPTY);
+    });
+
+    expect(result.current.errorOf('name')).toBeUndefined();
+  });
+
   it('says what is wrong with every field once a send has been tried, and does not send', () => {
     const onSubmit = vi.fn();
     const { result } = renderHook(() => useZodForm(Schema, EMPTY, onSubmit));

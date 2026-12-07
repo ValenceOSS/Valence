@@ -15,6 +15,7 @@ type EnrichOptions = {
   web: MusicWeb;
   artwork: MusicArtwork;
   audioDbKey: string;
+  looksUpArtwork?: boolean;
   isAgain?: boolean;
   onProgress?: (done: number, total: number) => void;
   isCancelled?: () => boolean;
@@ -52,6 +53,9 @@ const matchable = (title: string): string =>
  * A picture kept earlier whose file has since gone is forgotten first, so it is looked for again
  * rather than drawn as a picture that is not there.
  *
+ * A library told to keep only its files' own artwork has no covers or photographs looked up for
+ * it, but still has its videos and words looked for.
+ *
  * Only what is missing is asked for, and each album, artist and song is asked about once — what
  * was looked up and not found is remembered as looked up, so a rescan does not ask the same
  * questions of the same sites again — unless it is asked to look again, as a forced scan does, for
@@ -60,7 +64,7 @@ const matchable = (title: string): string =>
  * or words until a forced scan. Anything the files do carry is never replaced.
  *
  * @param options - The library, where things are kept, the way out to the web, where pictures are
- *   drawn to, the TheAudioDB key, whether to ask again about what was not found before, and how to
+ *   drawn to, the TheAudioDB key, whether to look for covers and photographs, whether to ask again about what was not found before, and how to
  *   report progress and hear of cancellation.
  * @returns How much was found.
  */
@@ -70,6 +74,7 @@ const enrichMusicLibrary = async ({
   web,
   artwork,
   audioDbKey,
+  looksUpArtwork = true,
   isAgain = false,
   onProgress,
   isCancelled = () => false,
@@ -93,7 +98,7 @@ const enrichMusicLibrary = async ({
     }
   }
 
-  const albums = await store.albumsToLookUp(libraryId, isAgain);
+  const albums = looksUpArtwork ? await store.albumsToLookUp(libraryId, isAgain) : [];
   const artists = await store.artistsToLookUp(libraryId, isAgain);
   const songs = await store.songsWithoutLyrics(libraryId, isAgain);
   const total = albums.length + artists.length + songs.length;
@@ -135,11 +140,12 @@ const enrichMusicLibrary = async ({
 
     const failedBefore = failures();
     const looks = await findArtistLooks(web, audioDbKey, artist.name);
-    const picture = artist.hasImage
-      ? null
-      : (looks.picture ??
-        (await fromTheWeb(findDeezerArtistPictureUrl(web, artist.name))) ??
-        (await fromTheWeb(findAppleArtistPictureUrl(web, artist.name))));
+    const picture =
+      artist.hasImage || !looksUpArtwork
+        ? null
+        : (looks.picture ??
+          (await fromTheWeb(findDeezerArtistPictureUrl(web, artist.name))) ??
+          (await fromTheWeb(findAppleArtistPictureUrl(web, artist.name))));
 
     if (picture !== null) {
       const kept = await artwork.keep('artist', artist.id, { bytes: picture });

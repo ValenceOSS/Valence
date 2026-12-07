@@ -1380,7 +1380,11 @@ const AdminArea = ({
           </TabPanel>
 
           <TabPanel value="plugins">
-            <PluginsPanel />
+            <PluginsPanel
+              onOpenLogs={(search) => {
+                showPanel('jobs', search);
+              }}
+            />
           </TabPanel>
 
           <TabPanel value="linking">

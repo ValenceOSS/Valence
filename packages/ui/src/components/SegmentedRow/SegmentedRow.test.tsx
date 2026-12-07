@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { Info as InfoIcon, TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react/fill';
 import { SegmentedRow } from './SegmentedRow';
 
 const ITEMS = [
@@ -160,4 +161,22 @@ it('shares the width evenly between its choices where it fills its space', () =>
   expect(screen.getByRole('group', { name: 'Theme' })).toHaveClass('w-full');
   expect(screen.getByRole('button', { name: 'System' })).toHaveClass('flex-1');
   expect(screen.getByRole('button', { name: 'Dark' })).toHaveClass('flex-1');
+});
+
+it("draws a choice's icon before its words, coloured as asked", () => {
+  render(
+    <SegmentedRow
+      label="Type"
+      items={[
+        { id: 'news', label: 'News', icon: InfoIcon, iconClassName: 'text-text-muted' },
+        { id: 'urgent', label: 'Urgent', icon: TriangleAlertIcon, iconClassName: 'text-danger' },
+      ]}
+      value="news"
+      onSelect={vi.fn()}
+    />,
+  );
+
+  expect(
+    screen.getByRole('button', { name: 'Urgent' }).querySelector('.text-danger'),
+  ).not.toBeNull();
 });

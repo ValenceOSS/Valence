@@ -95,6 +95,27 @@ const open = (indexer: Indexer | null = null) => {
 };
 
 /**
+ * Opens one of the dialog's tabs.
+ *
+ * @param user - Who is pressing.
+ * @param name - The tab.
+ */
+const openTab = async (user: ReturnType<typeof userEvent.setup>, name: string) => {
+  await user.click(screen.getByRole('tab', { name }));
+};
+
+/**
+ * Chooses which kind of generic indexer it is.
+ *
+ * @param user - Who is pressing.
+ * @param name - The kind.
+ */
+const chooseKind = async (user: ReturnType<typeof userEvent.setup>, name: string) => {
+  await user.click(screen.getByRole('button', { name: 'Kind' }));
+  await user.click(await screen.findByRole('menuitemradio', { name }));
+};
+
+/**
  * Fills in what a new indexer needs.
  */
 const fillIn = async (user: ReturnType<typeof userEvent.setup>) => {
@@ -170,7 +191,7 @@ describe('IndexerDialog', () => {
     const user = userEvent.setup();
     const { onSaved, onClose } = open();
 
-    await user.click(screen.getByRole('button', { name: 'Newznab' }));
+    await chooseKind(user, 'Newznab');
     await fillIn(user);
     await user.click(screen.getByRole('button', { name: 'Add indexer' }));
 
@@ -188,9 +209,12 @@ describe('IndexerDialog', () => {
 
     open();
 
-    await user.click(screen.getByRole('button', { name: 'Add indexer' }));
+    expect(screen.getByRole('button', { name: 'Add indexer' })).toBeDisabled();
 
-    expect(screen.getByRole('alert')).toHaveTextContent('Give the indexer a name.');
+    await user.click(screen.getByRole('textbox', { name: 'Name' }));
+    await user.tab();
+
+    expect(await screen.findByText('Give the indexer a name.')).toBeInTheDocument();
     expect(addIndexer).not.toHaveBeenCalled();
   });
 
@@ -311,12 +335,15 @@ describe('IndexerDialog', () => {
     await fillIn(user);
     await user.click(screen.getByRole('button', { name: 'Test' }));
     await screen.findByText('Connected. Supports keyword search.');
+    await openTab(user, 'Searching');
+    await user.click(screen.getByRole('button', { name: 'All' }));
     await user.click(screen.getByRole('checkbox', { name: 'Movies' }));
 
     const tryButton = screen.getByRole('button', { name: 'Test' });
 
     expect(tryButton.querySelector('.text-success')).not.toBeNull();
 
+    await openTab(user, 'Connection');
     await user.type(screen.getByRole('textbox', { name: /Name/ }), 'x');
 
     expect(tryButton.querySelector('.text-success')).toBeNull();
@@ -353,6 +380,7 @@ describe('IndexerDialog', () => {
 
     expect(screen.getByText(/An API key is saved/)).toBeInTheDocument();
 
+    await openTab(user, 'Searching');
     await user.clear(screen.getByRole('spinbutton', { name: /Priority/ }));
     await user.type(screen.getByRole('spinbutton', { name: /Priority/ }), '3');
     await user.click(screen.getByRole('button', { name: 'Save' }));
@@ -401,9 +429,12 @@ describe('IndexerDialog', () => {
 
     open(KEPT);
 
+    await openTab(user, 'Searching');
+    await user.click(screen.getByRole('button', { name: /All|selected/ }));
     await user.click(screen.getByRole('checkbox', { name: 'TV' }));
     await user.click(screen.getByRole('checkbox', { name: 'Movies' }));
     await user.click(screen.getByRole('checkbox', { name: 'TV' }));
+    await openTab(user, 'Connection');
     await user.click(screen.getByRole('switch', { name: 'Enabled' }));
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
@@ -424,21 +455,42 @@ describe('IndexerDialog', () => {
       aLibrary({ id: 'quiet', name: 'Home videos', takesRequests: false }),
     ]);
     open(KEPT);
+    await openTab(user, 'Searching');
+    expect(await screen.findByRole('switch', { name: 'Anime' })).toBeChecked();
+    expect(screen.queryByRole('switch', { name: /Home videos/ })).not.toBeInTheDocument();
 
-    expect(await screen.findByRole('checkbox', { name: 'Every library' })).toBeChecked();
-    expect(screen.queryByRole('checkbox', { name: /Home videos/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('switch', { name: 'Anime' }));
 
-    await user.click(screen.getByRole('checkbox', { name: /Anime/ }));
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
       expect(changeIndexer).toHaveBeenCalledWith(
         KEPT.id,
-        expect.objectContaining({ libraryIds: ['anime'] }),
+        expect.objectContaining({ libraryIds: ['films'] }),
       );
     });
 
     fetchLibraries.mockResolvedValue([]);
+  });
+
+  it('closes from the cross, offering no cancel, and saves nothing until something changes', async () => {
+    const user = userEvent.setup();
+    const { onClose } = open(KEPT);
+
+    expect(screen.queryByRole('button', { name: 'Cancel' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+
+    await user.click(screen.getByRole('switch', { name: 'Enabled' }));
+
+    expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled();
+
+    await user.click(screen.getByRole('switch', { name: 'Enabled' }));
+
+    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+
+    expect(onClose).toHaveBeenCalledOnce();
   });
 
   it('sets a display name so devtools can identify it', () => {
@@ -482,6 +534,8 @@ describe('IndexerDialog', () => {
     };
 
     it('asks for what the definition asks for, starting at its first address', async () => {
+      const user = userEvent.setup();
+
       openSite();
 
       expect(await screen.findByText('A Russian tracker')).toBeInTheDocument();
@@ -489,8 +543,15 @@ describe('IndexerDialog', () => {
         'https://russian.example/',
       );
       expect(screen.getByRole('textbox', { name: /Username/ })).toBeInTheDocument();
-      expect(screen.getByText('Mind the ratio.')).toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: 'Torznab' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Kind' })).not.toBeInTheDocument();
+
+      await user.hover(screen.getByRole('button', { name: 'About Freeleech only' }));
+
+      expect(await screen.findByText('Mind the ratio.')).toBeInTheDocument();
+
+      await openTab(user, 'Searching');
+      await user.click(screen.getByRole('button', { name: 'All' }));
+
       expect(screen.getByRole('checkbox', { name: 'TV' })).toBeInTheDocument();
       expect(screen.queryByRole('checkbox', { name: 'Сериалы' })).not.toBeInTheDocument();
     });
@@ -557,11 +618,13 @@ describe('IndexerDialog', () => {
 
       openSite(KEPT_SITE);
 
-      expect(await screen.findByText(/Saved. Enter a new value to replace it/)).toBeInTheDocument();
+      expect(await screen.findByLabelText('Password')).toHaveAttribute('placeholder', 'Saved');
       expect(screen.getByRole('button', { name: 'Address' })).toHaveTextContent(
         'https://russian-mirror.example/',
       );
+      expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
 
+      await user.click(screen.getByRole('switch', { name: 'Enabled' }));
       await user.click(screen.getByRole('button', { name: 'Save' }));
 
       await waitFor(() => {
@@ -637,6 +700,6 @@ describe('IndexerDialog', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: 'Newznab' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Kind' })).toHaveTextContent('Newznab');
   });
 });

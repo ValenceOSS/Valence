@@ -24,7 +24,9 @@ import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
 import { notify } from '@ValenceUI/notify';
 import { deleteLibrary } from '@ValenceClient/library/fetchLibrary';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
+import { formatBytes } from '@ValenceCore/functions/formatBytes';
+import { describeItemCount } from './describeItemCount';
+import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
 import { Badge } from '@ValenceUI/Badge';
 import { DataTable } from '@ValenceUI/DataTable';
 import { Button } from '@ValenceUI/Button';
@@ -35,6 +37,7 @@ import { LibrarySettingsDialog } from '@ValenceScreens/components/AdminArea/comp
 import { RunningWorkDialog } from '@ValenceScreens/components/AdminArea/components/RunningWorkDialog/RunningWorkDialog';
 import { describeScanKind } from '@ValenceScreens/components/AdminArea/describeScanKind';
 import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
+import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { Library } from '@ValenceContracts/schemas/Library';
 import type { LibrariesPanelProps } from './LibrariesPanel.types';
@@ -129,22 +132,28 @@ const LibrariesPanel = ({
         id: 'name',
         header: say('common.library'),
         accessorFn: (library) => library.name,
-        cell: ({ row }) => (
-          <span className="flex min-w-0 flex-col gap-0.5">
-            <span className="truncate font-medium text-text">{row.original.name}</span>
+        cell: ({ row }) => {
+          const look = libraryLookOf(row.original.kind, row.original.flavour);
 
-            <span className="flex min-w-0 items-center gap-1.5 text-xs text-text-muted">
-              <span className="shrink-0">
-                {row.original.flavour ?? LIBRARY_KIND_NAMES[row.original.kind].label} ·
+          return (
+            <span className="flex min-w-0 items-center gap-3">
+              <IconTile of={look.icon} colour={look.colour} />
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="truncate font-medium text-text">
+                  {row.original.name}
+                  <span className="sr-only"> {row.original.flavour ?? look.label}</span>
+                </span>
+                <span className="flex min-w-0 items-center text-xs text-text-muted">
+                  <FolderLink
+                    shown={row.original.path}
+                    folder={row.original.path}
+                    onOpen={onOpenFolder}
+                  />
+                </span>
               </span>
-              <FolderLink
-                shown={row.original.path}
-                folder={row.original.path}
-                onOpen={onOpenFolder}
-              />
             </span>
-          </span>
-        ),
+          );
+        },
       },
       {
         id: 'items',
@@ -152,7 +161,18 @@ const LibrariesPanel = ({
         accessorFn: (library) => library.itemCount,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-text-muted">
-            <FormattedNumber value={row.original.itemCount} />
+            {describeItemCount(row.original.kind, row.original.itemCount)}
+          </span>
+        ),
+      },
+      {
+        id: 'size',
+        header: say('common.size'),
+        meta: { hidesOnPhones: true },
+        accessorFn: (library) => library.sizeBytes ?? -1,
+        cell: ({ row }) => (
+          <span className="whitespace-nowrap tabular-nums text-text-muted">
+            {row.original.sizeBytes === undefined ? '—' : formatBytes(row.original.sizeBytes)}
           </span>
         ),
       },
@@ -187,7 +207,11 @@ const LibrariesPanel = ({
           const busy = workOf(progress, row.original.id);
 
           if (busy.length === 0) {
-            return <Badge size="sm">{say('screens.adminArea.librariesPanel.idle')}</Badge>;
+            return (
+              <Badge size="sm" tone="success">
+                {say('common.upToDate')}
+              </Badge>
+            );
           }
 
           return (
@@ -214,6 +238,26 @@ const LibrariesPanel = ({
             </span>
           );
         },
+      },
+      {
+        id: 'scan',
+        header: '',
+        enableSorting: false,
+        meta: { shrinks: true, hidesOnPhones: true },
+        cell: ({ row }) => (
+          <Button
+            variant="ghost"
+            size="sm"
+            label={say('common.scanForChanges')}
+            disabled={readingOf(progress, row.original.id) !== undefined}
+            onClick={() => {
+              onScan(row.original.id);
+            }}
+          >
+            {say('screens.adminArea.liveTvPanel.scanNow')}
+            <Icon of={RefreshCwFilledIcon} size={14} />
+          </Button>
+        ),
       },
       rowActionsColumn(
         (item) => item.name,

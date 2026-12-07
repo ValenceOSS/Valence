@@ -10,6 +10,10 @@ import type { ToasterProps } from './Toaster.types';
  * draws every one as Valence's own notice card, so callers say what happened rather than how it
  * should look, which is what stops sixty screens each inventing their own banner.
  *
+ * They stand one above another rather than stacked behind each other, so a new one slides in at the
+ * edge and pushes the ones before it along, and every message showing can be read without pointing at
+ * the pile first.
+ *
  * There is normally one, at the root. The exception is the player: it goes fullscreen, and a toast
  * portalled to the document is drawn behind a fullscreen video, which is to say not drawn. A named
  * toaster inside the player takes the messages addressed to it and nothing else.
@@ -29,6 +33,7 @@ const Toaster = ({ theme = 'system', id, position = 'bottom-right' }: ToasterPro
     mobileOffset={16}
     gap={10}
     visibleToasts={4}
+    expand
   />
 );
 

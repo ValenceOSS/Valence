@@ -3,7 +3,9 @@ import { isMediaFile } from '@ValenceServer/library/isMediaFile';
 import { isSidecarName } from '@ValenceServer/library/isSidecarName';
 import { isSidecarOf } from '@ValenceServer/library/isSidecarOf';
 import { isIgnoredPath } from '@ValenceServer/library/naming/isIgnoredPath';
+import { isUploadableTo } from '@ValenceContracts/functions/isUploadableTo';
 import type { FileStatus } from '@ValenceContracts/schemas/LibraryFiles';
+import type { LibraryKind } from '@ValenceContracts/schemas/Library';
 import type { MediaOrigin } from '@ValenceContracts/schemas/MediaOrigin';
 import type { Said } from '@ValenceI18n/SaidSchema';
 
@@ -23,12 +25,14 @@ type EntryFacts = {
   media: Readonly<Record<string, HeldFile>>;
   shows: Readonly<Record<string, { seriesId: string; title: string }>>;
   films: Readonly<Record<string, { rootId: string; title: string }>>;
+  books: Readonly<Record<string, { id: string; title: string }>>;
   leftOut: readonly { path: string; isFolder: boolean }[];
   issues: Readonly<Record<string, Said>>;
 };
 
 type EntryDescription = {
   mediaId: string | null;
+  bookId?: string | null;
   title: string | null;
   titleId: string | null;
   status: FileStatus | null;
@@ -47,15 +51,73 @@ const SAMPLE = /(?:^|\/)(?:sample|minta)(?:\/|\.|$)|\.(?:sample|minta)\.[^.]+$/i
  * scans skip, a video the last scan could not read or has not read yet, or a subtitle, NFO or
  * picture that belongs beside a video, or one whose video is gone, or not a video at all.
  *
+ * A library of music, books or audiobooks is judged by what it reads instead: a track or a book it
+ * holds is in the library, a file of its kind it does not hold has not been read or could not be,
+ * and anything else says nothing, since calling an EPUB not a video tells nobody anything. A book
+ * read from a folder of parts, as an audiobook often is, holds every file in that folder.
+ *
  * @param entries - What was listed.
  * @param library - The library they are in.
  * @param facts - What the library holds of them, the programme or the one film each folder holds,
  *   which of them are left out, and what scans said.
  * @returns Each entry's description, by its path.
  */
+/**
+ * Says what one file is to a library of music, books or audiobooks: in it where the library holds
+ * it, or holds the book whose folder it is in; otherwise left out, not read yet or unreadable where
+ * it is a file of the library's kind, and nothing at all where it is not.
+ *
+ * @param entry - The file.
+ * @param library - The library, by kind.
+ * @param facts - What the library holds.
+ * @param isLeftOut - Whether a rule leaves it out.
+ * @returns What it is to the library.
+ */
+const describeReadFile = (
+  entry: ListedEntry,
+  library: { kind: LibraryKind },
+  facts: EntryFacts,
+  isLeftOut: boolean,
+): EntryDescription => {
+  const nothing: EntryDescription = {
+    mediaId: null,
+    title: null,
+    titleId: null,
+    status: null,
+    reason: null,
+    belongsTo: null,
+  };
+  const held = facts.media[entry.path];
+  const book = facts.books[entry.path] ?? facts.books[dirname(entry.path)];
+
+  if (held !== undefined) {
+    return { ...nothing, mediaId: held.id, title: held.title, status: 'inLibrary' };
+  }
+
+  if (book !== undefined && isUploadableTo(library.kind, entry.path)) {
+    return { ...nothing, bookId: book.id, title: book.title, status: 'inLibrary' };
+  }
+
+  if (isLeftOut) {
+    return { ...nothing, status: 'leftOut' };
+  }
+
+  if (!isUploadableTo(library.kind, entry.path)) {
+    return nothing;
+  }
+
+  const issue = facts.issues[entry.path];
+
+  return {
+    ...nothing,
+    status: issue === undefined ? 'notReadYet' : 'unreadable',
+    reason: issue ?? null,
+  };
+};
+
 const describeLibraryEntries = (
   entries: readonly ListedEntry[],
-  library: { id: string; path: string },
+  library: { id: string; path: string; kind: LibraryKind },
   facts: EntryFacts,
 ): Record<string, EntryDescription> => {
   const videos = entries.filter((one) => !one.isFolder && isMediaFile(one.path));
@@ -75,6 +137,20 @@ const describeLibraryEntries = (
         belongsTo: null,
       };
 
+      if (entry.isFolder && facts.books[entry.path] !== undefined) {
+        const book = facts.books[entry.path];
+
+        return [
+          entry.path,
+          {
+            ...nothing,
+            bookId: book?.id ?? null,
+            title: book?.title ?? null,
+            status: isLeftOut(entry.path) ? 'leftOut' : null,
+          },
+        ];
+      }
+
       if (entry.isFolder) {
         const show = facts.shows[entry.path];
         const film = facts.films[entry.path];
@@ -91,6 +167,10 @@ const describeLibraryEntries = (
             status: isLeftOut(entry.path) ? 'leftOut' : null,
           },
         ];
+      }
+
+      if (library.kind === 'books' || library.kind === 'audiobooks' || library.kind === 'music') {
+        return [entry.path, describeReadFile(entry, library, facts, isLeftOut(entry.path))];
       }
 
       const held = facts.media[entry.path];

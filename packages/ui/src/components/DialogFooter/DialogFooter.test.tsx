@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { DialogContent } from '@ValenceUI/DialogContent';
 import { DialogFooter } from './DialogFooter';
 
 describe('DialogFooter', () => {
@@ -169,6 +170,23 @@ describe('DialogFooter', () => {
     );
 
     expect(screen.getByRole('contentinfo')).toHaveTextContent('CancelTry itSave');
+  });
+
+  it('keeps its buttons in line with the fields above it, at the same inset as the content', () => {
+    render(
+      <>
+        <DialogContent>
+          <p>Fields</p>
+        </DialogContent>
+        <DialogFooter confirm={{ label: 'Save', onChoose: vi.fn() }} />
+      </>,
+    );
+
+    const content = screen.getByText('Fields').parentElement;
+    const footer = screen.getByRole('button', { name: 'Save' }).closest('.border-t');
+
+    expect(content).toHaveClass('px-6');
+    expect(footer).toHaveClass('px-6');
   });
 
   it('sets a display name so devtools can identify it', () => {
