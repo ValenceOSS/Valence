@@ -49,6 +49,19 @@ jobs:
 
       - run: pnpm format:check
 
+      # The Kodi add-on's Python, held to ruff's lint and format as the rest is to oxlint and oxfmt,
+      # against Python 3.8, the oldest a supported Kodi ships. Ruff is pinned in the add-on's
+      # requirements file. Its tests run with the others, in ci.yml.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - run: python -m pip install -r requirements-dev.txt
+        working-directory: apps/kodi
+
+      - run: ruff check . && ruff format --check .
+        working-directory: apps/kodi
+
   typecheck:
     name: Typecheck and migrations
     runs-on: ubuntu-24.04
@@ -76,33 +89,11 @@ jobs:
           path: .turbo/cache
           key: turbo-build-${{ github.sha }}
 
-  # The Kodi add-on's Python, held to ruff's lint and format as the rest is to oxlint and oxfmt,
-  # against Python 3.8, the oldest a supported Kodi ships. Ruff is pinned in the add-on's
-  # requirements file. Its tests run with the others, in ci.yml.
-  kodi:
-    name: Kodi add-on lint and format
-    runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: apps/kodi
-    steps:
-      - *checkout
-
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.12'
-
-      - run: python -m pip install -r requirements-dev.txt
-
-      - run: ruff check .
-
-      - run: ruff format --check .
-
   # The one check main requires of this workflow, so the list of required checks does not change
   # whenever a job here is added, renamed or split.
   passed:
     name: Fast checks
-    needs: [lint, typecheck, kodi]
+    needs: [lint, typecheck]
     if: always()
     runs-on: ubuntu-24.04
     steps:
