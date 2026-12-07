@@ -197,7 +197,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
       footer={
         <>
           <Button tone="bright" isWide onPress={save}>
-            {say('phone.faceChooser.saveThisFace')}
+            {say('common.save')}
           </Button>
 
           <View style={styles.actions}>
@@ -209,7 +209,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
                 setSeed(aNewSeed());
               }}
             >
-              {say('phone.faceChooser.shuffle')}
+              {say('common.shuffle')}
             </Button>
             <Button
               tone="quiet"

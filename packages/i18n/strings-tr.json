@@ -11909,16 +11909,6 @@
     "context": "The title of the small card on the phone that opens over the profile to choose a drawn profile picture."
   },
   {
-    "handler": "phone.faceChooser.saveThisFace",
-    "text": "Save",
-    "context": "Saves the drawn face chosen as the profile picture."
-  },
-  {
-    "handler": "phone.faceChooser.shuffle",
-    "text": "Shuffle",
-    "context": "A button that draws a new random face in every style."
-  },
-  {
     "handler": "phone.faceChooser.swipeForAnother",
     "text": "Swipe for another look",
     "context": "A hint under the chosen drawing style's name, saying the row of drawn faces can be swiped through."
@@ -44438,11 +44428,6 @@
     "handler": "ui.siteNav.featuresDetail",
     "text": "Valence'in yaptığı her şey ve baştan açık olanlar.",
     "context": "In the bar across the top of Valence's websites (from `SiteNav`): the line under \"Features\"."
-  },
-  {
-    "handler": "ui.siteNav.getStarted",
-    "text": "Get started",
-    "context": "The button at the right of the bar across Valence's websites, leading to the quick start guide for setting Valence up."
   },
   {
     "handler": "ui.siteNav.gitHubDetail",

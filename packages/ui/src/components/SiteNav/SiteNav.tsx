@@ -568,7 +568,7 @@ const SiteNav = ({
                     'inline-flex h-9 items-center rounded-[0.625rem] border border-[var(--color-night-edge)] bg-[var(--color-night)] px-4 text-[0.9375rem] font-medium text-[var(--color-on-night)] no-underline shadow-[var(--shadow-lifted)] transition-colors hover:bg-[var(--color-night-hover)]',
                   )}
                 >
-                  {say('ui.siteNav.getStarted')}
+                  {say('ui.siteFooter.getStarted')}
                 </NavLink>
               </motion.span>
 
