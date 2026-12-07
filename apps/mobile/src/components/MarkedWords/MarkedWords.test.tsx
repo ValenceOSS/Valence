@@ -6,7 +6,7 @@ describe('MarkedWords', () => {
   it('draws bold words bold and code in a fixed width', async () => {
     const drawn = await render(<MarkedWords text="**loud** and `quiet`" />);
 
-    expect(drawn.getByText('loud')).toHaveStyle({ fontFamily: 'PlusJakartaSans-Bold' });
+    expect(drawn.getByText('loud')).toHaveStyle({ fontFamily: 'Satoshi-Bold' });
     expect(drawn.getByText('quiet').props.style).toBeTruthy();
   });
 

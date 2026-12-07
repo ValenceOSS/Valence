@@ -74,7 +74,7 @@ const FoldGradient = ({
   const uniforms = useMemo(
     () => ({
       u_colors: stops,
-      u_ncols: stops.length,
+      u_ncols: targetStops.length,
       u_back: hexToLinearRgb(bgColor),
       u_shadow: hexToLinearRgb(shadowColor),
       u_softness: softness,
@@ -97,6 +97,7 @@ const FoldGradient = ({
       ribbon,
       ribbonWidth,
       isAscii,
+      targetStops.length,
     ],
   );
 

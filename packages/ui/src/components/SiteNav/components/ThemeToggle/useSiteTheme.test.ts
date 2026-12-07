@@ -50,4 +50,12 @@ describe('useSiteTheme', () => {
 
     expect(result.current).toBe('dark');
   });
+
+  it('is drawn dark where the browser cannot say what the system prefers', () => {
+    vi.stubGlobal('matchMedia', undefined);
+
+    const { result } = renderHook(() => useSiteTheme());
+
+    expect(result.current).toBe('dark');
+  });
 });

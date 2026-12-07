@@ -3,6 +3,15 @@ import { useSyncExternalStore } from 'react';
 const SYSTEM_DARK = '(prefers-color-scheme: dark)';
 
 /**
+ * Asks the system whether it prefers dark, where the browser can say; one that cannot is taken to
+ * prefer dark, which is how the site is drawn by default.
+ *
+ * @returns Whether the system prefers dark.
+ */
+const prefersDark = (): boolean =>
+  typeof window.matchMedia !== 'function' || window.matchMedia(SYSTEM_DARK).matches;
+
+/**
  * Reads the theme the page shows right now: the one chosen on it, or the system's where none is.
  *
  * @returns Light or dark.
@@ -14,7 +23,7 @@ const themeNow = (): 'light' | 'dark' => {
     return chosen;
   }
 
-  return window.matchMedia(SYSTEM_DARK).matches ? 'dark' : 'light';
+  return prefersDark() ? 'dark' : 'light';
 };
 
 /**
@@ -26,14 +35,14 @@ const themeNow = (): 'light' | 'dark' => {
 const followTheme = (onChange: () => void): (() => void) => {
   const observer = new MutationObserver(onChange);
 
-  const system = window.matchMedia(SYSTEM_DARK);
+  const system = typeof window.matchMedia === 'function' ? window.matchMedia(SYSTEM_DARK) : null;
 
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  system.addEventListener('change', onChange);
+  system?.addEventListener('change', onChange);
 
   return () => {
     observer.disconnect();
-    system.removeEventListener('change', onChange);
+    system?.removeEventListener('change', onChange);
   };
 };
 

@@ -118,7 +118,7 @@ describe('DialogFooter', () => {
     expect(onDismiss).toHaveBeenCalledOnce();
   });
 
-  it('paints the way out quietly and the answer white', () => {
+  it('paints the way out quietly and the answer in the confirming colour', () => {
     render(
       <DialogFooter
         dismiss={{ onChoose: vi.fn() }}
@@ -126,8 +126,10 @@ describe('DialogFooter', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: 'Save' })).toHaveClass('bg-white');
-    expect(screen.getByRole('button', { name: 'Cancel' })).not.toHaveClass('bg-white');
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveClass('bg-[var(--color-confirm)]');
+    expect(screen.getByRole('button', { name: 'Cancel' })).not.toHaveClass(
+      'bg-[var(--color-confirm)]',
+    );
   });
 
   it('paints an answer that destroys something red', () => {

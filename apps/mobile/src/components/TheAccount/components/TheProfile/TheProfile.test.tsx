@@ -79,7 +79,7 @@ describe('TheProfile', () => {
     jest.mocked(useServerHas).mockReturnValue(false);
     const drawn = await render(<TheProfile part="playback" />, { wrapper: CacheScope });
 
-    await drawn.findByLabelText('Name');
+    await drawn.findByText('While watching');
 
     expect(drawn.queryByLabelText('Seasonal rows')).toBeNull();
   });
@@ -110,7 +110,7 @@ describe('TheProfile', () => {
     jest.mocked(useServerHas).mockImplementation((feature) => feature !== 'playback.skipsIntros');
     const drawn = await render(<TheProfile part="playback" />, { wrapper: CacheScope });
 
-    await drawn.findByLabelText('Name');
+    await drawn.findByText('While watching');
 
     expect(drawn.queryByLabelText('Skip intros automatically')).toBeNull();
   });

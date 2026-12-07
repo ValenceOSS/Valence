@@ -127,7 +127,9 @@ const startDottedWord = (canvas: HTMLCanvasElement, readLook: () => DottedWordLo
   });
   canvas.addEventListener('pointermove', onMove);
   canvas.addEventListener('pointerleave', onLeave);
-  void document.fonts.ready.then(resample);
+  if ('fonts' in document) {
+    void document.fonts.ready.then(resample);
+  }
   window.addEventListener('load', resample);
 
   return {
