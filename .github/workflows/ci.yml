@@ -12,8 +12,8 @@ name: Full checks
 # them, and the `^build` its tasks depend on is answered from it for every package that has not
 # changed, so a job builds only what this change touched.
 #
-# The large suites are sharded, each shard on a runner of its own, with @valence/ui and @valence/tv
-# as single shards in the same matrix. The small packages share two runners, two at
+# The large suites are sharded, each shard on a runner of its own, with @valence/client and
+# @valence/tv as single shards in the same matrix. The small packages share two runners, two at
 # a time, because each of them spends longer installing than testing. Two at a time rather than all
 # at once: turbo and vitest each size their worker pool to the machine's CPU count, and every
 # package at once on a handful of cores thrashes. A full run asks for a few more than the twenty jobs
@@ -159,7 +159,7 @@ jobs:
           # The large suites, each split into the shards its size calls for, and the rest for the
           # two runners the small packages share: the slowest of them with the quick ones, and the
           # others together.
-          sharded='{"@valence/server":4,"@valence/client":2,"@valence/ui":1,"@valence/mobile":3,"@valence/tv":1}'
+          sharded='{"@valence/server":4,"@valence/client":1,"@valence/mobile":3,"@valence/tv":1}'
           beside_landing='["@valence/landing","@valence/web","@valence/brand","@valence/lint","@valence/plugin-sdk","@valence/i18n","@valence/transcoder"]'
           {
             echo "light=$(echo "$packages" | jq -c --argjson sharded "$sharded" --argjson beside "$beside_landing" '
@@ -415,37 +415,34 @@ jobs:
   # on the pull requests that could change them. Every config plugin runs, so a broken one fails here
   # in review rather than on a macOS runner at release. Linux only: nothing is compiled.
   expo-prebuild:
-    name: Native config of the ${{ matrix.name }}
+    name: Native config of the phone and television apps
     runs-on: ubuntu-24.04
     needs: changes
     if: needs.changes.outputs.expo == 'true'
     permissions:
       contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        name: [phone app, television app]
-        include:
-          - name: phone app
-            app: mobile
-            tv: ''
-          - name: television app
-            app: tv
-            tv: '1'
     steps:
       - *checkout
 
       - uses: ./.github/actions/setup
 
-      # Both platforms on one runner: generating each takes seconds, and a runner apiece spent a
-      # minute installing for every one of them while the test shards waited for a slot.
-      - name: Generate the native projects
-        working-directory: apps/${{ matrix.app }}
+      # Both apps and both platforms on one runner: generating each takes seconds, and a runner
+      # apiece spent a minute installing for every one of them while the test shards waited for a slot.
+      - name: Generate the phone app's native projects
+        working-directory: apps/mobile
         run: |
           npx expo prebuild --platform ios --no-install --clean
           npx expo prebuild --platform android --no-install --clean
         env:
-          EXPO_TV: ${{ matrix.tv }}
+          CI: '1'
+
+      - name: Generate the television app's native projects
+        working-directory: apps/tv
+        run: |
+          npx expo prebuild --platform ios --no-install --clean
+          npx expo prebuild --platform android --no-install --clean
+        env:
+          EXPO_TV: '1'
           CI: '1'
 
   # The one check main requires of this workflow, so the list of required checks does not change
