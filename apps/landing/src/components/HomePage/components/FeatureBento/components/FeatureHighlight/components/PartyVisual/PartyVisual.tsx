@@ -16,9 +16,9 @@ const DRIFT_S = 520;
 const PHASE_STAYS_MS = 2600;
 
 const PEOPLE = [
-  { id: 'maya', name: 'Maya', colour: 'bg-[#396bff]' },
-  { id: 'ruth', name: 'Ruth', colour: 'bg-[#f0a43c]' },
-  { id: 'jo', name: 'Jo', colour: 'bg-[#3fbf7f]' },
+  { id: 'maya', name: 'Maya', colour: 'bg-accent' },
+  { id: 'ruth', name: 'Ruth', colour: 'bg-warning' },
+  { id: 'jo', name: 'Jo', colour: 'bg-success' },
 ] as const;
 
 /**
@@ -81,7 +81,7 @@ const PartyVisual = () => {
             face: (
               <span
                 className={cn(
-                  'flex size-7 items-center justify-center rounded-full text-[0.6875rem] font-bold text-white',
+                  'flex size-7 items-center justify-center rounded-full text-[0.6875rem] font-bold text-on-scrim',
                   person.colour,
                 )}
               >

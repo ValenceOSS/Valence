@@ -13,6 +13,7 @@ import { InfoNote } from '@ValenceUI/InfoNote';
 import { shareOfPeak } from './shareOfPeak';
 import { rateOf } from './rateOf';
 import { bucketReadings } from './bucketReadings';
+import { LOAD_COLOURS } from './LOAD_COLOURS';
 import type { LoadChartProps } from './LoadChart.types';
 import { say } from '@ValenceI18n/say';
 
@@ -23,16 +24,6 @@ const MOST_DRAWN = 120;
 const MOST_DRAWN_ACROSS_THE_WEEK = 600;
 
 const MOST_ON_THE_CHART = 240;
-
-const LOAD_COLOUR = 'var(--color-highlight)';
-
-const MEMORY_COLOUR = 'var(--color-success)';
-
-const GRAPHICS_COLOUR = 'var(--color-busy)';
-
-const INBOUND_COLOUR = 'var(--color-inbound)';
-
-const OUTBOUND_COLOUR = 'var(--color-outbound)';
 
 /**
  * How hard the server has been working over the range chosen: where the processor stands now (or
@@ -116,7 +107,7 @@ const LoadChart = ({ readings, range }: LoadChartProps) => {
               ? 0
               : Math.min(100, (reading.loadAverage / reading.cpuCount) * 100),
           ),
-          colour: LOAD_COLOUR,
+          colour: LOAD_COLOURS.load,
         },
         {
           values: onChart.map((reading) =>
@@ -124,23 +115,23 @@ const LoadChart = ({ readings, range }: LoadChartProps) => {
               ? 0
               : (reading.systemMemoryUsedBytes / reading.systemMemoryTotalBytes) * 100,
           ),
-          colour: MEMORY_COLOUR,
+          colour: LOAD_COLOURS.memory,
         },
         {
           values: onChart.map((reading) => reading.gpuPercent ?? null),
-          colour: GRAPHICS_COLOUR,
+          colour: LOAD_COLOURS.graphics,
         },
         {
           values: onChart.map((reading) =>
             shareOfPeak(reading.networkReceivedBytesPerSecond, networkPeak),
           ),
-          colour: INBOUND_COLOUR,
+          colour: LOAD_COLOURS.inbound,
         },
         {
           values: onChart.map((reading) =>
             shareOfPeak(reading.networkSentBytesPerSecond, networkPeak),
           ),
-          colour: OUTBOUND_COLOUR,
+          colour: LOAD_COLOURS.outbound,
         },
       ],
     }),

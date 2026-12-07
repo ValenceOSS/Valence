@@ -7,13 +7,7 @@ describe('AnAccountRow', () => {
   it('says what it opens and a line about it, and opens it', async () => {
     const onPress = jest.fn();
     const drawn = await render(
-      <AnAccountRow
-        icon={ShieldCheck}
-        tint="#30d158"
-        says="Security"
-        detail="Passkeys"
-        onPress={onPress}
-      />,
+      <AnAccountRow icon={ShieldCheck} says="Security" value="Passkeys" onPress={onPress} />,
     );
 
     expect(drawn.getByText('Passkeys')).toBeTruthy();

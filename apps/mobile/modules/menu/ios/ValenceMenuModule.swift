@@ -22,12 +22,14 @@ public class ValenceMenuModule: Module {
   }
 }
 
-/// One thing the menu offers: what it says, its SF Symbol, whether it is the one chosen, whether
-/// it removes something, and whether a line goes above it.
+/// One thing the menu offers: what it says, its SF Symbol or a picture drawn as a small circle in
+/// its place, such as somebody's face, whether it is the one chosen, whether it removes something,
+/// and whether a line goes above it.
 struct AMenuChoice: Record {
   @Field var id: String = ""
   @Field var label: String = ""
   @Field var symbol: String? = nil
+  @Field var picture: String? = nil
   @Field var isChosen: Bool = false
   @Field var isDestructive: Bool = false
   @Field var startsAGroup: Bool = false
@@ -42,9 +44,14 @@ public class ValenceMenuView: ExpoView {
 
   private let opener = MenuOpener(type: .custom)
 
+  private var pictures: [String: UIImage] = [:]
+
+  private var fetching: Set<String> = []
+
   var items: [AMenuChoice] = [] {
     didSet {
       opener.menu = theMenu()
+      fetchPictures()
     }
   }
 
@@ -82,14 +89,20 @@ public class ValenceMenuView: ExpoView {
     return UIMenu(children: groups.map { UIMenu(options: .displayInline, children: $0) })
   }
 
-  /// One item as the system draws it, saying its id when picked.
+  /// One item as the system draws it, saying its id when picked. An item with a picture keeps it
+  /// when chosen and is ticked beside it; one with a symbol shows a tick in the symbol's place.
   private func action(for item: AMenuChoice) -> UIAction {
-    let symbol = item.isChosen ? "checkmark" : item.symbol
+    let picture = item.picture.flatMap { pictures[$0] }
+    let symbol = item.isChosen && item.picture == nil ? "checkmark" : item.symbol
     let action = UIAction(
       title: item.label,
-      image: symbol.flatMap { UIImage(systemName: $0) }
+      image: picture ?? symbol.flatMap { UIImage(systemName: $0) }
     ) { [weak self] _ in
       self?.onChoose(["id": item.id])
+    }
+
+    if item.picture != nil && item.isChosen {
+      action.state = .on
     }
 
     if item.isDestructive {
@@ -98,6 +111,55 @@ public class ValenceMenuView: ExpoView {
 
     return action
   }
+}
+
+extension ValenceMenuView {
+  /// Fetches the pictures the items name that are not held yet, with the app's own cookies, and
+  /// draws the menu again as each one arrives.
+  func fetchPictures() {
+    for address in Set(items.compactMap(\.picture)) where pictures[address] == nil && !fetching.contains(address) {
+      guard let url = URL(string: address) else {
+        continue
+      }
+
+      fetching.insert(address)
+
+      URLSession.shared.dataTask(with: url) { [weak self] data, _, _ in
+        let circle = data.flatMap { UIImage(data: $0) }.map { roundel(of: $0) }
+
+        DispatchQueue.main.async {
+          guard let self else {
+            return
+          }
+
+          self.fetching.remove(address)
+
+          if let circle {
+            self.pictures[address] = circle
+            self.opener.menu = self.theMenu()
+          }
+        }
+      }.resume()
+    }
+  }
+}
+
+/// A picture cropped to fill a small circle, drawn as it is rather than tinted like a symbol.
+private func roundel(of picture: UIImage) -> UIImage {
+  let side: CGFloat = 28
+  let format = UIGraphicsImageRendererFormat()
+  format.scale = UIScreen.main.scale
+
+  let drawn = UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format).image { _ in
+    UIBezierPath(ovalIn: CGRect(x: 0, y: 0, width: side, height: side)).addClip()
+
+    let scale = max(side / picture.size.width, side / picture.size.height)
+    let size = CGSize(width: picture.size.width * scale, height: picture.size.height * scale)
+
+    picture.draw(in: CGRect(x: (side - size.width) / 2, y: (side - size.height) / 2, width: size.width, height: size.height))
+  }
+
+  return drawn.withRenderingMode(.alwaysOriginal)
 }
 
 /// The menu button, which says when its menu opens and when it starts to close.

@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { useReducedMotionConfig } from 'motion/react';
+import { useFadingStops } from './useFadingStops';
 import { ShaderMount } from '@paper-design/shaders-react';
 import { canDrawShaders } from '@ValenceUI/canDrawShaders';
 import { cn } from '@ValenceUI/cn';
@@ -9,6 +11,8 @@ import {
   fragmentShader,
 } from './foldGradientShader';
 import type { FoldGradientProps } from './FoldGradient.types';
+
+const FADE_MS = 700;
 
 const toLinear = (channel: number): number => channel ** 2.2;
 
@@ -31,6 +35,7 @@ const hexToLinearRgb = (hex: string): [number, number, number] => {
 /**
  * Domain-warped sheets of light drifting behind whatever sits in front of them, built on Paper's
  * shader runtime rather than a static image or video, so a hero can move without shipping either.
+ * Given new colours, it fades to them rather than jumping.
  *
  * @param colors - Up to five stops, darkest to hottest; the brightest sheet edges reach the last one.
  * @param bgColor - The colour of the gaps between sheets.
@@ -63,10 +68,13 @@ const FoldGradient = ({
   className,
 }: FoldGradientProps) => {
   const [canDraw] = useState(canDrawShaders);
+  const isStill = useReducedMotionConfig() === true;
+  const targetStops = useMemo(() => colors.map(hexToLinearRgba), [colors]);
+  const stops = useFadingStops(targetStops, FADE_MS, isStill);
   const uniforms = useMemo(
     () => ({
-      u_colors: colors.map(hexToLinearRgba),
-      u_ncols: colors.length,
+      u_colors: stops,
+      u_ncols: stops.length,
       u_back: hexToLinearRgb(bgColor),
       u_shadow: hexToLinearRgb(shadowColor),
       u_softness: softness,
@@ -79,7 +87,7 @@ const FoldGradient = ({
       u_ascii: isAscii ? 1 : 0,
     }),
     [
-      colors,
+      stops,
       bgColor,
       shadowColor,
       softness,

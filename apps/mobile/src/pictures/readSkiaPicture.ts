@@ -6,6 +6,28 @@ const READ = new Map<string, Promise<SkImage | null>>();
 
 const KEPT = 3;
 
+const SVG_DRAWN_AT = 128;
+
+/**
+ * Draws a drawing sent as SVG onto a small square, as a picture whose colours can be read.
+ *
+ * @param svg - The drawing.
+ * @returns The picture, or nothing where it could not be drawn.
+ */
+const drawnFromSvg = (svg: string): SkImage | null => {
+  const drawing = Skia.SVG.MakeFromString(svg);
+  const surface = Skia.Surface.Make(SVG_DRAWN_AT, SVG_DRAWN_AT);
+
+  if (drawing === null || surface === null) {
+    return null;
+  }
+
+  surface.getCanvas().drawSvg(drawing, SVG_DRAWN_AT, SVG_DRAWN_AT);
+  surface.flush();
+
+  return surface.makeImageSnapshot();
+};
+
 /**
  * Reads a picture for Skia to draw, once however many places draw it: one from the server with the
  * phone's cookies sent by hand, as every picture fetched from it is, and one on the phone straight
@@ -35,6 +57,10 @@ const readSkiaPicture = (uri: string): Promise<SkImage | null> => {
 
     if (!response.ok) {
       return null;
+    }
+
+    if ((response.headers.get('content-type') ?? '').includes('svg')) {
+      return drawnFromSvg(await response.text());
     }
 
     return Skia.Image.MakeImageFromEncoded(

@@ -43,10 +43,10 @@ describe('HomeHero', () => {
     ).toBeInTheDocument();
   });
 
-  it('writes its light out in characters behind the words', async () => {
+  it('stands on the grained tide of light, behind the words', async () => {
     const { container } = await renderWithRoutes(HomeHero);
 
-    expect(container.querySelector('.bg-aurora canvas')).toBeInTheDocument();
+    expect(container.querySelector('[aria-hidden].-z-10.pointer-events-none')).toBeInTheDocument();
   });
 
   it('leads to the newest release', async () => {

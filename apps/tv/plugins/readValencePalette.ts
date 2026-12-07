@@ -22,6 +22,8 @@ const A_MIX = /^color-mix\(in oklab,\s*(.+?)\s+([\d.]+)%,\s*transparent\)$/u;
 
 const A_REFERENCE = /^var\(--([\w-]+)\)$/u;
 
+const A_HEX = /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/iu;
+
 const DARK = 'prefers-color-scheme: dark)';
 
 type Rgba = { r: number; g: number; b: number; a: number };
@@ -66,7 +68,7 @@ const fromOklch = (lightness: number, chroma: number, hue: number): Rgba => {
 /**
  * Reads one value from the stylesheet as a colour, following references to other tokens.
  *
- * Only the forms the stylesheet uses for its palette are read: `oklch()`, `white` and `black`, a
+ * Only the forms the stylesheet uses for its palette are read: `oklch()`, hex, `white` and `black`, a
  * reference to another token, and a colour mixed with transparent, which is that colour made
  * translucent. Anything else is left out rather than guessed at.
  *
@@ -83,6 +85,15 @@ const readColour = (value: string, tokens: ReadonlyMap<string, string>): Rgba | 
 
   if (said === 'black') {
     return { r: 0, g: 0, b: 0, a: 1 };
+  }
+
+  const hex = A_HEX.exec(said)?.[1];
+
+  if (hex !== undefined) {
+    const full = hex.length === 3 ? [...hex].map((digit) => `${digit}${digit}`).join('') : hex;
+    const [r, g, b, a] = (full.match(/../gu) ?? []).map((pair) => Number.parseInt(pair, 16) / 255);
+
+    return r === undefined || g === undefined || b === undefined ? null : { r, g, b, a: a ?? 1 };
   }
 
   const oklch = AN_OKLCH.exec(said);

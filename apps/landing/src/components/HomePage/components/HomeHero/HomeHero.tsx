@@ -9,6 +9,9 @@ import {
   staggerVariants,
 } from '@ValenceUI/animations/reveal';
 import { Button } from '@ValenceUI/Button';
+import { cn } from '@ValenceUI/cn';
+import { LIT_TEXT } from '@ValenceUI/tokens/LIT_TEXT';
+import { useSiteTheme } from '@ValenceUI/SiteNav/useSiteTheme';
 import { Doodle } from '@ValenceUI/Doodle';
 import { Icon } from '@ValenceUI/Icon';
 import { SplitButton } from '@ValenceUI/SplitButton';
@@ -19,8 +22,7 @@ import { useIsArm } from '@ValenceLanding/content/downloads/useIsArm';
 import { latestRelease } from '@ValenceLanding/content/downloads/latestRelease';
 import rawReleases from 'virtual:changelog';
 import { ValenceBand } from '@ValenceLanding/components/HomePage/components/ValenceBand/ValenceBand';
-import { HeroGround } from '@ValenceLanding/components/HeroGround/HeroGround';
-import { FilmGrain } from '@ValenceLanding/components/FilmGrain/FilmGrain';
+import { HeroBackdrop } from '@ValenceLanding/components/HeroBackdrop/HeroBackdrop';
 import { DownloadDesktop } from './components/DownloadDesktop/DownloadDesktop';
 import { HeroSteps } from './components/HeroSteps/HeroSteps';
 import { HeroWindow } from './components/HeroWindow/HeroWindow';
@@ -79,6 +81,7 @@ const STARTS = [
 const HomeHero = () => {
   const prefersReducedMotion = useReducedMotionConfig();
   const isStill = prefersReducedMotion === true;
+  const lit = useSiteTheme() === 'dark' ? cn('box-decoration-clone', LIT_TEXT) : undefined;
   const rise = revealVariants(prefersReducedMotion);
   const settle = revealTransition(prefersReducedMotion, 'heavy');
   const [startId, setStartId] = useState<string>(STARTS[0].id);
@@ -103,15 +106,7 @@ const HomeHero = () => {
       className="relative isolate"
     >
       <div className="relative">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-[calc(-1*var(--site-nav,6.5rem))] -z-10 h-[calc(100svh+4rem)] overflow-hidden [mask-image:linear-gradient(to_bottom,black_78%,transparent)]"
-        >
-          <div className="absolute inset-0 scale-110 blur-[60px]">
-            <HeroGround />
-          </div>
-          <FilmGrain />
-        </div>
+        <HeroBackdrop />
 
         <div className="mx-auto w-full max-w-[87rem] px-5 sm:px-10">
           <div className="flex flex-row lg:items-center px-8 pt-12">
@@ -146,13 +141,14 @@ const HomeHero = () => {
               <motion.h1
                 variants={rise}
                 transition={settle}
-                className="text-balance text-[clamp(2.5rem,4.4vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-text"
+                className="text-balance font-sans text-[clamp(2.5rem,4.4vw,4.25rem)] font-[800] leading-[1.04] tracking-[-0.015em] text-text"
               >
                 <span className="sr-only">{HEADLINE}</span>
                 <span aria-hidden className="sm:whitespace-nowrap">
-                  Your <CyclingWord words={KINDS} staysMs={KIND_STAYS_MS} isStill={isStill} />
+                  <span className={lit}>Your</span>{' '}
+                  <CyclingWord words={KINDS} staysMs={KIND_STAYS_MS} isStill={isStill} />
                   <br />
-                  on your own server.
+                  <span className={lit}>on your own server.</span>
                 </span>
               </motion.h1>
 
@@ -186,9 +182,9 @@ const HomeHero = () => {
                   </SplitButton>
                   <DownloadDesktop release={LATEST} platform={platform} isArm={isArm} />
                   <Button
-                    variant="ghost"
+                    variant="subtle"
                     size="none"
-                    className="h-11 gap-2 rounded-[0.75rem] px-3 text-[0.9375rem] font-medium text-text/75 hover:bg-[var(--surface-hover)] hover:text-text"
+                    className="h-11 gap-2 px-3 text-[0.9375rem] font-medium"
                     onClick={() => {
                       void navigate({ to: '/features' });
                     }}

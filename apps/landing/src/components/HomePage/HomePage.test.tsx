@@ -12,10 +12,10 @@ const follows = (earlier: Element, later: Element): boolean =>
   (earlier.compareDocumentPosition(later) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
 
 describe('HomePage', () => {
-  it('opens with the hero, its light written out in characters', async () => {
+  it('opens with the hero, on its tide of light', async () => {
     const { container } = await renderWithRoutes(HomePage);
 
-    expect(container.querySelector('.bg-aurora canvas')).toBeInTheDocument();
+    expect(container.querySelector('[aria-hidden].-z-10.pointer-events-none')).toBeInTheDocument();
 
     expect(
       screen.getByRole('heading', { level: 1, name: /Your films, shows, music and books/u }),

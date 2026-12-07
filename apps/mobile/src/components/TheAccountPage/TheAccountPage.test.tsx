@@ -50,7 +50,12 @@ describe('TheAccountPage', () => {
         SurfaceSchema.parse({ blocks: [{ type: 'text', text: 'Connect your AniList.' }] }),
       );
     const drawn = await render(
-      <TheAccountPage panel="plugin:anilist:tracking" onBack={jest.fn()} />,
+      <TheAccountPage
+        panel="plugin:anilist:tracking"
+        onBack={jest.fn()}
+        onWatch={jest.fn()}
+        onRead={jest.fn()}
+      />,
       { wrapper: CacheScope },
     );
 
@@ -70,9 +75,17 @@ describe('TheAccountPage', () => {
     jest
       .mocked(fetchPluginSurface)
       .mockResolvedValue(SurfaceSchema.parse({ blocks: [{ type: 'divider' }] }));
-    await render(<TheAccountPage panel="plugin:anilist:tracking" onBack={onBack} />, {
-      wrapper: CacheScope,
-    });
+    await render(
+      <TheAccountPage
+        panel="plugin:anilist:tracking"
+        onBack={onBack}
+        onWatch={jest.fn()}
+        onRead={jest.fn()}
+      />,
+      {
+        wrapper: CacheScope,
+      },
+    );
 
     await waitFor(() => {
       mockWithdrawn.tell({ pluginId: 'anilist', change: 'removed' });

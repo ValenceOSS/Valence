@@ -1240,6 +1240,13 @@
       "when": 1796427005927,
       "tag": "0176_live_tv_keeps_xtream_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 177,
+      "version": "7",
+      "when": 1796604862908,
+      "tag": "0177_storage_in_load_history",
+      "breakpoints": true
     }
   ]
 }

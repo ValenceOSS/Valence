@@ -51,10 +51,7 @@ const theAccount = async (
   handlers: Partial<{
     onOut: () => void;
     onElsewhere: () => void;
-    onOpen: (panel: string) => void;
-    onDownloads: () => void;
     onRequests: () => void;
-    onInbox: () => void;
     onBack: () => void;
   }> = {},
 ) =>
@@ -62,10 +59,13 @@ const theAccount = async (
     <TheAccount
       onOut={handlers.onOut ?? jest.fn()}
       onElsewhere={handlers.onElsewhere ?? jest.fn()}
-      onOpen={handlers.onOpen ?? jest.fn()}
-      onDownloads={handlers.onDownloads ?? jest.fn()}
-      {...(handlers.onRequests === undefined ? {} : { onRequests: handlers.onRequests })}
-      onInbox={handlers.onInbox ?? jest.fn()}
+      onWatch={jest.fn()}
+      onRead={jest.fn()}
+      onWatchHeld={jest.fn()}
+      onPlaying={jest.fn()}
+      {...(handlers.onRequests === undefined ? {} : { onAsk: jest.fn() })}
+      onOpenPage={jest.fn()}
+      onJoin={jest.fn()}
       onBack={handlers.onBack ?? jest.fn()}
     />,
     { wrapper: CacheScope },
@@ -81,40 +81,43 @@ describe('TheAccount', () => {
     expect(drawn.queryByText('dan@example.com')).toBeNull();
   });
 
-  it('opens each part of the account on a page of its own', async () => {
-    const onOpen = jest.fn<void, [string]>();
-    const drawn = await theAccount({ onOpen });
+  it('opens each part of the account in the card itself, and goes back to the account', async () => {
+    const drawn = await theAccount();
 
-    await userEvent.press(await drawn.findByText('Edit profile'));
-    await userEvent.press(drawn.getByText('Security'));
-    await userEvent.press(drawn.getByText('Devices'));
-    await userEvent.press(drawn.getByText('History'));
-    await userEvent.press(drawn.getByText('Hidden'));
-    await userEvent.press(drawn.getByText('Share links'));
+    await userEvent.press(await drawn.findByText('Security'));
 
-    expect(onOpen.mock.calls.map(([panel]) => panel)).toEqual([
-      'profile',
-      'security',
-      'devices',
-      'history',
-      'hidden',
-      'shares',
-    ]);
+    expect(await drawn.findByText('Password, passkeys and two-factor authentication')).toBeTruthy();
+    await waitFor(() => {
+      expect(drawn.queryByText('Edit profile')).toBeNull();
+    });
+
+    const [back] = drawn.getAllByLabelText('Back');
+
+    if (back === undefined) {
+      throw new Error('There is no way back.');
+    }
+
+    await userEvent.press(back);
+
+    expect(await drawn.findByText('Edit profile')).toBeTruthy();
   });
 
-  it('opens downloads, what has been asked for and the inbox from their cards', async () => {
-    const onDownloads = jest.fn();
-    const onRequests = jest.fn();
-    const onInbox = jest.fn();
-    const drawn = await theAccount({ onDownloads, onRequests, onInbox });
+  it('opens what has been asked for and the notifications in the card too', async () => {
+    const drawn = await theAccount({ onRequests: jest.fn() });
 
-    await userEvent.press(await drawn.findByText('Downloads'));
-    await userEvent.press(drawn.getByText('Requests'));
-    await userEvent.press(drawn.getByText('Inbox'));
+    await userEvent.press(await drawn.findByText('Requests'));
 
-    expect(onDownloads).toHaveBeenCalled();
-    expect(onRequests).toHaveBeenCalled();
-    expect(onInbox).toHaveBeenCalled();
+    await waitFor(() => {
+      expect(drawn.queryByText('Edit profile')).toBeNull();
+    });
+    expect(drawn.getByText('Requests')).toBeTruthy();
+  });
+
+  it('calls the inbox notifications', async () => {
+    const drawn = await theAccount();
+
+    expect(await drawn.findByText('Notifications')).toBeTruthy();
+    expect(drawn.queryByText('Inbox')).toBeNull();
   });
 
   it('leaves out what has been asked for where this account may not ask', async () => {
@@ -124,13 +127,15 @@ describe('TheAccount', () => {
     expect(drawn.queryByText('Requests')).toBeNull();
   });
 
-  it('offers the pages plugins add, and opens them by their plugin and page', async () => {
-    const onOpen = jest.fn();
-    const drawn = await theAccount({ onOpen });
+  it('offers the pages plugins add, and opens them in the card', async () => {
+    const drawn = await theAccount();
 
     await userEvent.press(await drawn.findByText('Anime tracking'));
 
-    expect(onOpen).toHaveBeenCalledWith('plugin:anilist:tracking');
+    await waitFor(() => {
+      expect(drawn.queryByText('Edit profile')).toBeNull();
+    });
+    expect(drawn.getByText('Anime tracking')).toBeTruthy();
   });
 
   it('signs out, or moves to a different server', async () => {

@@ -15,7 +15,7 @@ const buttonStyles = cva(
     variants: {
       variant: {
         glossy: `${FLAT} border-[var(--surface-line)] bg-[var(--surface-hover)] text-text hover:bg-[var(--surface-active)]`,
-        confirm: `${FLAT} border-transparent bg-white text-on-white hover:bg-white-hover`,
+        confirm: `${FLAT} border-transparent bg-[var(--color-confirm)] text-[var(--color-on-confirm)] hover:bg-[var(--color-confirm-hover)]`,
         secondary: `${FLAT} border-[var(--surface-line)] bg-[var(--surface-hover)] text-text hover:bg-[var(--surface-active)]`,
         raised: `${FLAT} border-[var(--surface-line)] bg-surface-raised text-text shadow-[var(--shadow-lifted)] hover:brightness-125`,
         soft: `${FLAT} border-transparent bg-[var(--surface-hover)] text-text hover:bg-[var(--surface-active)]`,

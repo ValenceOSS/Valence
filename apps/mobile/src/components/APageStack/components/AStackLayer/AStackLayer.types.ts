@@ -8,6 +8,7 @@ type AStackLayerProps = {
   isTop: boolean;
   isCard: boolean;
   isUnderACard: boolean;
+  isUnderASheet?: boolean;
   rises: boolean;
   isStill: boolean;
   isMoving: boolean;

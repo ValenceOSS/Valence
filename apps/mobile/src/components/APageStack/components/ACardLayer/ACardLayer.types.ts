@@ -24,6 +24,7 @@ type ACardLayerProps = {
   swapping: SharedValue<number>;
   peeling: SharedValue<number>;
   insets: EdgeInsets;
+  isInASheet: boolean;
   onAtTop: (key: string, isAtTop: boolean) => void;
   pullDown: (dy: number) => void;
   letGo: (dy: number, vy: number) => void;

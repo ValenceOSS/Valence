@@ -41,7 +41,7 @@ const CyclingWord = ({ words, staysMs, isStill }: CyclingWordProps) => {
   const word = words[isStill ? 0 : at] ?? '';
 
   return (
-    <span className="relative -my-[0.15em] inline-flex overflow-x-visible overflow-y-clip py-[0.15em] text-accent">
+    <span className="relative -my-[0.15em] inline-flex font-[900] overflow-x-visible overflow-y-clip py-[0.15em] text-accent">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={word}

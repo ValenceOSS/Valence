@@ -341,7 +341,7 @@ const SiteNav = ({
       <div aria-hidden className="h-[var(--site-nav,6.5rem)] shrink-0" />
       <header
         ref={headerMeasureRef}
-        className="fixed left-[var(--page-frame,0px)] right-[var(--page-frame,0px)] top-[var(--page-frame,0px)] z-40 flex flex-col motion-safe:transition-[top,left,right] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]"
+        className="fixed end-[var(--page-frame,0px)] start-[var(--page-frame,0px)] top-[var(--page-frame,0px)] z-40 flex flex-col motion-safe:transition-[top,inset-inline-start,inset-inline-end] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]"
       >
         <AnimatePresence>
           {isExpanded ? (
@@ -410,7 +410,7 @@ const SiteNav = ({
               <span className="sr-only">{say('common.valence')}</span>
               <span
                 aria-hidden
-                className="flex whitespace-pre font-semibold tracking-[-0.035em] text-text"
+                className="flex whitespace-pre font-wordmark font-[800] tracking-[-0.045em] text-text"
               >
                 {[...say('common.valence')].map((letter, at) => (
                   <motion.span
@@ -565,7 +565,7 @@ const SiteNav = ({
                   onClick={closeAll}
                   className={cn(
                     buttonStyles({ variant: 'bare', size: 'none' }),
-                    'inline-flex h-9 items-center rounded-[0.625rem] border border-[#2e2e2e] bg-[#1a1a1a] px-4 text-[0.9375rem] font-medium text-[#ebebeb] no-underline shadow-[0_8px_20px_-10px_rgb(0_0_0/0.6)] transition-colors hover:bg-[#262626]',
+                    'inline-flex h-9 items-center rounded-[0.625rem] border border-[var(--color-night-edge)] bg-[var(--color-night)] px-4 text-[0.9375rem] font-medium text-[var(--color-on-night)] no-underline shadow-[var(--shadow-lifted)] transition-colors hover:bg-[var(--color-night-hover)]',
                   )}
                 >
                   {say('ui.siteNav.getStarted')}

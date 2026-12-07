@@ -121,7 +121,7 @@ const SiteFooter = ({ here, InSiteLink, logoSrc }: SiteFooterProps) => {
         <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-20 sm:px-10 lg:grid-cols-[1.4fr_repeat(4,1fr)] xl:max-w-[87rem]">
           <div className="flex flex-col gap-5">
             {logoSrc === undefined ? (
-              <span className="flex items-baseline gap-[0.25em] text-3xl font-extrabold tracking-[-0.045em] text-text">
+              <span className="flex items-baseline gap-[0.25em] text-3xl font-wordmark font-[800] tracking-[-0.045em] text-text">
                 <Logo isCurrentColour className="h-[1cap]" />
                 {say('common.valence')}
               </span>

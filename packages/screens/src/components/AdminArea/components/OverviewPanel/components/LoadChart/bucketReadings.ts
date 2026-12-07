@@ -51,6 +51,8 @@ const bucketReadings = (readings: readonly LoadReading[], most: number): LoadRea
       networkReceivedBytesPerSecond: averageOf((reading) => reading.networkReceivedBytesPerSecond),
       networkSentBytesPerSecond: averageOf((reading) => reading.networkSentBytesPerSecond),
       streamedBytesPerSecond: averageOf((reading) => reading.streamedBytesPerSecond),
+      mediaUsedBytes: last.mediaUsedBytes ?? null,
+      mediaTotalBytes: last.mediaTotalBytes ?? null,
     });
   }
 

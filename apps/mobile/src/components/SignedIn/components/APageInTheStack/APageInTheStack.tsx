@@ -14,7 +14,6 @@ import { AReader } from '@ValenceMobile/components/AReader/AReader';
 import { AShow } from '@ValenceMobile/components/AShow/AShow';
 import { ATelevisionToSignIn } from '@ValenceMobile/components/ATelevisionToSignIn/ATelevisionToSignIn';
 import { ATitle } from '@ValenceMobile/components/ATitle/ATitle';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { AProgrammeBySeries } from '@ValenceMobile/components/SignedIn/components/AProgrammeBySeries/AProgrammeBySeries';
 import { UnderThePlayer } from '@ValenceMobile/components/SignedIn/components/UnderThePlayer/UnderThePlayer';
 import { MUSIC_PAGES } from '@ValenceMobile/components/SignedIn/MUSIC_PAGES';
@@ -29,10 +28,8 @@ import { TheLikedSongs } from '@ValenceMobile/components/TheLikedSongs/TheLikedS
 import { TheListeningPlayer } from '@ValenceMobile/components/TheListeningPlayer/TheListeningPlayer';
 import { TheMusicPlayer } from '@ValenceMobile/components/TheMusicPlayer/TheMusicPlayer';
 import { TheNotifications } from '@ValenceMobile/components/TheNotifications/TheNotifications';
-import { Asked } from '@ValenceMobile/components/TheSearch/components/Asked/Asked';
 import { TheVideoRemote } from '@ValenceMobile/components/TheVideoRemote/TheVideoRemote';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { say } from '@ValenceI18n/say';
+import { TheRequests } from '@ValenceMobile/components/TheRequests/TheRequests';
 import type { ReactNode } from 'react';
 import type { APageInTheStackProps } from './APageInTheStack.types';
 
@@ -139,40 +136,37 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
         />
       );
     case 'requests':
-      return (
-        <Screen scrolls title={say('common.requests')} onBack={ways.back}>
-          <Words size="title">{say('common.requests')}</Words>
-          <Asked onAsk={ways.askAbout} />
-        </Screen>
-      );
+      return <TheRequests onAsk={ways.askAbout} onBack={ways.back} />;
     case 'inbox':
       return <TheNotifications onOpen={ways.open} onJoin={ways.join} onBack={ways.back} />;
     case 'me':
       return (
         <TheAccount
           onBack={ways.back}
-          onOpen={(panel) => {
-            ways.open({ kind: 'account', panel });
+          onWatch={ways.watch}
+          onRead={(bookId) => {
+            ways.open({ kind: 'book', bookId });
           }}
-          onDownloads={() => {
-            ways.open({ kind: 'downloads' });
-          }}
-          {...(mayRequest
-            ? {
-                onRequests: () => {
-                  ways.open({ kind: 'requests' });
-                },
-              }
-            : {})}
-          onInbox={() => {
-            ways.open({ kind: 'inbox' });
-          }}
+          onWatchHeld={ways.watchHeld}
+          onPlaying={ways.openWhatIsHeard}
+          {...(mayRequest ? { onAsk: ways.askAbout } : {})}
+          onOpenPage={ways.open}
+          onJoin={ways.join}
           onOut={ways.signOut}
           onElsewhere={ways.goElsewhere}
         />
       );
     case 'account':
-      return <TheAccountPage panel={page.panel} onBack={ways.back} />;
+      return (
+        <TheAccountPage
+          panel={page.panel}
+          onBack={ways.back}
+          onWatch={ways.watch}
+          onRead={(bookId) => {
+            ways.open({ kind: 'book', bookId });
+          }}
+        />
+      );
     case 'album':
       return (
         <AnAlbum

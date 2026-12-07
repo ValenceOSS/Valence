@@ -16,6 +16,7 @@ type APlayButtonProps = {
   watched?: number | null;
   onStartAgain?: () => void;
   aside?: AnAside;
+  isOnArtwork?: boolean;
 };
 
 export type { AnAside, APlayButtonProps };

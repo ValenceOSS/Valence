@@ -15,8 +15,6 @@ const SUCCESS = '#3f9a4f';
 
 const BUSY = '#d07a32';
 
-const SOLID = '#100f13';
-
 const ON_SOLID = '#fdfdfd';
 
 const BRIGHT_SUCCESS = '#5fd27a';
@@ -66,22 +64,23 @@ const ABadge = ({ children, tone = 'plain', icon, isLarge = false }: ABadgeProps
     border: 'transparent',
     ink: colour,
   });
-  const look = reacts
-    ? tone === 'solid'
-      ? onFill(ON_SOLID)
-      : tone === 'accent'
-        ? onFill(colours.accent)
-        : tone === 'success'
-          ? onFill(BRIGHT_SUCCESS)
-          : tone === 'busy'
-            ? onFill(BRIGHT_BUSY)
-            : tone === 'danger'
-              ? onFill(colours.danger)
-              : null
-    : null;
+  const look =
+    reacts && !(tone === 'solid' && !isDarkTheme)
+      ? tone === 'solid'
+        ? onFill(ON_SOLID)
+        : tone === 'accent'
+          ? onFill(colours.accent)
+          : tone === 'success'
+            ? onFill(BRIGHT_SUCCESS)
+            : tone === 'busy'
+              ? onFill(BRIGHT_BUSY)
+              : tone === 'danger'
+                ? onFill(colours.danger)
+                : null
+      : null;
   const pastel =
     tone === 'solid'
-      ? { background: SOLID, border: SOLID, ink: ON_SOLID }
+      ? { background: colours.accent, border: colours.accent, ink: colours.accentContrast }
       : tone === 'accent'
         ? tinted(colours.accent)
         : tone === 'success'

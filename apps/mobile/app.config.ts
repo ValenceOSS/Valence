@@ -55,6 +55,7 @@ const config: ExpoConfig = {
       NSCameraUsageDescription:
         'Valence uses the camera to read the code a television shows, so it can be signed in without typing.',
       NSAppTransportSecurity: { NSAllowsArbitraryLoads: true },
+      UIViewControllerBasedStatusBarAppearance: false,
     },
   },
   android: {
@@ -119,6 +120,16 @@ const config: ExpoConfig = {
       'expo-font',
       {
         fonts: [
+          '../../packages/native/assets/fonts/Satoshi-Light.ttf',
+          '../../packages/native/assets/fonts/Satoshi-Regular.ttf',
+          '../../packages/native/assets/fonts/Satoshi-Medium.ttf',
+          '../../packages/native/assets/fonts/Satoshi-SemiBold.ttf',
+          '../../packages/native/assets/fonts/Satoshi-Bold.ttf',
+          '../../packages/native/assets/fonts/Satoshi-ExtraBold.ttf',
+          '../../packages/native/assets/fonts/Satoshi-Black.ttf',
+          '../../packages/native/assets/fonts/ClashGrotesk-Medium.ttf',
+          '../../packages/native/assets/fonts/ClashGrotesk-SemiBold.ttf',
+          '../../packages/native/assets/fonts/ClashGrotesk-Bold.ttf',
           '../../packages/native/assets/fonts/PlusJakartaSans-Light.ttf',
           '../../packages/native/assets/fonts/PlusJakartaSans-Regular.ttf',
           '../../packages/native/assets/fonts/PlusJakartaSans-Medium.ttf',

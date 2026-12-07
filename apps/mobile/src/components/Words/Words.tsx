@@ -11,10 +11,11 @@ const ON_BRIGHT = '#000000';
 const styles = StyleSheet.create({
   body: { fontFamily: FONTS.sans.semibold, fontSize: 15 },
   centred: { textAlign: 'center' },
+  display: { fontFamily: FONTS.sans.black, fontSize: 40, letterSpacing: -1.2, lineHeight: 44 },
   heading: { fontFamily: FONTS.sans.semibold, fontSize: 19, letterSpacing: -0.2 },
   lead: { fontFamily: FONTS.sans.semibold, fontSize: 17 },
   name: {
-    fontFamily: FONTS.sans.extrabold,
+    fontFamily: FONTS.jakarta.extrabold,
     fontSize: LOCKUP.nameSize,
     letterSpacing: LOCKUP.nameSize * LOCKUP.tracking,
   },
@@ -34,9 +35,9 @@ const styles = StyleSheet.create({
  * page's title nor the words under it would do. The fifth arrived with cards: what a card is about
  * and what it is said to be read at a size between a heading and the words around it.
  *
- * Set in the web's face, Plus Jakarta Sans, for titles, names, prose and the quieter words around
- * them alike — at the weights the television app sets them, so the two read as one: titles bold,
- * headings semibold.
+ * Set in the web's face, Satoshi, for titles, prose and the quieter words around them alike, with
+ * the wordmark alone in Plus Jakarta Sans — titles bold, headings semibold, and the display size, a
+ * person's name on their own page, at its heaviest.
  *
  * @param children - What it says.
  * @param tone - How much it wants to be read.
@@ -84,19 +85,25 @@ const Words = ({
   return (
     <Text
       style={[
-        size === 'title'
-          ? styles.title
-          : size === 'heading'
-            ? styles.heading
-            : size === 'name'
-              ? styles.name
-              : size === 'lead'
-                ? styles.lead
-                : size === 'small'
-                  ? styles.small
-                  : styles.body,
+        size === 'display'
+          ? styles.display
+          : size === 'title'
+            ? styles.title
+            : size === 'heading'
+              ? styles.heading
+              : size === 'name'
+                ? styles.name
+                : size === 'lead'
+                  ? styles.lead
+                  : size === 'small'
+                    ? styles.small
+                    : styles.body,
         { color: colour },
-        (isProse || tone === 'muted') && size !== 'title' && size !== 'heading' && styles.prose,
+        (isProse || tone === 'muted') &&
+          size !== 'display' &&
+          size !== 'title' &&
+          size !== 'heading' &&
+          styles.prose,
         (isProse || tone === 'muted') && size === 'body' && styles.proseLeading,
         (isProse || tone === 'muted') && size === 'lead' && styles.leadLeading,
         isStrong && styles.strong,

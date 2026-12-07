@@ -404,6 +404,7 @@
       "@ValenceUI/animations/motion": ["./packages/ui/src/animations/motion.ts"],
       "@ValenceUI/animations/stepSlide": ["./packages/ui/src/animations/stepSlide.ts"],
       "@ValenceUI/tokens/menu": ["./packages/ui/src/tokens/menu.ts"],
+      "@ValenceUI/tokens/TIDE": ["./packages/ui/src/tokens/TIDE.ts"],
       "@ValenceUI/tokens/fieldTrigger": ["./packages/ui/src/tokens/fieldTrigger.ts"],
       "@ValenceUI/tokens/joinedLooks": ["./packages/ui/src/tokens/joinedLooks.ts"],
       "@ValenceUI/tokens/roleColours": ["./packages/ui/src/tokens/roleColours.ts"],
@@ -423,6 +424,9 @@
       "@ValenceUI/FoldGradient.types": [
         "./packages/ui/src/components/FoldGradient/FoldGradient.types.ts"
       ],
+      "@ValenceUI/TideGround": ["./packages/ui/src/components/TideGround/TideGround.tsx"],
+      "@ValenceUI/FilmGrain": ["./packages/ui/src/components/FilmGrain/FilmGrain.tsx"],
+      "@ValenceUI/FilmGrain.types": ["./packages/ui/src/components/FilmGrain/FilmGrain.types.ts"],
       "@ValenceUI/GradientAscii": ["./packages/ui/src/components/GradientAscii/GradientAscii.tsx"],
       "@ValenceUI/StatusRing": ["./packages/ui/src/components/StatusRing/StatusRing.tsx"],
       "@ValenceUI/StatusRing.types": [

@@ -68,7 +68,7 @@ const GetStarted = () => {
 
         <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-16 px-6 py-20 sm:px-10 sm:py-28 xl:max-w-7xl">
           <div className="flex flex-col items-start gap-8">
-            <h2 className="max-w-[12ch] text-balance pb-[0.14em] text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.95] tracking-[-0.045em]">
+            <h2 className="max-w-[12ch] text-balance pb-[0.14em] font-sans text-[clamp(3rem,8vw,7rem)] font-[800] leading-[0.95] tracking-[-0.045em]">
               <span className={cn('box-decoration-clone', LIT_TEXT)}>Ready to get started?</span>
             </h2>
             <p className="max-w-lg text-balance text-lg text-accent-contrast/85 sm:text-xl">

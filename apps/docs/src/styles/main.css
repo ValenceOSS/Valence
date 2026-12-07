@@ -2,20 +2,20 @@
 @import '@valence/ui/src/styles/showcase.css';
 
 :root {
-  --color-docs-text-accent: oklch(0.5 0.22 260.8);
+  --color-docs-text-accent: var(--color-accent);
   --color-docs-text-success: oklch(0.47 0.13 145);
 }
 
 :root[data-theme='dark'],
 :root:not([data-theme='light']) {
   @media (prefers-color-scheme: dark) {
-    --color-docs-text-accent: oklch(0.7 0.16 260.8);
+    --color-docs-text-accent: #7193fd;
     --color-docs-text-success: var(--color-success);
   }
 }
 
 :root[data-theme='dark'] {
-  --color-docs-text-accent: oklch(0.7 0.16 260.8);
+  --color-docs-text-accent: #7193fd;
   --color-docs-text-success: var(--color-success);
 }
 

@@ -8,6 +8,7 @@ type TheDownloadsProps = {
   header?: ReactNode;
   onScrolled?: (isScrolled: boolean) => void;
   searchingFor?: string;
+  isBare?: boolean;
 };
 
 export type { TheDownloadsProps };
