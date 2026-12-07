@@ -448,12 +448,36 @@ jobs:
   # The one check main requires of this workflow, so the list of required checks does not change
   # whenever a job here is added, renamed or split. A job the changes did not call for is skipped,
   # and counts as passing; one that failed or was cancelled does not.
+  #
+  # The verdict is also posted as a commit status of the same name. A pull request counts only the
+  # check runs of workflows its own events started, so the check run of a run somebody asked for sits
+  # on the commit without the pull request seeing it, and main would wait for it for ever. A commit
+  # status counts however the run began.
   passed:
     name: Full checks passed
     needs: [changes, test, test-shards, rust, transcoder-windows, desktop-native, expo-prebuild]
     if: always()
     runs-on: ubuntu-24.04
+    permissions:
+      statuses: write
     steps:
       - env:
           RESULTS: ${{ toJSON(needs.*.result) }}
-        run: echo "$RESULTS" | jq -e 'all(. == "success" or . == "skipped")'
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if echo "$RESULTS" | jq -e 'all(. == "success" or . == "skipped")'; then
+            state=success
+          else
+            state=failure
+          fi
+
+          gh api --method POST "repos/$REPOSITORY/statuses/$SHA" \
+            -f state="$state" \
+            -f context='Full checks passed' \
+            -f target_url="$RUN" \
+            -f description="The tests, Rust and native checks: $state"
+
+          [ "$state" = success ]
