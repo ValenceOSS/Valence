@@ -186,9 +186,9 @@ jobs:
       PACKAGES: ${{ toJSON(matrix.packages) }}
     steps:
       # Everything but the landing site's pictures, which are three quarters of what a commit weighs
-      # and which nothing here reads. Without the blobs, so only the files checked out are fetched;
+      # and which only the landing site's own tests read. Without the blobs, so only the files checked out are fetched;
       # a shallow clone would download every one of them first.
-      - &checkout
+      - if: matrix.group != 'landing'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -197,6 +197,12 @@ jobs:
           sparse-checkout: |
             /*
             !/apps/landing/public/
+
+      # The landing site's own tests read its pictures, so its group has them.
+      - if: matrix.group == 'landing'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: ./.github/actions/setup
 
@@ -246,7 +252,15 @@ jobs:
     env:
       VITEST_SHARD: ${{ matrix.shard }}/${{ matrix.of }}
     steps:
-      - *checkout
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/apps/landing/public/
 
       - uses: ./.github/actions/setup
 
