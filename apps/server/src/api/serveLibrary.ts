@@ -228,11 +228,10 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
       }
     }
 
-    const splitBefore =
-      splitsArtistsOn === undefined
+    const before =
+      splitsArtistsOn === undefined && looksUpArtwork !== true
         ? undefined
-        : (await library.list(asTheServer)).find((entry) => entry.id === libraryId)
-            ?.splitsArtistsOn;
+        : (await library.list(asTheServer)).find((entry) => entry.id === libraryId);
     const updated = await library.update(libraryId, {
       ...(holds === undefined ? {} : { kind: holds }),
       defaultAudioLanguage,
@@ -259,8 +258,13 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
 
     await recordAudit(context, 'library.changed', updated.name);
 
-    if (splitsArtistsOn !== undefined && splitsArtistsOn !== (splitBefore ?? 'listed')) {
+    if (
+      splitsArtistsOn !== undefined &&
+      splitsArtistsOn !== (before?.splitsArtistsOn ?? 'listed')
+    ) {
       await library.scan(libraryId, true);
+    } else if (looksUpArtwork === true && before?.looksUpArtwork === false) {
+      await library.scan(libraryId, false);
     }
 
     return context.json(updated, 200);

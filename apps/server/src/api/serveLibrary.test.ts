@@ -297,6 +297,23 @@ describe('serveLibrary', () => {
     expect(scan).toHaveBeenCalledOnce();
   });
 
+  it('reads a music library again, without rereading its files, once it looks up artwork again', async () => {
+    const music = { ...aLibraryAt('/music'), kind: 'music' as const, looksUpArtwork: false };
+    const { ask, scan } = await build({ jobId: null }, [], [music]);
+    const saving = (body: Record<string, string | boolean | null>) =>
+      ask(`/api/libraries/${music.id}`, {
+        method: 'PATCH',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ defaultAudioLanguage: null, ...body }),
+      });
+
+    expect((await saving({ looksUpArtwork: true })).status).toBe(200);
+    expect(scan).toHaveBeenCalledExactlyOnceWith(music.id, false);
+
+    expect((await saving({ looksUpArtwork: true })).status).toBe(200);
+    expect(scan).toHaveBeenCalledOnce();
+  });
+
   it('reads every library asked for in one request, counted unless told not to', async () => {
     const { ask, listItemsAcross } = await build();
     const counted = await ask('/api/library-items?libraryIds=films,shows&limit=5&order=rated');

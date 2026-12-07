@@ -82,6 +82,7 @@ import {
   wordRule,
   extraChoice,
   jobRunIssue,
+  musicArtist,
 } from '#dialect/Schema';
 import {
   LibraryKindSchema,
@@ -1879,6 +1880,13 @@ const createDatabaseLibraryService = ({
           ...(input.fulfilment === undefined ? {} : { requestFulfilment: input.fulfilment }),
         })
         .where(eq(library.id, libraryId));
+
+      if (!before.looksUpArtwork && input.looksUpArtwork === true) {
+        await db
+          .update(musicArtist)
+          .set({ lookedUpAt: null })
+          .where(and(eq(musicArtist.libraryId, libraryId), isNull(musicArtist.imagePath)));
+      }
 
       if (before.defaultAudioLanguage !== input.defaultAudioLanguage) {
         await clearJobCompletions(db, libraryId, REGENERATE_PREVIEWS_JOB);
