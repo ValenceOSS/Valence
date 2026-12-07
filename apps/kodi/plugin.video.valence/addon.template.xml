@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.valence" name="Valence" version="{{version}}" provider-name="The Valence contributors">
+    <requires>
+        <import addon="xbmc.python" version="3.0.1"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video audio</provides>
+    </extension>
+    <extension point="xbmc.service" library="service.py"/>
+    <extension point="xbmc.addon.metadata">
+{{summaries}}
+{{descriptions}}
+        <path>{{zip}}</path>
+        <platform>all</platform>
+        <license>MIT</license>
+        <website>https://www.getvalence.app</website>
+        <source>https://github.com/ValenceOSS/Valence</source>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.png</fanart>
+        </assets>
+    </extension>
+</addon>

@@ -1107,6 +1107,8 @@ const ENGLISH = {
   'common.keepIt': 'Keep it',
   'common.keepThem': 'Keep them',
   'common.kind': 'Kind',
+  'common.kodiIsAskingToSignIn':
+    'Kodi is asking to sign in as you. Only approve it if it’s the Kodi in front of you.',
   'common.labelFinished': '{label} finished.',
   'common.language': 'Language',
   'common.large': 'Large',
@@ -1604,6 +1606,7 @@ const ENGLISH = {
   'common.shuffle': 'Shuffle',
   'common.signedIn': 'Signed in',
   'common.signInATelevision': 'Sign in to a TV',
+  'common.signInToKodi': 'Sign in to Kodi',
   'common.signInWithYourPhone': 'Sign in with your phone',
   'common.signItOut': 'Sign out device',
   'common.signOut': 'Sign out',
@@ -2074,6 +2077,8 @@ const ENGLISH = {
   'core.nameTheClient.browserOn': '{browser} on {system}',
   'core.nameTheClient.inAppBrowser': 'In-app browser',
   'core.nameTheClient.inAppBrowserOn': 'In-app browser on {system}',
+  'core.nameTheClient.kodi': 'Kodi',
+  'core.nameTheClient.kodiOn': 'Kodi on {system}',
   'core.nameTheClient.theValenceApp': 'The Valence app',
   'core.nameTheClient.tvBrowser': 'TV browser',
   'core.nameTheClient.unknownBrowser': 'Unknown browser',
@@ -2693,6 +2698,29 @@ const ENGLISH = {
   'error.webhook.theMessageTemplateIsNotValidJson': 'The message template isn’t valid JSON.',
   'error.webhook.valenceWillNotSendToTheLocalNetwork':
     'Valence won’t send to an address on your own network unless Local network is on.',
+  'kodi.addOn.description':
+    'Browse the films, programmes and music on your Valence server, and play them in Kodi. Where you got to is saved back to Valence, so every app carries on from the same place.',
+  'kodi.addOn.summary': 'Your Valence server in Kodi',
+  'kodi.playback.recapSkipped': 'Recap skipped',
+  'kodi.problems.thisKodiWasSignedOut': 'This Kodi was signed out of Valence. Sign in again.',
+  'kodi.profiles.nameWithAPin': '{name} (PIN)',
+  'kodi.profiles.thatProfileCouldNotBeChosen': 'Couldn’t choose that profile. Try again.',
+  'kodi.repository.description':
+    'Install Valence’s add-on from here, and Kodi updates it by itself whenever Valence has a new release.',
+  'kodi.repository.summary': 'Keeps Valence’s add-on up to date',
+  'kodi.settings.qualityDetail':
+    'The most Valence sends to this Kodi. Original plays each file as it is wherever Kodi can.',
+  'kodi.settings.upTo1080p': 'Up to 1080p',
+  'kodi.settings.upTo2160p': 'Up to 4K',
+  'kodi.settings.upTo480p': 'Up to 480p',
+  'kodi.settings.upTo720p': 'Up to 720p',
+  'kodi.signIn.goToAndEnterThisCode': 'Or go to {address} on another device, and enter this code:',
+  'kodi.signIn.noCodeCameBack': 'The server didn’t send a sign-in code. Try again.',
+  'kodi.signIn.noValenceServerThere': 'There’s no Valence server at that address.',
+  'kodi.signIn.signInToValence': 'Sign in to Valence',
+  'kodi.signIn.signInWasDeclined': 'Sign-in was declined, so this Kodi wasn’t signed in.',
+  'kodi.signIn.thatCodeHasExpired': 'That code has expired. Sign in again for a new one.',
+  'kodi.signOut.signThisKodiOut': 'Sign this Kodi out of Valence?',
   'native.captionTextStyle.avenirNextCondensed': 'Avenir Next Condensed',
   'native.captionTextStyle.chalkboardSE': 'Chalkboard SE',
   'native.captionTextStyle.courierNew': 'Courier New',
@@ -2887,6 +2915,10 @@ const ENGLISH = {
   'phone.theDevices.signInATelevision.anotherTelevision': 'Sign in another TV',
   'phone.theDevices.signInATelevision.aTelevisionShowingACodeCan':
     'Sign in a TV to your account from here. Enter the code the TV shows, or scan the QR code next to it.',
+  'phone.theDevices.signInATelevision.declinedKodiWasNotSignedIn':
+    'Declined. Kodi wasn’t signed in, and the code on its screen no longer works.',
+  'phone.theDevices.signInATelevision.doneKodiWillBeSignedIn':
+    'Done. Kodi will be signed in shortly.',
   'phone.theDevices.signInATelevision.doneTheTelevisionShouldBeWatching':
     'Done. The TV will be signed in shortly.',
   'phone.theDevices.signInATelevision.openSettings': 'Open Settings',
@@ -7942,6 +7974,10 @@ const ENGLISH = {
   'screens.deviceApproval.aTelevisionShowedYouACode':
     'Enter the code shown on your TV and {name} will sign it in to your account.',
   'screens.deviceApproval.checkingThatCode': 'Checking code',
+  'screens.deviceApproval.deniedKodiWasNotSignedIn':
+    'Denied. Kodi wasn’t signed in, and the code on its screen no longer works.',
+  'screens.deviceApproval.doneKodiWillBeSignedIn':
+    'Done. Kodi will be signed in shortly — you can close this.',
   'screens.deviceApproval.doneTheTelevisionShouldBeWatching':
     'Done. Your TV will be signed in shortly — you can close this.',
   'screens.deviceApproval.turnedDownNothingWasSignedIn':

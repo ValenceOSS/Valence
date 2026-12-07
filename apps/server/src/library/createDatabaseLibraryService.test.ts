@@ -718,6 +718,34 @@ describe('createDatabaseLibraryService', { timeout: STARTING_POSTGRES_MS }, () =
     expect(titlesIn(found)).toEqual(['Alien']);
   });
 
+  it("carries each item's story and this server's certification only where they're asked for", async () => {
+    const { service, db } = await aLibrary();
+
+    await db
+      .update(mediaItem)
+      .set({ overview: 'A crew meets something.', certifications: { GB: '18', US: 'R' } })
+      .where(eq(mediaItem.id, 'alien'));
+
+    const plain = await service.listItems(SERVER, FILMS_ID, {
+      search: 'alien',
+      limit: 1,
+      offset: 0,
+    });
+    const detailed = await service.listItems(SERVER, FILMS_ID, {
+      search: 'alien',
+      withDetails: true,
+      limit: 1,
+      offset: 0,
+    });
+
+    expect(plain?.items[0]).not.toHaveProperty('overview');
+    expect(detailed?.items[0]).toMatchObject({
+      overview: 'A crew meets something.',
+      tagline: 'In space no one can hear you scream.',
+      certification: '18',
+    });
+  });
+
   describe('across libraries', () => {
     /**
      * A library holding films and an episode of a programme, rated above every film.

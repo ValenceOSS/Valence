@@ -53,6 +53,24 @@ const toSummary = (item: MediaDetail): MediaSummary => ({
   releaseDate: item.metadata.releaseDate ?? null,
 });
 
+/**
+ * An item as a listing sends it: its summary, with its overview, tagline and certification where the
+ * listing asked for them.
+ *
+ * @param item - Everything held about it.
+ * @param options - What the listing asked for.
+ * @returns The summary.
+ */
+const summaryAsAsked = (item: MediaDetail, options: ListItemsOptions): MediaSummary =>
+  options.withDetails === true
+    ? {
+        ...toSummary(item),
+        overview: item.metadata.overview ?? null,
+        tagline: item.metadata.tagline ?? null,
+        certification: item.metadata.certification ?? null,
+      }
+    : toSummary(item);
+
 type HiddenRow = {
   profileId: string;
   mediaItemId?: string;
@@ -783,7 +801,9 @@ const createMemoryLibraryService = (
     }
 
     const matching = itemsIn(state, viewer, [libraryId], options);
-    const items = matching.slice(options.offset, options.offset + options.limit).map(toSummary);
+    const items = matching
+      .slice(options.offset, options.offset + options.limit)
+      .map((item) => summaryAsAsked(item, options));
 
     return Promise.resolve({ items, total: matching.length });
   },
@@ -793,7 +813,9 @@ const createMemoryLibraryService = (
       .filter((entry) => libraryIds.includes(entry.id) && reaches(state, viewer, entry.id))
       .map((entry) => entry.id);
     const matching = itemsIn(state, viewer, reached, options);
-    const items = matching.slice(options.offset, options.offset + options.limit).map(toSummary);
+    const items = matching
+      .slice(options.offset, options.offset + options.limit)
+      .map((item) => summaryAsAsked(item, options));
 
     return Promise.resolve({ items, total: matching.length });
   },

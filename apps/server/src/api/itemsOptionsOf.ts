@@ -35,7 +35,7 @@ const itemsOptionsOf = (
   profileId: string | null,
 ): ListItemsOptions => {
   const { search, kind, genre, yearFrom, yearTo, minRating, ids, order, limit, offset } = query;
-  const { minYourStars, versions, shows, genres, decades, occasions } = query;
+  const { minYourStars, versions, shows, details, genres, decades, occasions } = query;
   const { audioLanguages, audioCodecs, audioChannels } = query;
 
   return {
@@ -73,6 +73,7 @@ const itemsOptionsOf = (
     ...(minYourStars === undefined ? {} : { minYourStars }),
     ...(versions === 'all' ? { withVersions: true } : {}),
     ...(shows === 'once' ? { showsOnce: true } : {}),
+    ...(details === 'full' ? { withDetails: true } : {}),
     limit: limit ?? DEFAULT_LIMIT,
     offset: offset ?? 0,
   };

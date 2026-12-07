@@ -22,6 +22,7 @@ import type { Passkey } from '@ValenceContracts/schemas/Passkey';
 import { whySignInWasRefused } from '@ValenceClient/session/whySignInWasRefused';
 import { say } from '@ValenceI18n/say';
 import { realEmailOf } from '@ValenceContracts/functions/realEmailOf';
+import { DeviceIdentitySchema } from '@ValenceContracts/schemas/DeviceIdentity';
 
 type RegisterOutcome =
   | { kind: 'registered' }
@@ -65,6 +66,7 @@ const AskingDeviceSchema = z.object({
   device: SaidSchema,
   client: SaidSchema,
   address: z.string().nullable().default(null),
+  identity: DeviceIdentitySchema.nullable().catch(null),
 });
 
 type AskingDevice = z.infer<typeof AskingDeviceSchema>;

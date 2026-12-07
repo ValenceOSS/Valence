@@ -69,6 +69,7 @@ type ListItemsOptions = {
   minYourStars?: number;
   withVersions?: boolean;
   showsOnce?: boolean;
+  withDetails?: boolean;
   limit: number;
   offset: number;
 };

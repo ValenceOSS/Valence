@@ -70,6 +70,7 @@ jobs:
       rust: ${{ steps.what.outputs.rust }}
       native: ${{ steps.what.outputs.native }}
       expo: ${{ steps.what.outputs.expo }}
+      kodi: ${{ steps.what.outputs.kodi }}
     steps:
       # All of history, to compare the branch with main, but none of the files' contents until they
       # are checked out, and none of the landing site's pictures at all.
@@ -90,7 +91,7 @@ jobs:
           REF: ${{ github.ref_name }}
           BASE: main
         run: |
-          testable='["@valence/i18n","@valence/contracts","@valence/core","@valence/plugin-sdk","@valence/lint","@valence/brand","@valence/transcoder","@valence/ui","@valence/client","@valence/server","@valence/requests","@valence/database","@valence/web","@valence/desktop","@valence/landing","@valence/metrics","@valence/docs","@valence/mobile","@valence/tv"]'
+          testable='["@valence/i18n","@valence/contracts","@valence/core","@valence/plugin-sdk","@valence/lint","@valence/brand","@valence/transcoder","@valence/ui","@valence/client","@valence/server","@valence/requests","@valence/database","@valence/web","@valence/desktop","@valence/landing","@valence/metrics","@valence/docs","@valence/mobile","@valence/tv","@valence/kodi"]'
 
           if [ "$REF" = "$BASE" ]; then
             {
@@ -98,6 +99,7 @@ jobs:
               echo 'rust=true'
               echo 'native=true'
               echo 'expo=true'
+              echo 'kodi=true'
             } >> "$GITHUB_OUTPUT"
             packages="$testable"
             screens=true
@@ -153,6 +155,12 @@ jobs:
               echo 'expo=true' >> "$GITHUB_OUTPUT"
             else
               echo 'expo=false' >> "$GITHUB_OUTPUT"
+            fi
+
+            if echo "$changed" | grep -qE '^(apps/kodi/|packages/i18n/strings-|\.github/workflows/ci\.yml$)'; then
+              echo 'kodi=true' >> "$GITHUB_OUTPUT"
+            else
+              echo 'kodi=false' >> "$GITHUB_OUTPUT"
             fi
           fi
 
@@ -337,6 +345,32 @@ jobs:
 
       - run: cargo test -p valence-transcoder --test path_map_requests
 
+  # The Kodi add-on is Python, because Kodi only runs add-ons that list and play media in Python
+  # (CODING_STANDARD.md, "Python, for Kodi and nothing else"). Its TypeScript build is tested with
+  # the other small packages, and ruff lints its Python on every commit in checks.yml; its Python
+  # tests run here, on a current Python with Kodi's modules faked and pytest pinned in the add-on's
+  # requirements file.
+  kodi:
+    name: Kodi add-on tests
+    runs-on: ubuntu-24.04
+    needs: changes
+    if: needs.changes.outputs.kodi == 'true'
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: apps/kodi
+    steps:
+      - *checkout
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - run: python -m pip install -r requirements-dev.txt
+
+      - run: pytest
+
   # The transcoder also runs natively on Windows, where it reaches the GPU through Direct3D 11 rather
   # than through /dev/dri (VAL-338). The Linux job cannot see a Windows-only compile error, a path
   # that splits on the drive's colon, or a test that assumes a forward slash, so it is linted and its
@@ -455,7 +489,8 @@ jobs:
   # status counts however the run began.
   passed:
     name: Full checks passed
-    needs: [changes, test, test-shards, rust, transcoder-windows, desktop-native, expo-prebuild]
+    needs:
+      [changes, test, test-shards, rust, kodi, transcoder-windows, desktop-native, expo-prebuild]
     if: always()
     runs-on: ubuntu-24.04
     permissions:

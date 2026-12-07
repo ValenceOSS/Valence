@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.valence" name="Valence" version="{{version}}" provider-name="The Valence contributors">
+    <extension point="xbmc.addon.repository">
+        <dir>
+            <info>{{releases}}addons.xml</info>
+            <checksum verify="sha256">{{releases}}addons.xml.sha256</checksum>
+            <datadir>{{releases}}</datadir>
+            <hashes>sha256</hashes>
+        </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+{{summaries}}
+{{descriptions}}
+        <path>{{zip}}</path>
+        <platform>all</platform>
+        <license>MIT</license>
+        <website>https://www.getvalence.app</website>
+        <source>https://github.com/ValenceOSS/Valence</source>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.png</fanart>
+        </assets>
+    </extension>
+</addon>

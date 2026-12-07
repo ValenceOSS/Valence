@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { BrowserSchema } from '@ValenceContracts/schemas/Browser';
 
-const DEVICE_APPS = ['browser', 'webApp', 'desktop', 'phone', 'tv'] as const;
+const DEVICE_APPS = ['browser', 'webApp', 'desktop', 'phone', 'tv', 'kodi'] as const;
 
 const DEVICE_SYSTEMS = [
   'ios',

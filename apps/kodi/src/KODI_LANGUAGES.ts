@@ -1,0 +1,35 @@
+import type { Language } from '@ValenceI18n/LANGUAGES';
+
+const KODI_LANGUAGES: Readonly<Record<Language, string>> = {
+  en: 'en_gb',
+  ar: 'ar_sa',
+  be: 'be_by',
+  cs: 'cs_cz',
+  da: 'da_dk',
+  de: 'de_de',
+  el: 'el_gr',
+  es: 'es_es',
+  eu: 'eu_es',
+  fi: 'fi_fi',
+  fr: 'fr_fr',
+  he: 'he_il',
+  it: 'it_it',
+  ja: 'ja_jp',
+  ko: 'ko_kr',
+  nb: 'nb_no',
+  nl: 'nl_nl',
+  pl: 'pl_pl',
+  'pt-BR': 'pt_br',
+  'pt-PT': 'pt_pt',
+  ro: 'ro_ro',
+  ru: 'ru_ru',
+  sk: 'sk_sk',
+  sv: 'sv_se',
+  tr: 'tr_tr',
+  uk: 'uk_ua',
+  vi: 'vi_vn',
+  'zh-Hans': 'zh_cn',
+  'zh-Hant': 'zh_tw',
+};
+
+export { KODI_LANGUAGES };

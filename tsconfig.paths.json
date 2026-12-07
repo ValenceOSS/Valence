@@ -24,6 +24,7 @@
       "@ValenceDesktop/*": ["./apps/desktop/src/*"],
       "@ValenceDocs/*": ["./apps/docs/src/*"],
       "@ValenceI18n/*": ["./packages/i18n/src/*"],
+      "@ValenceKodi/*": ["./apps/kodi/src/*"],
       "@ValenceLanding/*": ["./apps/landing/src/*"],
       "@ValenceMetrics/*": ["./apps/metrics/src/*"],
       "@ValenceMobile/*": ["./apps/mobile/src/*"],

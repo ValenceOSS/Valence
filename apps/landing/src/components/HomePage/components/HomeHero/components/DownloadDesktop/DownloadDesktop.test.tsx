@@ -22,6 +22,7 @@ const RELEASE: LatestRelease = {
     linux: installer('Valence-1.3.0.AppImage'),
     linuxArm: null,
   },
+  kodiRepository: null,
 };
 
 afterEach(() => {

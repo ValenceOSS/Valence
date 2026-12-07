@@ -4,6 +4,7 @@ import { Spinner } from '@ValenceUI/Spinner';
 import { TextField } from '@ValenceUI/TextField';
 import { answerDeviceRequest, readDeviceRequest } from '@ValenceClient/session/auth';
 import type { DeviceRequest } from '@ValenceClient/session/auth';
+import { isKodiAsking } from '@ValenceClient/session/isKodiAsking';
 import { DeviceLabel } from '@ValenceScreens/components/DeviceLabel/DeviceLabel';
 import { sayAgain } from '@ValenceI18n/sayAgain';
 import { tidyTheCode } from '@ValenceCore/functions/tidyTheCode';
@@ -53,6 +54,8 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
     };
   }, [standing, typed]);
 
+  const isKodi = isKodiAsking(asking);
+
   const answer = async (isAllowed: boolean): Promise<void> => {
     setIsAnswering(true);
 
@@ -65,7 +68,9 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-md flex-col justify-center gap-6 px-6 py-16">
       <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-medium text-text">{say('common.signInATelevision')}</h1>
+        <h1 className="text-2xl font-medium text-text">
+          {isKodi ? say('common.signInToKodi') : say('common.signInATelevision')}
+        </h1>
 
         <p className="text-sm text-text-muted">
           {say('screens.deviceApproval.aTelevisionShowedYouACode', { name })}
@@ -74,23 +79,30 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
 
       {standing === 'allowed' ? (
         <p className="text-base text-text">
-          {say('screens.deviceApproval.doneTheTelevisionShouldBeWatching')}
+          {isKodi
+            ? say('screens.deviceApproval.doneKodiWillBeSignedIn')
+            : say('screens.deviceApproval.doneTheTelevisionShouldBeWatching')}
         </p>
       ) : standing === 'refused' ? (
         <p className="text-base text-text">
-          {say('screens.deviceApproval.turnedDownNothingWasSignedIn')}
+          {isKodi
+            ? say('screens.deviceApproval.deniedKodiWasNotSignedIn')
+            : say('screens.deviceApproval.turnedDownNothingWasSignedIn')}
         </p>
       ) : standing === 'reading' ? (
         <Spinner label={say('screens.deviceApproval.checkingThatCode')} />
       ) : standing === 'unknown' ? (
         <div className="flex flex-col gap-4">
-          <p className="text-base text-text">{say('common.aTelevisionIsAskingToSign')}</p>
+          <p className="text-base text-text">
+            {isKodi ? say('common.kodiIsAskingToSignIn') : say('common.aTelevisionIsAskingToSign')}
+          </p>
 
           {asking === null ? null : (
             <span className="flex flex-col gap-1 text-sm">
               <DeviceLabel
                 device={sayAgain(asking.device)}
                 client={sayAgain(asking.client)}
+                identity={asking.identity}
                 clientKind="tv"
               />
               {asking.address === null ? null : (

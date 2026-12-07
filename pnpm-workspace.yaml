@@ -2,6 +2,7 @@ packages:
   - 'apps/desktop'
   - 'apps/mobile'
   - 'apps/docs'
+  - 'apps/kodi'
   - 'apps/landing'
   - 'apps/metrics'
   - 'apps/web'

@@ -207,6 +207,12 @@ jobs:
       # image, and the environment it reads. The OpenAPI document is deliberately not here — it is
       # served by the running server at /api/openapi.json, and a copy cut at release time is a second
       # one that can disagree with the server somebody is pointing their client at.
+      #
+      # The Kodi add-on goes beside them as its own Kodi repository, built by `pnpm build` with this
+      # release's version: both add-ons' zips, the `addons.xml` index, and a SHA-256 for each. The
+      # repository add-on reads them through `releases/latest/download/`, so Kodi updates the add-on
+      # whenever a release is marked latest. The repository's zip also goes up as
+      # `repository.valence.zip`, with no version, for getvalence.app/kodi to send Kodi to.
       - name: Pack what a deployment needs
         run: |
           mkdir -p release
@@ -216,6 +222,7 @@ jobs:
           cp docker/compose.mariadb.yaml release/compose.mariadb.yaml
           cp docker/env.example release/env.example
           tar -czf release/valence-web.tar.gz -C apps/web dist
+          cp apps/kodi/dist/* release/
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

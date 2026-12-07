@@ -1,0 +1,70 @@
+---
+title: Watching in Kodi
+description: Install Valence's add-on for Kodi, sign in with a code from your phone, and watch your films, programmes and music from Kodi with your place kept in Valence.
+order: 23
+---
+
+Valence has an add-on for Kodi. Install it, sign in, and your films, programmes and music are in Kodi's Videos and Music, playing in Kodi's own player. Where you got to is saved to Valence as you watch, so every Valence app carries on from the same place.
+
+It works with Kodi 21 and newer, on any system Kodi runs on.
+
+## Install it
+
+Kodi installs Valence's add-on from Valence's own repository, which you add once from Valence's website.
+
+1. In Kodi, open **Settings → System → Add-ons** and turn on **Unknown sources**. Kodi asks for this before it installs anything from outside its own repository.
+2. Open **Settings → File manager → Add source**, choose `<None>`, type `https://getvalence.app/kodi/`, and name it **Valence**.
+3. Open **Settings → Add-ons → Install from zip file**, choose **Valence**, then **repository.valence.zip**.
+4. Open **Install from repository → Valence → Video add-ons → Valence**, and choose **Install**.
+
+Valence appears under **Videos → Video add-ons** and **Music → Music add-ons**.
+
+Kodi updates it by itself when Valence has a new release, as it does any add-on from a repository, unless **Updates** under **Settings → System → Add-ons** is set otherwise. Your sign-in is kept.
+
+On a Kodi that can't reach the internet, download `repository.valence-<version>.zip` from the [latest release on GitHub](https://github.com/ValenceOSS/Valence/releases/latest) instead, put it somewhere Kodi can open, such as a USB stick, and choose it in step 3. The release also carries `plugin.video.valence-<version>.zip`, the add-on on its own: installed from that, it works the same, but Kodi doesn't update it.
+
+## Sign in
+
+Open Valence in Kodi and choose **Sign in**.
+
+1. Type your Valence's address, the same one you open it at in a browser, such as `https://valence.example.com`.
+2. Kodi shows a code and an address. On your phone or computer, go to that address, sign in to Valence if it asks, and enter the code. The page shows that it's Kodi asking.
+3. Choose who's watching. A profile locked with a PIN asks for it. An account with one profile and no PIN skips this.
+
+Nothing about your password goes into Kodi, and two-step sign-in works as it does everywhere else, because you sign in on your phone. Kodi shows in your devices list in Valence, and signing it out there signs it out of Kodi too.
+
+**Sign out** is at the bottom of the add-on's first page, with **Switch profile** above it when your account has more than one profile.
+
+## What's there
+
+| In Kodi           | From Valence                                                                                      |
+| ----------------- | ------------------------------------------------------------------------------------------------- |
+| Videos            | Continue watching, Next up, each of your film, programme and anime libraries, and Search          |
+| Music             | Albums, artists, their tracks, and Search                                                         |
+| Playing           | The file as it is wherever Kodi can play it, which is nearly always, or a stream Valence converts |
+| Where you got to  | Saved as you watch and when you stop. Kodi offers to resume from Valence's place                  |
+| Watched           | **Mark as watched** and **Mark as unwatched** on a title's menu are saved to Valence              |
+| Intros and recaps | A **Skip Intro** button while one plays, or skipped straight away if your profile skips intros    |
+
+What a profile may see holds in Kodi as it does everywhere: library access, age limits and stream limits all apply.
+
+Kodi adds its own **Mark as watched** to a title's menu too. That one only changes Kodi's own records, and the next time the list opens it shows Valence's again. Use the add-on's.
+
+## Quality
+
+Kodi plays almost every file as it is, so the add-on asks for the original by default. On a slow connection, such as away from home, open the add-on's settings and choose a lower **Quality**. Valence then converts the film or episode to that size as you watch.
+
+## On the sessions page
+
+While Kodi plays, it shows on the sessions page as **Kodi on** its system, such as Kodi on Android TV, with what's playing and how far in it is. Pausing it, sending it a message or stopping it from there works in Kodi as it does in Valence's apps.
+
+## What it doesn't do yet
+
+- Live TV, books, audiobooks, requests and downloads stay in Valence's own apps.
+- Titles aren't added to Kodi's own library. You browse them through the add-on.
+
+## If it won't connect
+
+- **Check the address.** Open it in a browser on another device on the same network. It should show Valence's sign-in page.
+- **A server with a certificate Kodi doesn't trust** won't connect. Kodi checks certificates the way a browser does, so use an address with a certificate from a public authority, such as the one your reverse proxy serves. See [Reverse proxy](/install/reverse-proxy).
+- **The code ran out.** Codes last ten minutes. Choose **Sign in** again for a new one.

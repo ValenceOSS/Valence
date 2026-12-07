@@ -29,6 +29,8 @@ import { nativeTranscoderFor } from '@ValenceLanding/content/downloads/nativeTra
 import { CopyableCommands } from './components/CopyableCommands/CopyableCommands';
 import { DownloadCard } from './components/DownloadCard/DownloadCard';
 import { DownloadRow } from './components/DownloadRow/DownloadRow';
+import { KodiCard } from './components/KodiCard/KodiCard';
+import { DOC_LINK } from './DOC_LINK';
 import rawReleases from 'virtual:changelog';
 
 const LATEST = latestRelease(rawReleases);
@@ -42,9 +44,6 @@ const LEAD_GLYPHS = {
   linuxArm: LinuxMark,
 } as const;
 
-const DOC_LINK =
-  'inline-flex items-center gap-1 text-sm font-semibold text-text-muted no-underline hover:text-text';
-
 const HEADING = 'font-mono text-xs uppercase tracking-[0.14em] text-text-muted';
 
 /**
@@ -52,8 +51,8 @@ const HEADING = 'font-mono text-xs uppercase tracking-[0.14em] text-text-muted';
  * new in it, then a card each for the desktop
  * app — the visitor's own computer first and every other one beneath it — the few commands that
  * start a server, with how to transcode in hardware on a Mac or Windows, and the App Store for
- * iPhone, iPad and Apple TV beside how to get the Android app. A visitor on a phone is shown the
- * phone first.
+ * iPhone, iPad and Apple TV beside how to get the Android app, then Valence's add-on for Kodi once
+ * a release carries it. A visitor on a phone is shown the phone first.
  */
 const DownloadSection = () => {
   const prefersReducedMotion = useReducedMotionConfig();
@@ -237,6 +236,10 @@ const DownloadSection = () => {
           </DownloadCard>
 
           {isOnAPhone ? null : phones}
+
+          {LATEST?.kodiRepository === null || LATEST?.kodiRepository === undefined ? null : (
+            <KodiCard repository={LATEST.kodiRepository} index={3} />
+          )}
         </div>
       </motion.div>
     </section>

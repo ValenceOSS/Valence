@@ -32,6 +32,7 @@ const config: UserConfig = {
         'requests',
         'desktop',
         'tv',
+        'kodi',
         'ui',
         'contracts',
         'core',
