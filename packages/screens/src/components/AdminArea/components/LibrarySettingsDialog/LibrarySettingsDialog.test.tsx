@@ -84,6 +84,26 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+/**
+ * Opens one of the dialog's tabs.
+ *
+ * @param user - Who is pressing.
+ * @param name - The tab.
+ */
+const openTab = async (user: ReturnType<typeof userEvent.setup>, name: string) => {
+  await user.click(screen.getByRole('tab', { name }));
+};
+
+/**
+ * Changes a setting the test is not about, so there is something to save.
+ *
+ * @param user - Who is pressing.
+ */
+const changeSomethingElse = async (user: ReturnType<typeof userEvent.setup>) => {
+  await openTab(user, 'Files');
+  await user.click(screen.getByRole('switch', { name: 'Write NFO files' }));
+};
+
 describe('LibrarySettingsDialog', () => {
   it('renders nothing without a library', () => {
     render(
@@ -200,6 +220,7 @@ describe('LibrarySettingsDialog', () => {
       />,
     );
 
+    await changeSomethingElse(actor);
     await actor.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
@@ -297,10 +318,177 @@ describe('LibrarySettingsDialog', () => {
       />,
     );
 
+    await changeSomethingElse(actor);
     await actor.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No such library.');
     expect(onUpdated).not.toHaveBeenCalled();
+  });
+
+  it("offers English once, as TMDB's own default, and opens a library set to English on it", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <LibrarySettingsDialog
+        library={films({ metadataLanguage: 'en' })}
+        isOpen
+        onClose={vi.fn()}
+        onUpdated={vi.fn()}
+        onRegenerate={vi.fn()}
+      />,
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Metadata language' });
+
+    expect(trigger).toHaveTextContent('TMDB’s default, English');
+
+    await user.click(trigger);
+
+    expect(
+      await screen.findByRole('menuitemradio', { name: /TMDB’s default/ }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('menuitemradio', { name: /^English/ })).not.toBeInTheDocument();
+  });
+
+  it('offers nothing to save until something is changed, and again once it is changed back', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <LibrarySettingsDialog
+        library={films()}
+        isOpen
+        onClose={vi.fn()}
+        onUpdated={vi.fn()}
+        onRegenerate={vi.fn()}
+      />,
+    );
+
+    const saving = screen.getByRole('button', { name: 'Save' });
+
+    expect(saving).toBeDisabled();
+
+    await changeSomethingElse(user);
+
+    expect(saving).toBeEnabled();
+
+    await user.click(screen.getByRole('switch', { name: 'Write NFO files' }));
+
+    expect(saving).toBeDisabled();
+  });
+
+  it('closes from the cross by its name, offering no cancel beside Save', async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+
+    render(
+      <LibrarySettingsDialog
+        library={films()}
+        isOpen
+        onClose={onClose}
+        onUpdated={vi.fn()}
+        onRegenerate={vi.fn()}
+      />,
+    );
+
+    expect(screen.queryByRole('button', { name: 'Cancel' })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('offers no default audio track for music, which has one track to a file', () => {
+    render(
+      <LibrarySettingsDialog
+        library={films({ kind: 'music' })}
+        isOpen
+        onClose={vi.fn()}
+        onUpdated={vi.fn()}
+        onRegenerate={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.queryByRole('button', { name: 'Force default audio track' }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('lets a music library keep its own artwork, split artists on ampersands and skip measuring', async () => {
+    const user = userEvent.setup();
+
+    updateLibraryMock.mockResolvedValue(films({ kind: 'music' }));
+
+    render(
+      <LibrarySettingsDialog
+        library={films({ kind: 'music' })}
+        isOpen
+        onClose={vi.fn()}
+        onUpdated={vi.fn()}
+        onRegenerate={vi.fn()}
+      />,
+    );
+
+    await user.click(screen.getByRole('switch', { name: 'Look up artwork online' }));
+    await user.click(screen.getByRole('button', { name: 'Split artists on' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: 'Also ampersands' }));
+    await openTab(user, 'Files');
+    await user.click(screen.getByRole('switch', { name: 'Measure loudness' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => {
+      expect(updateLibraryMock).toHaveBeenCalledWith(
+        films().id,
+        expect.objectContaining({
+          looksUpArtwork: false,
+          splitsArtistsOn: 'ampersands',
+          measuresLoudness: false,
+        }),
+      );
+    });
+  });
+
+  it('offers the music settings to no other kind of library', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <LibrarySettingsDialog
+        library={films()}
+        isOpen
+        onClose={vi.fn()}
+        onUpdated={vi.fn()}
+        onRegenerate={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.queryByRole('switch', { name: 'Look up artwork online' }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Split artists on' })).not.toBeInTheDocument();
+
+    await openTab(user, 'Files');
+
+    expect(screen.queryByRole('switch', { name: 'Measure loudness' })).not.toBeInTheDocument();
+  });
+
+  it('offers original titles to a library of anime but not of series', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <LibrarySettingsDialog
+        library={films({ kind: 'shows' })}
+        isOpen
+        onClose={vi.fn()}
+        onUpdated={vi.fn()}
+        onRegenerate={vi.fn()}
+      />,
+    );
+
+    expect(screen.queryByRole('switch', { name: 'Use original titles' })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Holds' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: 'Anime' }));
+
+    expect(screen.getByRole('switch', { name: 'Use original titles' })).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {
@@ -323,10 +511,11 @@ describe('LibrarySettingsDialog', () => {
       />,
     );
 
+    await openTab(user, 'Requests');
+
     const keeping = screen.getByRole('switch', { name: 'Keep new episodes with the show' });
 
     expect(keeping).toBeChecked();
-    expect(keeping).toHaveAccessibleDescription(/existing folder/);
 
     await user.click(keeping);
     await user.click(screen.getByRole('button', { name: 'Save' }));
@@ -355,7 +544,9 @@ describe('LibrarySettingsDialog', () => {
       />,
     );
 
-    expect(screen.getByText(/added as Anime/)).toBeInTheDocument();
+    await user.hover(screen.getByRole('button', { name: /About holds/i }));
+
+    expect(await screen.findByText(/added as Anime/)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Holds' }));
     await user.click(await screen.findByRole('menuitemradio', { name: 'Anime' }));
@@ -398,6 +589,7 @@ describe('LibrarySettingsDialog', () => {
       />,
     );
 
+    await openTab(user, 'Requests');
     await user.click(screen.getByRole('button', { name: 'Higher-quality requests' }));
     await user.click(
       await screen.findByRole('menuitemradio', { name: 'Switch to the higher profile' }),
@@ -443,7 +635,8 @@ describe('LibrarySettingsDialog', () => {
       />,
     );
 
-    await user.click(screen.getByRole('button', { name: /Files processed at once/ }));
+    await openTab(user, 'Files');
+    await user.click(screen.getByRole('button', { name: 'Files processed at once' }));
     await user.click(await screen.findByRole('menuitemradio', { name: /One at a time/ }));
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
@@ -470,6 +663,7 @@ describe('LibrarySettingsDialog', () => {
       />,
     );
 
+    await changeSomethingElse(user);
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
@@ -480,7 +674,9 @@ describe('LibrarySettingsDialog', () => {
     });
   });
 
-  it('opens showing what the library is already set to', () => {
+  it('opens showing what the library is already set to', async () => {
+    const user = userEvent.setup();
+
     render(
       <LibrarySettingsDialog
         library={films({ filesAtOnce: 1 })}
@@ -491,7 +687,9 @@ describe('LibrarySettingsDialog', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: /Files processed at once/ })).toHaveTextContent(
+    await openTab(user, 'Files');
+
+    expect(screen.getByRole('button', { name: 'Files processed at once' })).toHaveTextContent(
       'One at a time',
     );
   });
@@ -511,6 +709,7 @@ describe('LibrarySettingsDialog', () => {
       />,
     );
 
+    await openTab(user, 'Requests');
     await user.type(
       screen.getByRole('textbox', { name: 'Download folder for requests' }),
       '/media/asked-for',
@@ -549,6 +748,7 @@ describe('LibrarySettingsDialog', () => {
       />,
     );
 
+    await openTab(user, 'Requests');
     await user.click(screen.getByRole('switch', { name: 'Accept requests' }));
 
     expect(
@@ -589,6 +789,7 @@ describe('LibrarySettingsDialog', () => {
       />,
     );
 
+    await openTab(user, 'Requests');
     await user.click(screen.getByRole('button', { name: /Download requests with/ }));
 
     expect(screen.queryByRole('menuitemradio', { name: /Music app/ })).not.toBeInTheDocument();
@@ -658,6 +859,7 @@ describe('LibrarySettingsDialog', () => {
       />,
     );
 
+    await openTab(user, 'Requests');
     await user.click(await screen.findByRole('button', { name: /Metadata profile/ }));
     await user.click(await screen.findByRole('menuitemradio', { name: 'Standard' }));
 

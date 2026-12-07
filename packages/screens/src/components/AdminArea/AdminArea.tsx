@@ -90,6 +90,7 @@ import {
 } from '@ValenceClient/admin/fetchAdmin';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { FormattedNumber } from '@ValenceUI/FormattedNumber';
+import { TrendChart } from '@ValenceUI/TrendChart';
 import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
@@ -112,6 +113,8 @@ import { isSpreadingStreams } from './isSpreadingStreams';
 import { InfoRow } from '@ValenceUI/InfoRow';
 import { InfoNote } from '@ValenceUI/InfoNote';
 import type { LoadReading } from './components/OverviewPanel/components/LoadChart/LoadChart.types';
+import { LOAD_COLOURS } from './components/OverviewPanel/components/LoadChart/LOAD_COLOURS';
+import { bucketReadings } from './components/OverviewPanel/components/LoadChart/bucketReadings';
 import { ConcernsBell } from './components/ConcernsBell/ConcernsBell';
 import { AdminSetupGuide } from './components/AdminSetupGuide/AdminSetupGuide';
 import {
@@ -179,6 +182,11 @@ import { sayCount } from '@ValenceI18n/sayCount';
 const HISTORY_LENGTH = 60;
 
 const CATALOGUE_AT_FIRST: CatalogueAddress = { tab: 'films', title: null };
+
+const RECENT_READINGS = 48;
+
+const RECENT_SPAN_MS = 24 * 60 * 60 * 1000;
+
 /**
  * Listens for nothing, for while the page is hidden: what is running is read again once it is shown.
  *
@@ -260,6 +268,35 @@ const AdminArea = ({
 
   const [readings, setReadings] = useState<LoadReading[]>([]);
   const history = useMemo(() => readings.map((reading) => reading.systemCpuPercent), [readings]);
+  const storedHistory = useQuery({ ...adminQueries.resourceHistory('7d'), enabled: isShown });
+  const recent = useMemo(() => {
+    const since = Date.now() - RECENT_SPAN_MS;
+    const stored = (storedHistory.data ?? []).filter((sample) => sample.atMs >= since);
+    const firstLive = readings[0]?.atMs ?? Number.POSITIVE_INFINITY;
+    const kept = bucketReadings(
+      [...stored.filter((sample) => sample.atMs < firstLive), ...readings],
+      RECENT_READINGS,
+    );
+    const received = kept.map((reading) => reading.networkReceivedBytesPerSecond ?? null);
+    const sent = kept.map((reading) => reading.networkSentBytesPerSecond ?? null);
+
+    return {
+      processor: kept.map((reading) => reading.systemCpuPercent),
+      memory: kept.map((reading) =>
+        reading.systemMemoryTotalBytes <= 0
+          ? null
+          : (reading.systemMemoryUsedBytes / reading.systemMemoryTotalBytes) * 100,
+      ),
+      graphics: kept.map((reading) => reading.gpuPercent ?? null),
+      storage: kept.map((reading) => reading.mediaUsedBytes ?? null),
+      storageCeiling: Math.max(1, ...kept.map((reading) => reading.mediaTotalBytes ?? 0)),
+      received,
+      sent,
+      networkCeiling:
+        Math.max(1, ...received.map((value) => value ?? 0), ...sent.map((value) => value ?? 0)) *
+        1.2,
+    };
+  }, [readings, storedHistory.data]);
   const [encoderHistory, setEncoderHistory] = useState<number[]>([]);
   const [engineHistory, setEngineHistory] = useState<readonly EngineReading[]>([]);
   const [viewingJobKind, setViewingJobKind] = useState<string | null>(initialJob ?? null);
@@ -1000,6 +1037,15 @@ const AdminArea = ({
                 <FormattedNumber value={Math.round(resources?.systemCpuPercent ?? 0)} suffix="%" />
               ),
               fraction: (resources?.systemCpuPercent ?? 0) / 100,
+              history: (
+                <TrendChart
+                  isCompact
+                  values={recent.processor}
+                  ceiling={100}
+                  colour={LOAD_COLOURS.processor}
+                  label={say('screens.adminArea.processor')}
+                />
+              ),
               ...(hardware === null
                 ? {}
                 : {
@@ -1019,6 +1065,15 @@ const AdminArea = ({
                 memory === null || memory.totalBytes <= 0
                   ? 0
                   : memory.usedBytes / memory.totalBytes,
+              history: (
+                <TrendChart
+                  isCompact
+                  values={recent.memory}
+                  ceiling={100}
+                  colour={LOAD_COLOURS.memory}
+                  label={say('screens.adminArea.memory')}
+                />
+              ),
               ...(hardware === null ? {} : { info: <MemoryInfo hardware={hardware} /> }),
             },
             {
@@ -1027,6 +1082,19 @@ const AdminArea = ({
               ...(graphicsFigure.fraction === undefined
                 ? {}
                 : { fraction: graphicsFigure.fraction }),
+              ...(recent.graphics.every((value) => value === null)
+                ? {}
+                : {
+                    history: (
+                      <TrendChart
+                        isCompact
+                        values={recent.graphics}
+                        ceiling={100}
+                        colour={LOAD_COLOURS.graphics}
+                        label={say('screens.adminArea.graphics')}
+                      />
+                    ),
+                  }),
               info: graphicsInfo,
             },
             {
@@ -1045,6 +1113,19 @@ const AdminArea = ({
                 : {
                     fraction:
                       (mediaDisk.totalBytes - mediaDisk.availableBytes) / mediaDisk.totalBytes,
+                  }),
+              ...(recent.storage.every((value) => value === null)
+                ? {}
+                : {
+                    history: (
+                      <TrendChart
+                        isCompact
+                        values={recent.storage}
+                        ceiling={Math.max(recent.storageCeiling, mediaDisk?.totalBytes ?? 0)}
+                        colour={LOAD_COLOURS.storage}
+                        label={say('screens.adminArea.storage')}
+                      />
+                    ),
                   }),
             },
             {
@@ -1072,6 +1153,20 @@ const AdminArea = ({
                             <FormattedBytes bytes={resources.streamedBytesPerSecond} suffix="/s" />
                           ),
                         }}
+                      />
+                    ),
+                  }),
+              ...(recent.received.every((value) => value === null)
+                ? {}
+                : {
+                    history: (
+                      <TrendChart
+                        isCompact
+                        values={recent.received}
+                        lines={[{ values: recent.sent, colour: LOAD_COLOURS.outbound }]}
+                        ceiling={recent.networkCeiling}
+                        colour={LOAD_COLOURS.inbound}
+                        label={say('common.network')}
                       />
                     ),
                   }),
@@ -1122,6 +1217,20 @@ const AdminArea = ({
               }}
               readings={readings}
               onOpenPanel={showPanel}
+              {...(onMediaList === undefined
+                ? {}
+                : {
+                    onOpenLibrary: (libraryId: string) => {
+                      onMediaList({
+                        library: libraryId,
+                        search: '',
+                        show: 'all',
+                        sort: 'title',
+                        isDescending: false,
+                        filters: [],
+                      });
+                    },
+                  })}
             />
           </TabPanel>
 
@@ -1380,7 +1489,11 @@ const AdminArea = ({
           </TabPanel>
 
           <TabPanel value="plugins">
-            <PluginsPanel />
+            <PluginsPanel
+              onOpenLogs={(search) => {
+                showPanel('jobs', search);
+              }}
+            />
           </TabPanel>
 
           <TabPanel value="linking">

@@ -23,6 +23,12 @@ const LibraryEntrySchema = z.object({
   sizeBytes: z.number().int().nonnegative().nullable(),
   modifiedAt: z.string().datetime().nullable(),
   mediaId: z.string().nullable(),
+  bookId: z
+    .string()
+    .nullish()
+    .describe(
+      'The book or audiobook this file is, or is a part of, in a library of either. Absent elsewhere, and from a server older than knowing.',
+    ),
   title: z.string().nullish(),
   titleId: z.string().nullish(),
   status: z.enum(FILE_STATUSES).nullish(),

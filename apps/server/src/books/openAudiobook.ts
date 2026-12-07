@@ -1,3 +1,6 @@
+import { saying } from '@ValenceI18n/saying';
+import { soundOf } from '@ValenceServer/library/unreadable/soundOf';
+import { SoundlessFileError } from '@ValenceServer/library/unreadable/SoundlessFileError';
 import { parseAudioFile } from '@ValenceServer/music/parseAudioFile';
 import { audiobookFromMetadata } from './audiobookFromMetadata';
 import type { ListenBook } from './BookFile';
@@ -7,14 +10,21 @@ import type { ListenBook } from './BookFile';
  * its chapter marks and its tags.
  *
  * @param path - Where the file is.
- * @returns The book, or nothing where the file could not be read as sound.
+ * @returns The book. Where the file cannot be read as sound, what reading it threw is thrown, so a
+ *   scan can say why.
  */
-const openAudiobook = async (path: string): Promise<ListenBook | null> => {
-  const meta = await parseAudioFile(path, { duration: true, includeChapters: true }).catch(
-    () => null,
-  );
+const openAudiobook = async (path: string): Promise<ListenBook> => {
+  const meta = await parseAudioFile(path, { duration: true, includeChapters: true });
 
-  return meta === null ? null : audiobookFromMetadata(meta);
+  soundOf(meta);
+
+  const book = audiobookFromMetadata(meta);
+
+  if (book === null) {
+    throw new SoundlessFileError(saying('server.library.unreadable.noSound'));
+  }
+
+  return book;
 };
 
 export { openAudiobook };

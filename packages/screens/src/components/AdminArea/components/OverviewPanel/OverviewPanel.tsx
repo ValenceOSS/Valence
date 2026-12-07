@@ -63,6 +63,7 @@ type RunningJob = Monitor['queue']['jobs'][number];
  * @param stillReading - Which of the libraries, the sessions and the readings have not arrived for
  *   the first time yet, so none of them is said to be empty before it has.
  * @param readings - The readings taken while the page has been open, for the last minute's chart.
+ * @param onOpenLibrary - Called with a library chosen from the disk or the library list, to open it.
  * @param onOpenPanel - Called with the panel to open.
  */
 const OverviewPanel = ({
@@ -73,6 +74,7 @@ const OverviewPanel = ({
   stillReading = NOTHING_TO_READ,
   readings,
   onOpenPanel,
+  onOpenLibrary,
 }: OverviewPanelProps) => {
   const week = useStatistics('week');
   const [loadRange, setLoadRange] = useState<LoadRange>('7d');
@@ -100,7 +102,7 @@ const OverviewPanel = ({
   const waiting = monitor?.queue.queued ?? 0;
 
   const recentLogs = useQuery({
-    ...adminQueries.logs({ levels: ['warn', 'error'], sort: 'newest', limit: 8 }),
+    ...adminQueries.logs({ levels: ['warn', 'error'], sort: 'newest', limit: 15 }),
     refetchInterval: RECENT_LOGS_EVERY_MS,
   });
 
@@ -276,6 +278,7 @@ const OverviewPanel = ({
               artefactRoot={monitor?.resources.artefacts?.root ?? null}
               artwork={overview?.artwork ?? null}
               bookPages={overview?.bookPages ?? null}
+              {...(onOpenLibrary === undefined ? {} : { onOpenLibrary })}
             />
           )}
         </DashboardRegion>
@@ -359,6 +362,13 @@ const OverviewPanel = ({
               label={say('common.libraries')}
               columns={libraryColumns}
               rows={own}
+              {...(onOpenLibrary === undefined
+                ? {}
+                : {
+                    onChooseRow: (library: Library) => {
+                      onOpenLibrary(library.id);
+                    },
+                  })}
               getRowId={(library) => library.id}
               height="short"
             />
@@ -459,6 +469,7 @@ const OverviewPanel = ({
             onOpenPanel('jobs');
           }}
           isFlush
+          fitsItsRow
           className="sm:col-span-2 lg:col-span-2"
         >
           {recentLogs.isLoadingError ? (

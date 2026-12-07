@@ -41,6 +41,8 @@ import { askersOf } from '@ValenceContracts/functions/askersOf';
 import { isAskedByMe } from '@ValenceContracts/functions/isAskedByMe';
 import { askingFor } from '@ValenceClient/requests/askingFor';
 import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
+import { useRequestableBookFormats } from '@ValenceClient/requests/useRequestableBookFormats';
+import { firstBookFormatsOf } from '@ValenceClient/requests/firstBookFormatsOf';
 import { seasonsWithItemsOf } from '@ValenceClient/requests/seasonsWithItemsOf';
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
 import { CastGrid } from '@ValenceScreens/components/CastGrid/CastGrid';
@@ -147,7 +149,9 @@ const AskableDialog = ({
   const [adding, setAdding] = useState<number[] | null>([]);
   const [addsFollowing, setAddsFollowing] = useState(false);
   const [releaseTypes, setReleaseTypes] = useState<ReleaseType[]>([...DEFAULT_RELEASE_TYPES]);
-  const [bookFormats, setBookFormats] = useState<BookFormat[]>(['ebook']);
+  const offeredFormats = useRequestableBookFormats();
+  const [chosenFormats, setBookFormats] = useState<BookFormat[] | null>(null);
+  const bookFormats = chosenFormats ?? firstBookFormatsOf(offeredFormats);
   const [isWholeSeries, setIsWholeSeries] = useState(false);
   const [isAsking, setIsAsking] = useState(false);
   const [askingElsewhere, setAskingElsewhere] = useState<string | null>(null);
@@ -819,7 +823,11 @@ const AskableDialog = ({
                   </DialogSection>
                 ) : title.kind === 'book' ? (
                   <DialogSection>
-                    <BookFormatChooser value={bookFormats} onChange={setBookFormats} />
+                    <BookFormatChooser
+                      value={bookFormats}
+                      onChange={setBookFormats}
+                      offered={offeredFormats}
+                    />
                     {title.series === null || title.series === undefined ? null : (
                       <Checkbox
                         label={say('screens.askableDialog.everyBookInSeries', {

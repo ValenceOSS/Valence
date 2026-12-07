@@ -35,6 +35,7 @@ const probe: MediaProbe = {
       title: null,
       isDefault: true,
       isAtmos: false,
+      bitrateKbps: null,
     },
   ],
   subtitleStreams: [],

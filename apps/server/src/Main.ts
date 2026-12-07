@@ -124,6 +124,7 @@ import { seasonSourcesOfFile } from '@ValenceServer/library/seasonSourcesOfFile'
 import { existsSync, readFileSync } from 'node:fs';
 import { arch, cpus, platform, release, totalmem } from 'node:os';
 import { mkdir, readdir, readFile, rm, stat, unlink, utimes, writeFile } from 'node:fs/promises';
+import { createRetryWhileChanging } from '@ValenceServer/library/createRetryWhileChanging';
 import { serve } from '@hono/node-server';
 import { KEEPS_IDLE_CONNECTIONS_MS } from '@ValenceServer/web/KEEPS_IDLE_CONNECTIONS_MS';
 import { createNodeWebSocket } from '@hono/node-ws';
@@ -349,6 +350,7 @@ import { createDatabaseLoudnessStore } from '@ValenceServer/music/createDatabase
 import { createDatabaseAnimeIds } from '@ValenceServer/requests/anime/createDatabaseAnimeIds';
 import type { CourOrder } from '@ValenceContracts/schemas/Anime';
 import { isAllHere } from '@ValenceServer/requests/arrivals/isAllHere';
+import { isNewlyAllHere } from '@ValenceServer/requests/arrivals/isNewlyAllHere';
 import { catalogueForRequest } from '@ValenceServer/requests/catalogueForRequest';
 import { createAnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
 import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
@@ -576,11 +578,12 @@ import { readRequestsSetup } from '@ValenceServer/requests/readRequestsSetup';
 import { createRequestsClient } from '@ValenceServer/requests/createRequestsClient';
 import { createRequestsMonitor } from '@ValenceServer/requests/createRequestsMonitor';
 import { createDiskPressureWatch } from '@ValenceServer/events/createDiskPressureWatch';
-import { MonitorDisksSchema } from '@ValenceServer/maintenance/DiskUse';
+import { DiskUseSchema, MonitorDisksSchema } from '@ValenceServer/maintenance/DiskUse';
 import {
   findDisksUnderPressure,
   findMountFor,
 } from '@ValenceServer/maintenance/findDisksUnderPressure';
+import { findMediaDisk } from '@ValenceServer/maintenance/findMediaDisk';
 import { createDatabaseMaintenanceService } from '@ValenceServer/maintenance/createDatabaseMaintenanceService';
 import { cleanupImageCache } from '@ValenceServer/maintenance/cleanupImageCache';
 import { narrowEveryPicture } from '@ValenceServer/images/narrowEveryPicture';
@@ -702,6 +705,7 @@ const MonitorResourceSampleSchema = z.object({
       .nullable()
       .default(null),
     streamedBytesPerSecond: z.number().nullable().default(null),
+    disks: z.array(DiskUseSchema).default([]),
   }),
 });
 const env = readEnv(process.env);
@@ -1783,7 +1787,8 @@ const askedWeb = createMusicWeb({
 
 /**
  * Looks for what a music library's files left out on the web, where the server has been told it
- * may: covers, artists' photographs, music videos and song words.
+ * may: covers and artists' photographs, unless the library keeps only its own, music videos and
+ * song words.
  *
  * @param libraryId - The library.
  * @param jobId - The scan it is part of, for progress and cancellation.
@@ -1796,12 +1801,18 @@ const lookUpMusic = async (libraryId: string, jobId: string, isAgain: boolean): 
     return;
   }
 
+  const [shelf] = await db
+    .select({ looksUpArtwork: library.looksUpArtwork })
+    .from(library)
+    .where(eq(library.id, libraryId));
+
   const found = await enrichMusicLibrary({
     libraryId,
     store: musicStore,
     web: musicWeb,
     artwork: musicArtwork,
     audioDbKey: current.audioDbKey === '' ? AUDIO_DB_FREE_KEY : current.audioDbKey,
+    looksUpArtwork: shelf?.looksUpArtwork ?? true,
     isAgain,
     onProgress: (done, total) => {
       jobs.reportProgress(
@@ -2313,11 +2324,8 @@ const catalogueSync = createCatalogueSync({
   links: linkStore,
   peers: linkPeers,
   pictures: serverPictures,
-  warn: (address) => {
-    log.warn(
-      'server',
-      `a request from ${address} said who it was forwarded for, but ${address} is not in TRUSTED_PROXIES, so it was counted as ${address}; if that is your reverse proxy, add it to TRUSTED_PROXIES`,
-    );
+  warn: (message) => {
+    log.warn('server', message);
   },
 });
 
@@ -2617,11 +2625,8 @@ const partyRelayClient = createPartyRelayClient({
   asker: linkedAsker,
   people: linkPeople,
   linkedTitleOf,
-  warn: (address) => {
-    log.warn(
-      'server',
-      `a request from ${address} said who it was forwarded for, but ${address} is not in TRUSTED_PROXIES, so it was counted as ${address}; if that is your reverse proxy, add it to TRUSTED_PROXIES`,
-    );
+  warn: (message) => {
+    log.warn('server', message);
   },
 });
 
@@ -4404,6 +4409,17 @@ const listArtworkUrls = async (): Promise<(string | null)[]> => {
   ];
 };
 
+const retryWhileChanging = createRetryWhileChanging({
+  modifiedAtMs: (path) =>
+    stat(path).then(
+      (details) => (details.isFile() ? details.mtimeMs : null),
+      () => null,
+    ),
+  libraries: () => db.select({ id: library.id, path: library.path }).from(library),
+  readAgainLater: (libraryId, path, seconds, folder) =>
+    jobs.enqueueAfter(READ_AGAIN_JOB, { libraryId, paths: [path] }, seconds, `settling:${folder}`),
+});
+
 const libraryService = createDatabaseLibraryService({
   db,
   artworkAddressOf,
@@ -4457,6 +4473,8 @@ const libraryService = createDatabaseLibraryService({
     if (jobRunId !== null) {
       void jobHistory.recordIssue({ jobRunId, path, reason }).catch(() => {});
     }
+
+    void retryWhileChanging(path).catch(() => false);
   },
   onArrived: (libraryId, item) => {
     remember(arrivals, libraryId, [item]);
@@ -4945,6 +4963,7 @@ const sayARequestArrived = async (
     return;
   }
 
+  const before = await requestsClient.findRequest(filed.id);
   const arrived = await requestsClient.requestArrived(filed.id, mediaId);
 
   if (arrived.kind !== 'answered') {
@@ -4954,7 +4973,11 @@ const sayARequestArrived = async (
   }
 
   if (arrived.value.newlyAvailable > 0) {
-    await tellOfArrival(arrived.value.request, mediaId);
+    await tellOfArrival(
+      before.kind === 'answered' ? before.value : null,
+      arrived.value.request,
+      mediaId,
+    );
   }
 
   for (const version of arrived.value.versionsArrived) {
@@ -4995,7 +5018,7 @@ const matchArrivedRequests = async (): Promise<void> => {
     }
 
     if (arrived.value.newlyAvailable > 0) {
-      await tellOfArrival(arrived.value.request, arrivals.mediaId);
+      await tellOfArrival(request, arrived.value.request, arrivals.mediaId);
     }
 
     for (const version of arrived.value.versionsArrived) {
@@ -5162,18 +5185,30 @@ const tellOfLinkedArrivals = async (): Promise<void> => {
 /**
  * Tells whoever asked for something that it is ready — in the app, and by push where they chose —
  * and anything subscribed. A title only followed, which nobody asked for, arrives quietly, and so
- * does a series only part of which is here, so it is said once, when the rest is.
+ * does a series only part of which is here, so it is said once, when the rest is, and not again for
+ * episodes that arrive after it was whole.
  *
+ * @param before - The request before this arrival, or nothing where it could not be read.
  * @param filed - The request, as it stands now it has arrived.
  * @param mediaId - The film, the series, or the album the library found.
  */
-const tellOfArrival = async (filed: MediaRequest, mediaId: string): Promise<void> => {
+const tellOfArrival = async (
+  before: MediaRequest | null,
+  filed: MediaRequest,
+  mediaId: string,
+): Promise<void> => {
   const { requestedBy } = filed;
 
   realtime.publish('requests', { changed: true }, { kind: 'everyone' });
 
   if (!isAllHere(filed)) {
     log.info('requests', `${filed.title} is partly in the library, and more of it is on its way`);
+
+    return;
+  }
+
+  if (!isNewlyAllHere(before, filed)) {
+    log.info('requests', `more of ${filed.title} is in the library, which was already whole`);
 
     return;
   }
@@ -7204,7 +7239,8 @@ const streamedOverTheMinute = createRateAverage();
 /**
  * Records one resource sample for the load history, no more often than once a minute — the monitor
  * relay reads roughly once a second, and keeping every reading for a week would be tens of millions
- * of rows for a number nobody reads back that finely.
+ * of rows for a number nobody reads back that finely. Each sample also notes how full the libraries'
+ * disk is, left empty for a minute the libraries could not be read.
  *
  * @param reading - The monitor reading the sample is drawn from.
  */
@@ -7227,21 +7263,35 @@ const sampleResourcesThrottled = (reading: JsonValue): void => {
 
   lastSampledAtMs = resources.atMs;
 
-  void resourceHistory
-    .record({
-      id: randomUUID(),
-      atMs: resources.atMs,
-      systemCpuPercent: resources.systemCpuPercent,
-      loadAverage: resources.loadAverage,
-      systemMemoryUsedBytes: resources.systemMemoryUsedBytes,
-      systemMemoryTotalBytes: resources.systemMemoryTotalBytes,
-      cpuCount: resources.cpuCount,
-      gpuPercent: resources.graphics?.devicePercent ?? resources.graphics?.encoderPercent ?? null,
-      networkReceivedBytesPerSecond: receivedOverTheMinute.take(),
-      networkSentBytesPerSecond: sentOverTheMinute.take(),
-      streamedBytesPerSecond: streamedOverTheMinute.take(),
-    })
-    .catch(() => {});
+  const sample = {
+    id: randomUUID(),
+    atMs: resources.atMs,
+    systemCpuPercent: resources.systemCpuPercent,
+    loadAverage: resources.loadAverage,
+    systemMemoryUsedBytes: resources.systemMemoryUsedBytes,
+    systemMemoryTotalBytes: resources.systemMemoryTotalBytes,
+    cpuCount: resources.cpuCount,
+    gpuPercent: resources.graphics?.devicePercent ?? resources.graphics?.encoderPercent ?? null,
+    networkReceivedBytesPerSecond: receivedOverTheMinute.take(),
+    networkSentBytesPerSecond: sentOverTheMinute.take(),
+    streamedBytesPerSecond: streamedOverTheMinute.take(),
+  };
+
+  const record = async () => {
+    const libraries = await libraryService.list(asTheServer).catch(() => []);
+    const mediaDisk = findMediaDisk(
+      libraries.map((entry) => entry.path),
+      resources.disks,
+    );
+
+    await resourceHistory.record({
+      ...sample,
+      mediaUsedBytes: mediaDisk === null ? null : mediaDisk.totalBytes - mediaDisk.availableBytes,
+      mediaTotalBytes: mediaDisk?.totalBytes ?? null,
+    });
+  };
+
+  void record().catch(() => {});
 };
 
 void relayMonitor({

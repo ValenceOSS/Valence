@@ -1,69 +1,29 @@
-import { Alert } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { usePluginWithdrawn } from '@ValenceClient/plugins/usePluginWithdrawn';
-import { saidWhenWithdrawn } from '@ValenceClient/plugins/saidWhenWithdrawn';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { TheDevices } from '@ValenceMobile/components/TheAccount/components/TheDevices/TheDevices';
-import { TheHidden } from '@ValenceMobile/components/TheAccount/components/TheHidden/TheHidden';
-import { TheHistory } from '@ValenceMobile/components/TheAccount/components/TheHistory/TheHistory';
-import { TheShares } from '@ValenceMobile/components/TheAccount/components/TheShares/TheShares';
-import { TheApiKeys } from '@ValenceMobile/components/TheAccount/components/TheApiKeys/TheApiKeys';
-import { TheSecurity } from '@ValenceMobile/components/TheAccount/components/TheSecurity/TheSecurity';
-import { TheProfile } from '@ValenceMobile/components/TheAccount/components/TheProfile/TheProfile';
-import { useAccountPanels } from '@ValenceMobile/components/TheAccount/useAccountPanels';
-import { APluginPage } from '@ValenceMobile/components/APluginPage/APluginPage';
-import { pluginPageOf } from '@ValenceMobile/plugins/pluginPageOf';
+import { ACardHead } from '@ValenceMobile/components/ACardHead/ACardHead';
+import { GROUPS_SEE_THROUGH } from '@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH';
+import { AnAccountPanel } from '@ValenceMobile/components/TheAccount/components/AnAccountPanel/AnAccountPanel';
+import { useAccountPanelHead } from '@ValenceMobile/components/TheAccount/useAccountPanelHead';
 import type { TheAccountPageProps } from './TheAccountPage.types';
-import { say } from '@ValenceI18n/say';
 
 /**
- * One part of the account on a page of its own, opened from the account tab, with a way back to it
- * and its name at its head, since a page with no artwork above it has no bar to name it in.
- * A plugin's page goes back by itself, saying why, when an administrator turns the plugin off or
- * removes it while it is open.
+ * One part of the account on a page of its own, with a way back and its name at its head, since a
+ * page with no artwork above it has no bar to name it in.
  *
  * @param panel - Which part, by its panel id.
  * @param onBack - Told to go back to the account tab.
+ * @param onWatch - Told to play something from the history, and from where.
+ * @param onRead - Told to open a book from the history.
  */
-const TheAccountPage = ({ panel, onBack }: TheAccountPageProps) => {
-  const panels = useAccountPanels();
-  const pluginPage = pluginPageOf(panel);
-  const contributions = useQuery(pluginQueries.contributions());
-  const pluginName =
-    contributions.data?.pages.find((page) => page.pluginId === pluginPage?.pluginId)?.pluginName ??
-    say('common.thatPlugin');
-  const title = panels.find((one) => one.id === panel)?.label ?? say('common.account');
-
-  usePluginWithdrawn(pluginPage?.pluginId ?? null, (change) => {
-    onBack();
-    Alert.alert(saidWhenWithdrawn(pluginName, change.change));
-  });
+const TheAccountPage = ({ panel, onBack, onWatch, onRead }: TheAccountPageProps) => {
+  const { title, detail } = useAccountPanelHead(panel);
 
   return (
-    <Screen scrolls title={title} onBack={onBack}>
-      <Words size="title">{title}</Words>
-
-      {pluginPage !== null ? (
-        <APluginPage key={panel} pluginId={pluginPage.pluginId} pageId={pluginPage.pageId} />
-      ) : panel === 'security' ? (
-        <>
-          <TheSecurity />
-          <TheApiKeys />
-        </>
-      ) : panel === 'devices' ? (
-        <TheDevices />
-      ) : panel === 'history' ? (
-        <TheHistory />
-      ) : panel === 'hidden' ? (
-        <TheHidden />
-      ) : panel === 'shares' ? (
-        <TheShares />
-      ) : (
-        <TheProfile />
-      )}
-    </Screen>
+    <GROUPS_SEE_THROUGH.Provider value>
+      <Screen scrolls title={title} onBack={onBack}>
+        <ACardHead title={title} {...(detail === null ? {} : { detail })} />
+        <AnAccountPanel panel={panel} onBack={onBack} onWatch={onWatch} onRead={onRead} />
+      </Screen>
+    </GROUPS_SEE_THROUGH.Provider>
   );
 };
 

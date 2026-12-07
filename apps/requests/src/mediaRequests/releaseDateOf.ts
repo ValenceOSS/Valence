@@ -6,10 +6,12 @@ const DAYS_FROM_CINEMAS_TO_HOME = 90;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
- * The day a requested film is held until before it is searched for: its release at home in the way
- * its quality profile says, digital or on disc; the other of the two where the catalogue does not
- * know that one; or three months after cinemas where it knows neither. A series is never held as a whole —
- * each episode waits for its own air date.
+ * The day a requested film is held until before it is searched for, by what its quality profile
+ * waits for. For its release at home, digital or on disc, that release; the other of the two where
+ * the catalogue does not know that one; or three months after cinemas where it knows neither. For
+ * cinemas, as Radarr's In Cinemas, the day it opened, or its first release at home where the
+ * catalogue knows of no cinema release. A series is never held as a whole — each episode waits for
+ * its own air date.
  *
  * @param request - The request.
  * @param waitFor - What its quality profile waits for.
@@ -23,11 +25,17 @@ const releaseDateOf = (
     return null;
   }
 
-  const other = waitFor === 'digital' ? releaseDates.physical : releaseDates.digital;
+  const { theatrical, digital, physical } = releaseDates;
+
+  if (waitFor === 'cinemas') {
+    return theatrical ?? [digital, physical].filter((day) => day !== null).toSorted()[0] ?? null;
+  }
+
+  const other = waitFor === 'digital' ? physical : digital;
   const afterCinemas =
-    releaseDates.theatrical === null
+    theatrical === null
       ? null
-      : new Date(Date.parse(releaseDates.theatrical) + DAYS_FROM_CINEMAS_TO_HOME * DAY_MS)
+      : new Date(Date.parse(theatrical) + DAYS_FROM_CINEMAS_TO_HOME * DAY_MS)
           .toISOString()
           .slice(0, 10);
 

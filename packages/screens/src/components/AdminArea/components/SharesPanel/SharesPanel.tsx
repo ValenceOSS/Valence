@@ -25,6 +25,9 @@ import { PanelCard } from '@ValenceUI/PanelCard';
 import { say } from '@ValenceI18n/say';
 import { describeShareOpens } from './describeShareOpens';
 import { describeShareStatus } from './describeShareStatus';
+import { shareStatusTone } from './shareStatusTone';
+import { Badge } from '@ValenceUI/Badge';
+import { ProgressBar } from '@ValenceUI/ProgressBar';
 
 /**
  * Every link this server has handed out, whoever handed it out: what each points at, who made it,
@@ -73,7 +76,11 @@ const SharesPanel = () => {
             <span className="truncate font-medium text-text">{row.original.title}</span>
             {row.original.kind === 'series' ? (
               <span className="text-xs text-text-muted">{say('common.wholeSeries')}</span>
-            ) : row.original.episode === null ? null : (
+            ) : row.original.kind === 'book' ? (
+              <span className="text-xs text-text-muted">{say('common.book')}</span>
+            ) : row.original.episode === null ? (
+              <span className="text-xs text-text-muted">{say('common.film')}</span>
+            ) : (
               <span className="truncate text-xs text-text-muted">
                 {[
                   row.original.episode.seasonNumber === null ||
@@ -124,9 +131,9 @@ const SharesPanel = () => {
       header: say('common.status'),
       accessorFn: (share) => describeShareStatus(share, now),
       cell: ({ row }) => (
-        <span className="whitespace-nowrap text-text-muted">
+        <Badge size="sm" tone={shareStatusTone(row.original, now)}>
           {describeShareStatus(row.original, now)}
-        </span>
+        </Badge>
       ),
     },
     {
@@ -134,8 +141,17 @@ const SharesPanel = () => {
       header: say('common.opened'),
       accessorFn: (share) => share.views,
       cell: ({ row }) => (
-        <span className="whitespace-nowrap tabular-nums text-text-muted">
+        <span className="flex items-center gap-2.5 whitespace-nowrap tabular-nums text-text-muted">
           {describeShareOpens(row.original)}
+          {row.original.viewCap === null ? null : (
+            <ProgressBar
+              label={say('common.opened')}
+              value={Math.min(row.original.views, row.original.viewCap)}
+              max={row.original.viewCap}
+              isThin
+              className="w-14"
+            />
+          )}
         </span>
       ),
     },
@@ -163,10 +179,9 @@ const SharesPanel = () => {
       meta: { shrinks: true },
       cell: ({ row }) =>
         !shareStanding(row.original, now).canWithdraw ? (
-          <span aria-hidden className="block size-8" />
+          <span aria-hidden className="block" />
         ) : (
           <Button
-            isIconOnly
             variant="ghost"
             size="sm"
             label={say('common.withdrawTheLinkToTitle', { title: row.original.title })}
@@ -174,7 +189,8 @@ const SharesPanel = () => {
               setWithdrawing(row.original);
             }}
           >
-            <Icon of={UnlinkIcon} size={16} />
+            {say('common.withdraw')}
+            <Icon of={UnlinkIcon} size={14} />
           </Button>
         ),
     },
@@ -280,6 +296,7 @@ const SharesPanel = () => {
           rows={shown}
           getRowId={(share) => share.id}
           pageSize={15}
+          height="fills"
           emptyMessage={
             view === 'active' && endedShares.length > 0
               ? say('screens.adminArea.sharesPanel.noActiveLinks')

@@ -40,6 +40,7 @@ import {
   getShowRoute,
   comingUpRoute,
   upNextRoute,
+  readLibraryFilesAgainRoute,
   scanLibraryRoute,
   scanStateRoute,
   runningScansRoute,
@@ -197,6 +198,9 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
       metadataLanguage,
       usesOriginalTitle,
       writesNfo,
+      looksUpArtwork,
+      splitsArtistsOn,
+      measuresLoudness,
       higherProfileAsks,
       fulfilment,
     } = context.req.valid('json');
@@ -224,6 +228,10 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
       }
     }
 
+    const before =
+      splitsArtistsOn === undefined && looksUpArtwork !== true
+        ? undefined
+        : (await library.list(asTheServer)).find((entry) => entry.id === libraryId);
     const updated = await library.update(libraryId, {
       ...(holds === undefined ? {} : { kind: holds }),
       defaultAudioLanguage,
@@ -237,6 +245,9 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
       ...(metadataLanguage === undefined ? {} : { metadataLanguage }),
       ...(usesOriginalTitle === undefined ? {} : { usesOriginalTitle }),
       ...(writesNfo === undefined ? {} : { writesNfo }),
+      ...(looksUpArtwork === undefined ? {} : { looksUpArtwork }),
+      ...(splitsArtistsOn === undefined ? {} : { splitsArtistsOn }),
+      ...(measuresLoudness === undefined ? {} : { measuresLoudness }),
       ...(higherProfileAsks === undefined ? {} : { higherProfileAsks }),
       ...(fulfilment === undefined ? {} : { fulfilment }),
     });
@@ -246,6 +257,15 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     await recordAudit(context, 'library.changed', updated.name);
+
+    if (
+      splitsArtistsOn !== undefined &&
+      splitsArtistsOn !== (before?.splitsArtistsOn ?? 'listed')
+    ) {
+      await library.scan(libraryId, true);
+    } else if (looksUpArtwork === true && before?.looksUpArtwork === false) {
+      await library.scan(libraryId, false);
+    }
 
     return context.json(updated, 200);
   });
@@ -413,6 +433,23 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
       await auditedLibrary(context.req.valid('param').id),
       asked.force === 'true' ? { force: 'true' } : null,
     );
+
+    return context.json(queued, 202);
+  });
+
+  app.openapi(readLibraryFilesAgainRoute, async (context) => {
+    if (!(await requires(context.req.raw.headers, 'jobs.run'))) {
+      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    }
+
+    const queued = await library.readFilesAgain?.(
+      context.req.valid('param').id,
+      context.req.valid('json').paths,
+    );
+
+    if (queued === null || queued === undefined) {
+      return context.json(refuse('error.common.noSuchLibrary'), 404);
+    }
 
     return context.json(queued, 202);
   });

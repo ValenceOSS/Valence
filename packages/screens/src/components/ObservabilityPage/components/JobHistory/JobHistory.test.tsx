@@ -707,11 +707,40 @@ describe('JobHistory', () => {
       drawHistory();
       await screen.findByText('Generate missing previews');
       await userEvent.click(screen.getByRole('button', { name: 'Status' }));
-      await userEvent.click(await screen.findByRole('menuitemradio', { name: 'Failed' }));
+      await userEvent.click(await screen.findByRole('menuitemradio', { name: /^Failed/ }));
 
       await waitFor(() => {
         expect(askedHistory.mock.calls.at(-1)?.[0]).toMatchObject({ status: 'failed' });
       });
+    });
+
+    it('lists the runs that finished with issues once that count is pressed', async () => {
+      askedHistory.mockResolvedValue(page([record()]));
+
+      drawHistory();
+      await screen.findByText('Generate missing previews');
+      await userEvent.click(screen.getByRole('button', { name: /with issues$/ }));
+
+      await waitFor(() => {
+        expect(askedHistory).toHaveBeenCalledWith(
+          expect.objectContaining({ status: 'completed', hasIssues: true, limit: 10 }),
+        );
+      });
+      expect(screen.getByRole('button', { name: /with issues$/ })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+    });
+
+    it('lists only the runs that finished cleanly as done', async () => {
+      askedHistory.mockResolvedValue(page([record()]));
+
+      drawHistory(vi.fn(), { rstatus: 'completed' });
+      await screen.findByText('Generate missing previews');
+
+      expect(askedHistory).toHaveBeenCalledWith(
+        expect.objectContaining({ status: 'completed', hasIssues: false, limit: 10 }),
+      );
     });
 
     it('shares the kind of job with the log, through the address', async () => {

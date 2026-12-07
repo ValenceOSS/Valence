@@ -278,7 +278,7 @@ describe('IndexersPanel', () => {
 
     expect(within(dialog).getByRole('textbox', { name: /Name/ })).toHaveValue('Jackett');
 
-    await user.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    await user.click(within(dialog).getByRole('button', { name: 'Close' }));
 
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

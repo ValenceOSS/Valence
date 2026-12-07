@@ -19,6 +19,7 @@ type DataTableColumnMeta = {
   hidesOnPhones?: boolean;
   showsOnlyWhenWide?: boolean;
   fills?: boolean;
+  width?: string;
 };
 
 const columnMeta: DataTableColumnMeta = {};

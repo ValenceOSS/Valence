@@ -1257,7 +1257,10 @@ describe('AdminArea', () => {
 
     const dialog = await screen.findByRole('dialog', { name: 'Add a library' });
 
-    await actor.type(within(dialog).getByLabelText('Name'), 'Shows');
+    await actor.click(within(dialog).getByRole('button', { name: 'Shows' }));
+
+    expect(within(dialog).getByLabelText('Name')).toHaveValue('Shows');
+
     await actor.type(within(dialog).getByLabelText('Path'), '/media/shows');
     await actor.click(within(dialog).getByRole('button', { name: 'Add library' }));
 
@@ -1456,7 +1459,7 @@ describe('AdminArea', () => {
     await vi.advanceTimersByTimeAsync(1000);
 
     await waitFor(() => {
-      expect(screen.getByText('Idle')).toBeInTheDocument();
+      expect(screen.getByText('Up to date')).toBeInTheDocument();
     });
 
     vi.useRealTimers();
@@ -1525,7 +1528,7 @@ describe('AdminArea', () => {
     await vi.advanceTimersByTimeAsync(1000);
 
     await waitFor(() => {
-      expect(screen.getByText('Idle')).toBeInTheDocument();
+      expect(screen.getByText('Up to date')).toBeInTheDocument();
     });
 
     vi.useRealTimers();

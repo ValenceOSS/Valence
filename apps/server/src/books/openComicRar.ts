@@ -58,6 +58,10 @@ const openComicRar = async (
   const listing = await createExtractorFromData({ data: held }).catch(() => null);
 
   if (listing === null) {
+    onProblem?.(
+      saying('server.books.unreadable.notAnArchive', { archive: 'RAR', extension: 'cbr' }),
+    );
+
     return null;
   }
 
@@ -79,12 +83,18 @@ const openComicRar = async (
       }
     }
   } catch {
+    onProblem?.(
+      saying('server.books.unreadable.notAnArchive', { archive: 'RAR', extension: 'cbr' }),
+    );
+
     return null;
   }
 
   const ordered = inPageOrder(names);
 
   if (ordered.length === 0) {
+    onProblem?.(saying('server.books.unreadable.comicHasNoPictures'));
+
     return null;
   }
 

@@ -9,6 +9,7 @@ type DashboardRegionProps = {
   isActionBusy?: boolean;
   actions?: ReactNode;
   isFlush?: boolean;
+  fitsItsRow?: boolean;
   children: ReactNode;
   className?: string;
 };

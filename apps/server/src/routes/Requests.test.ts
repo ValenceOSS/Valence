@@ -360,6 +360,21 @@ describe('GET /api/requests/availability', () => {
     expect(RequestsAvailabilitySchema.parse(await response.json())).toEqual({
       isEnabled: true,
       kinds: ['film'],
+      bookFormats: [],
+    });
+  });
+
+  it('offers books, as audiobooks, where the only book library is for audiobooks', async () => {
+    const { ask } = await build({
+      isOn: true,
+      libraries: [{ ...BOOKS, kind: 'audiobooks', name: 'Audiobooks' }],
+    });
+    const response = await ask('/api/requests/availability');
+
+    expect(RequestsAvailabilitySchema.parse(await response.json())).toEqual({
+      isEnabled: true,
+      kinds: ['book', 'bookSeries'],
+      bookFormats: ['audiobook'],
     });
   });
 
@@ -370,6 +385,7 @@ describe('GET /api/requests/availability', () => {
     expect(RequestsAvailabilitySchema.parse(await response.json())).toEqual({
       isEnabled: false,
       kinds: [],
+      bookFormats: [],
     });
   });
 

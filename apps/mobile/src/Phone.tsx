@@ -3,7 +3,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, useColorScheme } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { StatusBar } from 'expo-status-bar';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { buildQueryClient } from '@ValenceClient/query/queryClient';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
@@ -18,6 +17,7 @@ import { ASplash } from '@ValenceMobile/components/ASplash/ASplash';
 import { THE_FIRST_SCREEN_IS_READY } from '@ValenceMobile/components/ASplash/THE_FIRST_SCREEN_IS_READY';
 import { TheFirstScreenWatch } from '@ValenceMobile/components/ASplash/components/TheFirstScreenWatch/TheFirstScreenWatch';
 import { TheFlyingMark } from '@ValenceMobile/components/TheFlyingMark/TheFlyingMark';
+import { TheStatusBar } from '@ValenceMobile/components/TheStatusBar/TheStatusBar';
 import { TheChosenAppearance } from '@ValenceMobile/components/TheChosenAppearance/TheChosenAppearance';
 import { TheHousehold } from '@ValenceMobile/components/TheHousehold/TheHousehold';
 import { IfThisAppIsOn } from '@ValenceMobile/components/IfThisAppIsOn/IfThisAppIsOn';
@@ -138,7 +138,7 @@ const Phone = () => {
               )}
               <TheChosenAppearance />
               <TheAskingSheet />
-              <StatusBar style="auto" />
+              <TheStatusBar />
               <TheFirstScreenWatch
                 hasServer={address !== null && !isAsking}
                 isHomeReady={isHomeReady}

@@ -22,6 +22,7 @@ type APageStackProps = {
   pages: readonly AStackedPage[];
   onBack: () => void;
   onStepBack?: () => void;
+  cover?: ReactNode;
 };
 
 type AHeldStack = {

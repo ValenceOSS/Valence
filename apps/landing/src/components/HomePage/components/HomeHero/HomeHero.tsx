@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from '@tanstack/react-router';
+import { useNavigate } from '@tanstack/react-router';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { ArrowRight as ArrowRightIcon } from '@keyline-icons/react';
 import {
@@ -10,10 +10,11 @@ import {
 } from '@ValenceUI/animations/reveal';
 import { Button } from '@ValenceUI/Button';
 import { cn } from '@ValenceUI/cn';
+import { LIT_TEXT } from '@ValenceUI/tokens/LIT_TEXT';
+import { useSiteTheme } from '@ValenceUI/SiteNav/useSiteTheme';
 import { Doodle } from '@ValenceUI/Doodle';
 import { Icon } from '@ValenceUI/Icon';
 import { SplitButton } from '@ValenceUI/SplitButton';
-import { CHANGELOG } from '@ValenceLanding/content/changelog/CHANGELOG';
 import { DEMO_URL } from '@ValenceLanding/content/DEMO_URL';
 import { DOCS_URL } from '@ValenceLanding/content/DOCS_URL';
 import { detectPlatform } from '@ValenceLanding/content/downloads/detectPlatform';
@@ -21,15 +22,14 @@ import { useIsArm } from '@ValenceLanding/content/downloads/useIsArm';
 import { latestRelease } from '@ValenceLanding/content/downloads/latestRelease';
 import rawReleases from 'virtual:changelog';
 import { ValenceBand } from '@ValenceLanding/components/HomePage/components/ValenceBand/ValenceBand';
+import { HeroBackdrop } from '@ValenceLanding/components/HeroBackdrop/HeroBackdrop';
 import { DownloadDesktop } from './components/DownloadDesktop/DownloadDesktop';
 import { HeroSteps } from './components/HeroSteps/HeroSteps';
 import { HeroWindow } from './components/HeroWindow/HeroWindow';
+import { LiquidLogo } from './components/LiquidLogo/LiquidLogo';
 import { CyclingWord } from './components/CyclingWord/CyclingWord';
-import { HeroGround } from '@ValenceLanding/components/HeroGround/HeroGround';
 import { HERO_STEPS } from './HERO_STEPS';
 import { useStepCycle } from '@ValenceLanding/components/HomePage/useStepCycle';
-
-const NEWEST = CHANGELOG[0];
 
 const HEADLINE = 'Your films, shows, music and books, on your own server.';
 
@@ -38,8 +38,6 @@ const KINDS = ['films', 'shows', 'music', 'books'] as const;
 const KIND_STAYS_MS = 2200;
 
 const STEP_STAYS_MS = 6000;
-
-const LEGIBLE = 'drop-shadow-[var(--shadow-legible)]';
 
 const NOTE_LEAD = 0.9;
 
@@ -72,18 +70,18 @@ const STARTS = [
 ] as const;
 
 /**
- * The top of the home page: a dark card washed with blue light written out in characters, and on
- * it what Valence is in one large line, a quieter line under it beside a link to the newest
- * release, a way to start, the desktop app for this computer and every feature, with a note pointing
- * at them, then the
- * web app itself in a window hanging over the card's foot with a short story in three steps under
- * it, each putting a different part of the app in the window in turn, and Valence's band running
- * beneath. The steps move on by themselves, round and round, unless the pointer is over the window,
- * the keyboard is on a step, or whoever is reading asked for stillness.
+ * The top of the home page, on grainy blue light that runs up behind the bar: a short greeting,
+ * what Valence is in one large line with a note beside it saying it is open source, a quieter
+ * paragraph under it, a way to start, the desktop app for this computer and every feature, then the
+ * web app itself in a window with a short story in three steps under it, each putting a different
+ * part of the app in the window in turn, and Valence's band running beneath. The steps move on by
+ * themselves, round and round, unless the pointer is over the window, the keyboard is on a step, or
+ * whoever is reading asked for stillness.
  */
 const HomeHero = () => {
   const prefersReducedMotion = useReducedMotionConfig();
   const isStill = prefersReducedMotion === true;
+  const lit = useSiteTheme() === 'dark' ? cn('box-decoration-clone', LIT_TEXT) : undefined;
   const rise = revealVariants(prefersReducedMotion);
   const settle = revealTransition(prefersReducedMotion, 'heavy');
   const [startId, setStartId] = useState<string>(STARTS[0].id);
@@ -105,120 +103,107 @@ const HomeHero = () => {
       variants={staggerVariants}
       initial="hidden"
       animate="shown"
-      className="relative px-2 pt-2 [--app-peek:min(30vw,8rem)] sm:px-3 sm:pt-3 sm:[--app-peek:min(24rem,18vw)]"
+      className="relative isolate"
     >
-      <div className="relative isolate overflow-hidden rounded-[2rem] pb-[calc(var(--app-peek)+2.5rem)] sm:rounded-[2.5rem] sm:pb-[calc(var(--app-peek)+3.5rem)]">
-        <HeroGround />
+      <div className="relative">
+        <HeroBackdrop />
 
-        <div className="mx-auto w-full max-w-[87rem] px-5 pt-12 sm:px-10 sm:pt-20 lg:pt-24">
-          <motion.p
-            variants={rise}
-            transition={settle}
-            className={cn(
-              'text-xs font-bold uppercase tracking-[0.22em] text-on-scrim/75',
-              LEGIBLE,
-            )}
-          >
-            Meet Valence
-          </motion.p>
+        <div className="mx-auto w-full max-w-[87rem] px-5 sm:px-10">
+          <div className="flex flex-row lg:items-center px-8 pt-12">
+            <div className="relative z-10 w-full">
+              <div className="relative mb-5 w-fit">
+                <motion.p
+                  variants={rise}
+                  transition={settle}
+                  className="text-xs font-bold uppercase tracking-[0.22em] text-text/70"
+                >
+                  Meet Valence
+                </motion.p>
 
-          <motion.h1
-            variants={rise}
-            transition={settle}
-            className={cn(
-              'mt-5 max-w-[19ch] text-balance text-[clamp(2.5rem,5vw,4.75rem)] font-[800] leading-[1.02] tracking-[-0.04em] text-on-scrim',
-              LEGIBLE,
-            )}
-          >
-            <span className="sr-only">{HEADLINE}</span>
-            <span aria-hidden>
-              Your <CyclingWord words={KINDS} staysMs={KIND_STAYS_MS} isStill={isStill} />
-              <br />
-              on your own server.
-            </span>
-          </motion.h1>
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute left-full top-1/2 ms-3 hidden -translate-y-1/2 items-center gap-2 drop-shadow-[var(--shadow-legible)] sm:flex"
+                >
+                  <Doodle
+                    of="arrowCurl"
+                    delay={NOTE_LEAD + 0.4}
+                    className="h-7 w-16 -scale-x-100 text-text/70"
+                  />
+                  <motion.span
+                    className="block translate-y-1.5 -rotate-3 whitespace-nowrap font-hand text-2xl leading-none text-text/85"
+                    {...popArrival(NOTE_LEAD, isStill)}
+                  >
+                    Open Sourced (MIT), always will be
+                  </motion.span>
+                </span>
+              </div>
 
-          <motion.div
-            variants={rise}
-            transition={settle}
-            className="mt-6 flex flex-col gap-4 sm:mt-8 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
-          >
-            <p className={cn('text-pretty text-base text-on-scrim/75 sm:text-lg', LEGIBLE)}>
-              A self-hosted streaming platform for the whole house. Free, with no subscription.
-            </p>
-          </motion.div>
-
-          <motion.div
-            variants={rise}
-            transition={settle}
-            className="relative mt-8 flex flex-wrap items-center gap-3"
-          >
-            <SplitButton
-              tone="confirm"
-              shape="parted"
-              size="lg"
-              choiceLabel="Other ways to start"
-              choiceName="Start by"
-              options={STARTS.map(({ id, label }) => ({ id, label }))}
-              selectedId={start.id}
-              onSelect={(id) => {
-                setStartId(id);
-              }}
-              onClick={() => {
-                start.go(isStill);
-              }}
-            >
-              {start.label}
-            </SplitButton>
-            <DownloadDesktop release={LATEST} platform={platform} isArm={isArm} />
-            <Button
-              variant="raised"
-              size="none"
-              className="h-11 gap-2 rounded-[0.75rem] px-4 text-[0.9375rem] font-semibold"
-              onClick={() => {
-                void navigate({ to: '/features' });
-              }}
-            >
-              See every feature
-              <Icon of={ArrowRightIcon} size={16} />
-            </Button>
-
-            <span
-              aria-hidden
-              className={cn('pointer-events-none ml-3 hidden items-end gap-1 lg:flex', LEGIBLE)}
-            >
-              <Doodle
-                of="arrowCurl"
-                delay={NOTE_LEAD + 0.4}
-                className="h-8 w-20 -translate-y-2 -scale-x-100 text-on-scrim/70"
-              />
-              <motion.span
-                className="block -rotate-3 whitespace-nowrap font-hand text-2xl leading-none text-on-scrim/85"
-                {...popArrival(NOTE_LEAD, isStill)}
+              <motion.h1
+                variants={rise}
+                transition={settle}
+                className="text-balance font-sans text-[clamp(2.5rem,4.4vw,4.25rem)] font-[800] leading-[1.04] tracking-[-0.015em] text-text"
               >
-                open sourced, and always will be
-              </motion.span>
-            </span>
+                <span className="sr-only">{HEADLINE}</span>
+                <span aria-hidden className="sm:whitespace-nowrap">
+                  <span className={lit}>Your</span>{' '}
+                  <CyclingWord words={KINDS} staysMs={KIND_STAYS_MS} isStill={isStill} />
+                  <br />
+                  <span className={lit}>on your own server.</span>
+                </span>
+              </motion.h1>
 
-            {NEWEST === undefined ? null : (
-              <Link
-                to="/changelog/$slug"
-                params={{ slug: NEWEST.slug }}
-                className={cn(
-                  'group ms-auto hidden shrink-0 items-center gap-2 text-sm text-on-scrim/75 transition-colors hover:text-on-scrim sm:inline-flex sm:text-base',
-                  LEGIBLE,
-                )}
+              <motion.p
+                variants={rise}
+                transition={settle}
+                className="mt-6 max-w-[34rem] text-pretty text-lg leading-relaxed text-text/75"
               >
-                <span className="font-medium text-on-scrim">New</span>
-                <span>{NEWEST.version}</span>
-                <Icon
-                  of={ArrowRightIcon}
-                  size={15}
-                  className="transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5"
-                />
-              </Link>
-            )}
-          </motion.div>
+                A self-hosted streaming platform for the whole house. Films, shows, music, books and
+                live TV on a server you own, with every screen you watch on.
+              </motion.p>
+
+              <motion.div variants={rise} transition={settle} className="mt-10 flex flex-col gap-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  <SplitButton
+                    tone="confirm"
+                    shape="parted"
+                    size="lg"
+                    choiceLabel="Other ways to start"
+                    choiceName="Start by"
+                    options={STARTS.map(({ id, label }) => ({ id, label }))}
+                    selectedId={start.id}
+                    onSelect={(id) => {
+                      setStartId(id);
+                    }}
+                    onClick={() => {
+                      start.go(isStill);
+                    }}
+                  >
+                    {start.label}
+                  </SplitButton>
+                  <DownloadDesktop release={LATEST} platform={platform} isArm={isArm} />
+                  <Button
+                    variant="subtle"
+                    size="none"
+                    className="h-11 gap-2 px-3 text-[0.9375rem] font-medium"
+                    onClick={() => {
+                      void navigate({ to: '/features' });
+                    }}
+                  >
+                    Every feature
+                    <Icon of={ArrowRightIcon} size={16} />
+                  </Button>
+                </div>
+              </motion.div>
+            </div>
+
+            <motion.div
+              variants={rise}
+              transition={settle}
+              className="relative mx-auto w-full max-w-md"
+            >
+              <LiquidLogo className="aspect-square w-full" />
+            </motion.div>
+          </div>
         </div>
       </div>
 
@@ -240,7 +225,7 @@ const HomeHero = () => {
             setIsFocused(false);
           }
         }}
-        className="relative z-10 mx-auto -mt-[var(--app-peek)] max-w-[87rem] px-3 sm:px-10"
+        className="relative z-10 mx-auto mt-16 max-w-[87rem] px-3 sm:mt-20 sm:px-10"
       >
         <div
           onPointerEnter={(event) => {
@@ -264,7 +249,7 @@ const HomeHero = () => {
         />
       </motion.div>
 
-      <ValenceBand className="mt-16 sm:mt-20" />
+      <ValenceBand className="mb-8 mt-10 sm:mb-9 sm:mt-12" />
     </motion.section>
   );
 };

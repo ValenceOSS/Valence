@@ -10,6 +10,10 @@ describe('libraryKindsFor', () => {
   it('files anything else into the one kind that holds it', () => {
     expect(libraryKindsFor('series', false)).toEqual(['shows']);
     expect(libraryKindsFor('film', false)).toEqual(['movies']);
-    expect(libraryKindsFor('book', true)).toEqual(['books']);
+  });
+
+  it('files a book or a book series among the books, and otherwise into an audiobooks library', () => {
+    expect(libraryKindsFor('book', false)).toEqual(['books', 'audiobooks']);
+    expect(libraryKindsFor('bookSeries', true)).toEqual(['books', 'audiobooks']);
   });
 });

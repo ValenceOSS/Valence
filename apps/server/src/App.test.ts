@@ -616,8 +616,18 @@ describe('job history and load history endpoints', () => {
         limit: 10,
         runningFirst: false,
         hidesRoutine: false,
+        hasIssues: null,
       },
     ]);
+  });
+
+  it('filters the job history by whether a run recorded issues only when asked', async () => {
+    const { app, readCalls } = withHistory();
+
+    await app.request(`${TEST_ORIGIN}/api/admin/jobs/history?hasIssues=true`);
+    await app.request(`${TEST_ORIGIN}/api/admin/jobs/history?hasIssues=false`);
+
+    expect(readCalls.map((call) => call.hasIssues)).toEqual([true, false]);
   });
 
   it('puts running runs first only when the history asks for that', async () => {

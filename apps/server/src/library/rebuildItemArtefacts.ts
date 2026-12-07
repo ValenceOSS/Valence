@@ -1,4 +1,3 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import { previewRequestFor } from './previewRequestFor';
 import type { PreviewMoment } from '@ValenceContracts/schemas/Library';
@@ -8,6 +7,7 @@ import type {
   PreviewSweepSubject,
   TrickplayRequest,
 } from '@ValenceServer/transcoder/TranscoderClient';
+import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
 
 type RebuildSubject = {
   path: string;
@@ -59,7 +59,7 @@ const rebuildItemArtefacts = async ({
   const preview = await transcoder
     .forgetPreview(previewRequestFor(item, item.generation, item.defaultAudioLanguage, quality))
     .catch((error: Error) => {
-      onProblem?.('preview', sayVerbatim(error.message));
+      onProblem?.('preview', reasonOfMediaServiceFailure(error));
 
       return false;
     });
@@ -67,7 +67,7 @@ const rebuildItemArtefacts = async ({
   const sheets = await transcoder
     .forgetTrickplay({ inputPath: item.path, generation: item.generation, ...trickplay })
     .catch((error: Error) => {
-      onProblem?.('trickplay', sayVerbatim(error.message));
+      onProblem?.('trickplay', reasonOfMediaServiceFailure(error));
 
       return false;
     });

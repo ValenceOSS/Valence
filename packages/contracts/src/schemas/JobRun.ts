@@ -3,6 +3,15 @@ import { SaidSchema } from '@ValenceI18n/SaidSchema';
 
 const JOB_RUN_STATUSES = ['queued', 'running', 'completed', 'failed', 'stopped'] as const;
 
+const JOB_RUN_FILTERS = [
+  'queued',
+  'running',
+  'completed',
+  'withIssues',
+  'failed',
+  'stopped',
+] as const;
+
 const JOB_RUN_KEPT_FOR_DAYS = 30;
 
 const JOB_RUN_SORTS = ['newest', 'oldest', 'longest'] as const;
@@ -10,6 +19,8 @@ const JOB_RUN_SORTS = ['newest', 'oldest', 'longest'] as const;
 const JOB_RUN_NO_SUBJECT = 'server';
 
 const JobRunStatusSchema = z.enum(JOB_RUN_STATUSES);
+
+const JobRunFilterSchema = z.enum(JOB_RUN_FILTERS);
 
 const JobRunSortSchema = z.enum(JOB_RUN_SORTS);
 
@@ -29,6 +40,7 @@ const JobRunRecordSchema = z.object({
   progress: JobRunProgressSchema.nullable(),
   isPaused: z.boolean().optional(),
   errorMessage: SaidSchema.nullable(),
+  issueCount: z.number().int().nonnegative().optional(),
   createdAtMs: z.number().int().nonnegative(),
 });
 
@@ -57,6 +69,7 @@ const JobRunQuerySchema = z.object({
   limit: z.number().int().positive().max(1000).default(200),
   runningFirst: z.boolean().default(false),
   hidesRoutine: z.boolean().default(false),
+  hasIssues: z.boolean().nullable().default(null),
 });
 
 const JobKindStatsSchema = z.object({
@@ -128,6 +141,7 @@ const JobEventSchema = z.discriminatedUnion('event', [
 ]);
 
 type JobRunStatus = z.infer<typeof JobRunStatusSchema>;
+type JobRunFilter = z.infer<typeof JobRunFilterSchema>;
 type JobRunProgress = z.infer<typeof JobRunProgressSchema>;
 type JobRunRecord = z.infer<typeof JobRunRecordSchema>;
 type JobRunIssue = z.infer<typeof JobRunIssueSchema>;
@@ -140,6 +154,7 @@ type JobEvent = z.infer<typeof JobEventSchema>;
 
 export type {
   JobRunStatus,
+  JobRunFilter,
   JobRunProgress,
   JobRunRecord,
   JobRunIssue,
@@ -154,9 +169,11 @@ export type {
 export {
   JOB_RUN_NO_SUBJECT,
   JOB_RUN_STATUSES,
+  JOB_RUN_FILTERS,
   JOB_RUN_SORTS,
   JOB_RUN_KEPT_FOR_DAYS,
   JobRunStatusSchema,
+  JobRunFilterSchema,
   JobRunSortSchema,
   JobRunProgressSchema,
   JobRunRecordSchema,

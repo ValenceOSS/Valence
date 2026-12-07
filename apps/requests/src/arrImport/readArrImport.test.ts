@@ -66,7 +66,7 @@ describe('readArrImport', () => {
 
     expect(read.sources.map((one) => one.problem?.message ?? null)).toEqual([
       'That address belongs to Sonarr, not radarr.',
-      'Couldn’t connect to Lidarr',
+      'Couldn’t connect to Lidarr (TypeError: fetch failed)',
       null,
     ]);
     expect(read.arrs).toEqual([]);

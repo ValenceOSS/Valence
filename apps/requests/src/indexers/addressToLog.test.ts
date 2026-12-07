@@ -16,6 +16,12 @@ describe('addressToLog', () => {
     ).toBe('https://indexer.example/api?t=search&q=dune&apikey=***&passkey=***&rsstoken=***');
   });
 
+  it('masks a name and password written into the address', () => {
+    expect(addressToLog('http://admin:hunter2@nzbget:6789/jsonrpc')).toBe(
+      'http://***:***@nzbget:6789/jsonrpc',
+    );
+  });
+
   it('leaves something that is not an address as it is', () => {
     expect(addressToLog('not an address')).toBe('not an address');
   });

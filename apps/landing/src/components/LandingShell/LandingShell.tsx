@@ -4,6 +4,7 @@ import { useRouterState } from '@tanstack/react-router';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { LandingNav } from '@ValenceLanding/components/LandingNav/LandingNav';
 import { LandingSplash } from '@ValenceLanding/components/LandingSplash/LandingSplash';
+import { PageFrame } from '@ValenceLanding/components/PageFrame/PageFrame';
 import { SiteCursor } from '@ValenceLanding/components/SiteCursor/SiteCursor';
 import { SiteFooter } from '@ValenceUI/SiteFooter';
 import { LandingLink } from '@ValenceLanding/components/LandingLink/LandingLink';
@@ -13,7 +14,8 @@ import { pageVariants } from './pageVariants';
 
 /**
  * What every page on getvalence.app sits inside: the nav, with the line about the newest release
- * across its top, the footer, and one page blurring away as the next rises into focus.
+ * across its top, the footer, a frame drawn round the window once it has loaded, and one page
+ * blurring away as the next rises into focus.
  *
  * The page shown is looked up here and rendered directly rather than through `Outlet`. `Outlet`
  * stays subscribed to the router's current match even while `AnimatePresence` is still playing its
@@ -37,7 +39,7 @@ const LandingShell = () => {
   const Page = pageFor(pathname);
 
   return (
-    <div className="relative z-0 flex min-h-dvh flex-col bg-[var(--frame-back)] text-text">
+    <div className="relative z-0 flex min-h-dvh flex-col bg-[var(--frame-back)] px-[var(--page-frame,0px)] pb-[var(--page-frame,0px)] text-text motion-safe:transition-[padding] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]">
       <LandingNav />
 
       <AnimatePresence mode="wait">
@@ -58,6 +60,8 @@ const LandingShell = () => {
       </AnimatePresence>
 
       <SiteFooter here="landing" InSiteLink={LandingLink} />
+
+      <PageFrame />
 
       <SiteCursor />
 

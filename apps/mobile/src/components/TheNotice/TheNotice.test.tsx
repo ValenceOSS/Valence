@@ -30,4 +30,16 @@ describe('TheNotice', () => {
     expect(onPress).toHaveBeenCalled();
     expect(drawn.getByLabelText('Dismiss')).toBeTruthy();
   });
+
+  it("draws an announcement's formatting, and leaves the server's own words as they are", async () => {
+    const formatted = await render(
+      <TheNotice says="Back **soon**" isFormatted onDismiss={jest.fn()} />,
+    );
+
+    expect(formatted.getByText('soon')).toHaveStyle({ fontFamily: 'Satoshi-Bold' });
+
+    const plain = await render(<TheNotice says="Back **soon**" onDismiss={jest.fn()} />);
+
+    expect(plain.getByText('Back **soon**')).toBeTruthy();
+  });
 });

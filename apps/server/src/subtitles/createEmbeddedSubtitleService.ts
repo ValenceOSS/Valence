@@ -3,13 +3,12 @@ import { isStyledSubtitle } from '@ValenceContracts/functions/isStyledSubtitle';
 import { fromAdvancedSubStation } from '@ValenceCore/functions/toWebVtt';
 import { TranscoderError } from '@ValenceServer/transcoder/TranscoderClient';
 import { say } from '@ValenceI18n/say';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import { describeLanguage, readLanguage } from '@ValenceCore/functions/describeTrack';
 import { isImageSubtitle } from '@ValenceCore/functions/isImageSubtitle';
 import { trackId } from './SubtitleService';
 import type { SubtitleService, SubtitleTrack } from './SubtitleService';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
+import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- words matched in a track's title
 const HEARING_IMPAIRED_MARKERS = ['sdh', 'cc', 'hearing', 'hard of hearing'];
@@ -249,7 +248,7 @@ const createEmbeddedSubtitleService = ({
         throw error;
       }
 
-      onProblem?.(path, sayVerbatim(describeFailure(error)));
+      onProblem?.(path, reasonOfMediaServiceFailure(error));
 
       return null;
     }

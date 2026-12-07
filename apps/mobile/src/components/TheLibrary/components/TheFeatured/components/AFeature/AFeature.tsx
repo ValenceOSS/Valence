@@ -1,7 +1,7 @@
-import { Info, Play as PlayFilled } from '@keyline-icons/react-native/fill';
+import { Info } from '@keyline-icons/react-native/fill';
 import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Animated, StyleSheet, View } from 'react-native';
+import { Animated, LayoutAnimation, StyleSheet, View } from 'react-native';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { qualityBadges } from '@ValenceClient/library/qualityBadges';
 import { APreview } from '@ValenceMobile/components/APreview/APreview';
@@ -12,7 +12,7 @@ import { TheBadges } from '@ValenceMobile/components/TheBadges/TheBadges';
 import { ABadgeRow } from '@ValenceMobile/components/ABadgeRow/ABadgeRow';
 import { GROUND } from '@ValenceMobile/theme/GROUND';
 import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
+import { APlayButton } from '@ValenceMobile/components/APlayButton/APlayButton';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { howLongItRuns } from '@ValenceMobile/components/ATitle/howLongItRuns';
 import { useSoundPreference } from '@ValenceMobile/hooks/useSoundPreference';
@@ -43,7 +43,9 @@ const RISES_OVER = 550;
 
 const ONE_AFTER_ANOTHER = 90;
 
-const FOLDS_OVER = 600;
+const FOLDS_OVER = 360;
+
+const SETTLES_OVER = 480;
 
 const PARTS = 4;
 
@@ -56,9 +58,7 @@ const OVER_THE_SCRIM = '#000000';
 const FOOT_GAP = 8;
 
 const styles = StyleSheet.create({
-  buttons: { flexDirection: 'row', gap: 10, justifyContent: 'space-between', marginTop: 8 },
-  half: { flex: 1 },
-  justTheIcon: { flexGrow: 0, paddingHorizontal: 14 },
+  buttons: { marginTop: 8 },
   facts: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   fills: {
     borderRadius: ROUNDED,
@@ -79,17 +79,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: 0,
   },
-  moreInfo: {
-    alignItems: 'center',
-    backgroundColor: '#3a3a3c',
-    borderRadius: 12,
-    flexDirection: 'row',
-    flexGrow: 1,
-    gap: 8,
-    justifyContent: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-  },
   sound: { position: 'absolute', right: 6, top: 6 },
   lifted: {
     borderRadius: ROUNDED,
@@ -105,11 +94,11 @@ const styles = StyleSheet.create({
  * One title featured at the head of the library, as the web's hero draws it: its backdrop settling
  * into place as it arrives, and a few seconds later a clip of it fading in over that, darkened and
  * blurred towards the foot where its logo, its facts with its age rating and a few lines about it
- * rise into view one after another, with a way to play it and a way to read more — the way to read
- * more down to its icon, its logo shorter and the lines about it left out, on a card too narrow
+ * rise into view one after another, with one split button to play it or carry on, how far through
+ * it is shown inside, and its icon to read more — its logo shorter and the lines about it left out, on a card too narrow
  * for them, as a folding phone's outside screen gives it. The lines about it fade away once they
- * have been read, and what is above them slides down into their place, moved rather than laid out
- * again on every frame.
+ * have been read, and are then taken out while the phone animates what is above them settling down
+ * into their place.
  *
  * The clip plays only while the title is the one showing, in the player the featured titles share,
  * silent unless somebody turned the sound on, which is remembered for the next. A card without the
@@ -154,7 +143,6 @@ const AFeature = ({
   const [arriving] = useState(() => new Animated.Value(ARRIVES_FROM));
   const [rising] = useState(() => Array.from({ length: PARTS }, () => new Animated.Value(0)));
   const [telling] = useState(() => new Animated.Value(1));
-  const [toldHigh, setToldHigh] = useState<number | null>(null);
   const title = media.seriesTitle ?? media.title;
   const overview = detail.data?.metadata.overview ?? null;
   const certification = detail.data?.metadata.certification;
@@ -218,6 +206,9 @@ const AFeature = ({
     });
     const folding = setTimeout(() => {
       fold.start(() => {
+        LayoutAnimation.configureNext(
+          LayoutAnimation.create(SETTLES_OVER, 'easeInEaseOut', 'opacity'),
+        );
         setIsTelling(false);
       });
     }, TELL_FOR);
@@ -238,20 +229,6 @@ const AFeature = ({
         ],
       })),
     [rising],
-  );
-
-  const makingRoom = useMemo(
-    () => ({
-      transform: [
-        {
-          translateY: telling.interpolate({
-            inputRange: [0, 1],
-            outputRange: [(toldHigh ?? 0) + FOOT_GAP, 0],
-          }),
-        },
-      ],
-    }),
-    [telling, toldHigh],
   );
 
   const isTold = !isNarrow && overview !== null && overview !== '' && isTelling;
@@ -303,7 +280,7 @@ const AFeature = ({
           <Animated.View
             style={[styles.foot, nearness === undefined ? null : { opacity: nearness }]}
           >
-            <Animated.View style={[styles.above, isTold ? makingRoom : null]}>
+            <Animated.View style={styles.above}>
               <Animated.View style={risings[0]}>
                 <ATitleLogo
                   mediaId={media.hasLogo ? media.id : null}
@@ -349,16 +326,7 @@ const AFeature = ({
             </Animated.View>
 
             {isTold ? (
-              <Animated.View
-                style={{ opacity: telling }}
-                onLayout={(event) => {
-                  const { height } = event.nativeEvent.layout;
-
-                  if (height > 0 && toldHigh !== height) {
-                    setToldHigh(height);
-                  }
-                }}
-              >
+              <Animated.View style={{ opacity: telling }}>
                 <Animated.View style={risings[2]}>
                   <Words tone="onArtwork" lines={3} isProse>
                     {overview}
@@ -368,24 +336,23 @@ const AFeature = ({
             ) : null}
 
             <Animated.View style={[styles.buttons, risings[3]]}>
-              <View style={styles.half}>
-                <Button tone="bright" icon={PlayFilled} isWide onPress={onPlay}>
-                  {resumeAt === null
+              <APlayButton
+                isOnArtwork
+                says={
+                  resumeAt === null
                     ? say('common.play')
                     : say('phone.theFeatured.aFeature.resumeResumeAt', {
                         resumeAt: howLongItRuns(resumeAt),
-                      })}
-                </Button>
-              </View>
-
-              <View style={isNarrow ? null : styles.half}>
-                <Button tone="bare" label={say('common.moreInfo')} onPress={onMoreInfo}>
-                  <View style={[styles.moreInfo, isNarrow ? styles.justTheIcon : null]}>
-                    <Icon of={Info} size={18} colour="#ffffff" />
-                    {isNarrow ? null : <Words tone="onArtwork">{say('common.moreInfo')}</Words>}
-                  </View>
-                </Button>
-              </View>
+                      })
+                }
+                onPress={onPlay}
+                watched={
+                  resumeAt === null || media.durationSeconds <= 0
+                    ? null
+                    : resumeAt / media.durationSeconds
+                }
+                aside={{ icon: Info, label: say('common.moreInfo'), onPress: onMoreInfo }}
+              />
             </Animated.View>
           </Animated.View>
         </View>

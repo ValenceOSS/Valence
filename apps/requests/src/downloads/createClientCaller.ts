@@ -1,6 +1,7 @@
 import { DownloadClientFailure } from '@ValenceRequests/downloads/DownloadClientFailure';
 import type { ClientFetch } from '@ValenceRequests/downloads/DownloadClientAdapter';
 import { saying } from '@ValenceI18n/saying';
+import { describeNetworkFailure } from '@ValenceRequests/network/describeNetworkFailure';
 
 type ClientCall = {
   method?: string;
@@ -40,7 +41,10 @@ const createClientCaller =
               name,
               waitSeconds: waitSeconds.toString(),
             })
-          : saying('requests.downloads.clientCaller.nameCouldNotBeReached', { name }),
+          : saying('requests.downloads.clientCaller.nameCouldNotBeReachedBecause', {
+              name,
+              detail: error instanceof Error ? describeNetworkFailure(error) : String(error),
+            }),
         'DownloadClientUnreachable',
       );
     }

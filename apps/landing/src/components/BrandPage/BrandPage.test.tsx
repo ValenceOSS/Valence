@@ -23,6 +23,7 @@ describe('BrandPage', () => {
       'Logo',
       'Motion',
       'App icon',
+      'Wallpapers',
       'Placement',
       'Typography',
       'Colour',
@@ -35,14 +36,15 @@ describe('BrandPage', () => {
     render(<BrandPage />);
 
     expect(screen.getByText('Plus Jakarta Sans ExtraBold')).toBeInTheDocument();
-    expect(screen.getByText('Wordmark and display')).toBeInTheDocument();
-    expect(screen.getByText('#0066FF')).toBeInTheDocument();
+    expect(screen.getByText('The wordmark, and nothing else')).toBeInTheDocument();
+    expect(screen.getByText('Satoshi')).toBeInTheDocument();
+    expect(screen.getByText('#315EF1')).toBeInTheDocument();
   });
 
-  it('offers no wallpapers', () => {
+  it('offers the wallpapers to save', () => {
     render(<BrandPage />);
 
-    expect(screen.queryByRole('region', { name: 'Wallpapers' })).not.toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Wallpapers' })).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

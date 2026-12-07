@@ -10,7 +10,7 @@ import { Icon } from '@ValenceUI/Icon';
 import { Link } from '@ValenceUI/Link';
 import { Logo } from '@ValenceUI/Logo';
 import { SectionCard } from '@ValenceUI/SectionCard';
-import { cn } from '@ValenceUI/cn';
+import { DitheredWord } from './components/DitheredWord/DitheredWord';
 import type { SiteFooterProps } from './SiteFooter.types';
 import { say } from '@ValenceI18n/say';
 
@@ -118,10 +118,10 @@ const SiteFooter = ({ here, InSiteLink, logoSrc }: SiteFooterProps) => {
   return (
     <footer className="pb-2 sm:pb-3">
       <SectionCard>
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 pt-20 sm:px-10 lg:grid-cols-[1.4fr_repeat(4,1fr)] xl:max-w-7xl">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-20 sm:px-10 lg:grid-cols-[1.4fr_repeat(4,1fr)] xl:max-w-[87rem]">
           <div className="flex flex-col gap-5">
             {logoSrc === undefined ? (
-              <span className="flex items-baseline gap-[0.25em] text-3xl font-extrabold tracking-[-0.045em] text-text">
+              <span className="flex items-baseline gap-[0.25em] text-3xl font-wordmark font-[800] tracking-[-0.045em] text-text">
                 <Logo isCurrentColour className="h-[1cap]" />
                 {say('common.valence')}
               </span>
@@ -185,7 +185,7 @@ const SiteFooter = ({ here, InSiteLink, logoSrc }: SiteFooterProps) => {
           ))}
         </div>
 
-        <div className="mx-auto mt-16 max-w-6xl px-5 sm:px-10 xl:max-w-7xl">
+        <div className="mx-auto mt-16 max-w-7xl px-5 sm:px-10 xl:max-w-[87rem]">
           <div className="flex flex-col gap-4 border-t border-border/60 py-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-2">
               <p className="font-mono text-xs text-text-muted">
@@ -213,18 +213,7 @@ const SiteFooter = ({ here, InSiteLink, logoSrc }: SiteFooterProps) => {
           </div>
         </div>
 
-        <div
-          aria-hidden
-          className={cn(
-            'relative h-[13vw] overflow-hidden xl:h-[12rem]',
-            '[mask-image:linear-gradient(to_bottom,black_15%,transparent)]',
-            '[-webkit-mask-image:linear-gradient(to_bottom,black_15%,transparent)]',
-          )}
-        >
-          <p className="absolute inset-x-0 top-0 select-none whitespace-nowrap text-center text-[22vw] font-bold leading-none tracking-tighter text-on-scrim xl:text-[20rem]">
-            {say('common.valence')}
-          </p>
-        </div>
+        <DitheredWord word={say('common.valence')} />
       </SectionCard>
     </footer>
   );

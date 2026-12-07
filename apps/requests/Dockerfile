@@ -67,8 +67,6 @@ RUN curl -fsSL -o /tmp/ublock-origin.xpi "$UBLOCK_ORIGIN_URL" \
 
 FROM node:24.21.0-bookworm-slim AS runtime
 
-ARG VALENCE_VERSION=0.0.0
-
 # What Firefox needs to run without a screen: the browser that gets indexers past Cloudflare's
 # check lives in this service rather than in a container of its own. And tini, to stand first in
 # the container: every time the browser closes, Firefox's helper processes outlive it, pass to
@@ -107,6 +105,10 @@ RUN node -e "const camoufox = require('node:fs').realpathSync('/app/apps/request
 COPY apps/requests/drizzle/postgres ./apps/requests/drizzle/postgres
 COPY apps/requests/drizzle/mysql ./apps/requests/drizzle/mysql
 COPY --from=build /build/apps/requests/dist ./apps/requests/dist
+
+# Declared just before it is used: a build argument is part of the cache key of every RUN after it,
+# and this one changes with every build, so declared earlier it rebuilt every install above.
+ARG VALENCE_VERSION=0.0.0
 
 ENV NODE_ENV=production \
     REQUESTS_PORT=8421 \

@@ -14,22 +14,22 @@ Everything here happens in the admin area, under **Content** then **Libraries**,
 
 1. Open the admin area and choose **Libraries**.
 2. Open the menu at the top right of the panel and choose **Add library**.
-3. Enter a **Name**. It is only a label for you.
-4. Choose a **Type**.
+3. Choose a type from the list. Each says what it is for.
+4. Check the **Name**. It starts as the type's name and is only a label for you. For **Custom**, also give the **Media type**, such as Documentaries, which the library shows in place of a built-in type, and choose what it is **Based on**.
 5. Enter the **Path**, or press **Browse** to pick it.
-6. Press the confirm button. The library is created but not scanned yet: adding is quick and scanning is not, so they are separate steps.
+6. Press **Add library**, or **Back** to choose another type. The library is created but not scanned yet: adding is quick and scanning is not, so they are separate steps.
 
 ### Types
 
-| Type   | Reads like | Holds                                                                                           |
-| ------ | ---------- | ----------------------------------------------------------------------------------------------- |
-| Movies | Films      | One film per file or per folder.                                                                |
-| Shows  | Series     | Episodes, grouped into seasons and series.                                                      |
-| Anime  | Anime      | Japanese animation, kept apart from other series, with its films beside it. Shown under Shows.  |
-| Music  | Music      | Tracks, grouped into artists and albums.                                                        |
-| Books  | Books      | Comics and books, one shelf entry per book.                                                     |
-| Manga  | Books      | The same as Books, with the badge Manga.                                                        |
-| Custom | You choose | A type name of your own, such as Documentaries, that reads like one of the four built in kinds. |
+| Type   | Reads like | Holds                                                                                          |
+| ------ | ---------- | ---------------------------------------------------------------------------------------------- |
+| Movies | Films      | One film per file or per folder.                                                               |
+| Shows  | Series     | Episodes, grouped into seasons and series.                                                     |
+| Anime  | Anime      | Japanese animation, kept apart from other series, with its films beside it. Shown under Shows. |
+| Music  | Music      | Tracks, grouped into artists and albums.                                                       |
+| Books  | Books      | Comics and books, one shelf entry per book.                                                    |
+| Manga  | Books      | The same as Books, with the badge Manga.                                                       |
+| Custom | You choose | A type name of your own, such as Documentaries, that reads like one of the built-in kinds.     |
 
 The type decides how files are read. Manga and Custom only change the label. Under the hood every library is one of `movies`, `shows`, `anime`, `music` or `books`.
 
@@ -228,32 +228,35 @@ Deleting removes the library and everything Valence knows about its contents: wa
 
 ## Per library settings
 
-**Library settings** in the actions menu opens a dialog with these options.
+**Library settings** in the actions menu opens a dialog with three tabs, **Library**, **Requests** and **Files**, and only the settings that fit the library's kind. Each setting's longer explanation is behind the information icon beside its name. **Save** stays greyed out until something has changed, and the cross in the corner closes the dialog without saving.
 
-| Setting                         | Default                              | What it does                                                                                                                                                                                                                   |
-| ------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Holds                           | What it was added as                 | Shows and Anime libraries only: whether it holds series or anime. Turning a library into an anime one stops it handing requests to Sonarr.                                                                                     |
-| Metadata language               | TMDB's default, English              | Films, shows and anime only: the language TMDB is asked for titles, overviews and logos in, from the next scan or refresh. A title TMDB hasn't translated stays in English.                                                    |
-| Use original titles             | Off                                  | Films, shows and anime only: names each film and show by the title it was released under, such as a Japanese film by its Japanese name, from the next scan or refresh.                                                         |
-| Write NFO files                 | Off                                  | Films, shows and anime only: each time a title is edited, Valence writes its NFO beside the file, and a show's tvshow.nfo in its folder, in Kodi's format, which Jellyfin and Emby read too. An NFO already there is replaced. |
-| Force default audio track       | Off                                  | Makes previews and playback prefer this language when a file has a track in it. A file with no matching track keeps its own default. Changing it offers to regenerate previews, so the library is not left in two languages.   |
-| Files processed at once         | As many as the server allows         | How many of the library's files are rendered at the same time. The choices are the server default, one, two or four. A library on a network share wants one, because the files come down a single wire.                        |
-| Accept requests                 | On                                   | Whether media that people request can be filed in this library.                                                                                                                                                                |
-| Quality profile for requests    | Whichever profile names this library | Which quality profile releases for this library are judged by.                                                                                                                                                                 |
-| Download folder for requests    | The library's own folder             | A folder of its own for fetched media, when you want it kept apart.                                                                                                                                                            |
-| Higher-quality requests         | Ask me                               | What happens when somebody asks for a title already requested, at a higher quality profile: ask you on the title's page, switch the request to it, keep the one it has, or, for films, keep both versions.                     |
-| Keep new episodes with the show | On                                   | Shows only: new episodes of a show the library has go into the show's own folder rather than the download folder for requests.                                                                                                 |
-| Download requests with          | Valence                              | Whether Valence fetches what is asked for, or a connected Radarr, Sonarr or Lidarr. See [Requesting](/install/requesting#handing-a-library-to-an-app).                                                                         |
+| Setting                         | Default                              | What it does                                                                                                                                                                                                                                              |
+| ------------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Holds                           | What it was added as                 | Shows and Anime libraries only: whether it holds series or anime. Turning a library into an anime one stops it handing requests to Sonarr.                                                                                                                |
+| Metadata language               | TMDB's default, English              | Films, shows and anime only: the language TMDB is asked for titles, overviews and logos in, from the next scan or refresh. A title TMDB hasn't translated stays in English.                                                                               |
+| Use original titles             | Off                                  | Films and anime only: names each film or series by the title it was released under, such as a Japanese film by its Japanese name, from the next scan or refresh.                                                                                          |
+| Write NFO files                 | Off                                  | Films, shows and anime only: each time a title is edited, Valence writes its NFO beside the file, and a show's tvshow.nfo in its folder, in Kodi's format, which Jellyfin and Emby read too. An NFO already there is replaced.                            |
+| Force default audio track       | Off                                  | Films, shows and anime only: makes previews and playback prefer this language when a file has a track in it. A file with no matching track keeps its own default. Changing it offers to regenerate previews, so the library is not left in two languages. |
+| Look up artwork online          | On                                   | Music only: looks up album covers and artist photos on the web when the files and folders don't have them. Off keeps only your own artwork. Music videos and lyrics are still looked up.                                                                  |
+| Split artists on                | Semicolons and slashes               | Music only: how a tag naming several artists is read. Semicolons, slashes and "feat." always separate artists; ampersands, or ampersands and commas, can too. Changing it reads the whole library again.                                                  |
+| Measure loudness                | On                                   | Music only: measures how loud each song without ReplayGain tags is, in the background, so playback can keep the volume level between songs.                                                                                                               |
+| Files processed at once         | As many as the server allows         | How many of the library's files are rendered at the same time. The choices are the server default, one, two or four. A library on a network share wants one, because the files come down a single wire.                                                   |
+| Accept requests                 | On                                   | Whether media that people request can be filed in this library.                                                                                                                                                                                           |
+| Quality profile for requests    | Whichever profile names this library | Which quality profile releases for this library are judged by.                                                                                                                                                                                            |
+| Download folder for requests    | The library's own folder             | A folder of its own for fetched media, when you want it kept apart.                                                                                                                                                                                       |
+| Higher-quality requests         | Ask me                               | What happens when somebody asks for a title already requested, at a higher quality profile: ask you on the title's page, switch the request to it, keep the one it has, or, for films, keep both versions.                                                |
+| Keep new episodes with the show | On                                   | Shows only: new episodes of a show the library has go into the show's own folder rather than the download folder for requests.                                                                                                                            |
+| Download requests with          | Valence                              | Whether Valence fetches what is asked for, or a connected Radarr, Sonarr or Lidarr. See [Requesting](/install/requesting#handing-a-library-to-an-app).                                                                                                    |
 
-Below the settings, **Excluded from this library** lists the files and folders its scans pass over, as described in [Leaving files and folders out](#leaving-files-and-folders-out).
+On the **Files** tab, **Excluded from this library** lists the files and folders its scans pass over, as described in [Leaving files and folders out](#leaving-files-and-folders-out).
 
 The request settings are explained in [Requests](/use/requests). The count of files rendered at once is also bounded by what your hardware proves it can do, so it never exceeds the number of hardware encodes the machine can run. See [Hardware transcoding](/install/hardware-transcoding).
 
 ### Locking a library
 
-A library can be locked behind a password or PIN from its settings, under **Lock**, with how many minutes an unlocking lasts (5 minutes to a day, an hour unless you say otherwise). While it is locked its titles are left out of the home rows, search, browsing and everywhere else titles are listed, for everybody, administrators included.
+A library can be locked behind a password or PIN from its settings, with **Set a lock** on the **Lock** row of the **Library** tab, choosing how long an unlocking lasts (5 minutes to a day, an hour unless you say otherwise). While it is locked its titles are left out of the home rows, search, browsing and everywhere else titles are listed, for everybody, administrators included.
 
-The library itself is still offered, as a box saying it is locked with somewhere to type the password or PIN. Unlocking it shows its titles on that device, for that account, until the lock comes back on its own. The unlocking is kept in a cookie the server signs, so it cannot be made by hand, cannot move to another account, and ends early if the password is changed. Five wrong tries in a minute are refused until the minute is up. **Take the lock away** removes the lock for good.
+The library itself is still offered, as a box saying it is locked with somewhere to type the password or PIN. Unlocking it shows its titles on that device, for that account, until the lock comes back on its own. The unlocking is kept in a cookie the server signs, so it cannot be made by hand, cannot move to another account, and ends early if the password is changed. Five wrong tries in a minute are refused until the minute is up. **Change** sets a new password or PIN, and **Remove** takes the lock away for good.
 
 A lock is a way to keep a household's late-night films out of the way, not a wall: anybody who knows the password or PIN can open it, and it does not change which accounts may reach the library at all, which [account restrictions](/use/accounts-and-roles) decide.
 

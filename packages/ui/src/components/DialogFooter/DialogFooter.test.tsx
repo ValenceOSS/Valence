@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { DialogContent } from '@ValenceUI/DialogContent';
 import { DialogFooter } from './DialogFooter';
 
 describe('DialogFooter', () => {
@@ -117,7 +118,7 @@ describe('DialogFooter', () => {
     expect(onDismiss).toHaveBeenCalledOnce();
   });
 
-  it('paints the way out quietly and the answer white', () => {
+  it('paints the way out quietly and the answer in the confirming colour', () => {
     render(
       <DialogFooter
         dismiss={{ onChoose: vi.fn() }}
@@ -125,8 +126,10 @@ describe('DialogFooter', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: 'Save' })).toHaveClass('bg-white');
-    expect(screen.getByRole('button', { name: 'Cancel' })).not.toHaveClass('bg-white');
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveClass('bg-[var(--color-confirm)]');
+    expect(screen.getByRole('button', { name: 'Cancel' })).not.toHaveClass(
+      'bg-[var(--color-confirm)]',
+    );
   });
 
   it('paints an answer that destroys something red', () => {
@@ -169,6 +172,23 @@ describe('DialogFooter', () => {
     );
 
     expect(screen.getByRole('contentinfo')).toHaveTextContent('CancelTry itSave');
+  });
+
+  it('keeps its buttons in line with the fields above it, at the same inset as the content', () => {
+    render(
+      <>
+        <DialogContent>
+          <p>Fields</p>
+        </DialogContent>
+        <DialogFooter confirm={{ label: 'Save', onChoose: vi.fn() }} />
+      </>,
+    );
+
+    const content = screen.getByText('Fields').parentElement;
+    const footer = screen.getByRole('button', { name: 'Save' }).closest('.border-t');
+
+    expect(content).toHaveClass('px-6');
+    expect(footer).toHaveClass('px-6');
   });
 
   it('sets a display name so devtools can identify it', () => {

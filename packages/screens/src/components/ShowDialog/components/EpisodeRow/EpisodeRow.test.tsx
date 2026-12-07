@@ -91,7 +91,7 @@ describe('EpisodeRow', () => {
     expect(screen.queryByRole('img', { name: 'Watched' })).not.toBeInTheDocument();
   });
 
-  it('offers to mark an unwatched episode as watched, as a white mark alone', async () => {
+  it('offers to mark an unwatched episode as watched, as a confirming mark alone', async () => {
     const user = userEvent.setup();
     const onMarkWatched = vi.fn();
 
@@ -100,7 +100,7 @@ describe('EpisodeRow', () => {
     const mark = screen.getByRole('button', { name: "Mark Yuki's World as watched" });
 
     expect(mark.textContent).toBe('');
-    expect(mark).toHaveClass('bg-white');
+    expect(mark).toHaveClass('bg-[var(--color-confirm)]');
 
     await user.click(mark);
 
@@ -123,7 +123,7 @@ describe('EpisodeRow', () => {
     const mark = screen.getByRole('button', { name: "Mark Yuki's World as unwatched" });
 
     expect(mark.textContent).toBe('');
-    expect(mark).not.toHaveClass('bg-white');
+    expect(mark).not.toHaveClass('bg-[var(--color-confirm)]');
 
     await user.click(mark);
 

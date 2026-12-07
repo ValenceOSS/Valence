@@ -224,11 +224,38 @@ const createIndexerService = ({
     });
   };
 
+  /**
+   * Reads a Torznab or Newznab indexer's capabilities where they aren't known yet, and keeps them.
+   * An indexer added, or brought in from Prowlarr, has none until it is tested, and without them a
+   * search sends every id along with the title: Prowlarr then answers nothing at all for an indexer
+   * that doesn't take one of them, and searching by id first never happens.
+   *
+   * @param record - The indexer, as kept.
+   * @returns The indexer, with its capabilities where they could be read.
+   */
+  const withCapabilities = async (record: IndexerRecord): Promise<IndexerRecord> => {
+    if (record.capabilities !== null || (record.kind !== 'torznab' && record.kind !== 'newznab')) {
+      return record;
+    }
+
+    const capabilities = await client.capabilities(record).catch(() => null);
+
+    if (capabilities === null) {
+      return record;
+    }
+
+    await store.update(record.id, { capabilities });
+
+    return { ...record, capabilities };
+  };
+
   const searchOne = async (
-    record: IndexerRecord,
+    listed: IndexerRecord,
     search: ReleaseSearch,
     isUrgent: boolean,
   ): Promise<Release[]> => {
+    const record = await withCapabilities(listed);
+
     if (Object.keys(idsTakenBy(search, record.capabilities)).length === 0) {
       return client.search(record, search, isUrgent);
     }

@@ -55,6 +55,8 @@ describe('asRecord', () => {
       networkReceivedBytesPerSecond: 125_000,
       networkSentBytesPerSecond: 2_500_000,
       streamedBytesPerSecond: null,
+      mediaUsedBytes: null,
+      mediaTotalBytes: null,
     });
 
     expect(record).toStrictEqual({
@@ -69,6 +71,8 @@ describe('asRecord', () => {
       networkReceivedBytesPerSecond: 125_000,
       networkSentBytesPerSecond: 2_500_000,
       streamedBytesPerSecond: null,
+      mediaUsedBytes: null,
+      mediaTotalBytes: null,
     });
   });
 });

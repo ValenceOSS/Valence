@@ -1,106 +1,122 @@
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { SelectField } from '@ValenceUI/SelectField';
+import { SettingList } from '@ValenceUI/SettingList';
+import { SettingRow } from '@ValenceUI/SettingRow';
+import { Switch } from '@ValenceUI/Switch';
 import { TextField } from '@ValenceUI/TextField';
+import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
+import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
 import { describeOptionLabel } from './describeOptionLabel';
+import { gatherSettingRows } from './gatherSettingRows';
 import { splitSettingLabel } from './splitSettingLabel';
 import type { DefinitionSettingsFieldsProps } from './DefinitionSettingsFields.types';
 import { say } from '@ValenceI18n/say';
 
 /**
- * The settings a site's definition asks for, each drawn as what it is: a text field, a password
- * field, a box to tick, a choice from a list, or a note to read. A secret already kept shows as kept
- * rather than as its value, and is only replaced when somebody types a new one.
+ * The settings a site's definition asks for, a row to each after whatever rows come first: a switch
+ * for a box to tick, a choice from a list, or a short field to type in, with what the definition
+ * says about each a press away beside its name. Notes about the site as a whole sit quietly beneath.
+ * A secret already kept shows as saved rather than as its value, and is only replaced when somebody
+ * types a new one.
  *
  * @param settings - What the definition asks for.
  * @param values - What has been given so far.
  * @param secretsSet - The secrets already kept.
  * @param onChange - Told a setting's new value.
+ * @param children - Rows to set before the site's own, in the same list.
  */
 const DefinitionSettingsFields = ({
   settings,
   values,
   secretsSet,
   onChange,
-}: DefinitionSettingsFieldsProps) => (
-  <div className="flex flex-col gap-4">
-    {settings.map((setting) => {
-      const value = values[setting.name] ?? setting.default;
+  children,
+}: DefinitionSettingsFieldsProps) => {
+  const { rows, general } = gatherSettingRows(settings);
 
-      switch (setting.kind) {
-        case 'info':
-          return setting.detail === null || setting.detail === '' ? null : (
-            <p
-              key={setting.name}
-              className="rounded-lg bg-[var(--surface-hover)] px-3 py-2 text-xs text-text-muted"
-            >
-              {setting.label === setting.name ? null : (
-                <span className="font-medium text-text">{setting.label}. </span>
-              )}
-              {setting.detail}
-            </p>
-          );
-        case 'checkbox': {
-          const { title, detail } = splitSettingLabel(setting.label);
+  return (
+    <div className="flex flex-col gap-3">
+      <SettingList>
+        {children}
 
-          return (
-            <Checkbox
-              key={setting.name}
-              label={title}
-              {...(detail === null ? {} : { description: detail })}
-              checked={value === true}
-              onCheckedChange={(checked) => {
-                onChange(setting.name, checked);
-              }}
-            />
-          );
-        }
-        case 'select': {
-          const chosen = typeof value === 'string' ? value : '';
-
-          return (
-            <SelectField
-              key={setting.name}
-              label={setting.label}
-              options={setting.options.map((option) => ({
-                id: option.value,
-                label: describeOptionLabel(option.label),
-              }))}
-              value={chosen}
-              onSelect={(next) => {
-                onChange(setting.name, next);
-              }}
-              placeholder={describeOptionLabel(chosen)}
-            />
-          );
-        }
-        case 'text':
-        case 'password': {
+        {rows.map(({ setting, notes }) => {
+          const value = values[setting.name] ?? setting.default;
+          const split =
+            setting.kind === 'checkbox'
+              ? splitSettingLabel(setting.label)
+              : { title: setting.label, detail: null };
           const isKept = setting.isSecret && secretsSet.includes(setting.name);
+          const about = [
+            split.detail,
+            setting.detail,
+            ...notes,
+            isKept ? say('screens.indexerDialog.definitionSettingsFields.keptTypeANewOneTo') : null,
+          ]
+            .filter((line) => line !== null && line !== '')
+            .join('\n\n');
 
           return (
-            <TextField
+            <SettingRow
               key={setting.name}
-              label={setting.label}
-              type={setting.kind === 'password' || setting.isSecret ? 'password' : 'text'}
-              value={typeof value === 'string' ? value : ''}
-              onValueChange={(next) => {
-                onChange(setting.name, next);
-              }}
-              {...(isKept
-                ? {
-                    description: say(
-                      'screens.indexerDialog.definitionSettingsFields.keptTypeANewOneTo',
-                    ),
-                  }
-                : {})}
-              autoComplete="off"
-            />
+              title={split.title}
+              {...(about === '' ? {} : { info: <SettingInfo name={split.title} detail={about} /> })}
+            >
+              {setting.kind === 'checkbox' ? (
+                <Switch
+                  label={split.title}
+                  isLabelHidden
+                  isOn={value === true}
+                  onToggle={() => {
+                    onChange(setting.name, value !== true);
+                  }}
+                />
+              ) : setting.kind === 'select' ? (
+                <SettingChoice
+                  label={setting.label}
+                  options={[
+                    ...setting.options.map((option) => ({
+                      id: option.value,
+                      label: describeOptionLabel(option.label),
+                    })),
+                    ...(typeof value === 'string' &&
+                    value !== '' &&
+                    !setting.options.some((option) => option.value === value)
+                      ? [{ id: value, label: describeOptionLabel(value) }]
+                      : []),
+                  ]}
+                  selectedId={typeof value === 'string' ? value : ''}
+                  onSelect={(next) => {
+                    onChange(setting.name, next);
+                  }}
+                />
+              ) : (
+                <TextField
+                  label={setting.label}
+                  isLabelHidden
+                  size="sm"
+                  className="w-56"
+                  type={setting.kind === 'password' || setting.isSecret ? 'password' : 'text'}
+                  value={typeof value === 'string' ? value : ''}
+                  onValueChange={(next) => {
+                    onChange(setting.name, next);
+                  }}
+                  {...(isKept
+                    ? { placeholder: say('screens.indexerDialog.definitionSettingsFields.saved') }
+                    : {})}
+                  autoComplete="off"
+                />
+              )}
+            </SettingRow>
           );
-        }
-      }
-    })}
-  </div>
-);
+        })}
+      </SettingList>
+
+      {general.map((note) => (
+        <p key={note} className="text-xs text-pretty text-text-muted">
+          {note}
+        </p>
+      ))}
+    </div>
+  );
+};
 
 DefinitionSettingsFields.displayName = 'DefinitionSettingsFields';
 

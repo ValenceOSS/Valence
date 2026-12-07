@@ -57,13 +57,13 @@ describe('ConfirmDialog', () => {
     const confirm = screen.getByRole('button', { name: 'Delete' });
 
     expect(confirm).toHaveClass('bg-danger');
-    expect(confirm).not.toHaveClass('bg-white');
+    expect(confirm).not.toHaveClass('bg-[var(--color-confirm)]');
   });
 
-  it('paints any other answer white', () => {
+  it('paints any other answer in the confirming colour', () => {
     open();
 
-    expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass('bg-white');
+    expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass('bg-[var(--color-confirm)]');
   });
 
   it('says Cancel as the way out unless told otherwise', () => {

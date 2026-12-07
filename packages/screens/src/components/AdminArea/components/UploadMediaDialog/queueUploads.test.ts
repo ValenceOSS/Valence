@@ -37,7 +37,21 @@ describe('queueUploads', () => {
     ]);
 
     expect(queued).toHaveLength(1);
-    expect(skipped).toEqual(['Arrival/cover.jpg', '.DS_Store']);
+    expect(skipped).toEqual(['.DS_Store', 'Arrival/cover.jpg']);
+  });
+
+  it('queues in the order the paths read, counting numbers as numbers', () => {
+    const { queued } = queueUploads('shows', [
+      fileAt('S04E03.mkv', 'Show/Season 4/S04E03.mkv'),
+      fileAt('S01E10.mkv', 'Show/Season 1/S01E10.mkv'),
+      fileAt('S01E02.mkv', 'Show/Season 1/S01E02.mkv'),
+    ]);
+
+    expect(queued.map((one) => one.path)).toEqual([
+      'Show/Season 1/S01E02.mkv',
+      'Show/Season 1/S01E10.mkv',
+      'Show/Season 4/S04E03.mkv',
+    ]);
   });
 
   it('starts every one waiting, with nothing said yet', () => {

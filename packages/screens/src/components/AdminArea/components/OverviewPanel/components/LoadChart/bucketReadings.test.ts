@@ -22,6 +22,8 @@ describe('bucketReadings', () => {
     const many = [reading(0, 10), reading(1, 30), reading(2, 50), reading(3, 70)];
     const unknown = {
       gpuPercent: null,
+      mediaTotalBytes: null,
+      mediaUsedBytes: null,
       networkReceivedBytesPerSecond: null,
       networkSentBytesPerSecond: null,
       streamedBytesPerSecond: null,
@@ -68,5 +70,14 @@ describe('bucketReadings', () => {
     const many = Array.from({ length: 1000 }, (_, at) => reading(at, at % 100));
 
     expect(bucketReadings(many, 120).length).toBeLessThanOrEqual(120);
+  });
+
+  it('keeps the storage the last reading of each stretch saw', () => {
+    const many = [
+      { ...reading(0, 10), mediaUsedBytes: 1, mediaTotalBytes: 10 },
+      { ...reading(1, 10), mediaUsedBytes: 2, mediaTotalBytes: 10 },
+    ];
+
+    expect(bucketReadings(many, 1).map((one) => one.mediaUsedBytes)).toEqual([2]);
   });
 });

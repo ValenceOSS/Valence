@@ -1,4 +1,3 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
 import { askUntilReady } from './askUntilReady';
@@ -7,6 +6,7 @@ import type { PreviewMoment } from '@ValenceContracts/schemas/Library';
 import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
 import type { PreviewQuality } from '@ValenceContracts/schemas/PreviewQuality';
 import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
+import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
 
 type PreviewStore = {
   listOutstanding: (libraryId: string) => Promise<
@@ -98,7 +98,7 @@ const regeneratePreviews = async ({
         isCancelled,
       }).catch((error: Error) => {
         if (isCancelled?.() !== true) {
-          onProblem?.(item.path, sayVerbatim(error.message));
+          onProblem?.(item.path, reasonOfMediaServiceFailure(error));
         }
 
         return false;

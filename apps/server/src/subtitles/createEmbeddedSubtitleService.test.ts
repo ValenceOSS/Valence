@@ -21,7 +21,10 @@ const SCRIPT = [
   'Dialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,{\\pos(10,10)}From the script',
 ].join('\n');
 
-const refused = () => new TranscoderError('The media service rejected /subtitles.', 400);
+const NOT_TEXT = 'That stream is pictures, not text.';
+
+const refused = () =>
+  new TranscoderError(`The media service rejected /subtitles: ${NOT_TEXT}`, 400, NOT_TEXT);
 
 const streamOf = (changes: Partial<EmbeddedStream> = {}): EmbeddedStream => ({
   index: 2,
@@ -235,7 +238,13 @@ describe('createEmbeddedSubtitleService', () => {
 
     await service.read(MEDIA_ID, tracks?.[0]?.id ?? '');
 
-    expect(onProblem).toHaveBeenCalledWith(PATH, 'The media service rejected /subtitles.');
+    expect(onProblem).toHaveBeenCalledWith(
+      PATH,
+      expect.objectContaining({
+        code: 'server.transcoder.reasonOfMediaServiceFailure.failed',
+        values: { detail: NOT_TEXT },
+      }),
+    );
   });
 
   it('fails a read the media service could not be asked about, so the player asks again', async () => {

@@ -74,6 +74,8 @@ import { createArrImportService } from '@ValenceRequests/arrImport/createArrImpo
 import type { ArrAppRecord } from '@ValenceRequests/arrApps/ArrAppRecord';
 import { createThreadedSearchReader } from '@ValenceRequests/cardigann/createThreadedSearchReader';
 import { z } from 'zod';
+import { createFailureLog } from '@ValenceRequests/network/createFailureLog';
+import { createLoggedFetch } from '@ValenceRequests/network/createLoggedFetch';
 
 const MIGRATIONS_FOLDER = join(import.meta.dirname, '..', 'drizzle', DIALECT);
 
@@ -195,6 +197,10 @@ const annasTorrents = createAnnasTorrents(fetch);
 
 const guard = createGuardedFetch();
 
+const failures = createFailureLog(log);
+
+const indexerFetch = createLoggedFetch<RequestInit>(fetch, failures);
+
 const indexers = createIndexerService({
   store: indexerStore,
   definitions: definitions.definition,
@@ -203,13 +209,13 @@ const indexers = createIndexerService({
       .filter((client) => client.isEnabled && client.plugin?.protocol === 'soulseek')
       .map((client) => createPluginSearcher(client, pluginCalls)),
   client: createIndexerClient({
-    fetch,
-    guard,
+    fetch: indexerFetch,
+    guard: (hosts) => createLoggedFetch(guard(hosts), failures),
     pacer: createPacer(),
     definitions: definitions.definition,
     readResults: createThreadedSearchReader(),
     site: createSiteClient({
-      fetch,
+      fetch: indexerFetch,
       solver,
       guard,
     }),
@@ -233,7 +239,7 @@ const downloadClients = createDownloadClientService({
   store: createDatabaseDownloadClientStore(db),
   adapterFor: (record) =>
     createAdapterFor(record, {
-      fetch,
+      fetch: createLoggedFetch<RequestInit>(fetch, failures, record.name),
       plugins: {
         channel: pluginCalls,
         fetcher: linkFetcher,
@@ -288,7 +294,8 @@ const arrAppStore = createDatabaseArrAppStore(db);
  * @param app - The app.
  * @returns How to ask it.
  */
-const connectArr = (app: ArrAppRecord) => createArrCaller(fetch, app);
+const connectArr = (app: ArrAppRecord) =>
+  createArrCaller(createLoggedFetch<RequestInit>(fetch, failures, app.name), app);
 
 const prowlarrSync = createProwlarrSync({
   indexers: createDatabaseIndexerStore(db),
@@ -421,7 +428,8 @@ const app = createApp({
     }),
     createArrImportRoutes({
       imports: createArrImportService({
-        connect: (source) => createArrCaller(fetch, source),
+        connect: (source) =>
+          createArrCaller(createLoggedFetch<RequestInit>(fetch, failures, source.name), source),
         clients: downloadClients,
         indexers,
         profiles,

@@ -102,22 +102,44 @@ const draw = (values = {}, secretsSet: string[] = []) => {
 };
 
 describe('DefinitionSettingsFields', () => {
-  it('draws each setting as what it is', () => {
+  it('draws each setting as a row of what it is', () => {
     draw({ username: 'ada' });
 
     expect(screen.getByRole('textbox', { name: /Username/ })).toHaveValue('ada');
     expect(screen.getByLabelText(/Password/)).toHaveAttribute('type', 'password');
     expect(screen.getByLabelText(/API key/)).toHaveAttribute('type', 'password');
-    expect(screen.getByRole('checkbox', { name: 'Freeleech only' })).toBeChecked();
+    expect(screen.getByRole('switch', { name: 'Freeleech only' })).toBeChecked();
     expect(screen.getByRole('button', { name: 'Sort by' })).toHaveTextContent('Created');
-    expect(screen.getByText('Find your key in your profile.')).toBeInTheDocument();
+  });
+
+  it('keeps a titled note behind the information button of the setting before it', async () => {
+    const user = userEvent.setup();
+
+    draw();
+
+    expect(screen.queryByText('Find your key in your profile.')).not.toBeInTheDocument();
+
+    await user.hover(screen.getByRole('button', { name: 'About Sort by' }));
+
+    expect(await screen.findByText('Find your key in your profile.')).toBeInTheDocument();
+  });
+
+  it('sets a note about the whole site beneath the settings, in plain sight', () => {
+    draw();
+
     expect(screen.getByText('Copy the cookie.')).toBeInTheDocument();
   });
 
-  it('says a kept secret is kept, rather than showing it', () => {
+  it('says a kept secret is saved, rather than showing it', async () => {
+    const user = userEvent.setup();
+
     draw({}, ['password']);
 
-    expect(screen.getByText(/Saved. Enter a new value to replace it/)).toBeInTheDocument();
+    expect(screen.getByLabelText('Password')).toHaveAttribute('placeholder', 'Saved');
+
+    await user.hover(screen.getByRole('button', { name: 'About Password' }));
+
+    expect(await screen.findByText(/Enter a new value to replace it/)).toBeInTheDocument();
   });
 
   it('says what changed', async () => {
@@ -125,7 +147,7 @@ describe('DefinitionSettingsFields', () => {
     const onChange = draw({ freeleech: false, sort: 'size' });
 
     await user.type(screen.getByRole('textbox', { name: /Username/ }), 'g');
-    await user.click(screen.getByRole('checkbox', { name: 'Freeleech only' }));
+    await user.click(screen.getByRole('switch', { name: 'Freeleech only' }));
     await user.click(screen.getByRole('button', { name: 'Sort by' }));
     await user.click(await screen.findByRole('menuitemradio', { name: 'Created' }));
 
@@ -140,7 +162,9 @@ describe('DefinitionSettingsFields', () => {
     expect(screen.getByRole('button', { name: 'Sort by' })).toHaveTextContent('Relevance');
   });
 
-  it('puts a checkbox’s explanation beneath its title', () => {
+  it('keeps a switch’s explanation behind its information button', async () => {
+    const user = userEvent.setup();
+
     renderInAnAddress(
       <DefinitionSettingsFields
         settings={[
@@ -160,8 +184,23 @@ describe('DefinitionSettingsFields', () => {
       />,
     );
 
-    expect(screen.getByRole('checkbox', { name: 'Disable sorting' })).toBeInTheDocument();
-    expect(screen.getByText('The site stops sorting under load')).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'Disable sorting' })).toBeInTheDocument();
+
+    await user.hover(screen.getByRole('button', { name: 'About Disable sorting' }));
+
+    expect(await screen.findByText('The site stops sorting under load')).toBeInTheDocument();
+  });
+
+  it('sets the rows it is given first, in the same list', () => {
+    renderInAnAddress(
+      <DefinitionSettingsFields settings={SETTINGS} values={{}} secretsSet={[]} onChange={vi.fn()}>
+        <p>Leading row</p>
+      </DefinitionSettingsFields>,
+    );
+
+    expect(screen.getByText('Leading row').parentElement).toBe(
+      screen.getByRole('textbox', { name: /Username/ }).closest('.divide-y'),
+    );
   });
 
   it('sets a display name so devtools can identify it', () => {

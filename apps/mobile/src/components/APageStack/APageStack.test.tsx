@@ -32,6 +32,14 @@ const mockActivate = jest.fn();
 
 const mockFail = jest.fn();
 
+let mockCardsAreSheets = false;
+
+jest.mock('@ValenceMobile/components/APageStack/CARDS_ARE_SHEETS', () => ({
+  get CARDS_ARE_SHEETS() {
+    return mockCardsAreSheets;
+  },
+}));
+
 jest.mock('react-native-gesture-handler', () => ({
   GestureDetector: ({ gesture, children }: { gesture: ARecordedGesture; children?: ReactNode }) => {
     mockGestures.set(gesture.testID, gesture);
@@ -46,6 +54,7 @@ jest.mock('react-native-gesture-handler', () => ({
       mockFail(handlerTag);
     },
   },
+  GestureHandlerRootView: ({ children }: { children?: ReactNode }) => children,
   usePanGesture: (config: ARecordedGesture) => config,
 }));
 
@@ -165,6 +174,7 @@ const whereItWasMoved = (words: string) =>
   MovedSchema.parse(thePageHolding(words).props.jestAnimatedStyle).value.transform;
 
 beforeEach(() => {
+  mockCardsAreSheets = false;
   mockGestures.clear();
   rendered.mockClear();
   mounted.mockClear();
@@ -446,5 +456,17 @@ describe('APageStack', () => {
     );
 
     expect(mockActivate).not.toHaveBeenCalled();
+  });
+
+  it("hands a card to the phone's own sheet where cards are sheets, leaving the page beneath on the screen", async () => {
+    mockCardsAreSheets = true;
+
+    await render(<APageStack pages={[aPage('Home'), aCard('Arrival')]} onBack={jest.fn()} />);
+
+    const sheet = screen.container.queryAll((one) => one.props.presentationStyle === 'pageSheet');
+
+    expect(sheet).toHaveLength(1);
+    expect(screen.getByText('Arrival on top')).toBeOnTheScreen();
+    expect(screen.getByText('Home covered', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 });

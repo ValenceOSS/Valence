@@ -1,5 +1,5 @@
 import { and, eq, inArray, isNull, notLike } from 'drizzle-orm';
-import { mediaItem, musicTrack } from '#dialect/Schema';
+import { library, mediaItem, musicTrack } from '#dialect/Schema';
 import { LINKED_SCHEME } from '@ValenceServer/linking/catalogue/LINKED_SCHEME';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type { AlbumToLevel, LoudnessStore } from '@ValenceServer/music/measureWaitingLoudness';
@@ -7,8 +7,9 @@ import type { AlbumToLevel, LoudnessStore } from '@ValenceServer/music/measureWa
 /**
  * Keeps how loud each song is in the music library: which songs are still waiting to be measured,
  * what each measured at, and the album gain worked out once all of an album's songs are known.
- * Songs from a linked server are left alone, since their files are not here to be heard, and an
- * album is levelled from the songs that are here.
+ * Songs from a linked server are left alone, since their files are not here to be heard, as are
+ * songs in a library told not to measure them, and an album is levelled from the songs that are
+ * here.
  *
  * @param db - The database.
  * @returns The store.
@@ -19,10 +20,12 @@ const createDatabaseLoudnessStore = (db: AnyValenceDatabase): LoudnessStore => (
       .select({ id: mediaItem.id, path: mediaItem.path })
       .from(musicTrack)
       .innerJoin(mediaItem, eq(mediaItem.id, musicTrack.mediaItemId))
+      .innerJoin(library, eq(library.id, mediaItem.libraryId))
       .where(
         and(
           isNull(musicTrack.trackGainDb),
           isNull(musicTrack.loudnessTriedAt),
+          eq(library.measuresLoudness, true),
           notLike(mediaItem.path, `${LINKED_SCHEME}%`),
         ),
       )

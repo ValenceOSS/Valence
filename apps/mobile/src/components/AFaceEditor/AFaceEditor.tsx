@@ -4,12 +4,11 @@ import { FACE_MODES } from '@ValenceClient/profiles/FACE_MODES';
 import { AFace } from '@ValenceMobile/components/AFace/AFace';
 import { AFramer } from '@ValenceMobile/components/AFramer/AFramer';
 import { thePictureFor } from '@ValenceMobile/components/AFace/thePictureFor';
-import { FACE_ROUNDNESS } from '@ValenceMobile/components/AFace/FACE_ROUNDNESS';
 import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
 import { ADrawnStudio } from '@ValenceMobile/components/AFaceEditor/components/ADrawnStudio/ADrawnStudio';
 import { ALetterStudio } from '@ValenceMobile/components/AFaceEditor/components/ALetterStudio/ALetterStudio';
 import { APhotoStudio } from '@ValenceMobile/components/AFaceEditor/components/APhotoStudio/APhotoStudio';
-import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
+import { AFloatingCard } from '@ValenceMobile/components/AFloatingCard/AFloatingCard';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRow';
 import { Words } from '@ValenceMobile/components/Words/Words';
@@ -33,18 +32,22 @@ const STAGE = PREVIEW + 28;
 
 const BAND = 232;
 
+const ROUND = 0.5;
+
 const styles = StyleSheet.create({
   band: { height: BAND, justifyContent: 'center' },
   editor: { gap: 16 },
+  round: { borderRadius: PREVIEW / 2, height: PREVIEW, overflow: 'hidden', width: PREVIEW },
   stage: { alignItems: 'center', gap: 8, height: STAGE, justifyContent: 'center' },
 });
 
 type Mode = (typeof FACE_MODES)[number]['id'];
 
 /**
- * The profile picture editor, laid out as the web's: which kind of face along the top, the face
- * itself as it changes, and beneath it a band of the chosen kind's choices that is the same height
- * whichever kind is chosen, so the sheet does not jump. It opens on the photo studio, as the web's
+ * The profile picture editor, in a card floating over the blurred profile as the quick face chooser
+ * is: which kind of face along the top, the face itself in a circle as it changes, and beneath it a
+ * band of the chosen kind's choices that is the same height whichever kind is chosen, so the card
+ * does not jump. It opens on the photo studio, as the web's
  * does. Nothing is changed until Use this picture is pressed.
  *
  * @param isOpen - Whether the editor is out.
@@ -112,13 +115,14 @@ const AFaceEditor = ({
       : (picked?.uri ?? (hadPhoto ? (whole?.uri ?? null) : null));
 
   return (
-    <ASheet
+    <AFloatingCard
       isOpen={isOpen}
       title={say('screens.faceEditor.yourFace')}
-      isSteady
       onClose={onClose}
       footer={
         <Button
+          tone="bright"
+          isWide
           isDisabled={!canUse}
           onPress={() => {
             onUse({ avatar, colour, file: mode === 'photo' ? (picked?.uri ?? null) : null });
@@ -141,11 +145,13 @@ const AFaceEditor = ({
 
         <View style={styles.stage}>
           {framing === null ? (
-            <AFace
-              profile={{ ...profile, colour, avatar }}
-              picked={mode === 'photo' && picked !== null && !picked.isVideo ? picked.uri : null}
-              side={PREVIEW}
-            />
+            <View style={styles.round}>
+              <AFace
+                profile={{ ...profile, colour, avatar }}
+                picked={mode === 'photo' && picked !== null && !picked.isVideo ? picked.uri : null}
+                side={PREVIEW}
+              />
+            </View>
           ) : (
             <>
               <AFramer
@@ -153,7 +159,7 @@ const AFaceEditor = ({
                 frame={frame}
                 aspect={PICTURE_ASPECTS.face}
                 width={PREVIEW}
-                roundness={FACE_ROUNDNESS}
+                roundness={ROUND}
                 tone={toneOfFilter(filter)}
                 onFrame={setFrame}
               />
@@ -209,7 +215,7 @@ const AFaceEditor = ({
           )}
         </View>
       </View>
-    </ASheet>
+    </AFloatingCard>
   );
 };
 

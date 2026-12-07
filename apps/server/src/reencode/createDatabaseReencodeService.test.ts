@@ -249,6 +249,7 @@ const aWorkingTranscoder = (
           title: null,
           isDefault: true,
           isAtmos: false,
+          bitrateKbps: null,
         },
       ],
     }),

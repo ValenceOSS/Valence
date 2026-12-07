@@ -79,7 +79,13 @@ const ATitleHead = (props: ATitleHeadProps) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const scrolled = useContext(SCROLLED_BY);
   const high = Math.min(width * TALL, height * AT_MOST_OF_THE_HEIGHT);
-  const intoThePage = `linear-gradient(to bottom, ${withAlpha(into, 0)} ${(FADES_FROM * 100).toString()}%, ${withAlpha(into, 0.55)} ${(INTO_THE_PAGE_FROM * 100).toString()}%, ${into} 100%)`;
+  const fadeStart = FADES_FROM * 100;
+  const fadeSpan = 100 - fadeStart;
+  const intoThePage = `linear-gradient(to bottom, ${[0, 0.08, 0.25, 0.5, 0.78, 1]
+    .map(
+      (alpha, at) => `${withAlpha(into, alpha)} ${(fadeStart + (fadeSpan * at) / 5).toFixed(1)}%`,
+    )
+    .join(', ')})`;
 
   return (
     <View style={[styles.whole, { height: high }]}>

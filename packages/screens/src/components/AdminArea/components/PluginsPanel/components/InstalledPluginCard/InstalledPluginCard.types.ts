@@ -9,6 +9,8 @@ type InstalledPluginCardProps = {
   onRollback: () => void;
   onRemove: () => void;
   onOpenPage: (page: { pageId: string; title: string }) => void;
+  trouble?: string | null;
+  onOpenLogs?: () => void;
 };
 
 export type { InstalledPluginCardProps };

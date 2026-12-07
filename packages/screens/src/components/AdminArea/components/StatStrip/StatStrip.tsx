@@ -19,7 +19,8 @@ const LAST_SPAN_CLASSES: Record<number, string> = {
 
 /**
  * The figures that stay on screen whatever else is being read, each one compact row with what it
- * measures and, where it is a proportion, a row of ticks for how full it is. A figure that is really a summary of several others
+ * measures and, beside it, a line of its recent readings or, where there are none, a row of ticks
+ * for how full it is. A figure that is really a summary of several others
  * carries an information mark, opening onto the detail rather than crowding it onto the tile itself.
  *
  * Fills one row rather than wrapping a lone figure onto a second, so a caller showing fewer figures
@@ -43,6 +44,7 @@ const StatStrip = ({ stats }: StatStripProps) => {
           }
           {...(stat.detail === undefined ? {} : { detail: stat.detail })}
           {...(stat.fraction === undefined ? {} : { fraction: stat.fraction })}
+          {...(stat.history === undefined ? {} : { history: stat.history })}
           {...(stat.info === undefined
             ? {}
             : {

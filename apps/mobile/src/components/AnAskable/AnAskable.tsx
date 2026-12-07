@@ -19,6 +19,8 @@ import { askersOf } from '@ValenceContracts/functions/askersOf';
 import { isAskedByMe } from '@ValenceContracts/functions/isAskedByMe';
 import { seasonsWithItemsOf } from '@ValenceClient/requests/seasonsWithItemsOf';
 import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
+import { useRequestableBookFormats } from '@ValenceClient/requests/useRequestableBookFormats';
+import { firstBookFormatsOf } from '@ValenceClient/requests/firstBookFormatsOf';
 import { describeAskableFacts } from '@ValenceClient/requests/describeAskableFacts';
 import { describeStanding } from '@ValenceClient/requests/describeStanding';
 import { progressOfRequest } from '@ValenceClient/requests/progressOfRequest';
@@ -158,7 +160,9 @@ const AnAskable = ({
   const [adding, setAdding] = useState<number[] | null>([]);
   const [addsFollowing, setAddsFollowing] = useState(false);
   const [releaseTypes, setReleaseTypes] = useState<ReleaseType[]>([...DEFAULT_RELEASE_TYPES]);
-  const [bookFormats, setBookFormats] = useState<BookFormat[]>(['ebook']);
+  const offeredFormats = useRequestableBookFormats();
+  const [chosenFormats, setBookFormats] = useState<BookFormat[] | null>(null);
+  const bookFormats = chosenFormats ?? firstBookFormatsOf(offeredFormats);
   const [isWholeSeries, setIsWholeSeries] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
   const [isSending, setIsSending] = useState(false);
@@ -586,10 +590,12 @@ const AnAskable = ({
                 ) : kind === 'book' ? (
                   <AManyChoices
                     label={say('screens.bookFormatChooser.whichFormats')}
-                    choices={BOOK_FORMATS.map((format) => ({
-                      id: format,
-                      label: BOOK_FORMAT_NAMES[format],
-                    }))}
+                    choices={BOOK_FORMATS.filter((format) => offeredFormats.includes(format)).map(
+                      (format) => ({
+                        id: format,
+                        label: BOOK_FORMAT_NAMES[format],
+                      }),
+                    )}
                     chosen={bookFormats}
                     onChange={(chosen) => {
                       setBookFormats(BOOK_FORMATS.filter((format) => chosen.includes(format)));

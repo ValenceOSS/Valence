@@ -153,7 +153,32 @@ describe('uploadMedia, for a file larger than a piece', () => {
     );
     expect(pieceSends()).toEqual([0, 1, 2].map((index) => `${UPLOAD}/pieces/${index.toString()}`));
     expect(fetchMock.mock.calls.at(-1)?.[0]).toBe(`${UPLOAD}/finish`);
-    expect(onProgress.mock.calls.map(([fraction]) => fraction)).toEqual([1 / 3, 2 / 3, 1]);
+    const fractions = onProgress.mock.calls.map(([fraction]) => fraction);
+
+    expect(fractions).toEqual([...fractions].sort((one, other) => one - other));
+    expect(fractions).toEqual(expect.arrayContaining([0.4, 0.8, 1]));
+    expect(fractions.at(-1)).toBe(1);
+  });
+
+  it('says how much has arrived part of the way through a piece, where the sender can tell', async () => {
+    answerInPieces();
+    const onProgress = vi.fn<(fraction: number) => void>();
+
+    await uploadMedia('lib-1', 'Arrival.mkv', largeFile(), {
+      onProgress,
+      pauseFor,
+      send: async (address, request, onSent) => {
+        onSent?.(UPLOAD_PIECE_BYTES / 2);
+
+        const answered = await fetchMock(address, { method: request.method });
+
+        return new Response(JSON.stringify(await answered.json()), { status: answered.status });
+      },
+    });
+
+    expect(onProgress.mock.calls.map(([fraction]) => fraction).slice(0, 3)).toEqual([
+      0.2, 0.4, 0.6,
+    ]);
   });
 
   it('sends a piece again when the connection drops or the server stumbles, and no other', async () => {

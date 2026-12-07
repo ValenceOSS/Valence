@@ -1,5 +1,22 @@
+const SATOSHI = {
+  light: 'Satoshi-Light',
+  regular: 'Satoshi-Regular',
+  medium: 'Satoshi-Medium',
+  semibold: 'Satoshi-SemiBold',
+  bold: 'Satoshi-Bold',
+  extrabold: 'Satoshi-ExtraBold',
+  black: 'Satoshi-Black',
+} as const;
+
 const FONTS = {
-  sans: {
+  sans: SATOSHI,
+  body: SATOSHI,
+  display: {
+    medium: 'ClashGrotesk-Medium',
+    semibold: 'ClashGrotesk-SemiBold',
+    bold: 'ClashGrotesk-Bold',
+  },
+  jakarta: {
     light: 'PlusJakartaSans-Light',
     regular: 'PlusJakartaSans-Regular',
     medium: 'PlusJakartaSans-Medium',
@@ -7,7 +24,7 @@ const FONTS = {
     bold: 'PlusJakartaSans-Bold',
     extrabold: 'PlusJakartaSans-ExtraBold',
   },
-  body: {
+  manrope: {
     regular: 'Manrope-Regular',
     medium: 'Manrope-Medium',
     semibold: 'Manrope-SemiBold',

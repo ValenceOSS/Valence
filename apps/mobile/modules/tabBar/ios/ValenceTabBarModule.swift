@@ -78,8 +78,8 @@ public class ValenceTabBarView: ExpoView, UITabBarDelegate {
 
         dressAsAFace(item, tab)
 
-        if let face = UIFont(name: "PlusJakartaSans-Medium", size: 10),
-           let chosen = UIFont(name: "PlusJakartaSans-SemiBold", size: 10) {
+        if let face = UIFont(name: "Satoshi-Medium", size: 10),
+           let chosen = UIFont(name: "Satoshi-SemiBold", size: 10) {
           item.setTitleTextAttributes([.font: face], for: .normal)
           item.setTitleTextAttributes([.font: chosen], for: .selected)
         }
@@ -334,7 +334,7 @@ enum TabFace {
 
         picture.draw(in: CGRect(x: face.midX - size.width / 2, y: face.midY - size.height / 2, width: size.width, height: size.height))
       } else if let initial {
-        let font = UIFont(name: "PlusJakartaSans-Bold", size: face.height * 0.5) ?? .boldSystemFont(ofSize: face.height * 0.5)
+        let font = UIFont(name: "Satoshi-Bold", size: face.height * 0.5) ?? .boldSystemFont(ofSize: face.height * 0.5)
         let said = NSAttributedString(string: initial, attributes: [.font: font, .foregroundColor: UIColor.white])
         let size = said.size()
 

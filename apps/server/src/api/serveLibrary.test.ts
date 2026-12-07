@@ -71,6 +71,12 @@ const build = async (
     (_viewer: object, _libraryIds: readonly string[], _options: object) =>
       Promise.resolve({ items: [], total: 7 }),
   );
+  const scan = vi.fn((_libraryId: string, _force?: boolean) =>
+    Promise.resolve({ jobId: 'scan-job', state: 'queued' }),
+  );
+  const readFilesAgain = vi.fn((libraryId: string, _paths: string[]) =>
+    Promise.resolve(libraryId === READ_AGAIN_LIBRARY ? { jobId: 'job' } : null),
+  );
   const readImage = vi.fn((_url: string, _width?: number) =>
     Promise.resolve({ body: new TextEncoder().encode('picture').buffer, contentType: 'image/png' }),
   );
@@ -112,6 +118,8 @@ const build = async (
             : { source: null, canChoose: false },
         ),
       chooseSeasonSource,
+      readFilesAgain,
+      scan,
       readCatalogueSeasons: (externalId) =>
         Promise.resolve(
           externalId === '900'
@@ -142,16 +150,58 @@ const build = async (
 
   return {
     ask,
+    scan,
     uploadArtwork,
     readImage,
     chooseVersion,
     pinEpisode,
     chooseSeasonSource,
     listItemsAcross,
+    readFilesAgain,
   };
 };
 
+const READ_AGAIN_LIBRARY = '6b1f0000-0000-4000-8000-0000000000aa';
+
 describe('serveLibrary', () => {
+  it('queues the files given to be read again, for somebody who may run jobs', async () => {
+    const music = { ...aLibraryAt('/music'), id: READ_AGAIN_LIBRARY };
+    const { ask, readFilesAgain } = await build({ jobId: null }, [], [music], ['jobs.run']);
+    const paths = ['/music/Album/01 - Track.flac', '/music/Album/02 - Track.flac'];
+
+    const answered = await ask(`/api/libraries/${READ_AGAIN_LIBRARY}/read-again`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ paths }),
+    });
+
+    expect(answered.status).toBe(202);
+    await expect(answered.json()).resolves.toStrictEqual({ jobId: 'job' });
+    expect(readFilesAgain).toHaveBeenCalledWith(READ_AGAIN_LIBRARY, paths);
+
+    const nowhere = await ask('/api/libraries/6b1f0000-0000-4000-8000-0000000000bb/read-again', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ paths }),
+    });
+
+    expect(nowhere.status).toBe(404);
+  });
+
+  it('reads nothing again for somebody who may not run jobs', async () => {
+    const music = { ...aLibraryAt('/music'), id: READ_AGAIN_LIBRARY };
+    const { ask, readFilesAgain } = await build({ jobId: null }, [], [music], []);
+
+    const answered = await ask(`/api/libraries/${READ_AGAIN_LIBRARY}/read-again`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ paths: ['/music/Album/01 - Track.flac'] }),
+    });
+
+    expect(answered.status).toBe(403);
+    expect(readFilesAgain).not.toHaveBeenCalled();
+  });
+
   it('shows where each library is on the machine only to somebody who may change libraries', async () => {
     const films = { ...aLibraryAt('/mnt/nas/films'), requestPath: '/mnt/nas/requested' };
     const plain = await build({ jobId: null }, [], [films], []);
@@ -223,6 +273,45 @@ describe('serveLibrary', () => {
     expect(await refusedFor(root)).toBe('error.library.thatPathIsNotAReadable');
     expect((await choosing(join(root, 'media'))).status).toBe(200);
     await rm(root, { recursive: true, force: true });
+  });
+
+  it('reads a music library again in full once it splits artists differently, and only then', async () => {
+    const music = { ...aLibraryAt('/music'), kind: 'music' as const };
+    const { ask, scan } = await build({ jobId: null }, [], [music]);
+    const saving = (body: Record<string, string | boolean | null>) =>
+      ask(`/api/libraries/${music.id}`, {
+        method: 'PATCH',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ defaultAudioLanguage: null, ...body }),
+      });
+
+    expect((await saving({ splitsArtistsOn: 'listed', measuresLoudness: false })).status).toBe(200);
+    expect(scan).not.toHaveBeenCalled();
+
+    expect((await saving({ splitsArtistsOn: 'ampersands' })).status).toBe(200);
+    expect(scan).toHaveBeenCalledExactlyOnceWith(music.id, true);
+
+    expect((await saving({ splitsArtistsOn: 'ampersands', looksUpArtwork: false })).status).toBe(
+      200,
+    );
+    expect(scan).toHaveBeenCalledOnce();
+  });
+
+  it('reads a music library again, without rereading its files, once it looks up artwork again', async () => {
+    const music = { ...aLibraryAt('/music'), kind: 'music' as const, looksUpArtwork: false };
+    const { ask, scan } = await build({ jobId: null }, [], [music]);
+    const saving = (body: Record<string, string | boolean | null>) =>
+      ask(`/api/libraries/${music.id}`, {
+        method: 'PATCH',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ defaultAudioLanguage: null, ...body }),
+      });
+
+    expect((await saving({ looksUpArtwork: true })).status).toBe(200);
+    expect(scan).toHaveBeenCalledExactlyOnceWith(music.id, false);
+
+    expect((await saving({ looksUpArtwork: true })).status).toBe(200);
+    expect(scan).toHaveBeenCalledOnce();
   });
 
   it('reads every library asked for in one request, counted unless told not to', async () => {

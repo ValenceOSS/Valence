@@ -43,6 +43,7 @@ import type {
   TranscoderCapabilities,
 } from '@ValenceServer/transcoder/TranscoderClient';
 import { say } from '@ValenceI18n/say';
+import { describeFailure } from '@ValenceServer/logging/describeFailure';
 
 const SAMPLE_SECONDS = 60;
 
@@ -1136,7 +1137,7 @@ const createDatabaseReencodeService = ({
         onProgress(done, done + 1 + (waiting[0]?.counted ?? 0));
 
         const outcome = await encode(row, isCancelled).catch(async (error: Error) => {
-          await failWith(row.id, sayVerbatim(error.message));
+          await failWith(row.id, sayVerbatim(describeFailure(error)));
 
           return 'done' as const;
         });

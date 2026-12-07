@@ -2,7 +2,8 @@ import { NothingHere } from '@ValenceUI/NothingHere';
 import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
 import { useState } from 'react';
 import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
+import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { Puzzle as EmptyPuzzleIcon, Upload as UploadIcon } from '@keyline-icons/react/fill';
 import { Callout } from '@ValenceUI/Callout';
 import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
@@ -27,16 +28,45 @@ import { RemovePluginDialog } from '@ValenceScreens/components/AdminArea/compone
 import { TrustedKeysCard } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/TrustedKeysCard/TrustedKeysCard';
 import { PluginSettingsDialog } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginSettingsDialog/PluginSettingsDialog';
 import type { InstallPreview, InstalledPlugin } from '@ValenceContracts/schemas/Plugin';
+import type { PluginsPanelProps } from './PluginsPanel.types';
 import { say } from '@ValenceI18n/say';
+
+const MINUTE_MS = 60_000;
+
+const HOUR_MS = 60 * MINUTE_MS;
 
 /**
  * Shows everything about the plugins on this server, installed, in the catalogue, from a file and
  * the signing keys it trusts, with every install going through a review first.
+ *
+ * A plugin that is on but whose work has failed in the last hour says so on its card, with the
+ * latest failure when pointed at, and every plugin offers its own log.
+ *
+ * @param onOpenLogs - Opens the log at what a plugin said, where the page can.
  */
-const PluginsPanel = () => {
+const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
   const cache = useQueryClient();
   const installed = useQuery(pluginQueries.installed());
   const catalogue = useQuery(pluginQueries.catalogue());
+  const hourAgo = Math.floor(Date.now() / MINUTE_MS) * MINUTE_MS - HOUR_MS;
+  const troubles = useQueries({
+    queries: (installed.data?.plugins ?? []).map((plugin) => ({
+      ...adminQueries.logs({
+        levels: ['warn', 'error'],
+        sources: ['plugins'],
+        search: `plugin ${plugin.id}:`,
+        sinceMs: hourAgo,
+        sort: 'newest',
+        limit: 1,
+      }),
+      refetchInterval: MINUTE_MS,
+    })),
+  });
+  const troubleOf = (index: number): string | null => {
+    const latest = troubles[index]?.data?.records[0];
+
+    return latest === undefined ? null : latest.message.replace(/^plugin [^:]+: /u, '');
+  };
   const [preview, setPreview] = useState<InstallPreview | null>(null);
   const [fetching, setFetching] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -187,10 +217,22 @@ const PluginsPanel = () => {
               />
             ) : (
               <ul className="flex flex-col divide-y divide-[var(--surface-line)]">
-                {installed.data.plugins.map((plugin) => (
+                {installed.data.plugins.map((plugin, at) => (
                   <InstalledPluginCard
                     key={plugin.id}
                     plugin={plugin}
+                    trouble={troubleOf(at)}
+                    {...(onOpenLogs === undefined
+                      ? {}
+                      : {
+                          onOpenLogs: () => {
+                            onOpenLogs({
+                              view: 'logs',
+                              q: `source:plugins ${plugin.id}`,
+                              range: '24h',
+                            });
+                          },
+                        })}
                     isBusy={busy === plugin.id || fetching === plugin.id}
                     onToggle={() => {
                       toggle(plugin);

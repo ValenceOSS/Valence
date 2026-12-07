@@ -51,16 +51,42 @@ beforeEach(() => {
 
 describe('TheHistory', () => {
   it('lists what was watched and read together, newest first', async () => {
-    const drawn = await render(<TheHistory />, { wrapper: CacheScope });
+    const drawn = await render(<TheHistory onWatch={jest.fn()} onRead={jest.fn()} />, {
+      wrapper: CacheScope,
+    });
 
     expect(await drawn.findByText('Dune')).toBeTruthy();
     expect(drawn.getByText('Arrival')).toBeTruthy();
     expect(drawn.getByText(/42% read/u)).toBeTruthy();
   });
 
+  it('plays what was watched from its card', async () => {
+    const onWatch = jest.fn();
+    const drawn = await render(<TheHistory onWatch={onWatch} onRead={jest.fn()} />, {
+      wrapper: CacheScope,
+    });
+
+    await userEvent.press(await drawn.findByText('Play'));
+
+    expect(onWatch).toHaveBeenCalledWith('arrival', 0);
+  });
+
+  it('opens a book to carry on reading it', async () => {
+    const onRead = jest.fn();
+    const drawn = await render(<TheHistory onWatch={jest.fn()} onRead={onRead} />, {
+      wrapper: CacheScope,
+    });
+
+    await userEvent.press(await drawn.findByText('Read'));
+
+    expect(onRead).toHaveBeenCalledWith(aBook().id);
+  });
+
   it('forgets one book once asked', async () => {
     const asking = jest.spyOn(Alert, 'alert');
-    const drawn = await render(<TheHistory />, { wrapper: CacheScope });
+    const drawn = await render(<TheHistory onWatch={jest.fn()} onRead={jest.fn()} />, {
+      wrapper: CacheScope,
+    });
 
     await userEvent.press(await drawn.findByRole('button', { name: 'Remove Dune' }));
 
@@ -78,7 +104,9 @@ describe('TheHistory', () => {
 
   it('forgets everything watched and read once asked', async () => {
     const asking = jest.spyOn(Alert, 'alert');
-    const drawn = await render(<TheHistory />, { wrapper: CacheScope });
+    const drawn = await render(<TheHistory onWatch={jest.fn()} onRead={jest.fn()} />, {
+      wrapper: CacheScope,
+    });
 
     await userEvent.press(await drawn.findByText('Clear all history'));
     await act(() => {

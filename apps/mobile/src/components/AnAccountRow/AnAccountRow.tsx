@@ -4,26 +4,11 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { AnAccountRowProps } from './AnAccountRow.types';
 
-const BADGE = 30;
+const ICON = 20;
 
 const styles = StyleSheet.create({
-  badge: {
-    alignItems: 'center',
-    borderRadius: 8,
-    height: BADGE,
-    justifyContent: 'center',
-    width: BADGE,
-  },
-  row: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-  },
   count: {
     alignItems: 'center',
     borderRadius: 999,
@@ -32,56 +17,63 @@ const styles = StyleSheet.create({
     paddingHorizontal: 7,
     paddingVertical: 2,
   },
-  said: { flex: 1, gap: 1 },
+  icon: { alignItems: 'center', width: ICON },
+  row: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 14,
+    minHeight: 52,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+  },
+  said: { flex: 1 },
+  value: { flexShrink: 1, maxWidth: '50%' },
 });
 
 /**
- * One row of the account page that opens a page of its own: an icon on a tinted square, what the
- * page is, a short line about it where there is one, how many things are waiting in it where any
- * are, and a chevron.
+ * One row of the account page that opens a page of its own, laid out as one line: the page's icon,
+ * what the page is, how it stands where that is worth saying — a figure, a choice, an address — or
+ * how many things are waiting in it, and a chevron.
  *
  * @param icon - The page's icon.
  * @param says - What the page is called.
- * @param detail - A short line beneath the name.
- * @param tint - A colour of its own for the square, with the icon in white, as the phone's settings
- *   colour each of theirs; without one the square is a quiet wash of the text colour.
+ * @param value - How it stands, in quieter words before the chevron.
  * @param count - How many things are waiting in the page, drawn as a pill before the chevron.
  * @param isDestructive - Whether it does something that cannot be taken back, such as signing out,
- *   rather than opening a page: drawn in red on a faint red square, with no chevron.
+ *   rather than opening a page: drawn in red, with no chevron.
  * @param onPress - Told to open the page.
  */
 const AnAccountRow = ({
   icon,
   says,
-  detail,
-  tint,
+  value,
   count,
   isDestructive = false,
   onPress,
 }: AnAccountRowProps) => {
   const colours = useTheColours();
-  const square = isDestructive
-    ? withAlpha(colours.danger, 0.14)
-    : (tint ?? withAlpha(colours.text, 0.08));
-  const ink = isDestructive ? colours.danger : tint === undefined ? colours.text : '#ffffff';
+  const ink = isDestructive ? colours.danger : colours.text;
 
   return (
     <Button tone="bare" label={says} onPress={onPress}>
       <View style={styles.row}>
-        <View style={[styles.badge, { backgroundColor: square }]}>
-          <Icon of={icon} colour={ink} size={17} />
+        <View style={styles.icon}>
+          <Icon of={icon} colour={ink} size={ICON} />
         </View>
 
         <View style={styles.said}>
-          <Words lines={1} {...(isDestructive ? { tone: 'danger' } : {})}>
+          <Words size="lead" lines={1} {...(isDestructive ? { tone: 'danger' } : {})}>
             {says}
           </Words>
-          {detail === undefined ? null : (
-            <Words size="small" tone="muted" lines={1}>
-              {detail}
-            </Words>
-          )}
         </View>
+
+        {value === undefined ? null : (
+          <View style={styles.value}>
+            <Words tone="muted" lines={1}>
+              {value}
+            </Words>
+          </View>
+        )}
 
         {count === undefined || count === 0 ? null : (
           <View style={[styles.count, { backgroundColor: colours.danger }]}>

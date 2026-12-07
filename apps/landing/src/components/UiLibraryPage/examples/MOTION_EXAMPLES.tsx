@@ -2,12 +2,14 @@ import { Bell, Heart, Settings } from '@keyline-icons/react';
 import { AnimatedIcon } from '@ValenceUI/AnimatedIcon';
 import { AuroraBackdrop } from '@ValenceUI/AuroraBackdrop';
 import { Doodle } from '@ValenceUI/Doodle';
+import { FilmGrain } from '@ValenceUI/FilmGrain';
 import { FoldGradient } from '@ValenceUI/FoldGradient';
 import { GradientAscii } from '@ValenceUI/GradientAscii';
 import { WordReveal } from '@ValenceUI/WordReveal';
 import { Icon } from '@ValenceUI/Icon';
 import { Reveal } from '@ValenceUI/Reveal';
 import { RevealItem } from '@ValenceUI/RevealItem';
+import { TideGround } from '@ValenceUI/TideGround';
 import { AnimatedHeightDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/AnimatedHeightDemo';
 import { FormattedNumberDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/FormattedNumberDemo';
 import { HoverHighlightDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/HoverHighlightDemo';
@@ -93,6 +95,16 @@ const MOTION_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
       ),
     },
   ],
+  FilmGrain: [
+    {
+      title: 'A fine moving grain over a picture',
+      render: () => (
+        <div className="relative isolate h-40 w-full overflow-hidden rounded-xl bg-[var(--surface-hover)]">
+          <FilmGrain className="absolute inset-0" />
+        </div>
+      ),
+    },
+  ],
   FoldGradient: [
     {
       title: 'A folding ribbon of colour',
@@ -121,6 +133,16 @@ const MOTION_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
           {(['arrowCurl', 'arrowDown', 'circle', 'sparks', 'underline'] as const).map((name) => (
             <Doodle key={name} of={name} isShown className="h-12 w-16" />
           ))}
+        </div>
+      ),
+    },
+  ],
+  TideGround: [
+    {
+      title: 'The tide of light behind a hero',
+      render: () => (
+        <div className="relative isolate h-40 w-full overflow-hidden rounded-xl">
+          <TideGround />
         </div>
       ),
     },

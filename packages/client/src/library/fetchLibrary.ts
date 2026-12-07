@@ -1,3 +1,4 @@
+import type { ArtistSeparators } from '@ValenceContracts/schemas/ArtistSeparators';
 import type { Occasion } from '@ValenceContracts/constants/OCCASIONS';
 import { artworkAddresses } from '@ValenceClient/library/artworkAddresses';
 import { artworkRevisions } from '@ValenceClient/library/artworkRevisions';
@@ -85,6 +86,9 @@ type UpdateLibraryInput = {
   metadataLanguage?: string | null;
   usesOriginalTitle?: boolean;
   writesNfo?: boolean;
+  looksUpArtwork?: boolean;
+  splitsArtistsOn?: ArtistSeparators;
+  measuresLoudness?: boolean;
   higherProfileAsks?: HigherProfileAsks;
   fulfilment?: Fulfilment | null;
 };

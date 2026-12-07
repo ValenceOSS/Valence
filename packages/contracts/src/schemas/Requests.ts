@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { SaidSchema } from '@ValenceI18n/SaidSchema';
 import { IndexerHealthSchema } from './Indexer';
 import { ProblemCodeFieldSchema } from './ProblemCode';
-import { MEDIA_REQUEST_KINDS, MediaRequestKindSchema } from './MediaRequest';
+import { BookFormatSchema, MEDIA_REQUEST_KINDS, MediaRequestKindSchema } from './MediaRequest';
 
 const RequestsVpnSchema = z.object({
   isConfigured: z.boolean(),
@@ -60,6 +60,7 @@ const RequestsMemorySchema = z.object({
 const RequestsAvailabilitySchema = z.object({
   isEnabled: z.boolean(),
   kinds: z.array(MediaRequestKindSchema).default([...MEDIA_REQUEST_KINDS]),
+  bookFormats: z.array(BookFormatSchema).optional(),
 });
 
 const RequestsWorkSchema = z.object({

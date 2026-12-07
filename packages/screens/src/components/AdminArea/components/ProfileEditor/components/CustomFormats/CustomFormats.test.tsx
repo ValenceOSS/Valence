@@ -14,7 +14,14 @@ describe('CustomFormats', () => {
   it('says so where there are no formats, and adds one', async () => {
     const onChange = vi.fn();
 
-    render(<CustomFormats formats={[]} onChange={onChange} />);
+    render(
+      <CustomFormats
+        label="Custom formats"
+        detail="Each adds its score."
+        formats={[]}
+        onChange={onChange}
+      />,
+    );
 
     expect(screen.getByText(/No custom formats yet/)).toBeInTheDocument();
 
@@ -33,7 +40,14 @@ describe('CustomFormats', () => {
     const onChange = vi.fn();
     const user = userEvent.setup({ delay: null });
 
-    render(<CustomFormats formats={[HDR]} onChange={onChange} />);
+    render(
+      <CustomFormats
+        label="Custom formats"
+        detail="Each adds its score."
+        formats={[HDR]}
+        onChange={onChange}
+      />,
+    );
 
     await user.type(screen.getByRole('textbox', { name: 'Format name' }), '!');
 
@@ -60,15 +74,27 @@ describe('CustomFormats', () => {
     const onChange = vi.fn();
     const user = userEvent.setup({ delay: null });
 
-    render(<CustomFormats formats={[HDR]} onChange={onChange} />);
+    render(
+      <CustomFormats
+        label="Custom formats"
+        detail="Each adds its score."
+        formats={[HDR]}
+        onChange={onChange}
+      />,
+    );
 
-    await user.click(screen.getByRole('switch', { name: 'Doesn’t match' }));
+    expect(screen.getByRole('button', { name: 'Doesn’t match' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Doesn’t match' }));
 
     expect(onChange).toHaveBeenLastCalledWith([
       { ...HDR, conditions: [{ ...HDR.conditions[0], isNegated: true }] },
     ]);
 
-    await user.click(screen.getByRole('switch', { name: 'Required' }));
+    await user.click(screen.getByRole('button', { name: 'Required' }));
 
     expect(onChange).toHaveBeenLastCalledWith([
       { ...HDR, conditions: [{ ...HDR.conditions[0], isRequired: true }] },
@@ -78,7 +104,14 @@ describe('CustomFormats', () => {
   it('removes a format by its name', async () => {
     const onChange = vi.fn();
 
-    render(<CustomFormats formats={[HDR]} onChange={onChange} />);
+    render(
+      <CustomFormats
+        label="Custom formats"
+        detail="Each adds its score."
+        formats={[HDR]}
+        onChange={onChange}
+      />,
+    );
 
     await userEvent.click(screen.getByRole('button', { name: 'Remove HDR' }));
 

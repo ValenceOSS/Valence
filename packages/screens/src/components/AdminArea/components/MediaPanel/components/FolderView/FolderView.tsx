@@ -36,6 +36,7 @@ import type { LeaveOutTarget } from '@ValenceScreens/components/AdminArea/compon
 import { libraryHolding } from './libraryHolding';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { failureOfThrown } from '@ValenceScreens/admin/failureOf';
+import { FolderSize } from './components/FolderSize/FolderSize';
 import { UploadMediaDialog } from '@ValenceScreens/components/AdminArea/components/UploadMediaDialog/UploadMediaDialog';
 import { NameEntryDialog } from './components/NameEntryDialog/NameEntryDialog';
 import { MoveEntryDialog } from './components/MoveEntryDialog/MoveEntryDialog';
@@ -43,7 +44,7 @@ import { FileDetails } from './components/FileDetails/FileDetails';
 import { trailInLibrary } from './trailInLibrary';
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { LibraryEntry } from '@ValenceContracts/schemas/LibraryFiles';
-import type { FolderViewProps } from './FolderView.types';
+import type { FolderPlace, FolderViewProps } from './FolderView.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 
@@ -58,6 +59,9 @@ const NO_COLUMNS: readonly DataTableColumn<LibraryEntry>[] = [];
  * library's own folder cannot be renamed, moved or deleted here. Whatever changes, the libraries it
  * touched are scanned, so the catalogue follows the disk without a second gesture. A file Valence
  * has in its catalogue says so, since those are the ones a change is felt by.
+ *
+ * Each folder keeps how it was sorted and which page it was on, so stepping into a folder and back
+ * out finds the one left the way it was left, as a desktop file manager does.
  *
  * @param libraries - The libraries there are, for knowing which one a folder is in.
  * @param mayDelete - Whether the one looking may delete media, which decides whether Delete is offered.
@@ -106,6 +110,7 @@ const FolderView = ({
   const [isUploading, setIsUploading] = useState(false);
   const [leaving, setLeaving] = useState<LeaveOutTarget | null>(null);
   const [isOnlyOrphans, setIsOnlyOrphans] = useState(false);
+  const [places, setPlaces] = useState<ReadonlyMap<string, FolderPlace>>(new Map());
   const cache = useQueryClient();
 
   const asked = useQuery(adminQueries.libraryFolder(at));
@@ -132,6 +137,13 @@ const FolderView = ({
       : folder.path.slice(folder.libraryPath.length).replace(/^[\\/]+/, '');
 
   const chosen = rows.filter((entry) => chosenPaths.has(entry.path));
+  const placeKey = isSearching ? `search:${at ?? ''}` : (at ?? '');
+  const place = places.get(placeKey) ?? { sorting: null, page: 0 };
+  const keepPlace = (changed: Partial<FolderPlace>) => {
+    setPlaces((current) =>
+      new Map(current).set(placeKey, { ...(current.get(placeKey) ?? place), ...changed }),
+    );
+  };
 
   const show = useCallback((path: string | null) => {
     setTyped('');
@@ -397,12 +409,18 @@ const FolderView = ({
         id: 'size',
         header: say('common.size'),
         meta: { hidesOnPhones: true },
-        accessorFn: (entry) => entry.sizeBytes ?? -1,
-        cell: ({ row }) => (
-          <span className="whitespace-nowrap tabular-nums text-text-muted">
-            {row.original.sizeBytes === null ? '—' : formatBytes(row.original.sizeBytes)}
-          </span>
-        ),
+        accessorFn: (entry) =>
+          entry.isFolder
+            ? (cache.getQueryData(adminQueries.folderMeasure(entry.path).queryKey)?.sizeBytes ?? -1)
+            : (entry.sizeBytes ?? -1),
+        cell: ({ row }) =>
+          row.original.isFolder && isInLibrary ? (
+            <FolderSize path={row.original.path} />
+          ) : (
+            <span className="whitespace-nowrap tabular-nums text-text-muted">
+              {row.original.sizeBytes === null ? '—' : formatBytes(row.original.sizeBytes)}
+            </span>
+          ),
       },
       {
         id: 'modified',
@@ -487,8 +505,10 @@ const FolderView = ({
     [
       actionsOf,
       at,
+      cache,
       chosenPaths,
       hidesTitles,
+      isInLibrary,
       isSearching,
       leaveOutItemsFor,
       mayDelete,
@@ -678,6 +698,15 @@ const FolderView = ({
               }
               rows={rows}
               pageSize={50}
+              sorting={place.sorting}
+              onSortingChange={(sorting) => {
+                keepPlace({ sorting, page: 0 });
+              }}
+              sortsHeldRows
+              page={place.page}
+              onPageChange={(page) => {
+                keepPlace({ page });
+              }}
               getRowId={(entry) => entry.path}
               onChooseRow={(entry) => {
                 setChosenPaths(
@@ -697,6 +726,7 @@ const FolderView = ({
           </div>
 
           <FileDetails
+            kind={library?.kind ?? null}
             where={
               isSearching
                 ? null

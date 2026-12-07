@@ -4,6 +4,7 @@ import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
 import type { HeldSegment } from './HeldSegment';
 import type { MediaProbe } from '@ValenceServer/transcoder/TranscoderClient';
 import { saying } from '@ValenceI18n/saying';
+import { describeFailure } from '@ValenceServer/logging/describeFailure';
 
 type SegmentCandidate = {
   mediaId: string;
@@ -114,7 +115,7 @@ const resolveSegments = async (
       onProblem?.(
         provider.name,
         error instanceof Error
-          ? sayVerbatim(error.message)
+          ? sayVerbatim(describeFailure(error))
           : saying('server.segments.segmentProvider.detectionFailed'),
       );
 

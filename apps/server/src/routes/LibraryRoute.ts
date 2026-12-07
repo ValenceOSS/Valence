@@ -282,6 +282,37 @@ const ScanState = z
   })
   .openapi('ScanState');
 
+const readLibraryFilesAgainRoute = createRoute({
+  method: 'post',
+  path: '/api/libraries/{id}/read-again',
+  tags: ['Library'],
+  summary: 'Queue the files given, and the folders they are in, to be read again',
+  request: {
+    params: z.object({ id: z.string().uuid() }),
+    body: {
+      content: {
+        'application/json': {
+          schema: z.object({ paths: z.array(z.string().min(1).max(4096)).min(1).max(5000) }),
+        },
+      },
+    },
+  },
+  responses: {
+    202: {
+      description: 'The files were queued to be read again, or none of them is in the library',
+      content: { 'application/json': { schema: z.object({ jobId: z.string().nullable() }) } },
+    },
+    404: {
+      description: 'No such library',
+      content: { 'application/json': { schema: NotFound } },
+    },
+    403: {
+      description: 'Not an administrator',
+      content: { 'application/json': { schema: Forbidden } },
+    },
+  },
+});
+
 const scanLibraryRoute = createRoute({
   method: 'post',
   path: '/api/libraries/{id}/scan',
@@ -909,6 +940,7 @@ export {
   listItemsRoute,
   listFacetsRoute,
   getMediaRoute,
+  readLibraryFilesAgainRoute,
   scanLibraryRoute,
   scanStateRoute,
   resetLibraryRoute,

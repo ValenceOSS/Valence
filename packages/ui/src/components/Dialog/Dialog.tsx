@@ -72,9 +72,10 @@ const PANEL = [
 
 const EDGED = 'sm:p-2 sm:rounded-[calc(var(--radius-xl)+0.5625rem)]';
 
-const ROW = ['flex flex-col gap-3 overflow-y-auto', 'sm:flex-row sm:gap-0 sm:overflow-hidden'].join(
-  ' ',
-);
+const ROW = [
+  'flex flex-col gap-3 overflow-y-auto',
+  'sm:flex-row sm:gap-0 sm:overflow-visible',
+].join(' ');
 
 const BESIDE = [
   'flex min-h-0 shrink-0 flex-col overflow-hidden rounded-none',

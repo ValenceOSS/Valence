@@ -1,3 +1,8 @@
+import { splitArtists } from './splitArtists';
+import type { ArtistSeparators } from '@ValenceContracts/schemas/ArtistSeparators';
+import type { UnreadableExplainer } from '@ValenceServer/library/unreadable/UnreadableExplainer';
+import { reasonOfAudioFailure } from '@ValenceServer/library/unreadable/reasonOfAudioFailure';
+import { reportUnreadablePaths } from '@ValenceServer/library/unreadable/reportUnreadablePaths';
 import { underAnyOf } from '@ValenceServer/library/underAnyOf';
 import { partsOfCollaboration } from '@ValenceCore/functions/partsOfCollaboration';
 import { partsOfCredit } from '@ValenceCore/functions/partsOfCredit';
@@ -33,7 +38,7 @@ type StoredTrack = ScannedFile & {
 
 type ArtworkSource = { picture: TrackPicture } | { path: string } | { bytes: Uint8Array };
 
-type MusicFileSystem = {
+type MusicFileSystem = UnreadableExplainer & {
   listFiles: (root: string) => Promise<ScanFindings>;
   readTags: (path: string) => Promise<TrackTags | null>;
   readSidecarLyrics: (path: string) => Promise<string | null>;
@@ -114,6 +119,7 @@ type ScanMusicLibraryOptions = {
   artwork: MusicArtwork;
   force?: boolean;
   isPartial?: boolean;
+  splitsArtistsOn?: ArtistSeparators;
   onProblem?: (path: string, reason: Said) => void;
   onProgress?: (processed: number, total: number) => void;
   isCancelled?: () => boolean;
@@ -193,12 +199,15 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
     artwork,
     force = false,
     isPartial = false,
+    splitsArtistsOn = 'listed',
     onProblem,
     onProgress,
     isCancelled,
   } = options;
 
   const walked = await files.listFiles(root);
+
+  await reportUnreadablePaths(walked.unreadable, files.problemOfUnreadablePath, onProblem);
   const everything = walked.files;
   const found = everything.filter((file) => isAudioFile(file.path));
   const stored = new Map((await store.listStored(libraryId)).map((row) => [row.path, row]));
@@ -262,23 +271,31 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
     processed += 1;
     onProgress?.(processed, changed.length);
 
-    let read: { tags: TrackTags | null; why: string | null };
+    let read: { tags: TrackTags | null; error: Error | null };
 
     try {
-      read = { tags: await files.readTags(file.path), why: null };
+      read = { tags: await files.readTags(file.path), error: null };
     } catch (error) {
-      read = { tags: null, why: error instanceof Error ? error.message : String(error) };
+      read = { tags: null, error: error instanceof Error ? error : new Error(String(error)) };
     }
 
-    const { tags } = read;
+    const tags =
+      read.tags === null || splitsArtistsOn === 'listed'
+        ? read.tags
+        : {
+            ...read.tags,
+            artists: splitArtists(read.tags.artists, splitsArtistsOn),
+            albumArtists: splitArtists(read.tags.albumArtists, splitsArtistsOn),
+          };
 
     if (tags === null) {
       failed += 1;
       onProblem?.(
         file.path,
-        read.why === null
-          ? saying('server.music.couldNotReadTrack')
-          : saying('server.music.couldNotReadTrackBecause', { reason: read.why }),
+        (await files.accessProblemOf?.(file.path)) ??
+          (read.error === null
+            ? saying('server.music.couldNotReadTrack')
+            : reasonOfAudioFailure(file.path, read.error)),
       );
 
       continue;

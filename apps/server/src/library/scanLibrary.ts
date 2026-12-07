@@ -1,3 +1,5 @@
+import type { UnreadableExplainer } from '@ValenceServer/library/unreadable/UnreadableExplainer';
+import { reportUnreadablePaths } from '@ValenceServer/library/unreadable/reportUnreadablePaths';
 import { withExtraChoices } from './withExtraChoices';
 import { releaseVersionsOfGone } from '@ValenceServer/library/placement/releaseVersionsOfGone';
 import type { ExtraChoice } from './withExtraChoices';
@@ -10,19 +12,18 @@ import { underAnyOf } from '@ValenceServer/library/underAnyOf';
 import { joinedProbe } from '@ValenceServer/library/joinedProbe';
 import { discFolderOf } from '@ValenceServer/library/naming/discFolderOf';
 import { keepMainDiscStreams } from '@ValenceServer/library/placement/keepMainDiscStreams';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import { isMediaFile } from './isMediaFile';
 import { resolveMetadata } from './MetadataProvider';
 import { createFilenameMetadataProvider } from './createFilenameMetadataProvider';
 import { describeQuality } from './describeQuality';
+import { reasonOfProbeFailure } from './reasonOfProbeFailure';
 import { nameOfFile } from './nameOfFile';
 import { placeInLibrary } from './placement/placeInLibrary';
 import { readNfoIds } from './naming/readNfoIds';
 import { NOT_AN_EPISODE } from './placement/NOT_AN_EPISODE';
 import { NO_IDS } from './placement/NO_IDS';
 import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
 import type { Metadata, MetadataProvider } from './MetadataProvider';
 import type { EpisodeNumbering } from './EpisodeNumbering.types';
 import type { ExternalIds } from './naming/ExternalIds.types';
@@ -82,7 +83,7 @@ type MediaRow = {
   parts?: readonly FilePart[];
 };
 
-type MediaFileSystem = {
+type MediaFileSystem = UnreadableExplainer & {
   listFiles: (root: string) => Promise<ScanFindings>;
   readText?: (path: string) => Promise<string | null>;
 };
@@ -491,6 +492,8 @@ const scanLibrary = async ({
 }: ScanLibraryOptions): Promise<ScanResult> => {
   const isPartial = askedPartial || within !== root;
   const walked = await files.listFiles(within);
+
+  await reportUnreadablePaths(walked.unreadable, files.problemOfUnreadablePath, onProblem);
   const onDisk = keepMainDiscStreams(walked.files.filter((file) => isMediaFile(file.path)));
   const listedPaths = new Set(onDisk.map((file) => file.path));
   const isPlaceable = (path: string): boolean =>
@@ -550,12 +553,13 @@ const scanLibrary = async ({
     const read =
       isCancelled?.() === true
         ? undefined
-        : await readParts(transcoder, parts, listedByPath).catch((error) => {
+        : await readParts(transcoder, parts, listedByPath).catch(async (error) => {
             onProblem?.(
               first,
-              error instanceof Error
-                ? sayVerbatim(describeFailure(error))
-                : saying('server.library.scanLibrary.probeFailed'),
+              (await files.accessProblemOf?.(first)) ??
+                (error instanceof Error
+                  ? reasonOfProbeFailure(error)
+                  : saying('server.library.scanLibrary.probeFailed')),
             );
 
             return undefined;
@@ -910,9 +914,10 @@ const scanLibrary = async ({
       failedInARow += 1;
       onProblem?.(
         file.path,
-        error instanceof Error
-          ? sayVerbatim(describeFailure(error))
-          : saying('server.library.scanLibrary.probeFailed'),
+        (await files.accessProblemOf?.(file.path)) ??
+          (error instanceof Error
+            ? reasonOfProbeFailure(error)
+            : saying('server.library.scanLibrary.probeFailed')),
       );
 
       if (failedInARow >= GIVE_UP_AFTER && !(await isReachable(transcoder))) {

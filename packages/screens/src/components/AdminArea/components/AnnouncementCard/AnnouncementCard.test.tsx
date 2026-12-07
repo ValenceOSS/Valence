@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -37,12 +37,64 @@ describe('AnnouncementCard', () => {
     renderInAnAddress(<AnnouncementCard />);
 
     await user.type(screen.getByRole('textbox', { name: 'Message' }), 'Back at six');
-    await user.click(screen.getByRole('button', { name: 'An hour' }));
+    await user.click(screen.getByRole('button', { name: 'Shows for' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: 'For an hour' }));
     await user.click(screen.getByRole('button', { name: 'Post' }));
 
     const [draft] = vi.mocked(postAnnouncement).mock.calls[0] ?? [];
 
     expect(draft?.endsAt).not.toBeNull();
+  });
+
+  it('previews what is being written as everybody will see it, and counts it against the limit', async () => {
+    const user = userEvent.setup();
+
+    renderInAnAddress(<AnnouncementCard />);
+
+    const preview = screen.getByRole('region', { name: 'Preview' });
+
+    expect(
+      within(preview).getByText('Server restarting at 10pm').closest('.break-words'),
+    ).toHaveClass('text-text-muted');
+
+    await user.type(screen.getByRole('textbox', { name: 'Message' }), 'Back at six');
+
+    expect(within(preview).getByText('Back at six').closest('.break-words')).not.toHaveClass(
+      'text-text-muted',
+    );
+    expect(screen.getByText('11 of 500')).toBeInTheDocument();
+  });
+
+  it('formats what is chosen from the toolbar, as a word processor does', async () => {
+    const user = userEvent.setup();
+
+    renderInAnAddress(<AnnouncementCard />);
+
+    const box = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Message' });
+
+    await user.type(box, 'back soon');
+    box.setSelectionRange(5, 9);
+    await user.click(
+      within(screen.getByRole('toolbar', { name: 'Formatting' })).getByRole('button', {
+        name: 'Bold',
+      }),
+    );
+
+    expect(box).toHaveValue('back **soon**');
+  });
+
+  it('takes the same shortcut for bold that a word processor does', async () => {
+    const user = userEvent.setup();
+
+    renderInAnAddress(<AnnouncementCard />);
+
+    const box = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Message' });
+
+    await user.type(box, 'back soon');
+    box.setSelectionRange(0, 4);
+    await user.keyboard('{Control>}b{/Control}');
+
+    expect(box).toHaveValue('**back** soon');
   });
 
   it('will not post nothing', () => {
