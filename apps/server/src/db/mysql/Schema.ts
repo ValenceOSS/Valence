@@ -1,5 +1,6 @@
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
+import { AUDIOBOOK_MATCH_STATES } from '@ValenceContracts/schemas/AudiobookMatch';
 import { sql } from 'drizzle-orm';
 import {
   bigint,
@@ -1326,6 +1327,13 @@ const book = mysqlTable(
     seriesName: mediumtext('seriesName'),
     seriesPosition: float('seriesPosition'),
     narrators: jsonColumn('narrators'),
+    subtitle: mediumtext('subtitle'),
+    publisher: mediumtext('publisher'),
+    language: varchar('language', { length: 64 }),
+    keptFields: jsonColumn('keptFields'),
+    matchedChapters: jsonColumn('matchedChapters'),
+    matchState: varchar('matchState', { length: 16, enum: AUDIOBOOK_MATCH_STATES }),
+    isAbridged: boolean('isAbridged'),
     isCorrected: boolean('isCorrected').notNull().default(false),
     addedAt: momentNow('addedAt').notNull(),
     updatedAt: momentNow('updatedAt').notNull(),

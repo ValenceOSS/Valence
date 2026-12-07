@@ -4,9 +4,13 @@ import { useEffect, useState } from 'react';
 import { Play as PlayFilledIcon, Stop as StopFilledIcon } from '@keyline-icons/react/fill';
 import { useSample } from '@ValenceScreens/requests/useSample';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { bookQueries } from '@ValenceClient/query/bookQueries';
 import {
+  BookOpen as BookOpenIcon,
   ChevronDown as ChevronDownIcon,
   CircleX as CircleXIcon,
+  Headphones as HeadphonesIcon,
+  Layers as LayersIcon,
   ListVideo as ListVideoIcon,
   Plus as PlusIcon,
   Send as SendIcon,
@@ -53,7 +57,6 @@ import { ReleaseTypeChooser } from '@ValenceScreens/components/ReleaseTypeChoose
 import { SlidingList } from '@ValenceScreens/components/SlidingList/SlidingList';
 import { AlbumTracks } from '@ValenceScreens/components/AskableDialog/components/AlbumTracks/AlbumTracks';
 import { Checkbox } from '@ValenceUI/Checkbox';
-import { BookFormatChooser } from '@ValenceScreens/components/BookFormatChooser/BookFormatChooser';
 import { ChooseQualityDialog } from '@ValenceScreens/components/AskableDialog/components/ChooseQualityDialog/ChooseQualityDialog';
 import { SeasonChooser } from '@ValenceScreens/components/SeasonChooser/SeasonChooser';
 import { describeAskableFacts } from '@ValenceClient/requests/describeAskableFacts';
@@ -69,6 +72,7 @@ import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
 import { catalogueTrailerStreamUrl } from '@ValenceClient/requests/catalogueTrailerStreamUrl';
 import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { iconOfQuality } from '@ValenceScreens/library/iconOfQuality';
+import { BookAboutSections } from '@ValenceScreens/components/BookAboutSections/BookAboutSections';
 import { TitleHero } from '@ValenceScreens/components/TitleHero/TitleHero';
 import { TintedGround } from '@ValenceScreens/components/TintedGround/TintedGround';
 import { ArtworkCloseButton } from '@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton';
@@ -100,14 +104,37 @@ import type { DialogConfirmation } from '@ValenceUI/DialogFooter.types';
 import type { AskableDialogProps } from './AskableDialog.types';
 import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
 import { say } from '@ValenceI18n/say';
+import { sayCount } from '@ValenceI18n/sayCount';
 
 const FOLLOWED_EVERY_MS = 5000;
 
 type Choosing = { asked: MediaRequestAsk; onAsked: () => void };
 
+const BOOK_FORMAT_CHOICES: readonly {
+  id: string;
+  formats: readonly BookFormat[];
+  label: () => string;
+  icon: IconGlyph;
+}[] = [
+  { id: 'ebook', formats: ['ebook'], label: () => say('common.ebook'), icon: BookOpenIcon },
+  {
+    id: 'audiobook',
+    formats: ['audiobook'],
+    label: () => say('common.audiobook'),
+    icon: HeadphonesIcon,
+  },
+  {
+    id: 'both',
+    formats: ['ebook', 'audiobook'],
+    label: () => say('screens.bookDialog.ebookAndAudiobook'),
+    icon: LayersIcon,
+  },
+];
 /**
  * The page of a film, series, artist or album that can be asked for, opened from anywhere its
- * address names it: its artwork, what it is, who is in it, and where it stands — in the library
+ * address names it: its artwork — a book's cover shown beside its title, as its own page shows it —
+ * what it is, a book's told as Audible or Hardcover tell it where they know it, who is in it, and
+ * where it stands — in the library
  * already, or on a linked server, where it opens that title's own page instead, as if it were here;
  * somewhere along being fetched; or there to be asked for, with
  * the seasons of a series or the kinds of an artist's releases to choose. A film that is not in the
@@ -125,6 +152,8 @@ type Choosing = { asked: MediaRequestAsk; onAsked: () => void };
  *   held whole locked, and only what is missing is fetched.
  * @param onOpenPerson - Told whose page to open from its cast, and the part they played, where
  *   opening one is offered.
+ * @param onAsk - Told to ask about another book instead, from a book's rows of others, and left
+ *   out where those rows show only what the library holds.
  * @param onBack - Told to go back to whatever opened this, offered in place of closing it.
  * @param backLabel - What going back is called.
  */
@@ -134,6 +163,7 @@ const AskableDialog = ({
   onOpen,
   onPlay,
   onOpenPerson,
+  onAsk,
   onBack,
   backLabel,
 }: AskableDialogProps) => {
@@ -150,8 +180,7 @@ const AskableDialog = ({
   const [addsFollowing, setAddsFollowing] = useState(false);
   const [releaseTypes, setReleaseTypes] = useState<ReleaseType[]>([...DEFAULT_RELEASE_TYPES]);
   const offeredFormats = useRequestableBookFormats();
-  const [chosenFormats, setBookFormats] = useState<BookFormat[] | null>(null);
-  const bookFormats = chosenFormats ?? firstBookFormatsOf(offeredFormats);
+  const bookFormats = firstBookFormatsOf(offeredFormats);
   const [isWholeSeries, setIsWholeSeries] = useState(false);
   const [isAsking, setIsAsking] = useState(false);
   const [askingElsewhere, setAskingElsewhere] = useState<string | null>(null);
@@ -160,6 +189,21 @@ const AskableDialog = ({
   const [problem, setProblem] = useState<string | null>(null);
   const [unlettered, setUnlettered] = useState<string | null>(null);
   const title = found.data ?? null;
+  const told = useQuery(
+    bookQueries.details(
+      title === null || title.kind !== 'book'
+        ? null
+        : {
+            title: title.title,
+            author: title.authors[0] ?? title.subtitle ?? null,
+            isHeard: false,
+          },
+    ),
+  ).data;
+  const isToldBetter = told !== undefined && told !== null && told.source !== 'openlibrary';
+  const overview =
+    isToldBetter && told.overview !== null ? told.overview : (title?.overview ?? null);
+  const genres = isToldBetter && told.subjects.length > 0 ? told.subjects : (title?.genres ?? []);
   const heldKind = title?.kind ?? null;
   const isMore = named?.isMore === true;
   const heldId =
@@ -191,7 +235,10 @@ const AskableDialog = ({
   const [choosing, setChoosing] = useState<Choosing | null>(null);
   const [isWatchingTrailer, setIsWatchingTrailer] = useState(false);
   const trailerKey = title?.trailerKey ?? null;
-  const tint = useArtworkTint(title?.backdropUrl ?? null);
+  const tint = useArtworkTint(
+    title?.backdropUrl ??
+      (title?.kind === 'book' || title?.kind === 'bookSeries' ? title.posterUrl : null),
+  );
   const mayStream = useMayStream();
   const isStreamable =
     mayStream &&
@@ -218,6 +265,12 @@ const AskableDialog = ({
     ),
   );
   const choices = offered.data?.forcedId === null ? offered.data.choices : [];
+  const formatChoices =
+    title?.kind === 'book'
+      ? BOOK_FORMAT_CHOICES.filter((choice) =>
+          choice.formats.every((format) => offeredFormats.includes(format)),
+        )
+      : [];
   const mayCancel =
     request !== null &&
     isAskedByMe(request, asMe) &&
@@ -447,6 +500,26 @@ const AskableDialog = ({
             onChoose: () => {
               ask(askingFor(title, seasons, releaseTypes, followsNew, bookFormats, isWholeSeries));
             },
+            ...(formatChoices.length > 1
+              ? {
+                  choices: formatChoices.map((choice) => ({
+                    id: choice.id,
+                    label: choice.label(),
+                    onChoose: () => {
+                      ask(
+                        askingFor(
+                          title,
+                          seasons,
+                          releaseTypes,
+                          followsNew,
+                          [...choice.formats],
+                          isWholeSeries,
+                        ),
+                      );
+                    },
+                  })),
+                }
+              : {}),
           },
         ]
       : []),
@@ -592,6 +665,15 @@ const AskableDialog = ({
                           className="w-full"
                         />
                       </DialogHeadlinePart>
+                    ) : (title.kind === 'book' || title.kind === 'bookSeries') &&
+                      title.posterUrl !== null ? (
+                      <DialogHeadlinePart className="hidden w-32 sm:flex">
+                        <img
+                          src={title.posterUrl}
+                          alt=""
+                          className="aspect-[2/3] w-full rounded-lg object-cover shadow-2xl"
+                        />
+                      </DialogHeadlinePart>
                     ) : null}
 
                     <div className="flex min-w-0 flex-col gap-2">
@@ -649,7 +731,7 @@ const AskableDialog = ({
                         <div className="w-full md:w-[21rem]">
                           {!isStreamable &&
                           mainAsk !== null &&
-                          choices.length > 1 &&
+                          (choices.length > 1 || formatChoices.length > 1) &&
                           mainAction.isDisabled !== true &&
                           !isAsking ? (
                             <ActionMenu
@@ -664,20 +746,42 @@ const AskableDialog = ({
                                 </>
                               }
                               groups={[
-                                {
-                                  name: say('common.quality'),
-                                  items: choices.map((choice) => ({
-                                    id: choice.id,
-                                    label: choice.name,
-                                    icon: <Icon of={iconOfQuality(choice.name)} size={18} />,
-                                    onChoose: () => {
-                                      send(
-                                        { ...mainAsk.asked, profileId: choice.id },
-                                        mainAsk.onAsked,
-                                      );
+                                formatChoices.length > 1
+                                  ? {
+                                      name: say('screens.adminArea.profileEditor.formats'),
+                                      items: formatChoices.map((choice) => ({
+                                        id: choice.id,
+                                        label: choice.label(),
+                                        icon: <Icon of={choice.icon} size={18} />,
+                                        onChoose: () => {
+                                          send(
+                                            askingFor(
+                                              title,
+                                              seasons,
+                                              releaseTypes,
+                                              followsNew,
+                                              [...choice.formats],
+                                              isWholeSeries,
+                                            ),
+                                            mainAsk.onAsked,
+                                          );
+                                        },
+                                      })),
+                                    }
+                                  : {
+                                      name: say('common.quality'),
+                                      items: choices.map((choice) => ({
+                                        id: choice.id,
+                                        label: choice.name,
+                                        icon: <Icon of={iconOfQuality(choice.name)} size={18} />,
+                                        onChoose: () => {
+                                          send(
+                                            { ...mainAsk.asked, profileId: choice.id },
+                                            mainAsk.onAsked,
+                                          );
+                                        },
+                                      })),
                                     },
-                                  })),
-                                },
                               ]}
                             />
                           ) : (
@@ -725,9 +829,14 @@ const AskableDialog = ({
                     <span className="text-base text-text-muted">
                       {[
                         title.rating === null || title.rating === undefined
-                          ? null
+                          ? told?.rating === null || told?.rating === undefined
+                            ? null
+                            : `★ ${told.rating.average.toFixed(1)}`
                           : `★ ${title.rating.toFixed(1)}`,
                         describeAskableFacts({ ...title, genres: [] }),
+                        told?.pages === null || told?.pages === undefined
+                          ? null
+                          : sayCount('common.count.pages', told.pages),
                       ]
                         .filter((fact) => fact !== null && fact !== '')
                         .join(' · ')}
@@ -754,13 +863,13 @@ const AskableDialog = ({
                     </DialogHeadlinePart>
                   )}
 
-                  {title.overview === null ? null : (
+                  {overview === null ? null : (
                     <DialogHeadlinePart>
                       <ReadMore
                         lines={5}
                         className="max-w-[65ch] whitespace-pre-line text-base leading-relaxed text-text"
                       >
-                        {title.overview}
+                        {overview}
                       </ReadMore>
                     </DialogHeadlinePart>
                   )}
@@ -779,10 +888,43 @@ const AskableDialog = ({
                     </p>
                   )}
 
-                  {title.genres.length === 0 ? null : (
+                  {genres.length === 0 ? null : (
                     <p>
                       <span className="text-text-muted">{say('common.genres')}: </span>
-                      <span className="text-text">{title.genres.join(', ')}</span>
+                      <span className="text-text">{genres.join(', ')}</span>
+                    </p>
+                  )}
+
+                  {told?.publishers[0] === undefined ? null : (
+                    <p>
+                      <span className="text-text-muted">
+                        {say('screens.bookDialog.publisher')}:{' '}
+                      </span>
+                      <span className="text-text">{told.publishers[0]}</span>
+                    </p>
+                  )}
+
+                  {told?.languages[0] === undefined ? null : (
+                    <p>
+                      <span className="text-text-muted">{say('common.language')}: </span>
+                      <span className="text-text">{told.languages[0]}</span>
+                    </p>
+                  )}
+
+                  {told?.rating === null || told?.rating === undefined ? null : (
+                    <p>
+                      <span className="text-text-muted">
+                        {say('screens.bookDialog.readersRating')}:{' '}
+                      </span>
+                      <span className="text-text">
+                        {say('screens.bookDialog.ratingOutOfFive', {
+                          rating: told.rating.average.toFixed(1),
+                        })}
+                      </span>
+                      <span className="text-text-muted">
+                        {' · '}
+                        {sayCount('screens.bookDialog.count.ratings', told.rating.count)}
+                      </span>
                     </p>
                   )}
                 </DialogHeadlinePart>
@@ -821,23 +963,16 @@ const AskableDialog = ({
                   <DialogSection>
                     <ReleaseTypeChooser value={releaseTypes} onChange={setReleaseTypes} />
                   </DialogSection>
-                ) : title.kind === 'book' ? (
+                ) : title.kind === 'book' && title.series !== null && title.series !== undefined ? (
                   <DialogSection>
-                    <BookFormatChooser
-                      value={bookFormats}
-                      onChange={setBookFormats}
-                      offered={offeredFormats}
+                    <Checkbox
+                      label={say('screens.askableDialog.everyBookInSeries', {
+                        series: title.series.name,
+                      })}
+                      description={say('screens.askableDialog.andItsNewBooks')}
+                      checked={isWholeSeries}
+                      onCheckedChange={setIsWholeSeries}
                     />
-                    {title.series === null || title.series === undefined ? null : (
-                      <Checkbox
-                        label={say('screens.askableDialog.everyBookInSeries', {
-                          series: title.series.name,
-                        })}
-                        description={say('screens.askableDialog.andItsNewBooks')}
-                        checked={isWholeSeries}
-                        onCheckedChange={setIsWholeSeries}
-                      />
-                    )}
                   </DialogSection>
                 ) : null}
 
@@ -939,6 +1074,24 @@ const AskableDialog = ({
                           })}
                     />
                   </DialogSection>
+                )}
+
+                {told === undefined || told === null || title.kind !== 'book' ? null : (
+                  <BookAboutSections
+                    known={told}
+                    author={title.authors[0] ?? title.subtitle}
+                    onOpenBook={(bookId) => {
+                      onOpen('book', bookId);
+                    }}
+                    {...(onAsk === undefined
+                      ? {}
+                      : {
+                          onAsk: (another: string) => {
+                            setIsWholeSeries(false);
+                            onAsk(another);
+                          },
+                        })}
+                  />
                 )}
               </DialogSections>
             </DialogArrival>

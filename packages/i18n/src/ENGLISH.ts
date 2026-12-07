@@ -2282,6 +2282,7 @@ const ENGLISH = {
     'Only a collection you made for yourself is shared; the server’s are seen by everybody already.',
   'error.collections.thatCollectionHasNoArtworkOf': 'That collection has no artwork of its own.',
   'error.collections.thatEntryIsNotInThatCollection': 'That item isn’t in that collection.',
+  'error.common.nameABookOrATitle': 'Name a book, by its id or by its title.',
   'error.common.nobodyIsSignedIn': 'You’re not signed in.',
   'error.common.noFrameThere': 'No frame at that position.',
   'error.common.noSuchAlbum': 'No such album.',
@@ -4225,6 +4226,50 @@ const ENGLISH = {
     'Couldn’t search the indexers. Try again.',
   'screens.adminArea.askForMediaDialog.youPickFromWhatTheIndexers':
     'You choose a release from your indexers before anything is downloaded.{LATER_PICKS}',
+  'screens.adminArea.audiobookMatchDialog.aboutAsLongAsYours': 'Same length',
+  'screens.adminArea.audiobookMatchDialog.abridged': 'Abridged',
+  'screens.adminArea.audiobookMatchDialog.allSources': 'All sources',
+  'screens.adminArea.audiobookMatchDialog.allSourcesAbout':
+    'Every catalogue set up, each result saying which one it came from.',
+  'screens.adminArea.audiobookMatchDialog.audible': 'Audible',
+  'screens.adminArea.audiobookMatchDialog.audibleAbout':
+    'Audiobooks as Audible sells them, with narrators, lengths and chapter names.',
+  'screens.adminArea.audiobookMatchDialog.authors': 'Authors',
+  'screens.adminArea.audiobookMatchDialog.backToTheList': 'Back to the list',
+  'screens.adminArea.audiobookMatchDialog.chooseTheRecording':
+    'Choose the recording you have, then the details to take from it.',
+  'screens.adminArea.audiobookMatchDialog.count.matchAudiobooks.one': 'Match {count} audiobook',
+  'screens.adminArea.audiobookMatchDialog.count.matchAudiobooks.other': 'Match {count} audiobooks',
+  'screens.adminArea.audiobookMatchDialog.count.notFound.one': 'Not found {count}',
+  'screens.adminArea.audiobookMatchDialog.count.notFound.other': 'Not found {count}',
+  'screens.adminArea.audiobookMatchDialog.cover': 'Cover',
+  'screens.adminArea.audiobookMatchDialog.coverFromName': 'Cover from {name}',
+  'screens.adminArea.audiobookMatchDialog.hardcoverAbout':
+    "A readers' catalogue of books and their audiobook editions.",
+  'screens.adminArea.audiobookMatchDialog.hardcoverNeedsAKey':
+    'Needs a Hardcover key, set in Settings › Online services.',
+  'screens.adminArea.audiobookMatchDialog.howItDecides':
+    'Each is matched only where one recording clearly fits it. The rest are left for you to look at.',
+  'screens.adminArea.audiobookMatchDialog.keepTheCurrentCover': 'Keep the current cover',
+  'screens.adminArea.audiobookMatchDialog.lengthLonger': '{length} longer',
+  'screens.adminArea.audiobookMatchDialog.lengthShorter': '{length} shorter',
+  'screens.adminArea.audiobookMatchDialog.matchByHand': 'Match…',
+  'screens.adminArea.audiobookMatchDialog.narrators': 'Narrators',
+  'screens.adminArea.audiobookMatchDialog.noRecordings':
+    'No recordings found. Try fewer words, or paste an Audible link.',
+  'screens.adminArea.audiobookMatchDialog.nothingForThisOne':
+    'Nothing was found for this one. Search for it, or skip it for now.',
+  'screens.adminArea.audiobookMatchDialog.readByNames': 'Read by {names}',
+  'screens.adminArea.audiobookMatchDialog.reviewDetail':
+    'Choose the recording each one is, or skip it for now.',
+  'screens.adminArea.audiobookMatchDialog.searchByHand': 'Search…',
+  'screens.adminArea.audiobookMatchDialog.searchingEverySource': 'Searching every source',
+  'screens.adminArea.audiobookMatchDialog.searchWords': 'Title, author, narrator, ASIN or link',
+  'screens.adminArea.audiobookMatchDialog.subtitle': 'Subtitle',
+  'screens.adminArea.audiobookMatchDialog.thisRecording': 'This recording',
+  'screens.adminArea.audiobookMatchDialog.whereToLook': 'Where to look',
+  'screens.adminArea.audiobookMatchDialog.whichRecording': 'Which recording is it?',
+  'screens.adminArea.audiobookMatchDialog.yourFilesLast': 'Your files last {length}',
   'screens.adminArea.auditPanel.aboutTheAuditLog': 'About the audit log',
   'screens.adminArea.auditPanel.action': 'Action',
   'screens.adminArea.auditPanel.addressSameMachine': '{address} · same machine',
@@ -5747,8 +5792,12 @@ const ENGLISH = {
   'screens.adminArea.mediaPanel.count.edited.other': 'Edited {count}',
   'screens.adminArea.mediaPanel.count.editsWithoutATitle.one': '{count} edit without a title',
   'screens.adminArea.mediaPanel.count.editsWithoutATitle.other': '{count} edits without a title',
+  'screens.adminArea.mediaPanel.count.matched.one': 'Matched {count}',
+  'screens.adminArea.mediaPanel.count.matched.other': 'Matched {count}',
   'screens.adminArea.mediaPanel.count.nameToFix.one': '{name} ({count} to fix)',
   'screens.adminArea.mediaPanel.count.nameToFix.other': '{name} ({count} to fix)',
+  'screens.adminArea.mediaPanel.count.needsALook.one': 'Needs a look {count}',
+  'screens.adminArea.mediaPanel.count.needsALook.other': 'Needs a look {count}',
   'screens.adminArea.mediaPanel.count.noCover.one': 'No cover {count}',
   'screens.adminArea.mediaPanel.count.noCover.other': 'No cover {count}',
   'screens.adminArea.mediaPanel.count.rebuildThePreviewsOfTitles.one':
@@ -7765,6 +7814,8 @@ const ENGLISH = {
   'screens.bookDialog.count.wantToRead.other': '{count} want to read it',
   'screens.bookDialog.ebookAndAudiobook': 'Ebook and audiobook',
   'screens.bookDialog.firstPublished': 'First published',
+  'screens.bookDialog.fromAudible': 'Details from Audible',
+  'screens.bookDialog.fromHardcover': 'Details from Hardcover',
   'screens.bookDialog.fromOpenLibrary': 'Details from Open Library',
   'screens.bookDialog.howFarThrough': 'Reading progress',
   'screens.bookDialog.keep': 'Add to favourites',
@@ -7777,6 +7828,7 @@ const ENGLISH = {
   'screens.bookDialog.readersRating': "Readers' rating",
   'screens.bookDialog.stopKeeping': 'Remove from favourites',
   'screens.bookDialog.subjects': 'Subjects',
+  'screens.bookDialog.unabridged': 'Unabridged',
   'screens.bookFormatChooser.eachIsSearchedForOnItsOwn':
     'Each is searched for and downloaded on its own. Tick both to get the ebook and the audiobook.',
   'screens.bookFormatChooser.whichFormats': 'Which formats',

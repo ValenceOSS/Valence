@@ -77,6 +77,26 @@ describe('ShelfTable', () => {
     expect(onOpenFolder).toHaveBeenCalledWith('/media/music/Joni Mitchell/Blue');
   });
 
+  it('marks whether each audiobook is matched, needs a look or is unmatched', () => {
+    render(
+      <ShelfTable
+        label="Books"
+        items={[
+          album({ id: 'a', name: 'One', match: 'matched' }),
+          album({ id: 'b', name: 'Two', match: 'review' }),
+          album({ id: 'c', name: 'Three', match: 'unmatched' }),
+          album({ id: 'd', name: 'Four' }),
+        ]}
+        toolbar={null}
+        emptyMessage="None."
+      />,
+    );
+
+    expect(screen.getByText('Matched')).toBeInTheDocument();
+    expect(screen.getByText('Needs a look')).toBeInTheDocument();
+    expect(screen.getByText('Unmatched')).toBeInTheDocument();
+  });
+
   it('says so when there is nothing on the shelf', () => {
     render(<ShelfTable label="Music" items={[]} toolbar={null} emptyMessage="Nothing yet." />);
 

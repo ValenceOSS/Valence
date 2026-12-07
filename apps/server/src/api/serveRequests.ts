@@ -105,6 +105,7 @@ import type { HandOffDownload } from '@ValenceContracts/schemas/ArrApp';
 import type { RequestsAnswer, RequestsClient } from '@ValenceServer/requests/createRequestsClient';
 import { ReleaseDownloadRequestSchema } from '@ValenceContracts/schemas/Indexer';
 import { readSessionOnce } from '@ValenceServer/auth/readSessionOnce';
+import { bookDetailsRoute } from '@ValenceServer/routes/BookDetailsRoute';
 import type { MediaRequest, MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
 import { isAskedBy } from '@ValenceContracts/functions/isAskedBy';
@@ -192,6 +193,8 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     askerOf,
     householdNameFor,
     recordAudit,
+    books,
+    bookDetails,
   } = context;
 
   /**
@@ -791,6 +794,48 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       await discovery.genres(context.req.valid('query').kind === 'film' ? 'movie' : 'tv'),
       200,
     );
+  });
+
+  app.openapi(bookDetailsRoute, async (context) => {
+    if ((await readSessionOnce(auth, context.req.raw.headers)) === null) {
+      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+    }
+
+    const query = context.req.valid('query');
+    const subject =
+      query.bookId === undefined || books === undefined
+        ? null
+        : await books.readMatchSubject(query.bookId);
+    const title = subject?.book.title ?? query.title;
+
+    if (title === undefined) {
+      return context.json(refuse('error.common.nameABookOrATitle'), 400);
+    }
+
+    const found = await bookDetails({
+      title,
+      author: subject?.book.authors?.[0] ?? query.author ?? null,
+      asin: subject?.asin ?? null,
+      isHeard:
+        subject === null
+          ? query.heard === 'true'
+          : subject.book.layout === 'audio' || subject.book.hasAudio === true,
+    });
+
+    if (found === null) {
+      return context.json(null, 200);
+    }
+
+    const [requested, lookup] = await Promise.all([
+      everyRequest(),
+      lookupFor(context.req.raw.headers),
+    ]);
+    const [byAuthor, alike] = await Promise.all([
+      standTitles(found.byAuthor, lookup, requested),
+      standTitles(found.alike, lookup, requested),
+    ]);
+
+    return context.json({ ...found, byAuthor, alike }, 200);
   });
 
   app.openapi(bookAboutRoute, async (context) => {

@@ -10,8 +10,17 @@ import type { SwitchListProps } from './SwitchList.types';
  * @param isOn - Whether one is on.
  * @param isLocked - Whether one cannot be switched, where it must stay as it is.
  * @param onToggle - Told which was switched.
+ * @param endOf - What stands in place of one's switch, where something does, such as how a task
+ *   run on it went.
  */
-const SwitchList = ({ label, items, isOn, isLocked = () => false, onToggle }: SwitchListProps) => (
+const SwitchList = ({
+  label,
+  items,
+  isOn,
+  isLocked = () => false,
+  onToggle,
+  endOf = () => null,
+}: SwitchListProps) => (
   <ul
     aria-label={label}
     className="valence-well my-3 flex flex-col divide-y divide-[var(--surface-line)] rounded-xl"
@@ -25,15 +34,17 @@ const SwitchList = ({ label, items, isOn, isLocked = () => false, onToggle }: Sw
             <span className="truncate text-xs text-text-muted tabular-nums">{item.detail}</span>
           )}
         </span>
-        <Switch
-          label={item.name}
-          isLabelHidden
-          isOn={isOn(item.id)}
-          disabled={isLocked(item.id)}
-          onToggle={() => {
-            onToggle(item.id);
-          }}
-        />
+        {endOf(item.id) ?? (
+          <Switch
+            label={item.name}
+            isLabelHidden
+            isOn={isOn(item.id)}
+            disabled={isLocked(item.id)}
+            onToggle={() => {
+              onToggle(item.id);
+            }}
+          />
+        )}
       </li>
     ))}
   </ul>

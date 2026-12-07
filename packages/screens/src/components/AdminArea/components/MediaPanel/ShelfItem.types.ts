@@ -16,6 +16,7 @@ type ShelfItem = {
   children?: ShelfItem[];
   childrenAre?: 'files' | 'tracks';
   number?: string;
+  match?: 'matched' | 'review' | 'unmatched';
 };
 
 export type { ShelfItem };

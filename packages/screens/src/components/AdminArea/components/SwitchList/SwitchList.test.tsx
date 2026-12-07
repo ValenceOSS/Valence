@@ -37,6 +37,22 @@ describe('SwitchList', () => {
     expect(onToggle).toHaveBeenCalledWith('b');
   });
 
+  it('shows what stands in place of a switch, where something does', () => {
+    render(
+      <SwitchList
+        label="Roles"
+        items={ITEMS}
+        isOn={() => true}
+        onToggle={vi.fn()}
+        endOf={(id) => (id === 'a' ? <span>Done already</span> : null)}
+      />,
+    );
+
+    expect(screen.getByText('Done already')).toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'Admins' })).not.toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'Family' })).toBeInTheDocument();
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(SwitchList.displayName).toBe('SwitchList');
   });

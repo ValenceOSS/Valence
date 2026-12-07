@@ -3,8 +3,7 @@ import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
 import { useQuery } from '@tanstack/react-query';
 import { chapterProgress } from '@ValenceClient/books/chapterProgress';
 import { ChapterList } from './components/ChapterList/ChapterList';
-import { AuthorAbout } from './components/AuthorAbout/AuthorAbout';
-import { CatalogueBookRow } from './components/CatalogueBookRow/CatalogueBookRow';
+import { BookAboutSections } from '@ValenceScreens/components/BookAboutSections/BookAboutSections';
 import {
   BookOpen as BookOpenIcon,
   Headphones as HeadphonesIcon,
@@ -24,7 +23,6 @@ import { Skeleton } from '@ValenceUI/Skeleton';
 import { useHasScrolledPast } from '@ValenceUI/useHasScrolledPast';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { RatingPanel } from '@ValenceScreens/components/RatingPanel/RatingPanel';
 import { describeReadingPlace } from '@ValenceClient/books/describeReadingPlace';
 import { readingFractionOf } from '@ValenceClient/books/readingFractionOf';
@@ -43,6 +41,7 @@ import { RoundActions } from '@ValenceScreens/components/RoundActions/RoundActio
 import { useArtworkTint } from '@ValenceScreens/library/useArtworkTint';
 import { useAudiobookDownloadAction } from '@ValenceScreens/downloads/useAudiobookDownloadAction';
 import { PluginPanels } from '@ValenceScreens/components/PluginPanels/PluginPanels';
+import { describeLength } from '@ValenceClient/books/describeLength';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type { ActionBarAction } from '@ValenceUI/ActionBar.types';
 import type { BookDialogProps } from './BookDialog.types';
@@ -71,8 +70,8 @@ const kindOf = (book: Book): string =>
 /**
  * Everything a book can do and everything known of it, laid out as a film's is: its cover large over
  * a wash of its own colours, with the way to read it — carrying on from where the reader left off —
- * and what else can be done with it beside; then what it is about, the facts of it as Open Library
- * has them — when it was first published, how long it is, who published it and how its readers
+ * and what else can be done with it beside; then what it is about, the facts of it as Audible or
+ * Hardcover have them, or Open Library where neither does, saying which — when it was first published, how long it is, who published it and how its readers
  * rated it — and what the household made of it; its chapters; who wrote it; and the books by them
  * and the books like it, each opening its own dialog where the library holds it or the dialog that
  * asks for it where it does not.
@@ -109,11 +108,14 @@ const BookDialog = ({
   const reading = useQuery({ ...bookQueries.reading(), enabled: bookId !== null });
   const book = asked.data?.book ?? null;
   const author = book?.authors?.[0] ?? null;
-  const about = useQuery(requestsQueries.bookAbout(book?.title ?? null, author, bookId !== null));
+  const about = useQuery(bookQueries.details(bookId === null ? null : { bookId }));
   const known = about.data ?? null;
   const cover = book?.hasCover === true ? bookCoverUrl(book.id) : null;
   const tint = useArtworkTint(cover);
   const progress = useQuery({ ...bookQueries.progress(bookId ?? ''), enabled: bookId !== null });
+  const heardSeconds = (asked.data?.chapters ?? [])
+    .filter((chapter) => isAudiobookFormat(chapter.format))
+    .reduce((sum, chapter) => sum + (chapter.durationSeconds ?? 0), 0);
   const readable = useMemo(
     () => (asked.data?.chapters ?? []).filter((chapter) => !isAudiobookFormat(chapter.format)),
     [asked.data],
@@ -187,7 +189,13 @@ const BookDialog = ({
       ? []
       : [
           kindOf(book),
+          book.isAbridged === true
+            ? say('screens.adminArea.audiobookMatchDialog.abridged')
+            : book.isAbridged === false
+              ? say('screens.bookDialog.unabridged')
+              : null,
           year === null ? null : year.toString(),
+          heardSeconds === 0 ? null : describeLength(heardSeconds),
           known?.pages === null || known?.pages === undefined
             ? null
             : sayCount('common.count.pages', known.pages),
@@ -323,9 +331,23 @@ const BookDialog = ({
                         {book.title}
                       </DialogHeadlinePart>
 
+                      {book.subtitle === null || book.subtitle === undefined ? null : (
+                        <DialogHeadlinePart as="span" className="text-lg text-on-scrim/85">
+                          {book.subtitle}
+                        </DialogHeadlinePart>
+                      )}
+
                       {book.authors === null || book.authors.length === 0 ? null : (
                         <DialogHeadlinePart as="span" className="text-base text-on-scrim/85">
                           {book.authors.join(', ')}
+                        </DialogHeadlinePart>
+                      )}
+
+                      {book.narrators === null ||
+                      book.narrators === undefined ||
+                      book.narrators.length === 0 ? null : (
+                        <DialogHeadlinePart as="span" className="text-sm text-on-scrim/75">
+                          {say('common.readByName', { name: book.narrators.join(', ') })}
                         </DialogHeadlinePart>
                       )}
                     </div>
@@ -409,12 +431,19 @@ const BookDialog = ({
                     </p>
                   )}
 
-                  {known === null || known.publishers.length === 0 ? null : (
+                  {(book.publisher ?? known?.publishers[0] ?? null) === null ? null : (
                     <p>
                       <span className="text-text-muted">
                         {say('screens.bookDialog.publisher')}:{' '}
                       </span>
-                      <span className="text-text">{known.publishers[0]}</span>
+                      <span className="text-text">{book.publisher ?? known?.publishers[0]}</span>
+                    </p>
+                  )}
+
+                  {book.language === null || book.language === undefined ? null : (
+                    <p>
+                      <span className="text-text-muted">{say('common.language')}: </span>
+                      <span className="text-text">{book.language}</span>
                     </p>
                   )}
 
@@ -469,35 +498,13 @@ const BookDialog = ({
                   </DialogSection>
                 )}
 
-                {known === null || known.author === null ? null : (
-                  <AuthorAbout author={known.author} />
-                )}
-
                 {known === null ? null : (
-                  <CatalogueBookRow
-                    heading={say('screens.bookDialog.moreByName', {
-                      name: known.author?.name ?? author ?? '',
-                    })}
-                    titles={known.byAuthor}
+                  <BookAboutSections
+                    known={known}
+                    author={author}
                     onOpenBook={onOpenBook}
                     {...(onAsk === undefined ? {} : { onAsk })}
                   />
-                )}
-
-                {known === null ? null : (
-                  <CatalogueBookRow
-                    heading={say('screens.bookDialog.booksLikeThis')}
-                    titles={known.alike}
-                    isByOthers
-                    onOpenBook={onOpenBook}
-                    {...(onAsk === undefined ? {} : { onAsk })}
-                  />
-                )}
-
-                {known === null ? null : (
-                  <p className="text-xs text-text-muted">
-                    {say('screens.bookDialog.fromOpenLibrary')}
-                  </p>
                 )}
               </DialogSections>
             </DialogArrival>

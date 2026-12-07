@@ -43,6 +43,12 @@ describe('BookSchema', () => {
     expect(BookSchema.safeParse({ ...A_BOOK, title: '' }).success).toBe(false);
   });
 
+  it('reads a match state or source it does not know as none, so an older app still reads the book', () => {
+    expect(
+      BookSchema.parse({ ...A_BOOK, match: { state: 'pending', source: 'storygraph' } }).match,
+    ).toEqual({ state: null, source: null });
+  });
+
   it('refuses a layout it has no reader for', () => {
     expect(BookSchema.safeParse({ ...A_BOOK, layout: 'scroll' }).success).toBe(false);
   });

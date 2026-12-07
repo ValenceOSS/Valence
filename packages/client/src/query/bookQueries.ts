@@ -1,5 +1,7 @@
 import { fetchAudiobookDiscovery } from '@ValenceClient/books/fetchAudiobookDiscovery';
 import { fetchAudiobookPreferences } from '@ValenceClient/books/fetchAudiobookPreferences';
+import { fetchBookDetails } from '@ValenceClient/books/fetchBookDetails';
+import type { BookDetailsAsk } from '@ValenceClient/books/fetchBookDetails';
 import { queryOptions } from '@tanstack/react-query';
 import {
   fetchBook,
@@ -171,8 +173,25 @@ const discoverPreferences = () =>
     queryFn: fetchAudiobookPreferences,
   });
 
+/**
+ * What is known of a book — its author, rating and the books like it — kept an hour, since it
+ * changes slowly.
+ *
+ * @param ask - The book, by its id or its title.
+ * @param isEnabled - Whether to ask at all.
+ * @returns The query.
+ */
+const details = (ask: BookDetailsAsk | null, isEnabled = true) =>
+  queryOptions({
+    queryKey: [...BOOKS, 'details', ask],
+    queryFn: () => (ask === null ? Promise.resolve(null) : fetchBookDetails(ask)),
+    enabled: ask !== null && isEnabled,
+    staleTime: 3_600_000,
+  });
+
 const bookQueries = {
   inLibrary,
+  details,
   one,
   progress,
   bookmarks,

@@ -13,6 +13,7 @@ type SwitchListProps = {
   isOn: (id: string) => boolean;
   isLocked?: (id: string) => boolean;
   onToggle: (id: string) => void;
+  endOf?: (id: string) => ReactNode;
 };
 
 export type { SwitchListItem, SwitchListProps };

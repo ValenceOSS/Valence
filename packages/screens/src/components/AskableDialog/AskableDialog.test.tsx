@@ -6,6 +6,7 @@ import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { AskableDialog } from './AskableDialog';
 import type { CatalogueTitleDetail } from '@ValenceContracts/schemas/CatalogueTitle';
 import type * as Askable from '@ValenceClient/requests/fetchAskable';
+import type * as Details from '@ValenceClient/books/fetchBookDetails';
 import type * as Requests from '@ValenceClient/requests/fetchMediaRequests';
 import type { ProfilesOnOffer } from '@ValenceContracts/schemas/QualityProfile';
 import type * as Linked from '@ValenceClient/linking/askLinkedServer';
@@ -41,6 +42,13 @@ vi.mock('@ValenceClient/streams/playStream', () => ({ playStream }));
 
 vi.mock('@ValenceClient/requests/fetchAskable', () => ({
   fetchAskable: (...given: Parameters<typeof Askable.fetchAskable>) => fetchAskable(...given),
+}));
+
+const fetchBookDetails = vi.fn<typeof Details.fetchBookDetails>(() => Promise.resolve(null));
+
+vi.mock('@ValenceClient/books/fetchBookDetails', () => ({
+  fetchBookDetails: (...given: Parameters<typeof Details.fetchBookDetails>) =>
+    fetchBookDetails(...given),
 }));
 
 vi.mock('@ValenceClient/requests/fetchProfiles', () => ({
@@ -159,7 +167,14 @@ describe('AskableDialog', () => {
     expect(screen.getByText('Andy Weir · 2021')).toBeInTheDocument();
     expect(screen.getByText('Science fiction')).toBeInTheDocument();
 
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Request' })).toHaveAttribute(
+        'aria-haspopup',
+        'menu',
+      );
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Request' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Ebook' }));
 
     await waitFor(() => {
       expect(askForMedia).toHaveBeenCalledWith({
@@ -170,15 +185,77 @@ describe('AskableDialog', () => {
     });
   });
 
-  it('asks for a book as an audiobook too, where that is ticked', async () => {
+  it('shows a book’s cover, and what Hardcover says of it and its author in place of Open Library', async () => {
+    fetchAskable.mockResolvedValue(
+      aTitle({
+        kind: 'book',
+        id: '21277329',
+        title: 'Project Hail Mary',
+        subtitle: 'Andy Weir',
+        overview: 'Open Library’s blurb.',
+        posterUrl: 'https://covers.example/hail-mary.jpg',
+        genres: ['sting operations'],
+        cast: [],
+        authors: ['Andy Weir'],
+      }),
+    );
+    fetchBookDetails.mockResolvedValueOnce({
+      source: 'hardcover',
+      openLibraryId: null,
+      overview: 'A lone astronaut wakes up.',
+      subjects: ['Science Fiction'],
+      firstPublished: null,
+      pages: null,
+      publishers: [],
+      languages: [],
+      editions: null,
+      rating: { average: 4.5, count: 1200 },
+      readers: null,
+      author: {
+        name: 'Andy Weir',
+        bio: 'Andy writes.',
+        photoUrl: null,
+        born: null,
+        died: null,
+        workCount: null,
+      },
+      byAuthor: [],
+      alike: [],
+    });
+
+    open('book:21277329');
+
+    expect(await screen.findByText('A lone astronaut wakes up.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'About the author' })).toBeInTheDocument();
+    expect(screen.getByText('Details from Hardcover')).toBeInTheDocument();
+    expect(screen.getByText(/★ 4\.5/u)).toBeInTheDocument();
+    expect(screen.getByText('Science Fiction')).toBeInTheDocument();
+    expect(screen.queryByText('sting operations')).not.toBeInTheDocument();
+    expect(
+      document.querySelectorAll('img[src="https://covers.example/hail-mary.jpg"]').length,
+    ).toBeGreaterThan(1);
+    expect(fetchBookDetails).toHaveBeenCalledWith({
+      title: 'Project Hail Mary',
+      author: 'Andy Weir',
+      isHeard: false,
+    });
+  });
+
+  it('asks for a book as both an ebook and an audiobook, where that is chosen from Request', async () => {
     fetchAskable.mockResolvedValue(
       aTitle({ kind: 'book', id: '21277329', title: 'A Book', authors: [] }),
     );
 
     open('book:21277329');
 
-    await userEvent.click(await screen.findByRole('checkbox', { name: 'Audiobook' }));
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Request' })).toHaveAttribute(
+        'aria-haspopup',
+        'menu',
+      );
+    });
     await userEvent.click(screen.getByRole('button', { name: 'Request' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Ebook and audiobook' }));
 
     await waitFor(() => {
       expect(askForMedia).toHaveBeenCalledWith({
@@ -684,6 +761,30 @@ describe('AskableDialog', () => {
 
     await waitFor(() => {
       expect(onOpen).toHaveBeenCalledWith('film', 'theirs');
+    });
+  });
+
+  it('asks here for the format chosen of a book a linked server holds', async () => {
+    fetchAskable.mockResolvedValue(
+      aTitle({
+        kind: 'book',
+        id: '21277329',
+        title: 'A Book',
+        authors: [],
+        standing: { ...ASKABLE, status: 'linked', mediaId: null, fromServer: 'Films' },
+      }),
+    );
+    open('book:21277329');
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Request here' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Audiobook' }));
+
+    await waitFor(() => {
+      expect(askForMedia).toHaveBeenCalledWith({
+        kind: 'book',
+        openLibraryId: 21_277_329,
+        bookFormats: ['audiobook'],
+      });
     });
   });
 

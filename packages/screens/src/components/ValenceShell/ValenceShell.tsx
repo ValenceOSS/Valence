@@ -683,6 +683,9 @@ const ValenceShell = () => {
         {mayRequest ? (
           <AskableDialog
             asking={topDialog === 'asking' ? place.asking : null}
+            onAsk={(asking) => {
+              go({ asking });
+            }}
             onOpenPerson={(personId, role) => {
               setOpenRole(role);
               go({ person: personId });

@@ -27,7 +27,7 @@ const NOT_FOR_YOU = refuse('common.thatIsForAdministrators');
  * @param context - What they are answered with.
  */
 const serveCorrections = (app: OpenAPIHono, context: AppContext): void => {
-  const { books, music, requires } = context;
+  const { books, music, library, requires } = context;
 
   const mayCorrect = (headers: Headers): Promise<boolean> => requires(headers, 'media.override');
 
@@ -63,7 +63,13 @@ const serveCorrections = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_FOR_YOU, 404);
     }
 
-    const corrected = await books.forgetCorrection(context.req.valid('param').bookId);
+    const { bookId } = context.req.valid('param');
+    const held = await books.readMatchSubject(bookId);
+    const corrected = await books.forgetCorrection(bookId);
+
+    if (corrected && held !== null) {
+      await library.scan(held.book.libraryId, false);
+    }
 
     return corrected
       ? context.json({ corrected: false }, 200)

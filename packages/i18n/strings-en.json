@@ -9811,6 +9811,11 @@
     "context": "An error the server answers with (HTTP 404) when an entry of a collection is moved or taken out (from `serveCollections`)."
   },
   {
+    "handler": "error.common.nameABookOrATitle",
+    "text": "Name a book, by its id or by its title.",
+    "context": "A refusal from the server when asked what is known of a book without saying which book."
+  },
+  {
     "handler": "error.common.nobodyIsSignedIn",
     "text": "You’re not signed in.",
     "context": "An error the server answers with (HTTP 401), used in several places, among them the app on the server (from `createAppContext`) and the app on the server (from `serveApiKey`)."
@@ -17051,6 +17056,181 @@
     "context": "Shown in the ask for media dialog in the admin area. {LATER_PICKS} is filled in by the app."
   },
   {
+    "handler": "screens.adminArea.audiobookMatchDialog.aboutAsLongAsYours",
+    "text": "Same length",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue sells. A badge on a recording whose length is within a few percent of the book's own files."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.abridged",
+    "text": "Abridged",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue such as Audible sells. A badge on a recording that is a shortened reading of the book."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.allSources",
+    "text": "All sources",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue sells, on its first step, which asks where to look. The choice that searches every catalogue set up at once."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.allSourcesAbout",
+    "text": "Every catalogue set up, each result saying which one it came from.",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue sells, on its first step, which asks where to look. The line under All sources."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.audible",
+    "text": "Audible",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue such as Audible sells. The name of Audible's catalogue, as a choice of where to search."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.audibleAbout",
+    "text": "Audiobooks as Audible sells them, with narrators, lengths and chapter names.",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue sells, on its first step, which asks where to look. The line under Audible."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.authors",
+    "text": "Authors",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue such as Audible sells. The label of the authors field and its row in the comparison."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.backToTheList",
+    "text": "Back to the list",
+    "context": "In the admin area's dialog matching many audiobooks at once, while reviewing those it could not match on its own, one at a time. A button leaving the review and going back to the list of every audiobook."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.chooseTheRecording",
+    "text": "Choose the recording you have, then the details to take from it.",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue such as Audible sells. The line under the dialog's title."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.count.matchAudiobooks.one",
+    "text": "Match {count} audiobook",
+    "context": "In the admin area's dialog matching many audiobooks at once. Its title, and the button that starts it; {count} is how many audiobooks it will try."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.count.matchAudiobooks.other",
+    "text": "Match {count} audiobooks",
+    "context": "In the admin area's dialog matching many audiobooks at once. Its title, and the button that starts it; {count} is how many audiobooks it will try."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.count.notFound.one",
+    "text": "Not found {count}",
+    "context": "In the admin area's dialog matching many audiobooks at once. A tab showing the audiobooks no recording was found for, with how many; {count} is the number."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.count.notFound.other",
+    "text": "Not found {count}",
+    "context": "In the admin area's dialog matching many audiobooks at once. A tab showing the audiobooks no recording was found for, with how many; {count} is the number."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.cover",
+    "text": "Cover",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue such as Audible sells. The label of the cover row and the cover choice."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.coverFromName",
+    "text": "Cover from {name}",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue such as Audible sells. The accessible name of a cover to choose; {name} is the recording's title."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.hardcoverAbout",
+    "text": "A readers' catalogue of books and their audiobook editions.",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue sells, on its first step, which asks where to look. The line under Hardcover."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.hardcoverNeedsAKey",
+    "text": "Needs a Hardcover key, set in Settings › Online services.",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue sells, on its first step, which asks where to look. The line under Hardcover where no key is set, so it cannot be chosen."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.howItDecides",
+    "text": "Each is matched only where one recording clearly fits it. The rest are left for you to look at.",
+    "context": "In the admin area's dialog matching many audiobooks at once, the line under its title saying how it decides."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.keepTheCurrentCover",
+    "text": "Keep the current cover",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue such as Audible sells. The accessible name of the choice that keeps the book's own cover."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.lengthLonger",
+    "text": "{length} longer",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue sells. A warning badge on a recording that lasts longer than the book's files; {length} is by how much, such as 8 min."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.lengthShorter",
+    "text": "{length} shorter",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue sells. A warning badge on a recording that lasts less long than the book's files; {length} is by how much, such as 8 min."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.matchByHand",
+    "text": "Match…",
+    "context": "In the admin area's dialog matching many audiobooks at once. A button on an audiobook it could not match, opening the dialog to match it by hand."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.narrators",
+    "text": "Narrators",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue such as Audible sells. The label of the narrators field and its row in the comparison."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.noRecordings",
+    "text": "No recordings found. Try fewer words, or paste an Audible link.",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue such as Audible sells. Shown when a search finds nothing."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.nothingForThisOne",
+    "text": "Nothing was found for this one. Search for it, or skip it for now.",
+    "context": "In the admin area's dialog matching many audiobooks at once, while reviewing those it could not match on its own, one at a time. Shown in place of the recordings where none was found for the audiobook being reviewed."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.readByNames",
+    "text": "Read by {names}",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue such as Audible sells. A line under a recording naming who reads it; {names} is one or more narrators."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.reviewDetail",
+    "text": "Choose the recording each one is, or skip it for now.",
+    "context": "In the admin area's dialog matching many audiobooks at once, the line under its title while reviewing those it could not match on its own."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.searchByHand",
+    "text": "Search…",
+    "context": "In the admin area's dialog matching many audiobooks at once, while reviewing those it could not match on its own, one at a time. A button opening the full search for the audiobook being reviewed, where none of the recordings shown is right."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.searchingEverySource",
+    "text": "Searching every source",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue sells. The line under the dialog's title once every catalogue set up is being searched."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.searchWords",
+    "text": "Title, author, narrator, ASIN or link",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue sells. The hint inside the one search field, saying what can be typed or pasted into it."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.subtitle",
+    "text": "Subtitle",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue such as Audible sells. The label of the subtitle row in the comparison."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.thisRecording",
+    "text": "This recording",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue sells, on the step comparing the book with the recording. The label under the cover of the recording being matched to, among the covers to choose from."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.whereToLook",
+    "text": "Where to look",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue sells, on its first step, which asks where to look. The name of the list of catalogues to choose from."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.whichRecording",
+    "text": "Which recording is it?",
+    "context": "In the admin area's dialog matching many audiobooks at once, while reviewing those it could not match on its own, one at a time. The heading over the recordings found for the audiobook being reviewed; choosing one matches it."
+  },
+  {
+    "handler": "screens.adminArea.audiobookMatchDialog.yourFilesLast",
+    "text": "Your files last {length}",
+    "context": "In the admin area's dialog for matching an audiobook to a recording a catalogue sells. Said once above the recordings found, so each can be compared with it; {length} is how long the book's files last, such as 11 h 4 min."
+  },
+  {
     "handler": "screens.adminArea.auditPanel.aboutTheAuditLog",
     "text": "About the audit log",
     "context": "Read out for the information mark on the audit log."
@@ -22786,6 +22966,16 @@
     "context": "In the menu beside the search in the admin's media: open the titles whose files have gone but whose edits are kept. {count} is how many titles."
   },
   {
+    "handler": "screens.adminArea.mediaPanel.count.matched.one",
+    "text": "Matched {count}",
+    "context": "A quick filter above the admin's list of books that shows the audiobooks matched to a recording a catalogue sells, with how many there are. {count} is the number."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.count.matched.other",
+    "text": "Matched {count}",
+    "context": "A quick filter above the admin's list of books that shows the audiobooks matched to a recording a catalogue sells, with how many there are. {count} is the number."
+  },
+  {
     "handler": "screens.adminArea.mediaPanel.count.nameToFix.one",
     "text": "{name} ({count} to fix)",
     "context": "A library in the menu on the media page in the admin area, with how many of its titles have something wrong. {name} is the library’s name."
@@ -22794,6 +22984,16 @@
     "handler": "screens.adminArea.mediaPanel.count.nameToFix.other",
     "text": "{name} ({count} to fix)",
     "context": "A library in the menu on the media page in the admin area, with how many of its titles have something wrong. {name} is the library’s name."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.count.needsALook.one",
+    "text": "Needs a look {count}",
+    "context": "A quick filter above the admin's list of books that shows the audiobooks that matching automatically could not be sure of, with how many there are. {count} is the number."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.count.needsALook.other",
+    "text": "Needs a look {count}",
+    "context": "A quick filter above the admin's list of books that shows the audiobooks that matching automatically could not be sure of, with how many there are. {count} is the number."
   },
   {
     "handler": "screens.adminArea.mediaPanel.count.noCover.one",
@@ -30646,6 +30846,16 @@
     "context": "The label before the year a book was first published, in a book's dialog."
   },
   {
+    "handler": "screens.bookDialog.fromAudible",
+    "text": "Details from Audible",
+    "context": "Under the details on a book's page, where they came from Audible."
+  },
+  {
+    "handler": "screens.bookDialog.fromHardcover",
+    "text": "Details from Hardcover",
+    "context": "Under the details on a book's page, where they came from Hardcover."
+  },
+  {
     "handler": "screens.bookDialog.fromOpenLibrary",
     "text": "Details from Open Library",
     "context": "A note under a book's details saying where they came from."
@@ -30704,6 +30914,11 @@
     "handler": "screens.bookDialog.subjects",
     "text": "Subjects",
     "context": "The label before what a book is about, such as its themes, in a book's dialog."
+  },
+  {
+    "handler": "screens.bookDialog.unabridged",
+    "text": "Unabridged",
+    "context": "Among the facts under an audiobook's description, saying the recording it was matched to reads the whole book."
   },
   {
     "handler": "screens.bookFormatChooser.eachIsSearchedForOnItsOwn",

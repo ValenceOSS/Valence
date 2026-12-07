@@ -68,6 +68,10 @@ if (!('scrollIntoView' in Element.prototype)) {
   Element.prototype.scrollIntoView = (): void => undefined;
 }
 
+if (!('scrollTo' in Element.prototype)) {
+  Element.prototype.scrollTo = (): void => undefined;
+}
+
 class LayoutlessIntersectionObserver implements IntersectionObserver {
   readonly root = null;
 

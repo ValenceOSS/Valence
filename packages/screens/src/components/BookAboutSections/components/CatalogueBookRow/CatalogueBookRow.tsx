@@ -8,7 +8,7 @@ import type { CatalogueBookRowProps } from './CatalogueBookRow.types';
 import { say } from '@ValenceI18n/say';
 
 /**
- * A row of books from Open Library in a book's dialog, each saying whether it is in the library,
+ * A row of books from a catalogue in a book's dialog, each saying whether it is in the library,
  * asked for, or there to be asked for — badged so — one in the library opens its own dialog, and any other opens
  * the dialog that asks for it, for whoever may. Nothing is drawn where there are none.
  *

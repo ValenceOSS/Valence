@@ -1,0 +1,72 @@
+import type { MatchedChapter } from './MatchedChapter';
+
+const TOLERANCE_SECONDS = 2;
+
+const CLOSE_LENGTH = 0.03;
+
+type ChapterFile = {
+  title: string;
+  durationSeconds?: number | null | undefined;
+  marks?: readonly { title: string; startSeconds: number; endSeconds: number }[] | undefined;
+};
+
+/**
+ * Lays the chapters a match gave an audiobook over its files, in their order: where each file holds
+ * one chapter, starting where the file does, the file takes the chapter's title; otherwise each file
+ * holds the chapters that start inside it, as marks timed from the file's own start, in place of the
+ * marks it carried. Files are left as they are where no chapters were matched, or where they no
+ * longer last as long as the chapters do, as when the files were swapped for another edition.
+ *
+ * @param files - The book's audio files, in order.
+ * @param chapters - The chapters, timed across the whole book.
+ * @returns The files with their chapters.
+ */
+const overlayMatchedChapters = <File extends ChapterFile>(
+  files: readonly File[],
+  chapters: readonly MatchedChapter[],
+): File[] => {
+  if (chapters.length === 0 || files.length === 0) {
+    return [...files];
+  }
+
+  const starts = files.reduce<number[]>(
+    (all, file, at) => [...all, (all[at] ?? 0) + (file.durationSeconds ?? 0)],
+    [0],
+  );
+  const lasts = starts.at(-1) ?? 0;
+  const chaptersLast = Math.max(...chapters.map((one) => one.endSeconds));
+
+  if (lasts > 0 && Math.abs(lasts - chaptersLast) / lasts > CLOSE_LENGTH) {
+    return [...files];
+  }
+  const inside = files.map((_file, at) => {
+    const start = starts[at] ?? 0;
+    const end = starts[at + 1] ?? start;
+    const isLast = at === files.length - 1;
+
+    return chapters
+      .filter(
+        (chapter) =>
+          chapter.startSeconds >= start - TOLERANCE_SECONDS &&
+          (isLast || chapter.startSeconds < end - TOLERANCE_SECONDS),
+      )
+      .map((chapter) => ({
+        title: chapter.title,
+        startSeconds: Math.max(0, chapter.startSeconds - start),
+        endSeconds: Math.max(0, Math.min(chapter.endSeconds, end) - start),
+      }));
+  });
+  const isOneEach = inside.every(
+    (held) => held.length === 1 && (held[0]?.startSeconds ?? Infinity) <= TOLERANCE_SECONDS,
+  );
+
+  return files.map((file, at) => {
+    const held = inside[at] ?? [];
+
+    return isOneEach
+      ? { ...file, title: held[0]?.title ?? file.title, marks: [] }
+      : { ...file, marks: held };
+  });
+};
+
+export { overlayMatchedChapters };

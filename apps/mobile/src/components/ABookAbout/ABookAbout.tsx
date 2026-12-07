@@ -2,7 +2,7 @@ import { User } from '@keyline-icons/react-native';
 import { Star as StarFilled } from '@keyline-icons/react-native/fill';
 import { useQuery } from '@tanstack/react-query';
 import { StyleSheet, View } from 'react-native';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { ABadgeRow } from '@ValenceMobile/components/ABadgeRow/ABadgeRow';
 import { ACatalogueCard } from '@ValenceMobile/components/ACatalogueCard/ACatalogueCard';
 import { AHairline } from '@ValenceMobile/components/AHairline/AHairline';
@@ -49,23 +49,28 @@ const styles = StyleSheet.create({
 });
 
 /**
- * Everything Open Library knows of a book, as the web's book dialog sets it out: how readers rated
- * it and how many have read it, what it is about, when it was first published, who published it,
+ * Everything known of a book, as the web's book dialog sets it out — from Audible or Hardcover, or
+ * Open Library where neither has it, saying which: how readers rated it and how many have read it, what it is about, when it was first published, who published it,
  * the languages it is in and how long it is, what it is filed under, who wrote it, more by them and
  * books like it.
  *
+ * @param bookId - The book in the library, where it is one, so what it was matched to is used.
  * @param title - The book's title, to find it by.
  * @param author - Who wrote it, to find it by, where that is known.
- * @param overview - What the library or the catalogue already says it is about, said in place of
- *   Open Library's.
+ * @param overview - What the library or the catalogue already says it is about — the library's said
+ *   in place of anything else's, the catalogue's only where neither Audible nor Hardcover says.
  * @param subjects - What it is filed under, where Open Library does not say.
  * @param onAsk - Told to open a book from the shelves to ask for; without it, there are no shelves.
  */
-const ABookAbout = ({ title, author, overview, subjects = [], onAsk }: ABookAboutProps) => {
+const ABookAbout = ({ bookId, title, author, overview, subjects = [], onAsk }: ABookAboutProps) => {
   const colours = useTheColours();
-  const about = useQuery(requestsQueries.bookAbout(title, author, true));
+  const about = useQuery(
+    bookQueries.details(bookId === undefined ? { title, author, isHeard: false } : { bookId }),
+  );
   const known = about.data ?? null;
-  const said = overview ?? known?.overview ?? null;
+  const isToldBetter = known !== null && known.source !== 'openlibrary' && known.overview !== null;
+  const said =
+    bookId === undefined && isToldBetter ? known.overview : (overview ?? known?.overview ?? null);
   const filed = (known === null || known.subjects.length === 0 ? subjects : known.subjects).slice(
     0,
     MOST_SUBJECTS,
@@ -212,7 +217,11 @@ const ABookAbout = ({ title, author, overview, subjects = [], onAsk }: ABookAbou
 
       {known === null ? null : (
         <Words size="small" tone="muted">
-          {say('screens.bookDialog.fromOpenLibrary')}
+          {known.source === 'audible'
+            ? say('screens.bookDialog.fromAudible')
+            : known.source === 'hardcover'
+              ? say('screens.bookDialog.fromHardcover')
+              : say('screens.bookDialog.fromOpenLibrary')}
         </Words>
       )}
     </View>

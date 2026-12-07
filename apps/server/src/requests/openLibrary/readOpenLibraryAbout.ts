@@ -349,6 +349,7 @@ const readOpenLibraryAbout = async (
   const photo = writer?.success === true ? writer.data.photos?.find((id) => id > 0) : undefined;
 
   return {
+    source: 'openlibrary',
     openLibraryId: openLibraryId.toString(),
     overview: work.success ? proseOf(work.data.description) : null,
     subjects,

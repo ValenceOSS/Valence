@@ -8,9 +8,9 @@ import { sayCount } from '@ValenceI18n/sayCount';
 
 /**
  * Who wrote a book, in its dialog: their portrait, their name, when they lived and how many books
- * they wrote, and their life as Open Library tells it, cut short until somebody asks for the rest.
+ * they wrote, and their life as the catalogue tells it, cut short until somebody asks for the rest.
  *
- * @param author - Who wrote it, as Open Library knows them.
+ * @param author - Who wrote it, as the catalogue knows them.
  */
 const AuthorAbout = ({ author }: AuthorAboutProps) => {
   const lived =

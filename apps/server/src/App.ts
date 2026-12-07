@@ -1,4 +1,5 @@
 import { serveCorrections } from '@ValenceServer/api/serveCorrections';
+import { serveAudiobookMatching } from '@ValenceServer/api/serveAudiobookMatching';
 import { serveMetadata } from '@ValenceServer/api/serveMetadata';
 import { OpenAPIHono } from '@hono/zod-openapi';
 import { createAppContext } from '@ValenceServer/api/createAppContext';
@@ -141,6 +142,7 @@ const createApp = (options: CreateAppOptions) => {
   serveBook(app, context);
   serveCollections(app, context);
   serveCorrections(app, context);
+  serveAudiobookMatching(app, context);
   serveMetadata(app, context);
   serveImage(app, context);
   serveArtwork(app, context);

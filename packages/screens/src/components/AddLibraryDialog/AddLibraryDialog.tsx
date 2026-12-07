@@ -1,10 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import {
-  ChevronRight as ChevronRightIcon,
-  Shapes as ShapesIcon,
-  X as XIcon,
-} from '@keyline-icons/react/fill';
+import { Shapes as ShapesIcon, X as XIcon } from '@keyline-icons/react/fill';
 import { FolderField } from '@ValenceScreens/components/FolderField/FolderField';
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
 import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
@@ -29,6 +25,8 @@ import { CUSTOM_PRESET } from './CUSTOM_PRESET';
 import { useZodForm } from '@ValenceClient/forms/useZodForm';
 import { Form } from '@ValenceUI/Form';
 import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
+import { ChoiceRow } from '@ValenceScreens/components/ChoiceRow/ChoiceRow';
+import { ChosenChoice } from '@ValenceScreens/components/ChosenChoice/ChosenChoice';
 import type { z } from 'zod';
 import type { IconGlyph } from '@ValenceUI/Icon.types';
 import type { AddLibraryDialogProps } from './AddLibraryDialog.types';
@@ -210,35 +208,25 @@ const AddLibraryDialog = ({ isOpen, onClose, onCreated }: AddLibraryDialogProps)
                     className="flex flex-col gap-1"
                   >
                     {TYPES.map((one) => (
-                      <Button
+                      <ChoiceRow
                         key={one.id}
-                        variant="row"
-                        size="none"
                         label={one.label}
-                        className="items-center gap-3.5 px-3 py-3"
-                        onClick={() => {
+                        about={one.about}
+                        lead={<IconTile of={one.icon} colour={one.colour} />}
+                        onChoose={() => {
                           choose(one.id, one.label);
                         }}
-                      >
-                        <IconTile of={one.icon} colour={one.colour} />
-                        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                          <span className="text-sm font-medium text-text">{one.label}</span>
-                          <span className="text-xs text-text-muted">{one.about}</span>
-                        </span>
-                        <Icon of={ChevronRightIcon} size={15} tone="muted" className="shrink-0" />
-                      </Button>
+                      />
                     ))}
                   </div>
                 ) : (
                   <div className="flex flex-col gap-6">
                     {chosenType === undefined ? null : (
-                      <div className="flex items-center gap-3 rounded-xl bg-[var(--surface-hover)] px-3 py-2.5">
-                        <IconTile of={chosenType.icon} colour={chosenType.colour} />
-                        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                          <span className="text-sm font-medium text-text">{chosenType.label}</span>
-                          <span className="text-xs text-text-muted">{chosenType.about}</span>
-                        </span>
-                      </div>
+                      <ChosenChoice
+                        label={chosenType.label}
+                        about={chosenType.about}
+                        lead={<IconTile of={chosenType.icon} colour={chosenType.colour} />}
+                      />
                     )}
 
                     <div

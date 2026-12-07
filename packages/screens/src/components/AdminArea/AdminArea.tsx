@@ -1,4 +1,5 @@
 import { isBookKind } from '@ValenceContracts/functions/isBookKind';
+import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { WhatsNewInValence } from '@ValenceScreens/components/AdminArea/components/WhatsNewInValence/WhatsNewInValence';
 import { WorkUnderWay } from '@ValenceScreens/components/AdminArea/components/WorkUnderWay/WorkUnderWay';
 import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
@@ -25,6 +26,7 @@ import { LibrariesPanel } from './components/LibrariesPanel/LibrariesPanel';
 import { EncodingPanel } from './components/EncodingPanel/EncodingPanel';
 import { KeptCopiesDialog } from './components/KeptCopiesDialog/KeptCopiesDialog';
 import { PreTranscodingCard } from './components/PreTranscodingCard/PreTranscodingCard';
+import { AudiobookMatchDialog } from '@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/AudiobookMatchDialog';
 import type { CatalogueAddress } from '@ValenceScreens/components/AdminArea/components/CataloguePanel/CatalogueAddress.types';
 import type { KeptCopiesSubject } from './components/KeptCopiesDialog/KeptCopiesDialog.types';
 import { MediaTab } from './components/MediaTab/MediaTab';
@@ -1568,8 +1570,21 @@ const AdminArea = ({
         }}
       />
 
+      <AudiobookMatchDialog
+        book={correctingBook?.layout === 'audio' ? correctingBook : null}
+        onClose={() => {
+          setCorrectingBook(null);
+        }}
+        onMatched={() => {
+          void cache.invalidateQueries({ queryKey: adminQueries.key });
+          void cache.invalidateQueries({ queryKey: bookQueries.key });
+        }}
+      />
+
       <CorrectionPicker<BookMatch>
-        title={correctingBook?.title ?? null}
+        title={
+          correctingBook === null || correctingBook.layout === 'audio' ? null : correctingBook.title
+        }
         detail={say('screens.adminArea.choosingHereTakesThisBooksTitle')}
         searchLabel={say('common.searchForABook')}
         startingQuery={
@@ -1610,7 +1625,7 @@ const AdminArea = ({
         }
         onChanged={() => {
           void cache.invalidateQueries({ queryKey: adminQueries.key });
-          void cache.invalidateQueries({ queryKey: ['books'] });
+          void cache.invalidateQueries({ queryKey: bookQueries.key });
         }}
         onClose={() => {
           setCorrectingBook(null);

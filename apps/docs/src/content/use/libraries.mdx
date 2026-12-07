@@ -272,19 +272,22 @@ Every part of the path must be a plain name. Names starting with a dot, names co
 
 Valence uses these sources, all configured in the admin **Settings** panel and described in full in [Settings](/use/settings):
 
-| Source                             | Used for                                                                                      | Key needed                                                                                        |
-| ---------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| The Movie Database (the catalogue) | Titles, years, overviews, cast, artwork, logos, certificates and trailers for films and shows | A free catalogue key. Without one, titles and years come from filenames alone.                    |
-| OMDb                               | Rotten Tomatoes scores                                                                        | An optional free key. Scores fill in as titles are scanned again.                                 |
-| TheAudioDB                         | Artist photographs and music videos                                                           | An optional key. Without one, a free key is used that finds only one music video for each artist. |
-| Cover Art Archive and LRCLIB       | Album covers and song words                                                                   | None. Enabled by the **Music details** switch in Settings › Online services, off by default.      |
+| Source                             | Used for                                                                                                                    | Key needed                                                                                             |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| The Movie Database (the catalogue) | Titles, years, overviews, cast, artwork, logos, certificates and trailers for films and shows                               | A free catalogue key. Without one, titles and years come from filenames alone.                         |
+| OMDb                               | Rotten Tomatoes scores                                                                                                      | An optional free key. Scores fill in as titles are scanned again.                                      |
+| TheAudioDB                         | Artist photographs and music videos                                                                                         | An optional key. Without one, a free key is used that finds only one music video for each artist.      |
+| Cover Art Archive and LRCLIB       | Album covers and song words                                                                                                 | None. Enabled by the **Music details** switch in Settings › Online services, off by default.           |
+| Audible and Hardcover              | Narrators, series, covers and chapter names for audiobooks you match; the author, rating and similar books on a book's page | None for Audible. Hardcover needs a free key. Asked when you match an audiobook or open a book's page. |
+| Open Library                       | A book's author, rating and similar books where neither Audible nor Hardcover knows it                                      | None.                                                                                                  |
 
 Nothing a file already carries is replaced by fetched music details, and each album, artist and song is asked about once, on the next scan.
 
-<Callout title="Outside requests are opt in">
-  Fetching catalogue trailers and music details are the only things Valence does that reach outside
-  your server, and both are off until you turn them on. A trailer file beside the film is always
-  used in preference.
+<Callout title="What reaches outside your server">
+  Fetching catalogue trailers and music details are off until you turn them on, and a trailer file
+  beside the film is always used in preference. Audiobooks are looked up in Audible and Hardcover
+  when you match them, and opening a book's page asks Audible or Hardcover about it, or Open Library
+  where neither knows it.
 </Callout>
 
 ## The Media page

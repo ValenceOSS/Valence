@@ -2,6 +2,7 @@ import { render as renderBare, screen, waitFor, within } from '@testing-library/
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
+import type { Book } from '@ValenceContracts/schemas/Book';
 import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
 import type { ReactElement } from 'react';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
@@ -1166,6 +1167,78 @@ describe('MediaPanel', () => {
     expect(onOpenFolder).toHaveBeenCalledWith('/media/books');
     expect(screen.getByText('Dune.epub')).toBeInTheDocument();
     expect(screen.getByText(formatBytes(5_000_000))).toBeInTheDocument();
+  });
+
+  it('sorts a book library’s audiobooks by whether they are matched to a recording, and offers to match the rest', async () => {
+    const user = userEvent.setup();
+    const audiobook = (id: string, title: string, match: Book['match']): Book => ({
+      id,
+      libraryId: BOOKS.id,
+      title,
+      layout: 'audio',
+      direction: 'leftToRight',
+      year: null,
+      overview: null,
+      genres: null,
+      authors: null,
+      rating: null,
+      hasCover: false,
+      chapterCount: 1,
+      addedAt: '2026-09-21T00:00:00.000Z',
+      updatedAt: '2026-09-21T00:00:00.000Z',
+      match,
+    });
+
+    render(
+      <MediaPanel
+        {...props}
+        libraries={[library(), BOOKS]}
+        books={[
+          audiobook('0f8fad5b-d9cb-469f-a165-70867728950a', 'Heard', {
+            state: 'matched',
+            source: 'audible',
+          }),
+          audiobook('0f8fad5b-d9cb-469f-a165-70867728950b', 'Unsure', {
+            state: 'review',
+            source: null,
+          }),
+          audiobook('0f8fad5b-d9cb-469f-a165-70867728950c', 'Untouched', {
+            state: null,
+            source: 'openlibrary',
+          }),
+        ]}
+      />,
+    );
+
+    await loaded();
+    await chooseFrom(user, 'Which library', 'Books');
+
+    const tabs = screen
+      .getAllByRole('button', {
+        name: /^(All titles|Matched|Needs a look|Unmatched|No cover|Unreadable) \d+$/u,
+      })
+      .map((tab) => tab.textContent);
+
+    expect(tabs).toEqual([
+      'All titles 3',
+      'Matched 1',
+      'Needs a look 1',
+      'Unmatched 1',
+      'No cover 3',
+      'Unreadable 0',
+    ]);
+
+    await user.click(screen.getByRole('button', { name: 'Needs a look 1' }));
+
+    expect(screen.getByText('Unsure')).toBeInTheDocument();
+    expect(screen.queryByText('Heard')).not.toBeInTheDocument();
+    expect(screen.queryByText('Untouched')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Match automatically/u })).toBeEnabled();
+
+    await user.click(screen.getByRole('button', { name: /Match automatically/u }));
+
+    expect(await screen.findByRole('dialog', { name: 'Match 2 audiobooks' })).toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'Heard' })).not.toBeInTheDocument();
   });
 
   it('opens a film onto each of its editions, each with its own file actions', async () => {

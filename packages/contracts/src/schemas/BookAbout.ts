@@ -10,8 +10,13 @@ const BookAuthorSchema = z.object({
   workCount: z.number().int().nonnegative().nullable(),
 });
 
+const BOOK_ABOUT_SOURCES = ['audible', 'hardcover', 'openlibrary'] as const;
+
+const BookAboutSourceSchema = z.enum(BOOK_ABOUT_SOURCES);
+
 const BookAboutSchema = z.object({
-  openLibraryId: z.string().min(1),
+  source: BookAboutSourceSchema.catch('openlibrary'),
+  openLibraryId: z.string().min(1).nullable().default(null),
   overview: z.string().nullable(),
   subjects: z.array(z.string()),
   firstPublished: z.number().int().nullable(),
@@ -38,6 +43,8 @@ type BookAuthor = z.infer<typeof BookAuthorSchema>;
 
 type BookAbout = z.infer<typeof BookAboutSchema>;
 
-export type { BookAbout, BookAuthor };
+type BookAboutSource = z.infer<typeof BookAboutSourceSchema>;
 
-export { BookAboutSchema, BookAuthorSchema };
+export type { BookAbout, BookAboutSource, BookAuthor };
+
+export { BOOK_ABOUT_SOURCES, BookAboutSchema, BookAboutSourceSchema, BookAuthorSchema };
