@@ -23,6 +23,8 @@ type ResourceHistoryStore = {
     networkReceivedBytesPerSecond?: number | null;
     networkSentBytesPerSecond?: number | null;
     streamedBytesPerSecond?: number | null;
+    mediaUsedBytes?: number | null;
+    mediaTotalBytes?: number | null;
   }) => Promise<void>;
   read: (range: ResourceSampleRange) => Promise<ResourceSampleRecord[]>;
   forgetExpired: (nowMs: number) => Promise<void>;
@@ -42,6 +44,8 @@ const asRecord = (row: ResourceSampleRow): ResourceSampleRecord => ({
   networkReceivedBytesPerSecond: row.networkReceivedBytesPerSecond,
   networkSentBytesPerSecond: row.networkSentBytesPerSecond,
   streamedBytesPerSecond: row.streamedBytesPerSecond,
+  mediaUsedBytes: row.mediaUsedBytes,
+  mediaTotalBytes: row.mediaTotalBytes,
 });
 
 /**

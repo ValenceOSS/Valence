@@ -6,6 +6,7 @@ import { useHidden } from '@ValenceClient/library/useHidden';
 import { librariesToHide } from '@ValenceClient/library/librariesToHide';
 import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { linkingQueries } from '@ValenceClient/query/linkingQueries';
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
@@ -36,7 +37,30 @@ const TheHidden = () => {
   const colours = useTheColours();
   const watching = useWatchingProfile();
   const hiding = useHidden(watching);
-  const libraries = librariesToHide(useQuery(libraryQueries.all()).data ?? [], hiding.entries);
+  const listed = useQuery(libraryQueries.all()).data ?? [];
+  const servers = useQuery(linkingQueries.faces()).data ?? [];
+  const libraries = librariesToHide(listed, hiding.entries);
+  const isAnyElsewhere = listed.some((library) => (library.linkedServerId ?? null) !== null);
+
+  /**
+   * Which server a library comes from, where some of them come from servers linked to this one.
+   *
+   * @param libraryId - The library.
+   * @returns The server's name, or nothing where every library is this server's own.
+   */
+  const serverOf = (libraryId: string): string | null => {
+    const library = listed.find((one) => one.id === libraryId);
+
+    if (!isAnyElsewhere || library === undefined) {
+      return null;
+    }
+
+    const serverId = library.linkedServerId ?? null;
+
+    return serverId === null
+      ? say('common.thisServer')
+      : (servers.find((server) => server.id === serverId)?.name ?? null);
+  };
   const titles = hiding.entries.filter((entry) => entry.kind !== 'library');
 
   useConfirmHiding(hiding);
@@ -53,6 +77,11 @@ const TheHidden = () => {
             <View key={library.id} style={styles.row}>
               <View style={styles.words}>
                 <Words>{library.name}</Words>
+                {serverOf(library.id) === null ? null : (
+                  <Words size="small" tone="muted" lines={1}>
+                    {serverOf(library.id)}
+                  </Words>
+                )}
               </View>
 
               <Toggle

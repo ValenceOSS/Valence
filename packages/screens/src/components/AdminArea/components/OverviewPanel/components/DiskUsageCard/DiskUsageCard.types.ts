@@ -8,6 +8,7 @@ type DiskUsageCardProps = {
   artefactRoot: string | null;
   artwork: AdminOverview['artwork'] | null;
   bookPages: AdminOverview['bookPages'] | null;
+  onOpenLibrary?: (libraryId: string) => void;
 };
 
 export type { DiskUsageCardProps };

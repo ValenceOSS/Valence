@@ -5,12 +5,14 @@ import { GROUND } from '@ValenceMobile/theme/GROUND';
 import { fillOn } from '@ValenceMobile/theme/fillOn';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
+import { GROUPS_SEE_THROUGH } from '@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH';
 import type { AGroupProps } from './AGroup.types';
 
 const styles = StyleSheet.create({
   card: { borderRadius: 16, overflow: 'hidden' },
+  seeThrough: { borderRadius: 24, borderWidth: StyleSheet.hairlineWidth },
   group: { gap: 8 },
-  line: { height: StyleSheet.hairlineWidth, marginLeft: 16 },
+  line: { height: StyleSheet.hairlineWidth },
   title: {
     fontFamily: FONTS.sans.medium,
     fontSize: 12,
@@ -27,8 +29,15 @@ const styles = StyleSheet.create({
  * answers the colour beneath it.
  *
  * @param title - What the group is, said above it.
+ * @param isSeeThrough - Whether its card lets what is behind it show through, as it does over a
+ *   profile's own colour, with a hairline round its edge; by default, whether the page it is on
+ *   says its groups do.
+ * @param lineFrom - How far in from its left edge the lines between rows start, so they can begin
+ *   where the rows' words do.
  */
-const AGroup = ({ children, title }: AGroupProps) => {
+const AGroup = ({ children, title, isSeeThrough: asked, lineFrom = 16 }: AGroupProps) => {
+  const pageSeesThrough = useContext(GROUPS_SEE_THROUGH);
+  const isSeeThrough = asked ?? pageSeesThrough;
   const colours = useTheColours();
   const isDark = colours.surface === theColours.dark.surface;
   const rows = Children.toArray(children);
@@ -43,7 +52,20 @@ const AGroup = ({ children, title }: AGroupProps) => {
       <View
         style={[
           styles.card,
-          { backgroundColor: ground === null ? (isDark ? '#1c1c1e' : '#ffffff') : fillOn(ground) },
+          isSeeThrough
+            ? [
+                styles.seeThrough,
+                {
+                  backgroundColor: isDark
+                    ? 'rgba(255, 255, 255, 0.07)'
+                    : 'rgba(255, 255, 255, 0.72)',
+                  borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.9)',
+                },
+              ]
+            : {
+                backgroundColor:
+                  ground === null ? (isDark ? '#1c1c1e' : '#ffffff') : fillOn(ground),
+              },
         ]}
       >
         {rows.map((row, at) => (
@@ -52,6 +74,7 @@ const AGroup = ({ children, title }: AGroupProps) => {
               <View
                 style={[
                   styles.line,
+                  { marginLeft: lineFrom },
                   { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : colours.border },
                 ]}
               />

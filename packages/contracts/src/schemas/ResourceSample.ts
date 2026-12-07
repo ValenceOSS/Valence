@@ -18,6 +18,8 @@ const ResourceSampleRecordSchema = z.object({
   networkReceivedBytesPerSecond: z.number().nullish(),
   networkSentBytesPerSecond: z.number().nullish(),
   streamedBytesPerSecond: z.number().nullish(),
+  mediaUsedBytes: z.number().nullish(),
+  mediaTotalBytes: z.number().nullish(),
 });
 
 const ResourceSampleHistorySchema = z.object({

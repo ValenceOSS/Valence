@@ -6,8 +6,6 @@
 
 <br/>
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/N3S428DF40)
-
 # Valence
 
 **A self hosted streaming platform for your own library.**
@@ -20,7 +18,7 @@ Your films, programmes, music and books, on every screen in the house, from a se
 [![Licence](https://img.shields.io/github/license/ValenceOSS/Valence)](LICENSE.md)
 [![Stars](https://img.shields.io/github/stars/ValenceOSS/Valence?style=flat)](https://github.com/ValenceOSS/Valence/stargazers)
 
-[Website](https://getvalence.app) · [Demo](https://demo.getvalence.app) · [Documentation](https://docs.getvalence.app) · [Changelog](https://getvalence.app/changelog) · [Plugins](https://getvalence.app/plugins)
+[Website](https://getvalence.app) · [Demo](https://demo.getvalence.app) · [Documentation](https://docs.getvalence.app) · [Changelog](https://getvalence.app/changelog) · [Plugins](https://getvalence.app/plugins) · [Discord](https://discord.gg/uTtcAHMy9N) · [Support us](https://ko-fi.com/N3S428DF40)
 
 </div>
 

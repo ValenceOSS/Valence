@@ -49,11 +49,9 @@ const STILL_VARIANTS: Variants = {
 };
 
 /**
- * One section of Valence's sites laid out under the bar: a short word on what the section is for, then
- * every place in it. It slides in from the side the pointer came from, so moving along the bar
- * reads as moving along a row of sections rather than one panel being swapped for another. Every
- * section lays its places on the same number of rows, room for the longest, so the bar holds one
- * height while it moves between them.
+ * One section of Valence's sites on a card under the bar: every place in it, then a short word on
+ * what the section is for. It slides in from the side the pointer came from, so moving along the bar
+ * reads as moving along a row of sections rather than one panel being swapped for another.
  *
  * @param group - The section to lay out.
  * @param here - Which site the bar is on.
@@ -88,41 +86,48 @@ const NavPanel = ({ group, here, InSiteLink, direction, onChoose, onMeasure }: N
       initial="hidden"
       animate="shown"
       exit="gone"
-      className="col-start-1 row-start-1 grid grid-cols-[minmax(11rem,15rem)_minmax(0,1fr)] gap-x-10 gap-y-4 self-start pb-7 pt-6 xl:gap-x-16"
+      className="col-start-1 row-start-1 self-start pb-6 pt-2"
     >
-      <motion.div variants={entryVariants} className="flex flex-col gap-3 pt-3">
-        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-text-muted">
-          {say(group.eyebrow)}
-        </p>
-        <p className="text-pretty text-[0.9375rem] leading-relaxed text-text">{say(group.blurb)}</p>
-      </motion.div>
+      <div className="grid max-w-[52rem] grid-cols-[minmax(0,1fr)_minmax(13rem,16rem)] gap-3 rounded-[1.25rem] border border-border bg-surface-raised p-3">
+        <div
+          ref={containerRef}
+          className="relative grid content-start gap-x-2 gap-y-1 p-1 md:grid-cols-2"
+          onPointerMove={follow}
+          onPointerLeave={clear}
+        >
+          <HoverHighlight rect={rect} radius="md" />
+          {group.items.map((item) => (
+            <motion.div
+              key={item.label}
+              data-highlight={item.label}
+              variants={entryVariants}
+              className="grid"
+            >
+              <NavEntry
+                item={item}
+                here={here}
+                InSiteLink={InSiteLink}
+                size="panel"
+                onChoose={onChoose}
+                onAim={() => {
+                  moveTo(item.label);
+                }}
+              />
+            </motion.div>
+          ))}
+        </div>
 
-      <div
-        ref={containerRef}
-        className="relative grid content-start gap-x-4 gap-y-1 md:grid-cols-2 md:grid-rows-[repeat(4,minmax(5.5rem,auto))] xl:grid-cols-3 xl:grid-rows-[repeat(3,minmax(5.5rem,auto))]"
-        onPointerMove={follow}
-        onPointerLeave={clear}
-      >
-        <HoverHighlight rect={rect} radius="md" />
-        {group.items.map((item) => (
-          <motion.div
-            key={item.label}
-            data-highlight={item.label}
-            variants={entryVariants}
-            className="grid"
-          >
-            <NavEntry
-              item={item}
-              here={here}
-              InSiteLink={InSiteLink}
-              size="panel"
-              onChoose={onChoose}
-              onAim={() => {
-                moveTo(item.label);
-              }}
-            />
-          </motion.div>
-        ))}
+        <motion.div
+          variants={entryVariants}
+          className="flex flex-col gap-3 rounded-[0.875rem] border border-border bg-surface p-5"
+        >
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-text-muted">
+            {say(group.eyebrow)}
+          </p>
+          <p className="text-pretty text-[0.9375rem] leading-relaxed text-text">
+            {say(group.blurb)}
+          </p>
+        </motion.div>
       </div>
     </motion.section>
   );

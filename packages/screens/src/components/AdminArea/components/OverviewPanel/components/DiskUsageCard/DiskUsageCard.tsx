@@ -77,6 +77,7 @@ const lookOf = (share: DiskShare): keyof typeof COLOURS =>
  * @param artefactRoot - Where the media service keeps its previews, or null where it has not said.
  * @param artwork - How much artwork Valence keeps.
  * @param bookPages - How much the kept pages of books hold.
+ * @param onOpenLibrary - Called with a library chosen from the list, to open it.
  */
 const DiskUsageCard = ({
   disks,
@@ -85,6 +86,7 @@ const DiskUsageCard = ({
   artefactRoot,
   artwork,
   bookPages,
+  onOpenLibrary,
 }: DiskUsageCardProps) => {
   const [pointed, setPointed] = useState<string | null>(null);
   const [isCounting, setIsCounting] = useState(false);
@@ -271,6 +273,11 @@ const DiskUsageCard = ({
                   hasTooltip={false}
                   data-highlight={share.id}
                   className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-start outline-none focus-visible:focus-ring"
+                  onClick={() => {
+                    if (share.is === 'library') {
+                      onOpenLibrary?.(share.id);
+                    }
+                  }}
                   onPointerEnter={() => {
                     setPointed(share.id);
                   }}

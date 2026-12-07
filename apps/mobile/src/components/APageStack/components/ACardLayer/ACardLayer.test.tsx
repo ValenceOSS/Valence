@@ -38,6 +38,7 @@ const LAID = {
   isStill: false,
   width: 400,
   insets: { top: 0, bottom: 34, left: 0, right: 0 },
+  isInASheet: false,
 } as const;
 
 /**

@@ -68,7 +68,7 @@ const LandingSplash = () => {
           transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
           className="pointer-events-none fixed inset-0 z-[100] grid place-items-center bg-[var(--frame-back)]"
         >
-          <span className="flex items-baseline gap-[0.25em] text-[clamp(3rem,8vw,5.5rem)] font-[800] leading-none tracking-[-0.045em] text-text">
+          <span className="flex items-baseline gap-[0.25em] text-[clamp(3rem,8vw,5.5rem)] font-wordmark font-[800] leading-none tracking-[-0.045em] text-text">
             <StackingMark className="h-[1cap]" />
             <motion.span
               initial={{ clipPath: 'inset(-20% 100% -20% 0)', x: -12, opacity: 0.4 }}

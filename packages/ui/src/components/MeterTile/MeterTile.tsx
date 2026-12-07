@@ -9,18 +9,28 @@ const ALARMS_FROM = 0.9;
 
 /**
  * One figure about the server, drawn as a small card like every other: what it is on the shell, and
- * on the panel set into it the figure, a line qualifying it where there is one, and how full it is
- * as a row of ticks, turning amber and then red as it nears the top. Kept to one short row so a
+ * on the panel set into it the figure, a line qualifying it where there is one, and beside it either
+ * a line of its recent readings or how full it is as a row of ticks, turning amber and then red as it
+ * nears the top. Kept to one short row so a
  * strip of them takes little height above the rest of the page.
  *
  * @param label - What the figure is.
  * @param value - The figure itself, formatted for reading.
  * @param detail - A line qualifying it, such as what it is out of.
  * @param fraction - How full, where the figure is part of a fixed whole.
+ * @param history - A small chart of its recent readings, drawn in place of the ticks.
  * @param icon - Something to draw on the shell beside the label, such as a mark opening more detail.
  * @param className - Extra classes for the caller's own layout.
  */
-const MeterTile = ({ label, value, detail, fraction, icon, className }: MeterTileProps) => (
+const MeterTile = ({
+  label,
+  value,
+  detail,
+  fraction,
+  history,
+  icon,
+  className,
+}: MeterTileProps) => (
   <PanelCard
     title={label}
     {...(icon === undefined ? {} : { actions: icon })}
@@ -29,7 +39,7 @@ const MeterTile = ({ label, value, detail, fraction, icon, className }: MeterTil
     className={cn('min-w-0', className)}
   >
     <div className="flex min-w-0 items-center gap-4 px-3 py-2.5">
-      <div className="flex min-w-0 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-lg font-semibold tabular-nums leading-6 tracking-tight text-text">
           {value}
         </span>
@@ -40,7 +50,11 @@ const MeterTile = ({ label, value, detail, fraction, icon, className }: MeterTil
         )}
       </div>
 
-      {fraction === undefined ? null : (
+      {history === undefined ? null : (
+        <div className="ms-auto h-9 w-20 shrink-0 sm:w-24">{history}</div>
+      )}
+
+      {history !== undefined || fraction === undefined ? null : (
         <TickMeter
           fraction={fraction}
           ticks={20}

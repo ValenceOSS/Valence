@@ -1,11 +1,11 @@
 import { BackdropScrim } from '@ValenceUI/BackdropScrim';
 import type { TitleHeroProps } from './TitleHero.types';
 
-const FADES_OUT = '[mask-image:linear-gradient(to_bottom,black_0%,black_70%,transparent_100%)]';
+const FADES_OUT = 'valence-fades-in-the-dark';
 
 /**
  * The head of a title's dialog: the backdrop running to the dialog's edges, fading out into the
- * glass below it rather than into any one colour, since the glass has none, with what the title is
+ * glass below it in the dark and ending cleanly in the light, where a fade turns milky, with what the title is
  * and what can be done with it laid over its foot.
  *
  * The picture is darkened behind what is laid over it whatever the theme, since lettering is
@@ -33,7 +33,9 @@ const TitleHero = ({ preview, children, lead, corner, ref }: TitleHeroProps) => 
       <div className="absolute end-4 top-4 sm:end-6 sm:top-6">{corner}</div>
     )}
 
-    <div className="absolute inset-x-0 bottom-0 px-4 pb-10 sm:px-6 sm:pb-14">{children}</div>
+    <div className="valence-over-the-picture absolute inset-x-0 bottom-0 px-4 pb-10 sm:px-6 sm:pb-14">
+      {children}
+    </div>
   </div>
 );
 

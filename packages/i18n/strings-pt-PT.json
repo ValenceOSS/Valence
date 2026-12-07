@@ -11908,6 +11908,21 @@
     "context": "Shown on the CarPlay screen in place of the music tabs when the server the phone is signed in to has no music library."
   },
   {
+    "handler": "phone.faceChooser.photoOrInitials",
+    "text": "Photo or initials",
+    "context": "A button that opens the full profile picture editor, for a photo or lettered initials instead of a drawn face."
+  },
+  {
+    "handler": "phone.faceChooser.pickYourFace",
+    "text": "Pick your face",
+    "context": "The title of the small card on the phone that opens over the profile to choose a drawn profile picture."
+  },
+  {
+    "handler": "phone.faceChooser.swipeForAnother",
+    "text": "Swipe for another look",
+    "context": "A hint under the chosen drawing style's name, saying the row of drawn faces can be swiped through."
+  },
+  {
     "handler": "phone.liveTv.nextChannel",
     "text": "Canal seguinte",
     "context": "The down button down the side of the phone's live TV player, which moves to the channel after in the list."
@@ -12146,6 +12161,11 @@
     "handler": "phone.theAccount.watchingAndSharing",
     "text": "Visualização e partilha",
     "context": "The heading of the group on the phone's account page holding history, hidden titles and share links."
+  },
+  {
+    "handler": "phone.theAccount.watchingSince",
+    "text": "Watching since {when}",
+    "context": "Under a person's name on their profile on the phone. {when} is the month and year their profile was made, such as October 2026."
   },
   {
     "handler": "phone.theBadges.shortenedForAPhone.atmos",
@@ -12406,6 +12426,11 @@
     "handler": "phone.theNowPlayingBar.byArtists",
     "text": " · {artists}",
     "context": "Follows the name of the song in the now-playing bar above the tabs, on the same line and drawn quieter. {artists} is the song's artists, separated by commas. Keep the space before the dot."
+  },
+  {
+    "handler": "phone.theRequests.showRequestsFrom",
+    "text": "Show requests from",
+    "context": "The title of the menu on the phone's requests page that narrows the list to what one person asked for, or everyone."
   },
   {
     "handler": "phone.theSearch.asked.nothingAskedForYet",

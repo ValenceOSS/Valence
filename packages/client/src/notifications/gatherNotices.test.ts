@@ -22,7 +22,7 @@ describe('gatherNotices', () => {
 
     expect(third).toMatchObject({
       title: '3 new notifications',
-      body: 'One, Two, and Three',
+      body: new Intl.ListFormat(undefined, { type: 'conjunction' }).format(['One', 'Two', 'Three']),
       link: '/',
       firstShownAt: 1000,
       renotify: false,

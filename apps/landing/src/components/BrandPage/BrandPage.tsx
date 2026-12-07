@@ -13,6 +13,7 @@ import { StackingMark } from '@ValenceUI/StackingMark';
 import { BrandSection } from '@ValenceLanding/components/BrandPage/components/BrandSection/BrandSection';
 import { Lockup } from '@ValenceLanding/components/BrandPage/components/Lockup/Lockup';
 import { MarkLayers } from '@ValenceLanding/components/BrandPage/components/MarkLayers/MarkLayers';
+import { Wallpapers } from '@ValenceLanding/components/BrandPage/components/Wallpapers/Wallpapers';
 import { BRAND_COLOURS } from '@ValenceLanding/tokens/BRAND_COLOURS';
 
 const SAVE = cn(buttonStyles({ variant: 'confirm', size: 'lg' }), 'gap-2 no-underline');
@@ -117,24 +118,24 @@ const DO_NOT = [
 const TYPEFACES = [
   {
     name: 'Plus Jakarta Sans ExtraBold',
-    role: 'Wordmark and display',
+    role: 'The wordmark, and nothing else',
     sample: 'Valence',
-    face: 'font-sans font-[800] tracking-[-0.045em]',
-    note: 'The name and large headlines, at weight 800 with the letters drawn 4.5% closer.',
+    face: 'font-wordmark font-[800] tracking-[-0.045em]',
+    note: 'The name beside the mark, at weight 800 with the letters drawn 4.5% closer. Never used for anything else.',
   },
   {
-    name: 'Plus Jakarta Sans',
-    role: 'Headings, interface and this site',
+    name: 'Satoshi',
+    role: 'Headlines, interface and body',
     sample: 'Your films and shows',
-    face: 'font-sans font-semibold tracking-[-0.03em]',
-    note: 'Semibold for headings, medium for buttons and labels. The marketing site sets its body text in it too.',
+    face: 'font-sans font-[800] tracking-[-0.015em]',
+    note: 'Extra bold for headlines, medium for buttons and labels, regular for paragraphs: in the apps, on phones and televisions, and on this site.',
   },
   {
-    name: 'Manrope',
-    role: 'Body text in the apps',
-    sample: 'Yours to keep, in every room.',
-    face: 'font-[Manrope]',
-    note: 'Regular weight for paragraphs and descriptions inside Valence itself.',
+    name: 'Clash Grotesk',
+    role: 'Display',
+    sample: 'Every screen',
+    face: 'font-display font-semibold tracking-[-0.02em]',
+    note: 'Section headings and large display words, set semibold.',
   },
   {
     name: 'Instrument Serif Italic',
@@ -258,7 +259,7 @@ const BrandPage = () => (
           className={cn(TILE, 'flex aspect-[16/9] items-center justify-center')}
           style={{ background: black.hex, color: blue.hex }}
         >
-          <span className="flex items-baseline gap-[0.24em] text-6xl font-[800] leading-none tracking-[-0.045em]">
+          <span className="flex items-baseline gap-[0.24em] text-6xl font-wordmark font-[800] leading-none tracking-[-0.045em]">
             <StackingMark isLooping isCurrentColour className="h-[1cap]" />
             <span style={{ color: white.hex }}>Valence</span>
           </span>
@@ -283,6 +284,13 @@ const BrandPage = () => (
           </li>
         ))}
       </ul>
+    </BrandSection>
+
+    <BrandSection
+      title="Wallpapers"
+      text="For a desktop, a Mac, an ultrawide screen or a phone, each with the mark alone or with the name."
+    >
+      <Wallpapers />
     </BrandSection>
 
     <BrandSection title="Placement" text="Where the mark can go, and what not to do with it.">

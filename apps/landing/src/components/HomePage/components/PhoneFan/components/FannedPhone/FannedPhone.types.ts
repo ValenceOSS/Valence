@@ -9,6 +9,7 @@ type FannedPhoneProps = {
     spread: number;
     finish: PhoneFinish;
     src?: string;
+    lightSrc?: string;
   };
   opened: MotionValue<number>;
 };

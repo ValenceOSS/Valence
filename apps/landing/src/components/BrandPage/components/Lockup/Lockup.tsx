@@ -15,7 +15,7 @@ import type { LockupProps } from './Lockup.types';
 const Lockup = ({ markColour, wordColour, isStacked = false, className }: LockupProps) => (
   <span
     className={cn(
-      'inline-flex font-[800] leading-none tracking-[-0.045em]',
+      'inline-flex font-wordmark font-[800] leading-none tracking-[-0.045em]',
       isStacked ? 'flex-col items-center gap-[0.35em]' : 'items-baseline gap-[0.25em]',
       className,
     )}

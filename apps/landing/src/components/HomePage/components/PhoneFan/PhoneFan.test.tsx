@@ -9,7 +9,7 @@ describe('PhoneFan', () => {
     expect(screen.getByRole('heading', { name: /In your pocket/ })).toBeInTheDocument();
 
     for (const screenName of [
-      'Music home',
+      'Your music',
       'A film to request',
       'Now playing',
       'A film',

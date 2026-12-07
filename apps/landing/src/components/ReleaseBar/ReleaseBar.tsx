@@ -20,7 +20,7 @@ const ReleaseBar = () =>
     <Link
       to="/changelog/$slug"
       params={{ slug: NEWEST.slug }}
-      className="group col-span-full grid h-8 grid-cols-subgrid items-center px-1 text-[0.8125rem] no-underline outline-none focus-visible:focus-ring"
+      className="group col-span-full grid h-8 grid-cols-subgrid items-center text-[0.8125rem] no-underline outline-none focus-visible:focus-ring"
     >
       <span className="col-span-2 flex min-w-0 items-center gap-2">
         <Badge tone="accent" size="sm" icon={SparklesIcon} className="me-1 shrink-0">

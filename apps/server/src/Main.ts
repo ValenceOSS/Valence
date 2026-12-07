@@ -578,11 +578,12 @@ import { readRequestsSetup } from '@ValenceServer/requests/readRequestsSetup';
 import { createRequestsClient } from '@ValenceServer/requests/createRequestsClient';
 import { createRequestsMonitor } from '@ValenceServer/requests/createRequestsMonitor';
 import { createDiskPressureWatch } from '@ValenceServer/events/createDiskPressureWatch';
-import { MonitorDisksSchema } from '@ValenceServer/maintenance/DiskUse';
+import { DiskUseSchema, MonitorDisksSchema } from '@ValenceServer/maintenance/DiskUse';
 import {
   findDisksUnderPressure,
   findMountFor,
 } from '@ValenceServer/maintenance/findDisksUnderPressure';
+import { findMediaDisk } from '@ValenceServer/maintenance/findMediaDisk';
 import { createDatabaseMaintenanceService } from '@ValenceServer/maintenance/createDatabaseMaintenanceService';
 import { cleanupImageCache } from '@ValenceServer/maintenance/cleanupImageCache';
 import { narrowEveryPicture } from '@ValenceServer/images/narrowEveryPicture';
@@ -704,6 +705,7 @@ const MonitorResourceSampleSchema = z.object({
       .nullable()
       .default(null),
     streamedBytesPerSecond: z.number().nullable().default(null),
+    disks: z.array(DiskUseSchema).default([]),
   }),
 });
 const env = readEnv(process.env);
@@ -7237,7 +7239,8 @@ const streamedOverTheMinute = createRateAverage();
 /**
  * Records one resource sample for the load history, no more often than once a minute — the monitor
  * relay reads roughly once a second, and keeping every reading for a week would be tens of millions
- * of rows for a number nobody reads back that finely.
+ * of rows for a number nobody reads back that finely. Each sample also notes how full the libraries'
+ * disk is, left empty for a minute the libraries could not be read.
  *
  * @param reading - The monitor reading the sample is drawn from.
  */
@@ -7260,21 +7263,35 @@ const sampleResourcesThrottled = (reading: JsonValue): void => {
 
   lastSampledAtMs = resources.atMs;
 
-  void resourceHistory
-    .record({
-      id: randomUUID(),
-      atMs: resources.atMs,
-      systemCpuPercent: resources.systemCpuPercent,
-      loadAverage: resources.loadAverage,
-      systemMemoryUsedBytes: resources.systemMemoryUsedBytes,
-      systemMemoryTotalBytes: resources.systemMemoryTotalBytes,
-      cpuCount: resources.cpuCount,
-      gpuPercent: resources.graphics?.devicePercent ?? resources.graphics?.encoderPercent ?? null,
-      networkReceivedBytesPerSecond: receivedOverTheMinute.take(),
-      networkSentBytesPerSecond: sentOverTheMinute.take(),
-      streamedBytesPerSecond: streamedOverTheMinute.take(),
-    })
-    .catch(() => {});
+  const sample = {
+    id: randomUUID(),
+    atMs: resources.atMs,
+    systemCpuPercent: resources.systemCpuPercent,
+    loadAverage: resources.loadAverage,
+    systemMemoryUsedBytes: resources.systemMemoryUsedBytes,
+    systemMemoryTotalBytes: resources.systemMemoryTotalBytes,
+    cpuCount: resources.cpuCount,
+    gpuPercent: resources.graphics?.devicePercent ?? resources.graphics?.encoderPercent ?? null,
+    networkReceivedBytesPerSecond: receivedOverTheMinute.take(),
+    networkSentBytesPerSecond: sentOverTheMinute.take(),
+    streamedBytesPerSecond: streamedOverTheMinute.take(),
+  };
+
+  const record = async () => {
+    const libraries = await libraryService.list(asTheServer).catch(() => []);
+    const mediaDisk = findMediaDisk(
+      libraries.map((entry) => entry.path),
+      resources.disks,
+    );
+
+    await resourceHistory.record({
+      ...sample,
+      mediaUsedBytes: mediaDisk === null ? null : mediaDisk.totalBytes - mediaDisk.availableBytes,
+      mediaTotalBytes: mediaDisk?.totalBytes ?? null,
+    });
+  };
+
+  void record().catch(() => {});
 };
 
 void relayMonitor({

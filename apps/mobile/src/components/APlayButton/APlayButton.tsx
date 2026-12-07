@@ -12,16 +12,21 @@ import { say } from '@ValenceI18n/say';
 
 const TALL = 52;
 
-const CORNER = 14;
+const CORNER = 18;
 
 const JOIN = 4;
 
 const TRACK = 40;
 
+const ON_ARTWORK = '#ffffff';
+
+const INK_ON_ARTWORK = '#000000';
+
 const styles = StyleSheet.create({
   again: {
     alignItems: 'center',
     borderBottomLeftRadius: JOIN,
+    borderCurve: 'continuous',
     borderBottomRightRadius: CORNER,
     borderTopLeftRadius: JOIN,
     borderTopRightRadius: CORNER,
@@ -32,6 +37,7 @@ const styles = StyleSheet.create({
   button: {
     alignItems: 'center',
     alignSelf: 'stretch',
+    borderCurve: 'continuous',
     borderRadius: CORNER,
     flexDirection: 'row',
     gap: 10,
@@ -71,6 +77,8 @@ const styles = StyleSheet.create({
  *   to all of it, where any has.
  * @param onStartAgain - Told to play it from the beginning, where it would otherwise carry on.
  * @param aside - What the segment joined to its end does, where it is not starting again.
+ * @param isOnArtwork - Whether it sits over a picture rather than the page, where it is drawn white
+ *   whatever the page's own ink, with its segment in a faint glass of white.
  */
 const APlayButton = ({
   says,
@@ -82,8 +90,12 @@ const APlayButton = ({
   watched = null,
   onStartAgain,
   aside: given,
+  isOnArtwork = false,
 }: APlayButtonProps) => {
   const colours = useTheColours();
+  const fill = isOnArtwork ? ON_ARTWORK : colours.accent;
+  const ink = isOnArtwork ? INK_ON_ARTWORK : colours.accentContrast;
+  const asideInk = isOnArtwork ? ON_ARTWORK : colours.text;
   const aside =
     given ??
     (onStartAgain === undefined
@@ -97,30 +109,26 @@ const APlayButton = ({
       {...(onPress === undefined ? { isOnlyDrawn: true } : { onPress })}
     >
       <View
-        style={[
-          styles.button,
-          aside !== undefined && styles.joined,
-          { backgroundColor: colours.text },
-        ]}
+        style={[styles.button, aside !== undefined && styles.joined, { backgroundColor: fill }]}
       >
         {isBusy ? (
-          <ASpinner colour={colours.surface} />
+          <ASpinner colour={ink} />
         ) : (
           <>
-            <Icon of={icon} size={18} colour={colours.surface} />
-            <Text numberOfLines={1} style={[styles.said, { color: colours.surface }]}>
+            <Icon of={icon} size={18} colour={ink} />
+            <Text numberOfLines={1} style={[styles.said, { color: ink }]}>
               {says}
             </Text>
-            {dropsAMenu ? <Icon of={ChevronDown} size={16} colour={colours.surface} /> : null}
+            {dropsAMenu ? <Icon of={ChevronDown} size={16} colour={ink} /> : null}
           </>
         )}
         {watched === null ? null : (
-          <View style={[styles.track, { backgroundColor: withAlpha(colours.surface, 0.2) }]}>
+          <View style={[styles.track, { backgroundColor: withAlpha(ink, 0.2) }]}>
             <View
               style={[
                 styles.watched,
                 {
-                  backgroundColor: colours.surface,
+                  backgroundColor: ink,
                   width: `${(Math.min(Math.max(watched, 0), 1) * 100).toString()}%`,
                 },
               ]}
@@ -137,8 +145,13 @@ const APlayButton = ({
     <View style={styles.split}>
       <View style={styles.main}>{play}</View>
       <Button tone="bare" label={aside.label} onPress={aside.onPress}>
-        <View style={[styles.again, { backgroundColor: withAlpha(colours.text, 0.12) }]}>
-          <Icon of={aside.icon} size={20} colour={colours.text} />
+        <View
+          style={[
+            styles.again,
+            { backgroundColor: withAlpha(asideInk, isOnArtwork ? 0.22 : 0.12) },
+          ]}
+        >
+          <Icon of={aside.icon} size={20} colour={asideInk} />
         </View>
       </Button>
     </View>

@@ -82,10 +82,13 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('bg-danger');
   });
 
-  it('offers a white treatment for the answer a dialog is asking for', () => {
+  it('offers the confirming treatment for the answer a dialog is asking for', () => {
     render(<Button variant="confirm">Save</Button>);
 
-    expect(screen.getByRole('button', { name: 'Save' })).toHaveClass('bg-white', 'text-on-white');
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveClass(
+      'bg-[var(--color-confirm)]',
+      'text-[var(--color-on-confirm)]',
+    );
   });
 
   it('sets a display name so devtools can identify it', () => {
@@ -169,7 +172,7 @@ describe('Button', () => {
     );
   });
 
-  it('draws the main action in white and fills the dangerous one in its own colour', () => {
+  it('draws the main action in the confirming colour and fills the dangerous one in its own colour', () => {
     render(
       <>
         <Button variant="confirm">Save</Button>
@@ -177,7 +180,7 @@ describe('Button', () => {
       </>,
     );
 
-    expect(screen.getByRole('button', { name: 'Save' })).toHaveClass('bg-white');
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveClass('bg-[var(--color-confirm)]');
     expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass('bg-danger');
   });
 

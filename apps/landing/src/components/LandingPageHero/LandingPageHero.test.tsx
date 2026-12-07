@@ -9,7 +9,7 @@ describe('LandingPageHero', () => {
     );
 
     expect(screen.getByRole('heading', { name: /Brand/ })).toBeInTheDocument();
-    expect(container.querySelector('.valence-hero-mark')).toBeInTheDocument();
+    expect(container.querySelector('[aria-hidden].-z-10.pointer-events-none')).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

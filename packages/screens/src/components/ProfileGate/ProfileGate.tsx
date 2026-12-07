@@ -153,8 +153,10 @@ const ProfileGate = ({
     );
   };
 
+  const [pointed, setPointed] = useState<ViewerProfile | null>(null);
+  const lit = chosen ?? pointed;
   const pictureLights = useArtworkLights(
-    chosen !== null && chosen.avatar.kind === 'photo' ? profileAvatarUrl(chosen) : null,
+    lit !== null && lit.avatar.kind === 'photo' ? profileAvatarUrl(lit) : null,
   );
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -414,9 +416,9 @@ const ProfileGate = ({
         lights={
           pictureLights.length > 0
             ? [...pictureLights]
-            : chosen === null
+            : lit === null
               ? []
-              : lightsOfAColour(chosen.colour)
+              : lightsOfAColour(lit.colour)
         }
       />
 
@@ -620,6 +622,16 @@ const ProfileGate = ({
                             tabIndex={everyone[at]?.id === profile.id ? 0 : -1}
                             onFocus={() => {
                               setAt(everyone.findIndex((one) => one.id === profile.id));
+                              setPointed(profile);
+                            }}
+                            onBlur={() => {
+                              setPointed(null);
+                            }}
+                            onPointerEnter={() => {
+                              setPointed(profile);
+                            }}
+                            onPointerLeave={() => {
+                              setPointed(null);
                             }}
                             onClick={() => {
                               setHasLeftWall(true);

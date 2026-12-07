@@ -12,6 +12,6 @@ const MonitorDisksSchema = z.object({
 
 type DiskUse = z.infer<typeof DiskUseSchema>;
 
-export { MonitorDisksSchema };
+export { DiskUseSchema, MonitorDisksSchema };
 
 export type { DiskUse };

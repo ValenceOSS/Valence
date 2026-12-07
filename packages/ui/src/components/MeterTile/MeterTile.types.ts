@@ -5,6 +5,7 @@ type MeterTileProps = {
   value: ReactNode;
   detail?: ReactNode;
   fraction?: number;
+  history?: ReactNode;
   icon?: ReactNode;
   className?: string;
 };

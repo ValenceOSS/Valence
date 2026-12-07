@@ -31,6 +31,8 @@ import { howLongItRuns } from '@ValenceMobile/components/ATitle/howLongItRuns';
 import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { Words } from '@ValenceMobile/components/Words/Words';
+import { ACardHead } from '@ValenceMobile/components/ACardHead/ACardHead';
+import { GROUPS_SEE_THROUGH } from '@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH';
 import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
 import type { Download } from '@ValenceContracts/schemas/Download';
 import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
@@ -58,6 +60,8 @@ type ARow = { id: string; title: string; download: Download | null; held: HeldFi
  * @param onScrolled - Told whether it has been scrolled from its top.
  * @param searchingFor - What was typed in the library's bar, which only the downloads whose name
  *   holds it are listed for.
+ * @param isBare - Whether it draws only what it holds, for another page to hold it, as the
+ *   profile does.
  */
 const TheDownloads = ({
   onWatch,
@@ -66,6 +70,7 @@ const TheDownloads = ({
   header,
   onScrolled,
   searchingFor = '',
+  isBare = false,
 }: TheDownloadsProps) => {
   const cache = useQueryClient();
   const downloads = useQuery(downloadQueries.all());
@@ -258,15 +263,8 @@ const TheDownloads = ({
     );
   });
 
-  return (
-    <Screen
-      scrolls
-      isSeeThrough={header !== undefined}
-      {...(onBack === undefined ? {} : { onBack })}
-      {...(onScrolled === undefined ? {} : { onScrolled })}
-    >
-      {header ?? <Words size="title">{say('common.downloads')}</Words>}
-
+  const contents = (
+    <>
       {rows.length + listening.here.length > 0 && shown.length + listeningShown.length === 0 ? (
         <Words tone="muted">{say('phone.theDownloads.noDownloadIsCalledThat')}</Words>
       ) : rows.length + listening.here.length === 0 ? (
@@ -292,7 +290,23 @@ const TheDownloads = ({
           ))}
         </>
       )}
-    </Screen>
+    </>
+  );
+
+  return isBare ? (
+    contents
+  ) : (
+    <GROUPS_SEE_THROUGH.Provider value={header === undefined}>
+      <Screen
+        scrolls
+        isSeeThrough={header !== undefined}
+        {...(onBack === undefined ? {} : { onBack })}
+        {...(onScrolled === undefined ? {} : { onScrolled })}
+      >
+        {header ?? <ACardHead title={say('common.downloads')} />}
+        {contents}
+      </Screen>
+    </GROUPS_SEE_THROUGH.Provider>
   );
 };
 
