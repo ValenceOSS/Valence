@@ -4,6 +4,7 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   test: {
     environment: 'jsdom',
+    isolate: false,
     pool: 'threads',
     globals: true,
     setupFiles: ['./vitest.setup.ts'],

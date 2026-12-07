@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: 'jsdom',
+    isolate: false,
     pool: 'threads',
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
