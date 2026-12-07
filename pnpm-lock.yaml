@@ -429,6 +429,9 @@ importers:
 
   apps/kodi:
     devDependencies:
+      '@valence/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
       fflate:
         specifier: 0.8.3
         version: 0.8.3
