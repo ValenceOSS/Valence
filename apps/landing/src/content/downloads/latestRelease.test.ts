@@ -92,4 +92,17 @@ describe('latestRelease', () => {
   it('leaves the date out where the release has none', () => {
     expect(latestRelease([release('v1.0.0', [], { published_at: null })])?.publishedAt).toBeNull();
   });
+
+  it('finds Kodi’s repository in the newest release that carries it, and nothing before the first', () => {
+    const latest = latestRelease([
+      release('v1.12.0', ['Valence-Setup-1.12.0.exe']),
+      release('v1.11.0', ['Valence-Setup-1.11.0.exe', 'repository.valence-1.11.0.zip']),
+      release('v1.10.0', ['Valence-Setup-1.10.0.exe', 'repository.valence-1.10.0.zip']),
+    ]);
+
+    expect(latest?.kodiRepository?.name).toBe('repository.valence-1.11.0.zip');
+    expect(
+      latestRelease([release('v1.9.0', ['Valence-Setup-1.9.0.exe'])])?.kodiRepository,
+    ).toBeNull();
+  });
 });

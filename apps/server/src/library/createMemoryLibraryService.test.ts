@@ -500,4 +500,39 @@ describe('reading every library at once', () => {
     expect(found.items.map((one) => one.id)).toEqual(['d']);
     expect(found.total).toBe(2);
   });
+
+  it('carries each item’s story only where it is asked for', async () => {
+    const library = createMemoryLibraryService({
+      libraries: [theLibrary],
+      media: [
+        film({
+          id: 'a',
+          title: 'Arrival',
+          metadata: {
+            hasPoster: false,
+            hasBackdrop: false,
+            hasLogo: false,
+            overview: 'Shells land.',
+            tagline: 'Why are they here?',
+            certification: '12A',
+          },
+        }),
+      ],
+    });
+    const asked = { order: 'title', limit: 10, offset: 0 } as const;
+
+    const plain = await library.listItemsAcross(asTheServer, [LIBRARY_ID], asked);
+    const detailed = await library.listItems(asTheServer, LIBRARY_ID, {
+      ...asked,
+      withDetails: true,
+    });
+    const detailedAcross = await library.listItemsAcross(asTheServer, [LIBRARY_ID], {
+      ...asked,
+      withDetails: true,
+    });
+
+    expect(plain.items[0]).not.toHaveProperty('overview');
+    expect(detailed?.items[0]).toMatchObject({ overview: 'Shells land.', certification: '12A' });
+    expect(detailedAcross.items[0]).toMatchObject({ tagline: 'Why are they here?' });
+  });
 });

@@ -1254,6 +1254,7 @@ const createDatabaseLibraryService = ({
         : [gte(yourStars(options.profileId), options.minYourStars)]),
     ];
 
+    const isDetailed = options.withDetails === true;
     const filters =
       options.showsOnce === true
         ? and(...asked, firstOfEachShow(and(...asked), orderingFor(options)))
@@ -1266,6 +1267,9 @@ const createDatabaseLibraryService = ({
           sizeBytes: mediaItem.sizeBytes,
           parentId: mediaItem.parentId,
           versionLabel: mediaItem.versionLabel,
+          overview: isDetailed ? mediaItem.overview : sql<string | null>`null`,
+          tagline: isDetailed ? mediaItem.tagline : sql<string | null>`null`,
+          certifications: isDetailed ? mediaItem.certifications : sql<null>`null`,
         })
         .from(mediaItem)
         .where(filters)
@@ -1274,8 +1278,20 @@ const createDatabaseLibraryService = ({
         .offset(options.offset),
       isCounted ? db.select({ total: count() }).from(mediaItem).where(filters) : null,
     ]);
+    const region = isDetailed ? (await certificationRegion()).trim().toUpperCase() : null;
 
-    const items = rows.map((row) => summaryOfRow(row, artworkAddressOf)) satisfies MediaSummary[];
+    const items = rows.map(({ overview, tagline, certifications, ...row }) => ({
+      ...summaryOfRow(row, artworkAddressOf),
+      ...(region === null
+        ? {}
+        : {
+            overview,
+            tagline,
+            certification:
+              readStoredCertifications(JsonValueSchema.parse(certifications ?? null))?.[region] ??
+              null,
+          }),
+    })) satisfies MediaSummary[];
 
     return { read, items, total: totals?.[0]?.total ?? options.offset + items.length };
   };

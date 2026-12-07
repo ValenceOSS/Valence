@@ -4682,6 +4682,11 @@
     "context": "Shown, used in several places, among them the webhooks on the server (from `discordEmbedFor`) and the indexer dialog in the admin area."
   },
   {
+    "handler": "common.kodiIsAskingToSignIn",
+    "text": "Kodi is asking to sign in as you. Only approve it if it’s the Kodi in front of you.",
+    "context": "Shown before approving a sign-in with a code, when the device asking is Kodi, through Valence’s add-on."
+  },
+  {
     "handler": "common.labelFinished",
     "text": "{label} concluído.",
     "context": "Said in the admin area when a job run by hand has finished. {label} is the job's name."
@@ -7038,6 +7043,11 @@
     "context": "The title of a group, used in several places, among them the sign in a television in the devices of the phone app and the library of the phone app."
   },
   {
+    "handler": "common.signInToKodi",
+    "text": "Sign in to Kodi",
+    "context": "Heading of the page that approves a sign-in with a code, once the code turns out to be Kodi’s, through Valence’s add-on. On the web and in the phone app."
+  },
+  {
     "handler": "common.signInWithYourPhone",
     "text": "Entre com seu celular",
     "context": "Shown, used in several places, among them the who is watching of the television app and the profile gate."
@@ -9111,6 +9121,16 @@
     "handler": "core.nameTheClient.inAppBrowserOn",
     "text": "Navegador interno de app em {system}",
     "context": "Names what a device is reaching Valence through, shown under the device's name in the sessions and devices lists and in notifications: the browser built into another app, such as a messaging app, where it does not say which app. {system} is the system, such as iOS."
+  },
+  {
+    "handler": "core.nameTheClient.kodi",
+    "text": "Kodi",
+    "context": "What a device reaches Valence through, in the list of devices and the sessions page, when it is Valence's add-on for Kodi. Kodi is a product name."
+  },
+  {
+    "handler": "core.nameTheClient.kodiOn",
+    "text": "Kodi on {system}",
+    "context": "What a device reaches Valence through, in the list of devices and the sessions page, when it is Valence's add-on for Kodi. Kodi is a product name, and {system} is the system it runs on, such as Android TV."
   },
   {
     "handler": "core.nameTheClient.theValenceApp",
@@ -11378,6 +11398,106 @@
     "context": "Refusal, and a delivery's error, when a webhook's address is on the server's own network and the webhook's Local network switch is off."
   },
   {
+    "handler": "kodi.addOn.description",
+    "text": "Browse the films, programmes and music on your Valence server, and play them in Kodi. Where you got to is saved back to Valence, so every app carries on from the same place.",
+    "context": "The description of Valence's add-on, shown in Kodi's add-on browser."
+  },
+  {
+    "handler": "kodi.addOn.summary",
+    "text": "Your Valence server in Kodi",
+    "context": "The one-line summary of Valence's add-on, shown in Kodi's add-on browser."
+  },
+  {
+    "handler": "kodi.playback.recapSkipped",
+    "text": "Recap skipped",
+    "context": "A short note in the corner of Kodi's screen after the add-on skipped an episode's recap, for a profile that skips them automatically."
+  },
+  {
+    "handler": "kodi.problems.thisKodiWasSignedOut",
+    "text": "This Kodi was signed out of Valence. Sign in again.",
+    "context": "A short note in the corner of Kodi's screen when the server no longer accepts the add-on's session."
+  },
+  {
+    "handler": "kodi.profiles.nameWithAPin",
+    "text": "{name} (PIN)",
+    "context": "A profile in the add-on's list of who's watching, when it needs a PIN. {name} is the profile's name."
+  },
+  {
+    "handler": "kodi.profiles.thatProfileCouldNotBeChosen",
+    "text": "Couldn’t choose that profile. Try again.",
+    "context": "Shown in Kodi when choosing a profile failed for a reason the server didn't explain."
+  },
+  {
+    "handler": "kodi.repository.description",
+    "text": "Install Valence’s add-on from here, and Kodi updates it by itself whenever Valence has a new release.",
+    "context": "The description of Valence’s add-on repository, shown in Kodi’s add-on browser."
+  },
+  {
+    "handler": "kodi.repository.summary",
+    "text": "Keeps Valence’s add-on up to date",
+    "context": "The one-line summary of Valence’s add-on repository, shown in Kodi’s add-on browser. The repository is what Kodi installs Valence’s add-on from and updates it from."
+  },
+  {
+    "handler": "kodi.settings.qualityDetail",
+    "text": "The most Valence sends to this Kodi. Original plays each file as it is wherever Kodi can.",
+    "context": "The help for the quality setting in the add-on's settings."
+  },
+  {
+    "handler": "kodi.settings.upTo1080p",
+    "text": "Up to 1080p",
+    "context": "A choice for the most Valence sends to Kodi, in the add-on's settings."
+  },
+  {
+    "handler": "kodi.settings.upTo2160p",
+    "text": "Up to 4K",
+    "context": "A choice for the most Valence sends to Kodi, in the add-on's settings."
+  },
+  {
+    "handler": "kodi.settings.upTo480p",
+    "text": "Up to 480p",
+    "context": "A choice for the most Valence sends to Kodi, in the add-on's settings."
+  },
+  {
+    "handler": "kodi.settings.upTo720p",
+    "text": "Up to 720p",
+    "context": "A choice for the most Valence sends to Kodi, in the add-on's settings."
+  },
+  {
+    "handler": "kodi.signIn.goToAndEnterThisCode",
+    "text": "Or go to {address} on another device, and enter this code:",
+    "context": "Shown in Kodi beside a QR code while it waits for somebody to approve its sign-in, above the code in large letters. {address} is the server’s sign-in page, without http://."
+  },
+  {
+    "handler": "kodi.signIn.noCodeCameBack",
+    "text": "The server didn’t send a sign-in code. Try again.",
+    "context": "Shown in Kodi when the server didn't answer the request for a sign-in code."
+  },
+  {
+    "handler": "kodi.signIn.noValenceServerThere",
+    "text": "There’s no Valence server at that address.",
+    "context": "Shown in Kodi when the address somebody typed answers, but not as a Valence server."
+  },
+  {
+    "handler": "kodi.signIn.signInToValence",
+    "text": "Sign in to Valence",
+    "context": "The heading of the add-on's sign-in dialogs in Kodi."
+  },
+  {
+    "handler": "kodi.signIn.signInWasDeclined",
+    "text": "Sign-in was declined, so this Kodi wasn’t signed in.",
+    "context": "Shown in Kodi when somebody declined its sign-in code on their phone or computer."
+  },
+  {
+    "handler": "kodi.signIn.thatCodeHasExpired",
+    "text": "That code has expired. Sign in again for a new one.",
+    "context": "Shown in Kodi when its sign-in code ran out before anybody approved it."
+  },
+  {
+    "handler": "kodi.signOut.signThisKodiOut",
+    "text": "Sign this Kodi out of Valence?",
+    "context": "Asked in Kodi before the add-on signs out."
+  },
+  {
     "handler": "native.captionTextStyle.avenirNextCondensed",
     "text": "Avenir Next Condensed",
     "context": "The name of a font installed on Apple devices, asked for by name to draw the Condensed caption font. Normally left as it is, since it names the font."
@@ -12191,6 +12311,16 @@
     "handler": "phone.theDevices.signInATelevision.aTelevisionShowingACodeCan",
     "text": "Conecte uma TV à sua conta daqui. Digite o código que a TV mostra, ou leia o QR code ao lado dele.",
     "context": "Text shown in the sign in a television in the devices of the phone app."
+  },
+  {
+    "handler": "phone.theDevices.signInATelevision.declinedKodiWasNotSignedIn",
+    "text": "Declined. Kodi wasn’t signed in, and the code on its screen no longer works.",
+    "context": "Shown in the phone app once somebody turns down Kodi’s sign-in with a code."
+  },
+  {
+    "handler": "phone.theDevices.signInATelevision.doneKodiWillBeSignedIn",
+    "text": "Done. Kodi will be signed in shortly.",
+    "context": "Shown in the phone app once somebody approves Kodi’s sign-in with a code."
   },
   {
     "handler": "phone.theDevices.signInATelevision.doneTheTelevisionShouldBeWatching",
@@ -31431,6 +31561,16 @@
     "handler": "screens.deviceApproval.checkingThatCode",
     "text": "Verificando o código",
     "context": "The label of a spinner in the device approval."
+  },
+  {
+    "handler": "screens.deviceApproval.deniedKodiWasNotSignedIn",
+    "text": "Denied. Kodi wasn’t signed in, and the code on its screen no longer works.",
+    "context": "Shown on the web once somebody turns down Kodi’s sign-in with a code."
+  },
+  {
+    "handler": "screens.deviceApproval.doneKodiWillBeSignedIn",
+    "text": "Done. Kodi will be signed in shortly — you can close this.",
+    "context": "Shown on the web once somebody approves Kodi’s sign-in with a code."
   },
   {
     "handler": "screens.deviceApproval.doneTheTelevisionShouldBeWatching",

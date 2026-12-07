@@ -1,0 +1,3 @@
+const FIRST_STRING_NUMBER = 30000;
+
+export { FIRST_STRING_NUMBER };

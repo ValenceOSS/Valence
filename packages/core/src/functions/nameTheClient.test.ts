@@ -32,6 +32,12 @@ describe('nameTheClient', () => {
     expect(named({ app: 'tv', system: 'androidTv' })).toBe('Valence for Android TV');
   });
 
+  it('names Valence’s add-on for Kodi as Kodi, on the system where it says', () => {
+    expect(named({ app: 'kodi', system: 'androidTv', form: 'tv' })).toBe('Kodi on Android TV');
+    expect(named({ app: 'kodi', system: 'macos' })).toBe('Kodi on macOS');
+    expect(named({ app: 'kodi' })).toBe('Kodi');
+  });
+
   it('names one of Valence’s apps too old to say which as the Valence app', () => {
     expect(named({ app: 'tv', form: 'tv' })).toBe('The Valence app');
   });

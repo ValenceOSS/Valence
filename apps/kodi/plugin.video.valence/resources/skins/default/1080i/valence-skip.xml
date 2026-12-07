@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <defaultcontrol always="true">1</defaultcontrol>
+    <zorder>2</zorder>
+    <controls>
+        <control type="button" id="1">
+            <right>80</right>
+            <bottom>140</bottom>
+            <width>360</width>
+            <height>84</height>
+            <label>$INFO[Window.Property(label)]</label>
+            <font>font13</font>
+            <align>center</align>
+            <aligny>center</aligny>
+            <textcolor>FFFFFFFF</textcolor>
+            <focusedcolor>FF101010</focusedcolor>
+            <texturefocus colordiffuse="F2FFFFFF">valence-white.png</texturefocus>
+            <texturenofocus colordiffuse="B3101010">valence-white.png</texturenofocus>
+        </control>
+    </controls>
+</window>

@@ -43,3 +43,13 @@ apps/web/public/decoders/
 # Written by next dev and next build.
 apps/metrics/.next/
 apps/metrics/next-env.d.ts
+
+# Written by the Kodi add-on's build: the numbered strings, the filled-in add-on and its zip.
+apps/kodi/plugin.video.valence/resources/language/
+apps/kodi/plugin.video.valence/resources/strings.json
+apps/kodi/plugin.video.valence/addon.xml
+apps/kodi/repository.valence/addon.xml
+apps/kodi/plugin.video.valence/resources/settings.xml
+__pycache__/
+.ruff_cache/
+.pytest_cache/

@@ -80,6 +80,7 @@ describe('saying yes to a television from a phone', () => {
         device: sayVerbatim('Living Room'),
         client: sayVerbatim('Valence for Android TV'),
         address: '192.168.1.30',
+        identity: null,
       },
     });
 
@@ -90,6 +91,39 @@ describe('saying yes to a television from a phone', () => {
     expect(await screen.findByText('Living Room')).toBeInTheDocument();
     expect(screen.getByText('Valence for Android TV')).toBeInTheDocument();
     expect(screen.getByText('Asked from 192.168.1.30')).toBeInTheDocument();
+  });
+
+  it('says it is Kodi asking, and that Kodi is signed in once approved', async () => {
+    readDeviceRequest.mockResolvedValue({
+      userCode: 'ABCD1234',
+      status: 'pending',
+      asking: {
+        device: sayVerbatim('Kodi (living-room)'),
+        client: sayVerbatim('Kodi on Linux'),
+        address: null,
+        identity: {
+          app: 'kodi',
+          system: 'linux',
+          form: null,
+          browser: null,
+          inApp: null,
+          maker: null,
+          model: null,
+          name: 'living-room',
+        },
+      },
+    });
+
+    render(<DeviceApproval name="Valence" />);
+
+    await typeTheCode();
+
+    expect(await screen.findByRole('heading', { name: 'Sign in to Kodi' })).toBeInTheDocument();
+    expect(screen.getByText(/Kodi is asking to sign in as you/)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Yes, this was me' }));
+
+    expect(await screen.findByText(/Kodi will be signed in shortly/)).toBeInTheDocument();
   });
 
   it('says only that a television is asking where the server cannot say which', async () => {

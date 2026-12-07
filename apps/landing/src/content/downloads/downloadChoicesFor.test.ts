@@ -23,6 +23,7 @@ const RELEASE: LatestRelease = {
     linux: null,
     linuxArm: null,
   },
+  kodiRepository: null,
 };
 
 describe('downloadChoicesFor', () => {

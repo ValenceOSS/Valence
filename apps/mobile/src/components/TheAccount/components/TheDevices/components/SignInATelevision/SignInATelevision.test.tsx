@@ -52,6 +52,7 @@ describe('SignInATelevision', () => {
         device: sayVerbatim('Living Room'),
         client: sayVerbatim('Valence for Android TV'),
         address: '192.168.1.30',
+        identity: null,
       },
     });
     const drawn = await render(<SignInATelevision startsWith="ABCD1234" />, {
@@ -60,6 +61,38 @@ describe('SignInATelevision', () => {
 
     expect(await drawn.findByText('Living Room · Valence for Android TV')).toBeTruthy();
     expect(drawn.getByText('Asked from 192.168.1.30')).toBeTruthy();
+  });
+
+  it('says it is Kodi asking, and that Kodi is signed in once approved', async () => {
+    jest.mocked(answerDeviceRequest).mockResolvedValue(true);
+    jest.mocked(readDeviceRequest).mockResolvedValue({
+      userCode: 'ABCD1234',
+      status: 'pending',
+      asking: {
+        device: sayVerbatim('Kodi (living-room)'),
+        client: sayVerbatim('Kodi on Linux'),
+        address: null,
+        identity: {
+          app: 'kodi',
+          system: 'linux',
+          form: null,
+          browser: null,
+          inApp: null,
+          maker: null,
+          model: null,
+          name: 'living-room',
+        },
+      },
+    });
+    const drawn = await render(<SignInATelevision startsWith="ABCD1234" />, {
+      wrapper: CacheScope,
+    });
+
+    expect(await drawn.findByText(/Kodi is asking to sign in as you/u)).toBeTruthy();
+
+    await userEvent.press(drawn.getByText('Yes, this was me'));
+
+    expect(await drawn.findByText(/Done\. Kodi will be signed in shortly/u)).toBeTruthy();
   });
 
   it('says only that a television is asking where the server cannot say which', async () => {

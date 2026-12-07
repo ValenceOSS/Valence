@@ -8,6 +8,13 @@
     }
   ],
   "redirects": [
+    { "source": "/kodi", "destination": "/kodi/index.html", "type": 302 },
+    { "source": "/kodi/", "destination": "/kodi/index.html", "type": 302 },
+    {
+      "source": "/kodi/repository.valence.zip",
+      "destination": "https://github.com/ValenceOSS/Valence/releases/latest/download/repository.valence.zip",
+      "type": 302
+    },
     { "source": "/tour", "destination": "/features", "type": 301 },
     { "source": "/compare", "destination": "/features", "type": 301 },
     { "source": "/about", "destination": "/", "type": 301 },

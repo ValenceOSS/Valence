@@ -158,6 +158,10 @@ const ItemsQuery = z.object({
   order: z.enum(['title', 'newest', 'rated', 'yourRating']).optional(),
   minYourStars: z.coerce.number().int().min(1).max(5).optional(),
   versions: z.enum(['all']).optional(),
+  details: z.enum(['full']).optional().openapi({
+    description:
+      "full: each item also carries its overview, tagline and the server's region's certification, for a client that shows them in a list and cannot ask for each title as it is chosen",
+  }),
   shows: z.enum(['once']).optional().openapi({
     description:
       'once: each programme stands once, as whichever of its episodes comes first in the order asked for, so a page counts programmes and films rather than files',

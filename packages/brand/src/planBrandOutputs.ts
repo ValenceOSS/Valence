@@ -187,6 +187,14 @@ const planBrandOutputs = (): BrandOutput[] => {
     tv('topShelfWide', 2320, 720, TOP_SHELF_LOGO_SHARE),
     tv('topShelfWide2x', 4640, 1440, TOP_SHELF_LOGO_SHARE),
     banner('apps/tv/assets/android-tv/banner.png', 640, 360, APP_ICON_LOGO_SHARE),
+    {
+      kind: 'icon',
+      from: ICON,
+      to: 'apps/kodi/plugin.video.valence/resources/icon.png',
+      pixels: 512,
+      margin: 0,
+    },
+    banner('apps/kodi/plugin.video.valence/resources/fanart.png', 1920, 1080, TOP_SHELF_LOGO_SHARE),
     banner('apps/tv/assets/android-tv/icon.png', 512, 512, ANDROID_ICON_LOGO_SHARE),
     banner('apps/mobile/assets/icon/android-icon.png', 1024, 1024, ANDROID_ICON_LOGO_SHARE),
     banner(

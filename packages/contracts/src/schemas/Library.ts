@@ -144,6 +144,9 @@ const MediaSummarySchema = z.object({
   externalId: z.string().nullish(),
   sizeBytes: z.number().nonnegative().nullish(),
   releaseDate: z.string().nullish(),
+  overview: z.string().nullish(),
+  tagline: z.string().nullish(),
+  certification: z.string().nullish(),
 });
 
 const CastMemberSchema = z.object({

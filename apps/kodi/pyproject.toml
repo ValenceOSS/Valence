@@ -1,0 +1,47 @@
+[tool.ruff]
+target-version = "py38"
+line-length = 100
+src = ["plugin.video.valence"]
+
+[tool.ruff.lint]
+select = [
+    "ANN",
+    "B",
+    "C4",
+    "D",
+    "E",
+    "F",
+    "FA",
+    "I",
+    "N",
+    "PIE",
+    "PL",
+    "PT",
+    "RET",
+    "RUF",
+    "S",
+    "SIM",
+    "T20",
+    "UP",
+    "W",
+]
+ignore = [
+    "D100",
+    "D101",
+    "D104",
+    "D105",
+    "D107",
+    "PLR0913",
+    "PLR2004",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"**/test_*.py" = ["D", "S101", "S106", "ANN", "N802", "PLC0415"]
+"conftest.py" = ["D", "ANN", "N802", "N803", "N815", "A002", "PLC0415"]
+
+[tool.pytest.ini_options]
+testpaths = ["plugin.video.valence"]
+pythonpath = ["plugin.video.valence"]

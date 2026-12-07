@@ -79,13 +79,20 @@ const nameTheBrowser = (identity: DeviceIdentity, system: string | null): Said =
 
 /**
  * What a device is reaching Valence through, said under its name: one of Valence's own apps by the
- * system it is made for, Valence opened from a home screen as the web app, a television's browser as
- * that, and any other browser by its name and the system it runs on.
+ * system it is made for, Valence's add-on for Kodi as Kodi, Valence opened from a home screen as the
+ * web app, a television's browser as that, and any other browser by its name and the system it runs
+ * on.
  *
  * @param identity - What the device is.
  * @returns What it reaches Valence through.
  */
 const nameTheClient = (identity: DeviceIdentity): Said => {
+  if (identity.app === 'kodi') {
+    return identity.system === null
+      ? saying('core.nameTheClient.kodi')
+      : saying('core.nameTheClient.kodiOn', { system: madeFor(identity.system) });
+  }
+
   const isTelevisionBrowser =
     (identity.system !== null && TELEVISION_BROWSERS.has(identity.system)) ||
     (identity.system === null && identity.form === 'tv' && identity.app !== 'tv');

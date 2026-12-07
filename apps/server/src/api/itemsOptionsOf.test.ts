@@ -21,6 +21,7 @@ describe('itemsOptionsOf', () => {
           minYourStars: 4,
           versions: 'all',
           shows: 'once',
+          details: 'full',
           limit: 20,
           offset: 40,
         },
@@ -38,6 +39,7 @@ describe('itemsOptionsOf', () => {
       minYourStars: 4,
       withVersions: true,
       showsOnce: true,
+      withDetails: true,
       limit: 20,
       offset: 40,
     });

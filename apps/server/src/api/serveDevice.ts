@@ -169,6 +169,7 @@ const serveDevice = (app: OpenAPIHono, context: AppContext): void => {
         device: nameTheDevice(asking.identity),
         client: nameTheClient(asking.identity),
         address: asking.address,
+        identity: asking.identity,
       },
       200,
     );

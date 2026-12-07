@@ -766,6 +766,7 @@ describe('the television’s other half', () => {
         device: sayVerbatim('Living Room'),
         client: sayVerbatim('Valence for Android TV'),
         address: '192.168.1.30',
+        identity: null,
       },
     });
     expect(asked(1)).toBe('/api/account/devices/asking/ABCD-EFGH');

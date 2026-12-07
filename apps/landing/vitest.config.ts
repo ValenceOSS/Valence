@@ -10,6 +10,7 @@ import {
 const ON_THE_REAL_GLOBALS = [
   'src/components/DownloadsPage/components/DownloadSection/components/DownloadRow/DownloadRow.test.tsx',
   'src/components/DownloadsPage/components/DownloadSection/DownloadSection.test.tsx',
+  'src/components/DownloadsPage/components/DownloadSection/components/KodiCard/KodiCard.test.tsx',
   'src/components/HomePage/components/GetStarted/GetStarted.test.tsx',
   'src/components/HomePage/components/HomeHero/components/DownloadDesktop/DownloadDesktop.test.tsx',
   'src/components/PageProblem/PageProblem.test.tsx',

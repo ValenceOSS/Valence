@@ -17,7 +17,8 @@ reference, not a substitute for reading it.
    The carve-outs are Swift inside an Apple-platform client's native modules,
    `apps/<client>/modules/<module>/ios/`, and Kotlin inside an Android client's,
    `apps/<client>/modules/<module>/android/`, each wrapping a system control or
-   capability for TypeScript to use — see the standard for their limits.
+   capability for TypeScript to use, and Python in `apps/kodi/`, because Kodi
+   only runs add-ons written in it — see the standard for their limits.
 2. **No duplication across modules.** Needed twice means extracted and shared.
 3. **No `../` imports.** Use `@ValenceUI/*`, `@ValenceClient/*`, `@ValenceContracts/*`,
    `@ValenceCore/*`, `@ValenceSDK/*`, `@ValenceDatabase/*`, `@ValenceI18n/*`,

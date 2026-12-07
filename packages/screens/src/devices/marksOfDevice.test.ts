@@ -27,6 +27,14 @@ describe('marksOfDevice', () => {
     });
   });
 
+  it('draws Kodi as a television on the system’s mark, without Valence’s', () => {
+    expect(marksOfDevice(aDevice({ app: 'kodi', system: 'macos' }))).toMatchObject({
+      systemMark: 'apple',
+      clientGlyph: TvIcon,
+      clientMark: null,
+    });
+  });
+
   it('draws a browser by its own mark, on the system’s', () => {
     expect(
       marksOfDevice(aDevice({ system: 'windows', form: 'computer', browser: 'firefox' })),

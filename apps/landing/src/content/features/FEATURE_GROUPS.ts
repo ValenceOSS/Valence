@@ -283,6 +283,12 @@ const FEATURE_GROUPS: readonly FeatureGroup[] = [
           'Point the phone or TV app at a Jellyfin server and watch from it, with your progress written back to Jellyfin.',
         isOnByDefault: true,
       },
+      {
+        title: 'Kodi',
+        description:
+          'Valence’s add-on for Kodi signs in with a code from your phone, plays your films, programmes and music in Kodi’s own player, and keeps your place in Valence.',
+        isOnByDefault: true,
+      },
     ],
   },
   {

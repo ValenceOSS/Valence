@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 import { answerDeviceRequest, readDeviceRequest } from '@ValenceClient/session/auth';
 import type { DeviceRequest } from '@ValenceClient/session/auth';
+import { isKodiAsking } from '@ValenceClient/session/isKodiAsking';
 import { sayAgain } from '@ValenceI18n/sayAgain';
 import { theCodeInAScan } from '@ValenceClient/session/theCodeInAScan';
 import { tidyTheCode } from '@ValenceCore/functions/tidyTheCode';
@@ -120,6 +121,8 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
     setStanding(!recorded ? 'wrong' : isAllowed ? 'allowed' : 'refused');
   };
 
+  const isKodi = isKodiAsking(asking);
+
   const again = () => {
     setTyped('');
     setTrouble(null);
@@ -133,8 +136,12 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
           <>
             <Words>
               {standing === 'allowed'
-                ? say('phone.theDevices.signInATelevision.doneTheTelevisionShouldBeWatching')
-                : say('phone.theDevices.signInATelevision.turnedDownNothingWasSignedIn')}
+                ? isKodi
+                  ? say('phone.theDevices.signInATelevision.doneKodiWillBeSignedIn')
+                  : say('phone.theDevices.signInATelevision.doneTheTelevisionShouldBeWatching')
+                : isKodi
+                  ? say('phone.theDevices.signInATelevision.declinedKodiWasNotSignedIn')
+                  : say('phone.theDevices.signInATelevision.turnedDownNothingWasSignedIn')}
             </Words>
             <Button tone="quiet" onPress={again}>
               {say('phone.theDevices.signInATelevision.anotherTelevision')}
@@ -144,7 +151,11 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
           <ASpinner colour={colours.textMuted} />
         ) : standing === 'waiting' ? (
           <>
-            <Words>{say('common.aTelevisionIsAskingToSign')}</Words>
+            <Words>
+              {isKodi
+                ? say('common.kodiIsAskingToSignIn')
+                : say('common.aTelevisionIsAskingToSign')}
+            </Words>
             {asking === null ? null : (
               <Words tone="muted">
                 {say('common.deviceThroughClient', {

@@ -94,7 +94,8 @@ const marksOfDevice = (
     };
   }
 
-  const isOurs = identity.app !== 'browser';
+  const isKodi = identity.app === 'kodi';
+  const isOurs = identity.app !== 'browser' && !isKodi;
   const isTelevisionBrowser = !isOurs && identity.form === 'tv';
 
   return {
@@ -103,10 +104,10 @@ const marksOfDevice = (
       (identity.system === null ? undefined : MARK_OF_SYSTEM[identity.system]) ??
       (identity.maker === null ? undefined : MARK_OF_MAKER[identity.maker.toLowerCase()]) ??
       null,
-    clientGlyph: isTelevisionBrowser ? TvIcon : GlobeIcon,
+    clientGlyph: isKodi || isTelevisionBrowser ? TvIcon : GlobeIcon,
     clientMark: isOurs
       ? 'valence'
-      : identity.browser === null || identity.inApp !== null
+      : isKodi || identity.browser === null || identity.inApp !== null
         ? null
         : (MARK_OF_BROWSER[identity.browser] ?? null),
   };
