@@ -17,7 +17,7 @@ name: Full checks
 # a time, because each of them spends longer installing than testing. Two at a time rather than all
 # at once: turbo and vitest each size their worker pool to the machine's CPU count, and every
 # package at once on a handful of cores thrashes. A full run asks for a few more than the twenty jobs
-# GitHub runs at once, so the shortest jobs are left to wait for a runner rather than the longest.
+# GitHub runs at once, so some wait a minute or so for a runner; GitHub, not this file, picks which.
 #
 # Test results outlive the run. Turbo already caches a passing test task by its inputs, and each
 # test job keeps those results in the Actions cache and restores them next time, so a package or a
