@@ -1,0 +1,82 @@
+name: Checks
+
+# What every commit is held to, run on every push to a pull request without anybody asking: lint,
+# format, the migration check and typecheck. They are cheap enough to run every time and catch most of
+# what a review would, so they never wait to be asked for.
+#
+# The tests, the Rust checks and the native config are in ci.yml and run only when somebody asks for
+# them, since they cost many times the minutes. Both end in one check of their own, `Fast checks` here
+# and `Full checks passed` there, and main requires both on a pull request's last commit before it
+# can merge.
+#
+# Two jobs side by side rather than one after the other: lint needs nothing built, and typecheck
+# spends most of its time building, so neither waits for the other.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint and format
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+
+      - run: pnpm lint
+
+      - run: pnpm format:check
+
+  typecheck:
+    name: Typecheck and migrations
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+
+      # The newest builds any earlier run left, so only the packages this commit changed are built
+      # again, and this commit's are left for the runs after it, the full checks among them.
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/cache
+          key: turbo-build-${{ github.sha }}
+          restore-keys: turbo-build-
+
+      # A hand-written migration with no snapshot beside it leaves generation silent and recreating
+      # tables that already exist. See VAL-193.
+      - run: pnpm db:check
+
+      - run: pnpm typecheck
+
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/cache
+          key: turbo-build-${{ github.sha }}
+
+  # The one check main requires of this workflow, so the list of required checks does not change
+  # whenever a job here is added, renamed or split.
+  passed:
+    name: Fast checks
+    needs: [lint, typecheck]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: echo "$RESULTS" | jq -e 'all(. == "success")'

@@ -1,43 +1,43 @@
-name: CI
+name: Full checks
 
-# The gate every change goes through, on every push and every pull request, so a branch that cannot
-# merge says so before anybody reviews it.
+# Everything that costs real minutes: the tests, the Rust checks, the Windows builds and the phone's
+# and television's native config. Nothing here runs on its own. Somebody asks for it, from the Run
+# workflow button on this workflow's page or with `gh workflow run ci.yml --ref <branch>`, once a pull
+# request is ready, and again after any commit that follows. main requires `Full checks passed` on a
+# pull request's last commit before it can merge, so asking is the only way to merge. Lint, format
+# and typecheck run on every commit without being asked, in checks.yml.
 #
 # One stage. Every job starts as soon as the changes are known, rather than waiting on a build job
-# first: each restores the newest turbo cache an earlier run left, and the `^build` its tasks depend
-# on is answered from it for every package that has not changed, so a job builds only what this
-# change touched — seconds, where waiting on a build job of its own cost the whole run a minute and a
-# half. Lint and typecheck build every package anyway, so that job leaves this commit's builds in the
-# cache for the runs after it.
+# first: each restores the newest turbo cache an earlier run left, the typecheck in checks.yml among
+# them, and the `^build` its tasks depend on is answered from it for every package that has not
+# changed, so a job builds only what this change touched.
 #
-# The large suites are sharded, each shard on a runner of its own: @valence/screens six ways,
-# @valence/server four and @valence/client three, with @valence/ui, @valence/mobile and @valence/tv
-# as single shards in the same matrix. The phone and the television are not split further: most of
-# their time is Babel compiling React Native, which a second shard would only do again, so instead
-# Jest's compiled files are kept between runs. The small packages share two runners, two at a
-# time, because each of them spends longer installing than testing: @valence/landing, the slowest of
-# them, with the quick ones, and the rest on the other. Two at a time rather than all at once: turbo
-# and vitest each size their worker pool to the machine's CPU count, and every package at once on a
-# handful of cores thrashes. The split keeps a full run within the twenty jobs GitHub runs at once,
-# so no shard waits for a runner.
+# The large suites are sharded, each shard on a runner of its own, with @valence/ui, @valence/mobile
+# and @valence/tv as single shards in the same matrix. The small packages share two runners, two at
+# a time, because each of them spends longer installing than testing. Two at a time rather than all
+# at once: turbo and vitest each size their worker pool to the machine's CPU count, and every
+# package at once on a handful of cores thrashes. A full run stays within the twenty jobs GitHub
+# runs at once, so no shard waits for a runner.
 #
 # Test results outlive the run. Turbo already caches a passing test task by its inputs, and each
 # test job keeps those results in the Actions cache and restores them next time, so a package or a
 # shard whose code and dependencies have not changed replays its last pass in seconds.
 #
 # Every job after the first sits out the changes that cannot affect it. The first job asks the
-# workspace which packages a pull request touches, counting the packages that depend on them, and
-# the rest read its answer: a change to the docs site runs the docs tests and nothing else, a change
-# to the transcoder runs Rust and nothing else, and a change to the root configuration, or a push to
-# main, runs everything.
+# workspace which packages the branch changes from main, counting the packages that depend on them,
+# and the rest read its answer: a change to the docs site runs the docs tests and nothing else, a
+# change to the transcoder runs Rust and nothing else, and a change to the root configuration, or a
+# run on main itself, runs everything.
 #
 # The media pipeline is deliberately not here. It wants a Debian container, a Rust build and three
 # minutes of encoding, and lives in media-pipeline.yml to run when it earns its keep.
 
+# Also after every merge to main, without being asked. A branch can only read the caches saved on
+# itself or on main, so main's runs are what leave a new branch's first run builds and test results
+# to start from, rather than every package's tests run cold.
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 
 concurrency:
@@ -81,12 +81,12 @@ jobs:
 
       - id: what
         env:
-          EVENT: ${{ github.event_name }}
-          BASE: ${{ github.base_ref }}
+          REF: ${{ github.ref_name }}
+          BASE: main
         run: |
           testable='["@valence/i18n","@valence/contracts","@valence/core","@valence/plugin-sdk","@valence/lint","@valence/brand","@valence/transcoder","@valence/ui","@valence/client","@valence/server","@valence/requests","@valence/database","@valence/web","@valence/desktop","@valence/landing","@valence/metrics","@valence/docs","@valence/mobile","@valence/tv"]'
 
-          if [ "$EVENT" != "pull_request" ]; then
+          if [ "$REF" = "$BASE" ]; then
             {
               echo 'code=true'
               echo 'rust=true'
@@ -166,51 +166,6 @@ jobs:
                 (if $screens == "true" then range(1; 7) | {package: "@valence/screens", shard: ., of: 6} else empty end) ]')"
           } >> "$GITHUB_OUTPUT"
 
-  # Lint and typecheck share a runner. Lint needs no build and could start sooner, but a runner of
-  # its own held a slot through the minute the test shards all want one at once. Typecheck builds
-  # every package, so this job is also the one that leaves this commit's builds in the cache.
-  typecheck:
-    name: Lint, typecheck and migration check
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
-
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
-
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/cache
-          key: turbo-build-${{ github.sha }}
-          restore-keys: turbo-build-
-
-      - run: pnpm lint
-
-      - run: pnpm format:check
-
-      # A hand-written migration with no snapshot beside it leaves generation silent and recreating
-      # tables that already exist. See VAL-193.
-      - run: pnpm db:check
-
-      - run: pnpm typecheck
-
-      # Keyed on the commit: the next run on this branch, or on a branch cut from it, restores the
-      # newest of these and rebuilds only what changed since.
-      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/cache
-          key: turbo-build-${{ github.sha }}
-
   # The small packages on two runners, two at a time on each.
   test:
     name: Test the smaller packages (${{ matrix.group }})
@@ -228,14 +183,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
-
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup
 
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
@@ -287,14 +235,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
-
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup
 
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
@@ -475,14 +416,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
-
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup
 
       # Both platforms on one runner: generating each takes seconds, and a runner apiece spent a
       # minute installing for every one of them while the test shards waited for a slot.
@@ -494,3 +428,16 @@ jobs:
         env:
           EXPO_TV: ${{ matrix.tv }}
           CI: '1'
+
+  # The one check main requires of this workflow, so the list of required checks does not change
+  # whenever a job here is added, renamed or split. A job the changes did not call for is skipped,
+  # and counts as passing; one that failed or was cancelled does not.
+  passed:
+    name: Full checks passed
+    needs: [changes, test, test-shards, rust, transcoder-windows, desktop-native, expo-prebuild]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: echo "$RESULTS" | jq -e 'all(. == "success" or . == "skipped")'
