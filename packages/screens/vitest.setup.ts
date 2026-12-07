@@ -3,7 +3,6 @@ import { configure } from '@testing-library/react';
 import { afterEach, beforeEach } from 'vitest';
 import { toast } from 'sonner';
 import { MotionGlobalConfig } from 'motion/react';
-import { JSDOM } from 'jsdom';
 import { installATestClient } from './src/testing/installATestClient';
 import { tidyAfterATest } from './src/testing/tidyAfterATest';
 import { quietLateRenderWarnings } from '@valence/ui/src/testing/quietLateRenderWarnings';
@@ -28,11 +27,12 @@ import '@valence/ui/src/testing/stubMediaElements';
  * `Storage` semantics: quota, `key()`, `length`, and the same coercion of
  * non-string values a browser does.
  */
-const restoreWebStorage = (): void => {
+const restoreWebStorage = async (): Promise<void> => {
   if (typeof globalThis.localStorage !== 'undefined') {
     return;
   }
 
+  const { JSDOM } = await import('jsdom');
   const { window: storage } = new JSDOM('', { url: 'http://localhost:3000/' });
 
   for (const name of ['localStorage', 'sessionStorage'] as const) {
@@ -44,7 +44,7 @@ const restoreWebStorage = (): void => {
   }
 };
 
-restoreWebStorage();
+await restoreWebStorage();
 
 class LayoutlessResizeObserver implements ResizeObserver {
   observe(): void {
