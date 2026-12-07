@@ -393,12 +393,35 @@ describe('AnAskable', () => {
       'valueChange',
       true,
     );
-    await userEvent.press(await drawn.findByRole('button', { name: 'Request' }));
+    await pickFromAMenu('Ebook');
 
     expect(askForMedia).toHaveBeenCalledWith({
       kind: 'bookSeries',
       seriesAsin: 'B0SERIES01',
       bookFormats: ['ebook'],
+    });
+  });
+
+  it('asks for a book as an ebook and an audiobook, chosen from Request', async () => {
+    answering({
+      detail: aCatalogueTitleDetail({ kind: 'book', id: '27448', title: 'The First Book' }),
+    });
+
+    const drawn = await render(
+      around(<AnAskable kind="book" id="27448" onOpen={jest.fn()} onBack={jest.fn()} />),
+    );
+
+    await waitFor(() => {
+      expect(drawn.getByText('Request')).toBeTruthy();
+    });
+    expect(drawn.queryByRole('checkbox', { name: 'Audiobook' })).toBeNull();
+
+    await pickFromAMenu('Ebook and audiobook');
+
+    expect(askForMedia).toHaveBeenCalledWith({
+      kind: 'book',
+      openLibraryId: 27448,
+      bookFormats: ['ebook', 'audiobook'],
     });
   });
 
@@ -505,6 +528,22 @@ describe('AnAskable', () => {
       });
     });
     expect(drawn.queryByRole('button', { name: 'Ask Away' })).toBeNull();
+  });
+
+  it('asks no linked server for a book, which only films and shows can be asked across', async () => {
+    answering({
+      faces: [aLinkedServerFace({ takesRequests: true })],
+      detail: aCatalogueTitleDetail({ kind: 'book', id: '27448', title: 'The First Book' }),
+    });
+
+    const drawn = await render(
+      around(<AnAskable kind="book" id="27448" onOpen={jest.fn()} onBack={jest.fn()} />),
+    );
+
+    await waitFor(() => {
+      expect(drawn.getByText('Request')).toBeTruthy();
+    });
+    expect(drawn.queryByRole('button', { name: 'Ask Films' })).toBeNull();
   });
 });
 

@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { X as XIcon } from '@keyline-icons/react/fill';
 import {
   AppWindow as AppWindowIcon,
-  ChevronRight as ChevronRightIcon,
   Earth as EarthIcon,
   FileArrowUp as FileArrowUpIcon,
   Image as ImageIcon,
@@ -42,6 +41,7 @@ import { XtreamCategoryPicker } from '@ValenceScreens/components/AdminArea/compo
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { say } from '@ValenceI18n/say';
+import { ChoiceRow } from '@ValenceScreens/components/ChoiceRow/ChoiceRow';
 import type { XtreamCategories } from '@ValenceContracts/schemas/LiveTv';
 import type { AddLiveSourceDialogProps } from './AddLiveSourceDialog.types';
 
@@ -390,28 +390,22 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                     className="flex flex-col gap-1"
                   >
                     {WAYS.map((one) => (
-                      <Button
+                      <ChoiceRow
                         key={one.id}
-                        variant="row"
-                        size="none"
                         label={one.label}
-                        className="items-center gap-3.5 px-3 py-3"
-                        onClick={() => {
+                        about={one.about}
+                        lead={
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-hover)] text-text">
+                            <Icon of={one.icon} size={18} />
+                          </span>
+                        }
+                        onChoose={() => {
                           setWay(one.id);
                           setDirection(1);
                           setIsChoosing(false);
                           setProblem(null);
                         }}
-                      >
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-hover)] text-text">
-                          <Icon of={one.icon} size={18} />
-                        </span>
-                        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                          <span className="text-sm font-medium text-text">{one.label}</span>
-                          <span className="text-xs text-text-muted">{one.about}</span>
-                        </span>
-                        <Icon of={ChevronRightIcon} size={15} tone="muted" className="shrink-0" />
-                      </Button>
+                      />
                     ))}
                   </div>
                 ) : (

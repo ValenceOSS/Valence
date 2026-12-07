@@ -5,9 +5,10 @@ import { eq } from 'drizzle-orm';
 import sharp from 'sharp';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
-import { book, library, user, viewerProfile } from '#dialect/Schema';
+import { book, bookChapter, library, user, viewerProfile } from '#dialect/Schema';
 import { createDatabaseBookService } from './createDatabaseBookService';
 import { openBookFile } from './openBookFile';
+import type { AudiobookFound } from './matching/AudiobookFound';
 import type { BookMatching } from './BookMatching';
 import type { BookRow } from './scanBookLibrary';
 
@@ -49,6 +50,25 @@ const chapterOf = (path: string, number: number, format: 'epub' | 'mp3' = 'epub'
   sizeBytes: 1000,
   modifiedAtMs: 1,
 });
+
+const FOUND: AudiobookFound = {
+  source: 'audible',
+  id: 'B000000001',
+  asin: 'B000000001',
+  title: 'Dune',
+  subtitle: null,
+  authors: ['Frank Herbert'],
+  narrators: ['Sam Reader'],
+  series: { name: 'Roads', position: 2 },
+  year: 2020,
+  runtimeSeconds: 1200,
+  language: 'English',
+  publisher: 'Big House',
+  coverUrl: null,
+  isAbridged: false,
+  overview: null,
+  genres: [],
+};
 
 const MATCHING: BookMatching = {
   search: () => Promise.resolve([]),
@@ -116,6 +136,101 @@ describe('createDatabaseBookService', { timeout: STARTING_POSTGRES_MS }, () => {
       title: 'dune',
       authors: ['Herbert'],
     });
+  });
+
+  it('takes only the fields chosen from a recording, and keeps them over later scans', async () => {
+    const { service } = await aShelf();
+    const id = (await service.upsertBook({ ...DUNE, narrators: ['File Reader'] })) ?? '';
+
+    await service.upsertChapter('books', chapterOf('/books/Dune/1.mp3', 1, 'mp3'));
+    await expect(
+      service.applyAudiobookMatch(
+        id,
+        { ...FOUND, isAbridged: true },
+        {
+          fields: ['narrators', 'series', 'publisher'],
+          cover: null,
+          chapters: null,
+        },
+      ),
+    ).resolves.toBe(true);
+    await service.upsertBook({ ...DUNE, title: 'dune', narrators: ['Someone Else'] });
+
+    const [kept] = await service.find(SERVER, {});
+
+    expect(kept).toMatchObject({
+      title: 'dune',
+      narrators: ['Sam Reader'],
+      series: { name: 'Roads', position: 2 },
+      publisher: 'Big House',
+      subtitle: null,
+      isAbridged: true,
+      match: { state: 'matched', source: 'audible' },
+    });
+  });
+
+  it('describes an audiobook for matching: how long its files last and the ASIN its folder names', async () => {
+    const { service } = await aShelf();
+    const id = (await service.upsertBook({ ...DUNE, path: '/books/Dune [B000000001]' })) ?? '';
+
+    await service.upsertChapter('books', {
+      ...chapterOf('/books/Dune [B000000001]/1.mp3', 1, 'mp3'),
+      bookPath: '/books/Dune [B000000001]',
+    });
+    await service.upsertChapter('books', {
+      ...chapterOf('/books/Dune [B000000001]/2.mp3', 2, 'mp3'),
+      bookPath: '/books/Dune [B000000001]',
+    });
+
+    expect(await service.readMatchSubject(id)).toMatchObject({ seconds: 1200, asin: 'B000000001' });
+  });
+
+  it('lays a recording’s chapters over the files it was matched to', async () => {
+    const { service } = await aShelf();
+    const id = (await service.upsertBook(DUNE)) ?? '';
+
+    await service.upsertChapter('books', chapterOf('/books/Dune/1.mp3', 1, 'mp3'));
+    await service.upsertChapter('books', chapterOf('/books/Dune/2.mp3', 2, 'mp3'));
+    await service.applyAudiobookMatch(id, FOUND, {
+      fields: ['chapters'],
+      cover: null,
+      chapters: [
+        { title: 'Arrival', startSeconds: 0, endSeconds: 600 },
+        { title: 'The Desert', startSeconds: 600, endSeconds: 1200 },
+      ],
+    });
+
+    expect((await service.read(id))?.chapters.map((chapter) => chapter.title)).toEqual([
+      'Arrival',
+      'The Desert',
+    ]);
+  });
+
+  it('forgets a match entirely, so the files are read afresh at the next scan', async () => {
+    const { db, service } = await aShelf();
+    const id = (await service.upsertBook(DUNE)) ?? '';
+
+    await service.upsertChapter('books', chapterOf('/books/Dune/1.mp3', 1, 'mp3'));
+    await service.applyAudiobookMatch(id, FOUND, {
+      fields: ['title', 'publisher'],
+      cover: null,
+      chapters: null,
+    });
+    await service.setMatchState(id, 'review');
+    await expect(service.forgetCorrection(id)).resolves.toBe(true);
+
+    expect((await service.find(SERVER, {}))[0]).toMatchObject({
+      publisher: null,
+      isAbridged: null,
+      match: { state: null, source: null },
+    });
+    expect(
+      (await db.select({ at: bookChapter.modifiedAtMs }).from(bookChapter)).map((row) => row.at),
+    ).toEqual([0]);
+
+    await service.upsertBook({ ...DUNE, title: 'dune' });
+
+    expect((await service.find(SERVER, {}))[0]?.title).toBe('dune');
   });
 
   it('falls back to the folder art when the cover inside an audiobook will not draw', async () => {

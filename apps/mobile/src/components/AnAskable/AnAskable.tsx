@@ -38,14 +38,11 @@ import { ABookHead } from '@ValenceMobile/components/ABookHead/ABookHead';
 import { ABookAbout } from '@ValenceMobile/components/ABookAbout/ABookAbout';
 import { groupReleases } from '@ValenceClient/requests/groupReleases';
 import { RELEASE_TYPE_NAMES } from '@ValenceClient/requests/RELEASE_TYPE_NAMES';
-import {
-  BOOK_FORMATS,
-  DEFAULT_RELEASE_TYPES,
-  RELEASE_TYPES,
-} from '@ValenceContracts/schemas/MediaRequest';
+import { DEFAULT_RELEASE_TYPES, RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
 import { AManyChoices } from '@ValenceMobile/components/AManyChoices/AManyChoices';
 import { pictureOnThisServer } from '@ValenceMobile/platform/pictureOnThisServer';
 import { TheTracks } from '@ValenceMobile/components/AnAskable/components/TheTracks/TheTracks';
+import type { ASymbol } from '@ValenceMobile/components/AMenu/AMenu.types';
 import type { BookFormat, ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
 import { linkingQueries } from '@ValenceClient/query/linkingQueries';
 import type { AnAskableProps } from './AnAskable.types';
@@ -75,10 +72,26 @@ const WHILE_IT_MOVES = 5000;
 
 const HAS_ARRIVED: ReadonlySet<string> = new Set(['filed', 'available']);
 
-const BOOK_FORMAT_NAMES: Record<BookFormat, string> = {
-  ebook: say('common.ebook'),
-  audiobook: say('common.audiobook'),
-};
+const BOOK_FORMAT_CHOICES: readonly {
+  id: string;
+  formats: readonly BookFormat[];
+  label: () => string;
+  symbol: ASymbol;
+}[] = [
+  { id: 'ebook', formats: ['ebook'], label: () => say('common.ebook'), symbol: 'book.closed' },
+  {
+    id: 'audiobook',
+    formats: ['audiobook'],
+    label: () => say('common.audiobook'),
+    symbol: 'headphones',
+  },
+  {
+    id: 'both',
+    formats: ['ebook', 'audiobook'],
+    label: () => say('screens.bookDialog.ebookAndAudiobook'),
+    symbol: 'books.vertical',
+  },
+];
 
 const styles = StyleSheet.create({
   about: { gap: 12 },
@@ -161,8 +174,7 @@ const AnAskable = ({
   const [addsFollowing, setAddsFollowing] = useState(false);
   const [releaseTypes, setReleaseTypes] = useState<ReleaseType[]>([...DEFAULT_RELEASE_TYPES]);
   const offeredFormats = useRequestableBookFormats();
-  const [chosenFormats, setBookFormats] = useState<BookFormat[] | null>(null);
-  const bookFormats = chosenFormats ?? firstBookFormatsOf(offeredFormats);
+  const bookFormats = firstBookFormatsOf(offeredFormats);
   const [isWholeSeries, setIsWholeSeries] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
   const [isSending, setIsSending] = useState(false);
@@ -232,7 +244,7 @@ const AnAskable = ({
   const hasMoreToAdd =
     adding === null || adding.length > 0 || (addsFollowing && !isFollowedAlready);
 
-  const send = async (profileId: string | null) => {
+  const send = async (profileId: string | null, formats: readonly BookFormat[] = bookFormats) => {
     setIsSending(true);
     setRefusal(null);
 
@@ -243,7 +255,7 @@ const AnAskable = ({
     }
 
     const sent = await askForMedia({
-      ...askingFor(title, seasons, releaseTypes, followsNew, bookFormats, isWholeSeries),
+      ...askingFor(title, seasons, releaseTypes, followsNew, [...formats], isWholeSeries),
       ...(profileId === null ? {} : { profileId }),
     });
 
@@ -368,6 +380,13 @@ const AnAskable = ({
   }));
   const isRequestDisabled = needsMore || (seasons !== null && seasons.length === 0);
   const hasQualities = choices.length > 1;
+  const formatChoices =
+    kind === 'book'
+      ? BOOK_FORMAT_CHOICES.filter((choice) =>
+          choice.formats.every((format) => offeredFormats.includes(format)),
+        )
+      : [];
+  const hasFormats = formatChoices.length > 1;
   const requestSays =
     title.standing.status === 'linked' ? say('common.requestHere') : say('common.request');
   const sendIt = () => {
@@ -379,15 +398,15 @@ const AnAskable = ({
       says={requestSays}
       isBusy={isSending}
       isDisabled={isRequestDisabled}
-      dropsAMenu={hasQualities}
-      {...(hasQualities ? {} : { onPress: sendIt })}
+      dropsAMenu={hasQualities || hasFormats}
+      {...(hasQualities || hasFormats ? {} : { onPress: sendIt })}
     />
   ) : (
     <Button
       tone="quiet"
       isBusy={isSending}
       isDisabled={isRequestDisabled}
-      {...(hasQualities ? { isOnlyDrawn: true } : { onPress: sendIt })}
+      {...(hasQualities || hasFormats ? { isOnlyDrawn: true } : { onPress: sendIt })}
     >
       {requestSays}
     </Button>
@@ -587,20 +606,6 @@ const AnAskable = ({
                       setReleaseTypes(RELEASE_TYPES.filter((type) => chosen.includes(type)));
                     }}
                   />
-                ) : kind === 'book' ? (
-                  <AManyChoices
-                    label={say('screens.bookFormatChooser.whichFormats')}
-                    choices={BOOK_FORMATS.filter((format) => offeredFormats.includes(format)).map(
-                      (format) => ({
-                        id: format,
-                        label: BOOK_FORMAT_NAMES[format],
-                      }),
-                    )}
-                    chosen={bookFormats}
-                    onChange={(chosen) => {
-                      setBookFormats(BOOK_FORMATS.filter((format) => chosen.includes(format)));
-                    }}
-                  />
                 ) : null}
 
                 {kind === 'book' && title.series !== null && title.series !== undefined ? (
@@ -613,7 +618,22 @@ const AnAskable = ({
                   />
                 ) : null}
 
-                {hasQualities && !isRequestDisabled && !isSending ? (
+                {hasFormats && !isRequestDisabled && !isSending ? (
+                  <AMenu
+                    label={requestSays}
+                    title={say('screens.adminArea.profileEditor.formats')}
+                    items={formatChoices.map((choice) => ({
+                      id: choice.id,
+                      label: choice.label(),
+                      symbol: choice.symbol,
+                      onChoose: () => {
+                        void send(null, choice.formats);
+                      },
+                    }))}
+                  >
+                    {requestButton}
+                  </AMenu>
+                ) : hasQualities && !isRequestDisabled && !isSending ? (
                   <AMenu
                     label={requestSays}
                     title={say('common.quality')}
@@ -632,7 +652,7 @@ const AnAskable = ({
                   requestButton
                 )}
 
-                {(faces.data ?? [])
+                {(kind === 'film' || kind === 'series' ? (faces.data ?? []) : [])
                   .filter((server) => server.takesRequests && server.isReachable)
                   .map((server) => (
                     <Button

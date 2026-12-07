@@ -31,6 +31,7 @@ type DescriptionSources = {
     title: string,
     author: string | null,
   ) => Promise<{ asin: string; name: string; position: string | null } | null>;
+  resolveBook?: (id: string) => Promise<number | null>;
 };
 
 /**
@@ -65,7 +66,8 @@ const musicBrainzIdOf = async (
 /**
  * Everything a title's page shows of something not asked for yet: a film or series with its
  * backdrop, genres, running time, cast and trailer from the catalogue, a book with its authors and
- * subjects from Open Library, or an artist with their albums and an album with its artist from
+ * subjects from Open Library — one named by Audible or Hardcover first found there, as the work a
+ * request for it is made by — or an artist with their albums and an album with its artist from
  * MusicBrainz. A title from Deezer's charts is found in MusicBrainz
  * first, so it can be asked for by the id a request needs.
  *
@@ -117,7 +119,9 @@ const describeCatalogueTitle = async (
   }
 
   if (kind === 'book') {
-    const openLibraryId = Number(id);
+    const openLibraryId = /^\d+$/u.test(id)
+      ? Number(id)
+      : ((await sources.resolveBook?.(id)) ?? Number.NaN);
     const found =
       Number.isInteger(openLibraryId) && openLibraryId > 0
         ? await sources.describeBook(openLibraryId)
@@ -127,7 +131,7 @@ const describeCatalogueTitle = async (
       ? null
       : {
           kind,
-          id,
+          id: openLibraryId.toString(),
           musicBrainzId: null,
           title: found.title,
           subtitle: found.authors[0] ?? null,

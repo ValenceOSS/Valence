@@ -368,6 +368,9 @@ const createMemoryBookService = (given: MemoryBooks): BookService => {
 
     forgetCorrection: (bookId) => Promise.resolve(given.books.some((one) => one.id === bookId)),
     matchCovers: () => Promise.resolve(0),
+    readMatchSubject: () => Promise.resolve(null),
+    applyAudiobookMatch: (bookId) => Promise.resolve(given.books.some((one) => one.id === bookId)),
+    setMatchState: (bookId) => Promise.resolve(given.books.some((one) => one.id === bookId)),
   };
 };
 

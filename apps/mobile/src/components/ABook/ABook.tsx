@@ -273,6 +273,7 @@ const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => 
         <AHairline />
 
         <ABookAbout
+          bookId={book.id}
           title={book.title}
           author={book.authors?.[0] ?? null}
           overview={book.overview}

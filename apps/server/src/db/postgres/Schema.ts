@@ -1,5 +1,6 @@
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
+import { AUDIOBOOK_MATCH_STATES } from '@ValenceContracts/schemas/AudiobookMatch';
 import { sql } from 'drizzle-orm';
 import {
   bigint,
@@ -1338,6 +1339,13 @@ const book = pgTable(
     seriesName: text('seriesName'),
     seriesPosition: real('seriesPosition'),
     narrators: jsonb('narrators'),
+    subtitle: text('subtitle'),
+    publisher: text('publisher'),
+    language: text('language'),
+    keptFields: jsonb('keptFields'),
+    matchedChapters: jsonb('matchedChapters'),
+    matchState: text('matchState', { enum: AUDIOBOOK_MATCH_STATES }),
+    isAbridged: boolean('isAbridged'),
     isCorrected: boolean('isCorrected').notNull().default(false),
     addedAt: timestamp('addedAt').notNull().defaultNow(),
     updatedAt: timestamp('updatedAt').notNull().defaultNow(),

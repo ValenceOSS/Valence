@@ -1,8 +1,17 @@
 import { z } from '@hono/zod-openapi';
+import { createBookDetails } from '@ValenceServer/books/about/createBookDetails';
+import { readAudibleAbout } from '@ValenceServer/books/about/readAudibleAbout';
+import { readHardcoverAbout } from '@ValenceServer/books/about/readHardcoverAbout';
+import { bookAsTitle } from '@ValenceServer/requests/catalogue/discoverShelves';
+import { createBookIdResolver } from '@ValenceServer/books/about/createBookIdResolver';
+import { readHardcoverName } from '@ValenceServer/books/about/readHardcoverName';
+import { readAudibleMatches } from '@ValenceServer/books/matching/readAudibleMatches';
+import type { BookAboutFound } from '@ValenceServer/books/about/BookAboutFound';
 import type { AudibleMarket } from '@ValenceServer/books/discover/audibleMarketOf';
 import { audibleMarketOf } from '@ValenceServer/books/discover/audibleMarketOf';
 import { checkFollowedSeries } from '@ValenceServer/books/discover/checkFollowedSeries';
 import { createDatabaseAudiobookPreferenceStore } from '@ValenceServer/books/discover/createDatabaseAudiobookPreferenceStore';
+import { createPacedFetch } from '@ValenceServer/books/discover/createPacedFetch';
 import { readHardcoverTrending } from '@ValenceServer/books/discover/readHardcoverTrending';
 import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
 import { bookKeyOf } from '@ValenceServer/books/discover/bookKeyOf';
@@ -33,6 +42,7 @@ import { readPodcastFeed } from '@ValenceServer/podcasts/readPodcastFeed';
 import type { PodcastFeed } from '@ValenceServer/podcasts/readPodcastFeed';
 import type { PodcastShow } from '@ValenceContracts/schemas/Podcast';
 import { createPublicOnlyFetch } from '@ValenceServer/live/createPublicOnlyFetch';
+import { createAudiobookCatalogue } from '@ValenceServer/books/matching/createAudiobookCatalogue';
 import { createDatabaseRadioStore } from '@ValenceServer/radio/createDatabaseRadioStore';
 import { createRadioRelay } from '@ValenceServer/radio/createRadioRelay';
 import { readRadioBrowse } from '@ValenceServer/radio/readRadioBrowse';
@@ -687,6 +697,10 @@ const MEASURES_THIS_PROCESS_EVERY_MS = 5_000;
 const MEASURES_STREAMING_EVERY_MS = 1_000;
 
 const BOOK_COVERS_AFTER_MS = 60_000;
+
+const HARDCOVER_BURST = 8;
+
+const HARDCOVER_EVERY_MS = 1_100;
 
 const MonitorResourceSampleSchema = z.object({
   resources: z.object({
@@ -2366,6 +2380,11 @@ const audiobookRequestKeys = createAnswerKeeper<number | null>(AUDIOBOOKS_KEPT_M
 
 const openLibraryAuthors = createAnswerKeeper<OpenLibraryBook[]>(AUDIOBOOKS_KEPT_MS);
 
+const hardcoverFetch = createPacedFetch(createPublicOnlyFetch(fetch), {
+  burst: HARDCOVER_BURST,
+  everyMs: HARDCOVER_EVERY_MS,
+});
+
 const hardcoverTrending =
   createAnswerKeeper<{ title: string; author: string | null }[]>(AUDIOBOOK_SHELVES_KEPT_MS);
 
@@ -2476,7 +2495,7 @@ const audiobookDiscovery: AudiobookDiscoveryService = {
           }
 
           const reading = await hardcoverTrending.keep('trending', () =>
-            readHardcoverTrending(createPublicOnlyFetch(fetch), hardcoverKey, Date.now()),
+            readHardcoverTrending(hardcoverFetch, hardcoverKey, Date.now()),
           );
           const found = await Promise.all(
             reading.map((book) => findOnAudible(book.title, book.author)),
@@ -4805,6 +4824,31 @@ const appleAlbums = createAnswerKeeper<AppleAlbumDetail | null>(CHARTS_LIVE_FOR_
 
 const booksAbout = createAnswerKeeper<OpenLibraryAbout | null>(CHARTS_LIVE_FOR_MS);
 
+const bookDetailsKept = createAnswerKeeper<BookAboutFound | null>(CHARTS_LIVE_FOR_MS);
+
+const readBookDetails = createBookDetails({
+  audible: async (ask) =>
+    readAudibleAbout(musicWeb, audibleMarketOf((await settings.read()).certificationRegion), ask),
+  hardcover: async (ask) => {
+    const { hardcoverKey } = await settings.read();
+
+    return hardcoverKey === '' ? null : readHardcoverAbout(hardcoverFetch, hardcoverKey, ask);
+  },
+  openLibrary: async (ask) => {
+    const about = await booksAbout.keep(`${ask.author ?? ''}\n${ask.title}`, () =>
+      readOpenLibraryAbout(askedWeb, ask.title, ask.author),
+    );
+
+    return about === null
+      ? null
+      : {
+          ...about,
+          byAuthor: about.byAuthor.map(bookAsTitle),
+          alike: about.alike.map(bookAsTitle),
+        };
+  },
+});
+
 const bookSeriesFound = createAnswerKeeper<{
   asin: string;
   name: string;
@@ -4876,6 +4920,20 @@ const discovery: Discovery = {
       readOpenLibraryAbout(askedWeb, title, author),
     ),
   describeBook: (openLibraryId) => describeOpenLibraryBook(musicWeb, openLibraryId),
+  resolveBook: createBookIdResolver({
+    nameOnAudible: async (asin) => {
+      const market = audibleMarketOf((await settings.read()).certificationRegion);
+      const [found] = await readAudibleMatches(musicWeb, market, { asin });
+
+      return found === undefined ? null : { title: found.title, author: found.authors[0] ?? null };
+    },
+    nameOnHardcover: async (id) => {
+      const { hardcoverKey } = await settings.read();
+
+      return hardcoverKey === '' ? null : readHardcoverName(hardcoverFetch, hardcoverKey, id);
+    },
+    searchOpenLibrary: (query) => searchOpenLibrary(askedWeb, query),
+  }),
   findBookSeries: (title, author) =>
     bookSeriesFound.keep(`${author ?? ''}\n${title}`, async () => {
       const inSeries = (await readNarrations(musicWeb, title, author)).find(
@@ -6461,6 +6519,16 @@ const app = createApp({
   },
   unlockSecret: `${env.BETTER_AUTH_SECRET}:library-locks`,
   books: createLinkedBooks(bookService, db, linkedAsker),
+  bookDetails: (ask) =>
+    bookDetailsKept.keep(
+      [ask.asin ?? '', ask.isHeard ? 'heard' : 'read', ask.author ?? '', ask.title].join('\n'),
+      () => readBookDetails(ask),
+    ),
+  audiobookCatalogue: createAudiobookCatalogue(musicWeb, hardcoverFetch, async () => {
+    const current = await settings.read();
+
+    return { region: current.certificationRegion, hardcoverKey: current.hardcoverKey };
+  }),
   titleList: titleListService,
   orphanedEdits: createOrphanedEdits({
     subjects: titleEdits.subjects,

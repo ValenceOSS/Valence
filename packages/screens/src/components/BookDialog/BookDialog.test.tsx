@@ -47,6 +47,7 @@ const serve = (
   heard: ListeningProgress | null = null,
   chapters: BookChapter[] = [],
   progress: ReadingProgress[] = [],
+  details: object | null = null,
 ) => {
   vi.stubGlobal(
     'fetch',
@@ -58,6 +59,7 @@ const serve = (
         [`/api/books/${BOOK_ID}/listening`]: { progress: heard },
         '/api/ratings': { ratings: [] },
         [`/api/books/${BOOK_ID}/rating/household`]: { average: null, count: 0 },
+        ...(details === null ? {} : { [`/api/book-details?bookId=${BOOK_ID}`]: details }),
       };
       const body = answers[input];
 
@@ -108,6 +110,75 @@ describe('BookDialog', () => {
     expect(screen.getAllByText(/\b1813\b/u).length).toBeGreaterThan(0);
     expect(screen.getByText('It is a truth universally acknowledged.')).toBeInTheDocument();
     expect(screen.getByText('Romance')).toBeInTheDocument();
+  });
+
+  it('says what a matched audiobook is called in full, who reads it, who published it, whether it is abridged and how long it lasts', async () => {
+    serve(
+      [],
+      {
+        ...A_BOOK,
+        layout: 'audio',
+        hasText: false,
+        hasAudio: true,
+        subtitle: 'A Novel',
+        narrators: ['Sam Reader'],
+        publisher: 'Big House',
+        language: 'English',
+        isAbridged: false,
+      },
+      null,
+      [
+        {
+          id: `${BOOK_ID.slice(0, -2)}11`,
+          bookId: BOOK_ID,
+          number: 1,
+          title: 'One',
+          format: 'm4b',
+          pageCount: null,
+          durationSeconds: 7_500,
+          addedAt: '2026-09-18T00:00:00.000Z',
+        },
+      ],
+    );
+    open({ onListen: vi.fn() });
+
+    expect(await screen.findByText('A Novel')).toBeInTheDocument();
+    expect(screen.getByText('Read by Sam Reader')).toBeInTheDocument();
+    expect(screen.getByText('Big House')).toBeInTheDocument();
+    expect(screen.getByText('English')).toBeInTheDocument();
+    expect(screen.getAllByText(/2 h 5 min/u).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Audiobook · Unabridged/u).length).toBeGreaterThan(0);
+  });
+
+  it('tells of the author and their rating from Audible, saying the details came from there', async () => {
+    serve([], A_BOOK, null, [], [], {
+      source: 'audible',
+      openLibraryId: null,
+      overview: null,
+      subjects: [],
+      firstPublished: null,
+      pages: null,
+      publishers: [],
+      languages: [],
+      editions: null,
+      rating: { average: 4.7, count: 2777 },
+      readers: null,
+      author: {
+        name: 'Jane Austen',
+        bio: 'Jane Austen wrote novels.',
+        photoUrl: null,
+        born: null,
+        died: null,
+        workCount: null,
+      },
+      byAuthor: [],
+      alike: [],
+    });
+    open();
+
+    expect(await screen.findByText('Jane Austen wrote novels.')).toBeInTheDocument();
+    expect(screen.getByText('4.7 out of 5')).toBeInTheDocument();
+    expect(screen.getByText('Details from Audible')).toBeInTheDocument();
   });
 
   it('says a book that is only heard is an audiobook, with nothing to read', async () => {

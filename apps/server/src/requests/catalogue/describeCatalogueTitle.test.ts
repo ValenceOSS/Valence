@@ -204,6 +204,19 @@ describe('describeCatalogueTitle', () => {
     expect(asked.describeBook).toHaveBeenCalledWith(21_277_329);
   });
 
+  it('describes a book from Audible or Hardcover as the Open Library work it is, so it can be asked for', async () => {
+    const asked = {
+      ...sources(),
+      resolveBook: vi.fn((id: string) => Promise.resolve(id === 'asin:B1' ? 21_277_329 : null)),
+    };
+
+    expect(await describeCatalogueTitle(asked, 'book', 'asin:B1')).toMatchObject({
+      id: '21277329',
+      title: 'Project Hail Mary',
+    });
+    expect(await describeCatalogueTitle(asked, 'book', 'asin:B9')).toBeNull();
+  });
+
   it('finds nothing of a book Open Library does not know, or an id that is not a number', async () => {
     const asked = sources();
 

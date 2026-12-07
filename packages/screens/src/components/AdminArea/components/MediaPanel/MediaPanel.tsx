@@ -1,9 +1,11 @@
 import { isBookKind } from '@ValenceContracts/functions/isBookKind';
+import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { RenameToPatternDialog } from './components/RenameToPatternDialog/RenameToPatternDialog';
 import { MergeTitlesDialog } from './components/MergeTitlesDialog/MergeTitlesDialog';
 import type { MergeFilm } from './components/MergeTitlesDialog/MergeTitlesDialog.types';
 import { ImportSheetDialog } from './components/ImportSheetDialog/ImportSheetDialog';
 import { QuickMatchDialog } from './components/QuickMatchDialog/QuickMatchDialog';
+import { AudiobookAutoMatchDialog } from '@ValenceScreens/components/AdminArea/components/AudiobookAutoMatchDialog/AudiobookAutoMatchDialog';
 import type { QuickMatchTitle } from './components/QuickMatchDialog/QuickMatchDialog.types';
 import { searchOfTitleList } from '@ValenceClient/admin/searchOfTitleList';
 import { SaveViewDialog } from './components/SaveViewDialog/SaveViewDialog';
@@ -672,6 +674,8 @@ const MediaPanel = ({
   };
 
   const [openAlbums, setOpenAlbums] = useState<ReadonlySet<string>>(() => new Set());
+  const [matchShown, setMatchShown] = useState<'all' | 'matched' | 'review' | 'unmatched'>('all');
+  const [autoMatching, setAutoMatching] = useState<readonly Book[] | null>(null);
   const tracksOf = useQueries({
     queries: [...openAlbums].map((albumId) => musicQueries.album(albumId)),
     combine: (asked) =>
@@ -734,6 +738,16 @@ const MediaPanel = ({
           ].join(' · '),
           cover: book.hasCover ? bookCoverUrl(book.id) : null,
           isSquare: false,
+          ...(book.layout === 'audio'
+            ? {
+                match:
+                  book.match?.state === 'matched'
+                    ? ('matched' as const)
+                    : book.match?.state === 'review'
+                      ? ('review' as const)
+                      : ('unmatched' as const),
+              }
+            : {}),
           sizeBytes: book.sizeBytes === undefined || book.sizeBytes === 0 ? null : book.sizeBytes,
           addedAt: book.addedAt,
           onCorrect:
@@ -756,6 +770,22 @@ const MediaPanel = ({
   }, [albums, books, chosen, libraryPath, onCorrectAlbum, onCorrectBook, paths, tracksOf]);
 
   const isMusicShelf = chosen?.kind === 'music';
+  const matchCounts = useMemo(() => {
+    const kinds = shelved.map((item) => item.match);
+
+    return {
+      matched: kinds.filter((kind) => kind === 'matched').length,
+      review: kinds.filter((kind) => kind === 'review').length,
+      unmatched: kinds.filter((kind) => kind === 'unmatched').length,
+    };
+  }, [shelved]);
+  const shelfAudiobooks = useMemo(
+    () =>
+      chosen !== null && isBookKind(chosen.kind)
+        ? books.filter((book) => book.libraryId === chosen.id && book.layout === 'audio')
+        : [],
+    [books, chosen],
+  );
   const shelfUnreadable = useMemo(
     () =>
       isShelf
@@ -768,6 +798,7 @@ const MediaPanel = ({
     [isShelf, healthFiles, libraryId, libraryPath, isMusicShelf],
   );
 
+  const matchShownHere = shelfAudiobooks.length === 0 ? 'all' : matchShown;
   const shelfShown = useMemo(() => {
     const words = search.trim().toLowerCase();
     const isSought = (item: ShelfItem) =>
@@ -778,10 +809,17 @@ const MediaPanel = ({
     return showing === 'unreadable'
       ? shelfUnreadable.filter(isSought)
       : [
-          ...(showing === 'all' ? shelfUnreadable.filter(isSought) : []),
-          ...shelved.filter((item) => (showing === 'all' || item.cover === null) && isSought(item)),
+          ...(showing === 'all' && matchShownHere === 'all'
+            ? shelfUnreadable.filter(isSought)
+            : []),
+          ...shelved.filter(
+            (item) =>
+              (showing === 'all' || item.cover === null) &&
+              (matchShownHere === 'all' || item.match === matchShownHere) &&
+              isSought(item),
+          ),
         ];
-  }, [shelved, shelfUnreadable, search, showing]);
+  }, [shelved, shelfUnreadable, search, showing, matchShownHere]);
 
   const placeOf = useCallback(
     (title: MediaTitle): { shown: string; folder: string } | null => {
@@ -2150,6 +2188,17 @@ const MediaPanel = ({
         }}
       />
 
+      <AudiobookAutoMatchDialog
+        books={autoMatching}
+        onClose={() => {
+          setAutoMatching(null);
+        }}
+        onMatched={() => {
+          void cache.invalidateQueries({ queryKey: adminQueries.key });
+          void cache.invalidateQueries({ queryKey: bookQueries.key });
+        }}
+      />
+
       <QuickMatchDialog
         titles={quickMatching}
         onClose={() => {
@@ -2649,6 +2698,31 @@ const MediaPanel = ({
                                       shelved.length,
                                     ),
                                   },
+                                  ...(shelfAudiobooks.length === 0
+                                    ? []
+                                    : [
+                                        {
+                                          id: 'matched',
+                                          label: sayCount(
+                                            'screens.adminArea.mediaPanel.count.matched',
+                                            matchCounts.matched,
+                                          ),
+                                        },
+                                        {
+                                          id: 'review',
+                                          label: sayCount(
+                                            'screens.adminArea.mediaPanel.count.needsALook',
+                                            matchCounts.review,
+                                          ),
+                                        },
+                                        {
+                                          id: 'unmatched',
+                                          label: sayCount(
+                                            'screens.adminArea.mediaPanel.count.unmatched',
+                                            matchCounts.unmatched,
+                                          ),
+                                        },
+                                      ]),
                                   {
                                     id: 'look',
                                     label: sayCount(
@@ -2674,11 +2748,15 @@ const MediaPanel = ({
                                   ),
                                 }))
                           }
-                          value={showing}
+                          value={isShelf && matchShownHere !== 'all' ? matchShownHere : showing}
                           onSelect={(id) => {
                             const found = SHOWING.find((item) => item.id === id);
 
-                            if (found !== undefined) {
+                            if (id === 'matched' || id === 'review' || id === 'unmatched') {
+                              setMatchShown(id);
+                              setShowing('all');
+                            } else if (found !== undefined) {
+                              setMatchShown('all');
                               setShowing(found.id);
                             }
                           }}
@@ -2694,6 +2772,23 @@ const MediaPanel = ({
                         >
                           {say('screens.adminArea.mediaPanel.readAllAgain')}
                           <Icon of={RefreshCwFilledIcon} size={15} />
+                        </Button>
+                      )}
+                      {shelfAudiobooks.length === 0 ? null : (
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          disabled={shelfAudiobooks.every(
+                            (book) => book.match?.state === 'matched',
+                          )}
+                          onClick={() => {
+                            setAutoMatching(
+                              shelfAudiobooks.filter((book) => book.match?.state !== 'matched'),
+                            );
+                          }}
+                        >
+                          {say('screens.adminArea.quickMatch.matchAutomatically')}
+                          <Icon of={SearchFilledIcon} size={15} />
                         </Button>
                       )}
                       {picked.size > 0 || isShelf ? null : listTools}

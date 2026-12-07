@@ -4,7 +4,6 @@ import { notify } from '@ValenceUI/notify';
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import {
-  ChevronRight as ChevronRightIcon,
   ShieldUser as ShieldUserIcon,
   Users as UsersIcon,
   X as XIcon,
@@ -48,6 +47,7 @@ import { QualitySizes } from '@ValenceScreens/components/AdminArea/components/Pr
 import { RankedChoices } from '@ValenceScreens/components/AdminArea/components/RankedChoices/RankedChoices';
 import { QUALITY_NAMES } from '@ValenceScreens/components/AdminArea/QUALITY_NAMES';
 import { formFor } from './readProfileForm';
+import { ChoiceRow } from '@ValenceScreens/components/ChoiceRow/ChoiceRow';
 import type { ProfileKind, ReleaseWait } from '@ValenceContracts/schemas/QualityProfile';
 import type { ProfileTab } from './readProfileForm';
 import type { ProfileEditorProps } from './ProfileEditor.types';
@@ -315,34 +315,21 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                           one.id === 'video' ? LIBRARY_KIND_NAMES.movies : LIBRARY_KIND_NAMES.music;
 
                         return (
-                          <Button
+                          <ChoiceRow
                             key={one.id}
-                            variant="row"
-                            size="none"
                             label={one.label}
-                            className="items-center gap-3.5 px-3 py-3"
-                            onClick={() => {
+                            about={
+                              one.id === 'video'
+                                ? say('screens.adminArea.profileEditor.aboutVideoProfile')
+                                : say('screens.adminArea.profileEditor.aboutMusicProfile')
+                            }
+                            lead={<IconTile of={shown.icon} colour={shown.colour} />}
+                            onChoose={() => {
                               change({ kind: one.id, libraryIds: [] });
                               setDirection(1);
                               setIsChoosing(false);
                             }}
-                          >
-                            <IconTile of={shown.icon} colour={shown.colour} />
-                            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                              <span className="text-sm font-medium text-text">{one.label}</span>
-                              <span className="text-xs text-text-muted">
-                                {one.id === 'video'
-                                  ? say('screens.adminArea.profileEditor.aboutVideoProfile')
-                                  : say('screens.adminArea.profileEditor.aboutMusicProfile')}
-                              </span>
-                            </span>
-                            <Icon
-                              of={ChevronRightIcon}
-                              size={15}
-                              tone="muted"
-                              className="shrink-0"
-                            />
-                          </Button>
+                          />
                         );
                       })}
                     </div>

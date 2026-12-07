@@ -18,7 +18,8 @@ import { say } from '@ValenceI18n/say';
 
 /**
  * A library of albums or books as the media panel lists it: each with its cover, its name and year,
- * marked where it is something a scan could not read rather than something on the shelf,
+ * marked where it is something a scan could not read rather than something on the shelf, and an
+ * audiobook with whether it is matched to a recording, needs a look, or is unmatched,
  * a line about it, where it is on the disk, its size where it has one, when it arrived, and a way to correct what it was
  * matched to. An album opens to show its tracks as a series opens to its episodes, numbered and
  * without their covers. Files a scan could not read are kept together by folder, a folder opening
@@ -117,6 +118,20 @@ const ShelfTable = ({
                   {row.original.unreadable === undefined ? null : (
                     <Badge size="sm" tone="danger">
                       {say('screens.adminArea.mediaPanel.couldNotBeRead')}
+                    </Badge>
+                  )}
+
+                  {row.original.match === undefined ? null : row.original.match === 'matched' ? (
+                    <Badge size="sm" tone="success">
+                      {say('screens.importWizard.importReportView.matched')}
+                    </Badge>
+                  ) : row.original.match === 'review' ? (
+                    <Badge size="sm" tone="warning">
+                      {say('screens.adminArea.quickMatch.needsALook')}
+                    </Badge>
+                  ) : (
+                    <Badge size="sm" tone="quiet">
+                      {say('screens.adminArea.mediaPanel.unmatched')}
                     </Badge>
                   )}
 

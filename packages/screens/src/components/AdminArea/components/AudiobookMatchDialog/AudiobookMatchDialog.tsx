@@ -1,0 +1,440 @@
+import { useEffect, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
+import {
+  BookOpen as BookOpenIcon,
+  Headphones as HeadphonesIcon,
+  Layers as LayersIcon,
+  Search as SearchIcon,
+  X as XIcon,
+} from '@keyline-icons/react/fill';
+import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
+import { stepSlide } from '@ValenceUI/animations/stepSlide';
+import { revealTransition } from '@ValenceUI/animations/reveal';
+import { Button } from '@ValenceUI/Button';
+import { Dialog } from '@ValenceUI/Dialog';
+import { DialogContent } from '@ValenceUI/DialogContent';
+import { DialogFooter } from '@ValenceUI/DialogFooter';
+import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { Form } from '@ValenceUI/Form';
+import { Icon } from '@ValenceUI/Icon';
+import { Spinner } from '@ValenceUI/Spinner';
+import { TextField } from '@ValenceUI/TextField';
+import {
+  applyAudiobookMatch,
+  previewAudiobookMatch,
+  searchAudiobookMatches,
+} from '@ValenceClient/admin/fetchAudiobookMatching';
+import { forgetBookCorrection } from '@ValenceClient/admin/fetchCorrections';
+import { adminQueries } from '@ValenceClient/query/adminQueries';
+import { ChoiceRow } from '@ValenceScreens/components/ChoiceRow/ChoiceRow';
+import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
+import { RecordingCompare } from './components/RecordingCompare/RecordingCompare';
+import { RecordingList } from './components/RecordingList/RecordingList';
+import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type {
+  AudiobookField,
+  AudiobookMatch,
+  AudiobookMatchList,
+  AudiobookMatchPreview,
+  AudiobookSource,
+} from '@ValenceContracts/schemas/AudiobookMatch';
+import type { AudiobookMatchDialogProps } from './AudiobookMatchDialog.types';
+import { say } from '@ValenceI18n/say';
+
+type Where = AudiobookSource | 'all';
+
+const PLACES: readonly {
+  id: Where;
+  label: () => string;
+  about: () => string;
+  icon: IconGlyph;
+}[] = [
+  {
+    id: 'all',
+    label: () => say('screens.adminArea.audiobookMatchDialog.allSources'),
+    about: () => say('screens.adminArea.audiobookMatchDialog.allSourcesAbout'),
+    icon: LayersIcon,
+  },
+  {
+    id: 'audible',
+    label: () => say('screens.adminArea.audiobookMatchDialog.audible'),
+    about: () => say('screens.adminArea.audiobookMatchDialog.audibleAbout'),
+    icon: HeadphonesIcon,
+  },
+  {
+    id: 'hardcover',
+    label: () => say('screens.adminArea.onlineServicesCard.hardcover'),
+    about: () => say('screens.adminArea.audiobookMatchDialog.hardcoverAbout'),
+    icon: BookOpenIcon,
+  },
+];
+
+/**
+ * The fields a comparison takes unless somebody says otherwise: each the recording would change.
+ *
+ * @param preview - The comparison.
+ * @returns The fields.
+ */
+const takenAtFirst = (preview: AudiobookMatchPreview): Set<AudiobookField> =>
+  new Set(
+    preview.rows
+      .filter((row) => row.next !== null && row.next !== row.current)
+      .map((row) => row.field),
+  );
+
+/**
+ * Matches an audiobook to the recording it is, in three steps, as the admin area's other dialogs
+ * start: where to look — every catalogue set up, Audible, or Hardcover where a key for it is set —
+ * then the recordings found there, searched for as soon as it is chosen under the book's own title
+ * and author, or the Audible id its folder names, and again by whatever is typed in the one search
+ * field — any of title, author and narrator, or an ASIN or a link pasted on its own — then the book beside the one chosen, field by field, taking what is ticked, with the
+ * cover chosen and, where the recording lasts as long as the files, its chapter names. A book matched
+ * to a recording can be unmatched from the first step, going back to what its files say.
+ *
+ * @param book - The audiobook, or nothing while it is closed.
+ * @param onClose - Closes it.
+ * @param onMatched - Told once it is matched or unmatched.
+ * @param startsIn - Where to look, where that is already chosen, so it opens on the recordings found
+ *   there rather than asking.
+ */
+const AudiobookMatchDialog = ({
+  book,
+  onClose,
+  onMatched,
+  startsIn,
+}: AudiobookMatchDialogProps) => {
+  const prefersReducedMotion = useReducedMotionConfig();
+  const overview = useQuery({ ...adminQueries.overview(), enabled: book !== null });
+  const hasHardcover = overview.data?.settings.hasHardcoverKey ?? false;
+  const [shownFor, setShownFor] = useState<string | null>(null);
+  const [where, setWhere] = useState<Where | null>(null);
+  const [words, setWords] = useState('');
+  const [found, setFound] = useState<AudiobookMatchList | null>(null);
+  const [isSearching, setIsSearching] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [preview, setPreview] = useState<AudiobookMatchPreview | null>(null);
+  const [taken, setTaken] = useState<ReadonlySet<AudiobookField>>(new Set());
+  const [coverFrom, setCoverFrom] = useState<{ source: AudiobookSource; id: string } | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [direction, setDirection] = useState(1);
+  const searches = useRef(0);
+
+  if (book !== null && shownFor !== book.id) {
+    setShownFor(book.id);
+    setWhere(startsIn ?? null);
+    setWords([book.title, book.authors?.[0] ?? ''].join(' ').trim());
+    setFound(null);
+    setPreview(null);
+    setProblem(null);
+  }
+
+  const search = (from: Where, ask: Parameters<typeof searchAudiobookMatches>[1]) => {
+    if (book === null) {
+      return;
+    }
+
+    searches.current += 1;
+
+    const asked = searches.current;
+
+    setIsSearching(true);
+    setProblem(null);
+    void searchAudiobookMatches(book.id, {
+      ...ask,
+      ...(from === 'all' ? {} : { source: from }),
+    }).then((answer) => {
+      if (searches.current !== asked) {
+        return;
+      }
+
+      setIsSearching(false);
+
+      if (answer.kind === 'answered') {
+        setFound(answer.value);
+      } else {
+        setFound(null);
+        setProblem(answer.refusal?.message ?? say('common.thatCouldNotBeSaved'));
+      }
+    });
+  };
+
+  useEffect(() => {
+    if (book !== null && startsIn !== undefined) {
+      search(startsIn, {});
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- searched once as it opens on a book where to look is already chosen; typing searches again from the form
+  }, [book?.id, startsIn]);
+
+  const close = () => {
+    searches.current += 1;
+    setIsSearching(false);
+    setShownFor(null);
+    onClose();
+  };
+
+  const lookIn = (chosen: Where) => {
+    setWhere(chosen);
+    setFound(null);
+    setDirection(1);
+    search(chosen, {});
+  };
+
+  const choose = (match: AudiobookMatch) => {
+    if (book === null) {
+      return;
+    }
+
+    setProblem(null);
+    void previewAudiobookMatch(book.id, match.source, match.id).then((answer) => {
+      if (answer.kind === 'refused') {
+        setProblem(answer.refusal?.message ?? say('common.thatCouldNotBeSaved'));
+
+        return;
+      }
+
+      const first = takenAtFirst(answer.value);
+
+      setPreview(answer.value);
+      setTaken(first);
+      setCoverFrom(first.has('cover') ? { source: match.source, id: match.id } : null);
+      setDirection(1);
+    });
+  };
+
+  const back = () => {
+    setDirection(-1);
+    setProblem(null);
+
+    if (preview === null) {
+      setWhere(null);
+    } else {
+      setPreview(null);
+    }
+  };
+
+  const apply = () => {
+    if (book === null || preview === null) {
+      return;
+    }
+
+    setIsSaving(true);
+    void applyAudiobookMatch(book.id, {
+      source: preview.match.source,
+      id: preview.match.id,
+      fields: [...taken],
+      ...(coverFrom === null ? {} : { coverFrom }),
+    }).then((refused) => {
+      setIsSaving(false);
+
+      if (refused === null) {
+        onMatched();
+        close();
+      } else {
+        setProblem(refused);
+      }
+    });
+  };
+
+  const unmatch = () => {
+    if (book === null) {
+      return;
+    }
+
+    setIsSaving(true);
+    void forgetBookCorrection(book.id).then((refused) => {
+      setIsSaving(false);
+
+      if (refused === null) {
+        onMatched();
+        close();
+      } else {
+        setProblem(refused);
+      }
+    });
+  };
+
+  const isMatched = book?.match?.state === 'matched';
+  const place = PLACES.find((one) => one.id === where);
+  const step = where === null ? 'where' : preview === null ? 'search' : 'compare';
+  const covers = (found?.matches ?? []).flatMap((match) =>
+    match.coverUrl === null
+      ? []
+      : [
+          {
+            source: match.source,
+            id: match.id,
+            title: match.title,
+            narrators: match.narrators,
+            coverUrl: match.coverUrl,
+          },
+        ],
+  );
+
+  return (
+    <Dialog
+      label={book?.title ?? ''}
+      isOpen={book !== null}
+      onClose={close}
+      holdsOutsideClicks={isSaving}
+      {...(step === 'compare' ? { size: 'stage' as const } : {})}
+    >
+      <DialogTitle
+        size="compact"
+        title={book?.title ?? ''}
+        detail={
+          step === 'search' && place !== undefined
+            ? place.id === 'all'
+              ? say('screens.adminArea.audiobookMatchDialog.searchingEverySource')
+              : say('screens.requestDetailDialog.requestHistoryTab.searchingName', {
+                  name: place.label(),
+                })
+            : say('screens.adminArea.audiobookMatchDialog.chooseTheRecording')
+        }
+      >
+        <Button isIconOnly variant="ghost" size="sm" label={say('common.close')} onClick={close}>
+          <Icon of={XIcon} size={16} />
+        </Button>
+      </DialogTitle>
+
+      <Form
+        label={book?.title ?? ''}
+        onSubmit={(event) => {
+          event.preventDefault();
+
+          if (step === 'search' && where !== null) {
+            search(where, { keywords: words });
+          } else if (step === 'compare') {
+            apply();
+          }
+        }}
+        isDialog
+      >
+        <DialogContent>
+          <AnimatedHeight>
+            <AnimatePresence mode="popLayout" custom={direction} initial={false}>
+              <motion.div
+                key={step}
+                custom={direction}
+                variants={stepSlide(prefersReducedMotion)}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={revealTransition(prefersReducedMotion)}
+                className="flex flex-col gap-4"
+              >
+                {step === 'where' ? (
+                  <div
+                    role="group"
+                    aria-label={say('screens.adminArea.audiobookMatchDialog.whereToLook')}
+                    className="flex flex-col gap-1"
+                  >
+                    {PLACES.map((one) => (
+                      <ChoiceRow
+                        key={one.id}
+                        label={one.label()}
+                        about={
+                          one.id === 'hardcover' && !hasHardcover
+                            ? say('screens.adminArea.audiobookMatchDialog.hardcoverNeedsAKey')
+                            : one.about()
+                        }
+                        lead={<IconTile of={one.icon} colour={null} />}
+                        isDisabled={one.id === 'hardcover' && !hasHardcover}
+                        onChoose={() => {
+                          lookIn(one.id);
+                        }}
+                      />
+                    ))}
+                  </div>
+                ) : step === 'search' ? (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <TextField
+                        label={say('common.search')}
+                        isLabelHidden
+                        type="search"
+                        placeholder={say('screens.adminArea.audiobookMatchDialog.searchWords')}
+                        icon={<Icon of={SearchIcon} size={15} tone="muted" />}
+                        value={words}
+                        onValueChange={setWords}
+                        className="min-w-0 flex-1"
+                      />
+                      <Button type="submit" variant="secondary" isLoading={isSearching}>
+                        {say('common.search')}
+                      </Button>
+                    </div>
+
+                    {isSearching && found === null ? (
+                      <Spinner isCentered size="sm" label={say('common.search')} />
+                    ) : found !== null && found.matches.length === 0 ? (
+                      <p className="text-sm text-text-muted">
+                        {say('screens.adminArea.audiobookMatchDialog.noRecordings')}
+                      </p>
+                    ) : found === null ? null : (
+                      <RecordingList
+                        matches={found.matches}
+                        filesSeconds={found.filesSeconds}
+                        onChoose={choose}
+                      />
+                    )}
+                  </>
+                ) : book === null || preview === null ? null : (
+                  <RecordingCompare
+                    bookId={book.id}
+                    preview={preview}
+                    covers={covers}
+                    taken={taken}
+                    onTake={(field, isTaken) => {
+                      setTaken((was) => {
+                        const next = new Set(was);
+
+                        if (isTaken) {
+                          next.add(field);
+                        } else {
+                          next.delete(field);
+                        }
+
+                        return next;
+                      });
+                    }}
+                    coverFrom={coverFrom}
+                    onCover={setCoverFrom}
+                  />
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </AnimatedHeight>
+        </DialogContent>
+
+        <DialogFooter
+          note={problem}
+          {...(step === 'where'
+            ? isMatched
+              ? {
+                  dismiss: {
+                    label: say('screens.adminArea.correctionPicker.useWhatTheFilesSay'),
+                    onChoose: unmatch,
+                    isDisabled: isSaving,
+                  },
+                }
+              : {}
+            : step === 'search'
+              ? { dismiss: { label: say('common.back'), onChoose: back } }
+              : {
+                  dismiss: { label: say('common.back'), onChoose: back, isDisabled: isSaving },
+                  confirm: {
+                    label: say('screens.adminArea.fixMatchDialog.apply'),
+                    isSubmit: true,
+                    isLoading: isSaving,
+                    isDisabled: taken.size === 0,
+                  },
+                })}
+        />
+      </Form>
+    </Dialog>
+  );
+};
+
+AudiobookMatchDialog.displayName = 'AudiobookMatchDialog';
+
+export { AudiobookMatchDialog };

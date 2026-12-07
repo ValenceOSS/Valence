@@ -1,8 +1,6 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Hardcover's own query language, read by Hardcover rather than by people */
 import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-
-const HARDCOVER = 'https://api.hardcover.app/v1/graphql';
+import { askHardcover } from './askHardcover';
 
 const TRENDING = 40;
 
@@ -43,21 +41,8 @@ const readHardcoverTrending = async (
   key: string,
   now: number,
 ): Promise<{ title: string; author: string | null }[]> => {
-  const ask = async (query: string, variables: Readonly<Record<string, string | number[]>>) => {
-    const answer = await fetcher(HARDCOVER, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        authorization: key.startsWith('Bearer ') ? key : `Bearer ${key}`,
-      },
-      body: JSON.stringify({ query, variables }),
-      signal: AbortSignal.timeout(10_000),
-    }).catch(() => null);
-
-    return answer?.ok === true
-      ? JsonValueSchema.catch(null).parse(await answer.json().catch(() => null))
-      : null;
-  };
+  const ask = (query: string, variables: Readonly<Record<string, string | number[]>>) =>
+    askHardcover(fetcher, key, query, variables);
   const trending = TrendingSchema.safeParse(
     await ask(
       `query Trending($from: date!, $to: date!) { books_trending(from: $from, to: $to, limit: ${TRENDING.toString()}, offset: 0) { ids } }`,

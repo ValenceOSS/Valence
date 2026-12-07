@@ -11,7 +11,8 @@ const BookAuthorSchema = z.object({
 });
 
 const BookAboutSchema = z.object({
-  openLibraryId: z.string().min(1),
+  source: z.string().default('openlibrary'),
+  openLibraryId: z.string().min(1).nullable().default(null),
   overview: z.string().nullable(),
   subjects: z.array(z.string()),
   firstPublished: z.number().int().nullable(),

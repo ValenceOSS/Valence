@@ -1,3 +1,6 @@
+import type { AudiobookCatalogue } from '@ValenceServer/books/matching/AudiobookCatalogue';
+import type { BookAboutFound } from '@ValenceServer/books/about/BookAboutFound';
+import type { BookDetailsAsk } from '@ValenceServer/books/about/BookDetailsAsk';
 import type { AudiobookDiscoveryService } from '@ValenceServer/books/discover/AudiobookDiscoveryService';
 import type { Podcasts } from '@ValenceServer/podcasts/createPodcasts';
 import type { RadioOptions } from '@ValenceServer/radio/RadioOptions';
@@ -249,6 +252,8 @@ type CreateAppOptions = {
   unlockSecret?: string;
   buckets?: BucketMounts;
   books?: BookService;
+  audiobookCatalogue?: AudiobookCatalogue;
+  bookDetails?: (ask: BookDetailsAsk) => Promise<BookAboutFound | null>;
   titleMetadata?: TitleMetadataService;
   titleList?: TitleListService;
   bulkTitles?: BulkTitleEditor;

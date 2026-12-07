@@ -114,6 +114,16 @@ const BookSchema = z.object({
     .nullable()
     .optional(),
   narrators: z.array(z.string()).nullable().optional(),
+  subtitle: z.string().nullable().optional(),
+  publisher: z.string().nullable().optional(),
+  language: z.string().nullable().optional(),
+  isAbridged: z.boolean().nullable().optional(),
+  match: z
+    .object({
+      state: z.string().nullable(),
+      source: z.string().nullable(),
+    })
+    .optional(),
   addedAt: z.string(),
   updatedAt: z.string(),
 });
