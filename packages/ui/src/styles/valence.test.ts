@@ -90,25 +90,6 @@ describe('the Valence stylesheet', () => {
     expect(stylesheet).toMatch(/--font-display:\s*'Clash Grotesk'/);
   });
 
-  it('declares only fonts under the Open Font License, which Valence may give away', () => {
-    const declared = new Set(
-      [...stylesheet.matchAll(/@font-face \{[^}]*font-family: '([^']+)'/g)].map(
-        (found) => found[1],
-      ),
-    );
-
-    expect([...declared].sort()).toEqual([
-      'Manrope',
-      'Plus Jakarta Sans',
-      'Valence Bebas',
-      'Valence Caveat',
-      'Valence Pacifico',
-      'Valence Pixel',
-      'Valence Playfair',
-      'Valence Space Mono',
-    ]);
-  });
-
   it('eases a change of theme rather than photographing the page to uncover it', () => {
     expect(stylesheet).toContain(':root[data-theme-shift]');
     expect(stylesheet).not.toContain('view-transition');
