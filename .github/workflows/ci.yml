@@ -12,12 +12,12 @@ name: Full checks
 # them, and the `^build` its tasks depend on is answered from it for every package that has not
 # changed, so a job builds only what this change touched.
 #
-# The large suites are sharded, each shard on a runner of its own, with @valence/ui, @valence/mobile
-# and @valence/tv as single shards in the same matrix. The small packages share two runners, two at
+# The large suites are sharded, each shard on a runner of its own, with @valence/ui and @valence/tv
+# as single shards in the same matrix. The small packages share two runners, two at
 # a time, because each of them spends longer installing than testing. Two at a time rather than all
 # at once: turbo and vitest each size their worker pool to the machine's CPU count, and every
-# package at once on a handful of cores thrashes. A full run stays within the twenty jobs GitHub
-# runs at once, so no shard waits for a runner.
+# package at once on a handful of cores thrashes. A full run asks for a few more than the twenty jobs
+# GitHub runs at once, so the shortest jobs are left to wait for a runner rather than the longest.
 #
 # Test results outlive the run. Turbo already caches a passing test task by its inputs, and each
 # test job keeps those results in the Actions cache and restores them next time, so a package or a
@@ -159,7 +159,7 @@ jobs:
           # The large suites, each split into the shards its size calls for, and the rest for the
           # two runners the small packages share: the slowest of them with the quick ones, and the
           # others together.
-          sharded='{"@valence/server":4,"@valence/client":3,"@valence/ui":1,"@valence/mobile":1,"@valence/tv":1}'
+          sharded='{"@valence/server":4,"@valence/client":2,"@valence/ui":1,"@valence/mobile":3,"@valence/tv":1}'
           beside_landing='["@valence/landing","@valence/web","@valence/brand","@valence/lint","@valence/plugin-sdk","@valence/i18n","@valence/transcoder"]'
           {
             echo "light=$(echo "$packages" | jq -c --argjson sharded "$sharded" --argjson beside "$beside_landing" '

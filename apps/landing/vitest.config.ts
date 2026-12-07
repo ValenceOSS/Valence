@@ -18,6 +18,7 @@ export default defineConfig({
   ],
   test: {
     environment: 'jsdom',
+    pool: 'vmThreads',
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
     sequence: { hooks: 'list' },
