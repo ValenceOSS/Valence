@@ -12,7 +12,7 @@
     "@valence/i18n": "workspace:*",
     "fflate": "0.8.3",
     "tsx": "4.23.13",
-    "vitest": "4.1.11",
+    "vitest": "5.1.2",
     "zod": "4.6.7"
   }
 }
