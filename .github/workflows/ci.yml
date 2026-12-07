@@ -71,8 +71,9 @@ jobs:
       native: ${{ steps.what.outputs.native }}
       expo: ${{ steps.what.outputs.expo }}
     steps:
-      # All of history, to compare the branch with main, but none of the files' contents until they
-      # are checked out, and none of the landing site's pictures at all.
+      # All of history, to compare the branch with main, but none of the files' contents but the
+      # workspace's manifests, which are all pnpm reads to say which packages a change reaches. The
+      # comparison itself needs only the trees, and git fetches each file checked out on its own.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -80,8 +81,12 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /*
-            !/apps/landing/public/
+            /package.json
+            /pnpm-workspace.yaml
+            /pnpm-lock.yaml
+            /patches/
+            /apps/*/package.json
+            /packages/*/package.json
 
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
 
@@ -185,22 +190,10 @@ jobs:
     env:
       PACKAGES: ${{ toJSON(matrix.packages) }}
     steps:
-      # Everything but the landing site's pictures, which are three quarters of what a commit weighs
-      # and which only the landing site's own tests read. Without the blobs, so only the files checked out are fetched;
-      # a shallow clone would download every one of them first.
-      - if: matrix.group != 'landing'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          filter: blob:none
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/apps/landing/public/
-
-      # The landing site's own tests read its pictures, so its group has them.
-      - if: matrix.group == 'landing'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A plain shallow clone. Leaving out the landing site's pictures, without the blobs, was tried
+      # and was slower: git then fetches every file it checks out in batches of its own, which took
+      # fourteen seconds against the eight a shallow clone takes to download the lot.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -256,11 +249,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          filter: blob:none
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/apps/landing/public/
 
       - uses: ./.github/actions/setup
 

@@ -30,18 +30,13 @@ jobs:
     name: Lint and format
     runs-on: ubuntu-24.04
     steps:
-      # Everything but the landing site's pictures, which are three quarters of what a commit weighs
-      # and which only the landing site's own tests read. Without the blobs, so only the files checked out are fetched;
-      # a shallow clone would download every one of them first.
+      # A plain shallow clone. Leaving out the landing site's pictures, without the blobs, was tried
+      # and was slower: git then fetches every file it checks out in batches of its own, which took
+      # fourteen seconds against the eight a shallow clone takes to download the lot.
       - &checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          filter: blob:none
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/apps/landing/public/
 
       - uses: ./.github/actions/setup
 
