@@ -1,4 +1,3 @@
-import { AudiobookMatchStateSchema } from '@ValenceContracts/schemas/AudiobookMatch';
 import { z } from 'zod';
 
 const BOOK_LAYOUTS = ['fixed', 'reflow', 'audio'] as const;
@@ -121,8 +120,8 @@ const BookSchema = z.object({
   isAbridged: z.boolean().nullable().optional(),
   match: z
     .object({
-      state: AudiobookMatchStateSchema.nullable().catch(null),
-      source: z.enum(['audible', 'hardcover', 'openlibrary']).nullable().catch(null),
+      state: z.string().nullable(),
+      source: z.string().nullable(),
     })
     .optional(),
   addedAt: z.string(),
