@@ -23,11 +23,6 @@ runs:
 
     # Keyed on everything that decides what is installed: the lockfile, the patches applied to it,
     # the Node it was built for and the machine it runs on.
-    #
-    # Without the native binaries the phone, television and desktop apps ship for other machines:
-    # Skia's for iOS, tvOS and Android, Expo's Apple frameworks and image codecs, and Electron's own
-    # browser. They were well over a gigabyte of the four and a half installed, and nothing run on
-    # a Linux runner opens them; every package's JavaScript is still there.
     - id: modules
       uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
@@ -35,13 +30,24 @@ runs:
           node_modules
           apps/*/node_modules
           packages/*/node_modules
-          !node_modules/.pnpm/*/node_modules/@shopify/react-native-skia/libs
-          !node_modules/.pnpm/react-native-skia-*/node_modules/react-native-skia-*/libs
-          !node_modules/.pnpm/expo-modules-jsi@*/node_modules/expo-modules-jsi/apple
-          !node_modules/.pnpm/expo-image@*/node_modules/expo-image/prebuilds
-          !node_modules/.pnpm/electron@*/node_modules/electron/dist
-        key: modules-slim-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'patches/**') }}
+        key: modules-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'patches/**') }}
 
     - if: steps.modules.outputs.cache-hit != 'true'
       run: pnpm install --frozen-lockfile
+      shell: bash
+
+    # The native binaries the phone, television and desktop apps ship for other machines, deleted
+    # before the folders are kept: Skia's for iOS, tvOS and Android, Expo's Apple frameworks and
+    # image codecs, and Electron's own browser. They were over a gigabyte of the four and a half
+    # installed, and nothing run on a Linux runner opens them; every package's JavaScript stays.
+    # Deleted rather than left out of the cache's paths, which only filter the paths they match
+    # themselves, not what is inside a folder kept whole.
+    - if: steps.modules.outputs.cache-hit != 'true'
+      run: |
+        rm -rf \
+          node_modules/.pnpm/*/node_modules/@shopify/react-native-skia/libs \
+          node_modules/.pnpm/react-native-skia-*/node_modules/react-native-skia-*/libs \
+          node_modules/.pnpm/expo-modules-jsi@*/node_modules/expo-modules-jsi/apple \
+          node_modules/.pnpm/expo-image@*/node_modules/expo-image/prebuilds \
+          node_modules/.pnpm/electron@*/node_modules/electron/dist
       shell: bash
