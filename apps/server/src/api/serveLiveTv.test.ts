@@ -450,11 +450,14 @@ describe('watching an Xtream provider’s channels', () => {
   });
 
   it('starts a channel asked for twice at once only once, and gives both the same playlist', async () => {
+    const SESSION = '/api/live/session/5933577e48c1f086e38fc370/index.m3u8';
+    let isPlaying = false;
     const startTranscoded = vi.fn(
       () =>
         new Promise<string>((resolve) => {
           setTimeout(() => {
-            resolve('/api/live/session/5933577e48c1f086e38fc370/index.m3u8');
+            isPlaying = true;
+            resolve(SESSION);
           }, 50);
         }),
     );
@@ -471,7 +474,10 @@ describe('watching an Xtream provider’s channels', () => {
     try {
       const { viewer } = build(
         {
-          joinTranscoded: () => Promise.resolve({ manifestUrl: null, others: 0 }),
+          joinTranscoded: () =>
+            Promise.resolve(
+              isPlaying ? { manifestUrl: SESSION, others: 1 } : { manifestUrl: null, others: 0 },
+            ),
           startTranscoded,
         },
         { source: XTREAM, channel: ON_XTREAM },
