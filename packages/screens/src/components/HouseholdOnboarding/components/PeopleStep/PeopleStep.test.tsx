@@ -53,7 +53,7 @@ const holding = (profiles: ViewerProfile[]) => {
 const draw = (onDone = vi.fn()) => {
   render(<PeopleStep onDone={onDone} />, { wrapper: CacheScope });
 
-  return { onDone, actor: userEvent.setup({ delay: null }) };
+  return { onDone, actor: userEvent.setup() };
 };
 
 beforeEach(() => {
@@ -167,9 +167,7 @@ describe('PeopleStep', () => {
 
     await actor.click(await screen.findByRole('button', { name: 'Not now' }));
 
-    await waitFor(() => {
-      expect(onDone).toHaveBeenCalled();
-    });
+    expect(onDone).toHaveBeenCalled();
     expect(changed).not.toHaveBeenCalled();
   });
 
