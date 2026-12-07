@@ -88,6 +88,7 @@ const WhatsNewCard = ({
       onAction={() => {
         onOpenPanel('media');
       }}
+      fitsItsRow
     >
       {isReadingLibraries ||
       (watched.length > 0 && added.isPending) ||

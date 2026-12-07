@@ -968,6 +968,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
       limit: asked.limit ?? 200,
       runningFirst: asked.runningFirst === 'true',
       hidesRoutine: asked.hidesRoutine === 'true',
+      hasIssues: asked.hasIssues === undefined ? null : asked.hasIssues === 'true',
     });
 
     return context.json(

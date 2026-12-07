@@ -16,6 +16,16 @@ describe('formatBytes', () => {
     expect(formatBytes(42 * 1024 ** 2)).toBe('42 MB');
   });
 
+  it('writes as many decimal places as it is asked for, so a running total moves as it climbs', () => {
+    expect(formatBytes(6.4 * 1024 ** 3, 2)).toBe('6.40 GB');
+    expect(formatBytes(20.04 * 1024 ** 3, 2)).toBe('20.04 GB');
+    expect(formatBytes(511.27 * 1024 ** 2, 2)).toBe('511.27 MB');
+  });
+
+  it('writes whole bytes as whole however many places are asked for', () => {
+    expect(formatBytes(512, 2)).toBe('512 B');
+  });
+
   it('stops at terabytes rather than inventing a unit', () => {
     expect(formatBytes(5000 * 1024 ** 4)).toBe('5000 TB');
   });

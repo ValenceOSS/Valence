@@ -230,6 +230,7 @@ mod tests {
             title: Some("Main Movie".into()),
             is_default,
             is_atmos: false,
+            bitrate_kbps: None,
         }
     }
 

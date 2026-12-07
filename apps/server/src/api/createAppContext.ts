@@ -86,6 +86,7 @@ import type {
   MediaRequestAsk,
   HeldInLibrary,
   MediaRequestDraft,
+  BookFormat,
   MediaRequestKind,
   Narration,
   ReleaseType,
@@ -103,6 +104,8 @@ import { isForLibrary, profilesOnOffer } from '@ValenceContracts/functions/profi
 import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
 import { libraryKindOf } from '@ValenceContracts/functions/libraryKindOf';
 import { libraryKindsFor } from '@ValenceContracts/functions/libraryKindsFor';
+import { bookFormatsFor } from '@ValenceContracts/functions/bookFormatsFor';
+import { libraryOrderFor } from '@ValenceContracts/functions/libraryOrderFor';
 import { catalogueForRequest } from '@ValenceServer/requests/catalogueForRequest';
 import { heldInLibraryOf } from '@ValenceServer/requests/arrivals/heldInLibraryOf';
 import { workOf } from '@ValenceServer/requests/workOf';
@@ -1438,18 +1441,28 @@ const createAppContext = (options: CreateAppOptions) => {
 
   /**
    * The library a request of a kind would be filed into: the one asked for, or else the first that
-   * takes requests of the best kind for it — anime into an anime library before the shows or films.
+   * takes requests of the best kind for it — anime into an anime library before the shows or films,
+   * and a book into the library holding most of the formats asked for and fewest of those that were
+   * not, so an audiobook goes to an audiobooks library before the books, and can go to one where no
+   * books library takes requests.
    *
    * @param kind - What is being asked for.
    * @param libraryId - The library asked for, where one was.
    * @param isAnime - Whether it is anime.
+   * @param bookFormats - The formats of a book asked for.
    * @returns The library, or nothing where none that could take it takes requests.
    */
-  const libraryForRequest = async (kind: MediaRequestKind, libraryId?: string, isAnime = false) => {
+  const libraryForRequest = async (
+    kind: MediaRequestKind,
+    libraryId?: string,
+    isAnime = false,
+    bookFormats: readonly BookFormat[] = ['ebook'],
+  ) => {
     const kinds = libraryKindsFor(kind, isAnime);
+    const order = libraryOrderFor(kinds, bookFormats);
     const libraries = (await library.list(asTheServer))
       .filter((entry) => kinds.includes(entry.kind) && entry.takesRequests)
-      .toSorted((left, right) => kinds.indexOf(left.kind) - kinds.indexOf(right.kind));
+      .toSorted((left, right) => order(left.kind, right.kind));
 
     return libraryId === undefined
       ? libraries[0]
@@ -1796,6 +1809,7 @@ const createAppContext = (options: CreateAppOptions) => {
       asked.kind,
       asked.libraryId,
       described?.isAnime === true,
+      asked.bookFormats,
     );
     const catalogue =
       chosen?.kind === 'anime' && asked.kind === 'series' && (described?.anime ?? null) === null
@@ -1831,7 +1845,9 @@ const createAppContext = (options: CreateAppOptions) => {
         followsNewSeasons: asked.followsNewSeasons,
         releaseTypes:
           asked.releaseTypes ?? (isMusicRequest(asked.kind) ? await defaultReleaseTypes() : null),
-        ...(asked.bookFormats === undefined ? {} : { bookFormats: asked.bookFormats }),
+        ...(asked.kind === 'book' || asked.kind === 'bookSeries'
+          ? { bookFormats: bookFormatsFor(asked.bookFormats ?? ['ebook'], chosen.kind) }
+          : {}),
         profileId: profileId ?? chosen.requestProfileId,
         isPickedByHand: asked.isPickedByHand,
         libraryId: chosen.id,

@@ -102,7 +102,7 @@ const OverviewPanel = ({
   const waiting = monitor?.queue.queued ?? 0;
 
   const recentLogs = useQuery({
-    ...adminQueries.logs({ levels: ['warn', 'error'], sort: 'newest', limit: 8 }),
+    ...adminQueries.logs({ levels: ['warn', 'error'], sort: 'newest', limit: 15 }),
     refetchInterval: RECENT_LOGS_EVERY_MS,
   });
 
@@ -469,6 +469,7 @@ const OverviewPanel = ({
             onOpenPanel('jobs');
           }}
           isFlush
+          fitsItsRow
           className="sm:col-span-2 lg:col-span-2"
         >
           {recentLogs.isLoadingError ? (

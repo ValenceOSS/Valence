@@ -1,5 +1,7 @@
 import { readBodyOrFail } from '@ValenceRequests/network/readBodyOrFail';
 import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink';
+import { fetchReleaseLink } from '@ValenceRequests/indexers/fetchReleaseLink';
+import type { ReleaseLink } from '@ValenceRequests/indexers/fetchReleaseLink';
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
 import { indexerEndpoint } from '@ValenceRequests/indexers/indexerEndpoint';
 import { readCapabilities } from '@ValenceRequests/indexers/readCapabilities';
@@ -30,7 +32,9 @@ import type {
   ReleaseSearch,
 } from '@ValenceContracts/schemas/Indexer';
 import type { SearchResultsReader } from '@ValenceRequests/cardigann/SearchResultsReader';
+import { say } from '@ValenceI18n/say';
 import { saying } from '@ValenceI18n/saying';
+import { describeNetworkFailure } from '@ValenceRequests/network/describeNetworkFailure';
 
 type IndexerConnection = {
   id: string;
@@ -177,7 +181,9 @@ const createIndexerClient = ({
           ? saying('requests.indexers.indexerClient.theIndexerDidNotAnswerWithin', {
               timeoutSeconds: indexer.timeoutSeconds.toString(),
             })
-          : saying('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
+          : saying('requests.indexers.indexerClient.theIndexerCouldNotBeAskedBecause', {
+              detail: error instanceof Error ? describeNetworkFailure(error) : String(error),
+            }),
       );
     }
 
@@ -302,18 +308,49 @@ const createIndexerClient = ({
 
       await pacer.turn(indexer.id, indexer.requestsPerMinute);
 
-      let response: Response;
+      let link: ReleaseLink;
+      const redirect: { to: URL | null } = { to: null };
 
       try {
-        response = await (guard === undefined ? fetch : guard([new URL(indexer.url).host]))(url, {
-          headers: {},
-          signal: AbortSignal.timeout(indexer.timeoutSeconds * 1000),
-        });
-      } catch {
+        link = await fetchReleaseLink(
+          guard === undefined ? fetch : guard([new URL(indexer.url).host]),
+          url,
+          AbortSignal.timeout(indexer.timeoutSeconds * 1000),
+          (to) => {
+            redirect.to = to;
+          },
+        );
+      } catch (error) {
+        const said = error instanceof Error ? describeNetworkFailure(error) : String(error);
+        const to = redirect.to;
+
         throw new IndexerFailure(
-          saying('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
+          saying('requests.indexers.indexerClient.theReleaseFileCouldNotBeFetched', {
+            detail:
+              to === null
+                ? said
+                : to.host === ''
+                  ? say('requests.indexers.indexerClient.afterARedirectToALink', {
+                      detail: said,
+                      scheme: to.protocol,
+                    })
+                  : say('requests.indexers.indexerClient.afterARedirectTo', {
+                      detail: said,
+                      address: `${to.protocol}//${to.host}`,
+                    }),
+          }),
         );
       }
+
+      if (link.kind === 'magnet') {
+        if (!isSingleMagnetLink(link.url)) {
+          throw new Error('That is not one magnet link');
+        }
+
+        return { kind: 'magnet', url: link.url };
+      }
+
+      const { response } = link;
 
       const bytes = await readBodyOrFail(response, MOST_FEED_BYTES);
 

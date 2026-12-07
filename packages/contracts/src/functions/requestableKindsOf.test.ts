@@ -19,6 +19,13 @@ describe('requestableKindsOf', () => {
     ]);
   });
 
+  it('takes books for an audiobooks library', () => {
+    expect(requestableKindsOf([{ kind: 'audiobooks', takesRequests: true }])).toEqual([
+      'book',
+      'bookSeries',
+    ]);
+  });
+
   it('names none for a server with no library that takes requests', () => {
     expect(requestableKindsOf([])).toEqual([]);
   });

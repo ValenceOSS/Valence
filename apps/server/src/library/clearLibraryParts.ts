@@ -8,6 +8,8 @@ import type {
   PreviewSweepSubject,
   TrickplayRequest,
 } from '@ValenceServer/transcoder/TranscoderClient';
+import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
+import { describeFailure } from '@ValenceServer/logging/describeFailure';
 
 type MadePart = Extract<LibraryPart, 'previews' | 'scrubPreviews'>;
 
@@ -107,7 +109,7 @@ const clearLibraryParts = async ({
               });
 
         await forgotten.catch((error: Error) => {
-          onProblem?.(item.path, sayVerbatim(error.message));
+          onProblem?.(item.path, reasonOfMediaServiceFailure(error));
 
           return false;
         });
@@ -129,7 +131,7 @@ const clearLibraryParts = async ({
           : images.forget(where);
 
       await forgotten.catch((error: Error) => {
-        onProblem?.(where, sayVerbatim(error.message));
+        onProblem?.(where, sayVerbatim(describeFailure(error)));
       });
     }
 

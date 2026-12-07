@@ -10,6 +10,7 @@ import {
   desc,
   eq,
   gte,
+  inArray,
   isNotNull,
   isNull,
   lt,
@@ -66,7 +67,7 @@ type JobRunRow = typeof jobRun.$inferSelect;
 
 type JobRunIssueRow = typeof jobRunIssue.$inferSelect;
 
-const asRecord = (row: JobRunRow): JobRunRecord => ({
+const asRecord = (row: JobRunRow, issueCounts: ReadonlyMap<string, number>): JobRunRecord => ({
   id: row.id,
   kind: row.kind,
   status: JobRunStatusSchema.catch('queued').parse(row.status),
@@ -75,8 +76,33 @@ const asRecord = (row: JobRunRow): JobRunRecord => ({
   finishedAtMs: row.finishedAt === null ? null : row.finishedAt.getTime(),
   progress: StoredProgressSchema.nullable().catch(null).parse(row.progress),
   errorMessage: row.errorMessage,
+  issueCount: issueCounts.get(row.id) ?? 0,
   createdAtMs: row.createdAt.getTime(),
 });
+
+/**
+ * Counts the issues each of some runs recorded.
+ *
+ * @param db - The database to query.
+ * @param jobRunIds - The runs to count for.
+ * @returns How many issues each run recorded, missing where it recorded none.
+ */
+const countIssuesOf = async (
+  db: AnyValenceDatabase,
+  jobRunIds: readonly string[],
+): Promise<ReadonlyMap<string, number>> => {
+  if (jobRunIds.length === 0) {
+    return new Map();
+  }
+
+  const rows = await db
+    .select({ jobRunId: jobRunIssue.jobRunId, issues: count() })
+    .from(jobRunIssue)
+    .where(inArray(jobRunIssue.jobRunId, [...jobRunIds]))
+    .groupBy(jobRunIssue.jobRunId);
+
+  return new Map(rows.map((row) => [row.jobRunId, Number(row.issues)]));
+};
 
 const asIssue = (row: JobRunIssueRow): JobRunIssue => ({
   id: row.id,
@@ -122,12 +148,15 @@ const whereFor = (query: JobRunQuery): SQL | undefined => {
     query.hidesRoutine
       ? or(notInArray(jobRun.kind, ROUTINE_KINDS), ne(jobRun.status, 'completed'))
       : undefined,
+    query.hasIssues === null ? undefined : query.hasIssues ? HAS_ISSUES : sql`not ${HAS_ISSUES}`,
   ].filter((one) => one !== undefined);
 
   return wheres.length === 0 ? undefined : and(...wheres);
 };
 
 const TOOK = millisecondsBetween(jobRun.finishedAt, jobRun.startedAt);
+
+const HAS_ISSUES = sql`exists (select 1 from ${jobRunIssue} where ${jobRunIssue.jobRunId} = ${jobRun.id})`;
 
 const RUNNING_FIRST = sql`case when ${jobRun.status} = 'running' then 0 else 1 end`;
 
@@ -326,8 +355,15 @@ const createJobHistoryStore = (db: AnyValenceDatabase): JobHistoryStore => ({
   read: async (query) => {
     const rows = await buildReadQuery(db, query);
     const [counted] = await db.select({ total: count() }).from(jobRun).where(whereFor(query));
+    const issueCounts = await countIssuesOf(
+      db,
+      rows.map((row) => row.id),
+    );
 
-    return { records: rows.map(asRecord), total: Number(counted?.total ?? 0) };
+    return {
+      records: rows.map((row) => asRecord(row, issueCounts)),
+      total: Number(counted?.total ?? 0),
+    };
   },
 
   interruptRunning: async (reason) => countAffected(await buildInterruptQuery(db, reason)),
@@ -335,7 +371,7 @@ const createJobHistoryStore = (db: AnyValenceDatabase): JobHistoryStore => ({
   readOne: async (jobRunId) => {
     const [row] = await db.select().from(jobRun).where(eq(jobRun.id, jobRunId)).limit(1);
 
-    return row === undefined ? null : asRecord(row);
+    return row === undefined ? null : asRecord(row, await countIssuesOf(db, [row.id]));
   },
 
   readStats: async (sinceMs) => {

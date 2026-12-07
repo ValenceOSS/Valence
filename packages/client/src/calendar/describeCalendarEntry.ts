@@ -32,9 +32,9 @@ const describeCalendarEntry = (entry: CalendarEntry): string => {
 
   switch (entry.release) {
     case 'cinema':
-      return say('client.calendar.describeCalendarEntry.inCinemas');
+      return say('common.inCinemas');
     case 'physical':
-      return say('client.calendar.describeCalendarEntry.onDisc');
+      return say('common.onDisc');
     case 'digital':
     case 'airs':
       return say('client.calendar.describeCalendarEntry.toBuyOrRent');

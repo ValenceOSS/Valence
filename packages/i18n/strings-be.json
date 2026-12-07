@@ -615,16 +615,6 @@
     "context": "Shown in the books (from `listenLabel`)."
   },
   {
-    "handler": "client.calendar.describeCalendarEntry.inCinemas",
-    "text": "У кінатэатрах",
-    "context": "The line under a film's title on the release calendar, on the day it opens in cinemas."
-  },
-  {
-    "handler": "client.calendar.describeCalendarEntry.onDisc",
-    "text": "На DVD і Blu-ray",
-    "context": "The line under a film's title on the release calendar, on the day it comes out on DVD or Blu-ray."
-  },
-  {
     "handler": "client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber",
     "text": "S{seasonNumber} E{episodeNumber}",
     "context": "Which episode something is, by season and number alone, on the release calendar, where the catalogue has no real title for it yet. {seasonNumber} and {episodeNumber} are numbers."
@@ -5177,6 +5167,11 @@
     "context": "The strip of every colour of the rainbow in a colour picker, which picks which colour; read out by screen readers."
   },
   {
+    "handler": "common.inCinemas",
+    "text": "У кінатэатрах",
+    "context": "Used in several places: the line under a film's title on the release calendar, on the day it opens in cinemas, and a choice in the profile editor in the admin area, after \"Search for films once they're\"."
+  },
+  {
     "handler": "common.indexers",
     "text": "Індэксатары",
     "context": "The label, used in several places, among them the admin area (from `adminSections`) and the indexers panel in the admin area."
@@ -6325,6 +6320,11 @@
     "handler": "common.onceAMusicLibraryHasBeen3",
     "text": "Пасля дадання і сканавання музычнай бібліятэкі яе альбомы і выканаўцы з’явяцца тут.",
     "context": "The detail of a nothing here, used in the music in the library of the phone app and in the music home in the music page."
+  },
+  {
+    "handler": "common.onDisc",
+    "text": "На DVD і Blu-ray",
+    "context": "Used in several places: the line under a film's title on the release calendar, on the day it comes out on DVD or Blu-ray, and a choice in the profile editor in the admin area, after \"Search for films once they're\"."
   },
   {
     "handler": "common.onForwardSecondsSeconds",
@@ -13769,9 +13769,9 @@
     "context": "Why a download client could not be used: it answered with an HTTP error. Shown with the download client in the admin area's downloads panel. {name} is the download client's name; {status} is the HTTP status number."
   },
   {
-    "handler": "requests.downloads.clientCaller.nameCouldNotBeReached",
-    "text": "Не ўдалося падключыцца да {name}",
-    "context": "Shown in the downloads in the requests service (from `createClientCaller`). {name} is filled in by the app."
+    "handler": "requests.downloads.clientCaller.nameCouldNotBeReachedBecause",
+    "text": "Couldn’t connect to {name} ({detail})",
+    "context": "Shown when the requests service couldn't reach a download client or an app such as Sonarr, Radarr or Prowlarr. {name} is what the operator called it; {detail} is the underlying error in English, such as \"TypeError: fetch failed (connect ECONNREFUSED 10.0.0.5:8080)\", kept for whoever looks into it."
   },
   {
     "handler": "requests.downloads.clientCaller.nameDidNotAnswerWithinWaitSeconds",
@@ -14044,6 +14044,16 @@
     "context": "Why an indexer refused a search, when it gave only an error number. Shown with the indexer in the admin area. {code} is the indexer's error number."
   },
   {
+    "handler": "requests.indexers.indexerClient.afterARedirectTo",
+    "text": "{detail}, after a redirect to {address}",
+    "context": "Detail kept in brackets when a release's file couldn't be fetched: {detail} is the underlying error in English, and {address} is the scheme and host the indexer's link redirected to, such as https://tracker.example."
+  },
+  {
+    "handler": "requests.indexers.indexerClient.afterARedirectToALink",
+    "text": "{detail}, after a redirect to a {scheme} link",
+    "context": "Detail kept in brackets when a release's file couldn't be fetched: {detail} is the underlying error in English, and {scheme} is the kind of link the indexer's link redirected to, such as magnet:, which has no host."
+  },
+  {
     "handler": "requests.indexers.indexerClient.theDefinitionForThisIndexerIs",
     "text": "Дэфініцыя гэтага індэксатара больш не ёсць у каталогу",
     "context": "Shown in the indexers in the requests service (from `createIndexerClient`)."
@@ -14059,6 +14069,11 @@
     "context": "Shown in the indexers in the requests service (from `createIndexerClient`). {status} is filled in by the app."
   },
   {
+    "handler": "requests.indexers.indexerClient.theIndexerCouldNotBeAskedBecause",
+    "text": "Couldn’t connect to the indexer ({detail})",
+    "context": "Shown when the requests service couldn't reach an indexer to search it or read what it can do. {detail} is the underlying error in English, such as \"TypeError: fetch failed (getaddrinfo ENOTFOUND prowlarr)\", kept for whoever looks into it."
+  },
+  {
     "handler": "requests.indexers.indexerClient.theIndexerDidNotAnswerWithin",
     "text": "Індэксатар не адказаў за {timeoutSeconds} с",
     "context": "Shown in the indexers in the requests service (from `createIndexerClient`). {timeoutSeconds} is filled in by the app."
@@ -14067,6 +14082,11 @@
     "handler": "requests.indexers.indexerClient.theIndexerSaysItHasBeen",
     "text": "Індэксатар абмяжоўвае колькасць запытаў",
     "context": "Shown in the indexers in the requests service (from `createIndexerClient`)."
+  },
+  {
+    "handler": "requests.indexers.indexerClient.theReleaseFileCouldNotBeFetched",
+    "text": "Couldn’t fetch the release’s file from the indexer ({detail})",
+    "context": "Shown in a request’s activity and the requests service’s log when the file for a chosen release couldn’t be downloaded from the indexer that found it. {detail} is the underlying error in English, kept for whoever looks into it, such as \"PinnedRequestRefusal: notHttps, after a redirect to a magnet: link\"."
   },
   {
     "handler": "requests.indexers.indexerSaid",
@@ -15516,7 +15536,7 @@
   {
     "handler": "screens.addLibraryDialog.validateAddLibraryForm.sayWhatKindOfLibraryThis",
     "text": "Выберы тып бібліятэкі.",
-    "context": "Shown in the add library dialog (from `validateAddLibraryForm`)."
+    "context": "The error under the media type field when a custom library is added without one, in the admin area."
   },
   {
     "handler": "screens.addToCollectionDialog.addTitleToACollection",
@@ -16209,6 +16229,16 @@
     "context": "Why a play could not be sent to a device as the file lies, in the admin area's statistics."
   },
   {
+    "handler": "screens.admin.sendWithProgress.theConnectionDropped",
+    "text": "The connection dropped.",
+    "context": "Why a file being uploaded to the server stopped, shown beside the file in the admin area's upload dialog."
+  },
+  {
+    "handler": "screens.admin.sendWithProgress.theUploadWasStopped",
+    "text": "The upload was stopped.",
+    "context": "Why a file being uploaded to the server stopped when the person pressed Stop, in the admin area's upload dialog."
+  },
+  {
     "handler": "screens.admin.wordsOfOrigin.downloadedVia",
     "text": "Спампавана · {client}",
     "context": "A quiet badge in the admin's Media saying where a library file came from: a request downloaded it, and it no longer shares its data with the download. {client} is the download client, such as SABnzbd."
@@ -16489,6 +16519,11 @@
     "context": "Shown in the accounts panel in the admin area. {name} is filled in by the app; {name2} is filled in by the app."
   },
   {
+    "handler": "screens.adminArea.accountsPanel.listeningNow",
+    "text": "Listening now",
+    "context": "Shown in place of when somebody last signed in, on the accounts page of the admin area, while they are on the server right now."
+  },
+  {
     "handler": "screens.adminArea.accountsPanel.nameGoesAndSoDoesEvery",
     "text": "Выдаляе {name}, кожны профіль у ўліковым запісе і яго гісторыю прагляду. Іх ключы API і спасылкі доступу адразу адклікаюцца, таму ўсё, што іх выкарыстоўвае, перастане працаваць. Агульныя плэйлісты захоўваюцца і пазначаюцца як належныя выдаленаму профілю. Медыя з бібліятэкі не выдаляецца. Гэта нельга адмяніць.",
     "context": "Shown in the accounts panel in the admin area. {name} is filled in by the app."
@@ -16514,9 +16549,19 @@
     "context": "Text shown in the accounts panel in the admin area."
   },
   {
+    "handler": "screens.adminArea.accountsPanel.onlineNow",
+    "text": "Online now",
+    "context": "Shown in place of when somebody last signed in, on the accounts page of the admin area, while they are on the server right now."
+  },
+  {
     "handler": "screens.adminArea.accountsPanel.passwordReset",
     "text": "Пароль скінуты.",
     "context": "A short message shown once something is done in the accounts panel in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.accountsPanel.readingNow",
+    "text": "Reading now",
+    "context": "Shown in place of when somebody last signed in, on the accounts page of the admin area, while they are on the server right now."
   },
   {
     "handler": "screens.adminArea.accountsPanel.readingTheAccounts",
@@ -16582,6 +16627,11 @@
     "handler": "screens.adminArea.accountsPanel.waitingForSetupCount",
     "text": "Чакаюць наладкі ({count})",
     "context": "A choice in the filter above the accounts list, showing accounts that have not been set up yet, including those whose link ran out. {count} is how many there are."
+  },
+  {
+    "handler": "screens.adminArea.accountsPanel.watchingNow",
+    "text": "Watching now",
+    "context": "Shown in place of when somebody last signed in, on the accounts page of the admin area, while they are on the server right now."
   },
   {
     "handler": "screens.adminArea.accountsPanel.whatTheyMaySeeAndHow",
@@ -16689,6 +16739,46 @@
     "context": "Read out for the pair of buttons on the admin sessions panel that switch between a table and cards."
   },
   {
+    "handler": "screens.adminArea.addLibraryDialog.aboutAnime",
+    "text": "Anime series, kept apart from your other shows.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
+    "handler": "screens.adminArea.addLibraryDialog.aboutAudiobooks",
+    "text": "Books to listen to, with their chapters and narrators.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
+    "handler": "screens.adminArea.addLibraryDialog.aboutBooks",
+    "text": "Ebooks, comics and PDFs to read.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
+    "handler": "screens.adminArea.addLibraryDialog.aboutCustom",
+    "text": "A type of your own, such as documentaries, read like one of the others.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
+    "handler": "screens.adminArea.addLibraryDialog.aboutManga",
+    "text": "Manga, read right to left, with chapter names looked up online.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
+    "handler": "screens.adminArea.addLibraryDialog.aboutMovies",
+    "text": "Films, matched on TMDB, with their versions and collections.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
+    "handler": "screens.adminArea.addLibraryDialog.aboutMusic",
+    "text": "Albums and songs, read from their tags.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
+    "handler": "screens.adminArea.addLibraryDialog.aboutShows",
+    "text": "Series with seasons and episodes, matched on TMDB.",
+    "context": "One line under a type of library in the list shown first when adding a library in the admin area, saying what it is for. "
+  },
+  {
     "handler": "screens.adminArea.addLibraryDialog.aFolderOnTheMachineRunning",
     "text": "Папка на серверы, дзе працуе Valence, а не на тваёй прыладзе.",
     "context": "The description of a text field in the add library dialog in the admin area."
@@ -16719,11 +16809,6 @@
     "context": "The label of a form field in the add library dialog in the admin area."
   },
   {
-    "handler": "screens.adminArea.addLibraryDialog.readsLikeKINDLABELS",
-    "text": "На аснове {KIND_LABELS}",
-    "context": "The label of a button in the add library dialog in the admin area. {KIND_LABELS} is filled in by the app."
-  },
-  {
     "handler": "screens.adminArea.addLibraryDialog.theLibraryCouldNotBeAdded",
     "text": "Не ўдалося дадаць бібліятэку. Паспрабуй ізноў.",
     "context": "Shown in the add library dialog in the admin area."
@@ -16736,17 +16821,12 @@
   {
     "handler": "screens.adminArea.addLibraryDialog.typeName",
     "text": "Назва тыпу",
-    "context": "The label of a text field in the add library dialog in the admin area."
+    "context": "The label for the name of a custom type of library, such as Documentaries, shown in place of the built-in type's name, when adding a library in the admin area."
   },
   {
-    "handler": "screens.adminArea.addLibraryDialog.whatThisLibraryHoldsWhichDecides",
-    "text": "Від медыя ў гэтай бібліятэцы, ад якога залежыць, як яна сканіруецца і пазначаецца.",
-    "context": "The description of a form field in the add library dialog in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.addLibraryDialog.whatToCallThisKindOf",
-    "text": "Назва гэтага тыпу бібліятэкі.",
-    "context": "The description of a text field in the add library dialog in the admin area."
+    "handler": "screens.adminArea.addLibraryDialog.whatToAdd",
+    "text": "Which type of library to add",
+    "context": "The accessible name of the list of library types shown first when adding a library in the admin area."
   },
   {
     "handler": "screens.adminArea.addLibraryDialog.whichOfTheBuiltInKinds",
@@ -17219,6 +17299,11 @@
     "context": "An alert's name on the alerts page in the admin area."
   },
   {
+    "handler": "screens.adminArea.announcementCard.addALink",
+    "text": "Add a link",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
+  },
+  {
     "handler": "screens.adminArea.announcementCard.announcementCouldNotBeChanged",
     "text": "Аб’яву не ўдалося змяніць.",
     "context": "The announcement an administrator posts for everybody, from the admin area. Shown when posting or removing it failed."
@@ -17234,9 +17319,44 @@
     "context": "The announcement an administrator posts for everybody, from the admin area. Shown once it is removed."
   },
   {
+    "handler": "screens.adminArea.announcementCard.bulletedList",
+    "text": "Bulleted list",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
+  },
+  {
+    "handler": "screens.adminArea.announcementCard.code",
+    "text": "Code",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
+  },
+  {
+    "handler": "screens.adminArea.announcementCard.forADay",
+    "text": "For a day",
+    "context": "A choice in the dropdown for how long an announcement stays up, in the admin area; it reads on its own with no label beside it."
+  },
+  {
+    "handler": "screens.adminArea.announcementCard.forAnHour",
+    "text": "For an hour",
+    "context": "A choice in the dropdown for how long an announcement stays up, in the admin area; it reads on its own with no label beside it."
+  },
+  {
+    "handler": "screens.adminArea.announcementCard.forAWeek",
+    "text": "For a week",
+    "context": "A choice in the dropdown for how long an announcement stays up, in the admin area; it reads on its own with no label beside it."
+  },
+  {
+    "handler": "screens.adminArea.announcementCard.formatting",
+    "text": "Formatting",
+    "context": "Read out for the formatting toolbar above an announcement’s message in the admin area."
+  },
+  {
     "handler": "screens.adminArea.announcementCard.howSerious",
     "text": "Наколькі гэта сур’ёзна",
     "context": "The announcement an administrator posts for everybody, from the admin area. The label of the choice of severity."
+  },
+  {
+    "handler": "screens.adminArea.announcementCard.italic",
+    "text": "Italic",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
   },
   {
     "handler": "screens.adminArea.announcementCard.messageDetail",
@@ -17259,6 +17379,11 @@
     "context": "The announcement an administrator posts for everybody, from the admin area. The button that puts it up."
   },
   {
+    "handler": "screens.adminArea.announcementCard.quote",
+    "text": "Quote",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
+  },
+  {
     "handler": "screens.adminArea.announcementCard.replacesAnyUpNow",
     "text": "Новая аб’ява замяняе тую, што зараз паказваецца.",
     "context": "The announcement an administrator posts for everybody, from the admin area. Beneath the field."
@@ -17279,14 +17404,29 @@
     "context": "A setting: how long the announcement shows."
   },
   {
+    "handler": "screens.adminArea.announcementCard.spoiler",
+    "text": "Spoiler",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
+  },
+  {
     "handler": "screens.adminArea.announcementCard.staysUpFor",
     "text": "Заставацца на экране",
     "context": "The announcement an administrator posts for everybody, from the admin area. The label of the choice of how long it stays up."
   },
   {
+    "handler": "screens.adminArea.announcementCard.strikethrough",
+    "text": "Strikethrough",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
+  },
+  {
     "handler": "screens.adminArea.announcementCard.takeItDown",
     "text": "Зняць",
     "context": "The announcement an administrator posts for everybody, from the admin area. The button that removes it."
+  },
+  {
+    "handler": "screens.adminArea.announcementCard.underline",
+    "text": "Underline",
+    "context": "A button in the formatting toolbar above an announcement’s message in the admin area, read out and shown when pointed at."
   },
   {
     "handler": "screens.adminArea.announcementCard.untilTakenDown",
@@ -21014,9 +21154,19 @@
     "context": "In the side of the admin’s file manager that says what is chosen. How many files and folders are chosen."
   },
   {
+    "handler": "screens.adminArea.fileDetails.hardLink",
+    "text": "Hard link",
+    "context": "The label for whether a file’s data is shared with another path on the disk, such as a download still seeding, in the details of a file in the admin area’s file manager."
+  },
+  {
     "handler": "screens.adminArea.fileDetails.resizeTheDetails",
     "text": "Змяніць памер панэлі падрабязнасцей",
     "context": "In the side of the admin’s file manager that says what is chosen. Read out for the edge that is dragged to make the side wider or narrower."
+  },
+  {
+    "handler": "screens.adminArea.fileDetails.sharesItsSpaceWithAnotherCopy",
+    "text": "Shares its space with another copy",
+    "context": "Says a file is hard-linked: the same data sits at another path, so it takes no extra space and deleting one copy frees nothing until both are gone, in the details of a file in the admin area’s file manager."
   },
   {
     "handler": "screens.adminArea.fileDetails.together",
@@ -21177,6 +21327,71 @@
     "handler": "screens.adminArea.filesPanel.uploadHere",
     "text": "Загрузі сюды",
     "context": "The label of a button in the files panel in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.audioNumbered",
+    "text": "Audio {number}",
+    "context": "The heading over one of several sound tracks, in the details of a file in the admin area’s file manager. {number} counts from 1."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.bitDepth",
+    "text": "Bit depth",
+    "context": "The label for how many bits each sample of a sound track carries, in the details of a file in the admin area’s file manager."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.bits",
+    "text": "{bits}-bit",
+    "context": "A sound track’s bit depth, in the details of a file in the admin area’s file manager. {bits} is a number such as 16 or 24."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.codecAtBits",
+    "text": "{codec} · {bits}-bit",
+    "context": "A video’s codec and how many bits each colour sample carries, in the details of a file in the admin area’s file manager. {codec} is such as HEVC; {bits} is such as 10."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.discAndTrack",
+    "text": "Disc {disc}, track {track}",
+    "context": "Where a song sits on an album of several discs, in the details of a file in the admin area’s file manager. {disc} and {track} are numbers."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.forced",
+    "text": "Forced",
+    "context": "Marks a subtitle track shown even when subtitles are off, usually for foreign-language lines, in the details of a file in the admin area’s file manager."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.framesASecond",
+    "text": "{rate} fps",
+    "context": "A video’s frame rate, in the details of a file in the admin area’s file manager. {rate} is a number such as 23.976."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.kilohertz",
+    "text": "{rate} kHz",
+    "context": "A sound track’s sample rate, in the details of a file in the admin area’s file manager. {rate} is a number such as 48 or 44.1."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.narrator",
+    "text": "Narrator",
+    "context": "The label for who reads an audiobook aloud, in the details of a file in the admin area’s file manager."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.rangeWithFallback",
+    "text": "{range}, with {base} as a fallback",
+    "context": "A video’s HDR type where it carries a second, simpler picture for screens that cannot show the first, in the details of a file in the admin area’s file manager. {range} is such as Dolby Vision; {base} is such as HDR10."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.sampleRate",
+    "text": "Sample rate",
+    "context": "The label for how many samples a second a sound track carries, in the details of a file in the admin area’s file manager."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.seriesAndPosition",
+    "text": "{series}, book {position}",
+    "context": "Which series a book belongs to and where it falls in it, in the details of a file in the admin area’s file manager. {series} is the series’ name; {position} is a number such as 3 or 2.5."
+  },
+  {
+    "handler": "screens.adminArea.fileStreams.widthByHeight",
+    "text": "{width}×{height}",
+    "context": "A video’s size in pixels, in the details of a file in the admin area’s file manager. {width} and {height} are numbers."
   },
   {
     "handler": "screens.adminArea.findAndReplace.find",
@@ -22319,6 +22534,16 @@
     "context": "Shown in a library's settings when the list of what is left out of it could not be read."
   },
   {
+    "handler": "screens.adminArea.librariesPanel.count.audiobooks.one",
+    "text": "{count} audiobook",
+    "context": "How many audiobooks a library holds, on the Libraries page of the admin area. {count} is a number."
+  },
+  {
+    "handler": "screens.adminArea.librariesPanel.count.audiobooks.other",
+    "text": "{count} audiobooks",
+    "context": "How many audiobooks a library holds, on the Libraries page of the admin area. {count} is a number."
+  },
+  {
     "handler": "screens.adminArea.librariesPanel.deleteLibrary",
     "text": "Выдаліць бібліятэку",
     "context": "The confirm label of a confirm dialog in the libraries panel in the admin area."
@@ -22337,11 +22562,6 @@
     "handler": "screens.adminArea.librariesPanel.everyItemInEveryLibraryWill",
     "text": "Выдаляе кожны элемент у кожнай бібліятэцы, потым скануе і дадае іх нанава з нуля. Прагрэс прагляду і пазначаныя заставкі гэтых элементаў таксама выдаляюцца. Гэта нельга адмяніць.",
     "context": "The detail of a confirm dialog in the libraries panel in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.librariesPanel.idle",
-    "text": "Бяздзейнічае",
-    "context": "Text shown in the libraries panel in the admin area."
   },
   {
     "handler": "screens.adminArea.librariesPanel.lastRead",
@@ -22441,12 +22661,17 @@
   {
     "handler": "screens.adminArea.libraryLockRow.locksAgainAfter",
     "text": "Блакуецца зноў праз (хвіліны)",
-    "context": "The field for how long an unlocking lasts (from `LibraryLockRow`)."
+    "context": "The label for how long an unlocked library stays unlocked before it locks itself again, chosen from a list of durations, on a library's settings in the admin area."
   },
   {
     "handler": "screens.adminArea.libraryLockRow.newSecret",
     "text": "Новы пароль або PIN",
     "context": "The field for a library's new password or PIN (from `LibraryLockRow`)."
+  },
+  {
+    "handler": "screens.adminArea.libraryLockRow.setALock",
+    "text": "Set a lock",
+    "context": "A button on a library's settings in the admin area that opens a small form for putting a password or PIN on the library."
   },
   {
     "handler": "screens.adminArea.libraryLockRow.takeTheLockAway",
@@ -22472,6 +22697,16 @@
     "handler": "screens.adminArea.librarySettingsDialog.aFolderOfItsOwnFor",
     "text": "Асобная папка для спампаваных запытаў, калі хочаш трымаць іх асобна. Інакш выкарыстоўваецца ўласная папка бібліятэкі.",
     "context": "The description of a text field in the library settings dialog in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.alsoAmpersands",
+    "text": "Also ampersands",
+    "context": "On a music library's settings in the admin area. An option for splitting artists: ampersands as well."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.alsoAmpersandsAndCommas",
+    "text": "Also ampersands and commas",
+    "context": "On a music library's settings in the admin area. An option for splitting artists: ampersands and commas as well."
   },
   {
     "handler": "screens.adminArea.librarySettingsDialog.animeLibrariesKeepJapaneseAnimation",
@@ -22564,6 +22799,26 @@
     "context": "Shown in the admin area: the detail of choosing a connected app to fulfil a library's requests. {kind} is Radarr, Sonarr or Lidarr."
   },
   {
+    "handler": "screens.adminArea.librarySettingsDialog.looksForCoversAndPhotos",
+    "text": "Looks up album covers and artist photos on the web when your files and folders don’t have them. Turn it off to keep only your own artwork. Music videos and lyrics are still looked up.",
+    "context": "On a music library's settings in the admin area. The explanation behind the info icon for looking up artwork online."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.lookUpArtworkOnline",
+    "text": "Look up artwork online",
+    "context": "On a music library's settings in the admin area. A switch for whether album covers and artist photos missing from the files are looked up on the web."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.measureLoudness",
+    "text": "Measure loudness",
+    "context": "On a music library's settings in the admin area. A switch for whether songs without volume-levelling tags are measured in the background."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.measuresSongsWithoutReplayGain",
+    "text": "Measures how loud each song without ReplayGain tags is, so playback can keep the volume level between songs. It runs in the background and can take a while on a large library.",
+    "context": "On a music library's settings in the admin area. The explanation behind the info icon for measuring loudness."
+  },
+  {
     "handler": "screens.adminArea.librarySettingsDialog.metadataLanguage",
     "text": "Мова метаданых",
     "context": "Setting of a library: which language TMDB is asked for its titles, overviews and logos in."
@@ -22574,9 +22829,14 @@
     "context": "Shown in the admin area: the label of the Lidarr metadata profile a music library's requests use."
   },
   {
+    "handler": "screens.adminArea.librarySettingsDialog.namesEachSeriesByItsOriginal",
+    "text": "Names each series by the title it was released under, such as a Japanese series by its Japanese name rather than its English one, from the next scan or refresh.",
+    "context": "The explanation behind the info icon for using original titles, on an anime library's settings in the admin area."
+  },
+  {
     "handler": "screens.adminArea.librarySettingsDialog.namesEachTitleByItsOriginal",
     "text": "Называе кожны фільм і серыял тым тайтлам, пад якім ён выйшаў, напрыклад японскі фільм — японскай назвай, з наступнага скана або абнаўлення.",
-    "context": "Description under a library's Use original titles switch."
+    "context": "The explanation behind the info icon for using original titles, on a films library's settings in the admin area."
   },
   {
     "handler": "screens.adminArea.librarySettingsDialog.oneAtATime",
@@ -22637,6 +22897,21 @@
     "handler": "screens.adminArea.librarySettingsDialog.searchAsSoonAsItIsAdded",
     "text": "Шукаць, як толькі будзе дададзена",
     "context": "Shown in the admin area: a switch saying whether the connected app searches for a request the moment it is handed over."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.semicolonsAndSlashes",
+    "text": "Semicolons and slashes",
+    "context": "On a music library's settings in the admin area. An option for splitting artists: only the separators always used."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.splitArtistsOn",
+    "text": "Split artists on",
+    "context": "On a music library's settings in the admin area. A dropdown choosing which characters in an artist tag separate two artists."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.splitsArtistsDetail",
+    "text": "How a tag naming several artists is read. Semicolons, slashes and “feat.” always separate them. Ampersands and commas are kept by default, since some acts have one in their name. Changing this reads the whole library again.",
+    "context": "On a music library's settings in the admin area. The explanation behind the info icon for splitting artists."
   },
   {
     "handler": "screens.adminArea.librarySettingsDialog.switchToTheHigherProfile",
@@ -24079,6 +24354,16 @@
     "context": "Item in the media list's menu that downloads the titles shown, with their filters, as a CSV file."
   },
   {
+    "handler": "screens.adminArea.mediaPanel.failedWhen",
+    "text": "Не ўдалося: {when}",
+    "context": "In the admin's media list, when a scan last failed to read a file, shown where other rows say when they were added. {when} is a date or how long ago, such as \"3 days ago\"."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.filesThatCouldNotBeRead",
+    "text": "Файлы, якія не ўдалося прачытаць: {count}",
+    "context": "What a folder of files a scan couldn't read says on the admin's media shelf. {count} is how many."
+  },
+  {
     "handler": "screens.adminArea.mediaPanel.filterTheTitles",
     "text": "Фільтруй тайтлы",
     "context": "The hidden label of the menu of filters above the admin's media list, such as by genre or what a title is missing."
@@ -24107,6 +24392,16 @@
     "handler": "screens.adminArea.mediaPanel.hideTheEpisodesOfName",
     "text": "Схавай серыі {name}",
     "context": "The label of the button that folds away a series' episodes in the admin's media table. {name} is the series' name."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.hideTheFilesInName",
+    "text": "Схаваць файлы ў {name}",
+    "context": "The label of the button that closes a folder of files a scan couldn't read on the media shelf. {name} is the folder."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.hideTheTracksOfName",
+    "text": "Схаваць трэкі {name}",
+    "context": "The label of the button that closes an album on the admin's media shelf, hiding its tracks. {name} is the album."
   },
   {
     "handler": "screens.adminArea.mediaPanel.howToShowTheMedia",
@@ -24149,6 +24444,11 @@
     "context": "Shown in the media panel in the admin area."
   },
   {
+    "handler": "screens.adminArea.mediaPanel.noneOfThoseFilesAreInThisLibrary",
+    "text": "Ніводнага з гэтых файлаў ужо няма ў гэтай бібліятэцы.",
+    "context": "Said when files asked to be read again are no longer in the library."
+  },
+  {
     "handler": "screens.adminArea.mediaPanel.noPoster",
     "text": "Без постара",
     "context": "A badge on a title in the media page in the admin area that is matched but has no poster."
@@ -24169,6 +24469,11 @@
     "context": "Said after a change made to many titles at once in the admin's media changed none of them, as they already held it."
   },
   {
+    "handler": "screens.adminArea.mediaPanel.notInTheLibraryReason",
+    "text": "Not in the library. {reason}",
+    "context": "Under the name of a video a scan could not add, in the admin's media list. It is listed so it can be found, but it is not a title anyone can watch. {reason} is why it could not be read, a full sentence."
+  },
+  {
     "handler": "screens.adminArea.mediaPanel.noTitleHereHasBeenEdited",
     "text": "У гэтай бібліятэцы пакуль ніводны тайтл не рэдагаваўся.",
     "context": "What the media list says under the Edited quick filter when no title has an edit."
@@ -24182,6 +24487,16 @@
     "handler": "screens.adminArea.mediaPanel.numberedMoreThanOnce",
     "text": "Двойчы з нумарам S{season} E{episode}: {files}",
     "context": "Under a title in the media page in the admin area, naming the episode files that share a season and episode number. {season} and {episode} are numbers; {files} is a list of file names."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.readAllAgain",
+    "text": "Прачытаць усё зноў",
+    "context": "A button above the admin's media list that reads again every file a scan couldn't read in this library, for another try."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.readingThemAgain",
+    "text": "Чытаем іх зноў. Тыя, што ўдасца прачытаць, знікнуць з гэтага спіса.",
+    "context": "Said once files that couldn't be read are being read again."
   },
   {
     "handler": "screens.adminArea.mediaPanel.rebuildEveryEpisodesPreviews",
@@ -24267,6 +24582,16 @@
     "handler": "screens.adminArea.mediaPanel.showTheEpisodesOfName",
     "text": "Паказаць серыі {name}",
     "context": "The label of the button that unfolds a series' episodes in the admin's media table. {name} is the series' name."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.showTheFilesInName",
+    "text": "Паказаць файлы ў {name}",
+    "context": "The label of the button that opens a folder of files a scan couldn't read on the media shelf. {name} is the folder."
+  },
+  {
+    "handler": "screens.adminArea.mediaPanel.showTheTracksOfName",
+    "text": "Паказаць трэкі {name}",
+    "context": "The label of the button that opens an album on the admin's media shelf to show its tracks. {name} is the album."
   },
   {
     "handler": "screens.adminArea.mediaPanel.theFileIsDeletedFromThe",
@@ -25704,14 +26029,19 @@
     "context": "The label in the admin area."
   },
   {
+    "handler": "screens.adminArea.profileEditor.aboutMusicProfile",
+    "text": "Judges album releases by their format, such as FLAC or MP3 320.",
+    "context": "One line under the choice of a music quality profile, shown first when adding one in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.profileEditor.aboutVideoProfile",
+    "text": "Judges film and series releases by their source and resolution, such as Blu-ray 1080p.",
+    "context": "One line under the choice of a films and series quality profile, shown first when adding one in the admin area."
+  },
+  {
     "handler": "screens.adminArea.profileEditor.addProfile",
     "text": "Дадай профіль",
     "context": "Shown in the profile editor in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.aFilmIsHeldUntilThen",
-    "text": "Фільмы да таго часу не шукаюцца, таму кінарелізы не спампоўваюцца.",
-    "context": "The detail of a section in the profile editor in the admin area."
   },
   {
     "handler": "screens.adminArea.profileEditor.alwaysUseThisProfile",
@@ -25744,6 +26074,11 @@
     "context": "The label of a text field in the profile editor in the admin area."
   },
   {
+    "handler": "screens.adminArea.profileEditor.digitally",
+    "text": "Digitally",
+    "context": "A choice in the profile editor in the admin area, after \"Search for films once they're\": once a film can be bought or streamed at home."
+  },
+  {
     "handler": "screens.adminArea.profileEditor.eachOneAReleaseHasAdds",
     "text": "Кожнае слова, якое ёсць у рэлізе, дадае да ацэнкі. Аддзяляй іх коскамі; слова ў касых рысках, як /hdr10\\+?/, — рэгулярны выраз.",
     "context": "The description of a text field in the profile editor in the admin area."
@@ -25772,6 +26107,11 @@
     "handler": "screens.adminArea.profileEditor.formats",
     "text": "Фарматы",
     "context": "The label of a ranked choices in the profile editor in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.profileEditor.fromTheDayItOpensInCinemas",
+    "text": "From the day a film opens, which can find recordings made in a cinema. Leave cam and telesync out of the qualities to keep those out.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"In cinemas\" is chosen."
   },
   {
     "handler": "screens.adminArea.profileEditor.hD",
@@ -25819,14 +26159,24 @@
     "context": "Shown under the switch that makes a music quality profile the one used when a request doesn't choose one, in the admin's quality profile editor."
   },
   {
-    "handler": "screens.adminArea.profileEditor.outDigitally",
-    "text": "Выпушчаны ў лічбавым выглядзе",
-    "context": "The label in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.nameHasThisNow",
+    "text": "{name} has this now. Switching it on here moves it from {name}.",
+    "context": "Under a setting a single quality profile of its kind can have, such as always being used, naming the profile that has it now; switching it on in the profile being edited takes it from that one, in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.outOnDisc",
-    "text": "Выпушчаны на дыску",
-    "context": "The label in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.onceItCanBeBoughtOrStreamed",
+    "text": "Once a film can be bought or streamed at home, so recordings made in a cinema aren’t downloaded.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"Digitally\" is chosen."
+  },
+  {
+    "handler": "screens.adminArea.profileEditor.onceItIsOutOnBluRayOrDvd",
+    "text": "Once a film is out on Blu-ray or DVD, usually weeks after it can be streamed.",
+    "context": "Shown under the choice of when to search for films in the profile editor in the admin area, when \"On disc\" is chosen."
+  },
+  {
+    "handler": "screens.adminArea.profileEditor.onlySomeRolesAndPeople",
+    "text": "Only some roles and people",
+    "context": "An option for who may choose a quality profile when requesting, in the admin area: only the roles and people switched on below it."
   },
   {
     "handler": "screens.adminArea.profileEditor.preferredLanguage",
@@ -25859,9 +26209,9 @@
     "context": "The label of a text field in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.searchFilmsOnceTheyAre",
-    "text": "Шукаць фільмы, калі яны выйдуць",
-    "context": "The label of a segmented row in the profile editor in the admin area."
+    "handler": "screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut",
+    "text": "Search for films once they’re out",
+    "context": "A label in the profile editor in the admin area, read together with the choice after it: \"In cinemas\", \"Digitally\" or \"On disc\"."
   },
   {
     "handler": "screens.adminArea.profileEditor.sizes",
@@ -25927,6 +26277,11 @@
     "handler": "screens.adminArea.profileEditor.whatItTakes",
     "text": "Дазволеныя якасці",
     "context": "The title of a section in the profile editor in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.profileEditor.whatToAdd",
+    "text": "Which kind of profile to add",
+    "context": "The accessible name of the choice shown first when adding a quality profile in the admin area: one for films and series, or one for music."
   },
   {
     "handler": "screens.adminArea.profileEditor.whichLibrariesOfferThisProfileWhen",
@@ -30469,6 +30824,16 @@
     "context": "Shown when the updates page failed to load."
   },
   {
+    "handler": "screens.adminArea.uploadMediaDialog.andCountMoreFiles.one",
+    "text": "And {count} more file",
+    "context": "The last line of the tooltip listing skipped files when there are too many to name, in the dialog for uploading media in the admin area. {count} is a number."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.andCountMoreFiles.other",
+    "text": "And {count} more files",
+    "context": "The last line of the tooltip listing skipped files when there are too many to name, in the dialog for uploading media in the admin area. {count} is a number."
+  },
+  {
     "handler": "screens.adminArea.uploadMediaDialog.chooseAFolder",
     "text": "Абяры тэчку",
     "context": "Text shown in the upload media dialog in the admin area."
@@ -30502,6 +30867,26 @@
     "handler": "screens.adminArea.uploadMediaDialog.countFilesCouldNotBeUploaded.other",
     "text": "Не ўдалося загрузіць {count} файла.",
     "context": "Shown in the upload media dialog in the admin area. {count} is a number."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.countFilesOfSize.one",
+    "text": "{count} file, {size}",
+    "context": "How much is queued, before uploading starts, in the dialog for uploading media in the admin area. {count} is a number of files; {size} is their total size, such as 31.8 GB."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.countFilesOfSize.other",
+    "text": "{count} files, {size}",
+    "context": "How much is queued, before uploading starts, in the dialog for uploading media in the admin area. {count} is a number of files; {size} is their total size, such as 31.8 GB."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.countFilesUploadedAndScannedIntoName.one",
+    "text": "{count} file uploaded and scanned into {name}.",
+    "context": "Shown once the files are uploaded and the library has finished scanning, in the dialog for uploading media in the admin area. {count} is a number; {name} is the library."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.countFilesUploadedAndScannedIntoName.other",
+    "text": "{count} files uploaded and scanned into {name}.",
+    "context": "Shown once the files are uploaded and the library has finished scanning, in the dialog for uploading media in the admin area. {count} is a number; {name} is the library."
   },
   {
     "handler": "screens.adminArea.uploadMediaDialog.countFilesUploadedTheLibraryIsBeingScanned.one",
@@ -30599,6 +30984,16 @@
     "context": "Shown in the upload media dialog in the admin area. {said} is filled in by the app."
   },
   {
+    "handler": "screens.adminArea.uploadMediaDialog.skippedFiles",
+    "text": "Skipped files",
+    "context": "The heading of the tooltip listing the files left out of an upload, in the dialog for uploading media in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.speedAndTimeLeft",
+    "text": "{speed}/s · {timeLeft}",
+    "context": "Below the progress bar while files upload, in the dialog for uploading media in the admin area. {speed} is a size such as 48 MB; {timeLeft} is such as “about 9 min left”."
+  },
+  {
     "handler": "screens.adminArea.uploadMediaDialog.theFileCouldNotBeUploaded",
     "text": "Не ўдалося загрузіць файл.",
     "context": "Shown in the upload media dialog in the admin area."
@@ -30639,9 +31034,24 @@
     "context": "Shown in the upload media dialog in the admin area. {count} is a number; {name} is filled in by the app."
   },
   {
+    "handler": "screens.adminArea.uploadMediaDialog.uploadedDoneOfCount.one",
+    "text": "Uploaded {done} of {count} file",
+    "context": "Above the progress bar once uploading has finished or been stopped, in the dialog for uploading media in the admin area. {done} and {count} are numbers."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.uploadedDoneOfCount.other",
+    "text": "Uploaded {done} of {count} files",
+    "context": "Above the progress bar once uploading has finished or been stopped, in the dialog for uploading media in the admin area. {done} and {count} are numbers."
+  },
+  {
     "handler": "screens.adminArea.uploadMediaDialog.uploading",
     "text": "Загрузка",
     "context": "The label in the upload media dialog in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.uploadMediaDialog.uploadingFileAtOfCount",
+    "text": "Uploading file {at} of {count}",
+    "context": "Above the progress bar while files upload, in the dialog for uploading media in the admin area. {at} and {count} are numbers."
   },
   {
     "handler": "screens.adminArea.uploadMediaDialog.uploadingPercent",
@@ -31472,6 +31882,11 @@
     "handler": "screens.announcementBanner.announcement",
     "text": "Аб’ява",
     "context": "The heading of the announcement an administrator posted, shown over every page, and of the card in the admin area where it is posted."
+  },
+  {
+    "handler": "screens.announcementNotice.showLess",
+    "text": "Show less",
+    "context": "Folds a long announcement back down to its first few lines, at the top of every page."
   },
   {
     "handler": "screens.apiKeyPanel.aKeyLetsSomethingThatIs",
@@ -34894,6 +35309,11 @@
     "context": "The description in the definition settings fields in the indexer dialog."
   },
   {
+    "handler": "screens.indexerDialog.definitionSettingsFields.saved",
+    "text": "Saved",
+    "context": "What an indexer site's secret setting, such as a password, shows in its empty box when one is already kept, in the admin area."
+  },
+  {
     "handler": "screens.indexerDialog.readIndexerForm.aRatioIsANumberFrom",
     "text": "Увядзі каэфіцыент ад 0 да 1000.",
     "context": "The problem in the indexer dialog (from `readIndexerForm`)."
@@ -36571,8 +36991,13 @@
   },
   {
     "handler": "screens.observabilityPage.jobRunMix.completedCompletedFailedFailedStoppedStopped",
-    "text": "{completed} завершана, {failed} няўдала, {stopped} спынена",
+    "text": "{completed} completed, {failed} failed, {stopped} stopped",
     "context": "Read aloud by screen readers as the name in the job run mix in the observability page. {completed} is filled in by the app; {failed} is filled in by the app; {stopped} is filled in by the app."
+  },
+  {
+    "handler": "screens.observabilityPage.jobRunMix.completedWithIssuesFailedStopped",
+    "text": "{completed} completed, {withIssues} with issues, {failed} failed, {stopped} stopped",
+    "context": "Read aloud by screen readers as the name of the bar that splits finished job runs by how they ended. Each placeholder is a number."
   },
   {
     "handler": "screens.observabilityPage.jobRunMix.countCompleted.one",
@@ -36655,6 +37080,16 @@
     "context": "How many job runs were stopped. {count} is a number that rolls as it changes."
   },
   {
+    "handler": "screens.observabilityPage.jobRunMix.countWithIssues.one",
+    "text": "{count} with issues",
+    "context": "How many job runs completed but recorded issues along the way, such as files a scan could not read. {count} is a number that rolls as it changes."
+  },
+  {
+    "handler": "screens.observabilityPage.jobRunMix.countWithIssues.other",
+    "text": "{count} with issues",
+    "context": "How many job runs completed but recorded issues along the way, such as files a scan could not read. {count} is a number that rolls as it changes."
+  },
+  {
     "handler": "screens.observabilityPage.jobRunMix.howTheJobRunsStand",
     "text": "Агляд запускаў заданняў",
     "context": "Read aloud by screen readers as the name in the job run mix in the observability page."
@@ -36728,11 +37163,6 @@
     "handler": "screens.observabilityPage.jobTraceDialog.openInTheLog",
     "text": "Адкрый у журнале",
     "context": "The label in the job trace dialog in the observability page."
-  },
-  {
-    "handler": "screens.observabilityPage.jobTraceDialog.openViewIssuesOnTheRun",
-    "text": "Адкрый «Паглядзі праблемы» для запуску, каб убачыць кожны прапушчаны файл і чаму ён прапушчаны.",
-    "context": "Text shown in the job trace dialog in the observability page."
   },
   {
     "handler": "screens.observabilityPage.jobTraceDialog.readingTheRun",
@@ -37795,6 +38225,11 @@
     "context": "Text shown in the catalogue entry row in the plugins panel."
   },
   {
+    "handler": "screens.pluginsPanel.installedPluginCard.havingTrouble",
+    "text": "Having trouble",
+    "context": "A plugin's status on the Plugins page of the admin area when its work has failed in the last hour; pointing at it shows the latest failure."
+  },
+  {
     "handler": "screens.pluginsPanel.installedPluginCard.itStoppedWorking",
     "text": "Убудова перастала працаваць",
     "context": "The title of a callout in the installed plugin card in the plugins panel."
@@ -38310,24 +38745,19 @@
     "context": "The placeholder of a 'Words' condition's value: a whole word, or a regular expression between slashes."
   },
   {
-    "handler": "screens.profileEditor.describeSizeAnHour.megabytesMBAnHour",
-    "text": "{megabytes} МБ за гадзіну",
-    "context": "Shown in the profile editor (from `describeSizeAnHour`). {megabytes} is filled in by the app."
-  },
-  {
-    "handler": "screens.profileEditor.describeSizeAnHour.valueGBAnHour",
-    "text": "{value} ГБ за гадзіну",
-    "context": "Shown in the profile editor (from `describeSizeAnHour`). {value} is filled in by the app."
-  },
-  {
     "handler": "screens.profileEditor.qualitySizes.allowAQualityToSetItsSize",
     "text": "Дазволь якасці задаваць свае межы памеру.",
     "context": "Shown in the sizes section of the profile editor when the profile allows no quality with a resolution."
   },
   {
-    "handler": "screens.profileEditor.qualitySizes.atLeastValue",
-    "text": "Не менш за {value}",
-    "context": "Shown in the quality sizes in the profile editor. {value} is filled in by the app."
+    "handler": "screens.profileEditor.qualitySizes.gigabytesAnHour",
+    "text": "GB/h",
+    "context": "A unit for a size an hour in gigabytes, shown inside a quality profile's size boxes and as a choice beside them, in the admin area. Keep it short."
+  },
+  {
+    "handler": "screens.profileEditor.qualitySizes.largest",
+    "text": "Largest",
+    "context": "The heading over the column of largest sizes an hour for each quality, on a quality profile in the admin area."
   },
   {
     "handler": "screens.profileEditor.qualitySizes.largestForName",
@@ -38335,14 +38765,9 @@
     "context": "Shown in the quality sizes in the profile editor. {name} is filled in by the app."
   },
   {
-    "handler": "screens.profileEditor.qualitySizes.minToMax",
-    "text": "Ад {min} да {max}",
-    "context": "A range of sizes an hour of video may be. {min} and {max} are sizes such as 1.2 GB an hour."
-  },
-  {
-    "handler": "screens.profileEditor.qualitySizes.noMoreThanMaxMb",
-    "text": "Не больш за {maxMb}",
-    "context": "Shown in the quality sizes in the profile editor. {maxMb} is filled in by the app."
+    "handler": "screens.profileEditor.qualitySizes.megabytesAnHour",
+    "text": "MB/h",
+    "context": "A unit for a size an hour in megabytes, shown inside a quality profile's size boxes and as a choice beside them, in the admin area. Keep it short."
   },
   {
     "handler": "screens.profileEditor.qualitySizes.sizesForEachQuality",
@@ -38350,14 +38775,19 @@
     "context": "Read aloud by screen readers as the name in the quality sizes in the profile editor."
   },
   {
-    "handler": "screens.profileEditor.qualitySizes.sizesForName",
-    "text": "Памеры для {name}",
-    "context": "The label of a range slider in the quality sizes in the profile editor. {name} is filled in by the app."
+    "handler": "screens.profileEditor.qualitySizes.smallest",
+    "text": "Smallest",
+    "context": "The heading over the column of smallest sizes an hour for each quality, on a quality profile in the admin area."
   },
   {
     "handler": "screens.profileEditor.qualitySizes.smallestForName",
     "text": "Найменшы для {name}",
     "context": "Shown in the quality sizes in the profile editor. {name} is filled in by the app."
+  },
+  {
+    "handler": "screens.profileEditor.qualitySizes.unitForLabel",
+    "text": "Unit for {label}",
+    "context": "The accessible name of the menu choosing whether one of a quality profile's size boxes is in gigabytes or megabytes an hour; {label} is what the box is, such as Smallest for WEB-DL 1080p. In the admin area."
   },
   {
     "handler": "screens.profileEditor.qualitySizes.useTRaSHsRecommendedSizes",
@@ -40765,6 +41195,21 @@
     "context": "In the rule editor of a smart playlist or smart collection, on the web: the rule for how many stars this profile gave a film or show."
   },
   {
+    "handler": "screens.status.doneWithIssues.one",
+    "text": "Done · {count} issue",
+    "context": "The status badge of a job run that finished but recorded issues along the way, such as files a library scan could not read. {count} is how many issues."
+  },
+  {
+    "handler": "screens.status.doneWithIssues.other",
+    "text": "Done · {count} issues",
+    "context": "The status badge of a job run that finished but recorded issues along the way, such as files a library scan could not read. {count} is how many issues."
+  },
+  {
+    "handler": "screens.status.doneWithIssuesFilter",
+    "text": "Done with issues",
+    "context": "A choice in the status filter of the job history, listing the runs that finished but recorded issues along the way."
+  },
+  {
     "handler": "screens.streamStats.planAxis.burnIn",
     "text": "убудаванне",
     "context": "Shown in the plan axis in the stream stats."
@@ -41748,6 +42193,41 @@
     "handler": "server.books.scanBookLibrary.thatFileCouldNotBeOpened",
     "text": "Не ўдалося адкрыць гэты файл як кнігу.",
     "context": "Shown in the books on the server (from `scanBookLibrary`)."
+  },
+  {
+    "handler": "server.books.unreadable.comicHasNoPictures",
+    "text": "У гэтым коміксе няма малюнкаў для чытання.",
+    "context": "Why a book scan left a comic out: it holds no pictures to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoChapters",
+    "text": "У гэтым EPUB няма раздзелаў для чытання.",
+    "context": "Why a book scan left an EPUB out: it lists no chapters to read."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoContainer",
+    "text": "У гэтым EPUB няма META-INF/container.xml, які паказвае, дзе яго змест.",
+    "context": "Why a book scan left an EPUB out: it lacks META-INF/container.xml, the file every EPUB has that says where its contents are. Keep the path as it is."
+  },
+  {
+    "handler": "server.books.unreadable.epubHasNoPackage",
+    "text": "У гэтым EPUB няма файла пакета са спісам раздзелаў.",
+    "context": "Why a book scan left an EPUB out: the package file its container.xml points to, which lists the book's chapters, is missing."
+  },
+  {
+    "handler": "server.books.unreadable.notAnArchive",
+    "text": "Гэты файл не з’яўляецца архівам {archive}, якім павінен быць файл .{extension}, таму ён можа быць пашкоджаны ці насамрэч не такі.",
+    "context": "Why a book scan left a file out: it isn't the archive its kind of file should be. {archive} is ZIP or RAR, and {extension} is the file's extension, such as epub or cbz."
+  },
+  {
+    "handler": "server.books.unreadable.pdfHasNoPages",
+    "text": "У гэтым PDF няма старонак.",
+    "context": "Why a book scan left a PDF out: it has no pages."
+  },
+  {
+    "handler": "server.books.unreadable.pdfIsLocked",
+    "text": "Гэты PDF абаронены паролем, таму яго не ўдалося прачытаць.",
+    "context": "Why a book scan left a PDF out: it is locked with a password."
   },
   {
     "handler": "server.buckets.bucketsCannotBeMountedHere",
@@ -42945,6 +43425,16 @@
     "context": "Shown in the metadata provider in the library on the server."
   },
   {
+    "handler": "server.library.reasonOfProbeFailure.thisFileCouldNotBeRead",
+    "text": "This file couldn’t be read. It may be damaged, or not a video.",
+    "context": "Why a library scan could not add a file: the media service opened it and found nothing it could play. Shown beside the file in the job's issues, the file browser and the admin's media list."
+  },
+  {
+    "handler": "server.library.reasonOfProbeFailure.thisFileCouldNotBeReadBecause",
+    "text": "This file couldn’t be read. It may be damaged, or not a video. ({detail})",
+    "context": "Why a library scan could not add a file: the media service opened it and found nothing it could play. Shown beside the file in the job's issues, the file browser and the admin's media list. {detail} is FFmpeg's own error, kept for whoever looks into it."
+  },
+  {
     "handler": "server.library.scanLibrary.metadataProviderNameFailedReason",
     "text": "Пастаўшчык метаданых {name} не змог: {reason}",
     "context": "Shown in the library on the server (from `scanLibrary`). {name} is filled in by the app; {reason} is filled in by the app."
@@ -42988,6 +43478,96 @@
     "handler": "server.library.scanLibrary.thisScanWasStoppedBeforeIt",
     "text": "Гэта сканаванне спынена да заканчэння. Прачытаныя файлы захаваны, нічога не выдалена, а бібліятэка па-ранейшаму пазначана як непрасканаваная.",
     "context": "Shown in the library on the server (from `scanLibrary`)."
+  },
+  {
+    "handler": "server.library.unreadable.damaged",
+    "text": "This file looks damaged, so it couldn’t be read. ({detail})",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {detail} is the reader's own error, kept for whoever looks into it."
+  },
+  {
+    "handler": "server.library.unreadable.damagedPicture",
+    "text": "This file’s embedded picture looks damaged, so it couldn’t be read. Tagging it with its cover again usually mends it. ({detail})",
+    "context": "Why a scan couldn't read an audio file: the reader gave up on the cover picture stored inside the file. {detail} is the reader's own words and where it stopped, kept for whoever looks into it."
+  },
+  {
+    "handler": "server.library.unreadable.detailInReader",
+    "text": "{detail}, in {frame}",
+    "context": "The technical detail kept in brackets after why an audio file couldn't be read. {detail} is the reader's own error, {frame} is the function and file inside the reader where it stopped, such as \"FlacParser.parse (flac/FlacParser.js:40)\". Both stay in English."
+  },
+  {
+    "handler": "server.library.unreadable.failed",
+    "text": "This file couldn’t be read. ({detail})",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {detail} is the reader's own error, kept for whoever looks into it."
+  },
+  {
+    "handler": "server.library.unreadable.fileNotAllowed",
+    "text": "Valence isn’t allowed to read this file. Check its permissions, and those of every folder above it.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.fileNotAllowedAs",
+    "text": "Valence isn’t allowed to read this file. Give user {uid} (group {gid}) permission to read it, and to open every folder above it.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {uid} and {gid} are the numeric user and group the server runs as."
+  },
+  {
+    "handler": "server.library.unreadable.folderFailed",
+    "text": "This folder couldn’t be opened, so nothing in it was read. ({detail})",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {detail} is the system's own error, kept for whoever looks into it."
+  },
+  {
+    "handler": "server.library.unreadable.folderIsGone",
+    "text": "This folder was moved or deleted while the scan was reading it.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.folderNotAllowed",
+    "text": "Valence isn’t allowed to open this folder, so nothing in it was read. Check its permissions.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.folderNotAllowedAs",
+    "text": "Valence isn’t allowed to open this folder, so nothing in it was read. Give user {uid} (group {gid}) permission to open it.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {uid} and {gid} are the numeric user and group the server runs as."
+  },
+  {
+    "handler": "server.library.unreadable.folderTooDeep",
+    "text": "This folder is too many folders deep, so nothing in it was read.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.isEmpty",
+    "text": "This file is empty.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.isGone",
+    "text": "This file was moved or deleted while the scan was reading it.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.noLength",
+    "text": "This file opens, but Valence couldn’t tell how long it is. It may be damaged or cut short.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.noSound",
+    "text": "This file opens, but there’s no sound in it.",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log."
+  },
+  {
+    "handler": "server.library.unreadable.unknownCodec",
+    "text": "This file holds sound in a format Valence doesn’t recognise ({codec}), so it couldn’t be read.",
+    "context": "Why a scan couldn't read an audio file: it has sound, but its codec has no name Valence knows. {codec} is the codec's short code from inside the file, such as \"ec-3\", and stays as it is."
+  },
+  {
+    "handler": "server.library.unreadable.unknownKind",
+    "text": "Valence couldn’t tell what kind of file this is. It may be damaged, or not really a .{extension} file. ({detail})",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {extension} is the file's extension; {detail} is the reader's own error, kept for whoever looks into it."
+  },
+  {
+    "handler": "server.library.unreadable.unsupported",
+    "text": "This file is in a format Valence can’t read. ({detail})",
+    "context": "Why a library scan could not read a file or folder. Shown beside it in the scan's issues on the Jobs page, the admin's media list, and the server log. {detail} is the reader's own error, naming the format where it can."
   },
   {
     "handler": "server.library.withRottenTomatoes.oMDbAnsweredImdbIdWithAnError",
@@ -43273,11 +43853,6 @@
     "handler": "server.music.couldNotReadTrack",
     "text": "Не ўдалося прачытаць гэты файл як трэк.",
     "context": "Why a music file was skipped while scanning a music library. Shown with the scan's issues on the admin area's jobs page."
-  },
-  {
-    "handler": "server.music.couldNotReadTrackBecause",
-    "text": "Не ўдалося прачытаць гэты файл як трэк: {reason}",
-    "context": "Why a music file was skipped while scanning, with the reader's own reason. Shown with the scan's issues on the admin area's jobs page."
   },
   {
     "handler": "server.music.mixes.artistRadio",
@@ -44188,6 +44763,26 @@
     "handler": "server.surfaces.cleanSurface.thisCouldNotBeShown",
     "text": "Не ўдалося паказаць гэта",
     "context": "Shown in the surfaces on the server (from `cleanSurface`)."
+  },
+  {
+    "handler": "server.transcoder.reasonOfMediaServiceFailure.failed",
+    "text": "The media service couldn’t finish this file. It said: {detail}",
+    "context": "Why the media service couldn’t do something with a file: read it during a scan, make its seek-bar pictures or preview, find its intro and credits, or pull out its subtitles. Shown beside the file in the job's issues on the Jobs page, and in the server log. {detail} is the media service's own error, often FFmpeg's, kept for whoever looks into it."
+  },
+  {
+    "handler": "server.transcoder.reasonOfMediaServiceFailure.outsideTheMediaRoots",
+    "text": "The media service isn’t allowed to read this file, because its folder isn’t listed in VALENCE_MEDIA_ROOTS. Add the folder there and restart Valence.",
+    "context": "Why the media service couldn’t do something with a file: read it during a scan, make its seek-bar pictures or preview, find its intro and credits, or pull out its subtitles. Shown beside the file in the job's issues on the Jobs page, and in the server log. VALENCE_MEDIA_ROOTS is a setting name and stays as it is."
+  },
+  {
+    "handler": "server.transcoder.reasonOfMediaServiceFailure.tookTooLong",
+    "text": "The media service took too long to answer, so this file was skipped. Run the job again when the server is less busy.",
+    "context": "Why the media service couldn’t do something with a file: read it during a scan, make its seek-bar pictures or preview, find its intro and credits, or pull out its subtitles. Shown beside the file in the job's issues on the Jobs page, and in the server log."
+  },
+  {
+    "handler": "server.transcoder.reasonOfMediaServiceFailure.unreachable",
+    "text": "Valence couldn’t reach its media service, so this file was skipped. Check that the media service is running, then run the job again.",
+    "context": "Why the media service couldn’t do something with a file: read it during a scan, make its seek-bar pictures or preview, find its intro and credits, or pull out its subtitles. Shown beside the file in the job's issues on the Jobs page, and in the server log."
   },
   {
     "handler": "server.updates.checkDevBuild.githubAnsweredStatus",

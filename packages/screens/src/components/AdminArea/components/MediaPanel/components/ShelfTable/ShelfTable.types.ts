@@ -7,6 +7,8 @@ type ShelfTableProps = {
   toolbar?: ReactNode;
   emptyMessage: string;
   onOpenFolder?: (path: string) => void;
+  onReadAgain?: (paths: readonly string[]) => void;
+  onOpen?: (item: ShelfItem) => void;
 };
 
 export type { ShelfTableProps };

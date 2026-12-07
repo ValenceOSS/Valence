@@ -1,4 +1,5 @@
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
+import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
 import { sql } from 'drizzle-orm';
 import {
   bigint,
@@ -222,6 +223,11 @@ const library = mysqlTable('library', {
   metadataLanguage: mediumtext('metadataLanguage'),
   usesOriginalTitle: boolean('usesOriginalTitle').notNull().default(false),
   writesNfo: boolean('writesNfo').notNull().default(false),
+  looksUpArtwork: boolean('looksUpArtwork').notNull().default(true),
+  splitsArtistsOn: varchar('splitsArtistsOn', { length: 24, enum: ARTIST_SEPARATORS })
+    .notNull()
+    .default('listed'),
+  measuresLoudness: boolean('measuresLoudness').notNull().default(true),
 });
 
 const viewerProfile = mysqlTable(

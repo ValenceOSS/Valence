@@ -6,10 +6,11 @@ import { sizeOfBytes } from '@ValenceCore/functions/sizeOfBytes';
  * negative, infinite or not a number is reported as no size at all rather than as nonsense.
  *
  * @param bytes - The size to describe.
+ * @param places - How many decimal places to write it with, where the caller needs a fixed number.
  * @returns The size and its unit, such as `1.4 GB`.
  */
-const formatBytes = (bytes: number): string => {
-  const { value, unit, decimals } = sizeOfBytes(bytes);
+const formatBytes = (bytes: number, places?: number): string => {
+  const { value, unit, decimals } = sizeOfBytes(bytes, places);
 
   return `${value.toFixed(decimals)} ${unit}`;
 };

@@ -60,6 +60,24 @@ describe('profileFormSchema', () => {
     });
   });
 
+  it('refuses a quality whose largest size is no more than its smallest, among those it takes', () => {
+    const backwards = {
+      ...FILLED,
+      qualities: ['webdl-1080p' as const],
+      sizes: [{ source: 'webdl' as const, resolution: '1080p' as const, minMb: 4096, maxMb: 2048 }],
+    };
+    const refused = profileFormSchema.safeParse(backwards);
+
+    expect(refused.success).toBe(false);
+    expect(refused.error?.issues[0]).toMatchObject({
+      path: ['sizes'],
+      message: 'The largest size must be more than the smallest.',
+    });
+    expect(
+      profileFormSchema.safeParse({ ...backwards, qualities: ['bluray-1080p' as const] }).success,
+    ).toBe(true);
+  });
+
   it('forgets who is named once the profile is what everything goes through', () => {
     expect(
       read({

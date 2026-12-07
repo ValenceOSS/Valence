@@ -189,6 +189,13 @@ pub struct AudioStream {
     /// Whether the container marks this as the track to play.
     pub is_default: bool,
     pub is_atmos: bool,
+    /// How many kilobits a second this track carries, where the file says.
+    ///
+    /// ffprobe reads it from MP4 and MPEG-TS. Matroska leaves it to the statistics tags mkvmerge
+    /// writes beside each track, which are read instead; a file written by something that wrote
+    /// neither says nothing.
+    #[serde(default)]
+    pub bitrate_kbps: Option<u32>,
 }
 
 /// A subtitle stream as Valence models it.

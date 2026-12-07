@@ -9,7 +9,9 @@ import { useAnnouncement } from '@ValenceClient/announcements/useAnnouncement';
 const AnAnnouncement = () => {
   const { announcement, dismiss } = useAnnouncement();
 
-  return announcement === null ? null : <TheNotice says={announcement.text} onDismiss={dismiss} />;
+  return announcement === null ? null : (
+    <TheNotice says={announcement.text} isFormatted onDismiss={dismiss} />
+  );
 };
 
 AnAnnouncement.displayName = 'AnAnnouncement';

@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "f9443c1d-7493-47ee-9517-688cba941066",
+  "id": "ff653a6b-c78f-409a-8f63-bc636fd226d1",
   "prevId": "326d5f09-67d1-4f81-aa27-e6bf89e353fa",
   "tables": {
     "account": {
@@ -3847,6 +3847,30 @@
           "notNull": true,
           "autoincrement": false,
           "default": false
+        },
+        "looksUpArtwork": {
+          "name": "looksUpArtwork",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": true
+        },
+        "splitsArtistsOn": {
+          "name": "splitsArtistsOn",
+          "type": "varchar(24)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'listed'"
+        },
+        "measuresLoudness": {
+          "name": "measuresLoudness",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": true
         }
       },
       "indexes": {},
@@ -11160,20 +11184,6 @@
         "streamedBytesPerSecond": {
           "name": "streamedBytesPerSecond",
           "type": "float",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "mediaUsedBytes": {
-          "name": "mediaUsedBytes",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "mediaTotalBytes": {
-          "name": "mediaTotalBytes",
-          "type": "bigint",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false

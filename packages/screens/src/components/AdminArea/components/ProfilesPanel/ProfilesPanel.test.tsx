@@ -116,11 +116,11 @@ describe('ProfilesPanel', () => {
 
     expect(await screen.findByText(/Every release a search finds is checked/)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+    await user.click(screen.getByRole('button', { name: 'Close' }));
     await user.click(await screen.findByRole('button', { name: 'Actions for HD' }));
     await user.click(await screen.findByRole('menuitem', { name: /Change/ }));
 
-    expect(await screen.findByText('Change HD')).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: 'HD' })).toBeInTheDocument();
   });
 
   it('moves a profile up among those of its kind, and offers no move past the end', async () => {

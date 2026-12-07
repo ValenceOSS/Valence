@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { cn } from '@ValenceUI/cn';
 import { DotBar } from '@ValenceUI/DotBar';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 
 import { cacheRows } from './cacheRows';
@@ -26,7 +25,8 @@ const COLOURS = [
  * it in both. The library's own files are set apart
  * at the foot, since they dwarf everything else and the useful question is how much Valence has
  * added to what was already there. While downloads are coming, the foot also estimates how large
- * they all are, with a bar of how much of that has arrived.
+ * they all are, with a bar drawn the way the one above it is, filling as they arrive, and how much
+ * is left and how much has come beneath it.
  *
  * @param cache - What the monitor found on disk, or null while it is still counting.
  * @param artwork - How much artwork has been fetched and kept.
@@ -127,38 +127,54 @@ const CacheBreakdown = ({
       </dl>
 
       {incoming === null || incoming.count === 0 ? null : (
-        <dl className="flex flex-col gap-2 border-t border-border pt-4">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex min-w-0 flex-col gap-0.5">
-              {nameOf({
-                label: say('screens.adminArea.cacheBreakdown.estimatedSizeOfDownloads'),
-                hint: say('screens.adminArea.cacheBreakdown.whatTheDownloadsCount'),
-              })}
-              <dd className="text-xs text-text-muted">
-                {sayCount('screens.adminArea.cacheBreakdown.stillToDownload', incoming.count, {
-                  left: formatBytes(incoming.totalBytes - incoming.doneBytes),
-                })}
-              </dd>
-              {incoming.unsizedCount === 0 ? null : (
-                <dd className="text-xs text-text-muted">
-                  {sayCount(
-                    'screens.adminArea.cacheBreakdown.withoutASizeYet',
-                    incoming.unsizedCount,
-                  )}
-                </dd>
-              )}
-            </div>
+        <dl className="flex flex-col gap-2.5 border-t border-border pt-4">
+          <div className="flex items-center justify-between gap-4">
+            {nameOf({
+              label: say('screens.adminArea.cacheBreakdown.estimatedSizeOfDownloads'),
+              hint: say('screens.adminArea.cacheBreakdown.whatTheDownloadsCount'),
+            })}
             <dd className="shrink-0 text-sm font-medium tabular-nums text-text">
               {formatBytes(incoming.totalBytes)}
             </dd>
           </div>
 
-          <ProgressBar
+          <DotBar
+            className="h-2.5 rounded-full"
             label={say('screens.adminArea.cacheBreakdown.estimatedSizeOfDownloads')}
-            value={incoming.doneBytes}
-            max={Math.max(incoming.totalBytes, 1)}
-            isThin
+            segments={[
+              {
+                id: 'arrived',
+                share: incoming.doneBytes / Math.max(incoming.totalBytes, 1),
+                colour: 'var(--color-accent)',
+              },
+              {
+                id: 'coming',
+                share: 1 - incoming.doneBytes / Math.max(incoming.totalBytes, 1),
+                colour: 'var(--color-track)',
+              },
+            ]}
           />
+
+          <div className="flex items-baseline justify-between gap-4 text-xs text-text-muted">
+            <dd className="flex min-w-0 flex-col gap-0.5">
+              <span>
+                {sayCount('screens.adminArea.cacheBreakdown.stillToDownload', incoming.count, {
+                  left: formatBytes(incoming.totalBytes - incoming.doneBytes),
+                })}
+              </span>
+              {incoming.unsizedCount === 0 ? null : (
+                <span>
+                  {sayCount(
+                    'screens.adminArea.cacheBreakdown.withoutASizeYet',
+                    incoming.unsizedCount,
+                  )}
+                </span>
+              )}
+            </dd>
+            <dd className="shrink-0 tabular-nums">
+              {percent.format(incoming.doneBytes / Math.max(incoming.totalBytes, 1))}
+            </dd>
+          </div>
         </dl>
       )}
     </div>

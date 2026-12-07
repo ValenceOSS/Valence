@@ -54,6 +54,14 @@ const AudioStreamSchema = z.object({
   title: z.string().nullish(),
   isDefault: z.boolean().default(false),
   isAtmos: z.boolean(),
+  bitrateKbps: z
+    .number()
+    .int()
+    .positive()
+    .nullish()
+    .describe(
+      'How many kilobits a second this track carries, where the file says. Absent where it does not, which a Matroska file written by anything but mkvmerge often does not, and where the file was read before Valence asked.',
+    ),
 });
 
 const SubtitleStreamSchema = z.object({

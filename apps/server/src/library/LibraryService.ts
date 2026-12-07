@@ -1,3 +1,4 @@
+import type { ArtistSeparators } from '@ValenceContracts/schemas/ArtistSeparators';
 import type { Occasion } from '@ValenceContracts/constants/OCCASIONS';
 import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
 import type { WordRule } from '@ValenceContracts/schemas/WordRule';
@@ -118,6 +119,9 @@ type UpdateLibraryInput = {
   metadataLanguage?: string | null;
   usesOriginalTitle?: boolean;
   writesNfo?: boolean;
+  looksUpArtwork?: boolean;
+  splitsArtistsOn?: ArtistSeparators;
+  measuresLoudness?: boolean;
   higherProfileAsks?: HigherProfileAsks;
   fulfilment?: Fulfilment | null;
 };
@@ -189,6 +193,7 @@ type LibraryService = ShowService & {
     force?: boolean,
     run?: { id: string; of: number },
   ) => Promise<{ jobId: string; state: string } | null>;
+  readFilesAgain?: (libraryId: string, paths: string[]) => Promise<{ jobId: string | null } | null>;
   reset: (libraryId: string) => Promise<{ jobId: string; state: string } | null>;
   remove: (libraryId: string) => Promise<boolean>;
   deleteMedia: (mediaId: string) => Promise<MediaDeletion>;

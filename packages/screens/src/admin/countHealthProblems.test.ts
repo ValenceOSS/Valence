@@ -29,6 +29,20 @@ describe('countHealthProblems', () => {
     ).toBe(3);
   });
 
+  it('counts each file a scan could not add beside the titles', () => {
+    expect(
+      countHealthProblems({
+        checkedAt: '2026-10-17T00:00:00.000Z',
+        titles: 1,
+        unmatched: NOTHING,
+        noArtwork: NOTHING,
+        duplicate: NOTHING,
+        unreadable: NOTHING,
+        unreadableFiles: { total: 2, items: [] },
+      }),
+    ).toBe(3);
+  });
+
   it('counts nothing before the health has been read', () => {
     expect(countHealthProblems(null)).toBe(0);
   });

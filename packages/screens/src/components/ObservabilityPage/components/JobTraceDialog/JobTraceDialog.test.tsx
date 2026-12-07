@@ -120,12 +120,21 @@ describe('JobTraceDialog', () => {
   });
 
   it('says how far it got', async () => {
+    vi.mocked(fetchJobRun).mockResolvedValue(run({ status: 'failed' }));
+
     draw();
 
     expect(
       (await screen.findByRole('progressbar', { name: 'Scan for changes progress' })).parentElement
         ?.parentElement,
     ).toHaveTextContent('Files · 40 of 50');
+  });
+
+  it('leaves out the progress of a run that finished, since it is no longer going anywhere', async () => {
+    draw();
+
+    expect(await screen.findByText('Took')).toBeInTheDocument();
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
   });
 
   it('hides the lines of a level once that level is turned off', async () => {
@@ -249,6 +258,24 @@ describe('JobTraceDialog', () => {
     draw();
 
     expect(await screen.findByText('2 issues were recorded')).toBeInTheDocument();
+  });
+
+  it('lists each issue with why, and marks the finished run as done with issues', async () => {
+    vi.mocked(fetchJobHistoryIssues).mockResolvedValue([
+      {
+        id: 'i1',
+        jobRunId: 'run-1',
+        path: '/films/Broken.mkv',
+        reason: sayVerbatim('bad'),
+        atMs: 1,
+      },
+    ]);
+
+    draw();
+
+    expect(await screen.findByText('/films/Broken.mkv')).toBeInTheDocument();
+    expect(screen.getByText('bad')).toBeInTheDocument();
+    expect(screen.getByText('Done · 1 issue')).toBeInTheDocument();
   });
 
   it('says so when the run has been forgotten, and still offers what it logged', async () => {

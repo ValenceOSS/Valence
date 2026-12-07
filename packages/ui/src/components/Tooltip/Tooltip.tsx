@@ -98,7 +98,7 @@ const Tooltip = ({
           }}
           data-slot="tooltip-content"
           className={cn(
-            'z-50 max-w-[18rem] rounded-sm bg-text px-2.5 py-1.5 text-xs font-medium leading-4 text-balance text-surface',
+            'z-50 max-w-[min(32rem,calc(100vw-2rem))] rounded-sm bg-text px-2.5 py-1.5 text-xs font-medium leading-4 text-pretty text-surface',
             'shadow-[var(--shadow-raised)]',
             POPUP_MOTION,
           )}
@@ -107,7 +107,9 @@ const Tooltip = ({
             <span className="flex flex-col gap-1.5">
               {label}
               <span aria-hidden className="h-px bg-surface/25" />
-              <span className="font-normal break-words opacity-80">{detail}</span>
+              <span className="whitespace-pre-line font-normal break-words opacity-80">
+                {detail}
+              </span>
             </span>
           ) : keys === undefined ? (
             label

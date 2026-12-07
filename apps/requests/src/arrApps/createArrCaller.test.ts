@@ -106,7 +106,7 @@ describe('createArrCaller', () => {
     await expect(
       createArrCaller(refused, anArrApp()).read('/system/status', ArrStatusSchema),
     ).rejects.toMatchObject({
-      message: 'Couldn’t connect to Radarr',
+      message: 'Couldn’t connect to Radarr (Error: ECONNREFUSED)',
       problemCode: 'ArrAppUnreachable',
     });
     await expect(

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { RankedChoices } from './RankedChoices';
@@ -10,68 +10,77 @@ const OPTIONS = [
 ] as const;
 
 /**
- * The list with the choices given ticked.
+ * The setting with the choices given allowed.
+ *
+ * @param chosen - What is allowed, best first.
+ * @returns What it was told.
  */
 const show = (chosen: ('2160p' | '1080p' | '720p')[]) => {
   const onChange = vi.fn();
 
   render(
-    <RankedChoices label="Resolutions" options={OPTIONS} chosen={chosen} onChange={onChange} />,
+    <RankedChoices
+      label="Resolutions"
+      detail="Best first."
+      options={OPTIONS}
+      chosen={chosen}
+      onChange={onChange}
+    />,
   );
 
   return onChange;
 };
 
 describe('RankedChoices', () => {
-  it('lists what is ticked first, in order and numbered, then the rest', () => {
-    show(['720p', '1080p']);
+  it('lists only what is allowed, in order and numbered', () => {
+    show(['1080p', '2160p']);
 
-    const items = screen.getAllByRole('listitem').map((item) => item.textContent);
+    const list = screen.getByRole('list', { name: 'Resolutions' });
 
-    expect(items).toEqual(['1720p', '21080p', '2160p']);
-    expect(screen.getByRole('checkbox', { name: '720p' })).toBeChecked();
-    expect(screen.getByRole('checkbox', { name: '2160p' })).not.toBeChecked();
+    expect(
+      within(list)
+        .getAllByRole('listitem')
+        .map((item) => item.textContent),
+    ).toEqual(['11080p', '22160p']);
+    expect(within(list).queryByText('720p')).not.toBeInTheDocument();
   });
 
-  it('adds a ticked choice last, and drops an unticked one', async () => {
+  it('adds one from its menu last, and offers only what is not allowed yet', async () => {
     const user = userEvent.setup();
     const onChange = show(['1080p']);
 
-    await user.click(screen.getByRole('checkbox', { name: '2160p' }));
+    await user.click(screen.getByRole('button', { name: 'Add' }));
 
-    expect(onChange).toHaveBeenLastCalledWith(['1080p', '2160p']);
+    expect(screen.queryByRole('menuitem', { name: '1080p' })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('checkbox', { name: '1080p' }));
+    await user.click(screen.getByRole('menuitem', { name: '720p' }));
 
-    expect(onChange).toHaveBeenLastCalledWith([]);
+    expect(onChange).toHaveBeenCalledWith(['1080p', '720p']);
+  });
+
+  it('takes one out with its cross', async () => {
+    const onChange = show(['1080p', '720p']);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Remove 1080p' }));
+
+    expect(onChange).toHaveBeenCalledWith(['720p']);
   });
 
   it('moves a choice up or down, but not off either end', async () => {
-    const user = userEvent.setup();
-    const onChange = show(['1080p', '720p']);
+    const onChange = show(['2160p', '1080p']);
 
-    await user.click(screen.getByRole('button', { name: 'Move 720p up' }));
+    expect(screen.getByRole('button', { name: 'Move 2160p up' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Move 1080p down' })).toBeDisabled();
 
-    expect(onChange).toHaveBeenLastCalledWith(['720p', '1080p']);
+    await userEvent.click(screen.getByRole('button', { name: 'Move 1080p up' }));
 
-    await user.click(screen.getByRole('button', { name: 'Move 1080p down' }));
-
-    expect(onChange).toHaveBeenLastCalledWith(['720p', '1080p']);
-    expect(screen.getByRole('button', { name: 'Move 1080p up' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Move 720p down' })).toBeDisabled();
+    expect(onChange).toHaveBeenCalledWith(['1080p', '2160p']);
   });
 
-  it('names a chosen value it has no option for by itself', () => {
-    render(
-      <RankedChoices
-        label="Resolutions"
-        options={OPTIONS.slice(1)}
-        chosen={['2160p']}
-        onChange={vi.fn()}
-      />,
-    );
+  it('cannot add anything once everything is allowed', () => {
+    show(['2160p', '1080p', '720p']);
 
-    expect(screen.getByRole('checkbox', { name: '2160p' })).toBeChecked();
+    expect(screen.getByRole('button', { name: 'Add' })).toBeDisabled();
   });
 
   it('sets a display name so devtools can identify it', () => {

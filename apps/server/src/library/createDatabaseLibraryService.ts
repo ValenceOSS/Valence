@@ -1,5 +1,5 @@
 import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
-import { dirname } from 'node:path';
+import { dirname, isAbsolute, relative } from 'node:path';
 import { firstAnswerOf } from '@ValenceServer/library/firstAnswerOf';
 import { createVersionChoices } from './createVersionChoices';
 import { createPatternRenames } from '@ValenceServer/rename/createPatternRenames';
@@ -82,6 +82,7 @@ import {
   wordRule,
   extraChoice,
   jobRunIssue,
+  musicArtist,
 } from '#dialect/Schema';
 import {
   LibraryKindSchema,
@@ -187,6 +188,7 @@ import {
 } from '@ValenceServer/jobs/JobQueue';
 import type { JobQueue } from '@ValenceServer/jobs/JobQueue';
 import { filesAtOnce } from '@ValenceServer/library/filesAtOnce';
+import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
 
 const DECADE = 10;
 
@@ -250,6 +252,9 @@ const LIBRARY_COLUMNS = {
   metadataLanguage: library.metadataLanguage,
   usesOriginalTitle: library.usesOriginalTitle,
   writesNfo: library.writesNfo,
+  looksUpArtwork: library.looksUpArtwork,
+  splitsArtistsOn: library.splitsArtistsOn,
+  measuresLoudness: library.measuresLoudness,
   higherProfileAsks: library.higherProfileAsks,
   requestFulfilment: library.requestFulfilment,
   linkedServerId: library.linkedServerId,
@@ -720,7 +725,7 @@ const createDatabaseLibraryService = ({
       );
 
     await transcoder.forgetPreview(requestWith(from)).catch((error: Error) => {
-      onProblem?.(subject.path, sayVerbatim(error.message));
+      onProblem?.(subject.path, reasonOfMediaServiceFailure(error));
 
       return false;
     });
@@ -734,7 +739,7 @@ const createDatabaseLibraryService = ({
         wait: false,
       })
       .catch((error: Error) => {
-        onProblem?.(subject.path, sayVerbatim(error.message));
+        onProblem?.(subject.path, reasonOfMediaServiceFailure(error));
 
         return null;
       });
@@ -796,7 +801,9 @@ const createDatabaseLibraryService = ({
    * as the one film it is rather than as its first part alone.
    *
    * Music is read again a folder at a time, every track in each folder that holds one of these, the
-   * way a scan of part of a music library reads it.
+   * way a scan of part of a music library reads it, and so are books. A file that is not in the
+   * library at all, such as one a scan could not read, has its folder read again the same way, so
+   * asking again is how an unreadable file gets another try.
    *
    * @param libraryId - The library the files are in.
    * @param paths - The files to read again.
@@ -810,9 +817,20 @@ const createDatabaseLibraryService = ({
     onProgress?: (phase: ScanPhase, processed: number, total: number) => void,
     keepsMatches = false,
   ): Promise<void> => {
-    if ((await findLibrary(libraryId))?.kind === 'music') {
-      for (const folder of new Set(paths.map((path) => dirname(path)))) {
+    const library = await findLibrary(libraryId);
+    const folders = new Set(paths.map((path) => dirname(path)));
+
+    if (library?.kind === 'music') {
+      for (const folder of folders) {
         await scanMusic({ id: libraryId, path: folder }, true, undefined, true);
+      }
+
+      return;
+    }
+
+    if (library !== null && (library.kind === 'books' || library.kind === 'audiobooks')) {
+      for (const folder of folders) {
+        await scanBooks(library, true, undefined, folder);
       }
 
       return;
@@ -877,6 +895,29 @@ const createDatabaseLibraryService = ({
       ...(onProblem === undefined ? {} : { onProblem }),
       ...(onProgress === undefined ? {} : { onProgress }),
     });
+
+    const known = new Set(rows.map((row) => row.path));
+
+    for (const folder of new Set(
+      paths.filter((path) => !known.has(path)).map((path) => dirname(path)),
+    )) {
+      await scanLibrary({
+        libraryId,
+        metadataLanguage: found.metadataLanguage ?? null,
+        usesOriginalTitle: found.usesOriginalTitle,
+        kind: found.kind === 'anime' ? 'anime' : found.kind === 'shows' ? 'shows' : 'movies',
+        root: found.path,
+        within: folder,
+        files: filesFor(libraryId),
+        store,
+        transcoder,
+        providers: providers ?? [],
+        isPartial: true,
+        atOnce: await filesAtOnceFor(libraryId),
+        ...(onProblem === undefined ? {} : { onProblem }),
+        ...(onProgress === undefined ? {} : { onProgress }),
+      });
+    }
   };
 
   /**
@@ -1298,12 +1339,14 @@ const createDatabaseLibraryService = ({
    * @param found - The library.
    * @param force - Whether to read everything again regardless of what has changed.
    * @param jobId - The job to report against, where this is one.
+   * @param within - A folder of the library to read alone, rather than all of it.
    * @returns What the scan changed, or nothing changed where this server has no shelf.
    */
   const scanBooks = async (
     found: { id: string; path: string; kind: string },
     force: boolean,
     jobId: string | undefined,
+    within?: string,
   ): Promise<ScanResult> => {
     if (books === undefined) {
       return { added: 0, updated: 0, removed: 0, failed: 0 };
@@ -1316,6 +1359,7 @@ const createDatabaseLibraryService = ({
       store: books,
       force,
       isListenedOnly: found.kind === 'audiobooks',
+      ...(within === undefined ? {} : { within }),
       readMarks: async (path, durationSeconds) =>
         marksFromProbe((await transcoder.probe(path)).chapters, durationSeconds),
       ...(onProblem === undefined ? {} : { onProblem }),
@@ -1380,9 +1424,15 @@ const createDatabaseLibraryService = ({
       return { added: 0, updated: 0, removed: 0, failed: 0 };
     }
 
+    const [settings] = await db
+      .select({ splitsArtistsOn: library.splitsArtistsOn })
+      .from(library)
+      .where(eq(library.id, found.id));
+
     return scanMusicLibrary({
       libraryId: found.id,
       root: found.path,
+      splitsArtistsOn: settings?.splitsArtistsOn ?? 'listed',
       files: { ...music.files, listFiles: filesFor(found.id).listFiles },
       store: music.store,
       artwork: music.artwork,
@@ -1735,6 +1785,9 @@ const createDatabaseLibraryService = ({
         metadataLanguage: row.metadataLanguage,
         usesOriginalTitle: row.usesOriginalTitle,
         writesNfo: row.writesNfo,
+        looksUpArtwork: row.looksUpArtwork,
+        splitsArtistsOn: row.splitsArtistsOn,
+        measuresLoudness: row.measuresLoudness,
         higherProfileAsks: row.higherProfileAsks,
         fulfilment: row.requestFulfilment,
         linkedServerId: row.linkedServerId,
@@ -1771,6 +1824,9 @@ const createDatabaseLibraryService = ({
         metadataLanguage: null,
         usesOriginalTitle: false,
         writesNfo: false,
+        looksUpArtwork: true,
+        splitsArtistsOn: 'listed',
+        measuresLoudness: true,
         higherProfileAsks: 'ask',
         fulfilment: null,
       };
@@ -1814,9 +1870,23 @@ const createDatabaseLibraryService = ({
             ? {}
             : { usesOriginalTitle: input.usesOriginalTitle }),
           ...(input.writesNfo === undefined ? {} : { writesNfo: input.writesNfo }),
+          ...(input.looksUpArtwork === undefined ? {} : { looksUpArtwork: input.looksUpArtwork }),
+          ...(input.splitsArtistsOn === undefined
+            ? {}
+            : { splitsArtistsOn: input.splitsArtistsOn }),
+          ...(input.measuresLoudness === undefined
+            ? {}
+            : { measuresLoudness: input.measuresLoudness }),
           ...(input.fulfilment === undefined ? {} : { requestFulfilment: input.fulfilment }),
         })
         .where(eq(library.id, libraryId));
+
+      if (!before.looksUpArtwork && input.looksUpArtwork === true) {
+        await db
+          .update(musicArtist)
+          .set({ lookedUpAt: null })
+          .where(and(eq(musicArtist.libraryId, libraryId), isNull(musicArtist.imagePath)));
+      }
 
       if (before.defaultAudioLanguage !== input.defaultAudioLanguage) {
         await clearJobCompletions(db, libraryId, REGENERATE_PREVIEWS_JOB);
@@ -1861,6 +1931,9 @@ const createDatabaseLibraryService = ({
         metadataLanguage: row.metadataLanguage,
         usesOriginalTitle: row.usesOriginalTitle,
         writesNfo: row.writesNfo,
+        looksUpArtwork: row.looksUpArtwork,
+        splitsArtistsOn: row.splitsArtistsOn,
+        measuresLoudness: row.measuresLoudness,
         higherProfileAsks: row.higherProfileAsks,
         fulfilment: row.requestFulfilment,
         linkedServerId: row.linkedServerId,
@@ -3220,7 +3293,8 @@ const createDatabaseLibraryService = ({
           }),
         );
       };
-      const [items, parts, shows, leftOut, issues, films] = await Promise.all([
+      const bookPaths = [...new Set([...files, ...folders, ...files.map((file) => dirname(file))])];
+      const [items, parts, shows, leftOut, issues, films, books] = await Promise.all([
         files.length === 0
           ? []
           : db
@@ -3261,6 +3335,12 @@ const createDatabaseLibraryService = ({
               .where(inArray(jobRunIssue.path, [...files]))
               .orderBy(asc(jobRunIssue.atMs)),
         folders.length === 0 ? {} : filmsUnder(),
+        bookPaths.length === 0
+          ? []
+          : db
+              .select({ id: book.id, title: book.title, path: book.path })
+              .from(book)
+              .where(and(eq(book.libraryId, libraryId), inArray(book.path, bookPaths))),
       ]);
 
       return {
@@ -3286,6 +3366,7 @@ const createDatabaseLibraryService = ({
           }),
         ),
         films,
+        books: Object.fromEntries(books.map((one) => [one.path, { id: one.id, title: one.title }])),
         leftOut: leftOut.map((one) => ({ path: one.path, isFolder: one.isFolder })),
         issues: Object.fromEntries(
           issues.flatMap((one) => {
@@ -3503,6 +3584,22 @@ const createDatabaseLibraryService = ({
           ...shows.map((show) => [show.id, show.externalId] as const),
         ]),
       };
+    },
+
+    readFilesAgain: async (libraryId, paths) => {
+      const found = await findLibrary(libraryId);
+
+      if (found === null) {
+        return null;
+      }
+
+      const inside = paths.filter((path) => {
+        const within = relative(found.path, path);
+
+        return within !== '' && !within.startsWith('..') && !isAbsolute(within);
+      });
+
+      return { jobId: inside.length === 0 ? null : await queueReadAgain(libraryId, inside) };
     },
 
     runScanFolder: async (libraryId, folder, jobId) => {

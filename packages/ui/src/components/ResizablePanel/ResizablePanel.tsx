@@ -14,6 +14,9 @@ import { rubberBand } from './rubberBand';
 import type { ResizablePanelProps, ResizePhase } from './ResizablePanel.types';
 
 const STEP = 16;
+const PRESS_SLOP = 4;
+const FOLDED_WIDTH = 16;
+const FOLD_PAST = 48;
 const BEND_LIMIT = 10;
 const BEND_PER_SPEED = 0.012;
 const STILL_AFTER_MS = 60;
@@ -28,6 +31,14 @@ const BEND_SPRING = { stiffness: 520, damping: 14, mass: 0.6 };
  * moves; pulled past either limit, the panel stretches a little further and springs back on letting
  * go, leaving a fine straight line that fades. The edge also answers the arrow keys, Home and End.
  *
+ * Where it folds away, pressing the edge without dragging it folds the panel down to the edge
+ * alone, and pressing again brings it back at the width it had, the same as Enter or Space on the
+ * edge. Dragging a folded panel's edge opens it as it goes, and dragging an open one well past its
+ * narrowest folds it. Folding and opening, what it holds keeps its open width and is cut off rather
+ * than squeezed, re-wrapping only while the edge is dragged: text squeezed into a sliver wraps a word
+ * to a line and stands taller than everything beside it. Folded, it is out of reach of the keyboard
+ * until the panel opens.
+ *
  * Its width is also set as `--panel-width`, for something inside that sizes itself — a sidebar that
  * folds away, say — while the panel is told `w-auto` to follow it.
  *
@@ -38,6 +49,7 @@ const BEND_SPRING = { stiffness: 520, damping: 14, mass: 0.6 };
  * @param edge - Which side is dragged: the start for a panel on the right, the end for one on the
  *   left.
  * @param isDisabled - Whether the edge is out of reach, while the panel is folded away.
+ * @param canFold - Whether pressing the edge folds the panel away and brings it back.
  * @param children - What the panel holds.
  * @param className - Extra classes for the caller's own layout.
  * @param onWidthChange - Told the width it settles at, each time it settles.
@@ -49,6 +61,7 @@ const ResizablePanel = ({
   maxWidth,
   edge = 'start',
   isDisabled = false,
+  canFold = false,
   children,
   className,
   onWidthChange,
@@ -68,6 +81,10 @@ const ResizablePanel = ({
   const stillTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const gesture = useRef(0);
   const [phase, setPhase] = useState<ResizePhase>('resting');
+  const [foldedFrom, setFoldedFrom] = useState<number | null>(null);
+  const [heldWidth, setHeldWidth] = useState<number | null>(null);
+  const foldTurn = useRef(0);
+  const isFolded = foldedFrom !== null;
 
   const settle = (next: number) => Math.min(maxWidth, Math.max(minWidth, Math.round(next)));
 
@@ -134,6 +151,47 @@ const ResizablePanel = ({
     onWidthChange?.(target);
   };
 
+  const open = (to: number) => {
+    foldTurn.current += 1;
+
+    const turn = foldTurn.current;
+
+    setFoldedFrom(null);
+    setHeldWidth(to);
+    onWidthChange?.(to);
+
+    if (isStill) {
+      width.set(to);
+      setHeldWidth(null);
+    } else {
+      void animate(width, to, SPRING_BACK).then(() => {
+        if (foldTurn.current === turn) {
+          setHeldWidth(null);
+        }
+      });
+    }
+  };
+
+  const foldAway = (from: number) => {
+    foldTurn.current += 1;
+    setFoldedFrom(from);
+    setHeldWidth(from);
+
+    if (isStill) {
+      width.set(FOLDED_WIDTH);
+    } else {
+      void animate(width, FOLDED_WIDTH, SPRING_BACK);
+    }
+  };
+
+  const fold = () => {
+    if (foldedFrom === null) {
+      foldAway(settle(width.get()));
+    } else {
+      open(foldedFrom);
+    }
+  };
+
   const takeHold = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) {
       return;
@@ -179,15 +237,31 @@ const ResizablePanel = ({
     }
   };
 
-  const letGo = () => {
-    if (held.current === null) {
+  const letGo = (event: PointerEvent<HTMLDivElement>) => {
+    const hold = held.current;
+
+    if (hold === null) {
       return;
     }
 
     held.current = null;
     clearTimeout(stillTimer.current);
     bendTarget.set(0);
-    goTo(width.get());
+
+    const moved = event.clientX - hold.x;
+
+    if (canFold && event.type === 'pointerup' && Math.abs(moved) < PRESS_SLOP) {
+      width.set(hold.width);
+      fold();
+    } else if (canFold && hold.width + moved * outward < minWidth - FOLD_PAST) {
+      foldAway(foldedFrom ?? settle(hold.width));
+    } else {
+      foldTurn.current += 1;
+      setFoldedFrom(null);
+      setHeldWidth(null);
+      goTo(width.get());
+    }
+
     setPhase('settling');
 
     const thisGesture = gesture.current;
@@ -219,6 +293,13 @@ const ResizablePanel = ({
     };
     const next = moves[event.key];
 
+    if (canFold && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      fold();
+
+      return;
+    }
+
     if (next !== undefined) {
       event.preventDefault();
       goTo(next);
@@ -231,7 +312,18 @@ const ResizablePanel = ({
       {...(phase === 'resting' ? {} : { 'data-resizing': '' })}
       className={cn('relative w-[var(--panel-width)] shrink-0', className)}
     >
-      {children}
+      {canFold ? (
+        <div inert={isFolded} className="h-full min-w-0 overflow-hidden">
+          <div
+            className="h-full"
+            {...(heldWidth === null ? {} : { style: { width: `${heldWidth.toString()}px` } })}
+          >
+            {children}
+          </div>
+        </div>
+      ) : (
+        children
+      )}
 
       <div
         ref={edgeRef}
@@ -250,7 +342,7 @@ const ResizablePanel = ({
         hidden={isDisabled}
         className={cn(
           'group absolute inset-y-0 z-20 flex w-4 cursor-col-resize touch-none items-center justify-center outline-none select-none',
-          edge === 'start' ? '-start-2' : '-end-2',
+          edge === 'start' ? (isFolded ? 'start-0' : '-start-2') : isFolded ? 'end-0' : '-end-2',
         )}
       >
         <span

@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@ValenceMobile/components/Button/Button';
+import { MarkedWords } from '@ValenceMobile/components/MarkedWords/MarkedWords';
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import type { TheNoticeProps } from './TheNotice.types';
 import { say } from '@ValenceI18n/say';
@@ -38,16 +39,21 @@ const styles = StyleSheet.create({
  * dismiss it — why the film paused, or a message of their own.
  *
  * @param says - What was said.
+ * @param isFormatted - Whether what was said carries formatting to draw, as an announcement does.
  * @param onDismiss - Told it has been read.
  * @param action - Something to do about it, offered beside the dismissal, where there is one.
  */
-const TheNotice = ({ says, onDismiss, action }: TheNoticeProps) => {
+const TheNotice = ({ says, isFormatted = false, onDismiss, action }: TheNoticeProps) => {
   const room = useSafeAreaInsets();
 
   return (
     <View style={[styles.place, { top: Math.max(room.top, 16) + 8 }]} pointerEvents="box-none">
       <View style={styles.sitting}>
-        <Text style={styles.said}>{says}</Text>
+        {isFormatted ? (
+          <MarkedWords text={says} style={styles.said} />
+        ) : (
+          <Text style={styles.said}>{says}</Text>
+        )}
         {action === undefined ? null : (
           <Button tone="bare" label={action.label} onPress={action.onPress}>
             <Text style={styles.act}>{action.label}</Text>

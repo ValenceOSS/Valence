@@ -209,6 +209,48 @@ describe('scanMusicLibrary', () => {
     expect(tracks[0]?.artistIds).toEqual(['artist-1', 'artist-2']);
   });
 
+  it('reads an ampersand as between two artists where the library says so', async () => {
+    const { store, artists, tracks } = memoryStore();
+    const track = `${ALBUM}/06.flac`;
+
+    await scanMusicLibrary({
+      libraryId: 'lib',
+      root: '/music',
+      store,
+      artwork: keptArtwork(),
+      splitsArtistsOn: 'ampersands',
+      files: filesWith([fileAt(track)], {
+        [track]: tagsFor({
+          artists: ['Artist A & Artist B'],
+          albumArtists: ['Artist A & Artist B'],
+        }),
+      }),
+    });
+
+    expect([...artists.values()].map((artist) => artist.name)).toEqual(['Artist A', 'Artist B']);
+    expect(tracks[0]?.artistIds).toEqual(['artist-1', 'artist-2']);
+  });
+
+  it('keeps an act with an ampersand in its name whole unless the library says otherwise', async () => {
+    const { store, artists } = memoryStore();
+    const track = `${ALBUM}/07.flac`;
+
+    await scanMusicLibrary({
+      libraryId: 'lib',
+      root: '/music',
+      store,
+      artwork: keptArtwork(),
+      files: filesWith([fileAt(track)], {
+        [track]: tagsFor({
+          artists: ['Artist A & Artist B'],
+          albumArtists: ['Artist A & Artist B'],
+        }),
+      }),
+    });
+
+    expect([...artists.values()].map((artist) => artist.name)).toEqual(['Artist A & Artist B']);
+  });
+
   it('files a collaboration under the artist whose folder it is in, crediting both', async () => {
     const { store, albums, artists, tracks } = memoryStore();
     const track = '/music/One/Together (2020)/01.flac';
@@ -770,8 +812,8 @@ describe('scanMusicLibrary', () => {
     expect(onProblem).toHaveBeenCalledWith(
       '/music/odd.mp3',
       expect.objectContaining({
-        code: 'server.music.couldNotReadTrackBecause',
-        values: { reason: 'Unexpected end of the ID3 tag' },
+        code: 'server.library.unreadable.failed',
+        values: { detail: 'Unexpected end of the ID3 tag' },
       }),
     );
   });
@@ -798,7 +840,10 @@ describe('scanMusicLibrary', () => {
 
     expect(onProblem).toHaveBeenCalledWith(
       '/music/odd.mp3',
-      expect.objectContaining({ values: { reason: 'no frames' } }),
+      expect.objectContaining({
+        code: 'server.library.unreadable.failed',
+        values: { detail: 'no frames' },
+      }),
     );
   });
 

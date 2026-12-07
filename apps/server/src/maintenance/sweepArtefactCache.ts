@@ -1,7 +1,5 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import { previewRequestFor } from '@ValenceServer/library/previewRequestFor';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
 import type { PreviewMoment } from '@ValenceContracts/schemas/Library';
 import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
 import type { PreviewQuality } from '@ValenceContracts/schemas/PreviewQuality';
@@ -10,6 +8,7 @@ import type {
   SweepReport,
   TrickplayRequest,
 } from '@ValenceServer/transcoder/TranscoderClient';
+import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
 
 type LiveItem = {
   path: string;
@@ -78,7 +77,7 @@ const sweepArtefactCache = async ({
       ),
     )
     .catch((error: Error) => {
-      onProblem?.('previews', sayVerbatim(error.message));
+      onProblem?.('previews', reasonOfMediaServiceFailure(error));
 
       return nothing;
     });
@@ -92,7 +91,7 @@ const sweepArtefactCache = async ({
       })),
     )
     .catch((error: Error) => {
-      onProblem?.('trickplay', sayVerbatim(describeFailure(error)));
+      onProblem?.('trickplay', reasonOfMediaServiceFailure(error));
 
       return nothing;
     });

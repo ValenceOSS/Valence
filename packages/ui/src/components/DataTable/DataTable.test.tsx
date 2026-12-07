@@ -23,6 +23,41 @@ const MANY: Library[] = Array.from({ length: 12 }, (_, at) => ({
 }));
 
 describe('DataTable', () => {
+  it('sorts the rows it holds itself where the caller only keeps which way they are sorted', () => {
+    const onSortingChange = vi.fn();
+
+    render(
+      <DataTable
+        label="Libraries"
+        columns={COLUMNS}
+        rows={ROWS}
+        sorting={{ id: 'items', isDescending: false }}
+        onSortingChange={onSortingChange}
+        sortsHeldRows
+      />,
+    );
+
+    const names = screen.getAllByRole('cell').map((cell) => cell.textContent);
+
+    expect(names.indexOf('Shows')).toBeLessThan(names.indexOf('Films'));
+  });
+
+  it('leaves the rows as given where the caller sorts them itself', () => {
+    render(
+      <DataTable
+        label="Libraries"
+        columns={COLUMNS}
+        rows={ROWS}
+        sorting={{ id: 'items', isDescending: false }}
+        onSortingChange={vi.fn()}
+      />,
+    );
+
+    const names = screen.getAllByRole('cell').map((cell) => cell.textContent);
+
+    expect(names.indexOf('Films')).toBeLessThan(names.indexOf('Shows'));
+  });
+
   it('keeps a cell the same element when the columns are rebuilt around it', () => {
     const columnsFor = (tick: string): DataTableColumn<Library>[] => [
       {
@@ -159,6 +194,21 @@ describe('DataTable', () => {
     expect(screen.getAllByRole('columnheader')[0]).toHaveClass('w-px');
     expect(screen.getAllByRole('cell')[0]).toHaveClass('w-px');
     expect(screen.getAllByRole('cell')[1]).not.toHaveClass('w-px');
+  });
+
+  it('holds a column to the width it is given, so tables set one above another line up', () => {
+    render(
+      <DataTable
+        label="Libraries"
+        columns={[
+          ...COLUMNS,
+          { id: 'kind', header: 'Kind', meta: { width: 'w-36' }, cell: () => <span>x</span> },
+        ]}
+        rows={ROWS.slice(0, 1)}
+      />,
+    );
+
+    expect(screen.getByRole('columnheader', { name: 'Kind' })).toHaveClass('w-36');
   });
 
   describe('paging', () => {

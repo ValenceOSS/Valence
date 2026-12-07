@@ -1,3 +1,4 @@
+import type { Said } from '@ValenceI18n/SaidSchema';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -73,7 +74,12 @@ describe('openPortableDocument', () => {
 
     await writeFile(wrong, 'this is not a document');
 
-    expect(await openPortableDocument(wrong)).toBeNull();
+    const reasons: Said[] = [];
+
+    expect(await openPortableDocument(wrong, (reason) => reasons.push(reason))).toBeNull();
+    expect(reasons.map((reason) => reason.code)).toStrictEqual([
+      'server.library.unreadable.damaged',
+    ]);
   });
 
   it('will not open a file that is not there', async () => {

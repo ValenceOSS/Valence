@@ -284,6 +284,19 @@ fn language_of(stream: &FfprobeStream) -> Option<String> {
         .cloned()
 }
 
+/// How fast a stream's bits go, where the file says: ffprobe's own reading where it has one, and
+/// otherwise the statistics tag mkvmerge writes beside each Matroska track, which is the only place
+/// a Matroska file keeps it. The tag is `BPS`, or `BPS-eng` from older mkvmerge.
+fn stream_kbps(stream: &FfprobeStream) -> Option<u32> {
+    parse_kbps(stream.bit_rate.as_ref()).or_else(|| {
+        stream
+            .tags
+            .iter()
+            .find(|(key, _)| key.eq_ignore_ascii_case("BPS") || key.eq_ignore_ascii_case("BPS-eng"))
+            .and_then(|(_, value)| parse_kbps(Some(value)))
+    })
+}
+
 /// What a stream calls itself, if it says.
 fn title_of(stream: &FfprobeStream) -> Option<String> {
     stream
@@ -335,7 +348,7 @@ fn video_stream_of(output: &FfprobeOutput) -> Option<VideoStream> {
                 height: stream.height.unwrap_or_default(),
                 range: detected.range,
                 range_base: detected.base,
-                bitrate_kbps: parse_kbps(stream.bit_rate.as_ref()),
+                bitrate_kbps: stream_kbps(stream),
                 level: stream
                     .level
                     .filter(|level| *level > 0)
@@ -392,6 +405,7 @@ fn to_media_probe(output: &FfprobeOutput, path: &Path) -> MediaProbe {
             title: title_of(stream),
             is_default: is_default(stream),
             is_atmos: is_atmos(stream),
+            bitrate_kbps: stream_kbps(stream),
         })
         .collect();
 
@@ -482,6 +496,35 @@ pub fn parse_ffprobe_output(json: &str, path: &Path) -> Result<MediaProbe, Probe
     Ok(to_media_probe(&output, path))
 }
 
+/// Tidies what ffprobe wrote about a file it rejected into one line an operator
+/// can read beside the file: without the file's own path, which is already
+/// beside it, and without the memory address ffprobe tags each reader with.
+fn ffprobe_said(stderr: &str, path: &Path) -> String {
+    let named = format!("{}: ", path.display());
+
+    stderr
+        .lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty())
+        .map(|line| {
+            let line = line.strip_prefix(named.as_str()).unwrap_or(line);
+
+            match line
+                .strip_prefix('[')
+                .and_then(|rest| rest.split_once("] "))
+            {
+                Some((tag, said)) => {
+                    let reader = tag.split_once(" @ ").map_or(tag, |(reader, _)| reader);
+
+                    format!("{reader}: {said}")
+                }
+                None => line.to_owned(),
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("; ")
+}
+
 /// Probes a media file.
 ///
 /// Everything Valence believes about a file comes from here. Nothing is inferred
@@ -492,11 +535,14 @@ pub fn parse_ffprobe_output(json: &str, path: &Path) -> Result<MediaProbe, Probe
 /// Returns [`ProbeError::Spawn`] when ffprobe cannot be run,
 /// [`ProbeError::Failed`] when it rejects the file, and
 /// [`ProbeError::Parse`] when its output cannot be read.
+///
+/// ffprobe runs at its `error` level, so a file it rejects comes back with
+/// ffprobe's own reason, which is what an operator reads beside the file.
 pub async fn probe_media(ffprobe: &str, path: &Path) -> Result<MediaProbe, ProbeError> {
     let output = Command::new(ffprobe)
         .args([
             "-v",
-            "quiet",
+            "error",
             "-print_format",
             "json",
             "-show_format",
@@ -514,7 +560,7 @@ pub async fn probe_media(ffprobe: &str, path: &Path) -> Result<MediaProbe, Probe
     if !output.status.success() {
         return Err(ProbeError::Failed {
             status: output.status.code().unwrap_or(-1),
-            stderr: String::from_utf8_lossy(&output.stderr).into_owned(),
+            stderr: ffprobe_said(&String::from_utf8_lossy(&output.stderr), path),
         });
     }
 
@@ -559,7 +605,7 @@ pub async fn probe_colour(ffprobe: &str, path: &Path) -> Result<ColourMetadata, 
     let output = Command::new(ffprobe)
         .args([
             "-v",
-            "quiet",
+            "error",
             "-print_format",
             "json",
             "-show_streams",
@@ -574,7 +620,7 @@ pub async fn probe_colour(ffprobe: &str, path: &Path) -> Result<ColourMetadata, 
     if !output.status.success() {
         return Err(ProbeError::Failed {
             status: output.status.code().unwrap_or(-1),
-            stderr: String::from_utf8_lossy(&output.stderr).into_owned(),
+            stderr: ffprobe_said(&String::from_utf8_lossy(&output.stderr), path),
         });
     }
 
@@ -603,7 +649,7 @@ fn parse_colour_output(text: &str) -> Result<ColourMetadata, ProbeError> {
 
 #[cfg(test)]
 mod tests {
-    use super::parse_ffprobe_output;
+    use super::{ffprobe_said, parse_ffprobe_output};
     use crate::media::{Container, VideoRange};
     use std::path::Path;
 
@@ -673,6 +719,25 @@ mod tests {
 
         assert!(probe.audio_streams[0].is_atmos);
         assert_eq!(probe.audio_streams[0].language.as_deref(), Some("eng"));
+    }
+
+    #[test]
+    fn reads_a_tracks_bitrate_from_ffprobe_or_from_the_matroska_statistics_tag() {
+        let json = r#"{"streams": [
+            {"index": 0, "codec_type": "video", "codec_name": "hevc", "width": 3840, "height": 2160,
+             "tags": {"BPS": "38500000"}},
+            {"index": 1, "codec_type": "audio", "codec_name": "eac3", "channels": 6,
+             "bit_rate": "768000"},
+            {"index": 2, "codec_type": "audio", "codec_name": "aac", "channels": 2,
+             "tags": {"BPS-eng": "192000"}},
+            {"index": 3, "codec_type": "audio", "codec_name": "opus", "channels": 2}
+        ], "format": {"format_name": "matroska,webm", "duration": "60"}}"#;
+        let probe = parse_ffprobe_output(json, Path::new("/media/film.mkv")).expect("parses");
+
+        assert_eq!(probe.video.expect("has video").bitrate_kbps, Some(38500));
+        assert_eq!(probe.audio_streams[0].bitrate_kbps, Some(768));
+        assert_eq!(probe.audio_streams[1].bitrate_kbps, Some(192));
+        assert_eq!(probe.audio_streams[2].bitrate_kbps, None);
     }
 
     #[test]
@@ -1075,5 +1140,22 @@ mod tests {
     #[test]
     fn rejects_output_that_is_not_json() {
         assert!(parse_ffprobe_output("not json", Path::new("/media/film.mkv")).is_err());
+    }
+
+    #[test]
+    fn says_what_ffprobe_said_about_a_file_in_one_line_without_its_path_or_addresses() {
+        let path = Path::new("/media/Films/Broken (2026)/Broken (2026).mkv");
+        let stderr = "[matroska,webm @ 0x76e9080000] EBML header parsing failed\n\
+            /media/Films/Broken (2026)/Broken (2026).mkv: Invalid data found when processing input\n";
+
+        assert_eq!(
+            ffprobe_said(stderr, path),
+            "matroska,webm: EBML header parsing failed; Invalid data found when processing input"
+        );
+    }
+
+    #[test]
+    fn says_nothing_where_ffprobe_said_nothing() {
+        assert_eq!(ffprobe_said("\n", Path::new("/media/a.mkv")), "");
     }
 }

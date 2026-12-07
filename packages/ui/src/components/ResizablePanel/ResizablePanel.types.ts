@@ -7,6 +7,7 @@ type ResizablePanelProps = {
   maxWidth: number;
   edge?: 'start' | 'end';
   isDisabled?: boolean;
+  canFold?: boolean;
   children: ReactNode;
   className?: string;
   onWidthChange?: (width: number) => void;

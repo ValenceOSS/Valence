@@ -1,5 +1,5 @@
 {
-  "id": "fad01174-15b4-45fd-8793-7ca09e6cee5a",
+  "id": "e97fbd9b-9394-495d-b3e4-51d19a2a7b54",
   "prevId": "0ad78d0c-69b6-4c9c-ac36-fa468c05633b",
   "version": "7",
   "dialect": "postgresql",
@@ -4034,6 +4034,27 @@
           "primaryKey": false,
           "notNull": true,
           "default": false
+        },
+        "looksUpArtwork": {
+          "name": "looksUpArtwork",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "splitsArtistsOn": {
+          "name": "splitsArtistsOn",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'listed'"
+        },
+        "measuresLoudness": {
+          "name": "measuresLoudness",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
         }
       },
       "indexes": {},
@@ -11762,18 +11783,6 @@
         "streamedBytesPerSecond": {
           "name": "streamedBytesPerSecond",
           "type": "real",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "mediaUsedBytes": {
-          "name": "mediaUsedBytes",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "mediaTotalBytes": {
-          "name": "mediaTotalBytes",
-          "type": "bigint",
           "primaryKey": false,
           "notNull": false
         }

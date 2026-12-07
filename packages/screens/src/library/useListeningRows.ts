@@ -12,8 +12,9 @@ const MADE_FOR_THEM: ReadonlySet<string> = new Set(['daily', 'onRepeat', 'redisc
 /**
  * Which rows of things to hear the front page has something for, in the order they stand: the
  * audiobooks somebody is partway through, the mixes made for them, the records they played lately,
- * and the newest records, and radio stations, which every server has. A server with no music asks nothing about music, and one with no
- * audiobooks nothing about books.
+ * the newest records, and radio stations. A server with no music asks nothing about music and shows
+ * no radio, which is heard from the music section, and one with no audiobooks asks nothing about
+ * books.
  *
  * @returns The rows, once what each holds is known.
  */
@@ -39,7 +40,7 @@ const useListeningRows = (): ListeningRow[] => {
         : []),
       ...(hasMusic && (played.data ?? []).length > 0 ? (['played'] as const) : []),
       ...(hasMusic && (recent.data ?? []).length > 0 ? (['newMusic'] as const) : []),
-      'radio' as const,
+      ...(hasMusic ? (['radio'] as const) : []),
     ],
     [hasAudiobooks, hasMusic, listening.data, mixes.data, played.data, recent.data],
   );

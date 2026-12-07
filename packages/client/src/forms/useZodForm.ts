@@ -8,7 +8,9 @@ import { say } from '@ValenceI18n/say';
  * Holds what a form has been given and judges it against a schema as it changes, so every field can
  * say what is wrong with it in the words the schema gives, and the form is only sent once all of it
  * parses. A field says nothing until it has been changed or a send has been tried, so an empty form
- * does not open already shouting.
+ * does not open already shouting — and a field that is still empty says nothing until somebody has
+ * left it or tried to send, so a field emptied for them, or one they have not reached yet, is not
+ * flagged before they have had the chance to fill it.
  *
  * @param schema - What the answers must be, with the words to say where they are not.
  * @param initial - What the fields hold to begin with.
@@ -29,6 +31,7 @@ const useZodForm = <Values extends object, Output>(
 ): ZodForm<Values, Output> => {
   const [values, setValues] = useState(initial);
   const [changed, setChanged] = useState<ReadonlySet<keyof Values>>(new Set());
+  const [left, setLeft] = useState<ReadonlySet<keyof Values>>(new Set());
   const [hasTried, setHasTried] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -36,6 +39,7 @@ const useZodForm = <Values extends object, Output>(
   const reset = useCallback((next: Values) => {
     setValues(next);
     setChanged(new Set());
+    setLeft(new Set());
     setHasTried(false);
     setProblem(null);
   }, []);
@@ -82,8 +86,14 @@ const useZodForm = <Values extends object, Output>(
     setProblem(null);
   };
 
+  const isEmpty = (key: keyof Values): boolean => {
+    const value = values[key];
+
+    return typeof value === 'string' && value.trim() === '';
+  };
+
   const errorOf = (key: keyof Values): string | undefined =>
-    hasTried || changed.has(key) ? issues.get(key) : undefined;
+    hasTried || left.has(key) || (changed.has(key) && !isEmpty(key)) ? issues.get(key) : undefined;
 
   const text = <Key extends keyof Values>(key: Key): TextFieldBinding => {
     const value = values[key];
@@ -95,6 +105,9 @@ const useZodForm = <Values extends object, Output>(
         setValues((current) => Object.assign({}, current, { [key]: next }));
         setChanged((current) => new Set([...current, key]));
         setProblem(null);
+      },
+      onBlur: () => {
+        setLeft((current) => (current.has(key) ? current : new Set([...current, key])));
       },
       ...(error === undefined ? {} : { error }),
     };

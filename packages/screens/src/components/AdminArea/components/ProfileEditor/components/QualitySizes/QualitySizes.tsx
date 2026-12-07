@@ -1,59 +1,32 @@
 import { Button } from '@ValenceUI/Button';
-import { RangeSlider } from '@ValenceUI/RangeSlider';
+import { SettingRow } from '@ValenceUI/SettingRow';
+import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
 import {
   RECOMMENDED_QUALITY_SIZES,
   VIDEO_QUALITIES,
 } from '@ValenceContracts/schemas/QualityProfile';
 import { QUALITY_NAMES } from '@ValenceScreens/components/AdminArea/QUALITY_NAMES';
 import { videoQualityIdOf } from '@ValenceContracts/functions/videoQualityIdOf';
-import { describeSizeAnHour } from '@ValenceScreens/components/AdminArea/components/ProfileEditor/describeSizeAnHour';
-import {
-  SIZE_STEPS,
-  positionOf,
-  sizeAt,
-} from '@ValenceScreens/components/AdminArea/components/ProfileEditor/sizeScale';
+import { SizeField } from '@ValenceScreens/components/AdminArea/components/ProfileEditor/components/SizeField/SizeField';
 import type { QualitySize } from '@ValenceContracts/schemas/QualityProfile';
 import type { QualitySizesProps } from './QualitySizes.types';
 import { say } from '@ValenceI18n/say';
 
 /**
- * Says a quality's limits in words.
- *
- * @param size - Its limits.
- * @returns Such as `At least 750 MB an hour, and no more than 5.9 GB an hour`.
- */
-const describeLimits = ({ minMb, maxMb }: Pick<QualitySize, 'minMb' | 'maxMb'>): string => {
-  if (minMb === null && maxMb === null) {
-    return say('common.anySize');
-  }
-
-  if (maxMb === null) {
-    return say('screens.profileEditor.qualitySizes.atLeastValue', {
-      value: describeSizeAnHour(minMb ?? 0),
-    });
-  }
-
-  return minMb === null
-    ? say('screens.profileEditor.qualitySizes.noMoreThanMaxMb', {
-        maxMb: describeSizeAnHour(maxMb),
-      })
-    : say('screens.profileEditor.qualitySizes.minToMax', {
-        min: describeSizeAnHour(minMb),
-        max: describeSizeAnHour(maxMb),
-      });
-};
-
-/**
  * The smallest and largest a release may be for each quality the profile takes, an hour of it, the
- * way Radarr's quality settings are: one track for each, its handles at either end for no limit.
- * Only the qualities a profile takes are shown, in its order, and the sizes TRaSH's guides
- * recommend can be put back at any time. A cinema recording has no size limits of its own.
+ * way Radarr's quality settings are, each typed in gigabytes or megabytes an hour, chosen at the
+ * end of its own box, so an exact size can be given, and left empty for no limit. A largest size no
+ * more than the smallest is said so on its row.
+ * Only the qualities a profile takes are shown, in its order, beneath the setting's row, and the
+ * sizes TRaSH's guides recommend can be put back at any time from the row. A cinema recording has no size limits of its own.
  *
+ * @param label - What the setting is called.
+ * @param detail - What it decides, a press away beside its name.
  * @param qualities - The qualities the profile takes, best first.
  * @param sizes - The limits kept for each quality.
  * @param onChange - Told the limits as they change.
  */
-const QualitySizes = ({ qualities, sizes, onChange }: QualitySizesProps) => {
+const QualitySizes = ({ label, detail, qualities, sizes, onChange }: QualitySizesProps) => {
   const shown = qualities.flatMap((id) =>
     VIDEO_QUALITIES.filter(
       (quality) => videoQualityIdOf(quality.source, quality.resolution) === id,
@@ -68,66 +41,77 @@ const QualitySizes = ({ qualities, sizes, onChange }: QualitySizesProps) => {
   };
 
   return (
-    <div className="flex flex-col gap-3">
-      {shown.length === 0 ? (
-        <p className="font-body text-sm text-text-muted">
-          {say('screens.profileEditor.qualitySizes.allowAQualityToSetItsSize')}
-        </p>
-      ) : (
-        <ul
-          aria-label={say('screens.profileEditor.qualitySizes.sizesForEachQuality')}
-          className="flex flex-col gap-3"
-        >
-          {shown.map((quality) => {
-            const name = `${QUALITY_NAMES[quality.source]} ${QUALITY_NAMES[quality.resolution]}`;
-            const size = sizes.find(
-              (one) => one.source === quality.source && one.resolution === quality.resolution,
-            ) ?? { ...quality, minMb: null, maxMb: null };
-            const lowest = positionOf(size.minMb, 'smallest');
-            const highest = positionOf(size.maxMb, 'largest');
-
-            return (
-              <li
-                key={name}
-                className="grid items-center gap-x-4 gap-y-1 sm:grid-cols-[9rem_1fr_14rem]"
-              >
-                <span className="text-sm font-medium text-text">{name}</span>
-
-                <RangeSlider
-                  label={say('screens.profileEditor.qualitySizes.sizesForName', { name })}
-                  thumbLabels={[
-                    say('screens.profileEditor.qualitySizes.smallestForName', { name }),
-                    say('screens.profileEditor.qualitySizes.largestForName', { name }),
-                  ]}
-                  values={[lowest, highest]}
-                  max={SIZE_STEPS}
-                  onValuesChange={([lower, upper]) => {
-                    change({
-                      ...size,
-                      minMb: lower === lowest ? size.minMb : sizeAt(lower),
-                      maxMb: upper === highest ? size.maxMb : sizeAt(upper),
-                    });
-                  }}
-                />
-
-                <span className="text-xs tabular-nums text-text-muted">{describeLimits(size)}</span>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-
-      <span>
+    <div className="flex flex-col">
+      <SettingRow title={label} info={<SettingInfo name={label} detail={detail} />}>
         <Button
-          variant="ghost"
-          size="xs"
+          variant="secondary"
+          size="sm"
           onClick={() => {
             onChange([...RECOMMENDED_QUALITY_SIZES]);
           }}
         >
           {say('screens.profileEditor.qualitySizes.useTRaSHsRecommendedSizes')}
         </Button>
-      </span>
+      </SettingRow>
+
+      {shown.length === 0 ? (
+        <p className="pb-3 font-body text-sm text-text-muted">
+          {say('screens.profileEditor.qualitySizes.allowAQualityToSetItsSize')}
+        </p>
+      ) : (
+        <div className="valence-well mb-3 flex flex-col rounded-xl px-3.5 py-2">
+          <div className="grid grid-cols-[1fr_10rem_10rem] items-center gap-3 pb-1.5 text-xs text-text-muted">
+            <span />
+            <span>{say('screens.profileEditor.qualitySizes.smallest')}</span>
+            <span>{say('screens.profileEditor.qualitySizes.largest')}</span>
+          </div>
+
+          <ul
+            aria-label={say('screens.profileEditor.qualitySizes.sizesForEachQuality')}
+            className="flex flex-col divide-y divide-[var(--surface-line)]"
+          >
+            {shown.map((quality) => {
+              const name = `${QUALITY_NAMES[quality.source]} ${QUALITY_NAMES[quality.resolution]}`;
+              const size = sizes.find(
+                (one) => one.source === quality.source && one.resolution === quality.resolution,
+              ) ?? { ...quality, minMb: null, maxMb: null };
+              const isBackwards =
+                size.minMb !== null && size.maxMb !== null && size.maxMb <= size.minMb;
+
+              return (
+                <li
+                  key={name}
+                  className="grid grid-cols-[1fr_10rem_10rem] items-center gap-x-3 gap-y-1 py-2"
+                >
+                  <span className="truncate text-sm font-medium text-text">{name}</span>
+
+                  <SizeField
+                    label={say('screens.profileEditor.qualitySizes.smallestForName', { name })}
+                    megabytes={size.minMb}
+                    onChange={(minMb) => {
+                      change({ ...size, minMb });
+                    }}
+                  />
+
+                  <SizeField
+                    label={say('screens.profileEditor.qualitySizes.largestForName', { name })}
+                    megabytes={size.maxMb}
+                    onChange={(maxMb) => {
+                      change({ ...size, maxMb });
+                    }}
+                  />
+
+                  {isBackwards ? (
+                    <p role="alert" className="col-span-3 text-xs text-danger">
+                      {say('screens.profileEditor.readProfileForm.theLargestSizeHasToBe')}
+                    </p>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </div>
   );
 };

@@ -1,16 +1,23 @@
 import { describe, expect, it } from 'vitest';
+import { saying } from '@ValenceI18n/saying';
 import { isAllHere } from './isAllHere';
 import type { RequestItem } from '@ValenceContracts/schemas/MediaRequest';
 
-const episode = (state: RequestItem['state'], isFollowed = true, season = 2) => ({
+type Episode = Pick<RequestItem, 'state' | 'isFollowed' | 'season' | 'problem'>;
+
+const episode = (state: RequestItem['state'], isFollowed = true, season = 2): Episode => ({
   state,
   isFollowed,
   season,
+  problem: null,
 });
 
-const series = (
-  ...items: { state: RequestItem['state']; isFollowed: boolean; season: number }[]
-) => ({
+const left = (): Episode => ({
+  ...episode('failed'),
+  problem: saying('common.noLongerInTheLibrary'),
+});
+
+const series = (...items: Episode[]) => ({
   kind: 'series' as const,
   items: items.map((item, at) => ({
     id: `00000000-0000-4000-8000-${at.toString().padStart(12, '0')}`,
@@ -18,7 +25,6 @@ const series = (
     episode: at + 1,
     title: '',
     airDate: null,
-    problem: null,
     problemCode: null,
     releaseTitle: null,
     downloadId: null,
@@ -56,6 +62,19 @@ describe('isAllHere', () => {
     expect(
       isAllHere(series(episode('available'), episode('failed'), episode('wanted', false))),
     ).toBe(true);
+  });
+
+  it('waits for episodes that left the library with their series, until they are back', () => {
+    expect(isAllHere(series(episode('available'), left(), left()))).toBe(false);
+    expect(isAllHere(series(episode('available'), episode('available'), left()))).toBe(false);
+    expect(isAllHere(series(episode('available'), episode('available'), episode('failed')))).toBe(
+      true,
+    );
+  });
+
+  it('takes a series with nothing in the library as not here', () => {
+    expect(isAllHere(series(episode('failed'), episode('failed')))).toBe(false);
+    expect(isAllHere(series(left(), left()))).toBe(false);
   });
 
   it('takes a film, an album or a book as here once it arrives', () => {

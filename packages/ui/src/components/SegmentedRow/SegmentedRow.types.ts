@@ -1,7 +1,11 @@
+import type { IconGlyph } from '@ValenceUI/Icon.types';
+
 type SegmentedItem = {
   id: string;
   label: string;
   isAbsent?: boolean;
+  icon?: IconGlyph;
+  iconClassName?: string;
 };
 
 type SegmentedSize = 'xs' | 'sm' | 'md';

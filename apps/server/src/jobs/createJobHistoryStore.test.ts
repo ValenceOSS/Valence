@@ -38,11 +38,22 @@ const NO_FILTERS = {
   limit: 200,
   runningFirst: false,
   hidesRoutine: false,
+  hasIssues: null,
 } as const;
 
 describe('reading a page of job history', () => {
   it('reads from the job run table', () => {
     expect(sqlFor(NO_FILTERS)).toContain('"job_run"');
+  });
+
+  it('filters by whether a run recorded issues only when asked', () => {
+    expect(sqlFor(NO_FILTERS)).not.toContain('"job_run_issue"');
+    expect(sqlFor({ ...NO_FILTERS, hasIssues: true })).toMatch(
+      / exists \(select 1 from "job_run_issue"/,
+    );
+    expect(sqlFor({ ...NO_FILTERS, hasIssues: false })).toMatch(
+      /not exists \(select 1 from "job_run_issue"/,
+    );
   });
 
   it('leaves out routine runs that finished cleanly only when asked', () => {
@@ -152,32 +163,44 @@ describe('asRecord', () => {
     errorMessage: null,
     createdAt: new Date(500),
   };
+  const NO_ISSUES = new Map<string, number>();
 
   it('carries the run over as milliseconds rather than dates', () => {
-    const record = asRecord(BASE_ROW);
+    const record = asRecord(BASE_ROW, NO_ISSUES);
 
     expect(record).toMatchObject({ startedAtMs: 1000, createdAtMs: 500, finishedAtMs: null });
   });
 
   it('reads progress that was stored for the run', () => {
-    const record = asRecord({
-      ...BASE_ROW,
-      progress: { phase: 'previews', processed: 3, total: 10 },
-    });
+    const record = asRecord(
+      {
+        ...BASE_ROW,
+        progress: { phase: 'previews', processed: 3, total: 10 },
+      },
+      NO_ISSUES,
+    );
 
     expect(record.progress).toStrictEqual({ phase: 'previews', processed: 3, total: 10 });
   });
 
   it('falls back to no progress at all for a shape it does not recognise', () => {
-    const record = asRecord({ ...BASE_ROW, progress: { nonsense: true } });
+    const record = asRecord({ ...BASE_ROW, progress: { nonsense: true } }, NO_ISSUES);
 
     expect(record.progress).toBeNull();
   });
 
   it('falls back to queued for a status it does not recognise', () => {
-    const record = asRecord({ ...BASE_ROW, status: 'somewhere-in-between' });
+    const record = asRecord({ ...BASE_ROW, status: 'somewhere-in-between' }, NO_ISSUES);
 
     expect(record.status).toBe('queued');
+  });
+
+  it('carries how many issues the run recorded', () => {
+    expect(asRecord(BASE_ROW, new Map([['run-1', 3]])).issueCount).toBe(3);
+  });
+
+  it('counts no issues for a run that recorded none', () => {
+    expect(asRecord(BASE_ROW, new Map([['run-2', 3]])).issueCount).toBe(0);
   });
 });
 
@@ -358,6 +381,51 @@ describe('createJobHistoryStore', () => {
   );
 
   it(
+    'tells runs that recorded issues from clean ones, in a page and its counts',
+    async () => {
+      const db = await aMigratedDatabase();
+      const store = createJobHistoryStore(db);
+
+      await db
+        .insert(jobRun)
+        .values([aRun('broken', 'library.scan', 100), aRun('clean', 'library.scan', 100)]);
+      await store.recordIssue({
+        jobRunId: 'broken',
+        path: '/films/Broken.mkv',
+        reason: sayVerbatim('That file could not be probed.'),
+      });
+      await store.recordIssue({
+        jobRunId: 'broken',
+        path: '/films/Other.mkv',
+        reason: sayVerbatim('That file could not be probed.'),
+      });
+
+      const query = {
+        kind: null,
+        status: 'completed',
+        subject: null,
+        search: '',
+        sinceMs: null,
+        untilMs: null,
+        sort: 'newest',
+        offset: 0,
+        limit: 10,
+        runningFirst: false,
+        hidesRoutine: false,
+      } as const;
+      const withIssues = await store.read({ ...query, hasIssues: true });
+      const clean = await store.read({ ...query, hasIssues: false });
+
+      expect(withIssues.records.map((one) => [one.id, one.issueCount])).toEqual([['broken', 2]]);
+      expect(withIssues.total).toBe(1);
+      expect(clean.records.map((one) => [one.id, one.issueCount])).toEqual([['clean', 0]]);
+      expect(clean.total).toBe(1);
+      expect((await store.readOne('broken'))?.issueCount).toBe(2);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
     'searches for the text it was given literally, whatever its case',
     async () => {
       const db = await aMigratedDatabase();
@@ -379,6 +447,7 @@ describe('createJobHistoryStore', () => {
         limit: 10,
         runningFirst: false,
         hidesRoutine: false,
+        hasIssues: null,
       });
 
       expect(read.records.map((one) => one.id)).toEqual(['b']);
@@ -414,6 +483,7 @@ describe('createJobHistoryStore', () => {
         limit: 10,
         runningFirst: false,
         hidesRoutine: false,
+        hasIssues: null,
       });
 
       expect(read.records.map((one) => one.id)).toEqual(['a']);

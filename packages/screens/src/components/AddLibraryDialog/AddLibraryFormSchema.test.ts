@@ -37,7 +37,7 @@ describe('AddLibraryFormSchema', () => {
 
   it('asks what kind of library a custom one is, but not otherwise', () => {
     expect(problemsOf({ ...FILLED, preset: CUSTOM_PRESET, flavour: '  ' }).flavour).toBe(
-      'Choose a library type.',
+      'Enter a media type.',
     );
     expect(problemsOf({ ...FILLED, preset: CUSTOM_PRESET, flavour: 'Documentaries' })).toEqual({});
   });

@@ -14,6 +14,7 @@ import { say } from '@ValenceI18n/say';
  * @param label - What the folder is for.
  * @param value - The path.
  * @param onValueChange - Told the path whenever it changes, typed or chosen.
+ * @param onBlur - Told when the field loses focus.
  * @param placeholder - An example path.
  * @param description - A line more about the folder.
  * @param error - Why the path will not do, where it will not.
@@ -23,6 +24,7 @@ const FolderField = ({
   label,
   value,
   onValueChange,
+  onBlur,
   placeholder,
   description,
   error,
@@ -37,6 +39,7 @@ const FolderField = ({
         isLabelHidden={isLabelHidden}
         value={value}
         onValueChange={onValueChange}
+        {...(onBlur === undefined ? {} : { onBlur })}
         {...(placeholder === undefined ? {} : { placeholder })}
         {...(description === undefined ? {} : { description })}
         {...(error === undefined ? {} : { error })}

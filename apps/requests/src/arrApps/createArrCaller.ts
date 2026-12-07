@@ -6,6 +6,7 @@ import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
 import type { ArrAppRecord } from '@ValenceRequests/arrApps/ArrAppRecord';
 import { saying } from '@ValenceI18n/saying';
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { describeNetworkFailure } from '@ValenceRequests/network/describeNetworkFailure';
 
 type ArrFetch = (
   url: string,
@@ -108,7 +109,10 @@ const createArrCaller = (fetch: ArrFetch, app: ArrCalled, waitSeconds = WAIT_SEC
               name,
               waitSeconds: waitSeconds.toString(),
             })
-          : saying('requests.downloads.clientCaller.nameCouldNotBeReached', { name }),
+          : saying('requests.downloads.clientCaller.nameCouldNotBeReachedBecause', {
+              name,
+              detail: error instanceof Error ? describeNetworkFailure(error) : String(error),
+            }),
         'ArrAppUnreachable',
       );
     }

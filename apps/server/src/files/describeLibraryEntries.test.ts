@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { describeLibraryEntries } from './describeLibraryEntries';
 import type { EntryFacts } from './describeLibraryEntries';
 
-const LIBRARY = { id: 'lib', path: '/media/films' };
+const LIBRARY = { id: 'lib', path: '/media/films', kind: 'movies' } as const;
 
 const FACTS: EntryFacts = {
+  books: {},
   media: {
     '/media/films/Arrival/Arrival.mkv': {
       id: 'arrival',
@@ -140,5 +141,78 @@ describe('describeLibraryEntries', () => {
     });
     expect(described['/media/films/Arrival/Gone.en.srt']?.status).toBe('orphaned');
     expect(described['/media/films/Arrival/notes.txt']?.status).toBe('notAVideo');
+  });
+
+  it('says an EPUB a book library holds is in it, and says nothing of a file no book is made of', () => {
+    const described = describeLibraryEntries(
+      [
+        at('/media/books/Author/Book (2018)/Book.epub'),
+        at('/media/books/Author/Book (2018)/cover.jpg'),
+        at('/media/books/Author/Other.epub'),
+      ],
+      { id: 'books', path: '/media/books', kind: 'books' },
+      {
+        ...FACTS,
+        books: { '/media/books/Author/Book (2018)/Book.epub': { id: 'b1', title: 'Book' } },
+      },
+    );
+
+    expect(described['/media/books/Author/Book (2018)/Book.epub']).toMatchObject({
+      bookId: 'b1',
+      title: 'Book',
+      status: 'inLibrary',
+    });
+    expect(described['/media/books/Author/Book (2018)/cover.jpg']?.status).toBeNull();
+    expect(described['/media/books/Author/Other.epub']?.status).toBe('notReadYet');
+  });
+
+  it('counts every part of an audiobook read from a folder as in the library', () => {
+    const described = describeLibraryEntries(
+      [
+        at('/media/listening/Book/01.mp3'),
+        at('/media/listening/Book/02.mp3'),
+        at('/media/listening/Book', true),
+      ],
+      { id: 'listening', path: '/media/listening', kind: 'audiobooks' },
+      { ...FACTS, books: { '/media/listening/Book': { id: 'a1', title: 'Book' } } },
+    );
+
+    expect(described['/media/listening/Book/02.mp3']).toMatchObject({
+      bookId: 'a1',
+      status: 'inLibrary',
+    });
+    expect(described['/media/listening/Book']).toMatchObject({ bookId: 'a1', title: 'Book' });
+  });
+
+  it('says a track a music library holds is in it, and one it has not read is not read yet', () => {
+    const described = describeLibraryEntries(
+      [
+        at('/media/music/Album/01.flac'),
+        at('/media/music/Album/02.flac'),
+        at('/media/music/Album/cover.jpg'),
+      ],
+      { id: 'music', path: '/media/music', kind: 'music' },
+      {
+        ...FACTS,
+        media: {
+          '/media/music/Album/01.flac': {
+            id: 't1',
+            rootId: 't1',
+            seriesId: null,
+            title: 'Opening',
+            seriesTitle: null,
+            isMatched: false,
+            isExtra: false,
+          },
+        },
+      },
+    );
+
+    expect(described['/media/music/Album/01.flac']).toMatchObject({
+      mediaId: 't1',
+      status: 'inLibrary',
+    });
+    expect(described['/media/music/Album/02.flac']?.status).toBe('notReadYet');
+    expect(described['/media/music/Album/cover.jpg']?.status).toBeNull();
   });
 });

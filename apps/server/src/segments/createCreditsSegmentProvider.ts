@@ -1,4 +1,3 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import { saying } from '@ValenceI18n/saying';
 import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
@@ -13,6 +12,7 @@ import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
 import type { Range } from '@ValenceCore/functions/findSharedAudio';
 import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
 import type { AudioMatcher } from './AudioMatcher';
+import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
 
 type Stretch = { startSeconds: number; endSeconds: number; isChapter: boolean };
 
@@ -156,7 +156,7 @@ const listenForSharedEndings = async (
       onProblem?.(
         item.path,
         error instanceof Error
-          ? sayVerbatim(error.message)
+          ? reasonOfMediaServiceFailure(error)
           : saying('server.segments.creditsSegmentProvider.couldNotBeRead'),
       );
 
@@ -283,7 +283,7 @@ const createCreditsSegmentProvider = ({
         onProblem?.(
           item.path,
           error instanceof Error
-            ? sayVerbatim(error.message)
+            ? reasonOfMediaServiceFailure(error)
             : saying('server.segments.creditsSegmentProvider.couldNotBeRead'),
         );
 

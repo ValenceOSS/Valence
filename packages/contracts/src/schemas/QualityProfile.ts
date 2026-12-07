@@ -13,7 +13,7 @@ const PROFILE_KINDS = ['video', 'music'] as const;
 
 const ProfileKindSchema = z.enum(PROFILE_KINDS);
 
-const RELEASE_WAITS = ['digital', 'physical'] as const;
+const RELEASE_WAITS = ['cinemas', 'digital', 'physical'] as const;
 
 const ReleaseWaitSchema = z.enum(RELEASE_WAITS);
 
