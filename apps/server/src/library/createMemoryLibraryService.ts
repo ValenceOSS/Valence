@@ -526,6 +526,18 @@ const createMemoryLibraryService = (
       found.writesNfo = input.writesNfo;
     }
 
+    if (input.looksUpArtwork !== undefined) {
+      found.looksUpArtwork = input.looksUpArtwork;
+    }
+
+    if (input.splitsArtistsOn !== undefined) {
+      found.splitsArtistsOn = input.splitsArtistsOn;
+    }
+
+    if (input.measuresLoudness !== undefined) {
+      found.measuresLoudness = input.measuresLoudness;
+    }
+
     if (input.keepsShowsTogether !== undefined) {
       found.keepsShowsTogether = input.keepsShowsTogether;
     }
@@ -1060,7 +1072,7 @@ const createMemoryLibraryService = (
   mediaIdsAt: () => Promise.resolve({}),
 
   readEntryFacts: () =>
-    Promise.resolve({ media: {}, shows: {}, films: {}, leftOut: [], issues: {} }),
+    Promise.resolve({ media: {}, shows: {}, films: {}, books: {}, leftOut: [], issues: {} }),
 
   mediaPathsIn: () => Promise.resolve({}),
 

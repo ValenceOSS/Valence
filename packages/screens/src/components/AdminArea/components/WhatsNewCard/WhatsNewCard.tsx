@@ -88,6 +88,7 @@ const WhatsNewCard = ({
       onAction={() => {
         onOpenPanel('media');
       }}
+      fitsItsRow
     >
       {isReadingLibraries ||
       (watched.length > 0 && added.isPending) ||
@@ -102,7 +103,7 @@ const WhatsNewCard = ({
         />
       ) : (
         <ScrollFade
-          className="max-h-[12.5rem]"
+          className="min-h-0 flex-1"
           label={say('screens.adminArea.updatesPanel.whatsNew')}
         >
           <ul className="flex flex-col divide-y divide-[var(--surface-line)]">

@@ -1,5 +1,5 @@
 import type { ActionMenuItem } from '@ValenceUI/ActionMenu.types';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import type { DataTableColumn, DataTableSorting } from '@ValenceUI/DataTable.types';
 import type { LibraryEntry } from '@ValenceContracts/schemas/LibraryFiles';
 import type { Library } from '@ValenceContracts/schemas/Library';
 
@@ -19,4 +19,9 @@ type FolderViewProps = {
   hidesTitles?: boolean;
 };
 
-export type { FolderViewProps };
+type FolderPlace = {
+  sorting: DataTableSorting | null;
+  page: number;
+};
+
+export type { FolderPlace, FolderViewProps };

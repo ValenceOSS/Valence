@@ -10,6 +10,8 @@ import {
   readUnfinishedUploads,
   rememberUnfinishedUpload,
 } from '@ValenceClient/library/unfinishedUploads';
+import { sendBody } from '@ValenceClient/library/sendBody';
+import type { SendBody } from '@ValenceClient/library/sendBody';
 
 const UploadedSchema = z.object({ path: z.string(), bytes: z.number().int().nonnegative() });
 
@@ -23,6 +25,7 @@ type UploadOptions = {
   onProgress?: (fraction: number) => void;
   signal?: AbortSignal;
   pauseFor?: (milliseconds: number) => Promise<void>;
+  send?: SendBody;
 };
 
 /**
@@ -64,7 +67,8 @@ const pause = (milliseconds: number): Promise<void> =>
  * @param libraryId - The library to put it in.
  * @param path - Where in the library it goes, with `/` between folders.
  * @param file - The file itself.
- * @param options - Told how much has arrived as it goes, and a signal that cancels it.
+ * @param options - Told how much has arrived as it goes, a signal that cancels it, and how to send
+ *   a body where the host can say how much of it has left as it goes.
  * @returns Where it was put, and how much arrived.
  * @throws With the server's own words where it would not take it, which say what to change.
  */
@@ -72,17 +76,18 @@ const uploadMedia = async (
   libraryId: string,
   path: string,
   file: File,
-  { onProgress, signal, pauseFor = pause }: UploadOptions = {},
+  { onProgress, signal, pauseFor = pause, send = sendBody }: UploadOptions = {},
 ): Promise<Uploaded> => {
   const uploads = `/api/libraries/${libraryId}/uploads`;
 
   if (file.size <= UPLOAD_PIECE_BYTES) {
-    const response = await fetch(`${uploads}?${new URLSearchParams({ path }).toString()}`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/octet-stream' },
-      body: file,
-      signal: signal ?? null,
-    });
+    const response = await send(
+      `${uploads}?${new URLSearchParams({ path }).toString()}`,
+      { method: 'POST', body: file, signal },
+      (sent) => {
+        onProgress?.(file.size === 0 ? 0 : sent / file.size);
+      },
+    );
 
     if (!response.ok) {
       throw await refusalFrom(response);
@@ -129,6 +134,9 @@ const uploadMedia = async (
   const upload = `${uploads}/${uploadId}`;
   let received = new Set<number>(carried?.received ?? []);
   let isForGood = false;
+  const bytesOfPiece = (index: number) =>
+    Math.max(0, Math.min(pieceBytes, file.size - index * pieceBytes));
+  const arrivedBytes = () => [...received].reduce((sum, index) => sum + bytesOfPiece(index), 0);
 
   if (carried === null) {
     rememberUnfinishedUpload({
@@ -141,18 +149,24 @@ const uploadMedia = async (
       startedAt: new Date().toISOString(),
     });
   } else {
-    onProgress?.(received.size / pieces);
+    onProgress?.(arrivedBytes() / file.size);
   }
 
   try {
     for (let index = 0; index < pieces; index += 1) {
       for (let tried = 1; !received.has(index); tried += 1) {
-        const sent = await fetch(`${upload}/pieces/${index.toString()}`, {
-          method: 'PUT',
-          headers: { 'content-type': 'application/octet-stream' },
-          body: file.slice(index * pieceBytes, (index + 1) * pieceBytes),
-          signal: signal ?? null,
-        }).catch((error: Error) => {
+        const before = arrivedBytes();
+        const sent = await send(
+          `${upload}/pieces/${index.toString()}`,
+          {
+            method: 'PUT',
+            body: file.slice(index * pieceBytes, (index + 1) * pieceBytes),
+            signal,
+          },
+          (bytes) => {
+            onProgress?.((before + bytes) / file.size);
+          },
+        ).catch((error: Error) => {
           if (signal?.aborted === true || tried >= TRIES) {
             throw error;
           }
@@ -176,7 +190,7 @@ const uploadMedia = async (
           }
         }
 
-        onProgress?.(received.size / pieces);
+        onProgress?.(arrivedBytes() / file.size);
       }
     }
 

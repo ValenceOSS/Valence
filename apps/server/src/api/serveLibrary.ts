@@ -198,6 +198,9 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
       metadataLanguage,
       usesOriginalTitle,
       writesNfo,
+      looksUpArtwork,
+      splitsArtistsOn,
+      measuresLoudness,
       higherProfileAsks,
       fulfilment,
     } = context.req.valid('json');
@@ -225,6 +228,10 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
       }
     }
 
+    const before =
+      splitsArtistsOn === undefined && looksUpArtwork !== true
+        ? undefined
+        : (await library.list(asTheServer)).find((entry) => entry.id === libraryId);
     const updated = await library.update(libraryId, {
       ...(holds === undefined ? {} : { kind: holds }),
       defaultAudioLanguage,
@@ -238,6 +245,9 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
       ...(metadataLanguage === undefined ? {} : { metadataLanguage }),
       ...(usesOriginalTitle === undefined ? {} : { usesOriginalTitle }),
       ...(writesNfo === undefined ? {} : { writesNfo }),
+      ...(looksUpArtwork === undefined ? {} : { looksUpArtwork }),
+      ...(splitsArtistsOn === undefined ? {} : { splitsArtistsOn }),
+      ...(measuresLoudness === undefined ? {} : { measuresLoudness }),
       ...(higherProfileAsks === undefined ? {} : { higherProfileAsks }),
       ...(fulfilment === undefined ? {} : { fulfilment }),
     });
@@ -247,6 +257,15 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     await recordAudit(context, 'library.changed', updated.name);
+
+    if (
+      splitsArtistsOn !== undefined &&
+      splitsArtistsOn !== (before?.splitsArtistsOn ?? 'listed')
+    ) {
+      await library.scan(libraryId, true);
+    } else if (looksUpArtwork === true && before?.looksUpArtwork === false) {
+      await library.scan(libraryId, false);
+    }
 
     return context.json(updated, 200);
   });

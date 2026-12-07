@@ -82,6 +82,7 @@ import {
   wordRule,
   extraChoice,
   jobRunIssue,
+  musicArtist,
 } from '#dialect/Schema';
 import {
   LibraryKindSchema,
@@ -251,6 +252,9 @@ const LIBRARY_COLUMNS = {
   metadataLanguage: library.metadataLanguage,
   usesOriginalTitle: library.usesOriginalTitle,
   writesNfo: library.writesNfo,
+  looksUpArtwork: library.looksUpArtwork,
+  splitsArtistsOn: library.splitsArtistsOn,
+  measuresLoudness: library.measuresLoudness,
   higherProfileAsks: library.higherProfileAsks,
   requestFulfilment: library.requestFulfilment,
   linkedServerId: library.linkedServerId,
@@ -1420,9 +1424,15 @@ const createDatabaseLibraryService = ({
       return { added: 0, updated: 0, removed: 0, failed: 0 };
     }
 
+    const [settings] = await db
+      .select({ splitsArtistsOn: library.splitsArtistsOn })
+      .from(library)
+      .where(eq(library.id, found.id));
+
     return scanMusicLibrary({
       libraryId: found.id,
       root: found.path,
+      splitsArtistsOn: settings?.splitsArtistsOn ?? 'listed',
       files: { ...music.files, listFiles: filesFor(found.id).listFiles },
       store: music.store,
       artwork: music.artwork,
@@ -1775,6 +1785,9 @@ const createDatabaseLibraryService = ({
         metadataLanguage: row.metadataLanguage,
         usesOriginalTitle: row.usesOriginalTitle,
         writesNfo: row.writesNfo,
+        looksUpArtwork: row.looksUpArtwork,
+        splitsArtistsOn: row.splitsArtistsOn,
+        measuresLoudness: row.measuresLoudness,
         higherProfileAsks: row.higherProfileAsks,
         fulfilment: row.requestFulfilment,
         linkedServerId: row.linkedServerId,
@@ -1811,6 +1824,9 @@ const createDatabaseLibraryService = ({
         metadataLanguage: null,
         usesOriginalTitle: false,
         writesNfo: false,
+        looksUpArtwork: true,
+        splitsArtistsOn: 'listed',
+        measuresLoudness: true,
         higherProfileAsks: 'ask',
         fulfilment: null,
       };
@@ -1854,9 +1870,23 @@ const createDatabaseLibraryService = ({
             ? {}
             : { usesOriginalTitle: input.usesOriginalTitle }),
           ...(input.writesNfo === undefined ? {} : { writesNfo: input.writesNfo }),
+          ...(input.looksUpArtwork === undefined ? {} : { looksUpArtwork: input.looksUpArtwork }),
+          ...(input.splitsArtistsOn === undefined
+            ? {}
+            : { splitsArtistsOn: input.splitsArtistsOn }),
+          ...(input.measuresLoudness === undefined
+            ? {}
+            : { measuresLoudness: input.measuresLoudness }),
           ...(input.fulfilment === undefined ? {} : { requestFulfilment: input.fulfilment }),
         })
         .where(eq(library.id, libraryId));
+
+      if (!before.looksUpArtwork && input.looksUpArtwork === true) {
+        await db
+          .update(musicArtist)
+          .set({ lookedUpAt: null })
+          .where(and(eq(musicArtist.libraryId, libraryId), isNull(musicArtist.imagePath)));
+      }
 
       if (before.defaultAudioLanguage !== input.defaultAudioLanguage) {
         await clearJobCompletions(db, libraryId, REGENERATE_PREVIEWS_JOB);
@@ -1901,6 +1931,9 @@ const createDatabaseLibraryService = ({
         metadataLanguage: row.metadataLanguage,
         usesOriginalTitle: row.usesOriginalTitle,
         writesNfo: row.writesNfo,
+        looksUpArtwork: row.looksUpArtwork,
+        splitsArtistsOn: row.splitsArtistsOn,
+        measuresLoudness: row.measuresLoudness,
         higherProfileAsks: row.higherProfileAsks,
         fulfilment: row.requestFulfilment,
         linkedServerId: row.linkedServerId,
@@ -3260,7 +3293,8 @@ const createDatabaseLibraryService = ({
           }),
         );
       };
-      const [items, parts, shows, leftOut, issues, films] = await Promise.all([
+      const bookPaths = [...new Set([...files, ...folders, ...files.map((file) => dirname(file))])];
+      const [items, parts, shows, leftOut, issues, films, books] = await Promise.all([
         files.length === 0
           ? []
           : db
@@ -3301,6 +3335,12 @@ const createDatabaseLibraryService = ({
               .where(inArray(jobRunIssue.path, [...files]))
               .orderBy(asc(jobRunIssue.atMs)),
         folders.length === 0 ? {} : filmsUnder(),
+        bookPaths.length === 0
+          ? []
+          : db
+              .select({ id: book.id, title: book.title, path: book.path })
+              .from(book)
+              .where(and(eq(book.libraryId, libraryId), inArray(book.path, bookPaths))),
       ]);
 
       return {
@@ -3326,6 +3366,7 @@ const createDatabaseLibraryService = ({
           }),
         ),
         films,
+        books: Object.fromEntries(books.map((one) => [one.path, { id: one.id, title: one.title }])),
         leftOut: leftOut.map((one) => ({ path: one.path, isFolder: one.isFolder })),
         issues: Object.fromEntries(
           issues.flatMap((one) => {

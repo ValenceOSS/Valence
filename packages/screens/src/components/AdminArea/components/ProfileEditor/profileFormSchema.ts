@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { QualityProfileDraft } from '@ValenceContracts/schemas/QualityProfile';
+import { videoQualityIdOf } from '@ValenceContracts/functions/videoQualityIdOf';
 import { sizeOf } from './sizeOf';
 import { wordsOf } from './wordsOf';
 import { scoreOf } from './scoreOf';
@@ -58,6 +59,23 @@ const profileFormSchema = z
         code: 'custom',
         path: ['formats'],
         message: say('screens.profileEditor.readProfileForm.scoresAreWholeNumbers'),
+      });
+    }
+
+    if (
+      !isMusic &&
+      form.sizes.some(
+        (size) =>
+          form.qualities.some((id) => id === videoQualityIdOf(size.source, size.resolution)) &&
+          size.minMb !== null &&
+          size.maxMb !== null &&
+          size.maxMb <= size.minMb,
+      )
+    ) {
+      context.addIssue({
+        code: 'custom',
+        path: ['sizes'],
+        message: say('screens.profileEditor.readProfileForm.theLargestSizeHasToBe'),
       });
     }
 

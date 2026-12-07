@@ -1,8 +1,9 @@
-import { X as XIcon } from '@keyline-icons/react';
+import { Plus as PlusIcon, X as XIcon } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { SelectField } from '@ValenceUI/SelectField';
-import { Switch } from '@ValenceUI/Switch';
+import { SettingRow } from '@ValenceUI/SettingRow';
+import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
 import { TextField } from '@ValenceUI/TextField';
 import {
   HDR_FORMATS,
@@ -71,9 +72,9 @@ const A_CONDITION: FormatCondition = {
 };
 
 /**
- * One condition of a custom format: what it checks, the value it looks for — chosen from a list
- * where there is one, such as a codec, and typed otherwise — and whether it is turned round or
- * required.
+ * One condition of a custom format, as one line: what it checks, the value it looks for — chosen
+ * from a list where there is one, such as a codec, and typed otherwise — whether it is turned round
+ * or required, each a toggle that says whether it is on, and a cross to take it away.
  *
  * @param condition - The condition.
  * @param onChange - Told the condition as it changes.
@@ -91,9 +92,10 @@ const ConditionRow = ({
   const choices = CHOICES[condition.kind];
 
   return (
-    <li className="flex flex-wrap items-end gap-3">
+    <li className="flex flex-wrap items-center gap-2 py-2.5">
       <SelectField
         label={say('screens.profileEditor.customFormats.checks')}
+        isLabelHidden
         size="sm"
         options={KIND_OPTIONS}
         value={condition.kind}
@@ -110,52 +112,64 @@ const ConditionRow = ({
       {choices === undefined ? (
         <TextField
           label={say('screens.profileEditor.customFormats.value')}
+          isLabelHidden
           size="sm"
           value={condition.value}
           onValueChange={(value) => {
             onChange({ ...condition, value });
           }}
           placeholder={HINTS[condition.kind] ?? ''}
-          className="min-w-40 flex-1"
+          className="min-w-36 flex-1"
         />
       ) : (
         <SelectField
           label={say('screens.profileEditor.customFormats.value')}
+          isLabelHidden
           size="sm"
           options={[...choices]}
           value={condition.value}
           onSelect={(value) => {
             onChange({ ...condition, value });
           }}
-          className="min-w-40 flex-1"
+          className="min-w-36 flex-1"
         />
       )}
 
-      <Switch
-        label={say('screens.profileEditor.customFormats.doesNotMatch')}
-        isOn={condition.isNegated}
-        onToggle={() => {
-          onChange({ ...condition, isNegated: !condition.isNegated });
-        }}
-      />
+      <span className="flex items-center gap-1">
+        <Button
+          variant={condition.isNegated ? 'secondary' : 'ghost'}
+          size="xs"
+          aria-pressed={condition.isNegated}
+          hasTooltip={false}
+          onClick={() => {
+            onChange({ ...condition, isNegated: !condition.isNegated });
+          }}
+        >
+          {say('screens.profileEditor.customFormats.doesNotMatch')}
+        </Button>
 
-      <Switch
-        label={say('screens.profileEditor.customFormats.required')}
-        isOn={condition.isRequired}
-        onToggle={() => {
-          onChange({ ...condition, isRequired: !condition.isRequired });
-        }}
-      />
+        <Button
+          variant={condition.isRequired ? 'secondary' : 'ghost'}
+          size="xs"
+          aria-pressed={condition.isRequired}
+          hasTooltip={false}
+          onClick={() => {
+            onChange({ ...condition, isRequired: !condition.isRequired });
+          }}
+        >
+          {say('screens.profileEditor.customFormats.required')}
+        </Button>
 
-      <Button
-        isIconOnly
-        variant="ghost"
-        size="xs"
-        label={say('screens.profileEditor.customFormats.removeThisCondition')}
-        onClick={onRemove}
-      >
-        <Icon of={XIcon} size={14} />
-      </Button>
+        <Button
+          isIconOnly
+          variant="ghost"
+          size="xs"
+          label={say('screens.profileEditor.customFormats.removeThisCondition')}
+          onClick={onRemove}
+        >
+          <Icon of={XIcon} size={14} />
+        </Button>
+      </span>
     </li>
   );
 };
@@ -163,109 +177,30 @@ const ConditionRow = ({
 ConditionRow.displayName = 'ConditionRow';
 
 /**
- * A quality profile's custom formats, the way Sonarr's are: each a name, a score, and the
- * conditions a release must meet to match it — every required one and at least one of the rest.
- * Formats can be added and removed, and so can their conditions.
+ * A quality profile's custom formats, the way Sonarr's are, as one row of its settings with the
+ * formats beneath: each a name, a score, and the conditions a release must meet to match it — every
+ * required one and at least one of the rest — a line to a condition. Formats are added from the row
+ * and taken away by their cross, and so are their conditions within them.
  *
+ * @param label - What the setting is called.
+ * @param detail - What it decides, a press away beside its name.
  * @param formats - The formats, as the form holds them.
  * @param onChange - Told the formats as they change.
  */
-const CustomFormats = ({ formats, onChange }: CustomFormatsProps) => {
+const CustomFormats = ({ label, detail, formats, onChange }: CustomFormatsProps) => {
   const changeAt = (at: number, format: FormatDraft) => {
     onChange(formats.map((one, index) => (index === at ? format : one)));
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      {formats.length === 0 ? (
-        <p className="text-sm text-text-muted">
-          {say('screens.profileEditor.customFormats.noFormatsYet')}
-        </p>
-      ) : (
-        <ul className="flex flex-col gap-4">
-          {formats.map((format, at) => (
-            <li
-              key={at}
-              className="flex flex-col gap-3 rounded-xl border border-[var(--surface-line)] p-4"
-            >
-              <div className="flex flex-wrap items-end gap-3">
-                <TextField
-                  label={say('screens.profileEditor.customFormats.formatName')}
-                  size="sm"
-                  value={format.name}
-                  onValueChange={(name) => {
-                    changeAt(at, { ...format, name });
-                  }}
-                  className="min-w-48 flex-1"
-                />
-
-                <TextField
-                  label={say('screens.profileEditor.customFormats.score')}
-                  size="sm"
-                  type="number"
-                  value={format.score}
-                  onValueChange={(score) => {
-                    changeAt(at, { ...format, score });
-                  }}
-                  className="w-32"
-                />
-
-                <Button
-                  variant="ghost"
-                  size="xs"
-                  onClick={() => {
-                    onChange(formats.filter((_one, index) => index !== at));
-                  }}
-                >
-                  {say('common.forgetName', {
-                    name:
-                      format.name.trim() === ''
-                        ? say('screens.profileEditor.customFormats.thisFormat')
-                        : format.name.trim(),
-                  })}
-                </Button>
-              </div>
-
-              <ul className="flex flex-col gap-3">
-                {format.conditions.map((condition, index) => (
-                  <ConditionRow
-                    key={index}
-                    condition={condition}
-                    onChange={(next) => {
-                      changeAt(at, {
-                        ...format,
-                        conditions: format.conditions.map((one, place) =>
-                          place === index ? next : one,
-                        ),
-                      });
-                    }}
-                    onRemove={() => {
-                      changeAt(at, {
-                        ...format,
-                        conditions: format.conditions.filter((_one, place) => place !== index),
-                      });
-                    }}
-                  />
-                ))}
-              </ul>
-
-              <span>
-                <Button
-                  variant="ghost"
-                  size="xs"
-                  onClick={() => {
-                    changeAt(at, { ...format, conditions: [...format.conditions, A_CONDITION] });
-                  }}
-                >
-                  {say('screens.profileEditor.customFormats.addACondition')}
-                </Button>
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <span>
+    <div className="flex flex-col">
+      <SettingRow
+        title={label}
+        info={<SettingInfo name={label} detail={detail} />}
+        {...(formats.length === 0
+          ? { description: say('screens.profileEditor.customFormats.noFormatsYet') }
+          : {})}
+      >
         <Button
           variant="secondary"
           size="sm"
@@ -274,8 +209,101 @@ const CustomFormats = ({ formats, onChange }: CustomFormatsProps) => {
           }}
         >
           {say('screens.profileEditor.customFormats.addAFormat')}
+          <Icon of={PlusIcon} size={14} />
         </Button>
-      </span>
+      </SettingRow>
+
+      {formats.length === 0 ? null : (
+        <ul className="flex flex-col gap-3 pb-4">
+          {formats.map((format, at) => {
+            const named =
+              format.name.trim() === ''
+                ? say('screens.profileEditor.customFormats.thisFormat')
+                : format.name.trim();
+
+            return (
+              <li key={at} className="valence-well flex flex-col rounded-xl px-3.5 pt-3 pb-2">
+                <div className="flex items-center gap-2">
+                  <TextField
+                    label={say('screens.profileEditor.customFormats.formatName')}
+                    isLabelHidden
+                    size="sm"
+                    value={format.name}
+                    placeholder={say('screens.profileEditor.customFormats.formatName')}
+                    onValueChange={(name) => {
+                      changeAt(at, { ...format, name });
+                    }}
+                    className="min-w-0 flex-1"
+                  />
+
+                  <span aria-hidden className="ps-1 text-xs text-text-muted">
+                    {say('screens.profileEditor.customFormats.score')}
+                  </span>
+                  <TextField
+                    label={say('screens.profileEditor.customFormats.score')}
+                    isLabelHidden
+                    size="sm"
+                    type="number"
+                    value={format.score}
+                    onValueChange={(score) => {
+                      changeAt(at, { ...format, score });
+                    }}
+                    className="w-24"
+                  />
+
+                  <Button
+                    isIconOnly
+                    variant="ghost"
+                    size="xs"
+                    label={say('common.forgetName', { name: named })}
+                    onClick={() => {
+                      onChange(formats.filter((_one, index) => index !== at));
+                    }}
+                  >
+                    <Icon of={XIcon} size={14} />
+                  </Button>
+                </div>
+
+                <ul className="mt-1 flex flex-col divide-y divide-[var(--surface-line)]">
+                  {format.conditions.map((condition, index) => (
+                    <ConditionRow
+                      key={index}
+                      condition={condition}
+                      onChange={(next) => {
+                        changeAt(at, {
+                          ...format,
+                          conditions: format.conditions.map((one, place) =>
+                            place === index ? next : one,
+                          ),
+                        });
+                      }}
+                      onRemove={() => {
+                        changeAt(at, {
+                          ...format,
+                          conditions: format.conditions.filter((_one, place) => place !== index),
+                        });
+                      }}
+                    />
+                  ))}
+                </ul>
+
+                <span>
+                  <Button
+                    variant="ghost"
+                    size="xs"
+                    onClick={() => {
+                      changeAt(at, { ...format, conditions: [...format.conditions, A_CONDITION] });
+                    }}
+                  >
+                    {say('screens.profileEditor.customFormats.addACondition')}
+                    <Icon of={PlusIcon} size={13} />
+                  </Button>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 };

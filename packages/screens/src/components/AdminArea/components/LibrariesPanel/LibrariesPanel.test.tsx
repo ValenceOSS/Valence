@@ -6,6 +6,12 @@ import { LibrariesPanel } from './LibrariesPanel';
 import type { ReactElement } from 'react';
 import type { Library } from '@ValenceContracts/schemas/Library';
 import type { ScanEntry } from '@ValenceScreens/components/AdminArea/scanCoordinator';
+import type * as SendBody from '@ValenceClient/library/sendBody';
+
+vi.mock('@ValenceScreens/admin/sendWithProgress', async () => ({
+  sendWithProgress: (await vi.importActual<typeof SendBody>('@ValenceClient/library/sendBody'))
+    .sendBody,
+}));
 
 /**
  * Draws the panel with a query client, since it asks which servers its linked libraries come from.
@@ -200,7 +206,7 @@ describe('LibrariesPanel', () => {
   it('labels a library with the kind it is where it has no type of its own', () => {
     render(<LibrariesPanel {...props} libraries={[library({ name: 'Cinema', flavour: null })]} />);
 
-    expect(screen.getByText(/^Films ·/)).toBeInTheDocument();
+    expect(screen.getByText('Films', { exact: false, selector: '.sr-only' })).toBeInTheDocument();
   });
 
   it('tells somebody not to add a library when the list simply could not be read', () => {
@@ -221,7 +227,7 @@ describe('LibrariesPanel', () => {
 
     expect(screen.getByText('Cinema')).toBeInTheDocument();
     expect(screen.getByText('/media/films')).toBeInTheDocument();
-    expect(screen.getByRole('cell', { name: '4' })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: '4 films' })).toBeInTheDocument();
   });
 
   it('scans one library on request', async () => {
@@ -232,6 +238,23 @@ describe('LibrariesPanel', () => {
     await choose(user, 'Films', /Scan for changes/);
 
     expect(onScan).toHaveBeenCalledWith(library().id);
+  });
+
+  it('scans a library from its own button, without opening its menu', async () => {
+    const onScan = vi.fn();
+    const user = userEvent.setup();
+    render(<LibrariesPanel {...props} libraries={[library()]} onScan={onScan} />);
+
+    await user.click(screen.getByRole('button', { name: 'Scan for changes' }));
+
+    expect(onScan).toHaveBeenCalledWith(library().id);
+  });
+
+  it('says a library with nothing running is up to date, and how much it takes up', () => {
+    render(<LibrariesPanel {...props} libraries={[{ ...library(), sizeBytes: 70 * 1024 ** 3 }]} />);
+
+    expect(screen.getByText('Up to date')).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: '70 GB' })).toBeInTheDocument();
   });
 
   it('says a library is being read rather than offering to read it again', async () => {

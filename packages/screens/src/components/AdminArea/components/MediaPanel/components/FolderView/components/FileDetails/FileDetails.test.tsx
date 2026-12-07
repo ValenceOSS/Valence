@@ -42,6 +42,7 @@ const screenIs = (isWide: boolean) => {
 const draw = (selected: readonly (typeof FILE)[]) =>
   render(
     <FileDetails
+      kind="movies"
       where={{ name: 'Films', path: '/films', holds: 1 }}
       selected={selected}
       shownPath={(path) => path}
@@ -71,6 +72,7 @@ describe('FileDetails', () => {
 
     rerender(
       <FileDetails
+        kind="movies"
         where={{ name: 'Films', path: '/films', holds: 1 }}
         selected={[FILE]}
         shownPath={(path) => path}
@@ -79,5 +81,30 @@ describe('FileDetails', () => {
     );
 
     expect(screen.getByRole('complementary', { name: 'Details' })).toHaveTextContent('A film.mkv');
+  });
+
+  it('says where a hard-linked file came from, and that it shares its space, on rows of their own', () => {
+    screenIs(true);
+    render(
+      <FileDetails
+        kind="music"
+        where={{ name: 'Music', path: '/music', holds: 1 }}
+        selected={[
+          {
+            ...FILE,
+            name: '01.flac',
+            path: '/music/01.flac',
+            origin: { source: 'disk', via: null, link: 'linked' },
+          },
+        ]}
+        shownPath={(path) => path}
+        onClear={vi.fn()}
+      />,
+      { wrapper: CacheScope },
+    );
+
+    expect(screen.getByText('Found on disk')).toBeInTheDocument();
+    expect(screen.getByText('Linked')).toBeInTheDocument();
+    expect(screen.queryByText(/Linked to another copy/)).not.toBeInTheDocument();
   });
 });

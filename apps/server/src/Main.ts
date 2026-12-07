@@ -1784,7 +1784,8 @@ const askedWeb = createMusicWeb({
 
 /**
  * Looks for what a music library's files left out on the web, where the server has been told it
- * may: covers, artists' photographs, music videos and song words.
+ * may: covers and artists' photographs, unless the library keeps only its own, music videos and
+ * song words.
  *
  * @param libraryId - The library.
  * @param jobId - The scan it is part of, for progress and cancellation.
@@ -1797,12 +1798,18 @@ const lookUpMusic = async (libraryId: string, jobId: string, isAgain: boolean): 
     return;
   }
 
+  const [shelf] = await db
+    .select({ looksUpArtwork: library.looksUpArtwork })
+    .from(library)
+    .where(eq(library.id, libraryId));
+
   const found = await enrichMusicLibrary({
     libraryId,
     store: musicStore,
     web: musicWeb,
     artwork: musicArtwork,
     audioDbKey: current.audioDbKey === '' ? AUDIO_DB_FREE_KEY : current.audioDbKey,
+    looksUpArtwork: shelf?.looksUpArtwork ?? true,
     isAgain,
     onProgress: (done, total) => {
       jobs.reportProgress(

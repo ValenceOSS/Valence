@@ -34,6 +34,7 @@ const aPart = (durationSeconds: number, change: Partial<MediaProbe> = {}): Media
       title: null,
       isDefault: true,
       isAtmos: false,
+      bitrateKbps: null,
     },
   ],
   chapters: [{ title: 'Opening', startSeconds: 0, endSeconds: 60 }],

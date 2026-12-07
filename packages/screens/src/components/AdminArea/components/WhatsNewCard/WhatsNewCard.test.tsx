@@ -87,7 +87,7 @@ describe('WhatsNewCard', () => {
 
     expect(await screen.findByText('Asked Film')).toBeInTheDocument();
     expect(screen.getByText('Asked Film').closest('[data-slot="scroll-fade"]')).toHaveClass(
-      'max-h-[12.5rem]',
+      'flex-1',
     );
     expect(screen.getByText('Asked for by Kids from Sam')).toBeInTheDocument();
     expect(screen.queryByText(/4K/)).not.toBeInTheDocument();

@@ -18,6 +18,7 @@ import {
   user,
   viewerProfile,
   watchProgress,
+  musicArtist,
 } from '#dialect/Schema';
 import { createDatabaseLibraryService } from './createDatabaseLibraryService';
 import { createDatabaseMusicStore } from '@ValenceServer/music/createDatabaseMusicStore';
@@ -607,6 +608,39 @@ describe('createDatabaseLibraryService', { timeout: STARTING_POSTGRES_MS }, () =
     await db.insert(libraryBlock).values({ userId: 'ada', libraryId: FILMS_ID });
 
     expect(await service.isSeriesOutOfReach(ADA, 'mixed')).toBe(true);
+  });
+
+  it('looks again for the photos a music library went without once it looks up artwork again', async () => {
+    const { db, service } = await aLibrary();
+    const musicId = '7c1e5b2a-9d3f-4a6e-8b0c-1f2e3d4c5b6a';
+
+    await db
+      .insert(library)
+      .values({ id: musicId, name: 'Music', kind: 'music', path: '/music', looksUpArtwork: false });
+
+    const store = createDatabaseMusicStore(db);
+    const bare = await store.keepArtist(musicId, 'Bare', null);
+    const pictured = await store.keepArtist(musicId, 'Pictured', null);
+    const at = new Date('2026-12-01T00:00:00Z');
+
+    await db.update(musicArtist).set({ lookedUpAt: at });
+    await db
+      .update(musicArtist)
+      .set({ imagePath: '/art/p.webp' })
+      .where(eq(musicArtist.id, pictured.id));
+
+    await service.update(musicId, { defaultAudioLanguage: null, looksUpArtwork: true });
+
+    const lookedUp = new Map(
+      (
+        await db
+          .select({ id: musicArtist.id, lookedUpAt: musicArtist.lookedUpAt })
+          .from(musicArtist)
+      ).map((row) => [row.id, row.lookedUpAt]),
+    );
+
+    expect(lookedUp.get(bare.id)).toBeNull();
+    expect(lookedUp.get(pictured.id)).toEqual(at);
   });
 
   it('makes a library of series an anime one and back, and never a library of films', async () => {

@@ -80,6 +80,14 @@ const FOLDERS: Record<string, LibraryFolder> = {
     ],
     isTruncated: false,
   },
+  '/media/films/Arrival (2016)': {
+    path: '/media/films/Arrival (2016)',
+    parent: '/media/films',
+    libraryId: FILMS.id,
+    libraryPath: '/media/films',
+    entries: [entry({ name: 'Inside.mkv', path: '/media/films/Arrival (2016)/Inside.mkv' })],
+    isTruncated: false,
+  },
 };
 
 beforeEach(() => {
@@ -185,6 +193,52 @@ describe('FolderView', () => {
     await actor.click(within(trail).getByRole('button', { name: 'Libraries' }));
 
     expect(await screen.findByRole('cell', { name: /^Films$/ })).toBeInTheDocument();
+  });
+
+  it('keeps how a folder was sorted when it is left for a folder inside and come back to', async () => {
+    const actor = userEvent.setup();
+    const films = FOLDERS['/media/films'];
+
+    fetchLibraryFolderMock.mockImplementation((path: string | null) =>
+      Promise.resolve(
+        path === '/media/films' && films !== undefined
+          ? {
+              ...films,
+              entries: [
+                ...films.entries,
+                entry({ name: 'Blade Runner.mkv', path: '/media/films/Blade Runner.mkv' }),
+              ],
+            }
+          : (FOLDERS[path ?? 'libraries'] ?? FOLDERS.libraries),
+      ),
+    );
+    const filesInOrder = () =>
+      screen
+        .getAllByRole('cell', { name: /\.mkv/ })
+        .map((cell) => cell.textContent ?? '')
+        .filter((text) => text.startsWith('Choose '))
+        .map((text) => text.slice('Choose '.length));
+
+    draw();
+    await openFilms(actor);
+
+    const sortByName = () =>
+      within(screen.getByRole('columnheader', { name: /Name/ })).getByRole('button');
+
+    await actor.click(sortByName());
+    await actor.click(sortByName());
+
+    expect(filesInOrder()).toEqual(['Blade Runner.mkv', 'Arrival.mkv']);
+
+    await actor.click(screen.getByRole('button', { name: 'Arrival (2016)' }));
+    await screen.findByRole('cell', { name: /^Inside\.mkv/ });
+
+    const trail = screen.getByRole('navigation', { name: 'Current folder' });
+
+    await actor.click(within(trail).getByRole('button', { name: 'Films' }));
+    await screen.findByRole('cell', { name: /^Arrival\.mkv/ });
+
+    expect(filesInOrder()).toEqual(['Blade Runner.mkv', 'Arrival.mkv']);
   });
 
   it('opens a folder it is handed, such as a library’s from the Libraries page', async () => {

@@ -1,3 +1,4 @@
+import { ArtistSeparatorsSchema } from '@ValenceContracts/schemas/ArtistSeparators';
 import { AdvisorySchema } from './Advisory';
 import { z } from 'zod';
 import { ArtworkAddressesSchema } from './ArtworkAddresses';
@@ -78,6 +79,9 @@ const LibrarySchema = z.object({
   metadataLanguage: z.string().nullable().optional(),
   usesOriginalTitle: z.boolean().optional(),
   writesNfo: z.boolean().optional(),
+  looksUpArtwork: z.boolean().optional(),
+  splitsArtistsOn: ArtistSeparatorsSchema.optional(),
+  measuresLoudness: z.boolean().optional(),
   higherProfileAsks: HigherProfileAsksSchema.default('ask'),
   fulfilment: FulfilmentSchema.nullable().optional(),
   linkedServerId: z.string().uuid().nullable().optional(),
@@ -100,6 +104,9 @@ const UpdateLibraryRequestSchema = z.object({
     .optional(),
   usesOriginalTitle: z.boolean().optional(),
   writesNfo: z.boolean().optional(),
+  looksUpArtwork: z.boolean().optional(),
+  splitsArtistsOn: ArtistSeparatorsSchema.optional(),
+  measuresLoudness: z.boolean().optional(),
   higherProfileAsks: HigherProfileAsksSchema.optional(),
   fulfilment: FulfilmentSchema.nullable().optional(),
 });

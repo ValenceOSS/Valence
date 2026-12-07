@@ -5,7 +5,9 @@ import type { QueuedUpload } from './UploadMediaDialog.types';
 /**
  * Sorts what somebody chose into what a library will take and what it will not, and gives each
  * file the path it will have inside the library: the path it had within a chosen folder, or just its
- * name where it was chosen alone.
+ * name where it was chosen alone. They are queued in the order their paths read, numbers counted as
+ * numbers, so a show goes up from its first episode rather than in whatever order the browser
+ * listed the folder.
  *
  * @param kind - The kind of library the files are for.
  * @param files - What was chosen.
@@ -20,8 +22,14 @@ const queueUploads = (
   const queued: QueuedUpload[] = [];
   const skipped: string[] = [];
 
-  for (const file of files) {
-    const path = file.webkitRelativePath === '' ? file.name : file.webkitRelativePath;
+  const pathOf = (file: File) =>
+    file.webkitRelativePath === '' ? file.name : file.webkitRelativePath;
+  const inOrder = [...files].sort((one, other) =>
+    pathOf(one).localeCompare(pathOf(other), undefined, { numeric: true }),
+  );
+
+  for (const file of inOrder) {
+    const path = pathOf(file);
 
     if (isUploadableTo(kind, path)) {
       queued.push({

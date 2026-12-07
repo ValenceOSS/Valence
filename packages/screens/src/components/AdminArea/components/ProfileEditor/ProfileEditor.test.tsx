@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -10,11 +10,13 @@ import { aQualityProfile } from '@ValenceScreens/testing/aQualityProfile';
 
 const addProfile = vi.fn<typeof Profiles.addProfile>();
 const changeProfile = vi.fn<typeof Profiles.changeProfile>();
+const fetchProfiles = vi.fn<typeof Profiles.fetchProfiles>(() => Promise.resolve([]));
 const fetchLibraries = vi.fn<() => Promise<Library[]>>();
 
 vi.mock('@ValenceClient/requests/fetchProfiles', () => ({
   addProfile: (...given: Parameters<typeof Profiles.addProfile>) => addProfile(...given),
   changeProfile: (...given: Parameters<typeof Profiles.changeProfile>) => changeProfile(...given),
+  fetchProfiles: () => fetchProfiles(),
 }));
 
 vi.mock('@ValenceClient/admin/fetchRoles', async (actual) => ({
@@ -31,7 +33,9 @@ vi.mock('@ValenceClient/admin/fetchRoles', async (actual) => ({
 
 vi.mock('@ValenceClient/admin/fetchAccounts', () => ({
   fetchAccounts: () =>
-    Promise.resolve([{ id: 'dan', name: 'Dan', email: 'dan@example.com', roles: [] }]),
+    Promise.resolve([
+      { id: 'dan', name: 'Dan', email: 'dan@example.com', roles: [], face: null, profile: null },
+    ]),
 }));
 
 vi.mock('@ValenceClient/library/fetchLibrary', async (actual) => ({
@@ -80,9 +84,13 @@ beforeEach(() => {
 /**
  * Opens the dialog on a profile, or on a new one.
  */
-const open = (profile: QualityProfile | null = null) => {
+const open = (profile: QualityProfile | null = null, kind: string | null = 'Films and series') => {
   const handlers = { onClose: vi.fn(), onSaved: vi.fn() };
   const shown = renderInAnAddress(<ProfileEditor isOpen profile={profile} {...handlers} />);
+
+  if (profile === null && kind !== null) {
+    fireEvent.click(screen.getByRole('button', { name: kind }));
+  }
 
   return { ...handlers, ...shown };
 };
@@ -106,19 +114,22 @@ describe('ProfileEditor', () => {
     const { onSaved, onClose } = open();
 
     await user.type(screen.getByRole('textbox', { name: 'Name' }), 'UHD');
-    await user.click(screen.getByRole('checkbox', { name: 'WEB-DL 2160p' }));
+    await user.click(screen.getByRole('button', { name: 'Add' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'WEB-DL 2160p' }));
+    await user.keyboard('{Escape}');
     await user.click(screen.getByRole('button', { name: 'Move WEB-DL 2160p up' }));
-    screen.getByRole('slider', { name: 'Largest for WEB-DL 2160p' }).focus();
-    await user.keyboard('{ArrowLeft}');
+    await user.type(screen.getByRole('spinbutton', { name: 'Largest for WEB-DL 2160p' }), '40');
+    await user.tab();
 
     await goTo(user, 'Matching');
 
-    await user.click(screen.getByRole('button', { name: 'On disc' }));
+    await user.click(screen.getByRole('button', { name: 'Search for films once they’re out' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: 'On disc' }));
     await user.type(screen.getByRole('textbox', { name: 'Preferred words' }), 'HDR, Atmos');
 
     await goTo(user, 'Access');
 
-    await user.click(await screen.findByRole('checkbox', { name: /Films/ }));
+    await user.click(await screen.findByRole('switch', { name: 'Television' }));
     await user.click(screen.getByRole('button', { name: 'Add profile' }));
 
     await waitFor(() => {
@@ -153,7 +164,7 @@ describe('ProfileEditor', () => {
       source: 'webdl',
       resolution: '2160p',
       minMb: 1500,
-      maxMb: 39_601,
+      maxMb: 40_960,
     });
   });
 
@@ -164,22 +175,29 @@ describe('ProfileEditor', () => {
 
     await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Early');
     await goTo(user, 'Matching');
-
-    expect(
-      screen.getByText(/so recordings made in a cinema aren’t downloaded/),
-    ).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'In cinemas' }));
-
-    expect(screen.getByText(/Leave cam and telesync out of the qualities/)).toBeInTheDocument();
-
-    await goTo(user, 'Access');
-    await user.click(await screen.findByRole('checkbox', { name: /Films/ }));
+    await user.click(screen.getByRole('button', { name: 'Search for films once they’re out' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: 'In cinemas' }));
     await user.click(screen.getByRole('button', { name: 'Add profile' }));
 
     await waitFor(() => {
       expect(addProfile).toHaveBeenCalledWith(expect.objectContaining({ releaseWait: 'cinemas' }));
     });
+  });
+
+  it('says what each wait for a film means behind the setting’s information button', async () => {
+    const user = userEvent.setup();
+
+    open();
+
+    await goTo(user, 'Matching');
+    await user.hover(
+      screen.getByRole('button', { name: 'About Search for films once they’re out' }),
+    );
+
+    expect(
+      await screen.findByText(/so recordings made in a cinema aren’t downloaded/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Leave cam and telesync out of the qualities/)).toBeInTheDocument();
   });
 
   it('prefers releases in the language chosen, and takes the library’s otherwise', async () => {
@@ -191,7 +209,7 @@ describe('ProfileEditor', () => {
 
     await goTo(user, 'Matching');
 
-    await user.click(screen.getByRole('button', { name: /Preferred language/ }));
+    await user.click(screen.getByRole('button', { name: 'Preferred language' }));
     await user.click(await screen.findByRole('menuitemradio', { name: 'Deutsch' }));
     await user.click(screen.getByRole('button', { name: 'Add profile' }));
 
@@ -209,7 +227,7 @@ describe('ProfileEditor', () => {
 
     await goTo(user, 'Matching');
 
-    await user.click(screen.getByRole('button', { name: /Speech/ }));
+    await user.click(screen.getByRole('button', { name: 'Speech' }));
     await user.click(await screen.findByRole('menuitemradio', { name: 'Dual audio' }));
     await user.click(screen.getByRole('button', { name: 'Add profile' }));
 
@@ -227,7 +245,9 @@ describe('ProfileEditor', () => {
 
     await goTo(user, 'Access');
 
-    expect(await screen.findByRole('checkbox', { name: 'Every library' })).toBeChecked();
+    expect(await screen.findByRole('switch', { name: 'Films' })).toBeChecked();
+    expect(screen.getByRole('switch', { name: 'Television' })).toBeChecked();
+    expect(screen.getByText('Every library')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Add profile' }));
 
@@ -245,8 +265,14 @@ describe('ProfileEditor', () => {
 
     await goTo(user, 'Access');
 
-    await user.click(await screen.findByRole('checkbox', { name: 'Trusted' }));
-    await user.click(await screen.findByRole('checkbox', { name: /Dan/ }));
+    expect(screen.queryByRole('switch', { name: 'Trusted' })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Who can use it' }));
+    await user.click(
+      await screen.findByRole('menuitemradio', { name: 'Only some roles and people' }),
+    );
+    await user.click(await screen.findByRole('switch', { name: 'Trusted' }));
+    await user.click(await screen.findByRole('switch', { name: /Dan/ }));
     await user.click(screen.getByRole('button', { name: 'Add profile' }));
 
     await waitFor(() => {
@@ -265,10 +291,14 @@ describe('ProfileEditor', () => {
 
     await goTo(user, 'Access');
 
-    await user.click(await screen.findByRole('checkbox', { name: 'Trusted' }));
+    await user.click(screen.getByRole('button', { name: 'Who can use it' }));
+    await user.click(
+      await screen.findByRole('menuitemradio', { name: 'Only some roles and people' }),
+    );
+    await user.click(await screen.findByRole('switch', { name: 'Trusted' }));
     await user.click(screen.getByRole('switch', { name: 'Always use this profile' }));
 
-    expect(screen.queryByRole('checkbox', { name: 'Trusted' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'Trusted' })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Add profile' }));
 
@@ -282,17 +312,15 @@ describe('ProfileEditor', () => {
   it('asks a music profile for formats, sizes an album, and offers music libraries', async () => {
     const user = userEvent.setup();
 
-    open();
-
-    await user.click(screen.getByRole('button', { name: 'Music' }));
-
+    open(null, 'Music');
     expect(screen.getByRole('list', { name: 'Formats' })).toBeInTheDocument();
     expect(screen.queryByRole('list', { name: 'Resolutions' })).not.toBeInTheDocument();
     expect(screen.getByRole('spinbutton', { name: 'Maximum (MB per album)' })).toBeInTheDocument();
 
     await goTo(user, 'Access');
 
-    expect(await screen.findByRole('checkbox', { name: /Albums/ })).toBeInTheDocument();
+    expect(await screen.findByRole('switch', { name: 'Albums' })).toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'Films' })).not.toBeInTheDocument();
   });
 
   it('says there are no libraries of the kind yet', async () => {
@@ -352,19 +380,16 @@ describe('ProfileEditor', () => {
     });
   });
 
-  it('goes back to the tab holding whatever is wrong, so it is not hidden', async () => {
+  it('offers nothing to add until the profile would go through', async () => {
     const user = userEvent.setup();
 
     open();
 
-    await goTo(user, 'Access');
+    expect(screen.getByRole('button', { name: 'Add profile' })).toBeDisabled();
 
-    expect(screen.queryByRole('textbox', { name: 'Name' })).not.toBeInTheDocument();
+    await user.type(screen.getByRole('textbox', { name: 'Name' }), 'HD');
 
-    await user.click(screen.getByRole('button', { name: 'Add profile' }));
-
-    expect(await screen.findByText('Enter a name for the profile.')).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'Name' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Add profile' })).toBeEnabled();
   });
 
   it('says what is wrong, or why it could not be saved', async () => {
@@ -378,9 +403,10 @@ describe('ProfileEditor', () => {
 
     open();
 
-    await user.click(screen.getByRole('button', { name: 'Add profile' }));
+    await user.click(screen.getByRole('textbox', { name: 'Name' }));
+    await user.tab();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Enter a name for the profile.');
+    expect(await screen.findByText('Enter a name for the profile.')).toBeInTheDocument();
 
     await user.type(screen.getByRole('textbox', { name: 'Name' }), 'HD');
 
@@ -408,6 +434,55 @@ describe('ProfileEditor', () => {
     );
 
     expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('Other');
+  });
+
+  it('names the profile always used now, which switching it on here takes it from', async () => {
+    const user = userEvent.setup();
+
+    fetchProfiles.mockResolvedValueOnce([
+      aQualityProfile({ id: 'hd', name: 'HD', kind: 'video', isDefault: true, isFallback: true }),
+      aQualityProfile({ id: 'flac', name: 'Lossless', kind: 'music', isDefault: true }),
+    ]);
+    open();
+    await goTo(user, 'Access');
+
+    expect(
+      await screen.findAllByText('HD has this now. Switching it on here moves it from HD.'),
+    ).toHaveLength(2);
+    expect(screen.queryByText(/Lossless has this now/)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('switch', { name: 'Always use this profile' }));
+
+    expect(screen.queryByText(/HD has this now/)).not.toBeInTheDocument();
+  });
+
+  it('asks first what a new profile is for, and goes back to the choice', async () => {
+    const user = userEvent.setup();
+
+    open(null, null);
+
+    expect(screen.getByRole('group', { name: 'Which kind of profile to add' })).toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: 'Quality' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add profile' })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Music' }));
+
+    expect(screen.getByRole('list', { name: 'Formats' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'For' })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+
+    expect(screen.getByRole('group', { name: 'Which kind of profile to add' })).toBeInTheDocument();
+  });
+
+  it('opens a kept profile on its tabs, where what it is for can still be changed', () => {
+    open(KEPT);
+
+    expect(
+      screen.queryByRole('group', { name: 'Which kind of profile to add' }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'For' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Back' })).not.toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

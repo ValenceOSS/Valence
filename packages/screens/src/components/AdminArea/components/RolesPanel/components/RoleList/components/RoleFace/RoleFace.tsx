@@ -1,6 +1,6 @@
 import { Button } from '@ValenceUI/Button';
 import { cn } from '@ValenceUI/cn';
-import { Icon } from '@ValenceUI/Icon';
+import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
 import {
   ShieldUser as ShieldUserFilledIcon,
   Users as UsersFilledIcon,
@@ -45,24 +45,7 @@ const RoleFace = ({
     >
       <span className="flex w-4 shrink-0 justify-center">{lead}</span>
 
-      <span
-        aria-hidden
-        className={cn(
-          'flex size-8 shrink-0 items-center justify-center rounded-lg',
-          color === null ? 'bg-[var(--surface-active)] text-text-muted' : '',
-        )}
-        style={
-          color === null
-            ? {}
-            : { backgroundColor: `color-mix(in oklab, ${color} 22%, transparent)`, color }
-        }
-      >
-        <Icon
-          of={grantsEverything ? ShieldUserFilledIcon : UsersFilledIcon}
-          size={16}
-          tone="inherit"
-        />
-      </span>
+      <IconTile of={grantsEverything ? ShieldUserFilledIcon : UsersFilledIcon} colour={color} />
 
       <span className="flex min-w-0 flex-col">
         <span className="truncate text-sm font-medium text-text">{name}</span>

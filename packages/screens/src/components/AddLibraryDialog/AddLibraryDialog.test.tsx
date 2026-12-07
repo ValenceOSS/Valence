@@ -42,8 +42,19 @@ afterEach(() => {
 });
 
 const fillForm = async (actor: ReturnType<typeof userEvent.setup>) => {
+  await actor.clear(screen.getByLabelText('Name'));
   await actor.type(screen.getByLabelText('Name'), 'Films');
   await actor.type(screen.getByLabelText('Path'), '/media/films');
+};
+
+/**
+ * Chooses a type of library from the list the dialog opens on.
+ *
+ * @param actor - Who is pressing.
+ * @param name - The type.
+ */
+const chooseType = async (actor: ReturnType<typeof userEvent.setup>, name: string) => {
+  await actor.click(screen.getByRole('button', { name }));
 };
 
 describe('AddLibraryDialog', () => {
@@ -73,6 +84,7 @@ describe('AddLibraryDialog', () => {
       </QueryClientProvider>,
     );
 
+    await chooseType(actor, 'Movies');
     await actor.click(screen.getByRole('button', { name: 'Browse' }));
     await actor.click(await screen.findByRole('button', { name: '/media' }));
     await screen.findByText('This folder has no subfolders.');
@@ -88,39 +100,83 @@ describe('AddLibraryDialog', () => {
     expect(screen.queryByLabelText('Add a library')).not.toBeInTheDocument();
   });
 
-  it('defaults to a movies library', () => {
+  it('opens on every type of library, saying what each is for, and nothing to add yet', () => {
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
-    expect(screen.getByRole('button', { name: 'Movies' })).toHaveAttribute('aria-pressed', 'true');
+    const types = screen.getByRole('group', { name: 'Which type of library to add' });
+
+    for (const name of [
+      'Movies',
+      'Shows',
+      'Anime',
+      'Music',
+      'Books',
+      'Audiobooks',
+      'Manga',
+      'Custom',
+    ]) {
+      expect(screen.getByRole('button', { name })).toBeInTheDocument();
+    }
+
+    expect(types).toHaveTextContent('Albums and songs, read from their tags.');
+    expect(screen.queryByRole('button', { name: 'Add library' })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Name')).not.toBeInTheDocument();
   });
 
-  it('offers music, now that a music library is read from its tags', async () => {
+  it('names the library after the type chosen, until somebody names it themselves', async () => {
     const actor = userEvent.setup();
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
-    await actor.click(screen.getByRole('button', { name: 'Music' }));
+    await chooseType(actor, 'Music');
 
-    expect(screen.getByRole('button', { name: 'Music' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByLabelText('Name')).toHaveValue('Music');
+
+    await actor.click(screen.getByRole('button', { name: 'Back' }));
+    await chooseType(actor, 'Shows');
+
+    expect(screen.getByLabelText('Name')).toHaveValue('Shows');
+
+    await fillForm(actor);
+    await actor.click(screen.getByRole('button', { name: 'Back' }));
+    await chooseType(actor, 'Anime');
+
+    expect(screen.getByLabelText('Name')).toHaveValue('Films');
   });
 
-  it('switches kind on request', async () => {
+  it('offers nothing to add until the folder is given, and says so once it is left empty', async () => {
     const actor = userEvent.setup();
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
-    await actor.click(screen.getByRole('button', { name: 'Shows' }));
+    await chooseType(actor, 'Movies');
 
-    expect(screen.getByRole('button', { name: 'Shows' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: 'Movies' })).toHaveAttribute('aria-pressed', 'false');
-  });
+    expect(screen.getByRole('button', { name: 'Add library' })).toBeDisabled();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 
-  it('rejects an empty submission', async () => {
-    const actor = userEvent.setup();
-    render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
+    await actor.click(screen.getByLabelText('Path'));
+    await actor.tab();
 
-    await actor.click(screen.getByRole('button', { name: 'Add library' }));
+    expect(
+      await screen.findByText('Enter the path to this library on the server running Valence.'),
+    ).toBeInTheDocument();
 
-    expect(await screen.findAllByRole('alert')).toHaveLength(2);
+    await actor.type(screen.getByLabelText('Path'), '/media/films');
+
+    expect(screen.getByRole('button', { name: 'Add library' })).toBeEnabled();
     expect(createLibraryMock).not.toHaveBeenCalled();
+  });
+
+  it('does not flag the name a custom type starts without until it is left empty', async () => {
+    const actor = userEvent.setup();
+    render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
+
+    await chooseType(actor, 'Custom');
+
+    expect(screen.getByLabelText('Name')).toHaveValue('');
+    expect(screen.queryByText('Enter a name for this library.')).not.toBeInTheDocument();
+
+    await actor.tab();
+
+    expect(await screen.findByText('Enter a name for this library.')).toBeInTheDocument();
   });
 
   it('creates the library and reports it', async () => {
@@ -128,6 +184,7 @@ describe('AddLibraryDialog', () => {
     const actor = userEvent.setup();
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={onCreated} />);
 
+    await chooseType(actor, 'Movies');
     await fillForm(actor);
     await actor.click(screen.getByRole('button', { name: 'Add library' }));
 
@@ -146,7 +203,7 @@ describe('AddLibraryDialog', () => {
     const actor = userEvent.setup();
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
-    await actor.click(screen.getByRole('button', { name: 'Anime' }));
+    await chooseType(actor, 'Anime');
     await fillForm(actor);
     await actor.click(screen.getByRole('button', { name: 'Add library' }));
 
@@ -163,7 +220,7 @@ describe('AddLibraryDialog', () => {
     const actor = userEvent.setup();
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
-    await actor.click(screen.getByRole('button', { name: 'Manga' }));
+    await chooseType(actor, 'Manga');
     await fillForm(actor);
     await actor.click(screen.getByRole('button', { name: 'Add library' }));
 
@@ -181,9 +238,13 @@ describe('AddLibraryDialog', () => {
     const actor = userEvent.setup();
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
-    await actor.click(screen.getByRole('button', { name: 'Custom' }));
-    await actor.type(screen.getByLabelText('Type name'), '  Documentaries ');
-    await actor.click(screen.getByRole('button', { name: 'Based on movies' }));
+    await chooseType(actor, 'Custom');
+
+    expect(screen.getByLabelText('Name')).toHaveValue('');
+
+    await actor.type(screen.getByLabelText('Media type'), '  Documentaries ');
+    await actor.click(screen.getByRole('button', { name: 'Based on' }));
+    await actor.click(await screen.findByRole('menuitemradio', { name: 'Films' }));
     await fillForm(actor);
     await actor.click(screen.getByRole('button', { name: 'Add library' }));
 
@@ -197,22 +258,29 @@ describe('AddLibraryDialog', () => {
     });
   });
 
-  it('asks for a name for a custom type before adding it', async () => {
+  it('asks for a media type before a custom library can be added', async () => {
     const actor = userEvent.setup();
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
-    await actor.click(screen.getByRole('button', { name: 'Custom' }));
+    await chooseType(actor, 'Custom');
     await fillForm(actor);
-    await actor.click(screen.getByRole('button', { name: 'Add library' }));
 
-    expect(await screen.findByText('Choose a library type.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Add library' })).toBeDisabled();
+
+    await actor.click(screen.getByLabelText('Media type'));
+    await actor.tab();
+
+    expect(await screen.findByText('Enter a media type.')).toBeInTheDocument();
     expect(createLibraryMock).not.toHaveBeenCalled();
   });
 
-  it('offers no type name until the type is custom', () => {
+  it('offers no type name until the type is custom', async () => {
+    const actor = userEvent.setup();
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
 
-    expect(screen.queryByLabelText('Type name')).not.toBeInTheDocument();
+    await chooseType(actor, 'Shows');
+
+    expect(screen.queryByLabelText('Media type')).not.toBeInTheDocument();
   });
 
   it('shows the server error and keeps the dialog open', async () => {
@@ -221,6 +289,7 @@ describe('AddLibraryDialog', () => {
     const actor = userEvent.setup();
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={onCreated} />);
 
+    await chooseType(actor, 'Movies');
     await fillForm(actor);
     await actor.click(screen.getByRole('button', { name: 'Add library' }));
 
@@ -228,13 +297,27 @@ describe('AddLibraryDialog', () => {
     expect(onCreated).not.toHaveBeenCalled();
   });
 
-  it('resets the form on cancel', async () => {
+  it('closes from the cross, starting again from the types next time, with no cancel', async () => {
+    const onClose = vi.fn();
     const actor = userEvent.setup();
-    render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
+    render(<AddLibraryDialog isOpen onClose={onClose} onCreated={vi.fn()} />);
 
+    await chooseType(actor, 'Movies');
     await fillForm(actor);
-    await actor.click(screen.getByRole('button', { name: 'Cancel' }));
 
-    expect(screen.getByLabelText('Name')).toHaveValue('');
+    expect(screen.queryByRole('button', { name: 'Cancel' })).not.toBeInTheDocument();
+
+    await actor.click(screen.getByRole('button', { name: 'Close' }));
+
+    expect(onClose).toHaveBeenCalledOnce();
+    expect(screen.getByRole('group', { name: 'Which type of library to add' })).toBeInTheDocument();
+
+    await chooseType(actor, 'Movies');
+
+    expect(screen.getByLabelText('Path')).toHaveValue('');
+  });
+
+  it('sets a display name so devtools can identify it', () => {
+    expect(AddLibraryDialog.displayName).toBe('AddLibraryDialog');
   });
 });

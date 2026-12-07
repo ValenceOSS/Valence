@@ -105,6 +105,42 @@ describe('enrichMusicLibrary', () => {
     expect(found).toMatchObject({ pictures: 1, videos: 1 });
   });
 
+  it('looks for no covers or photographs for a library that keeps its own, but still for videos', async () => {
+    const store = aStore({
+      albumsToLookUp: vi.fn(() =>
+        Promise.resolve([
+          { id: 'a1', title: 'Arcadia', artistName: 'Sleep Token', musicbrainzId: 'r1' },
+        ]),
+      ),
+      artistsToLookUp: vi.fn(() =>
+        Promise.resolve([{ id: 'r1', name: 'Sleep Token', hasImage: false }]),
+      ),
+      songsBy: vi.fn(() => Promise.resolve([{ id: 't1', title: 'Caramel' }])),
+    });
+
+    const found = await enrichMusicLibrary({
+      libraryId: 'l1',
+      store,
+      web: aWeb((url) =>
+        url.includes('search.php')
+          ? SLEEP_TOKEN
+          : url.includes('mvid.php')
+            ? { mvids: [{ strTrack: 'Caramel', strMusicVid: 'https://youtu.be/abcdefghijk' }] }
+            : null,
+      ),
+      artwork,
+      audioDbKey: '123',
+      looksUpArtwork: false,
+    });
+
+    expect(store.albumsToLookUp).not.toHaveBeenCalled();
+    expect(store.markAlbumLookedUp).not.toHaveBeenCalled();
+    expect(store.setAlbumArtwork).not.toHaveBeenCalled();
+    expect(store.setArtistImage).not.toHaveBeenCalled();
+    expect(store.setVideo).toHaveBeenCalledWith('t1', 'abcdefghijk');
+    expect(found).toMatchObject({ covers: 0, pictures: 0, videos: 1 });
+  });
+
   it('keeps the photograph an artist already has', async () => {
     const store = aStore({
       artistsToLookUp: vi.fn(() =>

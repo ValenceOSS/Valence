@@ -16,6 +16,10 @@ import type { DashboardRegionProps } from './DashboardRegion.types';
  * @param actions - A control other than the usual single button, for a corner that needs more than
  *   one choice.
  * @param isFlush - Whether what it shows runs to the card's edges, for a table.
+ * @param fitsItsRow - Whether what it shows takes only the height its row is given by the regions
+ *   beside it and scrolls within that, rather than stretching the row to fit — a list as long as the
+ *   region next to it, rather than one that pushes the row taller each time it grows. Where regions
+ *   stack instead of standing side by side, it takes a height of its own.
  * @param children - What the region shows.
  * @param className - Anything extra the layout needs of it.
  */
@@ -27,6 +31,7 @@ const DashboardRegion = ({
   isActionBusy = false,
   actions,
   isFlush = false,
+  fitsItsRow = false,
   children,
   className,
 }: DashboardRegionProps) => (
@@ -51,7 +56,13 @@ const DashboardRegion = ({
             ),
           })}
   >
-    <div className="flex flex-1 flex-col">{children}</div>
+    {fitsItsRow ? (
+      <div className="relative flex min-h-60 flex-1 flex-col lg:min-h-0">
+        <div className="flex min-h-0 flex-1 flex-col lg:absolute lg:inset-0">{children}</div>
+      </div>
+    ) : (
+      <div className="flex flex-1 flex-col">{children}</div>
+    )}
   </PanelCard>
 );
 

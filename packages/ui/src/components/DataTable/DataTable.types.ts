@@ -33,6 +33,7 @@ type DataTableProps<Row extends RowData> = {
   height?: 'compact' | 'short' | 'fill' | 'parent' | 'fills';
   sorting?: DataTableSorting | null;
   onSortingChange?: (sorting: DataTableSorting | null) => void;
+  sortsHeldRows?: boolean;
   filters?: Readonly<Record<string, string>>;
   onFiltersChange?: (id: string, value: string | undefined) => void;
   className?: string;

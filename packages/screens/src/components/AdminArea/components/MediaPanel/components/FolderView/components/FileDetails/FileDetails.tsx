@@ -4,6 +4,7 @@ import {
   File as FileIcon,
   Folder as FolderIcon,
   FolderOpen as FolderOpenFilledIcon,
+  Link as LinkIcon,
 } from '@keyline-icons/react/fill';
 import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
@@ -14,6 +15,11 @@ import { OriginBadge } from '@ValenceScreens/components/AdminArea/components/Med
 import { FILE_STATUS_LOOKS } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/FILE_STATUS_LOOKS';
 import { reasonOfEntry } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/reasonOfEntry';
 import { ResizablePanel } from '@ValenceUI/ResizablePanel';
+import { InfoHeading } from '@ValenceUI/InfoHeading';
+import { Tooltip } from '@ValenceUI/Tooltip';
+import { BookFacts } from './components/BookFacts/BookFacts';
+import { FileStreams } from './components/FileStreams/FileStreams';
+import { TrackFacts } from './components/TrackFacts/TrackFacts';
 import { fileDetailsWidth } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/fileDetailsWidth';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
@@ -42,15 +48,25 @@ const sizeOf = (measure: FolderMeasure | undefined): string =>
  * The side of the file manager that says what is chosen in it: the folder open where nothing is,
  * with how much it takes on the disk and how many files and folders it holds all the way down; one
  * file or folder with everything known of it; or how many are chosen and how much they take
- * together.
+ * together. It is as tall as the list beside it and scrolls within that, rather than stretching the
+ * list to fit everything known of a file.
  *
+ * @param kind - The kind of library what is chosen is in, which decides what is said of a file:
+ *   its picture and sound in a library of video, the song in one of music, the book in one of books.
  * @param where - The folder open, what it is called and how many things are in it, or nothing.
  * @param selected - What is chosen.
  * @param shownPath - Writes a path as it is shown, from inside its library.
  * @param onClear - Chooses nothing.
  * @param onOpenTitle - Opens the title what is chosen belongs to, by its id in Media.
  */
-const FileDetails = ({ where, selected, shownPath, onClear, onOpenTitle }: FileDetailsProps) => {
+const FileDetails = ({
+  kind,
+  where,
+  selected,
+  shownPath,
+  onClear,
+  onOpenTitle,
+}: FileDetailsProps) => {
   const only = selected.length === 1 ? (selected[0] ?? null) : null;
   const reason = only === null ? null : reasonOfEntry(only);
   const measuredPath =
@@ -94,11 +110,21 @@ const FileDetails = ({ where, selected, shownPath, onClear, onOpenTitle }: FileD
             </span>
             <div className="flex min-w-0 flex-col gap-0.5">
               <h3 className="break-words text-sm font-medium text-text">{only.name}</h3>
-              <p className="break-all text-xs text-text-muted">{shownPath(only.path)}</p>
+              <p
+                title={shownPath(only.path)}
+                className="line-clamp-2 break-words text-xs text-text-muted"
+              >
+                {shownPath(only.path).split('/').slice(0, -1).join(' / ')}
+              </p>
             </div>
           </div>
 
-          <div className="flex flex-col">
+          <section className="flex flex-col">
+            <InfoHeading>
+              {only.isFolder
+                ? say('screens.observabilityPage.jobHistory.folder')
+                : say('desktop.main.theApplicationMenu.file')}
+            </InfoHeading>
             <InfoRow label={say('common.size')}>
               {only.isFolder
                 ? sizeOf(measured.data)
@@ -113,7 +139,12 @@ const FileDetails = ({ where, selected, shownPath, onClear, onOpenTitle }: FileD
               </InfoRow>
             ) : null}
             <InfoRow label={say('screens.adminArea.filesPanel.changed')}>
-              {only.modifiedAt === null ? '—' : new Date(only.modifiedAt).toLocaleString()}
+              {only.modifiedAt === null
+                ? '—'
+                : new Date(only.modifiedAt).toLocaleString(undefined, {
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                  })}
             </InfoRow>
             {only.status === null || only.status === undefined ? null : (
               <InfoRow label={say('common.status')}>
@@ -124,30 +155,46 @@ const FileDetails = ({ where, selected, shownPath, onClear, onOpenTitle }: FileD
             )}
             {only.origin === null || only.origin === undefined ? null : (
               <InfoRow label={say('screens.adminArea.folderView.from')}>
-                <OriginBadge origin={only.origin} />
+                <OriginBadge origin={{ ...only.origin, link: null }} />
               </InfoRow>
             )}
+            {only.origin?.link === 'linked' ? (
+              <InfoRow label={say('screens.adminArea.fileDetails.hardLink')}>
+                <Tooltip label={say('screens.adminArea.fileDetails.sharesItsSpaceWithAnotherCopy')}>
+                  <span
+                    tabIndex={0}
+                    className="inline-flex rounded-full outline-none focus-visible:focus-ring"
+                  >
+                    <Badge size="sm" tone="quiet" icon={LinkIcon}>
+                      {say('common.linkState.linked')}
+                    </Badge>
+                  </span>
+                </Tooltip>
+              </InfoRow>
+            ) : null}
             {only.title === null || only.title === undefined ? null : (
               <InfoRow label={say('common.title')}>
-                <span className="flex min-w-0 items-center gap-2">
-                  <span className="truncate">{only.title}</span>
-                  {only.titleId === null ||
-                  only.titleId === undefined ||
-                  onOpenTitle === undefined ? null : (
-                    <Button
-                      variant="ghost"
-                      size="xs"
-                      label={say('common.openTitle', { title: only.title })}
-                      onClick={() => {
-                        if (only.titleId !== null && only.titleId !== undefined) {
-                          onOpenTitle(only.titleId);
-                        }
-                      }}
-                    >
-                      {say('common.open')}
-                    </Button>
-                  )}
-                </span>
+                {only.titleId === null ||
+                only.titleId === undefined ||
+                onOpenTitle === undefined ? (
+                  <span title={only.title} className="block truncate">
+                    {only.title}
+                  </span>
+                ) : (
+                  <Button
+                    variant="link"
+                    size="none"
+                    label={say('common.openTitle', { title: only.title })}
+                    className="max-w-full min-w-0 justify-end"
+                    onClick={() => {
+                      if (only.titleId !== null && only.titleId !== undefined) {
+                        onOpenTitle(only.titleId);
+                      }
+                    }}
+                  >
+                    <span className="block min-w-0 truncate">{only.title}</span>
+                  </Button>
+                )}
               </InfoRow>
             )}
             {only.belongsTo === null || only.belongsTo === undefined ? null : (
@@ -155,7 +202,16 @@ const FileDetails = ({ where, selected, shownPath, onClear, onOpenTitle }: FileD
                 <span className="break-all">{only.belongsTo}</span>
               </InfoRow>
             )}
-          </div>
+          </section>
+
+          {only.bookId === null || only.bookId === undefined ? null : (
+            <BookFacts bookId={only.bookId} fileName={only.isFolder ? '' : only.name} />
+          )}
+          {only.isFolder || only.mediaId === null ? null : kind === 'music' ? (
+            <TrackFacts mediaId={only.mediaId} />
+          ) : kind === 'books' || kind === 'audiobooks' ? null : (
+            <FileStreams mediaId={only.mediaId} />
+          )}
 
           {reason === null ? null : (
             <InfoNote>
@@ -236,9 +292,12 @@ const FileDetails = ({ where, selected, shownPath, onClear, onOpenTitle }: FileD
       minWidth={fileDetailsWidth.narrowest}
       maxWidth={fileDetailsWidth.widest}
       onWidthChange={fileDetailsWidth.save}
+      canFold
       className="border-s border-[var(--surface-line)]"
     >
-      {details}
+      <div className="relative h-full">
+        <div className="absolute inset-0">{details}</div>
+      </div>
     </ResizablePanel>
   );
 };

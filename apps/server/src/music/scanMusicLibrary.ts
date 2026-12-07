@@ -1,3 +1,5 @@
+import { splitArtists } from './splitArtists';
+import type { ArtistSeparators } from '@ValenceContracts/schemas/ArtistSeparators';
 import type { UnreadableExplainer } from '@ValenceServer/library/unreadable/UnreadableExplainer';
 import { reasonOfAudioFailure } from '@ValenceServer/library/unreadable/reasonOfAudioFailure';
 import { reportUnreadablePaths } from '@ValenceServer/library/unreadable/reportUnreadablePaths';
@@ -117,6 +119,7 @@ type ScanMusicLibraryOptions = {
   artwork: MusicArtwork;
   force?: boolean;
   isPartial?: boolean;
+  splitsArtistsOn?: ArtistSeparators;
   onProblem?: (path: string, reason: Said) => void;
   onProgress?: (processed: number, total: number) => void;
   isCancelled?: () => boolean;
@@ -196,6 +199,7 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
     artwork,
     force = false,
     isPartial = false,
+    splitsArtistsOn = 'listed',
     onProblem,
     onProgress,
     isCancelled,
@@ -275,7 +279,14 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
       read = { tags: null, error: error instanceof Error ? error : new Error(String(error)) };
     }
 
-    const { tags } = read;
+    const tags =
+      read.tags === null || splitsArtistsOn === 'listed'
+        ? read.tags
+        : {
+            ...read.tags,
+            artists: splitArtists(read.tags.artists, splitsArtistsOn),
+            albumArtists: splitArtists(read.tags.albumArtists, splitsArtistsOn),
+          };
 
     if (tags === null) {
       failed += 1;

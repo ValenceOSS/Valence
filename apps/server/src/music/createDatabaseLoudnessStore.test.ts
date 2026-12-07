@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
-import { mediaItem, musicTrack } from '#dialect/Schema';
+import { library, mediaItem, musicTrack } from '#dialect/Schema';
 import { aHousehold } from '@ValenceServer/testing/aHousehold';
 import { aTrackRow } from '@ValenceServer/testing/aTrackRow';
 import { createDatabaseLoudnessStore } from './createDatabaseLoudnessStore';
@@ -60,6 +60,14 @@ describe('createDatabaseLoudnessStore', { timeout: STARTING_POSTGRES_MS }, () =>
       '/music/one.flac',
       '/music/two.flac',
     ]);
+  });
+
+  it('lists nothing from a library told not to measure its songs', async () => {
+    const { db, store } = await anAlbumOfTwo();
+
+    await db.update(library).set({ measuresLoudness: false }).where(eq(library.id, 'music'));
+
+    expect(await store.waiting()).toEqual([]);
   });
 
   it('keeps a measurement and stops listing the song', async () => {

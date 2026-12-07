@@ -172,6 +172,7 @@ const ProfilesPanel = () => {
       },
       {
         id: 'name',
+        meta: { fills: true },
         header: say('common.profile'),
         accessorFn: (profile) => profile.name,
         cell: ({ row }) => (
@@ -195,7 +196,7 @@ const ProfilesPanel = () => {
       },
       {
         id: 'upgrades',
-        meta: { hidesOnPhones: true },
+        meta: { hidesOnPhones: true, width: 'w-36 min-w-36' },
         header: say('common.upgrades'),
         accessorFn: (profile) => describeProfile(profile).upgrades,
         cell: ({ row }) => (
@@ -204,7 +205,7 @@ const ProfilesPanel = () => {
       },
       {
         id: 'askers',
-        meta: { hidesOnPhones: true },
+        meta: { hidesOnPhones: true, width: 'w-48 min-w-48' },
         header: say('common.whoCanUseIt'),
         accessorFn: (profile) => describeAskers(profile),
         cell: ({ row }) => (
@@ -213,7 +214,7 @@ const ProfilesPanel = () => {
       },
       {
         id: 'libraries',
-        meta: { hidesOnPhones: true },
+        meta: { hidesOnPhones: true, width: 'w-48 min-w-48' },
         header: say('common.usedFor'),
         accessorFn: (profile) => profile.libraryIds.length,
         cell: ({ row }) => (

@@ -284,6 +284,19 @@ fn language_of(stream: &FfprobeStream) -> Option<String> {
         .cloned()
 }
 
+/// How fast a stream's bits go, where the file says: ffprobe's own reading where it has one, and
+/// otherwise the statistics tag mkvmerge writes beside each Matroska track, which is the only place
+/// a Matroska file keeps it. The tag is `BPS`, or `BPS-eng` from older mkvmerge.
+fn stream_kbps(stream: &FfprobeStream) -> Option<u32> {
+    parse_kbps(stream.bit_rate.as_ref()).or_else(|| {
+        stream
+            .tags
+            .iter()
+            .find(|(key, _)| key.eq_ignore_ascii_case("BPS") || key.eq_ignore_ascii_case("BPS-eng"))
+            .and_then(|(_, value)| parse_kbps(Some(value)))
+    })
+}
+
 /// What a stream calls itself, if it says.
 fn title_of(stream: &FfprobeStream) -> Option<String> {
     stream
@@ -335,7 +348,7 @@ fn video_stream_of(output: &FfprobeOutput) -> Option<VideoStream> {
                 height: stream.height.unwrap_or_default(),
                 range: detected.range,
                 range_base: detected.base,
-                bitrate_kbps: parse_kbps(stream.bit_rate.as_ref()),
+                bitrate_kbps: stream_kbps(stream),
                 level: stream
                     .level
                     .filter(|level| *level > 0)
@@ -392,6 +405,7 @@ fn to_media_probe(output: &FfprobeOutput, path: &Path) -> MediaProbe {
             title: title_of(stream),
             is_default: is_default(stream),
             is_atmos: is_atmos(stream),
+            bitrate_kbps: stream_kbps(stream),
         })
         .collect();
 
@@ -705,6 +719,25 @@ mod tests {
 
         assert!(probe.audio_streams[0].is_atmos);
         assert_eq!(probe.audio_streams[0].language.as_deref(), Some("eng"));
+    }
+
+    #[test]
+    fn reads_a_tracks_bitrate_from_ffprobe_or_from_the_matroska_statistics_tag() {
+        let json = r#"{"streams": [
+            {"index": 0, "codec_type": "video", "codec_name": "hevc", "width": 3840, "height": 2160,
+             "tags": {"BPS": "38500000"}},
+            {"index": 1, "codec_type": "audio", "codec_name": "eac3", "channels": 6,
+             "bit_rate": "768000"},
+            {"index": 2, "codec_type": "audio", "codec_name": "aac", "channels": 2,
+             "tags": {"BPS-eng": "192000"}},
+            {"index": 3, "codec_type": "audio", "codec_name": "opus", "channels": 2}
+        ], "format": {"format_name": "matroska,webm", "duration": "60"}}"#;
+        let probe = parse_ffprobe_output(json, Path::new("/media/film.mkv")).expect("parses");
+
+        assert_eq!(probe.video.expect("has video").bitrate_kbps, Some(38500));
+        assert_eq!(probe.audio_streams[0].bitrate_kbps, Some(768));
+        assert_eq!(probe.audio_streams[1].bitrate_kbps, Some(192));
+        assert_eq!(probe.audio_streams[2].bitrate_kbps, None);
     }
 
     #[test]

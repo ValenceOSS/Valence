@@ -143,6 +143,9 @@ const HEIGHT_CLASSES = {
  *   Wherever it scrolls, an edge with more beyond it fades, the top one below the header row.
  * @param sorting - How the rows are sorted, where the caller sorts them itself, such as on a server.
  * @param onSortingChange - Told how to sort them instead, which makes the sorting the caller's.
+ * @param sortsHeldRows - With `onSortingChange`, whether the table still sorts the rows it holds
+ *   itself, the caller only keeping which way they are sorted — so a list it remembers per place
+ *   comes back sorted the way it was left, without the caller sorting anything.
  * @param filters - What each column is filtered to, where the caller filters the rows itself.
  * @param onFiltersChange - Told what a column is filtered to now, which makes filtering the caller's.
  * @param className - Extra classes for the caller's own layout.
@@ -171,6 +174,7 @@ const DataTable = <Row extends RowData>({
   height = 'compact',
   sorting: givenSorting,
   onSortingChange,
+  sortsHeldRows = false,
   filters: givenFilters,
   onFiltersChange,
   className,
@@ -299,7 +303,7 @@ const DataTable = <Row extends RowData>({
     enableSorting: !isReordering,
     columns,
     manualPagination: totalRows !== undefined || onReachEnd !== undefined,
-    manualSorting: onSortingChange !== undefined,
+    manualSorting: onSortingChange !== undefined && !sortsHeldRows,
     manualFiltering: onFiltersChange !== undefined,
     ...(getRowId === undefined ? {} : { getRowId }),
     ...(getSubRows === undefined ? {} : { getSubRows }),
@@ -456,6 +460,7 @@ const DataTable = <Row extends RowData>({
                         header.column.columnDef.meta?.showsOnlyWhenWide === true
                           ? 'max-xl:hidden'
                           : '',
+                        header.column.columnDef.meta?.width ?? '',
                       )}
                     >
                       <div className="flex items-center gap-1">

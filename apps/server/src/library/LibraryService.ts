@@ -1,3 +1,4 @@
+import type { ArtistSeparators } from '@ValenceContracts/schemas/ArtistSeparators';
 import type { Occasion } from '@ValenceContracts/constants/OCCASIONS';
 import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
 import type { WordRule } from '@ValenceContracts/schemas/WordRule';
@@ -118,6 +119,9 @@ type UpdateLibraryInput = {
   metadataLanguage?: string | null;
   usesOriginalTitle?: boolean;
   writesNfo?: boolean;
+  looksUpArtwork?: boolean;
+  splitsArtistsOn?: ArtistSeparators;
+  measuresLoudness?: boolean;
   higherProfileAsks?: HigherProfileAsks;
   fulfilment?: Fulfilment | null;
 };
