@@ -87,6 +87,18 @@ const draw = () => {
 };
 
 describe('DiscoverShelves', () => {
+  it('lets the screen go where the shelves could not be read, whatever else is still coming', async () => {
+    holdTheScreen.mockClear();
+    fetchDiscover.mockReset().mockRejectedValue(new Error('down'));
+    fetchMediaRequests.mockImplementationOnce(() => new Promise(() => {}));
+
+    draw();
+
+    await waitFor(() => {
+      expect(holdTheScreen).toHaveBeenLastCalledWith(false);
+    });
+  });
+
   it('holds the screen until the shelves and what is on its way are both in', async () => {
     let answer: (requests: []) => void = () => undefined;
 

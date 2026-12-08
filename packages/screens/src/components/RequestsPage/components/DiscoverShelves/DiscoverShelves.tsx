@@ -50,7 +50,8 @@ const STUDIOS_AFTER = 1;
  *
  * It holds the screen until the shelves, what is on its way and what the hero says of its titles
  * are all in, asking for them together, so the page arrives whole rather than with a row dropping
- * in after it.
+ * in after it. Where the shelves could not be read it lets the screen go at once, so the way to ask
+ * again is not hidden behind it.
  *
  * @param onAsk - Called with the title to open, as its address names it.
  * @param onBrowse - Called with the whole list to show.
@@ -71,7 +72,8 @@ const DiscoverShelves = ({
     queries: heroTitles.map((title) => requestsQueries.askable(title.kind, title.id)),
   });
   const isReading =
-    discovered.isLoading || onItsWay.isLoading || described.some((one) => one.isLoading);
+    !discovered.isError &&
+    (discovered.isLoading || onItsWay.isLoading || described.some((one) => one.isLoading));
   const { holdTheScreen } = useShell();
   const holds = useRef(holdTheScreen);
 
