@@ -733,6 +733,53 @@ describe('LibraryBrowser', () => {
       expect(screen.getByRole('region', { name: 'Recently added' })).toBeInTheDocument();
     });
 
+    it('keeps the page up while a new first title is read for the hero after it has arrived', async () => {
+      /**
+       * Reads the library again once told to, as an update to it does.
+       */
+      const ReadsTheLibraryAgain = ({ isTold }: { isTold: boolean }) => {
+        const cache = useQueryClient();
+
+        useEffect(() => {
+          if (isTold) {
+            void cache.invalidateQueries({ queryKey: libraryQueries.key });
+          }
+        }, [cache, isTold]);
+
+        return null;
+      };
+      const arrivedLater = { ...arrival, id: 'arrived-later', title: 'Arrived later' };
+
+      const { rerender } = draw(
+        <>
+          <ReadsTheLibraryAgain isTold={false} />
+          <LibraryBrowser hasHero onPlay={vi.fn()} onReading={vi.fn()} />
+        </>,
+      );
+
+      expect(await screen.findByRole('region', { name: 'Featured' })).toBeInTheDocument();
+
+      fetchItemsMock.mockResolvedValue({ items: [arrivedLater], total: 1 });
+      fetchDetailMock.mockImplementation((id: string) =>
+        id === arrivedLater.id ? new Promise(() => {}) : Promise.resolve(null),
+      );
+
+      rerender(
+        inShell(
+          <>
+            <ReadsTheLibraryAgain isTold />
+            <LibraryBrowser hasHero onPlay={vi.fn()} onReading={vi.fn()} />
+          </>,
+        ),
+      );
+
+      await waitFor(() => {
+        expect(fetchDetailMock).toHaveBeenCalledWith(arrivedLater.id);
+      });
+
+      expect(screen.getByRole('region', { name: 'Featured' })).toBeInTheDocument();
+    });
+
     it('says which item it is showing, so the page can be lit by it', async () => {
       const onFeatureChange = vi.fn();
 

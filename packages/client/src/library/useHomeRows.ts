@@ -231,7 +231,8 @@ const keptSteady = (before: Rail[], now: Rail[]): Rail[] => {
  * decade or angle with too little in it to make a row is passed over and the next asked for in its
  * place, and the page never stops short because the last few questions came back empty.
  *
- * @param viewerId - Whose front page it is, whose favourites and ratings decide what is offered.
+ * @param viewerId - Whose front page it is, whose favourites and ratings decide what is offered, or
+ *   null while that is not yet known, which waits to read them.
  * @param watchable - The libraries holding something to watch.
  * @param progress - How far through each thing this viewer is.
  * @param isActive - Whether the rows are wanted at all, which they are not while somebody searches.
@@ -240,7 +241,7 @@ const keptSteady = (before: Rail[], now: Rail[]): Rail[] => {
  *   to ask for and whether some are being asked for now; and how to ask for the next few.
  */
 const useHomeRows = (
-  viewerId: string,
+  viewerId: string | null,
   watchable: readonly string[],
   progress: Map<string, WatchProgress>,
   isActive: boolean,

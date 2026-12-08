@@ -83,6 +83,8 @@ const LISTENING_COMES_AFTER = 2;
  *
  * It reads until the first of the rows, Coming up, and what the hero says of its first title are
  * all in, so the page arrives whole rather than with a row or a paragraph dropping in after it.
+ * Once it has arrived, a new first title for the hero is read behind the page rather than taking
+ * the page away while it is.
  *
  * @param search - What is in the search box.
  * @param onPlay - Told to open the page about something.
@@ -165,7 +167,7 @@ const LibraryBrowser = ({
 
   const whoIsWatching = useQuery(profileQueries.watching());
   const home = useHomeRows(
-    whoIsWatching.data?.id ?? user.id,
+    whoIsWatching.isPending ? null : (whoIsWatching.data?.id ?? user.id),
     watchable,
     progress,
     isHome && !whoIsWatching.isPending,
@@ -317,15 +319,20 @@ const LibraryBrowser = ({
     enabled: isHome && onShow !== undefined,
   });
 
+  const [hasArrived, setHasArrived] = useState(false);
+  const isHeroReading = !hasArrived && (firstFilm.isLoading || firstShow.isLoading);
   const isReading =
     askedFor.isPending ||
     page.isLoading ||
     (isHome && whoIsWatching.isPending) ||
     home.isReading ||
     (hasHero && watchable.length > 0 && sample.isPending) ||
-    firstFilm.isLoading ||
-    firstShow.isLoading ||
+    isHeroReading ||
     comingUp.isLoading;
+
+  if (!hasArrived && !isReading) {
+    setHasArrived(true);
+  }
 
   const tellTheScreen = useRef(onReading);
 

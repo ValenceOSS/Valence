@@ -19,6 +19,10 @@ describe('cacheControlOf', () => {
     expect(cacheControlOf('/library/films', 'text/html; charset=utf-8')).toBe('no-cache');
   });
 
+  it('has the page asked for again where it was sent in place of a missing hashed file', () => {
+    expect(cacheControlOf('/assets/missing', 'text/html; charset=utf-8')).toBe('no-cache');
+  });
+
   it('leaves anything else to the browser', () => {
     expect(cacheControlOf('/icon.png', 'image/png')).toBeNull();
     expect(cacheControlOf('/robots.txt', null)).toBeNull();

@@ -88,9 +88,9 @@ const createApp = (options: CreateAppOptions) => {
   const app = new OpenAPIHono();
   const context = createAppContext(options);
 
-  serveEveryRequest(app, context);
   app.use('/api/*', compressTheAnswers());
   app.use('/api/*', answerOnlyWhatChanged());
+  serveEveryRequest(app, context);
   countWhatIsStreamed(app, options.streamMeter);
   serveAbout(app, context);
   serveStrings(app, context);
