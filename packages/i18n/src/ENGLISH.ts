@@ -8115,6 +8115,8 @@ const ENGLISH = {
     'Signs in and checks its version.',
   'screens.downloadsPanel.downloadClientsTable.noDownloadClientsYetAddQBittorrent':
     'No download clients yet. Add qBittorrent or Transmission for torrents, or SABnzbd or NZBGet for Usenet, so Valence can send releases to them.',
+  'screens.downloadsPanel.downloadClientsTable.testName': 'Test {name}',
+  'screens.downloadsPanel.downloadClientsTable.whyNameIsOffline': 'Why {name} is offline',
   'screens.downloadsPanel.downloadQueueTable.againBesideWhatWasFiledBefore':
     'Again, beside what was filed before.',
   'screens.downloadsPanel.downloadQueueTable.chooseEveryDownload': 'Select every download',

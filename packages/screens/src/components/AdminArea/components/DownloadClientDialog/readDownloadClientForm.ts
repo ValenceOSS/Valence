@@ -6,7 +6,7 @@ import type {
   DownloadClientPlugin,
 } from '@ValenceContracts/schemas/DownloadClient';
 import type { PluginContributions } from '@ValenceContracts/schemas/Plugin';
-import { say } from '@ValenceI18n/say';
+import { DOWNLOAD_CLIENT_LOOKS } from '@ValenceScreens/components/AdminArea/DOWNLOAD_CLIENT_LOOKS';
 
 type DownloadClientForm = {
   kind: DownloadClientKind;
@@ -26,25 +26,17 @@ type DownloadClientForm = {
 const CLIENT_KINDS = [
   {
     id: 'qbittorrent',
-    label: say('screens.downloadClientDialog.readDownloadClientForm.qBittorrent'),
+    label: DOWNLOAD_CLIENT_LOOKS.qbittorrent.label,
     address: 'http://qbittorrent:8080',
   },
-  { id: 'transmission', label: say('common.transmission'), address: 'http://transmission:9091' },
   {
-    id: 'sabnzbd',
-    label: say('screens.downloadClientDialog.readDownloadClientForm.sABnzbd'),
-    address: 'http://sabnzbd:8080',
+    id: 'transmission',
+    label: DOWNLOAD_CLIENT_LOOKS.transmission.label,
+    address: 'http://transmission:9091',
   },
-  {
-    id: 'nzbget',
-    label: say('screens.downloadClientDialog.readDownloadClientForm.nZBGet'),
-    address: 'http://nzbget:6789',
-  },
-  {
-    id: 'direct',
-    label: say('screens.downloadClientDialog.readDownloadClientForm.directDownloads'),
-    address: '',
-  },
+  { id: 'sabnzbd', label: DOWNLOAD_CLIENT_LOOKS.sabnzbd.label, address: 'http://sabnzbd:8080' },
+  { id: 'nzbget', label: DOWNLOAD_CLIENT_LOOKS.nzbget.label, address: 'http://nzbget:6789' },
+  { id: 'direct', label: DOWNLOAD_CLIENT_LOOKS.direct.label, address: '' },
 ] as const satisfies readonly { id: DownloadClientKind; label: string; address: string }[];
 
 type OfferedClient = PluginContributions['downloadClients'][number];

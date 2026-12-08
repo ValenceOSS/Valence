@@ -90,7 +90,9 @@ describe('DownloadClientsTable', () => {
     expect(within(rowOf('Usenet')).getByText('SABnzbd')).toBeInTheDocument();
   });
 
-  it('says why a client could not be reached, and shows no speed for it', () => {
+  it('says why a client could not be reached a press away, and shows no speed for it', async () => {
+    const user = userEvent.setup();
+
     show([
       {
         ...READING,
@@ -102,8 +104,33 @@ describe('DownloadClientsTable', () => {
 
     const seedbox = within(rowOf('Seedbox'));
 
-    expect(seedbox.getByText('Couldn’t connect to Seedbox')).toBeInTheDocument();
+    expect(seedbox.queryByText('Couldn’t connect to Seedbox')).not.toBeInTheDocument();
     expect(seedbox.getByText('—')).toBeInTheDocument();
+
+    await user.click(seedbox.getByRole('button', { name: 'Why Seedbox is offline' }));
+
+    expect(await screen.findByText('Couldn’t connect to Seedbox')).toBeInTheDocument();
+  });
+
+  it('says what kind each client is beside its name', () => {
+    show();
+
+    expect(within(rowOf('Seedbox')).getByText('qBittorrent')).toHaveClass('sr-only');
+  });
+
+  it('tests a client from the button on its row', async () => {
+    const user = userEvent.setup();
+    const handlers = show();
+
+    await user.click(screen.getByRole('button', { name: 'Test Seedbox' }));
+
+    expect(handlers.onTest).toHaveBeenCalledWith(QBITTORRENT);
+  });
+
+  it('lets nothing else be tested while one is', () => {
+    show([READING], QBITTORRENT.id);
+
+    expect(screen.getByRole('button', { name: 'Test Seedbox' })).toBeDisabled();
   });
 
   it('shows a dash where a client answers but says nothing of its speed', () => {

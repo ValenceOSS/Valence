@@ -3,7 +3,7 @@ import { notify } from '@ValenceUI/notify';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Plug as PlugIcon, X as XIcon } from '@keyline-icons/react/fill';
+import { X as XIcon } from '@keyline-icons/react/fill';
 import { pluginQueries } from '@ValenceClient/query/pluginQueries';
 import { useZodForm } from '@ValenceClient/forms/useZodForm';
 import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
@@ -34,7 +34,8 @@ import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo'
 import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
 import { TryItButton } from '@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton';
 import { downloadClientFormSchema } from './downloadClientFormSchema';
-import { CLIENT_KIND_LOOKS } from './CLIENT_KIND_LOOKS';
+import { CLIENT_KIND_ABOUT } from './CLIENT_KIND_ABOUT';
+import { DOWNLOAD_CLIENT_LOOKS } from '@ValenceScreens/components/AdminArea/DOWNLOAD_CLIENT_LOOKS';
 import { DOWNLOAD_CLIENT_TABS } from './DOWNLOAD_CLIENT_TABS';
 import { tabWithProblem } from './tabWithProblem';
 import {
@@ -84,9 +85,9 @@ const choicesOf = (offered: readonly OfferedClient[]): ClientChoice[] => [
   ...CLIENT_KINDS.map((kind) => ({
     key: kind.id,
     label: kind.label,
-    about: CLIENT_KIND_LOOKS[kind.id].about,
-    icon: CLIENT_KIND_LOOKS[kind.id].icon,
-    colour: CLIENT_KIND_LOOKS[kind.id].colour,
+    about: CLIENT_KIND_ABOUT[kind.id],
+    icon: DOWNLOAD_CLIENT_LOOKS[kind.id].icon,
+    colour: DOWNLOAD_CLIENT_LOOKS[kind.id].colour,
     choose: (form: DownloadClientForm, all: readonly OfferedClient[]) =>
       choosingKind(form, kind.id, all),
   })),
@@ -99,8 +100,8 @@ const choicesOf = (offered: readonly OfferedClient[]): ClientChoice[] => [
       about: say('screens.adminArea.downloadClientDialog.aboutPluginClient', {
         plugin: one.pluginName,
       }),
-      icon: PlugIcon,
-      colour: null,
+      icon: DOWNLOAD_CLIENT_LOOKS.plugin.icon,
+      colour: DOWNLOAD_CLIENT_LOOKS.plugin.colour,
       choose: (form: DownloadClientForm, all: readonly OfferedClient[]) => {
         const asPlugin = { ...form, ...choosingKind(form, 'plugin', all) };
 
