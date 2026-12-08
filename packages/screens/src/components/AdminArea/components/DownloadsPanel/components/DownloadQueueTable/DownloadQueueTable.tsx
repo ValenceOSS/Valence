@@ -166,6 +166,7 @@ const DownloadQueueTable = ({
         accessorFn: (download) => download.title,
         filterFn: (row, _columnId, filterValue) => row.original.libraryKind === filterValue,
         meta: {
+          fills: true,
           filterLabel: say('screens.downloadsPanel.downloadQueueTable.filterByType'),
           filterOptions: LIBRARY_KINDS.filter((kind) =>
             downloads.some((download) => download.libraryKind === kind),
@@ -175,7 +176,7 @@ const DownloadQueueTable = ({
           const look = LIBRARY_KIND_NAMES[row.original.libraryKind];
 
           return (
-            <span className="flex max-w-[22rem] min-w-0 items-center gap-3">
+            <span className="flex min-w-0 items-center gap-3">
               <IconTile of={look.icon} colour={look.colour} />
               <span className="flex min-w-0 flex-col gap-0.5">
                 <Tooltip label={row.original.title}>
