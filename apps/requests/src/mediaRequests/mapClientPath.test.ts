@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mapClientPath } from './mapClientPath';
 
 const MAPPED = { remotePath: '/downloads', localPath: '/Users/marques/Downloads/Valence' };
@@ -53,6 +53,24 @@ describe('mapClientPath', () => {
         localPath: '/media',
       }),
     ).toBe('/media/Film.mkv');
+  });
+
+  it('matches the case of a Windows folder the same whatever language the server runs in', () => {
+    const turkish = vi.spyOn(String.prototype, 'localeCompare').mockImplementation(function (
+      this: string,
+      other: string,
+    ) {
+      return this === other ? 0 : 1;
+    });
+
+    expect(
+      mapClientPath('c:\\films\\Film.mkv', { remotePath: 'C:\\FILMS', localPath: '/films' }),
+    ).toBe('/films/Film.mkv');
+    expect(
+      mapClientPath('C:\\Fílms\\Film.mkv', { remotePath: 'C:\\Films', localPath: '/films' }),
+    ).toBe('C:\\Fílms\\Film.mkv');
+
+    turkish.mockRestore();
   });
 
   it('leaves a Windows path alone that is outside the client’s folder', () => {
