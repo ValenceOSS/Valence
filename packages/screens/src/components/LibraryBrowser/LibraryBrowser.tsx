@@ -34,6 +34,7 @@ import { useHomeRows } from '@ValenceClient/library/useHomeRows';
 import { useDismissWithUndo } from '@ValenceScreens/library/useDismissWithUndo';
 import { useShell } from '@ValenceClient/shell/useShell';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { isOnItsFirstTry } from '@ValenceClient/query/isOnItsFirstTry';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { LibraryKind, MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { LibraryBrowserProps } from './LibraryBrowser.types';
@@ -83,8 +84,10 @@ const LISTENING_COMES_AFTER = 2;
  *
  * It reads until the first of the rows, Coming up, and what the hero says of its first title are
  * all in, so the page arrives whole rather than with a row or a paragraph dropping in after it.
- * Once it has arrived, a new first title for the hero is read behind the page rather than taking
- * the page away while it is.
+ * Once it has arrived, what it waited for is read again behind the page, a new first title for the
+ * hero or Coming up asked again after failing, rather than taking the page away while it is; and
+ * it waits only for each one's first try, so one that fails shows the page rather than holding it
+ * through every retry.
  *
  * @param search - What is in the search box.
  * @param onPlay - Told to open the page about something.
@@ -165,12 +168,14 @@ const LibraryBrowser = ({
   const progress = useMemo(() => byMediaId(watched.data ?? []), [watched.data]);
   const queryClient = useQueryClient();
 
+  const [hasArrived, setHasArrived] = useState(false);
   const whoIsWatching = useQuery(profileQueries.watching());
+  const isProfileAwaited = !hasArrived && isOnItsFirstTry(whoIsWatching);
   const home = useHomeRows(
-    whoIsWatching.isPending ? null : (whoIsWatching.data?.id ?? user.id),
+    isProfileAwaited ? null : (whoIsWatching.data?.id ?? user.id),
     watchable,
     progress,
-    isHome && !whoIsWatching.isPending,
+    isHome && !isProfileAwaited,
     !watched.isLoading,
   );
   const dismiss = useDismissWithUndo();
@@ -319,16 +324,16 @@ const LibraryBrowser = ({
     enabled: isHome && onShow !== undefined,
   });
 
-  const [hasArrived, setHasArrived] = useState(false);
-  const isHeroReading = !hasArrived && (firstFilm.isLoading || firstShow.isLoading);
+  const isWaitingToArrive =
+    !hasArrived &&
+    (isOnItsFirstTry(firstFilm) || isOnItsFirstTry(firstShow) || isOnItsFirstTry(comingUp));
   const isReading =
     askedFor.isPending ||
     page.isLoading ||
-    (isHome && whoIsWatching.isPending) ||
+    (isHome && isProfileAwaited) ||
     home.isReading ||
     (hasHero && watchable.length > 0 && sample.isPending) ||
-    isHeroReading ||
-    comingUp.isLoading;
+    isWaitingToArrive;
 
   if (!hasArrived && !isReading) {
     setHasArrived(true);

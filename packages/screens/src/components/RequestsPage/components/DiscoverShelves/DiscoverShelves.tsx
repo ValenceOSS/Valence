@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef } from 'react';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { useShell } from '@ValenceClient/shell/useShell';
+import { isOnItsFirstTry } from '@ValenceClient/query/isOnItsFirstTry';
 import { DiscoverHero } from '@ValenceScreens/components/RequestsPage/components/DiscoverHero/DiscoverHero';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { Spinner } from '@ValenceUI/Spinner';
@@ -73,7 +74,7 @@ const DiscoverShelves = ({
   });
   const isReading =
     !discovered.isError &&
-    (discovered.isLoading || onItsWay.isLoading || described.some((one) => one.isLoading));
+    (isOnItsFirstTry(discovered) || isOnItsFirstTry(onItsWay) || described.some(isOnItsFirstTry));
   const { holdTheScreen } = useShell();
   const holds = useRef(holdTheScreen);
 

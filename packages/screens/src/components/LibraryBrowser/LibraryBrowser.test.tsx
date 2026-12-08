@@ -913,6 +913,22 @@ describe('LibraryBrowser', () => {
     });
   });
 
+  it('shows the page where Coming up fails, and leaves asking again to it rather than going round', async () => {
+    fetchComingUpMock.mockRejectedValue(new Error('down'));
+
+    draw(<LibraryBrowser onPlay={vi.fn()} onShow={vi.fn()} onReading={vi.fn()} />);
+
+    expect(await screen.findByRole('region', { name: 'Recently added' })).toBeInTheDocument();
+
+    await act(async () => {
+      await new Promise((settle) => setTimeout(settle, 300));
+    });
+
+    expect(screen.getByRole('region', { name: 'Recently added' })).toBeInTheDocument();
+    expect(fetchComingUpMock.mock.calls.length).toBeLessThan(5);
+    fetchComingUpMock.mockReset().mockResolvedValue([]);
+  });
+
   it('reads until what the hero says of its first title is in', async () => {
     const onReading = vi.fn();
     let answer: (detail: null) => void = () => undefined;

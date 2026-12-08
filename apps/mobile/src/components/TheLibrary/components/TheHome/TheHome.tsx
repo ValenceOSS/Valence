@@ -16,6 +16,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { isOnItsFirstTry } from '@ValenceClient/query/isOnItsFirstTry';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { howToFillIt } from '@ValenceClient/library/howToFillIt';
@@ -117,7 +118,7 @@ const TheHomePage = ({
   const comingUp = useQuery(libraryQueries.comingUp());
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = comingUp.data ?? NOTHING_COMING;
-  const isReading = home.isReading || comingUp.isLoading;
+  const isReading = home.isReading || isOnItsFirstTry(comingUp);
   const sayReady = useContext(THE_FIRST_SCREEN_IS_READY);
   const wasScrolled = useRef<boolean | null>(null);
   const heroEnds = useRef<number | null>(null);
