@@ -3363,8 +3363,8 @@ const createDatabaseLibraryService = ({
           }),
         );
       };
-      const bookPaths = [...new Set([...files, ...folders, ...files.map((file) => dirname(file))])];
-      const [items, parts, shows, leftOut, issues, films, books] = await Promise.all([
+      const bookPaths = [...new Set([...files, ...folders])];
+      const [items, parts, shows, leftOut, issues, films, books, chapters] = await Promise.all([
         files.length === 0
           ? []
           : db
@@ -3411,6 +3411,13 @@ const createDatabaseLibraryService = ({
               .select({ id: book.id, title: book.title, path: book.path })
               .from(book)
               .where(and(eq(book.libraryId, libraryId), inArray(book.path, bookPaths))),
+        files.length === 0
+          ? []
+          : db
+              .select({ id: book.id, title: book.title, path: bookChapter.path })
+              .from(bookChapter)
+              .innerJoin(book, eq(book.id, bookChapter.bookId))
+              .where(and(eq(book.libraryId, libraryId), inArray(bookChapter.path, [...files]))),
       ]);
 
       return {
@@ -3436,7 +3443,9 @@ const createDatabaseLibraryService = ({
           }),
         ),
         films,
-        books: Object.fromEntries(books.map((one) => [one.path, { id: one.id, title: one.title }])),
+        books: Object.fromEntries(
+          [...books, ...chapters].map((one) => [one.path, { id: one.id, title: one.title }]),
+        ),
         leftOut: leftOut.map((one) => ({ path: one.path, isFolder: one.isFolder })),
         issues: Object.fromEntries(
           issues.flatMap((one) => {

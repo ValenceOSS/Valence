@@ -39,6 +39,8 @@ const removeByPaths = vi.fn<(libraryId: string, paths: string[]) => Promise<numb
 
 const markScanned = vi.fn<(libraryId: string) => Promise<void>>();
 
+const regroup = vi.fn<BookStore['regroup']>();
+
 const store = (): BookStore => ({
   listStored: () => Promise.resolve(held),
   upsertBook: (row) => {
@@ -52,6 +54,7 @@ const store = (): BookStore => ({
     return Promise.resolve();
   },
   removeByPaths,
+  regroup,
   markScanned,
 });
 
@@ -106,6 +109,7 @@ beforeEach(() => {
   removeByPaths.mockReset().mockResolvedValue(0);
   vi.mocked(openAudiobook).mockReset().mockResolvedValue(aTrack(600, null));
   markScanned.mockReset().mockResolvedValue(undefined);
+  regroup.mockReset().mockResolvedValue(undefined);
 });
 
 const scan = async (paths: string[], force = false) =>
@@ -133,6 +137,16 @@ describe('bookPathFor', () => {
 
   it('makes a loose file its own book, since it has no folder to belong to', () => {
     expect(bookPathFor('/library', '/library/One Shot.cbz')).toBe('/library/One Shot.cbz');
+  });
+
+  it('makes a disc folder part of the book in the folder above it', () => {
+    expect(bookPathFor('/library', '/library/Author/Title/CD2/01.mp3')).toBe(
+      '/library/Author/Title',
+    );
+  });
+
+  it('keeps a disc folder at the top of the library as a book of its own', () => {
+    expect(bookPathFor('/library', '/library/CD1/01.mp3')).toBe('/library/CD1');
   });
 });
 
@@ -251,6 +265,149 @@ describe('scanBookLibrary', () => {
 
     expect(result.added).toBe(0);
     expect(result.updated).toBe(0);
+    expect(chapters).toHaveLength(0);
+  });
+
+  it('moves the files of a book read as one book per disc into the book they belong to', async () => {
+    const book = join(where, 'Frank Herbert', 'Dune');
+    const first = join(book, 'CD1', '01.mp3');
+    const second = join(book, 'CD2', '01.mp3');
+    held = [
+      { path: first, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD1') },
+      { path: second, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD2') },
+    ];
+
+    await scan([first, second]);
+
+    expect(regroup.mock.calls).toEqual([
+      ['a-library', { path: first, from: join(book, 'CD1'), to: book }],
+      ['a-library', { path: second, from: join(book, 'CD2'), to: book }],
+    ]);
+    expect(removeByPaths).not.toHaveBeenCalled();
+    expect(books.map((one) => one.path)).toEqual([book]);
+    expect(chapters.map((chapter) => chapter.number)).toEqual([1001, 2001]);
+  });
+
+  it('moves the first disc into the book first, whatever order the files are listed in', async () => {
+    const book = join(where, 'Frank Herbert', 'Dune');
+    const first = join(book, 'CD1', '01.mp3');
+    const second = join(book, 'CD2', '01.mp3');
+    const added = join(book, 'CD10', '01.mp3');
+    held = [
+      { path: first, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD1') },
+      { path: second, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD2') },
+    ];
+
+    await scan([added, second, first]);
+
+    expect(regroup.mock.calls.map(([, move]) => move.path)).toEqual([first, second]);
+    expect(chapters.map((chapter) => chapter.number)).toEqual([1001, 2001, 10_001]);
+  });
+
+  it('moves the first disc into the book first, however its discs are named', async () => {
+    const book = join(where, 'Frank Herbert', 'Dune');
+    const first = join(book, 'Disc 1', '01.mp3');
+    const second = join(book, 'CD2', '01.mp3');
+    held = [
+      { path: first, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'Disc 1') },
+      { path: second, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD2') },
+    ];
+
+    await scan([second, first]);
+
+    expect(regroup.mock.calls.map(([, move]) => move.path)).toEqual([first, second]);
+  });
+
+  it('keeps the first disc’s book when only a later disc is read again', async () => {
+    const book = join(where, 'Frank Herbert', 'Dune');
+    const first = join(book, 'CD1', '01.mp3');
+    const second = join(book, 'CD2', '01.mp3');
+    held = [
+      { path: first, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD1') },
+      { path: second, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD2') },
+    ];
+
+    await scanBookLibrary({
+      libraryId: 'a-library',
+      root: where,
+      within: join(book, 'CD2'),
+      files: { listFiles: () => Promise.resolve({ files: listing([second]), unreadable: [] }) },
+      store: store(),
+    });
+
+    expect(regroup.mock.calls.map(([, move]) => move)).toEqual([
+      { path: first, from: join(book, 'CD1'), to: book },
+      { path: second, from: join(book, 'CD2'), to: book },
+    ]);
+  });
+
+  it('keeps the book of the first disc still there, passing over one whose files have gone', async () => {
+    const book = join(where, 'Frank Herbert', 'Dune');
+    const first = join(book, 'CD1', '01.mp3');
+    const second = join(book, 'CD2', '01.mp3');
+    held = [
+      {
+        path: first,
+        sizeBytes: 10,
+        modifiedAtMs: 100,
+        bookPath: join(book, 'CD1'),
+        missingSince: new Date('2026-12-01T00:00:00Z'),
+      },
+      { path: second, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD2') },
+    ];
+
+    await scan([second]);
+
+    expect(regroup.mock.calls.map(([, move]) => move)).toEqual([
+      { path: second, from: join(book, 'CD2'), to: book },
+    ]);
+  });
+
+  it('keeps the first disc’s book when its files have come back, and not once they have just gone', async () => {
+    const book = join(where, 'Frank Herbert', 'Dune');
+    const first = join(book, 'CD1', '01.mp3');
+    const second = join(book, 'CD2', '01.mp3');
+    const discs = (missingSince: Date | null) => [
+      { path: first, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD1'), missingSince },
+      { path: second, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD2') },
+    ];
+
+    held = discs(new Date('2026-12-01T00:00:00Z'));
+    await scan([first, second]);
+
+    expect(regroup.mock.calls[0]?.[1]).toEqual({ path: first, from: join(book, 'CD1'), to: book });
+
+    regroup.mockClear();
+    held = discs(null);
+    await scan([second]);
+
+    expect(regroup.mock.calls.map(([, move]) => move)).toEqual([
+      { path: second, from: join(book, 'CD2'), to: book },
+    ]);
+  });
+
+  it('reads a file again that a regroup left marked, as after a scan that stopped partway', async () => {
+    const book = join(where, 'Frank Herbert', 'Dune');
+    const first = join(book, 'CD1', '01.mp3');
+    held = [{ path: first, sizeBytes: 10, modifiedAtMs: 0, bookPath: book }];
+
+    await scan([first]);
+
+    expect(regroup).not.toHaveBeenCalled();
+    expect(chapters.map(({ path, number }) => ({ path, number }))).toEqual([
+      { path: first, number: 1001 },
+    ]);
+  });
+
+  it('leaves a file alone that is already in the book it belongs to', async () => {
+    const path = join(where, 'Frank Herbert', 'Dune', 'CD1', '01.mp3');
+    held = [
+      { path, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(where, 'Frank Herbert', 'Dune') },
+    ];
+
+    await scan([path]);
+
+    expect(regroup).not.toHaveBeenCalled();
     expect(chapters).toHaveLength(0);
   });
 
@@ -648,6 +805,25 @@ describe('a comic that describes itself', () => {
       { number: 1, title: 'Part One', format: 'mp3', durationSeconds: 1200, pageCount: null },
       { number: 2, title: 'Part Two', format: 'mp3', durationSeconds: 900, pageCount: null },
     ]);
+  });
+
+  it('reads a book ripped from CDs as one book, playing the discs in order', async () => {
+    vi.mocked(openAudiobook)
+      .mockResolvedValueOnce(aTrack(600, null, 'Disc One, Track One'))
+      .mockResolvedValueOnce(aTrack(500, null, 'Disc One, Track Two'))
+      .mockResolvedValueOnce(aTrack(400, null, 'Disc Two, Track One'));
+
+    await scan([
+      join(where, 'Frank Herbert', 'Dune', 'CD1', '01.mp3'),
+      join(where, 'Frank Herbert', 'Dune', 'CD1', '02.mp3'),
+      join(where, 'Frank Herbert', 'Dune', 'CD2', '01.mp3'),
+    ]);
+
+    expect(books).toHaveLength(1);
+    expect(books[0]).toMatchObject({ title: 'Dune', layout: 'audio', series: null });
+    expect(
+      chapters.toSorted((one, other) => one.number - other.number).map(({ title }) => title),
+    ).toEqual(['Disc One, Track One', 'Disc One, Track Two', 'Disc Two, Track One']);
   });
 
   it('keeps the chapters an m4b marks inside itself', async () => {

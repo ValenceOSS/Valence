@@ -102,6 +102,7 @@ describe('AudiobookAutoMatchDialog', () => {
           score: 99,
           candidates: [],
           filesSeconds: null,
+          files: [],
         },
       })
       .mockResolvedValueOnce({
@@ -112,11 +113,19 @@ describe('AudiobookAutoMatchDialog', () => {
           score: 70,
           candidates: [CANDIDATE],
           filesSeconds: 36_000,
+          files: [],
         },
       })
       .mockResolvedValueOnce({
         kind: 'answered',
-        value: { outcome: 'none', match: null, score: null, candidates: [], filesSeconds: null },
+        value: {
+          outcome: 'none',
+          match: null,
+          score: null,
+          candidates: [],
+          filesSeconds: null,
+          files: [],
+        },
       });
 
     renderInAShell(
@@ -149,7 +158,14 @@ describe('AudiobookAutoMatchDialog', () => {
       .mockReset()
       .mockResolvedValueOnce({
         kind: 'answered',
-        value: { outcome: 'none', match: null, score: null, candidates: [], filesSeconds: null },
+        value: {
+          outcome: 'none',
+          match: null,
+          score: null,
+          candidates: [],
+          filesSeconds: null,
+          files: [],
+        },
       })
       .mockResolvedValueOnce({
         kind: 'answered',
@@ -159,11 +175,19 @@ describe('AudiobookAutoMatchDialog', () => {
           score: 70,
           candidates: [CANDIDATE],
           filesSeconds: 36_000,
+          files: [],
         },
       })
       .mockResolvedValueOnce({
         kind: 'answered',
-        value: { outcome: 'none', match: null, score: null, candidates: [], filesSeconds: null },
+        value: {
+          outcome: 'none',
+          match: null,
+          score: null,
+          candidates: [],
+          filesSeconds: null,
+          files: [],
+        },
       });
     renderInAShell(
       <AudiobookAutoMatchDialog books={BOOKS} onClose={vi.fn()} onMatched={onMatched} />,
@@ -196,7 +220,14 @@ describe('AudiobookAutoMatchDialog', () => {
 
     autoMatch.mockReset().mockResolvedValue({
       kind: 'answered',
-      value: { outcome: 'none', match: null, score: null, candidates: [], filesSeconds: null },
+      value: {
+        outcome: 'none',
+        match: null,
+        score: null,
+        candidates: [],
+        filesSeconds: null,
+        files: [],
+      },
     });
     renderInAShell(
       <AudiobookAutoMatchDialog books={BOOKS} onClose={vi.fn()} onMatched={vi.fn()} />,
@@ -243,7 +274,14 @@ describe('AudiobookAutoMatchDialog', () => {
     await user.click(await screen.findByRole('button', { name: 'Stop' }));
     answer({
       kind: 'answered',
-      value: { outcome: 'none', match: null, score: null, candidates: [], filesSeconds: null },
+      value: {
+        outcome: 'none',
+        match: null,
+        score: null,
+        candidates: [],
+        filesSeconds: null,
+        files: [],
+      },
     });
 
     expect(await screen.findByRole('button', { name: 'Match 2 audiobooks' })).toBeInTheDocument();
@@ -277,6 +315,7 @@ describe('AudiobookAutoMatchDialog', () => {
         score: 95,
         candidates: [],
         filesSeconds: null,
+        files: [],
       },
     });
     drawn.rerender(

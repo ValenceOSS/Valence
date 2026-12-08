@@ -246,6 +246,7 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
           .toSorted((one, other) => other.score - one.score)
           .map(({ one }) => matchOf(one)),
         filesSeconds: subject.seconds,
+        files: subject.files,
         sources: available,
       },
       200,
@@ -443,6 +444,7 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
     const kept = {
       candidates: ranked.map(({ one }) => matchOf(one)),
       filesSeconds: subject.seconds,
+      files: subject.files,
     };
 
     return asked.json(

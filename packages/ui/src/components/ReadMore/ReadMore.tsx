@@ -19,7 +19,8 @@ const CLAMP_CLASSES: Record<number, string> = {
  * guessed at from the length of the string: a paragraph's height depends on the width it is given
  * and the size the reader has chosen, so counting characters offers to expand text that is already
  * whole. It is measured again when the width changes, since a passage that fitted in a wide dialog
- * may not fit in a narrow one.
+ * may not fit in a narrow one. It is measured only while cut, since the whole passage always fits,
+ * so the control stays where it is, and keeps its focus, between showing the rest and cutting it again.
  *
  * @param children - The text.
  * @param lines - How many lines to show before cutting.
@@ -42,7 +43,7 @@ const ReadMore = ({
   useEffect(() => {
     const element = textRef.current;
 
-    if (element === null) {
+    if (element === null || isWhole) {
       return;
     }
 
@@ -59,7 +60,7 @@ const ReadMore = ({
     return () => {
       watcher.disconnect();
     };
-  }, [children, lines]);
+  }, [children, lines, isWhole]);
 
   return (
     <div className={cn('flex flex-col items-start gap-1', className)}>

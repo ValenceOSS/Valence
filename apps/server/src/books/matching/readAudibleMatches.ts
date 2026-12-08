@@ -13,7 +13,8 @@ const MOST_GENRES = 5;
 
 const BOOKS = new Set(['SinglePartBook', 'MultiPartBook']);
 
-const GROUPS = 'contributors,product_attrs,product_desc,media,series,category_ladders';
+const GROUPS =
+  'contributors,product_attrs,product_desc,product_extended_attrs,media,series,category_ladders';
 
 const NamedSchema = z.object({ name: z.string() });
 

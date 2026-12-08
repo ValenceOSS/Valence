@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { basename, join, relative, sep } from 'node:path';
 import { contentsOfBook } from '@ValenceCore/books/contentsOfBook';
 import { AudiobookMatchStateSchema } from '@ValenceContracts/schemas/AudiobookMatch';
 import { asinOfPath } from './matching/asinOfPath';
@@ -28,16 +28,20 @@ import {
   lt,
   max,
   notExists,
+  notInArray,
   or,
   sql,
 } from 'drizzle-orm';
 import {
   book,
   bookChapter,
+  favourite,
   library,
   listeningProgress,
+  rating,
   readingBookmark,
   readingProgress,
+  share,
 } from '#dialect/Schema';
 import { z } from 'zod';
 import { containsInsensitively } from '@ValenceDatabase/containsInsensitively';
@@ -434,6 +438,7 @@ const createDatabaseBookService = (
           sizeBytes: bookChapter.sizeBytes,
           modifiedAtMs: bookChapter.modifiedAtMs,
           missingSince: bookChapter.missingSince,
+          bookPath: book.path,
         })
         .from(bookChapter)
         .innerJoin(book, eq(book.id, bookChapter.bookId))
@@ -596,6 +601,198 @@ const createDatabaseBookService = (
       );
 
       return owned.length;
+    },
+
+    regroup: async (libraryId, { path, from, to }) => {
+      await db.transaction(async (moving) => {
+        const bookAt = async (at: string) =>
+          (
+            await moving
+              .select({ id: book.id })
+              .from(book)
+              .where(and(eq(book.libraryId, libraryId), eq(book.path, at)))
+              .limit(1)
+          ).at(0);
+        const source = await bookAt(from);
+
+        if (source === undefined) {
+          return;
+        }
+
+        const target = await bookAt(to);
+
+        if (target === undefined) {
+          await moving.update(book).set({ path: to }).where(eq(book.id, source.id));
+          await moving
+            .update(bookChapter)
+            .set({ modifiedAtMs: 0 })
+            .where(eq(bookChapter.bookId, source.id));
+
+          return;
+        }
+
+        const [chapter] = await moving
+          .select({ id: bookChapter.id })
+          .from(bookChapter)
+          .where(and(eq(bookChapter.bookId, source.id), eq(bookChapter.path, path)))
+          .limit(1);
+
+        const [twin] =
+          chapter === undefined
+            ? []
+            : await moving
+                .select({ id: bookChapter.id })
+                .from(bookChapter)
+                .where(and(eq(bookChapter.bookId, target.id), eq(bookChapter.path, path)))
+                .limit(1);
+
+        if (chapter !== undefined) {
+          const into = twin?.id ?? chapter.id;
+          const reads = await moving
+            .select({
+              id: readingProgress.id,
+              profileId: readingProgress.profileId,
+              updatedAt: readingProgress.updatedAt,
+            })
+            .from(readingProgress)
+            .where(eq(readingProgress.chapterId, chapter.id));
+          const readThere =
+            twin === undefined || reads.length === 0
+              ? []
+              : await moving
+                  .select({
+                    id: readingProgress.id,
+                    profileId: readingProgress.profileId,
+                    updatedAt: readingProgress.updatedAt,
+                  })
+                  .from(readingProgress)
+                  .where(eq(readingProgress.chapterId, twin.id));
+          const places = await moving
+            .select({
+              id: listeningProgress.id,
+              profileId: listeningProgress.profileId,
+              updatedAt: listeningProgress.updatedAt,
+            })
+            .from(listeningProgress)
+            .where(eq(listeningProgress.chapterId, chapter.id));
+          const held =
+            places.length === 0
+              ? []
+              : await moving
+                  .select({
+                    id: listeningProgress.id,
+                    profileId: listeningProgress.profileId,
+                    updatedAt: listeningProgress.updatedAt,
+                  })
+                  .from(listeningProgress)
+                  .where(
+                    and(
+                      eq(listeningProgress.bookId, target.id),
+                      inArray(
+                        listeningProgress.profileId,
+                        places.map((place) => place.profileId),
+                      ),
+                    ),
+                  );
+          await moving
+            .update(bookChapter)
+            .set(twin === undefined ? { bookId: target.id, modifiedAtMs: 0 } : { modifiedAtMs: 0 })
+            .where(eq(bookChapter.id, into));
+
+          for (const read of reads) {
+            const there = readThere.find((one) => one.profileId === read.profileId);
+
+            if (there !== undefined && there.updatedAt >= read.updatedAt) {
+              continue;
+            }
+
+            if (there !== undefined) {
+              await moving.delete(readingProgress).where(eq(readingProgress.id, there.id));
+            }
+
+            await moving
+              .update(readingProgress)
+              .set({ bookId: target.id, chapterId: into })
+              .where(eq(readingProgress.id, read.id));
+          }
+
+          await moving
+            .update(readingBookmark)
+            .set({ bookId: target.id, chapterId: into })
+            .where(eq(readingBookmark.chapterId, chapter.id));
+
+          for (const place of places) {
+            const there = held.find((one) => one.profileId === place.profileId);
+
+            if (there !== undefined && there.updatedAt >= place.updatedAt) {
+              await moving.delete(listeningProgress).where(eq(listeningProgress.id, place.id));
+              continue;
+            }
+
+            if (there !== undefined) {
+              await moving.delete(listeningProgress).where(eq(listeningProgress.id, there.id));
+            }
+
+            await moving
+              .update(listeningProgress)
+              .set({ bookId: target.id, chapterId: into })
+              .where(eq(listeningProgress.id, place.id));
+          }
+
+          if (twin !== undefined) {
+            await moving.delete(bookChapter).where(eq(bookChapter.id, chapter.id));
+          }
+        }
+
+        const [left] = await moving
+          .select({ id: bookChapter.id })
+          .from(bookChapter)
+          .where(eq(bookChapter.bookId, source.id))
+          .limit(1);
+
+        if (left === undefined) {
+          const keepers = await moving
+            .select({ profileId: favourite.profileId })
+            .from(favourite)
+            .where(eq(favourite.bookId, target.id));
+          const marks = await moving
+            .select({ id: rating.id, profileId: rating.profileId, updatedAt: rating.updatedAt })
+            .from(rating)
+            .where(inArray(rating.bookId, [source.id, target.id]));
+
+          await moving.update(share).set({ bookId: target.id }).where(eq(share.bookId, source.id));
+          await moving
+            .update(favourite)
+            .set({ bookId: target.id })
+            .where(
+              and(
+                eq(favourite.bookId, source.id),
+                keepers.length === 0
+                  ? undefined
+                  : notInArray(
+                      favourite.profileId,
+                      keepers.map((keeper) => keeper.profileId),
+                    ),
+              ),
+            );
+
+          for (const mark of marks) {
+            const [latest] = marks
+              .filter((one) => one.profileId === mark.profileId)
+              .toSorted((one, other) => other.updatedAt.getTime() - one.updatedAt.getTime());
+
+            if (latest?.id !== mark.id) {
+              await moving.delete(rating).where(eq(rating.id, mark.id));
+            }
+          }
+
+          await moving
+            .update(rating)
+            .set({ bookId: target.id })
+            .where(eq(rating.bookId, source.id));
+          await moving.delete(book).where(eq(book.id, source.id));
+        }
+      });
     },
 
     markScanned: async (libraryId) => {
@@ -1410,9 +1607,18 @@ const createDatabaseBookService = (
       }
 
       const files = await db
-        .select({ format: bookChapter.format, durationSeconds: bookChapter.durationSeconds })
+        .select({
+          format: bookChapter.format,
+          durationSeconds: bookChapter.durationSeconds,
+          path: bookChapter.path,
+        })
         .from(bookChapter)
         .where(and(eq(bookChapter.bookId, bookId), isNull(bookChapter.missingSince)));
+      const [shelf] = await db
+        .select({ path: library.path })
+        .from(library)
+        .where(eq(library.id, row.libraryId))
+        .limit(1);
       const heard = files.filter((file) =>
         isAudiobookFormat(BookFormatSchema.catch('cbz').parse(file.format)),
       );
@@ -1422,6 +1628,13 @@ const createDatabaseBookService = (
       return {
         book: toBook(row, files.length, heard.length, 0),
         seconds: seconds > 0 ? seconds : null,
+        files: heard
+          .map((file) =>
+            shelf === undefined
+              ? basename(file.path)
+              : relative(shelf.path, file.path).split(sep).join('/'),
+          )
+          .toSorted((one, other) => one.localeCompare(other)),
         asin: kept ?? asinOfPath(row.path),
       };
     },

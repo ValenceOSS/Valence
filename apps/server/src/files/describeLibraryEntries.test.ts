@@ -174,7 +174,14 @@ describe('describeLibraryEntries', () => {
         at('/media/listening/Book', true),
       ],
       { id: 'listening', path: '/media/listening', kind: 'audiobooks' },
-      { ...FACTS, books: { '/media/listening/Book': { id: 'a1', title: 'Book' } } },
+      {
+        ...FACTS,
+        books: {
+          '/media/listening/Book': { id: 'a1', title: 'Book' },
+          '/media/listening/Book/01.mp3': { id: 'a1', title: 'Book' },
+          '/media/listening/Book/02.mp3': { id: 'a1', title: 'Book' },
+        },
+      },
     );
 
     expect(described['/media/listening/Book/02.mp3']).toMatchObject({
@@ -182,6 +189,35 @@ describe('describeLibraryEntries', () => {
       status: 'inLibrary',
     });
     expect(described['/media/listening/Book']).toMatchObject({ bookId: 'a1', title: 'Book' });
+  });
+
+  it('says why a track in a book’s folder is not part of the book, rather than calling it in the library', () => {
+    const described = describeLibraryEntries(
+      [at('/media/listening/Book/03.mp3')],
+      { id: 'listening', path: '/media/listening', kind: 'audiobooks' },
+      {
+        ...FACTS,
+        books: { '/media/listening/Book': { id: 'a1', title: 'Book' } },
+        issues: {
+          '/media/listening/Book/03.mp3': { code: 'x', message: 'No audio stream', values: {} },
+        },
+      },
+    );
+
+    expect(described['/media/listening/Book/03.mp3']).toMatchObject({ status: 'unreadable' });
+  });
+
+  it('counts a track in a disc folder as part of the audiobook above it', () => {
+    const described = describeLibraryEntries(
+      [at('/media/listening/Book/CD2/01.mp3')],
+      { id: 'listening', path: '/media/listening', kind: 'audiobooks' },
+      { ...FACTS, books: { '/media/listening/Book/CD2/01.mp3': { id: 'a1', title: 'Book' } } },
+    );
+
+    expect(described['/media/listening/Book/CD2/01.mp3']).toMatchObject({
+      bookId: 'a1',
+      status: 'inLibrary',
+    });
   });
 
   it('says a track a music library holds is in it, and one it has not read is not read yet', () => {
