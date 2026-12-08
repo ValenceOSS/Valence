@@ -42,6 +42,8 @@ import { useArtworkTint } from '@ValenceScreens/library/useArtworkTint';
 import { useAudiobookDownloadAction } from '@ValenceScreens/downloads/useAudiobookDownloadAction';
 import { PluginPanels } from '@ValenceScreens/components/PluginPanels/PluginPanels';
 import { describeLength } from '@ValenceClient/books/describeLength';
+import { audiobookChaptersOf } from '@ValenceClient/books/audiobookChaptersOf';
+import { AudiobookChapterList } from './components/AudiobookChapterList/AudiobookChapterList';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type { ActionBarAction } from '@ValenceUI/ActionBar.types';
 import type { BookDialogProps } from './BookDialog.types';
@@ -118,6 +120,10 @@ const BookDialog = ({
     .reduce((sum, chapter) => sum + (chapter.durationSeconds ?? 0), 0);
   const readable = useMemo(
     () => (asked.data?.chapters ?? []).filter((chapter) => !isAudiobookFormat(chapter.format)),
+    [asked.data],
+  );
+  const heardChapters = useMemo(
+    () => audiobookChaptersOf(asked.data?.chapters ?? []),
     [asked.data],
   );
   const read = useMemo(
@@ -495,6 +501,18 @@ const BookDialog = ({
                         onReadChapter(book, chapterId);
                       }}
                     />
+                  </DialogSection>
+                )}
+
+                {heardChapters.length < 2 ? null : (
+                  <DialogSection
+                    heading={
+                      readable.length < 2 || onReadChapter === undefined
+                        ? say('common.chapters')
+                        : say('screens.bookDialog.audiobookChapters')
+                    }
+                  >
+                    <AudiobookChapterList chapters={heardChapters} />
                   </DialogSection>
                 )}
 

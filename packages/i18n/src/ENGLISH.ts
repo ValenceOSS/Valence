@@ -7861,6 +7861,7 @@ const ENGLISH = {
   'screens.banDialog.whatTheyAreTold': 'Reason shown to them',
   'screens.bookDialog.aBook': 'A book',
   'screens.bookDialog.aboutTheAuthor': 'About the author',
+  'screens.bookDialog.audiobookChapters': 'Audiobook chapters',
   'screens.bookDialog.booksLikeThis': 'Books like this',
   'screens.bookDialog.bornOn': 'Born {date}',
   'screens.bookDialog.chapterList.reflowsToFit': 'Reflows to fit',

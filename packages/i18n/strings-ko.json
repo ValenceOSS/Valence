@@ -31001,6 +31001,11 @@
     "context": "The heading of the section in a book's dialog about who wrote it."
   },
   {
+    "handler": "screens.bookDialog.audiobookChapters",
+    "text": "Audiobook chapters",
+    "context": "In a book's details: the heading over the chapters of its audiobook, used where the book also has chapters to be read, which are listed under 'Chapters'."
+  },
+  {
     "handler": "screens.bookDialog.booksLikeThis",
     "text": "이와 비슷한 책",
     "context": "The heading of a row in a book's dialog listing books about the same things."
