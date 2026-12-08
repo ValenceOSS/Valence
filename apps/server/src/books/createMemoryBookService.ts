@@ -48,6 +48,7 @@ const createMemoryBookService = (given: MemoryBooks): BookService => {
     upsertBook: () => Promise.resolve(null),
     upsertChapter: () => Promise.resolve(),
     removeByPaths: () => Promise.resolve(0),
+    regroup: () => Promise.resolve(),
     setAside: () => Promise.resolve(),
     markFound: () => Promise.resolve(),
     listMissingSince: () => Promise.resolve([]),

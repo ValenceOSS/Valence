@@ -65,7 +65,7 @@ const ReviewOne = ({ book, at, of, candidates, filesSeconds, files, onPick }: Re
             <span className="truncate text-sm text-text-muted">{about.join(' · ')}</span>
           )}
           {where.length === 0 ? null : (
-            <span className="truncate text-xs text-text-muted">{where.join(' · ')}</span>
+            <span className="break-all text-xs text-text-muted">{where.join(' · ')}</span>
           )}
         </span>
       </div>

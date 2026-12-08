@@ -39,6 +39,8 @@ const removeByPaths = vi.fn<(libraryId: string, paths: string[]) => Promise<numb
 
 const markScanned = vi.fn<(libraryId: string) => Promise<void>>();
 
+const regroup = vi.fn<BookStore['regroup']>();
+
 const store = (): BookStore => ({
   listStored: () => Promise.resolve(held),
   upsertBook: (row) => {
@@ -52,6 +54,7 @@ const store = (): BookStore => ({
     return Promise.resolve();
   },
   removeByPaths,
+  regroup,
   markScanned,
 });
 
@@ -106,6 +109,7 @@ beforeEach(() => {
   removeByPaths.mockReset().mockResolvedValue(0);
   vi.mocked(openAudiobook).mockReset().mockResolvedValue(aTrack(600, null));
   markScanned.mockReset().mockResolvedValue(undefined);
+  regroup.mockReset().mockResolvedValue(undefined);
 });
 
 const scan = async (paths: string[], force = false) =>
@@ -265,27 +269,22 @@ describe('scanBookLibrary', () => {
   });
 
   it('moves the files of a book read as one book per disc into the book they belong to', async () => {
-    const first = join(where, 'Frank Herbert', 'Dune', 'CD1', '01.mp3');
-    const second = join(where, 'Frank Herbert', 'Dune', 'CD2', '01.mp3');
+    const book = join(where, 'Frank Herbert', 'Dune');
+    const first = join(book, 'CD1', '01.mp3');
+    const second = join(book, 'CD2', '01.mp3');
     held = [
-      {
-        path: first,
-        sizeBytes: 10,
-        modifiedAtMs: 100,
-        bookPath: join(where, 'Frank Herbert', 'Dune', 'CD1'),
-      },
-      {
-        path: second,
-        sizeBytes: 10,
-        modifiedAtMs: 100,
-        bookPath: join(where, 'Frank Herbert', 'Dune', 'CD2'),
-      },
+      { path: first, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD1') },
+      { path: second, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD2') },
     ];
 
     await scan([first, second]);
 
-    expect(removeByPaths).toHaveBeenCalledWith('a-library', [first, second]);
-    expect(books.map((book) => book.path)).toEqual([join(where, 'Frank Herbert', 'Dune')]);
+    expect(regroup.mock.calls).toEqual([
+      ['a-library', { path: first, from: join(book, 'CD1'), to: book }],
+      ['a-library', { path: second, from: join(book, 'CD2'), to: book }],
+    ]);
+    expect(removeByPaths).not.toHaveBeenCalled();
+    expect(books.map((one) => one.path)).toEqual([book]);
     expect(chapters.map((chapter) => chapter.number)).toEqual([1001, 2001]);
   });
 
@@ -297,7 +296,7 @@ describe('scanBookLibrary', () => {
 
     await scan([path]);
 
-    expect(removeByPaths).not.toHaveBeenCalled();
+    expect(regroup).not.toHaveBeenCalled();
     expect(chapters).toHaveLength(0);
   });
 

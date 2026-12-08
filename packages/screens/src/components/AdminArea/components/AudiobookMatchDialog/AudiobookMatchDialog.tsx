@@ -367,9 +367,17 @@ const AudiobookMatchDialog = ({
                     {isSearching && found === null ? (
                       <Spinner isCentered size="sm" label={say('common.search')} />
                     ) : found !== null && found.matches.length === 0 ? (
-                      <p className="text-sm text-text-muted">
-                        {say('screens.adminArea.audiobookMatchDialog.noRecordings')}
-                      </p>
+                      <div className="flex flex-col gap-2">
+                        <RecordingList
+                          matches={[]}
+                          filesSeconds={found.filesSeconds}
+                          files={found.files}
+                          onChoose={choose}
+                        />
+                        <p className="text-sm text-text-muted">
+                          {say('screens.adminArea.audiobookMatchDialog.noRecordings')}
+                        </p>
+                      </div>
                     ) : found === null ? null : (
                       <RecordingList
                         matches={found.matches}

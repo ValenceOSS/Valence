@@ -83,6 +83,7 @@ type BookStore = {
   upsertBook: (row: BookRow) => Promise<string | null>;
   upsertChapter: (libraryId: string, row: ChapterRow) => Promise<void>;
   removeByPaths: (libraryId: string, paths: string[]) => Promise<number>;
+  regroup: (libraryId: string, move: { path: string; from: string; to: string }) => Promise<void>;
   setAside?: (libraryId: string, paths: string[], now: Date) => Promise<void>;
   markFound?: (libraryId: string, paths: string[]) => Promise<void>;
   listMissingSince?: (libraryId: string, before: Date) => Promise<string[]>;
@@ -217,11 +218,6 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     .toSorted((one, other) => Number(isHeard(one)) - Number(isHeard(other)));
 
   const shelved = new Set([...stored.keys()].map((path) => bookPathFor(root, path)));
-  const regrouped = changed.map((file) => file.path).filter(isRegrouped);
-
-  if (regrouped.length > 0) {
-    await store.removeByPaths(libraryId, regrouped);
-  }
 
   const layouts = new Map<string, BookLayout>();
   const written = new Set<string>();
@@ -288,6 +284,12 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
 
     if (opened.layout !== 'audio') {
       layouts.set(bookPath, opened.layout);
+    }
+
+    const was = stored.get(file.path)?.bookPath;
+
+    if (was !== undefined && was !== bookPath) {
+      await store.regroup(libraryId, { path: file.path, from: was, to: bookPath });
     }
 
     if (!written.has(bookPath)) {

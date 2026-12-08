@@ -600,4 +600,76 @@ describe('createDatabaseBookService', { timeout: STARTING_POSTGRES_MS }, () => {
       positionSeconds: 45,
     });
   });
+
+  it('puts a book read as one book per disc back together, keeping what was kept of it', async () => {
+    const { service } = await aShelf();
+    const disc = (number: number) => ({ ...DUNE, path: `/books/Dune/CD${number.toString()}` });
+    const track = (number: number) => ({
+      ...chapterOf(`/books/Dune/CD${number.toString()}/01.mp3`, number * 1000 + 1, 'mp3'),
+      bookPath: disc(number).path,
+    });
+    const first = (await service.upsertBook(disc(1))) ?? '';
+    const second = (await service.upsertBook(disc(2))) ?? '';
+
+    await service.upsertChapter('books', track(1));
+    await service.upsertChapter('books', track(2));
+
+    const [heard] = (await service.read(first))?.chapters ?? [];
+    const [moving] = (await service.read(second))?.chapters ?? [];
+
+    await service.saveListening('reader', first, {
+      chapterId: heard?.id ?? '',
+      positionSeconds: 30,
+      isFinished: false,
+    });
+    await service.saveListening('reader', second, {
+      chapterId: moving?.id ?? '',
+      positionSeconds: 90,
+      isFinished: false,
+    });
+
+    await service.regroup('books', { path: track(1).path, from: disc(1).path, to: DUNE.path });
+    await service.regroup('books', { path: track(2).path, from: disc(2).path, to: DUNE.path });
+
+    expect((await service.read(first))?.chapters.map((chapter) => chapter.id)).toEqual([
+      heard?.id,
+      moving?.id,
+    ]);
+    await expect(service.read(second)).resolves.toBeNull();
+    await expect(service.readListening('reader', first)).resolves.toMatchObject({
+      chapterId: heard?.id,
+      positionSeconds: 30,
+    });
+    await expect(service.upsertBook(DUNE)).resolves.toBe(first);
+  });
+
+  it('carries somebody’s place over with the part they were in, where they had none in the book it joins', async () => {
+    const { service } = await aShelf();
+    const into = (await service.upsertBook(DUNE)) ?? '';
+    const from = (await service.upsertBook({ ...DUNE, path: '/books/Dune/CD2' })) ?? '';
+
+    await service.upsertChapter('books', chapterOf('/books/Dune/CD1/01.mp3', 1001, 'mp3'));
+    await service.upsertChapter('books', {
+      ...chapterOf('/books/Dune/CD2/01.mp3', 2001, 'mp3'),
+      bookPath: '/books/Dune/CD2',
+    });
+
+    const [part] = (await service.read(from))?.chapters ?? [];
+
+    await service.saveListening('reader', from, {
+      chapterId: part?.id ?? '',
+      positionSeconds: 90,
+      isFinished: false,
+    });
+    await service.regroup('books', {
+      path: '/books/Dune/CD2/01.mp3',
+      from: '/books/Dune/CD2',
+      to: DUNE.path,
+    });
+
+    await expect(service.readListening('reader', into)).resolves.toMatchObject({
+      chapterId: part?.id,
+      positionSeconds: 90,
+    });
+  });
 });

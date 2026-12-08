@@ -28,6 +28,7 @@ import {
   lt,
   max,
   notExists,
+  notInArray,
   or,
   sql,
 } from 'drizzle-orm';
@@ -597,6 +598,82 @@ const createDatabaseBookService = (
       );
 
       return owned.length;
+    },
+
+    regroup: async (libraryId, { path, from, to }) => {
+      await db.transaction(async (moving) => {
+        const bookAt = async (at: string) =>
+          (
+            await moving
+              .select({ id: book.id })
+              .from(book)
+              .where(and(eq(book.libraryId, libraryId), eq(book.path, at)))
+              .limit(1)
+          ).at(0);
+        const source = await bookAt(from);
+
+        if (source === undefined) {
+          return;
+        }
+
+        const target = await bookAt(to);
+
+        if (target === undefined) {
+          await moving.update(book).set({ path: to }).where(eq(book.id, source.id));
+
+          return;
+        }
+
+        const [chapter] = await moving
+          .select({ id: bookChapter.id })
+          .from(bookChapter)
+          .where(and(eq(bookChapter.bookId, source.id), eq(bookChapter.path, path)))
+          .limit(1);
+
+        if (chapter !== undefined) {
+          const heard = await moving
+            .select({ profileId: listeningProgress.profileId })
+            .from(listeningProgress)
+            .where(eq(listeningProgress.bookId, target.id));
+
+          await moving
+            .update(bookChapter)
+            .set({ bookId: target.id })
+            .where(eq(bookChapter.id, chapter.id));
+          await moving
+            .update(readingProgress)
+            .set({ bookId: target.id })
+            .where(eq(readingProgress.chapterId, chapter.id));
+          await moving
+            .update(readingBookmark)
+            .set({ bookId: target.id })
+            .where(eq(readingBookmark.chapterId, chapter.id));
+          await moving
+            .update(listeningProgress)
+            .set({ bookId: target.id })
+            .where(
+              and(
+                eq(listeningProgress.chapterId, chapter.id),
+                heard.length === 0
+                  ? undefined
+                  : notInArray(
+                      listeningProgress.profileId,
+                      heard.map((row) => row.profileId),
+                    ),
+              ),
+            );
+        }
+
+        const [left] = await moving
+          .select({ id: bookChapter.id })
+          .from(bookChapter)
+          .where(eq(bookChapter.bookId, source.id))
+          .limit(1);
+
+        if (left === undefined) {
+          await moving.delete(book).where(eq(book.id, source.id));
+        }
+      });
     },
 
     markScanned: async (libraryId) => {

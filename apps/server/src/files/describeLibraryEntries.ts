@@ -1,6 +1,5 @@
 import { basename, dirname, extname } from 'node:path';
 import { isMediaFile } from '@ValenceServer/library/isMediaFile';
-import { bookAboveDisc } from '@ValenceServer/books/bookAboveDisc';
 import { isSidecarName } from '@ValenceServer/library/isSidecarName';
 import { isSidecarOf } from '@ValenceServer/library/isSidecarOf';
 import { isIgnoredPath } from '@ValenceServer/library/naming/isIgnoredPath';
@@ -54,8 +53,9 @@ const SAMPLE = /(?:^|\/)(?:sample|minta)(?:\/|\.|$)|\.(?:sample|minta)\.[^.]+$/i
  *
  * A library of music, books or audiobooks is judged by what it reads instead: a track or a book it
  * holds is in the library, a file of its kind it does not hold has not been read or could not be,
- * and anything else says nothing, since calling an EPUB not a video tells nobody anything. A book
- * read from a folder of parts, as an audiobook often is, holds every file in that folder.
+ * and anything else says nothing, since calling an EPUB not a video tells nobody anything. A file
+ * is in a book only where the book holds it as one of its parts, so a file left out of a book's
+ * folder, or one that could not be read, says so.
  *
  * @param entries - What was listed.
  * @param library - The library they are in.
@@ -65,7 +65,7 @@ const SAMPLE = /(?:^|\/)(?:sample|minta)(?:\/|\.|$)|\.(?:sample|minta)\.[^.]+$/i
  */
 /**
  * Says what one file is to a library of music, books or audiobooks: in it where the library holds
- * it, or holds the book whose folder it is in; otherwise left out, not read yet or unreadable where
+ * it, as a book or as one of a book's parts; otherwise left out, not read yet or unreadable where
  * it is a file of the library's kind, and nothing at all where it is not.
  *
  * @param entry - The file.
@@ -89,11 +89,7 @@ const describeReadFile = (
     belongsTo: null,
   };
   const held = facts.media[entry.path];
-  const above = bookAboveDisc(entry.path);
-  const book =
-    facts.books[entry.path] ??
-    facts.books[dirname(entry.path)] ??
-    (above === null ? undefined : facts.books[above]);
+  const book = facts.books[entry.path];
 
   if (held !== undefined) {
     return { ...nothing, mediaId: held.id, title: held.title, status: 'inLibrary' };

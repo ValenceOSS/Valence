@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ReadMore } from './ReadMore';
@@ -40,6 +40,48 @@ describe('ReadMore', () => {
     await user.click(screen.getByRole('button', { name: 'Read less' }));
 
     expect(screen.getByText('A long passage.')).toHaveClass('line-clamp-5');
+  });
+
+  it('keeps its control, and the focus on it, through a resize while the whole passage shows', async () => {
+    const watching = new Set<Watcher>();
+
+    class Watcher {
+      told: ResizeObserverCallback;
+
+      constructor(told: ResizeObserverCallback) {
+        this.told = told;
+      }
+
+      observe() {
+        watching.add(this);
+      }
+
+      unobserve() {
+        watching.delete(this);
+      }
+
+      disconnect() {
+        watching.delete(this);
+      }
+    }
+
+    vi.stubGlobal('ResizeObserver', Watcher);
+    overflowing();
+    const user = userEvent.setup();
+
+    render(<ReadMore lines={5}>A long passage.</ReadMore>);
+    await user.click(screen.getByRole('button', { name: 'Read more' }));
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(120);
+    act(() => {
+      for (const watcher of watching) {
+        watcher.told([], new ResizeObserver(() => undefined));
+      }
+    });
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(400);
+    await user.click(screen.getByRole('button', { name: 'Read less' }));
+
+    expect(screen.getByRole('button', { name: 'Read more' })).toHaveFocus();
+    vi.unstubAllGlobals();
   });
 
   it('sets a display name so devtools can identify it', () => {
