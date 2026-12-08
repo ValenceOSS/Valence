@@ -2887,6 +2887,81 @@ describe('createRequestWorker', () => {
       expect((await downloads.find(BY_HAND.id))?.filedInto).toBe('/media/Other/The Matrix (1999)');
     });
 
+    it('stops saying a failed download is importing before turning to the next one', async () => {
+      const second = aSentDownload({
+        id: '6f0c1a28-7d4f-4a7e-9a2b-1c2d3e4f5a6b',
+        state: 'done',
+        contentPath: '/downloads/Second',
+      });
+      let hasTried = false;
+      let seen: string | null = 'not yet';
+      const { worker, board, downloads } = aWorker({
+        items: [
+          aRequestItem({ state: 'filing', downloadId: aSentDownload().id }),
+          aRequestItem({
+            id: '2d7b8c9e-1f2a-4b3c-8d4e-5f6a7b8c9d0e',
+            state: 'filing',
+            downloadId: second.id,
+          }),
+        ],
+        sent: [aSentDownload({ state: 'done', contentPath: '/downloads/First' }), second],
+        filed: () => {
+          hasTried = true;
+
+          return Promise.reject(new Error('disk full'));
+        },
+      });
+      const find = downloads.find.bind(downloads);
+
+      downloads.find = (id) => {
+        if (id === second.id && hasTried && seen === 'not yet') {
+          seen = board.stateOf(aSentDownload().id);
+        }
+
+        return find(id);
+      };
+      await worker.tick();
+
+      expect(seen).toBeNull();
+    });
+
+    it('imports into the library chosen while the last one was being marked done', async () => {
+      const into: string[] = [];
+      const filed = vi.fn<typeof fileDownload>((request) => {
+        into.push(request.libraryPath);
+
+        return Promise.resolve({
+          filed: new Map([['film', '/x']]),
+          missing: [],
+          refused: new Map(),
+        });
+      });
+      const { worker, downloads } = aWorker({ requests: [], items: [], sent: [BY_HAND], filed });
+      const find = downloads.find.bind(downloads);
+      const changing: Array<Promise<void>> = [];
+
+      downloads.find = async (id) => {
+        const found = await find(id);
+
+        if (id === BY_HAND.id && filed.mock.calls.length === 1 && changing.length === 0) {
+          changing.push(
+            worker.fileNow(BY_HAND.id, { id: 'other', path: '/media/Other' }).then(() => undefined),
+          );
+          await new Promise((resolve) => setTimeout(resolve, 20));
+        }
+
+        return found;
+      };
+      await worker.tick();
+      await Promise.all(changing);
+
+      expect((await find(BY_HAND.id))?.filedInto).toBeNull();
+
+      await worker.tick();
+
+      expect(into).toEqual(['/media/Films', '/media/Other']);
+    });
+
     it('tries a request’s download asked for only once in a pass', async () => {
       const filed = vi.fn<typeof fileDownload>(() => Promise.reject(new Error('disk full')));
       const { worker, items } = aWorker({

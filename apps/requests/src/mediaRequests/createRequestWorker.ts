@@ -462,6 +462,7 @@ const createRequestWorker = ({
   const cancels = new Map<string, () => void>();
   const lanes = createTurns();
   const holds = createTurns();
+  const targets = createTurns();
   const changes = new Map<string, number>();
 
   const told = <Result>(running: Promise<Result>): Promise<Result> => {
@@ -1347,6 +1348,8 @@ const createRequestWorker = ({
     for (const [downloadId, filing] of [...groupedByDownload(all, 'filing')].filter(
       ([downloadId]) => isPicked(downloadId),
     )) {
+      board.idle();
+
       const download = downloadId === null ? null : await downloads.find(downloadId);
       const client =
         download === null
@@ -1899,21 +1902,31 @@ const createRequestWorker = ({
           continue;
         }
 
-        const current = await downloads.find(download.id);
+        const isStillWhereItGoes = await targets(download.id, async () => {
+          const current = await downloads.find(download.id);
 
-        if (
-          current !== null &&
-          (current.libraryId !== download.libraryId || current.libraryPath !== download.libraryPath)
-        ) {
+          if (
+            current !== null &&
+            (current.libraryId !== download.libraryId ||
+              current.libraryPath !== download.libraryPath)
+          ) {
+            return false;
+          }
+
+          await downloads.update(download.id, {
+            filedInto: folder,
+            filingProblem: null,
+            filingProblemCode: null,
+            updatedAt: at(),
+          });
+
+          return true;
+        });
+
+        if (!isStillWhereItGoes) {
           continue;
         }
 
-        await downloads.update(download.id, {
-          filedInto: folder,
-          filingProblem: null,
-          filingProblemCode: null,
-          updatedAt: at(),
-        });
         await events.add({
           kind: 'imported',
           title: download.title,
@@ -3187,16 +3200,18 @@ const createRequestWorker = ({
       }
 
       if (held.length === 0 && library !== null) {
-        await downloads.update(id, {
-          libraryId: library.id,
-          libraryPath: library.path,
-          filedInto: null,
-          isUnneeded: false,
-          filingProblem: null,
-          filingProblemCode: null,
-          filingAttempts: 0,
-          updatedAt: at(),
-        });
+        await targets(id, () =>
+          downloads.update(id, {
+            libraryId: library.id,
+            libraryPath: library.path,
+            filedInto: null,
+            isUnneeded: false,
+            filingProblem: null,
+            filingProblemCode: null,
+            filingAttempts: 0,
+            updatedAt: at(),
+          }),
+        );
       }
 
       const givenUp = held.filter(
