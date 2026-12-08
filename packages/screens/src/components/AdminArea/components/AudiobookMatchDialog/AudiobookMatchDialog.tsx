@@ -374,6 +374,7 @@ const AudiobookMatchDialog = ({
                       <RecordingList
                         matches={found.matches}
                         filesSeconds={found.filesSeconds}
+                        files={found.files}
                         onChoose={choose}
                       />
                     )}

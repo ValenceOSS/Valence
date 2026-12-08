@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { basename, join, relative } from 'node:path';
 import { contentsOfBook } from '@ValenceCore/books/contentsOfBook';
 import { AudiobookMatchStateSchema } from '@ValenceContracts/schemas/AudiobookMatch';
 import { asinOfPath } from './matching/asinOfPath';
@@ -1410,9 +1410,18 @@ const createDatabaseBookService = (
       }
 
       const files = await db
-        .select({ format: bookChapter.format, durationSeconds: bookChapter.durationSeconds })
+        .select({
+          format: bookChapter.format,
+          durationSeconds: bookChapter.durationSeconds,
+          path: bookChapter.path,
+        })
         .from(bookChapter)
         .where(and(eq(bookChapter.bookId, bookId), isNull(bookChapter.missingSince)));
+      const [shelf] = await db
+        .select({ path: library.path })
+        .from(library)
+        .where(eq(library.id, row.libraryId))
+        .limit(1);
       const heard = files.filter((file) =>
         isAudiobookFormat(BookFormatSchema.catch('cbz').parse(file.format)),
       );
@@ -1422,6 +1431,11 @@ const createDatabaseBookService = (
       return {
         book: toBook(row, files.length, heard.length, 0),
         seconds: seconds > 0 ? seconds : null,
+        files: heard
+          .map((file) =>
+            shelf === undefined ? basename(file.path) : relative(shelf.path, file.path),
+          )
+          .toSorted((one, other) => one.localeCompare(other)),
         asin: kept ?? asinOfPath(row.path),
       };
     },

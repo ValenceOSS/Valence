@@ -2,6 +2,7 @@ import { Headphones as HeadphonesIcon } from '@keyline-icons/react/fill';
 import { ProgressBar } from '@ValenceUI/ProgressBar';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { describeLength } from '@ValenceClient/books/describeLength';
+import { whereFilesAre } from '@ValenceClient/books/whereFilesAre';
 import { RecordingList } from '@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/RecordingList/RecordingList';
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
 import type { ReviewOneProps } from './ReviewOne.types';
@@ -19,9 +20,11 @@ import { say } from '@ValenceI18n/say';
  * @param of - How many the review holds.
  * @param candidates - The recordings that came closest, best first.
  * @param filesSeconds - How long its files last, where known.
+ * @param files - Where its files are in the library, which tells it from another of the same name.
  * @param onPick - Told the recording chosen.
  */
-const ReviewOne = ({ book, at, of, candidates, filesSeconds, onPick }: ReviewOneProps) => {
+const ReviewOne = ({ book, at, of, candidates, filesSeconds, files, onPick }: ReviewOneProps) => {
+  const where = whereFilesAre(files);
   const about = [
     book.authors === null || book.authors.length === 0 ? null : book.authors.join(', '),
     filesSeconds === null || filesSeconds === 0
@@ -60,6 +63,9 @@ const ReviewOne = ({ book, at, of, candidates, filesSeconds, onPick }: ReviewOne
           <span className="truncate text-base font-medium text-text">{book.title}</span>
           {about.length === 0 ? null : (
             <span className="truncate text-sm text-text-muted">{about.join(' · ')}</span>
+          )}
+          {where.length === 0 ? null : (
+            <span className="truncate text-xs text-text-muted">{where.join(' · ')}</span>
           )}
         </span>
       </div>

@@ -7,6 +7,7 @@ import { Button } from '@ValenceUI/Button';
 import { cn } from '@ValenceUI/cn';
 import { Icon } from '@ValenceUI/Icon';
 import { describeLength } from '@ValenceClient/books/describeLength';
+import { whereFilesAre } from '@ValenceClient/books/whereFilesAre';
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
 import { AUDIOBOOK_SOURCE_NAMES } from '@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/AUDIOBOOK_SOURCE_NAMES';
 import type { RecordingListProps } from './RecordingList.types';
@@ -23,6 +24,8 @@ const CLOSE_LENGTH = 0.03;
  *
  * @param matches - The recordings, best fit first.
  * @param filesSeconds - How long the book's files last, where known.
+ * @param files - Where the book's files are in the library, said above them with how long they
+ *   last, so a book can be told from another of the same name.
  * @param onChoose - Told the recording chosen.
  * @param saysFilesLength - Whether it says above them how long the files last, where nothing beside
  *   it already does.
@@ -32,6 +35,7 @@ const CLOSE_LENGTH = 0.03;
 const RecordingList = ({
   matches,
   filesSeconds,
+  files = [],
   onChoose,
   saysFilesLength = true,
   isInWell = false,
@@ -43,6 +47,9 @@ const RecordingList = ({
           length: describeLength(filesSeconds),
         })}
       </p>
+    )}
+    {!saysFilesLength || files.length === 0 ? null : (
+      <p className="truncate px-3 text-xs text-text-muted">{whereFilesAre(files).join(' · ')}</p>
     )}
     <ul
       className={

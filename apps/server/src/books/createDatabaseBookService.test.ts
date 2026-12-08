@@ -169,7 +169,7 @@ describe('createDatabaseBookService', { timeout: STARTING_POSTGRES_MS }, () => {
     });
   });
 
-  it('describes an audiobook for matching: how long its files last and the ASIN its folder names', async () => {
+  it('describes an audiobook for matching: how long its files last, where they are and the ASIN its folder names', async () => {
     const { service } = await aShelf();
     const id = (await service.upsertBook({ ...DUNE, path: '/books/Dune [B000000001]' })) ?? '';
 
@@ -182,7 +182,11 @@ describe('createDatabaseBookService', { timeout: STARTING_POSTGRES_MS }, () => {
       bookPath: '/books/Dune [B000000001]',
     });
 
-    expect(await service.readMatchSubject(id)).toMatchObject({ seconds: 1200, asin: 'B000000001' });
+    expect(await service.readMatchSubject(id)).toMatchObject({
+      seconds: 1200,
+      files: ['Dune [B000000001]/1.mp3', 'Dune [B000000001]/2.mp3'],
+      asin: 'B000000001',
+    });
   });
 
   it('lays a recording’s chapters over the files it was matched to', async () => {

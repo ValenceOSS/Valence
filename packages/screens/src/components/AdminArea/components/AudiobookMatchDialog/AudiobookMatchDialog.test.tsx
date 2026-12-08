@@ -85,7 +85,12 @@ beforeEach(() => {
   hasHardcoverKey = false;
   search.mockReset().mockResolvedValue({
     kind: 'answered',
-    value: { matches: [MATCH], filesSeconds: 36_000, sources: ['audible'] },
+    value: {
+      matches: [MATCH],
+      filesSeconds: 36_000,
+      files: ['Dennis E. Taylor/Bobiverse/We Are Legion.m4b'],
+      sources: ['audible'],
+    },
   });
   preview.mockReset().mockResolvedValue({
     kind: 'answered',
@@ -139,6 +144,17 @@ describe('AudiobookMatchDialog', () => {
     expect(screen.getByText('Searching every source')).toBeInTheDocument();
   });
 
+  it('says how long the book’s files last and where they are above what was found', async () => {
+    const user = userEvent.setup();
+
+    open();
+    await user.click(await screen.findByRole('button', { name: 'All sources' }));
+    await screen.findByRole('button', { name: 'The Long Way Home' });
+
+    expect(screen.getByText('Your files last 10 h')).toBeInTheDocument();
+    expect(screen.getByText('Dennis E. Taylor/Bobiverse/We Are Legion.m4b')).toBeInTheDocument();
+  });
+
   it('searches only the catalogue chosen, and again by what is typed', async () => {
     const user = userEvent.setup();
 
@@ -177,6 +193,7 @@ describe('AudiobookMatchDialog', () => {
         value: {
           matches: [{ ...MATCH, id: 'B2', title: 'The Later Answer' }],
           filesSeconds: null,
+          files: [],
           sources: ['audible'],
         },
       });
@@ -188,7 +205,7 @@ describe('AudiobookMatchDialog', () => {
     await screen.findByRole('button', { name: 'The Later Answer' });
     answerFirst({
       kind: 'answered',
-      value: { matches: [MATCH], filesSeconds: null, sources: ['audible'] },
+      value: { matches: [MATCH], filesSeconds: null, files: [], sources: ['audible'] },
     });
 
     await act(async () => {

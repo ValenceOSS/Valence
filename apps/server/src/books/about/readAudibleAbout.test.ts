@@ -95,6 +95,18 @@ describe('readAudibleAbout', () => {
     ]);
   });
 
+  it('asks Audible for the whole description, not only the few lines it shows in a list', async () => {
+    const { web, json } = webAnswering(ANSWERS);
+
+    await readAudibleAbout(web, MARKET, {
+      asin: 'B1',
+      title: 'Long Way Home',
+      author: 'Ada Writer',
+    });
+
+    expect(json.mock.calls.some(([url]) => url.includes('product_extended_attrs'))).toBe(true);
+  });
+
   it('asks Audnexus in the region of the household’s own store', async () => {
     const { web, json } = webAnswering(ANSWERS);
 
