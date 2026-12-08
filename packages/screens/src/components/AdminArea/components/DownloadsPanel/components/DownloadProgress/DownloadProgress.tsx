@@ -8,12 +8,14 @@ import { say } from '@ValenceI18n/say';
  * How far one download has got, the same in Valence's own queue and in a connected app's: the share
  * done with how much has arrived beside it where that is known, over a bar the width of both in the
  * colour of how the download is doing. While a download is still learning how large it is, the bar
- * slides rather than sitting empty, and no share is given.
+ * slides rather than sitting empty, and no share is given. A download that has failed is shown
+ * without a bar, since its badge already says all a bar could.
  *
  * @param title - What is downloading, for the bar's name.
  * @param progress - How far it has got, from nothing to done.
  * @param tone - The colour of the bar, from how the download is doing.
  * @param isMeasuring - Whether it does not know yet how large it is.
+ * @param hasBar - Whether to draw the bar, rather than the share alone.
  * @param children - How much has arrived, where that is known.
  */
 const DownloadProgress = ({
@@ -21,6 +23,7 @@ const DownloadProgress = ({
   progress,
   tone = 'primary',
   isMeasuring = false,
+  hasBar = true,
   children,
 }: DownloadProgressProps) => (
   <span className="flex w-44 flex-col gap-2">
@@ -43,12 +46,14 @@ const DownloadProgress = ({
       )}
     </span>
 
-    <ProgressBar
-      label={say('common.howFarTitleHasDownloaded', { title })}
-      value={isMeasuring ? null : Math.round(progress * 1000) / 10}
-      tone={tone}
-      isFull
-    />
+    {hasBar ? (
+      <ProgressBar
+        label={say('common.howFarTitleHasDownloaded', { title })}
+        value={isMeasuring ? null : Math.round(progress * 1000) / 10}
+        tone={tone}
+        isFull
+      />
+    ) : null}
   </span>
 );
 

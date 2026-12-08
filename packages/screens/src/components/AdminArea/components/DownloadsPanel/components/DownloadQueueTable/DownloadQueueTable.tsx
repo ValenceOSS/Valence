@@ -243,6 +243,7 @@ const DownloadQueueTable = ({
               progress={row.original.progress}
               tone={progressToneOf(describeDownloadState(row.original).tone)}
               isMeasuring={row.original.state === 'metadata'}
+              hasBar={row.original.state !== 'failed'}
             >
               {arrived}
             </DownloadProgress>

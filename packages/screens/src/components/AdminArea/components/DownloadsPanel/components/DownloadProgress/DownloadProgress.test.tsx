@@ -35,6 +35,13 @@ describe('DownloadProgress', () => {
     expect(screen.getByRole('progressbar')).not.toHaveAttribute('aria-valuenow');
   });
 
+  it('gives the share alone where it is told to draw no bar', () => {
+    render(<DownloadProgress title="Dune" progress={0.3} hasBar={false} />);
+
+    expect(screen.getByText('30%')).toBeInTheDocument();
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(DownloadProgress.displayName).toBe('DownloadProgress');
   });

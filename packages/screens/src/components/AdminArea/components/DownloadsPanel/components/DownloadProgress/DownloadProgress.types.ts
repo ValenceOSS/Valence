@@ -6,6 +6,7 @@ type DownloadProgressProps = {
   progress: number;
   tone?: ProgressTone;
   isMeasuring?: boolean;
+  hasBar?: boolean;
   children?: ReactNode;
 };
 

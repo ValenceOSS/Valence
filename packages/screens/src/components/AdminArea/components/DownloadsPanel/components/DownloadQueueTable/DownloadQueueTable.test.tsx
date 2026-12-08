@@ -298,6 +298,8 @@ describe('DownloadQueueTable', () => {
 
     expect(screen.queryByText('It is no longer in qBittorrent')).not.toBeInTheDocument();
 
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
+
     await userEvent.click(screen.getByRole('button', { name: 'It is no longer in qBittorrent' }));
 
     expect(await screen.findAllByText('It is no longer in qBittorrent')).not.toHaveLength(0);
