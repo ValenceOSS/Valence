@@ -161,8 +161,13 @@ const createDatabaseMusicStore = (
 
   keepArtist: async (libraryId, name, musicbrainzId) => {
     const key = nameKey(name);
-    const [merged] = await db
-      .select({ id: musicArtist.id, imagePath: musicArtist.imagePath })
+    const aliases = await db
+      .select({
+        id: musicArtist.id,
+        imagePath: musicArtist.imagePath,
+        name: musicArtist.name,
+        nameKey: musicArtistAlias.nameKey,
+      })
       .from(musicArtistAlias)
       .innerJoin(musicArtist, eq(musicArtist.id, musicArtistAlias.artistId))
       .where(
@@ -176,8 +181,11 @@ const createDatabaseMusicStore = (
               ),
         ),
       )
-      .orderBy(musicArtistAlias.mergedAt)
-      .limit(1);
+      .orderBy(musicArtistAlias.mergedAt);
+    const isJoint = partsOfCredit(name).length > 1;
+    const merged =
+      aliases.find((alias) => alias.nameKey === key) ??
+      aliases.find((alias) => isJoint || partsOfCredit(alias.name).length === 1);
 
     if (merged !== undefined) {
       return { id: merged.id, hasImage: merged.imagePath !== null };
