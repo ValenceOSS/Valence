@@ -31166,6 +31166,11 @@
     "context": "The choice in the series filter for books that are part of a series. On the Books page (from `BookLibrary`)."
   },
   {
+    "handler": "screens.bookLibrary.inLibrary",
+    "text": "In library",
+    "context": "The heading over every book a library holds, beside how many there are, under the rows of what to read or hear next. On the Books and Audiobooks pages (from `BookLibrary`)."
+  },
+  {
     "handler": "screens.bookLibrary.nothingInThatGenre",
     "text": "Ingen bøker i den sjangeren ennå.",
     "context": "Shown in place of the grid when the genre chosen has no books. On the Books page (from `BookLibrary`)."

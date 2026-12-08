@@ -104,6 +104,7 @@ describe('BookShelf', () => {
     expect(await screen.findByText('Berserk')).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Manga' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Nothing to read yet' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'In library 1' })).toBeInTheDocument();
   });
 
   describe('with several book libraries', () => {
@@ -141,6 +142,13 @@ describe('BookShelf', () => {
 
       expect(await screen.findByText('Emma')).toBeInTheDocument();
       expect(await screen.findByText('Berserk')).toBeInTheDocument();
+    });
+
+    it('heads each shelf with its library, since "In library" would not say which', async () => {
+      renderInAnAddress(<BookShelf onOpen={vi.fn()} />);
+
+      expect(await screen.findByRole('heading', { name: 'Novels 1' })).toBeInTheDocument();
+      expect(await screen.findByRole('heading', { name: 'Manga 1' })).toBeInTheDocument();
     });
 
     it('keeps to the one library that was chosen', async () => {

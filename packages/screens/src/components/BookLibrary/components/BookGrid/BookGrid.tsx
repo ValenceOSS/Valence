@@ -11,6 +11,8 @@ const CARD_CLASSES = { small: 'w-[120px]', medium: 'w-40', large: 'w-[210px]' } 
 
 const COVER_TO_WIDTH = 1.5;
 
+const SQUARE_COVER_TO_WIDTH = 1;
+
 const UNDER_A_CARD = 72;
 
 /**
@@ -22,8 +24,10 @@ const UNDER_A_CARD = 72;
  * @param label - What the grid holds, read out to anybody who cannot see it.
  * @param onOpen - Told which book was chosen.
  * @param size - How large the covers are drawn, as a viewer chose.
+ * @param isHeard - Whether these are audiobooks, whose covers are square, rather than books to read,
+ *   whose covers are tall.
  */
-const BookGrid = ({ books, label, onOpen, size = 'medium' }: BookGridProps) => {
+const BookGrid = ({ books, label, onOpen, size = 'medium', isHeard = false }: BookGridProps) => {
   const cardOrigin = useCardOrigin();
 
   return (
@@ -31,7 +35,9 @@ const BookGrid = ({ books, label, onOpen, size = 'medium' }: BookGridProps) => {
       count={books.length}
       label={label}
       leastCardWidth={CARD_WIDTHS[size]}
-      rowHeight={CARD_WIDTHS[size] * COVER_TO_WIDTH + UNDER_A_CARD}
+      rowHeight={
+        CARD_WIDTHS[size] * (isHeard ? SQUARE_COVER_TO_WIDTH : COVER_TO_WIDTH) + UNDER_A_CARD
+      }
     >
       {(at) => {
         const book = books[at];
@@ -40,7 +46,7 @@ const BookGrid = ({ books, label, onOpen, size = 'medium' }: BookGridProps) => {
           <MediaCard
             key={book.id}
             title={book.title}
-            shape="poster"
+            shape={isHeard ? 'square' : 'poster'}
             imageUrl={bookCoverUrl(book.id)}
             {...cardOrigin(book.libraryId)}
             subtitle={describeOnShelf(book)}

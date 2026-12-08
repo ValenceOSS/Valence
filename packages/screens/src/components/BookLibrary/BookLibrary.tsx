@@ -19,6 +19,7 @@ import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { BookGrid } from '@ValenceScreens/components/BookLibrary/components/BookGrid/BookGrid';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type { BookLibraryProps } from './BookLibrary.types';
+import { FormattedNumber } from '@ValenceUI/FormattedNumber';
 import { say } from '@ValenceI18n/say';
 
 const WAITING = 6;
@@ -56,10 +57,18 @@ const sortedBy = (books: readonly Book[], sort: BookSort): Book[] => {
  *
  * @param libraryId - The library.
  * @param title - What the library is called.
+ * @param heading - What to head the grid with, beside how many books it holds: the library's name
+ *   where there are several, or that these are the books in the library.
  * @param keeps - Whether it shows the books to read or the books to hear.
  * @param onOpen - Told which book somebody wants to read.
  */
-const BookLibrary = ({ libraryId, title, keeps = 'read', onOpen }: BookLibraryProps) => {
+const BookLibrary = ({
+  libraryId,
+  title,
+  heading = say('screens.bookLibrary.inLibrary'),
+  keeps = 'read',
+  onOpen,
+}: BookLibraryProps) => {
   const asked = useQuery(bookQueries.inLibrary(libraryId));
   const [sort, setSort] = useState<BookSort>('title');
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
@@ -109,6 +118,14 @@ const BookLibrary = ({ libraryId, title, keeps = 'read', onOpen }: BookLibraryPr
     <section aria-label={title} className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
         <header className="flex flex-col gap-3">
+          <h2 className="flex items-baseline gap-2 text-lg font-semibold tracking-tight text-text">
+            {heading}
+            <FormattedNumber
+              value={books.length}
+              className="text-sm font-normal text-text-muted/70"
+            />
+          </h2>
+
           <div className="flex items-center gap-3">
             {filterGroups.length === 0 ? (
               <span className="flex-1" />
@@ -172,6 +189,7 @@ const BookLibrary = ({ libraryId, title, keeps = 'read', onOpen }: BookLibraryPr
             label={say('phone.theLibrary.theBooks.everyBook')}
             onOpen={onOpen}
             size={size}
+            isHeard={keeps === 'heard'}
           />
         )}
       </div>

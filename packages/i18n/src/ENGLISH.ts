@@ -7895,6 +7895,7 @@ const ENGLISH = {
   'screens.bookLibrary.everyGenre': 'Every genre',
   'screens.bookLibrary.filterTheBooksInName': 'Filter the books in {name}',
   'screens.bookLibrary.inASeries': 'In a series',
+  'screens.bookLibrary.inLibrary': 'In library',
   'screens.bookLibrary.nothingInThatGenre': 'No books in that genre yet.',
   'screens.bookLibrary.sortBooks': 'Sort the books',
   'screens.bookLibrary.standalone': 'Standalone',
