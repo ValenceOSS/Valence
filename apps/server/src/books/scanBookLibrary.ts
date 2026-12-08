@@ -8,6 +8,8 @@ import { basename, dirname, relative, sep } from 'node:path';
 import { bookFormatOf, openBookFile } from './openBookFile';
 import { authorFromPath } from '@ValenceServer/books/authorFromPath';
 import { seriesFromPath } from './seriesFromPath';
+import { discOfFolder } from './discOfFolder';
+import { bookAboveDisc } from './bookAboveDisc';
 import { audiobookTitleOf } from '@ValenceContracts/functions/audiobookTitleOf';
 import { readBookTitleFromPath } from './readBookTitleFromPath';
 import { readChapterNumberFromPath } from './readChapterNumberFromPath';
@@ -24,6 +26,8 @@ type ScanFindings = {
 
 const KEPT_MISSING_FOR_MS = 30 * 24 * 60 * 60 * 1000;
 
+const FILES_A_DISC = 1000;
+
 type ScannedFile = {
   path: string;
   sizeBytes: number;
@@ -35,6 +39,7 @@ type StoredChapter = {
   sizeBytes: number;
   modifiedAtMs: number;
   missingSince?: Date | null;
+  bookPath?: string;
 };
 
 type BookRow = {
@@ -78,6 +83,7 @@ type BookStore = {
   upsertBook: (row: BookRow) => Promise<string | null>;
   upsertChapter: (libraryId: string, row: ChapterRow) => Promise<void>;
   removeByPaths: (libraryId: string, paths: string[]) => Promise<number>;
+  regroup: (libraryId: string, move: { path: string; from: string; to: string }) => Promise<void>;
   setAside?: (libraryId: string, paths: string[], now: Date) => Promise<void>;
   markFound?: (libraryId: string, paths: string[]) => Promise<void>;
   listMissingSince?: (libraryId: string, before: Date) => Promise<string[]>;
@@ -104,7 +110,8 @@ type ScanBookLibraryOptions = {
  *
  * A folder is a series and each file inside it a chapter, so a file's book is the folder holding it
  * — unless that folder is the library itself, in which case the file is a book of its own and stands
- * alone on the shelf.
+ * alone on the shelf. A folder named for a disc, as a book ripped from CDs is kept, is part of the
+ * book in the folder above it, as Audiobookshelf reads it.
  *
  * @param root - The library.
  * @param path - The file.
@@ -114,7 +121,13 @@ const bookPathFor = (root: string, path: string): string => {
   const folder = dirname(path);
   const within = relative(root, folder);
 
-  return within === '' || within === '.' || within.startsWith(`..${sep}`) ? path : folder;
+  if (within === '' || within === '.' || within.startsWith(`..${sep}`)) {
+    return path;
+  }
+
+  const above = bookAboveDisc(path);
+
+  return above !== null && within.includes(sep) ? above : folder;
 };
 
 /**
@@ -138,6 +151,12 @@ const bookPathFor = (root: string, path: string): string => {
  * series, and where it comes, is what the book's own package says where it says, and otherwise what
  * its folders say: `Author/Series/1 - Title`. Who wrote it is read from there too, where its files
  * do not say.
+ *
+ * A file that now belongs to another book, as a disc's tracks do once its folder is read as part
+ * of the book above, is moved into it rather than read in afresh, so the places kept in it survive.
+ * The first disc still in place gives its book to the whole book, wherever in the scan the first of
+ * its files turns up and whichever disc a scan of one folder reaches, so what was matched to it and
+ * kept of it carries over; the later discs join that book.
  *
  * A chapter whose file has gone is set aside as missing rather than removed, keeping the places
  * readers and listeners were at in it, and comes back as it was if the file does. It is removed
@@ -185,6 +204,12 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     return format !== null && isAudiobookFormat(format);
   };
 
+  const discOfFile = (path: string): number => discOfFolder(basename(dirname(path))) ?? 0;
+  const isRegrouped = (path: string): boolean => {
+    const was = stored.get(path)?.bookPath;
+
+    return was !== undefined && was !== bookPathFor(root, path);
+  };
   const changed = found
     .filter((file) => {
       const already = stored.get(file.path);
@@ -193,12 +218,48 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
         force ||
         already === undefined ||
         already.sizeBytes !== file.sizeBytes ||
-        already.modifiedAtMs !== file.modifiedAtMs
+        already.modifiedAtMs !== file.modifiedAtMs ||
+        isRegrouped(file.path)
       );
     })
-    .toSorted((one, other) => Number(isHeard(one)) - Number(isHeard(other)));
+    .toSorted(
+      (one, other) =>
+        Number(isHeard(one)) - Number(isHeard(other)) ||
+        Number(isRegrouped(other.path)) - Number(isRegrouped(one.path)) ||
+        discOfFile(one.path) - discOfFile(other.path) ||
+        one.path.localeCompare(other.path, undefined, { numeric: true }),
+    );
 
   const shelved = new Set([...stored.keys()].map((path) => bookPathFor(root, path)));
+  const present = new Set(found.map((file) => file.path));
+  const isUnreadable = underAnyOf(walked.unreadable);
+  const isThere = (row: StoredChapter): boolean =>
+    isInside(row.path) && !isUnreadable(row.path)
+      ? present.has(row.path)
+      : (row.missingSince ?? null) === null;
+  const standing = new Set([...stored.values()].flatMap((row) => row.bookPath ?? []));
+  const heirs = new Map<string, { path: string; from: string }>();
+  const renamed = new Set<string>();
+
+  const moving = [...stored.values()]
+    .flatMap((row) => {
+      const to = bookPathFor(root, row.path);
+
+      return row.bookPath === undefined || row.bookPath === to || !isThere(row) || standing.has(to)
+        ? []
+        : [{ path: row.path, from: row.bookPath, to }];
+    })
+    .toSorted(
+      (one, other) =>
+        discOfFile(one.path) - discOfFile(other.path) ||
+        one.path.localeCompare(other.path, undefined, { numeric: true }),
+    );
+
+  for (const { path, from, to } of moving) {
+    if (!heirs.has(to)) {
+      heirs.set(to, { path, from });
+    }
+  }
 
   const layouts = new Map<string, BookLayout>();
   const written = new Set<string>();
@@ -267,6 +328,20 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
       layouts.set(bookPath, opened.layout);
     }
 
+    const heir = heirs.get(bookPath);
+
+    if (heir !== undefined) {
+      heirs.delete(bookPath);
+      renamed.add(heir.from);
+      await store.regroup(libraryId, { path: heir.path, from: heir.from, to: bookPath });
+    }
+
+    const was = stored.get(file.path)?.bookPath;
+
+    if (was !== undefined && was !== bookPath && !renamed.has(was)) {
+      await store.regroup(libraryId, { path: file.path, from: was, to: bookPath });
+    }
+
     if (!written.has(bookPath)) {
       const standsAlone = bookPath === file.path;
       const placed = standsAlone ? null : seriesFromPath(root, bookPath);
@@ -297,8 +372,11 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     }
 
     const name = basename(file.path);
-    const number =
+    const own =
       readChapterNumberFromPath(name) ?? (opened.layout === 'audio' ? opened.track : null);
+    const disc =
+      bookPath === bookAboveDisc(file.path) ? discOfFolder(basename(dirname(file.path))) : null;
+    const number = disc === null ? own : disc * FILES_A_DISC + (own ?? 0);
 
     await store.upsertChapter(libraryId, {
       bookPath,
@@ -322,8 +400,6 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     }
   }
 
-  const present = new Set(found.map((file) => file.path));
-  const isUnreadable = underAnyOf(walked.unreadable);
   const gone = [...stored.keys()].filter(
     (path) => isInside(path) && !present.has(path) && !isUnreadable(path),
   );

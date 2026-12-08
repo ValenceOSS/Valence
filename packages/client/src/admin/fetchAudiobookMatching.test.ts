@@ -36,7 +36,7 @@ describe('fetchAudiobookMatching', () => {
 
     expect(found).toEqual({
       kind: 'answered',
-      value: { matches: [], filesSeconds: 60, sources: ['audible'] },
+      value: { matches: [], filesSeconds: 60, files: [], sources: ['audible'] },
     });
     expect(asked[0]?.[0]).toBe(
       `/api/admin/books/${BOOK}/audiobook-matches?keywords=Long+Way&source=audible`,
@@ -72,7 +72,14 @@ describe('fetchAudiobookMatching', () => {
 
     expect(await autoMatchAudiobook(BOOK)).toEqual({
       kind: 'answered',
-      value: { outcome: 'none', match: null, score: null, candidates: [], filesSeconds: null },
+      value: {
+        outcome: 'none',
+        match: null,
+        score: null,
+        candidates: [],
+        filesSeconds: null,
+        files: [],
+      },
     });
   });
 });

@@ -35,8 +35,18 @@ import { sayCount } from '@ValenceI18n/sayCount';
 type Outcome =
   | { kind: 'looking' }
   | { kind: 'matched'; match: AudiobookMatch | null }
-  | { kind: 'review'; candidates: readonly AudiobookMatch[]; filesSeconds: number | null }
-  | { kind: 'none'; candidates: readonly AudiobookMatch[]; filesSeconds: number | null };
+  | {
+      kind: 'review';
+      candidates: readonly AudiobookMatch[];
+      filesSeconds: number | null;
+      files: readonly string[];
+    }
+  | {
+      kind: 'none';
+      candidates: readonly AudiobookMatch[];
+      filesSeconds: number | null;
+      files: readonly string[];
+    };
 
 type Showing = 'all' | 'matched' | 'review' | 'none';
 
@@ -142,13 +152,14 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
       tell(
         book.id,
         answer.kind === 'refused'
-          ? { kind: 'none', candidates: [], filesSeconds: null }
+          ? { kind: 'none', candidates: [], filesSeconds: null, files: [] }
           : answer.value.outcome === 'matched'
             ? { kind: 'matched', match: answer.value.match }
             : {
                 kind: answer.value.outcome === 'review' ? 'review' : 'none',
                 candidates: answer.value.candidates,
                 filesSeconds: answer.value.filesSeconds,
+                files: answer.value.files,
               },
       );
     }
@@ -435,6 +446,9 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
                   reviewed?.kind === 'review' || reviewed?.kind === 'none'
                     ? reviewed.filesSeconds
                     : null
+                }
+                files={
+                  reviewed?.kind === 'review' || reviewed?.kind === 'none' ? reviewed.files : []
                 }
                 onPick={(match) => {
                   if (!isPicking) {

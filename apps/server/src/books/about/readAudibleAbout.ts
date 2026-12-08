@@ -19,7 +19,8 @@ const MOST_SUBJECTS = 8;
 
 const BOOKS = new Set(['SinglePartBook', 'MultiPartBook']);
 
-const GROUPS = 'contributors,product_attrs,product_desc,media,category_ladders,rating';
+const GROUPS =
+  'contributors,product_attrs,product_desc,product_extended_attrs,media,category_ladders,rating';
 
 const ContributorSchema = z.object({ name: z.string(), asin: z.string().nullish() });
 

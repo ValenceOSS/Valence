@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { asc, eq, inArray } from 'drizzle-orm';
 import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
 import {
+  book,
+  bookChapter,
   continueWatchingDismissal,
   library,
   libraryBlock,
@@ -1224,6 +1226,44 @@ describe('what the folder view says of files', { timeout: STARTING_POSTGRES_MS }
     });
     expect(facts.leftOut).toEqual([{ path: '/films/brazil.mkv', isFolder: false }]);
     expect(facts.issues).toEqual({});
+  });
+
+  it('holds a file in a book only where the book reads it as one of its parts', async () => {
+    const { db, service } = await aLibrary();
+
+    await db
+      .insert(library)
+      .values({ id: 'listening', name: 'Audiobooks', kind: 'audiobooks', path: '/listening' });
+    await db.insert(book).values({
+      id: 'dune',
+      libraryId: 'listening',
+      path: '/listening/Dune',
+      title: 'Dune',
+      layout: 'audio',
+      direction: 'leftToRight',
+    });
+    await db.insert(bookChapter).values({
+      id: 'dune-disc-two',
+      bookId: 'dune',
+      path: '/listening/Dune/CD2/01.mp3',
+      number: 2001,
+      title: 'Part One',
+      format: 'mp3',
+      marks: null,
+      sizeBytes: 10,
+      modifiedAtMs: 1,
+    });
+
+    const facts = await service.readEntryFacts(
+      'listening',
+      ['/listening/Dune/CD2/01.mp3', '/listening/Dune/CD2/02.mp3'],
+      ['/listening/Dune'],
+    );
+
+    expect(facts.books).toEqual({
+      '/listening/Dune': { id: 'dune', title: 'Dune' },
+      '/listening/Dune/CD2/01.mp3': { id: 'dune', title: 'Dune' },
+    });
   });
 });
 

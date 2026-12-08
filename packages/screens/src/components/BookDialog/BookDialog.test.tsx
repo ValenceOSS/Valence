@@ -112,6 +112,14 @@ describe('BookDialog', () => {
     expect(screen.getByText('Romance')).toBeInTheDocument();
   });
 
+  it('cuts what it is about to a few lines, so a long one leaves the rest within reach', async () => {
+    open();
+
+    expect(await screen.findByText('It is a truth universally acknowledged.')).toHaveClass(
+      'line-clamp-5',
+    );
+  });
+
   it('says what a matched audiobook is called in full, who reads it, who published it, whether it is abridged and how long it lasts', async () => {
     serve(
       [],
@@ -148,6 +156,33 @@ describe('BookDialog', () => {
     expect(screen.getByText('English')).toBeInTheDocument();
     expect(screen.getAllByText(/2 h 5 min/u).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Audiobook · Unabridged/u).length).toBeGreaterThan(0);
+  });
+
+  it('reads the whole of what it is about where the library keeps only its first lines', async () => {
+    serve([], { ...A_BOOK, overview: 'It is a truth universally...' }, null, [], [], {
+      source: 'audible',
+      openLibraryId: null,
+      overview:
+        '<p>It is a truth universally acknowledged, that a single man must be in want of a wife.</p>',
+      subjects: [],
+      firstPublished: null,
+      pages: null,
+      publishers: [],
+      languages: [],
+      editions: null,
+      rating: null,
+      readers: null,
+      author: null,
+      byAuthor: [],
+      alike: [],
+    });
+    open();
+
+    expect(
+      await screen.findByText(
+        'It is a truth universally acknowledged, that a single man must be in want of a wife.',
+      ),
+    ).toBeInTheDocument();
   });
 
   it('tells of the author and their rating from Audible, saying the details came from there', async () => {
