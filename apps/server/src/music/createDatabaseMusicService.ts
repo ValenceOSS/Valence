@@ -517,7 +517,24 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         .innerJoin(library, eq(library.id, musicAlbum.libraryId))
         .where(
           and(
-            eq(musicAlbum.artistId, artistId),
+            or(
+              eq(musicAlbum.artistId, artistId),
+              exists(
+                db
+                  .select({ one: sql`1` })
+                  .from(musicTrack)
+                  .innerJoin(
+                    musicTrackArtist,
+                    eq(musicTrackArtist.mediaItemId, musicTrack.mediaItemId),
+                  )
+                  .where(
+                    and(
+                      eq(musicTrack.albumId, musicAlbum.id),
+                      eq(musicTrackArtist.artistId, artistId),
+                    ),
+                  ),
+              ),
+            ),
             librariesVisibleToViewer(db, viewer),
             eq(library.kind, 'music'),
             albumHasVisibleTrack(viewer),

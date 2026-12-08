@@ -2,7 +2,7 @@ import type { DiscographyRelease } from '@ValenceContracts/schemas/ArtistDiscogr
 
 type ArtistDiscographyProps = {
   releases: readonly DiscographyRelease[];
-  onLibraryOnly: () => void;
+  onLibraryOnly?: () => void;
 };
 
 export type { ArtistDiscographyProps };

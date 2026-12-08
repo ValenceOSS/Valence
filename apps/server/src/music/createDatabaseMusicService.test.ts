@@ -152,6 +152,26 @@ describe('createDatabaseMusicService', { timeout: STARTING_POSTGRES_MS }, () => 
     expect((await music.listArtists(viewer)).map((artist) => artist.name)).not.toContain('Guest');
   });
 
+  it('links an artist to the albums they are credited on, where none is their own', async () => {
+    const { db, viewer, music } = await aShelf();
+    const store = createDatabaseMusicStore(db);
+    const guest = await store.keepArtist('music', 'Guest', null);
+    const [lowAlbum] = await music.listAlbums(viewer, { order: 'title' });
+
+    await store.keepTrack(
+      aTrackRow({
+        albumId: lowAlbum?.id ?? '',
+        artistIds: [guest.id],
+        path: '/music/guest spot.flac',
+      }),
+    );
+
+    expect(await music.readArtistLinks(viewer, guest.id)).toMatchObject({
+      name: 'Guest',
+      albums: [{ id: lowAlbum?.id, title: lowAlbum?.title }],
+    });
+  });
+
   it('lists albums and artists a page at a time, each page carrying on where the last stopped', async () => {
     const { viewer, music } = await aShelf();
 

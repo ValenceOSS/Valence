@@ -230,12 +230,16 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
           </section>
         )}
 
-        {isWhole && releases.length > 0 ? (
+        {(isWhole || albums.length === 0) && releases.length > 0 ? (
           <ArtistDiscography
             releases={releases}
-            onLibraryOnly={() => {
-              setIsWhole(false);
-            }}
+            {...(albums.length === 0
+              ? {}
+              : {
+                  onLibraryOnly: () => {
+                    setIsWhole(false);
+                  },
+                })}
           />
         ) : (
           <AlbumShelf

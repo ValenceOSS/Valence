@@ -40,7 +40,8 @@ const isShown = (release: DiscographyRelease, chosen: ReadonlySet<string>): bool
  * with years of singles and live recordings would otherwise bury them.
  *
  * @param releases - Everything the artist has put out.
- * @param onLibraryOnly - Told to go back to the albums in the library.
+ * @param onLibraryOnly - Told to go back to the albums in the library, where the artist has any of
+ *   their own there to go back to.
  */
 const ArtistDiscography = ({ releases, onLibraryOnly }: ArtistDiscographyProps) => {
   const { open } = useMusicNavigation();
@@ -83,9 +84,11 @@ const ArtistDiscography = ({ releases, onLibraryOnly }: ArtistDiscographyProps) 
             selected={chosen}
             onChange={setChosen}
           />
-          <Button variant="secondary" size="sm" onClick={onLibraryOnly}>
-            {say('screens.musicPage.artistDiscography.libraryOnly')}
-          </Button>
+          {onLibraryOnly === undefined ? null : (
+            <Button variant="secondary" size="sm" onClick={onLibraryOnly}>
+              {say('screens.musicPage.artistDiscography.libraryOnly')}
+            </Button>
+          )}
         </div>
       }
       tiles={shown.map((release) => {
