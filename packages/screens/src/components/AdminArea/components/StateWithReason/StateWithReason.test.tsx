@@ -43,7 +43,9 @@ describe('StateWithReason', () => {
     );
     await userEvent.click(screen.getByRole('button', { name: path }));
 
-    expect((await screen.findByText(path)).closest('div')).toHaveClass('[overflow-wrap:anywhere]');
+    expect((await screen.findByText(path)).closest('[data-slot="hover-card-content"]')).toHaveClass(
+      '[overflow-wrap:anywhere]',
+    );
   });
 
   it('sets a display name so devtools can identify it', () => {

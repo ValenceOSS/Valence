@@ -36,6 +36,18 @@ describe('HoverCard', () => {
     expect(card?.className).not.toContain('valence-glass');
   });
 
+  it('breaks a long path anywhere it must, so it stays inside the card', async () => {
+    const user = userEvent.setup();
+    const path = 'C:\\Users\\you\\Downloads\\A.Very.Long.Release.Name.2026.2160p.WEB-DL.mkv';
+
+    render(<HoverCard detail={path}>The folder</HoverCard>);
+    await user.hover(screen.getByText('The folder'));
+
+    expect((await screen.findByText(path)).closest('[data-slot="hover-card-content"]')).toHaveClass(
+      '[overflow-wrap:anywhere]',
+    );
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(HoverCard.displayName).toBe('HoverCard');
   });

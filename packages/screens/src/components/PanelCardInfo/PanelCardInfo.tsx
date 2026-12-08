@@ -28,13 +28,7 @@ const PanelCardInfo = ({
     align={align}
     {...(isList
       ? { isList: true, detail }
-      : {
-          detail: (
-            <div className="max-w-72 text-xs leading-relaxed normal-case [overflow-wrap:anywhere]">
-              {detail}
-            </div>
-          ),
-        })}
+      : { detail: <div className="max-w-72 text-xs leading-relaxed normal-case">{detail}</div> })}
   >
     <Button variant="subtle" size="xs" isIconOnly label={label} hasTooltip={false}>
       <Icon of={InfoIcon} size={15} className="opacity-60" />
