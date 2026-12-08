@@ -8,6 +8,7 @@ type RadioOptions = {
   relay: RadioRelay;
   search: (search: RadioSearch) => Promise<RadioStation[]>;
   browse: () => Promise<RadioBrowse>;
+  iconDirectory: string;
 };
 
 export type { RadioOptions };

@@ -10,6 +10,8 @@ const STATION: RadioStation = {
   name: 'Jazz FM',
   streamUrl: 'https://example.test/jazz',
   logoUrl: null,
+  defaultLogoUrl: null,
+  iconScope: null,
   country: 'GB',
   tags: ['jazz', 'smooth'],
   codec: 'MP3',
@@ -62,6 +64,31 @@ describe('createDatabaseRadioStore', () => {
       await store.forget('pat', 'own:1');
 
       expect(await store.list('pat')).toEqual([]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    'gives a station an icon for everyone or for one profile, the profile’s own drawn first',
+    async () => {
+      const { db } = await aHousehold();
+      const store = createDatabaseRadioStore(db);
+
+      await store.setIcon(null, 'rb:1', { url: 'https://example.test/everyone.png' });
+      expect(await store.setIcon('pat', 'rb:1', { pictureName: 'a-1.png' })).toBeNull();
+
+      expect((await store.iconsFor('pat', ['rb:1'])).get('rb:1')).toEqual({
+        scope: 'mine',
+        url: null,
+        pictureName: 'a-1.png',
+      });
+      expect((await store.iconsFor('sam', ['rb:1'])).get('rb:1')).toMatchObject({
+        scope: 'everyone',
+        url: 'https://example.test/everyone.png',
+      });
+
+      expect(await store.dropIcon('pat', 'rb:1')).toBe('a-1.png');
+      expect((await store.iconsFor('pat', ['rb:1'])).get('rb:1')?.scope).toBe('everyone');
     },
     STARTING_POSTGRES_MS,
   );

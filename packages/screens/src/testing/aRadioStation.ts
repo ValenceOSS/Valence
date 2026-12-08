@@ -11,6 +11,8 @@ const aRadioStation = (overrides: Partial<RadioStation> = {}): RadioStation => (
   name: 'Jazz FM',
   streamUrl: 'https://example.test/jazz',
   logoUrl: null,
+  defaultLogoUrl: null,
+  iconScope: null,
   country: 'GB',
   tags: ['jazz', 'smooth', 'late'],
   codec: 'MP3',

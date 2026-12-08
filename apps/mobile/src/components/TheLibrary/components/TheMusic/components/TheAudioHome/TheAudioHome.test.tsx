@@ -134,6 +134,8 @@ beforeEach(() => {
         name: 'Jazz FM',
         streamUrl: 'https://example.test/jazz',
         logoUrl: null,
+        defaultLogoUrl: null,
+        iconScope: null,
         country: null,
         tags: [],
         codec: null,

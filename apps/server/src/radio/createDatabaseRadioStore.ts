@@ -1,10 +1,13 @@
-import { and, eq } from 'drizzle-orm';
+import { and, eq, inArray, or } from 'drizzle-orm';
 import { upsert } from '@ValenceDatabase/upsert';
-import { radioStation } from '#dialect/Schema';
+import { radioIcon, radioStation } from '#dialect/Schema';
+import type { RadioIcon } from './RadioStore';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type { RadioStore } from './RadioStore';
 
 const TAG_JOINT = '\n';
+
+const EVERYONE = '*';
 
 /**
  * The radio stations each profile keeps — favourited, played or added by hand — in the database: a
@@ -22,6 +25,8 @@ const createDatabaseRadioStore = (db: AnyValenceDatabase): RadioStore => ({
         name: row.name,
         streamUrl: row.streamUrl,
         logoUrl: row.logoUrl,
+        defaultLogoUrl: null,
+        iconScope: null,
         country: row.country,
         tags: row.tags === '' ? [] : row.tags.split(TAG_JOINT),
         codec: null,
@@ -72,6 +77,73 @@ const createDatabaseRadioStore = (db: AnyValenceDatabase): RadioStore => ({
     await db
       .delete(radioStation)
       .where(and(eq(radioStation.profileId, profileId), eq(radioStation.stationKey, key)));
+  },
+
+  iconsFor: async (profileId, keys) => {
+    const icons = new Map<string, RadioIcon>();
+
+    if (keys.length === 0) {
+      return icons;
+    }
+
+    const rows = await db
+      .select()
+      .from(radioIcon)
+      .where(
+        and(
+          inArray(radioIcon.stationKey, [...keys]),
+          or(eq(radioIcon.ownerId, profileId), eq(radioIcon.ownerId, EVERYONE)),
+        ),
+      );
+
+    for (const row of rows.toSorted(
+      (one, other) => Number(one.ownerId !== EVERYONE) - Number(other.ownerId !== EVERYONE),
+    )) {
+      icons.set(row.stationKey, {
+        scope: row.ownerId === EVERYONE ? 'everyone' : 'mine',
+        url: row.url,
+        pictureName: row.pictureName,
+      });
+    }
+
+    return icons;
+  },
+
+  setIcon: async (ownerId, key, icon) => {
+    const owner = ownerId ?? EVERYONE;
+    const [was] = await db
+      .select({ pictureName: radioIcon.pictureName })
+      .from(radioIcon)
+      .where(and(eq(radioIcon.stationKey, key), eq(radioIcon.ownerId, owner)))
+      .limit(1);
+    const now = new Date();
+    const told =
+      'url' in icon
+        ? { url: icon.url, pictureName: null }
+        : { url: null, pictureName: icon.pictureName };
+
+    await upsert(db, radioIcon, {
+      values: [{ stationKey: key, ownerId: owner, ...told, setAt: now }],
+      target: [radioIcon.stationKey, radioIcon.ownerId],
+      set: { ...told, setAt: now },
+    });
+
+    return was?.pictureName ?? null;
+  },
+
+  dropIcon: async (ownerId, key) => {
+    const owner = ownerId ?? EVERYONE;
+    const [was] = await db
+      .select({ pictureName: radioIcon.pictureName })
+      .from(radioIcon)
+      .where(and(eq(radioIcon.stationKey, key), eq(radioIcon.ownerId, owner)))
+      .limit(1);
+
+    await db
+      .delete(radioIcon)
+      .where(and(eq(radioIcon.stationKey, key), eq(radioIcon.ownerId, owner)));
+
+    return was?.pictureName ?? null;
   },
 });
 

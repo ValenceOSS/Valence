@@ -11278,6 +11278,16 @@
     "context": "An error the server answers with (HTTP 429) after five wrong PINs in a row for one profile, and again after every five more; it waits longer each time (from `createProfileManagement`)."
   },
   {
+    "handler": "error.radio.onlyAnAdministratorChangesAStation",
+    "text": "Only an administrator can change a station’s icon for everyone.",
+    "context": "An error the server answers with (HTTP 403) when somebody without the server settings permission sets or resets a radio station's shared icon (from `serveRadio`)."
+  },
+  {
+    "handler": "error.radio.thatIconIsNotThere",
+    "text": "That station icon isn’t there.",
+    "context": "An error the server answers with (HTTP 404) when an uploaded radio station icon is asked for that is not kept (from `serveRadio`)."
+  },
+  {
     "handler": "error.radio.thatStationCannotBePlayed",
     "text": "That station can’t be played right now.",
     "context": "Refusal when a radio station's stream could not be opened, or answers with something other than sound."
@@ -38815,6 +38825,16 @@
     "context": "On the Radio page: the heart in the corner of a station's card that is one of somebody's favourites, for somebody who cannot see it."
   },
   {
+    "handler": "screens.radio.changeIcon",
+    "text": "Change icon",
+    "context": "A radio station's menu choice, and the title of the dialog it opens, to change the picture the station is drawn with."
+  },
+  {
+    "handler": "screens.radio.changeIconDetail",
+    "text": "Upload a picture or paste an image address for {name}. Its own logo is kept, so you can go back to it.",
+    "context": "Under the Change icon dialog's title; {name} is the station."
+  },
+  {
     "handler": "screens.radio.chooseACountry",
     "text": "Choose a country",
     "context": "On the Radio page of the Audio section, of live internet radio stations: the menu keeping stations to one country, for somebody who cannot see it."
@@ -38835,6 +38855,11 @@
     "context": "On the Radio page of the Audio section, of live internet radio stations: the choice of no particular country."
   },
   {
+    "handler": "screens.radio.forEveryone",
+    "text": "For everyone",
+    "context": "Choice in the Change icon dialog: the icon is shown to every profile on the server."
+  },
+  {
     "handler": "screens.radio.genres",
     "text": "Genres (optional)",
     "context": "On the Radio page of the Audio section, of live internet radio stations: the field for a station's genres."
@@ -38845,9 +38870,24 @@
     "context": "On the Radio page of the Audio section, of live internet radio stations: beneath the genres field."
   },
   {
+    "handler": "screens.radio.imageAddress",
+    "text": "Image address",
+    "context": "Text field in the Change icon dialog for the web address of a picture to use as a station's icon."
+  },
+  {
     "handler": "screens.radio.importAFile",
     "text": "Import a file",
     "context": "On the Radio page of the Audio section, of live internet radio stations: the button that adds every station in an M3U or PLS file."
+  },
+  {
+    "handler": "screens.radio.justForMe",
+    "text": "Just for me",
+    "context": "Choice in the Change icon dialog: the icon is shown only to this profile."
+  },
+  {
+    "handler": "screens.radio.nameHasANewIcon",
+    "text": "{name} has a new icon",
+    "context": "A toast once a radio station's icon is changed or reset; {name} is the station."
   },
   {
     "handler": "screens.radio.noStationsWereFoundInIt",
@@ -38875,6 +38915,16 @@
     "context": "On the Radio page, in the menu of countries: a choice that, ticked, makes the country chosen this profile's own, so Radio and the music charts start there. {name} is the country, such as United Kingdom."
   },
   {
+    "handler": "screens.radio.resetToDefault",
+    "text": "Reset to default",
+    "context": "Button in the Change icon dialog that puts back the logo the station came with."
+  },
+  {
+    "handler": "screens.radio.saveIcon",
+    "text": "Save icon",
+    "context": "The Change icon dialog's confirm button."
+  },
+  {
     "handler": "screens.radio.searchingStations",
     "text": "Searching stations",
     "context": "Read out while a station search on the Radio page of the audio section is running."
@@ -38898,6 +38948,16 @@
     "handler": "screens.radio.thatFileIsTooBig",
     "text": "That file is too big to be a list of stations.",
     "context": "On the Radio page of the Audio section, of live internet radio stations: shown when the file chosen to import is too large."
+  },
+  {
+    "handler": "screens.radio.uploadAPicture",
+    "text": "Upload a picture",
+    "context": "Button in the Change icon dialog that picks a picture file to frame and use as a station's icon."
+  },
+  {
+    "handler": "screens.radio.whoTheIconIsFor",
+    "text": "Who the icon is for",
+    "context": "Hidden label of the choice, shown to administrators, between changing a station's icon for everyone or just for themselves."
   },
   {
     "handler": "screens.radio.yourCountry",

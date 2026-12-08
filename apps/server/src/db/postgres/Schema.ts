@@ -1616,6 +1616,18 @@ const favouriteArtist = pgTable(
   ],
 );
 
+const radioIcon = pgTable(
+  'radio_icon',
+  {
+    stationKey: text('stationKey').notNull(),
+    ownerId: text('ownerId').notNull(),
+    url: text('url'),
+    pictureName: text('pictureName'),
+    setAt: timestamp('setAt').notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.stationKey, table.ownerId] })],
+);
+
 const songLink = pgTable('song_link', {
   key: text('key').primaryKey(),
   mediaItemId: text('mediaItemId')
@@ -2743,6 +2755,7 @@ export {
   bookStanding,
   liveGuideOffset,
   songLink,
+  radioIcon,
   musicPlay,
   playlist,
   playlistEntry,

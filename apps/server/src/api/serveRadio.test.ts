@@ -2,6 +2,7 @@ import { OpenAPIHono } from '@hono/zod-openapi';
 import { describe, expect, it, vi } from 'vitest';
 import { serveRadio } from './serveRadio';
 import type { RadioStation } from '@ValenceContracts/schemas/RadioStation';
+import type { RadioIcon } from '@ValenceServer/radio/RadioStore';
 import type { RadioOptions } from '@ValenceServer/radio/RadioOptions';
 
 const aStation = (key: string, more: Partial<RadioStation> = {}): RadioStation => ({
@@ -9,6 +10,8 @@ const aStation = (key: string, more: Partial<RadioStation> = {}): RadioStation =
   name: key,
   streamUrl: `https://example.test/${key}`,
   logoUrl: null,
+  defaultLogoUrl: null,
+  iconScope: null,
   country: null,
   tags: [],
   codec: null,
@@ -25,6 +28,9 @@ const someRadio = (kept: RadioStation[] = []) => {
       list: vi.fn(() => Promise.resolve(kept)),
       keep: vi.fn(() => Promise.resolve()),
       forget: vi.fn(() => Promise.resolve()),
+      iconsFor: vi.fn(() => Promise.resolve(new Map<string, RadioIcon>())),
+      setIcon: vi.fn(() => Promise.resolve<string | null>(null)),
+      dropIcon: vi.fn(() => Promise.resolve<string | null>(null)),
     },
     relay: {
       open: vi.fn((url: string) =>
@@ -34,6 +40,7 @@ const someRadio = (kept: RadioStation[] = []) => {
     },
     search: vi.fn(() => Promise.resolve([aStation('b'), aStation('z')])),
     browse: vi.fn(() => Promise.resolve({ tags: ['jazz'], countries: [] })),
+    iconDirectory: '/radio-icons',
   } satisfies RadioOptions;
 
   return radio;
@@ -144,6 +151,8 @@ describe('serveRadio', () => {
     expect(await added.json()).toMatchObject({
       name: 'Mine',
       logoUrl: null,
+      defaultLogoUrl: null,
+      iconScope: null,
       tags: [],
       isFavourite: true,
       isOwn: true,
@@ -211,5 +220,49 @@ describe('serveRadio', () => {
 
   it('serves nothing where the radio is not set up', async () => {
     expect((await aServer(undefined).request('/api/radio/mine', AS_PAT)).status).toBe(404);
+  });
+
+  it('draws the icon chosen for a station in place of its logo, keeping the logo it came with', async () => {
+    const radio = someRadio([aStation('abe', { isFavourite: true })]);
+
+    radio.store.iconsFor.mockResolvedValueOnce(
+      new Map([
+        ['abe', { scope: 'mine' as const, url: 'https://example.com/big.png', pictureName: null }],
+      ]),
+    );
+
+    const mine = await (await aServer(radio).request('/api/radio/mine', AS_PAT)).json();
+
+    expect(mine).toMatchObject({
+      favourites: [{ key: 'abe', logoUrl: 'https://example.com/big.png', iconScope: 'mine' }],
+    });
+  });
+
+  it('gives a station an icon for the profile asking, but for everyone only from an administrator', async () => {
+    const radio = someRadio();
+    const app = new OpenAPIHono();
+
+    serveRadio(app, {
+      radio,
+      readProfileId: (headers) => Promise.resolve(headers.get('x-profile')),
+      requires: (headers) => Promise.resolve(headers.get('x-admin') === 'yes'),
+    });
+
+    const give = (scope: string, admin: string) =>
+      app.request('/api/radio/stations/abe/icon-address', {
+        method: 'PUT',
+        headers: { 'x-profile': 'pat', 'x-admin': admin, 'content-type': 'application/json' },
+        body: JSON.stringify({ url: 'https://example.com/big.png', scope }),
+      });
+
+    expect((await give('mine', 'no')).status).toBe(204);
+    expect((await give('everyone', 'no')).status).toBe(403);
+    expect((await give('everyone', 'yes')).status).toBe(204);
+    expect(radio.store.setIcon).toHaveBeenNthCalledWith(1, 'pat', 'abe', {
+      url: 'https://example.com/big.png',
+    });
+    expect(radio.store.setIcon).toHaveBeenNthCalledWith(2, null, 'abe', {
+      url: 'https://example.com/big.png',
+    });
   });
 });

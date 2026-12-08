@@ -1607,6 +1607,18 @@ const favouriteArtist = mysqlTable(
   ],
 );
 
+const radioIcon = mysqlTable(
+  'radio_icon',
+  {
+    stationKey: varchar('stationKey', { length: 255 }).notNull(),
+    ownerId: varchar('ownerId', { length: 255 }).notNull(),
+    url: mediumtext('url'),
+    pictureName: varchar('pictureName', { length: 255 }),
+    setAt: momentNow('setAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.stationKey, table.ownerId] })],
+);
+
 const songLink = mysqlTable('song_link', {
   key: varchar('key', { length: 255 }).primaryKey(),
   mediaItemId: identifier('mediaItemId')
@@ -2743,6 +2755,7 @@ export {
   bookStanding,
   liveGuideOffset,
   songLink,
+  radioIcon,
   musicPlay,
   playlist,
   playlistEntry,

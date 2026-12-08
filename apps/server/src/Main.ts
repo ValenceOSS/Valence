@@ -2366,6 +2366,7 @@ const radio: RadioOptions = {
   search: (search) =>
     radioFound.keep(JSON.stringify(search), () => readRadioBrowser(musicWebNow, search)),
   browse: () => radioBrowsed.keep('browse', () => readRadioBrowse(musicWebNow)),
+  iconDirectory: join(env.PROFILE_IMAGE_DIR, '..', 'radio-icons'),
 };
 
 const AUDIOBOOKS_KEPT_MS = 24 * 60 * 60 * 1000;
