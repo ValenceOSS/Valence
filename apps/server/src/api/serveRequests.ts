@@ -2116,7 +2116,10 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
   app.openapi(fileQueuedDownloadRoute, async (context) => {
     const { libraryId } = context.req.valid('json');
-    const into = (await library.list(asTheServer)).find((entry) => entry.id === libraryId);
+    const into =
+      libraryId === undefined
+        ? null
+        : (await library.list(asTheServer)).find((entry) => entry.id === libraryId);
     const answer = await throughRequests(context.req.raw.headers, (client) =>
       into === undefined
         ? Promise.resolve({
@@ -2124,7 +2127,10 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
             status: 400 as const,
             refusal: refuse('error.common.noSuchLibrary'),
           })
-        : client.fileDownload(context.req.valid('param').id, { id: into.id, path: into.path }),
+        : client.fileDownload(
+            context.req.valid('param').id,
+            into === null ? null : { id: into.id, path: into.path },
+          ),
     );
 
     return answer.kind === 'answered'

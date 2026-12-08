@@ -10,7 +10,7 @@ type DownloadQueueTableProps = {
   chosen?: ReadonlySet<string>;
   onChosenChange?: (chosen: ReadonlySet<string>) => void;
   toolbar?: ReactNode;
-  onFile: (download: QueuedDownload, libraryId: string) => void;
+  onFile: (download: QueuedDownload, libraryId?: string) => void;
   onPause: (download: QueuedDownload) => void;
   onResume: (download: QueuedDownload) => void;
   onRemove: (download: QueuedDownload) => void;

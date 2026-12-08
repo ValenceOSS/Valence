@@ -56,16 +56,20 @@ const resumeQueuedDownload = (id: string): Promise<Sent<QueuedDownload>> =>
   );
 
 /**
- * Files a download of a film or series into a library: now, where it has finished, and otherwise
- * once it does.
+ * Puts a download of a film or series first in line to be imported: now, where it has finished,
+ * and otherwise once it does. One a request fetched goes where the request says, so it is given no
+ * library; one sent by hand is filed into the library given.
  *
  * @param id - Which.
- * @param libraryId - The library to file it into.
- * @returns The download as it now is, or why not.
+ * @param libraryId - The library to file it into, left out for a download a request fetched.
+ * @returns The download as it now is, lined up to be imported, or why not.
  */
-const fileQueuedDownload = (id: string, libraryId: string): Promise<Sent<QueuedDownload>> =>
-  sendToRequests(`${DOWNLOADS}/${id}/file`, 'POST', { libraryId }, async (response) =>
-    QueuedDownloadSchema.parse(await response.json()),
+const fileQueuedDownload = (id: string, libraryId?: string): Promise<Sent<QueuedDownload>> =>
+  sendToRequests(
+    `${DOWNLOADS}/${id}/file`,
+    'POST',
+    libraryId === undefined ? {} : { libraryId },
+    async (response) => QueuedDownloadSchema.parse(await response.json()),
   );
 
 /**

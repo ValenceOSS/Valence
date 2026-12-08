@@ -10370,6 +10370,11 @@
     "context": "An error the server answers with (HTTP 503) in the app on the server (from `serveDevice`)."
   },
   {
+    "handler": "error.downloads.itsRequestIsNotGoingAhead",
+    "text": "Its request isn’t going ahead, so it can’t be imported.",
+    "context": "An error the server answers with (HTTP 400) in the downloads in the requests service (from `createDownloadRoutes`), when somebody asks to import a download whose request was refused or handed to another app."
+  },
+  {
     "handler": "error.downloads.itWasFetchedForARequest",
     "text": "A fost descărcat pentru o cerere, care îl importă automat.",
     "context": "An error the server answers with (HTTP 400) in the downloads in the requests service (from `createDownloadRoutes`)."
@@ -20175,11 +20180,6 @@
     "context": "The label in the downloads panel in the admin area."
   },
   {
-    "handler": "screens.adminArea.downloadsPanel.filedTitle",
-    "text": "{title} a fost importat.",
-    "context": "A short message shown once something is done in the downloads panel in the admin area. {title} is filled in by the app."
-  },
-  {
     "handler": "screens.adminArea.downloadsPanel.nameDidNotAnswer",
     "text": "{name}: niciun răspuns",
     "context": "Why a download client failed its test, where it said nothing. {name} is the client's name."
@@ -20288,6 +20288,11 @@
     "handler": "screens.adminArea.downloadsPanel.theDownloadsCouldNotBeRead",
     "text": "Descărcările nu au putut fi încărcate.",
     "context": "Shown where the downloads could not be read from the server, followed by a sentence about why and a button to try again."
+  },
+  {
+    "handler": "screens.adminArea.downloadsPanel.titleWillBeImportedAsSoonAsItCan",
+    "text": "{title} will be imported as soon as it can.",
+    "context": "A short message in the downloads panel once somebody asks for a download to be imported. It goes ahead of the next automatic try, but may still wait for a download to finish or for other imports. {title} is the download's name."
   },
   {
     "handler": "screens.adminArea.downloadsPanel.untickThem",
@@ -32895,9 +32900,24 @@
     "context": "Shown in the downloads panel (from `describeDownloadState`)."
   },
   {
+    "handler": "screens.downloadsPanel.describeDownloadState.checkingItsFilesBeforeImporting",
+    "text": "Checking its files before importing.",
+    "context": "The detail beside \"Importing\" in the downloads panel (from `describeDownloadState`), while the import checks what the download holds and before any file is put in the library."
+  },
+  {
     "handler": "screens.downloadsPanel.describeDownloadState.copying",
     "text": "Se copiază",
     "context": "The state of a download a plugin's download client finished on its own service, while Valence copies its files here, in the downloads panel of the admin area."
+  },
+  {
+    "handler": "screens.downloadsPanel.describeDownloadState.copyingNameIntoFolder",
+    "text": "Copying {name} into {folder}.",
+    "context": "The detail beside \"Importing\" in the downloads panel (from `describeDownloadState`), saying what the import under way is doing. {name} is the file being put in the library; {folder} is the folder it is going into. A copy is used where the download and the library are on different disks, and a torrent keeps its own file to seed."
+  },
+  {
+    "handler": "screens.downloadsPanel.describeDownloadState.downloadQueued",
+    "text": "Download queued",
+    "context": "The status of a download in the downloads panel (from `describeDownloadState`) that its download client has not started yet. Kept apart from \"Import queued\", which is a finished download waiting to be imported."
   },
   {
     "handler": "screens.downloadsPanel.describeDownloadState.fetchingMetadata",
@@ -32920,9 +32940,24 @@
     "context": "The line under Copying, for a download a plugin's download client finished, in the downloads panel of the admin area. {client} is the download client's name."
   },
   {
+    "handler": "screens.downloadsPanel.describeDownloadState.importQueued",
+    "text": "Import queued",
+    "context": "The status of a finished download in the downloads panel (from `describeDownloadState`), lined up to be imported into the library behind another import that is copying its files. Kept apart from \"Download queued\", which is a download its client has not started."
+  },
+  {
     "handler": "screens.downloadsPanel.describeDownloadState.learningWhatFilesItHolds",
     "text": "Se aduce lista de fișiere.",
     "context": "Shown in the downloads panel (from `describeDownloadState`)."
+  },
+  {
+    "handler": "screens.downloadsPanel.describeDownloadState.linkingNameIntoFolder",
+    "text": "Linking {name} into {folder}.",
+    "context": "The detail beside \"Importing\" in the downloads panel (from `describeDownloadState`), saying what the import under way is doing. {name} is the file being put in the library; {folder} is the folder it is going into. A link puts the same file in the library without copying it, which takes no time and no room."
+  },
+  {
+    "handler": "screens.downloadsPanel.describeDownloadState.movingNameIntoFolder",
+    "text": "Moving {name} into {folder}.",
+    "context": "The detail beside \"Importing\" in the downloads panel (from `describeDownloadState`), saying what the import under way is doing. {name} is the file being put in the library; {folder} is the folder it is going into. A move takes the downloaded file away from where it was downloaded."
   },
   {
     "handler": "screens.downloadsPanel.describeDownloadState.nobodyIsSendingIt",
@@ -32943,6 +32978,11 @@
     "handler": "screens.downloadsPanel.describeDownloadState.onClient",
     "text": "Pe {client}",
     "context": "The line under Downloading, for a download a plugin's download client is still fetching on its own service, in the downloads panel of the admin area. {client} is the download client's name."
+  },
+  {
+    "handler": "screens.downloadsPanel.describeDownloadState.waitingItsTurnToImport",
+    "text": "Waiting its turn to import.",
+    "context": "The detail beside \"Import queued\" in the downloads panel (from `describeDownloadState`): the download is lined up to be imported into the library."
   },
   {
     "handler": "screens.downloadsPanel.describeDownloadState.waitingToBeCopiedFromClient",
@@ -33000,6 +33040,16 @@
     "context": "A column heading in the admin downloads queue: how long until each download is done, and the time of day it should be done by."
   },
   {
+    "handler": "screens.downloadsPanel.downloadQueueTable.importNow",
+    "text": "Import now",
+    "context": "In the actions menu of a finished download a request fetched, in the downloads panel. Puts it first in line to be imported into the library the request names."
+  },
+  {
+    "handler": "screens.downloadsPanel.downloadQueueTable.importProgressForTitle",
+    "text": "Import progress for {title}",
+    "context": "The accessible name of the progress bar in the downloads panel while a finished download is being imported into the library. {title} is the download's name."
+  },
+  {
     "handler": "screens.downloadsPanel.downloadQueueTable.nothingHasBeenSentToA",
     "text": "Nimic nu a fost trimis încă la un client de descărcare. Trimite o lansare din Căutare și va apărea aici.",
     "context": "Shown in the download queue table in the downloads panel."
@@ -33018,6 +33068,11 @@
     "handler": "screens.downloadsPanel.downloadQueueTable.states.processing",
     "text": "Se procesează",
     "context": "A state of a download, in the filter on the state column of the admin area’s download queue."
+  },
+  {
+    "handler": "screens.downloadsPanel.downloadQueueTable.withoutWaitingForTheNextTry",
+    "text": "Without waiting for the next automatic try",
+    "context": "The hint under \"Import now\" in the actions menu of the downloads panel: it is tried at once, instead of at the next automatic try."
   },
   {
     "handler": "screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat",

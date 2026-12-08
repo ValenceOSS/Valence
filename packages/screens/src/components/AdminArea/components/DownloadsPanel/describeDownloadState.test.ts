@@ -29,12 +29,15 @@ const A_DOWNLOAD: QueuedDownload = {
   filedInto: null,
   filingProblem: null,
   filingProblemCode: null,
+  isForRequest: false,
+  filing: null,
+  filingProgress: null,
   wasPaused: false,
 };
 
 describe('describeDownloadState', () => {
   it.each([
-    ['queued', 'Queued', 'waiting'],
+    ['queued', 'Download queued', 'waiting'],
     ['downloading', 'Downloading', 'busy'],
     ['paused', 'Paused', 'quiet'],
     ['done', 'Done', 'success'],
@@ -114,6 +117,9 @@ describe('describeDownloadState', () => {
         state: 'done',
         filingProblem: sayVerbatim('qBittorrent hasn’t reported where it saved the download'),
         filingProblemCode: null,
+        isForRequest: false,
+        filing: null,
+        filingProgress: null,
         wasPaused: false,
       }),
     ).toEqual({
@@ -130,6 +136,58 @@ describe('describeDownloadState', () => {
         filingProblemCode: 'MayNotWriteToLibrary',
       }).help,
     ).toBe('https://docs.getvalence.app/install/requesting#it-may-not-write-to-a-folder');
+  });
+
+  it('says a finished download is being imported, or in line to be, whatever its last try said', () => {
+    expect(describeDownloadState({ ...A_DOWNLOAD, state: 'done', filing: 'importing' })).toEqual({
+      label: 'Importing',
+      tone: 'busy',
+      detail: 'Checking its files before importing.',
+    });
+
+    const placing = {
+      name: 'Dune (2021).mkv',
+      into: '/media/Films/Dune (2021)',
+      doneBytes: 3,
+      totalBytes: 10,
+    };
+
+    expect(
+      ['copying', 'moving', 'linking'].map(
+        (how) =>
+          describeDownloadState({
+            ...A_DOWNLOAD,
+            state: 'done',
+            filing: 'importing',
+            filingProgress: {
+              ...placing,
+              how: how === 'copying' ? 'copying' : how === 'moving' ? 'moving' : 'linking',
+            },
+          }).detail,
+      ),
+    ).toEqual([
+      'Copying Dune (2021).mkv into /media/Films/Dune (2021).',
+      'Moving Dune (2021).mkv into /media/Films/Dune (2021).',
+      'Linking Dune (2021).mkv into /media/Films/Dune (2021).',
+    ]);
+    expect(describeDownloadState({ ...A_DOWNLOAD, state: 'done', filing: 'waiting' })).toEqual({
+      label: 'Import queued',
+      tone: 'waiting',
+      detail: 'Waiting its turn to import.',
+    });
+    expect(
+      describeDownloadState({
+        ...A_DOWNLOAD,
+        state: 'done',
+        filing: 'waiting',
+        filingProblem: sayVerbatim('The requests service may not write to /media/Films.'),
+        filingProblemCode: 'MayNotWriteToLibrary',
+      }),
+    ).toEqual({
+      label: 'Import queued',
+      tone: 'waiting',
+      detail: 'Waiting its turn to import.',
+    });
   });
 
   it('says a plugin’s download is on its service, then copying here', () => {

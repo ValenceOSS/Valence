@@ -11,8 +11,10 @@ import {
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { placeFile } from './placeFile';
+import { placing } from './placing';
+import type { FilingProgress } from '@ValenceContracts/schemas/DownloadQueue';
 
 /**
  * A folder of its own for one test, with a downloaded file in it.
@@ -61,6 +63,74 @@ describe('placeFile', () => {
 const failing = (code: string) => () =>
   Promise.reject(Object.assign(new Error(`${code}: it went wrong`), { code }));
 
+describe('placeFile telling an import how it goes', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('tells it a file was linked into its folder, all at once', async () => {
+    const { root, source } = await aDownload();
+    const destination = join(root, 'Films', 'Dune (2021)', 'Dune (2021).mkv');
+    const told: FilingProgress[] = [];
+
+    await placing.run(
+      (progress) => told.push(progress),
+      () => placeFile(source, destination, true),
+    );
+
+    expect(told).toEqual([
+      {
+        how: 'linking',
+        name: 'Dune (2021).mkv',
+        into: join(root, 'Films', 'Dune (2021)'),
+        doneBytes: 4,
+        totalBytes: 4,
+      },
+    ]);
+  });
+
+  it('tells it how much of a copy is written, every second, until it is all there', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+
+    const { root, source } = await aDownload();
+    const destination = join(root, 'Films', 'Dune.mkv');
+    const told: FilingProgress[] = [];
+    let started: () => void = () => undefined;
+    let finish: () => void = () => undefined;
+    const copyStarted = new Promise<void>((resolve) => {
+      started = resolve;
+    });
+    const slowCopy = vi.fn(copyFile).mockImplementation(async (from, to) => {
+      await writeFile(to, 'fi');
+
+      const finished = new Promise<void>((resolve) => {
+        finish = resolve;
+      });
+
+      started();
+      await finished;
+      await copyFile(from, to);
+    });
+    const files = { copyFile: slowCopy, link: failing('EXDEV'), mkdir, rename, stat, unlink };
+    const placed = placing.run(
+      (progress) => told.push(progress),
+      () => placeFile(source, destination, true, files),
+    );
+
+    await copyStarted;
+    vi.advanceTimersByTime(1000);
+    await vi.waitUntil(() => told.length === 2, { interval: 1, timeout: 1000 });
+    finish();
+
+    expect(await placed).toBe('copied');
+    expect(told.map(({ how, doneBytes }) => `${how} ${String(doneBytes)}`)).toEqual([
+      'copying 0',
+      'copying 2',
+      'copying 4',
+    ]);
+  });
+});
+
 describe('placeFile across disks', () => {
   it('copies a torrent’s file it cannot link, so the torrent can still seed', async () => {
     const { root, source } = await aDownload();
@@ -99,6 +169,30 @@ describe('placeFile across disks', () => {
       }),
     ).toBe('moved');
     await expect(stat(again.source)).rejects.toThrow();
+  });
+
+  it('tells an import listening that it moved a file across disks, once it has', async () => {
+    const { root, source } = await aDownload();
+    const destination = join(root, 'Dune.mkv');
+    const told: FilingProgress[] = [];
+
+    await placing.run(
+      (progress) => told.push(progress),
+      () =>
+        placeFile(source, destination, false, {
+          copyFile,
+          link: failing('EXDEV'),
+          mkdir,
+          rename: failing('EXDEV'),
+          stat,
+          unlink,
+        }),
+    );
+
+    expect(told.map(({ how, doneBytes }) => `${how} ${String(doneBytes)}`)).toEqual([
+      'moving 0',
+      'moving 4',
+    ]);
   });
 
   it('says what went wrong where it is not a matter of disks', async () => {
