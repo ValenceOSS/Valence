@@ -1,6 +1,6 @@
-import { fetchPlaylist, playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
+import { fetchPlaylist } from '@ValenceClient/music/fetchPlaylists';
 import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
-import { PlaylistCover } from '@ValenceScreens/components/PlaylistCover/PlaylistCover';
+import { PlaylistArt } from '@ValenceScreens/components/PlaylistArt/PlaylistArt';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
@@ -13,7 +13,8 @@ import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 
 /**
- * The line under a playlist's name: whose it is where it is somebody else's, and how much is in it.
+ * The line under a playlist's name: whose it is where it is somebody else's, and how much is in it,
+ * the songs the library does not have counted with the rest.
  *
  * @param playlist - The playlist.
  * @returns The line.
@@ -25,7 +26,7 @@ const describePlaylist = (playlist: PlaylistSummary): string =>
       : playlist.owner === null
         ? say('screens.playlistShelf.byARemovedProfile')
         : say('screens.playlistShelf.byOwner', { owner: playlist.owner.name }),
-    sayCount('common.count.items', playlist.entryCount),
+    sayCount('common.count.items', playlist.entryCount + playlist.missingCount),
   ]
     .filter((part) => part !== null)
     .join(' · ');
@@ -71,14 +72,7 @@ const PlaylistShelf = ({
             <MusicTile
               title={playlist.name}
               detail={describePlaylist(playlist)}
-              artwork={
-                <PlaylistCover
-                  name={playlist.name}
-                  albumIds={playlist.artworkAlbumIds}
-                  artwork={playlistArtworkUrl(playlist)}
-                  className="w-full"
-                />
-              }
+              artwork={<PlaylistArt playlist={playlist} className="w-full" />}
               onOpen={() => {
                 open({ kind: 'playlist', id: playlist.id });
               }}

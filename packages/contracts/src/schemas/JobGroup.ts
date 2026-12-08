@@ -3,6 +3,7 @@ import { z } from 'zod';
 const JOB_GROUPS = [
   'library',
   'requests',
+  'music',
   'notifications',
   'health',
   'housekeeping',

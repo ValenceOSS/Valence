@@ -15,6 +15,7 @@ import { MusicSearchSchema } from '@ValenceContracts/schemas/MusicSearch';
 import { ArtistDiscographySchema } from '@ValenceContracts/schemas/ArtistDiscography';
 import { MusicSongPageSchema, MusicSongsQuerySchema } from '@ValenceContracts/schemas/MusicSongs';
 import { MusicMixListSchema, MusicMixSchema } from '@ValenceContracts/schemas/MusicMix';
+import { EditorsShelvesSchema } from '@ValenceContracts/schemas/MusicEditors';
 import {
   MusicPreferencesChangeSchema,
   MusicPreferencesSchema,
@@ -158,6 +159,15 @@ const readArtistImageRoute = createRoute({
   responses: { 200: { description: 'The picture' }, ...refused },
 });
 
+const readArtistBannerRoute = createRoute({
+  method: 'get',
+  path: '/api/music/artists/{artistId}/banner',
+  tags: ['Music'],
+  summary: 'Read the wide picture an artist’s page is headed with',
+  request: { params: z.object({ artistId: z.string().uuid() }) },
+  responses: { 200: { description: 'The picture' }, ...refused },
+});
+
 const followArtistRoute = createRoute({
   method: 'put',
   path: '/api/music/artists/{artistId}/favourite',
@@ -258,6 +268,19 @@ const listGenresRoute = createRoute({
   summary: 'The genres of the albums you can hear, A to Z',
   responses: {
     200: json('The genres', MusicGenreListSchema.openapi('MusicGenreList')),
+    401: json('Not signed in', MusicError),
+  },
+});
+
+const listEditorsShelvesRoute = createRoute({
+  method: 'get',
+  path: '/api/music/editors',
+  tags: ['Music'],
+  summary: 'The playlists the catalogues’ editors are showing',
+  description:
+    'Rows of playlists from Apple Music’s browse page for this server’s country, the season’s among them, or Deezer’s most played where Apple has none. Following one imports it, kept in step.',
+  responses: {
+    200: json('The rows', EditorsShelvesSchema.openapi('MusicEditorsShelves')),
     401: json('Not signed in', MusicError),
   },
 });
@@ -558,33 +581,34 @@ const unlinkPlaylistEntryRoute = createRoute({
 
 export {
   addPlaylistEntriesRoute,
-  linkPlaylistEntryRoute,
-  unlinkPlaylistEntryRoute,
-  changeMusicPreferencesRoute,
-  readMusicPreferencesRoute,
   castTrackRoute,
+  changeMusicPreferencesRoute,
   commandDeviceRoute,
   createPlaylistRoute,
   dropPlaylistEntryRoute,
   followArtistRoute,
+  linkPlaylistEntryRoute,
   listAlbumsRoute,
   listArtistsRoute,
   listDevicesRoute,
-  listLikedRoute,
-  listSongsRoute,
-  readDiscographyRoute,
+  listEditorsShelvesRoute,
   listGenresRoute,
+  listLikedRoute,
   listMixesRoute,
   listPicksRoute,
   listPlaylistsRoute,
+  listSongsRoute,
   listTracksRoute,
   movePlaylistEntryRoute,
   readAlbumArtworkRoute,
   readAlbumRoute,
+  readArtistBannerRoute,
   readArtistImageRoute,
   readArtistRoute,
+  readDiscographyRoute,
   readLyricsRoute,
   readMixRoute,
+  readMusicPreferencesRoute,
   readPlaylistRoute,
   removePlaylistRoute,
   reportNowPlayingRoute,
@@ -592,5 +616,6 @@ export {
   streamCastTrackRoute,
   streamTrackRoute,
   unfollowArtistRoute,
+  unlinkPlaylistEntryRoute,
   updatePlaylistRoute,
 };

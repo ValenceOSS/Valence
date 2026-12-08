@@ -123,6 +123,27 @@ describe('Rail', () => {
     expect(screen.getByRole('button', { name: 'Back a page of Recently added' })).toBeEnabled();
   });
 
+  it('turns by a dot for each page under the row, in place of arrows, where asked', () => {
+    const { container } = render(
+      <Rail title="Quick picks" turns="dots" isTitleHidden>
+        {items}
+      </Rail>,
+    );
+    const track = container.querySelector('ul');
+
+    if (track !== null) {
+      overflowing(track, {});
+      fireEvent.scroll(track);
+    }
+
+    expect(screen.queryByRole('button', { name: /a page of/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Page 1 of Quick picks' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: 'Page 2 of Quick picks' })).toBeInTheDocument();
+  });
+
   it('turns the page by whole cards', async () => {
     const user = userEvent.setup();
     const { container } = render(<Rail title="Recently added">{items}</Rail>);

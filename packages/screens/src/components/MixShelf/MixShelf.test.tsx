@@ -74,17 +74,12 @@ describe('MixShelf', () => {
     expect(screen.getByText('Music from the 2020s')).toBeInTheDocument();
   });
 
-  it('tags the shelf with where its music comes from, and says what it is', () => {
+  it('says what the shelf is, with no tag beside its heading', () => {
     renderInAnAddress(
-      <MixShelf
-        heading="Made for you"
-        about="Mixes of what you play"
-        reach="beyond"
-        mixes={[MIX]}
-      />,
+      <MixShelf heading="Made for you" about="Mixes of what you play" mixes={[MIX]} />,
     );
 
-    expect(screen.getByText('Beyond your library')).toBeInTheDocument();
+    expect(screen.queryByText('Beyond your library')).not.toBeInTheDocument();
     expect(screen.getByText('Mixes of what you play')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Made for you' })).toBeInTheDocument();
   });

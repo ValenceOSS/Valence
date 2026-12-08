@@ -2,23 +2,18 @@ import { z } from 'zod';
 
 const MUSIC_HOME_SECTIONS = [
   'quickPicks',
-  'continueListening',
-  'nextAudiobooks',
-  'continuePodcasts',
   'madeForYou',
+  'topMixes',
+  'recents',
+  'yourPlaylists',
+  'editorsPlaylists',
   'releases',
   'trendingArtists',
   'popularAlbums',
-  'topMixes',
-  'recents',
   'stations',
-  'newEpisodes',
-  'podcastShows',
   'favouriteStations',
   'recentStations',
   'popularStations',
-  'audiobooksForYou',
-  'yourPlaylists',
 ] as const;
 
 const MUSIC_HEROES = [
@@ -43,6 +38,8 @@ const MusicPreferencesSchema = z.object({
   hidden: z.array(MusicHomeSectionSchema),
   hero: MusicHeroSchema.nullable(),
   heroLeavesOutRequests: z.boolean(),
+  blockedArtists: z.array(z.string()).default([]),
+  blockedGenres: z.array(z.string()).default([]),
 });
 
 const MusicPreferencesChangeSchema = z.object({
@@ -51,6 +48,8 @@ const MusicPreferencesChangeSchema = z.object({
   hidden: z.array(MusicHomeSectionSchema).max(MUSIC_HOME_SECTIONS.length).optional(),
   hero: MusicHeroSchema.nullable().optional(),
   heroLeavesOutRequests: z.boolean().optional(),
+  blockedArtists: z.array(z.string().trim().min(1).max(256)).max(500).optional(),
+  blockedGenres: z.array(z.string().trim().min(1).max(128)).max(200).optional(),
 });
 
 type MusicHomeSection = z.infer<typeof MusicHomeSectionSchema>;

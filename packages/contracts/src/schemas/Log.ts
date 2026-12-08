@@ -11,6 +11,7 @@ const LOG_SOURCES = [
   'auth',
   'playback',
   'catalogue',
+  'music',
   'requests',
   'plugins',
   'console',

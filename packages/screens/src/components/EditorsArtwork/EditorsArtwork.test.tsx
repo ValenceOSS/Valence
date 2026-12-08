@@ -1,0 +1,42 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import type { EditorsPlaylist } from '@ValenceContracts/schemas/MusicEditors';
+import { EditorsArtwork } from './EditorsArtwork';
+
+const PLAYLIST: EditorsPlaylist = {
+  id: 'apple:pl.1',
+  url: 'https://music.apple.com/gb/playlist/x/pl.1',
+  title: 'Christmas Hits',
+  curator: null,
+  coverUrl: null,
+  source: 'apple',
+  leadArtist: 'Mariah Carey',
+  chart: null,
+};
+
+describe('EditorsArtwork', () => {
+  it('draws a playlist as a mix with its lead artist’s picture', () => {
+    const { container } = render(<EditorsArtwork playlist={PLAYLIST} />);
+
+    expect(screen.getByText('Christmas Hits')).toBeInTheDocument();
+    expect(container.innerHTML).toContain('Mariah%20Carey');
+  });
+
+  it('draws a chart as its country’s flag', () => {
+    const { container } = render(
+      <EditorsArtwork
+        playlist={{
+          ...PLAYLIST,
+          title: 'Top 100: UK',
+          chart: { size: 100, place: 'UK', country: 'GB', isCity: false },
+        }}
+      />,
+    );
+
+    expect(container.innerHTML).toContain('/api/music/editors/flags/GB');
+  });
+
+  it('sets a display name so devtools can identify it', () => {
+    expect(EditorsArtwork.displayName).toBe('EditorsArtwork');
+  });
+});

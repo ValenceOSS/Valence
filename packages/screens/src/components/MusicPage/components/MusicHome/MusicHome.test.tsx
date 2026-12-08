@@ -128,6 +128,8 @@ describe('MusicHome', () => {
           hidden: ['yourPlaylists'],
           hero: 'off',
           heroLeavesOutRequests: true,
+          blockedArtists: [],
+          blockedGenres: [],
         },
       }),
     );

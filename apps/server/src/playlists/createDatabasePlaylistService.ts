@@ -28,9 +28,11 @@ import {
   musicTrackArtist,
   playlist,
   playlistEntry,
+  playlistImport,
   songLink,
   viewerProfile,
 } from '#dialect/Schema';
+import { catalogueUrlOf } from '@ValenceServer/playlists/import/catalogueUrlOf';
 import { songLinkKeyOf } from '@ValenceServer/playlists/import/songLinkKeyOf';
 import { upsert } from '@ValenceDatabase/upsert';
 import { SongRulesSchema } from '@ValenceContracts/schemas/SmartRules';
@@ -188,9 +190,12 @@ const createDatabasePlaylistService = (
         artworkPath: playlist.artworkPath,
         rules: playlist.rules,
         updatedAt: playlist.updatedAt,
+        source: playlistImport.source,
+        isFollowed: playlistImport.isFollowed,
       })
       .from(playlist)
       .leftJoin(viewerProfile, eq(viewerProfile.id, playlist.profileId))
+      .leftJoin(playlistImport, eq(playlistImport.playlistId, playlist.id))
       .where(and(readable(viewer), condition))
       .orderBy(desc(playlist.updatedAt));
 
@@ -322,6 +327,8 @@ const createDatabasePlaylistService = (
           0,
         artworkAlbumIds: tiled.get(row.id) ?? [],
         hasOwnArtwork: row.artworkPath !== null,
+        catalogueUrl: catalogueUrlOf(row.source),
+        isPreview: row.isFollowed === false,
         isSmart: row.rules !== null,
         rules: rulesOf(row.rules),
         updatedAt: row.updatedAt.toISOString(),

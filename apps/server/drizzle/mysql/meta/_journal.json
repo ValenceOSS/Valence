@@ -638,6 +638,27 @@
       "when": 1796742654892,
       "tag": "0090_radio_icon",
       "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "5",
+      "when": 1796747100936,
+      "tag": "0091_artist_banner",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "5",
+      "when": 1796748181441,
+      "tag": "0092_music_blocks",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "5",
+      "when": 1796764965751,
+      "tag": "0093_playlist_preview",
+      "breakpoints": true
     }
   ]
 }

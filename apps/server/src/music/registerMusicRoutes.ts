@@ -23,6 +23,7 @@ import {
   listSongsRoute,
   readDiscographyRoute,
   listGenresRoute,
+  listEditorsShelvesRoute,
   listMixesRoute,
   listPicksRoute,
   listPlaylistsRoute,
@@ -31,6 +32,7 @@ import {
   readAlbumArtworkRoute,
   readAlbumRoute,
   readArtistImageRoute,
+  readArtistBannerRoute,
   readArtistRoute,
   readLyricsRoute,
   readMixRoute,
@@ -221,6 +223,26 @@ const registerMusicRoutes = (
     });
   });
 
+  app.openapi(readArtistBannerRoute, async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const path = await music.library.readArtistBanner(viewer, context.req.valid('param').artistId);
+    const bytes = path === null ? null : await music.readImage(path);
+
+    if (bytes === null) {
+      return context.json(refuse('error.music.noPictureOfThatArtist'), 404);
+    }
+
+    return context.body(bytes.slice().buffer, 200, {
+      'content-type': 'image/webp',
+      'cache-control': 'private, max-age=86400',
+    });
+  });
+
   app.openapi(followArtistRoute, async (context) => {
     const profileId = profileOf(await viewerOf(context.req.raw.headers));
 
@@ -279,9 +301,18 @@ const registerMusicRoutes = (
       return context.json(NO_PROFILE, 401);
     }
 
-    return music.preferences === undefined
-      ? context.json(refuse('error.music.noMusicPreferencesHere'), 404)
-      : context.json(await music.preferences.change(profileId, context.req.valid('json')), 200);
+    if (music.preferences === undefined) {
+      return context.json(refuse('error.music.noMusicPreferencesHere'), 404);
+    }
+
+    const change = context.req.valid('json');
+    const changed = await music.preferences.change(profileId, change);
+
+    if (change.blockedArtists !== undefined || change.blockedGenres !== undefined) {
+      music.mixes?.forget(profileId);
+    }
+
+    return context.json(changed, 200);
   });
 
   app.openapi(readDiscographyRoute, async (context) => {
@@ -326,6 +357,16 @@ const registerMusicRoutes = (
     }
 
     return context.json({ genres: await music.library.listGenres(viewer) }, 200);
+  });
+
+  app.openapi(listEditorsShelvesRoute, async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    return context.json({ shelves: (await music.editors?.read()) ?? [] }, 200);
   });
 
   app.openapi(listMixesRoute, async (context) => {
@@ -501,6 +542,40 @@ const registerMusicRoutes = (
         });
   });
 
+  app.get('/api/music/editors/cities/:place', async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const picture = (await music.cityPictures?.read(context.req.param('place'))) ?? null;
+
+    return picture === null
+      ? context.json(refuse('error.music.noPictureWasFoundForThat'), 404)
+      : context.body(new Uint8Array(picture).buffer, 200, {
+          'content-type': 'image/jpeg',
+          'cache-control': 'private, max-age=604800',
+        });
+  });
+
+  app.get('/api/music/editors/flags/:country', async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const cover = (await music.flagCovers?.read(context.req.param('country'))) ?? null;
+
+    return cover === null
+      ? context.json(refuse('error.music.noPictureWasFoundForThat'), 404)
+      : context.body(new Uint8Array(cover).buffer, 200, {
+          'content-type': 'image/jpeg',
+          'cache-control': 'private, max-age=604800',
+        });
+  });
+
   app.get('/api/music/catalogue/artists/picture', async (context) => {
     const viewer = await viewerOf(context.req.raw.headers);
 
@@ -624,7 +699,11 @@ const registerMusicRoutes = (
     const typed = context.req.valid('query').q.trim().toLowerCase();
     const [found, playlists] = await Promise.all([
       music.library.search(viewer, typed),
-      typed === '' ? Promise.resolve([]) : music.playlists.list(viewer),
+      typed === ''
+        ? Promise.resolve([])
+        : music.playlists
+            .list(viewer)
+            .then((listed) => listed.filter((playlist) => !playlist.isPreview)),
     ]);
 
     return context.json(
@@ -809,7 +888,9 @@ const registerMusicRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    return context.json({ playlists: await music.playlists.list(viewer) }, 200);
+    const listed = await music.playlists.list(viewer);
+
+    return context.json({ playlists: listed.filter((playlist) => !playlist.isPreview) }, 200);
   });
 
   if (music.imports !== undefined) {

@@ -111,6 +111,7 @@ const aTitle = (overrides: Partial<CatalogueTitleDetail> = {}): CatalogueTitleDe
   authors: [],
   tracks: [],
   label: null,
+  albumFacts: null,
   trailerKey: null,
   standing: ASKABLE,
   ...overrides,
@@ -146,6 +147,25 @@ const open = (asking = 'film:438631') => {
 };
 
 describe('AskableDialog', () => {
+  it('draws an artist as a page of its own, with no dialog round it, where it is one', async () => {
+    fetchAskable.mockResolvedValue(
+      aTitle({ kind: 'artist', id: 'deezer-13', title: 'Elton John', subtitle: null }),
+    );
+
+    renderInAnAddress(
+      <AskableDialog
+        isPage
+        asking="artist:deezer-13"
+        onClose={vi.fn()}
+        onOpen={vi.fn()}
+        onPlay={vi.fn()}
+      />,
+    );
+
+    expect(await screen.findByRole('heading', { name: 'Elton John' })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
   it('shows a book with its author and subjects, and asks for it by its Open Library number', async () => {
     fetchAskable.mockResolvedValue(
       aTitle({

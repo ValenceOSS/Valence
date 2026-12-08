@@ -1481,6 +1481,8 @@ const musicArtist = mysqlTable(
     musicbrainzId: mediumtext('musicbrainzId'),
     imagePath: mediumtext('imagePath'),
     lookedUpAt: moment('lookedUpAt'),
+    bannerPath: mediumtext('bannerPath'),
+    bannerLookedUpAt: moment('bannerLookedUpAt'),
     addedAt: momentNow('addedAt').notNull(),
   },
   (table) => [
@@ -1664,6 +1666,8 @@ const musicPreference = mysqlTable('music_preference', {
   homeHidden: jsonColumn('homeHidden').$type<string[]>(),
   hero: varchar('hero', { length: 32 }),
   heroLeavesOutRequests: boolean('heroLeavesOutRequests').notNull().default(true),
+  blockedArtists: jsonColumn('blockedArtists').$type<string[]>(),
+  blockedGenres: jsonColumn('blockedGenres').$type<string[]>(),
   updatedAt: momentNow('updatedAt').notNull(),
 });
 
@@ -2594,6 +2598,7 @@ const playlistImport = mysqlTable('playlist_import', {
     .references(() => playlist.id, { onDelete: 'cascade' }),
   source: mediumtext('source').notNull(),
   syncedAt: momentNow('syncedAt').notNull(),
+  isFollowed: boolean('isFollowed').notNull().default(true),
 });
 
 const audiobookFollow = mysqlTable(

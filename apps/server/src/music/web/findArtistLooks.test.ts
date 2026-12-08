@@ -22,7 +22,13 @@ describe('findArtistLooks', () => {
     const web = aWeb({
       'search.php': {
         artists: [
-          { idArtist: '111', strArtist: 'Sleep Token', strArtistThumb: 'https://img/1.jpg' },
+          {
+            idArtist: '111',
+            strArtist: 'Sleep Token',
+            strArtistThumb: 'https://img/1.jpg',
+            strArtistFanart: 'https://img/wide.jpg',
+            strMusicBrainzID: 'mbid-sleep-token',
+          },
         ],
       },
       'mvid.php': {
@@ -35,9 +41,12 @@ describe('findArtistLooks', () => {
 
     expect(await findArtistLooks(web, '123', 'Sleep Token')).toEqual({
       picture: FACE,
+      banner: FACE,
+      musicbrainzId: 'mbid-sleep-token',
       videos: [{ title: 'Caramel', youtubeId: 'abcdefghijk' }],
     });
     expect(web.bytes).toHaveBeenCalledWith('https://img/1.jpg');
+    expect(web.bytes).toHaveBeenCalledWith('https://img/wide.jpg');
   });
 
   it('takes nobody whose name is not the one asked for', async () => {
@@ -47,12 +56,19 @@ describe('findArtistLooks', () => {
       },
     });
 
-    expect(await findArtistLooks(web, '123', 'Sleep Token')).toEqual({ picture: null, videos: [] });
+    expect(await findArtistLooks(web, '123', 'Sleep Token')).toEqual({
+      picture: null,
+      banner: null,
+      musicbrainzId: null,
+      videos: [],
+    });
   });
 
   it('finds nothing for an artist the site has never heard of', async () => {
     expect(await findArtistLooks(aWeb({ 'search.php': { artists: null } }), '123', 'x')).toEqual({
       picture: null,
+      banner: null,
+      musicbrainzId: null,
       videos: [],
     });
   });

@@ -9,7 +9,6 @@ import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { MusicDiscoverRow, MusicDiscoverRowsProps } from './MusicDiscoverRows.types';
-import { describeMusicHomeSection } from '@ValenceScreens/music/describeMusicHomeSection';
 import { nameTheDay } from '@ValenceClient/calendar/nameTheDay';
 import { say } from '@ValenceI18n/say';
 
@@ -72,8 +71,6 @@ const MusicDiscoverRows = ({ onAsk, rows = EVERY_ROW }: MusicDiscoverRowsProps) 
     trendingArtists:
       (artists.data?.titles ?? []).length === 0 ? null : (
         <MusicShelf
-          about={describeMusicHomeSection('trendingArtists').about}
-          reach="beyond"
           heading={say('screens.musicPage.musicChartView.trendingArtists')}
           action={showAll('artist', say('screens.musicPage.musicChartView.trendingArtists'))}
           tiles={tilesOf(artists.data?.titles ?? [])}
@@ -82,8 +79,6 @@ const MusicDiscoverRows = ({ onAsk, rows = EVERY_ROW }: MusicDiscoverRowsProps) 
     popularAlbums:
       (albums.data?.titles ?? []).length === 0 ? null : (
         <MusicShelf
-          about={describeMusicHomeSection('popularAlbums').about}
-          reach="beyond"
           heading={say('server.catalogue.discoverShelves.popularAlbums')}
           action={showAll('album', say('server.catalogue.discoverShelves.popularAlbums'))}
           tiles={tilesOf(albums.data?.titles ?? [])}
@@ -92,8 +87,6 @@ const MusicDiscoverRows = ({ onAsk, rows = EVERY_ROW }: MusicDiscoverRowsProps) 
     releases:
       comingOut.length === 0 ? null : (
         <MusicShelf
-          about={describeMusicHomeSection('releases').about}
-          reach="beyond"
           heading={say('screens.musicDiscover.recentAndUpcomingReleases')}
           tiles={comingOut.map((release) => ({
             key: release.title.id,

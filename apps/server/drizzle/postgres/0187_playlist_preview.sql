@@ -1,0 +1,1 @@
+ALTER TABLE "playlist_import" ADD COLUMN "isFollowed" boolean DEFAULT true NOT NULL;

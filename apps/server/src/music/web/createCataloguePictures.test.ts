@@ -59,17 +59,17 @@ beforeEach(() => {
 });
 
 describe('createCataloguePictures', () => {
-  it('reads a cover from the Cover Art Archive', async () => {
+  it('reads a cover from the Cover Art Archive where Apple’s catalogue has none', async () => {
+    vi.mocked(findAppleAlbumCoverUrl).mockResolvedValue(null);
     const { found } = await pictures([ARCHIVED]);
 
     expect(said(await found.cover('rg-1', { title: 'Intimacy', artist: 'Bloc Party' }))).toBe(
       ARCHIVED,
     );
-    expect(findAppleAlbumCoverUrl).not.toHaveBeenCalled();
   });
 
-  it('reads a cover from Apple’s catalogue where the archive has none', async () => {
-    const { found } = await pictures(['https://apple/cover.jpg']);
+  it('reads a cover from Apple’s catalogue first, before the archive', async () => {
+    const { found, readImage } = await pictures(['https://apple/cover.jpg', ARCHIVED]);
 
     expect(said(await found.cover('rg-1', { title: 'Intimacy', artist: 'Bloc Party' }))).toBe(
       'https://apple/cover.jpg',
@@ -78,6 +78,7 @@ describe('createCataloguePictures', () => {
       title: 'Intimacy',
       artistName: 'Bloc Party',
     });
+    expect(readImage).not.toHaveBeenCalledWith(ARCHIVED);
   });
 
   it('finds no cover where neither has one and there is nothing to search Apple with', async () => {
@@ -87,17 +88,14 @@ describe('createCataloguePictures', () => {
     expect(findAppleAlbumCoverUrl).not.toHaveBeenCalled();
   });
 
-  it('reads a release’s small cover from the archive, and its name’s from Apple otherwise', async () => {
+  it('reads a release’s cover from Apple by its name first, and its small cover from the archive otherwise', async () => {
     const release = 'https://coverartarchive.org/release/rel-1/front-250';
     const { found } = await pictures([release, 'https://apple/cover.jpg']);
 
     expect(said(await found.releaseCover('rel-1', { title: 'Isles', artist: 'Bicep' }))).toBe(
-      release,
-    );
-    expect(findAppleAlbumCoverUrl).not.toHaveBeenCalled();
-    expect(said(await found.releaseCover('rel-2', { title: 'Isles', artist: 'Bicep' }))).toBe(
       'https://apple/cover.jpg',
     );
+    expect(said(await found.releaseCover('rel-1', null))).toBe(release);
     expect(await found.releaseCover('rel-3', null)).toBeNull();
   });
 
@@ -167,12 +165,20 @@ describe('createCataloguePictures', () => {
     ).toHaveLength(2);
   });
 
-  it('reads an artist’s face from Deezer first, then Apple Music', async () => {
+  it('reads an artist’s face from Apple Music first, then Deezer', async () => {
     vi.mocked(findDeezerArtistPictureUrl).mockResolvedValue('https://deezer/face.jpg');
     vi.mocked(findAppleArtistPictureUrl).mockResolvedValue('https://apple/face.jpg');
-    const { found } = await pictures(['https://apple/face.jpg']);
+    const { found } = await pictures(['https://apple/face.jpg', 'https://deezer/face.jpg']);
 
     expect(said(await found.artistPicture('Bloc Party', null))).toBe('https://apple/face.jpg');
+    expect(findDeezerArtistPictureUrl).not.toHaveBeenCalled();
+  });
+
+  it('reads an artist’s face from Deezer where Apple Music has none', async () => {
+    vi.mocked(findDeezerArtistPictureUrl).mockResolvedValue('https://deezer/face.jpg');
+    const { found } = await pictures(['https://deezer/face.jpg']);
+
+    expect(said(await found.artistPicture('Bloc Party', null))).toBe('https://deezer/face.jpg');
   });
 
   it('shows the cover of a record of theirs where no face is found', async () => {

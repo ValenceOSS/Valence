@@ -960,6 +960,23 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
       return row?.path ?? null;
     },
 
+    readArtistBanner: async (viewer, artistId) => {
+      const [row] = await db
+        .select({ path: musicArtist.bannerPath })
+        .from(musicArtist)
+        .innerJoin(library, eq(library.id, musicArtist.libraryId))
+        .where(
+          and(
+            eq(musicArtist.id, artistId),
+            isNotNull(musicArtist.bannerPath),
+            librariesVisibleToViewer(db, viewer),
+          ),
+        )
+        .limit(1);
+
+      return row?.path ?? null;
+    },
+
     readArtistPicture: async (viewer, artistId) => {
       const coverAlbum = sql<
         string | null

@@ -5,14 +5,15 @@ type MixAlbum = {
   album: string;
   artist: string;
   coverUrl: string | null;
+  songCount: number;
   song: PlaylistMissingSong;
 };
 
 type MixAlbumsDialogProps = {
+  name: string;
   albums: readonly MixAlbum[];
   isOpen: boolean;
   onClose: () => void;
-  onChoose: (song: PlaylistMissingSong) => void;
 };
 
 export type { MixAlbum, MixAlbumsDialogProps };

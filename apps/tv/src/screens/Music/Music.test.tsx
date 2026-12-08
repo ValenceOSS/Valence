@@ -37,6 +37,8 @@ const aPlaylist = (n: number, change: Partial<PlaylistSummary> = {}): PlaylistSu
   durationSeconds: 200,
   artworkAlbumIds: [],
   hasOwnArtwork: false,
+  catalogueUrl: null,
+  isPreview: false,
   isSmart: false,
   rules: null,
   updatedAt: '2026-01-01T00:00:00.000Z',

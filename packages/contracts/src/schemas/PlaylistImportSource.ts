@@ -11,6 +11,8 @@ const PlaylistImportSourceSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('listenbrainz'), playlistId: z.string().uuid() }),
   z.object({ kind: z.literal('spotify'), url: z.string().trim().url().max(500) }),
   z.object({ kind: z.literal('youtube'), url: z.string().trim().url().max(500) }),
+  z.object({ kind: z.literal('apple'), url: z.string().trim().url().max(500) }),
+  z.object({ kind: z.literal('deezer'), url: z.string().trim().url().max(500) }),
   z.object({
     kind: z.literal('lastfm'),
     user: z.string().trim().min(1).max(100),

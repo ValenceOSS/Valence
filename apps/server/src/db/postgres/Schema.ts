@@ -1490,6 +1490,8 @@ const musicArtist = pgTable(
     musicbrainzId: text('musicbrainzId'),
     imagePath: text('imagePath'),
     lookedUpAt: timestamp('lookedUpAt'),
+    bannerPath: text('bannerPath'),
+    bannerLookedUpAt: timestamp('bannerLookedUpAt'),
     addedAt: timestamp('addedAt').notNull().defaultNow(),
   },
   (table) => [
@@ -1673,6 +1675,8 @@ const musicPreference = pgTable('music_preference', {
   homeHidden: jsonb('homeHidden').$type<string[]>(),
   hero: text('hero'),
   heroLeavesOutRequests: boolean('heroLeavesOutRequests').notNull().default(true),
+  blockedArtists: jsonb('blockedArtists').$type<string[]>(),
+  blockedGenres: jsonb('blockedGenres').$type<string[]>(),
   updatedAt: timestamp('updatedAt').notNull().defaultNow(),
 });
 
@@ -2594,6 +2598,7 @@ const playlistImport = pgTable('playlist_import', {
     .references(() => playlist.id, { onDelete: 'cascade' }),
   source: text('source').notNull(),
   syncedAt: timestamp('syncedAt').notNull().defaultNow(),
+  isFollowed: boolean('isFollowed').notNull().default(true),
 });
 
 const audiobookFollow = pgTable(

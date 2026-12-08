@@ -81,6 +81,8 @@ describe('RadioView', () => {
         hidden: [],
         hero: null,
         heroLeavesOutRequests: true,
+        blockedArtists: [],
+        blockedGenres: [],
       },
       '/api/radio/stations': { stations: [aRadioStation({ name: 'Local FM' })] },
     });

@@ -70,6 +70,7 @@ const aTitle = (overrides: Partial<CatalogueTitleDetail> = {}): CatalogueTitleDe
   trailerKey: null,
   tracks: [],
   label: null,
+  albumFacts: null,
   ...overrides,
 });
 

@@ -5,11 +5,13 @@ import type { MusicArtwork } from './scanMusicLibrary';
 
 const EDGE = 1000;
 
+const BANNER_EDGE = 2000;
+
 const WEBP_QUALITY = 86;
 
 /**
  * Keeps the pictures a music library is drawn with: an album's cover and an artist's photograph,
- * each drawn once to a size every screen can use and kept as WebP beside the rest of the artwork.
+ * and the wide picture an artist's page is headed with, each drawn once to a size every screen can use and kept as WebP beside the rest of the artwork.
  *
  * A cover inside a FLAC is often a few megabytes of print-resolution scan. Nothing draws one wider
  * than a thousand pixels, so that is what is kept, and the file is read from the cache from then
@@ -38,7 +40,12 @@ const createMusicArtwork = (directory: string): MusicArtwork => ({
 
     const drawn = await sharp(bytes)
       .rotate()
-      .resize({ width: EDGE, height: EDGE, fit: 'inside', withoutEnlargement: true })
+      .resize({
+        width: kind === 'banner' ? BANNER_EDGE : EDGE,
+        height: kind === 'banner' ? BANNER_EDGE : EDGE,
+        fit: 'inside',
+        withoutEnlargement: true,
+      })
       .webp({ quality: WEBP_QUALITY })
       .toFile(at)
       .catch(() => null);

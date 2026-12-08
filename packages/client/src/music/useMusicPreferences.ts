@@ -35,6 +35,8 @@ const useMusicPreferences = () => {
           ...(wanted.heroLeavesOutRequests === undefined
             ? {}
             : { heroLeavesOutRequests: wanted.heroLeavesOutRequests }),
+          ...(wanted.blockedArtists === undefined ? {} : { blockedArtists: wanted.blockedArtists }),
+          ...(wanted.blockedGenres === undefined ? {} : { blockedGenres: wanted.blockedGenres }),
         });
       }
 

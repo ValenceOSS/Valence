@@ -3981,6 +3981,11 @@
     "context": "The DuckDuckGo web browser, as a product name."
   },
   {
+    "handler": "common.duration",
+    "text": "Duration",
+    "context": "Column heading in a list of songs, shown as a clock icon; pressing it sorts the songs by how long they are."
+  },
+  {
     "handler": "common.durationIn",
     "text": "{duration} inde",
     "context": "How far into an episode or film somebody stopped watching, as in 12:34 in. {duration} is a time such as 12:34."
@@ -31506,6 +31511,16 @@
     "context": "The release calendar, when the server could not be asked what comes out."
   },
   {
+    "handler": "screens.chartArtwork.topSize",
+    "text": "Top {size}",
+    "context": "Large in the top corner of the cover Valence draws for a country's music chart. {size} is how many songs the chart holds, such as 100."
+  },
+  {
+    "handler": "screens.chartArtwork.topSizePlace",
+    "text": "Top {size}: {place}",
+    "context": "Read aloud for the cover of a country's music chart. {size} is how many songs it holds; {place} is the country, or Global for the world's chart, as the catalogue names it."
+  },
+  {
     "handler": "screens.chooseSourceDialog.bestMatch",
     "text": "Bedste match",
     "context": "A badge on the stream in the source picker that Valence would choose (from `ChooseSourceDialog`)."
@@ -32309,6 +32324,11 @@
     "handler": "screens.downloadsPanel.giveUpRulesList.whenDownloadsAreGivenUpOnCouldNotBeRead",
     "text": "Kunne ikke indlæse reglerne for downloadfejl.",
     "context": "Shown where when downloads are given up on could not be read from the server, followed by a sentence about why and a button to try again."
+  },
+  {
+    "handler": "screens.editorsShelves.popularPlaylists",
+    "text": "Popular playlists",
+    "context": "The heading of a row on the music home of the playlists most played on Deezer, shown where Apple Music has no rows of its own."
   },
   {
     "handler": "screens.encodingPanel.describeSaving.costsAboutValue",
@@ -34757,6 +34777,11 @@
     "context": "Read out while the dialog that finds a missing song's album is searching the catalogue."
   },
   {
+    "handler": "screens.missingSongRow.doNotSuggestArtist",
+    "text": "Don't suggest {artist}",
+    "context": "Menu item on a song a mix suggested from outside the library; choosing it stops Valence suggesting anything by that artist to this profile. {artist} is the artist's name."
+  },
+  {
     "handler": "screens.mixAlbumsDialog.noneOfThisMixIsInYourLibrary",
     "text": "None of this mix is in your library yet. Pick an album its songs come from to request.",
     "context": "Beneath the title of the dialog that asks which album of a mix to request."
@@ -34770,6 +34795,16 @@
     "handler": "screens.mixArtwork.dailyMix",
     "text": "Daily Mix",
     "context": "Written on the picture Valence makes for a daily mix, beside its number. Keep it short."
+  },
+  {
+    "handler": "screens.mixArtwork.mix",
+    "text": "Mix",
+    "context": "Shown in capitals in the top corner of a mix's cover, marking it as a mix Valence made (a station says Radio there instead)."
+  },
+  {
+    "handler": "screens.mixArtwork.radio",
+    "text": "Radio",
+    "context": "Short uppercase label in the top corner of a radio station's cover art in the music section."
   },
   {
     "handler": "screens.mixArtwork.station",
@@ -34967,19 +35002,24 @@
     "context": "In the dialog for customising the music home: a switch that, on, keeps albums brought in by a request from leading the page as the newest."
   },
   {
-    "handler": "screens.musicHome.moveNameDown",
-    "text": "Move {name} down",
-    "context": "In the dialog for customising the music home: a button moving a section one place lower on the page. {name} is the section."
-  },
-  {
-    "handler": "screens.musicHome.moveNameUp",
-    "text": "Move {name} up",
-    "context": "In the dialog for customising the music home: a button moving a section one place higher on the page. {name} is the section."
+    "handler": "screens.musicHome.musicFeature.carousel",
+    "text": "carousel",
+    "context": "Read aloud by screen readers to describe the music home's banner, which turns through several albums and mixes by itself. Lower case, as a kind of element."
   },
   {
     "handler": "screens.musicHome.musicFeature.newestInYourLibrary",
     "text": "Nyeste i dit bibliotek",
     "context": "Shown in the music feature in the music home."
+  },
+  {
+    "handler": "screens.musicHome.musicFeature.showTitle",
+    "text": "Show {title}",
+    "context": "Label (read aloud) of a small dot under the music home's turning banner; pressing it shows that slide. {title} is the album or mix."
+  },
+  {
+    "handler": "screens.musicHome.musicFeature.takeALook",
+    "text": "Take a look",
+    "context": "Button on the music home's banner when it shows a new record the library does not have; opens the record's page to request it."
   },
   {
     "handler": "screens.musicHome.resetLayout",
@@ -35015,6 +35055,16 @@
     "handler": "screens.musicHome.section.continuePodcastsAbout",
     "text": "Episodes you started and have not finished.",
     "context": "On the music home: one line under the heading of the 'Continue the podcasts' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.editorsPlaylists",
+    "text": "Editors’ playlists",
+    "context": "The name of a section of the music home, in the list of sections a listener can show, hide and reorder: rows of playlists made by Apple Music’s or Deezer’s editors, the season’s among them."
+  },
+  {
+    "handler": "screens.musicHome.section.editorsPlaylistsAbout",
+    "text": "Playlists from Apple Music’s editors, the season’s among them, played from your library.",
+    "context": "On the music home's customise list: one line under the 'Editors’ playlists' section, saying what it holds and where it comes from."
   },
   {
     "handler": "screens.musicHome.section.favouriteStations",
@@ -35477,6 +35527,11 @@
     "context": "The label of a embedded video in the music video dialog in the music page. {title} is filled in by the app."
   },
   {
+    "handler": "screens.musicPage.openTheSidePanel",
+    "text": "Open the side panel",
+    "context": "Accessible name of the arrow that appears at the right edge of the music section when the pointer comes near it; it opens the side panel (lyrics, queue, devices or listening party) on whichever was last open."
+  },
+  {
     "handler": "screens.musicPage.playlistsView.readingYourPlaylists",
     "text": "Indlæser dine afspilningslister",
     "context": "The label of a skeleton in the playlists view in the music page."
@@ -35642,19 +35697,34 @@
     "context": "The heading of the artists a music search finds beyond the library, any of which can be asked for."
   },
   {
-    "handler": "screens.musicShelf.beyondYourLibrary",
-    "text": "Beyond your library",
-    "context": "A small tag beside the heading of a row on the music home that holds music the library does not have yet."
-  },
-  {
-    "handler": "screens.musicShelf.fromYourLibrary",
-    "text": "From your library",
-    "context": "A small tag beside the heading of a row on the music home whose music is all in the library."
-  },
-  {
     "handler": "screens.musicTransport.whereTheSongIs",
     "text": "Sangens position",
     "context": "The label of a slider in the music transport."
+  },
+  {
+    "handler": "screens.neverSuggested.genreExample",
+    "text": "Country, for example",
+    "context": "Placeholder in the 'Never suggest a genre' field, giving an example genre."
+  },
+  {
+    "handler": "screens.neverSuggested.neverSuggestAGenre",
+    "text": "Never suggest a genre",
+    "context": "Label of a text field where somebody types a genre and presses Enter so mixes never suggest it."
+  },
+  {
+    "handler": "screens.neverSuggested.neverSuggested",
+    "text": "Never suggested",
+    "context": "Heading in the music home's Customise dialog over the artists and genres this profile asked never to have suggested."
+  },
+  {
+    "handler": "screens.neverSuggested.nothingBlocked",
+    "text": "Everything can be suggested. Choose Don’t suggest on a suggested song to leave its artist out.",
+    "context": "Shown under 'Never suggested' when no artist or genre is blocked; explains how to block one."
+  },
+  {
+    "handler": "screens.neverSuggested.suggestNameAgain",
+    "text": "Suggest {name} again",
+    "context": "Button label (icon only, read aloud) that removes an artist or genre from the never-suggested list. {name} is the artist or genre."
   },
   {
     "handler": "screens.notificationBell.alsoSendTheseToThisDevice",
@@ -41732,6 +41802,11 @@
     "context": "The label in the jobs on the server (from `jobDefinitions`)."
   },
   {
+    "handler": "server.jobs.jobDefinitions.fetchMusicArtworkAgain",
+    "text": "Fetch music artwork again",
+    "context": "The label in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
     "handler": "server.jobs.jobDefinitions.fetchSubtitles",
     "text": "Hent undertekster",
     "context": "The name of the background job that fetches subtitles on its own, in the admin’s list of jobs."
@@ -41812,6 +41887,11 @@
     "context": "Description of the job that reads what linked servers share."
   },
   {
+    "handler": "server.jobs.jobDefinitions.looksAgainForAlbumCoversAndArtistPhotos",
+    "text": "Scans every music library in full, looking again for album covers, album details, artist photographs and banners that are missing.",
+    "context": "The description in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
     "handler": "server.jobs.jobDefinitions.makeArtworkAhead",
     "text": "Lav kortbilleder på forhånd",
     "context": "The label in the jobs on the server (from `jobDefinitions`)."
@@ -41819,6 +41899,11 @@
   {
     "handler": "server.jobs.jobDefinitions.makesEveryCardPictureAhead",
     "text": "Laver den lille kopi af hvert plakat-, baggrunds- og logobillede på forhånd, så kort indlæses med det samme.",
+    "context": "The description in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
+    "handler": "server.jobs.jobDefinitions.makesEveryonesMixesAgain",
+    "text": "Forgets today's mixes for every profile, so each is made again, with its covers, the next time it is looked at.",
     "context": "The description in the jobs on the server (from `jobDefinitions`)."
   },
   {
@@ -41892,6 +41977,11 @@
     "context": "The description of the import's dry-run job in the jobs list on the server."
   },
   {
+    "handler": "server.jobs.jobDefinitions.readsTheCataloguesPlaylistsAgain",
+    "text": "Reads the playlists and charts the music catalogues are showing again, finds each one's main artist and draws any cover still missing.",
+    "context": "The description in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
     "handler": "server.jobs.jobDefinitions.readsWhereEachFilmCanBeCut",
     "text": "Læser, hvor hver film og hvert afsnit kan skæres i segmenter, før nogen afspiller det, så dets første afspilning starter med det samme i stedet for at blive konverteret. Venter, mens nogen ser.",
     "context": "Describes the job that reads keyframes ahead, in Jobs & logs."
@@ -41905,6 +41995,21 @@
     "handler": "server.jobs.jobDefinitions.readWhatLinkedServersShare",
     "text": "Opdatér linkede servers biblioteker",
     "context": "Name of the job that keeps this server's index of the libraries other linked Valence servers share with it."
+  },
+  {
+    "handler": "server.jobs.jobDefinitions.rebuildMixes",
+    "text": "Rebuild mixes",
+    "context": "The label in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
+    "handler": "server.jobs.jobDefinitions.redrawChartCovers",
+    "text": "Redraw chart covers",
+    "context": "The label in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
+    "handler": "server.jobs.jobDefinitions.refreshCataloguePlaylists",
+    "text": "Refresh catalogue playlists",
+    "context": "The label in the jobs on the server (from `jobDefinitions`)."
   },
   {
     "handler": "server.jobs.jobDefinitions.rendersPreviewClipsForItemsWithout",
@@ -41940,6 +42045,11 @@
     "handler": "server.jobs.jobDefinitions.tellTheHouseholdAboutNewMedia",
     "text": "Underret brugere om nye medier",
     "context": "The label in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
+    "handler": "server.jobs.jobDefinitions.throwsAwayAndRedrawsChartCovers",
+    "text": "Throws away every chart cover — the tiled flags and the city photographs — draws them again, and gives followed catalogue playlists their new covers.",
+    "context": "The description in the jobs on the server (from `jobDefinitions`)."
   },
   {
     "handler": "server.jobs.jobDefinitions.warnsBeforeADiskFillsUp",
@@ -42017,6 +42127,11 @@
     "context": "The step a background job is on, shown beside its progress on the admin area’s jobs page: clearing."
   },
   {
+    "handler": "server.jobs.phase.covers",
+    "text": "chart covers",
+    "context": "The step a background job is on, shown beside its progress on the admin area's jobs page: drawing the covers of the catalogues' charts."
+  },
+  {
     "handler": "server.jobs.phase.deviceCodes",
     "text": "udløbne enhedskoder",
     "context": "The step a background job is on, shown beside its progress on the admin area's jobs page: clearing sign-in codes for devices that have expired."
@@ -42040,6 +42155,11 @@
     "handler": "server.jobs.phase.music",
     "text": "ubrugte musikillustrationer",
     "context": "The step a background job is on, shown beside its progress on the admin area's jobs page: clearing music artwork nothing uses."
+  },
+  {
+    "handler": "server.jobs.phase.playlists",
+    "text": "catalogue playlists",
+    "context": "The step a background job is on, shown beside its progress on the admin area's jobs page: reading the playlists the music catalogues are showing."
   },
   {
     "handler": "server.jobs.phase.preparing",
@@ -45201,6 +45321,11 @@
     "handler": "ui.rail.forwardAPageOfTitle",
     "text": "Gå en side frem i {title}",
     "context": "The label of a button in the rail. {title} is filled in by the app."
+  },
+  {
+    "handler": "ui.rail.pageOfTitle",
+    "text": "Page {page} of {title}",
+    "context": "Label (read aloud) of a small dot under a sideways-scrolling row of cards; pressing it scrolls to that page. {page} is a number, {title} the row's name."
   },
   {
     "handler": "ui.selectionBar.count.selectAll.one",

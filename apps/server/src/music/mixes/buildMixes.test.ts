@@ -94,6 +94,16 @@ describe('buildMixes', () => {
     expect(build({ lately }).some((mix) => mix.id === 'on-repeat')).toBe(false);
   });
 
+  it('leads no two mixes with the same artist where another is in it', () => {
+    const mixes = build();
+    const hipHop = mixes.find((mix) => mix.id === 'genre-hip-hop');
+    const tens = mixes.find((mix) => mix.id === 'decade-2010');
+
+    expect(hipHop?.faces[0]?.id).toBeDefined();
+    expect(tens?.faces[0]?.id).not.toBe(hipHop?.faces[0]?.id);
+    expect(tens?.faces.map((face) => face.id).toSorted()).toEqual(['drake', 'kendrick']);
+  });
+
   it('makes a cover only of the albums that have artwork', () => {
     const songs = [
       ...SONGS,

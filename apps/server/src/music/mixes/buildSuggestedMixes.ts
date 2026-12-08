@@ -8,6 +8,8 @@ import { say } from '@ValenceI18n/say';
 import { PLAYLIST_SEARCHES } from '@ValenceServer/music/mixes/PLAYLIST_SEARCHES';
 import { artistPictureUrl } from '@ValenceServer/requests/musicBrainz/artistPictureUrl';
 import { appleGenreOf } from '@ValenceServer/requests/apple/appleGenreOf';
+import { rankRecommendations } from '@ValenceServer/music/mixes/rankRecommendations';
+import { seedWeightOf } from '@ValenceServer/music/mixes/seedWeightOf';
 
 type SongSources = {
   findArtist: (name: string) => Promise<number | null>;
@@ -24,11 +26,10 @@ type SuggestedMixMaterial = {
   lately: readonly PlayCount[];
   seed: string;
   sources: SongSources;
+  blocked?: { artists: readonly string[]; genres: readonly string[] };
 };
 
 const TOP_ARTISTS = 5;
-
-const RELATED_EACH = 4;
 
 const NEW_ARTISTS = 10;
 
@@ -194,8 +195,24 @@ const buildSuggestedMixes = async ({
   songs,
   lately,
   seed,
-  sources,
+  sources: given,
+  blocked = { artists: [], genres: [] },
 }: SuggestedMixMaterial): Promise<Mix[]> => {
+  const blockedArtists = new Set(blocked.artists.map(nameKey));
+  const blockedGenres = new Set(blocked.genres.map(nameKey));
+  const isBlocked = (artist: string) => blockedArtists.has(nameKey(artist));
+  const unblocked = async (found: Promise<DeezerSong[]>) =>
+    (await found).filter((song) => !isBlocked(song.artist));
+  const sources: SongSources = {
+    ...given,
+    related: async (artist) => (await given.related(artist)).filter((name) => !isBlocked(name)),
+    topSongs: (artistId) => unblocked(given.topSongs(artistId)),
+    albumSongs: (artist, title) => unblocked(given.albumSongs(artist, title)),
+    genreSongs: (appleGenre) => unblocked(given.genreSongs(appleGenre)),
+    playlistSongs: (words) => unblocked(given.playlistSongs(words)),
+    newRecords: async () =>
+      (await given.newRecords()).filter((record) => !isBlocked(record.artist)),
+  };
   const owned = new Map<string, CatalogueSong>();
 
   for (const song of songs) {
@@ -216,15 +233,30 @@ const buildSuggestedMixes = async ({
   ).flatMap(({ name, id }) => (id === null ? [] : [{ name, id }]));
 
   const newToYou = async (): Promise<Mix | null> => {
-    const related = (
-      await Promise.all(ids.slice(0, TOP_ARTISTS).map((one) => sources.related(one)))
-    )
-      .flatMap((list) => list.slice(0, RELATED_EACH))
-      .filter((name) => !libraryArtists.has(nameKey(name)));
-    const unique = [...new Map(related.map((name) => [nameKey(name), name])).values()].slice(
-      0,
-      NEW_ARTISTS,
+    const plays = new Map(lately.map((count) => [count.trackId, count.plays]));
+    const seeds = await Promise.all(
+      ids.slice(0, TOP_ARTISTS).map(async (one, rank) => {
+        const similar = await sources.related(one);
+        const played = songs
+          .filter((song) =>
+            song.artists.some((artist) => nameKey(artist.name) === nameKey(one.name)),
+          )
+          .reduce((sum, song) => sum + (plays.get(song.id) ?? 0), 0);
+
+        return {
+          name: one.name,
+          weight: seedWeightOf(played, rank),
+          similar: similar.map((name, at) => ({
+            name,
+            match: 1 - at / Math.max(similar.length, 1),
+          })),
+        };
+      }),
     );
+    const unique = rankRecommendations(seeds, {
+      isLeftOut: (name) => libraryArtists.has(nameKey(name)),
+      limit: NEW_ARTISTS,
+    }).map((one) => one.name);
     const found = (
       await Promise.all(
         unique.map(async (name) => {
@@ -312,7 +344,12 @@ const buildSuggestedMixes = async ({
   for (const name of mostListenedOf(songs, lately, (song) => song.genres)) {
     const appleGenre = appleGenreOf(name);
 
-    if (appleGenre !== null && !genres.has(appleGenre) && genres.size < GENRES) {
+    if (
+      appleGenre !== null &&
+      !blockedGenres.has(nameKey(name)) &&
+      !genres.has(appleGenre) &&
+      genres.size < GENRES
+    ) {
       genres.set(appleGenre, name);
     }
   }

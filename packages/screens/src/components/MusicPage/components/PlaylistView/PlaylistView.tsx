@@ -10,6 +10,7 @@ import {
   ImagePlus as ImagePlusIcon,
   ListMusic as ListMusicIcon,
   MoreHorizontal as MoreHorizontalIcon,
+  Plus as PlusIcon,
 } from '@keyline-icons/react';
 import {
   Bin as BinFilledIcon,
@@ -42,8 +43,9 @@ import {
 import { FindInLibraryDialog } from './components/FindInLibraryDialog/FindInLibraryDialog';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
+import { followPlaylist } from '@ValenceClient/music/followPlaylist';
 import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader';
-import { PlaylistCover } from '@ValenceScreens/components/PlaylistCover/PlaylistCover';
+import { PlaylistArt } from '@ValenceScreens/components/PlaylistArt/PlaylistArt';
 import { PlaylistDialog } from '@ValenceScreens/components/PlaylistDialog/PlaylistDialog';
 import { MissingSongDialog } from '@ValenceScreens/components/MissingSongDialog/MissingSongDialog';
 import { RequestMissingSongsDialog } from '@ValenceScreens/components/RequestMissingSongsDialog/RequestMissingSongsDialog';
@@ -200,14 +202,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
         }
         title={playlist.name}
         backdrop={heading}
-        artwork={
-          <PlaylistCover
-            name={playlist.name}
-            albumIds={playlist.artworkAlbumIds}
-            artwork={ownCover}
-            className="w-full"
-          />
-        }
+        artwork={<PlaylistArt playlist={playlist} className="w-full" />}
         details={
           <>
             {playlist.description === null ? null : (
@@ -218,10 +213,12 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
               ·{' '}
               {sayCount(
                 others.length === 0 ? 'common.count.songs' : 'common.count.items',
-                entries.length - lost.length - missing.length,
+                entries.length - lost.length,
               )}
             </span>
-            <span>· {formatDuration(playlist.durationSeconds)}</span>
+            {playlist.durationSeconds === 0 ? null : (
+              <span>· {formatDuration(playlist.durationSeconds)}</span>
+            )}
             {playlist.isSmart ? <span>· {say('common.fillsItselfFromItsRules')}</span> : null}
             {playlist.isOrdered && !playlist.isSmart ? (
               <span>{say('screens.musicPage.playlistView.inOrder')}</span>
@@ -246,6 +243,25 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
               playLabel={say('common.play')}
               shuffleLabel={say('common.shuffle')}
             />
+
+            {playlist.isPreview ? (
+              <Button
+                variant="ghost"
+                size="none"
+                label={say('common.follow')}
+                onClick={() => {
+                  void followPlaylist(playlist.id).then((isFollowed) => {
+                    if (!isFollowed) {
+                      notify.say(say('error.music.noSuchPlaylist'));
+                    }
+
+                    void cache.invalidateQueries({ queryKey: musicQueries.playlistsKey });
+                  });
+                }}
+              >
+                <Icon of={PlusIcon} size={20} />
+              </Button>
+            ) : null}
 
             {tracks.length === 0 ? null : (
               <DownloadToListen

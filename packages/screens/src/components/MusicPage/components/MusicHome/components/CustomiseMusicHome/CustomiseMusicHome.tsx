@@ -1,9 +1,10 @@
 import {
-  ArrowDown as ArrowDownIcon,
-  ArrowUp as ArrowUpIcon,
+  GripVertical as GripVerticalIcon,
   RotateCcw as ResetIcon,
   X as XIcon,
 } from '@keyline-icons/react';
+import { DataTable } from '@ValenceUI/DataTable';
+import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import { Button } from '@ValenceUI/Button';
 import { Dialog } from '@ValenceUI/Dialog';
 import { DialogContent } from '@ValenceUI/DialogContent';
@@ -17,7 +18,8 @@ import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
 import { MUSIC_HEROES } from '@ValenceContracts/schemas/MusicPreferences';
 import type { MusicHero, MusicHomeSection } from '@ValenceContracts/schemas/MusicPreferences';
 import { describeMusicHomeSection } from '@ValenceScreens/music/describeMusicHomeSection';
-import type { CustomiseMusicHomeProps } from './CustomiseMusicHome.types';
+import { NeverSuggested } from './components/NeverSuggested/NeverSuggested';
+import type { CustomiseMusicHomeProps, SectionRow } from './CustomiseMusicHome.types';
 import { say } from '@ValenceI18n/say';
 
 const HERO_NAMES: Record<MusicHero, () => string> = {
@@ -31,8 +33,9 @@ const HERO_NAMES: Record<MusicHero, () => string> = {
 
 /**
  * Where a profile lays out its music home: what the head of the page leads with, and every section,
- * each shown or hidden and moved up or down, kept for this profile as soon as it is changed. Reset
- * puts every section back in its usual place, shown, under the newest album.
+ * each shown or hidden and dragged into its place, kept for this profile as soon as it is changed. Reset
+ * puts every section back in its usual place, shown, under the newest album. Under them are the
+ * artists and genres it never wants suggested.
  *
  * @param isOpen - Whether it is open.
  * @param onClose - Closes it.
@@ -43,20 +46,10 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
   const every = [...shown, ...hidden];
   const hero = preferences?.hero ?? 'newest';
 
-  const move = (section: MusicHomeSection, by: -1 | 1) => {
-    const at = shown.indexOf(section);
-    const to = at + by;
-    const other = shown[to];
-
-    if (at === -1 || other === undefined) {
-      return;
-    }
-
-    const order = [...shown];
-
-    order[at] = other;
-    order[to] = section;
-    void change({ order });
+  const putInOrder = (ids: readonly string[]) => {
+    void change({
+      order: ids.flatMap((id) => shown.find((section) => section === id) ?? []),
+    });
   };
 
   const toggle = (section: MusicHomeSection) => {
@@ -68,54 +61,60 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
     });
   };
 
-  const row = (section: MusicHomeSection, at: number, isShown: boolean) => {
-    const { name, about } = describeMusicHomeSection(section);
+  const columnsFor = (isShown: boolean): DataTableColumn<SectionRow>[] => [
+    ...(isShown
+      ? [
+          {
+            id: 'drag',
+            header: '',
+            enableSorting: false,
+            meta: { shrinks: true },
+            cell: () => (
+              <Icon
+                of={GripVerticalIcon}
+                size={16}
+                tone="muted"
+                label={say('common.dragToChangeTheOrder')}
+              />
+            ),
+          } satisfies DataTableColumn<SectionRow>,
+        ]
+      : []),
+    {
+      id: 'name',
+      header: isShown ? say('screens.musicHome.sections') : say('screens.musicHome.hiddenSections'),
+      enableSorting: false,
+      meta: { fills: true },
+      cell: ({ row }) => {
+        const { name, about } = describeMusicHomeSection(row.original.id);
 
-    return (
-      <li key={section} className="flex items-center gap-3 py-2">
-        <div className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-sm font-medium text-text">{name}</span>
-          <span className="truncate text-xs text-text-muted">{about}</span>
-        </div>
-        {isShown ? (
-          <>
-            <Button
-              isIconOnly
-              variant="ghost"
-              size="sm"
-              label={say('screens.musicHome.moveNameUp', { name })}
-              disabled={at === 0}
-              onClick={() => {
-                move(section, -1);
-              }}
-            >
-              <Icon of={ArrowUpIcon} size={16} />
-            </Button>
-            <Button
-              isIconOnly
-              variant="ghost"
-              size="sm"
-              label={say('screens.musicHome.moveNameDown', { name })}
-              disabled={at === shown.length - 1}
-              onClick={() => {
-                move(section, 1);
-              }}
-            >
-              <Icon of={ArrowDownIcon} size={16} />
-            </Button>
-          </>
-        ) : null}
+        return (
+          <span className="flex min-w-0 flex-col gap-0.5">
+            <span className="truncate font-medium text-text">{name}</span>
+            <span className="truncate text-xs text-text-muted">{about}</span>
+          </span>
+        );
+      },
+    },
+    {
+      id: 'shown',
+      header: '',
+      enableSorting: false,
+      meta: { shrinks: true },
+      cell: ({ row }) => (
         <Switch
-          label={say('screens.musicHome.showName', { name })}
+          label={say('screens.musicHome.showName', {
+            name: describeMusicHomeSection(row.original.id).name,
+          })}
           isLabelHidden
           isOn={isShown}
           onToggle={() => {
-            toggle(section);
+            toggle(row.original.id);
           }}
         />
-      </li>
-    );
-  };
+      ),
+    },
+  ];
 
   return (
     <Dialog
@@ -170,28 +169,26 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
             ) : null}
           </div>
 
-          <section aria-label={say('screens.musicHome.sections')} className="flex flex-col gap-1">
-            <h3 className="text-xs font-semibold text-text-muted">
-              {say('screens.musicHome.sections')}
-            </h3>
-            <ul className="flex flex-col divide-y divide-border">
-              {shown.map((section, at) => row(section, at, true))}
-            </ul>
-          </section>
+          <DataTable
+            height="compact"
+            label={say('screens.musicHome.sections')}
+            columns={columnsFor(true)}
+            rows={shown.map((id) => ({ id }))}
+            getRowId={(section) => section.id}
+            onReorder={putInOrder}
+          />
 
           {hidden.length === 0 ? null : (
-            <section
-              aria-label={say('screens.musicHome.hiddenSections')}
-              className="flex flex-col gap-1"
-            >
-              <h3 className="text-xs font-semibold text-text-muted">
-                {say('screens.musicHome.hiddenSections')}
-              </h3>
-              <ul className="flex flex-col divide-y divide-border">
-                {hidden.map((section, at) => row(section, at, false))}
-              </ul>
-            </section>
+            <DataTable
+              height="compact"
+              label={say('screens.musicHome.hiddenSections')}
+              columns={columnsFor(false)}
+              rows={hidden.map((id) => ({ id }))}
+              getRowId={(section) => section.id}
+            />
           )}
+
+          <NeverSuggested />
         </div>
       </DialogContent>
 

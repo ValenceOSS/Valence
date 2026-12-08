@@ -1,5 +1,10 @@
 import type { ReactNode } from 'react';
 
+type MusicHeaderFace = {
+  src: string | null;
+  label: string;
+};
+
 type MusicHeaderProps = {
   eyebrow: string;
   title: string;
@@ -8,6 +13,7 @@ type MusicHeaderProps = {
   isBackdropSharp?: boolean;
   details?: ReactNode;
   actions?: ReactNode;
+  faces?: readonly MusicHeaderFace[];
 };
 
-export type { MusicHeaderProps };
+export type { MusicHeaderFace, MusicHeaderProps };

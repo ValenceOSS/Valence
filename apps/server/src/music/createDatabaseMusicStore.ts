@@ -675,6 +675,10 @@ const createDatabaseMusicStore = (
     await db.update(musicArtist).set({ imagePath: path }).where(eq(musicArtist.id, artistId));
   },
 
+  setArtistBanner: async (artistId, path) => {
+    await db.update(musicArtist).set({ bannerPath: path }).where(eq(musicArtist.id, artistId));
+  },
+
   picturesKept: async (libraryId) => {
     const albums = await db
       .select({ id: musicAlbum.id, path: musicAlbum.artworkPath })
@@ -795,19 +799,22 @@ const createDatabaseMusicStore = (
         id: musicArtist.id,
         name: musicArtist.name,
         hasImage: truth(sql`${musicArtist.imagePath} is not null`),
+        hasBanner: truth(sql`${musicArtist.bannerPath} is not null`),
       })
       .from(musicArtist)
       .where(
         and(
           eq(musicArtist.libraryId, libraryId),
-          isAgain ? undefined : isNull(musicArtist.lookedUpAt),
+          isAgain
+            ? undefined
+            : or(isNull(musicArtist.lookedUpAt), isNull(musicArtist.bannerLookedUpAt)),
         ),
       ),
 
   markArtistLookedUp: async (artistId) => {
     await db
       .update(musicArtist)
-      .set({ lookedUpAt: new Date() })
+      .set({ lookedUpAt: new Date(), bannerLookedUpAt: new Date() })
       .where(eq(musicArtist.id, artistId));
   },
 

@@ -28,10 +28,9 @@ const reachesBeyond = (mix: MusicMixSummary): boolean =>
  *
  * @param heading - What the mixes are.
  * @param about - One line saying what they are and why they are there.
- * @param reach - Whether the mixes keep to the library or reach beyond it.
  * @param mixes - The mixes.
  */
-const MixShelf = ({ heading, about, reach, mixes }: MixShelfProps) => {
+const MixShelf = ({ heading, about, mixes }: MixShelfProps) => {
   const { open } = useMusicNavigation();
   const { state, player } = useMusicPlayer();
   const mayRequestMusic = useMayRequestMusic();
@@ -44,7 +43,6 @@ const MixShelf = ({ heading, about, reach, mixes }: MixShelfProps) => {
     <MusicShelf
       heading={heading}
       {...(about === undefined ? {} : { about })}
-      {...(reach === undefined ? {} : { reach })}
       tiles={mixes.map((mix, at) => ({
         key: mix.id,
         tile: (

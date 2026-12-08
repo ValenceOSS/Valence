@@ -1,9 +1,8 @@
 import { and, eq, inArray, or } from 'drizzle-orm';
 import { upsert } from '@ValenceDatabase/upsert';
 import { radioIcon, radioStation } from '#dialect/Schema';
-import type { RadioIcon } from './RadioStore';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { RadioStore } from './RadioStore';
+import type { RadioIcon, RadioStore } from './RadioStore';
 
 const TAG_JOINT = '\n';
 

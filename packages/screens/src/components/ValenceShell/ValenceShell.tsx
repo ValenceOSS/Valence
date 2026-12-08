@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { accountsHere } from '@ValenceClient/session/accountsHere';
 import { switchAccount } from '@ValenceClient/session/switchAccount';
 import { setAddingAnotherAccount } from '@ValenceClient/session/addingAnotherAccount';
-import { Outlet, useNavigate } from '@tanstack/react-router';
+import { Outlet, useNavigate, useRouter } from '@tanstack/react-router';
 import { motion } from 'motion/react';
 import { groupVariants } from '@ValenceUI/animations/reveal';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -55,6 +55,7 @@ import { NowPlayingBar } from '@ValenceScreens/components/NowPlayingBar/NowPlayi
 import { ShellMood } from './components/ShellMood/ShellMood';
 import { AskableDialog } from '@ValenceScreens/components/AskableDialog/AskableDialog';
 import { placeOfArrival } from '@ValenceScreens/requests/placeOfArrival';
+import { isAskedInMusic } from '@ValenceScreens/music/isAskedInMusic';
 import type { ShellSection } from '@ValenceScreens/components/AppShell/AppShell.types';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import { AudiobookBar } from '@ValenceScreens/components/AudiobookBar/AudiobookBar';
@@ -86,6 +87,7 @@ const ValenceShell = () => {
   const profileList = useQuery(profileQueries.list());
   const { place, go, replace, hrefOf } = usePlace();
   const navigate = useNavigate();
+  const router = useRouter();
   const [sendingToTv, setSendingToTv] = useState<{ media: MediaSummary; seconds: number } | null>(
     null,
   );
@@ -310,6 +312,7 @@ const ValenceShell = () => {
   return (
     <HrefOf.Provider value={hrefOf}>
       <AppShell
+        history={router.history}
         section={place.section}
         dock={
           <>
@@ -682,7 +685,11 @@ const ValenceShell = () => {
 
         {mayRequest ? (
           <AskableDialog
-            asking={topDialog === 'asking' ? place.asking : null}
+            asking={
+              topDialog === 'asking' && !isAskedInMusic(place.section, place.asking)
+                ? place.asking
+                : null
+            }
             onAsk={(asking) => {
               go({ asking });
             }}

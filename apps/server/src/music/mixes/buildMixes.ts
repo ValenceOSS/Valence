@@ -90,7 +90,7 @@ const genreOfEachArtist = (songs: readonly CatalogueSong[]): Map<string, string>
  * @param trackIds - The songs in the mix.
  * @param byId - The songs there are.
  * @param leadArtistId - The artist to put first whatever the count, for one it is named after.
- * @returns The artists, the most of it first.
+ * @returns Every artist in it, the most of it first.
  */
 const facesOf = (
   trackIds: readonly string[],
@@ -121,7 +121,6 @@ const facesOf = (
         Number(other.id === leadArtistId) - Number(one.id === leadArtistId) ||
         other.songs - one.songs,
     )
-    .slice(0, FACES + 1)
     .map(({ id, name, albumId }) => ({ id, name, albumId }));
 };
 
@@ -130,7 +129,8 @@ const facesOf = (
  * daily mixes, each a cluster of the artists it plays together with music like them it has not
  * heard; what it has had on repeat this month; what it played a lot and has let go quiet; a station
  * for each artist it plays most, of them and the artists closest to them; and one mix for each genre
- * and each decade there is plenty of. Each says which artists are most of it, for its artwork.
+ * and each decade there is plenty of. Each says which artists are most of it, for its artwork, led
+ * by one no mix before it is led by, unless it is named after its own.
  *
  * Every mix is in an order that holds for the day and changes the next, from the seed. A mix with
  * too little in it to be worth playing is left out rather than made thin.
@@ -344,11 +344,25 @@ const buildMixes = ({ songs, lately, overTheYear, liked, nowMs, seed }: MixMater
       });
     });
 
+  const leading = new Set<string>();
+
   return mixes.map(({ leadArtistId, ...mix }) => {
-    const faces = facesOf(mix.trackIds, byId, leadArtistId);
-    const named = faces
+    const everyone = facesOf(mix.trackIds, byId, leadArtistId);
+    const lead =
+      leadArtistId === undefined
+        ? (everyone.find((face) => !leading.has(face.id)) ?? everyone[0])
+        : everyone[0];
+    const faces =
+      lead === undefined
+        ? []
+        : [lead, ...everyone.filter((face) => face.id !== lead.id)].slice(0, FACES + 1);
+    const named = everyone
       .filter((face) => mix.kind !== 'station' || face.id !== leadArtistId)
       .slice(0, NAMED_IN_DETAIL);
+
+    if (lead !== undefined) {
+      leading.add(lead.id);
+    }
 
     return {
       ...mix,

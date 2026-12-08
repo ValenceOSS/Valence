@@ -88,10 +88,10 @@ const serveRadio = (
    * @param station - The station, as a client sent it back.
    * @returns The station.
    */
-  const asItCame = (station: RadioStation): RadioStation =>
-    station.defaultLogoUrl === undefined
-      ? station
-      : { ...station, logoUrl: station.defaultLogoUrl };
+  const asItCame = (station: RadioStation): RadioStation => ({
+    ...station,
+    logoUrl: station.defaultLogoUrl,
+  });
 
   /**
    * Who an icon is given for, where whoever asks may give it: themselves, or everyone where they

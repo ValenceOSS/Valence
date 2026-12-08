@@ -961,6 +961,7 @@ const ENGLISH = {
   'common.dragToChangeTheOrder': 'Drag to change the order',
   'common.dragToMovePinchToZoom': 'Drag the picture to move it. Pinch to zoom.',
   'common.duckDuckGo': 'DuckDuckGo',
+  'common.duration': 'Duration',
   'common.durationIn': '{duration} in',
   'common.durationLeft': '{timeLeft} left',
   'common.durationWatched': '{duration} watched',
@@ -7968,6 +7969,8 @@ const ENGLISH = {
   'screens.calendarPage.narrowTheCalendar': 'Filter calendar',
   'screens.calendarPage.readingTheCalendar': 'Loading calendar',
   'screens.calendarPage.theCalendarCouldNotBeRead': 'Couldn’t load the calendar',
+  'screens.chartArtwork.topSize': 'Top {size}',
+  'screens.chartArtwork.topSizePlace': 'Top {size}: {place}',
   'screens.chooseSourceDialog.bestMatch': 'Best match',
   'screens.chooseSourceDialog.couldNotLookForSources': 'Couldn’t look for sources.',
   'screens.chooseSourceDialog.count.showSourcesThatDownloadFirst.one':
@@ -8190,6 +8193,7 @@ const ENGLISH = {
   'screens.downloadsPanel.giveUpRulesList.whatCouldNotBeSaved': 'Couldn’t save {what}.',
   'screens.downloadsPanel.giveUpRulesList.whenDownloadsAreGivenUpOnCouldNotBeRead':
     'Couldn’t load the download failure rules.',
+  'screens.editorsShelves.popularPlaylists': 'Popular playlists',
   'screens.encodingPanel.describeSaving.costsAboutValue': 'Costs about {value}',
   'screens.encodingPanel.describeSaving.costsAboutValueAndBuys':
     'Costs about {value}, and nothing in your household needs transcoding',
@@ -8792,10 +8796,13 @@ const ENGLISH = {
   'screens.mediaPreview.turnSoundOff': 'Turn sound off',
   'screens.mediaPreview.turnSoundOn': 'Turn sound on',
   'screens.missingSongDialog.lookingForItsAlbum': 'Looking for its album',
+  'screens.missingSongRow.doNotSuggestArtist': 'Don’t suggest {artist}',
   'screens.mixAlbumsDialog.noneOfThisMixIsInYourLibrary':
-    'None of this mix is in your library yet. Pick an album its songs come from to request.',
+    'None of this mix is in your library yet. Switch on the albums its songs come from to request them.',
   'screens.mixAlbumsDialog.requestAnAlbum': 'Request an album',
   'screens.mixArtwork.dailyMix': 'Daily Mix',
+  'screens.mixArtwork.mix': 'Mix',
+  'screens.mixArtwork.radio': 'Radio',
   'screens.mixArtwork.station': 'Radio',
   'screens.mixShelf.detailOwnedOfCount': '{detail} · {owned} of {count} in your library',
   'screens.motion.motionChoices.full': 'Full',
@@ -8835,9 +8842,10 @@ const ENGLISH = {
   'screens.musicHome.hiddenSections': 'Hidden',
   'screens.musicHome.leadWith': 'Lead with',
   'screens.musicHome.leaveOutRequested': 'Leave out albums that came of a request',
-  'screens.musicHome.moveNameDown': 'Move {name} down',
-  'screens.musicHome.moveNameUp': 'Move {name} up',
+  'screens.musicHome.musicFeature.carousel': 'carousel',
   'screens.musicHome.musicFeature.newestInYourLibrary': 'Newest in your library',
+  'screens.musicHome.musicFeature.showTitle': 'Show {title}',
+  'screens.musicHome.musicFeature.takeALook': 'Take a look',
   'screens.musicHome.resetLayout': 'Reset',
   'screens.musicHome.section.audiobooksForYou': 'Audiobooks for you',
   'screens.musicHome.section.audiobooksForYouAbout':
@@ -8846,6 +8854,9 @@ const ENGLISH = {
   'screens.musicHome.section.continueListeningAbout': 'Audiobooks you are partway through.',
   'screens.musicHome.section.continuePodcasts': 'Continue the podcasts',
   'screens.musicHome.section.continuePodcastsAbout': 'Episodes you started and have not finished.',
+  'screens.musicHome.section.editorsPlaylists': 'Editors’ playlists',
+  'screens.musicHome.section.editorsPlaylistsAbout':
+    'Playlists from Apple Music’s editors, the season’s among them, played from your library.',
   'screens.musicHome.section.favouriteStations': 'Your favourite stations',
   'screens.musicHome.section.favouriteStationsAbout': 'The radio stations you keep.',
   'screens.musicHome.section.madeForYou': 'Made for you',
@@ -8952,6 +8963,7 @@ const ENGLISH = {
   'screens.musicPage.musicSearchView.whatDoYouWantToListen': 'What do you want to listen to?',
   'screens.musicPage.musicVideoDialog.musicVideo': 'Music video',
   'screens.musicPage.musicVideoDialog.titleTheVideo': '{title}, music video',
+  'screens.musicPage.openTheSidePanel': 'Open the side panel',
   'screens.musicPage.playlistsView.readingYourPlaylists': 'Loading your playlists',
   'screens.musicPage.playlistView.alsoInThisPlaylist': 'Also in this playlist',
   'screens.musicPage.playlistView.countNoLongerInTheLibrary.one':
@@ -8992,9 +9004,13 @@ const ENGLISH = {
   'screens.musicPage.songsView.tryOtherWordsOrFilters': 'Try other words, or clear a filter.',
   'screens.musicSearchView.albumsToAskFor': 'Albums not in your library',
   'screens.musicSearchView.artistsToAskFor': 'Artists not in your library',
-  'screens.musicShelf.beyondYourLibrary': 'Beyond your library',
-  'screens.musicShelf.fromYourLibrary': 'From your library',
   'screens.musicTransport.whereTheSongIs': 'Song position',
+  'screens.neverSuggested.genreExample': 'Country, for example',
+  'screens.neverSuggested.neverSuggestAGenre': 'Never suggest a genre',
+  'screens.neverSuggested.neverSuggested': 'Never suggested',
+  'screens.neverSuggested.nothingBlocked':
+    'Everything can be suggested. Choose Don’t suggest on a suggested song to leave its artist out.',
+  'screens.neverSuggested.suggestNameAgain': 'Suggest {name} again',
   'screens.notificationBell.alsoSendTheseToThisDevice': 'Send push notifications to this device',
   'screens.notificationBell.everythingHasBeenRead': 'Everything has been read.',
   'screens.notificationBell.nothingYetNewFilmsAndEpisodes':
@@ -10530,6 +10546,7 @@ const ENGLISH = {
     'Deletes selected parts of a library, such as artwork or trailers, and downloads them again.',
   'server.jobs.jobDefinitions.fetchesTitleLogosFromTMDB': 'Fetches title logos from TMDB.',
   'server.jobs.jobDefinitions.fetchMissingLogos': 'Fetch missing logos',
+  'server.jobs.jobDefinitions.fetchMusicArtworkAgain': 'Fetch music artwork again',
   'server.jobs.jobDefinitions.fetchSubtitles': 'Fetch subtitles',
   'server.jobs.jobDefinitions.findAnimeOnAniList': 'Find anime on AniList',
   'server.jobs.jobDefinitions.findsEachAnimeShowsAniListAnd':
@@ -10557,9 +10574,13 @@ const ENGLISH = {
     'Keeps the channels and programme guide of each live TV source up to date.',
   'server.jobs.jobDefinitions.keepsTheTitlesOtherValenceServers':
     'Updates the list of titles other Valence servers share with this one, so you can browse them here.',
+  'server.jobs.jobDefinitions.looksAgainForAlbumCoversAndArtistPhotos':
+    'Scans every music library in full, looking again for album covers, album details, artist photographs and banners that are missing.',
   'server.jobs.jobDefinitions.makeArtworkAhead': 'Make card artwork ahead',
   'server.jobs.jobDefinitions.makesEveryCardPictureAhead':
     'Makes the small copy of every poster, backdrop and logo ahead of time, so cards load them at once.',
+  'server.jobs.jobDefinitions.makesEveryonesMixesAgain':
+    "Forgets today's mixes for every profile, so each is made again, with its covers, the next time it is looked at.",
   'server.jobs.jobDefinitions.makesTheReEncodesAnAdministrator':
     'Runs the re-encodes an administrator requested.',
   'server.jobs.jobDefinitions.measureHowLoudSongsAre': 'Measure how loud songs are',
@@ -10578,10 +10599,15 @@ const ENGLISH = {
     'Reads each film and show’s genres, keywords, cast, crew and recommendations from TMDB, which “More like this” and “Because you watched” rows are drawn from. Each title is read again after a month.',
   'server.jobs.jobDefinitions.readsJellyfinEmbyOrPlexWithoutWriting':
     'Reads Jellyfin, Emby or Plex and reports what an import would bring in, without changing anything.',
+  'server.jobs.jobDefinitions.readsTheCataloguesPlaylistsAgain':
+    "Reads the playlists and charts the music catalogues are showing again, finds each one's main artist and draws any cover still missing.",
   'server.jobs.jobDefinitions.readsWhereEachFilmCanBeCut':
     'Reads where each film and episode can be cut into segments before anybody plays it, so its first play starts straight away instead of being converted. Waits while anybody is watching.',
   'server.jobs.jobDefinitions.readTheLiveTvSources': 'Read the live TV sources',
   'server.jobs.jobDefinitions.readWhatLinkedServersShare': 'Update linked servers’ libraries',
+  'server.jobs.jobDefinitions.rebuildMixes': 'Rebuild mixes',
+  'server.jobs.jobDefinitions.redrawChartCovers': 'Redraw chart covers',
+  'server.jobs.jobDefinitions.refreshCataloguePlaylists': 'Refresh catalogue playlists',
   'server.jobs.jobDefinitions.rendersPreviewClipsForItemsWithout':
     'Renders preview clips for items without one.',
   'server.jobs.jobDefinitions.rendersSeekBarThumbnailsForItems':
@@ -10594,6 +10620,8 @@ const ENGLISH = {
   'server.jobs.jobDefinitions.tellsOfNewBooksAndReleaseDates':
     'Looks for new books and release dates in the audiobook series people follow, and sends a webhook for each.',
   'server.jobs.jobDefinitions.tellTheHouseholdAboutNewMedia': 'Notify users about new media',
+  'server.jobs.jobDefinitions.throwsAwayAndRedrawsChartCovers':
+    'Throws away every chart cover — the tiled flags and the city photographs — draws them again, and gives followed catalogue playlists their new covers.',
   'server.jobs.jobDefinitions.warnsBeforeADiskFillsUp': 'Warns before a disk fills up.',
   'server.jobs.jobDefinitions.workThroughTheReEncodingQueue': 'Process the re-encoding queue',
   'server.jobs.jobDefinitions.writeMissingSubtitles': 'Write missing subtitles',
@@ -10609,11 +10637,13 @@ const ENGLISH = {
   'server.jobs.phase.checked.other': '{count} checked',
   'server.jobs.phase.checking': 'checking',
   'server.jobs.phase.clearing': 'clearing',
+  'server.jobs.phase.covers': 'chart covers',
   'server.jobs.phase.deviceCodes': 'expired device codes',
   'server.jobs.phase.encoding': 'encoding',
   'server.jobs.phase.found': 'found',
   'server.jobs.phase.logos': 'logos',
   'server.jobs.phase.music': 'unused music artwork',
+  'server.jobs.phase.playlists': 'catalogue playlists',
   'server.jobs.phase.preparing': 'preparing',
   'server.jobs.phase.preTranscodeNothingLeft': 'All files are pre-transcoded',
   'server.jobs.phase.preTranscodeOff': 'Pre-transcoding is off',
@@ -11432,6 +11462,7 @@ const ENGLISH = {
   'ui.pageDots.showPage': 'Show page {page}',
   'ui.rail.backAPageOfTitle': 'Back a page of {title}',
   'ui.rail.forwardAPageOfTitle': 'Forward a page of {title}',
+  'ui.rail.pageOfTitle': 'Page {page} of {title}',
   'ui.selectionBar.count.selectAll.one': 'Select all {count}',
   'ui.selectionBar.count.selectAll.other': 'Select all {count}',
   'ui.sharedTimeline.alsoHere': 'Also here: {names}',

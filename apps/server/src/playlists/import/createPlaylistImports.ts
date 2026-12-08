@@ -5,7 +5,7 @@ import type {
 } from '@ValenceContracts/schemas/PlaylistImport';
 import type { PlaylistImportSource } from '@ValenceContracts/schemas/PlaylistImportSource';
 import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
-import type { PlaylistService } from '@ValenceServer/playlists/PlaylistService';
+import type { PlaylistArtwork, PlaylistService } from '@ValenceServer/playlists/PlaylistService';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import type { ImportedList } from './ImportedSong';
 import type { PlaylistImportStore } from './PlaylistImportStore';
@@ -17,6 +17,7 @@ type PlaylistImports = {
     asked: ImportPlaylist,
   ) => Promise<PlaylistImportResult | 'unread' | 'noKey' | null>;
   bringUpToDate: (viewer: Viewer, playlistId: string) => Promise<void>;
+  follow: (viewer: Viewer, playlistId: string) => Promise<boolean>;
 };
 
 type PlaylistImportsOptions = {
@@ -24,6 +25,7 @@ type PlaylistImportsOptions = {
   store: PlaylistImportStore;
   read: (source: PlaylistImportSource) => Promise<ImportedList | 'noKey' | null>;
   listenBrainz: (user: string) => Promise<ListenBrainzPlaylists['playlists']>;
+  coverOf?: (source: PlaylistImportSource) => Promise<PlaylistArtwork | null>;
   now?: () => number;
 };
 
@@ -48,8 +50,28 @@ const createPlaylistImports = ({
   store,
   read,
   listenBrainz,
+  coverOf = () => Promise.resolve(null),
   now = Date.now,
 }: PlaylistImportsOptions): PlaylistImports => {
+  /**
+   * Gives a playlist the cover its source is drawn with, where the source has one.
+   *
+   * @param viewer - Whose playlist it is.
+   * @param playlistId - The playlist.
+   * @param source - Where it was read from.
+   */
+  const coverWith = async (
+    viewer: Viewer,
+    playlistId: string,
+    source: PlaylistImportSource,
+  ): Promise<void> => {
+    const cover = await coverOf(source).catch(() => null);
+
+    if (cover !== null) {
+      await playlists.saveArtwork(viewer, playlistId, cover);
+    }
+  };
+
   const entriesOf = async (viewer: Viewer, list: ImportedList) => {
     const songs = list.songs
       .slice(0, MOST_SONGS)
@@ -75,6 +97,27 @@ const createPlaylistImports = ({
     listenBrainz,
 
     start: async (viewer, asked) => {
+      if (asked.keepsSynced === true) {
+        const kept = new Set(await store.playlistsFrom(asked.source));
+        const already = (await playlists.list(viewer)).find(
+          (playlist) => playlist.isMine && kept.has(playlist.id),
+        );
+
+        if (already !== undefined) {
+          if (!already.hasOwnArtwork) {
+            await coverWith(viewer, already.id, asked.source);
+          }
+
+          return {
+            playlistId: already.id,
+            name: already.name,
+            songs: already.entryCount + already.missingCount,
+            matched: already.entryCount,
+            skipped: 0,
+          };
+        }
+      }
+
       const list = await read(asked.source);
 
       if (list === null || list === 'noKey') {
@@ -91,18 +134,41 @@ const createPlaylistImports = ({
       const { entries, matched, skipped } = await entriesOf(viewer, list);
 
       await playlists.add(viewer, made.id, entries);
+      await coverWith(viewer, made.id, asked.source);
 
       if (asked.keepsSynced === true && asked.source.kind !== 'file') {
-        await store.keep(made.id, asked.source);
+        await store.keep(made.id, asked.source, asked.isPreview !== true);
       }
 
       return { playlistId: made.id, name: made.name, songs: entries.length, matched, skipped };
     },
 
+    follow: async (viewer, playlistId) => {
+      const shown = (await playlists.list(viewer)).find((playlist) => playlist.id === playlistId);
+
+      if (shown?.isMine !== true || !shown.isPreview) {
+        return false;
+      }
+
+      await store.follow(playlistId);
+
+      return true;
+    },
+
     bringUpToDate: async (viewer, playlistId) => {
       const synced = await store.read(playlistId);
 
-      if (synced === null || now() - synced.syncedAt.getTime() < SYNCED_EVERY_MS) {
+      if (synced === null) {
+        return;
+      }
+
+      const shown = (await playlists.list(viewer)).find((playlist) => playlist.id === playlistId);
+
+      if (shown?.isMine === true && !shown.hasOwnArtwork) {
+        await coverWith(viewer, playlistId, synced.source);
+      }
+
+      if (now() - synced.syncedAt.getTime() < SYNCED_EVERY_MS) {
         return;
       }
 

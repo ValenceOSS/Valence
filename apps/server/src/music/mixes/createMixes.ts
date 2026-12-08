@@ -14,6 +14,7 @@ type Mixes = {
   read: (viewer: Viewer, mixId: string) => Promise<Mix | null>;
   prepare: (viewer: Viewer) => Promise<void>;
   forget: (profileId: string) => void;
+  forgetEveryone: () => number;
 };
 
 type MixesOptions = {
@@ -23,10 +24,12 @@ type MixesOptions = {
     songs: readonly CatalogueSong[];
     lately: readonly PlayCount[];
     seed: string;
+    profileId: string;
   }) => Promise<Mix[]>;
   household?: (accountId: string) => Promise<{ id: string; name: string }[]>;
   onSuggested?: (accountId: string, profileId: string) => void;
   now?: () => number;
+  onMade?: (profileId: string, mixes: number) => void;
 };
 
 /**
@@ -47,6 +50,7 @@ type MixesOptions = {
  * @param onSuggested - Told whose mixes from beyond the library have just arrived, so a page
  *   showing them can read them again rather than wait to be refreshed.
  * @param now - The clock.
+ * @param onMade - Told whose mixes have just been made, and how many there are.
  * @returns The mixes.
  */
 const createMixes = ({
@@ -56,6 +60,7 @@ const createMixes = ({
   household = () => Promise.resolve([]),
   onSuggested,
   now = Date.now,
+  onMade = () => undefined,
 }: MixesOptions): Mixes => {
   const made = new Map<string, { day: number; mixes: Promise<Mix[]> }>();
   const reachedBeyond = new Map<
@@ -121,9 +126,9 @@ const createMixes = ({
     ]).then(([songs, liked, lately, overTheYear, others]) => {
       const seed = `${profileId}:${day.toString()}`;
 
-      reach(viewer.accountId, profileId, day, { songs, lately, seed });
+      reach(viewer.accountId, profileId, day, { songs, lately, seed, profileId });
 
-      return [
+      const ready = [
         ...buildMixes({
           songs,
           lately,
@@ -134,6 +139,10 @@ const createMixes = ({
         }),
         ...buildBlends({ songs, mine: lately, others, seed }),
       ];
+
+      onMade(profileId, ready.length);
+
+      return ready;
     });
 
     made.set(profileId, { day, mixes });
@@ -173,6 +182,14 @@ const createMixes = ({
     forget: (profileId) => {
       made.delete(profileId);
       reachedBeyond.delete(profileId);
+    },
+    forgetEveryone: () => {
+      const forgotten = made.size;
+
+      made.clear();
+      reachedBeyond.clear();
+
+      return forgotten;
     },
   };
 };

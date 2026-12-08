@@ -170,6 +170,27 @@ describe('describeCatalogueTitle', () => {
     });
   });
 
+  it('adds what else MusicBrainz knows of an album: when it came out, its label and genres', async () => {
+    const facts = {
+      releasedOn: '1997-05-21',
+      type: 'Album',
+      label: 'Parlophone',
+      catalogueNumber: 'NODATA 02',
+      formats: ['CD'],
+      editions: 12,
+      genres: ['alternative rock'],
+    };
+    const asked = { ...sources(), readAlbumFacts: vi.fn(() => Promise.resolve(facts)) };
+
+    asked.describeAppleAlbum.mockResolvedValue(null);
+
+    expect(await describeCatalogueTitle(asked, 'album', ALBUM.id)).toMatchObject({
+      genres: ['alternative rock'],
+      label: 'Parlophone',
+      albumFacts: facts,
+    });
+  });
+
   it('asks Apple Music nothing about an artist', async () => {
     const asked = sources();
 

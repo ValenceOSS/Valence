@@ -26,7 +26,8 @@ const sectionsOf = (stored: readonly string[] | null): MusicHomeSection[] =>
 
 /**
  * What each profile chose for its music, kept in the database: its country, the order of the music
- * home's sections and which are hidden, and what the home leads with. A profile that chose nothing
+ * home's sections and which are hidden, what the home leads with, and the artists and genres it
+ * never wants suggested. A profile that chose nothing
  * reads as having chosen nothing, and its country falls back to the server's.
  *
  * @param db - The database.
@@ -54,6 +55,8 @@ const createDatabaseMusicPreferences = (
       hidden: sectionsOf(row?.homeHidden ?? null),
       hero: hero.success ? hero.data : null,
       heroLeavesOutRequests: row?.heroLeavesOutRequests ?? true,
+      blockedArtists: row?.blockedArtists ?? [],
+      blockedGenres: row?.blockedGenres ?? [],
     };
   };
 
@@ -69,6 +72,12 @@ const createDatabaseMusicPreferences = (
         ...(change.heroLeavesOutRequests === undefined
           ? {}
           : { heroLeavesOutRequests: change.heroLeavesOutRequests }),
+        ...(change.blockedArtists === undefined
+          ? {}
+          : { blockedArtists: [...new Set(change.blockedArtists)] }),
+        ...(change.blockedGenres === undefined
+          ? {}
+          : { blockedGenres: [...new Set(change.blockedGenres)] }),
         updatedAt: new Date(),
       };
 

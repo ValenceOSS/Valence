@@ -48,10 +48,7 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
   const [isSaving, setIsSaving] = useState(false);
   const isWeb = /^https?:\/\/\S+$/iu.test(address.trim());
   const preview = picked?.url ?? (isWeb ? address.trim() : station.logoUrl);
-  const mayReset =
-    station.iconScope !== null &&
-    station.iconScope !== undefined &&
-    (station.iconScope === 'mine' || isAdmin);
+  const mayReset = station.iconScope !== null && (station.iconScope === 'mine' || isAdmin);
 
   useEffect(
     () => () => {

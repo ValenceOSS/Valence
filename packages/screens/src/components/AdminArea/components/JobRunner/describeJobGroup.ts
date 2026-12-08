@@ -4,6 +4,7 @@ import { say } from '@ValenceI18n/say';
 const HEADINGS: Record<JobGroup, string> = {
   library: say('common.library'),
   requests: say('common.requests'),
+  music: say('common.music'),
   notifications: say('common.notifications'),
   health: say('screens.jobRunner.describeJobGroup.healthChecks'),
   housekeeping: say('screens.jobRunner.describeJobGroup.housekeeping'),

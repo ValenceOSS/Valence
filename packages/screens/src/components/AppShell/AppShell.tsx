@@ -56,6 +56,7 @@ import { useMotion } from '@ValenceClient/shell/useMotion';
 import { MOTION_CHOICES } from '@ValenceScreens/motion/motionChoices';
 import { BROWSE_SECTIONS } from './AppShell.types';
 import { BrandMark } from '@ValenceScreens/components/BrandMark/BrandMark';
+import { ShellHistory } from './components/ShellHistory/ShellHistory';
 import { AccountFace } from '@ValenceScreens/components/AppShell/components/AccountFace/AccountFace';
 import type { ReactNode } from 'react';
 import type { IconGesture } from '@ValenceUI/AnimatedIcon.types';
@@ -270,6 +271,7 @@ const AppShell = ({
   onOpenFavourites,
   onOpenMyRequests,
   notifications,
+  history,
 }: AppShellProps) => {
   const { scrollY } = useScroll();
   const solidity = useMotionValue(0);
@@ -631,18 +633,21 @@ const AppShell = ({
       <div>
         <NavBar
           brand={
-            <Button
-              variant="bare"
-              size="none"
-              label={say('screens.appShell.valenceBackToTheStart')}
-              hasTooltip={false}
-              onClick={() => {
-                onSectionChange('home');
-              }}
-              className="flex items-center rounded-md coarse:min-h-11"
-            >
-              <BrandMark hasMark={hasMark} marksPlace={MARKS_PLACE} />
-            </Button>
+            <span className="flex items-center gap-3">
+              <Button
+                variant="bare"
+                size="none"
+                label={say('screens.appShell.valenceBackToTheStart')}
+                hasTooltip={false}
+                onClick={() => {
+                  onSectionChange('home');
+                }}
+                className="flex items-center rounded-md coarse:min-h-11"
+              >
+                <BrandMark hasMark={hasMark} marksPlace={MARKS_PLACE} />
+              </Button>
+              {history === undefined ? null : <ShellHistory history={history} />}
+            </span>
           }
           solidity={solidity}
           items={items}

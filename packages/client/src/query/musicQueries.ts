@@ -18,11 +18,16 @@ import {
 import { fetchPlaylist, fetchPlaylists } from '@ValenceClient/music/fetchPlaylists';
 import { fetchMusicDevices } from '@ValenceClient/music/musicDevices';
 import { fetchMix, fetchMixes } from '@ValenceClient/music/fetchMixes';
+import { fetchEditorsShelves } from '@ValenceClient/music/fetchEditorsShelves';
 import { fetchMusicGenres } from '@ValenceClient/music/fetchMusicGenres';
 import type { AlbumOrder } from '@ValenceClient/music/fetchMusic';
 import { readEveryPage } from '@ValenceClient/query/readEveryPage';
 
 const MIXES_ASKED_EVERY_MS = 15_000;
+
+const EDITORS_ASKED_AGAIN = 60;
+
+const EDITORS_ASKED_EVERY_MS = 5_000;
 
 const MIXES_ASKED_AGAIN = 12;
 
@@ -196,7 +201,9 @@ const lyrics = (trackId: string) =>
 const playlists = () => queryOptions({ queryKey: [...PLAYLISTS, 'all'], queryFn: fetchPlaylists });
 
 /**
- * One playlist and its entries.
+ * One playlist and its entries. What is read of the playlist itself — its cover, its name, how
+ * many songs it holds — is written into the list of playlists too, so every card drawn from that
+ * list shows what its page shows.
  *
  * @param playlistId - The playlist.
  * @returns The query.
@@ -204,7 +211,15 @@ const playlists = () => queryOptions({ queryKey: [...PLAYLISTS, 'all'], queryFn:
 const playlist = (playlistId: string) =>
   queryOptions({
     queryKey: [...PLAYLISTS, 'one', playlistId],
-    queryFn: () => fetchPlaylist(playlistId),
+    queryFn: async ({ client }) => {
+      const read = await fetchPlaylist(playlistId);
+
+      client.setQueryData(playlists().queryKey, (list) =>
+        list?.map((one) => (one.id === playlistId ? read.playlist : one)),
+      );
+
+      return read;
+    },
   });
 
 /**
@@ -267,6 +282,27 @@ const genres = () =>
  *
  * @returns The query.
  */
+/**
+ * The rows of playlists the catalogues' editors are showing, which change through the day at most.
+ * Their lead artists are found on the server after the rows, so until every one has arrived the
+ * rows are asked for again now and then, for a few minutes at most.
+ *
+ * @returns The query.
+ */
+const editors = () =>
+  queryOptions({
+    queryKey: [...MUSIC, 'editors'],
+    queryFn: fetchEditorsShelves,
+    staleTime: 60 * 60_000,
+    refetchInterval: ({ state }) =>
+      state.dataUpdateCount <= EDITORS_ASKED_AGAIN &&
+      (state.data ?? []).some((shelf) =>
+        shelf.playlists.some((playlist) => playlist.leadArtist === null),
+      )
+        ? EDITORS_ASKED_EVERY_MS
+        : false,
+  });
+
 const preferences = () =>
   queryOptions({
     queryKey: [...MUSIC, 'preferences'],
@@ -287,6 +323,7 @@ const musicQueries = {
   liked,
   songs,
   discography,
+  editors,
   lyrics,
   mix,
   mixes,

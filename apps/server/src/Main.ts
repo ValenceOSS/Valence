@@ -60,6 +60,15 @@ import { createDiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
 import { MusicChartsSchema } from '@ValenceServer/requests/catalogue/MusicChartsSchema';
 import { readAppleChart } from '@ValenceServer/requests/apple/readAppleChart';
 import { readDeezerPlaylistSongs } from '@ValenceServer/music/web/deezer/readDeezerPlaylistSongs';
+import { readDeezerPlaylist } from '@ValenceServer/music/web/deezer/readDeezerPlaylist';
+import { readApplePlaylist } from '@ValenceServer/music/web/apple/readApplePlaylist';
+import { readAppleEditorsShelves } from '@ValenceServer/music/web/apple/readAppleEditorsShelves';
+import { readDeezerEditorsShelf } from '@ValenceServer/music/web/deezer/readDeezerEditorsShelf';
+import { createEditorsShelves } from '@ValenceServer/music/editors/createEditorsShelves';
+import { createEditorsShelvesFile } from '@ValenceServer/music/editors/createEditorsShelvesFile';
+import { leadArtistOf } from '@ValenceServer/music/editors/leadArtistOf';
+import { createFlagCovers } from '@ValenceServer/music/editors/createFlagCovers';
+import { createCityPictures } from '@ValenceServer/music/editors/createCityPictures';
 import { readLastFmSimilarArtists } from '@ValenceServer/music/web/lastFm/readLastFmSimilarArtists';
 import { findAppleOnMusicBrainz } from '@ValenceServer/requests/apple/findAppleOnMusicBrainz';
 import { readAppleCharts } from '@ValenceServer/requests/apple/readAppleCharts';
@@ -266,6 +275,7 @@ import {
   mediaArtworkChoice,
   collection,
   playlist,
+  playlistImport,
   mediaPart,
   mediaRendition,
   mediaItemJob,
@@ -380,8 +390,9 @@ import { heldAlbumsOf } from '@ValenceServer/requests/arrivals/heldAlbumsOf';
 import { heldInLibraryOf } from '@ValenceServer/requests/arrivals/heldInLibraryOf';
 import { findOnMusicBrainz } from '@ValenceServer/requests/deezer/findOnMusicBrainz';
 import type { Discovery } from '@ValenceServer/requests/catalogue/Discovery';
-import type { CatalogueStudio } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { AlbumFacts, CatalogueStudio } from '@ValenceContracts/schemas/CatalogueTitle';
 import { describeAppleAlbum } from '@ValenceServer/music/web/describeAppleAlbum';
+import { readAlbumFacts } from '@ValenceServer/requests/musicBrainz/readAlbumFacts';
 import type { AppleAlbumDetail } from '@ValenceServer/music/web/describeAppleAlbum';
 import { describeAlbumForRequest } from '@ValenceServer/requests/musicBrainz/describeAlbumForRequest';
 import { describeArtistForRequest } from '@ValenceServer/requests/musicBrainz/describeArtistForRequest';
@@ -496,6 +507,10 @@ import type { FinishedJob, JobProgressEntry } from '@ValenceServer/jobs/createJo
 import {
   READ_CERTIFICATES_AGAIN_JOB,
   SCAN_LIBRARY_JOB,
+  REFRESH_CATALOGUE_PLAYLISTS_JOB,
+  REDRAW_CHART_COVERS_JOB,
+  REBUILD_MIXES_JOB,
+  FETCH_MUSIC_ARTWORK_JOB,
   SCAN_REQUEST_FOLDER_JOB,
   ScanRequestFolderJobSchema,
   REFRESH_REQUESTS_JOB,
@@ -1780,6 +1795,9 @@ const musicWeb = createMusicWeb({
     'musicbrainz.org': 1100,
     'coverartarchive.org': 250,
     'www.theaudiodb.com': 2100,
+    'webservice.fanart.tv': 250,
+    'flagcdn.com': 250,
+    'upload.wikimedia.org': 250,
     'lrclib.net': 250,
     'api.deezer.com': 250,
     'api.listenbrainz.org': 1000,
@@ -1828,6 +1846,7 @@ const lookUpMusic = async (libraryId: string, jobId: string, isAgain: boolean): 
     web: musicWeb,
     artwork: musicArtwork,
     audioDbKey: current.audioDbKey === '' ? AUDIO_DB_FREE_KEY : current.audioDbKey,
+    fanartKey: current.fanartKey,
     looksUpArtwork: shelf?.looksUpArtwork ?? true,
     isAgain,
     onProgress: (done, total) => {
@@ -1951,11 +1970,54 @@ const PLAY_COUNTS_AFTER_SECONDS = 30;
 
 const musicPlaylists = createDatabasePlaylistService(db, musicLibrary, playlistArtworkDir);
 
+const cataloguePictures = createCataloguePictures({
+  directory: join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'found'),
+  web: musicWeb,
+  readImage: (url) => cataloguePictureCache.read(url),
+});
+
+const flagCovers = createFlagCovers({
+  directory: join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'flags'),
+  web: musicWeb,
+  onMade: (country) => {
+    log.info('music', `chart covers: drew the tiled flag for ${country}`);
+  },
+});
+
+const cityPictures = createCityPictures({
+  directory: join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'cities'),
+  web: musicWeb,
+  onMade: (place, address) => {
+    log.info('music', `chart covers: kept a photograph of ${place} from ${address}`);
+  },
+  onMissing: (place) => {
+    log.warn('music', `chart covers: Wikipedia has no photograph of ${place}`);
+  },
+});
+
+/**
+ * The picture a chart is drawn on: a city's photograph, or its country's flag in tiles.
+ *
+ * @param chart - The chart.
+ * @returns The picture, or nothing where none could be made.
+ */
+const chartPicture = async (chart: {
+  place: string;
+  country: string | null;
+  isCity: boolean;
+}): Promise<Uint8Array | null> =>
+  chart.isCity
+    ? cityPictures.read(chart.place).catch(() => null)
+    : flagCovers.read(chart.country ?? 'GL').catch(() => null);
+
 const musicServices: MusicServices = {
   library: musicLibrary,
   mixes: createMixes({
     music: musicLibrary,
     plays: musicPlays,
+    onMade: (profileId, made) => {
+      log.info('music', `mixes: made ${made.toString()} mixes for profile ${profileId}`);
+    },
     onSuggested: (accountId, profileId) => {
       realtime.publish(
         'playback',
@@ -1968,9 +2030,13 @@ const musicServices: MusicServices = {
         .select({ id: viewerProfile.id, name: viewerProfile.name })
         .from(viewerProfile)
         .where(eq(viewerProfile.userId, accountId)),
-    suggest: (material) =>
+    suggest: async (material) =>
       buildSuggestedMixes({
         ...material,
+        blocked: (await musicServices.preferences
+          ?.read(material.profileId)
+          .then((chosen) => ({ artists: chosen.blockedArtists, genres: chosen.blockedGenres }))
+          .catch(() => undefined)) ?? { artists: [], genres: [] },
         sources: {
           findArtist: (name) => findDeezerArtist(musicWeb, name),
           related: async (artist) => {
@@ -2005,6 +2071,50 @@ const musicServices: MusicServices = {
         },
       }),
   }),
+  editors: createEditorsShelves({
+    readApple: (country) => readAppleEditorsShelves(musicWeb, country),
+    readDeezer: () => readDeezerEditorsShelf(musicWeb, EDITORS_PLAYLISTS),
+    readCountry: async () => (await settings.read()).certificationRegion,
+    file: createEditorsShelvesFile(join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'editors.json')),
+    onRead: (shelves, playlists) => {
+      log.info(
+        'music',
+        `catalogue playlists: read ${shelves.toString()} rows of ${playlists.toString()} playlists`,
+      );
+    },
+    readLeadArtist: async (playlist) => {
+      const list =
+        playlist.source === 'apple'
+          ? await readApplePlaylist(musicWeb, playlist.url)
+          : await readDeezerPlaylist(musicWeb, playlist.url);
+
+      const lead = list === null ? null : leadArtistOf(list);
+
+      if (lead === null) {
+        log.warn('music', `catalogue playlists: found no main artist for "${playlist.title}"`);
+
+        return null;
+      }
+
+      const face = await cataloguePictures.artistPicture(lead, null).catch(() => null);
+
+      log.info(
+        'music',
+        face === null
+          ? `catalogue playlists: "${playlist.title}" is led by ${lead}, who has no photograph`
+          : `catalogue playlists: "${playlist.title}" is led by ${lead}`,
+      );
+
+      return lead;
+    },
+    readCover: async (playlist) => {
+      if (playlist.chart !== null) {
+        await chartPicture(playlist.chart);
+      }
+    },
+  }),
+  flagCovers,
+  cityPictures,
   stories: createArtistStories(musicWeb),
   corrections: createAlbumCorrections({
     store: musicStore,
@@ -2016,16 +2126,38 @@ const musicServices: MusicServices = {
     web: musicWebNow,
     readAgain: (libraryId, paths) => jobs.enqueue(READ_AGAIN_JOB, { libraryId, paths }),
   }),
-  pictures: createCataloguePictures({
-    directory: join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'found'),
-    web: musicWeb,
-    readImage: (url) => cataloguePictureCache.read(url),
-  }),
+  pictures: cataloguePictures,
   playlists: musicPlaylists,
   imports: createPlaylistImports({
     playlists: musicPlaylists,
     store: createDatabasePlaylistImportStore(db),
     listenBrainz: (user) => readListenBrainzPlaylists(musicWebNow, user),
+    coverOf: async (source) => {
+      if (source.kind !== 'apple' && source.kind !== 'deezer') {
+        return null;
+      }
+
+      const shown = await musicServices.editors?.find(source.url);
+
+      if (shown === null || shown === undefined) {
+        return null;
+      }
+
+      if (shown.chart !== null) {
+        const picture = await chartPicture(shown.chart);
+
+        return picture === null ? null : { body: picture, contentType: 'image/jpeg' };
+      }
+
+      const face =
+        shown.leadArtist === null
+          ? null
+          : await cataloguePictures.artistPicture(shown.leadArtist, null);
+
+      return face === null
+        ? null
+        : { body: new Uint8Array(face.body), contentType: face.contentType };
+    },
     read: async (source) => {
       if (source.kind === 'file') {
         return readPlaylistFile(source.fileName, source.text);
@@ -2037,6 +2169,14 @@ const musicServices: MusicServices = {
 
       if (source.kind === 'spotify') {
         return readSpotifyPlaylist(musicWebNow, source.url);
+      }
+
+      if (source.kind === 'apple') {
+        return readApplePlaylist(musicWebNow, source.url);
+      }
+
+      if (source.kind === 'deezer') {
+        return readDeezerPlaylist(musicWebNow, source.url);
       }
 
       const { lastFmKey, youTubeKey } = await settings.read();
@@ -3629,6 +3769,82 @@ const jobs = createJobQueue({
           `card artwork: ${made.toString()} ready, ${failed.toString()} could not be made`,
         );
       },
+      [REFRESH_CATALOGUE_PLAYLISTS_JOB]: async (jobId) => {
+        const read = await musicServices.editors?.renew({
+          isCancelled: () => jobs.isCancelled(jobId),
+          onProgress: (done, total) => {
+            jobs.reportProgress(jobId, saying('server.jobs.phase.playlists'), done, total);
+          },
+        });
+
+        log.info(
+          'music',
+          read === undefined || read.playlists === 0
+            ? 'catalogue playlists: the catalogues showed no playlists'
+            : `catalogue playlists: read ${read.playlists.toString()} playlists in ${read.shelves.toString()} rows, ${read.withLeads.toString()} with a main artist`,
+        );
+      },
+      [REDRAW_CHART_COVERS_JOB]: async (jobId) => {
+        await Promise.all([flagCovers.forget(), cityPictures.forget()]);
+        await db
+          .update(playlist)
+          .set({ artworkPath: null })
+          .where(
+            inArray(
+              playlist.id,
+              db
+                .select({ id: playlistImport.playlistId })
+                .from(playlistImport)
+                .where(
+                  or(
+                    sql`${playlistImport.source} like ${'%"kind":"apple"%'}`,
+                    sql`${playlistImport.source} like ${'%"kind":"deezer"%'}`,
+                  ),
+                ),
+            ),
+          );
+        log.info(
+          'music',
+          'chart covers: threw away every chart cover and the covers of followed catalogue playlists',
+        );
+
+        const read = await musicServices.editors?.renew({
+          isCancelled: () => jobs.isCancelled(jobId),
+          onProgress: (done, total) => {
+            jobs.reportProgress(jobId, saying('server.jobs.phase.covers'), done, total);
+          },
+        });
+
+        log.info(
+          'music',
+          `chart covers: drew the covers of ${(read?.playlists ?? 0).toString()} catalogue playlists again`,
+        );
+      },
+      [REBUILD_MIXES_JOB]: () => {
+        const forgotten = musicServices.mixes?.forgetEveryone() ?? 0;
+
+        log.info(
+          'music',
+          `mixes: forgot ${forgotten.toString()} profiles' mixes, to be made again when next looked at`,
+        );
+
+        return Promise.resolve();
+      },
+      [FETCH_MUSIC_ARTWORK_JOB]: async () => {
+        const shelves = await db
+          .select({ id: library.id })
+          .from(library)
+          .where(eq(library.kind, 'music'));
+
+        for (const shelf of shelves) {
+          await jobs.enqueue(SCAN_LIBRARY_JOB, { libraryId: shelf.id, force: true });
+        }
+
+        log.info(
+          'music',
+          `music artwork: queued a full scan of ${shelves.length.toString()} music libraries`,
+        );
+      },
       [CLEANUP_IMAGE_CACHE_JOB]: async (jobId) => {
         const removed = await cleanupImageCache({
           imageCacheDir: env.IMAGE_CACHE_DIR,
@@ -4715,6 +4931,8 @@ const RELEASES_LIVE_FOR_MS = 12 * 60 * 60 * 1000;
 
 const DEEZER_RELATED = 10;
 
+const EDITORS_PLAYLISTS = 20;
+
 const DEEZER_TOP_SONGS = 50;
 
 const ARTISTS_READ = 500;
@@ -4827,12 +5045,16 @@ const readDiscography = async (
 
 musicServices.discography = readDiscography;
 
+void musicServices.editors?.warm();
+
 musicServices.preferences = createDatabaseMusicPreferences(
   db,
   async () => (await settings.read()).certificationRegion,
 );
 
 const appleAlbums = createAnswerKeeper<AppleAlbumDetail | null>(CHARTS_LIVE_FOR_MS);
+
+const albumFactsKept = createAnswerKeeper<AlbumFacts | null>(CHARTS_LIVE_FOR_MS);
 
 const booksAbout = createAnswerKeeper<OpenLibraryAbout | null>(CHARTS_LIVE_FOR_MS);
 
@@ -4962,6 +5184,8 @@ const discovery: Discovery = {
             position: inSeries.seriesPosition ?? null,
           };
     }),
+  readAlbumFacts: (musicBrainzId) =>
+    albumFactsKept.keep(musicBrainzId, () => readAlbumFacts(musicWeb, musicBrainzId)),
   describeAppleAlbum: (album) =>
     appleAlbums.keep(`${album.artistName}\n${album.title}`, () =>
       describeAppleAlbum(musicWeb, album),

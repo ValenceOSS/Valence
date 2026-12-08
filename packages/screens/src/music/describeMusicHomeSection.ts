@@ -6,18 +6,6 @@ const NAMES: Record<MusicHomeSection, () => { name: string; about: string }> = {
     name: say('screens.musicHome.section.quickPicks'),
     about: say('screens.musicHome.section.quickPicksAbout'),
   }),
-  continueListening: () => ({
-    name: say('screens.musicHome.section.continueListening'),
-    about: say('screens.musicHome.section.continueListeningAbout'),
-  }),
-  nextAudiobooks: () => ({
-    name: say('screens.musicHome.section.nextAudiobooks'),
-    about: say('screens.musicHome.section.nextAudiobooksAbout'),
-  }),
-  continuePodcasts: () => ({
-    name: say('screens.musicHome.section.continuePodcasts'),
-    about: say('screens.musicHome.section.continuePodcastsAbout'),
-  }),
   madeForYou: () => ({
     name: say('screens.musicHome.section.madeForYou'),
     about: say('screens.musicHome.section.madeForYouAbout'),
@@ -46,14 +34,6 @@ const NAMES: Record<MusicHomeSection, () => { name: string; about: string }> = {
     name: say('screens.musicHome.section.stations'),
     about: say('screens.musicHome.section.stationsAbout'),
   }),
-  newEpisodes: () => ({
-    name: say('screens.musicHome.section.newEpisodes'),
-    about: say('screens.musicHome.section.newEpisodesAbout'),
-  }),
-  podcastShows: () => ({
-    name: say('screens.musicHome.section.podcastShows'),
-    about: say('screens.musicHome.section.podcastShowsAbout'),
-  }),
   favouriteStations: () => ({
     name: say('screens.musicHome.section.favouriteStations'),
     about: say('screens.musicHome.section.favouriteStationsAbout'),
@@ -66,13 +46,13 @@ const NAMES: Record<MusicHomeSection, () => { name: string; about: string }> = {
     name: say('screens.musicHome.section.popularStations'),
     about: say('screens.musicHome.section.popularStationsAbout'),
   }),
-  audiobooksForYou: () => ({
-    name: say('screens.musicHome.section.audiobooksForYou'),
-    about: say('screens.musicHome.section.audiobooksForYouAbout'),
-  }),
   yourPlaylists: () => ({
     name: say('screens.musicHome.section.yourPlaylists'),
     about: say('screens.musicHome.section.yourPlaylistsAbout'),
+  }),
+  editorsPlaylists: () => ({
+    name: say('screens.musicHome.section.editorsPlaylists'),
+    about: say('screens.musicHome.section.editorsPlaylistsAbout'),
   }),
 };
 

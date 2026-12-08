@@ -12,6 +12,8 @@ const CHOSEN = {
   hidden: ['recents'],
   hero: null,
   heroLeavesOutRequests: true,
+  blockedArtists: [],
+  blockedGenres: [],
 };
 
 const opened = () => {
@@ -37,11 +39,11 @@ describe('CustomiseMusicHome', () => {
   it('lists the sections shown, and sets those hidden apart', async () => {
     opened();
 
-    const hidden = await screen.findByRole('region', { name: 'Hidden' });
+    const hidden = await screen.findByRole('table', { name: 'Hidden' });
 
     expect(within(hidden).getByText('Recents')).toBeInTheDocument();
     expect(
-      within(screen.getByRole('region', { name: 'Sections' })).getByText('Quick picks'),
+      within(screen.getByRole('table', { name: 'Sections' })).getByText('Quick picks'),
     ).toBeInTheDocument();
   });
 
@@ -53,12 +55,18 @@ describe('CustomiseMusicHome', () => {
     expect(patched(requests)[0]).toContain('"hidden":["recents","quickPicks"]');
   });
 
-  it('moves a section down a place', async () => {
-    const requests = opened();
+  it('lets every section shown be dragged into its place, and no hidden one', async () => {
+    opened();
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Move Quick picks down' }));
+    const shown = await screen.findByRole('table', { name: 'Sections' });
+    const hidden = screen.getByRole('table', { name: 'Hidden' });
 
-    expect(patched(requests)[0]).toContain('"order":["continueListening","quickPicks",');
+    expect(
+      within(shown).getAllByRole('img', { name: 'Drag to change the order' }).length,
+    ).toBeGreaterThan(1);
+    expect(
+      within(hidden).queryByRole('img', { name: 'Drag to change the order' }),
+    ).not.toBeInTheDocument();
   });
 
   it('puts everything back as it was at first', async () => {

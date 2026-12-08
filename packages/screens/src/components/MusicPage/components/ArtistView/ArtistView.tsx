@@ -28,6 +28,7 @@ import { Skeleton } from '@ValenceUI/Skeleton';
 import {
   albumArtworkUrl,
   artistImageUrl,
+  artistBannerUrl,
   setArtistFollowed,
 } from '@ValenceClient/music/fetchMusic';
 import { artistWhileReading } from '@ValenceClient/music/artistWhileReading';
@@ -38,6 +39,7 @@ import { AlbumShelf } from '@ValenceScreens/components/AlbumShelf/AlbumShelf';
 import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
 import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
+import { useLoadedImage } from '@ValenceScreens/music/useLoadedImage';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
 import { ArtistDiscography } from '@ValenceScreens/components/MusicPage/components/ArtistView/components/ArtistDiscography/ArtistDiscography';
@@ -72,6 +74,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
   const { open } = useMusicNavigation();
   const { may } = useWhatIMayDo();
   const detail = asked.data;
+  const banner = useLoadedImage(artistBannerUrl(artistId));
   const picture =
     detail === undefined
       ? null
@@ -80,7 +83,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
         : detail.artist.imageAlbumId === null
           ? null
           : albumArtworkUrl(detail.artist.imageAlbumId);
-  useLightTheMusic(picture);
+  useLightTheMusic(banner ?? picture);
 
   if (asked.isError) {
     return (
@@ -116,8 +119,8 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
       <MusicHeader
         eyebrow={say('common.artist')}
         title={artist.name}
-        backdrop={picture}
-        isBackdropSharp={artist.hasImage}
+        backdrop={banner ?? picture}
+        isBackdropSharp={banner !== null || artist.hasImage}
         artwork={
           artist.hasImage ? undefined : (
             <MusicArtwork src={picture} label={artist.name} shape="round" className="w-full" />

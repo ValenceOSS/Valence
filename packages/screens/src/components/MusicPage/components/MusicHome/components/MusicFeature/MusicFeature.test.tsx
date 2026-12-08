@@ -1,6 +1,7 @@
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { aCatalogueTitle } from '@ValenceClient/testing/aCatalogueTitle';
 import { startQueue } from '@ValenceClient/music/playQueue';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { aFakeMusicPlayer } from '@ValenceClient/testing/aFakeMusicPlayer';
@@ -35,7 +36,7 @@ const PLAYING = aTrack(1, { hasLyrics: true });
 describe('MusicFeature', () => {
   it('puts the newest record at the front while nothing is playing', () => {
     renderInAnAddress(
-      <MusicFeature featured={NEWEST_FEATURED} player={aFakeMusicPlayer().player} />,
+      <MusicFeature slides={[NEWEST_FEATURED]} player={aFakeMusicPlayer().player} />,
     );
 
     expect(screen.getByRole('region', { name: 'Newest in your library' })).toBeInTheDocument();
@@ -50,7 +51,7 @@ describe('MusicFeature', () => {
       queue: startQueue([PLAYING, aTrack(2), aTrack(3)], 0),
     });
 
-    renderInAnAddress(<MusicFeature featured={NEWEST_FEATURED} player={player} />);
+    renderInAnAddress(<MusicFeature slides={[NEWEST_FEATURED]} player={player} />);
 
     expect(screen.getByRole('heading', { name: 'Even In Arcadia' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Track 1' })).not.toBeInTheDocument();
@@ -59,7 +60,7 @@ describe('MusicFeature', () => {
   it('opens the album when its artwork is pressed', async () => {
     const { player } = aFakeMusicPlayer({ current: PLAYING, isPlaying: true });
 
-    renderInAnAddress(<MusicFeature featured={NEWEST_FEATURED} player={player} />);
+    renderInAnAddress(<MusicFeature slides={[NEWEST_FEATURED]} player={player} />);
 
     await userEvent.click(screen.getByRole('button', { name: /^Open / }));
 
@@ -69,7 +70,7 @@ describe('MusicFeature', () => {
   it('pauses the song playing from the front of the page', async () => {
     const { player } = aFakeMusicPlayer({ current: PLAYING, isPlaying: true });
 
-    renderInAnAddress(<MusicFeature featured={NEWEST_FEATURED} player={player} />);
+    renderInAnAddress(<MusicFeature slides={[NEWEST_FEATURED]} player={player} />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Pause' }));
 
@@ -78,10 +79,86 @@ describe('MusicFeature', () => {
 
   it('draws nothing with nothing to show', () => {
     const { container } = renderInAnAddress(
-      <MusicFeature featured={null} player={aFakeMusicPlayer().player} />,
+      <MusicFeature slides={[]} player={aFakeMusicPlayer().player} />,
     );
 
     expect(container.querySelector('section')).toBeNull();
+  });
+
+  it('goes straight to a slide when its dot is pressed', async () => {
+    renderInAnAddress(
+      <MusicFeature
+        slides={[
+          NEWEST_FEATURED,
+          {
+            kind: 'album',
+            album: {
+              ...NEWEST,
+              id: '00000000-0000-4000-8000-00000000b2b2',
+              title: 'Take Me Back To Eden',
+            },
+            eyebrow: 'Last played',
+          },
+        ]}
+        player={aFakeMusicPlayer().player}
+      />,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Show Take Me Back To Eden' }));
+
+    expect(
+      await screen.findByRole('heading', { name: 'Take Me Back To Eden' }),
+    ).toBeInTheDocument();
+  });
+
+  it('moves on to the next slide by itself', () => {
+    vi.useFakeTimers();
+
+    try {
+      renderInAnAddress(
+        <MusicFeature
+          slides={[
+            NEWEST_FEATURED,
+            {
+              kind: 'album',
+              album: { ...NEWEST, id: '00000000-0000-4000-8000-00000000b2b2', title: 'Sundowning' },
+              eyebrow: 'Last played',
+            },
+          ]}
+          player={aFakeMusicPlayer().player}
+        />,
+      );
+
+      act(() => {
+        vi.advanceTimersByTime(8000);
+      });
+
+      expect(screen.getByRole('heading', { name: 'Sundowning' })).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('opens a new record the library does not have, to ask for it', async () => {
+    const onAsk = vi.fn();
+
+    renderInAnAddress(
+      <MusicFeature
+        slides={[
+          {
+            kind: 'release',
+            title: aCatalogueTitle({ kind: 'album', id: 'deezer-7', title: 'Caramel' }),
+            eyebrow: 'New from an artist you follow',
+          },
+        ]}
+        onAsk={onAsk}
+        player={aFakeMusicPlayer().player}
+      />,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Take a look' }));
+
+    expect(onAsk).toHaveBeenCalledWith('album:deezer-7');
   });
 
   it('sets a display name so devtools can identify it', () => {
@@ -91,20 +168,22 @@ describe('MusicFeature', () => {
   it('leads with a mix where that is what was chosen, under the reason it leads', () => {
     renderInAnAddress(
       <MusicFeature
-        featured={{
-          kind: 'mix',
-          eyebrow: 'Made for you today',
-          mix: {
-            id: 'daily-1',
-            kind: 'daily',
-            title: 'Daily Mix 1',
-            detail: 'Sleep Token, Loathe and more',
-            trackCount: 50,
-            coverAlbumIds: [],
-            coverUrls: [],
-            faces: [],
+        slides={[
+          {
+            kind: 'mix',
+            eyebrow: 'Made for you today',
+            mix: {
+              id: 'daily-1',
+              kind: 'daily',
+              title: 'Daily Mix 1',
+              detail: 'Sleep Token, Loathe and more',
+              trackCount: 50,
+              coverAlbumIds: [],
+              coverUrls: [],
+              faces: [],
+            },
           },
-        }}
+        ]}
         player={aFakeMusicPlayer().player}
       />,
     );

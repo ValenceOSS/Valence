@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   MoreHorizontal as MoreHorizontalIcon,
+  Ban as BanIcon,
   Plus as PlusIcon,
   Search as SearchIcon,
 } from '@keyline-icons/react';
@@ -30,6 +31,7 @@ import { say } from '@ValenceI18n/say';
  * @param onChoose - Finds its album to request, where somebody may.
  * @param onRemove - Takes it out, where this is a playlist of yours.
  * @param onFind - Looks for it in the library to link by hand, where this is a playlist of yours.
+ * @param onBlock - Never suggests its artist again, where it was suggested.
  */
 const MissingSongRow = ({
   number,
@@ -42,6 +44,7 @@ const MissingSongRow = ({
   onChoose,
   onRemove,
   onFind,
+  onBlock,
 }: MissingSongRowProps) => {
   const [isCoverMissing, setIsCoverMissing] = useState(false);
 
@@ -110,7 +113,10 @@ const MissingSongRow = ({
 
       <span />
 
-      {onChoose === undefined && onRemove === undefined && onFind === undefined ? (
+      {onChoose === undefined &&
+      onRemove === undefined &&
+      onFind === undefined &&
+      onBlock === undefined ? (
         <span />
       ) : (
         <ActionMenu
@@ -150,6 +156,16 @@ const MissingSongRow = ({
                         label: say('common.removeFromThisPlaylist'),
                         icon: <Icon of={BinFilledIcon} size={16} />,
                         onChoose: onRemove,
+                      },
+                    ]),
+                ...(onBlock === undefined
+                  ? []
+                  : [
+                      {
+                        id: 'block',
+                        label: say('screens.missingSongRow.doNotSuggestArtist', { artist }),
+                        icon: <Icon of={BanIcon} size={16} />,
+                        onChoose: onBlock,
                       },
                     ]),
               ],

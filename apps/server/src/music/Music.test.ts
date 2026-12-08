@@ -84,6 +84,8 @@ const PLAYLIST: PlaylistSummary = {
   durationSeconds: 0,
   artworkAlbumIds: [],
   hasOwnArtwork: false,
+  catalogueUrl: null,
+  isPreview: false,
   isSmart: false,
   rules: null,
   updatedAt: '2026-09-18T00:00:00.000Z',
@@ -131,6 +133,7 @@ const fakeMusic = () => {
     ),
     readAlbumArtwork: vi.fn(() => Promise.resolve('/cache/music/album.webp')),
     readArtistImage: vi.fn(() => Promise.resolve(null)),
+    readArtistBanner: vi.fn(() => Promise.resolve(null)),
     readArtistPicture: vi.fn(() => Promise.resolve(null)),
     keepArtist: vi.fn(() => Promise.resolve(true)),
     dropArtist: vi.fn(() => Promise.resolve(true)),
@@ -218,6 +221,7 @@ const fakeMusic = () => {
       list: vi.fn(() => Promise.resolve([MIX])),
       read: vi.fn((_viewer, mixId: string) => Promise.resolve(mixId === MIX.id ? MIX : null)),
       forget: vi.fn(),
+      forgetEveryone: vi.fn(() => 0),
       prepare: vi.fn(() => Promise.resolve()),
     },
   } satisfies MusicServices;
@@ -283,6 +287,8 @@ const PREFERENCES: MusicPreferences = {
   hidden: [],
   hero: null,
   heroLeavesOutRequests: true,
+  blockedArtists: [],
+  blockedGenres: [],
 };
 
 let context: ReturnType<typeof build>;

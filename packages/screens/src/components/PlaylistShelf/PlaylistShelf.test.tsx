@@ -27,6 +27,8 @@ const PLAYLIST = {
   durationSeconds: 201,
   artworkAlbumIds: [],
   hasOwnArtwork: false,
+  catalogueUrl: null,
+  isPreview: false,
   isSmart: false,
   rules: null,
   updatedAt: '',
@@ -70,6 +72,9 @@ describe('PlaylistShelf', () => {
   it('says whose somebody else’s playlist is', () => {
     expect(describePlaylist(PLAYLIST)).toBe('By Sam · 1 item');
     expect(describePlaylist({ ...PLAYLIST, isMine: true, entryCount: 4 })).toBe('4 items');
+    expect(describePlaylist({ ...PLAYLIST, isMine: true, entryCount: 0, missingCount: 100 })).toBe(
+      '100 items',
+    );
   });
 
   it('says a shared playlist belongs to a removed profile once its owner is gone', () => {

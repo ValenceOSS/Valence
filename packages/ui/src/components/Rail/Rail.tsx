@@ -28,10 +28,14 @@ const PER = {
   wide: '[--rail-per:2] sm:[--rail-per:2] md:[--rail-per:3] lg:[--rail-per:4] xl:[--rail-per:5] min-[1920px]:[--rail-per:6] min-[2560px]:[--rail-per:7] min-[3200px]:[--rail-per:8]',
   portrait:
     '[--rail-per:3] @md:[--rail-per:4] @2xl:[--rail-per:5] @4xl:[--rail-per:7] @6xl:[--rail-per:9] @[120rem]:[--rail-per:11] @[160rem]:[--rail-per:13] @[200rem]:[--rail-per:16]',
+  compact:
+    '[--rail-per:4] @md:[--rail-per:6] @2xl:[--rail-per:8] @4xl:[--rail-per:11] @6xl:[--rail-per:14] @[120rem]:[--rail-per:17] @[160rem]:[--rail-per:21] @[200rem]:[--rail-per:25]',
   large:
-    '[--rail-per:2] @md:[--rail-per:3] @2xl:[--rail-per:4] @4xl:[--rail-per:5] @6xl:[--rail-per:6] @[120rem]:[--rail-per:7] @[160rem]:[--rail-per:9] @[200rem]:[--rail-per:11]',
+    '[--rail-per:2] @md:[--rail-per:3] @2xl:[--rail-per:4] @4xl:[--rail-per:5] @5xl:[--rail-per:6] @6xl:[--rail-per:7] @[90rem]:[--rail-per:8] @[120rem]:[--rail-per:11] @[160rem]:[--rail-per:15] @[200rem]:[--rail-per:19]',
   poster:
     '[--rail-per:3] sm:[--rail-per:4] md:[--rail-per:5] lg:[--rail-per:6] xl:[--rail-per:8] 2xl:[--rail-per:9] min-[1920px]:[--rail-per:10] min-[2560px]:[--rail-per:12] min-[3200px]:[--rail-per:14]',
+  banner:
+    '[--rail-per:1] @xl:[--rail-per:2] @4xl:[--rail-per:3] @6xl:[--rail-per:4] @[110rem]:[--rail-per:5]',
   library:
     '[--rail-per:2] sm:[--rail-per:3] md:[--rail-per:4] lg:[--rail-per:5] xl:[--rail-per:7] 2xl:[--rail-per:8] min-[1920px]:[--rail-per:9] min-[2560px]:[--rail-per:11] min-[3200px]:[--rail-per:13]',
 } as const;
@@ -82,6 +86,11 @@ const LEAD_SCREENS = 2;
  *   a tab of its own; told to `onOpenTitle` when it is simply clicked.
  * @param hasArrows - Whether the row is laid out in step with the page's gutters. A row inside a dialog
  *   sits within the dialog's own padding, and holding a page's gutter open there reads as a stray margin.
+ * @param turns - Whether the row is turned by arrows beside its title, or by a dot for each page under
+ *   it, each going straight to its page.
+ * @param arrowSize - How large its arrows are; a page of smaller rows, as music's, wants them small.
+ * @param isTitleHidden - Whether the title is left to be read aloud only, for a row whose cards say
+ *   what it is by themselves.
  * @param look - Whether the row is headed as a title of its own, or as one section of a panel, in the
  *   small capitals such a panel's other sections wear.
  * @param className - Extra classes for the caller's own layout.
@@ -107,6 +116,9 @@ const Rail = ({
   sizesCards = false,
   cards = 'wide',
   hasArrows = true,
+  turns = 'arrows',
+  arrowSize = 'lg',
+  isTitleHidden = false,
   look = 'title',
   className,
 }: RailProps) => {
@@ -156,6 +168,7 @@ const Rail = ({
         className={cn(
           'relative z-10 flex items-end justify-between gap-4',
           sizesCards ? (hasArrows ? 'px-[var(--rail-lane)]' : '') : 'px-1',
+          isTitleHidden ? 'sr-only' : '',
         )}
       >
         <div className="flex min-w-0 flex-col gap-0.5">
@@ -213,11 +226,11 @@ const Rail = ({
         <div className="flex items-center gap-2">
           {action}
 
-          {!hasPages ? null : (
+          {!hasPages || turns === 'dots' ? null : (
             <span className="flex items-center">
               <Button
                 variant="glass"
-                size="lg"
+                size={arrowSize}
                 isIconOnly
                 joins="next"
                 label={say('ui.rail.backAPageOfTitle', { title })}
@@ -227,12 +240,12 @@ const Rail = ({
                   scrollTo(pages.at - 1);
                 }}
               >
-                <Icon of={ChevronLeftIcon} size={18} />
+                <Icon of={ChevronLeftIcon} size={arrowSize === 'sm' ? 14 : 18} />
               </Button>
 
               <Button
                 variant="glass"
-                size="lg"
+                size={arrowSize}
                 isIconOnly
                 joins="previous"
                 label={say('ui.rail.forwardAPageOfTitle', { title })}
@@ -242,7 +255,7 @@ const Rail = ({
                   scrollTo(pages.at + 1);
                 }}
               >
-                <Icon of={ChevronRightIcon} size={18} />
+                <Icon of={ChevronRightIcon} size={arrowSize === 'sm' ? 14 : 18} />
               </Button>
             </span>
           )}
@@ -268,6 +281,31 @@ const Rail = ({
           <snapRowContext.Provider value={true}>{shown}</snapRowContext.Provider>
         </motion.ul>
       </div>
+
+      {!hasPages || turns !== 'dots' ? null : (
+        <div className="flex justify-center gap-1.5">
+          {Array.from({ length: pages.count }, (_, page) => (
+            <Button
+              key={page}
+              variant="bare"
+              size="none"
+              hasTooltip={false}
+              label={say('ui.rail.pageOfTitle', {
+                page: (page + 1).toString(),
+                title,
+              })}
+              aria-current={page === pages.at}
+              className={cn(
+                'h-1.5 rounded-full bg-text transition-[width,opacity] duration-300',
+                page === pages.at ? 'w-6 opacity-90' : 'w-1.5 opacity-30 hover:opacity-60',
+              )}
+              onClick={() => {
+                scrollTo(page);
+              }}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 };

@@ -8,6 +8,8 @@ const CHOSEN = {
   hidden: [],
   hero: 'off',
   heroLeavesOutRequests: true,
+  blockedArtists: [],
+  blockedGenres: [],
 };
 
 afterEach(() => {

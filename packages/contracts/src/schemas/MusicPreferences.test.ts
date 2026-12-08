@@ -8,11 +8,19 @@ const SAVED = {
   hidden: ['popularStations'],
   hero: 'recentlyPlayed',
   heroLeavesOutRequests: true,
+  blockedArtists: [],
+  blockedGenres: [],
 };
 
 describe('MusicPreferences', () => {
   it('reads what a profile chose for its music', () => {
     expect(MusicPreferencesSchema.parse(SAVED)).toEqual(SAVED);
+  });
+
+  it('reads an answer with no blocked artists or genres as blocking none', () => {
+    const { blockedArtists: _artists, blockedGenres: _genres, ...older } = SAVED;
+
+    expect(MusicPreferencesSchema.parse(older)).toEqual(SAVED);
   });
 
   it('refuses a country that is not two capital letters', () => {

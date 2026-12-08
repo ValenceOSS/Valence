@@ -3,12 +3,10 @@ import { useFreshMixes } from '@ValenceClient/music/useFreshMixes';
 import { useQuery } from '@tanstack/react-query';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
+import { EditorsShelves } from '@ValenceScreens/components/EditorsShelves/EditorsShelves';
 import { MusicDiscoverRows } from '@ValenceScreens/components/MusicDiscoverRows/MusicDiscoverRows';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
 import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
-import { podcastQueries } from '@ValenceClient/query/podcastQueries';
-import { PodcastEpisodeShelf } from '@ValenceScreens/components/PodcastEpisodeShelf/PodcastEpisodeShelf';
-import { PodcastShowShelf } from '@ValenceScreens/components/PodcastShowShelf/PodcastShowShelf';
 import { StationShelf } from '@ValenceScreens/components/StationShelf/StationShelf';
 import { QuickPicks } from './components/QuickPicks/QuickPicks';
 import type { QuickPick } from './components/QuickPicks/QuickPicks.types';
@@ -23,7 +21,6 @@ import { arrangeMusicHome } from '@ValenceClient/music/arrangeMusicHome';
 import { chooseMusicHero } from '@ValenceClient/music/chooseMusicHero';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import type { MusicHero, MusicHomeSection } from '@ValenceContracts/schemas/MusicPreferences';
-import { describeMusicHomeSection } from '@ValenceScreens/music/describeMusicHomeSection';
 import { CustomiseMusicHome } from './components/CustomiseMusicHome/CustomiseMusicHome';
 import { Button } from '@ValenceUI/Button';
 import { NothingHere } from '@ValenceUI/NothingHere';
@@ -36,18 +33,14 @@ import { PlaylistShelf } from '@ValenceScreens/components/PlaylistShelf/Playlist
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
-import { AudiobooksForYou } from '@ValenceScreens/components/AudiobooksForYou/AudiobooksForYou';
-import { ContinueListening } from '@ValenceScreens/components/ContinueListening/ContinueListening';
-import { AudiobookDiscoverRows } from '@ValenceScreens/components/AudiobookDiscoverRows/AudiobookDiscoverRows';
-import type { Book } from '@ValenceContracts/schemas/Book';
 import { MusicFeature } from './components/MusicFeature/MusicFeature';
+import { heroSlidesOf } from './heroSlidesOf';
 import type { MusicView } from '@ValenceClient/music/musicView';
 import { say } from '@ValenceI18n/say';
 
 const RECENT = 18;
 
-const QUICK_PICKS = 8;
+const QUICK_PICKS = 12;
 
 const QUICK_PLAYLISTS = 3;
 
@@ -59,14 +52,6 @@ const EYEBROWS: Record<MusicHero, () => string> = {
   featuredMix: () => say('screens.musicHome.hero.featuredMixEyebrow'),
   off: () => '',
 };
-
-/**
- * The line under a section's heading saying what it holds and where it comes from.
- *
- * @param section - The section.
- * @returns The line.
- */
-const aboutOf = (section: MusicHomeSection): string => describeMusicHomeSection(section).about;
 
 /**
  * The front of the audio section, everything somebody listens to on one page: the newest record,
@@ -82,11 +67,6 @@ const aboutOf = (section: MusicHomeSection): string => describeMusicHomeSection(
 const MusicHome = () => {
   const { open } = useMusicNavigation();
   const { go } = usePlace();
-  const stock = useStockedKinds();
-  const hasAudiobooks = stock?.audiobooks === true;
-  const openBook = (book: Book) => {
-    go({ book: book.id });
-  };
   const albums = useQuery(musicQueries.albums('recent'));
   const played = useQuery(musicQueries.albums('played'));
   const watching = useQuery(profileQueries.watching());
@@ -96,7 +76,6 @@ const MusicHome = () => {
   useFreshMixes();
   const liked = useQuery(musicQueries.liked());
   const myRadio = useQuery(radioQueries.mine());
-  const myPodcasts = useQuery(podcastQueries.mine());
   const { preferences } = useMusicPreferences();
   const [isCustomising, setIsCustomising] = useState(false);
   const hero = preferences?.hero ?? null;
@@ -107,7 +86,7 @@ const MusicHome = () => {
   });
   const released = useQuery({
     ...requestsQueries.musicReleases(),
-    enabled: hero === 'followedReleases',
+    enabled: hero !== 'off',
   });
   const requested = useQuery({
     ...requestsQueries.mediaRequests(),
@@ -176,12 +155,7 @@ const MusicHome = () => {
   }
 
   if (recent.length === 0 && mine.length === 0 && shared.length === 0) {
-    return hasAudiobooks ? (
-      <div className="flex flex-col gap-12 py-8 pb-12">
-        <ContinueListening onOpen={openBook} />
-        <AudiobooksForYou onOpen={openBook} />
-      </div>
-    ) : (
+    return (
       <NothingHere
         of={MusicNoteIcon}
         title={say('common.noMusicYet')}
@@ -238,39 +212,29 @@ const MusicHome = () => {
         : featuredAlbum === null
           ? null
           : { kind: 'album' as const, album: featuredAlbum, eyebrow: EYEBROWS[pick.reason]() };
+  const slides = heroSlidesOf(featured, {
+    newest: recent,
+    played: played.data ?? [],
+    released: (released.data?.releases ?? [])
+      .filter((release) => release.isOut && release.title.standing.status !== 'library')
+      .map((release) => release.title),
+    mixes: shelved.madeFor,
+    eyebrows: {
+      newest: EYEBROWS.newest(),
+      recentlyPlayed: EYEBROWS.recentlyPlayed(),
+      followedReleases: EYEBROWS.followedReleases(),
+      featuredMix: EYEBROWS.featuredMix(),
+    },
+  });
 
   const sections: Record<MusicHomeSection, ReactNode> = {
     quickPicks: <QuickPicks picks={picks} />,
-    continueListening: hasAudiobooks ? <ContinueListening onOpen={openBook} /> : null,
-    nextAudiobooks: hasAudiobooks ? (
-      <AudiobookDiscoverRows
-        kinds={['nextInSeries', 'upcoming']}
-        onOpen={(bookId) => {
-          go({ book: bookId });
-        }}
-      />
-    ) : null,
-    continuePodcasts: (
-      <PodcastEpisodeShelf
-        heading={say('screens.podcasts.continueThePodcasts')}
-        about={aboutOf('continuePodcasts')}
-        episodes={myPodcasts.data?.continuing ?? []}
-      />
-    ),
     madeForYou: (
       <MixShelf
         heading={
           watching.data === undefined || watching.data === null
             ? say('common.madeForYou')
             : say('screens.musicPage.musicHome.madeForName', { name: watching.data.name })
-        }
-        about={aboutOf('madeForYou')}
-        reach={
-          shelved.madeFor.some(
-            (mix) => mix.ownedCount !== undefined && mix.ownedCount < mix.trackCount,
-          )
-            ? 'beyond'
-            : 'library'
         }
         mixes={shelved.madeFor}
       />
@@ -279,46 +243,23 @@ const MusicHome = () => {
     trendingArtists: <MusicDiscoverRows rows={['trendingArtists']} onAsk={ask} />,
     popularAlbums: <MusicDiscoverRows rows={['popularAlbums']} onAsk={ask} />,
     topMixes: (
-      <MixShelf
-        heading={say('screens.musicPage.musicHome.yourTopMixes')}
-        about={aboutOf('topMixes')}
-        reach="library"
-        mixes={shelved.top}
-      />
+      <MixShelf heading={say('screens.musicPage.musicHome.yourTopMixes')} mixes={shelved.top} />
     ),
     recents: (
       <AlbumShelf
         heading={say('screens.musicPage.musicHome.recents')}
-        about={aboutOf('recents')}
         albums={(played.data ?? []).slice(0, RECENT)}
       />
     ),
     stations: (
       <MixShelf
         heading={say('screens.musicPage.musicHome.recommendedStations')}
-        about={aboutOf('stations')}
         mixes={shelved.stations}
-      />
-    ),
-    newEpisodes: (
-      <PodcastEpisodeShelf
-        heading={say('common.newEpisodes')}
-        about={aboutOf('newEpisodes')}
-        episodes={myPodcasts.data?.newest ?? []}
-      />
-    ),
-    podcastShows: (
-      <PodcastShowShelf
-        heading={say('screens.podcasts.yourShows')}
-        about={aboutOf('podcastShows')}
-        shows={myPodcasts.data?.shows ?? []}
-        action={seeAll({ kind: 'podcasts' }, say('common.podcasts'))}
       />
     ),
     favouriteStations: (
       <StationShelf
         heading={say('screens.radio.yourFavourites')}
-        about={aboutOf('favouriteStations')}
         stations={myRadio.data?.favourites ?? []}
         action={seeAll({ kind: 'radio' }, say('screens.mixArtwork.station'))}
       />
@@ -326,51 +267,52 @@ const MusicHome = () => {
     recentStations: (
       <StationShelf
         heading={say('screens.radio.recentlyPlayedStations')}
-        about={aboutOf('recentStations')}
         stations={myRadio.data?.recent ?? []}
       />
     ),
     popularStations: (
       <StationShelf
         heading={say('screens.radio.popularStations')}
-        about={aboutOf('popularStations')}
         stations={popularStations.data ?? []}
         action={seeAll({ kind: 'radio' }, say('screens.mixArtwork.station'))}
       />
     ),
-    audiobooksForYou: hasAudiobooks ? <AudiobooksForYou onOpen={openBook} /> : null,
+    editorsPlaylists: <EditorsShelves />,
     yourPlaylists: (
       <PlaylistShelf
         heading={say('common.yourPlaylists')}
-        about={aboutOf('yourPlaylists')}
         playlists={mine}
         action={seeAll({ kind: 'playlists' }, 'playlists')}
       />
     ),
   };
+  const customise = (variant: 'overlay' | 'ghost') => (
+    <Button
+      variant={variant}
+      size="sm"
+      onClick={() => {
+        setIsCustomising(true);
+      }}
+    >
+      <Icon of={CustomiseIcon} size={16} />
+      {say('screens.musicHome.customise')}
+    </Button>
+  );
   const { shown } = arrangeMusicHome(preferences?.order ?? [], preferences?.hidden ?? []);
 
   return (
-    <div className="flex flex-col gap-12 pb-12">
+    <div className="flex flex-col gap-10 pb-12">
       <div className="flex flex-col">
-        <MusicFeature featured={featured} />
-        <div className={`flex justify-end pt-3 ${MUSIC_LANES.page}`}>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setIsCustomising(true);
-            }}
-          >
-            <Icon of={CustomiseIcon} size={16} />
-            {say('screens.musicHome.customise')}
-          </Button>
-        </div>
+        <MusicFeature slides={slides} onAsk={ask} corner={customise('overlay')} />
       </div>
 
       {shown.map((section) => (
         <Fragment key={section}>{sections[section]}</Fragment>
       ))}
+
+      {slides.length === 0 ? (
+        <div className={`flex justify-center ${MUSIC_LANES.page}`}>{customise('ghost')}</div>
+      ) : null}
 
       <CustomiseMusicHome
         isOpen={isCustomising}

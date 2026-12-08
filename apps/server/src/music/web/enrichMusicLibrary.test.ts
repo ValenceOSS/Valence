@@ -20,6 +20,7 @@ const aStore = (overrides: Partial<EnrichingStore> = {}) => {
     keepFoundLyrics: vi.fn<EnrichingStore['keepFoundLyrics']>(done),
     setAlbumArtwork: vi.fn<EnrichingStore['setAlbumArtwork']>(done),
     setArtistImage: vi.fn<EnrichingStore['setArtistImage']>(done),
+    setArtistBanner: vi.fn<EnrichingStore['setArtistBanner']>(done),
     picturesKept: vi.fn<EnrichingStore['picturesKept']>(() => Promise.resolve([])),
     forgetPicture: vi.fn<EnrichingStore['forgetPicture']>(done),
   };
@@ -65,10 +66,42 @@ describe('enrichMusicLibrary', () => {
     expect(found.covers).toBe(1);
   });
 
+  it('heads an artist with the wide picture found for them, where they have none yet', async () => {
+    const store = aStore({
+      artistsToLookUp: vi.fn(() =>
+        Promise.resolve([{ id: 'r1', name: 'Sleep Token', hasImage: true, hasBanner: false }]),
+      ),
+    });
+
+    await enrichMusicLibrary({
+      libraryId: 'l1',
+      store,
+      web: aWeb((url) =>
+        url.includes('search.php')
+          ? {
+              artists: [
+                {
+                  idArtist: '111',
+                  strArtist: 'Sleep Token',
+                  strArtistThumb: null,
+                  strArtistFanart: 'https://img/wide.jpg',
+                },
+              ],
+            }
+          : null,
+      ),
+      artwork,
+      audioDbKey: '123',
+    });
+
+    expect(store.setArtistBanner).toHaveBeenCalledWith('r1', '/art/banner-r1.webp');
+    expect(store.setArtistImage).not.toHaveBeenCalled();
+  });
+
   it('gives an artist a photograph and matches their videos to their songs', async () => {
     const store = aStore({
       artistsToLookUp: vi.fn(() =>
-        Promise.resolve([{ id: 'r1', name: 'Sleep Token', hasImage: false }]),
+        Promise.resolve([{ id: 'r1', name: 'Sleep Token', hasImage: false, hasBanner: true }]),
       ),
       songsBy: vi.fn(() =>
         Promise.resolve([
@@ -113,7 +146,7 @@ describe('enrichMusicLibrary', () => {
         ]),
       ),
       artistsToLookUp: vi.fn(() =>
-        Promise.resolve([{ id: 'r1', name: 'Sleep Token', hasImage: false }]),
+        Promise.resolve([{ id: 'r1', name: 'Sleep Token', hasImage: false, hasBanner: true }]),
       ),
       songsBy: vi.fn(() => Promise.resolve([{ id: 't1', title: 'Caramel' }])),
     });
@@ -144,7 +177,7 @@ describe('enrichMusicLibrary', () => {
   it('keeps the photograph an artist already has', async () => {
     const store = aStore({
       artistsToLookUp: vi.fn(() =>
-        Promise.resolve([{ id: 'r1', name: 'Sleep Token', hasImage: true }]),
+        Promise.resolve([{ id: 'r1', name: 'Sleep Token', hasImage: true, hasBanner: true }]),
       ),
     });
 
@@ -218,7 +251,7 @@ describe('enrichMusicLibrary', () => {
         ]),
       ),
       artistsToLookUp: vi.fn(() =>
-        Promise.resolve([{ id: 'ar1', name: 'Sleep Token', hasImage: false }]),
+        Promise.resolve([{ id: 'ar1', name: 'Sleep Token', hasImage: false, hasBanner: true }]),
       ),
       songsWithoutLyrics: vi.fn(() =>
         Promise.resolve([

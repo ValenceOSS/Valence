@@ -257,11 +257,20 @@ const albumArtworkUrl = (albumId: string, size?: keyof typeof ARTWORK_WIDTHS): s
  */
 const artistImageUrl = (artistId: string): string => `/api/music/artists/${artistId}/image`;
 
+/**
+ * The address of the wide picture an artist's page is headed with, where one was found for them.
+ *
+ * @param artistId - The artist.
+ * @returns The address.
+ */
+const artistBannerUrl = (artistId: string): string => `/api/music/artists/${artistId}/banner`;
+
 export type { AlbumOrder };
 
 export {
   albumArtworkUrl,
   artistImageUrl,
+  artistBannerUrl,
   fetchAlbum,
   fetchAlbums,
   fetchArtist,

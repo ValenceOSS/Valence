@@ -119,7 +119,7 @@ const filesWith = (
 });
 
 const keptArtwork = (): MusicArtwork & { keep: ReturnType<typeof vi.fn> } => ({
-  keep: vi.fn((kind: 'album' | 'artist', id: string) =>
+  keep: vi.fn((kind: 'album' | 'artist' | 'banner', id: string) =>
     Promise.resolve(`/cache/${kind}-${id}.webp`),
   ),
   isKept: vi.fn(() => Promise.resolve(true)),

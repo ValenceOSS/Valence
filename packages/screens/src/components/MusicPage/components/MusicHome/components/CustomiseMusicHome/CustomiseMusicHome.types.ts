@@ -1,6 +1,10 @@
+import type { MusicHomeSection } from '@ValenceContracts/schemas/MusicPreferences';
+
 type CustomiseMusicHomeProps = {
   isOpen: boolean;
   onClose: () => void;
 };
 
-export type { CustomiseMusicHomeProps };
+type SectionRow = { id: MusicHomeSection };
+
+export type { CustomiseMusicHomeProps, SectionRow };

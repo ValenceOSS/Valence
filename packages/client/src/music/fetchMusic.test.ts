@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   albumArtworkUrl,
   artistImageUrl,
+  artistBannerUrl,
   fetchAlbums,
   fetchArtistStory,
   fetchArtists,
@@ -147,6 +148,7 @@ describe('fetchMusic', () => {
     expect(albumArtworkUrl('a')).toBe('/api/music/albums/a/artwork');
     expect(albumArtworkUrl('a', 'small')).toBe('/api/music/albums/a/artwork?size=small');
     expect(artistImageUrl('b')).toBe('/api/music/artists/b/image');
+    expect(artistBannerUrl('b')).toBe('/api/music/artists/b/banner');
   });
 
   it('asks nothing for picks to go with no songs', async () => {

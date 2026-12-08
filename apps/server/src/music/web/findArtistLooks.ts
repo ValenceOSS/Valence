@@ -8,6 +8,8 @@ const ArtistsSchema = z.object({
         idArtist: z.string().min(1),
         strArtist: z.string().catch(''),
         strArtistThumb: z.string().nullable().catch(null),
+        strArtistFanart: z.string().nullable().catch(null),
+        strMusicBrainzID: z.string().nullable().catch(null),
       }),
     )
     .nullable()
@@ -30,6 +32,8 @@ type ArtistVideo = {
 
 type ArtistLooks = {
   picture: Uint8Array | null;
+  banner: Uint8Array | null;
+  musicbrainzId: string | null;
   videos: ArtistVideo[];
 };
 
@@ -47,7 +51,8 @@ const youtubeIdIn = (link: string): string | null => {
 };
 
 /**
- * Finds an artist's photograph and music videos on TheAudioDB.
+ * Finds an artist's photograph, the wide picture a page of theirs is headed with, and their music
+ * videos on TheAudioDB.
  *
  * The artist is only taken where the name found is the name asked for, so an artist sharing most of
  * a name with somebody better known is not given their face. Videos come back with the song each is
@@ -56,7 +61,7 @@ const youtubeIdIn = (link: string): string | null => {
  * @param web - The way out to the web.
  * @param key - The TheAudioDB key to ask with.
  * @param name - The artist.
- * @returns Their photograph and videos, where any were found.
+ * @returns Their photograph, banner and videos, where any were found.
  */
 const findArtistLooks = async (web: MusicWeb, key: string, name: string): Promise<ArtistLooks> => {
   const base = `https://www.theaudiodb.com/api/v1/json/${encodeURIComponent(key)}`;
@@ -71,13 +76,18 @@ const findArtistLooks = async (web: MusicWeb, key: string, name: string): Promis
     : undefined;
 
   if (artist === undefined) {
-    return { picture: null, videos: [] };
+    return { picture: null, banner: null, musicbrainzId: null, videos: [] };
   }
 
   const picture =
     artist.strArtistThumb === null || artist.strArtistThumb === ''
       ? null
       : await web.bytes(artist.strArtistThumb);
+
+  const banner =
+    artist.strArtistFanart === null || artist.strArtistFanart === ''
+      ? null
+      : await web.bytes(artist.strArtistFanart);
 
   const listed = VideosSchema.safeParse(
     await web.json(`${base}/mvid.php?i=${encodeURIComponent(artist.idArtist)}`),
@@ -91,7 +101,12 @@ const findArtistLooks = async (web: MusicWeb, key: string, name: string): Promis
       : [{ title: video.strTrack, youtubeId }];
   });
 
-  return { picture, videos };
+  const musicbrainzId =
+    artist.strMusicBrainzID === null || artist.strMusicBrainzID === ''
+      ? null
+      : artist.strMusicBrainzID;
+
+  return { picture, banner, musicbrainzId, videos };
 };
 
 export type { ArtistLooks, ArtistVideo };

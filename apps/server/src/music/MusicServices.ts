@@ -12,12 +12,18 @@ import type { CataloguePictures } from './web/createCataloguePictures';
 import type { AlbumCorrections } from './web/createAlbumCorrections';
 import type { ArtistStories } from './web/createArtistStories';
 import type { ArtistMerges } from './createArtistMerges';
+import type { EditorsShelves } from '@ValenceServer/music/editors/createEditorsShelves';
+import type { FlagCovers } from '@ValenceServer/music/editors/createFlagCovers';
+import type { CityPictures } from '@ValenceServer/music/editors/createCityPictures';
 
 type MusicServices = {
   library: MusicService;
   playlists: PlaylistService;
   devices: MusicDevices;
   mixes?: Mixes;
+  editors?: EditorsShelves;
+  flagCovers?: FlagCovers;
+  cityPictures?: CityPictures;
   imports?: PlaylistImports;
   pictures: CataloguePictures;
   corrections: AlbumCorrections;

@@ -1,5 +1,6 @@
 import { QueryClient } from '@tanstack/react-query';
 import { describe, expect, it, vi } from 'vitest';
+import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
 import { musicQueries } from './musicQueries';
 
 const music = vi.hoisted(() => ({
@@ -21,7 +22,41 @@ vi.mock('@ValenceClient/music/fetchMusic', () => music);
 vi.mock('@ValenceClient/music/fetchPlaylists', () => playlists);
 vi.mock('@ValenceClient/music/musicDevices', () => devices);
 
+const A_PLAYLIST: PlaylistSummary = {
+  id: 'p',
+  name: 'Top 25: Manchester',
+  description: null,
+  isShared: false,
+  isOrdered: true,
+  isMine: true,
+  owner: null,
+  entryCount: 0,
+  lostCount: 0,
+  missingCount: 0,
+  durationSeconds: 0,
+  artworkAlbumIds: [],
+  hasOwnArtwork: false,
+  catalogueUrl: null,
+  isPreview: false,
+  isSmart: false,
+  rules: null,
+  updatedAt: '2026-12-08T00:00:00.000Z',
+};
+
 describe('musicQueries', () => {
+  it('writes a playlist it reads into the list of playlists, so its card matches its page', async () => {
+    const cache = new QueryClient();
+    const fresh = { ...A_PLAYLIST, hasOwnArtwork: true, missingCount: 25 };
+    const other = { ...A_PLAYLIST, id: 'q', name: 'Other' };
+
+    cache.setQueryData(musicQueries.playlists().queryKey, [A_PLAYLIST, other]);
+    playlists.fetchPlaylist.mockResolvedValueOnce({ playlist: fresh, entries: [] });
+
+    await cache.fetchQuery(musicQueries.playlist('p'));
+
+    expect(cache.getQueryData(musicQueries.playlists().queryKey)).toEqual([fresh, other]);
+  });
+
   it('keeps every music query under one key, so a scan can refresh them all', () => {
     const keys = [
       musicQueries.albums().queryKey,
@@ -83,6 +118,7 @@ describe('musicQueries, asked', () => {
     await cache.fetchQuery(musicQueries.search('blue'));
     await cache.fetchQuery(musicQueries.lyrics('t1'));
     await cache.fetchQuery(musicQueries.playlists());
+    playlists.fetchPlaylist.mockResolvedValueOnce({ playlist: { id: 'p' }, entries: [] });
     await cache.fetchQuery(musicQueries.playlist('p'));
     await cache.fetchQuery(musicQueries.devices());
 
