@@ -646,11 +646,27 @@ const createDatabaseBookService = (
                 .where(and(eq(bookChapter.bookId, target.id), eq(bookChapter.path, path)))
                 .limit(1);
 
-        if (chapter !== undefined && twin !== undefined) {
-          await moving.delete(bookChapter).where(eq(bookChapter.id, chapter.id));
-        }
-
-        if (chapter !== undefined && twin === undefined) {
+        if (chapter !== undefined) {
+          const into = twin?.id ?? chapter.id;
+          const reads = await moving
+            .select({
+              id: readingProgress.id,
+              profileId: readingProgress.profileId,
+              updatedAt: readingProgress.updatedAt,
+            })
+            .from(readingProgress)
+            .where(eq(readingProgress.chapterId, chapter.id));
+          const readThere =
+            twin === undefined || reads.length === 0
+              ? []
+              : await moving
+                  .select({
+                    id: readingProgress.id,
+                    profileId: readingProgress.profileId,
+                    updatedAt: readingProgress.updatedAt,
+                  })
+                  .from(readingProgress)
+                  .where(eq(readingProgress.chapterId, twin.id));
           const places = await moving
             .select({
               id: listeningProgress.id,
@@ -680,21 +696,36 @@ const createDatabaseBookService = (
                   );
           await moving
             .update(bookChapter)
-            .set({ bookId: target.id, modifiedAtMs: 0 })
-            .where(eq(bookChapter.id, chapter.id));
-          await moving
-            .update(readingProgress)
-            .set({ bookId: target.id })
-            .where(eq(readingProgress.chapterId, chapter.id));
+            .set(twin === undefined ? { bookId: target.id, modifiedAtMs: 0 } : { modifiedAtMs: 0 })
+            .where(eq(bookChapter.id, into));
+
+          for (const read of reads) {
+            const there = readThere.find((one) => one.profileId === read.profileId);
+
+            if (there !== undefined && there.updatedAt >= read.updatedAt) {
+              continue;
+            }
+
+            if (there !== undefined) {
+              await moving.delete(readingProgress).where(eq(readingProgress.id, there.id));
+            }
+
+            await moving
+              .update(readingProgress)
+              .set({ bookId: target.id, chapterId: into })
+              .where(eq(readingProgress.id, read.id));
+          }
+
           await moving
             .update(readingBookmark)
-            .set({ bookId: target.id })
+            .set({ bookId: target.id, chapterId: into })
             .where(eq(readingBookmark.chapterId, chapter.id));
 
           for (const place of places) {
             const there = held.find((one) => one.profileId === place.profileId);
 
             if (there !== undefined && there.updatedAt >= place.updatedAt) {
+              await moving.delete(listeningProgress).where(eq(listeningProgress.id, place.id));
               continue;
             }
 
@@ -704,8 +735,12 @@ const createDatabaseBookService = (
 
             await moving
               .update(listeningProgress)
-              .set({ bookId: target.id })
+              .set({ bookId: target.id, chapterId: into })
               .where(eq(listeningProgress.id, place.id));
+          }
+
+          if (twin !== undefined) {
+            await moving.delete(bookChapter).where(eq(bookChapter.id, chapter.id));
           }
         }
 

@@ -231,6 +231,12 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     );
 
   const shelved = new Set([...stored.keys()].map((path) => bookPathFor(root, path)));
+  const present = new Set(found.map((file) => file.path));
+  const isUnreadable = underAnyOf(walked.unreadable);
+  const isThere = (row: StoredChapter): boolean =>
+    isInside(row.path) && !isUnreadable(row.path)
+      ? present.has(row.path)
+      : (row.missingSince ?? null) === null;
   const standing = new Set([...stored.values()].flatMap((row) => row.bookPath ?? []));
   const heirs = new Map<string, { path: string; from: string }>();
   const renamed = new Set<string>();
@@ -239,10 +245,7 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     .flatMap((row) => {
       const to = bookPathFor(root, row.path);
 
-      return row.bookPath === undefined ||
-        row.bookPath === to ||
-        (row.missingSince ?? null) !== null ||
-        standing.has(to)
+      return row.bookPath === undefined || row.bookPath === to || !isThere(row) || standing.has(to)
         ? []
         : [{ path: row.path, from: row.bookPath, to }];
     })
@@ -397,8 +400,6 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     }
   }
 
-  const present = new Set(found.map((file) => file.path));
-  const isUnreadable = underAnyOf(walked.unreadable);
   const gone = [...stored.keys()].filter(
     (path) => isInside(path) && !present.has(path) && !isUnreadable(path),
   );

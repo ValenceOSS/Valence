@@ -363,6 +363,42 @@ describe('scanBookLibrary', () => {
     ]);
   });
 
+  it('keeps the first disc’s book when its files have come back, and not once they have just gone', async () => {
+    const book = join(where, 'Frank Herbert', 'Dune');
+    const first = join(book, 'CD1', '01.mp3');
+    const second = join(book, 'CD2', '01.mp3');
+    const discs = (missingSince: Date | null) => [
+      { path: first, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD1'), missingSince },
+      { path: second, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD2') },
+    ];
+
+    held = discs(new Date('2026-12-01T00:00:00Z'));
+    await scan([first, second]);
+
+    expect(regroup.mock.calls[0]?.[1]).toEqual({ path: first, from: join(book, 'CD1'), to: book });
+
+    regroup.mockClear();
+    held = discs(null);
+    await scan([second]);
+
+    expect(regroup.mock.calls.map(([, move]) => move)).toEqual([
+      { path: second, from: join(book, 'CD2'), to: book },
+    ]);
+  });
+
+  it('reads a file again that a regroup left marked, as after a scan that stopped partway', async () => {
+    const book = join(where, 'Frank Herbert', 'Dune');
+    const first = join(book, 'CD1', '01.mp3');
+    held = [{ path: first, sizeBytes: 10, modifiedAtMs: 0, bookPath: book }];
+
+    await scan([first]);
+
+    expect(regroup).not.toHaveBeenCalled();
+    expect(chapters.map(({ path, number }) => ({ path, number }))).toEqual([
+      { path: first, number: 1001 },
+    ]);
+  });
+
   it('leaves a file alone that is already in the book it belongs to', async () => {
     const path = join(where, 'Frank Herbert', 'Dune', 'CD1', '01.mp3');
     held = [
