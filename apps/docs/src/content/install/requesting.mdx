@@ -399,6 +399,8 @@ The download client and the requests service see the download folder under diffe
 
 1. Open the client on the admin area's **Downloads** page.
 2. Under **Download folder**, give the folder as the client sees it, such as `/downloads`, and as the requests service sees it.
+
+   A client running straight on Windows, not in a container, sees its folder as a Windows path, such as `C:\Users\you\Downloads`. Set `DOWNLOADS_PATH` to that folder so the requests service mounts it at `/downloads`, then give `C:\Users\you\Downloads` as the client sees it and `/downloads` as the requests service sees it. Letter case and which way the slashes lean don't matter.
 3. Check the client's category folders sit under `DOWNLOADS_PATH`.
 
 ### Part of a download was never written
