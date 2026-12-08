@@ -152,6 +152,10 @@ const bookPathFor = (root: string, path: string): string => {
  * its folders say: `Author/Series/1 - Title`. Who wrote it is read from there too, where its files
  * do not say.
  *
+ * A file that now belongs to another book, as a disc's tracks do once its folder is read as part
+ * of the book above, is moved into it rather than read in afresh, so the places kept in it survive.
+ * Those files are read first, disc by disc, so the first disc's book becomes the whole book.
+ *
  * A chapter whose file has gone is set aside as missing rather than removed, keeping the places
  * readers and listeners were at in it, and comes back as it was if the file does. It is removed
  * once it has been missing for 30 days, and a book with nothing left is no longer shown in the
@@ -215,7 +219,12 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
         isRegrouped(file.path)
       );
     })
-    .toSorted((one, other) => Number(isHeard(one)) - Number(isHeard(other)));
+    .toSorted(
+      (one, other) =>
+        Number(isHeard(one)) - Number(isHeard(other)) ||
+        Number(isRegrouped(other.path)) - Number(isRegrouped(one.path)) ||
+        one.path.localeCompare(other.path, undefined, { numeric: true }),
+    );
 
   const shelved = new Set([...stored.keys()].map((path) => bookPathFor(root, path)));
 

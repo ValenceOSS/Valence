@@ -288,6 +288,22 @@ describe('scanBookLibrary', () => {
     expect(chapters.map((chapter) => chapter.number)).toEqual([1001, 2001]);
   });
 
+  it('moves the first disc into the book first, whatever order the files are listed in', async () => {
+    const book = join(where, 'Frank Herbert', 'Dune');
+    const first = join(book, 'CD1', '01.mp3');
+    const second = join(book, 'CD2', '01.mp3');
+    const added = join(book, 'CD10', '01.mp3');
+    held = [
+      { path: first, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD1') },
+      { path: second, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD2') },
+    ];
+
+    await scan([added, second, first]);
+
+    expect(regroup.mock.calls.map(([, move]) => move.path)).toEqual([first, second]);
+    expect(chapters.map((chapter) => chapter.number)).toEqual([1001, 2001, 10_001]);
+  });
+
   it('leaves a file alone that is already in the book it belongs to', async () => {
     const path = join(where, 'Frank Herbert', 'Dune', 'CD1', '01.mp3');
     held = [

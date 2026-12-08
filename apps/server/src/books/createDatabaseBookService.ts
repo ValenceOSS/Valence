@@ -27,8 +27,8 @@ import {
   isNull,
   lt,
   max,
+  ne,
   notExists,
-  notInArray,
   or,
   sql,
 } from 'drizzle-orm';
@@ -620,6 +620,10 @@ const createDatabaseBookService = (
 
         if (target === undefined) {
           await moving.update(book).set({ path: to }).where(eq(book.id, source.id));
+          await moving
+            .update(bookChapter)
+            .set({ modifiedAtMs: 0 })
+            .where(and(eq(bookChapter.bookId, source.id), ne(bookChapter.path, path)));
 
           return;
         }
@@ -631,11 +635,33 @@ const createDatabaseBookService = (
           .limit(1);
 
         if (chapter !== undefined) {
-          const heard = await moving
-            .select({ profileId: listeningProgress.profileId })
+          const places = await moving
+            .select({
+              id: listeningProgress.id,
+              profileId: listeningProgress.profileId,
+              updatedAt: listeningProgress.updatedAt,
+            })
             .from(listeningProgress)
-            .where(eq(listeningProgress.bookId, target.id));
-
+            .where(eq(listeningProgress.chapterId, chapter.id));
+          const held =
+            places.length === 0
+              ? []
+              : await moving
+                  .select({
+                    id: listeningProgress.id,
+                    profileId: listeningProgress.profileId,
+                    updatedAt: listeningProgress.updatedAt,
+                  })
+                  .from(listeningProgress)
+                  .where(
+                    and(
+                      eq(listeningProgress.bookId, target.id),
+                      inArray(
+                        listeningProgress.profileId,
+                        places.map((place) => place.profileId),
+                      ),
+                    ),
+                  );
           await moving
             .update(bookChapter)
             .set({ bookId: target.id })
@@ -648,20 +674,23 @@ const createDatabaseBookService = (
             .update(readingBookmark)
             .set({ bookId: target.id })
             .where(eq(readingBookmark.chapterId, chapter.id));
-          await moving
-            .update(listeningProgress)
-            .set({ bookId: target.id })
-            .where(
-              and(
-                eq(listeningProgress.chapterId, chapter.id),
-                heard.length === 0
-                  ? undefined
-                  : notInArray(
-                      listeningProgress.profileId,
-                      heard.map((row) => row.profileId),
-                    ),
-              ),
-            );
+
+          for (const place of places) {
+            const there = held.find((one) => one.profileId === place.profileId);
+
+            if (there !== undefined && there.updatedAt >= place.updatedAt) {
+              continue;
+            }
+
+            if (there !== undefined) {
+              await moving.delete(listeningProgress).where(eq(listeningProgress.id, there.id));
+            }
+
+            await moving
+              .update(listeningProgress)
+              .set({ bookId: target.id })
+              .where(eq(listeningProgress.id, place.id));
+          }
         }
 
         const [left] = await moving
