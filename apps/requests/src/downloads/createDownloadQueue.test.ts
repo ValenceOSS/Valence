@@ -326,6 +326,31 @@ describe('createDownloadQueue', () => {
       });
     });
 
+    it('goes by what the client says for itself over the default', async () => {
+      const kept = aSortingAdapter([{ index: 0, name: 'Dune.rar' }]);
+      const keeping = aQueue({
+        clients: [{ ...QBITTORRENT, giveUpRules: { refusesUnknownFiles: false } }],
+        sent: [aSentDownload()],
+        adapter: kept,
+      });
+
+      await keeping.queue.check();
+
+      expect(kept.remove).not.toHaveBeenCalled();
+
+      const thrown = aSortingAdapter([{ index: 0, name: 'Dune.rar' }]);
+      const throwing = aQueue({
+        clients: [{ ...QBITTORRENT, giveUpRules: { refusesUnknownFiles: true } }],
+        sent: [aSentDownload()],
+        adapter: thrown,
+        refusesUnknownFiles: () => Promise.resolve(false),
+      });
+
+      await throwing.queue.check();
+
+      expect(thrown.remove).toHaveBeenCalled();
+    });
+
     it('waits for a magnet link to say what it holds, and leaves usenet be', async () => {
       const waiting = aSortingAdapter(null);
       const magnet = aQueue({ sent: [aSentDownload()], adapter: waiting });

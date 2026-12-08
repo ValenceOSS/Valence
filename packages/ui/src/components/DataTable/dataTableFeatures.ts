@@ -13,6 +13,7 @@ import {
 
 type DataTableColumnMeta = {
   filterOptions?: readonly { id: string; label: string }[];
+  filterLabel?: string;
   shrinks?: boolean;
   hasLineBefore?: boolean;
   info?: ReactNode;

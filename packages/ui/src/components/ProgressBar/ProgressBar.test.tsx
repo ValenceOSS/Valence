@@ -81,6 +81,17 @@ describe('ProgressBar', () => {
     expect(screen.getByRole('progressbar')).not.toHaveClass('h-1.5');
   });
 
+  it('fills in the colour it is given, and the primary colour otherwise', () => {
+    const { rerender } = render(<ProgressBar label="Updating" value={50} />);
+
+    expect(screen.getByRole('progressbar').firstElementChild).toHaveClass('bg-primary');
+
+    rerender(<ProgressBar label="Updating" value={50} tone="danger" />);
+
+    expect(screen.getByRole('progressbar').firstElementChild).toHaveClass('bg-danger');
+    expect(screen.getByRole('progressbar').firstElementChild).not.toHaveClass('bg-primary');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(ProgressBar.displayName).toBe('ProgressBar');
   });

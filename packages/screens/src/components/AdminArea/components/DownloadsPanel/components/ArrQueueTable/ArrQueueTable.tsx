@@ -52,6 +52,7 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
       {
         id: 'progress',
         header: say('common.progress'),
+        meta: { width: 'w-px' },
         accessorFn: (item) => item.progress,
         cell: ({ row }) => {
           const { sizeBytes, leftBytes } = row.original;

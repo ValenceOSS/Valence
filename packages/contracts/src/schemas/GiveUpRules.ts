@@ -9,6 +9,10 @@ const GiveUpRulesSchema = z.object({
 
 type GiveUpRules = z.infer<typeof GiveUpRulesSchema>;
 
+const ClientGiveUpRulesSchema = GiveUpRulesSchema.partial();
+
+type ClientGiveUpRules = z.infer<typeof ClientGiveUpRulesSchema>;
+
 const GIVE_UP_DEFAULTS: GiveUpRules = {
   metadataMinutes: 60,
   stalledHours: 6,
@@ -16,6 +20,6 @@ const GIVE_UP_DEFAULTS: GiveUpRules = {
   refusesUnknownFiles: true,
 };
 
-export type { GiveUpRules };
+export type { ClientGiveUpRules, GiveUpRules };
 
-export { GIVE_UP_DEFAULTS, GiveUpRulesSchema };
+export { ClientGiveUpRulesSchema, GIVE_UP_DEFAULTS, GiveUpRulesSchema };

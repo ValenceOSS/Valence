@@ -1,3 +1,4 @@
+import { StateWithReason } from '@ValenceScreens/components/AdminArea/components/StateWithReason/StateWithReason';
 import { rowActionsColumn } from '@ValenceUI/DataTable/rowActionsColumn';
 import { INDEXER_PRIVACY_LOOKS } from '@ValenceScreens/admin/INDEXER_PRIVACY_LOOKS';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
@@ -32,7 +33,6 @@ import { importArrIndexers } from '@ValenceClient/requests/fetchArrApps';
 import { PanelCard } from '@ValenceUI/PanelCard';
 import { IndexerDialog } from '@ValenceScreens/components/AdminArea/components/IndexerDialog/IndexerDialog';
 import { IndexerCatalogueDialog } from '@ValenceScreens/components/AdminArea/components/IndexerCatalogueDialog/IndexerCatalogueDialog';
-import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
 import type { IndexerStart } from '@ValenceScreens/components/AdminArea/IndexerStart';
 import { describeIndexerSearches } from './describeIndexerSearches';
 import { describeIndexerState } from './describeIndexerState';
@@ -290,17 +290,7 @@ const IndexersPanel = () => {
               {say('screens.adminArea.indexersPanel.testing')}
             </Badge>
           ) : (
-            <span className="flex min-w-0 flex-col items-start gap-1">
-              <Badge size="sm" tone={state.tone}>
-                {state.label}
-              </Badge>
-
-              {state.detail === null ? null : (
-                <span className="text-xs text-text-muted">{state.detail}</span>
-              )}
-
-              <HowToFix href={state.help} />
-            </span>
+            <StateWithReason state={state} />
           );
         },
       },

@@ -86,6 +86,7 @@ const CLIENT: DownloadClient = {
   },
   priority: 25,
   isEnabled: true,
+  giveUpRules: {},
   createdAt: '2026-09-19T00:00:00.000Z',
   updatedAt: '2026-09-19T00:00:00.000Z',
 };
@@ -479,11 +480,11 @@ describe('DownloadsPanel', () => {
       await screen.findByRole('heading', { name: 'Add a download client' }),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+    await user.click(screen.getByRole('button', { name: 'Close' }));
     await user.click(screen.getByRole('tab', { name: 'Clients' }));
     await choose(user, 'qBittorrent', /Change/);
 
-    expect(await screen.findByText('Change qBittorrent')).toBeInTheDocument();
+    expect(await screen.findByText('Edit qBittorrent')).toBeInTheDocument();
   });
 
   it('says it could not read the queue or the clients, and tries again', async () => {

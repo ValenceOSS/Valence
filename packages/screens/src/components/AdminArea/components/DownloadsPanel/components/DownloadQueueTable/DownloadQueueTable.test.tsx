@@ -77,7 +77,8 @@ describe('DownloadQueueTable', () => {
     expect(row.getAllByRole('status', { name: 'In progress' })).toHaveLength(1);
     expect(row.getByText('Downloading')).toBeInTheDocument();
     expect(row.getByText('45%')).toBeInTheDocument();
-    expect(row.getByText('2.0 GB').parentElement).toHaveTextContent('2.0 GB of 4.0 GB');
+    expect(rowOf('Dune')).toHaveTextContent('2.0 GB of 4.0 GB');
+    expect(row.getByText('2.0 GB').closest('.text-text')).not.toBeNull();
     expect(row.getByText(/1\.0 MB/)).toBeInTheDocument();
     expect(rowOf('Dune')).toHaveTextContent('12 min left');
     expect(row.getByText('9 seeding')).toBeInTheDocument();
@@ -271,6 +272,46 @@ describe('DownloadQueueTable', () => {
     await userEvent.click(screen.getByRole('checkbox', { name: 'Select every download' }));
 
     expect(onChosenChange).toHaveBeenLastCalledWith(new Set([heat.id]));
+  });
+
+  it('starts each download with the type of library it is for, which the list filters by', async () => {
+    show([
+      aDownload(),
+      aDownload({
+        id: '0f8fad5b-d9cb-469f-a165-70867728950f',
+        title: 'Blue',
+        libraryKind: 'music',
+      }),
+    ]);
+
+    expect(within(rowOf('Dune')).getByText('Films')).toHaveClass('sr-only');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Filter by type' }));
+    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'Music' }));
+
+    expect(screen.queryByText('Dune')).not.toBeInTheDocument();
+    expect(screen.getByText('Blue')).toBeInTheDocument();
+  });
+
+  it('keeps why a download failed a press away, rather than across the row', async () => {
+    show([aDownload({ state: 'failed', problem: sayVerbatim('It is no longer in qBittorrent') })]);
+
+    expect(screen.queryByText('It is no longer in qBittorrent')).not.toBeInTheDocument();
+
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'It is no longer in qBittorrent' }));
+
+    expect(await screen.findAllByText('It is no longer in qBittorrent')).not.toHaveLength(0);
+  });
+
+  it('shows how fast a download goes each way in one column', () => {
+    show([aDownload({ downloadBytesPerSecond: 1_048_576, uploadBytesPerSecond: 1024 })]);
+
+    const dune = within(rowOf('Dune'));
+
+    expect(dune.getByText('↓ 1.0 MB/s')).toBeInTheDocument();
+    expect(dune.getByText('↑ 1.0 KB/s')).toBeInTheDocument();
   });
 
   it('offers no ticks where nothing can be chosen', () => {

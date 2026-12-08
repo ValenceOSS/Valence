@@ -16,6 +16,7 @@ import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
 import { blockHasLapsed } from '@ValenceRequests/mediaRequests/blockHasLapsed';
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
 import { GIVE_UP_DEFAULTS } from '@ValenceContracts/schemas/GiveUpRules';
+import { rulesOfClient } from '@ValenceRequests/downloads/rulesOfClient';
 import { QualityProfileDraftSchema } from '@ValenceContracts/schemas/QualityProfile';
 import { fileAlbum } from '@ValenceRequests/mediaRequests/fileAlbum';
 import { measureListening } from '@ValenceRequests/mediaRequests/measureListening';
@@ -399,7 +400,8 @@ const groupedByDownload = (
  * @param missingEveryMs - How often to search for everything missing.
  * @param firstMissingAfterMs - How long after starting to search for everything missing first.
  * @param feedsEveryMs - How often to read the indexers' newest releases.
- * @param giveUpRules - When a download is given up on and the next best release tried.
+ * @param giveUpRules - When a download is given up on and the next best release tried, for a
+ *   client that does not say for itself.
  * @param settlesForMs - How long a download runs before it is judged on how fast it is going.
  * @param print - Where to write what happened.
  * @param handOff - What follows the requests handed to connected apps, run with every round.
@@ -1169,7 +1171,10 @@ const createRequestWorker = ({
         };
 
   const follow = async ({ request, items: all }: Found) => {
-    const rules = await giveUpRules();
+    const defaults = await giveUpRules();
+    const ownRules = new Map(
+      (await clients.records()).map((client) => [client.id, client.giveUpRules]),
+    );
     const within = (count: number | null, unitMs: number) =>
       count === null ? null : count * unitMs;
 
@@ -1202,6 +1207,7 @@ const createRequestWorker = ({
         continue;
       }
 
+      const rules = rulesOfClient(defaults, ownRules.get(download.clientId));
       const judged = judgeDownload(download, now(), {
         metadataForMs: within(rules.metadataMinutes, MINUTE_MS),
         stalledForMs: within(rules.stalledHours, HOUR_MS),

@@ -20570,6 +20570,36 @@
     "context": "The description under the setting for what happens once every graphics card is full, in the admin area's settings."
   },
   {
+    "handler": "screens.adminArea.downloadClientDialog.aboutDirect",
+    "text": "Files fetched straight from a link by the requests service itself, into a folder you choose.",
+    "context": "One line under a kind of download client in the list shown first when adding a download client in the admin area, saying what it is."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.aboutNzbget",
+    "text": "Usenet downloads, sent to NZBGet with its control username and password.",
+    "context": "One line under a kind of download client in the list shown first when adding a download client in the admin area, saying what it is."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.aboutPluginClient",
+    "text": "From {plugin}. Downloads on the plugin’s own service, then copies the finished files to Valence.",
+    "context": "One line under a kind of download client in the list shown first when adding a download client in the admin area, saying what it is. {plugin} is the name of the plugin that offers it."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.aboutQbittorrent",
+    "text": "Torrents, sent to qBittorrent’s web interface and filed under a category for each library type.",
+    "context": "One line under a kind of download client in the list shown first when adding a download client in the admin area, saying what it is."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.aboutSabnzbd",
+    "text": "Usenet downloads, sent to SABnzbd with its API key.",
+    "context": "One line under a kind of download client in the list shown first when adding a download client in the admin area, saying what it is."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.aboutTransmission",
+    "text": "Torrents, sent to Transmission’s remote access and labelled for each library type.",
+    "context": "One line under a kind of download client in the list shown first when adding a download client in the admin area, saying what it is."
+  },
+  {
     "handler": "screens.adminArea.downloadClientDialog.addClient",
     "text": "Pridaj klienta",
     "context": "Shown in the download client dialog in the admin area."
@@ -20585,14 +20615,24 @@
     "context": "The label of a text field in the download client dialog in the admin area."
   },
   {
+    "handler": "screens.adminArea.downloadClientDialog.aTorrentWithNothingToImport",
+    "text": "A torrent whose files are nothing a library can take, such as RAR archives or a disc image, found as soon as its file list arrives.",
+    "context": "The description of the rule for torrents holding nothing a library can take, in a download client's own rules in the download client dialog of the admin area."
+  },
+  {
     "handler": "screens.adminArea.downloadClientDialog.aWhatIsKeptTypeA",
     "text": "Uložené: {what}. Zadaj nové na nahradenie, alebo nechaj prázdne na zachovanie.",
     "context": "Shown in the download client dialog in the admin area. {what} is filled in by the app."
   },
   {
-    "handler": "screens.adminArea.downloadClientDialog.chooseAPlugin",
-    "text": "Vyber doplnok",
-    "context": "The placeholder of the plugin picker when adding a download client a plugin provides, in the download client dialog of the admin area."
+    "handler": "screens.adminArea.downloadClientDialog.defaultValue",
+    "text": "Default ({value})",
+    "context": "The choice of a rule in a download client's own rules that follows the Rules page, in the download client dialog of the admin area. {value} is what the Rules page says, such as An hour."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.eachRuleFollowsTheRulesPage",
+    "text": "Each rule follows the Rules page on the downloads page until you change it here.",
+    "context": "Shown at the top of the Rules tab of the download client dialog in the admin area."
   },
   {
     "handler": "screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion",
@@ -20605,11 +20645,6 @@
     "context": "Shown in the download client dialog after testing it, where it reported no version."
   },
   {
-    "handler": "screens.adminArea.downloadClientDialog.itDownloadsOnThePluginsService",
-    "text": "Sťahuje sa cez vlastnú službu doplnku a potom sa hotové súbory skopírujú do priečinka sťahovaní nižšie.",
-    "context": "The description of the plugin picker when adding a download client a plugin provides, in the download client dialog of the admin area."
-  },
-  {
     "handler": "screens.adminArea.downloadClientDialog.labels",
     "text": "Štítky",
     "context": "Shown in the download client dialog in the admin area."
@@ -20620,9 +20655,19 @@
     "context": "Shown in the download client dialog in the admin area. {what} is filled in by the app."
   },
   {
+    "handler": "screens.adminArea.downloadClientDialog.letItDownload",
+    "text": "Let it download",
+    "context": "The choice, for a torrent holding nothing a library can take, of letting it download anyway, in a download client's own rules in the download client dialog of the admin area."
+  },
+  {
     "handler": "screens.adminArea.downloadClientDialog.noPluginThatIsOnOffers",
     "text": "Doplnok, ktorý tohto klienta ponúka, je vypnutý alebo odstránený. Zapni ho, ak chceš tohto klienta zmeniť.",
     "context": "Shown under the plugin picker when changing a download client whose plugin is turned off or was removed, in the download client dialog of the admin area."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.onlyATorrentCanStall",
+    "text": "Only a torrent can be missing metadata, stall or hold nothing to import, so this client is only given up on for being too slow.",
+    "context": "Shown on the Rules tab of the download client dialog in the admin area, for a client that downloads anything but torrents."
   },
   {
     "handler": "screens.adminArea.downloadClientDialog.onlyWhereTheClientAndValence",
@@ -20630,14 +20675,9 @@
     "context": "The description of a form field in the download client dialog in the admin area."
   },
   {
-    "handler": "screens.adminArea.downloadClientDialog.pluginClient",
-    "text": "Klient doplnku",
-    "context": "The label of the picker of which plugin's download client to add, once Plugin is chosen as the kind of client, in the download client dialog of the admin area."
-  },
-  {
-    "handler": "screens.adminArea.downloadClientDialog.sendReleasesToThisClient",
-    "text": "Posielaj vydania tomuto klientovi",
-    "context": "The label of a switch in the download client dialog in the admin area."
+    "handler": "screens.adminArea.downloadClientDialog.theFolderEachLibraryTypeGoesInto",
+    "text": "The folder inside the download folder that each library type’s downloads go into. Valence only tracks downloads in these folders.",
+    "context": "Shown above the folder for each library type, for a download client that keeps its files on the machine running Valence, in the download client dialog of the admin area."
   },
   {
     "handler": "screens.adminArea.downloadClientDialog.theLabelValencePutsOnWhat",
@@ -20658,6 +20698,16 @@
     "handler": "screens.adminArea.downloadClientDialog.valueItIsUnderConfigGeneral",
     "text": "{value} Nájdeš to v Config → General.",
     "context": "The description of a text field in the download client dialog in the admin area. {value} is filled in by the app."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.whatToAdd",
+    "text": "Which kind of download client to add",
+    "context": "Read aloud by screen readers as the name of the list of kinds of download client, shown first when adding one in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.whereAPluginsDownloadsAreCopied",
+    "text": "Where the finished files are copied once the plugin’s service has them. Valence moves each download from here into its library.",
+    "context": "The explanation of the download folder of a download client a plugin offers, in the download client dialog of the admin area."
   },
   {
     "handler": "screens.adminArea.downloadClientDialog.whereItSavesDownloads",
@@ -33830,6 +33880,11 @@
     "context": "Shown in the download clients table in the downloads panel."
   },
   {
+    "handler": "screens.downloadsPanel.downloadClientsTable.testName",
+    "text": "Test {name}",
+    "context": "Read aloud by screen readers as the name of the Test button on a download client's row in the admin area's list of download clients. {name} is the client's name."
+  },
+  {
     "handler": "screens.downloadsPanel.downloadQueueTable.againBesideWhatWasFiledBefore",
     "text": "Znovu, vedľa toho, čo bolo importované skôr.",
     "context": "Shown in the download queue table in the downloads panel."
@@ -33845,14 +33900,14 @@
     "context": "How much of a download has arrived, in the downloads table. {done} is the amount arrived and {size} the whole size, such as 2.1 GB of 4.6 GB."
   },
   {
-    "handler": "screens.downloadsPanel.downloadQueueTable.downloadSpeed",
-    "text": "Rýchlosť sťahovania",
-    "context": "A column heading in the admin downloads queue: how fast each download is arriving."
-  },
-  {
     "handler": "screens.downloadsPanel.downloadQueueTable.fileIntoName",
     "text": "Importovať do {name}",
     "context": "The label in the download queue table in the downloads panel. {name} is filled in by the app."
+  },
+  {
+    "handler": "screens.downloadsPanel.downloadQueueTable.filterByType",
+    "text": "Filter by type",
+    "context": "Read aloud by screen readers as the name of the filter on the Release column of the download queue in the admin area, which keeps only downloads for one type of library, such as Films."
   },
   {
     "handler": "screens.downloadsPanel.downloadQueueTable.finishes",
@@ -33880,19 +33935,14 @@
     "context": "A state of a download, in the filter on the state column of the admin area’s download queue."
   },
   {
-    "handler": "screens.downloadsPanel.downloadQueueTable.uploadSpeed",
-    "text": "Rýchlosť odosielania",
-    "context": "A column heading in the admin downloads queue: how fast each download is being sent to others."
-  },
-  {
     "handler": "screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat",
     "text": "Magnetový odkaz, ktorý nikdy nezíska zoznam súborov, zvyčajne preto, že nie sú žiadni seederi.",
     "context": "The description of a wait row in the give up rules list in the downloads panel."
   },
   {
-    "handler": "screens.downloadsPanel.giveUpRulesList.aTorrentHoldingNothingValenceCould",
-    "text": "Torrent bez súborov, ktoré Valence dokáže importovať do knižnice.",
-    "context": "The description of a setting row in the give up rules list in the downloads panel."
+    "handler": "screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes",
+    "text": "A torrent whose files are nothing a library can take, such as RAR archives or a disc image. When this is on, Valence removes it as soon as its file list arrives and tries the next release.",
+    "context": "The description of the rule for torrents holding nothing a library can take, on the Rules tab of the downloads page in the admin area."
   },
   {
     "handler": "screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged",
@@ -33900,9 +33950,9 @@
     "context": "The description of a wait row in the give up rules list in the downloads panel."
   },
   {
-    "handler": "screens.downloadsPanel.giveUpRulesList.giveUpOnUnrecognisedFiles",
-    "text": "Vzdať sa nerozpoznaných súborov",
-    "context": "The label of a switch in the give up rules list in the downloads panel."
+    "handler": "screens.downloadsPanel.giveUpRulesList.everyClientFollowsTheseRules",
+    "text": "Every download client follows these rules unless it changes them in its own settings.",
+    "context": "Shown above the rules for when a download is given up on, on the Rules tab of the downloads page in the admin area."
   },
   {
     "handler": "screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending",
@@ -33915,18 +33965,23 @@
     "context": "Shown in the give up rules list in the downloads panel."
   },
   {
+    "handler": "screens.downloadsPanel.giveUpRulesList.nothingToImport",
+    "text": "Nothing to import",
+    "context": "The name of the rule for torrents holding nothing a library can take, on the Rules tab of the downloads page in the admin area, and in a download client's own rules."
+  },
+  {
     "handler": "screens.downloadsPanel.giveUpRulesList.readingWhenDownloadsAreGivenUp",
     "text": "Načítavajú sa pravidlá zlyhania sťahovania",
     "context": "The label of a spinner in the give up rules list in the downloads panel."
   },
   {
-    "handler": "screens.downloadsPanel.giveUpRulesList.tooSlow",
-    "text": "Príliš pomalé",
-    "context": "Shown in the give up rules list in the downloads panel."
+    "handler": "screens.downloadsPanel.giveUpRulesList.removeTorrentsWithNothingToImport",
+    "text": "Remove torrents with nothing to import",
+    "context": "Read aloud by screen readers as the name of the switch for the rule for torrents holding nothing a library can take, on the Rules tab of the downloads page in the admin area."
   },
   {
-    "handler": "screens.downloadsPanel.giveUpRulesList.unrecognisedFiles",
-    "text": "Nerozpoznané súbory",
+    "handler": "screens.downloadsPanel.giveUpRulesList.tooSlow",
+    "text": "Príliš pomalé",
     "context": "Shown in the give up rules list in the downloads panel."
   },
   {

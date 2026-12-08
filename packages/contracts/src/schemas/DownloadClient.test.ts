@@ -31,6 +31,7 @@ describe('DownloadClientDraftSchema', () => {
       localPath: '',
       priority: 25,
       isEnabled: true,
+      giveUpRules: {},
     });
   });
 

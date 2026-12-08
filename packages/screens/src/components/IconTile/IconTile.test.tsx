@@ -18,6 +18,15 @@ describe('IconTile', () => {
     expect(container.firstElementChild).toHaveClass('text-text-muted');
   });
 
+  it('shows a mark of its own in place of an icon, in its colour', () => {
+    const { container } = render(<IconTile of="qbittorrent" colour="rgb(10, 20, 30)" />);
+    const tile = container.firstElementChild;
+
+    expect(tile).toHaveStyle({ color: 'rgb(10, 20, 30)' });
+    expect(tile?.querySelector('svg')).toBeNull();
+    expect(tile?.querySelector('span')?.style.maskImage).toContain('qbittorrent');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(IconTile.displayName).toBe('IconTile');
   });

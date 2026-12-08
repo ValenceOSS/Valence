@@ -23,6 +23,7 @@ const QBITTORRENT: DownloadClientRecord = {
   localPath: '',
   priority: 25,
   isEnabled: true,
+  giveUpRules: {},
   createdAt: '2026-09-18T00:00:00.000Z',
   updatedAt: '2026-09-18T00:00:00.000Z',
 };
@@ -86,6 +87,7 @@ describe('createDownloadClientService', () => {
       localPath: '',
       priority: 25,
       isEnabled: true,
+      giveUpRules: {},
       createdAt: QBITTORRENT.createdAt,
       updatedAt: QBITTORRENT.updatedAt,
     });

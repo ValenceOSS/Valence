@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { DownloadClientDialog } from './DownloadClientDialog';
+import { GIVE_UP_DEFAULTS } from '@ValenceContracts/schemas/GiveUpRules';
 import type { DownloadClient } from '@ValenceContracts/schemas/DownloadClient';
 import type * as Clients from '@ValenceClient/requests/fetchDownloadClients';
 import { somePluginContributions } from '@ValenceClient/testing/somePluginContributions';
@@ -15,6 +16,13 @@ const tryDownloadClient = vi.fn<typeof Clients.tryDownloadClient>();
 const fetchPluginContributions = vi.hoisted(() => vi.fn());
 
 vi.mock('@ValenceClient/plugins/fetchPluginContributions', () => ({ fetchPluginContributions }));
+
+const fetchGiveUpRules = vi.hoisted(() => vi.fn());
+
+vi.mock('@ValenceClient/requests/fetchGiveUpRules', () => ({
+  fetchGiveUpRules,
+  changeGiveUpRules: vi.fn(),
+}));
 
 vi.mock('@ValenceClient/requests/fetchDownloadClients', () => ({
   addDownloadClient: (...given: Parameters<typeof Clients.addDownloadClient>) =>
@@ -44,11 +52,13 @@ const KEPT: DownloadClient = {
   },
   priority: 25,
   isEnabled: true,
+  giveUpRules: {},
   createdAt: '2026-09-19T00:00:00.000Z',
   updatedAt: '2026-09-19T00:00:00.000Z',
 };
 
 beforeEach(() => {
+  fetchGiveUpRules.mockReset().mockResolvedValue(GIVE_UP_DEFAULTS);
   fetchPluginContributions.mockReset().mockResolvedValue(somePluginContributions());
   addDownloadClient.mockReset().mockResolvedValue({ value: KEPT, refusal: null });
   changeDownloadClient.mockReset().mockResolvedValue({ value: KEPT, refusal: null });
@@ -69,22 +79,51 @@ const open = (client: DownloadClient | null = null) => {
 };
 
 /**
+ * Chooses which kind of client to add, from the list the dialog opens on.
+ */
+const choose = async (user: ReturnType<typeof userEvent.setup>, kind: string) => {
+  await user.click(await screen.findByRole('button', { name: kind }));
+};
+
+/**
  * Fills in where a new client is.
  */
 const fillIn = async (user: ReturnType<typeof userEvent.setup>) => {
-  await user.clear(screen.getByRole('textbox', { name: /Address/ }));
-  await user.type(screen.getByRole('textbox', { name: /Address/ }), 'http://localhost:18080');
+  await user.clear(screen.getByRole('textbox', { name: 'Address' }));
+  await user.type(screen.getByRole('textbox', { name: 'Address' }), 'http://localhost:18080');
+};
+
+/**
+ * Turns to one of the dialog's tabs.
+ */
+const turnTo = async (user: ReturnType<typeof userEvent.setup>, tab: string) => {
+  await user.click(screen.getByRole('tab', { name: tab }));
 };
 
 describe('DownloadClientDialog', () => {
+  it('asks which kind of client to add before anything else', async () => {
+    open();
+
+    for (const kind of ['qBittorrent', 'Transmission', 'SABnzbd', 'NZBGet', 'Direct downloads']) {
+      expect(await screen.findByRole('button', { name: kind })).toBeInTheDocument();
+    }
+    expect(screen.getByRole('heading', { name: 'Add a download client' })).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: 'Address' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add client' })).not.toBeInTheDocument();
+  });
+
   it('adds a qBittorrent client, named for what it is, with its login', async () => {
     const user = userEvent.setup({ delay: null });
     const { onSaved, onClose } = open();
 
-    await user.click(screen.getByRole('button', { name: 'qBittorrent' }));
+    await choose(user, 'qBittorrent');
+
+    expect(screen.getByRole('heading', { name: 'Add qBittorrent' })).toBeInTheDocument();
+
     await fillIn(user);
-    await user.type(screen.getByRole('textbox', { name: /Username/ }), 'admin');
-    await user.type(screen.getByLabelText(/Password/), 'secret');
+    await user.type(screen.getByRole('textbox', { name: 'Username' }), 'admin');
+    await user.type(screen.getByLabelText('Password'), 'secret');
+    await turnTo(user, 'Downloads');
     await user.type(screen.getByRole('textbox', { name: 'Path in the client' }), '/downloads');
     await user.type(
       screen.getByRole('textbox', { name: 'Path in Valence' }),
@@ -114,21 +153,87 @@ describe('DownloadClientDialog', () => {
       localPath: '/Users/marques/Downloads/Valence',
       priority: 25,
       isEnabled: true,
+      giveUpRules: {},
     });
   });
 
-  it('opens empty to add another, not on the one last added', async () => {
+  it('asks SABnzbd for its API key instead of a login', async () => {
+    const user = userEvent.setup({ delay: null });
+
+    open();
+
+    await choose(user, 'SABnzbd');
+
+    expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('SABnzbd');
+    expect(screen.getByRole('textbox', { name: 'Address' })).toHaveValue('http://sabnzbd:8080');
+    expect(screen.getByLabelText('API key')).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: 'Username' })).not.toBeInTheDocument();
+  });
+
+  it('calls Transmission’s categories labels', async () => {
+    const user = userEvent.setup({ delay: null });
+
+    open();
+
+    await choose(user, 'Transmission');
+    await turnTo(user, 'Labels');
+
+    expect(
+      screen.getByText(/label Valence adds to downloads for each library type/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Series' })).toHaveValue('valence-series');
+  });
+
+  it('asks direct downloads only for the folder it saves into', async () => {
+    const user = userEvent.setup({ delay: null });
+
+    open();
+
+    await choose(user, 'Direct downloads');
+
+    expect(screen.queryByRole('textbox', { name: 'Address' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: 'Username' })).not.toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Folders' })).toBeInTheDocument();
+
+    await user.type(screen.getByRole('textbox', { name: 'Download folder' }), '/downloads');
+    await user.click(screen.getByRole('button', { name: 'Add client' }));
+
+    await waitFor(() => {
+      expect(addDownloadClient).toHaveBeenCalledWith(
+        expect.objectContaining({ kind: 'direct', url: '', localPath: '/downloads' }),
+      );
+    });
+  });
+
+  it('goes back to the choice, keeping a name somebody typed', async () => {
+    const user = userEvent.setup({ delay: null });
+
+    open();
+
+    await choose(user, 'qBittorrent');
+    await user.clear(screen.getByRole('textbox', { name: 'Name' }));
+    await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Seedbox');
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+    await choose(user, 'NZBGet');
+
+    expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('Seedbox');
+    expect(screen.getByRole('textbox', { name: 'Address' })).toHaveValue('http://nzbget:6789');
+  });
+
+  it('opens on the choice to add another, not on the one last added', async () => {
     const user = userEvent.setup({ delay: null });
     const handlers = { onClose: vi.fn(), onSaved: vi.fn() };
     const { rerender } = renderInAnAddress(
       <DownloadClientDialog isOpen client={null} {...handlers} />,
     );
 
-    await user.type(screen.getByRole('textbox', { name: /Username/ }), 'admin');
+    await choose(user, 'qBittorrent');
+    await user.type(screen.getByRole('textbox', { name: 'Username' }), 'admin');
     rerender(<DownloadClientDialog isOpen={false} client={null} {...handlers} />);
     rerender(<DownloadClientDialog isOpen client={null} {...handlers} />);
+    await choose(user, 'qBittorrent');
 
-    expect(await screen.findByRole('textbox', { name: /Username/ })).toHaveValue('');
+    expect(await screen.findByRole('textbox', { name: 'Username' })).toHaveValue('');
   });
 
   it('says nothing of a test left running when it was closed, once it opens again', async () => {
@@ -146,11 +251,12 @@ describe('DownloadClientDialog', () => {
       <DownloadClientDialog isOpen client={null} {...handlers} />,
     );
 
-    await user.click(screen.getByRole('button', { name: 'qBittorrent' }));
+    await choose(user, 'qBittorrent');
     await fillIn(user);
     await user.click(screen.getByRole('button', { name: 'Test' }));
     rerender(<DownloadClientDialog isOpen={false} client={null} {...handlers} />);
     rerender(<DownloadClientDialog isOpen client={null} {...handlers} />);
+    await choose(user, 'qBittorrent');
 
     answer({
       value: { isWorking: true, problem: null, problemCode: null, version: 'v5.0.1' },
@@ -163,47 +269,12 @@ describe('DownloadClientDialog', () => {
     expect(screen.queryByText('Connected. The client is running v5.0.1.')).toBeNull();
   });
 
-  it('asks SABnzbd for its API key instead of a login', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    open();
-
-    await user.click(screen.getByRole('button', { name: 'SABnzbd' }));
-
-    expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('SABnzbd');
-    expect(screen.getByRole('textbox', { name: /Address/ })).toHaveValue('http://sabnzbd:8080');
-    expect(screen.getByLabelText(/API key/)).toBeInTheDocument();
-    expect(screen.queryByRole('textbox', { name: /Username/ })).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Transmission' }));
-
-    expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('Transmission');
-    expect(
-      screen.getByText(/label Valence adds to downloads for each library type/),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'Series' })).toHaveValue('valence-series');
-  });
-
-  it('keeps a name somebody typed when the kind changes', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    open();
-
-    await user.clear(screen.getByRole('textbox', { name: 'Name' }));
-    await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Seedbox');
-    await fillIn(user);
-    await user.click(screen.getByRole('button', { name: 'NZBGet' }));
-
-    expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('Seedbox');
-    expect(screen.getByRole('textbox', { name: /Address/ })).toHaveValue('http://localhost:18080');
-  });
-
   it('shows a tick once it answered', async () => {
     const user = userEvent.setup({ delay: null });
 
     open();
 
-    await user.click(screen.getByRole('button', { name: 'qBittorrent' }));
+    await choose(user, 'qBittorrent');
     await fillIn(user);
     await user.click(screen.getByRole('button', { name: 'Test' }));
 
@@ -228,7 +299,7 @@ describe('DownloadClientDialog', () => {
 
     open();
 
-    await user.click(screen.getByRole('button', { name: 'qBittorrent' }));
+    await choose(user, 'qBittorrent');
     await fillIn(user);
     await user.click(screen.getByRole('button', { name: 'Test' }));
 
@@ -255,7 +326,7 @@ describe('DownloadClientDialog', () => {
 
     open();
 
-    await user.click(screen.getByRole('button', { name: 'qBittorrent' }));
+    await choose(user, 'qBittorrent');
     await fillIn(user);
     await user.click(screen.getByRole('button', { name: 'Test' }));
 
@@ -275,10 +346,11 @@ describe('DownloadClientDialog', () => {
 
     open();
 
-    await user.click(screen.getByRole('button', { name: 'qBittorrent' }));
+    await choose(user, 'qBittorrent');
     await fillIn(user);
     await user.click(screen.getByRole('button', { name: 'Test' }));
     await screen.findByText(/^Connected/);
+    await turnTo(user, 'Categories');
     await user.type(screen.getByRole('textbox', { name: 'Books' }), 's');
 
     expect(screen.getByRole('button', { name: 'Test' }).querySelector('.text-success')).toBeNull();
@@ -289,15 +361,35 @@ describe('DownloadClientDialog', () => {
 
     open();
 
+    await choose(user, 'qBittorrent');
     await user.clear(screen.getByRole('textbox', { name: 'Name' }));
     await user.click(screen.getByRole('button', { name: 'Test' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Give the client a name.');
-
-    await user.click(screen.getByRole('button', { name: 'Add client' }));
-
+    expect(screen.getByRole('button', { name: 'Add client' })).toBeDisabled();
     expect(tryDownloadClient).not.toHaveBeenCalled();
     expect(addDownloadClient).not.toHaveBeenCalled();
+  });
+
+  it('turns to the tab that says what stops it being tried', async () => {
+    const user = userEvent.setup({ delay: null });
+
+    open();
+
+    await choose(user, 'qBittorrent');
+    await fillIn(user);
+    await turnTo(user, 'Downloads');
+    await user.type(screen.getByRole('textbox', { name: 'Path in the client' }), '/downloads');
+    await turnTo(user, 'Connection');
+    await user.click(screen.getByRole('button', { name: 'Test' }));
+
+    await waitFor(() => {
+      expect(screen.getByRole('tab', { name: 'Downloads' })).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+    });
+    expect(tryDownloadClient).not.toHaveBeenCalled();
   });
 
   it('says why it could not be saved', async () => {
@@ -310,7 +402,7 @@ describe('DownloadClientDialog', () => {
     const user = userEvent.setup({ delay: null });
     const { onSaved } = open();
 
-    await user.click(screen.getByRole('button', { name: 'qBittorrent' }));
+    await choose(user, 'qBittorrent');
     await fillIn(user);
     await user.click(screen.getByRole('button', { name: 'Add client' }));
 
@@ -327,10 +419,13 @@ describe('DownloadClientDialog', () => {
 
     open(KEPT);
 
+    expect(screen.getByRole('heading', { name: 'Edit Seedbox' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'SABnzbd' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Back' })).not.toBeInTheDocument();
     expect(screen.getByText(/A password is saved/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
 
-    await user.click(screen.getByRole('switch', { name: 'Send releases to this client' }));
+    await user.click(screen.getByRole('switch', { name: 'Enabled' }));
     await user.click(screen.getByRole('button', { name: 'Test' }));
 
     await waitFor(() => {
@@ -348,17 +443,6 @@ describe('DownloadClientDialog', () => {
         expect.objectContaining({ name: 'Seedbox', password: '' }),
       );
     });
-  });
-
-  it('sets the login and the downloads under headings of their own', () => {
-    open(KEPT);
-
-    expect(screen.getByRole('region', { name: 'Connection' })).toContainElement(
-      screen.getByLabelText(/Password/),
-    );
-    expect(screen.getByRole('region', { name: 'Downloads' })).toContainElement(
-      screen.getByRole('textbox', { name: 'Films' }),
-    );
   });
 
   it('says a kept SABnzbd has its key', () => {
@@ -386,25 +470,85 @@ describe('DownloadClientDialog', () => {
     expect(DownloadClientDialog.displayName).toBe('DownloadClientDialog');
   });
 
+  it('follows the Rules page until a rule is changed, keeping only what it changes', async () => {
+    fetchGiveUpRules.mockResolvedValue({ ...GIVE_UP_DEFAULTS, stalledHours: 12 });
+
+    const user = userEvent.setup({ delay: null });
+
+    open();
+
+    await choose(user, 'qBittorrent');
+    await fillIn(user);
+    await turnTo(user, 'Rules');
+
+    expect(await screen.findByText('Default (Twelve hours)')).toBeInTheDocument();
+    expect(screen.getByText('Nothing to import')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Too slow/ }));
+    await user.click(await screen.findByRole('menuitemradio', { name: 'Never' }));
+    await user.click(screen.getByRole('button', { name: 'Add client' }));
+
+    await waitFor(() => {
+      expect(addDownloadClient).toHaveBeenCalledWith(
+        expect.objectContaining({ giveUpRules: { slowDays: null } }),
+      );
+    });
+  });
+
+  it('shows a Usenet client only the rule for being too slow', async () => {
+    const user = userEvent.setup({ delay: null });
+
+    open();
+
+    await choose(user, 'SABnzbd');
+    await turnTo(user, 'Rules');
+
+    expect(screen.getByText('Too slow')).toBeInTheDocument();
+    expect(screen.queryByText('Stalled')).not.toBeInTheDocument();
+    expect(screen.queryByText('Nothing to import')).not.toBeInTheDocument();
+    expect(screen.getByText(/so this client only has Too slow/)).toBeInTheDocument();
+  });
+
+  it('drops the torrent rules of a client that turns out to fetch something else', async () => {
+    const user = userEvent.setup({ delay: null });
+
+    open();
+
+    await choose(user, 'qBittorrent');
+    await turnTo(user, 'Rules');
+    await user.click(screen.getByRole('button', { name: /Stalled/ }));
+    await user.click(await screen.findByRole('menuitemradio', { name: 'Never' }));
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+    await choose(user, 'SABnzbd');
+    await user.type(screen.getByLabelText('API key'), 'key');
+    await user.click(screen.getByRole('button', { name: 'Add client' }));
+
+    await waitFor(() => {
+      expect(addDownloadClient).toHaveBeenCalledWith(
+        expect.objectContaining({ kind: 'sabnzbd', giveUpRules: {} }),
+      );
+    });
+  });
+
   describe('a download client a plugin offers', () => {
     const OFFERED = {
       pluginId: 'example-files',
-      pluginName: 'Example files',
+      pluginName: 'Example files plugin',
       clientId: 'files',
       title: 'Example files',
       protocol: 'torrent' as const,
     };
 
-    it('offers no plugin where no plugin offers a client', async () => {
+    it('lists no plugin’s client where no plugin offers one', async () => {
       open();
 
       await waitFor(() => {
         expect(fetchPluginContributions).toHaveBeenCalled();
       });
-      expect(screen.queryByRole('button', { name: 'Plugin' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Example files' })).not.toBeInTheDocument();
     });
 
-    it('adds one with only the plugin and its folder, and no address or login', async () => {
+    it('adds one with only its folder, and no address or login', async () => {
       fetchPluginContributions.mockResolvedValue(
         somePluginContributions({ downloadClients: [OFFERED] }),
       );
@@ -413,14 +557,13 @@ describe('DownloadClientDialog', () => {
 
       open();
 
-      await user.click(await screen.findByRole('button', { name: 'Plugin' }));
+      await choose(user, 'Example files');
 
-      expect(screen.queryByRole('textbox', { name: /Address/ })).not.toBeInTheDocument();
-      expect(screen.queryByRole('textbox', { name: /Username/ })).not.toBeInTheDocument();
+      expect(screen.getByText('Example files plugin')).toBeInTheDocument();
+      expect(screen.queryByRole('textbox', { name: 'Address' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('textbox', { name: 'Username' })).not.toBeInTheDocument();
 
-      await user.click(screen.getByRole('button', { name: 'Plugin client' }));
-      await user.click(await screen.findByRole('menuitemradio', { name: /Example files/ }));
-      await user.type(screen.getByRole('textbox', { name: /Download folder/ }), '/downloads');
+      await user.type(screen.getByRole('textbox', { name: 'Download folder' }), '/downloads');
       await user.click(screen.getByRole('button', { name: 'Add client' }));
 
       await waitFor(() => {

@@ -31,7 +31,9 @@ describe('GiveUpRulesList', () => {
     );
     expect(screen.getByRole('button', { name: /Stalled/ })).toHaveTextContent('Six hours');
     expect(screen.getByRole('button', { name: /Too slow/ })).toHaveTextContent('A week');
-    expect(screen.getByRole('switch', { name: 'Give up on unrecognised files' })).toBeChecked();
+    expect(
+      screen.getByRole('switch', { name: 'Remove torrents with nothing to import' }),
+    ).toBeChecked();
   });
 
   it('saves a rule as soon as it is changed, keeping the others', async () => {
@@ -45,7 +47,9 @@ describe('GiveUpRulesList', () => {
     expect(changeGiveUpRules).toHaveBeenCalledWith({ ...GIVE_UP_DEFAULTS, stalledHours: null });
     expect(screen.getByRole('button', { name: /Stalled/ })).toHaveTextContent('Never');
 
-    await actor.click(screen.getByRole('switch', { name: 'Give up on unrecognised files' }));
+    await actor.click(
+      screen.getByRole('switch', { name: 'Remove torrents with nothing to import' }),
+    );
 
     expect(changeGiveUpRules).toHaveBeenLastCalledWith({
       ...GIVE_UP_DEFAULTS,
@@ -69,7 +73,9 @@ describe('GiveUpRulesList', () => {
 
     await actor.click(await screen.findByRole('button', { name: /Stalled/ }));
     await actor.click(await screen.findByRole('menuitemradio', { name: /Never/ }));
-    await actor.click(screen.getByRole('switch', { name: 'Give up on unrecognised files' }));
+    await actor.click(
+      screen.getByRole('switch', { name: 'Remove torrents with nothing to import' }),
+    );
 
     expect(changeGiveUpRules).toHaveBeenCalledTimes(1);
 
@@ -109,7 +115,9 @@ describe('GiveUpRulesList', () => {
 
     await actor.click(await screen.findByRole('button', { name: /Stalled/ }));
     await actor.click(await screen.findByRole('menuitemradio', { name: /Never/ }));
-    await actor.click(screen.getByRole('switch', { name: 'Give up on unrecognised files' }));
+    await actor.click(
+      screen.getByRole('switch', { name: 'Remove torrents with nothing to import' }),
+    );
 
     fetchGiveUpRules.mockResolvedValue(bothSaved);
     failFirst(new Error('unreadable'));
@@ -129,7 +137,9 @@ describe('GiveUpRulesList', () => {
       changeGiveUpRules.mock.invocationCallOrder[1] ?? Infinity,
     );
     expect(screen.getByRole('button', { name: /Stalled/ })).toHaveTextContent('Never');
-    expect(screen.getByRole('switch', { name: 'Give up on unrecognised files' })).not.toBeChecked();
+    expect(
+      screen.getByRole('switch', { name: 'Remove torrents with nothing to import' }),
+    ).not.toBeChecked();
   });
 
   it('carries on saving after a save that went wrong', async () => {
@@ -145,7 +155,9 @@ describe('GiveUpRulesList', () => {
       expect(fetchGiveUpRules).toHaveBeenCalledTimes(2);
     });
 
-    await actor.click(screen.getByRole('switch', { name: 'Give up on unrecognised files' }));
+    await actor.click(
+      screen.getByRole('switch', { name: 'Remove torrents with nothing to import' }),
+    );
 
     await waitFor(() => {
       expect(changeGiveUpRules).toHaveBeenCalledTimes(2);

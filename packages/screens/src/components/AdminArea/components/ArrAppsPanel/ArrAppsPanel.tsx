@@ -1,3 +1,4 @@
+import { StateWithReason } from '@ValenceScreens/components/AdminArea/components/StateWithReason/StateWithReason';
 import { rowActionsColumn } from '@ValenceUI/DataTable/rowActionsColumn';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
@@ -29,7 +30,6 @@ import {
   testArrApp,
 } from '@ValenceClient/requests/fetchArrApps';
 import { PanelCard } from '@ValenceUI/PanelCard';
-import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
 import { ARR_APP_NAMES } from '@ValenceScreens/components/AdminArea/ARR_APP_NAMES';
 import { ArrAppDialog } from '@ValenceScreens/components/AdminArea/components/ArrAppDialog/ArrAppDialog';
 import { describeArrAppState } from './describeArrAppState';
@@ -165,17 +165,7 @@ const ArrAppsPanel = () => {
           return busyId === row.original.id ? (
             <Spinner size="sm" label={say('common.testingName', { name: row.original.name })} />
           ) : (
-            <span className="flex min-w-0 flex-col items-start gap-1">
-              <Badge size="sm" tone={state.tone}>
-                {state.label}
-              </Badge>
-
-              {state.detail === null ? null : (
-                <span className="text-xs text-text-muted">{state.detail}</span>
-              )}
-
-              <HowToFix href={state.help} />
-            </span>
+            <StateWithReason state={state} />
           );
         },
       },

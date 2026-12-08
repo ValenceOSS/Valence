@@ -250,16 +250,23 @@ Searching the indexers by hand, by title, mode (anything, films, series, music, 
 
 ### Downloads
 
-The **Downloads** panel has three tabs. **Queue** lists every download Valence has sent, with its state (queued, fetching metadata, downloading, stalled, paused, finishing, done, not filed or failed), speed and time left. Each row can be paused, resumed, filed by hand into a library if automatic filing did not, or removed. **Clients** lists your download clients. Valence works with qBittorrent, Transmission, SABnzbd and NZBGet. For each one you set the address, credentials, the category or label Valence puts on what it sends for each kind of library, a priority (the lowest is sent releases first), and, where the client and Valence see the downloads folder by different names, a path mapping. A [plugin](/plugins/download-clients-and-sources) can add a download client of its own, which downloads on its service: choose **Plugin** when adding a client, then the plugin's client and a download folder, where Valence copies each finished download before filing it. Its downloads show as on the service, then copying, and can't be paused.
+The **Downloads** panel has three tabs. **Queue** lists every download Valence has sent, with its state (queued, fetching metadata, downloading, stalled, paused, finishing, done, not filed or failed), speed and time left. Each row can be paused, resumed, filed by hand into a library if automatic filing did not, or removed. **Clients** lists your download clients. Valence works with qBittorrent, Transmission, SABnzbd, NZBGet and direct downloads, which the requests service fetches itself into a folder you choose. **Add a download client** asks which kind first, then shows only what that kind needs, over four tabs:
 
-**Rules** says when Valence gives up on a download. Each rule can be set to **Never**, which leaves the download alone however long it takes:
+- **Connection**: the address and credentials (a username and password, or SABnzbd's API key). Direct downloads and a plugin's client need only the folder their finished files go into.
+- **Categories**: the category, or label in Transmission, Valence puts on what it sends for each kind of library. For direct downloads and a plugin's client, the folder each kind goes into.
+- **Downloads**: a path mapping, where the client and Valence see the downloads folder by different names, and a priority (the lowest is sent releases first).
+- **Rules**: when this client's downloads are given up on. These match the **Rules** tab unless you change them here.
+
+A [plugin](/plugins/download-clients-and-sources) can add a download client of its own, which downloads on its service: it is listed with the other kinds when adding a client, and needs a download folder, where Valence copies each finished download before filing it. Its downloads show as on the service, then copying, and can't be paused.
+
+**Rules** says when Valence gives up on a download. These apply to every download client, unless you change them in that client's settings. Each wait can be set to **Never**, which leaves the download alone however long it takes:
 
 - **Missing metadata**: a magnet that never learns what files it holds, usually because nobody is sharing it. An hour by default.
 - **Stalled**: it started, but nobody is sending it any more. Six hours by default.
 - **Too slow**: at the rate it has averaged, it would still be going after this long. A week by default.
-- **Unrecognised files**: a torrent holding nothing Valence could file into a library. On by default.
+- **Nothing to import**: the torrent has no files Valence can import, such as RAR archives or a disc image. When on, Valence removes it straight away and tries another release. When off, it downloads anyway and you deal with it. On by default.
 
-A torrent holding a program, or one its client says has failed, is always given up on.
+Only torrents can be missing metadata, stall or hold nothing to import, so a Usenet client or direct downloads only ever has **Too slow**. A torrent holding a program, or one its client says has failed, is always given up on.
 
 Removing a client stops Valence sending to it and following what it sent. What it is already downloading carries on in the client.
 

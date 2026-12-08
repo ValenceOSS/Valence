@@ -18,6 +18,7 @@ import { cn } from '@ValenceUI/cn';
 import { TABLE_LOOKS } from '@ValenceUI/tokens/tableLooks';
 import { OptionMenu } from '@ValenceUI/OptionMenu';
 import { RowHighlight } from './components/RowHighlight/RowHighlight';
+import { ScrollTrack } from '@ValenceUI/ScrollTrack';
 import { dataTableFeatures } from './dataTableFeatures';
 import { DrawnCell } from './DrawnCell';
 import { ReorderRow } from './components/ReorderRow/ReorderRow';
@@ -504,7 +505,10 @@ const DataTable = <Row extends RowData>({
 
                         {filterOptions === undefined ? null : (
                           <OptionMenu
-                            label={say('ui.dataTable.filterById', { id: header.column.id })}
+                            label={
+                              header.column.columnDef.meta?.filterLabel ??
+                              say('ui.dataTable.filterById', { id: header.column.id })
+                            }
                             align="start"
                             trigger={
                               <Icon
@@ -691,6 +695,8 @@ const DataTable = <Row extends RowData>({
           </Reorder.Group>
         </table>
       </div>
+
+      <ScrollTrack targetRef={containerRef} className="px-3 py-2" />
 
       {onReachEnd !== undefined ? (
         totalRows === undefined || rows.length >= totalRows ? null : (

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { SaidSchema } from '@ValenceI18n/SaidSchema';
 import { ProblemCodeFieldSchema } from './ProblemCode';
 import { ReleaseProtocolSchema } from './Indexer';
+import { ClientGiveUpRulesSchema } from './GiveUpRules';
 import type { ReleaseProtocol } from './Indexer';
 import type { LibraryKind } from './Library';
 import { say } from '@ValenceI18n/say';
@@ -104,6 +105,7 @@ const DownloadClientSchema = z.object({
   localPath: z.string(),
   priority: z.number().int().min(1).max(50),
   isEnabled: z.boolean(),
+  giveUpRules: ClientGiveUpRulesSchema.default({}),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
 });
@@ -122,6 +124,7 @@ const DownloadClientDraftSchema = z
     localPath: PathSchema.default(''),
     priority: z.number().int().min(1).max(50).default(25),
     isEnabled: z.boolean().default(true),
+    giveUpRules: ClientGiveUpRulesSchema.default({}),
   })
   .superRefine((draft, context) => {
     if (draft.kind === 'plugin' && draft.plugin === null) {
@@ -162,6 +165,7 @@ const DownloadClientChangeSchema = z.object({
   localPath: PathSchema.optional(),
   priority: z.number().int().min(1).max(50).optional(),
   isEnabled: z.boolean().optional(),
+  giveUpRules: ClientGiveUpRulesSchema.optional(),
 });
 
 const DownloadClientTestSchema = z.object({

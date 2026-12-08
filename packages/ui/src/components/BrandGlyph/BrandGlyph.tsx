@@ -10,9 +10,11 @@ import hitachi from '@ValenceBrands/hitachi.svg';
 import lg from '@ValenceBrands/lg.svg';
 import linux from '@ValenceBrands/linux.svg';
 import opera from '@ValenceBrands/opera.svg';
+import qbittorrent from '@ValenceBrands/qbittorrent.svg';
 import safari from '@ValenceBrands/safari.svg';
 import samsung from '@ValenceBrands/samsung.svg';
 import toshiba from '@ValenceBrands/toshiba.svg';
+import transmission from '@ValenceBrands/transmission.svg';
 import valence from '@ValenceBrands/valence.svg';
 import vivaldi from '@ValenceBrands/vivaldi.svg';
 import windows from '@ValenceBrands/windows.svg';
@@ -33,9 +35,11 @@ const MARKS: Readonly<Record<BrandMarkName, string>> = {
   lg,
   linux,
   opera,
+  qbittorrent,
   safari,
   samsung,
   toshiba,
+  transmission,
   valence,
   vivaldi,
   windows,
@@ -44,7 +48,7 @@ const MARKS: Readonly<Record<BrandMarkName, string>> = {
 const BASE_TEXT_PX = 16;
 
 /**
- * The mark of a browser, a system or a television's maker, for saying at a glance what something
+ * The mark of a browser, a system, a television's maker or a download client, for saying at a glance what something
  * runs in, where the icon set has only generic shapes. The mark is a file referenced by its address
  * and painted through as a mask, so it takes the colour of the text around it the way an icon does
  * and no SVG is inlined. A mark whose weight sits high or low in its square is moved to centre its

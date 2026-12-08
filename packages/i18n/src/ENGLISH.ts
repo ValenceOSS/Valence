@@ -4854,26 +4854,43 @@ const ENGLISH = {
   'screens.adminArea.devicePlacement.whenEveryDeviceIsFull': 'When every device is full',
   'screens.adminArea.devicePlacement.whenEveryDeviceIsFullDetail':
     'What a new stream does once each device has as many streams as it may take.',
+  'screens.adminArea.downloadClientDialog.aboutDirect':
+    'Files fetched straight from a link by the requests service itself, into a folder you choose.',
+  'screens.adminArea.downloadClientDialog.aboutNzbget':
+    'Usenet downloads, sent to NZBGet with its control username and password.',
+  'screens.adminArea.downloadClientDialog.aboutPluginClient':
+    'From {plugin}. Downloads on the plugin’s own service, then copies the finished files to Valence.',
+  'screens.adminArea.downloadClientDialog.aboutQbittorrent':
+    'Torrents, sent to qBittorrent’s web interface and filed under a category for each library type.',
+  'screens.adminArea.downloadClientDialog.aboutSabnzbd':
+    'Usenet downloads, sent to SABnzbd with its API key.',
+  'screens.adminArea.downloadClientDialog.aboutTransmission':
+    'Torrents, sent to Transmission’s remote access and labelled for each library type.',
   'screens.adminArea.downloadClientDialog.addClient': 'Add client',
   'screens.adminArea.downloadClientDialog.asTheClientSeesIt': 'Path in the client',
   'screens.adminArea.downloadClientDialog.asValenceSeesIt': 'Path in Valence',
+  'screens.adminArea.downloadClientDialog.aTorrentWithNothingToImport':
+    'It has no files Valence can import, such as RAR archives or a disc image.',
   'screens.adminArea.downloadClientDialog.aWhatIsKeptTypeA':
     'A {what} is saved. Enter a new one to replace it, or leave this empty to keep it.',
-  'screens.adminArea.downloadClientDialog.chooseAPlugin': 'Choose a plugin',
+  'screens.adminArea.downloadClientDialog.defaultValue': 'Default ({value})',
+  'screens.adminArea.downloadClientDialog.eachRuleFollowsTheRulesPage':
+    'These match the Rules tab unless you change them here.',
   'screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion':
     'Connected. The client is running {version}.',
   'screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking': 'Connected successfully.',
-  'screens.adminArea.downloadClientDialog.itDownloadsOnThePluginsService':
-    'Downloads on the plugin’s own service, then copies the finished files into the download folder below.',
   'screens.adminArea.downloadClientDialog.labels': 'Labels',
   'screens.adminArea.downloadClientDialog.leaveThisEmptyForAClient':
     'Leave this empty if the client doesn’t require a {what}.',
+  'screens.adminArea.downloadClientDialog.letItDownload': 'Let it download',
   'screens.adminArea.downloadClientDialog.noPluginThatIsOnOffers':
     'The plugin that offers this client is turned off or removed. Turn it on to change this client.',
+  'screens.adminArea.downloadClientDialog.onlyATorrentCanStall':
+    'Only torrents can be missing metadata, stall or have nothing to import, so this client only has Too slow.',
   'screens.adminArea.downloadClientDialog.onlyWhereTheClientAndValence':
     'Only needed if the client and Valence see the downloads folder at different paths, such as two containers that mount it in different places. Valence moves each finished download from here into its library.',
-  'screens.adminArea.downloadClientDialog.pluginClient': 'Plugin client',
-  'screens.adminArea.downloadClientDialog.sendReleasesToThisClient': 'Send releases to this client',
+  'screens.adminArea.downloadClientDialog.theFolderEachLibraryTypeGoesInto':
+    'The folder inside the download folder that each library type’s downloads go into. Valence only tracks downloads in these folders.',
   'screens.adminArea.downloadClientDialog.theLabelValencePutsOnWhat':
     'The label Valence adds to downloads for each library type. Valence only tracks torrents with these labels.',
   'screens.adminArea.downloadClientDialog.theLowestIsSentReleasesFirst':
@@ -4882,6 +4899,9 @@ const ENGLISH = {
     'Valence sends torrents to qBittorrent or Transmission, and NZBs to SABnzbd or NZBGet, and tracks each download there.',
   'screens.adminArea.downloadClientDialog.valueItIsUnderConfigGeneral':
     '{value} Find it under Config → General.',
+  'screens.adminArea.downloadClientDialog.whatToAdd': 'Which kind of download client to add',
+  'screens.adminArea.downloadClientDialog.whereAPluginsDownloadsAreCopied':
+    'Where the finished files are copied once the plugin’s service has them. Valence moves each download from here into its library.',
   'screens.adminArea.downloadClientDialog.whereItSavesDownloads': 'Download folder',
   'screens.adminArea.downloadClientDialog.whereTheRequestsServiceReachesIt':
     'The address the requests service uses to connect to it. In Docker, this is the container’s name.',
@@ -8103,12 +8123,13 @@ const ENGLISH = {
     'Signs in and checks its version.',
   'screens.downloadsPanel.downloadClientsTable.noDownloadClientsYetAddQBittorrent':
     'No download clients yet. Add qBittorrent or Transmission for torrents, or SABnzbd or NZBGet for Usenet, so Valence can send releases to them.',
+  'screens.downloadsPanel.downloadClientsTable.testName': 'Test {name}',
   'screens.downloadsPanel.downloadQueueTable.againBesideWhatWasFiledBefore':
     'Again, beside what was filed before.',
   'screens.downloadsPanel.downloadQueueTable.chooseEveryDownload': 'Select every download',
   'screens.downloadsPanel.downloadQueueTable.doneOfSize': '{done} of {size}',
-  'screens.downloadsPanel.downloadQueueTable.downloadSpeed': 'Download speed',
   'screens.downloadsPanel.downloadQueueTable.fileIntoName': 'Import into {name}',
+  'screens.downloadsPanel.downloadQueueTable.filterByType': 'Filter by type',
   'screens.downloadsPanel.downloadQueueTable.finishes': 'Finishes',
   'screens.downloadsPanel.downloadQueueTable.nothingHasBeenSentToA':
     'Nothing has been sent to a download client yet. Send a release from Search and it’ll appear here.',
@@ -8116,22 +8137,23 @@ const ENGLISH = {
     'Now, named from the release.',
   'screens.downloadsPanel.downloadQueueTable.onceItHasDownloaded': 'When the download finishes.',
   'screens.downloadsPanel.downloadQueueTable.states.processing': 'Processing',
-  'screens.downloadsPanel.downloadQueueTable.uploadSpeed': 'Upload speed',
   'screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat':
     'A magnet link that never fetches its file list, usually because there are no seeders.',
-  'screens.downloadsPanel.giveUpRulesList.aTorrentHoldingNothingValenceCould':
-    'A torrent with no files Valence can import into a library.',
+  'screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes':
+    'It has no files Valence can import, such as RAR archives or a disc image. When on, Valence removes it straight away and tries another release.',
   'screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged':
     'At its average speed, it would still be downloading after this long.',
-  'screens.downloadsPanel.giveUpRulesList.giveUpOnUnrecognisedFiles':
-    'Give up on unrecognised files',
+  'screens.downloadsPanel.giveUpRulesList.everyClientFollowsTheseRules':
+    'These apply to every download client, unless you change them in that client’s settings.',
   'screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending':
     'It started, but no peers are sending it any more.',
   'screens.downloadsPanel.giveUpRulesList.missingMetadata': 'Missing metadata',
+  'screens.downloadsPanel.giveUpRulesList.nothingToImport': 'Nothing to import',
   'screens.downloadsPanel.giveUpRulesList.readingWhenDownloadsAreGivenUp':
     'Loading download failure rules',
+  'screens.downloadsPanel.giveUpRulesList.removeTorrentsWithNothingToImport':
+    'Remove torrents with nothing to import',
   'screens.downloadsPanel.giveUpRulesList.tooSlow': 'Too slow',
-  'screens.downloadsPanel.giveUpRulesList.unrecognisedFiles': 'Unrecognised files',
   'screens.downloadsPanel.giveUpRulesList.whatCouldNotBeSaved': 'Couldn’t save {what}.',
   'screens.downloadsPanel.giveUpRulesList.whenDownloadsAreGivenUpOnCouldNotBeRead':
     'Couldn’t load the download failure rules.',

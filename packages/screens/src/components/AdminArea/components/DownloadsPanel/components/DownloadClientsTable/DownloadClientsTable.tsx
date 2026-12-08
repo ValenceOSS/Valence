@@ -1,3 +1,4 @@
+import { StateWithReason } from '@ValenceScreens/components/AdminArea/components/StateWithReason/StateWithReason';
 import { rowActionsColumn } from '@ValenceUI/DataTable/rowActionsColumn';
 import { useMemo } from 'react';
 import {
@@ -7,32 +8,26 @@ import {
   ToggleOff as ToggleOffIcon,
   ToggleOn as ToggleOnIcon,
 } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
+import { Button } from '@ValenceUI/Button';
 import { DataTable } from '@ValenceUI/DataTable';
 import { Icon } from '@ValenceUI/Icon';
 import { Spinner } from '@ValenceUI/Spinner';
 import { describeClientState } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeClientState';
 import { ReadoutLines } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/ReadoutLines/ReadoutLines';
 import { speedsOf } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/speedsOf';
-import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
+import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
+import { DOWNLOAD_CLIENT_LOOKS } from '@ValenceScreens/components/AdminArea/DOWNLOAD_CLIENT_LOOKS';
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import type { DownloadClient, DownloadClientKind } from '@ValenceContracts/schemas/DownloadClient';
+import type { DownloadClient } from '@ValenceContracts/schemas/DownloadClient';
 import type { DownloadClientsTableProps } from './DownloadClientsTable.types';
 import { say } from '@ValenceI18n/say';
 
-const KIND_LABELS: Readonly<Record<DownloadClientKind, string>> = {
-  qbittorrent: 'qBittorrent',
-  transmission: say('common.transmission'),
-  sabnzbd: 'SABnzbd',
-  nzbget: 'NZBGet',
-  direct: say('screens.downloadClientDialog.readDownloadClientForm.directDownloads'),
-  plugin: say('common.plugin'),
-};
-
 /**
- * Every download client, in the order releases are offered to them: what each is and where, whether
- * it answers and why not, how fast it is going altogether, and the things that can be done to it —
- * changing it, testing it, switching it on or off, and removing it.
+ * Every download client, in the order releases are offered to them, set out the way the libraries
+ * are: each starts with its client's mark or icon, with its name, and where it is beneath. Then
+ * whether it answers, with why not a press away, how fast it is going altogether, a button to test
+ * it, and the things that can be done to it — changing it, testing it, switching it on or off, and
+ * removing it.
  *
  * @param clients - The clients.
  * @param readings - What the queue last heard from each.
@@ -59,31 +54,39 @@ const DownloadClientsTable = ({
         id: 'name',
         header: say('common.client'),
         accessorFn: (client) => client.name,
-        cell: ({ row }) => (
-          <span className="flex min-w-0 flex-col gap-0.5">
-            <span className="flex flex-wrap items-center gap-2">
-              <span className="truncate font-medium text-text">{row.original.name}</span>
-              <Badge size="sm">{KIND_LABELS[row.original.kind]}</Badge>
-            </span>
+        cell: ({ row }) => {
+          const look = DOWNLOAD_CLIENT_LOOKS[row.original.kind];
 
-            <span className="truncate text-xs text-text-muted">
-              {row.original.kind === 'plugin' || row.original.kind === 'direct'
-                ? row.original.localPath
-                : row.original.url}
+          return (
+            <span className="flex min-w-0 items-center gap-3">
+              <IconTile of={look.icon} colour={look.colour} />
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="truncate font-medium text-text">
+                  {row.original.name}
+                  <span className="sr-only"> {look.label}</span>
+                </span>
+                <span className="truncate text-xs text-text-muted">
+                  {row.original.kind === 'plugin' || row.original.kind === 'direct'
+                    ? row.original.localPath
+                    : row.original.url}
+                </span>
+              </span>
             </span>
-          </span>
-        ),
+          );
+        },
       },
       {
         id: 'priority',
         meta: { hidesOnPhones: true },
         header: say('common.priority'),
         accessorFn: (client) => client.priority,
-        cell: ({ row }) => <span className="text-sm text-text">{row.original.priority}</span>,
+        cell: ({ row }) => (
+          <span className="tabular-nums text-text-muted">{row.original.priority}</span>
+        ),
       },
       {
         id: 'state',
-        header: say('common.state'),
+        header: say('common.status'),
         accessorFn: (client) => describeClientState(client.isEnabled, byId.get(client.id)).label,
         cell: ({ row }) => {
           const state = describeClientState(row.original.isEnabled, byId.get(row.original.id));
@@ -91,17 +94,7 @@ const DownloadClientsTable = ({
           return testingId === row.original.id ? (
             <Spinner size="sm" label={say('common.testingName', { name: row.original.name })} />
           ) : (
-            <span className="flex min-w-0 flex-col items-start gap-1">
-              <Badge size="sm" tone={state.tone}>
-                {state.label}
-              </Badge>
-
-              {state.detail === null ? null : (
-                <span className="text-xs text-text-muted">{state.detail}</span>
-              )}
-
-              <HowToFix href={state.help} />
-            </span>
+            <StateWithReason state={state} />
           );
         },
       },
@@ -123,6 +116,28 @@ const DownloadClientsTable = ({
             />
           );
         },
+      },
+      {
+        id: 'test',
+        header: '',
+        enableSorting: false,
+        meta: { shrinks: true, hidesOnPhones: true },
+        cell: ({ row }) => (
+          <Button
+            variant="ghost"
+            size="sm"
+            label={say('screens.downloadsPanel.downloadClientsTable.testName', {
+              name: row.original.name,
+            })}
+            disabled={testingId !== null}
+            onClick={() => {
+              onTest(row.original);
+            }}
+          >
+            {say('common.test')}
+            <Icon of={PlugFilledIcon} size={14} />
+          </Button>
+        ),
       },
       rowActionsColumn(
         (item) => item.name,

@@ -144,6 +144,7 @@
       "@ValenceUI/FramedPicture": ["./packages/ui/src/components/FramedPicture/FramedPicture.tsx"],
       "@ValenceUI/PictureFramer": ["./packages/ui/src/components/PictureFramer/PictureFramer.tsx"],
       "@ValenceUI/ScrollRail": ["./packages/ui/src/components/ScrollRail/ScrollRail.tsx"],
+      "@ValenceUI/ScrollTrack": ["./packages/ui/src/components/ScrollTrack/ScrollTrack.tsx"],
       "@ValenceUI/GlassPanel": ["./packages/ui/src/components/GlassPanel/GlassPanel.tsx"],
       "@ValenceUI/HistoryArrows": ["./packages/ui/src/components/HistoryArrows/HistoryArrows.tsx"],
       "@ValenceUI/HistoryArrows.types": [

@@ -34,6 +34,7 @@ describe('downloadClientFormSchema', () => {
         localPath: '',
         priority: 25,
         isEnabled: true,
+        giveUpRules: {},
       },
       problem: null,
     });

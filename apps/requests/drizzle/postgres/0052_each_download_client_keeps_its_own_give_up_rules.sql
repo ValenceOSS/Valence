@@ -1,0 +1,1 @@
+ALTER TABLE "valence_requests"."download_client" ADD COLUMN "give_up_rules" jsonb DEFAULT '{}'::jsonb NOT NULL;
