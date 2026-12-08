@@ -22,6 +22,7 @@ import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
 import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
 import { describeDownloadState } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeDownloadState';
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
+import { progressToneOf } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/progressToneOf';
 import { speedsOf } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/speedsOf';
 import { ReadoutLines } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/ReadoutLines/ReadoutLines';
 import { PAUSABLE_STATES } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/PAUSABLE_STATES';
@@ -65,7 +66,11 @@ const describeArrived = (download: QueuedDownload): ReactNode => {
     <Sentence
       words="screens.downloadsPanel.downloadQueueTable.doneOfSize"
       fillings={{
-        done: <FormattedBytes bytes={download.doneBytes} />,
+        done: (
+          <span className="text-text">
+            <FormattedBytes bytes={download.doneBytes} />
+          </span>
+        ),
         size: <FormattedBytes bytes={download.sizeBytes} />,
       }}
     />
@@ -233,7 +238,12 @@ const DownloadQueueTable = ({
           const arrived = describeArrived(row.original);
 
           return (
-            <DownloadProgress title={row.original.title} progress={row.original.progress}>
+            <DownloadProgress
+              title={row.original.title}
+              progress={row.original.progress}
+              tone={progressToneOf(describeDownloadState(row.original).tone)}
+              isMeasuring={row.original.state === 'metadata'}
+            >
               {arrived}
             </DownloadProgress>
           );

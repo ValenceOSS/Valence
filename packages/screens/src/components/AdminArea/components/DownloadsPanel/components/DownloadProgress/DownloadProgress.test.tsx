@@ -20,6 +20,21 @@ describe('DownloadProgress', () => {
     expect(container.querySelectorAll('.text-text-muted')).toHaveLength(0);
   });
 
+  it('colours its bar the way the download is doing', () => {
+    render(<DownloadProgress title="Dune" progress={0.2} tone="danger" />);
+
+    expect(screen.getByRole('progressbar').firstElementChild).toHaveClass('bg-danger');
+    expect(screen.getByText('20%')).toHaveClass('text-text-muted');
+  });
+
+  it('slides its bar and gives no share while it does not know how large it is', () => {
+    render(<DownloadProgress title="Dune" progress={0} isMeasuring />);
+
+    expect(screen.queryByText('0%')).not.toBeInTheDocument();
+    expect(screen.getByText('—')).toBeInTheDocument();
+    expect(screen.getByRole('progressbar')).not.toHaveAttribute('aria-valuenow');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(DownloadProgress.displayName).toBe('DownloadProgress');
   });

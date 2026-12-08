@@ -1,7 +1,15 @@
 import * as RadixProgress from '@radix-ui/react-progress';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { cn } from '@ValenceUI/cn';
-import type { ProgressBarProps } from './ProgressBar.types';
+import type { ProgressBarProps, ProgressTone } from './ProgressBar.types';
+
+const TONES: Readonly<Record<ProgressTone, string>> = {
+  primary: 'bg-primary',
+  quiet: 'bg-text-muted/60',
+  success: 'bg-success',
+  warning: 'bg-highlight',
+  danger: 'bg-danger',
+};
 
 /**
  * Shows how far through a piece of long-running work something is. A null value means the work has
@@ -17,6 +25,7 @@ import type { ProgressBarProps } from './ProgressBar.types';
  * @param isFull - Whether the bar takes the whole width it is given, rather than its own short length.
  * @param isThin - Whether the bar is drawn thinner, for a small space such as the window bar, where
  *   the usual bar is heavier than the words beside it.
+ * @param tone - The colour of what is done, where the work's state has one, such as a failure's red.
  * @param className - Extra classes for the caller's own layout.
  */
 const ProgressBar = ({
@@ -27,6 +36,7 @@ const ProgressBar = ({
   readout,
   isFull = false,
   isThin = false,
+  tone = 'primary',
   className,
 }: ProgressBarProps) => {
   const isStill = useReducedMotionConfig() === true;
@@ -48,7 +58,7 @@ const ProgressBar = ({
       >
         {value === null ? (
           <motion.span
-            className="block h-full w-2/5 rounded-full bg-primary"
+            className={cn('block h-full w-2/5 rounded-full', TONES[tone])}
             initial={{ x: '-100%' }}
             animate={isStill ? { x: '75%' } : { x: ['-100%', '250%'] }}
             transition={
@@ -58,7 +68,10 @@ const ProgressBar = ({
         ) : (
           <RadixProgress.Indicator
             style={{ width: `${((value / max) * 100).toString()}%` }}
-            className="block h-full rounded-full bg-primary transition-[width] duration-[var(--duration-slow)] ease-[var(--ease-out)] motion-reduce:transition-none"
+            className={cn(
+              'block h-full rounded-full transition-[width,background-color] duration-[var(--duration-slow)] ease-[var(--ease-out)] motion-reduce:transition-none',
+              TONES[tone],
+            )}
           />
         )}
       </RadixProgress.Root>
