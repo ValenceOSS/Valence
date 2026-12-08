@@ -1607,6 +1607,17 @@ const favouriteArtist = mysqlTable(
   ],
 );
 
+const liveGuideOffset = mysqlTable(
+  'live_guide_offset',
+  {
+    scope: varchar('scope', { length: 16 }).notNull(),
+    key: varchar('key', { length: 255 }).notNull(),
+    minutes: int('minutes').notNull(),
+    updatedAt: momentNow('updatedAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.scope, table.key] })],
+);
+
 const bookStanding = mysqlTable(
   'book_standing',
   {
@@ -2722,6 +2733,7 @@ export {
   favouriteArtist,
   musicPreference,
   bookStanding,
+  liveGuideOffset,
   musicPlay,
   playlist,
   playlistEntry,

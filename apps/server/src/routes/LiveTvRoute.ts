@@ -1,3 +1,7 @@
+import {
+  LiveGuideOffsetAnswerSchema,
+  LiveGuideOffsetChangeSchema,
+} from '@ValenceContracts/schemas/LiveGuideOffset';
 import { createRoute, z } from '@hono/zod-openapi';
 import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
 import {
@@ -311,7 +315,29 @@ const watchLiveChannelRoute = createRoute({
   },
 });
 
+const offsetLiveGuideRoute = createRoute({
+  method: 'put',
+  path: '/api/live/channels/{id}/guide-offset',
+  tags: ['Live TV'],
+  summary: 'Move a channel’s guide earlier or later, so what it says is on lines up with what is',
+  description:
+    'For this channel alone, every channel of its source, or every channel of its source reading the same guide. The programmes’ times are moved when the guide is read; nought minutes takes the correction away.',
+  request: {
+    params: IdParams,
+    body: { content: { 'application/json': { schema: LiveGuideOffsetChangeSchema } } },
+  },
+  responses: {
+    200: {
+      description: 'How far the channel’s guide is moved now, in minutes',
+      content: { 'application/json': { schema: LiveGuideOffsetAnswerSchema } },
+    },
+    403: refused('Not allowed to change the server’s settings'),
+    404: refused('No such channel, or no guide of its own to move'),
+  },
+});
+
 export {
+  offsetLiveGuideRoute,
   addLiveSourceRoute,
   changeLiveSourceRoute,
   changeLiveGuideRoute,

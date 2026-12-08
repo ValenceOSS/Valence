@@ -10494,6 +10494,11 @@
     "context": "Refusal when somebody acts on a live TV channel that is not there."
   },
   {
+    "handler": "error.live.noSuchChannelGuide",
+    "text": "There’s no such channel, or it reads no guide to move.",
+    "context": "An error the server answers with (HTTP 404) when an administrator moves a live TV channel's guide earlier or later and the channel is not there, or the scope asked for is its guide and it reads none (from `serveLiveTv`)."
+  },
+  {
     "handler": "error.live.noSuchSource",
     "text": "Quella sorgente TV in diretta non esiste.",
     "context": "Refusal when an admin acts on a live TV source that is not there."
@@ -34284,9 +34289,24 @@
     "context": "Column heading in the live TV channel table."
   },
   {
+    "handler": "screens.liveTvPage.correct",
+    "text": "Correct",
+    "context": "In the live TV 'Guide is wrong?' menu: the heading over how far a correction reaches (this channel only, every channel from its source, every channel on its guide). Imperative verb."
+  },
+  {
     "handler": "screens.liveTvPage.dayStartToEnd",
     "text": "{day}, {start} – {end}",
     "context": "When an earlier programme being caught up on was broadcast. {day} is like \"Today\" or \"Tuesday 2 December\", {start} and {end} are clock times."
+  },
+  {
+    "handler": "screens.liveTvPage.everyChannelFromThisSource",
+    "text": "Every channel from this source",
+    "context": "In the live TV 'Guide is wrong?' menu: a correction reaching every channel of the same source (IPTV provider or playlist)."
+  },
+  {
+    "handler": "screens.liveTvPage.everyChannelOnThisGuide",
+    "text": "Every channel on this guide",
+    "context": "In the live TV 'Guide is wrong?' menu: a correction reaching every channel of the same source that reads the same guide listing."
   },
   {
     "handler": "screens.liveTvPage.findAChannel",
@@ -34312,6 +34332,31 @@
     "handler": "screens.liveTvPage.guide",
     "text": "Guida",
     "context": "Title of the programme guide card on the live TV page."
+  },
+  {
+    "handler": "screens.liveTvPage.guideIsWrong",
+    "text": "Guide is wrong?",
+    "context": "On the live TV player, for an administrator: the label of a menu for moving the channel's guide earlier or later when what it says is on does not match what is."
+  },
+  {
+    "handler": "screens.liveTvPage.guideMovedBy",
+    "text": "Guide moved by {shift}",
+    "context": "In the live TV 'Guide is wrong?' menu: the heading over the steps, saying how far this channel's guide is already moved. {shift} is an amount such as +1 h 30 min."
+  },
+  {
+    "handler": "screens.liveTvPage.guideShiftHours",
+    "text": "{sign}{hours} h",
+    "context": "How far a live TV guide is moved, in whole hours. {sign} is + or −; {hours} a number. Example: +1 h."
+  },
+  {
+    "handler": "screens.liveTvPage.guideShiftHoursMinutes",
+    "text": "{sign}{hours} h {minutes} min",
+    "context": "How far a live TV guide is moved, in hours and minutes. {sign} is + or −. Example: +1 h 30 min."
+  },
+  {
+    "handler": "screens.liveTvPage.guideShiftMinutes",
+    "text": "{sign}{minutes} min",
+    "context": "How far a live TV guide is moved, under an hour. {sign} is + or −; {minutes} a number. Example: −30 min."
   },
   {
     "handler": "screens.liveTvPage.itIsNotBroadcastingNow",
@@ -34357,6 +34402,11 @@
     "handler": "screens.liveTvPage.liveNowNoGuide",
     "text": "In onda ora · nessuna guida",
     "context": "Shown along a live TV channel’s row in the guide, from the time now onwards, when nothing is known of what is on it."
+  },
+  {
+    "handler": "screens.liveTvPage.moveTheGuide",
+    "text": "Move the guide",
+    "context": "In the live TV 'Guide is wrong?' menu: the heading over the steps that move the guide earlier or later."
   },
   {
     "handler": "screens.liveTvPage.nameCatchUp",
@@ -34419,6 +34469,11 @@
     "context": "Label of the progress bar showing how far through the current programme a live channel is."
   },
   {
+    "handler": "screens.liveTvPage.resetTheGuide",
+    "text": "Reset",
+    "context": "In the live TV 'Guide is wrong?' menu: takes the correction away, so the guide's times are as the provider sent them."
+  },
+  {
     "handler": "screens.liveTvPage.showChannelsAs",
     "text": "Mostra i canali come",
     "context": "Label of the choice between a list and a timeline guide on the live TV page."
@@ -34437,6 +34492,11 @@
     "handler": "screens.liveTvPage.thatCouldNotBeKept",
     "text": "Impossibile modificare i tuoi canali preferiti.",
     "context": "Toast when keeping a live TV channel as a favourite failed."
+  },
+  {
+    "handler": "screens.liveTvPage.thisChannelOnly",
+    "text": "This channel only",
+    "context": "In the live TV 'Guide is wrong?' menu: a correction reaching only the channel being watched."
   },
   {
     "handler": "screens.liveTvPage.tuningInName",

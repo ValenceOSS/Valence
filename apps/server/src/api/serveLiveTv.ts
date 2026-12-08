@@ -3,6 +3,7 @@ import {
   changeLiveSourceRoute,
   addLiveSourceRoute,
   changeLiveGuideRoute,
+  offsetLiveGuideRoute,
   dropLiveChannelRoute,
   iptvOrgCatalogueRoute,
   keepLiveChannelRoute,
@@ -455,6 +456,20 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
     );
 
     return 'manifestUrl' in started ? context.json(started, 200) : context.json(started, 502);
+  });
+
+  app.openapi(offsetLiveGuideRoute, async (context) => {
+    if (!(await isAdmin(context.req.raw.headers))) {
+      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    }
+
+    const { scope, minutes } = context.req.valid('json');
+    const moved =
+      (await liveTv?.service.offsetGuide(context.req.valid('param').id, scope, minutes)) ?? null;
+
+    return moved === null
+      ? context.json(refuse('error.live.noSuchChannelGuide'), 404)
+      : context.json({ minutes: moved }, 200);
   });
 
   app.openapi(changeLiveGuideRoute, async (context) => {

@@ -41,6 +41,8 @@ const aLiveTvStore = (source: StoredLiveSource): HeldLiveTvStore => {
     readChannel: () => Promise.resolve(null),
     listProgrammes: () => Promise.resolve([]),
     favouritesOf: () => Promise.resolve(new Set()),
+    listGuideOffsets: () => Promise.resolve([]),
+    setGuideOffset: () => Promise.resolve(),
     keep: () => Promise.resolve(),
     drop: () => Promise.resolve(),
   };

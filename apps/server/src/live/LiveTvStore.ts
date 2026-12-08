@@ -1,4 +1,5 @@
 import type { LiveHealth, LiveSourceKind } from '@ValenceContracts/schemas/LiveTv';
+import type { LiveGuideOffsetScope } from '@ValenceContracts/schemas/LiveGuideOffset';
 import type { LiveRoute } from './createLiveRoutes';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import type { ParsedChannel } from './ParsedChannel';
@@ -31,6 +32,8 @@ type StoredLiveChannel = ParsedChannel & {
 
 type StoredLiveProgramme = ParsedProgramme & { sourceId: string };
 
+type StoredGuideOffset = { scope: LiveGuideOffsetScope; key: string; minutes: number };
+
 type LiveTvStore = {
   listSources: () => Promise<StoredLiveSource[]>;
   readSource: (id: string) => Promise<StoredLiveSource | null>;
@@ -59,6 +62,14 @@ type LiveTvStore = {
   favouritesOf: (profileId: string) => Promise<Set<string>>;
   keep: (profileId: string, channelId: string) => Promise<void>;
   drop: (profileId: string, channelId: string) => Promise<void>;
+  listGuideOffsets: () => Promise<StoredGuideOffset[]>;
+  setGuideOffset: (scope: LiveGuideOffsetScope, key: string, minutes: number) => Promise<void>;
 };
 
-export type { LiveTvStore, StoredLiveChannel, StoredLiveProgramme, StoredLiveSource };
+export type {
+  LiveTvStore,
+  StoredLiveChannel,
+  StoredLiveProgramme,
+  StoredLiveSource,
+  StoredGuideOffset,
+};

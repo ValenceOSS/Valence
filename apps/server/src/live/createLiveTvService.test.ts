@@ -700,4 +700,41 @@ describe('createLiveTvService catching up, limits and adult channels', () => {
       ['Late Night', true, 2],
     ]);
   });
+
+  it('moves a channel’s programmes by the correction made to its guide, and says how far', async () => {
+    const { held, service } = serviceOf();
+    const onGuide = { ...CHANNEL, guideId: 'news.us' };
+    const offsets: { scope: 'channel' | 'source' | 'guide'; key: string; minutes: number }[] = [];
+
+    held.store.listChannels = () => Promise.resolve([onGuide]);
+    held.store.readChannel = () => Promise.resolve(onGuide);
+    held.store.listGuideOffsets = () => Promise.resolve(offsets);
+    held.store.setGuideOffset = (scope, key, minutes) => {
+      offsets.push({ scope, key, minutes });
+
+      return Promise.resolve();
+    };
+    held.store.listProgrammes = () =>
+      Promise.resolve([
+        {
+          sourceId: XTREAM.id,
+          guideId: 'news.us',
+          startsAt: new Date('2026-11-04T14:00:00.000Z'),
+          endsAt: new Date('2026-11-04T15:00:00.000Z'),
+          title: 'Evening news',
+          subtitle: null,
+          description: null,
+          category: null,
+        },
+      ]);
+
+    await expect(service.offsetGuide(onGuide.id, 'source', -120)).resolves.toBe(-120);
+
+    const guide = await service.guide(null, AT, new Date('2026-11-04T13:00:00.000Z'));
+
+    expect(guide.channels[0]?.guideOffsetMinutes).toBe(-120);
+    expect(guide.programmes).toMatchObject([
+      { title: 'Evening news', startsAt: '2026-11-04T12:00:00.000Z' },
+    ]);
+  });
 });

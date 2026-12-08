@@ -1616,6 +1616,17 @@ const favouriteArtist = pgTable(
   ],
 );
 
+const liveGuideOffset = pgTable(
+  'live_guide_offset',
+  {
+    scope: text('scope').notNull(),
+    key: text('key').notNull(),
+    minutes: integer('minutes').notNull(),
+    updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.scope, table.key] })],
+);
+
 const bookStanding = pgTable(
   'book_standing',
   {
@@ -2722,6 +2733,7 @@ export {
   favouriteArtist,
   musicPreference,
   bookStanding,
+  liveGuideOffset,
   musicPlay,
   playlist,
   playlistEntry,
