@@ -29,6 +29,8 @@ const aServer = (isBuilt = true) => {
     mkdirSync(join(root, '_expo'));
     writeFileSync(join(root, '_expo', 'app.js'), 'the tv code');
     writeFileSync(join(root, '_expo', 'app.js.br'), 'the tv code, compressed');
+    mkdirSync(join(root, '_expo', 'static'));
+    writeFileSync(join(root, '_expo', 'static', 'index-1a2b.js'), 'the hashed tv code');
   }
 
   const app = new Hono();
@@ -85,6 +87,15 @@ describe('serveTheTvLayout', () => {
     } finally {
       rmSync(web, { recursive: true, force: true });
     }
+  });
+
+  it('has a television ask for its page every time, and keep its hashed files for good', async () => {
+    const app = aServer();
+    const page = await app.request('/', { headers: { 'user-agent': LG } });
+    const hashed = await app.request('/tv/_expo/static/index-1a2b.js');
+
+    expect(page.headers.get('cache-control')).toBe('no-cache');
+    expect(hashed.headers.get('cache-control')).toBe('public, max-age=31536000, immutable');
   });
 
   it('sends the compressed copy of a file to a browser that takes it', async () => {

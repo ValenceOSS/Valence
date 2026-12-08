@@ -139,6 +139,7 @@ import { serve } from '@hono/node-server';
 import { KEEPS_IDLE_CONNECTIONS_MS } from '@ValenceServer/web/KEEPS_IDLE_CONNECTIONS_MS';
 import { createNodeWebSocket } from '@hono/node-ws';
 import { serveStatic } from '@hono/node-server/serve-static';
+import { keepForAsLongAsItShould } from '@ValenceServer/web/keepForAsLongAsItShould';
 import { serveTheTvLayout } from '@ValenceServer/web/serveTheTvLayout';
 import { offerTheIphoneApp } from '@ValenceServer/web/offerTheIphoneApp';
 import { refuseUnknownAddresses } from '@ValenceServer/api/refuseUnknownAddresses';
@@ -697,6 +698,10 @@ const MEASURES_THIS_PROCESS_EVERY_MS = 5_000;
 const MEASURES_STREAMING_EVERY_MS = 1_000;
 
 const BOOK_COVERS_AFTER_MS = 60_000;
+
+const REFRESHES_COMING_UP_AFTER_MS = 60_000;
+
+const REFRESHES_COMING_UP_EVERY_MS = 4 * 60 * 60 * 1000;
 
 const HARDCOVER_BURST = 8;
 
@@ -4439,9 +4444,12 @@ const retryWhileChanging = createRetryWhileChanging({
     jobs.enqueueAfter(READ_AGAIN_JOB, { libraryId, paths: [path] }, seconds, `settling:${folder}`),
 });
 
+const diskAnswers = createDiskAnswers(join(env.IMAGE_CACHE_DIR, 'answers'));
+
 const libraryService = createDatabaseLibraryService({
   db,
   artworkAddressOf,
+  keptAnswers: diskAnswers,
   files: createMediaFileSystem(),
   transcoder,
   forgetKeptCopies: async (paths) => {
@@ -4515,6 +4523,19 @@ const libraryService = createDatabaseLibraryService({
     });
   },
 });
+
+/**
+ * Asks again when each programme next airs, in the background, so the home page's Coming up is
+ * never kept waiting on the metadata providers.
+ */
+const refreshComingUp = () => {
+  void libraryService.refreshComingUp().catch((error: Error) => {
+    log.warn('catalogue', `could not look up what airs next: ${error.message}`);
+  });
+};
+
+setTimeout(refreshComingUp, REFRESHES_COMING_UP_AFTER_MS).unref();
+setInterval(refreshComingUp, REFRESHES_COMING_UP_EVERY_MS).unref();
 
 const collectionService = createDatabaseCollectionService({
   db,
@@ -4693,8 +4714,6 @@ const warmUpChartedArtists = async (artists: readonly { id: string }[]): Promise
 };
 
 const requestedAlbums = createDatabaseRequestedAlbumStore(db);
-
-const diskAnswers = createDiskAnswers(join(env.IMAGE_CACHE_DIR, 'answers'));
 
 const DESCRIPTIONS_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -7730,11 +7749,11 @@ app.use('*', offerTheIphoneApp(env.IOS_APP_STORE_ID));
 
 app.use('*', serveTheTvLayout(TV_ROOT));
 
-app.use('/*', serveStatic({ root: WEB_ROOT }));
+app.use('/*', keepForAsLongAsItShould(serveStatic({ root: WEB_ROOT, precompressed: true })));
 
 app.get('*', async (context, next) =>
   isAppAddress(context.req.path)
-    ? serveStatic({ path: `${WEB_ROOT}/index.html` })(context, next)
+    ? keepForAsLongAsItShould(serveStatic({ path: `${WEB_ROOT}/index.html` }))(context, next)
     : next(),
 );
 

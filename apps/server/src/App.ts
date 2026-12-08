@@ -74,6 +74,7 @@ import { serveBackups } from '@ValenceServer/api/serveBackups';
 import { serveJellyfin } from '@ValenceServer/jellyfin/serveJellyfin';
 import type { CreateAppOptions } from '@ValenceServer/api/CreateAppOptions';
 import { countWhatIsStreamed } from '@ValenceServer/monitor/countWhatIsStreamed';
+import { compressTheAnswers } from '@ValenceServer/web/compressTheAnswers';
 
 /**
  * Builds the server's API: every endpoint, registered area by area in the order they are matched,
@@ -87,6 +88,7 @@ const createApp = (options: CreateAppOptions) => {
   const context = createAppContext(options);
 
   serveEveryRequest(app, context);
+  app.use('/api/*', compressTheAnswers());
   countWhatIsStreamed(app, options.streamMeter);
   serveAbout(app, context);
   serveStrings(app, context);

@@ -43,11 +43,12 @@ vi.mock('@ValenceClient/library/fetchLibrary', async () => {
 vi.mock('@ValenceClient/library/fetchFacets', () => ({ fetchFacets: fetchFacetsMock }));
 
 const fetchShowMock = vi.hoisted(() => vi.fn<() => Promise<ShowDetail | null>>());
+const fetchComingUpMock = vi.hoisted(() => vi.fn(() => Promise.resolve([])));
 
 vi.mock('@ValenceClient/library/fetchShows', () => ({
   fetchShow: fetchShowMock,
   fetchShows: vi.fn(() => Promise.resolve([])),
-  fetchComingUp: vi.fn(() => Promise.resolve([])),
+  fetchComingUp: fetchComingUpMock,
 }));
 
 const fetchCollectionsMock = vi.hoisted(() =>
@@ -829,6 +830,59 @@ describe('LibraryBrowser', () => {
     draw(<LibraryBrowser onPlay={vi.fn()} onReading={onReading} />);
 
     expect(onReading).toHaveBeenCalledWith(true);
+
+    await waitFor(() => {
+      expect(onReading).toHaveBeenLastCalledWith(false);
+    });
+  });
+
+  it('reads until Coming up is in, so it never drops in after the page', async () => {
+    const onReading = vi.fn();
+    let answer: (shows: []) => void = () => undefined;
+
+    fetchComingUpMock.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+    );
+
+    draw(<LibraryBrowser onPlay={vi.fn()} onShow={vi.fn()} onReading={onReading} />);
+
+    await waitFor(() => {
+      expect(fetchComingUpMock).toHaveBeenCalled();
+    });
+    await waitFor(() => {
+      expect(fetchItemsMock).toHaveBeenCalled();
+    });
+    expect(onReading).not.toHaveBeenCalledWith(false);
+
+    answer([]);
+
+    await waitFor(() => {
+      expect(onReading).toHaveBeenLastCalledWith(false);
+    });
+  });
+
+  it('reads until what the hero says of its first title is in', async () => {
+    const onReading = vi.fn();
+    let answer: (detail: null) => void = () => undefined;
+
+    fetchDetailMock.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+    );
+
+    draw(<LibraryBrowser hasHero onPlay={vi.fn()} onReading={onReading} />);
+
+    await waitFor(() => {
+      expect(fetchDetailMock).toHaveBeenCalledWith(arrival.id);
+    });
+    expect(onReading).not.toHaveBeenCalledWith(false);
+
+    answer(null);
 
     await waitFor(() => {
       expect(onReading).toHaveBeenLastCalledWith(false);

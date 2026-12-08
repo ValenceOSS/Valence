@@ -2,12 +2,13 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { brotliDecompressSync, gunzipSync } from 'node:zlib';
-import { compressTheBundle } from '@ValenceTv/web/compressTheBundle';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { compressTheBundle } from './compressTheBundle';
 
 let folder = '';
 
 beforeEach(() => {
-  folder = mkdtempSync(join(tmpdir(), 'valence-tv-build-'));
+  folder = mkdtempSync(join(tmpdir(), 'valence-build-'));
   mkdirSync(join(folder, 'js'));
 });
 

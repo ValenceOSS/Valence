@@ -8,6 +8,7 @@ import type { TroubleReason } from './SourceTrouble';
 
 type AnswerKeeper<Answer> = {
   keep: (key: string, read: () => Promise<Answer>) => Promise<Answer>;
+  refresh: (key: string, read: () => Promise<Answer>) => Promise<void>;
   holds: (key: string) => boolean;
   forgetWhere: (isForgotten: (key: string) => boolean) => void;
   clear: () => void;
@@ -34,10 +35,15 @@ const PASSING: ReadonlySet<TroubleReason> = new Set(['rateLimited', 'faulty', 'u
  * lasted. A missing or refused key is not kept at all, since asking again costs nothing until the
  * key is fixed and should work the moment it is. A read that threw is not kept either.
  *
+ * An answer can be refreshed before it runs out, by asking again while the one kept goes on being
+ * handed out, so whoever asks in the meantime never waits on the site; a refresh that fails or
+ * meets trouble leaves the kept answer as it was.
+ *
  * @param livesForMs - How long an answer is kept.
  * @param options - How many answers to hold at most, what the time is, and where on disk answers
  *   are kept to outlive a restart — read back only where they still match what they should be, and
- *   only an answer that came without trouble kept.
+ *   only an answer the site gave without trouble kept, never one read back, so an answer asked for
+ *   often still runs out.
  * @returns The keeper.
  */
 const createAnswerKeeper = <Answer>(
@@ -54,14 +60,14 @@ const createAnswerKeeper = <Answer>(
     }
   };
 
-  const readOrRecall = async (key: string, read: () => Promise<Answer>): Promise<Answer> => {
+  const recall = async (key: string): Promise<{ value: Answer } | null> => {
     if (stored === undefined) {
-      return read();
+      return null;
     }
 
     const recalled = stored.schema.safeParse(await stored.answers.read(key, stored.livesForMs));
 
-    return recalled.success ? recalled.data : read();
+    return recalled.success ? { value: recalled.data } : null;
   };
 
   const remember = (key: string, value: Answer) => {
@@ -73,14 +79,27 @@ const createAnswerKeeper = <Answer>(
   };
 
   const start = (key: string, read: () => Promise<Answer>) => {
-    const reading = troubleWatch.during(async () => readOrRecall(key, read));
+    let isRecalled = false;
+    const reading = troubleWatch.during(async () => {
+      const recalled = await recall(key);
+
+      if (recalled === null) {
+        return read();
+      }
+
+      isRecalled = true;
+
+      return recalled.value;
+    });
 
     kept.set(key, reading);
 
     void reading.then(
       ({ value, trouble }) => {
         if (trouble === null) {
-          remember(key, value);
+          if (!isRecalled) {
+            remember(key, value);
+          }
 
           return;
         }
@@ -108,6 +127,17 @@ const createAnswerKeeper = <Answer>(
       }
 
       return value;
+    },
+
+    refresh: async (key, read) => {
+      const fresh = await troubleWatch.during(read).catch(() => null);
+
+      if (fresh === null || fresh.trouble !== null) {
+        return;
+      }
+
+      kept.set(key, Promise.resolve(fresh));
+      remember(key, fresh.value);
     },
 
     holds: (key) => kept.get(key) !== undefined || troubled.get(key) !== undefined,

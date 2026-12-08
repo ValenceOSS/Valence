@@ -70,6 +70,9 @@ const keyOfShelf = (shelf: AShelfOf): string =>
  * and a shelf is drawn again only when what it holds changes: which titles are flagged as new is
  * worked out afresh as shelves arrive, but handed down anew only when the flags themselves change.
  *
+ * It says it is ready once the first shelves and what is coming up are both in, so Coming up never
+ * drops in after the rest.
+ *
  * Scrolling does as little as it can: what is told the page and the tabs is told as it scrolls, but
  * the page is drawn again only when the hero passes in or out of view or the page leaves its top.
  *
@@ -114,6 +117,7 @@ const TheHomePage = ({
   const comingUp = useQuery(libraryQueries.comingUp());
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = comingUp.data ?? NOTHING_COMING;
+  const isReading = home.isReading || comingUp.isLoading;
   const sayReady = useContext(THE_FIRST_SCREEN_IS_READY);
   const wasScrolled = useRef<boolean | null>(null);
   const heroEnds = useRef<number | null>(null);
@@ -157,7 +161,7 @@ const TheHomePage = ({
   }, [home.rails, upcoming]);
   const isEmpty =
     librariesAre !== 'reading' &&
-    !home.isReading &&
+    !isReading &&
     (watchable.length === 0 || !sample.isPending) &&
     withComingUp.length === 0 &&
     featured.length === 0;
@@ -207,10 +211,10 @@ const TheHomePage = ({
   }, []);
 
   useEffect(() => {
-    if (!home.isReading) {
+    if (!isReading) {
       sayReady();
     }
-  }, [home.isReading, sayReady]);
+  }, [isReading, sayReady]);
 
   const { hasMore, isReadingMore, showMore } = home;
   const onEndReached = useCallback(() => {
@@ -241,7 +245,7 @@ const TheHomePage = ({
             />
           </AnArrival>
         </View>
-        {home.isReading ? <ASpinner colour={colours.textMuted} /> : null}
+        {isReading ? <ASpinner colour={colours.textMuted} /> : null}
       </View>
     ),
     [
@@ -251,7 +255,7 @@ const TheHomePage = ({
       onWatch,
       onLookAt,
       onLookAtShow,
-      home.isReading,
+      isReading,
       colours.textMuted,
       isHeroInView,
       isOnScreen,

@@ -23,10 +23,11 @@ describe('firstOfEachShow', { timeout: STARTING_POSTGRES_MS }, () => {
       .values([episode('old', 'Show', 1), episode('new', 'Show', 3), episode('other', 'Other', 2)]);
 
     const ordering = [desc(mediaItem.addedAt), asc(mediaItem.id)];
+    const firsts = firstOfEachShow(db, undefined, ordering);
     const kept = await db
       .select({ id: mediaItem.id })
       .from(mediaItem)
-      .where(firstOfEachShow(undefined, ordering))
+      .innerJoin(firsts, eq(firsts.id, mediaItem.id))
       .orderBy(...ordering);
 
     expect(kept.map((one) => one.id).sort()).toEqual(['film', 'new', 'other']);
@@ -40,10 +41,11 @@ describe('firstOfEachShow', { timeout: STARTING_POSTGRES_MS }, () => {
       { ...aMediaItemRow('b', 'films'), path: '/films/b.mkv', title: 'B', seriesTitle: 'Show' },
     ]);
 
+    const firsts = firstOfEachShow(db, eq(mediaItem.title, 'B'), [asc(mediaItem.id)]);
     const kept = await db
       .select({ id: mediaItem.id })
       .from(mediaItem)
-      .where(firstOfEachShow(eq(mediaItem.title, 'B'), [asc(mediaItem.id)]));
+      .innerJoin(firsts, eq(firsts.id, mediaItem.id));
 
     expect(kept.map((one) => one.id)).toEqual(['b']);
   });

@@ -33,6 +33,7 @@ import { resumeFor } from '@ValenceClient/playback/resumeFor';
 import { useHomeRows } from '@ValenceClient/library/useHomeRows';
 import { useDismissWithUndo } from '@ValenceScreens/library/useDismissWithUndo';
 import { useShell } from '@ValenceClient/shell/useShell';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { LibraryKind, MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { LibraryBrowserProps } from './LibraryBrowser.types';
@@ -79,6 +80,9 @@ const LISTENING_COMES_AFTER = 2;
  * with six thousand films is still a page of a dozen rows; the rest is what the sections along the
  * top and search are for. Genres keep arriving as somebody scrolls, a few at a time, so the page
  * goes on for as long as there is something new to show. Searching trades the rows for the answer.
+ *
+ * It reads until the first of the rows, Coming up, and what the hero says of its first title are
+ * all in, so the page arrives whole rather than with a row or a paragraph dropping in after it.
  *
  * @param search - What is in the search box.
  * @param onPlay - Told to open the page about something.
@@ -159,7 +163,14 @@ const LibraryBrowser = ({
   const progress = useMemo(() => byMediaId(watched.data ?? []), [watched.data]);
   const queryClient = useQueryClient();
 
-  const home = useHomeRows(user.id, watchable, progress, isHome, !watched.isLoading);
+  const whoIsWatching = useQuery(profileQueries.watching());
+  const home = useHomeRows(
+    whoIsWatching.data?.id ?? user.id,
+    watchable,
+    progress,
+    isHome && !whoIsWatching.isPending,
+    !watched.isLoading,
+  );
   const dismiss = useDismissWithUndo();
   const { hasMore, isReadingMore, showMore } = home;
 
@@ -292,11 +303,29 @@ const LibraryBrowser = ({
     };
   }, [search]);
 
+  const firstPick = hasHero ? heroPicks[0] : undefined;
+  const firstSeries = firstPick === undefined ? null : showIdOf(firstPick);
+  const firstFilm = useQuery({
+    ...libraryQueries.detail(firstPick?.id ?? null),
+    enabled: firstPick !== undefined && firstSeries === null,
+  });
+  const firstShow = useQuery(
+    libraryQueries.show(firstSeries === null ? null : (firstPick?.libraryId ?? null), firstSeries),
+  );
+  const comingUp = useQuery({
+    ...libraryQueries.comingUp(),
+    enabled: isHome && onShow !== undefined,
+  });
+
   const isReading =
     askedFor.isPending ||
     page.isLoading ||
+    (isHome && whoIsWatching.isPending) ||
     home.isReading ||
-    (hasHero && watchable.length > 0 && sample.isPending);
+    (hasHero && watchable.length > 0 && sample.isPending) ||
+    firstFilm.isLoading ||
+    firstShow.isLoading ||
+    comingUp.isLoading;
 
   const tellTheScreen = useRef(onReading);
 

@@ -21,6 +21,8 @@ import {
   musicArtist,
 } from '#dialect/Schema';
 import { createDatabaseLibraryService } from './createDatabaseLibraryService';
+import type { DiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
+import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import { createDatabaseMusicStore } from '@ValenceServer/music/createDatabaseMusicStore';
 import type { JobQueue } from '@ValenceServer/jobs/JobQueue';
 import type { MetadataProvider } from './MetadataProvider';
@@ -1584,7 +1586,7 @@ describe('a season read from another show', { timeout: STARTING_POSTGRES_MS }, (
    * @param extra - What else the catalogue answers.
    * @returns The database, the service and what the catalogue was asked for a show's shape.
    */
-  const aRevivedShow = async (extra: Partial<MetadataProvider> = {}) => {
+  const aRevivedShow = async (extra: Partial<MetadataProvider> = {}, keptAnswers?: DiskAnswers) => {
     const db = await aMigratedDatabase();
 
     await db.insert(library).values({ id: SHOWS_ID, name: 'Shows', kind: 'shows', path: '/shows' });
@@ -1658,6 +1660,7 @@ describe('a season read from another show', { timeout: STARTING_POSTGRES_MS }, (
           ...extra,
         },
       ],
+      ...(keptAnswers === undefined ? {} : { keptAnswers }),
     });
 
     return { db, service, describeSeries, enqueue };
@@ -1771,6 +1774,42 @@ describe('a season read from another show', { timeout: STARTING_POSTGRES_MS }, (
       ['100', 7, 2, 'Two', true],
       ['100', 7, 3, 'Three', false],
     ]);
+  });
+
+  it('keeps when a programme next airs on disk under its own name, and asks again when refreshed', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-10-01T00:00:00.000Z') });
+
+    try {
+      const held = new Map<string, JsonValue>();
+      const keptAnswers: DiskAnswers = {
+        read: (key) => Promise.resolve(held.get(key)),
+        write: (key, value) => {
+          held.set(key, value);
+
+          return Promise.resolve();
+        },
+      };
+      let title = 'Three';
+      const describeNextEpisode = vi.fn(() =>
+        Promise.resolve({ seasonNumber: 7, episodeNumber: 3, title, airDate: '2026-10-12' }),
+      );
+      const { service } = await aRevivedShow({ describeNextEpisode }, keptAnswers);
+
+      await service.comingUp(SERVER);
+      await vi.waitFor(() => {
+        expect([...held.keys()]).toEqual(['next-episode:100']);
+      });
+
+      title = 'Renamed';
+      await service.refreshComingUp();
+
+      const coming = await service.comingUp(SERVER);
+
+      expect(coming.map(({ episode }) => episode.title)).toEqual(['Renamed']);
+      expect(describeNextEpisode).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('says what comes up next in the other show, under the series’ own season', async () => {
