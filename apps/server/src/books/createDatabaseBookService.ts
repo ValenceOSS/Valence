@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
-import { basename, join, relative } from 'node:path';
+import { basename, join, relative, sep } from 'node:path';
 import { contentsOfBook } from '@ValenceCore/books/contentsOfBook';
 import { AudiobookMatchStateSchema } from '@ValenceContracts/schemas/AudiobookMatch';
 import { asinOfPath } from './matching/asinOfPath';
@@ -434,6 +434,7 @@ const createDatabaseBookService = (
           sizeBytes: bookChapter.sizeBytes,
           modifiedAtMs: bookChapter.modifiedAtMs,
           missingSince: bookChapter.missingSince,
+          bookPath: book.path,
         })
         .from(bookChapter)
         .innerJoin(book, eq(book.id, bookChapter.bookId))
@@ -1433,7 +1434,9 @@ const createDatabaseBookService = (
         seconds: seconds > 0 ? seconds : null,
         files: heard
           .map((file) =>
-            shelf === undefined ? basename(file.path) : relative(shelf.path, file.path),
+            shelf === undefined
+              ? basename(file.path)
+              : relative(shelf.path, file.path).split(sep).join('/'),
           )
           .toSorted((one, other) => one.localeCompare(other)),
         asin: kept ?? asinOfPath(row.path),

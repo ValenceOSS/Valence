@@ -103,6 +103,7 @@ import { fetchLogos } from './fetchLogos';
 import { scanLibrary } from './scanLibrary';
 import { marksFromProbe } from '@ValenceServer/books/marksFromProbe';
 import { scanBookLibrary } from '@ValenceServer/books/scanBookLibrary';
+import { bookAboveDisc } from '@ValenceServer/books/bookAboveDisc';
 import type { PreviewQuality } from '@ValenceContracts/schemas/PreviewQuality';
 import type { BookStore } from '@ValenceServer/books/scanBookLibrary';
 import { scanMusicLibrary } from '@ValenceServer/music/scanMusicLibrary';
@@ -3363,7 +3364,14 @@ const createDatabaseLibraryService = ({
           }),
         );
       };
-      const bookPaths = [...new Set([...files, ...folders, ...files.map((file) => dirname(file))])];
+      const bookPaths = [
+        ...new Set([
+          ...files,
+          ...folders,
+          ...files.map((file) => dirname(file)),
+          ...files.flatMap((file) => bookAboveDisc(file) ?? []),
+        ]),
+      ];
       const [items, parts, shows, leftOut, issues, films, books] = await Promise.all([
         files.length === 0
           ? []

@@ -184,6 +184,19 @@ describe('describeLibraryEntries', () => {
     expect(described['/media/listening/Book']).toMatchObject({ bookId: 'a1', title: 'Book' });
   });
 
+  it('counts a track in a disc folder as part of the audiobook above it', () => {
+    const described = describeLibraryEntries(
+      [at('/media/listening/Book/CD2/01.mp3')],
+      { id: 'listening', path: '/media/listening', kind: 'audiobooks' },
+      { ...FACTS, books: { '/media/listening/Book': { id: 'a1', title: 'Book' } } },
+    );
+
+    expect(described['/media/listening/Book/CD2/01.mp3']).toMatchObject({
+      bookId: 'a1',
+      status: 'inLibrary',
+    });
+  });
+
   it('says a track a music library holds is in it, and one it has not read is not read yet', () => {
     const described = describeLibraryEntries(
       [

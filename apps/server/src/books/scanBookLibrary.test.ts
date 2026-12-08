@@ -134,6 +134,16 @@ describe('bookPathFor', () => {
   it('makes a loose file its own book, since it has no folder to belong to', () => {
     expect(bookPathFor('/library', '/library/One Shot.cbz')).toBe('/library/One Shot.cbz');
   });
+
+  it('makes a disc folder part of the book in the folder above it', () => {
+    expect(bookPathFor('/library', '/library/Author/Title/CD2/01.mp3')).toBe(
+      '/library/Author/Title',
+    );
+  });
+
+  it('keeps a disc folder at the top of the library as a book of its own', () => {
+    expect(bookPathFor('/library', '/library/CD1/01.mp3')).toBe('/library/CD1');
+  });
 });
 
 describe('scanBookLibrary', () => {
@@ -251,6 +261,43 @@ describe('scanBookLibrary', () => {
 
     expect(result.added).toBe(0);
     expect(result.updated).toBe(0);
+    expect(chapters).toHaveLength(0);
+  });
+
+  it('moves the files of a book read as one book per disc into the book they belong to', async () => {
+    const first = join(where, 'Frank Herbert', 'Dune', 'CD1', '01.mp3');
+    const second = join(where, 'Frank Herbert', 'Dune', 'CD2', '01.mp3');
+    held = [
+      {
+        path: first,
+        sizeBytes: 10,
+        modifiedAtMs: 100,
+        bookPath: join(where, 'Frank Herbert', 'Dune', 'CD1'),
+      },
+      {
+        path: second,
+        sizeBytes: 10,
+        modifiedAtMs: 100,
+        bookPath: join(where, 'Frank Herbert', 'Dune', 'CD2'),
+      },
+    ];
+
+    await scan([first, second]);
+
+    expect(removeByPaths).toHaveBeenCalledWith('a-library', [first, second]);
+    expect(books.map((book) => book.path)).toEqual([join(where, 'Frank Herbert', 'Dune')]);
+    expect(chapters.map((chapter) => chapter.number)).toEqual([1001, 2001]);
+  });
+
+  it('leaves a file alone that is already in the book it belongs to', async () => {
+    const path = join(where, 'Frank Herbert', 'Dune', 'CD1', '01.mp3');
+    held = [
+      { path, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(where, 'Frank Herbert', 'Dune') },
+    ];
+
+    await scan([path]);
+
+    expect(removeByPaths).not.toHaveBeenCalled();
     expect(chapters).toHaveLength(0);
   });
 
@@ -648,6 +695,25 @@ describe('a comic that describes itself', () => {
       { number: 1, title: 'Part One', format: 'mp3', durationSeconds: 1200, pageCount: null },
       { number: 2, title: 'Part Two', format: 'mp3', durationSeconds: 900, pageCount: null },
     ]);
+  });
+
+  it('reads a book ripped from CDs as one book, playing the discs in order', async () => {
+    vi.mocked(openAudiobook)
+      .mockResolvedValueOnce(aTrack(600, null, 'Disc One, Track One'))
+      .mockResolvedValueOnce(aTrack(500, null, 'Disc One, Track Two'))
+      .mockResolvedValueOnce(aTrack(400, null, 'Disc Two, Track One'));
+
+    await scan([
+      join(where, 'Frank Herbert', 'Dune', 'CD1', '01.mp3'),
+      join(where, 'Frank Herbert', 'Dune', 'CD1', '02.mp3'),
+      join(where, 'Frank Herbert', 'Dune', 'CD2', '01.mp3'),
+    ]);
+
+    expect(books).toHaveLength(1);
+    expect(books[0]).toMatchObject({ title: 'Dune', layout: 'audio', series: null });
+    expect(
+      chapters.toSorted((one, other) => one.number - other.number).map(({ title }) => title),
+    ).toEqual(['Disc One, Track One', 'Disc One, Track Two', 'Disc Two, Track One']);
   });
 
   it('keeps the chapters an m4b marks inside itself', async () => {

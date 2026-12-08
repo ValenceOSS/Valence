@@ -1,5 +1,6 @@
 import { basename, dirname, extname } from 'node:path';
 import { isMediaFile } from '@ValenceServer/library/isMediaFile';
+import { bookAboveDisc } from '@ValenceServer/books/bookAboveDisc';
 import { isSidecarName } from '@ValenceServer/library/isSidecarName';
 import { isSidecarOf } from '@ValenceServer/library/isSidecarOf';
 import { isIgnoredPath } from '@ValenceServer/library/naming/isIgnoredPath';
@@ -88,7 +89,11 @@ const describeReadFile = (
     belongsTo: null,
   };
   const held = facts.media[entry.path];
-  const book = facts.books[entry.path] ?? facts.books[dirname(entry.path)];
+  const above = bookAboveDisc(entry.path);
+  const book =
+    facts.books[entry.path] ??
+    facts.books[dirname(entry.path)] ??
+    (above === null ? undefined : facts.books[above]);
 
   if (held !== undefined) {
     return { ...nothing, mediaId: held.id, title: held.title, status: 'inLibrary' };

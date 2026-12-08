@@ -8,6 +8,8 @@ import { basename, dirname, relative, sep } from 'node:path';
 import { bookFormatOf, openBookFile } from './openBookFile';
 import { authorFromPath } from '@ValenceServer/books/authorFromPath';
 import { seriesFromPath } from './seriesFromPath';
+import { discOfFolder } from './discOfFolder';
+import { bookAboveDisc } from './bookAboveDisc';
 import { audiobookTitleOf } from '@ValenceContracts/functions/audiobookTitleOf';
 import { readBookTitleFromPath } from './readBookTitleFromPath';
 import { readChapterNumberFromPath } from './readChapterNumberFromPath';
@@ -24,6 +26,8 @@ type ScanFindings = {
 
 const KEPT_MISSING_FOR_MS = 30 * 24 * 60 * 60 * 1000;
 
+const FILES_A_DISC = 1000;
+
 type ScannedFile = {
   path: string;
   sizeBytes: number;
@@ -35,6 +39,7 @@ type StoredChapter = {
   sizeBytes: number;
   modifiedAtMs: number;
   missingSince?: Date | null;
+  bookPath?: string;
 };
 
 type BookRow = {
@@ -104,7 +109,8 @@ type ScanBookLibraryOptions = {
  *
  * A folder is a series and each file inside it a chapter, so a file's book is the folder holding it
  * — unless that folder is the library itself, in which case the file is a book of its own and stands
- * alone on the shelf.
+ * alone on the shelf. A folder named for a disc, as a book ripped from CDs is kept, is part of the
+ * book in the folder above it, as Audiobookshelf reads it.
  *
  * @param root - The library.
  * @param path - The file.
@@ -114,7 +120,13 @@ const bookPathFor = (root: string, path: string): string => {
   const folder = dirname(path);
   const within = relative(root, folder);
 
-  return within === '' || within === '.' || within.startsWith(`..${sep}`) ? path : folder;
+  if (within === '' || within === '.' || within.startsWith(`..${sep}`)) {
+    return path;
+  }
+
+  const above = bookAboveDisc(path);
+
+  return above !== null && within.includes(sep) ? above : folder;
 };
 
 /**
@@ -185,6 +197,11 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     return format !== null && isAudiobookFormat(format);
   };
 
+  const isRegrouped = (path: string): boolean => {
+    const was = stored.get(path)?.bookPath;
+
+    return was !== undefined && was !== bookPathFor(root, path);
+  };
   const changed = found
     .filter((file) => {
       const already = stored.get(file.path);
@@ -193,12 +210,18 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
         force ||
         already === undefined ||
         already.sizeBytes !== file.sizeBytes ||
-        already.modifiedAtMs !== file.modifiedAtMs
+        already.modifiedAtMs !== file.modifiedAtMs ||
+        isRegrouped(file.path)
       );
     })
     .toSorted((one, other) => Number(isHeard(one)) - Number(isHeard(other)));
 
   const shelved = new Set([...stored.keys()].map((path) => bookPathFor(root, path)));
+  const regrouped = changed.map((file) => file.path).filter(isRegrouped);
+
+  if (regrouped.length > 0) {
+    await store.removeByPaths(libraryId, regrouped);
+  }
 
   const layouts = new Map<string, BookLayout>();
   const written = new Set<string>();
@@ -297,8 +320,11 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     }
 
     const name = basename(file.path);
-    const number =
+    const own =
       readChapterNumberFromPath(name) ?? (opened.layout === 'audio' ? opened.track : null);
+    const disc =
+      bookPath === bookAboveDisc(file.path) ? discOfFolder(basename(dirname(file.path))) : null;
+    const number = disc === null ? own : disc * FILES_A_DISC + (own ?? 0);
 
     await store.upsertChapter(libraryId, {
       bookPath,
