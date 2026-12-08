@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
+import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import { createAnswerKeeper } from './createAnswerKeeper';
 import { troubleWatch } from './troubleWatch';
 
@@ -14,6 +16,28 @@ const counting = (answer: () => Promise<string | null>) => {
     asked: () => asked,
   };
 };
+
+const aDisk = (held: Record<string, JsonValue> = {}) => {
+  const written: string[] = [];
+
+  return {
+    answers: {
+      read: (key: string) => Promise.resolve(held[key]),
+      write: (key: string, value: JsonValue) => {
+        written.push(key);
+        held[key] = value;
+
+        return Promise.resolve();
+      },
+    },
+    written,
+  };
+};
+
+const settled = () =>
+  new Promise((resolve) => {
+    setTimeout(resolve, 0);
+  });
 
 describe('createAnswerKeeper', () => {
   it('asks once for an answer and keeps it', async () => {
@@ -149,5 +173,79 @@ describe('createAnswerKeeper', () => {
     await keeper.keep('two', read);
 
     expect(asked()).toBe(3);
+  });
+
+  it('keeps an answer the site gave on disk, and reads it back after a restart', async () => {
+    const disk = aDisk();
+    const stored = { answers: disk.answers, schema: z.string().nullable(), livesForMs: 1000 };
+    const { read, asked } = counting(() => Promise.resolve('an answer'));
+
+    await createAnswerKeeper<string | null>(1000, { stored }).keep('one', read);
+    await settled();
+
+    await expect(
+      createAnswerKeeper<string | null>(1000, { stored }).keep('one', read),
+    ).resolves.toBe('an answer');
+    expect(asked()).toBe(1);
+  });
+
+  it('never writes back an answer it read from disk, so one asked for often still runs out', async () => {
+    const disk = aDisk({ one: 'kept' });
+    const keeper = createAnswerKeeper<string | null>(1000, {
+      stored: { answers: disk.answers, schema: z.string().nullable(), livesForMs: 1000 },
+    });
+
+    await expect(keeper.keep('one', () => Promise.resolve('fresh'))).resolves.toBe('kept');
+    await settled();
+
+    expect(disk.written).toEqual([]);
+  });
+
+  it('refreshes an answer while handing out the one it kept, and keeps the new one', async () => {
+    const disk = aDisk();
+    const keeper = createAnswerKeeper<string | null>(1000, {
+      stored: { answers: disk.answers, schema: z.string().nullable(), livesForMs: 1000 },
+    });
+    let answer = 'old';
+    const { read, asked } = counting(() => Promise.resolve(answer));
+
+    await keeper.keep('one', read);
+    answer = 'new';
+
+    const refreshing = keeper.refresh('one', read);
+
+    await expect(keeper.keep('one', read)).resolves.toBe('old');
+    await refreshing;
+    await expect(keeper.keep('one', read)).resolves.toBe('new');
+    expect(asked()).toBe(2);
+    expect(disk.written).toEqual(['one', 'one']);
+  });
+
+  it('keeps its answer for as long again where a refresh fails, rather than letting it run out', async () => {
+    let clock = 0;
+    const keeper = createAnswerKeeper<string | null>(1000, { now: () => clock });
+    const { read, asked } = counting(() => Promise.resolve('asked'));
+
+    await keeper.keep('one', () => Promise.resolve('kept'));
+    clock = 900;
+    await keeper.refresh('one', () => Promise.reject(new Error('down')));
+    clock = 1800;
+
+    await expect(keeper.keep('one', read)).resolves.toBe('kept');
+    expect(asked()).toBe(0);
+  });
+
+  it('keeps its answer where a refresh throws or meets trouble', async () => {
+    const keeper = createAnswerKeeper<string | null>(1000);
+
+    await keeper.keep('one', () => Promise.resolve('kept'));
+    await keeper.refresh('one', () => Promise.reject(new Error('down')));
+    await keeper.refresh('one', () => {
+      troubleWatch.report({ source: 'TMDB', reason: 'rateLimited' });
+
+      return Promise.resolve(null);
+    });
+
+    await expect(keeper.keep('one', () => Promise.resolve('asked'))).resolves.toBe('kept');
   });
 });

@@ -163,6 +163,10 @@ import type { CatalogueArtwork } from '@ValenceServer/calendar/CatalogueArtwork'
 import type { CatalogueTitleRef } from '@ValenceServer/calendar/CatalogueTitleRef';
 import type { NextEpisode } from '@ValenceServer/library/nextEpisodeOf';
 import type { ShowDetail, ShowSummary, UpNext } from '@ValenceContracts/schemas/Show';
+import { NextEpisodeSchema } from '@ValenceContracts/schemas/Show';
+import type { DiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
+import { answersUnder } from '@ValenceServer/sources/answersUnder';
+import { AiringSeasonSchema } from '@ValenceServer/library/AiringSeasonSchema';
 import { isWorthResuming } from '@ValenceContracts/schemas/WatchProgress';
 import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
 import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
@@ -230,6 +234,7 @@ type CreateDatabaseLibraryServiceOptions = {
   onArtworkChanged?: (mediaIds: string[]) => void;
   forgetKeptCopies?: (paths: string[]) => Promise<void>;
   artworkAddressOf?: ArtworkAddressOf;
+  keptAnswers?: DiskAnswers;
 };
 
 const LIBRARY_COLUMNS = {
@@ -309,6 +314,7 @@ type DatabaseLibraryService = LibraryService & {
   runRegenerateTrickplay: (libraryId: string, jobId?: string) => Promise<void>;
   runFetchLogos: (libraryId: string, jobId?: string) => Promise<void>;
   runClearParts: (libraryId: string, parts: LibraryPart[], jobId?: string) => Promise<void>;
+  refreshWhatAirs: () => Promise<void>;
 };
 
 const EPISODES_AT_A_TIME = 2000;
@@ -396,8 +402,8 @@ const FOLDERS_ASKED_AT_ONCE = 200;
  * contract schema, so a row written by an older version fails here rather than reaching a client
  * half-populated.
  *
- * @param options - The database, the file system, the transcoder, the queue, and any metadata
- *   providers to ask about files.
+ * @param options - The database, the file system, the transcoder, the queue, any metadata
+ *   providers to ask about files, and where on disk to keep what they answer.
  * @returns The library service, plus the worker bodies only a real library can run.
  */
 const createDatabaseLibraryService = ({
@@ -423,6 +429,7 @@ const createDatabaseLibraryService = ({
   onArtworkChanged,
   forgetKeptCopies = () => Promise.resolve(),
   artworkAddressOf,
+  keptAnswers,
 }: CreateDatabaseLibraryServiceOptions): DatabaseLibraryService => {
   const store = createMediaStore(db, certificationRegion, forgetKeptCopies);
 
@@ -468,7 +475,29 @@ const createDatabaseLibraryService = ({
   const shapes = createAnswerKeeper<SeriesShape | null>(SERIES_SHAPE_LIVES_FOR_MS);
   const titleEdits = createTitleEditStore(db);
 
-  const nextEpisodes = createAnswerKeeper<NextEpisode | null>(SERIES_SHAPE_LIVES_FOR_MS);
+  const nextEpisodes = createAnswerKeeper<NextEpisode | null>(
+    SERIES_SHAPE_LIVES_FOR_MS,
+    keptAnswers === undefined
+      ? {}
+      : {
+          stored: {
+            answers: answersUnder('next-episode', keptAnswers),
+            schema: NextEpisodeSchema.nullable(),
+            livesForMs: SERIES_SHAPE_LIVES_FOR_MS,
+          },
+        },
+  );
+
+  /**
+   * Asks the providers when a programme next airs.
+   *
+   * @param externalId - The catalogue's identifier for the programme.
+   * @returns Its next episode, or null where none is known.
+   */
+  const readNextEpisode = (externalId: string) =>
+    resolveNextEpisode(providers ?? [], externalId, (provider, reason) => {
+      onProblem?.(provider, reason);
+    });
 
   /**
    * Which of some programmes a profile has not yet finished every episode of.
@@ -524,7 +553,18 @@ const createDatabaseLibraryService = ({
       ),
     );
   };
-  const airingSeasons = createAnswerKeeper<AiringSeason | null>(SERIES_SHAPE_LIVES_FOR_MS);
+  const airingSeasons = createAnswerKeeper<AiringSeason | null>(
+    SERIES_SHAPE_LIVES_FOR_MS,
+    keptAnswers === undefined
+      ? {}
+      : {
+          stored: {
+            answers: answersUnder('airing-season', keptAnswers),
+            schema: AiringSeasonSchema.nullable(),
+            livesForMs: SERIES_SHAPE_LIVES_FOR_MS,
+          },
+        },
+  );
   const artworks = createAnswerKeeper<CatalogueArtwork>(SERIES_SHAPE_LIVES_FOR_MS);
 
   /**
@@ -1255,28 +1295,35 @@ const createDatabaseLibraryService = ({
     ];
 
     const isDetailed = options.withDetails === true;
-    const filters =
-      options.showsOnce === true
-        ? and(...asked, firstOfEachShow(and(...asked), orderingFor(options)))
-        : and(...asked);
+    const filters = and(...asked);
+    const firsts =
+      options.showsOnce === true ? firstOfEachShow(db, filters, orderingFor(options)) : null;
+    const listed = db
+      .select({
+        ...SUMMARY_COLUMNS,
+        sizeBytes: mediaItem.sizeBytes,
+        parentId: mediaItem.parentId,
+        versionLabel: mediaItem.versionLabel,
+        overview: isDetailed ? mediaItem.overview : sql<string | null>`null`,
+        tagline: isDetailed ? mediaItem.tagline : sql<string | null>`null`,
+        certifications: isDetailed ? mediaItem.certifications : sql<null>`null`,
+      })
+      .from(mediaItem)
+      .$dynamic();
 
     const [rows, totals] = await Promise.all([
-      db
-        .select({
-          ...SUMMARY_COLUMNS,
-          sizeBytes: mediaItem.sizeBytes,
-          parentId: mediaItem.parentId,
-          versionLabel: mediaItem.versionLabel,
-          overview: isDetailed ? mediaItem.overview : sql<string | null>`null`,
-          tagline: isDetailed ? mediaItem.tagline : sql<string | null>`null`,
-          certifications: isDetailed ? mediaItem.certifications : sql<null>`null`,
-        })
-        .from(mediaItem)
-        .where(filters)
+      (firsts === null
+        ? listed.where(filters)
+        : listed.innerJoin(firsts, eq(firsts.id, mediaItem.id))
+      )
         .orderBy(...orderingFor(options))
         .limit(options.limit)
         .offset(options.offset),
-      isCounted ? db.select({ total: count() }).from(mediaItem).where(filters) : null,
+      isCounted
+        ? firsts === null
+          ? db.select({ total: count() }).from(mediaItem).where(filters)
+          : db.select({ total: count() }).from(firsts)
+        : null,
     ]);
     const region = isDetailed ? (await certificationRegion()).trim().toUpperCase() : null;
 
@@ -1644,19 +1691,26 @@ const createDatabaseLibraryService = ({
   };
 
   /**
+   * Asks the providers which season a series is airing.
+   *
+   * @param externalId - The series' id in the catalogue.
+   * @returns The season, or null where no provider knows of one.
+   */
+  const readAiringSeason = (externalId: string) =>
+    resolveAiringSeason(providers ?? [], externalId, (provider, reason) => {
+      onProblem?.(provider, reason);
+    });
+
+  /**
    * The season a series in the catalogue is airing, with its episodes' days and stills, asked of
-   * the providers once and then kept for a while, since the release calendar asks for every series
-   * at once and a season's dates seldom move.
+   * the providers once and then kept for a while, on disk as well where it can be, since the release
+   * calendar asks for every series at once and a season's dates seldom move.
    *
    * @param externalId - The series' id in the catalogue.
    * @returns The season, or null where no provider knows of one.
    */
   const airingSeasonOf = (externalId: string): Promise<AiringSeason | null> =>
-    airingSeasons.keep(externalId, () =>
-      resolveAiringSeason(providers ?? [], externalId, (provider, reason) => {
-        onProblem?.(provider, reason);
-      }),
-    );
+    airingSeasons.keep(externalId, () => readAiringSeason(externalId));
 
   /**
    * The catalogue's backdrop and logo for a title, for something asked for that the library does
@@ -3841,11 +3895,7 @@ const createDatabaseLibraryService = ({
         shows.flatMap(({ show }) => (show.seriesId === null ? [] : [show.seriesId])),
       );
       const nextOf = (externalId: string) =>
-        nextEpisodes.keep(externalId, () =>
-          resolveNextEpisode(providers ?? [], externalId, (provider, reason) => {
-            onProblem?.(provider, reason);
-          }),
-        );
+        nextEpisodes.keep(externalId, () => readNextEpisode(externalId));
       const upcoming = await Promise.all(
         shows.map(async ({ show, externalId }) => {
           const fromElsewhere = await Promise.all(
@@ -3880,6 +3930,22 @@ const createDatabaseLibraryService = ({
             left.show.title.localeCompare(right.show.title),
         )
         .slice(0, COMING_UP_SHOWN);
+    },
+
+    refreshWhatAirs: async () => {
+      const shows = await showsInTheCatalogue({ kind: 'server' });
+      const borrowed = await borrowedSeasonsOf(
+        shows.flatMap(({ show }) => (show.seriesId === null ? [] : [show.seriesId])),
+      );
+      const externalIds = new Set([
+        ...shows.map(({ externalId }) => externalId),
+        ...[...borrowed.values()].flat().map(({ externalId }) => externalId),
+      ]);
+
+      for (const externalId of externalIds) {
+        await nextEpisodes.refresh(externalId, () => readNextEpisode(externalId));
+        await airingSeasons.refresh(externalId, () => readAiringSeason(externalId));
+      }
     },
 
     upNext: async (viewer) => {

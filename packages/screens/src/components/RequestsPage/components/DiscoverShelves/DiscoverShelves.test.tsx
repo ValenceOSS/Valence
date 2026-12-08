@@ -2,15 +2,25 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
+import { shellContext } from '@ValenceClient/shell/shellContext';
+import { aShell } from '@ValenceClient/testing/aShell';
 import { DiscoverShelves } from './DiscoverShelves';
 import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type * as Askable from '@ValenceClient/requests/fetchAskable';
 
 const fetchDiscover = vi.fn<typeof Askable.fetchDiscover>();
+const fetchMediaRequests = vi.fn(() => Promise.resolve([]));
 
 vi.mock('@ValenceClient/requests/fetchAskable', () => ({
   fetchDiscover: () => fetchDiscover(),
 }));
+
+vi.mock('@ValenceClient/requests/fetchMediaRequests', async (original) => ({
+  ...(await original<object>()),
+  fetchMediaRequests: () => fetchMediaRequests(),
+}));
+
+const holdTheScreen = vi.fn();
 
 const ASKABLE = { status: 'askable', mediaId: null, requestId: null, requestState: null } as const;
 
@@ -67,12 +77,51 @@ const draw = () => {
     onOpenRequests: vi.fn(),
   };
 
-  renderInAnAddress(<DiscoverShelves {...handlers} />);
+  renderInAnAddress(
+    <shellContext.Provider value={{ ...aShell(), holdTheScreen }}>
+      <DiscoverShelves {...handlers} />
+    </shellContext.Provider>,
+  );
 
   return handlers;
 };
 
 describe('DiscoverShelves', () => {
+  it('lets the screen go where the shelves could not be read, whatever else is still coming', async () => {
+    holdTheScreen.mockClear();
+    fetchDiscover.mockReset().mockRejectedValue(new Error('down'));
+    fetchMediaRequests.mockImplementationOnce(() => new Promise(() => {}));
+
+    draw();
+
+    await waitFor(() => {
+      expect(holdTheScreen).toHaveBeenLastCalledWith(false);
+    });
+  });
+
+  it('holds the screen until the shelves and what is on its way are both in', async () => {
+    let answer: (requests: []) => void = () => undefined;
+
+    holdTheScreen.mockClear();
+    fetchMediaRequests.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+    );
+
+    draw();
+
+    expect(await screen.findByText('Trending films')).toBeInTheDocument();
+    expect(holdTheScreen).toHaveBeenLastCalledWith(true);
+
+    answer([]);
+
+    await waitFor(() => {
+      expect(holdTheScreen).toHaveBeenLastCalledWith(false);
+    });
+  });
+
   it('shelves films, music and the studios, and opens what is chosen', async () => {
     const { onAsk, onBrowseStudio } = draw();
 

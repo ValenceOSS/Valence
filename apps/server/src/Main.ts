@@ -139,6 +139,7 @@ import { serve } from '@hono/node-server';
 import { KEEPS_IDLE_CONNECTIONS_MS } from '@ValenceServer/web/KEEPS_IDLE_CONNECTIONS_MS';
 import { createNodeWebSocket } from '@hono/node-ws';
 import { serveStatic } from '@hono/node-server/serve-static';
+import { keepForAsLongAsItShould } from '@ValenceServer/web/keepForAsLongAsItShould';
 import { serveTheTvLayout } from '@ValenceServer/web/serveTheTvLayout';
 import { offerTheIphoneApp } from '@ValenceServer/web/offerTheIphoneApp';
 import { refuseUnknownAddresses } from '@ValenceServer/api/refuseUnknownAddresses';
@@ -237,6 +238,8 @@ import { placeholderEmailOf } from '@ValenceServer/accounts/placeholderEmailOf';
 import { trustedOriginsFor } from '@ValenceServer/auth/trustedOriginsFor';
 import type { RealtimeSession } from '@ValenceServer/realtime/createRealtimeHandler';
 import { asTheServer } from '@ValenceServer/visibility/asTheServer';
+import { createDiscoveredShelves } from '@ValenceServer/requests/catalogue/createDiscoveredShelves';
+import { requestableKindsOf } from '@ValenceContracts/functions/requestableKindsOf';
 import { createDatabaseHiddenService } from '@ValenceServer/hiding/createDatabaseHiddenService';
 import { createDatabaseUploadSessions } from '@ValenceServer/uploads/createDatabaseUploadSessions';
 import { AUTH_PROVIDER } from '#dialect/AUTH_PROVIDER';
@@ -697,6 +700,18 @@ const MEASURES_THIS_PROCESS_EVERY_MS = 5_000;
 const MEASURES_STREAMING_EVERY_MS = 1_000;
 
 const BOOK_COVERS_AFTER_MS = 60_000;
+
+const REFRESHES_WHAT_AIRS_AFTER_MS = 60_000;
+
+const REFRESHES_WHAT_AIRS_EVERY_MS = 4 * 60 * 60 * 1000;
+
+const REFRESHES_DISCOVERY_AFTER_MS = 10_000;
+
+const REFRESHES_DISCOVERY_EVERY_MS = 20 * 60 * 1000;
+
+const CHECKS_FOR_UPDATES_AFTER_MS = 15_000;
+
+const CHECKS_FOR_UPDATES_EVERY_MS = 15 * 60 * 1000;
 
 const HARDCOVER_BURST = 8;
 
@@ -4439,9 +4454,12 @@ const retryWhileChanging = createRetryWhileChanging({
     jobs.enqueueAfter(READ_AGAIN_JOB, { libraryId, paths: [path] }, seconds, `settling:${folder}`),
 });
 
+const diskAnswers = createDiskAnswers(join(env.IMAGE_CACHE_DIR, 'answers'));
+
 const libraryService = createDatabaseLibraryService({
   db,
   artworkAddressOf,
+  keptAnswers: diskAnswers,
   files: createMediaFileSystem(),
   transcoder,
   forgetKeptCopies: async (paths) => {
@@ -4515,6 +4533,20 @@ const libraryService = createDatabaseLibraryService({
     });
   },
 });
+
+/**
+ * Asks again when each programme next airs and what its airing season holds, in the background, so
+ * neither the home page's Coming up nor the release calendar is kept waiting on the metadata
+ * providers.
+ */
+const refreshWhatAirs = () => {
+  void libraryService.refreshWhatAirs().catch((error: Error) => {
+    log.warn('catalogue', `could not look up what airs next: ${error.message}`);
+  });
+};
+
+setTimeout(refreshWhatAirs, REFRESHES_WHAT_AIRS_AFTER_MS).unref();
+setInterval(refreshWhatAirs, REFRESHES_WHAT_AIRS_EVERY_MS).unref();
 
 const collectionService = createDatabaseCollectionService({
   db,
@@ -4693,8 +4725,6 @@ const warmUpChartedArtists = async (artists: readonly { id: string }[]): Promise
 };
 
 const requestedAlbums = createDatabaseRequestedAlbumStore(db);
-
-const diskAnswers = createDiskAnswers(join(env.IMAGE_CACHE_DIR, 'answers'));
 
 const DESCRIPTIONS_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -4964,6 +4994,46 @@ const discovery: Discovery = {
     ),
   lookup: createDatabaseCatalogueLookup(db),
 };
+
+const discoveredShelves = createDiscoveredShelves(discovery);
+
+const updateChecker = createUpdateChecker({
+  current: SERVER_VERSION,
+  isEnabled: env.CHECK_FOR_UPDATES,
+});
+
+/**
+ * Asks GitHub about new releases in the background whenever what it said last has run out, so the
+ * admin area answers from what it already knows rather than waiting on GitHub.
+ */
+const checkForUpdates = () => {
+  void updateChecker.read().catch((error: Error) => {
+    log.warn('server', `could not check for updates: ${error.message}`);
+  });
+};
+
+if (env.CHECK_FOR_UPDATES) {
+  setTimeout(checkForUpdates, CHECKS_FOR_UPDATES_AFTER_MS).unref();
+  setInterval(checkForUpdates, CHECKS_FOR_UPDATES_EVERY_MS).unref();
+}
+
+/**
+ * Reads the Discover page's shelves again in the background, so whoever opens it next is answered
+ * from what is kept rather than waiting on the catalogues.
+ */
+const refreshDiscovery = () => {
+  void libraryService
+    .list(asTheServer)
+    .then(async (libraries) => discoveredShelves.refresh(new Set(requestableKindsOf(libraries))))
+    .catch((error: Error) => {
+      log.warn('catalogue', `could not read the Discover shelves: ${error.message}`);
+    });
+};
+
+if (requestsClient !== null) {
+  setTimeout(refreshDiscovery, REFRESHES_DISCOVERY_AFTER_MS).unref();
+  setInterval(refreshDiscovery, REFRESHES_DISCOVERY_EVERY_MS).unref();
+}
 
 /**
  * The Discord ID on an account, where its owner gave one.
@@ -6399,10 +6469,7 @@ const app = createApp({
   audit: auditService,
   backups: backupService,
   readLibraryHealth: createLibraryHealthReader(db),
-  updates: createUpdateChecker({
-    current: SERVER_VERSION,
-    isEnabled: env.CHECK_FOR_UPDATES,
-  }),
+  updates: updateChecker,
   webhooks: webhookSubscriptions,
   linking: {
     service: linkService,
@@ -6952,6 +7019,7 @@ const app = createApp({
     },
   }),
   discovery,
+  discoveredShelves,
   trailers: createTrailerAddresses({
     ask: (youTubeId) =>
       askYtDlp(youTubeId, {
@@ -7730,11 +7798,11 @@ app.use('*', offerTheIphoneApp(env.IOS_APP_STORE_ID));
 
 app.use('*', serveTheTvLayout(TV_ROOT));
 
-app.use('/*', serveStatic({ root: WEB_ROOT }));
+app.use('/*', keepForAsLongAsItShould(serveStatic({ root: WEB_ROOT, precompressed: true })));
 
 app.get('*', async (context, next) =>
   isAppAddress(context.req.path)
-    ? serveStatic({ path: `${WEB_ROOT}/index.html` })(context, next)
+    ? keepForAsLongAsItShould(serveStatic({ path: `${WEB_ROOT}/index.html` }))(context, next)
     : next(),
 );
 

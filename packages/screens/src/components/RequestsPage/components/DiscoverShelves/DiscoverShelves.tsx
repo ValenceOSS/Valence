@@ -1,5 +1,7 @@
-import { Fragment } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { Fragment, useEffect, useRef } from 'react';
+import { useQueries, useQuery } from '@tanstack/react-query';
+import { useShell } from '@ValenceClient/shell/useShell';
+import { isOnItsFirstTry } from '@ValenceClient/query/isOnItsFirstTry';
 import { DiscoverHero } from '@ValenceScreens/components/RequestsPage/components/DiscoverHero/DiscoverHero';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { Spinner } from '@ValenceUI/Spinner';
@@ -47,6 +49,11 @@ const STUDIOS_AFTER = 1;
  * one opens its page, where it can be asked for; the card at the end of a shelf opens the whole
  * list it came from.
  *
+ * It holds the screen until the shelves, what is on its way and what the hero says of its titles
+ * are all in, asking for them together, so the page arrives whole rather than with a row dropping
+ * in after it. Where the shelves could not be read it lets the screen go at once, so the way to ask
+ * again is not hidden behind it.
+ *
  * @param onAsk - Called with the title to open, as its address names it.
  * @param onBrowse - Called with the whole list to show.
  * @param onBrowseStudio - Called with the studio whose films to show.
@@ -59,6 +66,29 @@ const DiscoverShelves = ({
   onOpenRequests,
 }: DiscoverShelvesProps) => {
   const discovered = useQuery(requestsQueries.discover());
+  const onItsWay = useQuery(requestsQueries.mediaRequests());
+  const heroTitles =
+    discovered.data === undefined ? [] : discoverHeroTitles(discovered.data.shelves);
+  const described = useQueries({
+    queries: heroTitles.map((title) => requestsQueries.askable(title.kind, title.id)),
+  });
+  const isReading =
+    !discovered.isError &&
+    (isOnItsFirstTry(discovered) || isOnItsFirstTry(onItsWay) || described.some(isOnItsFirstTry));
+  const { holdTheScreen } = useShell();
+  const holds = useRef(holdTheScreen);
+
+  useEffect(() => {
+    holds.current = holdTheScreen;
+  });
+
+  useEffect(() => {
+    holds.current(isReading);
+
+    return () => {
+      holds.current(false);
+    };
+  }, [isReading]);
 
   if (discovered.isError) {
     return (

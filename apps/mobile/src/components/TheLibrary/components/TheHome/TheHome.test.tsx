@@ -1,9 +1,11 @@
-import { fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { Text } from 'react-native';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import { fetchCollections } from '@ValenceClient/collections/fetchCollections';
+import { fetchComingUp } from '@ValenceClient/library/fetchShows';
+import { THE_FIRST_SCREEN_IS_READY } from '@ValenceMobile/components/ASplash/THE_FIRST_SCREEN_IS_READY';
 import type { useHomeRows } from '@ValenceClient/library/useHomeRows';
 import { AHomeShelf } from '@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf';
 import { TheFeatured } from '@ValenceMobile/components/TheLibrary/components/TheFeatured/TheFeatured';
@@ -34,6 +36,11 @@ jest.mock('@ValenceMobile/components/TheLibrary/components/TheFeatured/TheFeatur
   return { TheFeatured: jest.fn(() => <Said>Featured</Said>) };
 });
 
+jest.mock('@ValenceClient/library/fetchShows', () => ({
+  ...jest.requireActual<object>('@ValenceClient/library/fetchShows'),
+  fetchComingUp: jest.fn(),
+}));
+
 jest.mock('@ValenceClient/collections/fetchCollections', () => ({
   ...jest.requireActual<object>('@ValenceClient/collections/fetchCollections'),
   fetchCollections: jest.fn(),
@@ -54,6 +61,7 @@ const aHome = (librariesAre: 'reading' | 'missing' | 'there') => (
 beforeEach(() => {
   installPlatform(aFakePlatform());
   jest.mocked(fetchCollections).mockResolvedValue([]);
+  jest.mocked(fetchComingUp).mockResolvedValue([]);
   mockRows.made = null;
 });
 
@@ -169,6 +177,43 @@ describe('TheHome', () => {
     await fireEvent.scroll(drawn.getByText('Featured'), scrolledTo(10));
 
     expect(isInView()).toBe(true);
+  });
+
+  it('says it is ready only once what is coming up is in, so it never drops in after the rest', async () => {
+    const sayReady = jest.fn();
+    let answer: (shows: []) => void = () => undefined;
+
+    jest.mocked(fetchComingUp).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+    );
+    mockRows.made = () => ({
+      rails: [],
+      isReading: false,
+      hasMore: false,
+      isReadingMore: false,
+      showMore: jest.fn(),
+    });
+
+    await render(
+      <THE_FIRST_SCREEN_IS_READY.Provider value={sayReady}>
+        {aHome('there')}
+      </THE_FIRST_SCREEN_IS_READY.Provider>,
+      { wrapper: CacheScope },
+    );
+
+    expect(fetchComingUp).toHaveBeenCalled();
+    expect(sayReady).not.toHaveBeenCalled();
+
+    await act(() => {
+      answer([]);
+    });
+
+    await waitFor(() => {
+      expect(sayReady).toHaveBeenCalled();
+    });
   });
 
   it('sets a display name so devtools can identify it', () => {

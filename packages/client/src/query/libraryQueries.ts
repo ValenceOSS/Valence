@@ -24,6 +24,8 @@ import { MOST_IDS_IN_AN_ADDRESS } from '@ValenceClient/query/MOST_IDS_IN_AN_ADDR
 
 const FIRST_PAGE = 120;
 
+const EVERYTHING_KEPT_MS = 10 * 60 * 1000;
+
 const LIBRARY = ['library'] as const;
 
 const SEASONAL_FILMS = [...LIBRARY, 'seasonal-films'] as const;
@@ -293,7 +295,9 @@ const beginningOfEverything = (
  * that list a whole library rather than a taste of it.
  *
  * Asked of every library together for the same reason as `across`, so the whole list is in one
- * order rather than one library after another.
+ * order rather than one library after another. A library of programmes can run to thousands of
+ * episodes, so the list is kept for ten minutes rather than read again on every visit; a change to a
+ * library throws it away at once, as it does every library list.
  *
  * @param libraryIds - The libraries to ask.
  * @param options - What is being asked of each, without a limit, since a limit is what this is for
@@ -308,6 +312,7 @@ const everything = (
     queryKey: [...LIBRARY, 'everything', [...libraryIds].sort(), options],
     queryFn: async () => readEveryItem(libraryIds, options),
     enabled: libraryIds.length > 0,
+    staleTime: EVERYTHING_KEPT_MS,
   });
 
 /**

@@ -85,6 +85,7 @@ export type { ComingUp, ShowDetail, ShowSummary, UpNext };
 
 export {
   ComingUpSchema,
+  NextEpisodeSchema,
   ShowSummarySchema,
   ShowSeasonSchema,
   SeasonShapeSchema,

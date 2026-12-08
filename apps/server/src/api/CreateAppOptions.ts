@@ -103,6 +103,7 @@ import type {
 } from '@ValenceContracts/schemas/MediaRequest';
 import type { MissingAlbumMatcher } from '@ValenceServer/requests/missingAlbums/MissingAlbumMatcher';
 import type { Discovery } from '@ValenceServer/requests/catalogue/Discovery';
+import type { DiscoveredShelves } from '@ValenceServer/requests/catalogue/createDiscoveredShelves';
 import type { Logger, LogStore } from '@ValenceServer/logging/Logger';
 import type { JobHistoryStore } from '@ValenceServer/jobs/createJobHistoryStore';
 import type { ResourceHistoryStore } from '@ValenceServer/logging/createResourceHistoryStore';
@@ -362,6 +363,7 @@ type CreateAppOptions = {
   searchMusicCatalogue?: (query: string, kind: MusicRequestKind) => Promise<MusicCatalogueHit[]>;
   missingAlbums?: MissingAlbumMatcher;
   discovery?: Discovery;
+  discoveredShelves?: DiscoveredShelves;
   trailers?: TrailerAddresses;
   realtime?: RealtimePublisher;
   logs?: LogStore;
