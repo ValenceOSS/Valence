@@ -218,29 +218,38 @@ const DownloadQueueTable = ({
         meta: { width: 'w-px' },
         accessorFn: (download) => download.progress,
         cell: ({ row }) => {
-          const placing = row.original.filing === 'importing' ? row.original.filingProgress : null;
+          if (row.original.filing === 'importing') {
+            const placing = row.original.filingProgress;
 
-          if (placing !== null) {
             return (
               <DownloadProgress
                 title={row.original.title}
                 label={say('screens.downloadsPanel.downloadQueueTable.importProgressForTitle', {
                   title: row.original.title,
                 })}
-                progress={placing.totalBytes === 0 ? 1 : placing.doneBytes / placing.totalBytes}
+                progress={
+                  placing === null
+                    ? 0
+                    : placing.totalBytes === 0
+                      ? 1
+                      : placing.doneBytes / placing.totalBytes
+                }
                 tone="primary"
+                isMeasuring={placing === null}
               >
-                <Sentence
-                  words="screens.downloadsPanel.downloadQueueTable.doneOfSize"
-                  fillings={{
-                    done: (
-                      <span className="text-text">
-                        <FormattedBytes bytes={placing.doneBytes} />
-                      </span>
-                    ),
-                    size: <FormattedBytes bytes={placing.totalBytes} />,
-                  }}
-                />
+                {placing === null ? null : (
+                  <Sentence
+                    words="screens.downloadsPanel.downloadQueueTable.doneOfSize"
+                    fillings={{
+                      done: (
+                        <span className="text-text">
+                          <FormattedBytes bytes={placing.doneBytes} />
+                        </span>
+                      ),
+                      size: <FormattedBytes bytes={placing.totalBytes} />,
+                    }}
+                  />
+                )}
               </DownloadProgress>
             );
           }
@@ -388,7 +397,7 @@ const DownloadQueueTable = ({
                               id: 'import-now',
                               label: say('screens.downloadsPanel.downloadQueueTable.importNow'),
                               hint: say(
-                                'screens.downloadsPanel.downloadQueueTable.nextInLineWithoutWaiting',
+                                'screens.downloadsPanel.downloadQueueTable.withoutWaitingForTheNextTry',
                               ),
                               icon: <Icon of={FolderArrowRightFilledIcon} size={15} />,
                               onChoose: () => {

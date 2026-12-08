@@ -205,7 +205,10 @@ const createDownloadQueue = ({
       filedInto: record.filedInto,
       filingProblem: record.filingProblem,
       filingProblemCode: record.filingProblemCode,
-      isForRequest: (record.requestId ?? null) !== null && record.isUnneeded !== true,
+      isForRequest:
+        (record.requestId ?? null) !== null &&
+        record.libraryId === null &&
+        record.isUnneeded !== true,
       filing: board.stateOf(record.id),
       filingProgress: board.progressOf(record.id),
     };

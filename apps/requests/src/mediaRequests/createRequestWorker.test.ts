@@ -2783,6 +2783,110 @@ describe('createRequestWorker', () => {
       expect(board.progressOf(aSentDownload().id)).toBeNull();
     });
 
+    it('files only the downloads asked for first, leaving the rest of their request for after', async () => {
+      const order: string[] = [];
+      const filed = vi.fn<typeof fileDownload>((_request, items, path) => {
+        order.push(path);
+
+        return Promise.resolve({
+          filed: new Map(items.map((item) => [item.id, `/media/${item.id}.mkv`])),
+          missing: [],
+          refused: new Map(),
+        });
+      });
+      const other = aSentDownload({
+        id: '6f0c1a28-7d4f-4a7e-9a2b-1c2d3e4f5a6b',
+        state: 'done',
+        contentPath: '/downloads/Other episode',
+      });
+      const byHand = aSentDownload({
+        ...BY_HAND,
+        id: '9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d',
+        contentPath: '/downloads/By hand',
+      });
+      const { worker } = aWorker({
+        items: [
+          aRequestItem({ state: 'filing', downloadId: aSentDownload().id }),
+          aRequestItem({
+            id: '2d7b8c9e-1f2a-4b3c-8d4e-5f6a7b8c9d0e',
+            state: 'filing',
+            downloadId: other.id,
+          }),
+        ],
+        sent: [
+          aSentDownload({ state: 'done', contentPath: '/downloads/Asked episode' }),
+          other,
+          byHand,
+        ],
+        filed,
+      });
+
+      await worker.fileNow(aSentDownload().id, null);
+      await worker.fileNow(byHand.id, { id: 'films', path: '/media/Films' });
+      await worker.tick();
+
+      expect(order).toEqual([
+        '/downloads/Asked episode',
+        '/downloads/By hand',
+        '/downloads/Other episode',
+      ]);
+    });
+
+    it('stops saying a download is importing as soon as its attempt ends', async () => {
+      let after: string | null = 'unset';
+      const { worker, board } = aWorker({
+        items: [aRequestItem({ state: 'filing', downloadId: aSentDownload().id })],
+        sent: [aSentDownload({ state: 'done', contentPath: '/downloads/Dune' })],
+        filed: () => Promise.reject(new Error('disk full')),
+        handOff: {
+          step: () => {
+            after = board.stateOf(aSentDownload().id);
+
+            return Promise.resolve();
+          },
+        },
+      });
+
+      await worker.tick();
+
+      expect(after).toBeNull();
+    });
+
+    it('refuses to import now a download whose request is not going ahead', async () => {
+      const { worker } = aWorker({
+        requests: [aMediaRequest({ approval: 'refused' })],
+        items: [aRequestItem({ state: 'failed', downloadId: BY_HAND.id })],
+        sent: [BY_HAND],
+      });
+
+      expect(await worker.fileNow(BY_HAND.id, null)).toBe('notGoingAhead');
+    });
+
+    it('imports into the library chosen last, where it was changed while an import was under way', async () => {
+      const into: string[] = [];
+      let store: ReturnType<typeof aWorker>['downloads'] | null = null;
+      const filed = vi.fn<typeof fileDownload>(async (request) => {
+        into.push(request.libraryPath);
+
+        if (into.length === 1) {
+          await store?.update(BY_HAND.id, { libraryId: 'other', libraryPath: '/media/Other' });
+        }
+
+        return { filed: new Map([['film', '/x']]), missing: [], refused: new Map() };
+      });
+      const { worker, downloads } = aWorker({ requests: [], items: [], sent: [BY_HAND], filed });
+
+      store = downloads;
+      await worker.tick();
+
+      expect((await downloads.find(BY_HAND.id))?.filedInto).toBeNull();
+
+      await worker.tick();
+
+      expect(into).toEqual(['/media/Films', '/media/Other']);
+      expect((await downloads.find(BY_HAND.id))?.filedInto).toBe('/media/Other/The Matrix (1999)');
+    });
+
     it('tries a request’s download asked for only once in a pass', async () => {
       const filed = vi.fn<typeof fileDownload>(() => Promise.reject(new Error('disk full')));
       const { worker, items } = aWorker({

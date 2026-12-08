@@ -212,6 +212,14 @@ describe('createDownloadQueue', () => {
     });
   });
 
+  it('says a request’s download somebody imported into a library by hand is theirs, not the request’s', async () => {
+    const { queue } = aQueue({
+      sent: [aSentDownload({ state: 'done', requestId: 'a-request', libraryId: 'films' })],
+    });
+
+    expect((await queue.queue()).downloads[0]?.isForRequest).toBe(false);
+  });
+
   it('says a download no request needs any more is not for one, so it is imported by hand', async () => {
     const { queue } = aQueue({
       sent: [aSentDownload({ state: 'done', requestId: 'a-request', isUnneeded: true })],

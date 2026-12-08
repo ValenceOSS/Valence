@@ -123,9 +123,11 @@ const theRoutes = () => {
       Promise.resolve(
         id === 'gone'
           ? null
-          : id === 'unclaimed' && library === null
-            ? ('noLibrary' as const)
-            : aSentDownload({ id }),
+          : id === 'refused'
+            ? ('notGoingAhead' as const)
+            : id === 'unclaimed' && library === null
+              ? ('noLibrary' as const)
+              : aSentDownload({ id }),
       ),
     ),
     blockDownload: vi.fn(() => Promise.resolve(1)),
@@ -225,6 +227,16 @@ describe('createDownloadRoutes', () => {
 
       expect(filed.status).toBe(200);
       expect(filing.fileNow).toHaveBeenCalledWith(DOWNLOAD.id, null);
+    });
+
+    it('says a download whose request is not going ahead cannot be imported', async () => {
+      const { ask } = theRoutes();
+      const refused = await ask('/downloads/refused/file', 'POST', {});
+
+      expect(refused.status).toBe(400);
+      expect(await refused.json()).toMatchObject({
+        error: 'Its request isn’t going ahead, so it can’t be imported.',
+      });
     });
 
     it('asks which library to import into where nothing else decides', async () => {

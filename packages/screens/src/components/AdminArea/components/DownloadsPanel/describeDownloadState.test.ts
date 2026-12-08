@@ -173,7 +173,7 @@ describe('describeDownloadState', () => {
     expect(describeDownloadState({ ...A_DOWNLOAD, state: 'done', filing: 'waiting' })).toEqual({
       label: 'Import queued',
       tone: 'waiting',
-      detail: 'In line behind another import.',
+      detail: 'Waiting its turn to import.',
     });
     expect(
       describeDownloadState({
@@ -186,7 +186,7 @@ describe('describeDownloadState', () => {
     ).toEqual({
       label: 'Import queued',
       tone: 'waiting',
-      detail: 'In line behind another import.',
+      detail: 'Waiting its turn to import.',
     });
   });
 

@@ -1340,9 +1340,12 @@ const createRequestWorker = ({
     }
   };
 
-  const fileFinished = async ({ request, items: all }: Found) => {
-    for (const [downloadId, filing] of [...groupedByDownload(all, 'filing')].toSorted(
-      ([one], [other]) => Number(isAskedFor(other)) - Number(isAskedFor(one)),
+  const fileFinished = async (
+    { request, items: all }: Found,
+    isPicked: (downloadId: string | null) => boolean = () => true,
+  ) => {
+    for (const [downloadId, filing] of [...groupedByDownload(all, 'filing')].filter(
+      ([downloadId]) => isPicked(downloadId),
     )) {
       const download = downloadId === null ? null : await downloads.find(downloadId);
       const client =
@@ -1810,10 +1813,9 @@ const createRequestWorker = ({
 
   const fileSentByHand = async (isPicked: (downloadId: string) => boolean = () => true) => {
     const claimed = await claimedDownloads();
-    const finished = (await downloads.list())
-      .filter((download) => isFileableByHand(download, claimed) && isPicked(download.id))
-      .toSorted((one, other) => Number(isAskedFor(other.id)) - Number(isAskedFor(one.id)));
-
+    const finished = (await downloads.list()).filter(
+      (download) => isFileableByHand(download, claimed) && isPicked(download.id),
+    );
     for (const download of finished) {
       board.begin(download.id);
 
@@ -1897,6 +1899,15 @@ const createRequestWorker = ({
           continue;
         }
 
+        const current = await downloads.find(download.id);
+
+        if (
+          current !== null &&
+          (current.libraryId !== download.libraryId || current.libraryPath !== download.libraryPath)
+        ) {
+          continue;
+        }
+
         await downloads.update(download.id, {
           filedInto: folder,
           filingProblem: null,
@@ -1917,9 +1928,6 @@ const createRequestWorker = ({
       }
     }
   };
-
-  const isAskedFor = (downloadId: string | null): boolean =>
-    downloadId !== null && board.isAsked(downloadId);
 
   const claimedDownloads = async (): Promise<Set<string>> =>
     new Set(
@@ -1957,7 +1965,8 @@ const createRequestWorker = ({
   const moveAlong = () =>
     inLane('filing', async () => {
       const asked = new Set(board.asked());
-      const askedFirst = new Set<string>();
+      const askedUpTo = board.mark();
+      const isAsked = (downloadId: string | null) => downloadId !== null && asked.has(downloadId);
 
       board.line(await dueForFiling());
 
@@ -1965,32 +1974,35 @@ const createRequestWorker = ({
         if (asked.size > 0) {
           const holdingAsked = async () =>
             (await approved()).filter((found) =>
-              found.items.some((item) => item.downloadId !== null && asked.has(item.downloadId)),
+              found.items.some((item) => isAsked(item.downloadId)),
             );
 
-          for (const step of [follow, fileFinished]) {
-            await eachHeld(holdingAsked, isMovedAlong, async (found) => {
-              askedFirst.add(found.request.id);
-              await step(found);
-            });
-          }
-
-          await fileSentByHand((downloadId) => asked.has(downloadId));
+          await eachHeld(holdingAsked, isMovedAlong, follow);
+          await eachHeld(holdingAsked, isMovedAlong, async (found) => {
+            await fileFinished(found, isAsked);
+            board.idle();
+          });
+          await fileSentByHand(isAsked);
+          board.idle();
         }
 
-        for (const step of [release, follow, fileFinished]) {
-          await eachHeld(approved, isMovedAlong, (found) =>
-            step === fileFinished && askedFirst.has(found.request.id)
-              ? Promise.resolve()
-              : step(found),
-          );
+        for (const step of [
+          release,
+          follow,
+          async (found: Found) => {
+            await fileFinished(found, (downloadId) => !isAsked(downloadId));
+            board.idle();
+          },
+        ]) {
+          await eachHeld(approved, isMovedAlong, step);
         }
 
-        await fileSentByHand((downloadId) => !asked.has(downloadId));
+        await fileSentByHand((downloadId) => !isAsked(downloadId));
+        board.idle();
         await sayWhatNobodyWaitsFor();
         await handOff.step();
       } finally {
-        board.settle([...asked]);
+        board.settle(askedUpTo);
       }
     });
 
@@ -3153,7 +3165,7 @@ const createRequestWorker = ({
     fileNow: async (
       id: string,
       library: { id: string; path: string } | null,
-    ): Promise<SentDownloadRecord | 'noLibrary' | null> => {
+    ): Promise<SentDownloadRecord | 'noLibrary' | 'notGoingAhead' | null> => {
       const download = await downloads.find(id);
 
       if (download === null) {
@@ -3164,6 +3176,14 @@ const createRequestWorker = ({
 
       if (held.length === 0 && library === null) {
         return 'noLibrary';
+      }
+
+      if (held.length > 0) {
+        const going = new Set((await approved()).map((found) => found.request.id));
+
+        if (!held.some((item) => going.has(item.requestId))) {
+          return 'notGoingAhead';
+        }
       }
 
       if (held.length === 0 && library !== null) {

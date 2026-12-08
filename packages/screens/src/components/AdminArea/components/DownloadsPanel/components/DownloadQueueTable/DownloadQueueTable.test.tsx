@@ -369,6 +369,15 @@ describe('DownloadQueueTable', () => {
     expect(screen.getByText('40%')).toBeInTheDocument();
   });
 
+  it('shows an import still measuring before it has said how far it has got', () => {
+    show([aDownload({ state: 'done', progress: 1, filing: 'importing', filingProgress: null })]);
+
+    expect(
+      screen.getByRole('progressbar', { name: 'Import progress for Dune' }),
+    ).not.toHaveAttribute('aria-valuenow');
+    expect(screen.queryByText('100%')).not.toBeInTheDocument();
+  });
+
   it('offers to import a download a request fetched now, with no library to choose', async () => {
     const user = userEvent.setup();
     const { onFile } = show([

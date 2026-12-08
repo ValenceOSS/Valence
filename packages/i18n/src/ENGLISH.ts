@@ -2325,6 +2325,10 @@ const ENGLISH = {
     'That book, or that work on Open Library, was not found.',
   'error.device.noSuchDevice': 'No such device.',
   'error.device.theMediaServiceDidNotAnswer': 'The media service didn’t respond.',
+  'error.downloads.itsRequestIsNotGoingAhead':
+    'Its request isn’t going ahead, so it can’t be imported.',
+  'error.downloads.itWasFetchedForARequest':
+    'It was downloaded for a request, which imports it automatically.',
   'error.downloads.noPluginOffersThatDownloadClient':
     'No plugin that’s turned on offers that download client.',
   'error.downloads.noSuchDownload': 'No such download.',
@@ -4933,7 +4937,8 @@ const ENGLISH = {
   'screens.adminArea.downloadsPanel.theDownloadClientsCouldNotBeRead':
     'Couldn’t load download clients.',
   'screens.adminArea.downloadsPanel.theDownloadsCouldNotBeRead': 'Couldn’t load downloads.',
-  'screens.adminArea.downloadsPanel.titleWillBeImportedNext': '{title} will be imported next.',
+  'screens.adminArea.downloadsPanel.titleWillBeImportedAsSoonAsItCan':
+    '{title} will be imported as soon as it can.',
   'screens.adminArea.downloadsPanel.untickThem': 'Clear selection',
   'screens.adminArea.downloadsPanel.whatToShowAboutDownloads': 'Download views',
   'screens.adminArea.editLiveSourceDialog.advanced': 'Advanced',
@@ -8114,8 +8119,6 @@ const ENGLISH = {
   'screens.downloadsPanel.describeDownloadState.fromClientIntoTheDownloadFolder':
     'From {client} into the download folder',
   'screens.downloadsPanel.describeDownloadState.importQueued': 'Import queued',
-  'screens.downloadsPanel.describeDownloadState.inLineBehindAnotherImport':
-    'In line behind another import.',
   'screens.downloadsPanel.describeDownloadState.learningWhatFilesItHolds':
     'Fetching the file list.',
   'screens.downloadsPanel.describeDownloadState.linkingNameIntoFolder':
@@ -8126,6 +8129,8 @@ const ENGLISH = {
   'screens.downloadsPanel.describeDownloadState.nobodyIsSharingItYet': 'No seeders yet.',
   'screens.downloadsPanel.describeDownloadState.nothingIsArriving': 'No data is being received.',
   'screens.downloadsPanel.describeDownloadState.onClient': 'On {client}',
+  'screens.downloadsPanel.describeDownloadState.waitingItsTurnToImport':
+    'Waiting its turn to import.',
   'screens.downloadsPanel.describeDownloadState.waitingToBeCopiedFromClient':
     'Waiting to be copied from {client}',
   'screens.downloadsPanel.downloadClientsTable.downloadClients': 'Download clients',
@@ -8143,14 +8148,14 @@ const ENGLISH = {
   'screens.downloadsPanel.downloadQueueTable.finishes': 'Finishes',
   'screens.downloadsPanel.downloadQueueTable.importNow': 'Import now',
   'screens.downloadsPanel.downloadQueueTable.importProgressForTitle': 'Import progress for {title}',
-  'screens.downloadsPanel.downloadQueueTable.nextInLineWithoutWaiting':
-    'Next in line, without waiting',
   'screens.downloadsPanel.downloadQueueTable.nothingHasBeenSentToA':
     'Nothing has been sent to a download client yet. Send a release from Search and it’ll appear here.',
   'screens.downloadsPanel.downloadQueueTable.nowNamedFromTheRelease':
     'Now, named from the release.',
   'screens.downloadsPanel.downloadQueueTable.onceItHasDownloaded': 'When the download finishes.',
   'screens.downloadsPanel.downloadQueueTable.states.processing': 'Processing',
+  'screens.downloadsPanel.downloadQueueTable.withoutWaitingForTheNextTry':
+    'Without waiting for the next automatic try',
   'screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat':
     'A magnet link that never fetches its file list, usually because there are no seeders.',
   'screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes':

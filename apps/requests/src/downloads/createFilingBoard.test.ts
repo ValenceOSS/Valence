@@ -32,7 +32,7 @@ describe('createFilingBoard', () => {
 
     board.line(['a', 'b']);
     board.begin('a');
-    board.settle([]);
+    board.settle(board.mark());
 
     expect(board.stateOf('a')).toBeNull();
     expect(board.stateOf('b')).toBeNull();
@@ -40,7 +40,7 @@ describe('createFilingBoard', () => {
 
   it('keeps a download asked for during a pass waiting for the next one', () => {
     const board = createFilingBoard();
-    const askedBefore = board.asked();
+    const askedBefore = board.mark();
 
     board.ask('a');
     board.settle(askedBefore);
@@ -53,7 +53,7 @@ describe('createFilingBoard', () => {
     const board = createFilingBoard();
 
     board.ask('a');
-    board.settle(board.asked());
+    board.settle(board.mark());
 
     expect(board.stateOf('a')).toBeNull();
     expect(board.isAsked('a')).toBe(false);
@@ -80,6 +80,33 @@ describe('createFilingBoard', () => {
 
     expect(board.progressOf('a')).toBeNull();
     expect(board.progressOf('b')).toBeNull();
+  });
+
+  it('keeps a download asked for again during the pass that tried it, for the next pass', () => {
+    const board = createFilingBoard();
+
+    board.ask('a');
+
+    const askedBefore = board.mark();
+
+    board.begin('a');
+    board.ask('a');
+    board.settle(askedBefore);
+
+    expect(board.isAsked('a')).toBe(true);
+    expect(board.stateOf('a')).toBe('waiting');
+  });
+
+  it('stops saying anything is importing once the import ends, leaving the rest lined up', () => {
+    const board = createFilingBoard();
+
+    board.line(['b']);
+    board.begin('a');
+    board.idle();
+
+    expect(board.stateOf('a')).toBeNull();
+    expect(board.progressOf('a')).toBeNull();
+    expect(board.stateOf('b')).toBe('waiting');
   });
 
   it('stops counting a download as asked for once a pass begins it', () => {

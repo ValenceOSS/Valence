@@ -192,7 +192,9 @@ const DownloadsPanel = () => {
       act(
         download,
         (id) => fileQueuedDownload(id, libraryId),
-        say('screens.adminArea.downloadsPanel.titleWillBeImportedNext', { title: download.title }),
+        say('screens.adminArea.downloadsPanel.titleWillBeImportedAsSoonAsItCan', {
+          title: download.title,
+        }),
       );
     },
     [act],

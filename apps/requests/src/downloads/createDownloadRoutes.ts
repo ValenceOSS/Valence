@@ -208,6 +208,10 @@ const createDownloadRoutes = ({
       return context.json(refuse('error.downloads.sayWhichLibraryToFileIt'), 400);
     }
 
+    if (filed === 'notGoingAhead') {
+      return context.json(refuse('error.downloads.itsRequestIsNotGoingAhead'), 400);
+    }
+
     const shown =
       filed === null ? undefined : (await queue.queue()).downloads.find((one) => one.id === id);
 

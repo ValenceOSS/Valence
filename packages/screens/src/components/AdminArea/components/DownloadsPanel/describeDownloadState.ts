@@ -129,7 +129,7 @@ const describeDownloadState = (download: QueuedDownload): StateBadge => {
         return {
           ...STATUS_LOOK.queued,
           label: say('screens.downloadsPanel.describeDownloadState.importQueued'),
-          detail: say('screens.downloadsPanel.describeDownloadState.inLineBehindAnotherImport'),
+          detail: say('screens.downloadsPanel.describeDownloadState.waitingItsTurnToImport'),
         };
       }
 
