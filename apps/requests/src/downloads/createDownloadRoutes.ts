@@ -204,8 +204,8 @@ const createDownloadRoutes = ({
     const id = context.req.param('id');
     const filed = await filing.fileNow(id, order.library);
 
-    if (filed === 'claimed') {
-      return context.json(refuse('error.downloads.itWasFetchedForARequest'), 400);
+    if (filed === 'noLibrary') {
+      return context.json(refuse('error.downloads.sayWhichLibraryToFileIt'), 400);
     }
 
     const shown =

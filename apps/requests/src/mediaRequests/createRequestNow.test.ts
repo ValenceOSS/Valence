@@ -39,6 +39,9 @@ const theNow = async (
     secondsLeft: 30,
     seeds: null,
     peers: null,
+    isForRequest: false,
+    filing: null,
+    filingProgress: null,
   }));
 
   return createRequestNow({

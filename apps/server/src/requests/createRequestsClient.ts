@@ -486,12 +486,12 @@ const createRequestsClient = ({
 
     fileDownload: (
       id: string,
-      library: { id: string; path: string },
+      library: { id: string; path: string } | null,
     ): Promise<RequestsAnswer<QueuedDownload>> =>
       call(`${withDownload(id)}/file`, (body) => QueuedDownloadSchema.parse(body), {
         method: 'POST',
         body: { library },
-        waitMs: REFRESH_TIMEOUT_MS,
+        waitMs: CLIENT_TIMEOUT_MS,
       }),
 
     removeDownload: (id: string, deleteData: boolean): Promise<RequestsAnswer<null>> =>

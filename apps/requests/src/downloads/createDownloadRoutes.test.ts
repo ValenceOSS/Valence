@@ -66,6 +66,9 @@ const DOWNLOAD: QueuedDownload = {
   filedInto: null,
   filingProblem: null,
   filingProblemCode: null,
+  isForRequest: false,
+  filing: null,
+  filingProgress: null,
   wasPaused: false,
 };
 
@@ -116,9 +119,13 @@ const theRoutes = () => {
     acknowledge: vi.fn(() => Promise.resolve()),
   };
   const filing = {
-    fileNow: vi.fn((id: string) =>
+    fileNow: vi.fn((id: string, library: { id: string; path: string } | null) =>
       Promise.resolve(
-        id === 'claimed' ? ('claimed' as const) : id === 'gone' ? null : aSentDownload({ id }),
+        id === 'gone'
+          ? null
+          : id === 'unclaimed' && library === null
+            ? ('noLibrary' as const)
+            : aSentDownload({ id }),
       ),
     ),
     blockDownload: vi.fn(() => Promise.resolve(1)),
@@ -207,10 +214,23 @@ describe('createDownloadRoutes', () => {
       expect(filed.status).toBe(200);
       expect(await filed.json()).toEqual(DOWNLOAD);
       expect(filing.fileNow).toHaveBeenCalledWith(DOWNLOAD.id, library);
-      expect((await ask('/downloads/claimed/file', 'POST', { library })).status).toBe(400);
       expect((await ask('/downloads/gone/file', 'POST', { library })).status).toBe(404);
       expect((await ask('/downloads/other/file', 'POST', { library })).status).toBe(404);
-      expect((await ask(`/downloads/${DOWNLOAD.id}/file`, 'POST', {})).status).toBe(400);
+    });
+
+    it('imports a download a request fetched now, with no library to choose', async () => {
+      const { ask, filing } = theRoutes();
+
+      const filed = await ask(`/downloads/${DOWNLOAD.id}/file`, 'POST', {});
+
+      expect(filed.status).toBe(200);
+      expect(filing.fileNow).toHaveBeenCalledWith(DOWNLOAD.id, null);
+    });
+
+    it('asks which library to import into where nothing else decides', async () => {
+      const { ask } = theRoutes();
+
+      expect((await ask('/downloads/unclaimed/file', 'POST', {})).status).toBe(400);
     });
 
     it('says why a release could not be sent', async () => {

@@ -1,5 +1,6 @@
 import { NOTHING_JUDGED } from '@ValenceRequests/downloads/NOTHING_JUDGED';
 import type { FilesJudged } from '@ValenceRequests/downloads/FilesJudged';
+import type { FilingBoard } from '@ValenceRequests/downloads/FilingBoard';
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import { describe, expect, it, vi } from 'vitest';
 import { createMemoryRecordStore } from '@ValenceRequests/stores/createMemoryRecordStore';
@@ -115,6 +116,7 @@ const aQueue = ({
   }),
   judgeFiles,
   refusesUnknownFiles,
+  board,
 }: {
   clients?: DownloadClientRecord[];
   sent?: SentDownloadRecord[];
@@ -123,6 +125,7 @@ const aQueue = ({
   fetchRelease?: (indexerId: string, url: string) => Promise<ReleaseFile | null>;
   judgeFiles?: (record: SentDownloadRecord, videos: readonly string[]) => Promise<FilesJudged>;
   refusesUnknownFiles?: () => Promise<boolean>;
+  board?: Pick<FilingBoard, 'stateOf' | 'progressOf'>;
 } = {}) => {
   const store = createMemoryRecordStore(clients);
   const downloads = createMemoryRecordStore(sent);
@@ -145,6 +148,7 @@ const aQueue = ({
     fetchRelease,
     ...(judgeFiles === undefined ? {} : { judgeFiles }),
     ...(refusesUnknownFiles === undefined ? {} : { refusesUnknownFiles }),
+    ...(board === undefined ? {} : { board }),
     now: () => AT,
     schedule,
   });
@@ -181,6 +185,41 @@ const aSortingAdapter = (files: TorrentFile[] | null) => ({
 });
 
 describe('createDownloadQueue', () => {
+  it('says which downloads a request fetched, and which are importing or lined up to', async () => {
+    const forRequest = aSentDownload({ state: 'done', requestId: 'a-request' });
+    const byHand = aSentDownload({ id: '6f0c1a28-7d4f-4a7e-9a2b-1c2d3e4f5a6b', state: 'done' });
+    const { queue } = aQueue({
+      sent: [forRequest, byHand],
+      board: {
+        stateOf: (id) => (id === forRequest.id ? 'importing' : id === byHand.id ? 'waiting' : null),
+        progressOf: (id) =>
+          id === forRequest.id
+            ? { how: 'copying', name: 'Dune.mkv', into: '/f', doneBytes: 1, totalBytes: 2 }
+            : null,
+      },
+    });
+
+    const shown = (await queue.queue()).downloads;
+
+    expect(shown.find((one) => one.id === forRequest.id)).toMatchObject({
+      isForRequest: true,
+      filing: 'importing',
+      filingProgress: { how: 'copying', doneBytes: 1, totalBytes: 2 },
+    });
+    expect(shown.find((one) => one.id === byHand.id)).toMatchObject({
+      isForRequest: false,
+      filing: 'waiting',
+    });
+  });
+
+  it('says a download no request needs any more is not for one, so it is imported by hand', async () => {
+    const { queue } = aQueue({
+      sent: [aSentDownload({ state: 'done', requestId: 'a-request', isUnneeded: true })],
+    });
+
+    expect((await queue.queue()).downloads[0]?.isForRequest).toBe(false);
+  });
+
   describe('leaving out what no library takes', () => {
     it('leaves a torrent’s notes and samples out once, and fetches the rest', async () => {
       const adapter = aSortingAdapter([

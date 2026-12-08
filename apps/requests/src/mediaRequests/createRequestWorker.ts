@@ -96,6 +96,9 @@ import type {
   SentDownloadRecord,
   SentDownloadStore,
 } from '@ValenceRequests/downloads/SentDownloadRecord';
+import type { FilingBoard } from '@ValenceRequests/downloads/FilingBoard';
+import { createFilingBoard } from '@ValenceRequests/downloads/createFilingBoard';
+import { placing } from '@ValenceRequests/mediaRequests/placing';
 import type { EventStore } from '@ValenceRequests/events/EventStore';
 import type { IndexerService } from '@ValenceRequests/indexers/createIndexerService';
 import type {
@@ -138,6 +141,7 @@ type CreateRequestWorkerOptions = {
   now?: () => Date;
   schedule?: Schedule;
   tickEveryMs?: number;
+  board?: FilingBoard;
   missingEveryMs?: number;
   firstMissingAfterMs?: number;
   feedsEveryMs?: number;
@@ -341,6 +345,22 @@ const whyNotFiled = (
  * @param state - The state.
  * @returns Them, by download.
  */
+/**
+ * Whether a finished download somebody sent by hand is due to be filed: it has a library to go
+ * into, it has not been filed yet, it has tries left, and no request has claimed it.
+ *
+ * @param download - The download.
+ * @param claimed - The downloads requests have claimed.
+ * @returns Whether to file it.
+ */
+const isFileableByHand = (download: SentDownloadRecord, claimed: ReadonlySet<string>): boolean =>
+  download.state === 'done' &&
+  download.libraryId !== null &&
+  download.libraryPath !== null &&
+  download.filedInto === null &&
+  download.filingAttempts < MOST_FILING_ATTEMPTS &&
+  !claimed.has(download.id);
+
 const groupedByDownload = (
   all: readonly RequestItemRecord[],
   state: RequestItemRecord['state'],
@@ -397,6 +417,8 @@ const groupedByDownload = (
  * @param now - The clock.
  * @param schedule - How to wait.
  * @param tickEveryMs - How often to move everything along.
+ * @param board - Which finished downloads are being imported, or lined up to be, for the queue to
+ *   say, and which somebody asked to import now.
  * @param missingEveryMs - How often to search for everything missing.
  * @param firstMissingAfterMs - How long after starting to search for everything missing first.
  * @param feedsEveryMs - How often to read the indexers' newest releases.
@@ -427,6 +449,7 @@ const createRequestWorker = ({
   now = () => new Date(),
   schedule = waitThenRun,
   tickEveryMs = TICK_EVERY_MS,
+  board = createFilingBoard(),
   missingEveryMs = MISSING_EVERY_MS,
   firstMissingAfterMs = FIRST_MISSING_AFTER_MS,
   feedsEveryMs = FEEDS_EVERY_MS,
@@ -1318,7 +1341,9 @@ const createRequestWorker = ({
   };
 
   const fileFinished = async ({ request, items: all }: Found) => {
-    for (const [downloadId, filing] of groupedByDownload(all, 'filing')) {
+    for (const [downloadId, filing] of [...groupedByDownload(all, 'filing')].toSorted(
+      ([one], [other]) => Number(isAskedFor(other)) - Number(isAskedFor(one)),
+    )) {
       const download = downloadId === null ? null : await downloads.find(downloadId);
       const client =
         download === null
@@ -1346,6 +1371,8 @@ const createRequestWorker = ({
 
         continue;
       }
+
+      board.begin(download.id);
 
       const attempts = (filing[0]?.attempts ?? 0) + 1;
 
@@ -1477,37 +1504,48 @@ const createRequestWorker = ({
       }
 
       try {
-        const { filed, named, missing, refused, trackCounts, books } = isMusicRequest(request.kind)
-          ? {
-              ...(await fileMusic(request, filing, path, keepsItsFiles(download.protocol, client))),
-              refused: NOTHING_REFUSED,
-              books: undefined,
-              named: undefined,
-            }
-          : isBookRequest(request.kind)
-            ? {
-                ...(await fileBooks(
-                  request,
-                  filing,
-                  path,
-                  keepsItsFiles(download.protocol, client),
-                )),
-                refused: NOTHING_REFUSED,
-                trackCounts: NO_TRACKS,
-                named: undefined,
-              }
-            : {
-                ...(await file(
-                  request,
-                  keepingSharedFiles(filing, all),
-                  path,
-                  keepsItsFiles(download.protocol, client),
-                  probe,
-                  await refusalsFor(request, filing),
-                )),
-                trackCounts: NO_TRACKS,
-                books: undefined,
-              };
+        const { filed, named, missing, refused, trackCounts, books } = await placing.run(
+          (progress) => {
+            board.report(download.id, progress);
+          },
+          async () =>
+            isMusicRequest(request.kind)
+              ? {
+                  ...(await fileMusic(
+                    request,
+                    filing,
+                    path,
+                    keepsItsFiles(download.protocol, client),
+                  )),
+                  refused: NOTHING_REFUSED,
+                  books: undefined,
+                  named: undefined,
+                }
+              : isBookRequest(request.kind)
+                ? {
+                    ...(await fileBooks(
+                      request,
+                      filing,
+                      path,
+                      keepsItsFiles(download.protocol, client),
+                    )),
+                    refused: NOTHING_REFUSED,
+                    trackCounts: NO_TRACKS,
+                    named: undefined,
+                  }
+                : {
+                    ...(await file(
+                      request,
+                      keepingSharedFiles(filing, all),
+                      path,
+                      keepsItsFiles(download.protocol, client),
+                      probe,
+                      await refusalsFor(request, filing),
+                    )),
+                    trackCounts: NO_TRACKS,
+                    books: undefined,
+                  },
+        );
         const short: RequestItemRecord[] = [];
 
         for (const item of filing) {
@@ -1770,21 +1808,15 @@ const createRequestWorker = ({
     }
   };
 
-  const fileSentByHand = async () => {
-    const claimed = new Set(
-      (await items.list()).flatMap((item) => (item.downloadId === null ? [] : [item.downloadId])),
-    );
-    const finished = (await downloads.list()).filter(
-      (download) =>
-        download.state === 'done' &&
-        download.libraryId !== null &&
-        download.libraryPath !== null &&
-        download.filedInto === null &&
-        download.filingAttempts < MOST_FILING_ATTEMPTS &&
-        !claimed.has(download.id),
-    );
+  const fileSentByHand = async (isPicked: (downloadId: string) => boolean = () => true) => {
+    const claimed = await claimedDownloads();
+    const finished = (await downloads.list())
+      .filter((download) => isFileableByHand(download, claimed) && isPicked(download.id))
+      .toSorted((one, other) => Number(isAskedFor(other.id)) - Number(isAskedFor(one.id)));
 
     for (const download of finished) {
+      board.begin(download.id);
+
       const client = (await clients.records()).find((one) => one.id === download.clientId);
       const parsed = parseReleaseName(download.title);
       const into = {
@@ -1825,29 +1857,34 @@ const createRequestWorker = ({
       const path = mapClientPath(download.contentPath, client);
 
       try {
-        const folder =
-          download.libraryKind === 'music'
-            ? await fileSentAlbum(
-                parsed.title,
-                into.libraryPath,
-                path,
-                keepsItsFiles(download.protocol, client),
-              )
-            : isBookKind(download.libraryKind)
-              ? await fileSentBook(
+        const folder = await placing.run(
+          (progress) => {
+            board.report(download.id, progress);
+          },
+          async () =>
+            download.libraryKind === 'music'
+              ? await fileSentAlbum(
                   parsed.title,
                   into.libraryPath,
                   path,
                   keepsItsFiles(download.protocol, client),
                 )
-              : await fileSentVideo(
-                  into,
-                  download.libraryKind,
-                  parsed,
-                  path,
-                  keepsItsFiles(download.protocol, client),
-                  download.title,
-                );
+              : isBookKind(download.libraryKind)
+                ? await fileSentBook(
+                    parsed.title,
+                    into.libraryPath,
+                    path,
+                    keepsItsFiles(download.protocol, client),
+                  )
+                : await fileSentVideo(
+                    into,
+                    download.libraryKind,
+                    parsed,
+                    path,
+                    keepsItsFiles(download.protocol, client),
+                    download.title,
+                  ),
+        );
 
         if (folder === null) {
           await couldNot(
@@ -1881,15 +1918,80 @@ const createRequestWorker = ({
     }
   };
 
+  const isAskedFor = (downloadId: string | null): boolean =>
+    downloadId !== null && board.isAsked(downloadId);
+
+  const claimedDownloads = async (): Promise<Set<string>> =>
+    new Set(
+      (await items.list()).flatMap((item) => (item.downloadId === null ? [] : [item.downloadId])),
+    );
+
+  const dueForFiling = async (): Promise<string[]> => {
+    const [held, sent, claimed] = await Promise.all([
+      approved(),
+      downloads.list(),
+      claimedDownloads(),
+    ]);
+    const finished = new Set(
+      sent
+        .filter((download) => download.state === 'done' && download.filedInto === null)
+        .map((download) => download.id),
+    );
+
+    return [
+      ...held.flatMap((found) =>
+        found.items.flatMap((item) =>
+          (item.state === 'filing' || item.state === 'downloading') &&
+          item.downloadId !== null &&
+          finished.has(item.downloadId)
+            ? [item.downloadId]
+            : [],
+        ),
+      ),
+      ...sent
+        .filter((download) => isFileableByHand(download, claimed))
+        .map((download) => download.id),
+    ];
+  };
+
   const moveAlong = () =>
     inLane('filing', async () => {
-      for (const step of [release, follow, fileFinished]) {
-        await eachHeld(approved, isMovedAlong, step);
-      }
+      const asked = new Set(board.asked());
+      const askedFirst = new Set<string>();
 
-      await fileSentByHand();
-      await sayWhatNobodyWaitsFor();
-      await handOff.step();
+      board.line(await dueForFiling());
+
+      try {
+        if (asked.size > 0) {
+          const holdingAsked = async () =>
+            (await approved()).filter((found) =>
+              found.items.some((item) => item.downloadId !== null && asked.has(item.downloadId)),
+            );
+
+          for (const step of [follow, fileFinished]) {
+            await eachHeld(holdingAsked, isMovedAlong, async (found) => {
+              askedFirst.add(found.request.id);
+              await step(found);
+            });
+          }
+
+          await fileSentByHand((downloadId) => asked.has(downloadId));
+        }
+
+        for (const step of [release, follow, fileFinished]) {
+          await eachHeld(approved, isMovedAlong, (found) =>
+            step === fileFinished && askedFirst.has(found.request.id)
+              ? Promise.resolve()
+              : step(found),
+          );
+        }
+
+        await fileSentByHand((downloadId) => !asked.has(downloadId));
+        await sayWhatNobodyWaitsFor();
+        await handOff.step();
+      } finally {
+        board.settle([...asked]);
+      }
     });
 
   const unsearchedOf = (found: Found) =>
@@ -2654,6 +2756,16 @@ const createRequestWorker = ({
     }
   };
 
+  const nudge = (): void => {
+    cancels.get('nudge')?.();
+    cancels.set(
+      'nudge',
+      schedule(() => {
+        void quietly(tick);
+      }, NUDGE_AFTER_MS),
+    );
+  };
+
   const worker = {
     tick,
 
@@ -3038,19 +3150,23 @@ const createRequestWorker = ({
         return after === null ? null : showMediaRequest(after.request, after.items);
       }),
 
-    fileNow: (
+    fileNow: async (
       id: string,
-      library: { id: string; path: string },
-    ): Promise<SentDownloadRecord | 'claimed' | null> =>
-      inLane('filing', async () => {
-        if ((await downloads.find(id)) === null) {
-          return null;
-        }
+      library: { id: string; path: string } | null,
+    ): Promise<SentDownloadRecord | 'noLibrary' | null> => {
+      const download = await downloads.find(id);
 
-        if ((await items.list()).some((item) => item.downloadId === id)) {
-          return 'claimed';
-        }
+      if (download === null) {
+        return null;
+      }
 
+      const held = (await items.list()).filter((item) => item.downloadId === id);
+
+      if (held.length === 0 && library === null) {
+        return 'noLibrary';
+      }
+
+      if (held.length === 0 && library !== null) {
         await downloads.update(id, {
           libraryId: library.id,
           libraryPath: library.path,
@@ -3061,20 +3177,24 @@ const createRequestWorker = ({
           filingAttempts: 0,
           updatedAt: at(),
         });
-        await fileSentByHand();
+      }
 
-        return downloads.find(id);
-      }),
-
-    nudge: (): void => {
-      cancels.get('nudge')?.();
-      cancels.set(
-        'nudge',
-        schedule(() => {
-          void quietly(tick);
-        }, NUDGE_AFTER_MS),
+      const givenUp = held.filter(
+        (item) =>
+          item.state === 'failed' && download.state === 'done' && download.filedInto === null,
       );
+
+      for (const item of givenUp) {
+        await update(item, { state: 'filing', attempts: 0 });
+      }
+
+      board.ask(id);
+      nudge();
+
+      return downloads.find(id);
     },
+
+    nudge,
 
     start: async (): Promise<void> => {
       for (const item of await items.list()) {

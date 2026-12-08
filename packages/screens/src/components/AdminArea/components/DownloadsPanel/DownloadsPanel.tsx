@@ -188,11 +188,11 @@ const DownloadsPanel = () => {
   );
 
   const file = useCallback(
-    (download: QueuedDownload, libraryId: string) => {
+    (download: QueuedDownload, libraryId?: string) => {
       act(
         download,
         (id) => fileQueuedDownload(id, libraryId),
-        say('screens.adminArea.downloadsPanel.filedTitle', { title: download.title }),
+        say('screens.adminArea.downloadsPanel.titleWillBeImportedNext', { title: download.title }),
       );
     },
     [act],

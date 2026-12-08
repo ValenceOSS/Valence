@@ -1,6 +1,7 @@
 import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import type { FilesJudged } from '@ValenceRequests/downloads/FilesJudged';
+import type { FilingBoard } from '@ValenceRequests/downloads/FilingBoard';
 import { NOTHING_JUDGED } from '@ValenceRequests/downloads/NOTHING_JUDGED';
 import { randomUUID } from 'node:crypto';
 import { categoryKindOf } from '@ValenceContracts/functions/categoryKindOf';
@@ -51,6 +52,7 @@ type CreateDownloadQueueOptions = {
   schedule?: Schedule;
   watchedEveryMs?: number;
   idleEveryMs?: number;
+  board?: Pick<FilingBoard, 'stateOf' | 'progressOf'>;
 };
 
 type SeedingIndexer = Pick<
@@ -144,6 +146,7 @@ const NOTHING_LIVE: Omit<Live, 'progress' | 'doneBytes'> = {
  * @param schedule - How to wait before asking again.
  * @param watchedEveryMs - How often to ask while somebody watches.
  * @param idleEveryMs - How often to ask otherwise.
+ * @param board - Which finished downloads are being imported, or are lined up to be.
  * @returns The queue.
  */
 const createDownloadQueue = ({
@@ -158,6 +161,7 @@ const createDownloadQueue = ({
   schedule = waitThenRun,
   watchedEveryMs = WATCHED_EVERY_MS,
   idleEveryMs = IDLE_EVERY_MS,
+  board = { stateOf: () => null, progressOf: () => null },
 }: CreateDownloadQueueOptions) => {
   const live = new Map<string, Live>();
   const readings = new Map<string, ClientReading>();
@@ -201,6 +205,9 @@ const createDownloadQueue = ({
       filedInto: record.filedInto,
       filingProblem: record.filingProblem,
       filingProblemCode: record.filingProblemCode,
+      isForRequest: (record.requestId ?? null) !== null && record.isUnneeded !== true,
+      filing: board.stateOf(record.id),
+      filingProgress: board.progressOf(record.id),
     };
   };
 

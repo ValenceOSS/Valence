@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 import {
   Bin as BinFilledIcon,
+  FolderArrowRight as FolderArrowRightFilledIcon,
   Folders as FoldersFilledIcon,
   Pause as PauseFilledIcon,
   Play as PlayFilledIcon,
@@ -90,7 +91,8 @@ const describeArrived = (download: QueuedDownload): ReactNode => {
  * @param chosen - The downloads ticked, where several can be chosen to act on together.
  * @param onChosenChange - Told which are ticked now; without it, nothing can be ticked.
  * @param toolbar - What sits above the table, such as what to do to the ones ticked.
- * @param onFile - Called to file a download into a library.
+ * @param onFile - Called to file a download into a library, or with no library to import a download
+ *   a request fetched now.
  * @param onPause - Called to pause a download.
  * @param onResume - Called to resume one.
  * @param onRemove - Called to remove one.
@@ -216,6 +218,33 @@ const DownloadQueueTable = ({
         meta: { width: 'w-px' },
         accessorFn: (download) => download.progress,
         cell: ({ row }) => {
+          const placing = row.original.filing === 'importing' ? row.original.filingProgress : null;
+
+          if (placing !== null) {
+            return (
+              <DownloadProgress
+                title={row.original.title}
+                label={say('screens.downloadsPanel.downloadQueueTable.importProgressForTitle', {
+                  title: row.original.title,
+                })}
+                progress={placing.totalBytes === 0 ? 1 : placing.doneBytes / placing.totalBytes}
+                tone="primary"
+              >
+                <Sentence
+                  words="screens.downloadsPanel.downloadQueueTable.doneOfSize"
+                  fillings={{
+                    done: (
+                      <span className="text-text">
+                        <FormattedBytes bytes={placing.doneBytes} />
+                      </span>
+                    ),
+                    size: <FormattedBytes bytes={placing.totalBytes} />,
+                  }}
+                />
+              </DownloadProgress>
+            );
+          }
+
           const arrived = describeArrived(row.original);
 
           return (
@@ -350,28 +379,48 @@ const DownloadQueueTable = ({
                     ],
                   },
                   {
-                    items: libraries
-                      .filter((library) => library.kind === row.original.libraryKind)
-                      .map((library) => ({
-                        id: `file-${library.id}`,
-                        label: say('screens.downloadsPanel.downloadQueueTable.fileIntoName', {
-                          name: library.name,
-                        }),
-                        hint:
-                          row.original.state !== 'done'
-                            ? say('screens.downloadsPanel.downloadQueueTable.onceItHasDownloaded')
-                            : row.original.filedInto === null
-                              ? say(
-                                  'screens.downloadsPanel.downloadQueueTable.nowNamedFromTheRelease',
-                                )
-                              : say(
-                                  'screens.downloadsPanel.downloadQueueTable.againBesideWhatWasFiledBefore',
-                                ),
-                        icon: <Icon of={FoldersFilledIcon} size={15} />,
-                        onChoose: () => {
-                          onFile(row.original, library.id);
-                        },
-                      })),
+                    items: row.original.isForRequest
+                      ? row.original.state === 'done' &&
+                        row.original.filedInto === null &&
+                        row.original.filing !== 'importing'
+                        ? [
+                            {
+                              id: 'import-now',
+                              label: say('screens.downloadsPanel.downloadQueueTable.importNow'),
+                              hint: say(
+                                'screens.downloadsPanel.downloadQueueTable.nextInLineWithoutWaiting',
+                              ),
+                              icon: <Icon of={FolderArrowRightFilledIcon} size={15} />,
+                              onChoose: () => {
+                                onFile(row.original);
+                              },
+                            },
+                          ]
+                        : []
+                      : libraries
+                          .filter((library) => library.kind === row.original.libraryKind)
+                          .map((library) => ({
+                            id: `file-${library.id}`,
+                            label: say('screens.downloadsPanel.downloadQueueTable.fileIntoName', {
+                              name: library.name,
+                            }),
+                            hint:
+                              row.original.state !== 'done'
+                                ? say(
+                                    'screens.downloadsPanel.downloadQueueTable.onceItHasDownloaded',
+                                  )
+                                : row.original.filedInto === null
+                                  ? say(
+                                      'screens.downloadsPanel.downloadQueueTable.nowNamedFromTheRelease',
+                                    )
+                                  : say(
+                                      'screens.downloadsPanel.downloadQueueTable.againBesideWhatWasFiledBefore',
+                                    ),
+                            icon: <Icon of={FoldersFilledIcon} size={15} />,
+                            onChoose: () => {
+                              onFile(row.original, library.id);
+                            },
+                          })),
                   },
                 ]}
               />

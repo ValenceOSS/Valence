@@ -2325,8 +2325,6 @@ const ENGLISH = {
     'That book, or that work on Open Library, was not found.',
   'error.device.noSuchDevice': 'No such device.',
   'error.device.theMediaServiceDidNotAnswer': 'The media service didn’t respond.',
-  'error.downloads.itWasFetchedForARequest':
-    'It was downloaded for a request, which imports it automatically.',
   'error.downloads.noPluginOffersThatDownloadClient':
     'No plugin that’s turned on offers that download client.',
   'error.downloads.noSuchDownload': 'No such download.',
@@ -4912,7 +4910,6 @@ const ENGLISH = {
   'screens.adminArea.downloadKeepingChoices.threeMonths': 'Three months',
   'screens.adminArea.downloadKeepingChoices.untilDeleted': 'Until deleted',
   'screens.adminArea.downloadsPanel.clients': 'Clients',
-  'screens.adminArea.downloadsPanel.filedTitle': 'Imported {title}.',
   'screens.adminArea.downloadsPanel.nameDidNotAnswer': '{name}: no response',
   'screens.adminArea.downloadsPanel.nameProblem': '{name}: {problem}',
   'screens.adminArea.downloadsPanel.nothingWillBeSentToIt':
@@ -4936,6 +4933,7 @@ const ENGLISH = {
   'screens.adminArea.downloadsPanel.theDownloadClientsCouldNotBeRead':
     'Couldn’t load download clients.',
   'screens.adminArea.downloadsPanel.theDownloadsCouldNotBeRead': 'Couldn’t load downloads.',
+  'screens.adminArea.downloadsPanel.titleWillBeImportedNext': '{title} will be imported next.',
   'screens.adminArea.downloadsPanel.untickThem': 'Clear selection',
   'screens.adminArea.downloadsPanel.whatToShowAboutDownloads': 'Download views',
   'screens.adminArea.editLiveSourceDialog.advanced': 'Advanced',
@@ -8104,14 +8102,26 @@ const ENGLISH = {
   'screens.downloadsPanel.describeClientState.notAskedYet': 'Not checked yet',
   'screens.downloadsPanel.describeDownloadState.checking': 'Checking.',
   'screens.downloadsPanel.describeDownloadState.checkingAndUnpacking': 'Checking and unpacking.',
+  'screens.downloadsPanel.describeDownloadState.checkingItsFilesBeforeImporting':
+    'Checking its files before importing.',
   'screens.downloadsPanel.describeDownloadState.copying': 'Copying',
+  'screens.downloadsPanel.describeDownloadState.copyingNameIntoFolder':
+    'Copying {name} into {folder}.',
+  'screens.downloadsPanel.describeDownloadState.downloadQueued': 'Download queued',
   'screens.downloadsPanel.describeDownloadState.fetchingMetadata': 'Fetching metadata',
   'screens.downloadsPanel.describeDownloadState.filedIntoFiledInto': 'Imported into {filedInto}.',
   'screens.downloadsPanel.describeDownloadState.finishing': 'Finishing',
   'screens.downloadsPanel.describeDownloadState.fromClientIntoTheDownloadFolder':
     'From {client} into the download folder',
+  'screens.downloadsPanel.describeDownloadState.importQueued': 'Import queued',
+  'screens.downloadsPanel.describeDownloadState.inLineBehindAnotherImport':
+    'In line behind another import.',
   'screens.downloadsPanel.describeDownloadState.learningWhatFilesItHolds':
     'Fetching the file list.',
+  'screens.downloadsPanel.describeDownloadState.linkingNameIntoFolder':
+    'Linking {name} into {folder}.',
+  'screens.downloadsPanel.describeDownloadState.movingNameIntoFolder':
+    'Moving {name} into {folder}.',
   'screens.downloadsPanel.describeDownloadState.nobodyIsSendingIt': 'No peers are sending it.',
   'screens.downloadsPanel.describeDownloadState.nobodyIsSharingItYet': 'No seeders yet.',
   'screens.downloadsPanel.describeDownloadState.nothingIsArriving': 'No data is being received.',
@@ -8131,6 +8141,10 @@ const ENGLISH = {
   'screens.downloadsPanel.downloadQueueTable.fileIntoName': 'Import into {name}',
   'screens.downloadsPanel.downloadQueueTable.filterByType': 'Filter by type',
   'screens.downloadsPanel.downloadQueueTable.finishes': 'Finishes',
+  'screens.downloadsPanel.downloadQueueTable.importNow': 'Import now',
+  'screens.downloadsPanel.downloadQueueTable.importProgressForTitle': 'Import progress for {title}',
+  'screens.downloadsPanel.downloadQueueTable.nextInLineWithoutWaiting':
+    'Next in line, without waiting',
   'screens.downloadsPanel.downloadQueueTable.nothingHasBeenSentToA':
     'Nothing has been sent to a download client yet. Send a release from Search and it’ll appear here.',
   'screens.downloadsPanel.downloadQueueTable.nowNamedFromTheRelease':

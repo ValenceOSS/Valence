@@ -40,6 +40,9 @@ const aQueued = (id: string, sentAt: string): QueuedDownload => ({
   filedInto: null,
   filingProblem: null,
   filingProblemCode: null,
+  isForRequest: false,
+  filing: null,
+  filingProgress: null,
   wasPaused: false,
 });
 

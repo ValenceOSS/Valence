@@ -8,7 +8,8 @@ import { say } from '@ValenceI18n/say';
 
 /**
  * Says how a download is, as a badge and the line beneath it, with the client's own reason
- * wherever it gave one — and once it has finished, where it was filed, or why it could not be. A
+ * wherever it gave one — and once it has finished, whether it is being imported or waiting in line
+ * to be, where it was filed, or why it could not be. A
  * download a plugin's client fetches is said to be on that client's service until it is ready,
  * and then to be copying here.
  *
@@ -20,6 +21,7 @@ const describeDownloadState = (download: QueuedDownload): StateBadge => {
     case 'queued':
       return {
         ...STATUS_LOOK.queued,
+        label: say('screens.downloadsPanel.describeDownloadState.downloadQueued'),
         detail:
           sayAgainIfAny(download.problem) ??
           (download.phase === 'local'
@@ -100,6 +102,34 @@ const describeDownloadState = (download: QueuedDownload): StateBadge => {
           detail: say('screens.downloadsPanel.describeDownloadState.filedIntoFiledInto', {
             filedInto: download.filedInto,
           }),
+        };
+      }
+
+      if (download.filing === 'importing') {
+        const placing = download.filingProgress;
+
+        return {
+          ...STATUS_LOOK.working,
+          label: say('common.filing'),
+          detail:
+            placing === null
+              ? say('screens.downloadsPanel.describeDownloadState.checkingItsFilesBeforeImporting')
+              : say(
+                  placing.how === 'copying'
+                    ? 'screens.downloadsPanel.describeDownloadState.copyingNameIntoFolder'
+                    : placing.how === 'moving'
+                      ? 'screens.downloadsPanel.describeDownloadState.movingNameIntoFolder'
+                      : 'screens.downloadsPanel.describeDownloadState.linkingNameIntoFolder',
+                  { name: placing.name, folder: placing.into },
+                ),
+        };
+      }
+
+      if (download.filing === 'waiting') {
+        return {
+          ...STATUS_LOOK.queued,
+          label: say('screens.downloadsPanel.describeDownloadState.importQueued'),
+          detail: say('screens.downloadsPanel.describeDownloadState.inLineBehindAnotherImport'),
         };
       }
 

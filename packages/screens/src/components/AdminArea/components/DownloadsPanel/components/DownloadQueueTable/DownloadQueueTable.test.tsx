@@ -35,6 +35,9 @@ const aDownload = (overrides: Partial<QueuedDownload> = {}): QueuedDownload => (
   filedInto: null,
   filingProblem: null,
   filingProblemCode: null,
+  isForRequest: false,
+  filing: null,
+  filingProgress: null,
   wasPaused: false,
   ...overrides,
 });
@@ -341,6 +344,57 @@ describe('DownloadQueueTable', () => {
 
   it('sets a display name so devtools can identify it', () => {
     expect(DownloadQueueTable.displayName).toBe('DownloadQueueTable');
+  });
+
+  it('shows how far an import has got in place of the finished download', () => {
+    show([
+      aDownload({
+        state: 'done',
+        progress: 1,
+        filing: 'importing',
+        filingProgress: {
+          how: 'copying',
+          name: 'Dune (2021).mkv',
+          into: '/media/Films/Dune (2021)',
+          doneBytes: 4_000_000_000,
+          totalBytes: 10_000_000_000,
+        },
+      }),
+    ]);
+
+    expect(screen.getByRole('progressbar', { name: 'Import progress for Dune' })).toHaveAttribute(
+      'aria-valuenow',
+      '40',
+    );
+    expect(screen.getByText('40%')).toBeInTheDocument();
+  });
+
+  it('offers to import a download a request fetched now, with no library to choose', async () => {
+    const user = userEvent.setup();
+    const { onFile } = show([
+      aDownload({ state: 'done', isForRequest: true }),
+      aDownload({
+        id: 'importing',
+        title: 'Heat',
+        state: 'done',
+        isForRequest: true,
+        filing: 'importing',
+      }),
+      aDownload({ id: 'coming', title: 'Arrival', isForRequest: true }),
+    ]);
+
+    await user.click(screen.getByRole('button', { name: 'Actions for Dune' }));
+    expect(screen.queryByRole('menuitem', { name: /Import into/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('menuitem', { name: /Import now/ }));
+    expect(onFile).toHaveBeenCalledWith(expect.objectContaining({ title: 'Dune' }));
+    expect(onFile.mock.calls[0]).toHaveLength(1);
+
+    await user.click(screen.getByRole('button', { name: 'Actions for Heat' }));
+    expect(screen.queryByRole('menuitem', { name: /Import now/ })).not.toBeInTheDocument();
+    await user.keyboard('{Escape}{Escape}');
+
+    await user.click(screen.getByRole('button', { name: 'Actions for Arrival' }));
+    expect(screen.queryByRole('menuitem', { name: /Import/ })).not.toBeInTheDocument();
   });
 
   it('files a download into a library of its own kind, saying when', async () => {

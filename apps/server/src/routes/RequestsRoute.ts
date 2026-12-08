@@ -773,6 +773,8 @@ const fileQueuedDownloadRoute = createRoute({
   path: '/api/admin/requests/downloads/{id}/file',
   tags: ['Admin'],
   summary: 'File a download into a library, now or once it has finished',
+  description:
+    'Puts the download first in line to be imported and answers at once; the import itself follows, so its `filing` says `waiting` and then `importing` until it is done. A download a request fetched goes where the request says, so `libraryId` is left out; one sent by hand needs it.',
   request: {
     params: RecordIdParameter,
     body: { content: { 'application/json': { schema: DownloadFilingSchema } } },
@@ -780,7 +782,7 @@ const fileQueuedDownloadRoute = createRoute({
   responses: failures({
     ...REFUSED_BODY,
     200: {
-      description: 'The download, as it now is',
+      description: 'The download, as it now is, lined up to be imported',
       content: { 'application/json': { schema: QueuedDownloadAnswer } },
     },
   }),
