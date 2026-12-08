@@ -1776,7 +1776,7 @@ describe('a season read from another show', { timeout: STARTING_POSTGRES_MS }, (
     ]);
   });
 
-  it('keeps when a programme next airs on disk under its own name, and asks again when refreshed', async () => {
+  it('keeps what airs on disk under names of its own, and asks again when refreshed', async () => {
     vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-10-01T00:00:00.000Z') });
 
     try {
@@ -1801,12 +1801,15 @@ describe('a season read from another show', { timeout: STARTING_POSTGRES_MS }, (
       });
 
       title = 'Renamed';
-      await service.refreshComingUp();
+      await service.refreshWhatAirs();
 
       const coming = await service.comingUp(SERVER);
 
       expect(coming.map(({ episode }) => episode.title)).toEqual(['Renamed']);
       expect(describeNextEpisode).toHaveBeenCalledTimes(2);
+      await vi.waitFor(() => {
+        expect([...held.keys()].toSorted()).toEqual(['airing-season:100', 'next-episode:100']);
+      });
     } finally {
       vi.useRealTimers();
     }

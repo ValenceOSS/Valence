@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { NO_DISCOVERY } from '@ValenceServer/requests/catalogue/NO_DISCOVERY';
 import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
 import { createDiscoveredShelves } from './createDiscoveredShelves';
 
 const aMatch = (title: string) => ({
@@ -81,5 +82,50 @@ describe('createDiscoveredShelves', () => {
     await createDiscoveredShelves(sources).refresh(VIDEO);
 
     expect(browse).toHaveBeenCalledTimes(6);
+  });
+
+  it('keeps what the other catalogues gave where one fails and nothing was kept before', async () => {
+    const { sources, browse } = sourcesReading(() => 'Arrival');
+    const failing = {
+      ...sources,
+      studios: () => {
+        troubleWatch.report({ source: 'TMDB', reason: 'unreachable' });
+
+        return Promise.resolve([]);
+      },
+    };
+    const shelves = createDiscoveredShelves(failing);
+
+    await shelves.refresh(VIDEO);
+    const read = await shelves.read({ video: true, music: false }, VIDEO);
+
+    expect(read.shelves[0]?.titles[0]?.title).toBe('Arrival');
+    expect(browse).toHaveBeenCalledTimes(6);
+  });
+
+  it('keeps the shelves it had where a catalogue fails on a refresh', async () => {
+    let isFailing = false;
+    let title = 'Arrival';
+    const { sources } = sourcesReading(() => title);
+    const failing = {
+      ...sources,
+      studios: () => {
+        if (isFailing) {
+          troubleWatch.report({ source: 'TMDB', reason: 'unreachable' });
+        }
+
+        return Promise.resolve([]);
+      },
+    };
+    const shelves = createDiscoveredShelves(failing);
+
+    await shelves.read({ video: true, music: false }, VIDEO);
+    isFailing = true;
+    title = 'Dune';
+    await shelves.refresh(VIDEO);
+
+    const read = await shelves.read({ video: true, music: false }, VIDEO);
+
+    expect(read.shelves[0]?.titles[0]?.title).toBe('Arrival');
   });
 });

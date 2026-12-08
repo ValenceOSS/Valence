@@ -221,6 +221,20 @@ describe('createAnswerKeeper', () => {
     expect(disk.written).toEqual(['one', 'one']);
   });
 
+  it('keeps its answer for as long again where a refresh fails, rather than letting it run out', async () => {
+    let clock = 0;
+    const keeper = createAnswerKeeper<string | null>(1000, { now: () => clock });
+    const { read, asked } = counting(() => Promise.resolve('asked'));
+
+    await keeper.keep('one', () => Promise.resolve('kept'));
+    clock = 900;
+    await keeper.refresh('one', () => Promise.reject(new Error('down')));
+    clock = 1800;
+
+    await expect(keeper.keep('one', read)).resolves.toBe('kept');
+    expect(asked()).toBe(0);
+  });
+
   it('keeps its answer where a refresh throws or meets trouble', async () => {
     const keeper = createAnswerKeeper<string | null>(1000);
 

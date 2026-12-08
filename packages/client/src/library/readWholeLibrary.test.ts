@@ -99,18 +99,18 @@ describe('readWholeLibrary', () => {
       asking -= 1;
 
       return {
-        items: Array.from({ length: Math.min(200, 2000 - offset) }, (_unused, index) =>
+        items: Array.from({ length: Math.min(200, 4000 - offset) }, (_unused, index) =>
           anItem(offset + index),
         ),
-        total: 2000,
+        total: 4000,
       };
     });
 
     const everything = await readWholeLibrary('library-1');
 
-    expect(everything).toHaveLength(2000);
-    expect(fetchLibraryItemsMock).toHaveBeenCalledTimes(10);
-    expect(mostAtOnce).toBe(4);
+    expect(everything).toHaveLength(4000);
+    expect(fetchLibraryItemsMock).toHaveBeenCalledTimes(20);
+    expect(mostAtOnce).toBe(12);
   });
 
   it('keeps an item once when the pages overlap, as they do when something is added mid-read', async () => {

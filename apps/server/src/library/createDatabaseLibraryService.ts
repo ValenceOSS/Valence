@@ -165,6 +165,8 @@ import type { NextEpisode } from '@ValenceServer/library/nextEpisodeOf';
 import type { ShowDetail, ShowSummary, UpNext } from '@ValenceContracts/schemas/Show';
 import { NextEpisodeSchema } from '@ValenceContracts/schemas/Show';
 import type { DiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
+import { answersUnder } from '@ValenceServer/sources/answersUnder';
+import { AiringSeasonSchema } from '@ValenceServer/library/AiringSeasonSchema';
 import { isWorthResuming } from '@ValenceContracts/schemas/WatchProgress';
 import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
 import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
@@ -312,7 +314,7 @@ type DatabaseLibraryService = LibraryService & {
   runRegenerateTrickplay: (libraryId: string, jobId?: string) => Promise<void>;
   runFetchLogos: (libraryId: string, jobId?: string) => Promise<void>;
   runClearParts: (libraryId: string, parts: LibraryPart[], jobId?: string) => Promise<void>;
-  refreshComingUp: () => Promise<void>;
+  refreshWhatAirs: () => Promise<void>;
 };
 
 const EPISODES_AT_A_TIME = 2000;
@@ -479,10 +481,7 @@ const createDatabaseLibraryService = ({
       ? {}
       : {
           stored: {
-            answers: {
-              read: (key, livesForMs) => keptAnswers.read(`next-episode:${key}`, livesForMs),
-              write: (key, value) => keptAnswers.write(`next-episode:${key}`, value),
-            },
+            answers: answersUnder('next-episode', keptAnswers),
             schema: NextEpisodeSchema.nullable(),
             livesForMs: SERIES_SHAPE_LIVES_FOR_MS,
           },
@@ -554,7 +553,18 @@ const createDatabaseLibraryService = ({
       ),
     );
   };
-  const airingSeasons = createAnswerKeeper<AiringSeason | null>(SERIES_SHAPE_LIVES_FOR_MS);
+  const airingSeasons = createAnswerKeeper<AiringSeason | null>(
+    SERIES_SHAPE_LIVES_FOR_MS,
+    keptAnswers === undefined
+      ? {}
+      : {
+          stored: {
+            answers: answersUnder('airing-season', keptAnswers),
+            schema: AiringSeasonSchema.nullable(),
+            livesForMs: SERIES_SHAPE_LIVES_FOR_MS,
+          },
+        },
+  );
   const artworks = createAnswerKeeper<CatalogueArtwork>(SERIES_SHAPE_LIVES_FOR_MS);
 
   /**
@@ -1681,19 +1691,26 @@ const createDatabaseLibraryService = ({
   };
 
   /**
+   * Asks the providers which season a series is airing.
+   *
+   * @param externalId - The series' id in the catalogue.
+   * @returns The season, or null where no provider knows of one.
+   */
+  const readAiringSeason = (externalId: string) =>
+    resolveAiringSeason(providers ?? [], externalId, (provider, reason) => {
+      onProblem?.(provider, reason);
+    });
+
+  /**
    * The season a series in the catalogue is airing, with its episodes' days and stills, asked of
-   * the providers once and then kept for a while, since the release calendar asks for every series
-   * at once and a season's dates seldom move.
+   * the providers once and then kept for a while, on disk as well where it can be, since the release
+   * calendar asks for every series at once and a season's dates seldom move.
    *
    * @param externalId - The series' id in the catalogue.
    * @returns The season, or null where no provider knows of one.
    */
   const airingSeasonOf = (externalId: string): Promise<AiringSeason | null> =>
-    airingSeasons.keep(externalId, () =>
-      resolveAiringSeason(providers ?? [], externalId, (provider, reason) => {
-        onProblem?.(provider, reason);
-      }),
-    );
+    airingSeasons.keep(externalId, () => readAiringSeason(externalId));
 
   /**
    * The catalogue's backdrop and logo for a title, for something asked for that the library does
@@ -3915,7 +3932,7 @@ const createDatabaseLibraryService = ({
         .slice(0, COMING_UP_SHOWN);
     },
 
-    refreshComingUp: async () => {
+    refreshWhatAirs: async () => {
       const shows = await showsInTheCatalogue({ kind: 'server' });
       const borrowed = await borrowedSeasonsOf(
         shows.flatMap(({ show }) => (show.seriesId === null ? [] : [show.seriesId])),
@@ -3927,6 +3944,7 @@ const createDatabaseLibraryService = ({
 
       for (const externalId of externalIds) {
         await nextEpisodes.refresh(externalId, () => readNextEpisode(externalId));
+        await airingSeasons.refresh(externalId, () => readAiringSeason(externalId));
       }
     },
 

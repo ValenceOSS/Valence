@@ -270,7 +270,7 @@ const AdminArea = ({
 
   const [readings, setReadings] = useState<LoadReading[]>([]);
   const history = useMemo(() => readings.map((reading) => reading.systemCpuPercent), [readings]);
-  const storedHistory = useQuery({ ...adminQueries.resourceHistory('7d'), enabled: isShown });
+  const storedHistory = useQuery({ ...adminQueries.resourceHistory('24h'), enabled: isShown });
   const recent = useMemo(() => {
     const since = Date.now() - RECENT_SPAN_MS;
     const stored = (storedHistory.data ?? []).filter((sample) => sample.atMs >= since);

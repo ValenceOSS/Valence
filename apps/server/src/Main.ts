@@ -701,13 +701,17 @@ const MEASURES_STREAMING_EVERY_MS = 1_000;
 
 const BOOK_COVERS_AFTER_MS = 60_000;
 
-const REFRESHES_COMING_UP_AFTER_MS = 60_000;
+const REFRESHES_WHAT_AIRS_AFTER_MS = 60_000;
 
-const REFRESHES_COMING_UP_EVERY_MS = 4 * 60 * 60 * 1000;
+const REFRESHES_WHAT_AIRS_EVERY_MS = 4 * 60 * 60 * 1000;
 
 const REFRESHES_DISCOVERY_AFTER_MS = 10_000;
 
 const REFRESHES_DISCOVERY_EVERY_MS = 20 * 60 * 1000;
+
+const CHECKS_FOR_UPDATES_AFTER_MS = 15_000;
+
+const CHECKS_FOR_UPDATES_EVERY_MS = 15 * 60 * 1000;
 
 const HARDCOVER_BURST = 8;
 
@@ -4531,17 +4535,18 @@ const libraryService = createDatabaseLibraryService({
 });
 
 /**
- * Asks again when each programme next airs, in the background, so the home page's Coming up is
- * never kept waiting on the metadata providers.
+ * Asks again when each programme next airs and what its airing season holds, in the background, so
+ * neither the home page's Coming up nor the release calendar is kept waiting on the metadata
+ * providers.
  */
-const refreshComingUp = () => {
-  void libraryService.refreshComingUp().catch((error: Error) => {
+const refreshWhatAirs = () => {
+  void libraryService.refreshWhatAirs().catch((error: Error) => {
     log.warn('catalogue', `could not look up what airs next: ${error.message}`);
   });
 };
 
-setTimeout(refreshComingUp, REFRESHES_COMING_UP_AFTER_MS).unref();
-setInterval(refreshComingUp, REFRESHES_COMING_UP_EVERY_MS).unref();
+setTimeout(refreshWhatAirs, REFRESHES_WHAT_AIRS_AFTER_MS).unref();
+setInterval(refreshWhatAirs, REFRESHES_WHAT_AIRS_EVERY_MS).unref();
 
 const collectionService = createDatabaseCollectionService({
   db,
@@ -4991,6 +4996,26 @@ const discovery: Discovery = {
 };
 
 const discoveredShelves = createDiscoveredShelves(discovery);
+
+const updateChecker = createUpdateChecker({
+  current: SERVER_VERSION,
+  isEnabled: env.CHECK_FOR_UPDATES,
+});
+
+/**
+ * Asks GitHub about new releases in the background whenever what it said last has run out, so the
+ * admin area answers from what it already knows rather than waiting on GitHub.
+ */
+const checkForUpdates = () => {
+  void updateChecker.read().catch((error: Error) => {
+    log.warn('server', `could not check for updates: ${error.message}`);
+  });
+};
+
+if (env.CHECK_FOR_UPDATES) {
+  setTimeout(checkForUpdates, CHECKS_FOR_UPDATES_AFTER_MS).unref();
+  setInterval(checkForUpdates, CHECKS_FOR_UPDATES_EVERY_MS).unref();
+}
 
 /**
  * Reads the Discover page's shelves again in the background, so whoever opens it next is answered
@@ -6444,10 +6469,7 @@ const app = createApp({
   audit: auditService,
   backups: backupService,
   readLibraryHealth: createLibraryHealthReader(db),
-  updates: createUpdateChecker({
-    current: SERVER_VERSION,
-    isEnabled: env.CHECK_FOR_UPDATES,
-  }),
+  updates: updateChecker,
   webhooks: webhookSubscriptions,
   linking: {
     service: linkService,

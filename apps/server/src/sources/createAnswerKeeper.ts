@@ -37,7 +37,8 @@ const PASSING: ReadonlySet<TroubleReason> = new Set(['rateLimited', 'faulty', 'u
  *
  * An answer can be refreshed before it runs out, by asking again while the one kept goes on being
  * handed out, so whoever asks in the meantime never waits on the site; a refresh that fails or
- * meets trouble leaves the kept answer as it was.
+ * meets trouble keeps the answer it had for as long again, so a site having a bad moment means a
+ * while longer on the last good answer rather than somebody waiting on the site once it runs out.
  *
  * @param livesForMs - How long an answer is kept.
  * @param options - How many answers to hold at most, what the time is, and where on disk answers
@@ -133,6 +134,12 @@ const createAnswerKeeper = <Answer>(
       const fresh = await troubleWatch.during(read).catch(() => null);
 
       if (fresh === null || fresh.trouble !== null) {
+        const held = kept.get(key);
+
+        if (held !== undefined) {
+          kept.set(key, held);
+        }
+
         return;
       }
 
