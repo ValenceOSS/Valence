@@ -11,9 +11,11 @@ type BrandMarkName =
   | 'lg'
   | 'linux'
   | 'opera'
+  | 'qbittorrent'
   | 'safari'
   | 'samsung'
   | 'toshiba'
+  | 'transmission'
   | 'valence'
   | 'vivaldi'
   | 'windows';

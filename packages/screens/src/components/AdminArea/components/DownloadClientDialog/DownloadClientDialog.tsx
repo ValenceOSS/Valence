@@ -45,6 +45,7 @@ import {
   keyOfPluginClient,
 } from './readDownloadClientForm';
 import type { ReactNode } from 'react';
+import type { BrandMarkName } from '@ValenceUI/BrandGlyph.types';
 import type { IconGlyph } from '@ValenceUI/Icon.types';
 import type { TryVerdict } from '@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types';
 import type { DownloadClientForm, OfferedClient } from './readDownloadClientForm';
@@ -56,7 +57,7 @@ type ClientChoice = {
   key: string;
   label: string;
   about: string;
-  icon: IconGlyph;
+  icon: IconGlyph | BrandMarkName;
   colour: string | null;
   choose: (
     form: DownloadClientForm,

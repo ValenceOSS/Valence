@@ -1,26 +1,25 @@
 import {
-  ArrowDownUp as ArrowDownUpIcon,
   Link as LinkIcon,
   Newspaper as NewspaperIcon,
   PackageArrowDown as PackageArrowDownIcon,
-  Share2 as Share2Icon,
 } from '@keyline-icons/react/fill';
 import type { BuiltInClientKind } from '@ValenceContracts/schemas/DownloadClient';
+import type { BrandMarkName } from '@ValenceUI/BrandGlyph.types';
 import type { IconGlyph } from '@ValenceUI/Icon.types';
 import { say } from '@ValenceI18n/say';
 
 const CLIENT_KIND_LOOKS: Readonly<
-  Record<BuiltInClientKind, { about: string; icon: IconGlyph; colour: string }>
+  Record<BuiltInClientKind, { about: string; icon: IconGlyph | BrandMarkName; colour: string }>
 > = {
   qbittorrent: {
     about: say('screens.adminArea.downloadClientDialog.aboutQbittorrent'),
-    icon: Share2Icon,
-    colour: 'var(--color-accent)',
+    icon: 'qbittorrent',
+    colour: '#2f67ba',
   },
   transmission: {
     about: say('screens.adminArea.downloadClientDialog.aboutTransmission'),
-    icon: ArrowDownUpIcon,
-    colour: 'var(--color-danger)',
+    icon: 'transmission',
+    colour: '#d70008',
   },
   sabnzbd: {
     about: say('screens.adminArea.downloadClientDialog.aboutSabnzbd'),
