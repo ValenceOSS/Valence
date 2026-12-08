@@ -505,7 +505,10 @@ const DataTable = <Row extends RowData>({
 
                         {filterOptions === undefined ? null : (
                           <OptionMenu
-                            label={say('ui.dataTable.filterById', { id: header.column.id })}
+                            label={
+                              header.column.columnDef.meta?.filterLabel ??
+                              say('ui.dataTable.filterById', { id: header.column.id })
+                            }
                             align="start"
                             trigger={
                               <Icon

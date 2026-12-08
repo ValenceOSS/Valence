@@ -8129,8 +8129,8 @@ const ENGLISH = {
     'Again, beside what was filed before.',
   'screens.downloadsPanel.downloadQueueTable.chooseEveryDownload': 'Select every download',
   'screens.downloadsPanel.downloadQueueTable.doneOfSize': '{done} of {size}',
-  'screens.downloadsPanel.downloadQueueTable.downloadSpeed': 'Download speed',
   'screens.downloadsPanel.downloadQueueTable.fileIntoName': 'Import into {name}',
+  'screens.downloadsPanel.downloadQueueTable.filterByType': 'Filter by type',
   'screens.downloadsPanel.downloadQueueTable.finishes': 'Finishes',
   'screens.downloadsPanel.downloadQueueTable.nothingHasBeenSentToA':
     'Nothing has been sent to a download client yet. Send a release from Search and it’ll appear here.',
@@ -8138,7 +8138,6 @@ const ENGLISH = {
     'Now, named from the release.',
   'screens.downloadsPanel.downloadQueueTable.onceItHasDownloaded': 'When the download finishes.',
   'screens.downloadsPanel.downloadQueueTable.states.processing': 'Processing',
-  'screens.downloadsPanel.downloadQueueTable.uploadSpeed': 'Upload speed',
   'screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat':
     'A magnet link that never fetches its file list, usually because there are no seeders.',
   'screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes':

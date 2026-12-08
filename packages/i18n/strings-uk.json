@@ -33909,14 +33909,14 @@
     "context": "How much of a download has arrived, in the downloads table. {done} is the amount arrived and {size} the whole size, such as 2.1 GB of 4.6 GB."
   },
   {
-    "handler": "screens.downloadsPanel.downloadQueueTable.downloadSpeed",
-    "text": "Швидкість завантаження",
-    "context": "A column heading in the admin downloads queue: how fast each download is arriving."
-  },
-  {
     "handler": "screens.downloadsPanel.downloadQueueTable.fileIntoName",
     "text": "Імпортувати до {name}",
     "context": "The label in the download queue table in the downloads panel. {name} is filled in by the app."
+  },
+  {
+    "handler": "screens.downloadsPanel.downloadQueueTable.filterByType",
+    "text": "Filter by type",
+    "context": "Read aloud by screen readers as the name of the filter on the Release column of the download queue in the admin area, which keeps only downloads for one type of library, such as Films."
   },
   {
     "handler": "screens.downloadsPanel.downloadQueueTable.finishes",
@@ -33942,11 +33942,6 @@
     "handler": "screens.downloadsPanel.downloadQueueTable.states.processing",
     "text": "Обробка",
     "context": "A state of a download, in the filter on the state column of the admin area’s download queue."
-  },
-  {
-    "handler": "screens.downloadsPanel.downloadQueueTable.uploadSpeed",
-    "text": "Швидкість відвантаження",
-    "context": "A column heading in the admin downloads queue: how fast each download is being sent to others."
   },
   {
     "handler": "screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat",
