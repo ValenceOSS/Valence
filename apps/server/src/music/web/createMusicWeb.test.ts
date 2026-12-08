@@ -155,6 +155,27 @@ describe('createMusicWeb', () => {
     expect(await web.json('https://a.test/')).toEqual({ at: 'last' });
   });
 
+  it('waits as long as a busy site asks before asking again, up to fifteen seconds', async () => {
+    const waited: number[] = [];
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: {},
+      fetchImpl: answering(
+        new Response(null, { status: 503, headers: { 'retry-after': '6' } }),
+        new Response(null, { status: 429, headers: { 'retry-after': '600' } }),
+        Response.json({ at: 'last' }),
+      ),
+      wait: (ms) => {
+        waited.push(ms);
+
+        return Promise.resolve();
+      },
+    });
+
+    expect(await web.json('https://a.test/')).toEqual({ at: 'last' });
+    expect(waited.filter((ms) => ms >= 2000)).toEqual([6000, 15_000]);
+  });
+
   it('gives up on a site that does not answer', async () => {
     const web = createMusicWeb({
       userAgent: 'x',

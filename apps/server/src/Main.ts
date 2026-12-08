@@ -2004,10 +2004,14 @@ const musicServices: MusicServices = {
       }),
   }),
   stories: createArtistStories(musicWeb),
-  corrections: createAlbumCorrections({ store: musicStore, web: musicWeb, artwork: musicArtwork }),
+  corrections: createAlbumCorrections({
+    store: musicStore,
+    web: musicWebNow,
+    artwork: musicArtwork,
+  }),
   merges: createArtistMerges({
     store: musicStore,
-    web: musicWeb,
+    web: musicWebNow,
     readAgain: (libraryId, paths) => jobs.enqueue(READ_AGAIN_JOB, { libraryId, paths }),
   }),
   pictures: createCataloguePictures({

@@ -56,6 +56,26 @@ const GIVES_UP_AFTER_MS = 20_000;
 
 const BACKOFF_MS = 2000;
 
+const LONGEST_RETRY_WAIT_MS = 15_000;
+
+/**
+ * How long a site that said it was busy asked to be left before being asked again, from its
+ * Retry-After header in seconds or as a date, and never longer than fifteen seconds, so one slow
+ * site cannot hold everyone waiting behind it.
+ *
+ * @param answer - What the site answered.
+ * @param now - The time now, in milliseconds.
+ * @returns How long to wait, or nothing where it did not say.
+ */
+const retryAfterMs = (answer: Response, now: number): number => {
+  const said = answer.headers.get('retry-after')?.trim() ?? '';
+  const seconds = Number(said);
+  const asked =
+    said === '' ? 0 : Number.isFinite(seconds) ? seconds * 1000 : Date.parse(said) - now;
+
+  return Number.isFinite(asked) ? Math.min(Math.max(asked, 0), LONGEST_RETRY_WAIT_MS) : 0;
+};
+
 const LIMITS_WITH_503 = new Set(['musicbrainz.org']);
 
 /**
@@ -65,8 +85,9 @@ const LIMITS_WITH_503 = new Set(['musicbrainz.org']);
  * for the same courtesy. Requests to one site are spaced out by however long that site asks —
  * MusicBrainz one a second, the free TheAudioDB key thirty a minute — and queued rather than fired
  * together, however many albums a scan turns up at once. A site that says it is busy is given a
- * moment and asked again a couple of times before the answer is taken as nothing, and one that does
- * not answer within twenty seconds is given up on, so one slow picture cannot hold a whole scan.
+ * moment, or as long as it asks, and asked again a couple of times before the answer is taken as
+ * nothing, and one that does not answer within twenty seconds is given up on, so one slow picture
+ * cannot hold a whole scan.
  *
  * What somebody is waiting on goes through `urgent`, which shares the same queues and pacing but is
  * let through ahead of everything asked in the background, so opening a page is not held behind a
@@ -224,7 +245,7 @@ const createMusicWeb = ({
         return answer.ok ? answer : null;
       }
 
-      await wait(BACKOFF_MS * 2 ** attempt);
+      await wait(Math.max(BACKOFF_MS * 2 ** attempt, retryAfterMs(answer, now())));
     }
 
     return failing(
