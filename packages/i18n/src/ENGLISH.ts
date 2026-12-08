@@ -4854,17 +4854,26 @@ const ENGLISH = {
   'screens.adminArea.devicePlacement.whenEveryDeviceIsFull': 'When every device is full',
   'screens.adminArea.devicePlacement.whenEveryDeviceIsFullDetail':
     'What a new stream does once each device has as many streams as it may take.',
+  'screens.adminArea.downloadClientDialog.aboutDirect':
+    'Files fetched straight from a link by the requests service itself, into a folder you choose.',
+  'screens.adminArea.downloadClientDialog.aboutNzbget':
+    'Usenet downloads, sent to NZBGet with its control username and password.',
+  'screens.adminArea.downloadClientDialog.aboutPluginClient':
+    'From {plugin}. Downloads on the plugin’s own service, then copies the finished files to Valence.',
+  'screens.adminArea.downloadClientDialog.aboutQbittorrent':
+    'Torrents, sent to qBittorrent’s web interface and filed under a category for each library type.',
+  'screens.adminArea.downloadClientDialog.aboutSabnzbd':
+    'Usenet downloads, sent to SABnzbd with its API key.',
+  'screens.adminArea.downloadClientDialog.aboutTransmission':
+    'Torrents, sent to Transmission’s remote access and labelled for each library type.',
   'screens.adminArea.downloadClientDialog.addClient': 'Add client',
   'screens.adminArea.downloadClientDialog.asTheClientSeesIt': 'Path in the client',
   'screens.adminArea.downloadClientDialog.asValenceSeesIt': 'Path in Valence',
   'screens.adminArea.downloadClientDialog.aWhatIsKeptTypeA':
     'A {what} is saved. Enter a new one to replace it, or leave this empty to keep it.',
-  'screens.adminArea.downloadClientDialog.chooseAPlugin': 'Choose a plugin',
   'screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion':
     'Connected. The client is running {version}.',
   'screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking': 'Connected successfully.',
-  'screens.adminArea.downloadClientDialog.itDownloadsOnThePluginsService':
-    'Downloads on the plugin’s own service, then copies the finished files into the download folder below.',
   'screens.adminArea.downloadClientDialog.labels': 'Labels',
   'screens.adminArea.downloadClientDialog.leaveThisEmptyForAClient':
     'Leave this empty if the client doesn’t require a {what}.',
@@ -4872,8 +4881,8 @@ const ENGLISH = {
     'The plugin that offers this client is turned off or removed. Turn it on to change this client.',
   'screens.adminArea.downloadClientDialog.onlyWhereTheClientAndValence':
     'Only needed if the client and Valence see the downloads folder at different paths, such as two containers that mount it in different places. Valence moves each finished download from here into its library.',
-  'screens.adminArea.downloadClientDialog.pluginClient': 'Plugin client',
-  'screens.adminArea.downloadClientDialog.sendReleasesToThisClient': 'Send releases to this client',
+  'screens.adminArea.downloadClientDialog.theFolderEachLibraryTypeGoesInto':
+    'The folder inside the download folder that each library type’s downloads go into. Valence only tracks downloads in these folders.',
   'screens.adminArea.downloadClientDialog.theLabelValencePutsOnWhat':
     'The label Valence adds to downloads for each library type. Valence only tracks torrents with these labels.',
   'screens.adminArea.downloadClientDialog.theLowestIsSentReleasesFirst':
@@ -4882,6 +4891,9 @@ const ENGLISH = {
     'Valence sends torrents to qBittorrent or Transmission, and NZBs to SABnzbd or NZBGet, and tracks each download there.',
   'screens.adminArea.downloadClientDialog.valueItIsUnderConfigGeneral':
     '{value} Find it under Config → General.',
+  'screens.adminArea.downloadClientDialog.whatToAdd': 'Which kind of download client to add',
+  'screens.adminArea.downloadClientDialog.whereAPluginsDownloadsAreCopied':
+    'Where the finished files are copied once the plugin’s service has them. Valence moves each download from here into its library.',
   'screens.adminArea.downloadClientDialog.whereItSavesDownloads': 'Download folder',
   'screens.adminArea.downloadClientDialog.whereTheRequestsServiceReachesIt':
     'The address the requests service uses to connect to it. In Docker, this is the container’s name.',

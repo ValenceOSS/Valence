@@ -19434,6 +19434,36 @@
     "context": "The description under the setting for what happens once every graphics card is full, in the admin area's settings."
   },
   {
+    "handler": "screens.adminArea.downloadClientDialog.aboutDirect",
+    "text": "Files fetched straight from a link by the requests service itself, into a folder you choose.",
+    "context": "One line under a kind of download client in the list shown first when adding a download client in the admin area, saying what it is."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.aboutNzbget",
+    "text": "Usenet downloads, sent to NZBGet with its control username and password.",
+    "context": "One line under a kind of download client in the list shown first when adding a download client in the admin area, saying what it is."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.aboutPluginClient",
+    "text": "From {plugin}. Downloads on the plugin’s own service, then copies the finished files to Valence.",
+    "context": "One line under a kind of download client in the list shown first when adding a download client in the admin area, saying what it is. {plugin} is the name of the plugin that offers it."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.aboutQbittorrent",
+    "text": "Torrents, sent to qBittorrent’s web interface and filed under a category for each library type.",
+    "context": "One line under a kind of download client in the list shown first when adding a download client in the admin area, saying what it is."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.aboutSabnzbd",
+    "text": "Usenet downloads, sent to SABnzbd with its API key.",
+    "context": "One line under a kind of download client in the list shown first when adding a download client in the admin area, saying what it is."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.aboutTransmission",
+    "text": "Torrents, sent to Transmission’s remote access and labelled for each library type.",
+    "context": "One line under a kind of download client in the list shown first when adding a download client in the admin area, saying what it is."
+  },
+  {
     "handler": "screens.adminArea.downloadClientDialog.addClient",
     "text": "Client hinzufügen",
     "context": "Shown in the download client dialog in the admin area."
@@ -19454,11 +19484,6 @@
     "context": "Shown in the download client dialog in the admin area. {what} is filled in by the app."
   },
   {
-    "handler": "screens.adminArea.downloadClientDialog.chooseAPlugin",
-    "text": "Wähl ein Plugin",
-    "context": "The placeholder of the plugin picker when adding a download client a plugin provides, in the download client dialog of the admin area."
-  },
-  {
     "handler": "screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion",
     "text": "Verbunden. Der Client läuft mit {version}.",
     "context": "Shown in the download client dialog after testing it. {version} is the version the client reported, such as v5.0.1."
@@ -19467,11 +19492,6 @@
     "handler": "screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking",
     "text": "Erfolgreich verbunden.",
     "context": "Shown in the download client dialog after testing it, where it reported no version."
-  },
-  {
-    "handler": "screens.adminArea.downloadClientDialog.itDownloadsOnThePluginsService",
-    "text": "Lädt auf dem eigenen Dienst des Plugins herunter und kopiert die fertigen Dateien dann in den Download-Ordner unten.",
-    "context": "The description of the plugin picker when adding a download client a plugin provides, in the download client dialog of the admin area."
   },
   {
     "handler": "screens.adminArea.downloadClientDialog.labels",
@@ -19494,14 +19514,9 @@
     "context": "The description of a form field in the download client dialog in the admin area."
   },
   {
-    "handler": "screens.adminArea.downloadClientDialog.pluginClient",
-    "text": "Plugin-Client",
-    "context": "The label of the picker of which plugin's download client to add, once Plugin is chosen as the kind of client, in the download client dialog of the admin area."
-  },
-  {
-    "handler": "screens.adminArea.downloadClientDialog.sendReleasesToThisClient",
-    "text": "Releases an diesen Client senden",
-    "context": "The label of a switch in the download client dialog in the admin area."
+    "handler": "screens.adminArea.downloadClientDialog.theFolderEachLibraryTypeGoesInto",
+    "text": "The folder inside the download folder that each library type’s downloads go into. Valence only tracks downloads in these folders.",
+    "context": "Shown above the folder for each library type, for a download client that keeps its files on the machine running Valence, in the download client dialog of the admin area."
   },
   {
     "handler": "screens.adminArea.downloadClientDialog.theLabelValencePutsOnWhat",
@@ -19522,6 +19537,16 @@
     "handler": "screens.adminArea.downloadClientDialog.valueItIsUnderConfigGeneral",
     "text": "{value} Du findest ihn unter Config → General.",
     "context": "The description of a text field in the download client dialog in the admin area. {value} is filled in by the app."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.whatToAdd",
+    "text": "Which kind of download client to add",
+    "context": "Read aloud by screen readers as the name of the list of kinds of download client, shown first when adding one in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.whereAPluginsDownloadsAreCopied",
+    "text": "Where the finished files are copied once the plugin’s service has them. Valence moves each download from here into its library.",
+    "context": "The explanation of the download folder of a download client a plugin offers, in the download client dialog of the admin area."
   },
   {
     "handler": "screens.adminArea.downloadClientDialog.whereItSavesDownloads",
