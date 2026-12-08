@@ -2119,7 +2119,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     const into =
       libraryId === undefined
         ? null
-        : ((await library.list(asTheServer)).find((entry) => entry.id === libraryId) ?? undefined);
+        : (await library.list(asTheServer)).find((entry) => entry.id === libraryId);
     const answer = await throughRequests(context.req.raw.headers, (client) =>
       into === undefined
         ? Promise.resolve({

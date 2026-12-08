@@ -339,13 +339,6 @@ const whyNotFiled = (
 };
 
 /**
- * A request's films or episodes in one state, by the download each belongs to.
- *
- * @param all - The films or episodes.
- * @param state - The state.
- * @returns Them, by download.
- */
-/**
  * Whether a finished download somebody sent by hand is due to be filed: it has a library to go
  * into, it has not been filed yet, it has tries left, and no request has claimed it.
  *
@@ -361,6 +354,13 @@ const isFileableByHand = (download: SentDownloadRecord, claimed: ReadonlySet<str
   download.filingAttempts < MOST_FILING_ATTEMPTS &&
   !claimed.has(download.id);
 
+/**
+ * A request's films or episodes in one state, by the download each belongs to.
+ *
+ * @param all - The films or episodes.
+ * @param state - The state.
+ * @returns Them, by download.
+ */
 const groupedByDownload = (
   all: readonly RequestItemRecord[],
   state: RequestItemRecord['state'],
