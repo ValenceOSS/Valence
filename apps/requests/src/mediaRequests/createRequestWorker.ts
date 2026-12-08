@@ -1369,6 +1369,17 @@ const createRequestWorker = ({
               ? giveUp(request, item, problem, problemCode)
               : update(item, { problem, problemCode, attempts }));
         }
+
+        if (
+          download.filingProblem?.message !== problem.message ||
+          download.filingProblemCode !== problemCode
+        ) {
+          await downloads.update(download.id, {
+            filingProblem: problem,
+            filingProblemCode: problemCode,
+            updatedAt: at(),
+          });
+        }
       };
 
       if (download.contentPath === null) {
@@ -1618,7 +1629,12 @@ const createRequestWorker = ({
               : (filed.get(album.id) ?? '');
 
         if (filed.size > 0) {
-          await downloads.update(download.id, { filedInto: folder, updatedAt: at() });
+          await downloads.update(download.id, {
+            filedInto: folder,
+            filingProblem: null,
+            filingProblemCode: null,
+            updatedAt: at(),
+          });
           await events.add({
             kind: 'filed',
             title: request.title,
@@ -1731,7 +1747,7 @@ const createRequestWorker = ({
         (download.requestId ?? null) !== null &&
         download.libraryId === null &&
         download.filedInto === null &&
-        download.filingProblem === null &&
+        download.isUnneeded !== true &&
         !claimed.has(download.id),
     );
     const blocks = unneeded.length === 0 ? [] : await blocked.list();
@@ -1747,6 +1763,7 @@ const createRequestWorker = ({
       await downloads.update(download.id, {
         filingProblem:
           block?.reason ?? saying('requests.mediaRequests.requestWorker.noRequestWaitsForIt'),
+        filingProblemCode: null,
         isUnneeded: true,
         updatedAt: at(),
       });

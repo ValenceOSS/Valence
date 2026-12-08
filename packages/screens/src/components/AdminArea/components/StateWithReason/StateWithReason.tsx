@@ -22,7 +22,7 @@ const StateWithReason = ({ state }: StateWithReasonProps) => (
         label={state.detail}
         detail={
           <span className="flex flex-col items-start gap-2">
-            <span className="break-words">{state.detail}</span>
+            <span>{state.detail}</span>
             <HowToFix href={state.help} />
           </span>
         }

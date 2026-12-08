@@ -1,6 +1,7 @@
 import { NOTHING_JUDGED } from '@ValenceRequests/downloads/NOTHING_JUDGED';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { saying } from '@ValenceI18n/saying';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -71,6 +72,7 @@ type HarnessOptions = {
   measured?: number | null;
   parts?: { count: number; missing: number[] } | null;
   localPath?: string;
+  remotePath?: string;
   rechecks?: boolean;
   layout?: TorrentLayout | null;
   reports?: IndexerSearchReport[];
@@ -107,6 +109,7 @@ const aWorker = ({
   measured = null,
   parts = null,
   localPath = '',
+  remotePath = '/downloads',
   rechecks = true,
   layout = null,
   reports = [
@@ -178,9 +181,7 @@ const aWorker = ({
     downloads,
     clients: {
       records: () =>
-        Promise.resolve([
-          aDownloadClient({ remotePath: '/downloads', localPath, giveUpRules: ownRules }),
-        ]),
+        Promise.resolve([aDownloadClient({ remotePath, localPath, giveUpRules: ownRules })]),
     },
     queue: { send, remove, recheck, layoutOf },
     indexers: {
@@ -1365,8 +1366,8 @@ describe('createRequestWorker', () => {
       ]);
     });
 
-    it('says why filing failed', async () => {
-      const { worker, items } = aWorker({
+    it('says why filing failed, on the request and on the download', async () => {
+      const { worker, items, downloads } = aWorker({
         items: [aRequestItem({ state: 'filing', downloadId: aSentDownload().id })],
         sent: [aSentDownload({ state: 'done', contentPath: '/downloads/Dune' })],
         filed: () => Promise.reject(new Error('EACCES: permission denied')),
@@ -1377,6 +1378,51 @@ describe('createRequestWorker', () => {
       expect((await theItem(items))?.problem).toEqual(
         'Couldn’t import it: EACCES: permission denied',
       );
+      expect(await downloads.find(aSentDownload().id)).toMatchObject({
+        filingProblem: 'Couldn’t import it: EACCES: permission denied',
+        filedInto: null,
+      });
+    });
+
+    it('files a download from a client on Windows, and clears what the download said went wrong', async () => {
+      const filed = vi.fn<typeof fileDownload>(() =>
+        Promise.resolve({
+          filed: new Map([[aRequestItem().id, '/media/Films/Dune (2021)/Dune (2021).mkv']]),
+          missing: [],
+          refused: new Map(),
+        }),
+      );
+      const { worker, downloads } = aWorker({
+        items: [aRequestItem({ state: 'filing', downloadId: aSentDownload().id })],
+        sent: [
+          aSentDownload({
+            state: 'done',
+            contentPath: 'C:\\Users\\sean\\Downloads\\valence-films\\Dune',
+            filingProblem: saying('requests.mediaRequests.couldNotBeFiled', {
+              reason: sayVerbatim('ENOENT'),
+            }),
+            filingProblemCode: 'CannotSeeDownload',
+          }),
+        ],
+        filed,
+        remotePath: 'C:\\Users\\sean\\Downloads',
+        localPath: '/srv/downloads',
+      });
+
+      await worker.tick();
+
+      expect(filed).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.anything(),
+        '/srv/downloads/valence-films/Dune',
+        true,
+        expect.any(Function),
+        expect.any(Function),
+      );
+      expect(await downloads.find(aSentDownload().id)).toMatchObject({
+        filingProblem: null,
+        filingProblemCode: null,
+      });
     });
 
     it('blocklists a download that held nothing asked for', async () => {
@@ -1438,6 +1484,29 @@ describe('createRequestWorker', () => {
       });
       expect((await downloads.find('sent-by-hand'))?.filingProblem).toBeNull();
       expect((await downloads.find('still-going'))?.filingProblem).toBeNull();
+    });
+
+    it('says nothing will file a download that once could not be filed, once no request waits for it', async () => {
+      const { worker, downloads } = aWorker({
+        items: [aRequestItem({ state: 'available' })],
+        sent: [
+          aSentDownload({
+            state: 'done',
+            requestId: aMediaRequest().id,
+            filingProblem: sayVerbatim('Valence can’t access the download'),
+            filingProblemCode: 'CannotSeeDownload',
+          }),
+        ],
+        found: () => [],
+      });
+
+      await worker.tick();
+
+      expect(await downloads.find(aSentDownload().id)).toMatchObject({
+        filingProblem: 'No request needs it any more, so it won’t be imported automatically',
+        filingProblemCode: null,
+        isUnneeded: true,
+      });
     });
 
     it('leaves a finished download alone while a release is still being sent', async () => {
