@@ -19472,7 +19472,7 @@
   },
   {
     "handler": "screens.adminArea.downloadClientDialog.aTorrentWithNothingToImport",
-    "text": "A torrent whose files are nothing a library can take, such as RAR archives or a disc image, found as soon as its file list arrives.",
+    "text": "It has no files Valence can import, such as RAR archives or a disc image.",
     "context": "The description of the rule for torrents holding nothing a library can take, in a download client's own rules in the download client dialog of the admin area."
   },
   {
@@ -19487,7 +19487,7 @@
   },
   {
     "handler": "screens.adminArea.downloadClientDialog.eachRuleFollowsTheRulesPage",
-    "text": "Each rule follows the Rules page on the downloads page until you change it here.",
+    "text": "These match the Rules tab unless you change them here.",
     "context": "Shown at the top of the Rules tab of the download client dialog in the admin area."
   },
   {
@@ -19522,7 +19522,7 @@
   },
   {
     "handler": "screens.adminArea.downloadClientDialog.onlyATorrentCanStall",
-    "text": "Only a torrent can be missing metadata, stall or hold nothing to import, so this client is only given up on for being too slow.",
+    "text": "Only torrents can be missing metadata, stall or have nothing to import, so this client only has Too slow.",
     "context": "Shown on the Rules tab of the download client dialog in the admin area, for a client that downloads anything but torrents."
   },
   {
@@ -32117,7 +32117,7 @@
   },
   {
     "handler": "screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes",
-    "text": "A torrent whose files are nothing a library can take, such as RAR archives or a disc image. When this is on, Valence removes it as soon as its file list arrives and tries the next release.",
+    "text": "It has no files Valence can import, such as RAR archives or a disc image. When on, Valence removes it straight away and tries another release.",
     "context": "The description of the rule for torrents holding nothing a library can take, on the Rules tab of the downloads page in the admin area."
   },
   {
@@ -32127,7 +32127,7 @@
   },
   {
     "handler": "screens.downloadsPanel.giveUpRulesList.everyClientFollowsTheseRules",
-    "text": "Every download client follows these rules unless it changes them in its own settings.",
+    "text": "These apply to every download client, unless you change them in that client’s settings.",
     "context": "Shown above the rules for when a download is given up on, on the Rules tab of the downloads page in the admin area."
   },
   {

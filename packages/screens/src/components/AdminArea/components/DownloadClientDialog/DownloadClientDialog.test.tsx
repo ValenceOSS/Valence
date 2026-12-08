@@ -506,7 +506,7 @@ describe('DownloadClientDialog', () => {
     expect(screen.getByText('Too slow')).toBeInTheDocument();
     expect(screen.queryByText('Stalled')).not.toBeInTheDocument();
     expect(screen.queryByText('Nothing to import')).not.toBeInTheDocument();
-    expect(screen.getByText(/only given up on for being too slow/)).toBeInTheDocument();
+    expect(screen.getByText(/so this client only has Too slow/)).toBeInTheDocument();
   });
 
   it('drops the torrent rules of a client that turns out to fetch something else', async () => {

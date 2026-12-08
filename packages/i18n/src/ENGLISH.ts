@@ -4870,12 +4870,12 @@ const ENGLISH = {
   'screens.adminArea.downloadClientDialog.asTheClientSeesIt': 'Path in the client',
   'screens.adminArea.downloadClientDialog.asValenceSeesIt': 'Path in Valence',
   'screens.adminArea.downloadClientDialog.aTorrentWithNothingToImport':
-    'A torrent whose files are nothing a library can take, such as RAR archives or a disc image, found as soon as its file list arrives.',
+    'It has no files Valence can import, such as RAR archives or a disc image.',
   'screens.adminArea.downloadClientDialog.aWhatIsKeptTypeA':
     'A {what} is saved. Enter a new one to replace it, or leave this empty to keep it.',
   'screens.adminArea.downloadClientDialog.defaultValue': 'Default ({value})',
   'screens.adminArea.downloadClientDialog.eachRuleFollowsTheRulesPage':
-    'Each rule follows the Rules page on the downloads page until you change it here.',
+    'These match the Rules tab unless you change them here.',
   'screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion':
     'Connected. The client is running {version}.',
   'screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking': 'Connected successfully.',
@@ -4886,7 +4886,7 @@ const ENGLISH = {
   'screens.adminArea.downloadClientDialog.noPluginThatIsOnOffers':
     'The plugin that offers this client is turned off or removed. Turn it on to change this client.',
   'screens.adminArea.downloadClientDialog.onlyATorrentCanStall':
-    'Only a torrent can be missing metadata, stall or hold nothing to import, so this client is only given up on for being too slow.',
+    'Only torrents can be missing metadata, stall or have nothing to import, so this client only has Too slow.',
   'screens.adminArea.downloadClientDialog.onlyWhereTheClientAndValence':
     'Only needed if the client and Valence see the downloads folder at different paths, such as two containers that mount it in different places. Valence moves each finished download from here into its library.',
   'screens.adminArea.downloadClientDialog.theFolderEachLibraryTypeGoesInto':
@@ -8142,11 +8142,11 @@ const ENGLISH = {
   'screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat':
     'A magnet link that never fetches its file list, usually because there are no seeders.',
   'screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes':
-    'A torrent whose files are nothing a library can take, such as RAR archives or a disc image. When this is on, Valence removes it as soon as its file list arrives and tries the next release.',
+    'It has no files Valence can import, such as RAR archives or a disc image. When on, Valence removes it straight away and tries another release.',
   'screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged':
     'At its average speed, it would still be downloading after this long.',
   'screens.downloadsPanel.giveUpRulesList.everyClientFollowsTheseRules':
-    'Every download client follows these rules unless it changes them in its own settings.',
+    'These apply to every download client, unless you change them in that client’s settings.',
   'screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending':
     'It started, but no peers are sending it any more.',
   'screens.downloadsPanel.giveUpRulesList.missingMetadata': 'Missing metadata',
