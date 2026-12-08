@@ -1,6 +1,5 @@
 import {
   Link as LinkIcon,
-  Newspaper as NewspaperIcon,
   PackageArrowDown as PackageArrowDownIcon,
 } from '@keyline-icons/react/fill';
 import type { BuiltInClientKind } from '@ValenceContracts/schemas/DownloadClient';
@@ -23,7 +22,7 @@ const CLIENT_KIND_LOOKS: Readonly<
   },
   sabnzbd: {
     about: say('screens.adminArea.downloadClientDialog.aboutSabnzbd'),
-    icon: NewspaperIcon,
+    icon: PackageArrowDownIcon,
     colour: 'var(--color-highlight)',
   },
   nzbget: {
