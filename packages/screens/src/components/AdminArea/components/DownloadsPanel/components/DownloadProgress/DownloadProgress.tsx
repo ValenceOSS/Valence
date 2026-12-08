@@ -6,8 +6,9 @@ import { say } from '@ValenceI18n/say';
 
 /**
  * How far one download has got, the same in Valence's own queue and in a connected app's: the share
- * done with how much has arrived beside it where that is known, over a bar the width of both in the
- * colour of how the download is doing. While a download is still learning how large it is, the bar
+ * done with how much has arrived beside it where that is known, over a bar in the colour of how the
+ * download is doing. The bar is as wide as its column, which a column sized to what it holds keeps
+ * to the widest of those words, so it takes no more room than they need. While a download is still learning how large it is, the bar
  * slides rather than sitting empty, and no share is given. A download that has failed is shown
  * without a bar, since its badge already says all a bar could.
  *
@@ -26,7 +27,7 @@ const DownloadProgress = ({
   hasBar = true,
   children,
 }: DownloadProgressProps) => (
-  <span className="flex w-44 flex-col gap-2">
+  <span className="flex w-full min-w-28 flex-col gap-2">
     <span className="flex items-baseline justify-between gap-3">
       {isMeasuring ? (
         <span className="text-sm text-text-muted">—</span>
@@ -42,7 +43,9 @@ const DownloadProgress = ({
       )}
 
       {children === undefined || children === null ? null : (
-        <span className="truncate text-xs tabular-nums text-text-muted">{children}</span>
+        <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-text-muted">
+          {children}
+        </span>
       )}
     </span>
 

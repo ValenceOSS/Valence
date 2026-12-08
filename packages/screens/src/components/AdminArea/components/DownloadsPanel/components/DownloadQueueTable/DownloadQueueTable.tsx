@@ -233,6 +233,7 @@ const DownloadQueueTable = ({
       {
         id: 'progress',
         header: say('common.progress'),
+        meta: { width: 'w-px' },
         accessorFn: (download) => download.progress,
         cell: ({ row }) => {
           const arrived = describeArrived(row.original);
