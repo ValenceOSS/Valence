@@ -1616,6 +1616,23 @@ const favouriteArtist = pgTable(
   ],
 );
 
+const bookStanding = pgTable(
+  'book_standing',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    bookId: text('bookId')
+      .notNull()
+      .references(() => book.id, { onDelete: 'cascade' }),
+    status: text('status').notNull(),
+    note: text('note'),
+    droppedAt: doublePrecision('droppedAt'),
+    updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.bookId] })],
+);
+
 const musicPreference = pgTable('music_preference', {
   profileId: text('profileId')
     .primaryKey()
@@ -2704,6 +2721,7 @@ export {
   musicTrackArtist,
   favouriteArtist,
   musicPreference,
+  bookStanding,
   musicPlay,
   playlist,
   playlistEntry,

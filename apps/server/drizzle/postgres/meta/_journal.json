@@ -1268,6 +1268,13 @@
       "when": 1796740637191,
       "tag": "0180_music_preferences_per_profile",
       "breakpoints": true
+    },
+    {
+      "idx": 181,
+      "version": "7",
+      "when": 1796741620082,
+      "tag": "0181_book_standing_per_profile",
+      "breakpoints": true
     }
   ]
 }

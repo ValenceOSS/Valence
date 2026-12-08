@@ -1,3 +1,4 @@
+import { fetchBookStandings } from '@ValenceClient/books/fetchBookStandings';
 import { fetchAudiobookDiscovery } from '@ValenceClient/books/fetchAudiobookDiscovery';
 import { fetchAudiobookPreferences } from '@ValenceClient/books/fetchAudiobookPreferences';
 import { fetchBookDetails } from '@ValenceClient/books/fetchBookDetails';
@@ -189,7 +190,19 @@ const details = (ask: BookDetailsAsk | null, isEnabled = true) =>
     staleTime: 3_600_000,
   });
 
+/**
+ * Where the watching profile has left its books: finished, put aside for later, or out of the rows.
+ *
+ * @returns The query.
+ */
+const standings = () =>
+  queryOptions({
+    queryKey: [...BOOKS, 'standings'],
+    queryFn: () => fetchBookStandings(),
+  });
+
 const bookQueries = {
+  standings,
   inLibrary,
   details,
   one,

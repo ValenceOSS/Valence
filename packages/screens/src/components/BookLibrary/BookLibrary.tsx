@@ -1,6 +1,8 @@
+import { bookStatusOf } from '@ValenceClient/books/bookStatusOf';
+import type { BookStatus } from '@ValenceClient/books/bookStatusOf';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowDownWideNarrow as SortIcon } from '@keyline-icons/react';
+import { ArrowDownWideNarrow as SortIcon, Flag as StatusIcon } from '@keyline-icons/react';
 import { FilterBar } from '@ValenceUI/FilterBar';
 import { cn } from '@ValenceUI/cn';
 import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
@@ -50,6 +52,15 @@ const sortedBy = (books: readonly Book[], sort: BookSort): Book[] => {
   );
 };
 
+const EVERY_STATUS = 'every';
+
+const BOOK_STATUSES: readonly BookStatus[] = [
+  'notStarted',
+  'inProgress',
+  'finished',
+  'didNotFinish',
+];
+
 /**
  * One library of books, every book in it as a grid that can be put in order by title, author, when
  * it was added or when it came out, narrowed by genre, author, decade, format and series with the
@@ -77,8 +88,34 @@ const BookLibrary = ({
     () => (asked.data ?? []).filter(keeps === 'heard' ? isToHear : isToRead),
     [asked.data, keeps],
   );
+  const [status, setStatus] = useState<BookStatus | null>(null);
+  const standings = useQuery(bookQueries.standings());
+  const heard = useQuery({ ...bookQueries.listening(), enabled: keeps === 'heard' });
+  const read = useQuery({ ...bookQueries.reading(), enabled: keeps !== 'heard' });
+  const statusOf = useMemo(() => {
+    const standingOf = new Map((standings.data ?? []).map((one) => [one.bookId, one] as const));
+    const placeOf = new Map(
+      [...(heard.data ?? []), ...(read.data ?? [])].map((one) => [one.book.id, one] as const),
+    );
+
+    return (book: Book) => bookStatusOf(standingOf.get(book.id), placeOf.get(book.id));
+  }, [standings.data, heard.data, read.data]);
   const filterGroups = useMemo(() => bookFilterGroups(books), [books]);
-  const shown = useMemo(() => sortedBy(booksPassing(books, chosen), sort), [books, chosen, sort]);
+  const shown = useMemo(
+    () =>
+      sortedBy(
+        booksPassing(books, chosen).filter((book) => status === null || statusOf(book) === status),
+        sort,
+      ),
+    [books, chosen, sort, status, statusOf],
+  );
+  const statusNames: Record<BookStatus, string> = {
+    notStarted: say('screens.bookLibrary.notStarted'),
+    inProgress: say('screens.bookLibrary.inProgress'),
+    finished:
+      keeps === 'heard' ? say('screens.bookDialog.finished') : say('screens.bookDialog.read'),
+    didNotFinish: say('screens.bookDialog.didNotFinish'),
+  };
   const sortNames: Record<BookSort, string> = {
     title: say('common.title'),
     author: say('screens.bookLibrary.author'),
@@ -138,6 +175,33 @@ const BookLibrary = ({
                 className="flex-1"
               />
             )}
+
+            <div className={cn(JOINED_LOOKS.track, 'shrink-0')}>
+              <OptionMenu
+                label={say('screens.bookLibrary.showBooksBy')}
+                align="end"
+                triggerShape="segment"
+                trigger={
+                  <>
+                    <Icon of={StatusIcon} size={16} />
+                    {status === null ? say('screens.bookLibrary.everyStatus') : statusNames[status]}
+                  </>
+                }
+                groups={[
+                  {
+                    name: say('screens.bookLibrary.status'),
+                    options: [
+                      { id: EVERY_STATUS, label: say('screens.bookLibrary.everyStatus') },
+                      ...BOOK_STATUSES.map((one) => ({ id: one, label: statusNames[one] })),
+                    ],
+                    selectedId: status ?? EVERY_STATUS,
+                    onSelect: (id) => {
+                      setStatus(BOOK_STATUSES.find((one) => one === id) ?? null);
+                    },
+                  },
+                ]}
+              />
+            </div>
 
             <div className={cn(JOINED_LOOKS.track, 'shrink-0')}>
               <OptionMenu

@@ -32,7 +32,15 @@ import { say } from '@ValenceI18n/say';
  * @param context - What they are answered with.
  */
 const serveBook = (app: OpenAPIHono, context: AppContext): void => {
-  const { books, streamBookFile, viewerOf, bookInReach, readProfileId, bookDevices } = context;
+  const {
+    books,
+    streamBookFile,
+    viewerOf,
+    bookInReach,
+    readProfileId,
+    bookDevices,
+    bookStandings,
+  } = context;
 
   app.openapi(findBooksRoute, async (context) => {
     const viewer = await viewerOf(context.req.raw.headers);
@@ -266,6 +274,7 @@ const serveBook = (app: OpenAPIHono, context: AppContext): void => {
       profileOf: readProfileId,
       isInReach: bookInReach,
       streamFile: streamBookFile,
+      standings: bookStandings,
     });
   }
 

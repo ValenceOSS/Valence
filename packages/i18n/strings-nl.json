@@ -9750,6 +9750,11 @@
     "context": "An error the server answers with (HTTP 404) in the app on the server (from `serveBook`)."
   },
   {
+    "handler": "error.book.noSuchBook",
+    "text": "There’s no such book.",
+    "context": "An error the server answers with (HTTP 404) when a profile marks a book finished or puts it aside, and the book is not there or not theirs to see (from `registerListeningRoutes`)."
+  },
+  {
     "handler": "error.book.noSuchChapter",
     "text": "Dat hoofdstuk bestaat niet.",
     "context": "An error the server answers with (HTTP 404) in the app on the server (from `serveBook`)."
@@ -31055,9 +31060,24 @@
     "context": "How many Open Library readers want to read a book. {count} is the number."
   },
   {
+    "handler": "screens.bookDialog.didNotFinish",
+    "text": "Did not finish",
+    "context": "In a book's details: the label of the status button on a book this profile put aside unfinished (DNF)."
+  },
+  {
+    "handler": "screens.bookDialog.didNotFinishEllipsis",
+    "text": "Did not finish…",
+    "context": "In a book's details, in the status menu: opens a dialog to put the book aside unfinished (DNF), with an optional note."
+  },
+  {
     "handler": "screens.bookDialog.ebookAndAudiobook",
     "text": "E-book en luisterboek",
     "context": "Shown in the book dialog."
+  },
+  {
+    "handler": "screens.bookDialog.finished",
+    "text": "Finished",
+    "context": "In a book's details: the label of the status button on an audiobook this profile marked finished."
   },
   {
     "handler": "screens.bookDialog.firstPublished",
@@ -31095,6 +31115,21 @@
     "context": "When a book's author was born and died, in a book's dialog. {born} and {died} are dates as Open Library gives them."
   },
   {
+    "handler": "screens.bookDialog.markAs",
+    "text": "Mark as",
+    "context": "In a book's details: the label of a button whose menu marks the book finished, did not finish, or takes it out of the continue row."
+  },
+  {
+    "handler": "screens.bookDialog.markAsFinished",
+    "text": "Mark as finished",
+    "context": "In a book's details, in the status menu of an audiobook: marks it finished, taking it out of Continue listening."
+  },
+  {
+    "handler": "screens.bookDialog.markAsRead",
+    "text": "Mark as read",
+    "context": "In a book's details, in the status menu of an ebook: marks it read (past tense), taking it out of Continue reading."
+  },
+  {
     "handler": "screens.bookDialog.moreByName",
     "text": "Meer van {name}",
     "context": "The heading of a row in a book's dialog listing other books by its author. {name} is the author."
@@ -31110,9 +31145,34 @@
     "context": "Shown in the book dialog."
   },
   {
+    "handler": "screens.bookDialog.pauseForLater",
+    "text": "Pause for later",
+    "context": "In the dialog for marking a book did not finish (DNF): the button that puts it aside, keeping its place."
+  },
+  {
     "handler": "screens.bookDialog.publisher",
     "text": "Uitgever",
     "context": "The label before who published a book, in a book's dialog."
+  },
+  {
+    "handler": "screens.bookDialog.putAsideDetail",
+    "text": "It keeps your place, leaves Continue listening and reading, and waits under Did not finish until you take it back up.",
+    "context": "In the dialog for marking a book did not finish (DNF): what doing so does."
+  },
+  {
+    "handler": "screens.bookDialog.putAsideNote",
+    "text": "Note",
+    "context": "In the dialog for marking a book did not finish (DNF): the label of an optional note saying why, or for when."
+  },
+  {
+    "handler": "screens.bookDialog.putAsideNoteExample",
+    "text": "The narrator wasn’t for me, or come back later",
+    "context": "In the dialog for marking a book did not finish (DNF): an example in the empty note field."
+  },
+  {
+    "handler": "screens.bookDialog.putAsideTitle",
+    "text": "Put {title} aside",
+    "context": "The title of the dialog for marking a book did not finish (DNF). {title} is the book."
   },
   {
     "handler": "screens.bookDialog.ratingOutOfFive",
@@ -31120,9 +31180,24 @@
     "context": "How a book was rated by Open Library's readers. {rating} is a number such as 4.1."
   },
   {
+    "handler": "screens.bookDialog.read",
+    "text": "Read",
+    "context": "In a book's details: the label of the status button on an ebook this profile marked read (past tense)."
+  },
+  {
     "handler": "screens.bookDialog.readersRating",
     "text": "Beoordeling door lezers",
     "context": "The label before how Open Library's readers rated a book, in a book's dialog."
+  },
+  {
+    "handler": "screens.bookDialog.removeFromContinueListening",
+    "text": "Remove from Continue listening",
+    "context": "In a book's details, in the status menu of an audiobook: hides it from the Continue listening row without changing where the listener got to."
+  },
+  {
+    "handler": "screens.bookDialog.removeFromContinueReading",
+    "text": "Remove from Continue reading",
+    "context": "In a book's details, in the status menu of an ebook: hides it from the Continue reading row without changing where the reader got to."
   },
   {
     "handler": "screens.bookDialog.stopKeeping",
@@ -31133,6 +31208,11 @@
     "handler": "screens.bookDialog.subjects",
     "text": "Onderwerpen",
     "context": "The label before what a book is about, such as its themes, in a book's dialog."
+  },
+  {
+    "handler": "screens.bookDialog.takeBackUp",
+    "text": "Take back up",
+    "context": "In a book's details, in the status menu of a book marked finished, did not finish, or removed from the continue row: clears that, so it is back where its progress puts it."
   },
   {
     "handler": "screens.bookDialog.unabridged",
@@ -31170,6 +31250,11 @@
     "context": "The choice in the genre menu that shows books of every genre. On the Books page (from `BookLibrary`)."
   },
   {
+    "handler": "screens.bookLibrary.everyStatus",
+    "text": "Any status",
+    "context": "In a book or audiobook library: the status filter's choice that shows every book, and its label when chosen."
+  },
+  {
     "handler": "screens.bookLibrary.filterTheBooksInName",
     "text": "De boeken in {name} filteren",
     "context": "The bar of filters over a library's books, read out to anybody who cannot see it. {name} is the library. On the Books page (from `BookLibrary`)."
@@ -31185,9 +31270,24 @@
     "context": "The heading over every book a library holds, beside how many there are, under the rows of what to read or hear next. On the Books and Audiobooks pages (from `BookLibrary`)."
   },
   {
+    "handler": "screens.bookLibrary.inProgress",
+    "text": "In progress",
+    "context": "In a book or audiobook library, in the status filter: books this profile is partway through."
+  },
+  {
     "handler": "screens.bookLibrary.nothingInThatGenre",
     "text": "Nog geen boeken in dat genre.",
     "context": "Shown in place of the grid when the genre chosen has no books. On the Books page (from `BookLibrary`)."
+  },
+  {
+    "handler": "screens.bookLibrary.notStarted",
+    "text": "Not started",
+    "context": "In a book or audiobook library, in the status filter: books this profile has not opened."
+  },
+  {
+    "handler": "screens.bookLibrary.showBooksBy",
+    "text": "Show books by status",
+    "context": "In a book or audiobook library: the label of the menu filtering the books by where this profile stands with them."
   },
   {
     "handler": "screens.bookLibrary.sortBooks",
@@ -31198,6 +31298,11 @@
     "handler": "screens.bookLibrary.standalone",
     "text": "Op zichzelf staand",
     "context": "The choice in the series filter for books that stand on their own. On the Books page (from `BookLibrary`)."
+  },
+  {
+    "handler": "screens.bookLibrary.status",
+    "text": "Status",
+    "context": "In a book or audiobook library: the heading over the status filter's choices (not started, in progress, finished, did not finish)."
   },
   {
     "handler": "screens.bookRail.thatShelfCouldNotBeRead",

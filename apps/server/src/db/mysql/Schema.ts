@@ -1607,6 +1607,23 @@ const favouriteArtist = mysqlTable(
   ],
 );
 
+const bookStanding = mysqlTable(
+  'book_standing',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    bookId: identifier('bookId')
+      .notNull()
+      .references(() => book.id, { onDelete: 'cascade' }),
+    status: varchar('status', { length: 16 }).notNull(),
+    note: varchar('note', { length: 500 }),
+    droppedAt: double('droppedAt'),
+    updatedAt: momentNow('updatedAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.bookId] })],
+);
+
 const musicPreference = mysqlTable('music_preference', {
   profileId: identifier('profileId')
     .primaryKey()
@@ -2704,6 +2721,7 @@ export {
   musicTrackArtist,
   favouriteArtist,
   musicPreference,
+  bookStanding,
   musicPlay,
   playlist,
   playlistEntry,

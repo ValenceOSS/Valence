@@ -50,6 +50,7 @@ import { readRadioBrowser } from '@ValenceServer/radio/readRadioBrowser';
 import type { RadioOptions } from '@ValenceServer/radio/RadioOptions';
 import type { RadioBrowse, RadioStation } from '@ValenceContracts/schemas/RadioStation';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { createDatabaseBookStandings } from '@ValenceServer/books/standings/createDatabaseBookStandings';
 import { createDatabaseMusicPreferences } from '@ValenceServer/music/preferences/createDatabaseMusicPreferences';
 import { discographyOf } from '@ValenceServer/music/discography/discographyOf';
 import type { ArtistDiscography } from '@ValenceContracts/schemas/ArtistDiscography';
@@ -6570,6 +6571,7 @@ const app = createApp({
   collections: collectionService,
   videoDevices,
   bookDevices,
+  bookStandings: createDatabaseBookStandings(db),
   streamBookFile: async (path, range) => {
     if (readLinkedAddress(path) === null) {
       return transcoder.readFile(path, range);
