@@ -238,6 +238,8 @@ import { placeholderEmailOf } from '@ValenceServer/accounts/placeholderEmailOf';
 import { trustedOriginsFor } from '@ValenceServer/auth/trustedOriginsFor';
 import type { RealtimeSession } from '@ValenceServer/realtime/createRealtimeHandler';
 import { asTheServer } from '@ValenceServer/visibility/asTheServer';
+import { createDiscoveredShelves } from '@ValenceServer/requests/catalogue/createDiscoveredShelves';
+import { requestableKindsOf } from '@ValenceContracts/functions/requestableKindsOf';
 import { createDatabaseHiddenService } from '@ValenceServer/hiding/createDatabaseHiddenService';
 import { createDatabaseUploadSessions } from '@ValenceServer/uploads/createDatabaseUploadSessions';
 import { AUTH_PROVIDER } from '#dialect/AUTH_PROVIDER';
@@ -702,6 +704,10 @@ const BOOK_COVERS_AFTER_MS = 60_000;
 const REFRESHES_COMING_UP_AFTER_MS = 60_000;
 
 const REFRESHES_COMING_UP_EVERY_MS = 4 * 60 * 60 * 1000;
+
+const REFRESHES_DISCOVERY_AFTER_MS = 10_000;
+
+const REFRESHES_DISCOVERY_EVERY_MS = 20 * 60 * 1000;
 
 const HARDCOVER_BURST = 8;
 
@@ -4984,6 +4990,26 @@ const discovery: Discovery = {
   lookup: createDatabaseCatalogueLookup(db),
 };
 
+const discoveredShelves = createDiscoveredShelves(discovery);
+
+/**
+ * Reads the Discover page's shelves again in the background, so whoever opens it next is answered
+ * from what is kept rather than waiting on the catalogues.
+ */
+const refreshDiscovery = () => {
+  void libraryService
+    .list(asTheServer)
+    .then(async (libraries) => discoveredShelves.refresh(new Set(requestableKindsOf(libraries))))
+    .catch((error: Error) => {
+      log.warn('catalogue', `could not read the Discover shelves: ${error.message}`);
+    });
+};
+
+if (requestsClient !== null) {
+  setTimeout(refreshDiscovery, REFRESHES_DISCOVERY_AFTER_MS).unref();
+  setInterval(refreshDiscovery, REFRESHES_DISCOVERY_EVERY_MS).unref();
+}
+
 /**
  * The Discord ID on an account, where its owner gave one.
  *
@@ -6971,6 +6997,7 @@ const app = createApp({
     },
   }),
   discovery,
+  discoveredShelves,
   trailers: createTrailerAddresses({
     ask: (youTubeId) =>
       askYtDlp(youTubeId, {
