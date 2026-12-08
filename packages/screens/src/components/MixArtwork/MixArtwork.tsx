@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Globe as GlobeIcon, Radio as RadioIcon } from '@keyline-icons/react';
+import { Globe as GlobeIcon } from '@keyline-icons/react';
 import { Icon } from '@ValenceUI/Icon';
 import { Logo } from '@ValenceUI/Logo';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
@@ -11,16 +11,18 @@ import type { MixArtworkProps } from './MixArtwork.types';
 import { say } from '@ValenceI18n/say';
 
 const FRAME =
-  '@container relative flex aspect-square w-full flex-col overflow-hidden rounded-xl bg-[var(--card-shell,var(--surface-raised))] p-[3.5cqi]';
+  '@container relative block aspect-square w-full overflow-hidden rounded-xl bg-[var(--card-shell,var(--surface-raised))]';
+
+const CORNERS = ['100% 100%', '0% 100%', '0% 30%', '100% 0%'] as const;
 
 /**
- * The picture Valence makes for a mix out of the artists in it, on a solid card. A station fans
- * three of its artists out like a hand of cards over a glow in the mix's colour, with who it is named
- * for and a radio mark beneath; any other mix sets its main artist's picture in a frame with a
- * caption under it: a dot in the mix's colour, its name, and a daily mix's number. The colour comes
- * from the mix, so each one stays recognisable from day to day. A mix that reaches beyond the
- * library wears a globe in the picture's corner, so it is told at a glance from one made only of
- * what is there.
+ * The picture Valence makes for a mix, in the manner of Valence's wallpapers: a field of dots in
+ * the mix's colour glowing in from one of the card's corners, the Valence mark in the other, and the
+ * artists over it. A station shows three of its artists side by side with who it is named for
+ * beneath; any other mix shows its main artist with its name, and a daily mix its number in the
+ * mix's colour. The colour and the corner come from the mix, so each one stays recognisable from day
+ * to day. A mix that reaches beyond the library wears a globe in the top corner, so it is told at a
+ * glance from one made only of what is there.
  *
  * @param mix - The mix.
  * @param number - Which daily mix this is, counting from one.
@@ -29,7 +31,10 @@ const FRAME =
 const MixArtwork = ({ mix, number = 1, reachesBeyond = false }: MixArtworkProps) => {
   const artists = useQuery(musicQueries.artists());
   const colour = artworkColourOf(mix.id);
+  const corner =
+    CORNERS[[...mix.id].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % CORNERS.length];
   const label = mix.title;
+  const isStation = mix.kind === 'station' || mix.kind === 'radio';
 
   const pictures = mix.faces.map((face) => {
     const artist = artists.data?.find((one) => one.id === face.id);
@@ -45,90 +50,74 @@ const MixArtwork = ({ mix, number = 1, reachesBeyond = false }: MixArtworkProps)
   const lead =
     pictures[0]?.src ??
     (firstAlbum === undefined ? (mix.coverUrls[0] ?? null) : albumArtworkUrl(firstAlbum));
-  const beyond = reachesBeyond ? (
-    <span
-      aria-hidden
-      className="absolute end-[3cqi] top-[3cqi] flex size-[10cqi] items-center justify-center rounded-full bg-shade/60 text-on-scrim backdrop-blur-sm"
-    >
-      <Icon of={GlobeIcon} className="size-[60%]" />
-    </span>
-  ) : null;
-
-  if (mix.kind === 'station' || mix.kind === 'radio') {
-    const [first, second, third] = pictures;
-    const fanned = [
-      { face: second, place: 'start-[10%] top-[16%] w-[40%] -rotate-[9deg]' },
-      { face: third, place: 'end-[10%] top-[16%] w-[40%] rotate-[9deg]' },
-      { face: first, place: 'left-1/2 top-[6%] z-10 w-[50%] -translate-x-1/2' },
-    ];
-
-    return (
-      <span role="img" aria-label={label} className={FRAME}>
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-45"
-          style={{
-            backgroundImage: `radial-gradient(ellipse 75% 55% at 50% 38%, ${colour}, transparent 72%)`,
-          }}
-        />
-
-        <span className="relative block min-h-0 flex-1">
-          {fanned.map(({ face, place }, at) =>
-            face === undefined ? null : (
-              <span
-                key={`${face.id}-${at.toString()}`}
-                className={`absolute block overflow-hidden rounded-[3cqi] shadow-[var(--shadow-raised)] ${place}`}
-              >
-                <MusicArtwork src={face.src} label={face.name} className="w-full" />
-              </span>
-            ),
-          )}
-        </span>
-
-        <span className="relative flex items-center gap-[2.5cqi] pt-[2cqi]">
-          <span
-            className="flex size-[9cqi] shrink-0 items-center justify-center rounded-full text-shade"
-            style={{ backgroundColor: colour }}
-          >
-            <Icon of={RadioIcon} className="size-[60%]" />
-          </span>
-          <span className="flex min-w-0 flex-col">
-            <span className="truncate text-[7.5cqi] font-semibold leading-tight text-text">
-              {mix.title}
-            </span>
-            <span className="truncate text-[5cqi] leading-tight text-text-muted">
-              {say('screens.mixArtwork.station')}
-            </span>
-          </span>
-        </span>
-      </span>
-    );
-  }
+  const fade = `radial-gradient(circle at ${corner ?? CORNERS[0]}, black 0%, transparent 78%)`;
 
   return (
     <span role="img" aria-label={label} className={FRAME}>
-      <span className="relative block min-h-0 flex-1 overflow-hidden rounded-[3cqi]">
-        <MusicArtwork src={lead} label={label} className="absolute inset-0 w-full" />
-        {beyond}
+      <span
+        aria-hidden
+        className="absolute inset-0 opacity-35"
+        style={{ backgroundColor: colour, maskImage: fade, WebkitMaskImage: fade }}
+      />
+      <span
+        aria-hidden
+        className="absolute inset-0 bg-[length:2.6cqi_2.6cqi]"
+        style={{
+          backgroundImage: `radial-gradient(circle, ${colour} 0 32%, transparent 36%)`,
+          maskImage: fade,
+          WebkitMaskImage: fade,
+        }}
+      />
+
+      <span className="absolute start-[6cqi] top-[6cqi] flex h-[6cqi] text-text">
+        <Logo isCurrentColour className="h-full" />
       </span>
 
-      <span className="flex items-center gap-[2.5cqi] pt-[3cqi]">
-        <span className="size-[3.5cqi] shrink-0 rounded-full" style={{ backgroundColor: colour }} />
-        <span className="min-w-0 flex-1 truncate text-[7cqi] font-semibold leading-tight text-text">
-          {mix.kind === 'daily' ? say('screens.mixArtwork.dailyMix') : mix.title}
+      {reachesBeyond ? (
+        <span
+          aria-hidden
+          className="absolute end-[5cqi] top-[5cqi] flex size-[9cqi] items-center justify-center rounded-full bg-shade/60 text-on-scrim backdrop-blur-sm"
+        >
+          <Icon of={GlobeIcon} className="size-[60%]" />
+        </span>
+      ) : null}
+
+      {isStation ? (
+        <span className="absolute inset-x-[6cqi] top-[20cqi] flex justify-center">
+          {pictures.slice(0, 3).map((face, at) => (
+            <span
+              key={`${face.id}-${at.toString()}`}
+              className={`block w-[30cqi] overflow-hidden rounded-[3cqi] shadow-[var(--shadow-raised)] ring-[0.8cqi] ring-[var(--card-shell,var(--surface-raised))] ${at === 0 ? '' : '-ms-[6cqi]'} ${at === 1 ? 'z-10 -translate-y-[3cqi]' : ''}`}
+            >
+              <MusicArtwork src={face.src} label={face.name} className="w-full" />
+            </span>
+          ))}
+        </span>
+      ) : (
+        <span className="absolute end-[6cqi] top-[6cqi] block w-[52cqi] overflow-hidden rounded-[4cqi] shadow-[var(--shadow-raised)]">
+          <MusicArtwork src={lead} label={label} className="w-full" />
+        </span>
+      )}
+
+      <span className="absolute inset-x-[6cqi] bottom-[6cqi] flex items-end justify-between gap-[3cqi]">
+        <span className="flex min-w-0 flex-col">
+          {isStation ? (
+            <span className="truncate text-[5cqi] font-semibold uppercase tracking-[0.14em] text-text-muted">
+              {say('screens.mixArtwork.station')}
+            </span>
+          ) : null}
+          <span className="line-clamp-2 text-[10cqi] font-bold leading-[1.02] tracking-[-0.02em] text-text">
+            {mix.kind === 'daily' ? say('screens.mixArtwork.dailyMix') : mix.title}
+          </span>
         </span>
         {mix.kind === 'daily' ? (
           <span
-            className="text-[7cqi] font-bold leading-tight tabular-nums"
+            className="text-[16cqi] font-bold leading-none tracking-[-0.04em] tabular-nums"
             style={{ color: colour }}
           >
             {number.toString().padStart(2, '0')}
           </span>
-        ) : (
-          <span className="flex h-[5cqi] shrink-0 text-text-muted">
-            <Logo isCurrentColour className="h-full" />
-          </span>
-        )}
+        ) : null}
       </span>
     </span>
   );
