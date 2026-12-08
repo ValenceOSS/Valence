@@ -1,4 +1,5 @@
 import { createAnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
+import { keepLastGood } from '@ValenceServer/sources/keepLastGood';
 import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
 import { discoverShelves } from '@ValenceServer/requests/catalogue/discoverShelves';
 import type { ShelfSources } from '@ValenceServer/requests/catalogue/discoverShelves';
@@ -7,6 +8,8 @@ import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
 type ShelvesAsked = { video: boolean; music: boolean; books: boolean };
 
 type Discovered = Awaited<ReturnType<typeof discoverShelves>>;
+
+type AnswerOf<Source extends keyof ShelfSources> = Awaited<ReturnType<ShelfSources[Source]>>;
 
 const KEPT_FOR_MS = 30 * 60 * 1000;
 
@@ -22,9 +25,10 @@ const BOOKS: readonly MediaRequestKind[] = ['book', 'bookSeries'];
  * for music, and books where it takes them for books, since every title on a shelf nobody can ask
  * for would be left out anyway, and the catalogue of books is the slowest of them to answer.
  *
- * A refresh where one of the catalogues was failing keeps the shelves it had; where it had none, as
- * just after starting, it keeps what the others gave, so nobody waits on the failing one, and the
- * next refresh fills in what is missing.
+ * Each catalogue's last good answer is kept apart from the others, so a refresh while one of them is
+ * failing still brings in what every other one says now, and only the failing one's shelves stay as
+ * they were. One that has not answered well since the server started has no shelves yet, and the
+ * next refresh tries it again.
  *
  * @param sources - Where the shelves are read from.
  * @returns How to read the shelves for what somebody may ask for, and how to refresh every set of
@@ -32,6 +36,18 @@ const BOOKS: readonly MediaRequestKind[] = ['book', 'bookSeries'];
  */
 const createDiscoveredShelves = (sources: ShelfSources) => {
   const kept = createAnswerKeeper<Discovered>(KEPT_FOR_MS);
+  const browsed = new Map<string, AnswerOf<'browse'>>();
+  const studios = new Map<string, AnswerOf<'studios'>>();
+  const charted = new Map<string, AnswerOf<'charts'>>();
+  const books = new Map<string, AnswerOf<'bookShelves'>>();
+
+  const steady: ShelfSources = {
+    browse: (browsing) =>
+      keepLastGood(browsed, JSON.stringify(browsing), () => sources.browse(browsing)),
+    studios: () => keepLastGood(studios, 'studios', () => sources.studios()),
+    charts: (genre) => keepLastGood(charted, String(genre ?? 0), () => sources.charts(genre)),
+    bookShelves: () => keepLastGood(books, 'books', () => sources.bookShelves()),
+  };
 
   const narrowed = (
     may: { video: boolean; music: boolean },
@@ -49,7 +65,7 @@ const createDiscoveredShelves = (sources: ShelfSources) => {
     read: (may: { video: boolean; music: boolean }, kinds: ReadonlySet<MediaRequestKind>) => {
       const asked = narrowed(may, kinds);
 
-      return kept.keep(keyOf(asked), () => discoverShelves(sources, asked));
+      return kept.keep(keyOf(asked), () => discoverShelves(steady, asked));
     },
 
     refresh: async (kinds: ReadonlySet<MediaRequestKind>): Promise<void> => {
@@ -61,19 +77,10 @@ const createDiscoveredShelves = (sources: ShelfSources) => {
       const distinct = [...new Map(everyWay.map((asked) => [keyOf(asked), asked])).values()];
 
       for (const asked of distinct.filter((one) => one.video || one.music)) {
-        const key = keyOf(asked);
-
-        await kept.refresh(key, async () => {
-          const { value, trouble } = await troubleWatch.contain(() =>
-            discoverShelves(sources, asked),
-          );
-
-          if (trouble !== null && kept.holds(key)) {
-            troubleWatch.report(trouble);
-          }
-
-          return value;
-        });
+        await kept.refresh(
+          keyOf(asked),
+          async () => (await troubleWatch.contain(() => discoverShelves(steady, asked))).value,
+        );
       }
     },
   };

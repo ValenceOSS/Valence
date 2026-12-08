@@ -84,8 +84,39 @@ describe('createDiscoveredShelves', () => {
     expect(browse).toHaveBeenCalledTimes(6);
   });
 
-  it('keeps what the other catalogues gave where one fails and nothing was kept before', async () => {
-    const { sources, browse } = sourcesReading(() => 'Arrival');
+  it('brings in the new shelves of every catalogue that answers while another is failing', async () => {
+    let isFailing = false;
+    let title = 'Arrival';
+    const { sources } = sourcesReading(() => title);
+    const failing = {
+      ...sources,
+      studios: () => {
+        if (isFailing) {
+          troubleWatch.report({ source: 'TMDB', reason: 'unreachable' });
+
+          return Promise.resolve([]);
+        }
+
+        return Promise.resolve([
+          { id: '2', name: 'A studio', logoUrl: 'logo', lightLogoUrl: 'logo' },
+        ]);
+      },
+    };
+    const shelves = createDiscoveredShelves(failing);
+
+    await shelves.read({ video: true, music: false }, VIDEO);
+    isFailing = true;
+    title = 'Dune';
+    await shelves.refresh(VIDEO);
+
+    const read = await shelves.read({ video: true, music: false }, VIDEO);
+
+    expect(read.shelves[0]?.titles[0]?.title).toBe('Dune');
+    expect(read.studios.map((studio) => studio.id)).toEqual(['2']);
+  });
+
+  it('keeps what the other catalogues gave where one fails and has never answered', async () => {
+    const { sources } = sourcesReading(() => 'Arrival');
     const failing = {
       ...sources,
       studios: () => {
@@ -100,32 +131,6 @@ describe('createDiscoveredShelves', () => {
     const read = await shelves.read({ video: true, music: false }, VIDEO);
 
     expect(read.shelves[0]?.titles[0]?.title).toBe('Arrival');
-    expect(browse).toHaveBeenCalledTimes(6);
-  });
-
-  it('keeps the shelves it had where a catalogue fails on a refresh', async () => {
-    let isFailing = false;
-    let title = 'Arrival';
-    const { sources } = sourcesReading(() => title);
-    const failing = {
-      ...sources,
-      studios: () => {
-        if (isFailing) {
-          troubleWatch.report({ source: 'TMDB', reason: 'unreachable' });
-        }
-
-        return Promise.resolve([]);
-      },
-    };
-    const shelves = createDiscoveredShelves(failing);
-
-    await shelves.read({ video: true, music: false }, VIDEO);
-    isFailing = true;
-    title = 'Dune';
-    await shelves.refresh(VIDEO);
-
-    const read = await shelves.read({ video: true, music: false }, VIDEO);
-
-    expect(read.shelves[0]?.titles[0]?.title).toBe('Arrival');
+    expect(read.studios).toEqual([]);
   });
 });
