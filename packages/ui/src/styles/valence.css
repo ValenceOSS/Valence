@@ -1054,7 +1054,6 @@ body[data-scroll-locked] .valence-navbar {
 
 .valence-scrollbar::-webkit-scrollbar {
   width: 6px;
-  height: 6px;
 }
 
 .valence-scrollbar::-webkit-scrollbar-track {

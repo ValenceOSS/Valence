@@ -1,4 +1,5 @@
 import { ScrollRail } from '@ValenceUI/ScrollRail';
+import { ScrollTrackDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/ScrollTrackDemo';
 import { Bell, Film, Search, Settings } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { Card } from '@ValenceUI/Card';
@@ -56,6 +57,12 @@ const LAYOUT_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
           </ScrollRail>
         </div>
       ),
+    },
+  ],
+  ScrollTrack: [
+    {
+      title: 'A scrollbar beneath a box too wide for its space',
+      render: () => <ScrollTrackDemo />,
     },
   ],
   Card: [
