@@ -624,6 +624,13 @@
       "when": 1796741979160,
       "tag": "0088_live_guide_offset",
       "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "5",
+      "when": 1796742309776,
+      "tag": "0089_song_link",
+      "breakpoints": true
     }
   ]
 }

@@ -9,6 +9,7 @@ type TrackListMissingSong = {
   coverUrl: string | null;
   onChoose?: (() => void) | undefined;
   onRemove?: (() => void) | undefined;
+  onFind?: (() => void) | undefined;
 };
 
 type TrackListProps = {
@@ -20,6 +21,7 @@ type TrackListProps = {
   showsArtwork?: boolean;
   numbering?: 'track' | 'position';
   onRemove?: (index: number) => void;
+  onUnlink?: (index: number) => void;
   onMove?: (index: number, direction: 'up' | 'down') => void;
   onReorder?: (from: number, to: number) => void;
   missing?: readonly TrackListMissingSong[];

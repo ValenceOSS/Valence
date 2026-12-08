@@ -44,6 +44,8 @@ type PlaylistService = {
     afterEntryId: string | null,
   ) => Promise<boolean>;
   drop: (viewer: Viewer, playlistId: string, entryId: string) => Promise<boolean>;
+  link: (viewer: Viewer, playlistId: string, entryId: string, trackId: string) => Promise<boolean>;
+  unlink: (viewer: Viewer, playlistId: string, entryId: string) => Promise<boolean>;
   dropMany: (
     viewer: Viewer,
     playlistId: string,

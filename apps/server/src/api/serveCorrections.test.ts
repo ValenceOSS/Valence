@@ -95,6 +95,8 @@ const aMusic = () =>
       readArtwork: vi.fn(nothing),
       saveArtwork: vi.fn(nothing),
       dropArtwork: vi.fn(no),
+      link: vi.fn(no),
+      unlink: vi.fn(no),
     },
     devices: {
       list: vi.fn(() => []),

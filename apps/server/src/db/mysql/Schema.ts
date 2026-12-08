@@ -1607,6 +1607,14 @@ const favouriteArtist = mysqlTable(
   ],
 );
 
+const songLink = mysqlTable('song_link', {
+  key: varchar('key', { length: 255 }).primaryKey(),
+  mediaItemId: identifier('mediaItemId')
+    .notNull()
+    .references(() => mediaItem.id, { onDelete: 'cascade' }),
+  linkedAt: momentNow('linkedAt').notNull(),
+});
+
 const liveGuideOffset = mysqlTable(
   'live_guide_offset',
   {
@@ -2734,6 +2742,7 @@ export {
   musicPreference,
   bookStanding,
   liveGuideOffset,
+  songLink,
   musicPlay,
   playlist,
   playlistEntry,

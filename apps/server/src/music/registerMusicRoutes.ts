@@ -7,6 +7,8 @@ import { ARTWORK_LIMITS } from '@ValenceServer/playlists/ARTWORK_LIMITS';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import {
   addPlaylistEntriesRoute,
+  linkPlaylistEntryRoute,
+  unlinkPlaylistEntryRoute,
   changeMusicPreferencesRoute,
   readMusicPreferencesRoute,
   castTrackRoute,
@@ -930,6 +932,47 @@ const registerMusicRoutes = (
     return moved
       ? context.json({ moved: true }, 200)
       : context.json(refuse('error.music.thatEntryCouldNotBeMoved'), 404);
+  });
+
+  app.openapi(linkPlaylistEntryRoute, async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const { playlistId, entryId } = context.req.valid('param');
+
+    if (await music.playlists.fillsItself(viewer, playlistId)) {
+      return context.json(FILLS_ITSELF, 409);
+    }
+
+    return (await music.playlists.link(
+      viewer,
+      playlistId,
+      entryId,
+      context.req.valid('json').trackId,
+    ))
+      ? context.json({ linked: true }, 200)
+      : context.json(refuse('error.music.noSuchEntryOrTrack'), 404);
+  });
+
+  app.openapi(unlinkPlaylistEntryRoute, async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const { playlistId, entryId } = context.req.valid('param');
+
+    if (await music.playlists.fillsItself(viewer, playlistId)) {
+      return context.json(FILLS_ITSELF, 409);
+    }
+
+    return (await music.playlists.unlink(viewer, playlistId, entryId))
+      ? context.json({ linked: false }, 200)
+      : context.json(refuse('error.music.noSuchEntryOrTrack'), 404);
   });
 
   app.openapi(dropPlaylistEntryRoute, async (context) => {

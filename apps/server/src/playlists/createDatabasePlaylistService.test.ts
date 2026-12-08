@@ -192,6 +192,33 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
     ]);
   });
 
+  it('links a missing song to a track by hand, remembers it, and unlinks it again', async () => {
+    const { db, viewer, playlists, id } = await aPlaylist();
+    const [song] = await db
+      .select({ id: mediaItem.id })
+      .from(mediaItem)
+      .where(eq(mediaItem.libraryId, 'music'))
+      .limit(1);
+
+    await playlists.add(viewer, id, [
+      { title: 'Not Its Name', artist: 'Someone Else', album: null, releaseId: null },
+    ]);
+
+    const missing = (await playlists.read(viewer, id))?.entries.at(-1);
+
+    expect(await playlists.link(viewer, id, missing?.id ?? '', song?.id ?? '')).toBe(true);
+    expect((await playlists.read(viewer, id))?.entries.at(-1)?.item?.id).toBe(song?.id);
+    await expect(
+      playlists.findSongs(viewer, [{ title: 'not its name', artist: 'SOMEONE ELSE', album: null }]),
+    ).resolves.toEqual([song?.id]);
+
+    expect(await playlists.unlink(viewer, id, missing?.id ?? '')).toBe(true);
+    expect((await playlists.read(viewer, id))?.entries.at(-1)?.missing?.title).toBe('A Song');
+    await expect(
+      playlists.findSongs(viewer, [{ title: 'Not Its Name', artist: 'Someone Else', album: null }]),
+    ).resolves.toEqual([null]);
+  });
+
   it('fills a missing song in where it stands once the library has it, for its owner', async () => {
     const { viewer, playlists, store, artist, bare, id } = await aPlaylist();
 

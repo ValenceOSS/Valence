@@ -64,6 +64,8 @@ const somePlaylists = (made: PlaylistSummary | null = SUMMARY) =>
     readArtwork: vi.fn(),
     saveArtwork: vi.fn(),
     dropArtwork: vi.fn(),
+    link: vi.fn(),
+    unlink: vi.fn(),
   }) satisfies PlaylistService;
 
 const aStore = (kept: Awaited<ReturnType<PlaylistImportStore['read']>> = null) =>

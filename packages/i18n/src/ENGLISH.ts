@@ -1021,6 +1021,7 @@ const ENGLISH = {
   'common.filters': 'Filters',
   'common.filterTheRequests': 'Filter the requests',
   'common.findATitle': 'Find a title',
+  'common.findInLibrary': 'Find in library',
   'common.findSomebody': 'Find someone',
   'common.finished': 'Finished',
   'common.firefox': 'Firefox',
@@ -1794,6 +1795,7 @@ const ENGLISH = {
   'common.undo': 'Undo',
   'common.unknownSize': 'unknown',
   'common.unlikeTitle': 'Unlike {title}',
+  'common.unlinkFromThisTrack': 'Unlink from this track',
   'common.unmute': 'Unmute',
   'common.upAFolder': 'Parent folder',
   'common.upcoming': 'Upcoming',
@@ -2498,6 +2500,8 @@ const ENGLISH = {
   'error.music.noPictureOfThatArtist': 'No picture of that artist.',
   'error.music.noPictureWasFoundForThat': 'No picture was found for that artist.',
   'error.music.noSuchArtist': 'No such artist.',
+  'error.music.noSuchEntryOrTrack':
+    'That entry isn’t in one of your playlists, or that track isn’t in the library.',
   'error.music.noSuchPlaylist': 'No such playlist.',
   'error.music.onlyASmartPlaylistHasRules': 'Only a smart playlist has rules.',
   'error.music.thatEntryCouldNotBeMoved': 'Couldn’t move that track.',
@@ -9327,6 +9331,13 @@ const ENGLISH = {
     'Paste the link to a public YouTube or YouTube Music playlist. This needs a YouTube key, which your admin sets up under Online services.',
   'screens.playlistShelf.byARemovedProfile': 'By a removed profile',
   'screens.playlistShelf.byOwner': 'By {owner}',
+  'screens.playlistView.findTitleByArtist': '“{title}” by {artist}',
+  'screens.playlistView.linkToTitle': 'Link to {title}',
+  'screens.playlistView.lookingInTheLibrary': 'Looking in the library…',
+  'screens.playlistView.noTrackInTheLibraryMatches':
+    'No track in the library matches. Try fewer words.',
+  'screens.playlistView.searchTheLibrary': 'Search the library',
+  'screens.playlistView.thatSongCouldNotBeLinked': 'That song couldn’t be linked. Try again.',
   'screens.playOnDialog.notPlayingAnything': 'Not playing anything',
   'screens.playOnDialog.openValenceOnYourAppleTV':
     'Open Valence on your Apple TV and sign in with your account to see it here.',

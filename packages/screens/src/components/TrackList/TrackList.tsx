@@ -44,6 +44,7 @@ const ONE_ACROSS = 100_000;
  * @param showsArtwork - Whether to draw each song's cover beside it.
  * @param numbering - Each song's number on its album, or where it sits in this list.
  * @param onRemove - Takes a song out, where this is a playlist of yours.
+ * @param onUnlink - Unlinks a song from the track it plays, where this is a playlist of yours.
  * @param onMove - Moves a song one place up or down, where this is a playlist of yours.
  * @param onReorder - Told a song was dragged from one place to another, where this is a playlist of
  *   yours; the rows can only be dragged where it is given, and while no song is missing from it.
@@ -65,6 +66,7 @@ const TrackList = ({
   showsArtwork = false,
   numbering = 'position',
   onRemove,
+  onUnlink,
   onMove,
   onReorder,
   missing = [],
@@ -110,6 +112,7 @@ const TrackList = ({
       showsArtwork={showsArtwork}
       onChoose={song.onChoose}
       onRemove={song.onRemove}
+      onFind={song.onFind}
     />
   );
 
@@ -277,6 +280,13 @@ const TrackList = ({
             : {
                 onRemove: () => {
                   onRemove(index);
+                },
+              })}
+          {...(onUnlink === undefined
+            ? {}
+            : {
+                onUnlink: () => {
+                  onUnlink(index);
                 },
               })}
           {...(onMove === undefined || position === 0

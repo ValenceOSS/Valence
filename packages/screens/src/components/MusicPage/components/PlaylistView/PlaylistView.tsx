@@ -31,12 +31,15 @@ import { MEDIA_KIND_LABELS } from '@ValenceContracts/schemas/MediaKind';
 import {
   dropFromPlaylist,
   dropPlaylistArtwork,
+  linkPlaylistEntry,
   moveInPlaylist,
   playlistArtworkUrl,
   removePlaylist,
   savePlaylistArtwork,
+  unlinkPlaylistEntry,
   updatePlaylist,
 } from '@ValenceClient/music/fetchPlaylists';
+import { FindInLibraryDialog } from './components/FindInLibraryDialog/FindInLibraryDialog';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader';
@@ -93,6 +96,11 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
   const [framing, setFraming] = useState<File | null>(null);
   const [askingAbout, setAskingAbout] = useState<PlaylistMissingSong | null>(null);
   const [isAskingForMissing, setIsAskingForMissing] = useState(false);
+  const [finding, setFinding] = useState<{
+    entryId: string;
+    title: string;
+    artist: string;
+  } | null>(null);
   const mayRequestMusic = useMayRequestMusic();
   const firstCover = detail?.playlist.artworkAlbumIds[0];
   const ownCover = detail === undefined ? null : playlistArtworkUrl(detail.playlist);
@@ -138,6 +146,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
     entry.item === null || entry.item.track !== null ? [] : [{ id: entry.id, item: entry.item }],
   );
   const lost = entries.filter((entry) => entry.item === null && entry.missing === null);
+  const mayChangeEntries = playlist.isMine && !playlist.isSmart;
   const missing: TrackListMissingSong[] = [];
 
   for (const entry of entries) {
@@ -158,6 +167,13 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
               },
             }
           : {}),
+        ...(mayChangeEntries
+          ? {
+              onFind: () => {
+                setFinding({ entryId: entry.id, title: song.title, artist: song.artist });
+              },
+            }
+          : {}),
         ...(playlist.isMine
           ? {
               onRemove: () => {
@@ -169,7 +185,6 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
     }
   }
   const mayClearAbandoned = playlist.owner === null && may('account.manage');
-  const mayChangeEntries = playlist.isMine && !playlist.isSmart;
   const source = { kind: 'playlist' as const, id: playlist.id, name: playlist.name };
   const options = { source, isOrdered: playlist.isOrdered };
 
@@ -407,6 +422,13 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
                       void dropFromPlaylist(playlist.id, entry.id).then(refresh);
                     }
                   },
+                  onUnlink: (index: number) => {
+                    const entry = songs[index]?.entry;
+
+                    if (entry !== undefined) {
+                      void unlinkPlaylistEntry(playlist.id, entry.id).then(refresh);
+                    }
+                  },
                   onReorder: (from: number, to: number) => {
                     const entry = songs[from]?.entry;
                     const after = whereAnEntryLands(
@@ -556,6 +578,28 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
         song={askingAbout}
         onClose={() => {
           setAskingAbout(null);
+        }}
+      />
+
+      <FindInLibraryDialog
+        song={finding}
+        onClose={() => {
+          setFinding(null);
+        }}
+        onPick={(track) => {
+          const entryId = finding?.entryId;
+
+          setFinding(null);
+
+          if (entryId !== undefined) {
+            void linkPlaylistEntry(playlistId, entryId, track.id).then((isLinked) => {
+              if (!isLinked) {
+                notify.failed(say('screens.playlistView.thatSongCouldNotBeLinked'));
+              }
+
+              refresh();
+            });
+          }
         }}
       />
     </article>

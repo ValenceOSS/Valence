@@ -28,8 +28,11 @@ import {
   musicTrackArtist,
   playlist,
   playlistEntry,
+  songLink,
   viewerProfile,
 } from '#dialect/Schema';
+import { songLinkKeyOf } from '@ValenceServer/playlists/import/songLinkKeyOf';
+import { upsert } from '@ValenceDatabase/upsert';
 import { SongRulesSchema } from '@ValenceContracts/schemas/SmartRules';
 import { librariesVisibleToViewer } from '@ValenceServer/visibility/librariesVisibleToViewer';
 import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
@@ -763,6 +766,17 @@ const createDatabasePlaylistService = (
 
     findSongs: async (viewer, songs) => {
       const chosen: (string | null)[] = [];
+      const keys = [...new Set(songs.map(songLinkKeyOf))];
+      const linked =
+        keys.length === 0
+          ? []
+          : await db
+              .select({ key: songLink.key, id: songLink.mediaItemId })
+              .from(songLink)
+              .innerJoin(mediaItem, eq(mediaItem.id, songLink.mediaItemId))
+              .innerJoin(library, eq(library.id, mediaItem.libraryId))
+              .where(and(entryVisible(viewer), inArray(songLink.key, keys)));
+      const linkOf = new Map(linked.map((row) => [row.key, row.id] as const));
 
       for (let at = 0; at < songs.length; at += MISSING_LOOKED_FOR_AT_ONCE) {
         const looking = songs.slice(at, at + MISSING_LOOKED_FOR_AT_ONCE);
@@ -790,7 +804,9 @@ const createDatabasePlaylistService = (
             ),
           );
 
-        chosen.push(...looking.map((song) => chooseTrack(song, found)));
+        chosen.push(
+          ...looking.map((song) => linkOf.get(songLinkKeyOf(song)) ?? chooseTrack(song, found)),
+        );
       }
 
       return chosen;
@@ -867,6 +883,94 @@ const createDatabasePlaylistService = (
       }
 
       await db.update(playlistEntry).set({ position }).where(eq(playlistEntry.id, entryId));
+      await touch(playlistId);
+
+      return true;
+    },
+
+    link: async (viewer, playlistId, entryId, trackId) => {
+      if (!(await owned(viewer, playlistId)) || (await isSmart(playlistId))) {
+        return false;
+      }
+
+      const [entry] = await db
+        .select({ title: playlistEntry.missingTitle, artist: playlistEntry.missingArtist })
+        .from(playlistEntry)
+        .where(and(eq(playlistEntry.id, entryId), eq(playlistEntry.playlistId, playlistId)))
+        .limit(1);
+      const [track] = await db
+        .select({ id: mediaItem.id })
+        .from(mediaItem)
+        .innerJoin(library, eq(library.id, mediaItem.libraryId))
+        .innerJoin(musicTrack, eq(musicTrack.mediaItemId, mediaItem.id))
+        .where(and(eq(mediaItem.id, trackId), entryVisible(viewer)))
+        .limit(1);
+
+      if (entry === undefined || track === undefined) {
+        return false;
+      }
+
+      await db
+        .update(playlistEntry)
+        .set({
+          mediaItemId: track.id,
+          missingTitle: null,
+          missingArtist: null,
+          missingAlbum: null,
+          missingReleaseId: null,
+        })
+        .where(eq(playlistEntry.id, entryId));
+
+      if (entry.title !== null && entry.artist !== null) {
+        const key = songLinkKeyOf({ artist: entry.artist, title: entry.title });
+
+        await upsert(db, songLink, {
+          values: [{ key, mediaItemId: track.id, linkedAt: new Date() }],
+          target: songLink.key,
+          set: { mediaItemId: track.id, linkedAt: new Date() },
+        });
+      }
+
+      await touch(playlistId);
+
+      return true;
+    },
+
+    unlink: async (viewer, playlistId, entryId) => {
+      if (!(await owned(viewer, playlistId)) || (await isSmart(playlistId))) {
+        return false;
+      }
+
+      const [linked] = await db
+        .select({
+          id: mediaItem.id,
+          title: mediaItem.title,
+          artist: musicArtist.name,
+          album: musicAlbum.title,
+        })
+        .from(playlistEntry)
+        .innerJoin(mediaItem, eq(mediaItem.id, playlistEntry.mediaItemId))
+        .innerJoin(musicTrack, eq(musicTrack.mediaItemId, mediaItem.id))
+        .innerJoin(musicAlbum, eq(musicAlbum.id, musicTrack.albumId))
+        .innerJoin(musicArtist, eq(musicArtist.id, musicAlbum.artistId))
+        .where(and(eq(playlistEntry.id, entryId), eq(playlistEntry.playlistId, playlistId)))
+        .limit(1);
+
+      if (linked === undefined) {
+        return false;
+      }
+
+      await db
+        .update(playlistEntry)
+        .set({
+          mediaItemId: null,
+          missingTitle: linked.title,
+          missingArtist: linked.artist,
+          missingAlbum: linked.album,
+          missingReleaseId: null,
+        })
+        .where(eq(playlistEntry.id, entryId));
+      await db.delete(songLink).where(eq(songLink.mediaItemId, linked.id));
       await touch(playlistId);
 
       return true;

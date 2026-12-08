@@ -105,6 +105,8 @@ const build = (locked: readonly string[] = []) => {
     readArtwork: unused,
     saveArtwork: unused,
     dropArtwork: unused,
+    link: unused,
+    unlink: unused,
   };
   const musicLibrary = {
     listLiked: vi.fn(() => Promise.resolve([A_MUSIC_TRACK_FOR_TEST])),

@@ -528,8 +528,38 @@ const dropPlaylistEntryRoute = createRoute({
   responses: { 200: json('Taken out', z.object({ removed: z.boolean() })), ...fillsItself },
 });
 
+const linkPlaylistEntryRoute = createRoute({
+  method: 'put',
+  path: '/api/playlists/{playlistId}/entries/{entryId}/link',
+  tags: ['Playlists'],
+  summary: 'Link an entry of one of your playlists to a track in the library',
+  description:
+    'For a song a playlist names that the library was not found to hold. The link is remembered, so the same song in any playlist imported later finds the same track.',
+  request: {
+    params: z.object({ playlistId: z.string().uuid(), entryId: z.string().uuid() }),
+    body: {
+      content: { 'application/json': { schema: z.object({ trackId: z.string().min(1) }) } },
+      required: true,
+    },
+  },
+  responses: { 200: json('Linked', z.object({ linked: z.boolean() })), ...fillsItself },
+});
+
+const unlinkPlaylistEntryRoute = createRoute({
+  method: 'delete',
+  path: '/api/playlists/{playlistId}/entries/{entryId}/link',
+  tags: ['Playlists'],
+  summary: 'Unlink an entry of one of your playlists from the track it plays',
+  description:
+    'The entry is kept as the song it names, not found in the library, and the track is no longer remembered for that song.',
+  request: { params: z.object({ playlistId: z.string().uuid(), entryId: z.string().uuid() }) },
+  responses: { 200: json('Unlinked', z.object({ linked: z.boolean() })), ...fillsItself },
+});
+
 export {
   addPlaylistEntriesRoute,
+  linkPlaylistEntryRoute,
+  unlinkPlaylistEntryRoute,
   changeMusicPreferencesRoute,
   readMusicPreferencesRoute,
   castTrackRoute,

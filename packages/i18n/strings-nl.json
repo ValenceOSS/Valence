@@ -4266,6 +4266,11 @@
     "context": "Shown in an empty text field until something is typed, used in the media panel in the admin area and in the reencode dialog."
   },
   {
+    "handler": "common.findInLibrary",
+    "text": "Find in library",
+    "context": "A menu choice, and the title of the dialog it opens, on a playlist song the library was not found to hold: look for the track by hand to link it."
+  },
+  {
     "handler": "common.findSomebody",
     "text": "Zoek iemand",
     "context": "Shown in an empty text field until something is typed, used in the accounts panel in the admin area and in the role members in the roles panel."
@@ -7920,6 +7925,11 @@
     "context": "Shown, used in several places, among them the now playing of the television app and the immersive music. {title} is filled in by the app."
   },
   {
+    "handler": "common.unlinkFromThisTrack",
+    "text": "Unlink from this track",
+    "context": "A menu choice on a playlist song that was linked to the wrong library track: makes it a missing song again."
+  },
+  {
     "handler": "common.unmute",
     "text": "Dempen opheffen",
     "context": "Shown, used in the now playing bar and in the player controls in the video player."
@@ -10623,6 +10633,11 @@
     "handler": "error.music.noSuchArtist",
     "text": "Die artiest bestaat niet.",
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
+  },
+  {
+    "handler": "error.music.noSuchEntryOrTrack",
+    "text": "That entry isn’t in one of your playlists, or that track isn’t in the library.",
+    "context": "An error the server answers with (HTTP 404) when somebody links a playlist entry to a library track, or unlinks one, and the entry or the track is not there (from `registerMusicRoutes`)."
   },
   {
     "handler": "error.music.noSuchPlaylist",
@@ -37064,6 +37079,36 @@
     "handler": "screens.playlistShelf.byOwner",
     "text": "Door {owner}",
     "context": "Shown in the playlist shelf. {owner} is filled in by the app."
+  },
+  {
+    "handler": "screens.playlistView.findTitleByArtist",
+    "text": "“{title}” by {artist}",
+    "context": "Under the Find in library title: the song the playlist names that is being looked for."
+  },
+  {
+    "handler": "screens.playlistView.linkToTitle",
+    "text": "Link to {title}",
+    "context": "Accessible name of a search result in the Find in library dialog: links the playlist song to this track."
+  },
+  {
+    "handler": "screens.playlistView.lookingInTheLibrary",
+    "text": "Looking in the library…",
+    "context": "Spinner label while the Find in library dialog searches."
+  },
+  {
+    "handler": "screens.playlistView.noTrackInTheLibraryMatches",
+    "text": "No track in the library matches. Try fewer words.",
+    "context": "The Find in library dialog found nothing for what was typed."
+  },
+  {
+    "handler": "screens.playlistView.searchTheLibrary",
+    "text": "Search the library",
+    "context": "The hidden label of the search box in the Find in library dialog."
+  },
+  {
+    "handler": "screens.playlistView.thatSongCouldNotBeLinked",
+    "text": "That song couldn’t be linked. Try again.",
+    "context": "A toast when linking a playlist song to a library track fails."
   },
   {
     "handler": "screens.playOnDialog.notPlayingAnything",

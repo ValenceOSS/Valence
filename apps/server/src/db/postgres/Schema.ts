@@ -1616,6 +1616,14 @@ const favouriteArtist = pgTable(
   ],
 );
 
+const songLink = pgTable('song_link', {
+  key: text('key').primaryKey(),
+  mediaItemId: text('mediaItemId')
+    .notNull()
+    .references(() => mediaItem.id, { onDelete: 'cascade' }),
+  linkedAt: timestamp('linkedAt').notNull().defaultNow(),
+});
+
 const liveGuideOffset = pgTable(
   'live_guide_offset',
   {
@@ -2734,6 +2742,7 @@ export {
   musicPreference,
   bookStanding,
   liveGuideOffset,
+  songLink,
   musicPlay,
   playlist,
   playlistEntry,

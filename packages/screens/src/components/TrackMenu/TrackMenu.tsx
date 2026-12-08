@@ -1,4 +1,8 @@
-import { MoreHorizontal as MoreHorizontalIcon, Radio as RadioIcon } from '@keyline-icons/react';
+import {
+  MoreHorizontal as MoreHorizontalIcon,
+  Radio as RadioIcon,
+  Unlink as UnlinkIcon,
+} from '@keyline-icons/react';
 import { startRadio } from '@ValenceClient/music/startRadio';
 import {
   Bin as BinFilledIcon,
@@ -30,11 +34,19 @@ import { say } from '@ValenceI18n/say';
  *
  * @param track - The song.
  * @param onRemove - Takes it out of the playlist being shown, where it is in one of yours.
+ * @param onUnlink - Unlinks the playlist's entry from this track, where it was linked wrongly.
  * @param onMoveUp - Moves it one place earlier in the playlist being shown, where it can go.
  * @param onMoveDown - Moves it one place later, where it can go.
  * @param className - Anything the caller's layout needs.
  */
-const TrackMenu = ({ track, onRemove, onMoveUp, onMoveDown, className }: TrackMenuProps) => {
+const TrackMenu = ({
+  track,
+  onRemove,
+  onUnlink,
+  onMoveUp,
+  onMoveDown,
+  className,
+}: TrackMenuProps) => {
   const { player } = useMusicPlayer();
   const { open } = useMusicNavigation();
   const playlists = useMyPlaylists();
@@ -134,6 +146,16 @@ const TrackMenu = ({ track, onRemove, onMoveUp, onMoveDown, className }: TrackMe
                     label: say('common.moveDown'),
                     icon: <Icon of={ChevronDownFilledIcon} size={16} />,
                     onChoose: onMoveDown,
+                  },
+                ]),
+            ...(onUnlink === undefined
+              ? []
+              : [
+                  {
+                    id: 'unlink',
+                    label: say('common.unlinkFromThisTrack'),
+                    icon: <Icon of={UnlinkIcon} size={16} />,
+                    onChoose: onUnlink,
                   },
                 ]),
             ...(onRemove === undefined

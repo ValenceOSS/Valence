@@ -152,6 +152,8 @@ const fakeMusic = () => {
     readArtwork: vi.fn(() => Promise.resolve(null)),
     saveArtwork: vi.fn(() => Promise.resolve(null)),
     dropArtwork: vi.fn(() => Promise.resolve(false)),
+    link: vi.fn(() => Promise.resolve(true)),
+    unlink: vi.fn(() => Promise.resolve(true)),
   };
 
   const music = {
