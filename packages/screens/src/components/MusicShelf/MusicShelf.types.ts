@@ -12,7 +12,7 @@ type MusicShelfProps = {
   layout?: MusicShelfLayout;
   size?: 'regular' | 'large';
   count?: number;
-  about?: string;
+  about?: string | undefined;
   reach?: ShelfReach;
   gridSize?: MediaGridSize;
   action?: ReactNode;

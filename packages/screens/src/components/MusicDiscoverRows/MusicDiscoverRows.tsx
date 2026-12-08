@@ -1,30 +1,49 @@
+import { Fragment } from 'react';
+import type { ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@ValenceUI/Button';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
 import { AskableMusicTile } from '@ValenceScreens/components/RequestsPage/components/AskableMusicTile/AskableMusicTile';
 import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MusicDiscoverRowsProps } from './MusicDiscoverRows.types';
+import type { MusicDiscoverRow, MusicDiscoverRowsProps } from './MusicDiscoverRows.types';
+import { describeMusicHomeSection } from '@ValenceScreens/music/describeMusicHomeSection';
 import { nameTheDay } from '@ValenceClient/calendar/nameTheDay';
 import { say } from '@ValenceI18n/say';
 
 const ON_A_ROW = 20;
+
+const EVERY_ROW: readonly MusicDiscoverRow[] = ['trendingArtists', 'popularAlbums', 'releases'];
 
 /**
  * The rows of music from beyond the library: the artists people are listening to most, the albums
  * people are listening to most, each with a way to see the whole chart, and the records the artists
  * in the library have just put out or have on the way. A row with nothing in it is left out, as is
  * every row where music cannot be asked for. An artist or album that can be asked for says where it
- * stands with this server.
+ * stands with this server. The charts are those of the profile's country, or else the server's, and
+ * each row says in a line under its heading what it holds.
  *
  * @param onAsk - Told what was chosen, in the form the address knows it by.
+ * @param rows - Which rows to draw, in the order to draw them; all three unless told otherwise.
  */
-const MusicDiscoverRows = ({ onAsk }: MusicDiscoverRowsProps) => {
+const MusicDiscoverRows = ({ onAsk, rows = EVERY_ROW }: MusicDiscoverRowsProps) => {
   const { open } = useMusicNavigation();
-  const artists = useQuery(requestsQueries.musicChart('artist', 0));
-  const albums = useQuery(requestsQueries.musicChart('album', 0));
-  const releases = useQuery(requestsQueries.musicReleases());
+  const { preferences } = useMusicPreferences();
+  const country = preferences?.homeCountry ?? null;
+  const artists = useQuery({
+    ...requestsQueries.musicChart('artist', 0, country),
+    enabled: rows.includes('trendingArtists'),
+  });
+  const albums = useQuery({
+    ...requestsQueries.musicChart('album', 0, country),
+    enabled: rows.includes('popularAlbums'),
+  });
+  const releases = useQuery({
+    ...requestsQueries.musicReleases(),
+    enabled: rows.includes('releases'),
+  });
   const comingOut = releases.data?.releases ?? [];
   const today = new Date().toISOString().slice(0, 10);
 
@@ -49,26 +68,32 @@ const MusicDiscoverRows = ({ onAsk }: MusicDiscoverRowsProps) => {
       tile: <AskableMusicTile title={title} onAsk={onAsk} />,
     }));
 
-  return (
-    <>
-      {(artists.data?.titles ?? []).length === 0 ? null : (
+  const drawn: Record<MusicDiscoverRow, ReactNode> = {
+    trendingArtists:
+      (artists.data?.titles ?? []).length === 0 ? null : (
         <MusicShelf
+          about={describeMusicHomeSection('trendingArtists').about}
+          reach="beyond"
           heading={say('screens.musicPage.musicChartView.trendingArtists')}
           action={showAll('artist', say('screens.musicPage.musicChartView.trendingArtists'))}
           tiles={tilesOf(artists.data?.titles ?? [])}
         />
-      )}
-
-      {(albums.data?.titles ?? []).length === 0 ? null : (
+      ),
+    popularAlbums:
+      (albums.data?.titles ?? []).length === 0 ? null : (
         <MusicShelf
+          about={describeMusicHomeSection('popularAlbums').about}
+          reach="beyond"
           heading={say('server.catalogue.discoverShelves.popularAlbums')}
           action={showAll('album', say('server.catalogue.discoverShelves.popularAlbums'))}
           tiles={tilesOf(albums.data?.titles ?? [])}
         />
-      )}
-
-      {comingOut.length === 0 ? null : (
+      ),
+    releases:
+      comingOut.length === 0 ? null : (
         <MusicShelf
+          about={describeMusicHomeSection('releases').about}
+          reach="beyond"
           heading={say('screens.musicDiscover.recentAndUpcomingReleases')}
           tiles={comingOut.map((release) => ({
             key: release.title.id,
@@ -91,7 +116,14 @@ const MusicDiscoverRows = ({ onAsk }: MusicDiscoverRowsProps) => {
             ),
           }))}
         />
-      )}
+      ),
+  };
+
+  return (
+    <>
+      {rows.map((row) => (
+        <Fragment key={row}>{drawn[row]}</Fragment>
+      ))}
     </>
   );
 };

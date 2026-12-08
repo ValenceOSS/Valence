@@ -34,6 +34,7 @@ const describePlaylist = (playlist: PlaylistSummary): string =>
  * A shelf of playlists under it, each opening its page or playing straight away — or
  * nothing at all where there are none.
  *
+ * @param about - One line under the heading saying what the shelf holds and why.
  * @param heading - What the playlists are.
  * @param playlists - The playlists.
  * @param layout - A rail to page through, or a grid that wraps, for a page that is only this.
@@ -42,6 +43,7 @@ const describePlaylist = (playlist: PlaylistSummary): string =>
  */
 const PlaylistShelf = ({
   heading,
+  about,
   playlists,
   layout = 'rail',
   leading,
@@ -58,6 +60,7 @@ const PlaylistShelf = ({
   return (
     <MusicShelf
       heading={heading}
+      about={about}
       layout={layout}
       action={action}
       tiles={[

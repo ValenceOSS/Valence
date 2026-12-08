@@ -34705,9 +34705,289 @@
     "context": "The heading of the row of records the artists in the library have just put out or have on the way, on the music section's Discover."
   },
   {
+    "handler": "screens.musicHome.customise",
+    "text": "Customise",
+    "context": "On the music home: a button that opens a dialog for choosing which sections show, their order, and what leads the page."
+  },
+  {
+    "handler": "screens.musicHome.customiseTheMusicHome",
+    "text": "Customise the music home",
+    "context": "The title of the dialog for choosing which sections of the music home show, their order, and what leads the page. Saved for this profile."
+  },
+  {
+    "handler": "screens.musicHome.hero.featuredMix",
+    "text": "A mix made today",
+    "context": "In the dialog for customising the music home, in the menu of what the head of the page leads with: one choice."
+  },
+  {
+    "handler": "screens.musicHome.hero.featuredMixEyebrow",
+    "text": "Made for you today",
+    "context": "On the music home, over the title of the album or mix at the head of the page: why it leads."
+  },
+  {
+    "handler": "screens.musicHome.hero.followedReleases",
+    "text": "New from artists you follow",
+    "context": "In the dialog for customising the music home, in the menu of what the head of the page leads with: one choice."
+  },
+  {
+    "handler": "screens.musicHome.hero.followedReleasesEyebrow",
+    "text": "New from an artist you follow",
+    "context": "On the music home, over the title of the album or mix at the head of the page: why it leads."
+  },
+  {
+    "handler": "screens.musicHome.hero.newest",
+    "text": "Newest in your library",
+    "context": "In the dialog for customising the music home, in the menu of what the head of the page leads with: one choice."
+  },
+  {
+    "handler": "screens.musicHome.hero.off",
+    "text": "Nothing",
+    "context": "In the dialog for customising the music home, in the menu of what the head of the page leads with: one choice."
+  },
+  {
+    "handler": "screens.musicHome.hero.recentlyPlayed",
+    "text": "Last played",
+    "context": "In the dialog for customising the music home, in the menu of what the head of the page leads with: one choice."
+  },
+  {
+    "handler": "screens.musicHome.hero.recentlyPlayedEyebrow",
+    "text": "Played last",
+    "context": "On the music home, over the title of the album or mix at the head of the page: why it leads."
+  },
+  {
+    "handler": "screens.musicHome.hero.trending",
+    "text": "Trending in your library",
+    "context": "In the dialog for customising the music home, in the menu of what the head of the page leads with: one choice."
+  },
+  {
+    "handler": "screens.musicHome.hero.trendingEyebrow",
+    "text": "Trending, and in your library",
+    "context": "On the music home, over the title of the album or mix at the head of the page: why it leads."
+  },
+  {
+    "handler": "screens.musicHome.hiddenSections",
+    "text": "Hidden",
+    "context": "In the dialog for customising the music home: the heading over the sections that are hidden."
+  },
+  {
+    "handler": "screens.musicHome.leadWith",
+    "text": "Lead with",
+    "context": "In the dialog for customising the music home: the label of the menu choosing what the head of the page shows."
+  },
+  {
+    "handler": "screens.musicHome.leaveOutRequested",
+    "text": "Leave out albums that came of a request",
+    "context": "In the dialog for customising the music home: a switch that, on, keeps albums brought in by a request from leading the page as the newest."
+  },
+  {
+    "handler": "screens.musicHome.moveNameDown",
+    "text": "Move {name} down",
+    "context": "In the dialog for customising the music home: a button moving a section one place lower on the page. {name} is the section."
+  },
+  {
+    "handler": "screens.musicHome.moveNameUp",
+    "text": "Move {name} up",
+    "context": "In the dialog for customising the music home: a button moving a section one place higher on the page. {name} is the section."
+  },
+  {
     "handler": "screens.musicHome.musicFeature.newestInYourLibrary",
     "text": "Kitaplığındaki en yeniler",
     "context": "Shown in the music feature in the music home."
+  },
+  {
+    "handler": "screens.musicHome.resetLayout",
+    "text": "Reset",
+    "context": "In the dialog for customising the music home: a button putting every section back in its usual place and showing them all, and the head back to the newest album."
+  },
+  {
+    "handler": "screens.musicHome.section.audiobooksForYou",
+    "text": "Audiobooks for you",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.audiobooksForYouAbout",
+    "text": "Audiobooks in the library you have not started.",
+    "context": "On the music home: one line under the heading of the 'Audiobooks for you' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.continueListening",
+    "text": "Continue listening",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.continueListeningAbout",
+    "text": "Audiobooks you are partway through.",
+    "context": "On the music home: one line under the heading of the 'Continue listening' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.continuePodcasts",
+    "text": "Continue the podcasts",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.continuePodcastsAbout",
+    "text": "Episodes you started and have not finished.",
+    "context": "On the music home: one line under the heading of the 'Continue the podcasts' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.favouriteStations",
+    "text": "Your favourite stations",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.favouriteStationsAbout",
+    "text": "The radio stations you keep.",
+    "context": "On the music home: one line under the heading of the 'Your favourite stations' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.madeForYou",
+    "text": "Made for you",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.madeForYouAbout",
+    "text": "Mixes made today from what you play, some reaching beyond your library.",
+    "context": "On the music home: one line under the heading of the 'Made for you' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.newEpisodes",
+    "text": "New episodes",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.newEpisodesAbout",
+    "text": "The latest from the podcasts you follow.",
+    "context": "On the music home: one line under the heading of the 'New episodes' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.nextAudiobooks",
+    "text": "Next in your audiobooks",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.nextAudiobooksAbout",
+    "text": "The next books in series you listen to, and those on the way.",
+    "context": "On the music home: one line under the heading of the 'Next in your audiobooks' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.podcastShows",
+    "text": "Your shows",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.podcastShowsAbout",
+    "text": "The podcasts you follow.",
+    "context": "On the music home: one line under the heading of the 'Your shows' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.popularAlbums",
+    "text": "Popular albums",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.popularAlbumsAbout",
+    "text": "The albums people in your country are listening to most right now.",
+    "context": "On the music home: one line under the heading of the 'Popular albums' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.popularStations",
+    "text": "Popular stations",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.popularStationsAbout",
+    "text": "The radio stations most listened to in your country.",
+    "context": "On the music home: one line under the heading of the 'Popular stations' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.quickPicks",
+    "text": "Quick picks",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.quickPicksAbout",
+    "text": "What you go back to most, a tap away.",
+    "context": "On the music home: one line under the heading of the 'Quick picks' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.recents",
+    "text": "Recents",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.recentsAbout",
+    "text": "The albums you played lately.",
+    "context": "On the music home: one line under the heading of the 'Recents' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.recentStations",
+    "text": "Recently played stations",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.recentStationsAbout",
+    "text": "The radio stations you listened to lately.",
+    "context": "On the music home: one line under the heading of the 'Recently played stations' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.releases",
+    "text": "New and upcoming releases",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.releasesAbout",
+    "text": "What the artists in your library have just put out, or have on the way.",
+    "context": "On the music home: one line under the heading of the 'New and upcoming releases' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.stations",
+    "text": "Recommended stations",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.stationsAbout",
+    "text": "Endless radio built around the artists you play.",
+    "context": "On the music home: one line under the heading of the 'Recommended stations' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.topMixes",
+    "text": "Top mixes",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.topMixesAbout",
+    "text": "Mixes of what you have played most, all from your library.",
+    "context": "On the music home: one line under the heading of the 'Top mixes' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.trendingArtists",
+    "text": "Trending artists",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.trendingArtistsAbout",
+    "text": "The artists people in your country are listening to most right now.",
+    "context": "On the music home: one line under the heading of the 'Trending artists' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.yourPlaylists",
+    "text": "Your playlists",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.yourPlaylistsAbout",
+    "text": "The playlists you made.",
+    "context": "On the music home: one line under the heading of the 'Your playlists' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.sections",
+    "text": "Sections",
+    "context": "In the dialog for customising the music home: the heading over the list of its sections."
+  },
+  {
+    "handler": "screens.musicHome.showName",
+    "text": "Show {name}",
+    "context": "In the dialog for customising the music home: the label of the switch that shows or hides a section. {name} is the section, such as Recents."
   },
   {
     "handler": "screens.musicMenuFor.goToRadio",

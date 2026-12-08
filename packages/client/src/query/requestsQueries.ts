@@ -395,12 +395,13 @@ const seriesSeasons = (tmdbId: number | null) =>
  *
  * @param kind - Whether the albums or the artists.
  * @param genre - Deezer's id for the genre, or 0 for every genre.
+ * @param country - The country whose chart, as two letters, or nothing for the server's own.
  * @returns The query.
  */
-const musicChart = (kind: 'album' | 'artist', genre: number) =>
+const musicChart = (kind: 'album' | 'artist', genre: number, country: string | null = null) =>
   queryOptions({
-    queryKey: [...REQUESTS, 'musicChart', kind, genre],
-    queryFn: () => fetchMusicChart(kind, genre),
+    queryKey: [...REQUESTS, 'musicChart', kind, genre, country],
+    queryFn: () => fetchMusicChart(kind, genre, country),
     staleTime: DISCOVER_KEPT_MS,
   });
 

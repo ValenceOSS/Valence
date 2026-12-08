@@ -24,6 +24,7 @@ const byAndWhen = (album: MusicAlbum): string =>
  * A shelf of albums under it, each opening its page or playing straight away — or
  * nothing at all where there are no albums, so a page never shows an empty heading.
  *
+ * @param about - One line under the heading saying what the shelf holds and why.
  * @param heading - What the albums are.
  * @param albums - The albums.
  * @param detailOf - The line under each album's name.
@@ -32,6 +33,7 @@ const byAndWhen = (album: MusicAlbum): string =>
  */
 const AlbumShelf = ({
   heading,
+  about,
   albums,
   detailOf = byAndWhen,
   layout = 'rail',
@@ -49,6 +51,7 @@ const AlbumShelf = ({
   return (
     <MusicShelf
       heading={heading}
+      about={about}
       layout={layout}
       action={action}
       tiles={albums.map((album) => ({

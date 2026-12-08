@@ -4899,8 +4899,8 @@ const discovery: Discovery = {
     catalogueProvider.readSimilarTitles?.(externalId, kind) ?? Promise.resolve([]),
   studios: () =>
     studioed.keep('studios', () => catalogueProvider.studios?.() ?? Promise.resolve([])),
-  charts: async (genre = 0) => {
-    const country = (await settings.read()).certificationRegion.toLowerCase();
+  charts: async (genre = 0, asked) => {
+    const country = (asked ?? (await settings.read()).certificationRegion).toLowerCase();
     const key = `charts:${country}:${genre.toString()}`;
     const charts = await charted.keep(key, () => readAppleCharts(musicWeb, country, genre));
 

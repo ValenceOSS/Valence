@@ -24,11 +24,19 @@ const NEWEST: MusicAlbum = {
   addedAt: '2026-09-18T00:00:00.000Z',
 };
 
+const NEWEST_FEATURED = {
+  kind: 'album',
+  album: NEWEST,
+  eyebrow: 'Newest in your library',
+} as const;
+
 const PLAYING = aTrack(1, { hasLyrics: true });
 
 describe('MusicFeature', () => {
   it('puts the newest record at the front while nothing is playing', () => {
-    renderInAnAddress(<MusicFeature newest={NEWEST} player={aFakeMusicPlayer().player} />);
+    renderInAnAddress(
+      <MusicFeature featured={NEWEST_FEATURED} player={aFakeMusicPlayer().player} />,
+    );
 
     expect(screen.getByRole('region', { name: 'Newest in your library' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Even In Arcadia' })).toBeInTheDocument();
@@ -42,7 +50,7 @@ describe('MusicFeature', () => {
       queue: startQueue([PLAYING, aTrack(2), aTrack(3)], 0),
     });
 
-    renderInAnAddress(<MusicFeature newest={NEWEST} player={player} />);
+    renderInAnAddress(<MusicFeature featured={NEWEST_FEATURED} player={player} />);
 
     expect(screen.getByRole('heading', { name: 'Even In Arcadia' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Track 1' })).not.toBeInTheDocument();
@@ -51,7 +59,7 @@ describe('MusicFeature', () => {
   it('opens the album when its artwork is pressed', async () => {
     const { player } = aFakeMusicPlayer({ current: PLAYING, isPlaying: true });
 
-    renderInAnAddress(<MusicFeature newest={NEWEST} player={player} />);
+    renderInAnAddress(<MusicFeature featured={NEWEST_FEATURED} player={player} />);
 
     await userEvent.click(screen.getByRole('button', { name: /^Open / }));
 
@@ -61,7 +69,7 @@ describe('MusicFeature', () => {
   it('pauses the song playing from the front of the page', async () => {
     const { player } = aFakeMusicPlayer({ current: PLAYING, isPlaying: true });
 
-    renderInAnAddress(<MusicFeature newest={NEWEST} player={player} />);
+    renderInAnAddress(<MusicFeature featured={NEWEST_FEATURED} player={player} />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Pause' }));
 
@@ -70,7 +78,7 @@ describe('MusicFeature', () => {
 
   it('draws nothing with nothing to show', () => {
     const { container } = renderInAnAddress(
-      <MusicFeature newest={null} player={aFakeMusicPlayer().player} />,
+      <MusicFeature featured={null} player={aFakeMusicPlayer().player} />,
     );
 
     expect(container.querySelector('section')).toBeNull();
@@ -78,5 +86,31 @@ describe('MusicFeature', () => {
 
   it('sets a display name so devtools can identify it', () => {
     expect(MusicFeature.displayName).toBe('MusicFeature');
+  });
+
+  it('leads with a mix where that is what was chosen, under the reason it leads', () => {
+    renderInAnAddress(
+      <MusicFeature
+        featured={{
+          kind: 'mix',
+          eyebrow: 'Made for you today',
+          mix: {
+            id: 'daily-1',
+            kind: 'daily',
+            title: 'Daily Mix 1',
+            detail: 'Sleep Token, Loathe and more',
+            trackCount: 50,
+            coverAlbumIds: [],
+            coverUrls: [],
+            faces: [],
+          },
+        }}
+        player={aFakeMusicPlayer().player}
+      />,
+    );
+
+    expect(screen.getByRole('region', { name: 'Made for you today' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Daily Mix 1' })).toBeInTheDocument();
+    expect(screen.getByText('Sleep Token, Loathe and more')).toBeInTheDocument();
   });
 });

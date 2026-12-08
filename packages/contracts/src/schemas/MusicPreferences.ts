@@ -8,7 +8,6 @@ const MUSIC_HOME_SECTIONS = [
   'madeForYou',
   'releases',
   'trendingArtists',
-  'topSongs',
   'popularAlbums',
   'topMixes',
   'recents',

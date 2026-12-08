@@ -25,7 +25,7 @@ type UnstoodShelf = {
 type ShelfSources = {
   browse: (browsing: CatalogueBrowsing) => Promise<CataloguePaged>;
   studios: () => Promise<CatalogueStudio[]>;
-  charts: (genre?: number) => Promise<MusicCharts>;
+  charts: (genre?: number, country?: string) => Promise<MusicCharts>;
   bookShelves: () => Promise<OpenLibraryShelf[]>;
 };
 
