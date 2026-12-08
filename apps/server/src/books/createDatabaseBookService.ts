@@ -27,18 +27,21 @@ import {
   isNull,
   lt,
   max,
-  ne,
   notExists,
+  notInArray,
   or,
   sql,
 } from 'drizzle-orm';
 import {
   book,
   bookChapter,
+  favourite,
   library,
   listeningProgress,
+  rating,
   readingBookmark,
   readingProgress,
+  share,
 } from '#dialect/Schema';
 import { z } from 'zod';
 import { containsInsensitively } from '@ValenceDatabase/containsInsensitively';
@@ -623,7 +626,7 @@ const createDatabaseBookService = (
           await moving
             .update(bookChapter)
             .set({ modifiedAtMs: 0 })
-            .where(and(eq(bookChapter.bookId, source.id), ne(bookChapter.path, path)));
+            .where(eq(bookChapter.bookId, source.id));
 
           return;
         }
@@ -634,7 +637,20 @@ const createDatabaseBookService = (
           .where(and(eq(bookChapter.bookId, source.id), eq(bookChapter.path, path)))
           .limit(1);
 
-        if (chapter !== undefined) {
+        const [twin] =
+          chapter === undefined
+            ? []
+            : await moving
+                .select({ id: bookChapter.id })
+                .from(bookChapter)
+                .where(and(eq(bookChapter.bookId, target.id), eq(bookChapter.path, path)))
+                .limit(1);
+
+        if (chapter !== undefined && twin !== undefined) {
+          await moving.delete(bookChapter).where(eq(bookChapter.id, chapter.id));
+        }
+
+        if (chapter !== undefined && twin === undefined) {
           const places = await moving
             .select({
               id: listeningProgress.id,
@@ -664,7 +680,7 @@ const createDatabaseBookService = (
                   );
           await moving
             .update(bookChapter)
-            .set({ bookId: target.id })
+            .set({ bookId: target.id, modifiedAtMs: 0 })
             .where(eq(bookChapter.id, chapter.id));
           await moving
             .update(readingProgress)
@@ -700,6 +716,45 @@ const createDatabaseBookService = (
           .limit(1);
 
         if (left === undefined) {
+          const keepers = await moving
+            .select({ profileId: favourite.profileId })
+            .from(favourite)
+            .where(eq(favourite.bookId, target.id));
+          const marks = await moving
+            .select({ id: rating.id, profileId: rating.profileId, updatedAt: rating.updatedAt })
+            .from(rating)
+            .where(inArray(rating.bookId, [source.id, target.id]));
+
+          await moving.update(share).set({ bookId: target.id }).where(eq(share.bookId, source.id));
+          await moving
+            .update(favourite)
+            .set({ bookId: target.id })
+            .where(
+              and(
+                eq(favourite.bookId, source.id),
+                keepers.length === 0
+                  ? undefined
+                  : notInArray(
+                      favourite.profileId,
+                      keepers.map((keeper) => keeper.profileId),
+                    ),
+              ),
+            );
+
+          for (const mark of marks) {
+            const [latest] = marks
+              .filter((one) => one.profileId === mark.profileId)
+              .toSorted((one, other) => other.updatedAt.getTime() - one.updatedAt.getTime());
+
+            if (latest?.id !== mark.id) {
+              await moving.delete(rating).where(eq(rating.id, mark.id));
+            }
+          }
+
+          await moving
+            .update(rating)
+            .set({ bookId: target.id })
+            .where(eq(rating.bookId, source.id));
           await moving.delete(book).where(eq(book.id, source.id));
         }
       });

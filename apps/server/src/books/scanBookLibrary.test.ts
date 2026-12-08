@@ -304,6 +304,65 @@ describe('scanBookLibrary', () => {
     expect(chapters.map((chapter) => chapter.number)).toEqual([1001, 2001, 10_001]);
   });
 
+  it('moves the first disc into the book first, however its discs are named', async () => {
+    const book = join(where, 'Frank Herbert', 'Dune');
+    const first = join(book, 'Disc 1', '01.mp3');
+    const second = join(book, 'CD2', '01.mp3');
+    held = [
+      { path: first, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'Disc 1') },
+      { path: second, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD2') },
+    ];
+
+    await scan([second, first]);
+
+    expect(regroup.mock.calls.map(([, move]) => move.path)).toEqual([first, second]);
+  });
+
+  it('keeps the first disc’s book when only a later disc is read again', async () => {
+    const book = join(where, 'Frank Herbert', 'Dune');
+    const first = join(book, 'CD1', '01.mp3');
+    const second = join(book, 'CD2', '01.mp3');
+    held = [
+      { path: first, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD1') },
+      { path: second, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD2') },
+    ];
+
+    await scanBookLibrary({
+      libraryId: 'a-library',
+      root: where,
+      within: join(book, 'CD2'),
+      files: { listFiles: () => Promise.resolve({ files: listing([second]), unreadable: [] }) },
+      store: store(),
+    });
+
+    expect(regroup.mock.calls.map(([, move]) => move)).toEqual([
+      { path: first, from: join(book, 'CD1'), to: book },
+      { path: second, from: join(book, 'CD2'), to: book },
+    ]);
+  });
+
+  it('keeps the book of the first disc still there, passing over one whose files have gone', async () => {
+    const book = join(where, 'Frank Herbert', 'Dune');
+    const first = join(book, 'CD1', '01.mp3');
+    const second = join(book, 'CD2', '01.mp3');
+    held = [
+      {
+        path: first,
+        sizeBytes: 10,
+        modifiedAtMs: 100,
+        bookPath: join(book, 'CD1'),
+        missingSince: new Date('2026-12-01T00:00:00Z'),
+      },
+      { path: second, sizeBytes: 10, modifiedAtMs: 100, bookPath: join(book, 'CD2') },
+    ];
+
+    await scan([second]);
+
+    expect(regroup.mock.calls.map(([, move]) => move)).toEqual([
+      { path: second, from: join(book, 'CD2'), to: book },
+    ]);
+  });
+
   it('leaves a file alone that is already in the book it belongs to', async () => {
     const path = join(where, 'Frank Herbert', 'Dune', 'CD1', '01.mp3');
     held = [

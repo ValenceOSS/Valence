@@ -154,7 +154,9 @@ const bookPathFor = (root: string, path: string): string => {
  *
  * A file that now belongs to another book, as a disc's tracks do once its folder is read as part
  * of the book above, is moved into it rather than read in afresh, so the places kept in it survive.
- * Those files are read first, disc by disc, so the first disc's book becomes the whole book.
+ * The first disc still in place gives its book to the whole book, wherever in the scan the first of
+ * its files turns up and whichever disc a scan of one folder reaches, so what was matched to it and
+ * kept of it carries over; the later discs join that book.
  *
  * A chapter whose file has gone is set aside as missing rather than removed, keeping the places
  * readers and listeners were at in it, and comes back as it was if the file does. It is removed
@@ -202,6 +204,7 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     return format !== null && isAudiobookFormat(format);
   };
 
+  const discOfFile = (path: string): number => discOfFolder(basename(dirname(path))) ?? 0;
   const isRegrouped = (path: string): boolean => {
     const was = stored.get(path)?.bookPath;
 
@@ -223,10 +226,37 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
       (one, other) =>
         Number(isHeard(one)) - Number(isHeard(other)) ||
         Number(isRegrouped(other.path)) - Number(isRegrouped(one.path)) ||
+        discOfFile(one.path) - discOfFile(other.path) ||
         one.path.localeCompare(other.path, undefined, { numeric: true }),
     );
 
   const shelved = new Set([...stored.keys()].map((path) => bookPathFor(root, path)));
+  const standing = new Set([...stored.values()].flatMap((row) => row.bookPath ?? []));
+  const heirs = new Map<string, { path: string; from: string }>();
+  const renamed = new Set<string>();
+
+  const moving = [...stored.values()]
+    .flatMap((row) => {
+      const to = bookPathFor(root, row.path);
+
+      return row.bookPath === undefined ||
+        row.bookPath === to ||
+        (row.missingSince ?? null) !== null ||
+        standing.has(to)
+        ? []
+        : [{ path: row.path, from: row.bookPath, to }];
+    })
+    .toSorted(
+      (one, other) =>
+        discOfFile(one.path) - discOfFile(other.path) ||
+        one.path.localeCompare(other.path, undefined, { numeric: true }),
+    );
+
+  for (const { path, from, to } of moving) {
+    if (!heirs.has(to)) {
+      heirs.set(to, { path, from });
+    }
+  }
 
   const layouts = new Map<string, BookLayout>();
   const written = new Set<string>();
@@ -295,9 +325,17 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
       layouts.set(bookPath, opened.layout);
     }
 
+    const heir = heirs.get(bookPath);
+
+    if (heir !== undefined) {
+      heirs.delete(bookPath);
+      renamed.add(heir.from);
+      await store.regroup(libraryId, { path: heir.path, from: heir.from, to: bookPath });
+    }
+
     const was = stored.get(file.path)?.bookPath;
 
-    if (was !== undefined && was !== bookPath) {
+    if (was !== undefined && was !== bookPath && !renamed.has(was)) {
       await store.regroup(libraryId, { path: file.path, from: was, to: bookPath });
     }
 
