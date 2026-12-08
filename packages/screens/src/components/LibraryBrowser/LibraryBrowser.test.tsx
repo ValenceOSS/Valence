@@ -21,7 +21,9 @@ const fetchItemsMock = vi.hoisted(() =>
     (libraryId: string, options: object) => Promise<{ items: MediaSummary[]; total: number }>
   >(),
 );
-const fetchDetailMock = vi.hoisted(() => vi.fn(() => Promise.resolve(null)));
+const fetchDetailMock = vi.hoisted(() =>
+  vi.fn<(mediaId: string) => Promise<null>>(() => Promise.resolve(null)),
+);
 const fetchFacetsMock = vi.hoisted(() => vi.fn());
 
 vi.mock('@ValenceClient/books/fetchBooks', () => ({
@@ -761,7 +763,7 @@ describe('LibraryBrowser', () => {
 
       fetchItemsMock.mockResolvedValue({ items: [arrivedLater], total: 1 });
       fetchDetailMock.mockImplementation((id: string) =>
-        id === arrivedLater.id ? new Promise(() => {}) : Promise.resolve(null),
+        id === arrivedLater.id ? new Promise<null>(() => {}) : Promise.resolve(null),
       );
 
       rerender(
