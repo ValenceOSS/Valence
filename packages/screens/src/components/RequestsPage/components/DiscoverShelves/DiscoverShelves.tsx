@@ -71,7 +71,7 @@ const DiscoverShelves = ({
     queries: heroTitles.map((title) => requestsQueries.askable(title.kind, title.id)),
   });
   const isReading =
-    discovered.isPending || onItsWay.isPending || described.some((one) => one.isPending);
+    discovered.isLoading || onItsWay.isLoading || described.some((one) => one.isLoading);
   const { holdTheScreen } = useShell();
   const holds = useRef(holdTheScreen);
 

@@ -192,7 +192,7 @@ Your proxy needs no compression or caching rules for Valence, because Valence se
 
 - **The app's scripts and styles** are compressed when Valence is built, and sent as Brotli or gzip, whichever the browser takes. A television that only takes gzip gets gzip. Their names change whenever what is in them does, so they are sent with `Cache-Control: public, max-age=31536000, immutable` and a browser keeps each one for good.
 - **Pages** are sent with `Cache-Control: no-cache`, so a browser checks for a newer one each time and picks up an update to Valence as soon as it is installed.
-- **What the API answers in JSON** is gzipped for any client that asks for it. Video, audio, pictures and playlists are sent as they are.
+- **What the API answers in JSON** is gzipped for any client that asks for it, and carries a fingerprint (an `ETag`), so a browser asking again for something that has not changed is told `304 Not Modified` rather than sent it again. Video, audio, pictures and playlists are sent as they are.
 
 A proxy that compresses on its own, such as nginx with `gzip on`, leaves anything Valence has already compressed as it is.
 
