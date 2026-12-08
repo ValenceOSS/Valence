@@ -662,11 +662,12 @@ The exceptions are brand assets and doodles, which are files referenced by URL a
 never inlined into JSX:
 
 - Valence's own logo, wordmark and favicon, in `packages/ui/assets/brand/`.
-- The marks of the browsers and systems a session runs in, which the icon set
-  does not draw. They are single files from Simple Icons in
-  `packages/ui/src/assets/brands/`, with their source and licence in its
-  `SOURCES.md`, and only `BrandGlyph` draws them — through a CSS mask, so they
-  take the colour of the text around them like any icon. A brand with no mark
+- The marks of the browsers and systems a session runs in, and of the download
+  clients Valence sends releases to, which the icon set does not draw. They are
+  single files from Simple Icons in `packages/ui/src/assets/brands/`, with their
+  source and licence, and any change made to one, in its `SOURCES.md`, and only
+  `BrandGlyph` draws them — through a CSS mask, so they take the colour of the
+  text around them like any icon. A brand with no mark
   there keeps a generic shape rather than borrowing one that is not its own.
 - The hand-drawn marks the landing site points at things with — a ring round a
   word, an arrow, a line beneath — which the icon set does not draw either. They
