@@ -96,7 +96,7 @@ describe('MusicHome', () => {
 
     renderInAnAddress(<MusicHome />);
 
-    const made = await screen.findByRole('region', { name: 'Your top mixes' });
+    const made = await screen.findByRole('region', { name: 'Top mixes from your library' });
 
     expect(within(made).getByRole('button', { name: /^Rock Mix/ })).toBeInTheDocument();
   });

@@ -74,6 +74,8 @@ const LEAD_SCREENS = 2;
  * @param children - The cards in it.
  * @param count - How many there are, drawn beside the title, where a row wants that said outright
  *   rather than left to be counted.
+ * @param about - One line under the title saying what the row is and why it is there.
+ * @param tag - A small label beside the title, such as where the row's cards come from.
  * @param action - A control for the right of the title bar, such as a way to see everything.
  * @param onOpenTitle - Told when the title was pressed, where the row leads somewhere fuller.
  * @param titleHref - The address the title leads to, which makes it a link that can also be opened in
@@ -97,6 +99,8 @@ const Rail = ({
   title,
   children,
   count,
+  about,
+  tag,
   action,
   onOpenTitle,
   titleHref,
@@ -154,43 +158,57 @@ const Rail = ({
           sizesCards ? (hasArrows ? 'px-[var(--rail-lane)]' : '') : 'px-1',
         )}
       >
-        <h2
-          className={cn(
-            'flex items-baseline gap-2',
-            look === 'section' ? RAIL.sectionTitle : RAIL.title,
-          )}
-        >
-          {onOpenTitle === undefined ? (
-            title
-          ) : titleHref === undefined ? (
-            <Button
-              variant="heading"
-              size="none"
-              onClick={onOpenTitle}
-              className="group/title inline-flex items-center gap-1 text-start"
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2
+              className={cn(
+                'flex items-baseline gap-2',
+                look === 'section' ? RAIL.sectionTitle : RAIL.title,
+              )}
             >
-              {title}
-              {leadsOn}
-            </Button>
-          ) : (
-            <Link
-              href={titleHref}
-              look="bare"
-              onNavigate={onOpenTitle}
-              className="group/title inline-flex items-center gap-1 rounded-sm text-start"
-            >
-              {title}
-              {leadsOn}
-            </Link>
-          )}
+              {onOpenTitle === undefined ? (
+                title
+              ) : titleHref === undefined ? (
+                <Button
+                  variant="heading"
+                  size="none"
+                  onClick={onOpenTitle}
+                  className="group/title inline-flex items-center gap-1 text-start"
+                >
+                  {title}
+                  {leadsOn}
+                </Button>
+              ) : (
+                <Link
+                  href={titleHref}
+                  look="bare"
+                  onNavigate={onOpenTitle}
+                  className="group/title inline-flex items-center gap-1 rounded-sm text-start"
+                >
+                  {title}
+                  {leadsOn}
+                </Link>
+              )}
 
-          {count === undefined ? null : (
-            <>
-              {' '}
-              <FormattedNumber value={count} className="text-sm font-normal text-text-muted/70" />
-            </>
-          )}
-        </h2>
+              {count === undefined ? null : (
+                <>
+                  {' '}
+                  <FormattedNumber
+                    value={count}
+                    className="text-sm font-normal text-text-muted/70"
+                  />
+                </>
+              )}
+            </h2>
+            {tag === undefined ? null : (
+              <span className="self-center rounded-full border border-border px-2 py-0.5 text-xs font-medium tracking-normal text-text-muted">
+                {tag}
+              </span>
+            )}
+          </div>
+
+          {about === undefined ? null : <p className="text-sm text-text-muted">{about}</p>}
+        </div>
 
         <div className="flex items-center gap-2">
           {action}

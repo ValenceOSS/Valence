@@ -68,6 +68,18 @@ describe('Rail', () => {
     expect(screen.getByRole('region', { name: 'Recently added' })).toBeInTheDocument();
   });
 
+  it('says what the row is beneath its title, and tags it beside the title', () => {
+    render(
+      <Rail title="Made for you" about="Mixes of what you play" tag="Beyond your library">
+        {items}
+      </Rail>,
+    );
+
+    expect(screen.getByRole('heading', { name: 'Made for you' })).toBeInTheDocument();
+    expect(screen.getByText('Mixes of what you play')).toBeInTheDocument();
+    expect(screen.getByText('Beyond your library')).toBeInTheDocument();
+  });
+
   it('shows what it was given', () => {
     render(<Rail title="Recently added">{items}</Rail>);
 

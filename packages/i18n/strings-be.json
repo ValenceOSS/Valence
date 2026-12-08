@@ -36505,6 +36505,11 @@
     "context": "Written small at the corner of the picture Valence makes for a station. Keep it short."
   },
   {
+    "handler": "screens.mixShelf.detailOwnedOfCount",
+    "text": "{detail} · {owned} of {count} in your library",
+    "context": "Under a mix on the music home that holds songs the library does not have. {detail} is what the mix is, such as the artists in it; {owned} is how many of its songs the library has, and {count} how many songs it holds in all."
+  },
+  {
     "handler": "screens.motion.motionChoices.full",
     "text": "Поўная",
     "context": "The label in the motion (from `motionChoices`)."
@@ -36857,7 +36862,7 @@
   {
     "handler": "screens.musicPage.musicHome.yourTopMixes",
     "text": "Твае лепшыя міксы",
-    "context": "The heading of the row of mixes Valence makes for each genre and decade, on the music home."
+    "context": "The heading of the row of mixes Valence makes for each genre and decade the library has plenty of, on the music home. Every song in them is in the library."
   },
   {
     "handler": "screens.musicPage.musicLibrary.albumName",
@@ -37103,6 +37108,16 @@
     "handler": "screens.musicSearchView.artistsToAskFor",
     "text": "Artists not in your library",
     "context": "The heading of the artists a music search finds beyond the library, any of which can be asked for."
+  },
+  {
+    "handler": "screens.musicShelf.beyondYourLibrary",
+    "text": "Beyond your library",
+    "context": "A small tag beside the heading of a row on the music home that holds music the library does not have yet."
+  },
+  {
+    "handler": "screens.musicShelf.fromYourLibrary",
+    "text": "From your library",
+    "context": "A small tag beside the heading of a row on the music home whose music is all in the library."
   },
   {
     "handler": "screens.musicTransport.whereTheSongIs",

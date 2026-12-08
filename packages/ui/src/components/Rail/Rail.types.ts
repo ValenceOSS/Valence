@@ -4,6 +4,8 @@ type RailProps = {
   title: string;
   children: ReactNode;
   count?: number;
+  about?: string | undefined;
+  tag?: string | undefined;
   action?: ReactNode;
   onOpenTitle?: () => void;
   titleHref?: string;

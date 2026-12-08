@@ -176,10 +176,21 @@ const MusicHome = () => {
             ? say('common.madeForYou')
             : say('screens.musicPage.musicHome.madeForName', { name: watching.data.name })
         }
+        reach={
+          shelved.madeFor.some(
+            (mix) => mix.ownedCount !== undefined && mix.ownedCount < mix.trackCount,
+          )
+            ? 'beyond'
+            : 'library'
+        }
         mixes={shelved.madeFor}
       />
 
-      <MixShelf heading={say('screens.musicPage.musicHome.yourTopMixes')} mixes={shelved.top} />
+      <MixShelf
+        heading={say('screens.musicPage.musicHome.yourTopMixes')}
+        reach="library"
+        mixes={shelved.top}
+      />
 
       <AlbumShelf
         heading={say('screens.musicPage.musicHome.recents')}

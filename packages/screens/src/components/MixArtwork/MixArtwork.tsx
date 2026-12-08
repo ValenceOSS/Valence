@@ -1,4 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
+import { Globe as GlobeIcon } from '@keyline-icons/react';
+import { Icon } from '@ValenceUI/Icon';
 import { Logo } from '@ValenceUI/Logo';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -15,12 +17,14 @@ const WORDS = '@container relative block aspect-square w-full overflow-hidden ro
  * its number in a pair of labels; a station is three of its artists in circles on a colour with who
  * it is named for beneath them; anything else is its main artist with its name along a band. The
  * colour comes from the mix, so each one stays recognisable from day to day, and the Valence mark
- * in its corner is in that colour too.
+ * in its corner is in that colour too. A mix that reaches beyond the library wears a globe in the
+ * other top corner, so it is told at a glance from one made only of what is there.
  *
  * @param mix - The mix.
  * @param number - Which daily mix this is, counting from one.
+ * @param reachesBeyond - Whether the mix holds songs the library does not have.
  */
-const MixArtwork = ({ mix, number = 1 }: MixArtworkProps) => {
+const MixArtwork = ({ mix, number = 1, reachesBeyond = false }: MixArtworkProps) => {
   const artists = useQuery(musicQueries.artists());
   const colour = artworkColourOf(mix.id);
   const label = mix.title;
@@ -47,6 +51,15 @@ const MixArtwork = ({ mix, number = 1 }: MixArtworkProps) => {
       <Logo isCurrentColour className="h-full" />
     </span>
   );
+  const beyond = reachesBeyond ? (
+    <span
+      aria-hidden
+      className="absolute end-[4.5cqi] top-[4.5cqi] flex size-[11cqi] items-center justify-center rounded-full text-shade"
+      style={{ backgroundColor: colour }}
+    >
+      <Icon of={GlobeIcon} className="size-[62%]" />
+    </span>
+  ) : null;
 
   if (mix.kind === 'station' || mix.kind === 'radio') {
     const [first, second, third] = pictures;
@@ -88,6 +101,7 @@ const MixArtwork = ({ mix, number = 1 }: MixArtworkProps) => {
       <span role="img" aria-label={label} className={WORDS}>
         <MusicArtwork src={lead} label={label} className="absolute inset-0 w-full" />
         {mark}
+        {beyond}
 
         <span className="absolute inset-x-[4cqi] bottom-[4cqi] flex items-end justify-between gap-[2cqi]">
           <span
@@ -111,6 +125,7 @@ const MixArtwork = ({ mix, number = 1 }: MixArtworkProps) => {
     <span role="img" aria-label={label} className={WORDS}>
       <MusicArtwork src={lead} label={label} className="absolute inset-0 w-full" />
       {mark}
+      {beyond}
 
       <span className="absolute inset-x-0 bottom-[5cqi] flex gap-[3.5cqi]">
         <span className="w-[3.5cqi] shrink-0" style={{ backgroundColor: colour }} />
