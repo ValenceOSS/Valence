@@ -8,7 +8,8 @@ import type { ScrollTrackProps } from './ScrollTrack.types';
  * staying in view rather than fading when left alone, so the box can be moved without a trackpad.
  * It is slim at rest, a little thicker under the pointer, and thick while its thumb is held, so a
  * drag is felt to take. Dragging the thumb moves the box, a press on the track either side of it
- * moves the box a screen that way, and scrolling the box any other way moves the thumb. It draws
+ * moves the box a screen that way, and scrolling the box any other way moves the thumb. In a
+ * language read from right to left the thumb starts at the right, where the box starts. It draws
  * nothing while everything in the box fits.
  *
  * @param targetRef - The box it scrolls.
@@ -18,7 +19,7 @@ import type { ScrollTrackProps } from './ScrollTrack.types';
 const ScrollTrack = ({ targetRef, isDisabled = false, className }: ScrollTrackProps) => {
   const track = useRef<HTMLDivElement>(null);
   const held = useRef<number | null>(null);
-  const [view, setView] = useState({ share: 1, along: 0 });
+  const [view, setView] = useState({ share: 1, along: 0, isRtl: false });
   const [isHeld, setIsHeld] = useState(false);
 
   useLayoutEffect(() => {
@@ -34,7 +35,8 @@ const ScrollTrack = ({ targetRef, isDisabled = false, className }: ScrollTrackPr
       setView({
         share:
           element.scrollWidth === 0 ? 1 : Math.min(1, element.clientWidth / element.scrollWidth),
-        along: room <= 0 ? 0 : element.scrollLeft / room,
+        along: room <= 0 ? 0 : Math.min(1, Math.abs(element.scrollLeft) / room),
+        isRtl: getComputedStyle(element).direction === 'rtl',
       });
     };
 
@@ -115,9 +117,12 @@ const ScrollTrack = ({ targetRef, isDisabled = false, className }: ScrollTrackPr
       return;
     }
 
-    const thumbStart = bounds.left + view.along * (1 - view.share) * bounds.width;
+    const travelled = view.along * (1 - view.share) * bounds.width;
+    const thumbLeft = view.isRtl
+      ? bounds.right - travelled - view.share * bounds.width
+      : bounds.left + travelled;
 
-    scrollBy(event.clientX < thumbStart ? -element.clientWidth : element.clientWidth);
+    scrollBy(event.clientX < thumbLeft ? -element.clientWidth : element.clientWidth);
   };
 
   return view.share >= 1 ? null : (
@@ -145,7 +150,7 @@ const ScrollTrack = ({ targetRef, isDisabled = false, className }: ScrollTrackPr
           )}
           style={{
             width: `${(view.share * 100).toFixed(3)}%`,
-            left: `${(view.along * (1 - view.share) * 100).toFixed(3)}%`,
+            insetInlineStart: `${(view.along * (1 - view.share) * 100).toFixed(3)}%`,
           }}
           onPointerDown={grab}
           onPointerMove={drag}

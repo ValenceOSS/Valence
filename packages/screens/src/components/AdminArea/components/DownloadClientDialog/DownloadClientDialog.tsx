@@ -38,7 +38,6 @@ import { CLIENT_KIND_ABOUT } from './CLIENT_KIND_ABOUT';
 import { DOWNLOAD_CLIENT_LOOKS } from '@ValenceScreens/components/AdminArea/DOWNLOAD_CLIENT_LOOKS';
 import { DOWNLOAD_CLIENT_TABS } from './DOWNLOAD_CLIENT_TABS';
 import { tabWithProblem } from './tabWithProblem';
-import { GIVE_UP_DEFAULTS } from '@ValenceContracts/schemas/GiveUpRules';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
 import { metadataWaitChoices } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/metadataWaitChoices';
@@ -230,8 +229,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
   }
 
   const contributions = useQuery(pluginQueries.contributions());
-  const defaults =
-    useQuery({ ...requestsQueries.giveUpRules(), enabled: isOpen }).data ?? GIVE_UP_DEFAULTS;
+  const defaults = useQuery({ ...requestsQueries.giveUpRules(), enabled: isOpen }).data ?? null;
   const offered = contributions.data?.downloadClients ?? [];
   const choices = choicesOf(offered);
   const isSabnzbd = values.kind === 'sabnzbd';
@@ -380,9 +378,12 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
           options={[
             {
               id: FOLLOWS_THE_DEFAULT,
-              label: say('screens.adminArea.downloadClientDialog.defaultValue', {
-                value: nameOf(defaults[rule]),
-              }),
+              label:
+                defaults === null
+                  ? say('common.default')
+                  : say('screens.adminArea.downloadClientDialog.defaultValue', {
+                      value: nameOf(defaults[rule]),
+                    }),
             },
             ...shown.choices,
           ]}
@@ -415,9 +416,12 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
         options={[
           {
             id: FOLLOWS_THE_DEFAULT,
-            label: say('screens.adminArea.downloadClientDialog.defaultValue', {
-              value: keepingName(defaults.refusesUnknownFiles),
-            }),
+            label:
+              defaults === null
+                ? say('common.default')
+                : say('screens.adminArea.downloadClientDialog.defaultValue', {
+                    value: keepingName(defaults.refusesUnknownFiles),
+                  }),
           },
           { id: 'remove', label: keepingName(true) },
           { id: 'keep', label: keepingName(false) },

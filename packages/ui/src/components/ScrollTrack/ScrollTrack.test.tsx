@@ -32,7 +32,7 @@ describe('ScrollTrack', () => {
   });
 
   it('draws a thumb as wide a share of the track as the box shows of what it holds', () => {
-    expect(drawn(400).thumb).toHaveStyle({ width: '25.000%', left: '0.000%' });
+    expect(drawn(400).thumb).toHaveStyle({ width: '25.000%', insetInlineStart: '0.000%' });
   });
 
   it('moves the thumb as the box is scrolled', () => {
@@ -41,7 +41,7 @@ describe('ScrollTrack', () => {
     box.scrollLeft = 150;
     fireEvent.scroll(box);
 
-    expect(thumb).toHaveStyle({ left: '37.500%' });
+    expect(thumb).toHaveStyle({ insetInlineStart: '37.500%' });
   });
 
   it('moves the box as the thumb is dragged, thicker while it is held', () => {
@@ -76,6 +76,28 @@ describe('ScrollTrack', () => {
     fireEvent.pointerDown(track, { clientX: 90 });
 
     expect(box.scrollLeft).toBe(100);
+  });
+
+  it('starts the thumb from the right in a language read from right to left', () => {
+    const { box, track, thumb } = drawn(400);
+
+    if (track === null || thumb === null) {
+      throw new Error('No track was drawn.');
+    }
+
+    box.style.direction = 'rtl';
+    document.body.append(box);
+    box.scrollLeft = -150;
+    fireEvent.scroll(box);
+
+    expect(thumb).toHaveStyle({ insetInlineStart: '37.500%' });
+
+    track.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, y: 0, width: 100, height: 10 });
+    fireEvent.pointerDown(track, { clientX: 5 });
+
+    expect(box.scrollLeft).toBe(-250);
+
+    box.remove();
   });
 
   it('takes no pointer while the box is held still', () => {
