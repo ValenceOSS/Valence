@@ -1,7 +1,6 @@
+import { StateWithReason } from '@ValenceScreens/components/AdminArea/components/StateWithReason/StateWithReason';
 import { DownloadProgress } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/DownloadProgress/DownloadProgress';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { useMemo } from 'react';
-import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
 import type { ReactNode } from 'react';
 import {
   Bin as BinFilledIcon,
@@ -12,7 +11,6 @@ import {
 import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { Checkbox } from '@ValenceUI/Checkbox';
 import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Badge } from '@ValenceUI/Badge';
 import { DataTable } from '@ValenceUI/DataTable';
 import { Icon } from '@ValenceUI/Icon';
 import { Spinner } from '@ValenceUI/Spinner';
@@ -209,26 +207,7 @@ const DownloadQueueTable = ({
         cell: ({ row }) => {
           const state = describeDownloadState(row.original);
 
-          return (
-            <span className="flex items-center gap-1.5">
-              <Badge size="sm" tone={state.tone}>
-                {state.label}
-              </Badge>
-
-              {state.detail === null ? null : (
-                <PanelCardInfo
-                  align="start"
-                  label={state.detail}
-                  detail={
-                    <span className="flex flex-col items-start gap-2">
-                      <span className="break-words text-text-muted">{state.detail}</span>
-                      <HowToFix href={state.help} />
-                    </span>
-                  }
-                />
-              )}
-            </span>
-          );
+          return <StateWithReason state={state} />;
         },
       },
       {

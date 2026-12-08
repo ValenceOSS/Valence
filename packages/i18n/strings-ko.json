@@ -32051,11 +32051,6 @@
     "context": "Read aloud by screen readers as the name of the Test button on a download client's row in the admin area's list of download clients. {name} is the client's name."
   },
   {
-    "handler": "screens.downloadsPanel.downloadClientsTable.whyNameIsOffline",
-    "text": "Why {name} is offline",
-    "context": "Read aloud by screen readers as the name of the button beside a download client's Offline badge that shows why it could not be reached, in the admin area's list of download clients. {name} is the client's name."
-  },
-  {
     "handler": "screens.downloadsPanel.downloadQueueTable.againBesideWhatWasFiledBefore",
     "text": "다시, 이전에 가져온 것 옆에.",
     "context": "Shown in the download queue table in the downloads panel."

@@ -1,3 +1,4 @@
+import { StateWithReason } from '@ValenceScreens/components/AdminArea/components/StateWithReason/StateWithReason';
 import { rowActionsColumn } from '@ValenceUI/DataTable/rowActionsColumn';
 import { useMemo } from 'react';
 import {
@@ -7,7 +8,6 @@ import {
   ToggleOff as ToggleOffIcon,
   ToggleOn as ToggleOnIcon,
 } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
 import { DataTable } from '@ValenceUI/DataTable';
 import { Icon } from '@ValenceUI/Icon';
@@ -15,9 +15,7 @@ import { Spinner } from '@ValenceUI/Spinner';
 import { describeClientState } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeClientState';
 import { ReadoutLines } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/ReadoutLines/ReadoutLines';
 import { speedsOf } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/speedsOf';
-import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { DOWNLOAD_CLIENT_LOOKS } from '@ValenceScreens/components/AdminArea/DOWNLOAD_CLIENT_LOOKS';
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { DownloadClient } from '@ValenceContracts/schemas/DownloadClient';
@@ -96,27 +94,7 @@ const DownloadClientsTable = ({
           return testingId === row.original.id ? (
             <Spinner size="sm" label={say('common.testingName', { name: row.original.name })} />
           ) : (
-            <span className="flex items-center gap-1.5">
-              <Badge size="sm" tone={state.tone}>
-                {state.label}
-              </Badge>
-
-              {state.detail === null ? null : (
-                <PanelCardInfo
-                  label={say('screens.downloadsPanel.downloadClientsTable.whyNameIsOffline', {
-                    name: row.original.name,
-                  })}
-                  detail={
-                    <span className="flex flex-col items-start gap-2">
-                      {state.detail}
-                      <HowToFix href={state.help} />
-                    </span>
-                  }
-                  side="top"
-                  align="start"
-                />
-              )}
-            </span>
+            <StateWithReason state={state} />
           );
         },
       },

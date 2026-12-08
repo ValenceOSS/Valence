@@ -108,9 +108,9 @@ describe('DownloadClientsTable', () => {
     expect(seedbox.queryByText('Couldn’t connect to Seedbox')).not.toBeInTheDocument();
     expect(seedbox.getByText('—')).toBeInTheDocument();
 
-    await user.click(seedbox.getByRole('button', { name: 'Why Seedbox is offline' }));
+    await user.click(seedbox.getByRole('button', { name: 'Couldn’t connect to Seedbox' }));
 
-    expect(await screen.findByText('Couldn’t connect to Seedbox')).toBeInTheDocument();
+    expect(await screen.findAllByText('Couldn’t connect to Seedbox')).not.toHaveLength(0);
   });
 
   it('says what kind each client is beside its name', () => {

@@ -205,7 +205,9 @@ describe('IndexersPanel', () => {
     renderInAnAddress(<IndexersPanel />);
 
     expect(await screen.findByText('Resting')).toBeInTheDocument();
-    expect(screen.getByText('Turned off after 5 failures in a row: Timed out')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Turned off after 5 failures in a row: Timed out' }),
+    ).toBeInTheDocument();
   });
 
   it('says there are none yet, and how to add one', async () => {

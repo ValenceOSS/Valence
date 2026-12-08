@@ -85,8 +85,10 @@ describe('ArrAppsPanel', () => {
 
     expect(await screen.findByText('Films')).toBeInTheDocument();
     expect(screen.getByText('Radarr')).toBeInTheDocument();
-    expect(screen.getByText('Version 5.14')).toBeInTheDocument();
-    expect(screen.getByText('Indexers rejected its API key')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Version 5.14' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Indexers rejected its API key' }),
+    ).toBeInTheDocument();
   });
 
   it('says there are none yet, and could not be read', async () => {
