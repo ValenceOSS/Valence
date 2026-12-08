@@ -39,5 +39,9 @@ has no marks for them, and its `sharp` is an image library, not the television m
 that says only that it is built on Chromium is shown with Chrome's mark: its user agent cannot be
 told apart from Chrome's, and Chrome is the one it almost always is.
 
+`qbittorrent.svg` has had its inner circle taken out and is filled even-odd, so it is the solid
+disc of qBittorrent's own app icon with the letters cut through it. Simple Icons carries its
+outline tray icon, which looked half the weight of Transmission's solid mark beside it.
+
 `valence.svg` is Valence's own logo, copied from `assets/valence-logo.svg` by `pnpm brand:render`;
 change it there, not here.
