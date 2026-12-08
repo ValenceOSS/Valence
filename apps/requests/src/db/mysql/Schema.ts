@@ -1,3 +1,4 @@
+import type { ClientGiveUpRules } from '@ValenceContracts/schemas/GiveUpRules';
 import {
   boolean,
   char,
@@ -166,6 +167,10 @@ const downloadClient = requestsSchema('download_client', {
   localPath: mediumtext('local_path').notNull().default(EMPTY_TEXT),
   priority: int('priority').notNull().default(25),
   isEnabled: boolean('is_enabled').notNull().default(true),
+  giveUpRules: jsonColumn('give_up_rules')
+    .$type<ClientGiveUpRules>()
+    .notNull()
+    .default(jsonDefault({})),
   createdAt: momentNow('created_at').notNull(),
   updatedAt: momentNow('updated_at').notNull(),
 });

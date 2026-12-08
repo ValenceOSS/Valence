@@ -18,7 +18,8 @@ import { say } from '@ValenceI18n/say';
 
 /**
  * When Valence gives up on a download: how long each kind of trouble is waited out before the
- * download is removed, its release blocklisted and the next best looked for, or never.
+ * download is removed, its release blocklisted and the next best looked for, or never. These are
+ * the defaults: a download client can change any of them in its own settings.
  *
  * A change shows at once and is saved as it is made. Saves go one after another in the order they
  * were made, since each sends every rule and a slower earlier one landing last would undo a later
@@ -95,6 +96,10 @@ const GiveUpRulesList = () => {
 
   return (
     <div className="flex flex-col gap-2 px-5 pb-2 pt-4">
+      <p className="text-sm text-text-muted">
+        {say('screens.downloadsPanel.giveUpRulesList.everyClientFollowsTheseRules')}
+      </p>
+
       <SettingList>
         <WaitRow
           title={say('screens.downloadsPanel.giveUpRulesList.missingMetadata')}
@@ -133,19 +138,19 @@ const GiveUpRulesList = () => {
         />
 
         <SettingRow
-          title={say('screens.downloadsPanel.giveUpRulesList.unrecognisedFiles')}
+          title={say('screens.downloadsPanel.giveUpRulesList.nothingToImport')}
           description={say(
-            'screens.downloadsPanel.giveUpRulesList.aTorrentHoldingNothingValenceCould',
+            'screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes',
           )}
         >
           <Switch
-            label={say('screens.downloadsPanel.giveUpRulesList.giveUpOnUnrecognisedFiles')}
+            label={say('screens.downloadsPanel.giveUpRulesList.removeTorrentsWithNothingToImport')}
             isLabelHidden
             isOn={kept.refusesUnknownFiles}
             onToggle={() => {
               change(
                 { refusesUnknownFiles: !kept.refusesUnknownFiles },
-                say('screens.downloadsPanel.giveUpRulesList.unrecognisedFiles'),
+                say('screens.downloadsPanel.giveUpRulesList.nothingToImport'),
               );
             }}
           />

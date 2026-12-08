@@ -5,6 +5,7 @@ import type {
   DownloadClientKind,
   DownloadClientPlugin,
 } from '@ValenceContracts/schemas/DownloadClient';
+import type { ClientGiveUpRules } from '@ValenceContracts/schemas/GiveUpRules';
 import type { PluginContributions } from '@ValenceContracts/schemas/Plugin';
 import { DOWNLOAD_CLIENT_LOOKS } from '@ValenceScreens/components/AdminArea/DOWNLOAD_CLIENT_LOOKS';
 
@@ -21,6 +22,7 @@ type DownloadClientForm = {
   localPath: string;
   priority: string;
   isEnabled: boolean;
+  giveUpRules: ClientGiveUpRules;
 };
 
 const CLIENT_KINDS = [
@@ -54,6 +56,7 @@ const A_NEW_CLIENT: DownloadClientForm = {
   localPath: '',
   priority: '25',
   isEnabled: true,
+  giveUpRules: {},
 };
 
 /**
@@ -157,6 +160,7 @@ const formFor = (client: DownloadClient | null): DownloadClientForm =>
         localPath: client.localPath,
         priority: client.priority.toString(),
         isEnabled: client.isEnabled,
+        giveUpRules: client.giveUpRules,
       };
 
 export type { DownloadClientForm, OfferedClient };

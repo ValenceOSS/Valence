@@ -19479,9 +19479,24 @@
     "context": "The label of a text field in the download client dialog in the admin area."
   },
   {
+    "handler": "screens.adminArea.downloadClientDialog.aTorrentWithNothingToImport",
+    "text": "A torrent whose files are nothing a library can take, such as RAR archives or a disc image, found as soon as its file list arrives.",
+    "context": "The description of the rule for torrents holding nothing a library can take, in a download client's own rules in the download client dialog of the admin area."
+  },
+  {
     "handler": "screens.adminArea.downloadClientDialog.aWhatIsKeptTypeA",
     "text": "Ein {what} ist gespeichert. Gib ein neues ein, um es zu ersetzen, oder lass das Feld leer, um es zu behalten.",
     "context": "Shown in the download client dialog in the admin area. {what} is filled in by the app."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.defaultValue",
+    "text": "Default ({value})",
+    "context": "The choice of a rule in a download client's own rules that follows the Rules page, in the download client dialog of the admin area. {value} is what the Rules page says, such as An hour."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.eachRuleFollowsTheRulesPage",
+    "text": "Each rule follows the Rules page on the downloads page until you change it here.",
+    "context": "Shown at the top of the Rules tab of the download client dialog in the admin area."
   },
   {
     "handler": "screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion",
@@ -19504,9 +19519,19 @@
     "context": "Shown in the download client dialog in the admin area. {what} is filled in by the app."
   },
   {
+    "handler": "screens.adminArea.downloadClientDialog.letItDownload",
+    "text": "Let it download",
+    "context": "The choice, for a torrent holding nothing a library can take, of letting it download anyway, in a download client's own rules in the download client dialog of the admin area."
+  },
+  {
     "handler": "screens.adminArea.downloadClientDialog.noPluginThatIsOnOffers",
     "text": "Das Plugin, das diesen Client anbietet, ist ausgeschaltet oder entfernt. Schalte es ein, um diesen Client zu ändern.",
     "context": "Shown under the plugin picker when changing a download client whose plugin is turned off or was removed, in the download client dialog of the admin area."
+  },
+  {
+    "handler": "screens.adminArea.downloadClientDialog.onlyATorrentCanStall",
+    "text": "Only a torrent can be missing metadata, stall or hold nothing to import, so this client is only given up on for being too slow.",
+    "context": "Shown on the Rules tab of the download client dialog in the admin area, for a client that downloads anything but torrents."
   },
   {
     "handler": "screens.adminArea.downloadClientDialog.onlyWhereTheClientAndValence",
@@ -32099,9 +32124,9 @@
     "context": "The description of a wait row in the give up rules list in the downloads panel."
   },
   {
-    "handler": "screens.downloadsPanel.giveUpRulesList.aTorrentHoldingNothingValenceCould",
-    "text": "Ein Torrent ohne Dateien, die Valence in eine Bibliothek importieren kann.",
-    "context": "The description of a setting row in the give up rules list in the downloads panel."
+    "handler": "screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes",
+    "text": "A torrent whose files are nothing a library can take, such as RAR archives or a disc image. When this is on, Valence removes it as soon as its file list arrives and tries the next release.",
+    "context": "The description of the rule for torrents holding nothing a library can take, on the Rules tab of the downloads page in the admin area."
   },
   {
     "handler": "screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged",
@@ -32109,9 +32134,9 @@
     "context": "The description of a wait row in the give up rules list in the downloads panel."
   },
   {
-    "handler": "screens.downloadsPanel.giveUpRulesList.giveUpOnUnrecognisedFiles",
-    "text": "Bei nicht erkannten Dateien aufgeben",
-    "context": "The label of a switch in the give up rules list in the downloads panel."
+    "handler": "screens.downloadsPanel.giveUpRulesList.everyClientFollowsTheseRules",
+    "text": "Every download client follows these rules unless it changes them in its own settings.",
+    "context": "Shown above the rules for when a download is given up on, on the Rules tab of the downloads page in the admin area."
   },
   {
     "handler": "screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending",
@@ -32124,18 +32149,23 @@
     "context": "Shown in the give up rules list in the downloads panel."
   },
   {
+    "handler": "screens.downloadsPanel.giveUpRulesList.nothingToImport",
+    "text": "Nothing to import",
+    "context": "The name of the rule for torrents holding nothing a library can take, on the Rules tab of the downloads page in the admin area, and in a download client's own rules."
+  },
+  {
     "handler": "screens.downloadsPanel.giveUpRulesList.readingWhenDownloadsAreGivenUp",
     "text": "Regeln für Download-Fehler werden geladen",
     "context": "The label of a spinner in the give up rules list in the downloads panel."
   },
   {
-    "handler": "screens.downloadsPanel.giveUpRulesList.tooSlow",
-    "text": "Zu langsam",
-    "context": "Shown in the give up rules list in the downloads panel."
+    "handler": "screens.downloadsPanel.giveUpRulesList.removeTorrentsWithNothingToImport",
+    "text": "Remove torrents with nothing to import",
+    "context": "Read aloud by screen readers as the name of the switch for the rule for torrents holding nothing a library can take, on the Rules tab of the downloads page in the admin area."
   },
   {
-    "handler": "screens.downloadsPanel.giveUpRulesList.unrecognisedFiles",
-    "text": "Nicht erkannte Dateien",
+    "handler": "screens.downloadsPanel.giveUpRulesList.tooSlow",
+    "text": "Zu langsam",
     "context": "Shown in the give up rules list in the downloads panel."
   },
   {

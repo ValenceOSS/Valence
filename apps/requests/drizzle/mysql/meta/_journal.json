@@ -204,6 +204,13 @@
       "when": 1794838107734,
       "tag": "0028_record_the_release_each_file_came_from",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "5",
+      "when": 1796692077623,
+      "tag": "0029_each_download_client_keeps_its_own_give_up_rules",
+      "breakpoints": true
     }
   ]
 }

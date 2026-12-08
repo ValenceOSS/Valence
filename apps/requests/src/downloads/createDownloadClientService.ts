@@ -42,6 +42,7 @@ const shown = (record: DownloadClientRecord): DownloadClient => ({
   localPath: record.localPath,
   priority: record.priority,
   isEnabled: record.isEnabled,
+  giveUpRules: record.giveUpRules,
   createdAt: record.createdAt,
   updatedAt: record.updatedAt,
 });

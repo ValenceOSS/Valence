@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { DownloadClientDialog } from './DownloadClientDialog';
+import { GIVE_UP_DEFAULTS } from '@ValenceContracts/schemas/GiveUpRules';
 import type { DownloadClient } from '@ValenceContracts/schemas/DownloadClient';
 import type * as Clients from '@ValenceClient/requests/fetchDownloadClients';
 import { somePluginContributions } from '@ValenceClient/testing/somePluginContributions';
@@ -15,6 +16,13 @@ const tryDownloadClient = vi.fn<typeof Clients.tryDownloadClient>();
 const fetchPluginContributions = vi.hoisted(() => vi.fn());
 
 vi.mock('@ValenceClient/plugins/fetchPluginContributions', () => ({ fetchPluginContributions }));
+
+const fetchGiveUpRules = vi.hoisted(() => vi.fn());
+
+vi.mock('@ValenceClient/requests/fetchGiveUpRules', () => ({
+  fetchGiveUpRules,
+  changeGiveUpRules: vi.fn(),
+}));
 
 vi.mock('@ValenceClient/requests/fetchDownloadClients', () => ({
   addDownloadClient: (...given: Parameters<typeof Clients.addDownloadClient>) =>
@@ -44,11 +52,13 @@ const KEPT: DownloadClient = {
   },
   priority: 25,
   isEnabled: true,
+  giveUpRules: {},
   createdAt: '2026-09-19T00:00:00.000Z',
   updatedAt: '2026-09-19T00:00:00.000Z',
 };
 
 beforeEach(() => {
+  fetchGiveUpRules.mockReset().mockResolvedValue(GIVE_UP_DEFAULTS);
   fetchPluginContributions.mockReset().mockResolvedValue(somePluginContributions());
   addDownloadClient.mockReset().mockResolvedValue({ value: KEPT, refusal: null });
   changeDownloadClient.mockReset().mockResolvedValue({ value: KEPT, refusal: null });
@@ -143,6 +153,7 @@ describe('DownloadClientDialog', () => {
       localPath: '/Users/marques/Downloads/Valence',
       priority: 25,
       isEnabled: true,
+      giveUpRules: {},
     });
   });
 
@@ -457,6 +468,66 @@ describe('DownloadClientDialog', () => {
 
   it('sets a display name so devtools can identify it', () => {
     expect(DownloadClientDialog.displayName).toBe('DownloadClientDialog');
+  });
+
+  it('follows the Rules page until a rule is changed, keeping only what it changes', async () => {
+    fetchGiveUpRules.mockResolvedValue({ ...GIVE_UP_DEFAULTS, stalledHours: 12 });
+
+    const user = userEvent.setup({ delay: null });
+
+    open();
+
+    await choose(user, 'qBittorrent');
+    await fillIn(user);
+    await turnTo(user, 'Rules');
+
+    expect(await screen.findByText('Default (Twelve hours)')).toBeInTheDocument();
+    expect(screen.getByText('Nothing to import')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Too slow/ }));
+    await user.click(await screen.findByRole('menuitemradio', { name: 'Never' }));
+    await user.click(screen.getByRole('button', { name: 'Add client' }));
+
+    await waitFor(() => {
+      expect(addDownloadClient).toHaveBeenCalledWith(
+        expect.objectContaining({ giveUpRules: { slowDays: null } }),
+      );
+    });
+  });
+
+  it('shows a Usenet client only the rule for being too slow', async () => {
+    const user = userEvent.setup({ delay: null });
+
+    open();
+
+    await choose(user, 'SABnzbd');
+    await turnTo(user, 'Rules');
+
+    expect(screen.getByText('Too slow')).toBeInTheDocument();
+    expect(screen.queryByText('Stalled')).not.toBeInTheDocument();
+    expect(screen.queryByText('Nothing to import')).not.toBeInTheDocument();
+    expect(screen.getByText(/only given up on for being too slow/)).toBeInTheDocument();
+  });
+
+  it('drops the torrent rules of a client that turns out to fetch something else', async () => {
+    const user = userEvent.setup({ delay: null });
+
+    open();
+
+    await choose(user, 'qBittorrent');
+    await turnTo(user, 'Rules');
+    await user.click(screen.getByRole('button', { name: /Stalled/ }));
+    await user.click(await screen.findByRole('menuitemradio', { name: 'Never' }));
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+    await choose(user, 'SABnzbd');
+    await user.type(screen.getByLabelText('API key'), 'key');
+    await user.click(screen.getByRole('button', { name: 'Add client' }));
+
+    await waitFor(() => {
+      expect(addDownloadClient).toHaveBeenCalledWith(
+        expect.objectContaining({ kind: 'sabnzbd', giveUpRules: {} }),
+      );
+    });
   });
 
   describe('a download client a plugin offers', () => {

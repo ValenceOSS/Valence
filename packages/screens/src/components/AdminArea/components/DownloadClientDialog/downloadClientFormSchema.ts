@@ -6,6 +6,8 @@ import {
   DownloadClientKindSchema,
   DownloadClientPluginSchema,
 } from '@ValenceContracts/schemas/DownloadClient';
+import { ClientGiveUpRulesSchema } from '@ValenceContracts/schemas/GiveUpRules';
+import { giveUpRulesOf } from './giveUpRulesOf';
 import type { DownloadClientDraft } from '@ValenceContracts/schemas/DownloadClient';
 import { say } from '@ValenceI18n/say';
 
@@ -55,6 +57,7 @@ const downloadClientFormSchema = z
       error: say('common.priorityIsAWholeNumberFrom'),
     }),
     isEnabled: z.boolean(),
+    giveUpRules: ClientGiveUpRulesSchema,
   })
   .refine((form) => form.kind === 'plugin' || form.kind === 'direct' || isWebAddress(form.url), {
     error: say('common.theAddressNeedsToBeA'),
@@ -98,6 +101,13 @@ const downloadClientFormSchema = z
       localPath: form.localPath,
       priority: readWholeNumber(form.priority, 1, 50) ?? 1,
       isEnabled: form.isEnabled,
+      giveUpRules: ClientGiveUpRulesSchema.parse(
+        Object.fromEntries(
+          giveUpRulesOf(form.kind, form.plugin).flatMap((rule) =>
+            form.giveUpRules[rule] === undefined ? [] : [[rule, form.giveUpRules[rule]]],
+          ),
+        ),
+      ),
     };
   });
 

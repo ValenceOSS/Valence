@@ -4869,16 +4869,24 @@ const ENGLISH = {
   'screens.adminArea.downloadClientDialog.addClient': 'Add client',
   'screens.adminArea.downloadClientDialog.asTheClientSeesIt': 'Path in the client',
   'screens.adminArea.downloadClientDialog.asValenceSeesIt': 'Path in Valence',
+  'screens.adminArea.downloadClientDialog.aTorrentWithNothingToImport':
+    'A torrent whose files are nothing a library can take, such as RAR archives or a disc image, found as soon as its file list arrives.',
   'screens.adminArea.downloadClientDialog.aWhatIsKeptTypeA':
     'A {what} is saved. Enter a new one to replace it, or leave this empty to keep it.',
+  'screens.adminArea.downloadClientDialog.defaultValue': 'Default ({value})',
+  'screens.adminArea.downloadClientDialog.eachRuleFollowsTheRulesPage':
+    'Each rule follows the Rules page on the downloads page until you change it here.',
   'screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion':
     'Connected. The client is running {version}.',
   'screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking': 'Connected successfully.',
   'screens.adminArea.downloadClientDialog.labels': 'Labels',
   'screens.adminArea.downloadClientDialog.leaveThisEmptyForAClient':
     'Leave this empty if the client doesn’t require a {what}.',
+  'screens.adminArea.downloadClientDialog.letItDownload': 'Let it download',
   'screens.adminArea.downloadClientDialog.noPluginThatIsOnOffers':
     'The plugin that offers this client is turned off or removed. Turn it on to change this client.',
+  'screens.adminArea.downloadClientDialog.onlyATorrentCanStall':
+    'Only a torrent can be missing metadata, stall or hold nothing to import, so this client is only given up on for being too slow.',
   'screens.adminArea.downloadClientDialog.onlyWhereTheClientAndValence':
     'Only needed if the client and Valence see the downloads folder at different paths, such as two containers that mount it in different places. Valence moves each finished download from here into its library.',
   'screens.adminArea.downloadClientDialog.theFolderEachLibraryTypeGoesInto':
@@ -8133,19 +8141,21 @@ const ENGLISH = {
   'screens.downloadsPanel.downloadQueueTable.uploadSpeed': 'Upload speed',
   'screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat':
     'A magnet link that never fetches its file list, usually because there are no seeders.',
-  'screens.downloadsPanel.giveUpRulesList.aTorrentHoldingNothingValenceCould':
-    'A torrent with no files Valence can import into a library.',
+  'screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes':
+    'A torrent whose files are nothing a library can take, such as RAR archives or a disc image. When this is on, Valence removes it as soon as its file list arrives and tries the next release.',
   'screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged':
     'At its average speed, it would still be downloading after this long.',
-  'screens.downloadsPanel.giveUpRulesList.giveUpOnUnrecognisedFiles':
-    'Give up on unrecognised files',
+  'screens.downloadsPanel.giveUpRulesList.everyClientFollowsTheseRules':
+    'Every download client follows these rules unless it changes them in its own settings.',
   'screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending':
     'It started, but no peers are sending it any more.',
   'screens.downloadsPanel.giveUpRulesList.missingMetadata': 'Missing metadata',
+  'screens.downloadsPanel.giveUpRulesList.nothingToImport': 'Nothing to import',
   'screens.downloadsPanel.giveUpRulesList.readingWhenDownloadsAreGivenUp':
     'Loading download failure rules',
+  'screens.downloadsPanel.giveUpRulesList.removeTorrentsWithNothingToImport':
+    'Remove torrents with nothing to import',
   'screens.downloadsPanel.giveUpRulesList.tooSlow': 'Too slow',
-  'screens.downloadsPanel.giveUpRulesList.unrecognisedFiles': 'Unrecognised files',
   'screens.downloadsPanel.giveUpRulesList.whatCouldNotBeSaved': 'Couldn’t save {what}.',
   'screens.downloadsPanel.giveUpRulesList.whenDownloadsAreGivenUpOnCouldNotBeRead':
     'Couldn’t load the download failure rules.',

@@ -18,7 +18,7 @@ import { createMemoryRequestLogStore } from './createMemoryRequestLogStore';
 import { NotAllowedThere } from '@ValenceRequests/mediaRequests/NotAllowedThere';
 import { createRequestWorker } from './createRequestWorker';
 import { GIVE_UP_DEFAULTS } from '@ValenceContracts/schemas/GiveUpRules';
-import type { GiveUpRules } from '@ValenceContracts/schemas/GiveUpRules';
+import type { ClientGiveUpRules, GiveUpRules } from '@ValenceContracts/schemas/GiveUpRules';
 import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
 import type { NotSent } from '@ValenceRequests/downloads/NotSent';
 import type {
@@ -76,6 +76,7 @@ type HarnessOptions = {
   reports?: IndexerSearchReport[];
   reportsInTurn?: IndexerSearchReport[][];
   rules?: GiveUpRules;
+  ownRules?: ClientGiveUpRules;
   handOff?: { step: () => Promise<void> };
   answering?: Promise<void>;
   kept?: Indexer[];
@@ -120,6 +121,7 @@ const aWorker = ({
   ],
   reportsInTurn,
   rules = GIVE_UP_DEFAULTS,
+  ownRules = {},
   handOff,
   answering = Promise.resolve(),
   kept = [],
@@ -175,7 +177,10 @@ const aWorker = ({
     blocked: blockedStore,
     downloads,
     clients: {
-      records: () => Promise.resolve([aDownloadClient({ remotePath: '/downloads', localPath })]),
+      records: () =>
+        Promise.resolve([
+          aDownloadClient({ remotePath: '/downloads', localPath, giveUpRules: ownRules }),
+        ]),
     },
     queue: { send, remove, recheck, layoutOf },
     indexers: {
@@ -1215,6 +1220,29 @@ describe('createRequestWorker', () => {
 
       expect(await blocked.list()).toEqual([]);
       expect(remove).not.toHaveBeenCalled();
+    });
+
+    it('goes by what the download’s client says for itself over the default', async () => {
+      const left = aWorker({
+        items: [aRequestItem({ state: 'downloading', downloadId: aSentDownload().id })],
+        sent: [aSentDownload({ state: 'stalled', updatedAt: '2026-09-18T12:00:00.000Z' })],
+        ownRules: { stalledHours: null },
+      });
+
+      await left.worker.tick();
+
+      expect(await left.blocked.list()).toEqual([]);
+
+      const given = aWorker({
+        items: [aRequestItem({ state: 'downloading', downloadId: aSentDownload().id })],
+        sent: [aSentDownload({ state: 'stalled', updatedAt: '2026-09-18T12:00:00.000Z' })],
+        rules: { ...GIVE_UP_DEFAULTS, stalledHours: null },
+        ownRules: { stalledHours: 1 },
+      });
+
+      await given.worker.tick();
+
+      expect((await given.blocked.list())[0]?.reason).toEqual('It stalled with no seeders');
     });
 
     it('waits as long as it was told for a torrent to learn what it holds', async () => {

@@ -23,6 +23,7 @@ const KEPT: DownloadClient = {
   categories: { movies: 'films', shows: 'tv', music: 'music', books: 'books' },
   priority: 3,
   isEnabled: false,
+  giveUpRules: {},
   createdAt: '2026-09-19T00:00:00.000Z',
   updatedAt: '2026-09-19T00:00:00.000Z',
 };
@@ -47,6 +48,7 @@ describe('formFor', () => {
       localPath: '',
       priority: '3',
       isEnabled: false,
+      giveUpRules: {},
     });
   });
 });

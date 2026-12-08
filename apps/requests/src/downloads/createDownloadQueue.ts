@@ -138,7 +138,8 @@ const NOTHING_LIVE: Omit<Live, 'progress' | 'doneBytes'> = {
  *   once its client can list them: a reason throws it out as a failure, as a program in it does,
  *   any videos it names are left out of the download, and a question it could not answer leaves
  *   the files to be looked at again on the next pass.
- * @param refusesUnknownFiles - Whether a torrent holding nothing Valence can file is thrown out.
+ * @param refusesUnknownFiles - Whether a torrent holding nothing Valence can file is thrown out,
+ *   for a client that does not say for itself.
  * @param now - The clock.
  * @param schedule - How to wait before asking again.
  * @param watchedEveryMs - How often to ask while somebody watches.
@@ -340,8 +341,10 @@ const createDownloadQueue = ({
     record: SentDownloadRecord,
     item: ClientItem | null,
     adapter: DownloadClientAdapter,
-    clientName: string,
+    client: Pick<DownloadClientRecord, 'name' | 'giveUpRules'>,
   ): Promise<void> => {
+    const clientName = client.name;
+
     if (
       record.protocol !== 'torrent' ||
       record.filesChecked ||
@@ -361,7 +364,11 @@ const createDownloadQueue = ({
     const sorted = sortTorrentFiles(files, record.libraryKind);
     const at = now().toISOString();
 
-    if (sorted.program === null && !sorted.hasWanted && !(await refusesUnknownFiles())) {
+    if (
+      sorted.program === null &&
+      !sorted.hasWanted &&
+      !(client.giveUpRules.refusesUnknownFiles ?? (await refusesUnknownFiles()))
+    ) {
       await downloads.update(record.id, { filesChecked: true, updatedAt: at });
 
       return;
@@ -493,7 +500,7 @@ const createDownloadQueue = ({
               }
 
               await follow(record, item, client.name);
-              await checkFiles(record, item, adapter, client.name);
+              await checkFiles(record, item, adapter, client);
             }
           } catch (error) {
             readings.set(client.id, {

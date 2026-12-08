@@ -38,6 +38,14 @@ import { CLIENT_KIND_ABOUT } from './CLIENT_KIND_ABOUT';
 import { DOWNLOAD_CLIENT_LOOKS } from '@ValenceScreens/components/AdminArea/DOWNLOAD_CLIENT_LOOKS';
 import { DOWNLOAD_CLIENT_TABS } from './DOWNLOAD_CLIENT_TABS';
 import { tabWithProblem } from './tabWithProblem';
+import { GIVE_UP_DEFAULTS } from '@ValenceContracts/schemas/GiveUpRules';
+import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
+import { metadataWaitChoices } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/metadataWaitChoices';
+import { slowWaitChoices } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/slowWaitChoices';
+import { stalledWaitChoices } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/stalledWaitChoices';
+import { giveUpRulesOf } from './giveUpRulesOf';
+import { withOwnRule } from './withOwnRule';
 import {
   CLIENT_KINDS,
   choosingKind,
@@ -53,6 +61,31 @@ import type { DownloadClientForm, OfferedClient } from './readDownloadClientForm
 import type { DownloadClientTab } from './DOWNLOAD_CLIENT_TABS';
 import type { DownloadClientDialogProps } from './DownloadClientDialog.types';
 import { say } from '@ValenceI18n/say';
+
+const WAIT_RULES = {
+  metadataMinutes: {
+    title: say('screens.downloadsPanel.giveUpRulesList.missingMetadata'),
+    description: say('screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat'),
+    choices: metadataWaitChoices,
+    unit: 'minutes',
+  },
+  stalledHours: {
+    title: say('common.stalled'),
+    description: say('screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending'),
+    choices: stalledWaitChoices,
+    unit: 'hours',
+  },
+  slowDays: {
+    title: say('screens.downloadsPanel.giveUpRulesList.tooSlow'),
+    description: say('screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged'),
+    choices: slowWaitChoices,
+    unit: 'days',
+  },
+} as const;
+
+const FOLLOWS_THE_DEFAULT = 'default';
+
+const NEVER = 'never';
 
 type ClientChoice = {
   key: string;
@@ -114,13 +147,16 @@ const choicesOf = (offered: readonly OfferedClient[]): ClientChoice[] => [
 /**
  * Adds a download client, or changes one already kept. Adding one starts by asking which kind, the
  * way adding a library asks its type: qBittorrent, Transmission, SABnzbd, NZBGet, direct downloads,
- * or a client a plugin offers. From there it is set out over three tabs, a row to a setting, showing
+ * or a client a plugin offers. From there it is set out over four tabs, a row to a setting, showing
  * only what that kind needs: where it is and how to log in to it — a login for most, an API key for
  * SABnzbd, nothing for a plugin's client or direct downloads, which need only the folder here their
  * finished files go into — then a category for each kind of library, a label in Transmission and a
  * folder for those that keep their files here, which marks what Valence sent and what it is for, so
- * nothing else in the client is ever listed or touched; and last, where the client's downloads
- * folder is as Valence sees it, and which client is sent releases first.
+ * nothing else in the client is ever listed or touched; where the client's downloads folder is as
+ * Valence sees it, and which client is sent releases first; and last, when its downloads are given
+ * up on. Each of those rules follows the Rules page until it is changed here, and only the rules a
+ * client's downloads can trip are shown: a client that fetches anything but torrents is only ever
+ * given up on for being too slow.
  *
  * It can be tried before it is saved, and trying a form with something wrong in it turns to the tab
  * that says what. A password or key is never shown back; leaving one empty when changing a client
@@ -194,6 +230,8 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
   }
 
   const contributions = useQuery(pluginQueries.contributions());
+  const defaults =
+    useQuery({ ...requestsQueries.giveUpRules(), enabled: isOpen }).data ?? GIVE_UP_DEFAULTS;
   const offered = contributions.data?.downloadClients ?? [];
   const choices = choicesOf(offered);
   const isSabnzbd = values.kind === 'sabnzbd';
@@ -322,7 +360,87 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
           ? say('screens.adminArea.folderBrowser.folders')
           : say('common.categories'),
     downloads: say('common.downloads'),
+    rules: say('screens.adminArea.downloadsPanel.rules'),
   };
+
+  const applying = giveUpRulesOf(values.kind, values.plugin);
+
+  const waitRow = (rule: keyof typeof WAIT_RULES) => {
+    const shown = WAIT_RULES[rule];
+    const own = values.giveUpRules[rule];
+    const idOf = (wait: number | null) => (wait === null ? NEVER : String(wait));
+    const nameOf = (wait: number | null) =>
+      shown.choices.find((choice) => choice.id === idOf(wait))?.label ??
+      `${String(wait)} ${shown.unit}`;
+
+    return (
+      <SettingRow key={rule} title={shown.title} description={shown.description}>
+        <SettingChoice
+          label={shown.title}
+          options={[
+            {
+              id: FOLLOWS_THE_DEFAULT,
+              label: say('screens.adminArea.downloadClientDialog.defaultValue', {
+                value: nameOf(defaults[rule]),
+              }),
+            },
+            ...shown.choices,
+          ]}
+          selectedId={own === undefined ? FOLLOWS_THE_DEFAULT : idOf(own)}
+          onSelect={(id) => {
+            change({
+              giveUpRules: withOwnRule(
+                values.giveUpRules,
+                rule,
+                id === FOLLOWS_THE_DEFAULT ? undefined : id === NEVER ? null : Number(id),
+              ),
+            });
+          }}
+        />
+      </SettingRow>
+    );
+  };
+
+  const keepingName = (refuses: boolean) =>
+    refuses ? say('common.removeIt') : say('screens.adminArea.downloadClientDialog.letItDownload');
+
+  const filesRow = (
+    <SettingRow
+      key="refusesUnknownFiles"
+      title={say('screens.downloadsPanel.giveUpRulesList.nothingToImport')}
+      description={say('screens.adminArea.downloadClientDialog.aTorrentWithNothingToImport')}
+    >
+      <SettingChoice
+        label={say('screens.downloadsPanel.giveUpRulesList.nothingToImport')}
+        options={[
+          {
+            id: FOLLOWS_THE_DEFAULT,
+            label: say('screens.adminArea.downloadClientDialog.defaultValue', {
+              value: keepingName(defaults.refusesUnknownFiles),
+            }),
+          },
+          { id: 'remove', label: keepingName(true) },
+          { id: 'keep', label: keepingName(false) },
+        ]}
+        selectedId={
+          values.giveUpRules.refusesUnknownFiles === undefined
+            ? FOLLOWS_THE_DEFAULT
+            : values.giveUpRules.refusesUnknownFiles
+              ? 'remove'
+              : 'keep'
+        }
+        onSelect={(id) => {
+          change({
+            giveUpRules: withOwnRule(
+              values.giveUpRules,
+              'refusesUnknownFiles',
+              id === FOLLOWS_THE_DEFAULT ? undefined : id === 'remove',
+            ),
+          });
+        }}
+      />
+    </SettingRow>
+  );
 
   const textRow = (
     key: 'name' | 'url' | 'username' | 'password' | 'apiKey' | 'remotePath' | 'localPath',
@@ -608,6 +726,23 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                         />
                       </SettingRow>
                     </SettingList>
+                  ) : null}
+
+                  {!isChoosing && tab === 'rules' ? (
+                    <>
+                      <p className="text-sm text-text-muted">
+                        {say('screens.adminArea.downloadClientDialog.eachRuleFollowsTheRulesPage')}
+                        {applying.includes('stalledHours')
+                          ? ''
+                          : ` ${say('screens.adminArea.downloadClientDialog.onlyATorrentCanStall')}`}
+                      </p>
+
+                      <SettingList>
+                        {applying.map((rule) =>
+                          rule === 'refusesUnknownFiles' ? filesRow : waitRow(rule),
+                        )}
+                      </SettingList>
+                    </>
                   ) : null}
                 </motion.div>
               </AnimatePresence>
