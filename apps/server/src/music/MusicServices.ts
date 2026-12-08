@@ -1,3 +1,4 @@
+import type { MusicPreferenceStore } from '@ValenceServer/music/preferences/MusicPreferenceStore';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import type { ArtistDiscography } from '@ValenceContracts/schemas/ArtistDiscography';
 import type { TranscoderStreamedFile } from '@ValenceServer/transcoder/TranscoderClient';
@@ -29,6 +30,7 @@ type MusicServices = {
   ) => Promise<TranscoderStreamedFile | null>;
   readImage: (path: string) => Promise<Uint8Array | null>;
   discography?: (viewer: Viewer, artistId: string) => Promise<ArtistDiscography | null>;
+  preferences?: MusicPreferenceStore;
 };
 
 export type { MusicServices };

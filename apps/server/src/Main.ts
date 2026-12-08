@@ -50,6 +50,7 @@ import { readRadioBrowser } from '@ValenceServer/radio/readRadioBrowser';
 import type { RadioOptions } from '@ValenceServer/radio/RadioOptions';
 import type { RadioBrowse, RadioStation } from '@ValenceContracts/schemas/RadioStation';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { createDatabaseMusicPreferences } from '@ValenceServer/music/preferences/createDatabaseMusicPreferences';
 import { discographyOf } from '@ValenceServer/music/discography/discographyOf';
 import type { ArtistDiscography } from '@ValenceContracts/schemas/ArtistDiscography';
 import { findNamedOnMusicBrainz } from '@ValenceServer/requests/musicBrainz/findNamedOnMusicBrainz';
@@ -4823,6 +4824,11 @@ const readDiscography = async (
 };
 
 musicServices.discography = readDiscography;
+
+musicServices.preferences = createDatabaseMusicPreferences(
+  db,
+  async () => (await settings.read()).certificationRegion,
+);
 
 const appleAlbums = createAnswerKeeper<AppleAlbumDetail | null>(CHARTS_LIVE_FOR_MS);
 

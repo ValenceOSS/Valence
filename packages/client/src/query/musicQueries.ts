@@ -1,6 +1,7 @@
 import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
 import { fetchSongs } from '@ValenceClient/music/fetchSongs';
 import { fetchArtistDiscography } from '@ValenceClient/music/fetchArtistDiscography';
+import { fetchMusicPreferences } from '@ValenceClient/music/fetchMusicPreferences';
 import type { SongsWanted } from '@ValenceClient/music/SongsWanted';
 import { SUGGESTED_MIX_KINDS } from '@ValenceClient/music/SUGGESTED_MIX_KINDS';
 import {
@@ -261,7 +262,20 @@ const genres = () =>
     staleTime: 15 * 60_000,
   });
 
+/**
+ * What this profile chose for its music: its country, and how its music home is laid out.
+ *
+ * @returns The query.
+ */
+const preferences = () =>
+  queryOptions({
+    queryKey: [...MUSIC, 'preferences'],
+    queryFn: fetchMusicPreferences,
+    staleTime: Infinity,
+  });
+
 const musicQueries = {
+  preferences,
   album,
   albums,
   artist,

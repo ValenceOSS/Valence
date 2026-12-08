@@ -1607,6 +1607,18 @@ const favouriteArtist = mysqlTable(
   ],
 );
 
+const musicPreference = mysqlTable('music_preference', {
+  profileId: identifier('profileId')
+    .primaryKey()
+    .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+  country: varchar('country', { length: 2 }),
+  homeOrder: jsonColumn('homeOrder').$type<string[]>(),
+  homeHidden: jsonColumn('homeHidden').$type<string[]>(),
+  hero: varchar('hero', { length: 32 }),
+  heroLeavesOutRequests: boolean('heroLeavesOutRequests').notNull().default(true),
+  updatedAt: momentNow('updatedAt').notNull(),
+});
+
 const musicPlay = mysqlTable(
   'music_play',
   {
@@ -2691,6 +2703,7 @@ export {
   musicTrack,
   musicTrackArtist,
   favouriteArtist,
+  musicPreference,
   musicPlay,
   playlist,
   playlistEntry,

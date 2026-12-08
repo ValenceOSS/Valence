@@ -1,3 +1,5 @@
+import type { MusicPreferences } from '@ValenceContracts/schemas/MusicPreferences';
+import type { MusicPreferenceStore } from '@ValenceServer/music/preferences/MusicPreferenceStore';
 import sharp from 'sharp';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
@@ -155,6 +157,16 @@ const fakeMusic = () => {
   const music = {
     library,
     playlists,
+    preferences: {
+      read: vi.fn<MusicPreferenceStore['read']>(() => Promise.resolve(PREFERENCES)),
+      change: vi.fn<MusicPreferenceStore['change']>((_profileId, change) =>
+        Promise.resolve({
+          ...PREFERENCES,
+          ...(change.country === undefined ? {} : { country: change.country }),
+          ...(change.hidden === undefined ? {} : { hidden: change.hidden }),
+        }),
+      ),
+    },
     devices: {
       list: vi.fn(() => []),
       report: vi.fn(() => true),
@@ -262,6 +274,15 @@ const listening = async (context: ReturnType<typeof build>) => {
   };
 };
 
+const PREFERENCES: MusicPreferences = {
+  country: null,
+  homeCountry: 'GB',
+  order: [],
+  hidden: [],
+  hero: null,
+  heroLeavesOutRequests: true,
+};
+
 let context: ReturnType<typeof build>;
 
 beforeEach(() => {
@@ -273,6 +294,25 @@ describe('the music routes', () => {
     const response = await context.app.request(`${BASE}/api/music/albums`);
 
     expect(response.status).toBe(401);
+  });
+
+  it('read and change what the profile chose for its music, keeping out a bad section', async () => {
+    const me = await listening(context);
+
+    const read = await me.ask('/api/music/preferences');
+    const changed = await me.ask('/api/music/preferences', {
+      method: 'PATCH',
+      body: JSON.stringify({ country: 'SE', hidden: ['popularStations'] }),
+    });
+    const refused = await me.ask('/api/music/preferences', {
+      method: 'PATCH',
+      body: JSON.stringify({ hidden: ['weather'] }),
+    });
+
+    expect(await read.json()).toEqual(PREFERENCES);
+    expect(await changed.json()).toMatchObject({ country: 'SE', hidden: ['popularStations'] });
+    expect(refused.status).toBe(400);
+    expect(context.music.preferences.change).toHaveBeenCalledTimes(1);
   });
 
   it('list the albums a viewer can see', async () => {

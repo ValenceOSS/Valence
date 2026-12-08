@@ -9,6 +9,7 @@ import { OptionMenu } from '@ValenceUI/OptionMenu';
 import { TextField } from '@ValenceUI/TextField';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
+import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
 import { StationShelf } from '@ValenceScreens/components/StationShelf/StationShelf';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { AddStationDialog } from './components/AddStationDialog/AddStationDialog';
@@ -20,21 +21,34 @@ const GENRES_FOR_THEM = 3;
 
 const TAGS_OFFERED = 40;
 
+const MINE = 'mine';
+
 /**
  * Live radio: the stations this profile keeps — favourites and those played lately — stations of
  * the genres it listens to, and the most listened to and rising stations everywhere, from the open
- * directory Radio Browser. A search, or a genre or a country chosen, shows every station that
+ * directory Radio Browser. A search, or a genre or another country chosen, shows every station that
  * matches instead. Stations of its own can be added by address or from an M3U or PLS file.
+ *
+ * It starts in the profile's own country, or else the server's, so the stations nearest to home
+ * lead rather than tens of thousands from everywhere; every country is a choice away, and the
+ * country chosen can be kept as the profile's own.
  */
 const RadioView = () => {
   const [query, setQuery] = useState('');
   const [tag, setTag] = useState(EVERY);
-  const [country, setCountry] = useState(EVERY);
+  const [picked, setPicked] = useState<string | null>(null);
+  const { preferences, change } = useMusicPreferences();
   const [isAdding, setIsAdding] = useState(false);
   const mine = useQuery(radioQueries.mine());
   const browse = useQuery(radioQueries.browse());
   const played = useQuery(musicQueries.albums('played'));
-  const isSearching = query.trim() !== '' || tag !== EVERY || country !== EVERY;
+  const countries = browse.data?.countries ?? [];
+  const home =
+    countries.find((one) => one.code.toUpperCase() === preferences?.homeCountry)?.code ?? EVERY;
+  const country = picked ?? home;
+  const isSearching =
+    query.trim() !== '' || tag !== EVERY || (country !== EVERY && country !== home);
+  const inCountry = country === EVERY ? {} : { country };
   const found = useQuery({
     ...radioQueries.search({
       ...(query.trim() === '' ? {} : { query: query.trim() }),
@@ -44,10 +58,13 @@ const RadioView = () => {
     enabled: isSearching,
   });
   const popular = useQuery({
-    ...radioQueries.search({ order: 'clickcount' }),
+    ...radioQueries.search({ order: 'clickcount', ...inCountry }),
     enabled: !isSearching,
   });
-  const rising = useQuery({ ...radioQueries.search({ order: 'trend' }), enabled: !isSearching });
+  const rising = useQuery({
+    ...radioQueries.search({ order: 'trend', ...inCountry }),
+    enabled: !isSearching,
+  });
   const theirGenres = useMemo(() => {
     const counted = new Map<string, number>();
 
@@ -65,11 +82,10 @@ const RadioView = () => {
       .map(([genre]) => genre);
   }, [played.data]);
   const forThem = useQuery({
-    ...radioQueries.search({ tag: theirGenres[0] ?? '' }),
+    ...radioQueries.search({ tag: theirGenres[0] ?? '', ...inCountry }),
     enabled: !isSearching && theirGenres.length > 0,
   });
   const tags = browse.data?.tags.slice(0, TAGS_OFFERED) ?? [];
-  const countries = browse.data?.countries ?? [];
   const countryName = countries.find((one) => one.code === country)?.name;
 
   return (
@@ -131,8 +147,27 @@ const RadioView = () => {
                   ...countries.map((one) => ({ id: one.code, label: one.name })),
                 ],
                 selectedId: country,
-                onSelect: setCountry,
+                onSelect: setPicked,
               },
+              ...(country === EVERY || countryName === undefined
+                ? []
+                : [
+                    {
+                      name: say('screens.radio.yourCountry'),
+                      options: [
+                        {
+                          id: MINE,
+                          label: say('screens.radio.rememberNameAsMyCountry', {
+                            name: countryName,
+                          }),
+                        },
+                      ],
+                      selectedIds: preferences?.country === country.toUpperCase() ? [MINE] : [],
+                      onToggle: (_id: string, isChosen: boolean) => {
+                        void change({ country: isChosen ? country.toUpperCase() : null });
+                      },
+                    },
+                  ]),
             ]}
           />
         </div>

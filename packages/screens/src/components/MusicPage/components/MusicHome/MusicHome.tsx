@@ -5,6 +5,7 @@ import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
 import { MusicDiscoverRows } from '@ValenceScreens/components/MusicDiscoverRows/MusicDiscoverRows';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
+import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
 import { podcastQueries } from '@ValenceClient/query/podcastQueries';
 import { PodcastEpisodeShelf } from '@ValenceScreens/components/PodcastEpisodeShelf/PodcastEpisodeShelf';
 import { PodcastShowShelf } from '@ValenceScreens/components/PodcastShowShelf/PodcastShowShelf';
@@ -63,7 +64,15 @@ const MusicHome = () => {
   const liked = useQuery(musicQueries.liked());
   const myRadio = useQuery(radioQueries.mine());
   const myPodcasts = useQuery(podcastQueries.mine());
-  const popularStations = useQuery(radioQueries.search({ order: 'clickcount' }));
+  const { preferences } = useMusicPreferences();
+  const popularStations = useQuery(
+    radioQueries.search({
+      order: 'clickcount',
+      ...(preferences === null || preferences.homeCountry === null
+        ? {}
+        : { country: preferences.homeCountry }),
+    }),
+  );
   const mine = (playlists.data ?? []).filter((playlist) => playlist.isMine);
   const shared = (playlists.data ?? []).filter((playlist) => !playlist.isMine);
 

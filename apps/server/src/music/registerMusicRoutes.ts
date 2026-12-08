@@ -7,6 +7,8 @@ import { ARTWORK_LIMITS } from '@ValenceServer/playlists/ARTWORK_LIMITS';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import {
   addPlaylistEntriesRoute,
+  changeMusicPreferencesRoute,
+  readMusicPreferencesRoute,
   castTrackRoute,
   commandDeviceRoute,
   createPlaylistRoute,
@@ -254,6 +256,30 @@ const registerMusicRoutes = (
       { tracks: await music.library.listTracks(viewer, context.req.valid('query').ids) },
       200,
     );
+  });
+
+  app.openapi(readMusicPreferencesRoute, async (context) => {
+    const profileId = profileOf(await viewerOf(context.req.raw.headers));
+
+    if (profileId === null) {
+      return context.json(NO_PROFILE, 401);
+    }
+
+    return music.preferences === undefined
+      ? context.json(refuse('error.music.noMusicPreferencesHere'), 404)
+      : context.json(await music.preferences.read(profileId), 200);
+  });
+
+  app.openapi(changeMusicPreferencesRoute, async (context) => {
+    const profileId = profileOf(await viewerOf(context.req.raw.headers));
+
+    if (profileId === null) {
+      return context.json(NO_PROFILE, 401);
+    }
+
+    return music.preferences === undefined
+      ? context.json(refuse('error.music.noMusicPreferencesHere'), 404)
+      : context.json(await music.preferences.change(profileId, context.req.valid('json')), 200);
   });
 
   app.openapi(readDiscographyRoute, async (context) => {

@@ -16,6 +16,10 @@ import { ArtistDiscographySchema } from '@ValenceContracts/schemas/ArtistDiscogr
 import { MusicSongPageSchema, MusicSongsQuerySchema } from '@ValenceContracts/schemas/MusicSongs';
 import { MusicMixListSchema, MusicMixSchema } from '@ValenceContracts/schemas/MusicMix';
 import {
+  MusicPreferencesChangeSchema,
+  MusicPreferencesSchema,
+} from '@ValenceContracts/schemas/MusicPreferences';
+import {
   MusicDeviceListSchema,
   ReportNowPlayingSchema,
   SendMusicCommandSchema,
@@ -271,6 +275,40 @@ const listMixesRoute = createRoute({
   },
 });
 
+const readMusicPreferencesRoute = createRoute({
+  method: 'get',
+  path: '/api/music/preferences',
+  tags: ['Music'],
+  summary: 'What this profile chose for its music',
+  description:
+    'Its country, which radio and the charts start from, falling back to the server’s; the order of the music home’s sections and which are hidden; and what the home leads with. A section left out of the order takes its usual place.',
+  responses: {
+    200: json('What the profile chose', MusicPreferencesSchema.openapi('MusicPreferences')),
+    ...refused,
+  },
+});
+
+const changeMusicPreferencesRoute = createRoute({
+  method: 'patch',
+  path: '/api/music/preferences',
+  tags: ['Music'],
+  summary: 'Change what this profile chose for its music',
+  description: 'Changes only what is named, and answers with everything the profile has chosen.',
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: MusicPreferencesChangeSchema.openapi('MusicPreferencesChange'),
+        },
+      },
+    },
+  },
+  responses: {
+    200: json('What the profile chose now', MusicPreferencesSchema),
+    ...refused,
+  },
+});
+
 const readMixRoute = createRoute({
   method: 'get',
   path: '/api/music/mixes/{mixId}',
@@ -492,6 +530,8 @@ const dropPlaylistEntryRoute = createRoute({
 
 export {
   addPlaylistEntriesRoute,
+  changeMusicPreferencesRoute,
+  readMusicPreferencesRoute,
   castTrackRoute,
   commandDeviceRoute,
   createPlaylistRoute,

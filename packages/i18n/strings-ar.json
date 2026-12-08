@@ -12047,6 +12047,11 @@
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
   },
   {
+    "handler": "error.music.noMusicPreferencesHere",
+    "text": "This server doesn’t keep music preferences.",
+    "context": "An error the server answers with (HTTP 404) when a profile's music preferences are asked for on a server that does not keep them (from `registerMusicRoutes`)."
+  },
+  {
     "handler": "error.music.noPictureOfThatArtist",
     "text": "لا توجد صورة لهذا الفنان.",
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
@@ -41393,6 +41398,11 @@
     "context": "A row on the Audio home of the live radio stations somebody played lately."
   },
   {
+    "handler": "screens.radio.rememberNameAsMyCountry",
+    "text": "Remember {name} as my country",
+    "context": "On the Radio page, in the menu of countries: a choice that, ticked, makes the country chosen this profile's own, so Radio and the music charts start there. {name} is the country, such as United Kingdom."
+  },
+  {
     "handler": "screens.radio.searchingStations",
     "text": "Searching stations",
     "context": "Read out while a station search on the Radio page of the audio section is running."
@@ -41416,6 +41426,11 @@
     "handler": "screens.radio.thatFileIsTooBig",
     "text": "That file is too big to be a list of stations.",
     "context": "On the Radio page of the Audio section, of live internet radio stations: shown when the file chosen to import is too large."
+  },
+  {
+    "handler": "screens.radio.yourCountry",
+    "text": "Your country",
+    "context": "On the Radio page, in the menu of countries: the heading over the choice to keep the country chosen as this profile's own, which Radio then starts in."
   },
   {
     "handler": "screens.radio.yourFavourites",

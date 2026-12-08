@@ -1616,6 +1616,18 @@ const favouriteArtist = pgTable(
   ],
 );
 
+const musicPreference = pgTable('music_preference', {
+  profileId: text('profileId')
+    .primaryKey()
+    .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+  country: text('country'),
+  homeOrder: jsonb('homeOrder').$type<string[]>(),
+  homeHidden: jsonb('homeHidden').$type<string[]>(),
+  hero: text('hero'),
+  heroLeavesOutRequests: boolean('heroLeavesOutRequests').notNull().default(true),
+  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+});
+
 const musicPlay = pgTable(
   'music_play',
   {
@@ -2691,6 +2703,7 @@ export {
   musicTrack,
   musicTrackArtist,
   favouriteArtist,
+  musicPreference,
   musicPlay,
   playlist,
   playlistEntry,
