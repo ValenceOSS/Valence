@@ -3065,6 +3065,7 @@ describe('requests for films and series, through the server', () => {
       title: 'Dune',
       genres: ['Science Fiction'],
       standing: { status: 'requested' },
+      episodesOnTheWay: [],
     });
     expect((await ask('/api/requests/catalogue/title/film/2')).status).toBe(404);
     expect((await ask('/api/requests/catalogue/title/artist/deezer-2')).status).toBe(403);

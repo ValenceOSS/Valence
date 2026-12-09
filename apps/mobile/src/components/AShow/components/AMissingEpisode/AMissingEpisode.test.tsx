@@ -10,4 +10,18 @@ describe('AMissingEpisode', () => {
     expect(drawn.getByText(/The You You Are/u)).toBeTruthy();
     expect(drawn.getByText('Not in any library · Airs Friday')).toBeTruthy();
   });
+
+  it('says how far it has got where somebody asked for it', async () => {
+    const drawn = await render(
+      <AMissingEpisode
+        at={4}
+        title="The You You Are"
+        stillUrl={null}
+        airs="Airs Friday"
+        onTheWay="awaitingApproval"
+      />,
+    );
+
+    expect(drawn.getByText('Waiting for approval · Airs Friday')).toBeTruthy();
+  });
 });

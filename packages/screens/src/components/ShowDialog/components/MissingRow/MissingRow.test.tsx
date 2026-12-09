@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { renderWithAnswers } from '@ValenceScreens/testing/renderWithAnswers';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { MissingRow } from './MissingRow';
 
 describe('MissingRow', () => {
@@ -64,6 +65,45 @@ describe('MissingRow', () => {
     );
 
     expect(container.querySelector('img')).toBeNull();
+  });
+
+  it('says how far an episode somebody asked for has got, in place of asking for it', () => {
+    renderWithAnswers(
+      <MissingRow
+        showTitle="A show"
+        episodeNumber={3}
+        airs="Aired 10 Oct 2024"
+        onTheWay="downloading"
+        onRequest={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText('Downloading · Aired 10 Oct 2024')).toBeInTheDocument();
+    expect(screen.getByText('Downloading')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Request' })).not.toBeInTheDocument();
+  });
+
+  it('offers to add whoever is watching to the request somebody else made', async () => {
+    const onJoin = vi.fn();
+
+    renderWithAnswers(
+      <MissingRow showTitle="A show" episodeNumber={3} onTheWay="requested" onJoin={onJoin} />,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'I want this too' }));
+
+    expect(onJoin).toHaveBeenCalled();
+    expect(screen.getByText('Requested')).toBeInTheDocument();
+  });
+
+  it('still asks for an episode nobody asked for', async () => {
+    const onRequest = vi.fn();
+
+    renderWithAnswers(<MissingRow showTitle="A show" episodeNumber={3} onRequest={onRequest} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Request' }));
+
+    expect(onRequest).toHaveBeenCalled();
   });
 
   it('sets a display name so devtools can identify it', () => {

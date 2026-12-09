@@ -7,6 +7,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { EPISODE_STILL } from '@ValenceMobile/components/AShow/components/EPISODE_STILL';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AMissingEpisodeProps } from './AMissingEpisode.types';
+import { describeMissingEpisode } from '@ValenceClient/library/describeMissingEpisode';
 import { say } from '@ValenceI18n/say';
 import { numberedEpisodeTitle } from '@ValenceCore/functions/numberedEpisodeTitle';
 
@@ -24,8 +25,9 @@ const styles = StyleSheet.create({
  * @param title - What the catalogue calls it, where it says.
  * @param stillUrl - The catalogue's own still, where it has one.
  * @param airs - When it aired or airs, where the catalogue dates it.
+ * @param onTheWay - How far it has got, where somebody asked for it, said in place of its absence.
  */
-const AMissingEpisode = ({ at, title, stillUrl, airs }: AMissingEpisodeProps) => {
+const AMissingEpisode = ({ at, title, stillUrl, airs, onTheWay = null }: AMissingEpisodeProps) => {
   const colours = useTheColours();
   const [isMissing, setIsMissing] = useState(false);
 
@@ -60,9 +62,7 @@ const AMissingEpisode = ({ at, title, stillUrl, airs }: AMissingEpisodeProps) =>
             : numberedEpisodeTitle(title, at)}
         </Words>
         <Words size="small" tone="muted">
-          {airs === ''
-            ? say('common.notInTheLibrary')
-            : say('common.notInThisLibraryAirs', { airs })}
+          {describeMissingEpisode(airs, onTheWay)}
         </Words>
       </View>
     </View>

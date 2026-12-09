@@ -20,6 +20,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Linking, StyleSheet, View } from 'react-native';
 import { describeAirDate } from '@ValenceCore/functions/describeAirDate';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { byMediaId } from '@ValenceClient/playback/watchProgress';
 import { resumeFor } from '@ValenceClient/playback/resumeFor';
@@ -152,6 +153,14 @@ const AShow = ({
   const mayShare = may('sharing.link');
   const kinds = useRequestableKinds();
   const mayAskForProgrammes = may('requests.ask') && kinds.has('series');
+  const askedFor = useQuery(
+    requestsQueries.askable(
+      'series',
+      onRequestMore === undefined || !mayAskForProgrammes || (asking.data?.tmdbId ?? null) === null
+        ? null
+        : String(asking.data?.tmdbId),
+    ),
+  );
   const watching = useWatchingProfile();
   const hiding = useHidden(watching);
   const [chosen, setChosen] = useState<number | null | undefined>(undefined);
@@ -578,6 +587,8 @@ const AShow = ({
               <AnEpisodeList
                 key={laid.showing ?? OTHER}
                 rows={laid.rows}
+                season={laid.showing}
+                onTheWay={askedFor.data?.episodesOnTheWay ?? []}
                 watchedOf={fractionOf}
                 resumeOf={(mediaId) => resumeFor(progress, mediaId)}
                 onWatch={watchEpisode}

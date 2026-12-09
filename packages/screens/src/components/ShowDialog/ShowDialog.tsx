@@ -63,6 +63,13 @@ import { Server as ServerDuotoneIcon } from '@keyline-icons/react/duotone';
 import type { ShowCopy } from '@ValenceScreens/library/useShowCopies';
 import { useHeldWhileLeaving } from '@ValenceClient/shell/useHeldWhileLeaving';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { episodeOnTheWayOf } from '@ValenceClient/requests/episodeOnTheWayOf';
+import { joinMediaRequest } from '@ValenceClient/requests/fetchMediaRequests';
+import { mayJoinTheRequest } from '@ValenceClient/requests/mayJoinTheRequest';
+import { useMe } from '@ValenceClient/requests/useMe';
+import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
+import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { MediaPreview } from '@ValenceScreens/components/MediaPreview/MediaPreview';
 import { scrollToTopOf } from '@ValenceScreens/navigation/scrollToTopOf';
 import { RatingPanel } from '@ValenceScreens/components/RatingPanel/RatingPanel';
@@ -160,6 +167,44 @@ const ShowDialog = ({
   const cache = useQueryClient();
   const detail = useHeldWhileLeaving(asked.data ?? null, show !== null);
   const isLoading = show !== null && asked.isPending;
+  const askedFor = useQuery(
+    requestsQueries.askable(
+      'series',
+      onRequestMore === undefined || detail === null || (detail.tmdbId ?? null) === null
+        ? null
+        : String(detail.tmdbId),
+    ),
+  );
+  const me = useMe();
+  const [isJoining, setIsJoining] = useState(false);
+  const onTheWay = askedFor.data?.episodesOnTheWay ?? [];
+  const requestStanding = askedFor.data?.standing ?? null;
+  const mayJoin = requestStanding !== null && mayJoinTheRequest(requestStanding, me);
+
+  const join = () => {
+    const requestId = requestStanding?.requestId ?? null;
+
+    if (requestId === null || show === null) {
+      return;
+    }
+
+    setIsJoining(true);
+    void joinMediaRequest(requestId)
+      .then((sent) => {
+        tellOutcome(
+          say('screens.showDialog.addedYouToTheRequestFor', { title: show.title }),
+          failureOfRefusal(sent.refusal) ??
+            (sent.value === null ? say('common.thatCouldNotBeRequested') : null),
+        );
+        void cache.invalidateQueries({ queryKey: requestsQueries.key });
+      })
+      .catch(() => {
+        tellOutcome('', say('common.thatCouldNotBeRequested'));
+      })
+      .finally(() => {
+        setIsJoining(false);
+      });
+  };
   const trailer = (detail?.extras ?? []).find((one) => one.extraKind === 'trailer') ?? null;
   const trailerKey = trailer === null ? (detail?.trailerKey ?? null) : null;
   const hasTrailer = trailer !== null || trailerKey !== null;
@@ -751,6 +796,13 @@ const ShowDialog = ({
                     episode === null ? (
                       <MissingRow
                         showTitle={shown.title}
+                        onTheWay={episodeOnTheWayOf(
+                          onTheWay,
+                          chosenSeason ?? laidOut.choices[0]?.seasonNumber ?? null,
+                          at,
+                        )}
+                        isJoining={isJoining}
+                        {...(mayJoin ? { onJoin: join } : {})}
                         seasonNumber={chosenSeason ?? laidOut.choices[0]?.seasonNumber ?? null}
                         logoMediaId={lettered?.id ?? null}
                         castMediaId={shownEpisodes[0]?.id ?? shown.coverMediaId}

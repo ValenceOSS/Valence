@@ -115,6 +115,14 @@ const AlbumFactsSchema = z.object({
   genres: z.array(z.string()),
 });
 
+const EPISODE_ON_THE_WAY_STATES = ['awaitingApproval', 'requested', 'downloading'] as const;
+
+const EpisodeOnTheWaySchema = z.object({
+  season: z.number().int().nonnegative(),
+  episode: z.number().int().nonnegative(),
+  state: z.enum(EPISODE_ON_THE_WAY_STATES),
+});
+
 const CatalogueTitleDetailSchema = CatalogueTitleSchema.extend({
   musicBrainzId: z.string().uuid().nullable(),
   backdropUrl: z.string().nullable(),
@@ -134,6 +142,7 @@ const CatalogueTitleDetailSchema = CatalogueTitleSchema.extend({
   series: z
     .object({ asin: z.string().min(1), name: z.string().min(1), position: z.string().nullable() })
     .nullish(),
+  episodesOnTheWay: z.array(EpisodeOnTheWaySchema).default([]),
 });
 
 const CATALOGUE_SEARCH_KINDS = ['film', 'series', 'artist', 'album', 'book'] as const;
@@ -172,6 +181,8 @@ type CatalogueShelf = z.infer<typeof CatalogueShelfSchema>;
 type CatalogueTitleDetail = z.infer<typeof CatalogueTitleDetailSchema>;
 type AlbumFacts = z.infer<typeof AlbumFactsSchema>;
 type CatalogueTrack = z.infer<typeof CatalogueTrackSchema>;
+
+type EpisodeOnTheWay = z.infer<typeof EpisodeOnTheWaySchema>;
 type RequestProgress = z.infer<typeof RequestProgressSchema>;
 
 export type {
@@ -194,6 +205,7 @@ export type {
   CatalogueTitle,
   CatalogueTitleDetail,
   CatalogueTrack,
+  EpisodeOnTheWay,
   RequestProgress,
 };
 
@@ -219,5 +231,7 @@ export {
   CatalogueTitleDetailSchema,
   CatalogueTitleSchema,
   CatalogueTrackSchema,
+  EPISODE_ON_THE_WAY_STATES,
+  EpisodeOnTheWaySchema,
   RequestProgressSchema,
 };

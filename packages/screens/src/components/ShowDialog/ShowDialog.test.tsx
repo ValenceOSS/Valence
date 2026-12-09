@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { fetchSeriesDownloadOffer } from '@ValenceClient/downloads/fetchDownloads';
+import { aCatalogueTitleDetail } from '@ValenceClient/testing/aCatalogueTitleDetail';
 import { ShowDialog } from './ShowDialog';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { ShowDetail, ShowSummary } from '@ValenceContracts/schemas/Show';
@@ -20,6 +21,23 @@ vi.mock('motion/react', async () => ({
 }));
 
 const fetchShowMock = vi.hoisted(() => vi.fn());
+const fetchAskableMock = vi.hoisted(() => vi.fn());
+const joinMediaRequestMock = vi.hoisted(() => vi.fn());
+const me = vi.hoisted((): { value: { accountId: string; profileId: null } | null } => ({
+  value: null,
+}));
+
+vi.mock('@ValenceClient/requests/fetchAskable', async () => ({
+  ...(await vi.importActual<object>('@ValenceClient/requests/fetchAskable')),
+  fetchAskable: fetchAskableMock,
+}));
+
+vi.mock('@ValenceClient/requests/fetchMediaRequests', async () => ({
+  ...(await vi.importActual<object>('@ValenceClient/requests/fetchMediaRequests')),
+  joinMediaRequest: joinMediaRequestMock,
+}));
+
+vi.mock('@ValenceClient/requests/useMe', () => ({ useMe: () => me.value }));
 
 vi.mock('@ValenceClient/library/fetchShows', () => ({
   fetchShow: fetchShowMock,
@@ -165,6 +183,76 @@ describe('ShowDialog', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Request more…' }));
 
     expect(onRequestMore).toHaveBeenCalledWith(95396);
+  });
+
+  describe('an episode somebody asked for', () => {
+    const REQUEST_ID = '6ba7b810-9dad-11d1-80b4-00c04fd430c8';
+
+    /**
+     * Draws a programme missing its second episode, which Priya asked for, while it waits to be
+     * approved.
+     */
+    const drawn = async () => {
+      fetchShowMock.mockResolvedValue({
+        ...detail([{ seasonNumber: 1, episodes: [1] }]),
+        tmdbId: 95396,
+        shape: [
+          {
+            seasonNumber: 1,
+            episodeCount: 2,
+            episodes: [
+              { episodeNumber: 1, title: '', airDate: '2022-02-18' },
+              { episodeNumber: 2, title: '', airDate: '2022-02-25' },
+            ],
+          },
+        ],
+      });
+      fetchAskableMock.mockResolvedValue(
+        aCatalogueTitleDetail({
+          kind: 'series',
+          id: '95396',
+          standing: {
+            status: 'library',
+            mediaId: 'show',
+            requestId: REQUEST_ID,
+            requestState: 'awaitingApproval',
+            askedBy: [{ id: 'priya', name: 'Priya' }],
+          },
+          episodesOnTheWay: [{ season: 1, episode: 2, state: 'awaitingApproval' }],
+        }),
+      );
+      joinMediaRequestMock.mockResolvedValue({ value: null, refusal: null });
+
+      renderInAnAddress(
+        <ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} onRequestMore={vi.fn()} />,
+      );
+
+      await screen.findByText(/^Waiting for approval · /);
+    };
+
+    afterEach(() => {
+      me.value = null;
+    });
+
+    it('says how far it has got, and offers to add you to the request where somebody else made it', async () => {
+      me.value = { accountId: 'sam', profileId: null };
+      await drawn();
+
+      expect(screen.queryByRole('button', { name: 'Request' })).not.toBeInTheDocument();
+
+      await userEvent.click(screen.getByRole('button', { name: 'I want this too' }));
+
+      expect(joinMediaRequestMock).toHaveBeenCalledWith(REQUEST_ID);
+    });
+
+    it('only says how far it has got where you asked for it yourself', async () => {
+      me.value = { accountId: 'priya', profileId: null };
+      await drawn();
+
+      expect(screen.queryByRole('button', { name: 'I want this too' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Request' })).not.toBeInTheDocument();
+      expect(screen.getAllByText('Waiting for approval').length).toBeGreaterThan(0);
+    });
   });
 
   it('offers no more to request of a programme the library holds every aired episode of', async () => {

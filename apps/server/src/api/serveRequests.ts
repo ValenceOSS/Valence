@@ -114,6 +114,7 @@ import { courSeasonsOf } from '@ValenceContracts/functions/courSeasonsOf';
 import { describeCatalogueTitle } from '@ValenceServer/requests/catalogue/describeCatalogueTitle';
 import { bookAsTitle } from '@ValenceServer/requests/catalogue/discoverShelves';
 import { standTitles } from '@ValenceServer/requests/catalogue/standTitles';
+import { episodesOnTheWay } from '@ValenceServer/requests/catalogue/episodesOnTheWay';
 import { withinReachOf } from '@ValenceServer/requests/catalogue/withinReachOf';
 import type { CatalogueMatch } from '@ValenceServer/library/MetadataProvider';
 import { titleOfMusicHit } from '@ValenceServer/requests/catalogue/titleOfMusicHit';
@@ -1127,13 +1128,24 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refuse('error.common.theCatalogueDoesNotKnowThat'), 404);
     }
 
+    const requests = await everyRequest();
     const [stood] = await standTitles(
       [described],
       await lookupFor(context.req.raw.headers),
-      await everyRequest(),
+      requests,
     );
+    const standing = stood?.standing ?? NOT_STOOD;
 
-    return context.json({ ...described, standing: stood?.standing ?? NOT_STOOD }, 200);
+    return context.json(
+      {
+        ...described,
+        standing,
+        episodesOnTheWay: episodesOnTheWay(
+          requests.find((request) => request.id === standing.requestId),
+        ),
+      },
+      200,
+    );
   });
 
   app.openapi(requestProgressRoute, async (context) => {

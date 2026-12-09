@@ -210,6 +210,9 @@ const ENGLISH = {
     'It’s hidden from your rows, search results and the randomiser. This only affects you, not anyone else on this account. You can unhide it from Hidden on your profile at any time.',
   'client.library.describeHiding.itDisappearsFromYourRows':
     'It’s hidden from your rows, search results and the randomiser. You can unhide it from Hidden on your profile at any time.',
+  'client.library.describeMissingEpisode.downloadingAirs': 'Downloading · {airs}',
+  'client.library.describeMissingEpisode.requestedAirs': 'Requested · {airs}',
+  'client.library.describeMissingEpisode.waitingForApprovalAirs': 'Waiting for approval · {airs}',
   'client.library.describeRange.dolbyVision': 'Dolby Vision',
   'client.library.describeTitleDetails.aired': 'Aired',
   'client.library.describeTitleDetails.boxOffice': 'Box office',
@@ -10010,6 +10013,7 @@ const ENGLISH = {
     'This link has expired. The person who sent it can send a new one.',
   'screens.sharing.describeShareEnding.somebodyStoppedItWorkingWhoeverSent':
     'This link was revoked. The person who sent it can send a new one.',
+  'screens.showDialog.addedYouToTheRequestFor': 'Added you to the request for {title}',
   'screens.showDialog.chooseEpisodes.chooseEpisodesOfTitle': 'Choose episodes of {title}',
   'screens.showDialog.chooseEpisodes.download1Episode': 'Download 1 episode',
   'screens.showDialog.chooseEpisodes.downloadSizeEpisodes': 'Download {size} episodes',

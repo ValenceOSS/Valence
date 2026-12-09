@@ -19,6 +19,7 @@ import { TitleHero } from '@ValenceScreens/components/TitleHero/TitleHero';
 import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
 import { useArtworkTint } from '@ValenceScreens/library/useArtworkTint';
 import type { MissingEpisodeDialogProps } from './MissingEpisodeDialog.types';
+import { nameEpisodeOnTheWay } from '@ValenceClient/requests/nameEpisodeOnTheWay';
 import { say } from '@ValenceI18n/say';
 
 /**
@@ -40,6 +41,9 @@ import { say } from '@ValenceI18n/say';
  * @param genres - The show's genres.
  * @param onOpenPerson - Told which performer to open, where opening one is offered.
  * @param onRequest - Told to ask for what is missing, where whoever is watching may ask.
+ * @param onTheWay - How far it has got, where somebody asked for it, said in place of asking.
+ * @param onJoin - Told to add whoever is watching to the request for it, where they may.
+ * @param isJoining - Whether that is under way.
  * @param onClose - Told to go back to the show.
  */
 const MissingEpisodeDialog = ({
@@ -56,6 +60,9 @@ const MissingEpisodeDialog = ({
   genres = [],
   onOpenPerson,
   onRequest,
+  onTheWay = null,
+  onJoin,
+  isJoining = false,
   onClose,
 }: MissingEpisodeDialogProps) => {
   const tint = useArtworkTint(isOpen ? (stillUrl ?? null) : null);
@@ -112,18 +119,23 @@ const MissingEpisodeDialog = ({
                   )}
                 </DialogHeadlinePart>
 
-                {onRequest === undefined ? null : (
+                {(onTheWay === null ? onRequest : onJoin) === undefined ? null : (
                   <DialogHeadlinePart className="w-full sm:w-[21rem]">
                     <Button
                       variant="confirm"
                       size="none"
                       className={`w-full ${PLAY_FACE}`}
+                      isLoading={onTheWay !== null && isJoining}
                       onClick={() => {
-                        onClose();
-                        onRequest();
+                        if (onTheWay === null) {
+                          onClose();
+                          onRequest?.();
+                        } else {
+                          onJoin?.();
+                        }
                       }}
                     >
-                      {say('common.request')}
+                      {onTheWay === null ? say('common.request') : say('common.iWantThisToo')}
                     </Button>
                   </DialogHeadlinePart>
                 )}
@@ -138,7 +150,11 @@ const MissingEpisodeDialog = ({
 
                 <DialogHeadlinePart className="flex flex-col items-start gap-2.5">
                   <span className="text-base text-text-muted">{facts.join(' · ')}</span>
-                  <Badge size="sm">{say('common.notInTheLibrary')}</Badge>
+                  <Badge size="sm">
+                    {onTheWay === null
+                      ? say('common.notInTheLibrary')
+                      : nameEpisodeOnTheWay(onTheWay)}
+                  </Badge>
                 </DialogHeadlinePart>
 
                 {overview === null || overview === undefined || overview === '' ? null : (

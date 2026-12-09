@@ -113,6 +113,7 @@ const aTitle = (overrides: Partial<CatalogueTitleDetail> = {}): CatalogueTitleDe
   label: null,
   albumFacts: null,
   trailerKey: null,
+  episodesOnTheWay: [],
   standing: ASKABLE,
   ...overrides,
 });

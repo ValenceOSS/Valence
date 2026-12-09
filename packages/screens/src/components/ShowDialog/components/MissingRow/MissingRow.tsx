@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { Info as InfoIcon } from '@keyline-icons/react';
+import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
+import { describeMissingEpisode } from '@ValenceClient/library/describeMissingEpisode';
+import { nameEpisodeOnTheWay } from '@ValenceClient/requests/nameEpisodeOnTheWay';
+import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
 import { MissingEpisodeDialog } from './components/MissingEpisodeDialog/MissingEpisodeDialog';
 import type { MissingRowProps } from './MissingRow.types';
 import { say } from '@ValenceI18n/say';
@@ -9,6 +13,8 @@ import { say } from '@ValenceI18n/say';
 /**
  * An episode the catalogue says exists and this library does not have, drawn in place among the ones
  * it does — so a gap is visible where it falls rather than being something to notice by counting.
+ * Where somebody has asked for it already, it says how far it has got in place of asking for it,
+ * and offers to add whoever is watching to that request where somebody else made it.
  *
  * @param showTitle - The show it is from.
  * @param episodeNumber - Which episode is missing.
@@ -22,6 +28,9 @@ import { say } from '@ValenceI18n/say';
  * @param genres - The show's genres.
  * @param onOpenPerson - Told which performer to open, where opening one is offered.
  * @param onRequest - Told to ask for what is missing, where whoever is watching may ask.
+ * @param onTheWay - How far it has got, where somebody asked for it.
+ * @param onJoin - Told to add whoever is watching to the request for it, where they may.
+ * @param isJoining - Whether that is under way.
  */
 const MissingRow = ({
   showTitle,
@@ -36,6 +45,9 @@ const MissingRow = ({
   genres,
   onOpenPerson,
   onRequest,
+  onTheWay = null,
+  onJoin,
+  isJoining = false,
 }: MissingRowProps) => {
   const [isReading, setIsReading] = useState(false);
   const named =
@@ -44,11 +56,16 @@ const MissingRow = ({
           episodeNumber: episodeNumber.toString(),
         })
       : `${episodeNumber.toString()}. ${title}`;
-  const standing =
-    airs === undefined || airs === ''
-      ? say('common.notInTheLibrary')
-      : say('common.notInThisLibraryAirs', { airs });
+  const standing = describeMissingEpisode(airs ?? '', onTheWay);
   const hasOverview = overview !== undefined && overview !== null && overview !== '';
+  const asks =
+    onTheWay === null
+      ? onRequest === undefined
+        ? null
+        : { label: say('common.request'), onPress: onRequest, isLoading: false }
+      : onJoin === undefined
+        ? null
+        : { label: say('common.iWantThisToo'), onPress: onJoin, isLoading: isJoining };
 
   return (
     <div className="flex flex-wrap items-center gap-3 py-3">
@@ -70,34 +87,52 @@ const MissingRow = ({
         </span>
       </span>
 
-      {onRequest === undefined && !hasOverview ? null : (
-        <span className="ms-auto flex shrink-0 items-center">
-          {onRequest === undefined ? null : (
-            <Button
-              variant="confirm"
-              size="md"
-              {...(hasOverview ? { joins: 'next' as const } : {})}
-              onClick={onRequest}
+      {asks === null && onTheWay === null && !hasOverview ? null : (
+        <span className="ms-auto flex shrink-0 items-center gap-2">
+          {onTheWay === null || asks !== null ? null : (
+            <Badge
+              size="sm"
+              tone={
+                onTheWay === 'downloading'
+                  ? STATUS_LOOK.working.tone
+                  : onTheWay === 'awaitingApproval'
+                    ? STATUS_LOOK.attention.tone
+                    : STATUS_LOOK.queued.tone
+              }
             >
-              {say('common.request')}
-            </Button>
+              {nameEpisodeOnTheWay(onTheWay)}
+            </Badge>
           )}
 
-          {!hasOverview ? null : (
-            <Button
-              variant="secondary"
-              size="md"
-              isIconOnly
-              {...(onRequest === undefined ? {} : { joins: 'previous' as const })}
-              className={onRequest === undefined ? '' : 'border-s-0'}
-              label={say('common.aboutTitle', { title: title ?? named })}
-              onClick={() => {
-                setIsReading(true);
-              }}
-            >
-              <Icon of={InfoIcon} size={16} />
-            </Button>
-          )}
+          <span className="flex items-center">
+            {asks === null ? null : (
+              <Button
+                variant="confirm"
+                size="md"
+                isLoading={asks.isLoading}
+                {...(hasOverview ? { joins: 'next' as const } : {})}
+                onClick={asks.onPress}
+              >
+                {asks.label}
+              </Button>
+            )}
+
+            {!hasOverview ? null : (
+              <Button
+                variant="secondary"
+                size="md"
+                isIconOnly
+                {...(asks === null ? {} : { joins: 'previous' as const })}
+                className={asks === null ? '' : 'border-s-0'}
+                label={say('common.aboutTitle', { title: title ?? named })}
+                onClick={() => {
+                  setIsReading(true);
+                }}
+              >
+                <Icon of={InfoIcon} size={16} />
+              </Button>
+            )}
+          </span>
         </span>
       )}
 
@@ -115,6 +150,9 @@ const MissingRow = ({
         genres={genres}
         onOpenPerson={onOpenPerson}
         onRequest={onRequest}
+        onTheWay={onTheWay}
+        onJoin={onJoin}
+        isJoining={isJoining}
         onClose={() => {
           setIsReading(false);
         }}
