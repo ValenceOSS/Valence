@@ -2026,6 +2026,23 @@ describe('createRequestWorker', () => {
         });
       });
 
+      it('leaves out the videos of episodes already on their way in another download', async () => {
+        const { worker, items } = aShowWorker(
+          [
+            episode(1, { state: 'downloading', downloadId: 'another-download' }),
+            chosen(2),
+            episode(3, { state: 'available' }),
+          ],
+          'public',
+        );
+
+        expect(await worker.judgeFiles(download, [1, 2, 3].map(video))).toEqual({
+          refusal: null,
+          skipping: [video(1), video(3)],
+        });
+        expect(await items.find('episode-1')).toMatchObject({ downloadId: 'another-download' });
+      });
+
       it('lets an episode its files lack wait for its air date again where it has not aired', async () => {
         const { worker, items } = aShowWorker(
           [

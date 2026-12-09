@@ -43,8 +43,9 @@ const searchable = (names: readonly (string | null | undefined)[]): string[] => 
  * cour is one — since finished anime is mostly released in batches, and its episodes are asked for
  * one at a time only where no batch is found. Any other episode is asked for by the cour's name and
  * its place in the cour, by the show's name and its number counted from the first, each with and
- * without the padding fansub releases use, and by the catalogue's season and episode. Specials are
- * asked for by the catalogue's numbering alone.
+ * without the padding fansub releases use, and by the catalogue's season and episode; the one
+ * episode wanted of a finished cour falls back on its batch where it is not found alone, since a
+ * batch may be all there is of it. Specials are asked for by the catalogue's numbering alone.
  *
  * @param request - What was asked for, with its cours and catalogue ids.
  * @param anime - Its cours and numbers.
@@ -131,7 +132,7 @@ const planAnimeSearches = (
       .filter((item) => placeOf(item)?.cour === number)
       .every((item) => item.airDate !== null && item.airDate <= today);
 
-    if (!hasAired || inCour.length <= 1) {
+    if (!hasAired) {
       return episodes;
     }
 
@@ -139,24 +140,27 @@ const planAnimeSearches = (
       search: { query: courName, mode: 'search' },
       itemIds: inCour.map((item) => item.id),
       queries: named,
-      fallback: episodes,
     };
+    const bySeason: PlannedSearch[] =
+      cour?.season === null || cour?.season === undefined
+        ? []
+        : [
+            {
+              search: { query: main, mode: 'tv', season: cour.season, ...ids },
+              itemIds: whole.itemIds,
+              queries: shown,
+            },
+          ];
 
-    return cour?.season === null || cour?.season === undefined
-      ? [whole]
-      : [
-          {
-            ...whole,
-            fallback: [
-              {
-                search: { query: main, mode: 'tv', season: cour.season, ...ids },
-                itemIds: whole.itemIds,
-                queries: shown,
-              },
-              ...episodes,
-            ],
-          },
-        ];
+    if (inCour.length > 1) {
+      return [{ ...whole, fallback: [...bySeason, ...episodes] }];
+    }
+
+    const last = episodes.at(-1);
+
+    return last === undefined
+      ? []
+      : [...episodes.slice(0, -1), { ...last, fallback: [whole, ...bySeason] }];
   });
 };
 
