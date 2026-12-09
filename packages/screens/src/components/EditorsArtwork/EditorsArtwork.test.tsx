@@ -2,6 +2,7 @@ import { screen, waitFor } from '@testing-library/react';
 import { renderWithAnswers } from '@ValenceScreens/testing/renderWithAnswers';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { EditorsPlaylist } from '@ValenceContracts/schemas/MusicEditors';
+import { catalogueArtistPictureUrl } from '@ValenceClient/music/catalogueArtistPictureUrl';
 import { EditorsArtwork } from './EditorsArtwork';
 
 const PLAYLIST: EditorsPlaylist = {
@@ -29,7 +30,7 @@ describe('EditorsArtwork', () => {
 
     expect(screen.getAllByText('Christmas Hits').length).toBeGreaterThan(0);
     await waitFor(() => {
-      expect(container.innerHTML).toContain('Mariah%20Carey');
+      expect(container.innerHTML).toContain(catalogueArtistPictureUrl('Mariah Carey'));
     });
   });
 

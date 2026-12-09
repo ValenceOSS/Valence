@@ -302,17 +302,19 @@ const MusicHome = () => {
 
   return (
     <div className="flex flex-col gap-10 pb-12">
-      <div className="flex flex-col">
-        <MusicFeature slides={slides} onAsk={ask} corner={customise('overlay')} />
-      </div>
+      {slides.length === 0 ? (
+        <div className={`-mb-6 flex justify-end pt-6 ${MUSIC_LANES.page}`}>
+          {customise('ghost')}
+        </div>
+      ) : (
+        <div className="flex flex-col">
+          <MusicFeature slides={slides} onAsk={ask} corner={customise('overlay')} />
+        </div>
+      )}
 
       {shown.map((section) => (
         <Fragment key={section}>{sections[section]}</Fragment>
       ))}
-
-      {slides.length === 0 ? (
-        <div className={`flex justify-center ${MUSIC_LANES.page}`}>{customise('ghost')}</div>
-      ) : null}
 
       <CustomiseMusicHome
         isOpen={isCustomising}
