@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { CustomWait } from './CustomWait';
@@ -79,6 +79,16 @@ describe('CustomWait', () => {
 
     expect(onCommit).not.toHaveBeenCalled();
     expect(screen.getByText('Enter a whole number from 1 to 2160.')).toBeInTheDocument();
+  });
+
+  it('keeps nothing when Enter only finishes what an input method was composing', async () => {
+    const actor = userEvent.setup();
+    const { onCommit, field } = drawn(null);
+
+    await actor.type(field, '36');
+    fireEvent.keyDown(field, { key: 'Enter', isComposing: true });
+
+    expect(onCommit).not.toHaveBeenCalled();
   });
 
   it('keeps nothing where the wait is what it already was', async () => {

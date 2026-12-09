@@ -374,6 +374,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
           choices={shown.choices}
           value={values.giveUpRules[rule]}
           most={shown.most}
+          {...(defaults === null ? {} : { leadWait: defaults[rule] })}
           lead={{
             id: FOLLOWS_THE_DEFAULT,
             label:

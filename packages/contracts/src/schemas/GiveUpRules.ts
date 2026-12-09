@@ -17,6 +17,8 @@ type GiveUpRules = z.infer<typeof GiveUpRulesSchema>;
 
 const ClientGiveUpRulesSchema = GiveUpRulesSchema.partial();
 
+const ClientGiveUpRulesDraftSchema = ClientGiveUpRulesSchema.strict();
+
 type ClientGiveUpRules = z.infer<typeof ClientGiveUpRulesSchema>;
 
 const GIVE_UP_DEFAULTS: GiveUpRules = {
@@ -28,4 +30,10 @@ const GIVE_UP_DEFAULTS: GiveUpRules = {
 
 export type { ClientGiveUpRules, GiveUpRules };
 
-export { ClientGiveUpRulesSchema, GIVE_UP_DEFAULTS, GIVE_UP_MOST, GiveUpRulesSchema };
+export {
+  ClientGiveUpRulesDraftSchema,
+  ClientGiveUpRulesSchema,
+  GIVE_UP_DEFAULTS,
+  GIVE_UP_MOST,
+  GiveUpRulesSchema,
+};

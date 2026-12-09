@@ -6,6 +6,7 @@ type WaitChoiceProps = {
   value: number | null | undefined;
   most: number;
   lead?: MenuOption;
+  leadWait?: number | null;
   onChange: (next: number | null | undefined) => void;
 };
 

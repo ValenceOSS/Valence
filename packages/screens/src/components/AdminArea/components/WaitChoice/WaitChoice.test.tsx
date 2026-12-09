@@ -11,7 +11,7 @@ const CHOICES = [
 /**
  * Draws the choice waiting the given number of hours.
  */
-const drawn = (value: number | null | undefined, withLead = false) => {
+const drawn = (value: number | null | undefined, withLead = false, leadWait?: number) => {
   const onChange = vi.fn();
 
   const { rerender } = render(
@@ -21,6 +21,7 @@ const drawn = (value: number | null | undefined, withLead = false) => {
       value={value}
       most={129_600}
       {...(withLead ? { lead: { id: 'default', label: 'Default (a week)' } } : {})}
+      {...(leadWait === undefined ? {} : { leadWait })}
       onChange={onChange}
     />,
   );
@@ -118,6 +119,35 @@ describe('WaitChoice', () => {
     showing(2880);
 
     expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('2');
+  });
+
+  it('applies the unit chosen to the number typed, staying a field while it is chosen', async () => {
+    const actor = userEvent.setup();
+    const { onChange, menu } = drawn(360);
+
+    await actor.click(menu());
+    await actor.click(await screen.findByRole('menuitemradio', { name: /Custom/ }));
+
+    const field = screen.getByRole('textbox', { name: 'Too slow' });
+
+    await actor.clear(field);
+    await actor.type(field, '3');
+    await actor.click(screen.getByRole('button', { name: /Unit/ }));
+    await actor.click(await screen.findByRole('menuitemradio', { name: 'Days' }));
+
+    expect(onChange).toHaveBeenLastCalledWith(4320);
+    expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('3');
+  });
+
+  it('starts a wait of its own from the wait the lead choice stands for', async () => {
+    const actor = userEvent.setup();
+    const { menu } = drawn(undefined, true, 720);
+
+    await actor.click(menu());
+    await actor.click(await screen.findByRole('menuitemradio', { name: /Custom/ }));
+
+    expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('12');
+    expect(screen.getByRole('button', { name: /Unit/ })).toHaveTextContent('hours');
   });
 
   it('puts a lead choice first, standing for no wait of its own', async () => {
