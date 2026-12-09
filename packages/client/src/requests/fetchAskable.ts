@@ -161,12 +161,19 @@ const searchAskable = (query: string, kind: MediaRequestKind): Promise<Catalogue
  *
  * @param kind - What kind of title it is.
  * @param id - The id it was listed under.
+ * @param signal - What stops the request once its page is left.
  * @returns The title.
  */
-const fetchAskable = (kind: MediaRequestKind, id: string): Promise<CatalogueTitleDetail> =>
+const fetchAskable = (
+  kind: MediaRequestKind,
+  id: string,
+  signal: AbortSignal | null = null,
+): Promise<CatalogueTitleDetail> =>
   readFromServer(
     `/api/requests/catalogue/title/${kind}/${encodeURIComponent(id)}`,
     CatalogueTitleDetailSchema,
+    {},
+    signal,
   );
 
 /**

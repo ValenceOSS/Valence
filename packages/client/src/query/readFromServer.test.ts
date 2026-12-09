@@ -40,6 +40,22 @@ describe('readFromServer', () => {
     expect(artworkAddresses.of('malformed', 'poster', 0)).toBeUndefined();
   });
 
+  it('hands the request what stops it, so leaving a page stops what it asked for', async () => {
+    const leaving = new AbortController();
+
+    fetchMock.mockImplementation((_input, init) =>
+      init?.signal?.aborted === true
+        ? Promise.reject(new DOMException('left', 'AbortError'))
+        : Promise.resolve(said({ profiles: [] })),
+    );
+    leaving.abort();
+
+    await expect(readFromServer('/api/profiles', Schema, {}, leaving.signal)).rejects.toThrow(
+      'left',
+    );
+    expect(fetchMock.mock.calls[0]?.[1]?.signal).toBe(leaving.signal);
+  });
+
   it('answers with what the server said, parsed', async () => {
     fetchMock.mockResolvedValue(said({ profiles: ['Marques'] }));
 

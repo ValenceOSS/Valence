@@ -2,7 +2,7 @@ import { createElement as mockCreateElement } from 'react';
 import { Image as mockNativeImage } from 'react-native';
 import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
 import { heldCookies } from '@ValenceMobile/platform/heldCookies';
-import { act, fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { theDrawnRoot } from '@ValenceMobile/testing/theDrawnRoot';
 import { ARemotePicture } from './ARemotePicture';
 
@@ -189,6 +189,53 @@ describe('ARemotePicture', () => {
     );
 
     expect(drawn.getByLabelText('Arrival')).toBeTruthy();
+  });
+
+  it('holds its place while the server is still finding a picture from another site', async () => {
+    const asked = jest.fn(() => Promise.resolve(new Response(null, { status: 202 })));
+    const uri = 'http://one.local/api/music/catalogue/covers/a?title=A&artist=B';
+
+    jest.spyOn(globalThis, 'fetch').mockImplementation(asked);
+
+    await render(<ARemotePicture uri={uri} style={{ height: 90 }} />);
+
+    await waitFor(() => {
+      expect(asked).toHaveBeenCalledWith(
+        uri,
+        expect.objectContaining({ headers: { prefer: 'respond-async, return=minimal' } }),
+      );
+    });
+    expect(theDrawnRoot().type).toBe('View');
+    expect(mockDrawnImage).not.toHaveBeenCalled();
+  });
+
+  it('draws a picture from another site once the server says it is ready', async () => {
+    const uri = 'http://one.local/api/music/catalogue/covers/b?title=A&artist=B';
+
+    jest
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(() => Promise.resolve(new Response(null, { status: 204 })));
+
+    await render(<ARemotePicture uri={uri} style={{ height: 90 }} />);
+
+    await waitFor(() => {
+      expect(thePicture()).toHaveProp('source', { uri });
+    });
+  });
+
+  it('says so where the server finds no picture on another site', async () => {
+    const onMissing = jest.fn();
+    const uri = 'http://one.local/api/music/catalogue/covers/c?title=A&artist=B';
+
+    jest
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(() => Promise.resolve(new Response(null, { status: 404 })));
+
+    await render(<ARemotePicture uri={uri} style={{ height: 90 }} onMissing={onMissing} />);
+
+    await waitFor(() => {
+      expect(onMissing).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('sets a display name so devtools can identify it', () => {

@@ -25,7 +25,7 @@ describe('useEpisodesOnTheWay', () => {
     await waitFor(() => {
       expect(result.current.episodes).toEqual([{ season: 1, episode: 2, state: 'requested' }]);
     });
-    expect(fetchAskable).toHaveBeenCalledWith('series', '95396');
+    expect(fetchAskable).toHaveBeenCalledWith('series', '95396', expect.any(AbortSignal));
     expect(result.current.standing).not.toBeNull();
     expect(result.current.isRead).toBe(true);
   });

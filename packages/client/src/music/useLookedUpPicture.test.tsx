@@ -26,6 +26,25 @@ describe('useLookedUpPicture', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it('asks after a looked-up picture at a whole address, as the phone and television give it', async () => {
+    const fetchMock = vi.fn(() => Promise.resolve(new Response(null, { status: 202 })));
+    const src = 'https://valence.test/api/music/catalogue/covers/a?title=A&artist=B';
+
+    vi.stubGlobal('fetch', fetchMock);
+
+    const { result } = renderHook(() => useLookedUpPicture(src, { isPictureWanted: false }), {
+      wrapper,
+    });
+
+    expect(result.current).toEqual({ src: null, isLooking: true });
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith(
+        src,
+        expect.objectContaining({ headers: { prefer: 'respond-async, return=minimal' } }),
+      );
+    });
+  });
+
   it('draws a looked-up picture only once the server says it is ready', async () => {
     const src = '/api/music/catalogue/artists/picture?name=Drake';
 
@@ -58,4 +77,33 @@ describe('useLookedUpPicture', () => {
       expect(result.current).toEqual({ src: null, isLooking: false });
     });
   });
+
+  it('gives up after forty asks the server is still looking, says so, and stops spinning', async () => {
+    const src = '/api/music/catalogue/covers/a?title=A&artist=B';
+    const client = new QueryClient();
+    const onGivenUp = vi.fn();
+
+    for (let ask = 0; ask < 39; ask += 1) {
+      client.setQueryData(['lookedUpPicture', src], 'looking');
+    }
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(new Response(null, { status: 202 }))),
+    );
+
+    const { result } = renderHook(() => useLookedUpPicture(src, { onGivenUp }), {
+      wrapper: ({ children }: { children: ReactNode }) => (
+        <QueryClientProvider client={client}>{children}</QueryClientProvider>
+      ),
+    });
+
+    await waitFor(
+      () => {
+        expect(result.current).toEqual({ src: null, isLooking: false });
+      },
+      { timeout: 5000 },
+    );
+    expect(onGivenUp).toHaveBeenCalledTimes(1);
+  }, 10_000);
 });

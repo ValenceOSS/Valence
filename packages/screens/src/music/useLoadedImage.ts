@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
+import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
 
 /**
  * Tries a picture that may not be there, and gives its address back once it has loaded.
  *
- * @param src - The picture to try, or nothing.
+ * @param asked - The picture to try, or nothing; one the server is still finding is tried once it
+ *   has.
  * @returns The address once the picture has loaded, or null until then and where it never does.
  */
-const useLoadedImage = (src: string | null): string | null => {
+const useLoadedImage = (asked: string | null): string | null => {
+  const { src } = useLookedUpPicture(asked);
   const [loaded, setLoaded] = useState<string | null>(null);
 
   useEffect(() => {

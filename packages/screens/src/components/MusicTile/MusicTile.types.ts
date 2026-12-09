@@ -12,6 +12,7 @@ type MusicTileProps = {
   onRequest?: () => void;
   isPlaying?: boolean;
   onPointingAt?: () => void;
+  onPointingAway?: () => void;
   menu?: ActionMenuGroup[];
   shape?: 'square' | 'round';
   badge?: string;
