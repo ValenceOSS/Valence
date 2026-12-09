@@ -432,8 +432,10 @@ const ValenceShell = () => {
             : {})}
           {...(may('requests.ask') && requestableKinds.has('series')
             ? {
-                onRequestMore: (tmdbId: number) => {
-                  go({ asking: `series:${tmdbId.toString()}:more` });
+                onRequestMore: (tmdbId: number, season?: number) => {
+                  go({
+                    asking: `series:${tmdbId.toString()}:more${season === undefined ? '' : `:${season.toString()}`}`,
+                  });
                 },
               }
             : {})}

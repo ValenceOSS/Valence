@@ -1117,6 +1117,18 @@ const realtime = createRealtimeRegistry({
   windowMs: REALTIME_WINDOW_MS,
 });
 
+const requestsHeard = new Set<() => void>();
+
+/**
+ * Says the requests have changed: the app reads them again before telling every open client, so a
+ * page that reads them as soon as it is told sees how they stand now.
+ */
+const sayRequestsChanged = (): void => {
+  for (const listener of requestsHeard) {
+    listener();
+  }
+};
+
 const logScope = createLogScope();
 
 /**
@@ -5466,7 +5478,7 @@ const tellRequestsTheyLeft = async (departed: readonly Departure[]): Promise<voi
     }
   }
 
-  realtime.publish('requests', { changed: true }, { kind: 'everyone' });
+  sayRequestsChanged();
 };
 
 const toldElsewhere = new Map<string, Set<string>>();
@@ -5565,7 +5577,7 @@ const tellOfArrival = async (
 ): Promise<void> => {
   const { requestedBy } = filed;
 
-  realtime.publish('requests', { changed: true }, { kind: 'everyone' });
+  sayRequestsChanged();
 
   if (!isAllHere(filed)) {
     log.info('requests', `${filed.title} is partly in the library, and more of it is on its way`);
@@ -6642,6 +6654,11 @@ const app = createApp({
   }),
   configuredOrigins: [...new Set([...env.TRUSTED_ORIGINS, new URL(env.BETTER_AUTH_URL).origin])],
   realtime,
+  requestsHeard: {
+    listen: (listener) => {
+      requestsHeard.add(listener);
+    },
+  },
   logs: logStore,
   log,
   jobHistory,
@@ -7698,7 +7715,7 @@ if (requestsClient !== null) {
       realtime.publish('downloads', queue, { kind: 'everyone' });
     },
     onEvent: async (event) => {
-      realtime.publish('requests', { changed: true }, { kind: 'everyone' });
+      sayRequestsChanged();
 
       switch (event.kind) {
         case 'started': {

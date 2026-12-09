@@ -15,7 +15,7 @@ type AKindOfPage =
   | { kind: 'series'; seriesId: string }
   | { kind: 'person'; personId: number }
   | { kind: 'collection'; collectionId: string }
-  | { kind: 'asking'; about: MediaRequestKind; id: string; isMore?: boolean }
+  | { kind: 'asking'; about: MediaRequestKind; id: string; isMore?: boolean; season?: number }
   | { kind: 'browsing'; browsing: CatalogueBrowse | CatalogueSearch; title: string }
   | { kind: 'calendar' }
   | { kind: 'downloads' }

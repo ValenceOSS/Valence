@@ -24,6 +24,7 @@ const aCatalogueTitleDetail = (
   label: null,
   albumFacts: null,
   trailerKey: null,
+  episodesOnTheWay: [],
   ...overrides,
 });
 

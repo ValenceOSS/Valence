@@ -68,6 +68,7 @@ const aTitle = (overrides: Partial<CatalogueTitleDetail> = {}): CatalogueTitleDe
   albums: [],
   authors: [],
   trailerKey: null,
+  episodesOnTheWay: [],
   tracks: [],
   label: null,
   albumFacts: null,

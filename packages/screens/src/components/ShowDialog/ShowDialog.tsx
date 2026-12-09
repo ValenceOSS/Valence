@@ -63,6 +63,14 @@ import { Server as ServerDuotoneIcon } from '@keyline-icons/react/duotone';
 import type { ShowCopy } from '@ValenceScreens/library/useShowCopies';
 import { useHeldWhileLeaving } from '@ValenceClient/shell/useHeldWhileLeaving';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { episodeOnTheWayOf } from '@ValenceClient/requests/episodeOnTheWayOf';
+import { useEpisodesOnTheWay } from '@ValenceClient/requests/useEpisodesOnTheWay';
+import { useJoinTheRequest } from '@ValenceClient/requests/useJoinTheRequest';
+import { hasEpisodesToAskFor } from '@ValenceClient/library/hasEpisodesToAskFor';
+import { isWholeSeasonToAskFor } from '@ValenceClient/library/isWholeSeasonToAskFor';
+import { mayJoinTheRequest } from '@ValenceClient/requests/mayJoinTheRequest';
+import { useMe } from '@ValenceClient/requests/useMe';
+import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { MediaPreview } from '@ValenceScreens/components/MediaPreview/MediaPreview';
 import { scrollToTopOf } from '@ValenceScreens/navigation/scrollToTopOf';
 import { RatingPanel } from '@ValenceScreens/components/RatingPanel/RatingPanel';
@@ -160,6 +168,29 @@ const ShowDialog = ({
   const cache = useQueryClient();
   const detail = useHeldWhileLeaving(asked.data ?? null, show !== null);
   const isLoading = show !== null && asked.isPending;
+  const {
+    episodes: onTheWay,
+    standing: requestStanding,
+    isRead: isOnTheWayRead,
+  } = useEpisodesOnTheWay(onRequestMore === undefined ? null : (detail?.tmdbId ?? null));
+  const me = useMe();
+  const { isJoining, join: joinTheRequest } = useJoinTheRequest();
+  const mayJoin = requestStanding !== null && mayJoinTheRequest(requestStanding, me);
+
+  const join = () => {
+    const requestId = requestStanding?.requestId ?? null;
+
+    if (requestId === null || show === null) {
+      return;
+    }
+
+    void joinTheRequest(requestId).then((failure) => {
+      tellOutcome(
+        say('screens.showDialog.addedYouToTheRequestFor', { title: show.title }),
+        failure,
+      );
+    });
+  };
   const trailer = (detail?.extras ?? []).find((one) => one.extraKind === 'trailer') ?? null;
   const trailerKey = trailer === null ? (detail?.trailerKey ?? null) : null;
   const hasTrailer = trailer !== null || trailerKey !== null;
@@ -282,6 +313,15 @@ const ShowDialog = ({
   const { showing } = laidOut;
   const inOrder = laidOut.rows;
   const shownEpisodes = inOrder.flatMap(({ episode }) => (episode === null ? [] : [episode]));
+  const seasonShown = showing;
+  const tmdbIdShown = detail?.tmdbId ?? null;
+  const isAnyUnasked = hasEpisodesToAskFor(inOrder, onTheWay, seasonShown);
+  const askForTheRest =
+    onRequestMore === undefined || tmdbIdShown === null || !isOnTheWayRead || !isAnyUnasked
+      ? null
+      : () => {
+          onRequestMore(tmdbIdShown, seasonShown ?? undefined);
+        };
   const isSeasonWatched =
     shownEpisodes.length > 0 && shownEpisodes.every((episode) => isFinished?.(episode.id) === true);
 
@@ -687,41 +727,57 @@ const ShowDialog = ({
               <header className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className={RAIL.title}>{say('common.episodes')}</h3>
 
-                {(onMarkWatched === undefined || shownEpisodes.length === 0) &&
-                chooseFrom.length < 2 ? null : (
-                  <span className={JOINED_LOOKS.track}>
-                    {onMarkWatched === undefined || shownEpisodes.length === 0 ? null : (
-                      <Button
-                        variant="bare"
-                        size="none"
-                        className={cn(JOINED_LOOKS.segment, 'inline-flex items-center')}
-                        onClick={() => {
-                          onMarkWatched(shownEpisodes, !isSeasonWatched);
-                        }}
-                      >
-                        <Icon
-                          of={isSeasonWatched ? CircleCheckFilledIcon : CircleCheckIcon}
-                          size={15}
-                        />
-                        {isSeasonWatched
-                          ? chooseFrom.length < 2
-                            ? say('screens.showDialog.markAllUnwatched')
-                            : say('common.markSeasonUnwatched')
-                          : chooseFrom.length < 2
-                            ? say('screens.showDialog.markAllWatched')
-                            : say('common.markSeasonWatched')}
-                      </Button>
-                    )}
+                <span className="flex flex-wrap items-center gap-2">
+                  {!mayJoin || onTheWay.length === 0 ? null : (
+                    <Button variant="secondary" size="md" isLoading={isJoining} onClick={join}>
+                      {say('common.iWantThisToo')}
+                    </Button>
+                  )}
 
-                    {chooseFrom.length < 2 ? null : (
-                      <SeasonPicker
-                        seasons={chooseFrom}
-                        value={showing}
-                        onChange={setChosenSeason}
-                      />
-                    )}
-                  </span>
-                )}
+                  {askForTheRest === null ? null : (
+                    <Button variant="confirm" size="md" onClick={askForTheRest}>
+                      {isWholeSeasonToAskFor(inOrder, onTheWay, seasonShown)
+                        ? say('screens.missingEpisodeDialog.requestSeason')
+                        : say('screens.showDialog.requestTheRest')}
+                    </Button>
+                  )}
+
+                  {(onMarkWatched === undefined || shownEpisodes.length === 0) &&
+                  chooseFrom.length < 2 ? null : (
+                    <span className={JOINED_LOOKS.track}>
+                      {onMarkWatched === undefined || shownEpisodes.length === 0 ? null : (
+                        <Button
+                          variant="bare"
+                          size="none"
+                          className={cn(JOINED_LOOKS.segment, 'inline-flex items-center')}
+                          onClick={() => {
+                            onMarkWatched(shownEpisodes, !isSeasonWatched);
+                          }}
+                        >
+                          <Icon
+                            of={isSeasonWatched ? CircleCheckFilledIcon : CircleCheckIcon}
+                            size={15}
+                          />
+                          {isSeasonWatched
+                            ? chooseFrom.length < 2
+                              ? say('screens.showDialog.markAllUnwatched')
+                              : say('common.markSeasonUnwatched')
+                            : chooseFrom.length < 2
+                              ? say('screens.showDialog.markAllWatched')
+                              : say('common.markSeasonWatched')}
+                        </Button>
+                      )}
+
+                      {chooseFrom.length < 2 ? null : (
+                        <SeasonPicker
+                          seasons={chooseFrom}
+                          value={showing}
+                          onChange={setChosenSeason}
+                        />
+                      )}
+                    </span>
+                  )}
+                </span>
               </header>
 
               {show !== null && asked.isError ? (
@@ -751,7 +807,8 @@ const ShowDialog = ({
                     episode === null ? (
                       <MissingRow
                         showTitle={shown.title}
-                        seasonNumber={chosenSeason ?? laidOut.choices[0]?.seasonNumber ?? null}
+                        onTheWay={episodeOnTheWayOf(onTheWay, seasonShown, at)}
+                        seasonNumber={seasonShown}
                         logoMediaId={lettered?.id ?? null}
                         castMediaId={shownEpisodes[0]?.id ?? shown.coverMediaId}
                         genres={shown.genres ?? []}
@@ -769,7 +826,7 @@ const ShowDialog = ({
                           ? {}
                           : {
                               onRequest: () => {
-                                onRequestMore(detail.tmdbId ?? 0);
+                                onRequestMore(detail.tmdbId ?? 0, seasonShown ?? undefined);
                               },
                             })}
                       />

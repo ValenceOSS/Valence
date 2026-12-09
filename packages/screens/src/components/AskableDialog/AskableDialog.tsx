@@ -177,7 +177,9 @@ const AskableDialog = ({
     refetchInterval: (query) =>
       query.state.data?.standing.status === 'requested' ? FOLLOWED_EVERY_MS : false,
   });
-  const [seasons, setSeasons] = useState<number[] | null>(null);
+  const [seasons, setSeasons] = useState<number[] | null>(
+    named?.season === undefined ? null : [named.season],
+  );
   const [followsNew, setFollowsNew] = useState(true);
   const [adding, setAdding] = useState<number[] | null>([]);
   const [addsFollowing, setAddsFollowing] = useState(false);

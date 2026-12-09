@@ -775,6 +775,21 @@
     "context": "Asked before hiding a film, book or other single title. Hidden is the name of the section on the profile page."
   },
   {
+    "handler": "client.library.describeMissingEpisode.downloadingAirs",
+    "text": "Downloading · {airs}",
+    "context": "What an episode a library is missing says beneath its name while it downloads, because somebody asked for it. {airs} is when it aired or airs, such as Aired 10 Oct 2024."
+  },
+  {
+    "handler": "client.library.describeMissingEpisode.requestedAirs",
+    "text": "Requested · {airs}",
+    "context": "What an episode a library is missing says beneath its name once somebody has asked for it and it is being looked for. {airs} is when it aired or airs, such as Aired 10 Oct 2024."
+  },
+  {
+    "handler": "client.library.describeMissingEpisode.waitingForApprovalAirs",
+    "text": "Waiting for approval · {airs}",
+    "context": "What an episode a library is missing says beneath its name once somebody has asked for it and the request is waiting for an administrator to approve it. {airs} is when it aired or airs, such as Aired 10 Oct 2024."
+  },
+  {
     "handler": "client.library.describeRange.dolbyVision",
     "text": "Dolby Vision",
     "context": "Shown in the library (from `describeRange`)."
@@ -34814,6 +34829,11 @@
     "context": "Shown in the media preview."
   },
   {
+    "handler": "screens.missingEpisodeDialog.requestSeason",
+    "text": "Request season",
+    "context": "The button on the page about an episode a show is missing, which opens the show's request page to ask for that episode's season."
+  },
+  {
     "handler": "screens.missingSongDialog.lookingForItsAlbum",
     "text": "Αναζήτηση του άλμπουμ του",
     "context": "Read out while the dialog that finds a missing song's album is searching the catalogue."
@@ -39689,6 +39709,11 @@
     "context": "The detail in the sharing (from `describeShareEnding`)."
   },
   {
+    "handler": "screens.showDialog.addedYouToTheRequestFor",
+    "text": "Added you to the request for {title}",
+    "context": "Shown once somebody presses I want this too on an episode a show is missing, which adds them to the request somebody else made for the show. {title} is the show."
+  },
+  {
     "handler": "screens.showDialog.chooseEpisodes.chooseEpisodesOfTitle",
     "text": "Επίλεξε επεισόδια του {title}",
     "context": "The label of a dialog in the choose episodes in the show dialog. {title} is filled in by the app."
@@ -39737,6 +39762,11 @@
     "handler": "screens.showDialog.readingTheEpisodes",
     "text": "Φόρτωση επεισοδίων",
     "context": "The label of a button in the show dialog."
+  },
+  {
+    "handler": "screens.showDialog.requestTheRest",
+    "text": "Request the rest",
+    "context": "The button above a show's episodes that asks for the episodes of the season shown that no library has and nobody has asked for yet."
   },
   {
     "handler": "screens.showDialog.resumeStartSeconds",

@@ -262,6 +262,39 @@ describe('AnAskable', () => {
     );
   });
 
+  it('asks for the one season it was opened for, of a programme the library holds some of', async () => {
+    const standing: CatalogueStanding = {
+      status: 'library',
+      mediaId: 'm-1',
+      requestId: null,
+      requestState: null,
+    };
+
+    answering({
+      standing,
+      detail: aCatalogueTitleDetail({ standing, kind: 'series', id: '438631' }),
+    });
+
+    const drawn = await render(
+      around(
+        <AnAskable
+          kind="series"
+          id="438631"
+          isMore
+          season={2}
+          onOpen={jest.fn()}
+          onBack={jest.fn()}
+        />,
+      ),
+    );
+
+    await userEvent.press(await drawn.findByRole('button', { name: 'Request' }));
+
+    expect(askForMedia).toHaveBeenCalledWith(
+      expect.objectContaining({ kind: 'series', tmdbId: 438631, seasons: [2] }),
+    );
+  });
+
   it('names who asked for somebody else’s request, and wants it too', async () => {
     answering({
       standing: {

@@ -410,8 +410,14 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     open({ kind: 'show', libraryId, showId });
   };
 
-  const requestMore = (tmdbId: number) => {
-    open({ kind: 'asking', about: 'series', id: tmdbId.toString(), isMore: true });
+  const requestMore = (tmdbId: number, season?: number) => {
+    open({
+      kind: 'asking',
+      about: 'series',
+      id: tmdbId.toString(),
+      isMore: true,
+      ...(season === undefined ? {} : { season }),
+    });
   };
 
   const choose = (mediaId: string, startSeconds: number) => {

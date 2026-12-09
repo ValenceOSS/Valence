@@ -11,7 +11,7 @@ import type { OpenLibraryDescription } from '@ValenceServer/requests/openLibrary
 import type { AppleAlbumDetail } from '@ValenceServer/music/web/describeAppleAlbum';
 import type { CatalogueDescription } from '@ValenceServer/library/MetadataProvider';
 
-type UnstoodDetail = Omit<CatalogueTitleDetail, 'standing'>;
+type UnstoodDetail = Omit<CatalogueTitleDetail, 'standing' | 'episodesOnTheWay'>;
 
 type DescriptionSources = {
   describeTitle: (tmdbId: string, kind: 'tv' | 'movie') => Promise<CatalogueDescription | null>;

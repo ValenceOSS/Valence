@@ -5,6 +5,7 @@ type AnAskableProps = {
   kind: MediaRequestKind;
   id: string;
   isMore?: boolean;
+  season?: number;
   onOpen: (kind: CatalogueBrowseKind, mediaId: string) => void;
   onAskAbout?: (kind: MediaRequestKind, id: string) => void;
   onPlay?: (mediaId: string) => void;

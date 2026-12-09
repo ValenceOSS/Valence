@@ -3,7 +3,9 @@ import {
   Download,
   ListVideo,
   MoreHorizontal,
+  Plus,
   Share,
+  UserPlus,
 } from '@keyline-icons/react-native';
 import {
   CircleCheck as CircleCheckFilled,
@@ -17,9 +19,15 @@ import { isWatchedThrough } from '@ValenceClient/library/isWatchedThrough';
 import { markWatchedInPlace } from '@ValenceClient/playback/markWatchedInPlace';
 import { startTransition, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Linking, StyleSheet, View } from 'react-native';
+import { Alert, Linking, StyleSheet, View } from 'react-native';
 import { describeAirDate } from '@ValenceCore/functions/describeAirDate';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { useEpisodesOnTheWay } from '@ValenceClient/requests/useEpisodesOnTheWay';
+import { useJoinTheRequest } from '@ValenceClient/requests/useJoinTheRequest';
+import { mayJoinTheRequest } from '@ValenceClient/requests/mayJoinTheRequest';
+import { useMe } from '@ValenceClient/requests/useMe';
+import { hasEpisodesToAskFor } from '@ValenceClient/library/hasEpisodesToAskFor';
+import { isWholeSeasonToAskFor } from '@ValenceClient/library/isWholeSeasonToAskFor';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { byMediaId } from '@ValenceClient/playback/watchProgress';
 import { resumeFor } from '@ValenceClient/playback/resumeFor';
@@ -152,6 +160,15 @@ const AShow = ({
   const mayShare = may('sharing.link');
   const kinds = useRequestableKinds();
   const mayAskForProgrammes = may('requests.ask') && kinds.has('series');
+  const me = useMe();
+  const { isJoining, join } = useJoinTheRequest();
+  const {
+    episodes: onTheWay,
+    standing: requestStanding,
+    isRead: isOnTheWayRead,
+  } = useEpisodesOnTheWay(
+    onRequestMore === undefined || !mayAskForProgrammes ? null : (asking.data?.tmdbId ?? null),
+  );
   const watching = useWatchingProfile();
   const hiding = useHidden(watching);
   const [chosen, setChosen] = useState<number | null | undefined>(undefined);
@@ -549,6 +566,53 @@ const AShow = ({
               ) : null}
             </View>
 
+            {onRequestMore === undefined ||
+            !mayAskForProgrammes ||
+            tmdbId === null ||
+            !isOnTheWayRead ||
+            !hasEpisodesToAskFor(laid.rows, onTheWay, laid.showing) ? null : (
+              <AWideButton
+                icon={Plus}
+                says={
+                  isWholeSeasonToAskFor(laid.rows, onTheWay, laid.showing)
+                    ? say('screens.missingEpisodeDialog.requestSeason')
+                    : say('screens.showDialog.requestTheRest')
+                }
+                label={
+                  isWholeSeasonToAskFor(laid.rows, onTheWay, laid.showing)
+                    ? say('screens.missingEpisodeDialog.requestSeason')
+                    : say('screens.showDialog.requestTheRest')
+                }
+                onPress={() => {
+                  onRequestMore(tmdbId, laid.showing ?? undefined);
+                }}
+              />
+            )}
+
+            {requestStanding === null ||
+            requestStanding.requestId === null ||
+            onTheWay.length === 0 ||
+            !mayJoinTheRequest(requestStanding, me) ? null : (
+              <AWideButton
+                icon={UserPlus}
+                says={say('common.iWantThisToo')}
+                label={say('common.iWantThisToo')}
+                onPress={() => {
+                  const { requestId } = requestStanding;
+
+                  if (requestId === null || isJoining) {
+                    return;
+                  }
+
+                  void join(requestId).then((failure) => {
+                    if (failure !== null) {
+                      Alert.alert(failure);
+                    }
+                  });
+                }}
+              />
+            )}
+
             {shown.length === 0 ? null : (
               <AWideButton
                 icon={CircleCheckFilled}
@@ -578,6 +642,8 @@ const AShow = ({
               <AnEpisodeList
                 key={laid.showing ?? OTHER}
                 rows={laid.rows}
+                season={laid.showing}
+                onTheWay={onTheWay}
                 watchedOf={fractionOf}
                 resumeOf={(mediaId) => resumeFor(progress, mediaId)}
                 onWatch={watchEpisode}
