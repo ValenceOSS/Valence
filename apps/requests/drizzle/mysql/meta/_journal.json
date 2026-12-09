@@ -211,6 +211,13 @@
       "when": 1796692077623,
       "tag": "0029_each_download_client_keeps_its_own_give_up_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "5",
+      "when": 1796821976836,
+      "tag": "0030_indexers_keep_their_privacy_and_downloads_their_indexer",
+      "breakpoints": true
     }
   ]
 }

@@ -20,6 +20,7 @@ const DUNE: SentDownloadRecord = {
   filingAttempts: 0,
   filesChecked: false,
   requestId: null,
+  indexerId: '9b2d3f4e-5a6b-4c7d-8e9f-0a1b2c3d4e5f',
   isUnneeded: false,
   removesWhenDone: false,
   wasPaused: false,

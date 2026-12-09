@@ -163,7 +163,7 @@ const createIndexerService = ({
       ),
       privacy:
         definition === null
-          ? null
+          ? record.privacy
           : definition.type === 'public' || definition.type === 'semi-private'
             ? definition.type
             : 'private',
@@ -337,6 +337,7 @@ const createIndexerService = ({
           settings: mergeSettings({}, read.settings, secrets),
           session: null,
           id: randomUUID(),
+          privacy: null,
           capabilities: null,
           failures: 0,
           lastProblem: null,
@@ -432,6 +433,7 @@ const createIndexerService = ({
         },
         session,
         id: kept?.id ?? randomUUID(),
+        privacy: kept?.privacy ?? null,
         capabilities: null,
         failures: 0,
         lastProblem: null,
