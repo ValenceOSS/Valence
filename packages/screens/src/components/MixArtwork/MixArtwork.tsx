@@ -11,7 +11,7 @@ import type { MixArtworkProps } from './MixArtwork.types';
 import { say } from '@ValenceI18n/say';
 
 const FRAME =
-  '@container relative block aspect-square w-full overflow-hidden rounded-xl bg-[var(--card-shell,var(--surface-raised))]';
+  '@container relative block aspect-square w-full overflow-hidden rounded-xl bg-[color-mix(in_oklab,var(--color-text)_11%,var(--color-surface))]';
 
 const INK = {
   light: 'text-on-scrim drop-shadow-[var(--shadow-legible)]',

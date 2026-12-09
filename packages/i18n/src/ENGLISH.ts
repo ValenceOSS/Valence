@@ -8906,7 +8906,6 @@ const ENGLISH = {
   'screens.musicPage.albumView.readingTheAlbum': 'Loading album',
   'screens.musicPage.albumView.thisAlbumCouldNotBeRead': 'Couldn’t load this album.',
   'screens.musicPage.artistDiscography.filterTheDiscography': 'Filter the discography',
-  'screens.musicPage.artistDiscography.libraryOnly': 'Library only',
   'screens.musicPage.artistsView.readingYourArtists': 'Loading your artists',
   'screens.musicPage.artistView.choosingOneInYourLibraryMerges':
     'Choosing one already in your library merges the two.',

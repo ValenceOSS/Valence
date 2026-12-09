@@ -25,6 +25,7 @@ import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { Icon } from '@ValenceUI/Icon';
 import { NothingHere } from '@ValenceUI/NothingHere';
 import { Skeleton } from '@ValenceUI/Skeleton';
+import { Spinner } from '@ValenceUI/Spinner';
 import {
   albumArtworkUrl,
   artistImageUrl,
@@ -65,7 +66,6 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
   });
   const { player } = useMusicPlayer();
   const [following, setFollowing] = useState<boolean | null>(null);
-  const [isWhole, setIsWhole] = useState(false);
   const discography = useQuery(musicQueries.discography(artistId));
   const releases = discography.data?.releases ?? [];
   const albumsOut = releases.filter((release) => release.type === 'album');
@@ -233,17 +233,12 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
           </section>
         )}
 
-        {(isWhole || albums.length === 0) && releases.length > 0 ? (
-          <ArtistDiscography
-            releases={releases}
-            {...(albums.length === 0
-              ? {}
-              : {
-                  onLibraryOnly: () => {
-                    setIsWhole(false);
-                  },
-                })}
-          />
+        {discography.isPending ? (
+          <div className={`flex justify-center py-10 ${MUSIC_LANES.tracks}`}>
+            <Spinner label={say('common.fullDiscography')} />
+          </div>
+        ) : releases.length > 0 ? (
+          <ArtistDiscography releases={releases} />
         ) : (
           <AlbumShelf
             heading={say('common.albums')}
@@ -256,21 +251,6 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
                 .filter((part) => part !== undefined)
                 .join(' · ')
             }
-            {...(releases.length === 0
-              ? {}
-              : {
-                  action: (
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => {
-                        setIsWhole(true);
-                      }}
-                    >
-                      {say('common.fullDiscography')}
-                    </Button>
-                  ),
-                })}
           />
         )}
 

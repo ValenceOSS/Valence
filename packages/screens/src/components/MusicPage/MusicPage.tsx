@@ -46,6 +46,8 @@ import { PlaylistView } from './components/PlaylistView/PlaylistView';
 import { SongsView } from '@ValenceScreens/components/MusicPage/components/SongsView/SongsView';
 import { PlaylistsView } from './components/PlaylistsView/PlaylistsView';
 import { QueuePanel } from './components/QueuePanel/QueuePanel';
+import { CoverFlight } from '@ValenceScreens/components/CoverFlight/CoverFlight';
+import { EditorsPlaylistView } from '@ValenceScreens/components/MusicPage/components/EditorsPlaylistView/EditorsPlaylistView';
 import type { MusicView } from '@ValenceClient/music/musicView';
 import { say } from '@ValenceI18n/say';
 
@@ -88,6 +90,10 @@ const MusicViewShown = ({ view }: { view: MusicView }) => {
     return (
       <PlaylistView playlistId={view.id} isRequestingMissing={view.isRequestingMissing === true} />
     );
+  }
+
+  if (view.kind === 'editors') {
+    return <EditorsPlaylistView editorsId={view.id} />;
   }
 
   if (view.kind === 'podcasts') {
@@ -175,9 +181,21 @@ const MusicPage = () => {
   useLayoutEffect(() => {
     const scroller = scrollerRef.current;
 
-    if (scroller !== null) {
-      scroller.scrollTop = 0;
+    if (scroller === null) {
+      return undefined;
     }
+
+    const toTheTop = () => {
+      scroller.scrollTop = 0;
+    };
+
+    toTheTop();
+
+    const frame = requestAnimationFrame(toTheTop);
+
+    return () => {
+      cancelAnimationFrame(frame);
+    };
   }, [pageKey]);
 
   useEffect(() => {
@@ -230,7 +248,10 @@ const MusicPage = () => {
           aria-label={say('common.music')}
           className="relative min-h-0 min-w-0 flex-1 overflow-hidden [container-type:size] [--card-shell:var(--frame-card)] [--music-lane:1rem] sm:[--music-lane:1.5rem] bg-[var(--frame-panel)] lg:rounded-[1.25rem] lg:border lg:border-[var(--surface-line)] lg:shadow-[var(--shadow-raised)]"
         >
-          <div ref={scrollerRef} className="h-full overflow-y-auto overscroll-contain pb-8">
+          <div
+            ref={scrollerRef}
+            className="h-full overflow-x-hidden overflow-y-auto overscroll-contain pb-8 [overflow-anchor:none]"
+          >
             <motion.div
               key={pageKey}
               variants={revealVariants(prefersReducedMotion)}
@@ -268,6 +289,7 @@ const MusicPage = () => {
               )}
             </motion.div>
           </div>
+          <CoverFlight />
           {isWide && panel === null ? (
             <MusicPanelEdge
               label={say('screens.musicPage.openTheSidePanel')}

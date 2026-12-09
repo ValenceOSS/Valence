@@ -28,7 +28,7 @@ const ChartArtwork = ({ size, place, country, isCity = false }: ChartArtworkProp
     <span
       role="img"
       aria-label={label}
-      className="@container relative block aspect-square w-full overflow-hidden rounded-xl bg-[var(--card-shell,var(--surface-raised))]"
+      className="@container relative block aspect-square w-full overflow-hidden rounded-xl bg-[color-mix(in_oklab,var(--color-text)_11%,var(--color-surface))]"
     >
       <span className={cn('absolute inset-x-0 bottom-0', isCity ? 'top-[18.5cqi]' : 'top-0')}>
         <MusicArtwork

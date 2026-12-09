@@ -191,6 +191,27 @@ describe('describeCatalogueTitle', () => {
     });
   });
 
+  it('takes the label from MusicBrainz ahead of Apple Music', async () => {
+    const asked = {
+      ...sources(),
+      readAlbumFacts: vi.fn(() =>
+        Promise.resolve({
+          releasedOn: '1997-05-21',
+          type: 'Album',
+          label: 'Parlophone',
+          catalogueNumber: null,
+          formats: [],
+          editions: 1,
+          genres: [],
+        }),
+      ),
+    };
+
+    expect(await describeCatalogueTitle(asked, 'album', ALBUM.id)).toMatchObject({
+      label: 'Parlophone',
+    });
+  });
+
   it('asks Apple Music nothing about an artist', async () => {
     const asked = sources();
 

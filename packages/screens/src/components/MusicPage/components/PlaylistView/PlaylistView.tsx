@@ -25,7 +25,6 @@ import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { Icon } from '@ValenceUI/Icon';
 import { NothingHere } from '@ValenceUI/NothingHere';
-import { Skeleton } from '@ValenceUI/Skeleton';
 import { notify } from '@ValenceUI/notify';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { MEDIA_KIND_LABELS } from '@ValenceContracts/schemas/MediaKind';
@@ -44,6 +43,7 @@ import { FindInLibraryDialog } from './components/FindInLibraryDialog/FindInLibr
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { followPlaylist } from '@ValenceClient/music/followPlaylist';
+import { CoverWaiting } from '@ValenceScreens/components/CoverWaiting/CoverWaiting';
 import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader';
 import { PlaylistArt } from '@ValenceScreens/components/PlaylistArt/PlaylistArt';
 import { PlaylistDialog } from '@ValenceScreens/components/PlaylistDialog/PlaylistDialog';
@@ -53,6 +53,8 @@ import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
 import { DownloadToListen } from '@ValenceScreens/components/DownloadToListen/DownloadToListen';
 import type { TrackListMissingSong } from '@ValenceScreens/components/TrackList/TrackList.types';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
+import { editorsPictureUrl } from '@ValenceClient/music/editorsPictureUrl';
+import { useEditorsPlaylistOf } from '@ValenceScreens/music/useEditorsPlaylistOf';
 import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { nameOfOwner } from '@ValenceScreens/music/nameOfOwner';
@@ -106,7 +108,11 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
   const mayRequestMusic = useMayRequestMusic();
   const firstCover = detail?.playlist.artworkAlbumIds[0];
   const ownCover = detail === undefined ? null : playlistArtworkUrl(detail.playlist);
-  const heading = ownCover ?? (firstCover === undefined ? null : albumArtworkUrl(firstCover));
+  const editors = useEditorsPlaylistOf(detail?.playlist.catalogueUrl ?? null);
+  const heading =
+    (editors === null ? null : editorsPictureUrl(editors)) ??
+    ownCover ??
+    (firstCover === undefined ? null : albumArtworkUrl(firstCover));
 
   useLightTheMusic(heading);
 
@@ -128,14 +134,10 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
 
   if (detail === undefined) {
     return (
-      <div className={`flex flex-col gap-4 py-8 ${MUSIC_LANES.page}`}>
-        <Skeleton
-          label={say('screens.musicPage.playlistView.readingThePlaylist')}
-          shape="soft"
-          className="size-48"
-        />
-        <Skeleton className="h-12 w-2/3" />
-      </div>
+      <CoverWaiting
+        names={[`playlist:${playlistId}`]}
+        label={say('screens.musicPage.playlistView.readingThePlaylist')}
+      />
     );
   }
 
@@ -202,7 +204,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
         }
         title={playlist.name}
         backdrop={heading}
-        artwork={<PlaylistArt playlist={playlist} className="w-full" />}
+        artwork={<PlaylistArt playlist={playlist} className="w-full" travels />}
         details={
           <>
             {playlist.description === null ? null : (

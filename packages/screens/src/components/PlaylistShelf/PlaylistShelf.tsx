@@ -1,5 +1,7 @@
 import { fetchPlaylist } from '@ValenceClient/music/fetchPlaylists';
 import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
+import { CoverOrigin } from '@ValenceScreens/components/CoverOrigin/CoverOrigin';
+import { takeOffCover } from '@ValenceScreens/music/coverFlight';
 import { PlaylistArt } from '@ValenceScreens/components/PlaylistArt/PlaylistArt';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
@@ -72,8 +74,16 @@ const PlaylistShelf = ({
             <MusicTile
               title={playlist.name}
               detail={describePlaylist(playlist)}
-              artwork={<PlaylistArt playlist={playlist} className="w-full" />}
+              artwork={
+                <CoverOrigin name={`playlist:${playlist.id}`}>
+                  <PlaylistArt playlist={playlist} className="w-full" />
+                </CoverOrigin>
+              }
               onOpen={() => {
+                takeOffCover(
+                  `playlist:${playlist.id}`,
+                  <PlaylistArt playlist={playlist} className="w-full" />,
+                );
                 open({ kind: 'playlist', id: playlist.id });
               }}
               menu={musicMenuFor(

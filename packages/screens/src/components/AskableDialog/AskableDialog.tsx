@@ -15,7 +15,6 @@ import {
   Plus as PlusIcon,
   Send as SendIcon,
   SquarePlay as SquarePlayIcon,
-  X as XIcon,
 } from '@keyline-icons/react';
 import { DownloadProgressReadout } from '@ValenceScreens/components/DownloadProgressReadout/DownloadProgressReadout';
 import { Badge } from '@ValenceUI/Badge';
@@ -28,7 +27,6 @@ import { DialogContent } from '@ValenceUI/DialogContent';
 import { Icon } from '@ValenceUI/Icon';
 import { ProgressBar } from '@ValenceUI/ProgressBar';
 import { ReadMore } from '@ValenceUI/ReadMore';
-import { Skeleton } from '@ValenceUI/Skeleton';
 import { Spinner } from '@ValenceUI/Spinner';
 import { cn } from '@ValenceUI/cn';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
@@ -673,23 +671,14 @@ const AskableDialog = ({
           }}
         />
       ) : title === null ? (
-        <div aria-busy className="flex flex-col gap-4">
-          <div className="relative overflow-hidden rounded-2xl">
-            <Skeleton shape="soft" className="h-[34vh] min-h-[14rem] w-full sm:h-[22rem]" />
-            <div className="absolute end-4 top-4">
-              <Button isIconOnly variant="overlay" label={say('common.close')} onClick={onClose}>
-                <Icon of={XIcon} size={20} />
-              </Button>
-            </div>
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-text-muted">
-              <Spinner size="lg" label={say('screens.askableDialog.fetchingItsDetails')} />
-              <span aria-hidden className="text-sm font-medium">
-                {say('screens.askableDialog.fetchingItsDetails')}
-              </span>
-            </div>
-          </div>
-          <Skeleton shape="soft" className="h-28 w-full" />
-          <Skeleton shape="soft" className="h-40 w-full" />
+        <div
+          aria-busy
+          className="flex min-h-[24rem] flex-col items-center justify-center gap-3 text-text-muted"
+        >
+          <Spinner size="lg" label={say('screens.askableDialog.fetchingItsDetails')} />
+          <span aria-hidden className="text-sm font-medium">
+            {say('screens.askableDialog.fetchingItsDetails')}
+          </span>
         </div>
       ) : (
         <TintedGround tint={tint}>

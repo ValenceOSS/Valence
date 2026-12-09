@@ -1,3 +1,4 @@
+import { prefersAnAnswerNow } from '@ValenceServer/music/prefersAnAnswerNow';
 import { registerPlaylistImportRoutes } from '@ValenceServer/music/registerPlaylistImportRoutes';
 import { frameFromQuery } from '@ValenceServer/pictures/frameFromQuery';
 import { tooBigToRead } from '@ValenceServer/api/tooBigToRead';
@@ -64,6 +65,8 @@ type MusicRouteOptions = {
   requires: (headers: Headers, permission: Permission) => Promise<boolean>;
   peerOf?: (headers: Headers) => string | undefined;
 };
+
+const STILL_LOOKING = { 'retry-after': '2', 'cache-control': 'no-store' };
 
 const NOBODY = refuse('error.common.nobodyIsSignedIn');
 
@@ -491,11 +494,16 @@ const registerMusicRoutes = (
 
     const hint = title === undefined || artist === undefined ? null : { title, artist };
 
-    if (
-      !(await music.pictures.knowsReleaseCover(context.req.param('releaseId'), hint)) &&
-      !mayLookUp(callerOf(viewer, context.req.raw.headers))
-    ) {
+    const isKnown = await music.pictures.knowsReleaseCover(context.req.param('releaseId'), hint);
+
+    if (!isKnown && !mayLookUp(callerOf(viewer, context.req.raw.headers))) {
       return context.body(null, 429, { 'retry-after': '60' });
+    }
+
+    if (!isKnown && prefersAnAnswerNow(context.req.raw.headers)) {
+      void music.pictures.releaseCover(context.req.param('releaseId'), hint).catch(() => null);
+
+      return context.body(null, 202, STILL_LOOKING);
     }
 
     const picture = await music.pictures.releaseCover(context.req.param('releaseId'), hint);
@@ -524,12 +532,16 @@ const registerMusicRoutes = (
 
     const isNamed = title.trim() !== '' && artist.trim() !== '';
 
-    if (
-      isNamed &&
-      !(await music.pictures.knowsNamedCover({ title, artist })) &&
-      !mayLookUp(callerOf(viewer, context.req.raw.headers))
-    ) {
+    const isKnown = !isNamed || (await music.pictures.knowsNamedCover({ title, artist }));
+
+    if (!isKnown && !mayLookUp(callerOf(viewer, context.req.raw.headers))) {
       return context.body(null, 429, { 'retry-after': '60' });
+    }
+
+    if (!isKnown && prefersAnAnswerNow(context.req.raw.headers)) {
+      void music.pictures.namedCover({ title, artist }).catch(() => null);
+
+      return context.body(null, 202, STILL_LOOKING);
     }
 
     const picture = isNamed ? await music.pictures.namedCover({ title, artist }) : null;
@@ -592,12 +604,16 @@ const registerMusicRoutes = (
     const coverOf = context.req.query('cover') ?? null;
     const isNamed = name.trim() !== '';
 
-    if (
-      isNamed &&
-      !(await music.pictures.knowsArtistPicture(name, coverOf)) &&
-      !mayLookUp(callerOf(viewer, context.req.raw.headers))
-    ) {
+    const isKnown = !isNamed || (await music.pictures.knowsArtistPicture(name, coverOf));
+
+    if (!isKnown && !mayLookUp(callerOf(viewer, context.req.raw.headers))) {
       return context.body(null, 429, { 'retry-after': '60' });
+    }
+
+    if (!isKnown && prefersAnAnswerNow(context.req.raw.headers)) {
+      void music.pictures.artistPicture(name, coverOf).catch(() => null);
+
+      return context.body(null, 202, STILL_LOOKING);
     }
 
     const picture = isNamed ? await music.pictures.artistPicture(name, coverOf) : null;

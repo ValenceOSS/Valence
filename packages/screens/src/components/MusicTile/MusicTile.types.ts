@@ -4,6 +4,7 @@ import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
 type MusicTileProps = {
   title: string;
   isTitleShown?: boolean;
+  isCaptionShown?: boolean;
   detail: string;
   artwork: ReactNode;
   onOpen: () => void;

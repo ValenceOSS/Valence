@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -26,13 +26,6 @@ beforeEach(() => {
         { title: null, playlists: [{ ...PLAYLIST, id: 'deezer:1', source: 'deezer' }] },
       ],
     },
-    '/api/music/playlists/import': {
-      playlistId: 'p1',
-      name: 'Christmas Hits',
-      songs: 50,
-      matched: 40,
-      skipped: 0,
-    },
   });
   vi.stubGlobal('fetch', fetchMock);
 });
@@ -46,21 +39,17 @@ describe('EditorsShelves', () => {
     expect(screen.getAllByText('Mariah Carey')).toHaveLength(2);
   });
 
-  it('opens a playlist to look at, without following it', async () => {
+  it('moves to a playlist at once, before it has been read', async () => {
     renderInAnAddress(<EditorsShelves />);
 
     const [first] = await screen.findAllByRole('button', { name: /Christmas Hits/ });
 
     await userEvent.click(first ?? document.body);
 
-    await waitFor(() => {
-      const imported = fetchMock.mock.calls.find(
-        ([input]) => input === '/api/music/playlists/import',
-      );
-
-      expect(imported).toBeDefined();
-      expect(JSON.stringify(imported)).toContain('isPreview');
-    });
+    expect(new URLSearchParams(window.location.search).get('listen')).toBe('editors:apple:pl.1');
+    expect(fetchMock.mock.calls.some(([input]) => input === '/api/music/playlists/import')).toBe(
+      false,
+    );
   });
 
   it('sets a display name so devtools can identify it', () => {

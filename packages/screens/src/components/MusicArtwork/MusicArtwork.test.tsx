@@ -12,17 +12,17 @@ describe('MusicArtwork', () => {
     );
   });
 
-  it('shows the note until the picture has loaded, then only the picture', () => {
-    const { container } = render(<MusicArtwork src="/slow.webp" label="Slow" />);
+  it('spins until the picture has loaded, then shows only the picture', () => {
+    render(<MusicArtwork src="/slow.webp" label="Slow" />);
     const picture = screen.getByRole('img', { name: 'Slow' });
 
     expect(picture).toHaveClass('opacity-0');
-    expect(container.querySelector('svg')).not.toBeNull();
+    expect(screen.getByRole('status', { name: 'Slow' })).toBeInTheDocument();
 
     fireEvent.load(picture);
 
     expect(picture).toHaveClass('opacity-100');
-    expect(container.querySelector('svg')).toBeNull();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
   it('stands a note in where there is no picture, still saying what it is', () => {
@@ -38,6 +38,7 @@ describe('MusicArtwork', () => {
     fireEvent.error(screen.getByRole('img', { name: 'Broken' }));
 
     expect(screen.queryByRole('img', { name: 'Broken' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
   it('draws a person round', () => {

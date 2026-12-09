@@ -35300,11 +35300,6 @@
     "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The label of the bar of filters."
   },
   {
-    "handler": "screens.musicPage.artistDiscography.libraryOnly",
-    "text": "Library only",
-    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The button going back to only the albums in the library."
-  },
-  {
     "handler": "screens.musicPage.artistsView.readingYourArtists",
     "text": "Caricamento dei tuoi artisti",
     "context": "The label of a skeleton in the artists view in the music page."

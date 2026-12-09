@@ -720,6 +720,7 @@ describe('AskableDialog', () => {
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
     expect(screen.getByRole('status', { name: 'Fetching its details…' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
   });
 
   it('shows each of an artist’s records with its cover', async () => {

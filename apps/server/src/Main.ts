@@ -1972,13 +1972,13 @@ const musicPlaylists = createDatabasePlaylistService(db, musicLibrary, playlistA
 
 const cataloguePictures = createCataloguePictures({
   directory: join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'found'),
-  web: musicWeb,
+  web: musicWebNow,
   readImage: (url) => cataloguePictureCache.read(url),
 });
 
 const flagCovers = createFlagCovers({
   directory: join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'flags'),
-  web: musicWeb,
+  web: musicWebNow,
   onMade: (country) => {
     log.info('music', `chart covers: drew the tiled flag for ${country}`);
   },
@@ -1986,7 +1986,7 @@ const flagCovers = createFlagCovers({
 
 const cityPictures = createCityPictures({
   directory: join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'cities'),
-  web: musicWeb,
+  web: musicWebNow,
   onMade: (place, address) => {
     log.info('music', `chart covers: kept a photograph of ${place} from ${address}`);
   },
@@ -2072,8 +2072,8 @@ const musicServices: MusicServices = {
       }),
   }),
   editors: createEditorsShelves({
-    readApple: (country) => readAppleEditorsShelves(musicWeb, country),
-    readDeezer: () => readDeezerEditorsShelf(musicWeb, EDITORS_PLAYLISTS),
+    readApple: (country) => readAppleEditorsShelves(musicWebNow, country),
+    readDeezer: () => readDeezerEditorsShelf(musicWebNow, EDITORS_PLAYLISTS),
     readCountry: async () => (await settings.read()).certificationRegion,
     file: createEditorsShelvesFile(join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'editors.json')),
     onRead: (shelves, playlists) => {
@@ -2085,8 +2085,8 @@ const musicServices: MusicServices = {
     readLeadArtist: async (playlist) => {
       const list =
         playlist.source === 'apple'
-          ? await readApplePlaylist(musicWeb, playlist.url)
-          : await readDeezerPlaylist(musicWeb, playlist.url);
+          ? await readApplePlaylist(musicWebNow, playlist.url)
+          : await readDeezerPlaylist(musicWebNow, playlist.url);
 
       const lead = list === null ? null : leadArtistOf(list);
 
@@ -2096,14 +2096,16 @@ const musicServices: MusicServices = {
         return null;
       }
 
-      const face = await cataloguePictures.artistPicture(lead, null).catch(() => null);
+      log.info('music', `catalogue playlists: "${playlist.title}" is led by ${lead}`);
 
-      log.info(
-        'music',
-        face === null
-          ? `catalogue playlists: "${playlist.title}" is led by ${lead}, who has no photograph`
-          : `catalogue playlists: "${playlist.title}" is led by ${lead}`,
-      );
+      void cataloguePictures
+        .artistPicture(lead, null)
+        .catch(() => null)
+        .then((face) => {
+          if (face === null) {
+            log.warn('music', `catalogue playlists: found no photograph of ${lead}`);
+          }
+        });
 
       return lead;
     },

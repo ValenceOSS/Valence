@@ -211,7 +211,7 @@ const describeCatalogueTitle = async (
                   seconds: track.seconds,
                 }))
               : [],
-        label: apple?.label ?? facts?.label ?? null,
+        label: facts?.label ?? apple?.label ?? null,
         albumFacts: facts,
         trailerKey: null,
       };

@@ -29,7 +29,7 @@ const RELEASES = [
 
 describe('ArtistDiscography', () => {
   it('shows the albums at first, marking those in the library', () => {
-    renderInAnAddress(<ArtistDiscography releases={RELEASES} onLibraryOnly={vi.fn()} />);
+    renderInAnAddress(<ArtistDiscography releases={RELEASES} />);
 
     expect(screen.getByRole('region', { name: /Full discography/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Owned Album/ })).toBeInTheDocument();
@@ -41,7 +41,7 @@ describe('ArtistDiscography', () => {
   });
 
   it('opens an album in the library, and asks for one that is not', async () => {
-    renderInAnAddress(<ArtistDiscography releases={RELEASES} onLibraryOnly={vi.fn()} />);
+    renderInAnAddress(<ArtistDiscography releases={RELEASES} />);
 
     await userEvent.click(screen.getByRole('button', { name: /^Missing Album/ }));
 
@@ -58,21 +58,10 @@ describe('ArtistDiscography', () => {
     expect(window.location.search).toContain('album-1');
   });
 
-  it('shows every release where there are no albums, and goes back to the library alone', async () => {
-    const onLibraryOnly = vi.fn();
-
-    renderInAnAddress(
-      <ArtistDiscography
-        releases={[aRelease('03', 'An EP', { type: 'ep' })]}
-        onLibraryOnly={onLibraryOnly}
-      />,
-    );
+  it('shows every release where there are no albums', () => {
+    renderInAnAddress(<ArtistDiscography releases={[aRelease('03', 'An EP', { type: 'ep' })]} />);
 
     expect(screen.getByRole('button', { name: /^An EP/ })).toBeInTheDocument();
-
-    await userEvent.click(screen.getByRole('button', { name: 'Library only' }));
-
-    expect(onLibraryOnly).toHaveBeenCalled();
   });
 
   it('sets a display name so devtools can identify it', () => {

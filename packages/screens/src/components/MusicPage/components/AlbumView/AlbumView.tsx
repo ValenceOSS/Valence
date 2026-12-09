@@ -7,17 +7,17 @@ import { Button } from '@ValenceUI/Button';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { Icon } from '@ValenceUI/Icon';
 import { NothingHere } from '@ValenceUI/NothingHere';
-import { Skeleton } from '@ValenceUI/Skeleton';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { ExplicitMark } from '@ValenceScreens/components/ExplicitMark/ExplicitMark';
+import { CoverLanding } from '@ValenceScreens/components/CoverLanding/CoverLanding';
+import { CoverWaiting } from '@ValenceScreens/components/CoverWaiting/CoverWaiting';
 import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader';
 import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
 import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
-import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
@@ -57,14 +57,10 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
 
   if (detail === undefined) {
     return (
-      <div className={`flex flex-col gap-4 py-8 ${MUSIC_LANES.page}`}>
-        <Skeleton
-          label={say('screens.musicPage.albumView.readingTheAlbum')}
-          shape="soft"
-          className="size-48"
-        />
-        <Skeleton className="h-12 w-2/3" />
-      </div>
+      <CoverWaiting
+        names={[`album:${albumId}`]}
+        label={say('screens.musicPage.albumView.readingTheAlbum')}
+      />
     );
   }
 
@@ -77,7 +73,11 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
         eyebrow={album.isCompilation ? say('common.compilation') : say('common.album')}
         title={album.title}
         backdrop={cover}
-        artwork={<MusicArtwork src={cover} label={album.title} className="w-full" />}
+        artwork={
+          <CoverLanding names={[`album:${albumId}`]} isFinal className="w-full">
+            <MusicArtwork src={cover} label={album.title} className="w-full" />
+          </CoverLanding>
+        }
         details={
           <>
             <Button
