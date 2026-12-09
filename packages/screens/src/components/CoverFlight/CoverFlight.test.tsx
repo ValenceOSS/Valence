@@ -36,6 +36,20 @@ describe('CoverFlight', () => {
     expect(screen.getByText('Flying')).toBeInTheDocument();
   });
 
+  it('ends the flight as soon as the page is scrolled', () => {
+    render(<CoverFlight />);
+
+    keepCoverOrigin('editors:a', document.createElement('span'));
+    act(() => {
+      takeOffCover('editors:a', <span>Flying</span>);
+    });
+    act(() => {
+      window.dispatchEvent(new WheelEvent('wheel', { deltaY: 40 }));
+    });
+
+    expect(screen.queryByText('Flying')).not.toBeInTheDocument();
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(CoverFlight.displayName).toBe('CoverFlight');
   });

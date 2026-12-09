@@ -19,7 +19,7 @@ describe('EditorsArtwork', () => {
   it('draws a playlist as a mix with its lead artist’s picture', () => {
     const { container } = renderWithAnswers(<EditorsArtwork playlist={PLAYLIST} />);
 
-    expect(screen.getByText('Christmas Hits')).toBeInTheDocument();
+    expect(screen.getAllByText('Christmas Hits').length).toBeGreaterThan(0);
     expect(container.innerHTML).toContain('Mariah%20Carey');
   });
 

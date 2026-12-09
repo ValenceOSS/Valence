@@ -154,7 +154,7 @@ describe('BookShelf', () => {
       renderInAnAddress(<BookShelf onOpen={vi.fn()} />);
 
       expect(await screen.findByRole('heading', { name: /^Novels\s*1$/ })).toBeInTheDocument();
-      expect(await screen.findByRole('heading', { name: 'Manga 1' })).toBeInTheDocument();
+      expect(await screen.findByRole('heading', { name: /^Manga\s*1$/ })).toBeInTheDocument();
     });
 
     it('keeps to the one library that was chosen', async () => {

@@ -11,6 +11,7 @@ import { ROLE_COLOURS } from '@ValenceUI/tokens/roleColours';
 import { Icon } from '@ValenceUI/Icon';
 import { Logo } from '@ValenceUI/Logo';
 import { MediaCard } from '@ValenceUI/MediaCard';
+import { MonogramArt } from '@ValenceUI/MonogramArt';
 import { NavBar } from '@ValenceUI/NavBar';
 import { QrCode } from '@ValenceUI/QrCode';
 import { Rail } from '@ValenceUI/Rail';
@@ -53,6 +54,16 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
             </span>
           ))}
         </div>
+      ),
+    },
+  ],
+  MonogramArt: [
+    {
+      title: 'A station with no logo of its own',
+      render: () => (
+        <span className="relative block size-32 overflow-hidden rounded-xl bg-surface-raised">
+          <MonogramArt title="BBC Radio 6 Music" />
+        </span>
       ),
     },
   ],

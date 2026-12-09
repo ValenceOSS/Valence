@@ -8,8 +8,8 @@ const GIVE_UP_AFTER_MS = 400;
 /**
  * The cover flying from the card pressed to the page it opens, drawn above the pages as they
  * change: to the middle of the page while it is read, then on into its place once it is drawn. A
- * flight with nowhere left to go ends where it is, and somebody who has asked for less movement
- * sees the cover simply arrive.
+ * flight with nowhere left to go ends where it is, as does one the page is scrolled under, so the
+ * cover never rides the scroll; somebody who has asked for less movement sees it simply arrive.
  */
 const CoverFlight = () => {
   const flight = useCoverFlight();
@@ -22,6 +22,24 @@ const CoverFlight = () => {
       endCoverFlight(id);
     }
   }, [id, prefersReducedMotion]);
+
+  useEffect(() => {
+    if (id === null) {
+      return undefined;
+    }
+
+    const land = () => {
+      endCoverFlight(id);
+    };
+
+    window.addEventListener('wheel', land, { passive: true });
+    window.addEventListener('touchmove', land, { passive: true });
+
+    return () => {
+      window.removeEventListener('wheel', land);
+      window.removeEventListener('touchmove', land);
+    };
+  }, [id]);
 
   useEffect(() => {
     if (id === null || !isAdrift) {
