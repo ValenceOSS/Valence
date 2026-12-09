@@ -11323,6 +11323,7 @@ const ENGLISH = {
   'ui.richTextField.addLink': 'Add link',
   'ui.richTextField.linkAddress': 'Link address',
   'ui.richTextField.linkAddressExample': 'https://example.org',
+  'ui.richTextField.redo': 'Redo',
   'ui.richTextField.removeLink': 'Remove link',
   'ui.richTextField.saveLink': 'Save link',
   'ui.selectionBar.count.selectAll.one': 'Select all {count}',

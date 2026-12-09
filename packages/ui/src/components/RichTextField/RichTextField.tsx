@@ -7,14 +7,15 @@ import {
   Italic as ItalicIcon,
   List as ListIcon,
   Quote as QuoteIcon,
+  Redo as RedoIcon,
   Strikethrough as StrikethroughIcon,
   Underline as UnderlineIcon,
+  Undo as UndoIcon,
 } from '@keyline-icons/react';
 import type { Editor } from '@tiptap/core';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { cn } from '@ValenceUI/cn';
-import { FIELD_DISABLED } from '@ValenceUI/tokens/FIELD_DISABLED';
 import { FIELD_SURFACE } from '@ValenceUI/tokens/FIELD_SURFACE';
 import { FIELD_TEXT } from '@ValenceUI/tokens/FIELD_TEXT';
 import type { IconGlyph } from '@ValenceUI/Icon.types';
@@ -160,13 +161,9 @@ const RichTextField = ({
         'aria-describedby': noteId,
         ...(placeholder === undefined ? {} : { 'aria-placeholder': placeholder }),
         class: cn(
-          'valence-field max-h-96 min-h-[4.25rem] w-full overflow-y-auto px-3 py-2 text-[0.8125rem] leading-snug text-text outline-none',
-          FIELD_SURFACE,
-          FIELD_DISABLED,
-          'transition-[color,border-color,box-shadow] duration-[var(--duration-instant)] ease-[var(--ease-out)] motion-reduce:transition-none',
-          'hover:border-[var(--surface-divider)] focus-visible:focus-ring',
-          '[&_blockquote]:border-s-2 [&_blockquote]:border-[var(--surface-line)] [&_blockquote]:ps-3.5',
-          '[&_ul]:list-disc [&_ul]:ps-5',
+          'max-h-96 min-h-24 w-full overflow-y-auto px-3 py-2.5 text-[0.8125rem] leading-relaxed text-text outline-none',
+          '[&_blockquote]:my-1 [&_blockquote]:border-s-2 [&_blockquote]:border-[var(--surface-line)] [&_blockquote]:ps-3.5 [&_blockquote]:text-text-muted',
+          '[&_ul]:my-1 [&_ul]:list-disc [&_ul]:ps-5 [&_li]:ps-0.5 [&_li::marker]:text-text-muted',
           'coarse:text-[length:max(1rem,1em)]',
         ),
       },
@@ -185,6 +182,8 @@ const RichTextField = ({
         lit: TOOLS.filter((tool) => current.isActive(tool.name)).map((tool) => tool.name),
         href: current.isActive('link') && typeof link['href'] === 'string' ? link['href'] : null,
         isEmpty: current.isEmpty,
+        canUndo: current.can().undo(),
+        canRedo: current.can().redo(),
       };
     },
   });
@@ -201,19 +200,54 @@ const RichTextField = ({
 
   return (
     <div data-slot="field" className={cn('flex flex-col gap-1.5', className)}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span id={labelId} className={FIELD_TEXT.label}>
-          {label}
-        </span>
+      <span id={labelId} className={FIELD_TEXT.label}>
+        {label}
+      </span>
+      <div
+        className={cn(
+          FIELD_SURFACE,
+          'overflow-hidden',
+          'transition-[border-color,box-shadow] duration-[var(--duration-instant)] ease-[var(--ease-out)] motion-reduce:transition-none',
+          disabled
+            ? 'cursor-not-allowed bg-transparent opacity-70 shadow-none'
+            : 'hover:border-[var(--surface-divider)] has-[.ProseMirror-focused]:focus-ring',
+        )}
+      >
         <div
           role="toolbar"
           aria-label={say('screens.adminArea.announcementCard.formatting')}
           aria-controls={fieldId}
-          className="flex flex-wrap items-center gap-0.5"
+          className="flex flex-wrap items-center gap-0.5 border-b border-[var(--surface-line)] px-1.5 py-1"
         >
+          <Button
+            variant="ghost"
+            size="xs"
+            isIconOnly
+            label={say('common.undo')}
+            disabled={disabled || !shown.canUndo}
+            className="rounded-md"
+            onClick={() => {
+              editor.chain().focus().undo().run();
+            }}
+          >
+            <Icon of={UndoIcon} size={15} />
+          </Button>
+          <Button
+            variant="ghost"
+            size="xs"
+            isIconOnly
+            label={say('ui.richTextField.redo')}
+            disabled={disabled || !shown.canRedo}
+            className="rounded-md"
+            onClick={() => {
+              editor.chain().focus().redo().run();
+            }}
+          >
+            <Icon of={RedoIcon} size={15} />
+          </Button>
           {TOOLS.map((tool, at) => (
             <Fragment key={tool.name}>
-              {at > 0 && TOOLS[at - 1]?.group !== tool.group ? (
+              {at === 0 || TOOLS[at - 1]?.group !== tool.group ? (
                 <span aria-hidden className="mx-1 h-4 w-px bg-[var(--surface-line)]" />
               ) : null}
               <Button
@@ -235,17 +269,17 @@ const RichTextField = ({
           <span aria-hidden className="mx-1 h-4 w-px bg-[var(--surface-line)]" />
           <LinkPanel editor={editor} href={shown.href} disabled={disabled} />
         </div>
-      </div>
-      <div id={fieldId} className="relative">
-        <EditorContent editor={editor} />
-        {shown.isEmpty && placeholder !== undefined ? (
-          <span
-            aria-hidden
-            className="pointer-events-none absolute start-3 top-2 text-[0.8125rem] leading-snug text-text-muted coarse:text-[length:max(1rem,1em)]"
-          >
-            {placeholder}
-          </span>
-        ) : null}
+        <div id={fieldId} className="relative">
+          <EditorContent editor={editor} />
+          {shown.isEmpty && placeholder !== undefined ? (
+            <span
+              aria-hidden
+              className="pointer-events-none absolute start-3 top-2.5 text-[0.8125rem] leading-relaxed text-text-muted coarse:text-[length:max(1rem,1em)]"
+            >
+              {placeholder}
+            </span>
+          ) : null}
+        </div>
       </div>
       <div className="flex items-start justify-between gap-3 text-xs text-text-muted">
         <span id={noteId}>{description}</span>

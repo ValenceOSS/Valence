@@ -99,6 +99,24 @@ describe('RichTextField', () => {
     expect(screen.getByRole('status', { name: 'Written' })).toHaveTextContent('> Films');
   });
 
+  it('takes back and puts back a change, each only when there is one', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<Harness start="Films" />);
+
+    expect(screen.getByRole('button', { name: 'Undo' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Redo' })).toBeDisabled();
+
+    await selectAll(user);
+    await user.click(screen.getByRole('button', { name: 'Bold' }));
+    await user.click(screen.getByRole('button', { name: 'Undo' }));
+
+    expect(screen.getByRole('status', { name: 'Written' })).toHaveTextContent(/^Films$/u);
+
+    await user.click(screen.getByRole('button', { name: 'Redo' }));
+
+    expect(screen.getByRole('status', { name: 'Written' })).toHaveTextContent('**Films**');
+  });
+
   it('counts the message as it will be sent', () => {
     render(<Harness start="**hi**" limit={20} />);
 

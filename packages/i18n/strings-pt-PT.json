@@ -44725,6 +44725,11 @@
     "context": "An example shown faintly in the empty field in the small panel a link button in a message editor’s formatting toolbar opens, where a link’s web address is typed. Keep the address as it is."
   },
   {
+    "handler": "ui.richTextField.redo",
+    "text": "Redo",
+    "context": "A button at the start of a message editor’s formatting toolbar, beside Undo, which puts back the change Undo just took back."
+  },
+  {
     "handler": "ui.richTextField.removeLink",
     "text": "Remove link",
     "context": "A button in the small panel a link button in a message editor’s formatting toolbar opens, where a link’s web address is typed, shown when the words already link somewhere, which leaves them as plain words."
