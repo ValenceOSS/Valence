@@ -52,12 +52,17 @@ const without = (run: MarkRun, style: MarkStyle): MarkRun => ({
 
 /**
  * Words as written, with every mark in them escaped so it is read as itself, and any web address
- * left bare, since a reader makes a link of one however it is written.
+ * outside a link left bare, since a reader makes a link of one there however it is written.
  *
  * @param text - The words.
+ * @param isInLink - Whether they are a link's words, where a reader makes no link of an address.
  * @returns Them written.
  */
-const writeText = (text: string): string => {
+const writeText = (text: string, isInLink: boolean): string => {
+  if (isInLink) {
+    return text.replace(ESCAPABLE, (mark) => `\\${mark}`);
+  }
+
   let written = '';
   let from = 0;
 
@@ -71,10 +76,10 @@ const writeText = (text: string): string => {
 };
 
 /**
- * Runs made ready to be written: links that are not web pages let go, spaces and closing brackets
- * in an address spelled out so it stays one, code that holds a backtick left as words, bare web
- * addresses made the links a reader would make of them, and the spaces at either end of every italic
- * run left upright, since an italic mark may neither open nor close on a space.
+ * Runs made ready to be written: links that are not web pages let go, spaces of every kind and
+ * closing brackets in an address spelled out so it stays one, code that holds a backtick left as
+ * words, bare web addresses made the links a reader would make of them, and the spaces at either end
+ * of every italic run left upright, since an italic mark may neither open nor close on a space.
  *
  * @param runs - The runs.
  * @returns Them, ready.
@@ -83,7 +88,9 @@ const tidy = (runs: readonly MarkRun[]): MarkRun[] => {
   const linked = runs
     .filter((run) => run.text !== '')
     .flatMap((run): MarkRun[] => {
-      const href = run.href?.replaceAll(' ', '%20').replaceAll(')', '%29') ?? null;
+      const href =
+        run.href?.replace(/\s/gu, (space) => encodeURIComponent(space)).replaceAll(')', '%29') ??
+        null;
       const kept = {
         ...(run.text.includes(TICK) ? without(run, 'code') : run),
         href: href !== null && isWebAddress(href) ? href : null,
@@ -182,12 +189,13 @@ const nest = (runs: readonly MarkRun[], order: readonly Wrapping[]): Mark[] => {
  * which is all an italic mark after it needs to know.
  *
  * @param mark - The formatting.
+ * @param isInLink - Whether it is inside a link's words.
  * @returns Its last character.
  */
-const lastOf = (mark: Mark): string => {
+const lastOf = (mark: Mark, isInLink: boolean): string => {
   switch (mark.kind) {
     case 'text':
-      return Array.from(writeText(mark.text)).at(-1) ?? '';
+      return Array.from(writeText(mark.text, isInLink)).at(-1) ?? '';
     case 'code':
       return TICK;
     case 'italic':
@@ -208,9 +216,15 @@ const lastOf = (mark: Mark): string => {
  * @param marks - The formatting.
  * @param before - The character just before it.
  * @param after - The character just after it.
+ * @param isInLink - Whether it is inside a link's words.
  * @returns It written.
  */
-const write = (marks: readonly Mark[], before: string, after: string): string => {
+const write = (
+  marks: readonly Mark[],
+  before: string,
+  after: string,
+  isInLink: boolean,
+): string => {
   let written = '';
   let next = after;
 
@@ -219,7 +233,12 @@ const write = (marks: readonly Mark[], before: string, after: string): string =>
     const left = marks[at - 1];
 
     if (mark !== undefined) {
-      const piece = writeOne(mark, left === undefined ? before : lastOf(left), next);
+      const piece = writeOne(
+        mark,
+        left === undefined ? before : lastOf(left, isInLink),
+        next,
+        isInLink,
+      );
 
       written = piece + written;
       next = Array.from(piece)[0] ?? next;
@@ -236,12 +255,13 @@ const write = (marks: readonly Mark[], before: string, after: string): string =>
  * @param mark - The formatting.
  * @param before - The character just before it.
  * @param after - The character just after it.
+ * @param isInLink - Whether it is inside a link's words.
  * @returns It written.
  */
-const writeOne = (mark: Mark, before: string, after: string): string => {
+const writeOne = (mark: Mark, before: string, after: string, isInLink: boolean): string => {
   switch (mark.kind) {
     case 'text':
-      return writeText(mark.text);
+      return writeText(mark.text, isInLink);
     case 'code':
       return `${TICK}${mark.text}${TICK}`;
     case 'link': {
@@ -253,7 +273,7 @@ const writeOne = (mark: Mark, before: string, after: string): string => {
         (after === '' || /\s/u.test(after)) &&
         Array.from(mark.href.matchAll(ADDRESS))[0]?.[0] === mark.href;
 
-      return isBare ? mark.href : `[${write(mark.marks, '[', ']')}](${mark.href})`;
+      return isBare ? mark.href : `[${write(mark.marks, '[', ']', true)}](${mark.href})`;
     }
     case 'italic': {
       const choices = [
@@ -262,7 +282,7 @@ const writeOne = (mark: Mark, before: string, after: string): string => {
       ];
 
       for (const choice of choices) {
-        const written = `${choice}${write(mark.marks, choice, choice)}${choice}`;
+        const written = `${choice}${write(mark.marks, choice, choice, isInLink)}${choice}`;
         const [read, ...more] = readMarks(written);
 
         if (read?.kind === 'italic' && more.length === 0) {
@@ -270,7 +290,7 @@ const writeOne = (mark: Mark, before: string, after: string): string => {
         }
       }
 
-      return `*${write(mark.marks, '*', '*')}*`;
+      return `*${write(mark.marks, '*', '*', isInLink)}*`;
     }
     case 'bold':
     case 'underline':
@@ -278,7 +298,7 @@ const writeOne = (mark: Mark, before: string, after: string): string => {
     case 'spoiler': {
       const pair = PAIRS[mark.kind];
 
-      return `${pair}${write(mark.marks, pair.slice(-1), pair.slice(0, 1))}${pair}`;
+      return `${pair}${write(mark.marks, pair.slice(-1), pair.slice(0, 1), isInLink)}${pair}`;
     }
   }
 };
@@ -303,7 +323,7 @@ const writeMarks = (runs: readonly MarkRun[]): string => {
   ];
 
   for (const way of ways) {
-    const written = write(way(), '', '');
+    const written = write(way(), '', '', false);
 
     if (JSON.stringify(flattenMarks(readMarks(written))) === wanted) {
       return written;
@@ -316,7 +336,7 @@ const writeMarks = (runs: readonly MarkRun[]): string => {
 
   return tidied.some((run) => run.styles.length > 0)
     ? writeMarks(tidied.map((run) => ({ ...run, styles: [] })))
-    : write(nest(tidied, natural), '', '');
+    : write(nest(tidied, natural), '', '', false);
 };
 
 export { writeMarks };

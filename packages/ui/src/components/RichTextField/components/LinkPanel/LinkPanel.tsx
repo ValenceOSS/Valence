@@ -10,7 +10,8 @@ import type { LinkPanelProps } from './LinkPanel.types';
 
 /**
  * The link button in a message editor's toolbar and the small panel it opens, where the web
- * address the chosen words link to is typed. An address typed without its `https://` is given one.
+ * address the chosen words link to is typed. An address typed without its `https://` is given one,
+ * even one that starts with a server's name and port.
  * Where nothing is chosen the address goes in as a link of its own, and where the words already
  * link somewhere the panel opens on that address, to change it or remove the link. Enter adds it,
  * as the button does, and nothing is added until what is typed is a web page.
@@ -23,7 +24,8 @@ const LinkPanel = ({ editor, href, disabled = false }: LinkPanelProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [address, setAddress] = useState('');
   const typed = address.trim();
-  const full = typed === '' || /^[a-z][a-z\d+.-]*:/iu.test(typed) ? typed : `https://${typed}`;
+  const full =
+    typed === '' || /^[a-z][a-z\d+.-]*:(?!\d)/iu.test(typed) ? typed : `https://${typed}`;
   const isAddress = isWebAddress(full);
 
   const add = () => {

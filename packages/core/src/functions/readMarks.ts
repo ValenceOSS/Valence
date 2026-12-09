@@ -3,7 +3,8 @@ import type { Mark } from '@ValenceCore/functions/readMarks.types';
 
 type Rule = {
   pattern: RegExp;
-  make: (found: RegExpExecArray) => Mark;
+  makesLink: boolean;
+  make: (found: RegExpExecArray, rules: readonly Rule[]) => Mark;
 };
 
 const TICK = '`';
@@ -37,32 +38,50 @@ const italicBetween = (mark: string): string => {
 
 const NESTED =
   (kind: 'bold' | 'italic' | 'underline' | 'strike' | 'spoiler') =>
-  (found: RegExpExecArray): Mark => ({ kind, marks: readMarks(found[1] ?? '') });
+  (found: RegExpExecArray, rules: readonly Rule[]): Mark => ({
+    kind,
+    marks: read(found[1] ?? '', rules),
+  });
 
 const RULES: readonly Rule[] = [
-  { pattern: /\\([*_~|`\\[\]>-])/u, make: (found) => ({ kind: 'text', text: found[1] ?? '' }) },
-  { pattern: /`([^`]+)`/u, make: (found) => ({ kind: 'code', text: found[1] ?? '' }) },
+  {
+    pattern: /\\([*_~|`\\[\]>-])/u,
+    makesLink: false,
+    make: (found) => ({ kind: 'text', text: found[1] ?? '' }),
+  },
+  {
+    pattern: /`([^`]+)`/u,
+    makesLink: false,
+    make: (found) => ({ kind: 'code', text: found[1] ?? '' }),
+  },
   {
     pattern: new RegExp(
       String.raw`\[((?:${PIECE}|[^\]\\${TICK}])+)\]\((https?:\/\/[^\s)]+)\)`,
       'u',
     ),
+    makesLink: true,
     make: (found) =>
       isWebAddress(found[2] ?? '')
-        ? { kind: 'link', href: found[2] ?? '', marks: readMarks(found[1] ?? '') }
+        ? { kind: 'link', href: found[2] ?? '', marks: read(found[1] ?? '', IN_A_LINK) }
         : { kind: 'text', text: found[0] },
   },
-  { pattern: between(String.raw`\*\*`), make: NESTED('bold') },
-  { pattern: between('__'), make: NESTED('underline') },
-  { pattern: between('~~'), make: NESTED('strike') },
-  { pattern: between(String.raw`\|\|`), make: NESTED('spoiler') },
-  { pattern: new RegExp(String.raw`\*${italicBetween('*')}\*`, 'u'), make: NESTED('italic') },
+  { pattern: between(String.raw`\*\*`), makesLink: false, make: NESTED('bold') },
+  { pattern: between('__'), makesLink: false, make: NESTED('underline') },
+  { pattern: between('~~'), makesLink: false, make: NESTED('strike') },
+  { pattern: between(String.raw`\|\|`), makesLink: false, make: NESTED('spoiler') },
+  {
+    pattern: new RegExp(String.raw`\*${italicBetween('*')}\*`, 'u'),
+    makesLink: false,
+    make: NESTED('italic'),
+  },
   {
     pattern: new RegExp(String.raw`(?<![\p{L}\p{N}])_${italicBetween('_')}_(?![\p{L}\p{N}])`, 'u'),
+    makesLink: false,
     make: NESTED('italic'),
   },
   {
     pattern: /https?:\/\/[^\s<]*[^\s<.,:;"')\]!?]/u,
+    makesLink: true,
     make: (found) =>
       isWebAddress(found[0])
         ? { kind: 'link', href: found[0], marks: [{ kind: 'text', text: found[0] }] }
@@ -70,24 +89,22 @@ const RULES: readonly Rule[] = [
   },
 ];
 
+const IN_A_LINK = RULES.filter((rule) => !rule.makesLink);
+
 /**
- * Reads the light formatting a chat app such as Discord lets a message carry: `**bold**`,
- * `*italic*` or `_italic_`, `__underlined__`, `~~struck through~~`, `||hidden until shown||`,
- * `` `code` ``, `[words](https://…)` and bare web addresses as links, and a backslash before any of
- * those marks, or before a `>` or `-` that would start a quote or a list, to write it as it is.
- * Formatting nests, except inside code, and an escaped mark or code inside formatting never closes
- * it. Only web addresses become links, so nothing written can run a script or open anything but a
- * page. Anything that is not formatting is kept as it was written.
+ * Reads formatting by the rules that hold where it is written, so the words of a link make no link
+ * of their own.
  *
  * @param text - What was written.
+ * @param rules - The rules that hold there.
  * @returns It as runs of text, each carrying the formatting around it.
  */
-const readMarks = (text: string): Mark[] => {
+const read = (text: string, rules: readonly Rule[]): Mark[] => {
   const marks: Mark[] = [];
   let rest = text;
 
   while (rest !== '') {
-    const earliest = RULES.reduce<{ rule: Rule; found: RegExpExecArray } | null>((best, rule) => {
+    const earliest = rules.reduce<{ rule: Rule; found: RegExpExecArray } | null>((best, rule) => {
       const found = rule.pattern.exec(rest);
 
       return found !== null && (best === null || found.index < best.found.index)
@@ -105,7 +122,7 @@ const readMarks = (text: string): Mark[] => {
       marks.push({ kind: 'text', text: rest.slice(0, earliest.found.index) });
     }
 
-    marks.push(earliest.rule.make(earliest.found));
+    marks.push(earliest.rule.make(earliest.found, rules));
     rest = rest.slice(earliest.found.index + earliest.found[0].length);
   }
 
@@ -121,5 +138,20 @@ const readMarks = (text: string): Mark[] => {
     return joined;
   }, []);
 };
+
+/**
+ * Reads the light formatting a chat app such as Discord lets a message carry: `**bold**`,
+ * `*italic*` or `_italic_`, `__underlined__`, `~~struck through~~`, `||hidden until shown||`,
+ * `` `code` ``, `[words](https://…)` and bare web addresses as links, and a backslash before any of
+ * those marks, or before a `>` or `-` that would start a quote or a list, to write it as it is.
+ * Formatting nests, except inside code, and an escaped mark or code inside formatting never closes
+ * it. A link's words make no link of their own, so it goes where it says even when its words are an
+ * address. Only web addresses become links, so nothing written can run a script or open anything
+ * but a page. Anything that is not formatting is kept as it was written.
+ *
+ * @param text - What was written.
+ * @returns It as runs of text, each carrying the formatting around it.
+ */
+const readMarks = (text: string): Mark[] => read(text, RULES);
 
 export { readMarks };

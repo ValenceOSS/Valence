@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { HeightGrip } from './HeightGrip';
@@ -60,10 +60,28 @@ describe('HeightGrip', () => {
     expect(grip).toHaveAttribute('aria-valuenow', '128');
   });
 
-  it('says no height until it has been moved', () => {
-    render(<Harness />);
+  it('says how tall the box stands before it has been moved, measured again on focus', () => {
+    let standing = 200;
 
-    expect(screen.getByRole('separator', { name: 'Height' })).not.toHaveAttribute('aria-valuenow');
+    render(
+      <HeightGrip
+        label="Height"
+        height={null}
+        measure={() => standing}
+        min={128}
+        max={640}
+        onHeightChange={() => undefined}
+      />,
+    );
+
+    const grip = screen.getByRole('separator', { name: 'Height' });
+
+    expect(grip).toHaveAttribute('aria-valuenow', '200');
+
+    standing = 712.4;
+    act(() => grip.focus());
+
+    expect(grip).toHaveAttribute('aria-valuenow', '640');
   });
 
   it('is out of reach while disabled', () => {

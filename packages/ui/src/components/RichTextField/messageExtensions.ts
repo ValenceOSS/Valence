@@ -5,6 +5,24 @@ import { StarterKit } from '@tiptap/starter-kit';
 import { isWebAddress } from '@ValenceCore/functions/isWebAddress';
 import { fromEditorDocument } from './fromEditorDocument';
 
+const TYPED_ELSEWHERE: readonly { name: string; pair: string; mark: string; before: string }[] = [
+  { name: 'italic', pair: String.raw`\*`, mark: '*', before: '*' },
+  { name: 'italic', pair: '_', mark: '_', before: String.raw`\p{L}\p{N}_` },
+  { name: 'strike', pair: '~~', mark: '~', before: '~' },
+];
+
+/**
+ * Words between a pair of marks, as a pattern that takes nothing before the first mark, so typing
+ * the pair straight after a word wraps only what is between them, as a reader does.
+ *
+ * @param pair - The marks the words are written between, as a pattern.
+ * @param mark - One of those marks, as it sits in a character class.
+ * @param before - What may not come just before the first mark, as it sits in a character class.
+ * @returns The pattern.
+ */
+const wrapped = (pair: string, mark: string, before: string): string =>
+  `(?<![${before}])(${pair}(?!\\s+${pair})([^${mark}]+)${pair}(?!\\s+${pair}))`;
+
 /**
  * A style written between a pair of marks, which typing or pasting those marks around words also
  * gives, as a chat app does.
@@ -25,7 +43,7 @@ const paired = (
   shortcut: string | null,
   className: string | null,
 ) => {
-  const words = `(?:^|\\s)(${pair}(?!\\s+${pair})([^${mark}]+)${pair}(?!\\s+${pair}))`;
+  const words = wrapped(pair, mark, mark);
 
   return Mark.create({
     name,
@@ -67,10 +85,10 @@ const code = Mark.create({
     return { 'Mod-e': () => this.editor.commands.toggleMark(this.name) };
   },
   addInputRules() {
-    return [markInputRule({ find: /(^|[^`])`([^`]+)`(?!`)$/u, type: this.type })];
+    return [markInputRule({ find: /(?<!`)`([^`]+)`$/u, type: this.type })];
   },
   addPasteRules() {
-    return [markPasteRule({ find: /(^|[^`])`([^`]+)`(?!`)/gu, type: this.type })];
+    return [markPasteRule({ find: /(?<!`)`([^`]+)`(?!`)/gu, type: this.type })];
   },
 });
 
@@ -88,9 +106,10 @@ const listItem = Node.create({
 /**
  * What an editor needs to write a message every Valence app can read: paragraphs, quotes and
  * bulleted lists of one line an item, and bold, italic, underlined, struck-through, hidden and code
- * words and links to web pages, each with the keys and typed marks a chat app gives them. Nothing
- * a message cannot carry is offered, and no change is let through that would make the message,
- * written, longer than it may be, though one that shortens a message already too long is.
+ * words and links to web pages, each with the keys and typed marks a chat app gives them, typed
+ * marks working straight after a word as a reader takes them. Nothing a message cannot carry is
+ * offered, and no change is let through that would make the message, written, longer than it may
+ * be, though one that shortens a message already too long is.
  *
  * @param limit - The most characters the message may take, written.
  * @returns The editor's extensions.
@@ -113,6 +132,7 @@ const messageExtensions = (limit: number): AnyExtension[] => [
       openOnClick: false,
       autolink: true,
       linkOnPaste: true,
+      markdownLinks: true,
       defaultProtocol: 'https',
       isAllowedUri: (url) => isWebAddress(url),
       shouldAutoLink: (url) => isWebAddress(url),
@@ -131,6 +151,27 @@ const messageExtensions = (limit: number): AnyExtension[] => [
   ),
   code,
   listItem,
+  Extension.create({
+    name: 'typedMarks',
+    addInputRules() {
+      return TYPED_ELSEWHERE.flatMap(({ name, pair, mark, before }) => {
+        const type = this.editor.schema.marks[name];
+
+        return type === undefined
+          ? []
+          : [markInputRule({ find: new RegExp(`${wrapped(pair, mark, before)}$`, 'u'), type })];
+      });
+    },
+    addPasteRules() {
+      return TYPED_ELSEWHERE.flatMap(({ name, pair, mark, before }) => {
+        const type = this.editor.schema.marks[name];
+
+        return type === undefined
+          ? []
+          : [markPasteRule({ find: new RegExp(wrapped(pair, mark, before), 'gu'), type })];
+      });
+    },
+  }),
   Extension.create({
     name: 'messageLimit',
     addProseMirrorPlugins: () => [

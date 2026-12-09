@@ -65,6 +65,23 @@ describe('readMarks', () => {
     ]);
   });
 
+  it("makes no link inside a link's words, so it goes where it says even when they are an address", () => {
+    expect(readMarks('[https://a.example.org](https://b.example.org)')).toEqual([
+      {
+        kind: 'link',
+        href: 'https://b.example.org',
+        marks: [{ kind: 'text', text: 'https://a.example.org' }],
+      },
+    ]);
+    expect(readMarks('[**https://a.example.org**](https://b.example.org)')).toEqual([
+      {
+        kind: 'link',
+        href: 'https://b.example.org',
+        marks: [{ kind: 'bold', marks: [{ kind: 'text', text: 'https://a.example.org' }] }],
+      },
+    ]);
+  });
+
   it('makes no link of an address that is not a web page', () => {
     expect(readMarks('[click](javascript:alert(1))')).toEqual([
       { kind: 'text', text: '[click](javascript:alert(1))' },

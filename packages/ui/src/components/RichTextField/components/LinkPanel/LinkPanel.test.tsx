@@ -37,6 +37,16 @@ describe('LinkPanel', () => {
     );
   });
 
+  it("gives https:// to an address that starts with a server's name and port", async () => {
+    const user = await opening('the server');
+
+    await user.type(screen.getByLabelText('Link address'), 'localhost:8096/web{Enter}');
+
+    expect(screen.getByRole('status', { name: 'Written' })).toHaveTextContent(
+      '[the server](https://localhost:8096/web)',
+    );
+  });
+
   it('adds nothing until what is typed is a web page, and says why', async () => {
     const user = await opening('the docs');
 

@@ -110,6 +110,25 @@ describe('writeMarks', () => {
     ]);
   });
 
+  it('spells out every kind of space in an address, not just the plain one', () => {
+    expect(readBack([run('a page', [], 'https://example.org/a\u00a0b\u2003c')])).toEqual([
+      run('a page', [], 'https://example.org/a%C2%A0b%E2%80%83c'),
+    ]);
+  });
+
+  it('keeps a link going where it says when its words are a different address', () => {
+    const runs = [
+      run('https://a.example.org', [], 'https://b.example.org'),
+      run(' and '),
+      run('https://a.example.org/x]y', ['bold'], 'https://b.example.org/z'),
+    ];
+
+    expect(writeMarks(runs)).toBe(
+      String.raw`[https://a.example.org](https://b.example.org) and [**https://a.example.org/x\]y**](https://b.example.org/z)`,
+    );
+    expect(readBack(runs)).toEqual(runs);
+  });
+
   it('keeps code that holds a backtick as words', () => {
     expect(readBack([run('a`b', ['code'])])).toEqual([run('a`b')]);
   });

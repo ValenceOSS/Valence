@@ -44,6 +44,28 @@ describe('messageExtensions', () => {
     expect(typing(anEditor(), 'a `code`')).toBe('a `code`');
   });
 
+  it('makes marks typed straight after a word into formatting, keeping the word', () => {
+    expect(typing(anEditor(), 'a**bold**')).toBe('a**bold**');
+    expect(typing(anEditor(), 'a__under__')).toBe('a__under__');
+    expect(typing(anEditor(), 'a||hidden||')).toBe('a||hidden||');
+    expect(typing(anEditor(), 'a~~struck~~')).toBe('a~~struck~~');
+    expect(typing(anEditor(), 'a*lean*')).toBe('a*lean*');
+    expect(typing(anEditor(), 'a`code`')).toBe('a`code`');
+  });
+
+  it('leaves underscores inside a word alone, as a message reads them', () => {
+    expect(typing(anEditor(), 'snake_case_name')).toBe(String.raw`snake\_case\_name`);
+  });
+
+  it('makes a typed link to a web page into a link, and leaves any other as it was typed', () => {
+    expect(typing(anEditor(), 'see [the docs](https://example.org) ')).toBe(
+      'see [the docs](https://example.org) ',
+    );
+    expect(typing(anEditor(), '[run](javascript:alert(1)) ')).toBe(
+      String.raw`\[run\](javascript:alert(1)) `,
+    );
+  });
+
   it('makes two underscores underline, as a message reads them, never bold', () => {
     const editor = anEditor();
 
