@@ -73,10 +73,7 @@ const QuickPicks = ({ picks }: QuickPicksProps) => {
                 }}
               >
                 <MusicBackdrop src={pick.artworkUrl} />
-                <span
-                  aria-hidden
-                  className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--color-shade)_35%,transparent),color-mix(in_oklab,var(--color-shade)_65%,transparent))]"
-                />
+                <span aria-hidden className="absolute inset-0 bg-[image:var(--pick-wash)]" />
 
                 <span className="relative flex aspect-square h-full shrink-0 items-center justify-center overflow-hidden bg-surface-raised text-text-muted">
                   {pick.artworkUrl === null ? (
@@ -95,10 +92,10 @@ const QuickPicks = ({ picks }: QuickPicksProps) => {
                 </span>
 
                 <span className="relative flex min-w-0 flex-1 flex-col gap-0.5 px-4">
-                  <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-on-scrim/70">
+                  <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-[color-mix(in_oklab,var(--on-pick)_70%,transparent)]">
                     {kindOf(pick)}
                   </span>
-                  <span className="truncate text-base font-bold leading-tight text-on-scrim">
+                  <span className="truncate text-base font-bold leading-tight text-[var(--on-pick)]">
                     {pick.label}
                   </span>
                 </span>

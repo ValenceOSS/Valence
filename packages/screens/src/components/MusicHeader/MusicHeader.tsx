@@ -6,12 +6,12 @@ import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwo
 import type { MusicHeaderProps } from './MusicHeader.types';
 
 const SQUARES_ON_ARTWORK = [
-  '[&_:is(button,label):not([data-music-play])]:flex [&_:is(button,label):not([data-music-play])]:size-[3.25rem]',
-  '[&_:is(button,label):not([data-music-play])]:items-center [&_:is(button,label):not([data-music-play])]:justify-center',
-  '[&_:is(button,label):not([data-music-play])]:rounded-[0.875rem] [&_:is(button,label):not([data-music-play])]:text-on-scrim',
-  '[&_:is(button,label):not([data-music-play])]:bg-[color-mix(in_oklab,var(--title-tint,var(--color-glass))_40%,var(--color-glass))]',
-  '[&_:is(button,label):not([data-music-play])]:hover-hover:hover:bg-[var(--color-glass-hover)]',
-  '[&_:is(button,label):not([data-music-play])]:active:scale-[0.96]',
+  '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:flex [&_:is(button,label):not([data-music-play],[data-music-play]_*)]:size-[3.25rem]',
+  '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:items-center [&_:is(button,label):not([data-music-play],[data-music-play]_*)]:justify-center',
+  '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:rounded-[0.875rem] [&_:is(button,label):not([data-music-play],[data-music-play]_*)]:text-[var(--on-page-control)]',
+  '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:bg-[color-mix(in_oklab,var(--title-tint,var(--page-control))_var(--page-control-tint-share),var(--page-control))]',
+  '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:hover-hover:hover:bg-[var(--page-control-hover)]',
+  '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:active:scale-[0.96]',
   'md:[&_[data-music-play]]:me-auto md:[&_[data-music-play]]:w-[21rem]',
 ].join(' ');
 
