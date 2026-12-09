@@ -67,6 +67,7 @@ import { episodeOnTheWayOf } from '@ValenceClient/requests/episodeOnTheWayOf';
 import { useEpisodesOnTheWay } from '@ValenceClient/requests/useEpisodesOnTheWay';
 import { useJoinTheRequest } from '@ValenceClient/requests/useJoinTheRequest';
 import { hasEpisodesToAskFor } from '@ValenceClient/library/hasEpisodesToAskFor';
+import { isWholeSeasonToAskFor } from '@ValenceClient/library/isWholeSeasonToAskFor';
 import { mayJoinTheRequest } from '@ValenceClient/requests/mayJoinTheRequest';
 import { useMe } from '@ValenceClient/requests/useMe';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
@@ -733,7 +734,9 @@ const ShowDialog = ({
 
                   {askForTheRest === null ? null : (
                     <Button variant="confirm" size="md" onClick={askForTheRest}>
-                      {say('screens.showDialog.requestTheRest')}
+                      {isWholeSeasonToAskFor(inOrder, onTheWay, seasonShown)
+                        ? say('screens.missingEpisodeDialog.requestSeason')
+                        : say('screens.showDialog.requestTheRest')}
                     </Button>
                   )}
 

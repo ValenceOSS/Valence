@@ -27,6 +27,7 @@ import { useJoinTheRequest } from '@ValenceClient/requests/useJoinTheRequest';
 import { mayJoinTheRequest } from '@ValenceClient/requests/mayJoinTheRequest';
 import { useMe } from '@ValenceClient/requests/useMe';
 import { hasEpisodesToAskFor } from '@ValenceClient/library/hasEpisodesToAskFor';
+import { isWholeSeasonToAskFor } from '@ValenceClient/library/isWholeSeasonToAskFor';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { byMediaId } from '@ValenceClient/playback/watchProgress';
 import { resumeFor } from '@ValenceClient/playback/resumeFor';
@@ -566,8 +567,16 @@ const AShow = ({
             !hasEpisodesToAskFor(laid.rows, onTheWay, laid.showing) ? null : (
               <AWideButton
                 icon={Plus}
-                says={say('screens.showDialog.requestTheRest')}
-                label={say('screens.showDialog.requestTheRest')}
+                says={
+                  isWholeSeasonToAskFor(laid.rows, onTheWay, laid.showing)
+                    ? say('screens.missingEpisodeDialog.requestSeason')
+                    : say('screens.showDialog.requestTheRest')
+                }
+                label={
+                  isWholeSeasonToAskFor(laid.rows, onTheWay, laid.showing)
+                    ? say('screens.missingEpisodeDialog.requestSeason')
+                    : say('screens.showDialog.requestTheRest')
+                }
                 onPress={() => {
                   onRequestMore(tmdbId);
                 }}
