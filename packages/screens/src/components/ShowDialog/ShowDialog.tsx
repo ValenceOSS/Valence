@@ -65,6 +65,7 @@ import { useHeldWhileLeaving } from '@ValenceClient/shell/useHeldWhileLeaving';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { episodeOnTheWayOf } from '@ValenceClient/requests/episodeOnTheWayOf';
+import { useEpisodesOnTheWay } from '@ValenceClient/requests/useEpisodesOnTheWay';
 import { joinMediaRequest } from '@ValenceClient/requests/fetchMediaRequests';
 import { mayJoinTheRequest } from '@ValenceClient/requests/mayJoinTheRequest';
 import { useMe } from '@ValenceClient/requests/useMe';
@@ -167,18 +168,11 @@ const ShowDialog = ({
   const cache = useQueryClient();
   const detail = useHeldWhileLeaving(asked.data ?? null, show !== null);
   const isLoading = show !== null && asked.isPending;
-  const askedFor = useQuery(
-    requestsQueries.askable(
-      'series',
-      onRequestMore === undefined || detail === null || (detail.tmdbId ?? null) === null
-        ? null
-        : String(detail.tmdbId),
-    ),
+  const { episodes: onTheWay, standing: requestStanding } = useEpisodesOnTheWay(
+    onRequestMore === undefined ? null : (detail?.tmdbId ?? null),
   );
   const me = useMe();
   const [isJoining, setIsJoining] = useState(false);
-  const onTheWay = askedFor.data?.episodesOnTheWay ?? [];
-  const requestStanding = askedFor.data?.standing ?? null;
   const mayJoin = requestStanding !== null && mayJoinTheRequest(requestStanding, me);
 
   const join = () => {
