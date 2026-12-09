@@ -161,7 +161,7 @@ const RichTextField = ({
         'aria-describedby': noteId,
         ...(placeholder === undefined ? {} : { 'aria-placeholder': placeholder }),
         class: cn(
-          'min-h-24 w-full resize-y overflow-y-auto px-3 py-2.5 text-[0.8125rem] leading-relaxed text-text outline-none',
+          'flex-1 px-3 py-2.5 text-[0.8125rem] leading-relaxed text-text outline-none',
           '[&_blockquote]:my-1 [&_blockquote]:border-s-2 [&_blockquote]:border-[var(--surface-line)] [&_blockquote]:ps-3.5 [&_blockquote]:text-text-muted',
           '[&_ul]:my-1 [&_ul]:list-disc [&_ul]:ps-5 [&_li]:ps-0.5 [&_li::marker]:text-text-muted',
           'coarse:text-[length:max(1rem,1em)]',
@@ -209,7 +209,7 @@ const RichTextField = ({
       <div
         className={cn(
           FIELD_SURFACE,
-          'overflow-hidden',
+          'flex min-h-32 resize-y flex-col overflow-hidden',
           'transition-[border-color,box-shadow] duration-[var(--duration-instant)] ease-[var(--ease-out)] motion-reduce:transition-none',
           disabled
             ? 'cursor-not-allowed bg-transparent opacity-70 shadow-none'
@@ -220,7 +220,7 @@ const RichTextField = ({
           role="toolbar"
           aria-label={say('screens.adminArea.announcementCard.formatting')}
           aria-controls={fieldId}
-          className="flex flex-wrap items-center gap-0.5 border-b border-[var(--surface-line)] px-1.5 py-1"
+          className="flex shrink-0 flex-wrap items-center gap-0.5 border-b border-[var(--surface-line)] px-1.5 py-1"
         >
           <Button
             variant="ghost"
@@ -272,8 +272,8 @@ const RichTextField = ({
           <span aria-hidden className="mx-1 h-4 w-px bg-[var(--surface-line)]" />
           <LinkPanel editor={editor} href={shown.href} disabled={disabled} />
         </div>
-        <div id={fieldId} className="relative">
-          <EditorContent editor={editor} />
+        <div id={fieldId} className="relative flex min-h-0 flex-1 flex-col overflow-y-auto">
+          <EditorContent editor={editor} className="flex flex-1 flex-col" />
           {shown.isBlank && placeholder !== undefined ? (
             <span
               aria-hidden

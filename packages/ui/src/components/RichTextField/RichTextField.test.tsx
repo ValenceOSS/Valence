@@ -130,7 +130,9 @@ describe('RichTextField', () => {
   it('lets its box be dragged taller or shorter, as a text box can', () => {
     render(<Harness />);
 
-    expect(screen.getByRole('textbox', { name: 'Message' })).toHaveClass('resize-y');
+    expect(screen.getByRole('textbox', { name: 'Message' }).closest('.resize-y')).toContainElement(
+      screen.getByRole('toolbar', { name: 'Formatting' }),
+    );
   });
 
   it('counts the message as it will be sent', () => {
