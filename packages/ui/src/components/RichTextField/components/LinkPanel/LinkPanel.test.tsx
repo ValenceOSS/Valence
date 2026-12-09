@@ -47,10 +47,29 @@ describe('LinkPanel', () => {
     );
   });
 
+  it("gives https:// to a server's name with a dot in it and a port", async () => {
+    const user = await opening('the server');
+
+    await user.type(screen.getByLabelText('Link address'), 'example.org:8443/a{Enter}');
+
+    expect(screen.getByRole('status', { name: 'Written' })).toHaveTextContent(
+      '[the server](https://example.org:8443/a)',
+    );
+  });
+
   it('adds nothing until what is typed is a web page, and says why', async () => {
     const user = await opening('the docs');
 
     await user.type(screen.getByLabelText('Link address'), 'javascript:alert(1)');
+
+    expect(screen.getByRole('button', { name: 'Add link' })).toBeDisabled();
+    expect(screen.getByText(/That isn’t a web address/u)).toBeInTheDocument();
+  });
+
+  it('takes a scheme followed by a number as that scheme, never as a server and port', async () => {
+    const user = await opening('the docs');
+
+    await user.type(screen.getByLabelText('Link address'), 'javascript:1');
 
     expect(screen.getByRole('button', { name: 'Add link' })).toBeDisabled();
     expect(screen.getByText(/That isn’t a web address/u)).toBeInTheDocument();
