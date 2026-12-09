@@ -25,6 +25,7 @@ const GAP = 24;
  * @param size - How big a rail's tiles are: large, the same on every row of the music section,
  *   unless a row asks for the smaller ones.
  * @param count - How many there are, where that is worth saying.
+ * @param about - One line saying what the shelf holds and why it is there.
  * @param gridSize - How big a grid's tiles are.
  * @param action - Anything to do with the whole shelf, beside its heading.
  * @param tiles - The tiles, each under the key it is known by.
@@ -34,6 +35,7 @@ const MusicShelf = ({
   layout = 'rail',
   size = 'large',
   count,
+  about,
   gridSize = 'medium',
   action,
   tiles,
@@ -43,9 +45,11 @@ const MusicShelf = ({
       <Rail
         title={heading}
         sizesCards
-        cards={size === 'large' ? 'large' : 'portrait'}
+        arrowSize="sm"
+        cards={size === 'large' ? 'large' : 'compact'}
         className="[--rail-lane:var(--music-lane)] sm:[--rail-lane:var(--music-lane)]"
         {...(count === undefined ? {} : { count })}
+        about={about}
         {...(action === undefined ? {} : { action })}
       >
         {tiles.map(({ key, tile }, at) => (
@@ -60,12 +64,17 @@ const MusicShelf = ({
   return (
     <section aria-label={heading} className="flex flex-col gap-4 px-[var(--music-lane)]">
       <header className="flex items-end justify-between gap-4">
-        <h2 className="flex items-baseline gap-2 text-lg font-semibold tracking-tight text-text">
-          {heading}
-          {count === undefined ? null : (
-            <FormattedNumber value={count} className="text-sm font-normal text-text-muted/70" />
-          )}
-        </h2>
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="flex items-baseline gap-2 text-lg font-semibold tracking-tight text-text">
+              {heading}
+              {count === undefined ? null : (
+                <FormattedNumber value={count} className="text-sm font-normal text-text-muted/70" />
+              )}
+            </h2>
+          </div>
+          {about === undefined ? null : <p className="text-sm text-text-muted">{about}</p>}
+        </div>
         {action}
       </header>
 

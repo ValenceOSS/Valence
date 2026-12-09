@@ -1,6 +1,8 @@
+import { bookStatusOf } from '@ValenceClient/books/bookStatusOf';
+import type { BookStatus } from '@ValenceClient/books/bookStatusOf';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowDownWideNarrow as SortIcon } from '@keyline-icons/react';
+import { ArrowDownWideNarrow as SortIcon, Flag as StatusIcon } from '@keyline-icons/react';
 import { FilterBar } from '@ValenceUI/FilterBar';
 import { cn } from '@ValenceUI/cn';
 import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
@@ -19,6 +21,7 @@ import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { BookGrid } from '@ValenceScreens/components/BookLibrary/components/BookGrid/BookGrid';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type { BookLibraryProps } from './BookLibrary.types';
+import { FormattedNumber } from '@ValenceUI/FormattedNumber';
 import { say } from '@ValenceI18n/say';
 
 const WAITING = 6;
@@ -49,6 +52,15 @@ const sortedBy = (books: readonly Book[], sort: BookSort): Book[] => {
   );
 };
 
+const EVERY_STATUS = 'every';
+
+const BOOK_STATUSES: readonly BookStatus[] = [
+  'notStarted',
+  'inProgress',
+  'finished',
+  'didNotFinish',
+];
+
 /**
  * One library of books, every book in it as a grid that can be put in order by title, author, when
  * it was added or when it came out, narrowed by genre, author, decade, format and series with the
@@ -56,10 +68,18 @@ const sortedBy = (books: readonly Book[], sort: BookSort): Book[] => {
  *
  * @param libraryId - The library.
  * @param title - What the library is called.
+ * @param heading - What to head the grid with, beside how many books it holds: the library's name
+ *   where there are several, or that these are the books in the library.
  * @param keeps - Whether it shows the books to read or the books to hear.
  * @param onOpen - Told which book somebody wants to read.
  */
-const BookLibrary = ({ libraryId, title, keeps = 'read', onOpen }: BookLibraryProps) => {
+const BookLibrary = ({
+  libraryId,
+  title,
+  heading = say('screens.askableDialog.describeCatalogueCard.inLibrary'),
+  keeps = 'read',
+  onOpen,
+}: BookLibraryProps) => {
   const asked = useQuery(bookQueries.inLibrary(libraryId));
   const [sort, setSort] = useState<BookSort>('title');
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
@@ -68,8 +88,33 @@ const BookLibrary = ({ libraryId, title, keeps = 'read', onOpen }: BookLibraryPr
     () => (asked.data ?? []).filter(keeps === 'heard' ? isToHear : isToRead),
     [asked.data, keeps],
   );
+  const [status, setStatus] = useState<BookStatus | null>(null);
+  const standings = useQuery(bookQueries.standings());
+  const heard = useQuery({ ...bookQueries.listening(), enabled: keeps === 'heard' });
+  const read = useQuery({ ...bookQueries.reading(), enabled: keeps !== 'heard' });
+  const statusOf = useMemo(() => {
+    const standingOf = new Map((standings.data ?? []).map((one) => [one.bookId, one] as const));
+    const placeOf = new Map(
+      [...(heard.data ?? []), ...(read.data ?? [])].map((one) => [one.book.id, one] as const),
+    );
+
+    return (book: Book) => bookStatusOf(standingOf.get(book.id), placeOf.get(book.id));
+  }, [standings.data, heard.data, read.data]);
   const filterGroups = useMemo(() => bookFilterGroups(books), [books]);
-  const shown = useMemo(() => sortedBy(booksPassing(books, chosen), sort), [books, chosen, sort]);
+  const shown = useMemo(
+    () =>
+      sortedBy(
+        booksPassing(books, chosen).filter((book) => status === null || statusOf(book) === status),
+        sort,
+      ),
+    [books, chosen, sort, status, statusOf],
+  );
+  const statusNames: Record<BookStatus, string> = {
+    notStarted: say('screens.smartRules.notStarted'),
+    inProgress: say('common.inProgress'),
+    finished: keeps === 'heard' ? say('common.finished') : say('common.read'),
+    didNotFinish: say('screens.bookDialog.didNotFinish'),
+  };
   const sortNames: Record<BookSort, string> = {
     title: say('common.title'),
     author: say('screens.bookLibrary.author'),
@@ -109,6 +154,14 @@ const BookLibrary = ({ libraryId, title, keeps = 'read', onOpen }: BookLibraryPr
     <section aria-label={title} className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
         <header className="flex flex-col gap-3">
+          <h2 className="flex items-baseline gap-2 text-lg font-semibold tracking-tight text-text">
+            {heading}
+            <FormattedNumber
+              value={books.length}
+              className="text-sm font-normal text-text-muted/70"
+            />
+          </h2>
+
           <div className="flex items-center gap-3">
             {filterGroups.length === 0 ? (
               <span className="flex-1" />
@@ -121,6 +174,33 @@ const BookLibrary = ({ libraryId, title, keeps = 'read', onOpen }: BookLibraryPr
                 className="flex-1"
               />
             )}
+
+            <div className={cn(JOINED_LOOKS.track, 'shrink-0')}>
+              <OptionMenu
+                label={say('screens.bookLibrary.showBooksBy')}
+                align="end"
+                triggerShape="segment"
+                trigger={
+                  <>
+                    <Icon of={StatusIcon} size={16} />
+                    {status === null ? say('screens.bookLibrary.everyStatus') : statusNames[status]}
+                  </>
+                }
+                groups={[
+                  {
+                    name: say('common.status'),
+                    options: [
+                      { id: EVERY_STATUS, label: say('screens.bookLibrary.everyStatus') },
+                      ...BOOK_STATUSES.map((one) => ({ id: one, label: statusNames[one] })),
+                    ],
+                    selectedId: status ?? EVERY_STATUS,
+                    onSelect: (id) => {
+                      setStatus(BOOK_STATUSES.find((one) => one === id) ?? null);
+                    },
+                  },
+                ]}
+              />
+            </div>
 
             <div className={cn(JOINED_LOOKS.track, 'shrink-0')}>
               <OptionMenu
@@ -172,6 +252,7 @@ const BookLibrary = ({ libraryId, title, keeps = 'read', onOpen }: BookLibraryPr
             label={say('phone.theLibrary.theBooks.everyBook')}
             onOpen={onOpen}
             size={size}
+            isHeard={keeps === 'heard'}
           />
         )}
       </div>

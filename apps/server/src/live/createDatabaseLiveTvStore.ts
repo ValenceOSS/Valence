@@ -4,7 +4,14 @@ import { countAffected } from '@ValenceDatabase/countAffected';
 import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
 import { upsert } from '@ValenceDatabase/upsert';
 import { setEverythingFrom } from '@ValenceServer/linking/catalogue/setEverythingFrom';
-import { liveChannel, liveFavourite, liveProgramme, liveSource } from '#dialect/Schema';
+import {
+  liveChannel,
+  liveFavourite,
+  liveGuideOffset,
+  liveProgramme,
+  liveSource,
+} from '#dialect/Schema';
+import { LiveGuideOffsetScopeSchema } from '@ValenceContracts/schemas/LiveGuideOffset';
 import { LiveHealthSchema, LiveSourceKindSchema } from '@ValenceContracts/schemas/LiveTv';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type { LiveTvStore, StoredLiveChannel, StoredLiveSource } from './LiveTvStore';
@@ -204,6 +211,29 @@ const createDatabaseLiveTvStore = (db: AnyValenceDatabase): LiveTvStore => ({
     await db
       .delete(liveFavourite)
       .where(and(eq(liveFavourite.profileId, profileId), eq(liveFavourite.channelId, channelId)));
+  },
+
+  listGuideOffsets: async () =>
+    (await db.select().from(liveGuideOffset)).flatMap((row) => {
+      const scope = LiveGuideOffsetScopeSchema.safeParse(row.scope);
+
+      return scope.success ? [{ scope: scope.data, key: row.key, minutes: row.minutes }] : [];
+    }),
+
+  setGuideOffset: async (scope, key, minutes) => {
+    if (minutes === 0) {
+      await db
+        .delete(liveGuideOffset)
+        .where(and(eq(liveGuideOffset.scope, scope), eq(liveGuideOffset.key, key)));
+
+      return;
+    }
+
+    await upsert(db, liveGuideOffset, {
+      values: [{ scope, key, minutes, updatedAt: new Date() }],
+      target: [liveGuideOffset.scope, liveGuideOffset.key],
+      set: { minutes, updatedAt: new Date() },
+    });
   },
 });
 

@@ -191,6 +191,20 @@ describe('createDatabaseMusicStore', { timeout: STARTING_POSTGRES_MS }, () => {
     expect([first.id, second.id]).not.toContain(misread.id);
   });
 
+  it('files a solo artist under themselves, not under a joint credit holding their id', async () => {
+    const { db } = await aHousehold();
+    const store = createDatabaseMusicStore(db);
+    const duet = await store.keepArtist('music', 'Loreen x Eliphant', null);
+    const spelt = await store.keepArtist('music', 'Lorine', 'loreen-id');
+
+    await store.mergeArtists(duet.id, [spelt.id]);
+
+    const solo = await store.keepArtist('music', 'Loreen', 'loreen-id');
+
+    expect(solo.id).not.toBe(duet.id);
+    await expect(store.keepArtist('music', 'Lorine', null)).resolves.toEqual(duet);
+  });
+
   it('separates a merged name, handing back every song of the artist to read again', async () => {
     const { db, store, artist, album } = await aStoreWithAnAlbum();
     const other = await store.keepArtist('music', 'Lowe', 'lowe-id');

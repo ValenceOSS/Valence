@@ -55,4 +55,16 @@ describe('MissingSongRow', () => {
 
     expect(onRemove).toHaveBeenCalledOnce();
   });
+
+  it('stops its artist being suggested from its menu', async () => {
+    const onBlock = vi.fn();
+
+    draw({ onBlock });
+    await userEvent.click(screen.getByRole('button', { name: 'More for Low Tide' }));
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Don’t suggest Mara Quill' }),
+    );
+
+    expect(onBlock).toHaveBeenCalledOnce();
+  });
 });

@@ -11,6 +11,7 @@ type MusicView =
   | { kind: 'podcast'; id: string }
   | { kind: 'chart'; chart: 'album' | 'artist' }
   | { kind: 'mix'; id: string; isRequestingMissing?: boolean }
+  | { kind: 'editors'; id: string }
   | { kind: 'albums' }
   | { kind: 'compilations' }
   | { kind: 'artists' }
@@ -25,7 +26,7 @@ const REQUESTING = ':request';
 /**
  * Reads which part of the music section an address is showing.
  *
- * One value in the address carries it — "album:…", "artist:…", "mix:…", "search:…" — so every page of the
+ * One value in the address carries it — "album:…", "artist:…", "mix:…", "editors:…", "search:…" — so every page of the
  * section can be linked to, bookmarked and gone back to, without the router needing a path for
  * each of them. A playlist's ends ":request" where its missing songs are being requested, which is
  * where the notice that their albums were found leads.
@@ -74,6 +75,7 @@ const readMusicView = (listen: string | null): MusicView => {
       kind === 'artist' ||
       kind === 'playlist' ||
       kind === 'mix' ||
+      kind === 'editors' ||
       kind === 'podcast') &&
     rest !== ''
   ) {

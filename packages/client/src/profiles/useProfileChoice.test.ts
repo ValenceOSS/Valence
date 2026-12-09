@@ -218,6 +218,25 @@ describe('useProfileChoice', () => {
     expect(reconnectRealtimeClient).toHaveBeenCalledTimes(1);
   });
 
+  it('lets the app through at once where the profile chosen is the one the server already had', async () => {
+    fetchProfileList.mockResolvedValue({ profiles: [DAN, KID], chosenProfileId: KID.id });
+
+    const { result } = renderHookInACache(() => useProfileChoice('acc-1'));
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+    await waitFor(() => {
+      expect(result.current.state.kind).toBe('choosing');
+    });
+
+    act(() => {
+      result.current.chose();
+    });
+
+    expect(result.current.state).toEqual({ kind: 'chosen' });
+  });
+
   it('keeps a lone open profile chosen once somebody else is added to the account', async () => {
     fetchProfileList.mockResolvedValue({ profiles: [DAN], chosenProfileId: DAN.id });
 

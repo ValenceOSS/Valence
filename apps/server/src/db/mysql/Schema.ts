@@ -1481,6 +1481,8 @@ const musicArtist = mysqlTable(
     musicbrainzId: mediumtext('musicbrainzId'),
     imagePath: mediumtext('imagePath'),
     lookedUpAt: moment('lookedUpAt'),
+    bannerPath: mediumtext('bannerPath'),
+    bannerLookedUpAt: moment('bannerLookedUpAt'),
     addedAt: momentNow('addedAt').notNull(),
   },
   (table) => [
@@ -1606,6 +1608,68 @@ const favouriteArtist = mysqlTable(
     index('favourite_artist_recent_idx').on(table.profileId, table.keptAt),
   ],
 );
+
+const radioIcon = mysqlTable(
+  'radio_icon',
+  {
+    stationKey: varchar('stationKey', { length: 255 }).notNull(),
+    ownerId: varchar('ownerId', { length: 255 }).notNull(),
+    url: mediumtext('url'),
+    pictureName: varchar('pictureName', { length: 255 }),
+    setAt: momentNow('setAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.stationKey, table.ownerId] })],
+);
+
+const songLink = mysqlTable('song_link', {
+  key: varchar('key', { length: 255 }).primaryKey(),
+  mediaItemId: identifier('mediaItemId')
+    .notNull()
+    .references(() => mediaItem.id, { onDelete: 'cascade' }),
+  linkedAt: momentNow('linkedAt').notNull(),
+});
+
+const liveGuideOffset = mysqlTable(
+  'live_guide_offset',
+  {
+    scope: varchar('scope', { length: 16 }).notNull(),
+    key: varchar('key', { length: 255 }).notNull(),
+    minutes: int('minutes').notNull(),
+    updatedAt: momentNow('updatedAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.scope, table.key] })],
+);
+
+const bookStanding = mysqlTable(
+  'book_standing',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    bookId: identifier('bookId')
+      .notNull()
+      .references(() => book.id, { onDelete: 'cascade' }),
+    status: varchar('status', { length: 16 }).notNull(),
+    note: varchar('note', { length: 500 }),
+    droppedAt: double('droppedAt'),
+    updatedAt: momentNow('updatedAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.bookId] })],
+);
+
+const musicPreference = mysqlTable('music_preference', {
+  profileId: identifier('profileId')
+    .primaryKey()
+    .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+  country: varchar('country', { length: 2 }),
+  homeOrder: jsonColumn('homeOrder').$type<string[]>(),
+  homeHidden: jsonColumn('homeHidden').$type<string[]>(),
+  hero: varchar('hero', { length: 32 }),
+  heroLeavesOutRequests: boolean('heroLeavesOutRequests').notNull().default(true),
+  blockedArtists: jsonColumn('blockedArtists').$type<string[]>(),
+  blockedGenres: jsonColumn('blockedGenres').$type<string[]>(),
+  updatedAt: momentNow('updatedAt').notNull(),
+});
 
 const musicPlay = mysqlTable(
   'music_play',
@@ -2534,6 +2598,7 @@ const playlistImport = mysqlTable('playlist_import', {
     .references(() => playlist.id, { onDelete: 'cascade' }),
   source: mediumtext('source').notNull(),
   syncedAt: momentNow('syncedAt').notNull(),
+  isFollowed: boolean('isFollowed').notNull().default(true),
 });
 
 const audiobookFollow = mysqlTable(
@@ -2691,6 +2756,11 @@ export {
   musicTrack,
   musicTrackArtist,
   favouriteArtist,
+  musicPreference,
+  bookStanding,
+  liveGuideOffset,
+  songLink,
+  radioIcon,
   musicPlay,
   playlist,
   playlistEntry,

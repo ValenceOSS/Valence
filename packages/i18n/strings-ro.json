@@ -4301,6 +4301,11 @@
     "context": "The DuckDuckGo web browser, as a product name."
   },
   {
+    "handler": "common.duration",
+    "text": "Duration",
+    "context": "Column heading in a list of songs, shown as a clock icon; pressing it sorts the songs by how long they are."
+  },
+  {
     "handler": "common.durationIn",
     "text": "{duration} în",
     "context": "How far into an episode or film somebody stopped watching, as in 12:34 in. {duration} is a time such as 12:34."
@@ -4584,6 +4589,11 @@
     "handler": "common.findATitle",
     "text": "Găsește un titlu",
     "context": "Shown in an empty text field until something is typed, used in the media panel in the admin area and in the reencode dialog."
+  },
+  {
+    "handler": "common.findInLibrary",
+    "text": "Find in library",
+    "context": "A menu choice, and the title of the dialog it opens, on a playlist song the library was not found to hold: look for the track by hand to link it."
   },
   {
     "handler": "common.findSomebody",
@@ -8275,6 +8285,11 @@
     "context": "Shown, used in several places, among them the now playing of the television app and the immersive music. {title} is filled in by the app."
   },
   {
+    "handler": "common.unlinkFromThisTrack",
+    "text": "Unlink from this track",
+    "context": "A menu choice on a playlist song that was linked to the wrong library track: makes it a missing song again."
+  },
+  {
     "handler": "common.unmute",
     "text": "Repornește sunetul",
     "context": "Shown, used in the now playing bar and in the player controls in the video player."
@@ -10115,6 +10130,11 @@
     "context": "An error the server answers with (HTTP 404) in the app on the server (from `serveBook`)."
   },
   {
+    "handler": "error.book.noSuchBook",
+    "text": "There’s no such book.",
+    "context": "An error the server answers with (HTTP 404) when a profile marks a book finished or puts it aside, and the book is not there or not theirs to see (from `registerListeningRoutes`)."
+  },
+  {
     "handler": "error.book.noSuchChapter",
     "text": "Nu există un astfel de capitol.",
     "context": "An error the server answers with (HTTP 404) in the app on the server (from `serveBook`)."
@@ -10850,6 +10870,11 @@
     "context": "Refusal when somebody acts on a live TV channel that is not there."
   },
   {
+    "handler": "error.live.noSuchChannelGuide",
+    "text": "There’s no such channel, or it reads no guide to move.",
+    "context": "An error the server answers with (HTTP 404) when an administrator moves a live TV channel's guide earlier or later and the channel is not there, or the scope asked for is its guide and it reads none (from `serveLiveTv`)."
+  },
+  {
     "handler": "error.live.noSuchSource",
     "text": "Nu există o astfel de sursă de TV live.",
     "context": "Refusal when an admin acts on a live TV source that is not there."
@@ -10965,6 +10990,11 @@
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
   },
   {
+    "handler": "error.music.noMusicPreferencesHere",
+    "text": "This server doesn’t keep music preferences.",
+    "context": "An error the server answers with (HTTP 404) when a profile's music preferences are asked for on a server that does not keep them (from `registerMusicRoutes`)."
+  },
+  {
     "handler": "error.music.noPictureOfThatArtist",
     "text": "Artistul acesta nu are o imagine.",
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
@@ -10978,6 +11008,11 @@
     "handler": "error.music.noSuchArtist",
     "text": "Nu există un astfel de artist.",
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
+  },
+  {
+    "handler": "error.music.noSuchEntryOrTrack",
+    "text": "That entry isn’t in one of your playlists, or that track isn’t in the library.",
+    "context": "An error the server answers with (HTTP 404) when somebody links a playlist entry to a library track, or unlinks one, and the entry or the track is not there (from `registerMusicRoutes`)."
   },
   {
     "handler": "error.music.noSuchPlaylist",
@@ -11263,6 +11298,16 @@
     "handler": "error.profiles.tooManyWrongPins",
     "text": "Prea multe PIN-uri greșite. Încearcă din nou peste puțin timp.",
     "context": "An error the server answers with (HTTP 429) after five wrong PINs in a row for one profile, and again after every five more; it waits longer each time (from `createProfileManagement`)."
+  },
+  {
+    "handler": "error.radio.onlyAnAdministratorChangesAStation",
+    "text": "Only an administrator can change a station’s icon for everyone.",
+    "context": "An error the server answers with (HTTP 403) when somebody without the server settings permission sets or resets a radio station's shared icon (from `serveRadio`)."
+  },
+  {
+    "handler": "error.radio.thatIconIsNotThere",
+    "text": "That station icon isn’t there.",
+    "context": "An error the server answers with (HTTP 404) when an uploaded radio station icon is asked for that is not kept (from `serveRadio`)."
   },
   {
     "handler": "error.radio.thatStationCannotBePlayed",
@@ -31915,6 +31960,16 @@
     "context": "How many Open Library readers want to read a book. {count} is the number."
   },
   {
+    "handler": "screens.bookDialog.didNotFinish",
+    "text": "Did not finish",
+    "context": "In a book's details: the label of the status button on a book this profile put aside unfinished (DNF)."
+  },
+  {
+    "handler": "screens.bookDialog.didNotFinishEllipsis",
+    "text": "Did not finish…",
+    "context": "In a book's details, in the status menu: opens a dialog to put the book aside unfinished (DNF), with an optional note."
+  },
+  {
     "handler": "screens.bookDialog.ebookAndAudiobook",
     "text": "Carte electronică și audiobook",
     "context": "Shown in the book dialog."
@@ -31955,6 +32010,21 @@
     "context": "When a book's author was born and died, in a book's dialog. {born} and {died} are dates as Open Library gives them."
   },
   {
+    "handler": "screens.bookDialog.markAs",
+    "text": "Mark as",
+    "context": "In a book's details: the label of a button whose menu marks the book finished, did not finish, or takes it out of the continue row."
+  },
+  {
+    "handler": "screens.bookDialog.markAsFinished",
+    "text": "Mark as finished",
+    "context": "In a book's details, in the status menu of an audiobook: marks it finished, taking it out of Continue listening."
+  },
+  {
+    "handler": "screens.bookDialog.markAsRead",
+    "text": "Mark as read",
+    "context": "In a book's details, in the status menu of an ebook: marks it read (past tense), taking it out of Continue reading."
+  },
+  {
     "handler": "screens.bookDialog.moreByName",
     "text": "Mai multe de {name}",
     "context": "The heading of a row in a book's dialog listing other books by its author. {name} is the author."
@@ -31970,9 +32040,29 @@
     "context": "Shown in the book dialog."
   },
   {
+    "handler": "screens.bookDialog.pauseForLater",
+    "text": "Pause for later",
+    "context": "In the dialog for marking a book did not finish (DNF): the button that puts it aside, keeping its place."
+  },
+  {
     "handler": "screens.bookDialog.publisher",
     "text": "Editură",
     "context": "The label before who published a book, in a book's dialog."
+  },
+  {
+    "handler": "screens.bookDialog.putAsideDetail",
+    "text": "It keeps your place, leaves Continue listening and reading, and waits under Did not finish until you take it back up.",
+    "context": "In the dialog for marking a book did not finish (DNF): what doing so does."
+  },
+  {
+    "handler": "screens.bookDialog.putAsideNoteExample",
+    "text": "The narrator wasn’t for me, or come back later",
+    "context": "In the dialog for marking a book did not finish (DNF): an example in the empty note field."
+  },
+  {
+    "handler": "screens.bookDialog.putAsideTitle",
+    "text": "Put {title} aside",
+    "context": "The title of the dialog for marking a book did not finish (DNF). {title} is the book."
   },
   {
     "handler": "screens.bookDialog.ratingOutOfFive",
@@ -31985,6 +32075,16 @@
     "context": "The label before how Open Library's readers rated a book, in a book's dialog."
   },
   {
+    "handler": "screens.bookDialog.removeFromContinueListening",
+    "text": "Remove from Continue listening",
+    "context": "In a book's details, in the status menu of an audiobook: hides it from the Continue listening row without changing where the listener got to."
+  },
+  {
+    "handler": "screens.bookDialog.removeFromContinueReading",
+    "text": "Remove from Continue reading",
+    "context": "In a book's details, in the status menu of an ebook: hides it from the Continue reading row without changing where the reader got to."
+  },
+  {
     "handler": "screens.bookDialog.stopKeeping",
     "text": "Scoate din favorite",
     "context": "The button that takes a title or book out of the viewer's favourites, on its page or its card's preview."
@@ -31993,6 +32093,11 @@
     "handler": "screens.bookDialog.subjects",
     "text": "Subiecte",
     "context": "The label before what a book is about, such as its themes, in a book's dialog."
+  },
+  {
+    "handler": "screens.bookDialog.takeBackUp",
+    "text": "Take back up",
+    "context": "In a book's details, in the status menu of a book marked finished, did not finish, or removed from the continue row: clears that, so it is back where its progress puts it."
   },
   {
     "handler": "screens.bookDialog.unabridged",
@@ -32030,6 +32135,11 @@
     "context": "The choice in the genre menu that shows books of every genre. On the Books page (from `BookLibrary`)."
   },
   {
+    "handler": "screens.bookLibrary.everyStatus",
+    "text": "Any status",
+    "context": "In a book or audiobook library: the status filter's choice that shows every book, and its label when chosen."
+  },
+  {
     "handler": "screens.bookLibrary.filterTheBooksInName",
     "text": "Filtrează cărțile din {name}",
     "context": "The bar of filters over a library's books, read out to anybody who cannot see it. {name} is the library. On the Books page (from `BookLibrary`)."
@@ -32043,6 +32153,11 @@
     "handler": "screens.bookLibrary.nothingInThatGenre",
     "text": "Încă nu există cărți în genul acela.",
     "context": "Shown in place of the grid when the genre chosen has no books. On the Books page (from `BookLibrary`)."
+  },
+  {
+    "handler": "screens.bookLibrary.showBooksBy",
+    "text": "Show books by status",
+    "context": "In a book or audiobook library: the label of the menu filtering the books by where this profile stands with them."
   },
   {
     "handler": "screens.bookLibrary.sortBooks",
@@ -32258,6 +32373,16 @@
     "handler": "screens.calendarPage.theCalendarCouldNotBeRead",
     "text": "Nu s-a putut încărca calendarul",
     "context": "The release calendar, when the server could not be asked what comes out."
+  },
+  {
+    "handler": "screens.chartArtwork.topSize",
+    "text": "Top {size}",
+    "context": "Large in the top corner of the cover Valence draws for a country's music chart. {size} is how many songs the chart holds, such as 100."
+  },
+  {
+    "handler": "screens.chartArtwork.topSizePlace",
+    "text": "Top {size}: {place}",
+    "context": "Read aloud for the cover of a country's music chart. {size} is how many songs it holds; {place} is the country, or Global for the world's chart, as the catalogue names it."
   },
   {
     "handler": "screens.chooseSourceDialog.bestMatch",
@@ -33133,6 +33258,11 @@
     "handler": "screens.downloadsPanel.giveUpRulesList.whenDownloadsAreGivenUpOnCouldNotBeRead",
     "text": "Nu s-au putut încărca regulile de renunțare la descărcări.",
     "context": "Shown where when downloads are given up on could not be read from the server, followed by a sentence about why and a button to try again."
+  },
+  {
+    "handler": "screens.editorsShelves.popularPlaylists",
+    "text": "Popular playlists",
+    "context": "The heading of a row on the music home of the playlists most played on Deezer, shown where Apple Music has no rows of its own."
   },
   {
     "handler": "screens.encodingPanel.describeSaving.costsAboutValue",
@@ -35155,9 +35285,24 @@
     "context": "Column heading in the live TV channel table."
   },
   {
+    "handler": "screens.liveTvPage.correct",
+    "text": "Correct",
+    "context": "In the live TV 'Guide is wrong?' menu: the heading over how far a correction reaches (this channel only, every channel from its source, every channel on its guide). Imperative verb."
+  },
+  {
     "handler": "screens.liveTvPage.dayStartToEnd",
     "text": "{day}, {start} – {end}",
     "context": "When an earlier programme being caught up on was broadcast. {day} is like \"Today\" or \"Tuesday 2 December\", {start} and {end} are clock times."
+  },
+  {
+    "handler": "screens.liveTvPage.everyChannelFromThisSource",
+    "text": "Every channel from this source",
+    "context": "In the live TV 'Guide is wrong?' menu: a correction reaching every channel of the same source (IPTV provider or playlist)."
+  },
+  {
+    "handler": "screens.liveTvPage.everyChannelOnThisGuide",
+    "text": "Every channel on this guide",
+    "context": "In the live TV 'Guide is wrong?' menu: a correction reaching every channel of the same source that reads the same guide listing."
   },
   {
     "handler": "screens.liveTvPage.findAChannel",
@@ -35183,6 +35328,31 @@
     "handler": "screens.liveTvPage.guide",
     "text": "Ghid",
     "context": "Title of the programme guide card on the live TV page."
+  },
+  {
+    "handler": "screens.liveTvPage.guideIsWrong",
+    "text": "Guide is wrong?",
+    "context": "On the live TV player, for an administrator: the label of a menu for moving the channel's guide earlier or later when what it says is on does not match what is."
+  },
+  {
+    "handler": "screens.liveTvPage.guideMovedBy",
+    "text": "Guide moved by {shift}",
+    "context": "In the live TV 'Guide is wrong?' menu: the heading over the steps, saying how far this channel's guide is already moved. {shift} is an amount such as +1 h 30 min."
+  },
+  {
+    "handler": "screens.liveTvPage.guideShiftHours",
+    "text": "{sign}{hours} h",
+    "context": "How far a live TV guide is moved, in whole hours. {sign} is + or −; {hours} a number. Example: +1 h."
+  },
+  {
+    "handler": "screens.liveTvPage.guideShiftHoursMinutes",
+    "text": "{sign}{hours} h {minutes} min",
+    "context": "How far a live TV guide is moved, in hours and minutes. {sign} is + or −. Example: +1 h 30 min."
+  },
+  {
+    "handler": "screens.liveTvPage.guideShiftMinutes",
+    "text": "{sign}{minutes} min",
+    "context": "How far a live TV guide is moved, under an hour. {sign} is + or −; {minutes} a number. Example: −30 min."
   },
   {
     "handler": "screens.liveTvPage.itIsNotBroadcastingNow",
@@ -35228,6 +35398,11 @@
     "handler": "screens.liveTvPage.liveNowNoGuide",
     "text": "În direct acum · fără ghid",
     "context": "Shown along a live TV channel’s row in the guide, from the time now onwards, when nothing is known of what is on it."
+  },
+  {
+    "handler": "screens.liveTvPage.moveTheGuide",
+    "text": "Move the guide",
+    "context": "In the live TV 'Guide is wrong?' menu: the heading over the steps that move the guide earlier or later."
   },
   {
     "handler": "screens.liveTvPage.nameCatchUp",
@@ -35308,6 +35483,11 @@
     "handler": "screens.liveTvPage.thatCouldNotBeKept",
     "text": "Canalele tale favorite nu au putut fi schimbate.",
     "context": "Toast when keeping a live TV channel as a favourite failed."
+  },
+  {
+    "handler": "screens.liveTvPage.thisChannelOnly",
+    "text": "This channel only",
+    "context": "In the live TV 'Guide is wrong?' menu: a correction reaching only the channel being watched."
   },
   {
     "handler": "screens.liveTvPage.tuningInName",
@@ -35575,6 +35755,11 @@
     "context": "Read out while the dialog that finds a missing song's album is searching the catalogue."
   },
   {
+    "handler": "screens.missingSongRow.doNotSuggestArtist",
+    "text": "Don't suggest {artist}",
+    "context": "Menu item on a song a mix suggested from outside the library; choosing it stops Valence suggesting anything by that artist to this profile. {artist} is the artist's name."
+  },
+  {
     "handler": "screens.mixAlbumsDialog.noneOfThisMixIsInYourLibrary",
     "text": "None of this mix is in your library yet. Pick an album its songs come from to request.",
     "context": "Beneath the title of the dialog that asks which album of a mix to request."
@@ -35590,9 +35775,19 @@
     "context": "Written on the picture Valence makes for a daily mix, beside its number. Keep it short."
   },
   {
+    "handler": "screens.mixArtwork.mix",
+    "text": "Mix",
+    "context": "Shown in capitals in the top corner of a mix's cover, marking it as a mix Valence made (a station says Radio there instead)."
+  },
+  {
     "handler": "screens.mixArtwork.station",
     "text": "Stație",
     "context": "Written small at the corner of the picture Valence makes for a station. Keep it short."
+  },
+  {
+    "handler": "screens.mixShelf.detailOwnedOfCount",
+    "text": "{detail} · {owned} of {count} in your library",
+    "context": "Under a mix on the music home that holds songs the library does not have. {detail} is what the mix is, such as the artists in it; {owned} is how many of its songs the library has, and {count} how many songs it holds in all."
   },
   {
     "handler": "screens.motion.motionChoices.full",
@@ -35705,9 +35900,209 @@
     "context": "The heading of the row of records the artists in the library have just put out or have on the way, on the music section's Discover."
   },
   {
+    "handler": "screens.musicHome.customise",
+    "text": "Customise",
+    "context": "On the music home: a button that opens a dialog for choosing which sections show, their order, and what leads the page."
+  },
+  {
+    "handler": "screens.musicHome.customiseTheMusicHome",
+    "text": "Customise the music home",
+    "context": "The title of the dialog for choosing which sections of the music home show, their order, and what leads the page. Saved for this profile."
+  },
+  {
+    "handler": "screens.musicHome.hero.featuredMix",
+    "text": "A mix made today",
+    "context": "In the dialog for customising the music home, in the menu of what the head of the page leads with: one choice."
+  },
+  {
+    "handler": "screens.musicHome.hero.featuredMixEyebrow",
+    "text": "Made for you today",
+    "context": "On the music home, over the title of the album or mix at the head of the page: why it leads."
+  },
+  {
+    "handler": "screens.musicHome.hero.followedReleases",
+    "text": "New from artists you follow",
+    "context": "In the dialog for customising the music home, in the menu of what the head of the page leads with: one choice."
+  },
+  {
+    "handler": "screens.musicHome.hero.followedReleasesEyebrow",
+    "text": "New from an artist you follow",
+    "context": "On the music home, over the title of the album or mix at the head of the page: why it leads."
+  },
+  {
+    "handler": "screens.musicHome.hero.recentlyPlayedEyebrow",
+    "text": "Played last",
+    "context": "On the music home, over the title of the album or mix at the head of the page: why it leads."
+  },
+  {
+    "handler": "screens.musicHome.hero.trending",
+    "text": "Trending in your library",
+    "context": "In the dialog for customising the music home, in the menu of what the head of the page leads with: one choice."
+  },
+  {
+    "handler": "screens.musicHome.hero.trendingEyebrow",
+    "text": "Trending, and in your library",
+    "context": "On the music home, over the title of the album or mix at the head of the page: why it leads."
+  },
+  {
+    "handler": "screens.musicHome.leadWith",
+    "text": "Lead with",
+    "context": "In the dialog for customising the music home: the label of the menu choosing what the head of the page shows."
+  },
+  {
+    "handler": "screens.musicHome.leaveOutRequested",
+    "text": "Leave out albums that came of a request",
+    "context": "In the dialog for customising the music home: a switch that, on, keeps albums brought in by a request from leading the page as the newest."
+  },
+  {
+    "handler": "screens.musicHome.musicFeature.carousel",
+    "text": "carousel",
+    "context": "Read aloud by screen readers to describe the music home's banner, which turns through several albums and mixes by itself. Lower case, as a kind of element."
+  },
+  {
     "handler": "screens.musicHome.musicFeature.newestInYourLibrary",
     "text": "Cele mai noi din biblioteca ta",
     "context": "Shown in the music feature in the music home."
+  },
+  {
+    "handler": "screens.musicHome.musicFeature.showTitle",
+    "text": "Show {title}",
+    "context": "Label (read aloud) of a small dot under the music home's turning banner; pressing it shows that slide. {title} is the album or mix."
+  },
+  {
+    "handler": "screens.musicHome.musicFeature.takeALook",
+    "text": "Take a look",
+    "context": "Button on the music home's banner when it shows a new record the library does not have; opens the record's page to request it."
+  },
+  {
+    "handler": "screens.musicHome.section.audiobooksForYouAbout",
+    "text": "Audiobooks in the library you have not started.",
+    "context": "On the music home: one line under the heading of the 'Audiobooks for you' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.continueListeningAbout",
+    "text": "Audiobooks you are partway through.",
+    "context": "On the music home: one line under the heading of the 'Continue listening' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.continuePodcasts",
+    "text": "Continue the podcasts",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.continuePodcastsAbout",
+    "text": "Episodes you started and have not finished.",
+    "context": "On the music home: one line under the heading of the 'Continue the podcasts' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.editorsPlaylists",
+    "text": "Editors’ playlists",
+    "context": "The name of a section of the music home, in the list of sections a listener can show, hide and reorder: rows of playlists made by Apple Music’s or Deezer’s editors, the season’s among them."
+  },
+  {
+    "handler": "screens.musicHome.section.editorsPlaylistsAbout",
+    "text": "Playlists from Apple Music’s editors, the season’s among them, played from your library.",
+    "context": "On the music home's customise list: one line under the 'Editors’ playlists' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.favouriteStationsAbout",
+    "text": "The radio stations you keep.",
+    "context": "On the music home: one line under the heading of the 'Your favourite stations' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.madeForYouAbout",
+    "text": "Mixes made today from what you play, some reaching beyond your library.",
+    "context": "On the music home: one line under the heading of the 'Made for you' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.newEpisodesAbout",
+    "text": "The latest from the podcasts you follow.",
+    "context": "On the music home: one line under the heading of the 'New episodes' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.nextAudiobooks",
+    "text": "Next in your audiobooks",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.nextAudiobooksAbout",
+    "text": "The next books in series you listen to, and those on the way.",
+    "context": "On the music home: one line under the heading of the 'Next in your audiobooks' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.podcastShowsAbout",
+    "text": "The podcasts you follow.",
+    "context": "On the music home: one line under the heading of the 'Your shows' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.popularAlbumsAbout",
+    "text": "The albums people in your country are listening to most right now.",
+    "context": "On the music home: one line under the heading of the 'Popular albums' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.popularStations",
+    "text": "Popular stations",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.popularStationsAbout",
+    "text": "The radio stations most listened to in your country.",
+    "context": "On the music home: one line under the heading of the 'Popular stations' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.quickPicks",
+    "text": "Quick picks",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.quickPicksAbout",
+    "text": "What you go back to most, a tap away.",
+    "context": "On the music home: one line under the heading of the 'Quick picks' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.recentsAbout",
+    "text": "The albums you played lately.",
+    "context": "On the music home: one line under the heading of the 'Recents' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.recentStationsAbout",
+    "text": "The radio stations you listened to lately.",
+    "context": "On the music home: one line under the heading of the 'Recently played stations' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.releases",
+    "text": "New and upcoming releases",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.releasesAbout",
+    "text": "What the artists in your library have just put out, or have on the way.",
+    "context": "On the music home: one line under the heading of the 'New and upcoming releases' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.stationsAbout",
+    "text": "Endless radio built around the artists you play.",
+    "context": "On the music home: one line under the heading of the 'Recommended stations' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.topMixes",
+    "text": "Top mixes",
+    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
+  },
+  {
+    "handler": "screens.musicHome.section.topMixesAbout",
+    "text": "Mixes of what you have played most, all from your library.",
+    "context": "On the music home: one line under the heading of the 'Top mixes' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.trendingArtistsAbout",
+    "text": "The artists people in your country are listening to most right now.",
+    "context": "On the music home: one line under the heading of the 'Trending artists' section, saying what it holds and where it comes from."
+  },
+  {
+    "handler": "screens.musicHome.section.yourPlaylistsAbout",
+    "text": "The playlists you made.",
+    "context": "On the music home: one line under the heading of the 'Your playlists' section, saying what it holds and where it comes from."
   },
   {
     "handler": "screens.musicMenuFor.goToRadio",
@@ -35753,11 +36148,6 @@
     "handler": "screens.musicPage.artistDiscography.filterTheDiscography",
     "text": "Filter the discography",
     "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The label of the bar of filters."
-  },
-  {
-    "handler": "screens.musicPage.artistDiscography.libraryOnly",
-    "text": "Library only",
-    "context": "On an artist's page in the music section, in the full discography: everything the artist has put out, including what the library does not have. The button going back to only the albums in the library."
   },
   {
     "handler": "screens.musicPage.artistsView.readingYourArtists",
@@ -35947,7 +36337,7 @@
   {
     "handler": "screens.musicPage.musicHome.yourTopMixes",
     "text": "Mixurile tale de top",
-    "context": "The heading of the row of mixes Valence makes for each genre and decade, on the music home."
+    "context": "The heading of the row of mixes Valence makes for each genre and decade the library has plenty of, on the music home. Every song in them is in the library."
   },
   {
     "handler": "screens.musicPage.musicLibrary.albumName",
@@ -36008,6 +36398,11 @@
     "handler": "screens.musicPage.musicVideoDialog.titleTheVideo",
     "text": "{title}, videoclip muzical",
     "context": "The label of a embedded video in the music video dialog in the music page. {title} is filled in by the app."
+  },
+  {
+    "handler": "screens.musicPage.openTheSidePanel",
+    "text": "Open the side panel",
+    "context": "Accessible name of the arrow that appears at the right edge of the music section when the pointer comes near it; it opens the side panel (lyrics, queue, devices or listening party) on whichever was last open."
   },
   {
     "handler": "screens.musicPage.playlistsView.readingYourPlaylists",
@@ -36188,6 +36583,31 @@
     "handler": "screens.musicTransport.whereTheSongIs",
     "text": "Poziția melodiei",
     "context": "The label of a slider in the music transport."
+  },
+  {
+    "handler": "screens.neverSuggested.genreExample",
+    "text": "Country, for example",
+    "context": "Placeholder in the 'Never suggest a genre' field, giving an example genre."
+  },
+  {
+    "handler": "screens.neverSuggested.neverSuggestAGenre",
+    "text": "Never suggest a genre",
+    "context": "Label of a text field where somebody types a genre and presses Enter so mixes never suggest it."
+  },
+  {
+    "handler": "screens.neverSuggested.neverSuggested",
+    "text": "Never suggested",
+    "context": "Heading in the music home's Customise dialog over the artists and genres this profile asked never to have suggested."
+  },
+  {
+    "handler": "screens.neverSuggested.nothingBlocked",
+    "text": "Everything can be suggested. Choose Don’t suggest on a suggested song to leave its artist out.",
+    "context": "Shown under 'Never suggested' when no artist or genre is blocked; explains how to block one."
+  },
+  {
+    "handler": "screens.neverSuggested.suggestNameAgain",
+    "text": "Suggest {name} again",
+    "context": "Button label (icon only, read aloud) that removes an artist or genre from the never-suggested list. {name} is the artist or genre."
   },
   {
     "handler": "screens.notificationBell.alsoSendTheseToThisDevice",
@@ -37655,6 +38075,31 @@
     "context": "Shown in the playlist shelf. {owner} is filled in by the app."
   },
   {
+    "handler": "screens.playlistView.findTitleByArtist",
+    "text": "“{title}” by {artist}",
+    "context": "Under the Find in library title: the song the playlist names that is being looked for."
+  },
+  {
+    "handler": "screens.playlistView.linkToTitle",
+    "text": "Link to {title}",
+    "context": "Accessible name of a search result in the Find in library dialog: links the playlist song to this track."
+  },
+  {
+    "handler": "screens.playlistView.lookingInTheLibrary",
+    "text": "Looking in the library…",
+    "context": "Spinner label while the Find in library dialog searches."
+  },
+  {
+    "handler": "screens.playlistView.noTrackInTheLibraryMatches",
+    "text": "No track in the library matches. Try fewer words.",
+    "context": "The Find in library dialog found nothing for what was typed."
+  },
+  {
+    "handler": "screens.playlistView.thatSongCouldNotBeLinked",
+    "text": "That song couldn’t be linked. Try again.",
+    "context": "A toast when linking a playlist song to a library track fails."
+  },
+  {
     "handler": "screens.playOnDialog.notPlayingAnything",
     "text": "Nu se redă nimic",
     "context": "Shown in the play on dialog."
@@ -38370,6 +38815,16 @@
     "context": "On the Radio page: the heart in the corner of a station's card that is one of somebody's favourites, for somebody who cannot see it."
   },
   {
+    "handler": "screens.radio.changeIcon",
+    "text": "Change icon",
+    "context": "A radio station's menu choice, and the title of the dialog it opens, to change the picture the station is drawn with."
+  },
+  {
+    "handler": "screens.radio.changeIconDetail",
+    "text": "Upload a picture or paste an image address for {name}. Its own logo is kept, so you can go back to it.",
+    "context": "Under the Change icon dialog's title; {name} is the station."
+  },
+  {
     "handler": "screens.radio.chooseACountry",
     "text": "Choose a country",
     "context": "On the Radio page of the Audio section, of live internet radio stations: the menu keeping stations to one country, for somebody who cannot see it."
@@ -38400,9 +38855,24 @@
     "context": "On the Radio page of the Audio section, of live internet radio stations: beneath the genres field."
   },
   {
+    "handler": "screens.radio.imageAddress",
+    "text": "Image address",
+    "context": "Text field in the Change icon dialog for the web address of a picture to use as a station's icon."
+  },
+  {
     "handler": "screens.radio.importAFile",
     "text": "Import a file",
     "context": "On the Radio page of the Audio section, of live internet radio stations: the button that adds every station in an M3U or PLS file."
+  },
+  {
+    "handler": "screens.radio.justForMe",
+    "text": "Just for me",
+    "context": "Choice in the Change icon dialog: the icon is shown only to this profile."
+  },
+  {
+    "handler": "screens.radio.nameHasANewIcon",
+    "text": "{name} has a new icon",
+    "context": "A toast once a radio station's icon is changed or reset; {name} is the station."
   },
   {
     "handler": "screens.radio.noStationsWereFoundInIt",
@@ -38423,6 +38893,16 @@
     "handler": "screens.radio.recentlyPlayedStations",
     "text": "Recently played stations",
     "context": "A row on the Audio home of the live radio stations somebody played lately."
+  },
+  {
+    "handler": "screens.radio.rememberNameAsMyCountry",
+    "text": "Remember {name} as my country",
+    "context": "On the Radio page, in the menu of countries: a choice that, ticked, makes the country chosen this profile's own, so Radio and the music charts start there. {name} is the country, such as United Kingdom."
+  },
+  {
+    "handler": "screens.radio.saveIcon",
+    "text": "Save icon",
+    "context": "The Change icon dialog's confirm button."
   },
   {
     "handler": "screens.radio.searchingStations",
@@ -38448,6 +38928,16 @@
     "handler": "screens.radio.thatFileIsTooBig",
     "text": "That file is too big to be a list of stations.",
     "context": "On the Radio page of the Audio section, of live internet radio stations: shown when the file chosen to import is too large."
+  },
+  {
+    "handler": "screens.radio.whoTheIconIsFor",
+    "text": "Who the icon is for",
+    "context": "Hidden label of the choice, shown to administrators, between changing a station's icon for everyone or just for themselves."
+  },
+  {
+    "handler": "screens.radio.yourCountry",
+    "text": "Your country",
+    "context": "On the Radio page, in the menu of countries: the heading over the choice to keep the country chosen as this profile's own, which Radio then starts in."
   },
   {
     "handler": "screens.radio.yourFavourites",
@@ -42290,6 +42780,11 @@
     "context": "The label in the jobs on the server (from `jobDefinitions`)."
   },
   {
+    "handler": "server.jobs.jobDefinitions.fetchMusicArtworkAgain",
+    "text": "Fetch music artwork again",
+    "context": "The label in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
     "handler": "server.jobs.jobDefinitions.fetchSubtitles",
     "text": "Descărcarea subtitrărilor",
     "context": "The name of the background job that fetches subtitles on its own, in the admin’s list of jobs."
@@ -42370,6 +42865,11 @@
     "context": "Description of the job that reads what linked servers share."
   },
   {
+    "handler": "server.jobs.jobDefinitions.looksAgainForAlbumCoversAndArtistPhotos",
+    "text": "Scans every music library in full, looking again for album covers, album details, artist photographs and banners that are missing.",
+    "context": "The description in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
     "handler": "server.jobs.jobDefinitions.makeArtworkAhead",
     "text": "Pregătirea grafică în avans",
     "context": "The label in the jobs on the server (from `jobDefinitions`)."
@@ -42377,6 +42877,11 @@
   {
     "handler": "server.jobs.jobDefinitions.makesEveryCardPictureAhead",
     "text": "Pregătește din timp copia mică a fiecărui poster, fundal și logo, ca cardurile să le încarce deodată.",
+    "context": "The description in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
+    "handler": "server.jobs.jobDefinitions.makesEveryonesMixesAgain",
+    "text": "Forgets today's mixes for every profile, so each is made again, with its covers, the next time it is looked at.",
     "context": "The description in the jobs on the server (from `jobDefinitions`)."
   },
   {
@@ -42450,6 +42955,11 @@
     "context": "The description of the import's dry-run job in the jobs list on the server."
   },
   {
+    "handler": "server.jobs.jobDefinitions.readsTheCataloguesPlaylistsAgain",
+    "text": "Reads the playlists and charts the music catalogues are showing again, finds each one's main artist and draws any cover still missing.",
+    "context": "The description in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
     "handler": "server.jobs.jobDefinitions.readsWhereEachFilmCanBeCut",
     "text": "Citește unde poate fi tăiat fiecare film și episod în segmente înainte ca cineva să-l redea, ca prima redare să pornească imediat în loc să fie convertită. Așteaptă cât timp cineva urmărește.",
     "context": "Describes the job that reads keyframes ahead, in Jobs & logs."
@@ -42463,6 +42973,21 @@
     "handler": "server.jobs.jobDefinitions.readWhatLinkedServersShare",
     "text": "Actualizarea bibliotecilor serverelor conectate",
     "context": "Name of the job that keeps this server's index of the libraries other linked Valence servers share with it."
+  },
+  {
+    "handler": "server.jobs.jobDefinitions.rebuildMixes",
+    "text": "Rebuild mixes",
+    "context": "The label in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
+    "handler": "server.jobs.jobDefinitions.redrawChartCovers",
+    "text": "Redraw chart covers",
+    "context": "The label in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
+    "handler": "server.jobs.jobDefinitions.refreshCataloguePlaylists",
+    "text": "Refresh catalogue playlists",
+    "context": "The label in the jobs on the server (from `jobDefinitions`)."
   },
   {
     "handler": "server.jobs.jobDefinitions.rendersPreviewClipsForItemsWithout",
@@ -42498,6 +43023,11 @@
     "handler": "server.jobs.jobDefinitions.tellTheHouseholdAboutNewMedia",
     "text": "Notificarea utilizatorilor despre media nouă",
     "context": "The label in the jobs on the server (from `jobDefinitions`)."
+  },
+  {
+    "handler": "server.jobs.jobDefinitions.throwsAwayAndRedrawsChartCovers",
+    "text": "Throws away every chart cover — the tiled flags and the city photographs — draws them again, and gives followed catalogue playlists their new covers.",
+    "context": "The description in the jobs on the server (from `jobDefinitions`)."
   },
   {
     "handler": "server.jobs.jobDefinitions.warnsBeforeADiskFillsUp",
@@ -42590,6 +43120,11 @@
     "context": "The step a background job is on, shown beside its progress on the admin area’s jobs page: clearing."
   },
   {
+    "handler": "server.jobs.phase.covers",
+    "text": "chart covers",
+    "context": "The step a background job is on, shown beside its progress on the admin area's jobs page: drawing the covers of the catalogues' charts."
+  },
+  {
     "handler": "server.jobs.phase.deviceCodes",
     "text": "coduri expirate ale dispozitivelor",
     "context": "The step a background job is on, shown beside its progress on the admin area's jobs page: clearing sign-in codes for devices that have expired."
@@ -42613,6 +43148,11 @@
     "handler": "server.jobs.phase.music",
     "text": "grafică muzicală nefolosită",
     "context": "The step a background job is on, shown beside its progress on the admin area's jobs page: clearing music artwork nothing uses."
+  },
+  {
+    "handler": "server.jobs.phase.playlists",
+    "text": "catalogue playlists",
+    "context": "The step a background job is on, shown beside its progress on the admin area's jobs page: reading the playlists the music catalogues are showing."
   },
   {
     "handler": "server.jobs.phase.preparing",
@@ -45844,6 +46384,11 @@
     "handler": "ui.rail.forwardAPageOfTitle",
     "text": "Înainte o pagină din {title}",
     "context": "The label of a button in the rail. {title} is filled in by the app."
+  },
+  {
+    "handler": "ui.rail.pageOfTitle",
+    "text": "Page {page} of {title}",
+    "context": "Label (read aloud) of a small dot under a sideways-scrolling row of cards; pressing it scrolls to that page. {page} is a number, {title} the row's name."
   },
   {
     "handler": "ui.richTextField.addLink",

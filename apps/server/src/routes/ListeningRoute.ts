@@ -5,6 +5,11 @@ import {
   ListeningProgressAnswerSchema,
   SaveListeningProgressSchema,
 } from '@ValenceContracts/schemas/Book';
+import {
+  BookStandingListSchema,
+  BookStandingSchema,
+  SaveBookStandingSchema,
+} from '@ValenceContracts/schemas/BookStanding';
 
 const ListeningError = RefusalSchema.openapi('ListeningError');
 
@@ -86,7 +91,54 @@ const forgetListeningRoute = createRoute({
   },
 });
 
+const listBookStandingsRoute = createRoute({
+  method: 'get',
+  path: '/api/book-standings',
+  tags: ['Books'],
+  summary: 'Where this profile has left its books',
+  description:
+    'Each book it finished, put aside for later (with why, and how far in), or took out of the rows of what it is partway through. A book with no standing goes by its progress.',
+  responses: {
+    200: json('The standings, the latest first', BookStandingListSchema),
+    401: json('Not signed in', ListeningError),
+  },
+});
+
+const saveBookStandingRoute = createRoute({
+  method: 'put',
+  path: '/api/books/{bookId}/standing',
+  tags: ['Books'],
+  summary: 'Mark a book finished, put it aside for later, or take it out of the rows',
+  request: {
+    params: BookParams,
+    body: {
+      content: { 'application/json': { schema: SaveBookStandingSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: json('The standing kept', BookStandingSchema),
+    401: json('Not signed in', ListeningError),
+    404: json('No such book', ListeningError),
+  },
+});
+
+const forgetBookStandingRoute = createRoute({
+  method: 'delete',
+  path: '/api/books/{bookId}/standing',
+  tags: ['Books'],
+  summary: 'Take a book back up, so it goes by its progress again',
+  request: { params: BookParams },
+  responses: {
+    204: { description: 'Forgotten' },
+    401: json('Not signed in', ListeningError),
+  },
+});
+
 export {
+  forgetBookStandingRoute,
+  listBookStandingsRoute,
+  saveBookStandingRoute,
   forgetListeningRoute,
   listListeningRoute,
   readListeningRoute,

@@ -1,18 +1,18 @@
-import { ListMusic as ListMusicIcon } from '@keyline-icons/react';
 import { Icon } from '@ValenceUI/Icon';
 import { cn } from '@ValenceUI/cn';
+import { MonogramArt } from '@ValenceUI/MonogramArt';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import type { PlaylistCoverProps } from './PlaylistCover.types';
 
 /**
  * A playlist's cover: the one its owner gave it, or else one made of the covers of what is in it —
- * the first album's alone where there is only one, four in a grid once there are four, and a quiet
- * mark where there is nothing yet.
+ * the first album's alone where there is only one, four in a grid once there are four, and its
+ * initials on Valence's dotted ground where there is nothing yet.
  *
  * @param name - The playlist, for anybody not looking at it.
  * @param albumIds - The albums whose covers to use, in the order they come up.
  * @param artwork - The address of a cover of its own, which is used instead where there is one.
- * @param standIn - What is drawn where there is no cover yet.
+ * @param standIn - An icon drawn in place of the initials where there is no cover yet.
  * @param iconSize - How large that is.
  * @param className - Its size and anything else the caller's layout needs.
  */
@@ -20,7 +20,7 @@ const PlaylistCover = ({
   name,
   albumIds,
   artwork = null,
-  standIn = ListMusicIcon,
+  standIn,
   iconSize = 22,
   className,
 }: PlaylistCoverProps) => {
@@ -36,15 +36,19 @@ const PlaylistCover = ({
       role="img"
       aria-label={name}
       className={cn(
-        'grid aspect-square shrink-0 overflow-hidden rounded-md bg-hover text-text-muted',
+        'relative grid aspect-square shrink-0 overflow-hidden rounded-md bg-hover text-text-muted',
         tiles.length === 4 ? 'grid-cols-2' : 'grid-cols-1',
         className,
       )}
     >
       {tiles.length === 0 ? (
-        <span className="flex items-center justify-center">
-          <Icon of={standIn} size={iconSize} />
-        </span>
+        standIn === undefined ? (
+          <MonogramArt title={name} />
+        ) : (
+          <span className="flex items-center justify-center">
+            <Icon of={standIn} size={iconSize} />
+          </span>
+        )
       ) : (
         tiles.map((address) => (
           <img

@@ -8,6 +8,8 @@ type MissingSongRowProps = {
   showsArtwork: boolean;
   onChoose?: (() => void) | undefined;
   onRemove?: (() => void) | undefined;
+  onFind?: (() => void) | undefined;
+  onBlock?: (() => void) | undefined;
 };
 
 export type { MissingSongRowProps };

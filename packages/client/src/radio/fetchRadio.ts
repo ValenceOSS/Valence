@@ -1,16 +1,21 @@
 import {
-  MyRadioSchema,
+  MyRadioReadSchema,
   RadioBrowseSchema,
   RadioNowPlayingSchema,
-  RadioStationSchema,
-  RadioStationsSchema,
+  RadioStationReadSchema,
+  RadioStationsReadSchema,
 } from '@ValenceContracts/schemas/RadioStation';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { withFrameQuery } from '@ValenceContracts/functions/withFrameQuery';
+import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
+import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
+import { say } from '@ValenceI18n/say';
 import { readFromServer } from '@ValenceClient/query/readFromServer';
 import type {
   MyRadio,
   NewRadioStation,
   RadioBrowse,
+  RadioIconScope,
   RadioStation,
 } from '@ValenceContracts/schemas/RadioStation';
 
@@ -45,7 +50,7 @@ const send = async (path: string, method: 'POST' | 'PUT' | 'DELETE', body?: Json
  *
  * @returns The stations.
  */
-const fetchMyRadio = (): Promise<MyRadio> => readFromServer('/api/radio/mine', MyRadioSchema);
+const fetchMyRadio = (): Promise<MyRadio> => readFromServer('/api/radio/mine', MyRadioReadSchema);
 
 /**
  * Searches the open directory of radio stations.
@@ -62,7 +67,7 @@ const searchRadio = async (search: RadioSearch): Promise<RadioStation[]> => {
     }
   }
 
-  return (await readFromServer(`/api/radio/stations?${asked.toString()}`, RadioStationsSchema))
+  return (await readFromServer(`/api/radio/stations?${asked.toString()}`, RadioStationsReadSchema))
     .stations;
 };
 
@@ -120,7 +125,7 @@ const addOwnStation = async (station: NewRadioStation): Promise<RadioStation | n
     logoUrl: station.logoUrl ?? null,
     tags: station.tags ?? [],
   });
-  const read = answer === null ? null : RadioStationSchema.safeParse(await answer.json());
+  const read = answer === null ? null : RadioStationReadSchema.safeParse(await answer.json());
 
   return read?.success === true ? read.data : null;
 };
@@ -133,7 +138,7 @@ const addOwnStation = async (station: NewRadioStation): Promise<RadioStation | n
  */
 const importStations = async (text: string): Promise<number | null> => {
   const answer = await send('/api/radio/own/import', 'POST', { text });
-  const read = answer === null ? null : RadioStationsSchema.safeParse(await answer.json());
+  const read = answer === null ? null : RadioStationsReadSchema.safeParse(await answer.json());
 
   return read?.success === true ? read.data.stations.length : null;
 };
@@ -147,6 +152,79 @@ const importStations = async (text: string): Promise<number | null> => {
 const forgetStation = async (key: string): Promise<boolean> =>
   (await send(`/api/radio/stations/${encodeURIComponent(key)}`, 'DELETE')) !== null;
 
+/**
+ * Where a station's icon is changed, for this profile or for everyone.
+ *
+ * @param key - The station.
+ * @param scope - Who it is for.
+ * @returns The address.
+ */
+const iconAddressOf = (key: string, scope: RadioIconScope): string =>
+  `/api/radio/stations/${encodeURIComponent(key)}/icon?scope=${scope}`;
+
+/**
+ * Gives a station an icon drawn from an image address.
+ *
+ * @param key - The station.
+ * @param url - The image's address.
+ * @param scope - Whether it is for this profile alone or for everyone.
+ * @returns Whether it was given.
+ */
+const giveStationIconAddress = async (
+  key: string,
+  url: string,
+  scope: RadioIconScope,
+): Promise<boolean> =>
+  (await send(`/api/radio/stations/${encodeURIComponent(key)}/icon-address`, 'PUT', {
+    url,
+    scope,
+  })) !== null;
+
+/**
+ * Gives a station an icon uploaded from a picture, framed as chosen.
+ *
+ * @param key - The station.
+ * @param picture - The picture.
+ * @param frame - Where it sits in its square, or nothing for its middle.
+ * @param scope - Whether it is for this profile alone or for everyone.
+ * @returns What went wrong, or nothing once it is given.
+ */
+const uploadStationIcon = async (
+  key: string,
+  picture: Blob,
+  frame: PhotoFrame | null,
+  scope: RadioIconScope,
+): Promise<string | null> => {
+  const response = await fetch(withFrameQuery(iconAddressOf(key, scope), frame), {
+    method: 'PUT',
+    credentials: 'same-origin',
+    headers: { 'content-type': picture.type },
+    body: picture,
+  }).catch(() => null);
+
+  if (response === null) {
+    return say('common.thatPictureCouldNotBeSent');
+  }
+
+  if (response.ok) {
+    return null;
+  }
+
+  const said = RefusalSchema.safeParse(await response.json().catch(() => null));
+
+  return said.success ? said.data.error : say('common.thatPictureCouldNotBeUsed');
+};
+
+/**
+ * Puts a station's icon back to the logo it came with, for this profile or for everyone.
+ *
+ * @param key - The station.
+ * @param scope - Whose icon is taken away.
+ * @returns Whether it was put back.
+ */
+const resetStationIcon = async (key: string, scope: RadioIconScope): Promise<boolean> =>
+  (await send(iconAddressOf(key, scope), 'DELETE')) !== null;
+
 export type { RadioSearch };
 
 export {
@@ -156,7 +234,10 @@ export {
   fetchRadioBrowse,
   fetchRadioNowPlaying,
   forgetStation,
+  giveStationIconAddress,
   importStations,
   notePlayedStation,
+  resetStationIcon,
   searchRadio,
+  uploadStationIcon,
 };

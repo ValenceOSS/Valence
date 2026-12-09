@@ -111,6 +111,7 @@ const aTitle = (overrides: Partial<CatalogueTitleDetail> = {}): CatalogueTitleDe
   authors: [],
   tracks: [],
   label: null,
+  albumFacts: null,
   trailerKey: null,
   standing: ASKABLE,
   ...overrides,
@@ -146,6 +147,25 @@ const open = (asking = 'film:438631') => {
 };
 
 describe('AskableDialog', () => {
+  it('draws an artist as a page of its own, with no dialog round it, where it is one', async () => {
+    fetchAskable.mockResolvedValue(
+      aTitle({ kind: 'artist', id: 'deezer-13', title: 'Elton John', subtitle: null }),
+    );
+
+    renderInAnAddress(
+      <AskableDialog
+        isPage
+        asking="artist:deezer-13"
+        onClose={vi.fn()}
+        onOpen={vi.fn()}
+        onPlay={vi.fn()}
+      />,
+    );
+
+    expect(await screen.findByRole('heading', { name: 'Elton John' })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
   it('shows a book with its author and subjects, and asks for it by its Open Library number', async () => {
     fetchAskable.mockResolvedValue(
       aTitle({
@@ -700,6 +720,7 @@ describe('AskableDialog', () => {
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
     expect(screen.getByRole('status', { name: 'Fetching its details…' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
   });
 
   it('shows each of an artist’s records with its cover', async () => {
@@ -722,14 +743,19 @@ describe('AskableDialog', () => {
       }),
     );
 
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(new Response(new Uint8Array([1]), { status: 200 }))),
+    );
     open('artist:deezer-2');
 
     const albums = await screen.findByRole('region', { name: 'Albums' });
 
-    expect(within(albums).getByRole('img')).toHaveAttribute(
+    expect(await within(albums).findByRole('img')).toHaveAttribute(
       'src',
       '/api/music/catalogue/covers/6ba7b810-9dad-11d1-80b4-00c04fd430c8',
     );
+    vi.unstubAllGlobals();
   });
 
   it('says why something could not be asked for', async () => {

@@ -1084,13 +1084,17 @@ const createDatabaseBookService = (
     },
 
     readCover: async (bookId) => {
-      const chosen =
-        (await readFile(chosenCoverOf(bookId)).catch(() => null)) ??
-        (await readFile(foundCoverOf(bookId)).catch(() => null));
+      const chosen = await readFile(chosenCoverOf(bookId)).catch(() => null);
 
       if (chosen !== null) {
         return { bytes: new Uint8Array(chosen), contentType: 'image/webp' };
       }
+
+      const foundCover = await readFile(foundCoverOf(bookId)).catch(() => null);
+      const found =
+        foundCover === null
+          ? null
+          : { bytes: new Uint8Array(foundCover), contentType: 'image/webp' };
 
       const chapters = await db
         .select({
@@ -1111,7 +1115,7 @@ const createDatabaseBookService = (
         ) ?? chapters[0];
 
       if (first === undefined) {
-        return null;
+        return found;
       }
 
       if (isAudiobookFormat(BookFormatSchema.catch('cbz').parse(first.format))) {
@@ -1129,7 +1133,11 @@ const createDatabaseBookService = (
           first.libraryPath,
         );
 
-        return art === null ? null : drawBookCover(art, COVER_WIDTH);
+        return art === null ? found : ((await drawBookCover(art, COVER_WIDTH)) ?? found);
+      }
+
+      if (found !== null) {
+        return found;
       }
 
       if (first.format !== 'epub' && first.format !== 'pdf') {
@@ -1725,6 +1733,17 @@ const createDatabaseBookService = (
               libraryId === undefined ? undefined : eq(book.libraryId, libraryId),
               isNull(book.externalId),
               eq(book.isCorrected, false),
+              notExists(
+                db
+                  .select({ id: bookChapter.id })
+                  .from(bookChapter)
+                  .where(
+                    and(
+                      eq(bookChapter.bookId, book.id),
+                      inArray(bookChapter.format, [...AUDIOBOOK_FORMATS]),
+                    ),
+                  ),
+              ),
             ),
           );
         let matched = 0;

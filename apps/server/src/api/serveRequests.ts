@@ -613,7 +613,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(musicChartRoute, async (context) => {
-    const { kind, genre } = context.req.valid('query');
+    const { kind, genre, country } = context.req.valid('query');
 
     if (requestsClient === null) {
       return context.json(REQUESTING_OFF, 404);
@@ -629,7 +629,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       return context.json({ titles: [], page: 1, hasMore: false }, 200);
     }
 
-    const charts = await discovery.charts(genre);
+    const charts = await discovery.charts(genre, country);
 
     return context.json(
       {

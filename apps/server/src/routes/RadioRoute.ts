@@ -4,8 +4,10 @@ import {
   MyRadioSchema,
   NewRadioStationSchema,
   RadioBrowseSchema,
+  RadioIconAddressSchema,
   RadioNowPlayingSchema,
   RadioPlaylistSchema,
+  RadioStationReadSchema,
   RadioStationSchema,
   RadioStationsSchema,
 } from '@ValenceContracts/schemas/RadioStation';
@@ -13,6 +15,8 @@ import {
 const RadioError = RefusalSchema.openapi('RadioError');
 
 const RadioStation = RadioStationSchema.openapi('RadioStation');
+
+const RadioStationSent = RadioStationReadSchema.openapi('RadioStationSent');
 
 /**
  * Describes a refusal one of these routes answers with.
@@ -85,7 +89,7 @@ const favouriteRadioRoute = createRoute({
     body: {
       content: {
         'application/json': {
-          schema: z.object({ station: RadioStation, isFavourite: z.boolean() }),
+          schema: z.object({ station: RadioStationSent, isFavourite: z.boolean() }),
         },
       },
     },
@@ -101,7 +105,7 @@ const playedRadioRoute = createRoute({
   path: '/api/radio/played',
   tags: ['Radio'],
   summary: 'Note a station as played just now',
-  request: { body: { content: { 'application/json': { schema: RadioStation } } } },
+  request: { body: { content: { 'application/json': { schema: RadioStationSent } } } },
   responses: {
     204: { description: 'Done' },
     401: refused('Nobody is signed in'),
@@ -170,6 +174,24 @@ const radioNowRoute = createRoute({
   },
 });
 
+const radioIconAddressRoute = createRoute({
+  method: 'put',
+  path: '/api/radio/stations/{key}/icon-address',
+  tags: ['Radio'],
+  summary: 'Give a station an icon from an image address',
+  description:
+    'For everyone, which needs the permission to edit the library, or for this profile alone. It is drawn in place of the logo the station came with, which is kept and survives refreshes of the directory.',
+  request: {
+    params: z.object({ key: z.string().min(1).max(255) }),
+    body: { content: { 'application/json': { schema: RadioIconAddressSchema } }, required: true },
+  },
+  responses: {
+    204: { description: 'Given' },
+    401: refused('Nobody is signed in'),
+    403: refused('Only an administrator gives a station an icon for everyone'),
+  },
+});
+
 export {
   addRadioRoute,
   browseRadioRoute,
@@ -178,6 +200,7 @@ export {
   importRadioRoute,
   myRadioRoute,
   playedRadioRoute,
+  radioIconAddressRoute,
   radioNowRoute,
   searchRadioRoute,
 };

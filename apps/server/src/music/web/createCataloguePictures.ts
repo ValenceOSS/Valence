@@ -52,11 +52,10 @@ type CataloguePictures = {
  * The pictures shown while somebody looks for music to ask for — album covers and artists' faces —
  * found once, kept on this server's disk, and served from there to everybody after.
  *
- * A cover is taken from the Cover Art Archive, and from Apple's catalogue where the archive has
- * none, or for a record known only by its name and artist, such as one a playlist names that the
- * library does not have; a single release's small cover from the archive by its id, falling back
- * on its name; an artist's face from Deezer, or their public Apple Music page, or else the cover of their newest
- * record. Neither needs a key. Where each picture came from is remembered beside it, and so is
+ * Apple's catalogue is asked first for everything, by the record's name and artist, and the Cover
+ * Art Archive only where Apple has nothing or the record is known only by its MusicBrainz id; an
+ * artist's face from their public Apple Music page, or Deezer, or else the cover of their newest
+ * record. None of them needs a key. Where each picture came from is remembered beside it, and so is
  * finding nothing, for a week, so a search that turns up the same records again asks nobody.
  * Nothing found because a site was failing is not remembered, so the next search asks again.
  * Asking twice at once for a picture not yet found finds it once. A cover found only by the name a
@@ -177,28 +176,31 @@ const createCataloguePictures = ({
   };
 
   const cover: CataloguePictures['cover'] = async (releaseGroupId, hint) => {
+    const named = hint === null ? null : await namedCover(hint);
+
+    if (named !== null) {
+      return named;
+    }
+
     const archived = await whereIs(`cover:${releaseGroupId}`, async () =>
       readable(
         `https://coverartarchive.org/release-group/${encodeURIComponent(releaseGroupId)}/front-500`,
       ),
     );
 
-    if (archived !== null) {
-      return readImage(archived);
-    }
-
-    return hint === null ? null : namedCover(hint);
+    return archived === null ? null : readImage(archived);
   };
 
   const knowsNamedCover: CataloguePictures['knowsNamedCover'] = async (named) =>
     (await remembered(namedKey(named))) !== undefined;
 
   const knowsCover: CataloguePictures['knowsCover'] = async (releaseGroupId, hint) => {
-    const archived = await remembered(`cover:${releaseGroupId}`);
+    const named = hint === null ? null : await remembered(namedKey(hint));
 
     return (
-      archived !== undefined &&
-      (archived !== null || hint === null || (await knowsNamedCover(hint)))
+      (named !== undefined && named !== null) ||
+      ((hint === null || named !== undefined) &&
+        (await remembered(`cover:${releaseGroupId}`)) !== undefined)
     );
   };
 
@@ -208,14 +210,16 @@ const createCataloguePictures = ({
     knowsCover,
     knowsNamedCover,
     knowsReleaseCover: async (releaseId, named) => {
-      const small = await remembered(`release-cover:${releaseId}`);
+      const fromApple = named === null ? null : await remembered(namedKey(named));
 
       return (
-        small !== undefined && (small !== null || named === null || (await knowsNamedCover(named)))
+        (fromApple !== undefined && fromApple !== null) ||
+        ((named === null || fromApple !== undefined) &&
+          (await remembered(`release-cover:${releaseId}`)) !== undefined)
       );
     },
     knowsArtistPicture: async (name, coverOf) => {
-      const face = await remembered(`artist:${nameKey(name)}`);
+      const face = await remembered(`apple-first-face:${nameKey(name)}`);
 
       return (
         face !== undefined &&
@@ -223,18 +227,24 @@ const createCataloguePictures = ({
       );
     },
     releaseCover: async (releaseId, named) => {
+      const fromApple = named === null ? null : await namedCover(named);
+
+      if (fromApple !== null) {
+        return fromApple;
+      }
+
       const address = await whereIs(`release-cover:${releaseId}`, async () =>
         readable(`https://coverartarchive.org/release/${encodeURIComponent(releaseId)}/front-250`),
       );
 
-      return address === null ? (named === null ? null : namedCover(named)) : readImage(address);
+      return address === null ? null : readImage(address);
     },
     artistPicture: async (name, coverOf) => {
       const address = await whereIs(
-        `artist:${nameKey(name)}`,
+        `apple-first-face:${nameKey(name)}`,
         async () =>
-          (await readable(await findDeezerArtistPictureUrl(web, name))) ??
-          readable(await findAppleArtistPictureUrl(web, name)),
+          (await readable(await findAppleArtistPictureUrl(web, name))) ??
+          readable(await findDeezerArtistPictureUrl(web, name)),
       );
 
       if (address !== null) {

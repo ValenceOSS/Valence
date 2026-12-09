@@ -105,6 +105,16 @@ const CatalogueTrackSchema = z.object({
   seconds: z.number().nonnegative().nullable(),
 });
 
+const AlbumFactsSchema = z.object({
+  releasedOn: z.string().nullable(),
+  type: z.string().nullable(),
+  label: z.string().nullable(),
+  catalogueNumber: z.string().nullable(),
+  formats: z.array(z.string()),
+  editions: z.number().int().nonnegative(),
+  genres: z.array(z.string()),
+});
+
 const CatalogueTitleDetailSchema = CatalogueTitleSchema.extend({
   musicBrainzId: z.string().uuid().nullable(),
   backdropUrl: z.string().nullable(),
@@ -116,6 +126,7 @@ const CatalogueTitleDetailSchema = CatalogueTitleSchema.extend({
   authors: z.array(z.string()).default([]),
   tracks: z.array(CatalogueTrackSchema).default([]),
   label: z.string().nullable().default(null),
+  albumFacts: AlbumFactsSchema.nullable().default(null),
   trailerKey: z.string().nullable(),
   rating: z.number().nullish(),
   certification: z.string().nullish(),
@@ -159,10 +170,12 @@ type PersonCredit = z.infer<typeof PersonCreditSchema>;
 type CatalogueRelease = z.infer<typeof CatalogueReleaseSchema>;
 type CatalogueShelf = z.infer<typeof CatalogueShelfSchema>;
 type CatalogueTitleDetail = z.infer<typeof CatalogueTitleDetailSchema>;
+type AlbumFacts = z.infer<typeof AlbumFactsSchema>;
 type CatalogueTrack = z.infer<typeof CatalogueTrackSchema>;
 type RequestProgress = z.infer<typeof RequestProgressSchema>;
 
 export type {
+  AlbumFacts,
   CatalogueBrowse,
   CatalogueBrowseKind,
   CatalogueFilters,
@@ -185,6 +198,7 @@ export type {
 };
 
 export {
+  AlbumFactsSchema,
   CATALOGUE_BROWSE_KINDS,
   CATALOGUE_LISTS,
   CATALOGUE_SEARCH_KINDS,

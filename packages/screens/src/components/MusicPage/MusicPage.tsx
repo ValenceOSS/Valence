@@ -8,13 +8,9 @@ import { DialogTitle } from '@ValenceUI/DialogTitle';
 import { Icon } from '@ValenceUI/Icon';
 import { cn } from '@ValenceUI/cn';
 import { useMatchesMedia } from '@ValenceUI/useMatchesMedia';
-import {
-  fadeVariants,
-  revealTransition,
-  revealVariants,
-  stillTransition,
-} from '@ValenceUI/animations/reveal';
+import { revealTransition, revealVariants } from '@ValenceUI/animations/reveal';
 import { setMusicPanel, useMusicPanel } from '@ValenceScreens/music/musicPanel';
+import { MusicPanelEdge } from './components/MusicPanelEdge/MusicPanelEdge';
 import { readMusicPanelCollapsed } from '@ValenceScreens/music/musicPanelCollapsed';
 import { useRoomForThePanels } from '@ValenceScreens/music/useRoomForThePanels';
 import { writeMusicView } from '@ValenceClient/music/musicView';
@@ -38,13 +34,20 @@ import { LyricsPanel } from './components/LyricsPanel/LyricsPanel';
 import { MusicHome } from './components/MusicHome/MusicHome';
 import { MusicLibrary } from './components/MusicLibrary/MusicLibrary';
 import { MusicSidePanel } from './components/MusicSidePanel/MusicSidePanel';
-import { MusicTitleDialog } from './components/MusicTitleDialog/MusicTitleDialog';
+import { AskableDialog } from '@ValenceScreens/components/AskableDialog/AskableDialog';
+import { isAskedInMusic } from '@ValenceScreens/music/isAskedInMusic';
+import { usePlace } from '@ValenceScreens/navigation/usePlace';
+import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
+import { placeOfArrival } from '@ValenceScreens/requests/placeOfArrival';
+import { MusicTitledPage } from './components/MusicTitledPage/MusicTitledPage';
 import { MusicVideoDialog } from './components/MusicVideoDialog/MusicVideoDialog';
 import { MusicSearchView } from './components/MusicSearchView/MusicSearchView';
 import { PlaylistView } from './components/PlaylistView/PlaylistView';
 import { SongsView } from '@ValenceScreens/components/MusicPage/components/SongsView/SongsView';
 import { PlaylistsView } from './components/PlaylistsView/PlaylistsView';
 import { QueuePanel } from './components/QueuePanel/QueuePanel';
+import { CoverFlight } from '@ValenceScreens/components/CoverFlight/CoverFlight';
+import { EditorsPlaylistView } from '@ValenceScreens/components/MusicPage/components/EditorsPlaylistView/EditorsPlaylistView';
 import type { MusicView } from '@ValenceClient/music/musicView';
 import { say } from '@ValenceI18n/say';
 
@@ -52,9 +55,7 @@ const ALL_THREE_FIT_FROM = '(min-width: 80rem)';
 
 const DEFAULT_PANEL = 'lyrics';
 
-const HOME: MusicView = { kind: 'home' };
-
-const OPENS_OVER_THE_PAGE: ReadonlySet<MusicView['kind']> = new Set([
+const HAS_A_HEAD: ReadonlySet<MusicView['kind']> = new Set([
   'album',
   'artist',
   'playlist',
@@ -89,6 +90,10 @@ const MusicViewShown = ({ view }: { view: MusicView }) => {
     return (
       <PlaylistView playlistId={view.id} isRequestingMissing={view.isRequestingMissing === true} />
     );
+  }
+
+  if (view.kind === 'editors') {
+    return <EditorsPlaylistView editorsId={view.id} />;
   }
 
   if (view.kind === 'podcasts') {
@@ -149,47 +154,55 @@ const MusicViewShown = ({ view }: { view: MusicView }) => {
 MusicViewShown.displayName = 'MusicViewShown';
 
 /**
- * The music section: the sidebar down the left from the very top of the window, a page of rails
- * between it and the column for the words, the queue, the devices and the party, and an album, an
- * artist or a list of songs opening in a dialog over the page the way a film does. The column is open
- * from the start wherever all three fit and folds to a strip of its tabs when closed. On a small
- * screen the sidebar and the column are drawers.
+ * The music section: the library down the left, the page between it and the column for the words,
+ * the queue, the devices and the party, each its own panel. An album, an artist or a list of songs
+ * opens as a page of its own, with its picture at its head. The column is open from the start
+ * wherever all three fit, and folds away when closed until the edge of the page brings it back. On
+ * a small screen the library and the column are drawers.
  */
 const MusicPage = () => {
-  const { view, open } = useMusicNavigation();
+  const { view } = useMusicNavigation();
+  const { place, go } = usePlace();
+  const mayRequestMusic = useMayRequestMusic();
   const panel = useMusicPanel();
+  const [lastPanel, setLastPanel] = useState<Exclude<typeof panel, null>>(DEFAULT_PANEL);
 
   useReadAheadPlayingArtists();
 
   const prefersReducedMotion = useReducedMotionConfig();
-  const isOverPage = OPENS_OVER_THE_PAGE.has(view.kind);
-  const [behind, setBehind] = useState<MusicView>(HOME);
   const isWide = useRoomForThePanels();
   const hasRoomForAll = useMatchesMedia(ALL_THREE_FIT_FROM);
   const [isLibraryOpen, setIsLibraryOpen] = useState(false);
   const viewKey = writeMusicView(view) ?? 'home';
-  const [lastOpened, setLastOpened] = useState<MusicView | null>(null);
-  const page = isOverPage ? behind : view;
-  const pageKey = writeMusicView(page) ?? 'home';
+  const page = view;
+  const pageKey = `${viewKey}|${place.asking ?? ''}`;
   const scrollerRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const scroller = scrollerRef.current;
 
-    if (scroller !== null) {
-      scroller.scrollTop = 0;
+    if (scroller === null) {
+      return undefined;
     }
+
+    const toTheTop = () => {
+      scroller.scrollTop = 0;
+    };
+
+    toTheTop();
+
+    const frame = requestAnimationFrame(toTheTop);
+
+    return () => {
+      cancelAnimationFrame(frame);
+    };
   }, [pageKey]);
 
-  const opened = isOverPage ? view : lastOpened;
-
   useEffect(() => {
-    if (isOverPage) {
-      setLastOpened(view);
-    } else {
-      setBehind(view);
+    if (panel !== null) {
+      setLastPanel(panel);
     }
-  }, [isOverPage, view]);
+  }, [panel]);
 
   useEffect(() => {
     setIsLibraryOpen(false);
@@ -205,12 +218,12 @@ const MusicPage = () => {
     <main>
       <h1 className="sr-only">{say('common.music')}</h1>
 
-      <div className="flex h-[calc(100svh-var(--nav-clearance)-var(--music-bar-room,0px))] min-h-[28rem] flex-col lg:flex-row">
+      <div className="flex h-[calc(100svh-var(--nav-clearance)-var(--music-bar-room,0px))] min-h-[28rem] flex-col transition-[height] duration-300 ease-out motion-reduce:transition-none lg:flex-row lg:px-2 lg:pb-2">
         {isWide ? (
           <aside
             className={cn(
-              'hidden min-h-0 w-[18.5rem] shrink-0',
-              'lg:mt-[calc(var(--nav-clearance)*-1)] lg:h-[calc(100%+var(--nav-clearance))] lg:pt-[var(--nav-clearance)]',
+              'hidden min-h-0 w-[18.5rem] shrink-0 overflow-hidden lg:me-2',
+              'bg-[var(--frame-panel)] lg:rounded-[1.25rem] lg:border lg:border-[var(--surface-line)] lg:shadow-[var(--shadow-raised)]',
               panel === null ? 'lg:block' : 'xl:block',
             )}
           >
@@ -233,9 +246,12 @@ const MusicPage = () => {
 
         <section
           aria-label={say('common.music')}
-          className="relative min-h-0 min-w-0 flex-1 overflow-hidden bg-[var(--frame-panel)] [container-type:size] [--card-shell:var(--frame-card)] [--music-lane:1.25rem] sm:[--music-lane:2.5rem] lg:mb-2 lg:rounded-[1.25rem] lg:border lg:border-[var(--surface-line)] lg:shadow-[var(--shadow-raised)]"
+          className="relative min-h-0 min-w-0 flex-1 overflow-hidden [container-type:size] [--card-shell:var(--frame-card)] [--music-lane:1rem] sm:[--music-lane:1.5rem] bg-[var(--frame-panel)] lg:rounded-[1.25rem] lg:border lg:border-[var(--surface-line)] lg:shadow-[var(--shadow-raised)]"
         >
-          <div ref={scrollerRef} className="h-full overflow-y-auto overscroll-contain pb-8">
+          <div
+            ref={scrollerRef}
+            className="h-full overflow-x-hidden overflow-y-auto overscroll-contain pb-8 [overflow-anchor:none]"
+          >
             <motion.div
               key={pageKey}
               variants={revealVariants(prefersReducedMotion)}
@@ -244,30 +260,48 @@ const MusicPage = () => {
               transition={revealTransition(prefersReducedMotion)}
               className="min-w-0"
             >
-              <MusicViewShown view={page} />
+              {mayRequestMusic && isAskedInMusic(place.section, place.asking) ? (
+                <AskableDialog
+                  isPage
+                  asking={place.asking}
+                  onClose={() => {
+                    go({ asking: null });
+                  }}
+                  onBack={() => {
+                    go({ asking: null });
+                  }}
+                  onAsk={(asking) => {
+                    go({ asking });
+                  }}
+                  onOpen={(kind, mediaId) => {
+                    go(placeOfArrival(kind, mediaId));
+                  }}
+                  onPlay={(mediaId) => {
+                    go({ asking: null, playing: mediaId });
+                  }}
+                />
+              ) : HAS_A_HEAD.has(page.kind) ? (
+                <MusicTitledPage>
+                  <MusicViewShown view={page} />
+                </MusicTitledPage>
+              ) : (
+                <MusicViewShown view={page} />
+              )}
             </motion.div>
           </div>
+          <CoverFlight />
+          {isWide && panel === null ? (
+            <MusicPanelEdge
+              label={say('screens.musicPage.openTheSidePanel')}
+              onOpen={() => {
+                setMusicPanel(lastPanel);
+              }}
+            />
+          ) : null}
         </section>
 
         {isWide ? <MusicSidePanel panel={panel} /> : null}
       </div>
-
-      <MusicTitleDialog
-        isOpen={isOverPage}
-        onClose={() => {
-          open(behind);
-        }}
-      >
-        <motion.div
-          key={viewKey}
-          variants={fadeVariants}
-          initial="hidden"
-          animate="shown"
-          transition={stillTransition}
-        >
-          {opened === null ? null : <MusicViewShown view={opened} />}
-        </motion.div>
-      </MusicTitleDialog>
 
       <Dialog
         label={say('common.yourLibrary')}

@@ -23,10 +23,11 @@ describe('PlaylistCover', () => {
     expect(cover(container)).toHaveLength(4);
   });
 
-  it('draws no cover for an empty playlist', () => {
-    const { container } = render(<PlaylistCover name="Empty" albumIds={[]} />);
+  it('draws an empty playlist’s initials in place of a cover', () => {
+    const { container } = render(<PlaylistCover name="Christmas Hits" albumIds={[]} />);
 
     expect(cover(container)).toHaveLength(0);
+    expect(screen.getByText('CH')).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

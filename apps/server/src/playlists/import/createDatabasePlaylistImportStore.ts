@@ -6,7 +6,7 @@ import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type { PlaylistImportStore } from './PlaylistImportStore';
 
 /**
- * Where each playlist kept in step with ListenBrainz or Last.fm came from, and when it was last
+ * Where each playlist kept in step with a catalogue, ListenBrainz or Last.fm came from, and when it was last
  * brought up to date, kept in the database.
  *
  * @param db - The database to read and write.
@@ -27,15 +27,30 @@ const createDatabasePlaylistImportStore = (db: AnyValenceDatabase): PlaylistImpo
       : { source: source.data, syncedAt: row.syncedAt };
   },
 
-  keep: async (playlistId, source) => {
+  keep: async (playlistId, source, isFollowed = true) => {
     const syncedAt = new Date();
 
     await upsert(db, playlistImport, {
-      values: [{ playlistId, source: JSON.stringify(source), syncedAt }],
+      values: [{ playlistId, source: JSON.stringify(source), syncedAt, isFollowed }],
       target: [playlistImport.playlistId],
       set: { source: JSON.stringify(source), syncedAt },
     });
   },
+
+  follow: async (playlistId) => {
+    await db
+      .update(playlistImport)
+      .set({ isFollowed: true })
+      .where(eq(playlistImport.playlistId, playlistId));
+  },
+
+  playlistsFrom: async (source) =>
+    (
+      await db
+        .select({ playlistId: playlistImport.playlistId })
+        .from(playlistImport)
+        .where(eq(playlistImport.source, JSON.stringify(source)))
+    ).map((row) => row.playlistId),
 });
 
 export { createDatabasePlaylistImportStore };

@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { aFakeMusicPlayer } from '@ValenceClient/testing/aFakeMusicPlayer';
@@ -40,6 +41,18 @@ const PLAYLIST = {
   isSmart: false,
   rules: null,
   updatedAt: '',
+};
+
+const PLAYLISTS = {
+  playlists: [
+    PLAYLIST,
+    {
+      ...PLAYLIST,
+      id: '00000000-0000-4000-8000-00000000d0d1',
+      name: 'Sam’s mix',
+      isMine: false,
+    },
+  ],
 };
 
 beforeEach(() => {
@@ -96,17 +109,48 @@ describe('MusicHome', () => {
 
     renderInAnAddress(<MusicHome />);
 
-    const made = await screen.findByRole('region', { name: 'Your top mixes' });
+    const made = await screen.findByRole('region', { name: 'Top mixes from your library' });
 
     expect(within(made).getByRole('button', { name: /^Rock Mix/ })).toBeInTheDocument();
   });
 
-  it('leads with what was added last', async () => {
+  it('leaves out the sections the profile hid, and leads with nothing where it turned that off', async () => {
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/music/albums': { albums: [ALBUM] },
+        '/api/music/artists': { artists: [] },
+        '/api/playlists': PLAYLISTS,
+        '/api/music/preferences': {
+          country: null,
+          homeCountry: 'GB',
+          order: [],
+          hidden: ['yourPlaylists'],
+          hero: 'off',
+          heroLeavesOutRequests: true,
+          blockedArtists: [],
+          blockedGenres: [],
+        },
+      }),
+    );
+
     renderInAnAddress(<MusicHome />);
 
+    await userEvent.click(await screen.findByRole('button', { name: 'Customise' }));
+
     expect(
-      await screen.findByRole('region', { name: 'Newest in your library' }),
+      await screen.findByRole('dialog', { name: 'Customise the music home' }),
     ).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Your playlists' })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('region', { name: 'Newest in your library' }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('leads with what was played last', async () => {
+    renderInAnAddress(<MusicHome />);
+
+    expect(await screen.findByRole('region', { name: 'Played last' })).toBeInTheDocument();
   });
 
   it('says there is no music yet where there is none', async () => {
@@ -123,12 +167,10 @@ describe('MusicHome', () => {
     expect(await screen.findByText('No music yet')).toBeInTheDocument();
   });
 
-  it('puts the newest record at the front while nothing is playing', async () => {
+  it('puts a record at the front while nothing is playing', async () => {
     renderInAnAddress(<MusicHome />);
 
-    expect(
-      await screen.findByRole('region', { name: 'Newest in your library' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Played last' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Even In Arcadia' })).toBeInTheDocument();
   });
 

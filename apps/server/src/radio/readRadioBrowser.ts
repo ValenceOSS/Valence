@@ -63,6 +63,8 @@ const readRadioBrowser = async (web: MusicWeb, search: RadioSearch): Promise<Rad
                 name: one.name.trim(),
                 streamUrl: one.url_resolved,
                 logoUrl: one.favicon === '' ? null : one.favicon,
+                defaultLogoUrl: null,
+                iconScope: null,
                 country: one.country === '' ? null : one.country,
                 tags: one.tags
                   .split(',')

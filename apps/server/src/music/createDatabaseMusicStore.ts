@@ -161,8 +161,13 @@ const createDatabaseMusicStore = (
 
   keepArtist: async (libraryId, name, musicbrainzId) => {
     const key = nameKey(name);
-    const [merged] = await db
-      .select({ id: musicArtist.id, imagePath: musicArtist.imagePath })
+    const aliases = await db
+      .select({
+        id: musicArtist.id,
+        imagePath: musicArtist.imagePath,
+        name: musicArtist.name,
+        nameKey: musicArtistAlias.nameKey,
+      })
       .from(musicArtistAlias)
       .innerJoin(musicArtist, eq(musicArtist.id, musicArtistAlias.artistId))
       .where(
@@ -176,8 +181,11 @@ const createDatabaseMusicStore = (
               ),
         ),
       )
-      .orderBy(musicArtistAlias.mergedAt)
-      .limit(1);
+      .orderBy(musicArtistAlias.mergedAt);
+    const isJoint = partsOfCredit(name).length > 1;
+    const merged =
+      aliases.find((alias) => alias.nameKey === key) ??
+      aliases.find((alias) => isJoint || partsOfCredit(alias.name).length === 1);
 
     if (merged !== undefined) {
       return { id: merged.id, hasImage: merged.imagePath !== null };
@@ -667,6 +675,10 @@ const createDatabaseMusicStore = (
     await db.update(musicArtist).set({ imagePath: path }).where(eq(musicArtist.id, artistId));
   },
 
+  setArtistBanner: async (artistId, path) => {
+    await db.update(musicArtist).set({ bannerPath: path }).where(eq(musicArtist.id, artistId));
+  },
+
   picturesKept: async (libraryId) => {
     const albums = await db
       .select({ id: musicAlbum.id, path: musicAlbum.artworkPath })
@@ -787,19 +799,22 @@ const createDatabaseMusicStore = (
         id: musicArtist.id,
         name: musicArtist.name,
         hasImage: truth(sql`${musicArtist.imagePath} is not null`),
+        hasBanner: truth(sql`${musicArtist.bannerPath} is not null`),
       })
       .from(musicArtist)
       .where(
         and(
           eq(musicArtist.libraryId, libraryId),
-          isAgain ? undefined : isNull(musicArtist.lookedUpAt),
+          isAgain
+            ? undefined
+            : or(isNull(musicArtist.lookedUpAt), isNull(musicArtist.bannerLookedUpAt)),
         ),
       ),
 
   markArtistLookedUp: async (artistId) => {
     await db
       .update(musicArtist)
-      .set({ lookedUpAt: new Date() })
+      .set({ lookedUpAt: new Date(), bannerLookedUpAt: new Date() })
       .where(eq(musicArtist.id, artistId));
   },
 

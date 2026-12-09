@@ -1,7 +1,7 @@
 import { releaseGroupCoverUrl } from '@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl';
 import { APPLE_ID_PREFIX } from '@ValenceServer/requests/apple/APPLE_ID_PREFIX';
 import { DEEZER_ID_PREFIX } from '@ValenceServer/requests/catalogue/DEEZER_ID_PREFIX';
-import type { CatalogueTitleDetail } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { AlbumFacts, CatalogueTitleDetail } from '@ValenceContracts/schemas/CatalogueTitle';
 import type {
   MediaRequestKind,
   MusicRequestKind,
@@ -27,6 +27,7 @@ type DescriptionSources = {
     artistName: string;
   }) => Promise<AppleAlbumDetail | null>;
   readLogo?: (tmdbId: string, kind: 'tv' | 'movie') => Promise<string | null>;
+  readAlbumFacts?: (musicBrainzId: string) => Promise<AlbumFacts | null>;
   findBookSeries?: (
     title: string,
     author: string | null,
@@ -110,6 +111,7 @@ const describeCatalogueTitle = async (
           albums: [],
           authors: [],
           tracks: [],
+          albumFacts: null,
           label: null,
           trailerKey: found.trailerKey,
           rating: found.rating ?? null,
@@ -147,6 +149,7 @@ const describeCatalogueTitle = async (
           authors: found.authors,
           series: (await sources.findBookSeries?.(found.title, found.authors[0] ?? null)) ?? null,
           tracks: [],
+          albumFacts: null,
           label: null,
           trailerKey: null,
         };
@@ -162,6 +165,10 @@ const describeCatalogueTitle = async (
     kind !== 'album' || found === null || found.artist === null
       ? null
       : await sources.describeAppleAlbum({ title: found.title, artistName: found.artist });
+  const facts =
+    kind !== 'album' || musicBrainzId === null || found === null
+      ? null
+      : ((await sources.readAlbumFacts?.(musicBrainzId).catch(() => null)) ?? null);
 
   return musicBrainzId === null || found === null
     ? null
@@ -176,7 +183,10 @@ const describeCatalogueTitle = async (
         posterUrl: found.posterUrl,
         backdropUrl: null,
         logoUrl: null,
-        genres: apple?.genre === null || apple?.genre === undefined ? [] : [apple.genre],
+        genres:
+          apple?.genre === null || apple?.genre === undefined
+            ? (facts?.genres ?? [])
+            : [apple.genre],
         runtimeMinutes: null,
         cast: [],
         albums:
@@ -201,7 +211,8 @@ const describeCatalogueTitle = async (
                   seconds: track.seconds,
                 }))
               : [],
-        label: apple?.label ?? null,
+        label: facts?.label ?? apple?.label ?? null,
+        albumFacts: facts,
         trailerKey: null,
       };
 };

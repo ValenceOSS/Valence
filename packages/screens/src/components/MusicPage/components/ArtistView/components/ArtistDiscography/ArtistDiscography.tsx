@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
 import { FilterBar } from '@ValenceUI/FilterBar';
 import { RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
 import { RELEASE_TYPE_NAMES } from '@ValenceClient/requests/RELEASE_TYPE_NAMES';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
+import { CoverOrigin } from '@ValenceScreens/components/CoverOrigin/CoverOrigin';
+import { takeOffCover } from '@ValenceScreens/music/coverFlight';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
 import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
@@ -33,16 +34,15 @@ const isShown = (release: DiscographyRelease, chosen: ReadonlySet<string>): bool
 };
 
 /**
- * Everything an artist has put out, newest first, in place of the albums the library holds: those
+ * Everything an artist has put out, newest first, shown on their page from the start: those
  * in the library marked so and opening as ever, the rest dimmed and opening the page for asking for
  * them — with a button to ask straight away, for somebody who may. It can be narrowed to what is in
  * the library or missing from it and to kinds of release, and starts at the albums, since an artist
  * with years of singles and live recordings would otherwise bury them.
  *
  * @param releases - Everything the artist has put out.
- * @param onLibraryOnly - Told to go back to the albums in the library.
  */
-const ArtistDiscography = ({ releases, onLibraryOnly }: ArtistDiscographyProps) => {
+const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
   const { open } = useMusicNavigation();
   const { go } = usePlace();
   const mayRequestMusic = useMayRequestMusic();
@@ -76,20 +76,18 @@ const ArtistDiscography = ({ releases, onLibraryOnly }: ArtistDiscographyProps) 
       layout="grid"
       count={shown.length}
       action={
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          <FilterBar
-            label={say('screens.musicPage.artistDiscography.filterTheDiscography')}
-            groups={groups}
-            selected={chosen}
-            onChange={setChosen}
-          />
-          <Button variant="secondary" size="sm" onClick={onLibraryOnly}>
-            {say('screens.musicPage.artistDiscography.libraryOnly')}
-          </Button>
-        </div>
+        <FilterBar
+          label={say('screens.musicPage.artistDiscography.filterTheDiscography')}
+          groups={groups}
+          selected={chosen}
+          onChange={setChosen}
+        />
       }
       tiles={shown.map((release) => {
         const { albumId } = release;
+        const cover = (
+          <MusicArtwork src={release.coverUrl} label={release.title} className="w-full" />
+        );
 
         return {
           key: release.id,
@@ -103,15 +101,18 @@ const ArtistDiscography = ({ releases, onLibraryOnly }: ArtistDiscographyProps) 
                 .filter((part) => part !== undefined)
                 .join(' · ')}
               artwork={
-                <div className={albumId === null ? 'opacity-55' : undefined}>
-                  <MusicArtwork src={release.coverUrl} label={release.title} className="w-full" />
-                </div>
+                albumId === null ? (
+                  <div className="opacity-55">{cover}</div>
+                ) : (
+                  <CoverOrigin name={`album:${albumId}`}>{cover}</CoverOrigin>
+                )
               }
               {...(albumId === null ? {} : { badge: say('common.inYourLibrary') })}
               onOpen={() => {
                 if (albumId === null) {
                   ask(release);
                 } else {
+                  takeOffCover(`album:${albumId}`, cover);
                   open({ kind: 'album', id: albumId });
                 }
               }}

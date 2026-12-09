@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useIsStuck } from '@ValenceScreens/library/useIsStuck';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import {
   ArrowDownWideNarrow as SortIcon,
@@ -42,6 +43,7 @@ const SOURCE = { kind: 'tracks', id: null, name: say('common.songs2') } as const
  * read a page at a time as the list is scrolled, so a library of tens of thousands opens at once.
  */
 const SongsView = () => {
+  const { stickRef, isStuck } = useIsStuck();
   const [typed, setTyped] = useState('');
   const [sort, setSort] = useState<MusicSongSort>('title');
   const [order, setOrder] = useState<'asc' | 'desc'>('asc');
@@ -118,50 +120,23 @@ const SongsView = () => {
 
   return (
     <article className="flex flex-col">
+      <div ref={stickRef} aria-hidden className="h-px" />
       <header
-        className={cn('flex flex-wrap items-end justify-between gap-4 pt-6 pb-4', MUSIC_LANES.page)}
+        className={cn(
+          'sticky top-0 z-20 mb-2 flex flex-wrap items-center gap-2 bg-[var(--frame-panel)] py-2.5 transition-shadow duration-200',
+          isStuck ? 'shadow-[var(--shadow-raised)]' : '',
+          MUSIC_LANES.page,
+        )}
       >
-        <h2 className="flex flex-wrap items-baseline gap-x-2 text-lg font-semibold tracking-tight text-text">
+        <h2 className="flex shrink-0 items-baseline gap-x-2 text-base font-semibold tracking-tight text-text">
           {say('common.songs2')}
           {first === undefined ? null : (
-            <span className="text-sm font-normal text-text-muted/70">
+            <span className="hidden text-xs font-normal text-text-muted/70 md:inline">
               {sayCount('common.count.songs', first.total)} · {formatDuration(first.totalSeconds)}
             </span>
           )}
         </h2>
 
-        <div className="flex items-center gap-1">
-          <Button
-            variant="confirm"
-            size="sm"
-            disabled={tracks.length === 0}
-            onClick={() => {
-              player.play(tracks, 0, { source: SOURCE });
-            }}
-          >
-            <Icon of={PlayFilledIcon} size={16} />
-            {say('common.play')}
-          </Button>
-
-          <Button
-            variant="ghost"
-            size="sm"
-            isIconOnly
-            label={say('screens.musicPage.songsView.shuffleTheSongs')}
-            disabled={tracks.length === 0}
-            onClick={() => {
-              player.play(tracks, Math.floor(Math.random() * tracks.length), {
-                source: SOURCE,
-                isShuffled: true,
-              });
-            }}
-          >
-            <Icon of={ShuffleIcon} size={18} />
-          </Button>
-        </div>
-      </header>
-
-      <div className={cn('flex flex-wrap items-center gap-3 pb-4', MUSIC_LANES.page)}>
         <TextField
           label={say('screens.musicPage.songsView.searchTheSongs')}
           isLabelHidden
@@ -170,7 +145,7 @@ const SongsView = () => {
           value={typed}
           placeholder={say('screens.musicPage.songsView.titleArtistOrAlbum')}
           icon={<Icon of={SearchIcon} size={16} />}
-          className="w-full sm:w-72"
+          className="w-full sm:w-56"
           onValueChange={setTyped}
         />
 
@@ -231,7 +206,37 @@ const SongsView = () => {
             ]}
           />
         </div>
-      </div>
+
+        <div className="flex items-center gap-1">
+          <Button
+            variant="confirm"
+            size="sm"
+            disabled={tracks.length === 0}
+            onClick={() => {
+              player.play(tracks, 0, { source: SOURCE });
+            }}
+          >
+            <Icon of={PlayFilledIcon} size={16} />
+            {say('common.play')}
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="sm"
+            isIconOnly
+            label={say('screens.musicPage.songsView.shuffleTheSongs')}
+            disabled={tracks.length === 0}
+            onClick={() => {
+              player.play(tracks, Math.floor(Math.random() * tracks.length), {
+                source: SOURCE,
+                isShuffled: true,
+              });
+            }}
+          >
+            <Icon of={ShuffleIcon} size={18} />
+          </Button>
+        </div>
+      </header>
 
       <div className={`pb-10 ${MUSIC_LANES.tracks}`}>
         {asked.isPending ? (

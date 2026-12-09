@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
 import { useQuery } from '@tanstack/react-query';
 import { chapterProgress } from '@ValenceClient/books/chapterProgress';
@@ -6,6 +6,7 @@ import { ChapterList } from './components/ChapterList/ChapterList';
 import { BookAboutSections } from '@ValenceScreens/components/BookAboutSections/BookAboutSections';
 import {
   BookOpen as BookOpenIcon,
+  Flag as StandingIcon,
   Headphones as HeadphonesIcon,
   Info as InfoIcon,
   Share as ShareIcon,
@@ -43,6 +44,10 @@ import { useArtworkTint } from '@ValenceScreens/library/useArtworkTint';
 import { useAudiobookDownloadAction } from '@ValenceScreens/downloads/useAudiobookDownloadAction';
 import { PluginPanels } from '@ValenceScreens/components/PluginPanels/PluginPanels';
 import { describeLength } from '@ValenceClient/books/describeLength';
+import { audiobookChaptersOf } from '@ValenceClient/books/audiobookChaptersOf';
+import { AudiobookChapterList } from './components/AudiobookChapterList/AudiobookChapterList';
+import { PutAsideDialog } from './components/PutAsideDialog/PutAsideDialog';
+import { useBookStandings } from '@ValenceClient/books/useBookStandings';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type { ActionBarAction } from '@ValenceUI/ActionBar.types';
 import type { BookDialogProps } from './BookDialog.types';
@@ -123,6 +128,10 @@ const BookDialog = ({
     () => (asked.data?.chapters ?? []).filter((chapter) => !isAudiobookFormat(chapter.format)),
     [asked.data],
   );
+  const heardChapters = useMemo(
+    () => audiobookChaptersOf(asked.data?.chapters ?? []),
+    [asked.data],
+  );
   const read = useMemo(
     () => chapterProgress(readable, progress.data ?? []),
     [readable, progress.data],
@@ -147,6 +156,76 @@ const BookDialog = ({
   };
 
   const downloadAction = useAudiobookDownloadAction(asked.data ?? null);
+  const { standings, leave } = useBookStandings();
+  const [isPuttingAside, setIsPuttingAside] = useState(false);
+  const standing = bookId === null ? undefined : standings.get(bookId);
+  const isHeardBook = book?.hasAudio === true;
+  const standingAction: ActionBarAction | null =
+    book === null
+      ? null
+      : {
+          id: 'standing',
+          label:
+            standing?.status === 'finished'
+              ? isHeardBook
+                ? say('common.finished')
+                : say('common.read')
+              : standing?.status === 'paused'
+                ? say('screens.bookDialog.didNotFinish')
+                : say('screens.bookDialog.markAs'),
+          icon: <Icon of={StandingIcon} size={18} />,
+          isChosen: standing !== undefined && standing.status !== 'dismissed',
+          onChoose: () => {
+            void leave(book.id, { status: 'finished' });
+          },
+          choices: [
+            ...(standing?.status === 'finished'
+              ? []
+              : [
+                  {
+                    id: 'finished',
+                    label: isHeardBook
+                      ? say('screens.bookDialog.markAsFinished')
+                      : say('screens.bookDialog.markAsRead'),
+                    onChoose: () => {
+                      void leave(book.id, { status: 'finished' });
+                    },
+                  },
+                ]),
+            ...(standing?.status === 'paused'
+              ? []
+              : [
+                  {
+                    id: 'paused',
+                    label: say('screens.bookDialog.didNotFinishEllipsis'),
+                    onChoose: () => {
+                      setIsPuttingAside(true);
+                    },
+                  },
+                ]),
+            ...(standing === undefined
+              ? [
+                  {
+                    id: 'dismissed',
+                    label: isHeardBook
+                      ? say('screens.bookDialog.removeFromContinueListening')
+                      : say('screens.bookDialog.removeFromContinueReading'),
+                    onChoose: () => {
+                      void leave(book.id, { status: 'dismissed' });
+                    },
+                  },
+                ]
+              : [
+                  {
+                    id: 'resume',
+                    label: say('screens.bookDialog.takeBackUp'),
+                    onChoose: () => {
+                      void leave(book.id, null);
+                    },
+                  },
+                ]),
+          ],
+        };
   const actions: ActionBarAction[] =
     book === null
       ? []
@@ -171,6 +250,7 @@ const BookDialog = ({
                 },
               ]
             : []),
+          ...(standingAction === null ? [] : [standingAction]),
           ...(downloadAction === null ? [] : [downloadAction]),
           ...(onShare === undefined
             ? []
@@ -504,6 +584,18 @@ const BookDialog = ({
                   </DialogSection>
                 )}
 
+                {heardChapters.length < 2 ? null : (
+                  <DialogSection
+                    heading={
+                      readable.length < 2 || onReadChapter === undefined
+                        ? say('common.chapters')
+                        : say('phone.aBook.audiobookChapters')
+                    }
+                  >
+                    <AudiobookChapterList chapters={heardChapters} />
+                  </DialogSection>
+                )}
+
                 {known === null ? null : (
                   <BookAboutSections
                     known={known}
@@ -517,6 +609,20 @@ const BookDialog = ({
           )}
         </TintedGround>
       </DialogContent>
+
+      {book === null ? null : (
+        <PutAsideDialog
+          title={book.title}
+          isOpen={isPuttingAside}
+          onClose={() => {
+            setIsPuttingAside(false);
+          }}
+          onPutAside={(note) => {
+            setIsPuttingAside(false);
+            void leave(book.id, { status: 'paused', note });
+          }}
+        />
+      )}
     </Dialog>
   );
 };

@@ -26,20 +26,24 @@ const SONGS: CatalogueSong[] = Array.from({ length: 30 }, (_, at) => ({
 /**
  * The mixes, over a library of thirty songs from one year and one genre, on a clock a test moves.
  *
- * @returns The mixes, how often the library was read, and a way to move the clock.
+ * @returns The mixes, how often the library was read, what was told of them, and a way to move
+ *   the clock.
  */
 const aDayOfMixes = () => {
   let at = 20_000 * DAY_MS;
   const listCatalogue = vi.fn(() => Promise.resolve(SONGS));
+  const onMade = vi.fn();
   const mixes = createMixes({
     music: { listCatalogue, listLiked: () => Promise.resolve([]) },
     plays: createMemoryMusicPlays(() => at),
     now: () => at,
+    onMade,
   });
 
   return {
     mixes,
     listCatalogue,
+    onMade,
     passTime: (ms: number) => {
       at += ms;
     },
@@ -77,6 +81,19 @@ describe('createMixes', () => {
 
     await mixes.list(PAT);
     mixes.forget('pat');
+    await mixes.list(PAT);
+
+    expect(listCatalogue).toHaveBeenCalledTimes(2);
+  });
+
+  it('forgets everyone’s at once, saying how many it forgot, and tells of each made', async () => {
+    const { mixes, listCatalogue, onMade } = aDayOfMixes();
+
+    await mixes.list(PAT);
+
+    expect(onMade).toHaveBeenCalledWith('pat', expect.any(Number));
+    expect(mixes.forgetEveryone()).toBe(1);
+
     await mixes.list(PAT);
 
     expect(listCatalogue).toHaveBeenCalledTimes(2);

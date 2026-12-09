@@ -3,6 +3,7 @@ import { findAlbumCover } from './findAlbumCover';
 import { findAppleAlbumCoverUrl } from './findAppleAlbumCoverUrl';
 import { findAppleArtistPictureUrl } from './findAppleArtistPictureUrl';
 import { findDeezerArtistPictureUrl } from './findDeezerArtistPictureUrl';
+import { findFanartArtistBannerUrl } from './findFanartArtistBannerUrl';
 import { findArtistLooks } from './findArtistLooks';
 import { findLyrics } from './findLyrics';
 import type { MusicArtwork } from '@ValenceServer/music/scanMusicLibrary';
@@ -15,6 +16,7 @@ type EnrichOptions = {
   web: MusicWeb;
   artwork: MusicArtwork;
   audioDbKey: string;
+  fanartKey?: string;
   looksUpArtwork?: boolean;
   isAgain?: boolean;
   onProgress?: (done: number, total: number) => void;
@@ -46,9 +48,9 @@ const matchable = (title: string): string =>
 /**
  * Fills in what a music library's own files did not say, from the services music is described by:
  * covers for albums that came without one, photographs of the artists, their music videos, and
- * the words of songs that came without them. A cover MusicBrainz does not have, or a photograph
- * TheAudioDB does not, is looked for on Deezer and in Apple's catalogue, neither of which needs a
- * key.
+ * the words of songs that came without them. Apple's catalogue is asked first for a cover or a
+ * photograph, then Deezer, and only then MusicBrainz's Cover Art Archive or TheAudioDB; Apple and
+ * Deezer need no key.
  *
  * A picture kept earlier whose file has since gone is forgotten first, so it is looked for again
  * rather than drawn as a picture that is not there.
@@ -64,7 +66,7 @@ const matchable = (title: string): string =>
  * or words until a forced scan. Anything the files do carry is never replaced.
  *
  * @param options - The library, where things are kept, the way out to the web, where pictures are
- *   drawn to, the TheAudioDB key, whether to look for covers and photographs, whether to ask again about what was not found before, and how to
+ *   drawn to, the TheAudioDB key and the fanart.tv key a banner falls back to, whether to look for covers and photographs, whether to ask again about what was not found before, and how to
  *   report progress and hear of cancellation.
  * @returns How much was found.
  */
@@ -74,6 +76,7 @@ const enrichMusicLibrary = async ({
   web,
   artwork,
   audioDbKey,
+  fanartKey = '',
   looksUpArtwork = true,
   isAgain = false,
   onProgress,
@@ -118,7 +121,7 @@ const enrichMusicLibrary = async ({
 
     const failedBefore = failures();
     const cover =
-      (await findAlbumCover(web, album)) ?? (await fromTheWeb(findAppleAlbumCoverUrl(web, album)));
+      (await fromTheWeb(findAppleAlbumCoverUrl(web, album))) ?? (await findAlbumCover(web, album));
     const kept = cover === null ? null : await artwork.keep('album', album.id, { bytes: cover });
 
     if (kept !== null) {
@@ -143,9 +146,9 @@ const enrichMusicLibrary = async ({
     const picture =
       artist.hasImage || !looksUpArtwork
         ? null
-        : (looks.picture ??
+        : ((await fromTheWeb(findAppleArtistPictureUrl(web, artist.name))) ??
           (await fromTheWeb(findDeezerArtistPictureUrl(web, artist.name))) ??
-          (await fromTheWeb(findAppleArtistPictureUrl(web, artist.name))));
+          looks.picture);
 
     if (picture !== null) {
       const kept = await artwork.keep('artist', artist.id, { bytes: picture });
@@ -153,6 +156,20 @@ const enrichMusicLibrary = async ({
       if (kept !== null) {
         await store.setArtistImage(artist.id, kept);
         found.pictures += 1;
+      }
+    }
+
+    const banner =
+      artist.hasBanner || !looksUpArtwork
+        ? null
+        : (looks.banner ??
+          (await fromTheWeb(findFanartArtistBannerUrl(web, fanartKey, looks.musicbrainzId))));
+
+    if (banner !== null) {
+      const kept = await artwork.keep('banner', artist.id, { bytes: banner });
+
+      if (kept !== null) {
+        await store.setArtistBanner(artist.id, kept);
       }
     }
 

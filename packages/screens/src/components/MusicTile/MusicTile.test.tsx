@@ -63,4 +63,18 @@ describe('MusicTile', () => {
 
     expect(container.querySelector('.rounded-full')).toBeInTheDocument();
   });
+
+  it('writes nothing beneath a card that names itself, though a screen reader still hears it', () => {
+    render(
+      <MusicTile
+        title="Pop Workout"
+        isCaptionShown={false}
+        detail="Dua Lipa"
+        artwork={<span />}
+        onOpen={() => undefined}
+      />,
+    );
+
+    expect(screen.getByText('Pop Workout').parentElement).toHaveClass('sr-only');
+  });
 });

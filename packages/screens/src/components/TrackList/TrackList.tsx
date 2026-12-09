@@ -1,6 +1,13 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
+import { useTable } from '@tanstack/react-table';
+import type { SortingState } from '@tanstack/react-table';
 import { Reorder } from 'motion/react';
-import { Clock as ClockIcon } from '@keyline-icons/react';
+import {
+  ArrowDown as ArrowDownIcon,
+  ArrowUp as ArrowUpIcon,
+  Clock as ClockIcon,
+} from '@keyline-icons/react';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceUI/Button';
 import { HoverHighlight } from '@ValenceUI/HoverHighlight';
@@ -21,6 +28,8 @@ import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { KeepHeart } from '@ValenceScreens/components/KeepHeart/KeepHeart';
 import { MissingSongRow } from '@ValenceScreens/components/TrackList/components/MissingSongRow/MissingSongRow';
 import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowColumns';
+import { trackListColumns } from './trackListColumns';
+import { trackListFeatures } from './trackListFeatures';
 import type { TrackListMissingSong, TrackListProps } from './TrackList.types';
 import { say } from '@ValenceI18n/say';
 
@@ -44,6 +53,7 @@ const ONE_ACROSS = 100_000;
  * @param showsArtwork - Whether to draw each song's cover beside it.
  * @param numbering - Each song's number on its album, or where it sits in this list.
  * @param onRemove - Takes a song out, where this is a playlist of yours.
+ * @param onUnlink - Unlinks a song from the track it plays, where this is a playlist of yours.
  * @param onMove - Moves a song one place up or down, where this is a playlist of yours.
  * @param onReorder - Told a song was dragged from one place to another, where this is a playlist of
  *   yours; the rows can only be dragged where it is given, and while no song is missing from it.
@@ -65,6 +75,7 @@ const TrackList = ({
   showsArtwork = false,
   numbering = 'position',
   onRemove,
+  onUnlink,
   onMove,
   onReorder,
   missing = [],
@@ -79,22 +90,37 @@ const TrackList = ({
   const [order, setOrder] = useState<number[]>(() => tracks.map((_, index) => index));
   const draggedRef = useRef<number | null>(null);
 
+  const [sorting, setSorting] = useState<SortingState>([]);
+  const rows = useMemo(() => tracks.map((track, index) => ({ index, track })), [tracks]);
+  const table = useTable({
+    features: trackListFeatures,
+    data: rows,
+    columns: trackListColumns,
+    state: { sorting },
+    onSortingChange: (next) => {
+      setSorting(typeof next === 'function' ? next(sorting) : next);
+    },
+  });
+  const isSorted = sorting.length > 0;
+  const sortedIndices = table.getRowModel().rows.map((row) => row.original.index);
+
   const tracksKey = tracks.map((track) => track.id).join(',');
   const isLong = isAlwaysVirtual || tracks.length > LONG_LIST;
-  const isDraggable = onReorder !== undefined && missing.length === 0 && !isLong;
+  const isDraggable = onReorder !== undefined && missing.length === 0 && !isLong && !isSorted;
   const sequence: (
     | { kind: 'track'; index: number }
     | { kind: 'missing'; song: TrackListMissingSong }
   )[] = isLong
     ? [
-        ...tracks.flatMap((_, index) => [
-          ...missing
-            .filter((song) => song.before === index)
-            .map((song) => ({ kind: 'missing' as const, song })),
+        ...sortedIndices.flatMap((index) => [
+          ...(isSorted ? [] : missing.filter((song) => song.before === index)).map((song) => ({
+            kind: 'missing' as const,
+            song,
+          })),
           { kind: 'track' as const, index },
         ]),
         ...missing
-          .filter((song) => song.before >= tracks.length)
+          .filter((song) => isSorted || song.before >= tracks.length)
           .map((song) => ({ kind: 'missing' as const, song })),
       ]
     : [];
@@ -110,12 +136,43 @@ const TrackList = ({
       showsArtwork={showsArtwork}
       onChoose={song.onChoose}
       onRemove={song.onRemove}
+      onFind={song.onFind}
+      onBlock={song.onBlock}
     />
   );
 
   useEffect(() => {
     setOrder(tracksKey === '' ? [] : tracksKey.split(',').map((_, index) => index));
   }, [tracksKey]);
+
+  const shown = isSorted ? sortedIndices : order;
+
+  const sortedBy = (id: string, heading: ReactNode, className: string, named?: string) => {
+    const column = table.getColumn(id);
+    const direction = column?.getIsSorted() ?? false;
+
+    return (
+      <span className={className}>
+        <Button
+          variant="subtle"
+          size="none"
+          hasTooltip={false}
+          {...(named === undefined ? {} : { label: named })}
+          className={cn('inline-flex items-center gap-1', direction === false ? '' : 'text-text')}
+          onClick={() => {
+            column?.toggleSorting();
+          }}
+        >
+          {heading}
+          {direction === 'asc' ? (
+            <Icon of={ArrowUpIcon} size={12} />
+          ) : direction === 'desc' ? (
+            <Icon of={ArrowDownIcon} size={12} />
+          ) : null}
+        </Button>
+      </span>
+    );
+  };
 
   const cellsOf = (index: number, position: number) => {
     const track = tracks[index];
@@ -279,6 +336,13 @@ const TrackList = ({
                   onRemove(index);
                 },
               })}
+          {...(onUnlink === undefined
+            ? {}
+            : {
+                onUnlink: () => {
+                  onUnlink(index);
+                },
+              })}
           {...(onMove === undefined || position === 0
             ? {}
             : {
@@ -302,19 +366,21 @@ const TrackList = ({
     <div ref={containerRef} className="relative" onPointerMove={follow} onPointerLeave={clear}>
       {hasHeading ? (
         <div
-          aria-hidden
           className={cn(
             'mb-2 grid items-center gap-3 border-b border-border/50 px-3 pb-2 text-xs font-medium text-text-muted',
             trackRowColumns(showsAlbum),
           )}
         >
-          <span className="flex size-8 items-center justify-center">#</span>
-          <span>{say('common.title')}</span>
-          {showsAlbum ? <span className="hidden md:block">{say('common.album')}</span> : null}
+          {sortedBy('position', '#', 'flex size-8 items-center justify-center')}
+          {sortedBy('title', say('common.title'), '')}
+          {showsAlbum ? sortedBy('album', say('common.album'), 'hidden md:flex') : null}
           <span className="w-4" />
-          <span className="flex justify-end">
-            <Icon of={ClockIcon} size={14} />
-          </span>
+          {sortedBy(
+            'duration',
+            <Icon of={ClockIcon} size={14} />,
+            'flex justify-end',
+            say('common.duration'),
+          )}
           <span className="w-8" />
         </div>
       ) : null}
@@ -363,16 +429,16 @@ const TrackList = ({
           as="ol"
           axis="y"
           aria-label={label}
-          values={order}
+          values={shown}
           onReorder={setOrder}
           className="flex flex-col"
         >
-          {order.map((index) => {
-            const position = order.indexOf(index);
+          {shown.map((index) => {
+            const position = shown.indexOf(index);
 
             return (
               <Fragment key={index}>
-                {missing.filter((song) => song.before === index).map(missingRow)}
+                {isSorted ? null : missing.filter((song) => song.before === index).map(missingRow)}
                 <Reorder.Item
                   as="li"
                   value={index}
@@ -404,7 +470,7 @@ const TrackList = ({
               </Fragment>
             );
           })}
-          {missing.filter((song) => song.before >= tracks.length).map(missingRow)}
+          {missing.filter((song) => isSorted || song.before >= tracks.length).map(missingRow)}
         </Reorder.Group>
       )}
     </div>

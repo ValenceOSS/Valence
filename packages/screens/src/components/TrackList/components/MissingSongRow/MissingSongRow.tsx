@@ -1,5 +1,10 @@
 import { useState } from 'react';
-import { MoreHorizontal as MoreHorizontalIcon, Plus as PlusIcon } from '@keyline-icons/react';
+import {
+  MoreHorizontal as MoreHorizontalIcon,
+  Ban as BanIcon,
+  Plus as PlusIcon,
+  Search as SearchIcon,
+} from '@keyline-icons/react';
 import { Bin as BinFilledIcon } from '@keyline-icons/react/fill';
 import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { Button } from '@ValenceUI/Button';
@@ -25,6 +30,8 @@ import { say } from '@ValenceI18n/say';
  * @param showsArtwork - Whether the list draws each song's cover.
  * @param onChoose - Finds its album to request, where somebody may.
  * @param onRemove - Takes it out, where this is a playlist of yours.
+ * @param onFind - Looks for it in the library to link by hand, where this is a playlist of yours.
+ * @param onBlock - Never suggests its artist again, where it was suggested.
  */
 const MissingSongRow = ({
   number,
@@ -36,6 +43,8 @@ const MissingSongRow = ({
   showsArtwork,
   onChoose,
   onRemove,
+  onFind,
+  onBlock,
 }: MissingSongRowProps) => {
   const [isCoverMissing, setIsCoverMissing] = useState(false);
 
@@ -104,7 +113,10 @@ const MissingSongRow = ({
 
       <span />
 
-      {onChoose === undefined && onRemove === undefined ? (
+      {onChoose === undefined &&
+      onRemove === undefined &&
+      onFind === undefined &&
+      onBlock === undefined ? (
         <span />
       ) : (
         <ActionMenu
@@ -116,6 +128,16 @@ const MissingSongRow = ({
           groups={[
             {
               items: [
+                ...(onFind === undefined
+                  ? []
+                  : [
+                      {
+                        id: 'find',
+                        label: say('common.findInLibrary'),
+                        icon: <Icon of={SearchIcon} size={16} />,
+                        onChoose: onFind,
+                      },
+                    ]),
                 ...(onChoose === undefined
                   ? []
                   : [
@@ -134,6 +156,16 @@ const MissingSongRow = ({
                         label: say('common.removeFromThisPlaylist'),
                         icon: <Icon of={BinFilledIcon} size={16} />,
                         onChoose: onRemove,
+                      },
+                    ]),
+                ...(onBlock === undefined
+                  ? []
+                  : [
+                      {
+                        id: 'block',
+                        label: say('screens.missingSongRow.doNotSuggestArtist', { artist }),
+                        icon: <Icon of={BanIcon} size={16} />,
+                        onChoose: onBlock,
                       },
                     ]),
               ],

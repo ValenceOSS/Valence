@@ -5,6 +5,7 @@ import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
 
 type PlaylistShelfProps = {
   heading: string;
+  about?: string | undefined;
   playlists: readonly PlaylistSummary[];
   layout?: MusicShelfLayout;
   leading?: MusicTileProps;

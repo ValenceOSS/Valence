@@ -2,7 +2,9 @@ import { cn } from '@ValenceUI/cn';
 import { GROUP_LABEL } from '@ValenceUI/tokens/GROUP_LABEL';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { say } from '@ValenceI18n/say';
-import { SlidingList } from '@ValenceScreens/components/SlidingList/SlidingList';
+import { HoverHighlight } from '@ValenceUI/HoverHighlight';
+import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
+import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowColumns';
 import type { AlbumTracksProps } from './AlbumTracks.types';
 
 /**
@@ -14,37 +16,53 @@ import type { AlbumTracksProps } from './AlbumTracks.types';
  */
 const AlbumTracks = ({ tracks, label }: AlbumTracksProps) => {
   const discs = [...new Set(tracks.map((track) => track.disc))];
+  const { containerRef, rect, follow, clear } = useSlidingHighlight();
 
   return (
-    <div className="flex flex-col gap-3">
+    <div
+      ref={containerRef}
+      className="relative flex flex-col gap-3"
+      onPointerMove={follow}
+      onPointerLeave={clear}
+    >
+      <HoverHighlight rect={rect} radius="md" />
       {discs.map((disc) => (
         <div key={disc} className="flex flex-col gap-1">
           {discs.length < 2 ? null : (
-            <p className={cn('px-2 pt-1', GROUP_LABEL)}>
+            <p className={cn('px-3 pt-1', GROUP_LABEL)}>
               {say('screens.albumTracks.discNumber', { number: disc })}
             </p>
           )}
-          <SlidingList
-            items={tracks.filter((track) => track.disc === disc)}
-            keyOf={(track) => `${track.disc.toString()}:${track.number.toString()}:${track.title}`}
-            renderItem={(track) => (
-              <span className="flex items-center gap-4 py-2.5 text-sm">
-                <span className="w-6 shrink-0 text-end tabular-nums text-text-muted">
-                  {track.number}
-                </span>
-                <span className="min-w-0 flex-1 truncate text-text">{track.title}</span>
-                {track.seconds === null ? null : (
-                  <span className="shrink-0 tabular-nums text-text-muted">
-                    {formatDuration(track.seconds)}
+          <ul className="flex flex-col">
+            {tracks
+              .filter((track) => track.disc === disc)
+              .map((track) => (
+                <li
+                  key={`${track.disc.toString()}:${track.number.toString()}:${track.title}`}
+                  data-highlight
+                  className={cn(
+                    'relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2.5',
+                    trackRowColumns(false),
+                  )}
+                >
+                  <span className="flex size-8 items-center justify-center text-sm tabular-nums text-text-muted">
+                    {track.number}
                   </span>
-                )}
-              </span>
-            )}
-          />
+                  <span className="min-w-0 truncate text-[0.9375rem] font-medium text-text">
+                    {track.title}
+                  </span>
+                  <span />
+                  <span className="text-end text-sm tabular-nums text-text-muted">
+                    {track.seconds === null ? '' : formatDuration(track.seconds)}
+                  </span>
+                  <span />
+                </li>
+              ))}
+          </ul>
         </div>
       ))}
 
-      {label === null ? null : <p className="px-2 text-xs text-text-muted">{label}</p>}
+      {label === null ? null : <p className="px-3 pt-2 text-xs text-text-muted">{label}</p>}
     </div>
   );
 };

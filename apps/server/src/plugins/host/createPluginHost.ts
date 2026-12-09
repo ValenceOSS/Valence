@@ -194,10 +194,12 @@ const createPluginHost = ({
     requests,
     playlists: {
       list: async (viewer) =>
-        (await playlists.list(viewer)).map((playlist) => ({
-          id: playlist.id,
-          name: playlist.name,
-        })),
+        (await playlists.list(viewer))
+          .filter((playlist) => !playlist.isPreview)
+          .map((playlist) => ({
+            id: playlist.id,
+            name: playlist.name,
+          })),
       create: async (viewer, playlist) => {
         const made = await playlists.create(viewer, {
           name: playlist.name,

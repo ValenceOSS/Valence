@@ -1,3 +1,4 @@
+import { CountryCodeSchema } from '@ValenceContracts/schemas/MusicPreferences';
 import { MusicReleasesSchema } from '@ValenceContracts/schemas/MusicReleases';
 import { BookAboutSchema } from '@ValenceContracts/schemas/BookAbout';
 import { createRoute, z } from '@hono/zod-openapi';
@@ -1041,10 +1042,12 @@ const musicChartRoute = createRoute({
   path: '/api/requests/catalogue/music-chart',
   tags: ['Requests'],
   summary: 'List the albums or artists most listened to now, of every genre or of one',
+  description: 'In the country asked for, as two letters, or else in the country the server is in.',
   request: {
     query: z.object({
       kind: z.enum(['album', 'artist']),
       genre: z.coerce.number().int().min(0).max(100_000).default(0),
+      country: CountryCodeSchema.optional(),
     }),
   },
   responses: requestFailures({

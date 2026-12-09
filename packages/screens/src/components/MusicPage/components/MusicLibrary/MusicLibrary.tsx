@@ -1,19 +1,22 @@
 import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
+  ListFilter as ListFilterIcon,
+  Download as ImportIcon,
+  Plus as PlusIcon,
+} from '@keyline-icons/react';
+import {
   Headphones as HeadphonesIcon,
+  Heart as HeartIcon,
   Radio as RadioIcon,
   Podcast as PodcastIcon,
   Home as HomeIcon,
-  ListFilter as ListFilterIcon,
-  Download as ImportIcon,
   ListMusic as PlaylistsIcon,
   MusicNote as SongsIcon,
-  Plus as PlusIcon,
   Record as AlbumsIcon,
   User as ArtistsIcon,
   Users as CompilationsIcon,
-} from '@keyline-icons/react';
+} from '@keyline-icons/react/duotone';
 import {
   Headphones as HeadphonesFilledIcon,
   Heart as HeartFilledIcon,
@@ -37,7 +40,7 @@ import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { pictureOf } from '@ValenceScreens/components/ArtistShelf/ArtistShelf';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { PlaylistCover } from '@ValenceScreens/components/PlaylistCover/PlaylistCover';
+import { PlaylistArt } from '@ValenceScreens/components/PlaylistArt/PlaylistArt';
 import { PlaylistDialog } from '@ValenceScreens/components/PlaylistDialog/PlaylistDialog';
 import { ImportPlaylistDialog } from '@ValenceScreens/components/ImportPlaylistDialog/ImportPlaylistDialog';
 import { Equaliser } from '@ValenceScreens/components/Equaliser/Equaliser';
@@ -47,7 +50,6 @@ import { musicMenuFor } from '@ValenceScreens/music/musicMenuFor';
 import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
 import type { ReactNode } from 'react';
 import type { MusicView } from '@ValenceClient/music/musicView';
 import { say } from '@ValenceI18n/say';
@@ -104,7 +106,7 @@ const MusicLibrary = () => {
     {
       label: say('common.likedSongs2'),
       to: { kind: 'liked' },
-      of: HeartFilledIcon,
+      of: HeartIcon,
       lit: HeartFilledIcon,
     },
     {
@@ -214,14 +216,7 @@ const MusicLibrary = () => {
               : say('screens.musicPage.musicLibrary.playlistOwner', {
                   owner: playlist.owner.name,
                 }),
-          artwork: (
-            <PlaylistCover
-              name={playlist.name}
-              albumIds={playlist.artworkAlbumIds}
-              artwork={playlistArtworkUrl(playlist)}
-              className={COVER}
-            />
-          ),
+          artwork: <PlaylistArt playlist={playlist} className={COVER} />,
           view: { kind: 'playlist', id: playlist.id },
         })),
       ),
@@ -269,7 +264,7 @@ const MusicLibrary = () => {
     <nav aria-label={say('common.yourLibrary')} className="flex h-full min-h-0 flex-col">
       <div
         ref={containerRef}
-        className="valence-rail relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-3 pb-6"
+        className="valence-rail relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-2 pb-6"
         onPointerMove={follow}
         onPointerLeave={clear}
       >
@@ -287,7 +282,7 @@ const MusicLibrary = () => {
                   hasTooltip={false}
                   aria-current={isHere ? 'page' : undefined}
                   className={cn(
-                    'flex h-10 w-full items-center gap-3 rounded-md px-2.5 text-start text-[0.9375rem] font-medium',
+                    'flex h-10 w-full items-center gap-3 rounded-md px-3 text-start text-[0.9375rem] font-medium',
                     isHere ? 'bg-hover font-semibold text-text' : 'text-text-muted hover:text-text',
                   )}
                   onClick={() => {
@@ -302,7 +297,7 @@ const MusicLibrary = () => {
           })}
         </ul>
 
-        <div className="relative px-1 pt-4 pb-1">
+        <div className="relative pt-3 pb-1">
           <TextField
             label={say('screens.searchArea.everythingYouOwn')}
             isLabelHidden
@@ -317,7 +312,7 @@ const MusicLibrary = () => {
         {sections.map(({ heading, action, entries }) =>
           entries.length === 0 && action === undefined ? null : (
             <section key={heading} aria-label={heading} className="relative pt-4">
-              <div className="flex h-7 items-center justify-between px-2.5">
+              <div className="flex h-7 items-center justify-between ps-3 pe-1">
                 <h2 className="text-xs font-semibold text-text-muted">{heading}</h2>
                 {action}
               </div>

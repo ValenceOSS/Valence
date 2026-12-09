@@ -25,6 +25,8 @@ const aPlaylist = (n: number, isMine: boolean): PlaylistSummary => ({
   durationSeconds: 0,
   artworkAlbumIds: [],
   hasOwnArtwork: false,
+  catalogueUrl: null,
+  isPreview: false,
   isSmart: false,
   rules: null,
   updatedAt: '2026-09-28T00:00:00.000Z',

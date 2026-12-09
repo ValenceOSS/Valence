@@ -90,6 +90,13 @@ describe('lightsOfPixels', () => {
     expect(lights[23]?.weight).toBe(0);
   });
 
+  it('never lets a blue light the page', () => {
+    const lights = lightsOfPixels(quartered(READ_AT), READ_AT);
+
+    expect(lights[18]?.weight).toBe(0);
+    expect(lights[5]?.weight).toBeGreaterThan(0);
+  });
+
   it('pushes a muted colour further from grey than it was', () => {
     const [light] = lightsOfPixels(plain([150, 110, 100]), READ_AT);
 

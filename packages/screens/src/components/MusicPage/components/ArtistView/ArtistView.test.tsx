@@ -165,6 +165,37 @@ describe('ArtistView', () => {
     });
   });
 
+  it('shows everything a guest artist put out, where none of the albums held is their own', async () => {
+    requests = answerMusicRequests({
+      [`/api/music/artists/${ARTIST_ID}`]: {
+        artist: { ...ARTIST, albumCount: 0 },
+        albums: [],
+        appearsOn: [ALBUM],
+        popular: POPULAR,
+      },
+      [`/api/music/artists/${ARTIST_ID}/discography`]: {
+        musicBrainzId: '00000000-0000-4000-8000-0000000000aa',
+        releases: [
+          {
+            id: '00000000-0000-4000-8000-0000000000bb',
+            title: 'Sundowning',
+            type: 'album',
+            year: 2019,
+            coverUrl: null,
+            albumId: null,
+          },
+        ],
+      },
+    });
+    vi.stubGlobal('fetch', requests);
+
+    renderInAnAddress(<ArtistView artistId={ARTIST_ID} />);
+
+    expect(await screen.findByRole('region', { name: 'Full discography' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Sundowning/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Library only' })).not.toBeInTheDocument();
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(ArtistView.displayName).toBe('ArtistView');
   });

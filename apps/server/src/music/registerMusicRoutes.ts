@@ -1,3 +1,4 @@
+import { prefersAnAnswerNow } from '@ValenceServer/music/prefersAnAnswerNow';
 import { registerPlaylistImportRoutes } from '@ValenceServer/music/registerPlaylistImportRoutes';
 import { frameFromQuery } from '@ValenceServer/pictures/frameFromQuery';
 import { tooBigToRead } from '@ValenceServer/api/tooBigToRead';
@@ -7,6 +8,10 @@ import { ARTWORK_LIMITS } from '@ValenceServer/playlists/ARTWORK_LIMITS';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import {
   addPlaylistEntriesRoute,
+  linkPlaylistEntryRoute,
+  unlinkPlaylistEntryRoute,
+  changeMusicPreferencesRoute,
+  readMusicPreferencesRoute,
   castTrackRoute,
   commandDeviceRoute,
   createPlaylistRoute,
@@ -19,6 +24,7 @@ import {
   listSongsRoute,
   readDiscographyRoute,
   listGenresRoute,
+  listEditorsShelvesRoute,
   listMixesRoute,
   listPicksRoute,
   listPlaylistsRoute,
@@ -27,6 +33,7 @@ import {
   readAlbumArtworkRoute,
   readAlbumRoute,
   readArtistImageRoute,
+  readArtistBannerRoute,
   readArtistRoute,
   readLyricsRoute,
   readMixRoute,
@@ -58,6 +65,8 @@ type MusicRouteOptions = {
   requires: (headers: Headers, permission: Permission) => Promise<boolean>;
   peerOf?: (headers: Headers) => string | undefined;
 };
+
+const STILL_LOOKING = { 'retry-after': '2', 'cache-control': 'no-store' };
 
 const NOBODY = refuse('error.common.nobodyIsSignedIn');
 
@@ -217,6 +226,26 @@ const registerMusicRoutes = (
     });
   });
 
+  app.openapi(readArtistBannerRoute, async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const path = await music.library.readArtistBanner(viewer, context.req.valid('param').artistId);
+    const bytes = path === null ? null : await music.readImage(path);
+
+    if (bytes === null) {
+      return context.json(refuse('error.music.noPictureOfThatArtist'), 404);
+    }
+
+    return context.body(bytes.slice().buffer, 200, {
+      'content-type': 'image/webp',
+      'cache-control': 'private, max-age=86400',
+    });
+  });
+
   app.openapi(followArtistRoute, async (context) => {
     const profileId = profileOf(await viewerOf(context.req.raw.headers));
 
@@ -254,6 +283,39 @@ const registerMusicRoutes = (
       { tracks: await music.library.listTracks(viewer, context.req.valid('query').ids) },
       200,
     );
+  });
+
+  app.openapi(readMusicPreferencesRoute, async (context) => {
+    const profileId = profileOf(await viewerOf(context.req.raw.headers));
+
+    if (profileId === null) {
+      return context.json(NO_PROFILE, 401);
+    }
+
+    return music.preferences === undefined
+      ? context.json(refuse('error.music.noMusicPreferencesHere'), 404)
+      : context.json(await music.preferences.read(profileId), 200);
+  });
+
+  app.openapi(changeMusicPreferencesRoute, async (context) => {
+    const profileId = profileOf(await viewerOf(context.req.raw.headers));
+
+    if (profileId === null) {
+      return context.json(NO_PROFILE, 401);
+    }
+
+    if (music.preferences === undefined) {
+      return context.json(refuse('error.music.noMusicPreferencesHere'), 404);
+    }
+
+    const change = context.req.valid('json');
+    const changed = await music.preferences.change(profileId, change);
+
+    if (change.blockedArtists !== undefined || change.blockedGenres !== undefined) {
+      music.mixes?.forget(profileId);
+    }
+
+    return context.json(changed, 200);
   });
 
   app.openapi(readDiscographyRoute, async (context) => {
@@ -298,6 +360,16 @@ const registerMusicRoutes = (
     }
 
     return context.json({ genres: await music.library.listGenres(viewer) }, 200);
+  });
+
+  app.openapi(listEditorsShelvesRoute, async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    return context.json({ shelves: (await music.editors?.read()) ?? [] }, 200);
   });
 
   app.openapi(listMixesRoute, async (context) => {
@@ -422,11 +494,16 @@ const registerMusicRoutes = (
 
     const hint = title === undefined || artist === undefined ? null : { title, artist };
 
-    if (
-      !(await music.pictures.knowsReleaseCover(context.req.param('releaseId'), hint)) &&
-      !mayLookUp(callerOf(viewer, context.req.raw.headers))
-    ) {
+    const isKnown = await music.pictures.knowsReleaseCover(context.req.param('releaseId'), hint);
+
+    if (!isKnown && !mayLookUp(callerOf(viewer, context.req.raw.headers))) {
       return context.body(null, 429, { 'retry-after': '60' });
+    }
+
+    if (!isKnown && prefersAnAnswerNow(context.req.raw.headers)) {
+      void music.pictures.releaseCover(context.req.param('releaseId'), hint).catch(() => null);
+
+      return context.body(null, 202, STILL_LOOKING);
     }
 
     const picture = await music.pictures.releaseCover(context.req.param('releaseId'), hint);
@@ -455,12 +532,16 @@ const registerMusicRoutes = (
 
     const isNamed = title.trim() !== '' && artist.trim() !== '';
 
-    if (
-      isNamed &&
-      !(await music.pictures.knowsNamedCover({ title, artist })) &&
-      !mayLookUp(callerOf(viewer, context.req.raw.headers))
-    ) {
+    const isKnown = !isNamed || (await music.pictures.knowsNamedCover({ title, artist }));
+
+    if (!isKnown && !mayLookUp(callerOf(viewer, context.req.raw.headers))) {
       return context.body(null, 429, { 'retry-after': '60' });
+    }
+
+    if (!isKnown && prefersAnAnswerNow(context.req.raw.headers)) {
+      void music.pictures.namedCover({ title, artist }).catch(() => null);
+
+      return context.body(null, 202, STILL_LOOKING);
     }
 
     const picture = isNamed ? await music.pictures.namedCover({ title, artist }) : null;
@@ -469,6 +550,40 @@ const registerMusicRoutes = (
       ? context.json(refuse('error.music.noCoverWasFoundForThat'), 404)
       : context.body(picture.body, 200, {
           'content-type': picture.contentType,
+          'cache-control': 'private, max-age=604800',
+        });
+  });
+
+  app.get('/api/music/editors/cities/:place', async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const picture = (await music.cityPictures?.read(context.req.param('place'))) ?? null;
+
+    return picture === null
+      ? context.json(refuse('error.music.noPictureWasFoundForThat'), 404)
+      : context.body(new Uint8Array(picture).buffer, 200, {
+          'content-type': 'image/jpeg',
+          'cache-control': 'private, max-age=604800',
+        });
+  });
+
+  app.get('/api/music/editors/flags/:country', async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const cover = (await music.flagCovers?.read(context.req.param('country'))) ?? null;
+
+    return cover === null
+      ? context.json(refuse('error.music.noPictureWasFoundForThat'), 404)
+      : context.body(new Uint8Array(cover).buffer, 200, {
+          'content-type': 'image/jpeg',
           'cache-control': 'private, max-age=604800',
         });
   });
@@ -489,12 +604,16 @@ const registerMusicRoutes = (
     const coverOf = context.req.query('cover') ?? null;
     const isNamed = name.trim() !== '';
 
-    if (
-      isNamed &&
-      !(await music.pictures.knowsArtistPicture(name, coverOf)) &&
-      !mayLookUp(callerOf(viewer, context.req.raw.headers))
-    ) {
+    const isKnown = !isNamed || (await music.pictures.knowsArtistPicture(name, coverOf));
+
+    if (!isKnown && !mayLookUp(callerOf(viewer, context.req.raw.headers))) {
       return context.body(null, 429, { 'retry-after': '60' });
+    }
+
+    if (!isKnown && prefersAnAnswerNow(context.req.raw.headers)) {
+      void music.pictures.artistPicture(name, coverOf).catch(() => null);
+
+      return context.body(null, 202, STILL_LOOKING);
     }
 
     const picture = isNamed ? await music.pictures.artistPicture(name, coverOf) : null;
@@ -596,7 +715,11 @@ const registerMusicRoutes = (
     const typed = context.req.valid('query').q.trim().toLowerCase();
     const [found, playlists] = await Promise.all([
       music.library.search(viewer, typed),
-      typed === '' ? Promise.resolve([]) : music.playlists.list(viewer),
+      typed === ''
+        ? Promise.resolve([])
+        : music.playlists
+            .list(viewer)
+            .then((listed) => listed.filter((playlist) => !playlist.isPreview)),
     ]);
 
     return context.json(
@@ -781,7 +904,9 @@ const registerMusicRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    return context.json({ playlists: await music.playlists.list(viewer) }, 200);
+    const listed = await music.playlists.list(viewer);
+
+    return context.json({ playlists: listed.filter((playlist) => !playlist.isPreview) }, 200);
   });
 
   if (music.imports !== undefined) {
@@ -904,6 +1029,47 @@ const registerMusicRoutes = (
     return moved
       ? context.json({ moved: true }, 200)
       : context.json(refuse('error.music.thatEntryCouldNotBeMoved'), 404);
+  });
+
+  app.openapi(linkPlaylistEntryRoute, async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const { playlistId, entryId } = context.req.valid('param');
+
+    if (await music.playlists.fillsItself(viewer, playlistId)) {
+      return context.json(FILLS_ITSELF, 409);
+    }
+
+    return (await music.playlists.link(
+      viewer,
+      playlistId,
+      entryId,
+      context.req.valid('json').trackId,
+    ))
+      ? context.json({ linked: true }, 200)
+      : context.json(refuse('error.music.noSuchEntryOrTrack'), 404);
+  });
+
+  app.openapi(unlinkPlaylistEntryRoute, async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const { playlistId, entryId } = context.req.valid('param');
+
+    if (await music.playlists.fillsItself(viewer, playlistId)) {
+      return context.json(FILLS_ITSELF, 409);
+    }
+
+    return (await music.playlists.unlink(viewer, playlistId, entryId))
+      ? context.json({ linked: false }, 200)
+      : context.json(refuse('error.music.noSuchEntryOrTrack'), 404);
   });
 
   app.openapi(dropPlaylistEntryRoute, async (context) => {

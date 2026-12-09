@@ -205,6 +205,31 @@ describe('TrackList', () => {
     );
   });
 
+  it('sorts the songs by a column pressed in its heading, and back again', async () => {
+    const tracks = [
+      aTrack(1, { title: 'Crumbs' }),
+      aTrack(2, { title: 'Alkaline' }),
+      aTrack(3, { title: 'Bloodsport' }),
+    ];
+    const titles = () =>
+      within(screen.getByRole('list', { name: 'Even In Arcadia' }))
+        .getAllByRole('listitem')
+        .map((row) => row.textContent ?? '');
+
+    renderInAnAddress(
+      <TrackList label="Even In Arcadia" tracks={tracks} onPlay={vi.fn()} hasHeading />,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Title' }));
+
+    expect(titles()[0]).toContain('Alkaline');
+    expect(titles()[2]).toContain('Crumbs');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Title' }));
+
+    expect(titles()[0]).toContain('Crumbs');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(TrackList.displayName).toBe('TrackList');
   });

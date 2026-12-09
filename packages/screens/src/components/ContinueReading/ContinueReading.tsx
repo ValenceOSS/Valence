@@ -17,10 +17,16 @@ import { say } from '@ValenceI18n/say';
  * @param onOpen - Told which book was chosen.
  */
 const ContinueReading = ({ onOpen }: ContinueReadingProps) => {
+  const standings = useQuery(bookQueries.standings());
+  const setAside = useMemo(
+    () => new Set((standings.data ?? []).map((standing) => standing.bookId)),
+    [standings.data],
+  );
   const asked = useQuery(bookQueries.reading());
   const unfinished = useMemo(
-    () => (asked.data ?? []).filter((reading) => !reading.isFinished),
-    [asked.data],
+    () =>
+      (asked.data ?? []).filter((reading) => !reading.isFinished && !setAside.has(reading.book.id)),
+    [asked.data, setAside],
   );
   const progress = useMemo(
     () =>

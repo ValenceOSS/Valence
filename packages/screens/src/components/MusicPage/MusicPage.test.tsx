@@ -91,7 +91,7 @@ describe('MusicPage', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Close queue' }));
 
-    expect(await screen.findByRole('button', { name: 'Open Queue' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Open the side panel' })).toBeInTheDocument();
   });
 
   it('shows the devices beside the page when asked', async () => {

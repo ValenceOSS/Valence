@@ -63,6 +63,51 @@ describe('RadioView', () => {
     expect(screen.getByRole('region', { name: 'Stations you added' })).toBeInTheDocument();
   });
 
+  it('starts in the profile’s country, and can keep the one chosen as its own', async () => {
+    const requests = answerMusicRequests({
+      '/api/radio/mine': { favourites: [], recent: [], own: [] },
+      '/api/radio/browse': {
+        tags: [],
+        countries: [
+          { code: 'GB', name: 'United Kingdom' },
+          { code: 'SE', name: 'Sweden' },
+        ],
+      },
+      '/api/music/albums': { albums: [] },
+      '/api/music/preferences': {
+        country: null,
+        homeCountry: 'GB',
+        order: [],
+        hidden: [],
+        hero: null,
+        heroLeavesOutRequests: true,
+        blockedArtists: [],
+        blockedGenres: [],
+      },
+      '/api/radio/stations': { stations: [aRadioStation({ name: 'Local FM' })] },
+    });
+
+    vi.stubGlobal('fetch', requests);
+
+    renderInAnAddress(<RadioView />);
+
+    expect(await screen.findByText('United Kingdom')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Choose a country' }));
+    await userEvent.click(
+      await screen.findByRole('menuitemcheckbox', {
+        name: 'Remember United Kingdom as my country',
+      }),
+    );
+
+    expect(
+      requests.mock.calls.some(([url]) => typeof url === 'string' && url.includes('country=GB')),
+    ).toBe(true);
+    expect(requests).toHaveBeenCalledWith(
+      '/api/music/preferences',
+      expect.objectContaining({ method: 'PATCH', body: '{"country":"GB"}' }),
+    );
+  });
+
   it('searches the directory', async () => {
     vi.stubGlobal(
       'fetch',

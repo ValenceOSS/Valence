@@ -68,6 +68,18 @@ describe('Rail', () => {
     expect(screen.getByRole('region', { name: 'Recently added' })).toBeInTheDocument();
   });
 
+  it('says what the row is beneath its title, and tags it beside the title', () => {
+    render(
+      <Rail title="Made for you" about="Mixes of what you play" tag="Beyond your library">
+        {items}
+      </Rail>,
+    );
+
+    expect(screen.getByRole('heading', { name: 'Made for you' })).toBeInTheDocument();
+    expect(screen.getByText('Mixes of what you play')).toBeInTheDocument();
+    expect(screen.getByText('Beyond your library')).toBeInTheDocument();
+  });
+
   it('shows what it was given', () => {
     render(<Rail title="Recently added">{items}</Rail>);
 
@@ -109,6 +121,27 @@ describe('Rail', () => {
     }
 
     expect(screen.getByRole('button', { name: 'Back a page of Recently added' })).toBeEnabled();
+  });
+
+  it('turns by a dot for each page under the row, in place of arrows, where asked', () => {
+    const { container } = render(
+      <Rail title="Quick picks" turns="dots" isTitleHidden>
+        {items}
+      </Rail>,
+    );
+    const track = container.querySelector('ul');
+
+    if (track !== null) {
+      overflowing(track, {});
+      fireEvent.scroll(track);
+    }
+
+    expect(screen.queryByRole('button', { name: /a page of/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Page 1 of Quick picks' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: 'Page 2 of Quick picks' })).toBeInTheDocument();
   });
 
   it('turns the page by whole cards', async () => {

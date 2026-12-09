@@ -159,6 +159,14 @@ const RunPluginJobSchema = z.object({
 
 const PRUNE_LOGS_JOB = 'server.pruneLogs';
 
+const REFRESH_CATALOGUE_PLAYLISTS_JOB = 'music.refreshCataloguePlaylists';
+
+const REDRAW_CHART_COVERS_JOB = 'music.redrawChartCovers';
+
+const REBUILD_MIXES_JOB = 'music.rebuildMixes';
+
+const FETCH_MUSIC_ARTWORK_JOB = 'music.fetchArtworkAgain';
+
 const PRUNE_JOB_HISTORY_JOB = 'server.pruneJobHistory';
 
 const PRUNE_RESOURCE_HISTORY_JOB = 'server.pruneResourceHistory';
@@ -301,6 +309,10 @@ export {
   DELIVER_WEBHOOK_JOB,
   PRUNE_WEBHOOK_DELIVERIES_JOB,
   PRUNE_LOGS_JOB,
+  REFRESH_CATALOGUE_PLAYLISTS_JOB,
+  REDRAW_CHART_COVERS_JOB,
+  REBUILD_MIXES_JOB,
+  FETCH_MUSIC_ARTWORK_JOB,
   PRUNE_JOB_HISTORY_JOB,
   PRUNE_RESOURCE_HISTORY_JOB,
   PRUNE_AUDIT_JOB,

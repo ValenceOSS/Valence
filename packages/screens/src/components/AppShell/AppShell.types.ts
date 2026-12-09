@@ -1,5 +1,6 @@
 import type { NavBarChoices } from '@ValenceUI/NavBar.types';
 import type { ReactNode } from 'react';
+import type { ShellHistoryProps } from './components/ShellHistory/ShellHistory.types';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
 
 const BROWSE_SECTIONS = [
@@ -70,6 +71,7 @@ type AppShellProps = {
   onOpenMyRequests?: () => void;
   notifications?: ReactNode;
   hasMark?: boolean;
+  history?: ShellHistoryProps['history'];
 };
 
 export type { AccountMenuProfile, AppShellProps, ShellSection };

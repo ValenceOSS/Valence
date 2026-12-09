@@ -7,9 +7,12 @@ import {
   fetchRadioBrowse,
   fetchRadioNowPlaying,
   forgetStation,
+  giveStationIconAddress,
   importStations,
   notePlayedStation,
+  resetStationIcon,
   searchRadio,
+  uploadStationIcon,
 } from './fetchRadio';
 import type { RadioStation } from '@ValenceContracts/schemas/RadioStation';
 
@@ -18,6 +21,8 @@ const STATION: RadioStation = {
   name: 'Jazz FM',
   streamUrl: 'https://example.test/jazz',
   logoUrl: null,
+  defaultLogoUrl: null,
+  iconScope: null,
   country: null,
   tags: [],
   codec: null,
@@ -99,5 +104,35 @@ describe('fetchRadio', () => {
       addOwnStation({ name: 'x', streamUrl: 'https://example.test/x' }),
     ).resolves.toBeNull();
     await expect(importStations('x')).resolves.toBeNull();
+  });
+
+  it('changes a station’s icon for this profile or everyone, and puts it back', async () => {
+    const fetchMock = vi.fn(() => Promise.resolve(new Response(null, { status: 204 })));
+
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(giveStationIconAddress('rb:1', 'https://x.test/a.png', 'mine')).resolves.toBe(
+      true,
+    );
+    await expect(
+      uploadStationIcon('rb:1', new Blob(['x'], { type: 'image/png' }), null, 'everyone'),
+    ).resolves.toBeNull();
+    await expect(resetStationIcon('rb:1', 'everyone')).resolves.toBe(true);
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      1,
+      '/api/radio/stations/rb%3A1/icon-address',
+      expect.objectContaining({ method: 'PUT' }),
+    );
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      2,
+      '/api/radio/stations/rb%3A1/icon?scope=everyone',
+      expect.objectContaining({ method: 'PUT' }),
+    );
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      3,
+      '/api/radio/stations/rb%3A1/icon?scope=everyone',
+      expect.objectContaining({ method: 'DELETE' }),
+    );
   });
 });

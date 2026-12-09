@@ -23,6 +23,8 @@ const PLAYLIST: PlaylistSummary = {
   durationSeconds: 0,
   artworkAlbumIds: [],
   hasOwnArtwork: false,
+  catalogueUrl: null,
+  isPreview: false,
   isSmart: false,
   rules: null,
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -105,6 +107,8 @@ const build = (locked: readonly string[] = []) => {
     readArtwork: unused,
     saveArtwork: unused,
     dropArtwork: unused,
+    link: unused,
+    unlink: unused,
   };
   const musicLibrary = {
     listLiked: vi.fn(() => Promise.resolve([A_MUSIC_TRACK_FOR_TEST])),

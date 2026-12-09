@@ -34,6 +34,8 @@ const PLAY = [
  * @param title - What it is called.
  * @param isTitleShown - Whether its name is written beneath it, which a picture that already says it
  *   leaves out, giving the line beneath two lines of its own.
+ * @param isCaptionShown - Whether anything is written beneath it at all, which a card that names
+ *   itself leaves out; the words are still read out by a screen reader.
  * @param detail - The line beneath.
  * @param artwork - Its picture.
  * @param onOpen - Opens it.
@@ -49,6 +51,7 @@ const PLAY = [
 const MusicTile = ({
   title,
   isTitleShown = true,
+  isCaptionShown = true,
   detail,
   artwork,
   onOpen,
@@ -81,7 +84,7 @@ const MusicTile = ({
           )}
         </span>
 
-        <span className="flex min-w-0 flex-col gap-0.5">
+        <span className={isCaptionShown ? 'flex min-w-0 flex-col gap-0.5' : 'sr-only'}>
           {isTitleShown ? (
             <span className="truncate text-[0.9375rem] font-semibold tracking-[-0.01em] text-text">
               {title}

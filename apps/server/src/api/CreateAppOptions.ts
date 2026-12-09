@@ -1,3 +1,4 @@
+import type { BookStandingStore } from '@ValenceServer/books/standings/BookStandingStore';
 import type { AudiobookCatalogue } from '@ValenceServer/books/matching/AudiobookCatalogue';
 import type { BookAboutFound } from '@ValenceServer/books/about/BookAboutFound';
 import type { BookDetailsAsk } from '@ValenceServer/books/about/BookDetailsAsk';
@@ -266,6 +267,7 @@ type CreateAppOptions = {
   collections?: CollectionService;
   videoDevices?: VideoDevices;
   bookDevices?: BookDevices;
+  bookStandings?: BookStandingStore;
   reencodes?: ReencodeService;
   onReencodeQueued?: () => void;
   preTranscoding?: PreTranscodingService;

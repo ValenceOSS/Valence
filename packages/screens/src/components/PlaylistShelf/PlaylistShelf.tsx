@@ -1,6 +1,8 @@
-import { fetchPlaylist, playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
+import { fetchPlaylist } from '@ValenceClient/music/fetchPlaylists';
 import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
-import { PlaylistCover } from '@ValenceScreens/components/PlaylistCover/PlaylistCover';
+import { CoverOrigin } from '@ValenceScreens/components/CoverOrigin/CoverOrigin';
+import { takeOffCover } from '@ValenceScreens/music/coverFlight';
+import { PlaylistArt } from '@ValenceScreens/components/PlaylistArt/PlaylistArt';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
@@ -13,7 +15,8 @@ import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 
 /**
- * The line under a playlist's name: whose it is where it is somebody else's, and how much is in it.
+ * The line under a playlist's name: whose it is where it is somebody else's, and how much is in it,
+ * the songs the library does not have counted with the rest.
  *
  * @param playlist - The playlist.
  * @returns The line.
@@ -25,7 +28,7 @@ const describePlaylist = (playlist: PlaylistSummary): string =>
       : playlist.owner === null
         ? say('screens.playlistShelf.byARemovedProfile')
         : say('screens.playlistShelf.byOwner', { owner: playlist.owner.name }),
-    sayCount('common.count.items', playlist.entryCount),
+    sayCount('common.count.items', playlist.entryCount + playlist.missingCount),
   ]
     .filter((part) => part !== null)
     .join(' · ');
@@ -34,6 +37,7 @@ const describePlaylist = (playlist: PlaylistSummary): string =>
  * A shelf of playlists under it, each opening its page or playing straight away — or
  * nothing at all where there are none.
  *
+ * @param about - One line under the heading saying what the shelf holds and why.
  * @param heading - What the playlists are.
  * @param playlists - The playlists.
  * @param layout - A rail to page through, or a grid that wraps, for a page that is only this.
@@ -42,6 +46,7 @@ const describePlaylist = (playlist: PlaylistSummary): string =>
  */
 const PlaylistShelf = ({
   heading,
+  about,
   playlists,
   layout = 'rail',
   leading,
@@ -58,6 +63,7 @@ const PlaylistShelf = ({
   return (
     <MusicShelf
       heading={heading}
+      about={about}
       layout={layout}
       action={action}
       tiles={[
@@ -69,14 +75,15 @@ const PlaylistShelf = ({
               title={playlist.name}
               detail={describePlaylist(playlist)}
               artwork={
-                <PlaylistCover
-                  name={playlist.name}
-                  albumIds={playlist.artworkAlbumIds}
-                  artwork={playlistArtworkUrl(playlist)}
-                  className="w-full"
-                />
+                <CoverOrigin name={`playlist:${playlist.id}`}>
+                  <PlaylistArt playlist={playlist} className="w-full" />
+                </CoverOrigin>
               }
               onOpen={() => {
+                takeOffCover(
+                  `playlist:${playlist.id}`,
+                  <PlaylistArt playlist={playlist} className="w-full" />,
+                );
                 open({ kind: 'playlist', id: playlist.id });
               }}
               menu={musicMenuFor(

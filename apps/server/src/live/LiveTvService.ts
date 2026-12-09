@@ -1,3 +1,4 @@
+import type { LiveGuideOffsetScope } from '@ValenceContracts/schemas/LiveGuideOffset';
 import type {
   LiveGuide,
   LiveHealth,
@@ -44,6 +45,11 @@ type LiveTvService = {
   channel: (id: string) => Promise<StoredLiveChannel | null>;
   keep: (profileId: string, channelId: string) => Promise<boolean>;
   drop: (profileId: string, channelId: string) => Promise<void>;
+  offsetGuide: (
+    channelId: string,
+    scope: LiveGuideOffsetScope,
+    minutes: number,
+  ) => Promise<number | null>;
 };
 
 export type { LiveTvService };

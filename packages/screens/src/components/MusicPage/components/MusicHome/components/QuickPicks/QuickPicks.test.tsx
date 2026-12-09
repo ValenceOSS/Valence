@@ -27,11 +27,30 @@ describe('QuickPicks', () => {
       />,
     );
 
-    expect(container.querySelectorAll('img')).toHaveLength(1);
+    expect(
+      container.querySelectorAll('img[src="https://example.test/a.jpg"]').length,
+    ).toBeGreaterThan(0);
+    expect(screen.getByText('Playlist')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Road Trip' }));
+    await userEvent.click(screen.getByRole('button', { name: /Road Trip/ }));
 
     expect(window.location.search).toContain('playlist');
+  });
+
+  it('stands the picks three to a column', () => {
+    const { container } = renderInAnAddress(
+      <QuickPicks
+        picks={['A', 'B', 'C', 'D'].map((name) => ({
+          key: name,
+          label: name,
+          to: { kind: 'album', id: name },
+          artworkUrl: null,
+        }))}
+      />,
+    );
+    const columns = [...container.querySelectorAll('ul > li')];
+
+    expect(columns.map((column) => column.querySelectorAll('button').length)).toEqual([3, 1]);
   });
 
   it('draws nothing with nothing to pick', () => {

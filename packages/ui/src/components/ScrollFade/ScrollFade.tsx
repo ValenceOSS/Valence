@@ -15,9 +15,16 @@ const SLACK = 1;
  * @param label - What the box holds, which names it as a region for anybody moving through the
  *   page by its landmarks or focusing it to scroll.
  * @param fade - How far into the box each edge fades, in pixels.
+ * @param slot - What it is marked as, for whatever finds it by that; a scroll fade unless said.
  * @param className - Extra classes, such as its greatest height.
  */
-const ScrollFade = ({ children, fade = 32, label, className }: ScrollFadeProps) => {
+const ScrollFade = ({
+  children,
+  fade = 32,
+  label,
+  slot = 'scroll-fade',
+  className,
+}: ScrollFadeProps) => {
   const scroller = useRef<HTMLDivElement>(null);
   const [hidden, setHidden] = useState({ isAbove: false, isBelow: false });
 
@@ -61,7 +68,7 @@ const ScrollFade = ({ children, fade = 32, label, className }: ScrollFadeProps) 
   return (
     <div
       ref={scroller}
-      data-slot="scroll-fade"
+      data-slot={slot}
       onScroll={measure}
       {...(hidden.isAbove ? { 'data-more-above': '' } : {})}
       {...(hidden.isBelow ? { 'data-more-below': '' } : {})}

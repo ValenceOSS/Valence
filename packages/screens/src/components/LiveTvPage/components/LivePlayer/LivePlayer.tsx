@@ -1,3 +1,5 @@
+import { GuideOffsetMenu } from './components/GuideOffsetMenu/GuideOffsetMenu';
+import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Star as StarIcon } from '@keyline-icons/react';
 import { Play as PlayIcon, Star as StarFilledIcon } from '@keyline-icons/react/fill';
@@ -71,6 +73,7 @@ const LivePlayer = ({
   isWaiting = false,
   onStart,
 }: LivePlayerProps) => {
+  const { mayAdminister } = useWhatIMayDo();
   const frameRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [state, setState] = useState<'starting' | 'playing' | 'failed'>('starting');
@@ -537,6 +540,7 @@ const LivePlayer = ({
             </span>
           )}
         </div>
+        {mayAdminister ? <GuideOffsetMenu channel={channel} /> : null}
         <Button
           variant="subtle"
           size="sm"

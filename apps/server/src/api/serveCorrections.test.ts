@@ -75,6 +75,7 @@ const aMusic = () =>
       readTrackFile: vi.fn(nothing),
       readAlbumArtwork: vi.fn(nothing),
       readArtistImage: vi.fn(nothing),
+      readArtistBanner: vi.fn(nothing),
       readArtistPicture: vi.fn(() => Promise.resolve(null)),
       keepArtist: vi.fn(no),
       dropArtist: vi.fn(no),
@@ -95,6 +96,8 @@ const aMusic = () =>
       readArtwork: vi.fn(nothing),
       saveArtwork: vi.fn(nothing),
       dropArtwork: vi.fn(no),
+      link: vi.fn(no),
+      unlink: vi.fn(no),
     },
     devices: {
       list: vi.fn(() => []),

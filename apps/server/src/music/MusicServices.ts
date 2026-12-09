@@ -1,3 +1,4 @@
+import type { MusicPreferenceStore } from '@ValenceServer/music/preferences/MusicPreferenceStore';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import type { ArtistDiscography } from '@ValenceContracts/schemas/ArtistDiscography';
 import type { TranscoderStreamedFile } from '@ValenceServer/transcoder/TranscoderClient';
@@ -11,12 +12,18 @@ import type { CataloguePictures } from './web/createCataloguePictures';
 import type { AlbumCorrections } from './web/createAlbumCorrections';
 import type { ArtistStories } from './web/createArtistStories';
 import type { ArtistMerges } from './createArtistMerges';
+import type { EditorsShelves } from '@ValenceServer/music/editors/createEditorsShelves';
+import type { FlagCovers } from '@ValenceServer/music/editors/createFlagCovers';
+import type { CityPictures } from '@ValenceServer/music/editors/createCityPictures';
 
 type MusicServices = {
   library: MusicService;
   playlists: PlaylistService;
   devices: MusicDevices;
   mixes?: Mixes;
+  editors?: EditorsShelves;
+  flagCovers?: FlagCovers;
+  cityPictures?: CityPictures;
   imports?: PlaylistImports;
   pictures: CataloguePictures;
   corrections: AlbumCorrections;
@@ -29,6 +36,7 @@ type MusicServices = {
   ) => Promise<TranscoderStreamedFile | null>;
   readImage: (path: string) => Promise<Uint8Array | null>;
   discography?: (viewer: Viewer, artistId: string) => Promise<ArtistDiscography | null>;
+  preferences?: MusicPreferenceStore;
 };
 
 export type { MusicServices };
