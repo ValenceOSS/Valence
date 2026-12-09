@@ -80,32 +80,34 @@ const writeText = (text: string): string => {
  * @returns Them, ready.
  */
 const tidy = (runs: readonly MarkRun[]): MarkRun[] => {
-  const linked = runs.flatMap((run): MarkRun[] => {
-    const href = run.href?.replaceAll(' ', '%20').replaceAll(')', '%29') ?? null;
-    const kept = {
-      ...(run.text.includes(TICK) ? without(run, 'code') : run),
-      href: href !== null && isWebAddress(href) ? href : null,
-    };
+  const linked = runs
+    .filter((run) => run.text !== '')
+    .flatMap((run): MarkRun[] => {
+      const href = run.href?.replaceAll(' ', '%20').replaceAll(')', '%29') ?? null;
+      const kept = {
+        ...(run.text.includes(TICK) ? without(run, 'code') : run),
+        href: href !== null && isWebAddress(href) ? href : null,
+      };
 
-    if (kept.href !== null || wears(kept, 'code')) {
-      return [kept];
-    }
-
-    const pieces: MarkRun[] = [];
-    let from = 0;
-
-    for (const found of kept.text.matchAll(ADDRESS)) {
-      if (isWebAddress(found[0])) {
-        pieces.push({ ...kept, text: kept.text.slice(from, found.index) });
-        pieces.push({ ...kept, text: found[0], href: found[0] });
-        from = found.index + found[0].length;
+      if (kept.href !== null || wears(kept, 'code')) {
+        return [kept];
       }
-    }
 
-    return [...pieces, { ...kept, text: kept.text.slice(from) }].filter(
-      (piece) => piece.text !== '',
-    );
-  });
+      const pieces: MarkRun[] = [];
+      let from = 0;
+
+      for (const found of kept.text.matchAll(ADDRESS)) {
+        if (isWebAddress(found[0])) {
+          pieces.push({ ...kept, text: kept.text.slice(from, found.index) });
+          pieces.push({ ...kept, text: found[0], href: found[0] });
+          from = found.index + found[0].length;
+        }
+      }
+
+      return [...pieces, { ...kept, text: kept.text.slice(from) }].filter(
+        (piece) => piece.text !== '',
+      );
+    });
 
   return linked.flatMap((run): MarkRun[] => {
     if (!wears(run, 'italic') || wears(run, 'code')) {

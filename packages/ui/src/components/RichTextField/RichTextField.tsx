@@ -282,7 +282,7 @@ const RichTextField = ({
           <span aria-hidden className="mx-1 h-4 w-px bg-[var(--surface-line)]" />
           <LinkPanel editor={editor} href={shown.href} disabled={disabled} />
         </div>
-        <div id={fieldId} className="relative flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <div id={fieldId} className="relative flex flex-1 flex-col">
           <EditorContent editor={editor} className="flex flex-1 flex-col" />
           {shown.isBlank && placeholder !== undefined ? (
             <span

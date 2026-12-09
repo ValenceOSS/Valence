@@ -75,9 +75,9 @@ const RULES: readonly Rule[] = [
  * `*italic*` or `_italic_`, `__underlined__`, `~~struck through~~`, `||hidden until shown||`,
  * `` `code` ``, `[words](https://…)` and bare web addresses as links, and a backslash before any of
  * those marks, or before a `>` or `-` that would start a quote or a list, to write it as it is.
- * Formatting nests, except inside code, and an escaped mark or code inside formatting never closes it. Only web addresses become
- * links, so nothing written can run a script or open anything but a page. Anything that is not
- * formatting is kept as it was written.
+ * Formatting nests, except inside code, and an escaped mark or code inside formatting never closes
+ * it. Only web addresses become links, so nothing written can run a script or open anything but a
+ * page. Anything that is not formatting is kept as it was written.
  *
  * @param text - What was written.
  * @returns It as runs of text, each carrying the formatting around it.
