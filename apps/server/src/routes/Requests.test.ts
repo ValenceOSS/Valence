@@ -3,6 +3,7 @@ import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { createApp } from '@ValenceServer/App';
+import type { RealtimePublisher } from '@ValenceServer/realtime/RealtimePublisher';
 import { GIVE_UP_DEFAULTS } from '@ValenceContracts/schemas/GiveUpRules';
 import { createMemoryAuth } from '@ValenceServer/auth/createMemoryAuth';
 import { signUpForTest, makeAdministrator, TEST_ORIGIN } from '@ValenceServer/auth/signUpForTest';
@@ -255,6 +256,8 @@ const build = async ({
   discovery,
   libraries = [FILMS],
   onScan,
+  realtime,
+  requestsHeard,
 }: {
   isOn: boolean;
   granted?: readonly Permission[];
@@ -272,6 +275,8 @@ const build = async ({
   discovery?: Discovery;
   libraries?: Library[];
   onScan?: (libraryId: string) => void;
+  realtime?: RealtimePublisher;
+  requestsHeard?: { listen: (listener: () => void) => void };
 }) => {
   const { auth, settings, store } = createMemoryAuth();
   const permissions = createMemoryPermissionService();
@@ -310,6 +315,8 @@ const build = async ({
     ...(searchMusicCatalogue === undefined ? {} : { searchMusicCatalogue }),
     ...(missingAlbums === undefined ? {} : { missingAlbums }),
     ...(discovery === undefined ? {} : { discovery }),
+    ...(realtime === undefined ? {} : { realtime }),
+    ...(requestsHeard === undefined ? {} : { requestsHeard }),
     playback: createMemoryPlaybackService(),
     segments: createMemorySegmentService(),
     subtitles: createMemorySubtitleService({}),
@@ -3051,6 +3058,59 @@ describe('requests for films and series, through the server', () => {
         403,
       );
     });
+  });
+
+  it('reads the requests again before telling clients they changed, once the server hears they did', async () => {
+    const happened: string[] = [];
+    let hear = (): void => undefined;
+    const { ask } = await build({
+      isOn: true,
+      granted: ['requests.ask'],
+      service: (url, init) => {
+        const answer = aWillingKeeper(url, init);
+
+        if (!url.endsWith('/api/requests') || (init.method ?? 'GET') !== 'GET') {
+          return answer;
+        }
+
+        return new Response(
+          new ReadableStream({
+            pull: async (controller) => {
+              const text = await answer.text();
+
+              happened.push('read');
+              controller.enqueue(new TextEncoder().encode(text));
+              controller.close();
+            },
+          }),
+          { headers: { 'content-type': 'application/json' } },
+        );
+      },
+      discovery: DISCOVERY,
+      realtime: {
+        publish: (topic) => {
+          if (topic === 'requests') {
+            happened.push('told');
+          }
+        },
+        recheck: () => Promise.resolve(),
+        recheckAll: () => Promise.resolve(),
+      },
+      requestsHeard: {
+        listen: (listener) => {
+          hear = listener;
+        },
+      },
+    });
+
+    await ask('/api/requests/catalogue/title/film/438631');
+    happened.length = 0;
+    hear();
+
+    await vi.waitFor(() => {
+      expect(happened).toContain('told');
+    });
+    expect(happened).toEqual(['read', 'told']);
   });
 
   it('searches and describes titles to ask for, by what a viewer may ask for', async () => {

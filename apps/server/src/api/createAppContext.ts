@@ -1610,16 +1610,33 @@ const createAppContext = (options: CreateAppOptions) => {
    * Tells every open client that the requests have changed, so a poster, a request's page or the
    * list of requests says where each one has got to without being reopened. Nothing is said of what
    * changed beyond that it did, so it is safe for anybody to hear; each client reads back only what
-   * it may see.
+   * it may see. The requests are read again first, once any read already under way has finished,
+   * so a client that reads them as soon as it is told is not given them as they were.
    */
   const sayRequestsChanged = (): void => {
-    if (heldRequests !== null) {
-      heldRequests = { ...heldRequests, at: 0 };
-      void readEveryRequest();
+    const tell = () => {
+      realtime?.publish('requests', { changed: true }, { kind: 'everyone' });
+    };
+
+    if (heldRequests === null) {
+      tell();
+
+      return;
     }
 
-    realtime?.publish('requests', { changed: true }, { kind: 'everyone' });
+    heldRequests = { ...heldRequests, at: 0 };
+
+    const underWay = readingRequests ?? Promise.resolve([]);
+
+    void underWay
+      .then(
+        () => readEveryRequest(),
+        () => readEveryRequest(),
+      )
+      .then(tell, tell);
   };
+
+  options.requestsHeard?.listen(sayRequestsChanged);
 
   const describeForWebhooks = createWebhookRequestReader(discordIdOf);
 

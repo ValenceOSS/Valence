@@ -368,6 +368,7 @@ type CreateAppOptions = {
   discoveredShelves?: DiscoveredShelves;
   trailers?: TrailerAddresses;
   realtime?: RealtimePublisher;
+  requestsHeard?: { listen: (listener: () => void) => void };
   logs?: LogStore;
   log?: Logger;
   jobHistory?: JobHistoryStore;
