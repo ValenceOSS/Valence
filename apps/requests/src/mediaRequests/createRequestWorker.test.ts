@@ -972,6 +972,34 @@ describe('createRequestWorker', () => {
       ]);
     });
 
+    it('fetches the one episode wanted from a season pack, where it is not found alone', async () => {
+      const episodes = [1, 2].map((episode) =>
+        aRequestItem({
+          id: `e${episode.toString()}`,
+          requestId: SEVERANCE.id,
+          season: 1,
+          episode,
+          airDate: '2022-02-18',
+          state: episode === 1 ? 'available' : 'wanted',
+        }),
+      );
+      const { worker, searched, items } = aWorker({
+        requests: [SEVERANCE],
+        items: episodes,
+        found: (search) =>
+          search.episode === undefined ? [aRelease('Severance.S01.1080p.WEB-DL.x264-GRP')] : [],
+      });
+
+      await worker.tick();
+
+      expect(searched.map(({ season, episode }) => [season, episode])).toEqual([
+        [1, 2],
+        [1, undefined],
+      ]);
+      expect(await items.find('e2')).toMatchObject({ state: 'downloading' });
+      expect(await items.find('e1')).toMatchObject({ state: 'available', downloadId: null });
+    });
+
     it('searches for the rest of a season one by one where what a season search sends holds only some of it', async () => {
       const show = aMediaRequest({
         kind: 'series',
@@ -3086,7 +3114,10 @@ describe('createRequestWorker', () => {
 
       await worker.tick();
 
-      expect(linesOf(said)).toEqual(['Searched for S01E02: no indexer is turned on.']);
+      expect(linesOf(said)).toEqual([
+        'Searched for S01E02: no indexer is turned on.',
+        'Searched for season 1: no indexer is turned on.',
+      ]);
     });
 
     it('says what became of a download, and why one could not be filed, once', async () => {
