@@ -3113,6 +3113,76 @@ describe('requests for films and series, through the server', () => {
     expect(happened).toEqual(['read', 'told']);
   });
 
+  it('waits for a first read of the requests still under way, then reads them again, before telling clients', async () => {
+    const happened: string[] = [];
+    let hear = (): void => undefined;
+    let release = (): void => undefined;
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let reads = 0;
+    const { ask } = await build({
+      isOn: true,
+      granted: ['requests.ask'],
+      service: (url, init) => {
+        const answer = aWillingKeeper(url, init);
+
+        if (!url.endsWith('/api/requests') || (init.method ?? 'GET') !== 'GET') {
+          return answer;
+        }
+
+        reads += 1;
+        const isFirst = reads === 1;
+
+        return new Response(
+          new ReadableStream({
+            pull: async (controller) => {
+              if (isFirst) {
+                await held;
+              }
+
+              const text = await answer.text();
+
+              happened.push('read');
+              controller.enqueue(new TextEncoder().encode(text));
+              controller.close();
+            },
+          }),
+          { headers: { 'content-type': 'application/json' } },
+        );
+      },
+      discovery: DISCOVERY,
+      realtime: {
+        publish: (topic) => {
+          if (topic === 'requests') {
+            happened.push('told');
+          }
+        },
+        recheck: () => Promise.resolve(),
+        recheckAll: () => Promise.resolve(),
+      },
+      requestsHeard: {
+        listen: (listener) => {
+          hear = listener;
+        },
+      },
+    });
+
+    const asked = ask('/api/requests/catalogue/title/film/438631');
+
+    await vi.waitFor(() => {
+      expect(reads).toBe(1);
+    });
+    hear();
+    release();
+    await asked;
+
+    await vi.waitFor(() => {
+      expect(happened).toContain('told');
+    });
+    expect(happened).toEqual(['read', 'read', 'told']);
+  });
+
   it('searches and describes titles to ask for, by what a viewer may ask for', async () => {
     const { ask } = await build({
       isOn: true,

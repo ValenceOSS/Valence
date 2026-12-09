@@ -1618,13 +1618,15 @@ const createAppContext = (options: CreateAppOptions) => {
       realtime?.publish('requests', { changed: true }, { kind: 'everyone' });
     };
 
-    if (heldRequests === null) {
+    if (heldRequests === null && readingRequests === null) {
       tell();
 
       return;
     }
 
-    heldRequests = { ...heldRequests, at: 0 };
+    if (heldRequests !== null) {
+      heldRequests = { ...heldRequests, at: 0 };
+    }
 
     const underWay = readingRequests ?? Promise.resolve([]);
 

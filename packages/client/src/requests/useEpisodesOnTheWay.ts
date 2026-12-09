@@ -11,11 +11,12 @@ const FOLLOWED_EVERY_MS = 30_000;
  * id, or where whoever is looking may not ask.
  *
  * @param tmdbId - The series' catalogue id, or nothing where it has none or may not be asked for.
- * @returns Each episode on its way, and where the series' request stands.
+ * @returns Each episode on its way, where the series' request stands, and whether that has been
+ *   read, so nothing is offered on the strength of a list not read yet.
  */
 const useEpisodesOnTheWay = (
   tmdbId: number | null,
-): { episodes: EpisodeOnTheWay[]; standing: CatalogueStanding | null } => {
+): { episodes: EpisodeOnTheWay[]; standing: CatalogueStanding | null; isRead: boolean } => {
   const asked = useQuery({
     ...requestsQueries.askable('series', tmdbId === null ? null : String(tmdbId)),
     refetchInterval: (query) =>
@@ -25,6 +26,7 @@ const useEpisodesOnTheWay = (
   return {
     episodes: asked.data?.episodesOnTheWay ?? [],
     standing: asked.data?.standing ?? null,
+    isRead: asked.isSuccess,
   };
 };
 

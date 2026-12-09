@@ -20,13 +20,13 @@ const episodesOnTheWay = (request: MediaRequest | undefined): EpisodeOnTheWay[] 
   }
 
   return request.items.flatMap((item): EpisodeOnTheWay[] => {
-    if (item.season === null || item.episode === null) {
+    if (item.season === null || item.episode === null || !item.isFollowed) {
       return [];
     }
 
     const state: EpisodeOnTheWay['state'] | null = COMING.has(item.state)
       ? 'downloading'
-      : !item.isFollowed || !ASKED.has(item.state)
+      : !ASKED.has(item.state)
         ? null
         : request.approval === 'awaiting'
           ? 'awaitingApproval'

@@ -140,6 +140,7 @@ const isWatched = (kind: string): kind is 'film' | 'series' => kind === 'film' |
  * @param id - Its catalogue id.
  * @param isMore - Whether it is a programme the library holds some of, opened to ask for more of
  *   it: its seasons are offered, those held whole locked, in place of opening it in the library.
+ * @param season - The one season to offer chosen, where more of one season is being asked for.
  * @param onOpen - Told to open it in the library, which a title already there is at once, in
  *   place of this page — it is never asked about, unless more of it is being asked for.
  * @param onAskAbout - Told to open one of an artist's albums to ask for, where that can be done.
@@ -151,6 +152,7 @@ const AnAskable = ({
   kind,
   id,
   isMore = false,
+  season,
   onOpen,
   onAskAbout,
   onPlay,
@@ -168,7 +170,7 @@ const AnAskable = ({
   const offered = useQuery(requestsQueries.profilesOnOffer(kind));
   const me = useMe();
   const kinds = useRequestableKinds();
-  const [seasons, setSeasons] = useState<number[] | null>(null);
+  const [seasons, setSeasons] = useState<number[] | null>(season === undefined ? null : [season]);
   const [followsNew, setFollowsNew] = useState(true);
   const [adding, setAdding] = useState<number[] | null>([]);
   const [addsFollowing, setAddsFollowing] = useState(false);

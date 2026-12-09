@@ -27,6 +27,7 @@ describe('useEpisodesOnTheWay', () => {
     });
     expect(fetchAskable).toHaveBeenCalledWith('series', '95396');
     expect(result.current.standing).not.toBeNull();
+    expect(result.current.isRead).toBe(true);
   });
 
   it('reads nothing for a series with no catalogue id', () => {
@@ -34,7 +35,7 @@ describe('useEpisodesOnTheWay', () => {
 
     const { result } = renderHookInACache(() => useEpisodesOnTheWay(null));
 
-    expect(result.current).toEqual({ episodes: [], standing: null });
+    expect(result.current).toEqual({ episodes: [], standing: null, isRead: false });
     expect(fetchAskable).not.toHaveBeenCalled();
   });
 });

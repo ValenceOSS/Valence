@@ -162,7 +162,11 @@ const AShow = ({
   const mayAskForProgrammes = may('requests.ask') && kinds.has('series');
   const me = useMe();
   const { isJoining, join } = useJoinTheRequest();
-  const { episodes: onTheWay, standing: requestStanding } = useEpisodesOnTheWay(
+  const {
+    episodes: onTheWay,
+    standing: requestStanding,
+    isRead: isOnTheWayRead,
+  } = useEpisodesOnTheWay(
     onRequestMore === undefined || !mayAskForProgrammes ? null : (asking.data?.tmdbId ?? null),
   );
   const watching = useWatchingProfile();
@@ -563,7 +567,9 @@ const AShow = ({
             </View>
 
             {onRequestMore === undefined ||
+            !mayAskForProgrammes ||
             tmdbId === null ||
+            !isOnTheWayRead ||
             !hasEpisodesToAskFor(laid.rows, onTheWay, laid.showing) ? null : (
               <AWideButton
                 icon={Plus}
@@ -578,7 +584,7 @@ const AShow = ({
                     : say('screens.showDialog.requestTheRest')
                 }
                 onPress={() => {
-                  onRequestMore(tmdbId);
+                  onRequestMore(tmdbId, laid.showing ?? undefined);
                 }}
               />
             )}

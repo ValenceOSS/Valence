@@ -698,6 +698,34 @@ describe('AskableDialog', () => {
     expect(handlers.onOpen).not.toHaveBeenCalled();
   });
 
+  it('asks for the one season the address names of a show already in the library', async () => {
+    fetchAskable.mockResolvedValue(
+      aTitle({
+        kind: 'series',
+        id: '95396',
+        title: 'Severance',
+        standing: { status: 'library', mediaId: 'show-1', requestId: null, requestState: null },
+      }),
+    );
+
+    renderInAnAddress(
+      <AskableDialog
+        asking="series:95396:more:2"
+        onClose={vi.fn()}
+        onOpen={vi.fn()}
+        onPlay={vi.fn()}
+      />,
+    );
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Request' }));
+
+    await waitFor(() => {
+      expect(askForMedia).toHaveBeenCalledWith(
+        expect.objectContaining({ kind: 'series', tmdbId: 95396, seasons: [2] }),
+      );
+    });
+  });
+
   it('opens what is in the library already in its own dialog, without showing this one', async () => {
     fetchAskable.mockResolvedValue(
       aTitle({

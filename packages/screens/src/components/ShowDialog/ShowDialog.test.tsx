@@ -204,6 +204,8 @@ describe('ShowDialog', () => {
       ],
     });
 
+    fetchAskableMock.mockResolvedValue(aCatalogueTitleDetail({ kind: 'series', id: '95396' }));
+
     renderInAnAddress(
       <ShowDialog
         show={summary}
@@ -215,7 +217,7 @@ describe('ShowDialog', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Request the rest' }));
 
-    expect(onRequestMore).toHaveBeenCalledWith(95396);
+    expect(onRequestMore).toHaveBeenCalledWith(95396, 1);
     expect(screen.queryByRole('button', { name: 'Request' })).not.toBeInTheDocument();
   });
 
@@ -289,6 +291,32 @@ describe('ShowDialog', () => {
       expect(screen.queryByRole('button', { name: 'I want this too' })).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Request' })).not.toBeInTheDocument();
     });
+  });
+
+  it('offers to request nothing until it knows what is on its way already', async () => {
+    fetchAskableMock.mockReturnValue(new Promise(() => undefined));
+    fetchShowMock.mockResolvedValue({
+      ...detail([{ seasonNumber: 1, episodes: [1] }]),
+      tmdbId: 95396,
+      shape: [
+        {
+          seasonNumber: 1,
+          episodeCount: 2,
+          episodes: [
+            { episodeNumber: 1, title: '', airDate: '2022-02-18' },
+            { episodeNumber: 2, title: '', airDate: '2022-02-25' },
+          ],
+        },
+      ],
+    });
+
+    renderInAnAddress(
+      <ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} onRequestMore={vi.fn()} />,
+    );
+
+    await screen.findByText(/^Not in any library/u);
+
+    expect(screen.queryByRole('button', { name: 'Request the rest' })).not.toBeInTheDocument();
   });
 
   it('offers no more to request of a programme the library holds every aired episode of', async () => {

@@ -51,6 +51,7 @@ describe('episodesOnTheWay', () => {
           approval: 'approved',
           items: [
             episode(1, 'waiting', false),
+            episode(4, 'downloading', false),
             episode(2, 'available'),
             episode(3, 'failed'),
             aShownRequestItem({ season: null, episode: null, state: 'wanted' }),

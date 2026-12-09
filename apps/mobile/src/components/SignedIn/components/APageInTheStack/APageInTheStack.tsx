@@ -105,6 +105,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           kind={page.about}
           id={page.id}
           isMore={page.isMore === true}
+          {...(page.season === undefined ? {} : { season: page.season })}
           onOpen={(kind, mediaId) => {
             ways.swap(pageInTheLibrary(kind, mediaId));
           }}

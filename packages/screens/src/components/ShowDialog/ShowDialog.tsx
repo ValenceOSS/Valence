@@ -168,9 +168,11 @@ const ShowDialog = ({
   const cache = useQueryClient();
   const detail = useHeldWhileLeaving(asked.data ?? null, show !== null);
   const isLoading = show !== null && asked.isPending;
-  const { episodes: onTheWay, standing: requestStanding } = useEpisodesOnTheWay(
-    onRequestMore === undefined ? null : (detail?.tmdbId ?? null),
-  );
+  const {
+    episodes: onTheWay,
+    standing: requestStanding,
+    isRead: isOnTheWayRead,
+  } = useEpisodesOnTheWay(onRequestMore === undefined ? null : (detail?.tmdbId ?? null));
   const me = useMe();
   const { isJoining, join: joinTheRequest } = useJoinTheRequest();
   const mayJoin = requestStanding !== null && mayJoinTheRequest(requestStanding, me);
@@ -311,14 +313,14 @@ const ShowDialog = ({
   const { showing } = laidOut;
   const inOrder = laidOut.rows;
   const shownEpisodes = inOrder.flatMap(({ episode }) => (episode === null ? [] : [episode]));
-  const seasonShown = showing ?? null;
+  const seasonShown = showing;
   const tmdbIdShown = detail?.tmdbId ?? null;
   const isAnyUnasked = hasEpisodesToAskFor(inOrder, onTheWay, seasonShown);
   const askForTheRest =
-    onRequestMore === undefined || tmdbIdShown === null || !isAnyUnasked
+    onRequestMore === undefined || tmdbIdShown === null || !isOnTheWayRead || !isAnyUnasked
       ? null
       : () => {
-          onRequestMore(tmdbIdShown);
+          onRequestMore(tmdbIdShown, seasonShown ?? undefined);
         };
   const isSeasonWatched =
     shownEpisodes.length > 0 && shownEpisodes.every((episode) => isFinished?.(episode.id) === true);
@@ -805,12 +807,8 @@ const ShowDialog = ({
                     episode === null ? (
                       <MissingRow
                         showTitle={shown.title}
-                        onTheWay={episodeOnTheWayOf(
-                          onTheWay,
-                          chosenSeason ?? laidOut.choices[0]?.seasonNumber ?? null,
-                          at,
-                        )}
-                        seasonNumber={chosenSeason ?? laidOut.choices[0]?.seasonNumber ?? null}
+                        onTheWay={episodeOnTheWayOf(onTheWay, seasonShown, at)}
+                        seasonNumber={seasonShown}
                         logoMediaId={lettered?.id ?? null}
                         castMediaId={shownEpisodes[0]?.id ?? shown.coverMediaId}
                         genres={shown.genres ?? []}
@@ -828,7 +826,7 @@ const ShowDialog = ({
                           ? {}
                           : {
                               onRequest: () => {
-                                onRequestMore(detail.tmdbId ?? 0);
+                                onRequestMore(detail.tmdbId ?? 0, seasonShown ?? undefined);
                               },
                             })}
                       />
