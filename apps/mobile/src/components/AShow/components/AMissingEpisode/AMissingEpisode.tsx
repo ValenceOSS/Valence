@@ -14,7 +14,6 @@ import { say } from '@ValenceI18n/say';
 import { numberedEpisodeTitle } from '@ValenceCore/functions/numberedEpisodeTitle';
 
 const styles = StyleSheet.create({
-  badge: { alignSelf: 'flex-start' },
   facts: { flex: 1, gap: 4 },
   faded: { height: '100%', opacity: 0.4, position: 'absolute', width: '100%' },
   row: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 12 },
@@ -28,7 +27,7 @@ const styles = StyleSheet.create({
  * @param title - What the catalogue calls it, where it says.
  * @param stillUrl - The catalogue's own still, where it has one.
  * @param airs - When it aired or airs, where the catalogue dates it.
- * @param onTheWay - How far it has got, where somebody asked for it, shown beneath its line.
+ * @param onTheWay - How far it has got, where somebody asked for it, shown at the end of its row.
  */
 const AMissingEpisode = ({ at, title, stillUrl, airs, onTheWay = null }: AMissingEpisodeProps) => {
   const colours = useTheColours();
@@ -67,14 +66,13 @@ const AMissingEpisode = ({ at, title, stillUrl, airs, onTheWay = null }: AMissin
         <Words size="small" tone="muted">
           {describeMissingEpisode(airs, null)}
         </Words>
-        {onTheWay === null ? null : (
-          <View style={styles.badge}>
-            <ABadge tone={onTheWay === 'downloading' ? 'busy' : 'plain'}>
-              {nameEpisodeOnTheWay(onTheWay)}
-            </ABadge>
-          </View>
-        )}
       </View>
+
+      {onTheWay === null ? null : (
+        <ABadge tone={onTheWay === 'downloading' ? 'busy' : 'quiet'}>
+          {nameEpisodeOnTheWay(onTheWay)}
+        </ABadge>
+      )}
     </View>
   );
 };
