@@ -9,6 +9,19 @@ import { AnnouncementCard } from './AnnouncementCard';
 vi.mock('@ValenceClient/announcements/fetchAnnouncement', () => ({ fetchAnnouncement: vi.fn() }));
 vi.mock('@ValenceClient/announcements/postAnnouncement', () => ({ postAnnouncement: vi.fn() }));
 
+/**
+ * Puts words in the message box as a paste, which the editor takes in one go, rather than typed a
+ * key at a time.
+ */
+const write = async (user: ReturnType<typeof userEvent.setup>, words: string) => {
+  const box = screen.getByRole('textbox', { name: 'Message' });
+
+  await user.click(box);
+  await user.paste(words);
+
+  return box;
+};
+
 beforeEach(() => {
   vi.mocked(fetchAnnouncement).mockResolvedValue(null);
   vi.mocked(postAnnouncement).mockReset().mockResolvedValue(true);
@@ -20,7 +33,7 @@ describe('AnnouncementCard', () => {
 
     renderInAnAddress(<AnnouncementCard />);
 
-    await user.type(screen.getByRole('textbox', { name: 'Message' }), 'Back at six');
+    await write(user, 'Back at six');
     await user.click(screen.getByRole('button', { name: 'Urgent' }));
     await user.click(screen.getByRole('button', { name: 'Post' }));
 
@@ -36,7 +49,7 @@ describe('AnnouncementCard', () => {
 
     renderInAnAddress(<AnnouncementCard />);
 
-    await user.type(screen.getByRole('textbox', { name: 'Message' }), 'Back at six');
+    await write(user, 'Back at six');
     await user.click(screen.getByRole('button', { name: 'Shows for' }));
     await user.click(await screen.findByRole('menuitemradio', { name: 'For an hour' }));
     await user.click(screen.getByRole('button', { name: 'Post' }));
@@ -47,7 +60,7 @@ describe('AnnouncementCard', () => {
   });
 
   it('previews what is being written as everybody will see it, and counts it against the limit', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AnnouncementCard />);
 
@@ -57,22 +70,21 @@ describe('AnnouncementCard', () => {
       within(preview).getByText('Server restarting at 10pm').closest('.break-words'),
     ).toHaveClass('text-text-muted');
 
-    await user.type(screen.getByRole('textbox', { name: 'Message' }), 'Back at six');
+    await write(user, 'Back at six');
 
-    expect(within(preview).getByText('Back at six').closest('.break-words')).not.toHaveClass(
-      'text-text-muted',
-    );
+    expect(
+      (await within(preview).findByText('Back at six')).closest('.break-words'),
+    ).not.toHaveClass('text-text-muted');
     expect(screen.getByText('11 of 500')).toBeInTheDocument();
   });
 
   it('formats what is chosen from the toolbar, and posts it in marks', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AnnouncementCard />);
 
-    const box = screen.getByRole('textbox', { name: 'Message' });
+    const box = await write(user, 'back soon');
 
-    await user.type(box, 'back soon');
     await user.keyboard('{Control>}a{/Control}');
     await user.click(
       within(screen.getByRole('toolbar', { name: 'Formatting' })).getByRole('button', {
@@ -80,7 +92,7 @@ describe('AnnouncementCard', () => {
       }),
     );
 
-    expect(within(box).getByText('back soon').tagName).toBe('STRONG');
+    expect((await within(box).findByText('back soon')).tagName).toBe('STRONG');
 
     await user.click(screen.getByRole('button', { name: 'Post' }));
 
@@ -92,20 +104,19 @@ describe('AnnouncementCard', () => {
   });
 
   it('takes the same shortcut for bold that a word processor does', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AnnouncementCard />);
 
-    const box = screen.getByRole('textbox', { name: 'Message' });
+    const box = await write(user, 'back soon');
 
-    await user.type(box, 'back soon');
     await user.keyboard('{Control>}a{/Control}{Control>}b{/Control}');
 
-    expect(within(box).getByText('back soon').tagName).toBe('STRONG');
+    expect((await within(box).findByText('back soon')).tagName).toBe('STRONG');
   });
 
   it('previews a list started with nothing in it yet, without the placeholder, and will not post it', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     renderInAnAddress(<AnnouncementCard />);
     await user.click(screen.getByRole('textbox', { name: 'Message' }));
