@@ -207,4 +207,50 @@ describe('createAudiobookDiscovery', () => {
 
     expect(popular?.books.map((book) => book.title)).toEqual(fantasy.map((book) => book.title));
   });
+
+  it('shows only books by the author a More from shelf is about', async () => {
+    const byAuthor = () =>
+      Promise.resolve([
+        anAudible('A1', 'Exact', { authors: ['Brandon Sanderson'] }),
+        anAudible('A2', 'Similar', { authors: ['Brandon Sandersonn'] }),
+        anAudible('A3', 'Another', { authors: ['Brandon Sandersen'] }),
+      ]);
+    const found = await discover({ byAuthor });
+    const shelf = found.shelves.find(
+      (one) => one.kind === 'author' && one.about === 'Brandon Sanderson',
+    );
+
+    expect(shelf?.books.map((book) => book.title)).toEqual(['Exact']);
+  });
+
+  it('does not fill a followed author shelf with a similarly named writer', async () => {
+    const found = await discover({
+      preferences: {
+        follows: [{ kind: 'author', key: 'Robin Hobb', name: 'Robin Hobb' }],
+        hidden: [],
+      },
+      byAuthor: () => Promise.resolve([]),
+      openLibraryByAuthor: () =>
+        Promise.resolve([
+          {
+            openLibraryId: 5,
+            title: 'Assassin’s Apprentice',
+            author: 'Robin Hobb',
+            year: 1995,
+            coverUrl: null,
+          },
+          {
+            openLibraryId: 6,
+            title: 'Another Apprentice',
+            author: 'Robin Hobbs',
+            year: 1996,
+            coverUrl: null,
+          },
+        ]),
+    });
+    const shelf = found.shelves.find((one) => one.kind === 'author' && one.about === 'Robin Hobb');
+
+    expect(shelf?.books.map((book) => book.key)).toEqual(['ol:5']);
+  });
+
 });
