@@ -116,6 +116,7 @@ const indexer = requestsSchema(
     categories: jsonColumn('categories').$type<number[]>().notNull().default(jsonDefault([])),
     requestsPerMinute: int('requests_per_minute'),
     timeoutSeconds: int('timeout_seconds').notNull().default(30),
+    privacy: varchar('privacy', { length: 32, enum: ['public', 'semi-private', 'private'] }),
     removesWhenDone: boolean('removes_when_done'),
     seedSeconds: int('seed_seconds'),
     seedRatio: double('seed_ratio'),
@@ -206,6 +207,7 @@ const sentDownload = requestsSchema(
       .default('movies'),
     title: mediumtext('title').notNull(),
     indexerName: mediumtext('indexer_name'),
+    indexerId: char('indexer_id', { length: 36 }),
     state: varchar('state', { length: 32, enum: QUEUED_DOWNLOAD_STATES })
       .notNull()
       .default('queued'),

@@ -28,6 +28,7 @@ type SentDownloadRecord = Pick<
   filingAttempts: number;
   filesChecked: boolean;
   requestId?: string | null;
+  indexerId?: string | null;
   isUnneeded?: boolean;
   removesWhenDone: boolean;
   wasPaused: boolean;

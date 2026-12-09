@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ProwlarrIndexerSchema } from './ProwlarrIndexerSchema';
 
 describe('ProwlarrIndexerSchema', () => {
-  it('reads an indexer of Prowlarr’s, with its categories', () => {
+  it('reads an indexer of Prowlarr’s, with its categories and whether it is public', () => {
     expect(
       ProwlarrIndexerSchema.parse({
         indexerUrls: ['https://animetracker.example/'],
@@ -52,6 +52,7 @@ describe('ProwlarrIndexerSchema', () => {
       enable: true,
       protocol: 'torrent',
       priority: 25,
+      privacy: 'public',
       capabilities: {
         categories: [
           { id: 5000, subCategories: [{ id: 5070 }] },
@@ -59,5 +60,14 @@ describe('ProwlarrIndexerSchema', () => {
         ],
       },
     });
+  });
+
+  it('reads a privacy it does not know, or none, as nothing', () => {
+    const minimal = { id: 1, name: 'AnimeTracker', protocol: 'torrent' };
+
+    expect(
+      ProwlarrIndexerSchema.parse({ ...minimal, privacy: 'invitationOnly' }).privacy,
+    ).toBeNull();
+    expect(ProwlarrIndexerSchema.parse(minimal).privacy).toBeUndefined();
   });
 });

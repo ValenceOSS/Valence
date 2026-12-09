@@ -14,7 +14,10 @@ type CreateProwlarrSyncOptions = {
   now?: () => Date;
 };
 
-type Synced = Pick<IndexerRecord, 'name' | 'kind' | 'url' | 'apiKey' | 'priority' | 'categories'>;
+type Synced = Pick<
+  IndexerRecord,
+  'name' | 'kind' | 'url' | 'apiKey' | 'priority' | 'privacy' | 'categories'
+>;
 
 const ProwlarrIndexersSchema = z.array(ProwlarrIndexerSchema);
 
@@ -23,7 +26,7 @@ const OWN_CATEGORIES_FROM = 100_000;
 /**
  * An indexer of Prowlarr's as Valence searches it: through Prowlarr's own Torznab or Newznab feed
  * for it, with Prowlarr's key, under its name and priority, asking for the standard categories it
- * says it has.
+ * says it has, and public, semi-private or private as Prowlarr says it is.
  *
  * @param app - The Prowlarr.
  * @param listed - The indexer, as Prowlarr lists it.
@@ -35,6 +38,7 @@ const syncedOf = (app: ArrAppRecord, listed: ProwlarrIndexer): Synced => ({
   url: `${app.url.replace(/\/+$/, '')}/${listed.id.toString()}/api`,
   apiKey: app.apiKey,
   priority: Math.min(50, Math.max(1, listed.priority)),
+  privacy: listed.privacy === 'semiPrivate' ? 'semi-private' : (listed.privacy ?? null),
   categories: (listed.capabilities?.categories ?? [])
     .map((category) => category.id)
     .filter((id) => id < OWN_CATEGORIES_FROM)

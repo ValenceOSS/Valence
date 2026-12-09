@@ -18,6 +18,7 @@ const AN_INDEXER: IndexerRecord = {
   categories: [2000, 5000],
   requestsPerMinute: 30,
   timeoutSeconds: 20,
+  privacy: 'public',
   removesWhenDone: null,
   seedSeconds: null,
   seedRatio: null,

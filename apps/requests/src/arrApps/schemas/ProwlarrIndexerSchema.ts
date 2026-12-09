@@ -6,6 +6,7 @@ const ProwlarrIndexerSchema = z.object({
   enable: z.boolean().default(true),
   protocol: z.string(),
   priority: z.number().int().default(25),
+  privacy: z.enum(['public', 'semiPrivate', 'private']).nullish().catch(null),
   capabilities: z
     .object({
       categories: z
