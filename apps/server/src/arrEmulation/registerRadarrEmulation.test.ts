@@ -328,6 +328,9 @@ describe('what Overseerr reads back', () => {
       filedInto: null,
       filingProblem: null,
       filingProblemCode: null,
+      isForRequest: false,
+      filing: null,
+      filingProgress: null,
       wasPaused: false,
     };
     const request = aSeerrRequest({

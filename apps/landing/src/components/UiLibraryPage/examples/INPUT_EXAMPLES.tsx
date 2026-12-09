@@ -15,6 +15,7 @@ import { ScopedField } from '@ValenceUI/ScopedField';
 import { SelectField } from '@ValenceUI/SelectField';
 import { Icon } from '@ValenceUI/Icon';
 import { RangeSlider } from '@ValenceUI/RangeSlider';
+import { RichTextField } from '@ValenceUI/RichTextField';
 import { SegmentedRow } from '@ValenceUI/SegmentedRow';
 import { Slider } from '@ValenceUI/Slider';
 import { StarRating } from '@ValenceUI/StarRating';
@@ -24,6 +25,7 @@ import { TagField } from '@ValenceUI/TagField';
 import { TextField } from '@ValenceUI/TextField';
 import { ROLE_COLOURS } from '@ValenceUI/tokens/roleColours';
 import { AppliedFiltersDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/AppliedFiltersDemo';
+import { RichTextFieldDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/RichTextFieldDemo';
 import type { UiExample } from './UiExample.types';
 
 const nothing = () => undefined;
@@ -115,6 +117,24 @@ const INPUT_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
       title: 'Disabled',
       render: () => (
         <TextField label="Address" value="https://valence.local" disabled onValueChange={nothing} />
+      ),
+    },
+  ],
+  RichTextField: [
+    {
+      title: 'Formatting shown as it is written, and sent as marks',
+      render: () => <RichTextFieldDemo />,
+    },
+    {
+      title: 'Disabled',
+      render: () => (
+        <RichTextField
+          label="Announcement"
+          value="Back **soon**."
+          limit={500}
+          disabled
+          onValueChange={nothing}
+        />
       ),
     },
   ],

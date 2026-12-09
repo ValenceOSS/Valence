@@ -13,6 +13,8 @@ import { say } from '@ValenceI18n/say';
  * without a bar, since its badge already says all a bar could.
  *
  * @param title - What is downloading, for the bar's name.
+ * @param label - The bar's name where it measures something other than the download, such as its
+ *   import.
  * @param progress - How far it has got, from nothing to done.
  * @param tone - The colour of the bar, from how the download is doing.
  * @param isMeasuring - Whether it does not know yet how large it is.
@@ -21,6 +23,7 @@ import { say } from '@ValenceI18n/say';
  */
 const DownloadProgress = ({
   title,
+  label,
   progress,
   tone = 'primary',
   isMeasuring = false,
@@ -51,7 +54,7 @@ const DownloadProgress = ({
 
     {hasBar ? (
       <ProgressBar
-        label={say('common.howFarTitleHasDownloaded', { title })}
+        label={label ?? say('common.howFarTitleHasDownloaded', { title })}
         value={isMeasuring ? null : Math.round(progress * 1000) / 10}
         tone={tone}
         isFull

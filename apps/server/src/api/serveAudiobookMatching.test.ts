@@ -103,6 +103,7 @@ const build = (
           ? {
               book: A_BOOK,
               seconds: 36_050,
+              files: ['Taylor/We Are Legion.m4b'],
               asin: null,
               ...subject,
             }
@@ -197,7 +198,7 @@ describe('serveAudiobookMatching', () => {
     ).toBe(404);
   });
 
-  it('searches by the book’s own title and author, best fit first, saying how long its files last', async () => {
+  it('searches by the book’s own title and author, best fit first, saying how long its files last and where they are', async () => {
     const ask = await signedIn();
     const answer = await ask(`/api/admin/books/${BOOK_ID}/audiobook-matches`);
     const text = await answer.text();
@@ -209,6 +210,7 @@ describe('serveAudiobookMatching', () => {
     });
     expect(read.matches.map((match) => match.id)).toEqual(['B000000001', 'B000000002']);
     expect(read.filesSeconds).toBe(36_050);
+    expect(read.files).toEqual(['Taylor/We Are Legion.m4b']);
     expect(text).not.toContain('overview');
   });
 
@@ -411,6 +413,7 @@ describe('serveAudiobookMatching', () => {
     expect(read.outcome).toBe('review');
     expect(read.candidates.map((one) => one.id)).toEqual(['B000000001', 'B2']);
     expect(read.filesSeconds).toBe(36_050);
+    expect(read.files).toEqual(['Taylor/We Are Legion.m4b']);
     expect(built.books.setMatchState).toHaveBeenCalledWith(BOOK_ID, 'review');
     expect(built.books.applyAudiobookMatch).not.toHaveBeenCalled();
   });

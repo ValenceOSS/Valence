@@ -186,6 +186,19 @@ beforeEach(() => {
 });
 
 describe('useHomeRows', () => {
+  it('asks for no favourites or ratings until it knows whose page it is', async () => {
+    const { result } = renderHook(() => useHomeRows(null, [LIBRARY], new Map(), false, true), {
+      wrapper: inACache,
+    });
+
+    await waitFor(() => {
+      expect(result.current.isReading).toBe(false);
+    });
+
+    expect(favouritesMock).not.toHaveBeenCalled();
+    expect(ratingsMock).not.toHaveBeenCalled();
+  });
+
   it('asks for nothing while somebody is searching, since the rows are not wanted then', async () => {
     const { result } = renderHook(() => useHomeRows(VIEWER, [LIBRARY], new Map(), false, true), {
       wrapper: inACache,

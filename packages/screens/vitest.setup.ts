@@ -7,6 +7,7 @@ import { installATestClient } from './src/testing/installATestClient';
 import { tidyAfterATest } from './src/testing/tidyAfterATest';
 import { quietLateRenderWarnings } from '@valence/ui/src/testing/quietLateRenderWarnings';
 import '@valence/ui/src/testing/stubMediaElements';
+import '@valence/ui/src/testing/stubLayout';
 
 /**
  * Gives the tests web storage back, on a Node that has taken it away.

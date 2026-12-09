@@ -19,6 +19,14 @@ const QUEUED_DOWNLOAD_STATES = [
 
 const QueuedDownloadStateSchema = z.enum(QUEUED_DOWNLOAD_STATES);
 
+const FilingProgressSchema = z.object({
+  how: z.enum(['linking', 'copying', 'moving']),
+  name: z.string(),
+  into: z.string(),
+  doneBytes: z.number().nonnegative(),
+  totalBytes: z.number().nonnegative(),
+});
+
 const QueuedDownloadSchema = z.object({
   id: z.string().uuid(),
   clientId: z.string().uuid(),
@@ -46,6 +54,9 @@ const QueuedDownloadSchema = z.object({
   filedInto: z.string().nullable().default(null),
   filingProblem: SaidSchema.nullable().default(null),
   filingProblemCode: ProblemCodeFieldSchema,
+  isForRequest: z.boolean().default(false),
+  filing: z.enum(['waiting', 'importing']).nullable().default(null),
+  filingProgress: FilingProgressSchema.nullable().default(null),
 });
 
 const DownloadClientStateSchema = z.object({
@@ -84,9 +95,11 @@ const ReleaseSendSchema = z.object({
   minimumRatio: z.number().nonnegative().nullable().default(null),
 });
 
-const DownloadFilingSchema = z.object({ libraryId: z.string().min(1) });
+const DownloadFilingSchema = z.object({ libraryId: z.string().min(1).optional() });
 
-const DownloadFilingOrderSchema = z.object({ library: FilingLibrarySchema });
+const DownloadFilingOrderSchema = z.object({
+  library: FilingLibrarySchema.nullable().default(null),
+});
 
 const DownloadRemovalSchema = z.object({ deleteData: z.boolean().default(false) });
 
@@ -137,6 +150,7 @@ const ServiceEventAckSchema = z.object({ ids: z.array(z.number().int().positive(
 
 type QueuedDownloadState = z.infer<typeof QueuedDownloadStateSchema>;
 type QueuedDownload = z.infer<typeof QueuedDownloadSchema>;
+type FilingProgress = z.infer<typeof FilingProgressSchema>;
 type DownloadClientState = z.infer<typeof DownloadClientStateSchema>;
 type DownloadQueue = z.infer<typeof DownloadQueueSchema>;
 type ReleaseSend = z.input<typeof ReleaseSendSchema>;
@@ -147,6 +161,7 @@ export type {
   DownloadClientState,
   DownloadQueue,
   DownloadStreamFrame,
+  FilingProgress,
   QueuedDownload,
   QueuedDownloadState,
   ReleaseSend,
@@ -162,6 +177,7 @@ export {
   DownloadRemovalSchema,
   DownloadStreamFrameSchema,
   DownloadWatchSchema,
+  FilingProgressSchema,
   QueuedDownloadSchema,
   QueuedDownloadStateSchema,
   ReleaseSendSchema,

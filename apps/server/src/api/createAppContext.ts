@@ -111,6 +111,7 @@ import { heldInLibraryOf } from '@ValenceServer/requests/arrivals/heldInLibraryO
 import { workOf } from '@ValenceServer/requests/workOf';
 import type { RequestsOverview } from '@ValenceContracts/schemas/Requests';
 import { NO_DISCOVERY } from '@ValenceServer/requests/catalogue/NO_DISCOVERY';
+import { createDiscoveredShelves } from '@ValenceServer/requests/catalogue/createDiscoveredShelves';
 import { NO_EMAIL } from '@ValenceServer/email/NO_EMAIL';
 import { NO_TELEMETRY } from '@ValenceServer/telemetry/NO_TELEMETRY';
 import { NO_SUBTITLE_FINDER } from '@ValenceServer/subtitles/finding/NO_SUBTITLE_FINDER';
@@ -337,6 +338,7 @@ const createAppContext = (options: CreateAppOptions) => {
     searchMusicCatalogue = () => Promise.resolve([]),
     missingAlbums = null,
     discovery = NO_DISCOVERY,
+    discoveredShelves = createDiscoveredShelves(discovery),
     trailers = null,
     permissions = createMemoryPermissionService(),
     history,
@@ -2204,6 +2206,7 @@ const createAppContext = (options: CreateAppOptions) => {
     searchMusicCatalogue,
     missingAlbums,
     discovery,
+    discoveredShelves,
     trailers,
     permissions,
     history,

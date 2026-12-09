@@ -52,7 +52,7 @@ const HoverCard = ({
           sideOffset={8}
           data-slot="hover-card-content"
           className={cn(
-            'z-50 valence-menu rounded-lg text-[0.8125rem] text-text outline-none',
+            'z-50 valence-menu rounded-lg text-[0.8125rem] text-text outline-none [overflow-wrap:anywhere]',
             isList
               ? 'flex w-auto min-w-64 max-w-sm flex-col p-1'
               : 'w-72 px-3.5 py-3 leading-relaxed',

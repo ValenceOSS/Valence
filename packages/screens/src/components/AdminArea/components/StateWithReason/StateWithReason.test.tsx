@@ -33,6 +33,21 @@ describe('StateWithReason', () => {
     expect(await screen.findByText('How to fix this')).toBeInTheDocument();
   });
 
+  it('breaks a long path anywhere it must, so it stays inside the card', async () => {
+    const path = 'C:\\Users\\you\\Downloads\\A.Very.Long.Release.Name.2026.2160p.WEB-DL.mkv';
+
+    renderInAnAddress(
+      <StateWithReason
+        state={{ label: 'Not imported', tone: 'warning', detail: path, help: null }}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: path }));
+
+    expect((await screen.findByText(path)).closest('[data-slot="hover-card-content"]')).toHaveClass(
+      '[overflow-wrap:anywhere]',
+    );
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(StateWithReason.displayName).toBe('StateWithReason');
   });

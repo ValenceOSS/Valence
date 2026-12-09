@@ -37,6 +37,9 @@ const A_DOWNLOAD = {
   filedInto: null,
   filingProblem: null,
   filingProblemCode: null,
+  isForRequest: false,
+  filing: null,
+  filingProgress: null,
   wasPaused: false,
 };
 
@@ -88,6 +91,18 @@ describe('fetchDownloadQueue', () => {
       `/api/admin/requests/downloads/${A_DOWNLOAD.id}/pause`,
       `/api/admin/requests/downloads/${A_DOWNLOAD.id}/resume`,
       `/api/admin/requests/downloads/${A_DOWNLOAD.id}/file`,
+    ]);
+  });
+
+  it('names the library to import into only where one is given', async () => {
+    const fetchMock = answering(A_DOWNLOAD);
+
+    await fileQueuedDownload(A_DOWNLOAD.id, 'films');
+    await fileQueuedDownload(A_DOWNLOAD.id);
+
+    expect(fetchMock.mock.calls.map(([, init]) => init?.body)).toEqual([
+      JSON.stringify({ libraryId: 'films' }),
+      JSON.stringify({}),
     ]);
   });
 

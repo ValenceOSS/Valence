@@ -112,10 +112,9 @@ import { isAskedBy } from '@ValenceContracts/functions/isAskedBy';
 import { seasonsOf } from '@ValenceContracts/functions/seasonsOf';
 import { courSeasonsOf } from '@ValenceContracts/functions/courSeasonsOf';
 import { describeCatalogueTitle } from '@ValenceServer/requests/catalogue/describeCatalogueTitle';
-import { bookAsTitle, discoverShelves } from '@ValenceServer/requests/catalogue/discoverShelves';
+import { bookAsTitle } from '@ValenceServer/requests/catalogue/discoverShelves';
 import { standTitles } from '@ValenceServer/requests/catalogue/standTitles';
 import { withinReachOf } from '@ValenceServer/requests/catalogue/withinReachOf';
-import { createAnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
 import type { CatalogueMatch } from '@ValenceServer/library/MetadataProvider';
 import { titleOfMusicHit } from '@ValenceServer/requests/catalogue/titleOfMusicHit';
 import { progressOf } from '@ValenceServer/requests/progressOf';
@@ -141,8 +140,6 @@ const HLS_PLAYLIST = 'application/vnd.apple.mpegurl';
 
 const PICTURE_FRAMING_HEADER = 'x-valence-picture-framing';
 
-const SHELVES_KEPT_FOR_MS = 30 * 60 * 1000;
-
 /**
  * Registers the requests endpoints.
  *
@@ -150,8 +147,6 @@ const SHELVES_KEPT_FOR_MS = 30 * 60 * 1000;
  * @param context - What they are answered with.
  */
 const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
-  const shelvesKept =
-    createAnswerKeeper<Awaited<ReturnType<typeof discoverShelves>>>(SHELVES_KEPT_FOR_MS);
   const {
     plugins,
     auth,
@@ -163,6 +158,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     missingAlbums,
     viewerOf,
     discovery,
+    discoveredShelves,
     trailers,
     NOT_STOOD,
     requires,
@@ -522,12 +518,10 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_YOURS, 403);
     }
 
-    const [discovered, requested, kinds] = await Promise.all([
-      shelvesKept.keep(`${may.video.toString()}:${may.music.toString()}`, () =>
-        discoverShelves(discovery, { ...may, books: may.video }),
-      ),
+    const kinds = await requestableKinds();
+    const [discovered, requested] = await Promise.all([
+      discoveredShelves.read(may, kinds),
       everyRequest(),
-      requestableKinds(),
     ]);
     const shelves = discovered.shelves
       .map((shelf) => ({ ...shelf, titles: shelf.titles.filter((title) => kinds.has(title.kind)) }))
@@ -2122,7 +2116,10 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
   app.openapi(fileQueuedDownloadRoute, async (context) => {
     const { libraryId } = context.req.valid('json');
-    const into = (await library.list(asTheServer)).find((entry) => entry.id === libraryId);
+    const into =
+      libraryId === undefined
+        ? null
+        : (await library.list(asTheServer)).find((entry) => entry.id === libraryId);
     const answer = await throughRequests(context.req.raw.headers, (client) =>
       into === undefined
         ? Promise.resolve({
@@ -2130,7 +2127,10 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
             status: 400 as const,
             refusal: refuse('error.common.noSuchLibrary'),
           })
-        : client.fileDownload(context.req.valid('param').id, { id: into.id, path: into.path }),
+        : client.fileDownload(
+            context.req.valid('param').id,
+            into === null ? null : { id: into.id, path: into.path },
+          ),
     );
 
     return answer.kind === 'answered'

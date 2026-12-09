@@ -2329,6 +2329,8 @@ const ENGLISH = {
     'That book, or that work on Open Library, was not found.',
   'error.device.noSuchDevice': 'No such device.',
   'error.device.theMediaServiceDidNotAnswer': 'The media service didn’t respond.',
+  'error.downloads.itsRequestIsNotGoingAhead':
+    'Its request isn’t going ahead, so it can’t be imported.',
   'error.downloads.itWasFetchedForARequest':
     'It was downloaded for a request, which imports it automatically.',
   'error.downloads.noPluginOffersThatDownloadClient':
@@ -4923,7 +4925,6 @@ const ENGLISH = {
   'screens.adminArea.downloadKeepingChoices.threeMonths': 'Three months',
   'screens.adminArea.downloadKeepingChoices.untilDeleted': 'Until deleted',
   'screens.adminArea.downloadsPanel.clients': 'Clients',
-  'screens.adminArea.downloadsPanel.filedTitle': 'Imported {title}.',
   'screens.adminArea.downloadsPanel.nameDidNotAnswer': '{name}: no response',
   'screens.adminArea.downloadsPanel.nameProblem': '{name}: {problem}',
   'screens.adminArea.downloadsPanel.nothingWillBeSentToIt':
@@ -4947,6 +4948,8 @@ const ENGLISH = {
   'screens.adminArea.downloadsPanel.theDownloadClientsCouldNotBeRead':
     'Couldn’t load download clients.',
   'screens.adminArea.downloadsPanel.theDownloadsCouldNotBeRead': 'Couldn’t load downloads.',
+  'screens.adminArea.downloadsPanel.titleWillBeImportedAsSoonAsItCan':
+    '{title} will be imported as soon as it can.',
   'screens.adminArea.downloadsPanel.untickThem': 'Clear selection',
   'screens.adminArea.downloadsPanel.whatToShowAboutDownloads': 'Download views',
   'screens.adminArea.editLiveSourceDialog.advanced': 'Advanced',
@@ -8140,18 +8143,30 @@ const ENGLISH = {
   'screens.downloadsPanel.describeClientState.notAskedYet': 'Not checked yet',
   'screens.downloadsPanel.describeDownloadState.checking': 'Checking.',
   'screens.downloadsPanel.describeDownloadState.checkingAndUnpacking': 'Checking and unpacking.',
+  'screens.downloadsPanel.describeDownloadState.checkingItsFilesBeforeImporting':
+    'Checking its files before importing.',
   'screens.downloadsPanel.describeDownloadState.copying': 'Copying',
+  'screens.downloadsPanel.describeDownloadState.copyingNameIntoFolder':
+    'Copying {name} into {folder}.',
+  'screens.downloadsPanel.describeDownloadState.downloadQueued': 'Download queued',
   'screens.downloadsPanel.describeDownloadState.fetchingMetadata': 'Fetching metadata',
   'screens.downloadsPanel.describeDownloadState.filedIntoFiledInto': 'Imported into {filedInto}.',
   'screens.downloadsPanel.describeDownloadState.finishing': 'Finishing',
   'screens.downloadsPanel.describeDownloadState.fromClientIntoTheDownloadFolder':
     'From {client} into the download folder',
+  'screens.downloadsPanel.describeDownloadState.importQueued': 'Import queued',
   'screens.downloadsPanel.describeDownloadState.learningWhatFilesItHolds':
     'Fetching the file list.',
+  'screens.downloadsPanel.describeDownloadState.linkingNameIntoFolder':
+    'Linking {name} into {folder}.',
+  'screens.downloadsPanel.describeDownloadState.movingNameIntoFolder':
+    'Moving {name} into {folder}.',
   'screens.downloadsPanel.describeDownloadState.nobodyIsSendingIt': 'No peers are sending it.',
   'screens.downloadsPanel.describeDownloadState.nobodyIsSharingItYet': 'No seeders yet.',
   'screens.downloadsPanel.describeDownloadState.nothingIsArriving': 'No data is being received.',
   'screens.downloadsPanel.describeDownloadState.onClient': 'On {client}',
+  'screens.downloadsPanel.describeDownloadState.waitingItsTurnToImport':
+    'Waiting its turn to import.',
   'screens.downloadsPanel.describeDownloadState.waitingToBeCopiedFromClient':
     'Waiting to be copied from {client}',
   'screens.downloadsPanel.downloadClientsTable.downloadClients': 'Download clients',
@@ -8167,12 +8182,16 @@ const ENGLISH = {
   'screens.downloadsPanel.downloadQueueTable.fileIntoName': 'Import into {name}',
   'screens.downloadsPanel.downloadQueueTable.filterByType': 'Filter by type',
   'screens.downloadsPanel.downloadQueueTable.finishes': 'Finishes',
+  'screens.downloadsPanel.downloadQueueTable.importNow': 'Import now',
+  'screens.downloadsPanel.downloadQueueTable.importProgressForTitle': 'Import progress for {title}',
   'screens.downloadsPanel.downloadQueueTable.nothingHasBeenSentToA':
     'Nothing has been sent to a download client yet. Send a release from Search and it’ll appear here.',
   'screens.downloadsPanel.downloadQueueTable.nowNamedFromTheRelease':
     'Now, named from the release.',
   'screens.downloadsPanel.downloadQueueTable.onceItHasDownloaded': 'When the download finishes.',
   'screens.downloadsPanel.downloadQueueTable.states.processing': 'Processing',
+  'screens.downloadsPanel.downloadQueueTable.withoutWaitingForTheNextTry':
+    'Without waiting for the next automatic try',
   'screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat':
     'A magnet link that never fetches its file list, usually because there are no seeders.',
   'screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes':
@@ -11462,6 +11481,12 @@ const ENGLISH = {
   'ui.rail.backAPageOfTitle': 'Back a page of {title}',
   'ui.rail.forwardAPageOfTitle': 'Forward a page of {title}',
   'ui.rail.pageOfTitle': 'Page {page} of {title}',
+  'ui.richTextField.addLink': 'Add link',
+  'ui.richTextField.linkAddress': 'Link address',
+  'ui.richTextField.linkAddressExample': 'https://example.org',
+  'ui.richTextField.redo': 'Redo',
+  'ui.richTextField.removeLink': 'Remove link',
+  'ui.richTextField.saveLink': 'Save link',
   'ui.selectionBar.count.selectAll.one': 'Select all {count}',
   'ui.selectionBar.count.selectAll.other': 'Select all {count}',
   'ui.sharedTimeline.alsoHere': 'Also here: {names}',

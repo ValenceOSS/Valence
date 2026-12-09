@@ -41,6 +41,7 @@ const AudiobookMatchSchema = z.object({
 const AudiobookMatchListSchema = z.object({
   matches: z.array(AudiobookMatchSchema),
   filesSeconds: z.number().nonnegative().nullable(),
+  files: z.array(z.string()).default([]),
   sources: z.array(AudiobookSourceSchema),
 });
 
@@ -73,6 +74,7 @@ const AutoMatchOutcomeSchema = z.object({
   score: z.number().min(0).max(100).nullable(),
   candidates: z.array(AudiobookMatchSchema).default([]),
   filesSeconds: z.number().nonnegative().nullable().default(null),
+  files: z.array(z.string()).default([]),
 });
 
 type AudiobookSource = z.infer<typeof AudiobookSourceSchema>;

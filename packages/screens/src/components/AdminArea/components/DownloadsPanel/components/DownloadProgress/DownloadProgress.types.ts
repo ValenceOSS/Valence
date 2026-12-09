@@ -3,6 +3,7 @@ import type { ProgressTone } from '@ValenceUI/ProgressBar.types';
 
 type DownloadProgressProps = {
   title: string;
+  label?: string;
   progress: number;
   tone?: ProgressTone;
   isMeasuring?: boolean;

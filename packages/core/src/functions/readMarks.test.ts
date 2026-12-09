@@ -65,6 +65,23 @@ describe('readMarks', () => {
     ]);
   });
 
+  it("makes no link inside a link's words, so it goes where it says even when they are an address", () => {
+    expect(readMarks('[https://a.example.org](https://b.example.org)')).toEqual([
+      {
+        kind: 'link',
+        href: 'https://b.example.org',
+        marks: [{ kind: 'text', text: 'https://a.example.org' }],
+      },
+    ]);
+    expect(readMarks('[**https://a.example.org**](https://b.example.org)')).toEqual([
+      {
+        kind: 'link',
+        href: 'https://b.example.org',
+        marks: [{ kind: 'bold', marks: [{ kind: 'text', text: 'https://a.example.org' }] }],
+      },
+    ]);
+  });
+
   it('makes no link of an address that is not a web page', () => {
     expect(readMarks('[click](javascript:alert(1))')).toEqual([
       { kind: 'text', text: '[click](javascript:alert(1))' },
@@ -95,6 +112,36 @@ describe('readMarks', () => {
       { kind: 'text', text: '<img src=x onerror=alert(1)> ' },
       { kind: 'bold', marks: [{ kind: 'text', text: '<b>hi</b>' }] },
     ]);
+  });
+
+  it('never lets an escaped mark or code inside formatting close it early', () => {
+    expect(readMarks('**2\\*\\* and `**`**')).toEqual([
+      {
+        kind: 'bold',
+        marks: [
+          { kind: 'text', text: '2** and ' },
+          { kind: 'code', text: '**' },
+        ],
+      },
+    ]);
+  });
+
+  it('writes a quote or list mark as it is where a backslash comes before it', () => {
+    expect(readMarks('\\> and \\- too')).toEqual([{ kind: 'text', text: '> and - too' }]);
+  });
+
+  it('keeps a lone backtick inside formatting as it was written', () => {
+    expect(readMarks('**it`s**')).toEqual([
+      { kind: 'bold', marks: [{ kind: 'text', text: 'it`s' }] },
+    ]);
+  });
+
+  it('reads a long message of escapes and backticks in no time at all', () => {
+    const started = performance.now();
+
+    readMarks(`**${'\\`'.repeat(200)}${'`a'.repeat(100)}`);
+
+    expect(performance.now() - started).toBeLessThan(100);
   });
 
   it('reads a long message built to make a pattern backtrack in no time at all', () => {

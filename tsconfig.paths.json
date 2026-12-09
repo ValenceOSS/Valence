@@ -251,6 +251,7 @@
       "@ValenceUI/ReadMore.types": ["./packages/ui/src/components/ReadMore/ReadMore.types.ts"],
       "@ValenceUI/Reveal": ["./packages/ui/src/components/Reveal/Reveal.tsx"],
       "@ValenceUI/RevealItem": ["./packages/ui/src/components/RevealItem/RevealItem.tsx"],
+      "@ValenceUI/RichTextField": ["./packages/ui/src/components/RichTextField/RichTextField.tsx"],
       "@ValenceUI/SettingsMenu": ["./packages/ui/src/components/SettingsMenu/SettingsMenu.tsx"],
       "@ValenceUI/Skeleton": ["./packages/ui/src/components/Skeleton/Skeleton.tsx"],
       "@ValenceUI/BarList": ["./packages/ui/src/components/BarList/BarList.tsx"],

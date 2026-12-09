@@ -43,6 +43,7 @@ import { createDatabaseEventStore } from '@ValenceRequests/events/createDatabase
 import { createDatabaseSentDownloadStore } from '@ValenceRequests/downloads/createDatabaseSentDownloadStore';
 import { createDownloadClientService } from '@ValenceRequests/downloads/createDownloadClientService';
 import { createDownloadQueue } from '@ValenceRequests/downloads/createDownloadQueue';
+import { createFilingBoard } from '@ValenceRequests/downloads/createFilingBoard';
 import { createDownloadRoutes } from '@ValenceRequests/downloads/createDownloadRoutes';
 import { createDatabaseGiveUpRuleStore } from '@ValenceRequests/downloads/createDatabaseGiveUpRuleStore';
 import { createDatabaseProfileStore } from '@ValenceRequests/profiles/createDatabaseProfileStore';
@@ -270,6 +271,8 @@ const events = createDatabaseEventStore(db);
 
 const giveUpRules = createDatabaseGiveUpRuleStore(db);
 
+const filingBoard = createFilingBoard();
+
 const downloadQueue = createDownloadQueue({
   clients: downloadClients,
   downloads: sentDownloads,
@@ -278,6 +281,7 @@ const downloadQueue = createDownloadQueue({
   fetchRelease: (indexerId, url) => indexers.download(indexerId, url),
   judgeFiles: async (download, videos) => requestWorker.judgeFiles(download, videos),
   refusesUnknownFiles: async () => (await giveUpRules.read()).refusesUnknownFiles,
+  board: filingBoard,
 });
 
 const requestStore = createDatabaseMediaRequestStore(db);
@@ -319,6 +323,7 @@ const handOff = createHandOffWorker({
 });
 
 const requestWorker = createRequestWorker({
+  board: filingBoard,
   requests: requestStore,
   items: requestItems,
   blocked: createDatabaseBlockedReleaseStore(db),

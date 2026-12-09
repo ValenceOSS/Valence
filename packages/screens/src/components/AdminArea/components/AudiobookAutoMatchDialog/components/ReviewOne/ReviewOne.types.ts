@@ -7,6 +7,7 @@ type ReviewOneProps = {
   of: number;
   candidates: readonly AudiobookMatch[];
   filesSeconds: number | null;
+  files: readonly string[];
   onPick: (match: AudiobookMatch) => void;
 };
 

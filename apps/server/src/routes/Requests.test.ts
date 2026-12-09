@@ -873,6 +873,9 @@ describe('download clients and the queue, through the server', () => {
     filedInto: null,
     filingProblem: null,
     filingProblemCode: null,
+    isForRequest: false,
+    filing: null,
+    filingProgress: null,
     wasPaused: false,
   };
 
@@ -1079,6 +1082,29 @@ describe('download clients and the queue, through the server', () => {
         })
       ).json(),
     ).toMatchObject({ error: 'No such library.' });
+  });
+
+  it('imports a download a request fetched now, naming no library', async () => {
+    const asked: Array<string | undefined> = [];
+    const { ask } = await build({
+      isOn: true,
+      isAdministrator: true,
+      libraries: [FILMS],
+      service: (url, init) => {
+        if (url.endsWith('/file')) {
+          asked.push(init.body);
+
+          return new Response(JSON.stringify(DOWNLOAD), { status: 200 });
+        }
+
+        return aWillingQueue(url, init);
+      },
+    });
+
+    const filed = await ask(`/api/admin/requests/downloads/${DOWNLOAD.id}/file`, 'POST', {});
+
+    expect(filed.status).toBe(200);
+    expect(asked).toEqual([JSON.stringify({ library: null })]);
   });
 
   it('sends a release for the library of its kind it will be filed into, and for none where there is none', async () => {

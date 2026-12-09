@@ -96,6 +96,14 @@ describe('readAudibleMatches', () => {
     expect(json.mock.calls[0]?.[0]).toContain('/catalog/products/B000000001?');
   });
 
+  it('asks for the whole description, not only the few lines Audible shows in a list', async () => {
+    const { web, json } = webAnswering({ product: PRODUCT });
+
+    await readAudibleMatches(web, MARKET, { asin: 'B000000001' });
+
+    expect(json.mock.calls[0]?.[0]).toContain('product_extended_attrs');
+  });
+
   it('keeps abridged recordings, marked, and leaves out what is not a book', async () => {
     const { web } = webAnswering({
       products: [

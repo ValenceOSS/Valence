@@ -21,7 +21,9 @@ const fetchItemsMock = vi.hoisted(() =>
     (libraryId: string, options: object) => Promise<{ items: MediaSummary[]; total: number }>
   >(),
 );
-const fetchDetailMock = vi.hoisted(() => vi.fn(() => Promise.resolve(null)));
+const fetchDetailMock = vi.hoisted(() =>
+  vi.fn<(mediaId: string) => Promise<null>>(() => Promise.resolve(null)),
+);
 const fetchFacetsMock = vi.hoisted(() => vi.fn());
 
 vi.mock('@ValenceClient/books/fetchBooks', () => ({
@@ -43,11 +45,12 @@ vi.mock('@ValenceClient/library/fetchLibrary', async () => {
 vi.mock('@ValenceClient/library/fetchFacets', () => ({ fetchFacets: fetchFacetsMock }));
 
 const fetchShowMock = vi.hoisted(() => vi.fn<() => Promise<ShowDetail | null>>());
+const fetchComingUpMock = vi.hoisted(() => vi.fn(() => Promise.resolve([])));
 
 vi.mock('@ValenceClient/library/fetchShows', () => ({
   fetchShow: fetchShowMock,
   fetchShows: vi.fn(() => Promise.resolve([])),
-  fetchComingUp: vi.fn(() => Promise.resolve([])),
+  fetchComingUp: fetchComingUpMock,
 }));
 
 const fetchCollectionsMock = vi.hoisted(() =>
@@ -732,6 +735,53 @@ describe('LibraryBrowser', () => {
       expect(screen.getByRole('region', { name: 'Recently added' })).toBeInTheDocument();
     });
 
+    it('keeps the page up while a new first title is read for the hero after it has arrived', async () => {
+      /**
+       * Reads the library again once told to, as an update to it does.
+       */
+      const ReadsTheLibraryAgain = ({ isTold }: { isTold: boolean }) => {
+        const cache = useQueryClient();
+
+        useEffect(() => {
+          if (isTold) {
+            void cache.invalidateQueries({ queryKey: libraryQueries.key });
+          }
+        }, [cache, isTold]);
+
+        return null;
+      };
+      const arrivedLater = { ...arrival, id: 'arrived-later', title: 'Arrived later' };
+
+      const { rerender } = draw(
+        <>
+          <ReadsTheLibraryAgain isTold={false} />
+          <LibraryBrowser hasHero onPlay={vi.fn()} onReading={vi.fn()} />
+        </>,
+      );
+
+      expect(await screen.findByRole('region', { name: 'Featured' })).toBeInTheDocument();
+
+      fetchItemsMock.mockResolvedValue({ items: [arrivedLater], total: 1 });
+      fetchDetailMock.mockImplementation((id: string) =>
+        id === arrivedLater.id ? new Promise<null>(() => {}) : Promise.resolve(null),
+      );
+
+      rerender(
+        inShell(
+          <>
+            <ReadsTheLibraryAgain isTold />
+            <LibraryBrowser hasHero onPlay={vi.fn()} onReading={vi.fn()} />
+          </>,
+        ),
+      );
+
+      await waitFor(() => {
+        expect(fetchDetailMock).toHaveBeenCalledWith(arrivedLater.id);
+      });
+
+      expect(screen.getByRole('region', { name: 'Featured' })).toBeInTheDocument();
+    });
+
     it('says which item it is showing, so the page can be lit by it', async () => {
       const onFeatureChange = vi.fn();
 
@@ -829,6 +879,75 @@ describe('LibraryBrowser', () => {
     draw(<LibraryBrowser onPlay={vi.fn()} onReading={onReading} />);
 
     expect(onReading).toHaveBeenCalledWith(true);
+
+    await waitFor(() => {
+      expect(onReading).toHaveBeenLastCalledWith(false);
+    });
+  });
+
+  it('reads until Coming up is in, so it never drops in after the page', async () => {
+    const onReading = vi.fn();
+    let answer: (shows: []) => void = () => undefined;
+
+    fetchComingUpMock.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+    );
+
+    draw(<LibraryBrowser onPlay={vi.fn()} onShow={vi.fn()} onReading={onReading} />);
+
+    await waitFor(() => {
+      expect(fetchComingUpMock).toHaveBeenCalled();
+    });
+    await waitFor(() => {
+      expect(fetchItemsMock).toHaveBeenCalled();
+    });
+    expect(onReading).not.toHaveBeenCalledWith(false);
+
+    answer([]);
+
+    await waitFor(() => {
+      expect(onReading).toHaveBeenLastCalledWith(false);
+    });
+  });
+
+  it('shows the page where Coming up fails, and leaves asking again to it rather than going round', async () => {
+    fetchComingUpMock.mockRejectedValue(new Error('down'));
+
+    draw(<LibraryBrowser onPlay={vi.fn()} onShow={vi.fn()} onReading={vi.fn()} />);
+
+    expect(await screen.findByRole('region', { name: 'Recently added' })).toBeInTheDocument();
+
+    await act(async () => {
+      await new Promise((settle) => setTimeout(settle, 300));
+    });
+
+    expect(screen.getByRole('region', { name: 'Recently added' })).toBeInTheDocument();
+    expect(fetchComingUpMock.mock.calls.length).toBeLessThan(5);
+    fetchComingUpMock.mockReset().mockResolvedValue([]);
+  });
+
+  it('reads until what the hero says of its first title is in', async () => {
+    const onReading = vi.fn();
+    let answer: (detail: null) => void = () => undefined;
+
+    fetchDetailMock.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+    );
+
+    draw(<LibraryBrowser hasHero onPlay={vi.fn()} onReading={onReading} />);
+
+    await waitFor(() => {
+      expect(fetchDetailMock).toHaveBeenCalledWith(arrival.id);
+    });
+    expect(onReading).not.toHaveBeenCalledWith(false);
+
+    answer(null);
 
     await waitFor(() => {
       expect(onReading).toHaveBeenLastCalledWith(false);

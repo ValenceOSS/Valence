@@ -74,6 +74,8 @@ import { serveBackups } from '@ValenceServer/api/serveBackups';
 import { serveJellyfin } from '@ValenceServer/jellyfin/serveJellyfin';
 import type { CreateAppOptions } from '@ValenceServer/api/CreateAppOptions';
 import { countWhatIsStreamed } from '@ValenceServer/monitor/countWhatIsStreamed';
+import { compressTheAnswers } from '@ValenceServer/web/compressTheAnswers';
+import { answerOnlyWhatChanged } from '@ValenceServer/web/answerOnlyWhatChanged';
 
 /**
  * Builds the server's API: every endpoint, registered area by area in the order they are matched,
@@ -86,6 +88,8 @@ const createApp = (options: CreateAppOptions) => {
   const app = new OpenAPIHono();
   const context = createAppContext(options);
 
+  app.use('/api/*', compressTheAnswers());
+  app.use('/api/*', answerOnlyWhatChanged());
   serveEveryRequest(app, context);
   countWhatIsStreamed(app, options.streamMeter);
   serveAbout(app, context);

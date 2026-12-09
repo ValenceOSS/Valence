@@ -31,6 +31,9 @@ const aDownload = (id: string, state: QueuedDownload['state']): QueuedDownload =
   filedInto: null,
   filingProblem: null,
   filingProblemCode: null,
+  isForRequest: false,
+  filing: null,
+  filingProgress: null,
   wasPaused: false,
 });
 

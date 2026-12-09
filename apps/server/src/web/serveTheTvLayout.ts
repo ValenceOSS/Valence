@@ -11,6 +11,7 @@ import { LAYOUT_ON_TRIAL_COOKIE } from '@ValenceCore/functions/LAYOUT_ON_TRIAL_C
 import { layoutFor } from '@ValenceServer/web/layoutFor';
 import { isATvBrowser } from '@ValenceServer/web/isATvBrowser';
 import { withAWayBackToTheTvLayout } from '@ValenceServer/web/withAWayBackToTheTvLayout';
+import { keepForAsLongAsItShould } from '@ValenceServer/web/keepForAsLongAsItShould';
 
 const PREFIX = '/tv';
 
@@ -43,11 +44,13 @@ const PREFIX = '/tv';
  */
 const serveTheTvLayout = (root: string) => {
   const page = join(root, 'index.html');
-  const files = serveStatic({
-    root,
-    precompressed: true,
-    rewriteRequestPath: (path) => path.slice(PREFIX.length) || '/',
-  });
+  const files = keepForAsLongAsItShould(
+    serveStatic({
+      root,
+      precompressed: true,
+      rewriteRequestPath: (path) => path.slice(PREFIX.length) || '/',
+    }),
+  );
 
   return createMiddleware(async (context, next) => {
     if (!existsSync(page)) {
@@ -94,7 +97,7 @@ const serveTheTvLayout = (root: string) => {
     const userAgent = context.req.header('user-agent');
 
     if (layoutFor(userAgent, chosen) === 'tv') {
-      return serveStatic({ path: page })(context, next);
+      return keepForAsLongAsItShould(serveStatic({ path: page }))(context, next);
     }
 
     await next();

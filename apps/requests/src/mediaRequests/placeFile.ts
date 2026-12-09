@@ -1,6 +1,8 @@
 import { copyFile, link, mkdir, rename, stat, unlink } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { basename, dirname } from 'node:path';
 import { NotAllowedThere } from '@ValenceRequests/mediaRequests/NotAllowedThere';
+import { placing } from '@ValenceRequests/mediaRequests/placing';
+import type { FilingProgress } from '@ValenceContracts/schemas/DownloadQueue';
 import { say } from '@ValenceI18n/say';
 
 type FileSystem = {
@@ -13,6 +15,8 @@ type FileSystem = {
 };
 
 const THIS_DISK: FileSystem = { copyFile, link, mkdir, rename, stat, unlink };
+
+const MEASURED_EVERY_MS = 1000;
 
 /**
  * Whether a file system error is one of the named kinds.
@@ -58,6 +62,41 @@ const placeItThere = async (
     files.stat(source),
     files.stat(destination).catch(() => null),
   ]);
+  const report = placing.getStore();
+  const tell = (how: FilingProgress['how'], doneBytes: number) => {
+    report?.({
+      how,
+      name: basename(destination),
+      into: dirname(destination),
+      doneBytes: Math.min(doneBytes, from.size),
+      totalBytes: from.size,
+    });
+  };
+  const copying = async (how: FilingProgress['how']) => {
+    let isWritten = false;
+
+    tell(how, 0);
+
+    const measuring = setInterval(() => {
+      void files
+        .stat(destination)
+        .then((grown) => {
+          if (!isWritten) {
+            tell(how, grown.size);
+          }
+        })
+        .catch(() => undefined);
+    }, MEASURED_EVERY_MS);
+
+    try {
+      await files.copyFile(source, destination);
+    } finally {
+      isWritten = true;
+      clearInterval(measuring);
+    }
+
+    tell(how, from.size);
+  };
 
   if (to !== null) {
     if (to.ino === from.ino && to.dev === from.dev) {
@@ -69,6 +108,7 @@ const placeItThere = async (
 
   try {
     await files.link(source, destination);
+    tell('linking', from.size);
 
     return 'linked';
   } catch (error) {
@@ -78,19 +118,20 @@ const placeItThere = async (
   }
 
   if (isKeepingSource) {
-    await files.copyFile(source, destination);
+    await copying('copying');
 
     return 'copied';
   }
 
   try {
     await files.rename(source, destination);
+    tell('moving', from.size);
   } catch (error) {
     if (!(error instanceof Error) || !isErrorOf(error, ['EXDEV'])) {
       throw error;
     }
 
-    await files.copyFile(source, destination);
+    await copying('moving');
     await files.unlink(source);
   }
 
@@ -103,7 +144,9 @@ const placeItThere = async (
  * not, a torrent's file is copied, so it can still seed, and anything else is moved.
  *
  * Something already at the destination is replaced, unless it is the very same file. Where the
- * service may not write there, it says which user it is running as and how to change that.
+ * service may not write there, it says which user it is running as and how to change that. Where
+ * an import is listening, it is told how the file is being put there and, while a copy runs, how
+ * much of it has been written, measured every second, so the downloads page can show it.
  *
  * @param source - The downloaded file.
  * @param destination - Where it belongs.

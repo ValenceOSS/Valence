@@ -21,6 +21,7 @@ import { DialogContent } from '@ValenceUI/DialogContent';
 import { Icon } from '@ValenceUI/Icon';
 import { ProgressBar } from '@ValenceUI/ProgressBar';
 import { Skeleton } from '@ValenceUI/Skeleton';
+import { ReadMore } from '@ValenceUI/ReadMore';
 import { useHasScrolledPast } from '@ValenceUI/useHasScrolledPast';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
@@ -51,6 +52,7 @@ import type { Book } from '@ValenceContracts/schemas/Book';
 import type { ActionBarAction } from '@ValenceUI/ActionBar.types';
 import type { BookDialogProps } from './BookDialog.types';
 import { plainTextOf } from '@ValenceCore/functions/plainTextOf';
+import { fullerOverview } from '@ValenceClient/books/fullerOverview';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 
@@ -75,7 +77,8 @@ const kindOf = (book: Book): string =>
 /**
  * Everything a book can do and everything known of it, laid out as a film's is: its cover large over
  * a wash of its own colours, with the way to read it — carrying on from where the reader left off —
- * and what else can be done with it beside; then what it is about, the facts of it as Audible or
+ * and what else can be done with it beside; then what it is about, cut to a few lines with a way to
+ * read the rest so a long one does not push everything else out of reach, the facts of it as Audible or
  * Hardcover have them, or Open Library where neither does, saying which — when it was first published, how long it is, who published it and how its readers
  * rated it — and what the household made of it; its chapters; who wrote it; and the books by them
  * and the books like it, each opening its own dialog where the library holds it or the dialog that
@@ -141,7 +144,7 @@ const BookDialog = ({
     enabled: bookId !== null && mayListen,
   });
   const isOnlyHeard = mayListen && book.hasText === false;
-  const written = book?.overview ?? known?.overview ?? null;
+  const written = fullerOverview(book?.overview ?? null, known?.overview ?? null);
   const overview = written === null ? null : plainTextOf(written);
   const subjects = (book?.genres ?? []).length > 0 ? (book?.genres ?? []) : (known?.subjects ?? []);
   const year = book?.year ?? known?.firstPublished ?? null;
@@ -484,9 +487,12 @@ const BookDialog = ({
                         {say('screens.bookDialog.nothingIsWrittenAboutThisBook')}
                       </p>
                     ) : (
-                      <p className="max-w-[65ch] whitespace-pre-line text-base leading-relaxed text-text">
+                      <ReadMore
+                        lines={5}
+                        className="max-w-[65ch] whitespace-pre-line text-base leading-relaxed text-text"
+                      >
                         {overview}
-                      </p>
+                      </ReadMore>
                     )}
                   </DialogHeadlinePart>
 

@@ -50,6 +50,7 @@ describe('ReviewOne', () => {
         of={34}
         candidates={[MATCH]}
         filesSeconds={36_000}
+        files={[]}
         onPick={onPick}
       />,
     );
@@ -61,9 +62,33 @@ describe('ReviewOne', () => {
     expect(onPick).toHaveBeenCalledWith(MATCH);
   });
 
+  it('says where its files are, so it can be told from another of the same name', () => {
+    render(
+      <ReviewOne
+        book={BOOK}
+        at={1}
+        of={2}
+        candidates={[MATCH]}
+        filesSeconds={36_000}
+        files={['Dennis E. Taylor/Bobiverse/We Are Legion.m4b']}
+        onPick={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText('Dennis E. Taylor/Bobiverse/We Are Legion.m4b')).toBeInTheDocument();
+  });
+
   it('says so where nothing came close', () => {
     render(
-      <ReviewOne book={BOOK} at={1} of={1} candidates={[]} filesSeconds={null} onPick={vi.fn()} />,
+      <ReviewOne
+        book={BOOK}
+        at={1}
+        of={1}
+        candidates={[]}
+        filesSeconds={null}
+        files={[]}
+        onPick={vi.fn()}
+      />,
     );
 
     expect(

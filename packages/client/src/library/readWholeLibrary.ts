@@ -2,7 +2,7 @@ import { fetchLibraryItems } from '@ValenceClient/library/fetchLibrary';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 
 const PAGE_SIZE = 200;
-const PAGES_AT_ONCE = 4;
+const PAGES_AT_ONCE = 12;
 const MOST_PAGES = 1000;
 
 /**
