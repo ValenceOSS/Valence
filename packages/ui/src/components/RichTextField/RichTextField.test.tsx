@@ -127,7 +127,7 @@ describe('RichTextField', () => {
     expect(screen.getByRole('status', { name: 'Written' })).toHaveTextContent('**Films**');
   });
 
-  it('keeps the box as tall as its grip leaves it', () => {
+  it('keeps the box at least as tall as its grip leaves it, still growing past it', () => {
     render(<Harness />);
 
     const grip = screen.getByRole('separator', { name: 'Height' });
@@ -135,7 +135,7 @@ describe('RichTextField', () => {
     fireEvent.pointerDown(grip, { pointerId: 1, clientY: 0 });
     fireEvent.pointerMove(grip, { pointerId: 1, clientY: 300 });
 
-    expect(grip.parentElement).toHaveStyle({ height: '300px' });
+    expect(grip.parentElement).toHaveStyle({ minHeight: '300px' });
   });
 
   it('counts the message as it will be sent', () => {

@@ -127,8 +127,8 @@ const TOOLS: readonly Tool[] = [
  * hidden until shown — makes quotes and bulleted lists, and links words to a web page, each button
  * lit while the cursor sits in what it makes; the usual keys and a chat app's typed marks, such as
  * `**` around a word, do the same. It counts the message as it will be sent and takes no more than
- * its limit. Its box grows with what is written until the grip in its corner is dragged, and from
- * then on stays as tall as it was left, scrolling what does not fit.
+ * its limit. Its box grows a line at a time with what is written, and the grip in its corner sets
+ * how short it may be, so it never stands shorter than it was left but still grows past it.
  *
  * @param label - The field's name, shown above it.
  * @param value - The message, written in marks.
@@ -216,7 +216,7 @@ const RichTextField = ({
       </span>
       <div
         ref={frame}
-        {...(height === null ? {} : { style: { height } })}
+        {...(height === null ? {} : { style: { minHeight: height } })}
         className={cn(
           FIELD_SURFACE,
           'relative flex min-h-32 flex-col overflow-hidden',
