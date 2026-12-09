@@ -8812,6 +8812,7 @@ const ENGLISH = {
     'Preview is being generated — check back shortly',
   'screens.mediaPreview.turnSoundOff': 'Turn sound off',
   'screens.mediaPreview.turnSoundOn': 'Turn sound on',
+  'screens.missingEpisodeDialog.requestSeason': 'Request season',
   'screens.missingSongDialog.lookingForItsAlbum': 'Looking for its album',
   'screens.missingSongRow.doNotSuggestArtist': 'Don’t suggest {artist}',
   'screens.mixAlbumsDialog.noneOfThisMixIsInYourLibrary':

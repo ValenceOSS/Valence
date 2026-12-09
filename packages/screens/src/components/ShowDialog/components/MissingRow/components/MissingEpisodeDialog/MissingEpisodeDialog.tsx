@@ -24,7 +24,7 @@ import { say } from '@ValenceI18n/say';
 
 /**
  * The page about an episode the library does not have, laid out as the page about one it does: the
- * show's lettering over its still, asking for it where playing it would be, then what it is called,
+ * show's lettering over its still, asking for its season where playing it would be, then what it is called,
  * its facts and its cast. The cast is the show's, read from an episode that is here, since the
  * catalogue's listing of a missing episode does not name one.
  *
@@ -126,7 +126,7 @@ const MissingEpisodeDialog = ({
                         onRequest();
                       }}
                     >
-                      {say('common.request')}
+                      {say('screens.missingEpisodeDialog.requestSeason')}
                     </Button>
                   </DialogHeadlinePart>
                 )}

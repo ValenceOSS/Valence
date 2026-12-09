@@ -34849,6 +34849,11 @@
     "context": "Shown in the media preview."
   },
   {
+    "handler": "screens.missingEpisodeDialog.requestSeason",
+    "text": "Request season",
+    "context": "The button on the page about an episode a show is missing, which opens the show's request page to ask for that episode's season."
+  },
+  {
     "handler": "screens.missingSongDialog.lookingForItsAlbum",
     "text": "A procurar o seu álbum",
     "context": "Read out while the dialog that finds a missing song's album is searching the catalogue."

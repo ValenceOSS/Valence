@@ -94,7 +94,7 @@ describe('MissingRow', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /About Episode 3/ }));
 
-    expect(await screen.findByRole('button', { name: 'Request' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Request season' })).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {
