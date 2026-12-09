@@ -73,27 +73,14 @@ describe('MissingRow', () => {
         showTitle="A show"
         episodeNumber={3}
         airs="Aired 10 Oct 2024"
-        onTheWay="downloading"
+        onTheWay="awaitingApproval"
         onRequest={vi.fn()}
       />,
     );
 
-    expect(screen.getByText('Downloading · Aired 10 Oct 2024')).toBeInTheDocument();
-    expect(screen.getByText('Downloading')).toBeInTheDocument();
+    expect(screen.getByText('Waiting for approval')).toBeInTheDocument();
+    expect(screen.getByText('Not in any library · Aired 10 Oct 2024')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Request' })).not.toBeInTheDocument();
-  });
-
-  it('offers to add whoever is watching to the request somebody else made', async () => {
-    const onJoin = vi.fn();
-
-    renderWithAnswers(
-      <MissingRow showTitle="A show" episodeNumber={3} onTheWay="requested" onJoin={onJoin} />,
-    );
-
-    await userEvent.click(screen.getByRole('button', { name: 'I want this too' }));
-
-    expect(onJoin).toHaveBeenCalled();
-    expect(screen.getByText('Requested')).toBeInTheDocument();
   });
 
   it('still asks for an episode nobody asked for', async () => {

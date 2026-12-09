@@ -15,8 +15,6 @@ type MissingRowProps = {
   onOpenPerson?: (member: CastMember) => void;
   onRequest?: () => void;
   onTheWay?: EpisodeOnTheWay['state'] | null;
-  onJoin?: () => void;
-  isJoining?: boolean;
 };
 
 export type { MissingRowProps };

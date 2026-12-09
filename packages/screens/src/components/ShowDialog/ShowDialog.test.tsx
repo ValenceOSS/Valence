@@ -227,18 +227,21 @@ describe('ShowDialog', () => {
         <ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} onRequestMore={vi.fn()} />,
       );
 
-      await screen.findByText(/^Waiting for approval · /);
+      await waitFor(() => {
+        expect(screen.getAllByText('Waiting for approval')).toHaveLength(1);
+      });
     };
 
     afterEach(() => {
       me.value = null;
     });
 
-    it('says how far it has got, and offers to add you to the request where somebody else made it', async () => {
+    it('says how far it has got, and offers once to add you to the request somebody else made', async () => {
       me.value = { accountId: 'sam', profileId: null };
       await drawn();
 
       expect(screen.queryByRole('button', { name: 'Request' })).not.toBeInTheDocument();
+      expect(screen.getAllByRole('button', { name: 'I want this too' })).toHaveLength(1);
 
       await userEvent.click(screen.getByRole('button', { name: 'I want this too' }));
 
@@ -251,7 +254,6 @@ describe('ShowDialog', () => {
 
       expect(screen.queryByRole('button', { name: 'I want this too' })).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Request' })).not.toBeInTheDocument();
-      expect(screen.getAllByText('Waiting for approval').length).toBeGreaterThan(0);
     });
   });
 

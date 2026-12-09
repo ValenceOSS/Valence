@@ -42,8 +42,6 @@ import { say } from '@ValenceI18n/say';
  * @param onOpenPerson - Told which performer to open, where opening one is offered.
  * @param onRequest - Told to ask for what is missing, where whoever is watching may ask.
  * @param onTheWay - How far it has got, where somebody asked for it, said in place of asking.
- * @param onJoin - Told to add whoever is watching to the request for it, where they may.
- * @param isJoining - Whether that is under way.
  * @param onClose - Told to go back to the show.
  */
 const MissingEpisodeDialog = ({
@@ -61,8 +59,6 @@ const MissingEpisodeDialog = ({
   onOpenPerson,
   onRequest,
   onTheWay = null,
-  onJoin,
-  isJoining = false,
   onClose,
 }: MissingEpisodeDialogProps) => {
   const tint = useArtworkTint(isOpen ? (stillUrl ?? null) : null);
@@ -119,23 +115,18 @@ const MissingEpisodeDialog = ({
                   )}
                 </DialogHeadlinePart>
 
-                {(onTheWay === null ? onRequest : onJoin) === undefined ? null : (
+                {onTheWay !== null || onRequest === undefined ? null : (
                   <DialogHeadlinePart className="w-full sm:w-[21rem]">
                     <Button
                       variant="confirm"
                       size="none"
                       className={`w-full ${PLAY_FACE}`}
-                      isLoading={onTheWay !== null && isJoining}
                       onClick={() => {
-                        if (onTheWay === null) {
-                          onClose();
-                          onRequest?.();
-                        } else {
-                          onJoin?.();
-                        }
+                        onClose();
+                        onRequest();
                       }}
                     >
-                      {onTheWay === null ? say('common.request') : say('common.iWantThisToo')}
+                      {say('common.request')}
                     </Button>
                   </DialogHeadlinePart>
                 )}

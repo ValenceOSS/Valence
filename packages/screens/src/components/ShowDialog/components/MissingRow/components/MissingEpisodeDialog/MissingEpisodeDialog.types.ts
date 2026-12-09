@@ -16,8 +16,6 @@ type MissingEpisodeDialogProps = {
   onOpenPerson?: ((member: CastMember) => void) | undefined;
   onRequest?: (() => void) | undefined;
   onTheWay?: EpisodeOnTheWay['state'] | null | undefined;
-  onJoin?: (() => void) | undefined;
-  isJoining?: boolean | undefined;
   onClose: () => void;
 };
 

@@ -732,41 +732,49 @@ const ShowDialog = ({
               <header className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className={RAIL.title}>{say('common.episodes')}</h3>
 
-                {(onMarkWatched === undefined || shownEpisodes.length === 0) &&
-                chooseFrom.length < 2 ? null : (
-                  <span className={JOINED_LOOKS.track}>
-                    {onMarkWatched === undefined || shownEpisodes.length === 0 ? null : (
-                      <Button
-                        variant="bare"
-                        size="none"
-                        className={cn(JOINED_LOOKS.segment, 'inline-flex items-center')}
-                        onClick={() => {
-                          onMarkWatched(shownEpisodes, !isSeasonWatched);
-                        }}
-                      >
-                        <Icon
-                          of={isSeasonWatched ? CircleCheckFilledIcon : CircleCheckIcon}
-                          size={15}
-                        />
-                        {isSeasonWatched
-                          ? chooseFrom.length < 2
-                            ? say('screens.showDialog.markAllUnwatched')
-                            : say('common.markSeasonUnwatched')
-                          : chooseFrom.length < 2
-                            ? say('screens.showDialog.markAllWatched')
-                            : say('common.markSeasonWatched')}
-                      </Button>
-                    )}
+                <span className="flex flex-wrap items-center gap-2">
+                  {!mayJoin || onTheWay.length === 0 ? null : (
+                    <Button variant="secondary" size="md" isLoading={isJoining} onClick={join}>
+                      {say('common.iWantThisToo')}
+                    </Button>
+                  )}
 
-                    {chooseFrom.length < 2 ? null : (
-                      <SeasonPicker
-                        seasons={chooseFrom}
-                        value={showing}
-                        onChange={setChosenSeason}
-                      />
-                    )}
-                  </span>
-                )}
+                  {(onMarkWatched === undefined || shownEpisodes.length === 0) &&
+                  chooseFrom.length < 2 ? null : (
+                    <span className={JOINED_LOOKS.track}>
+                      {onMarkWatched === undefined || shownEpisodes.length === 0 ? null : (
+                        <Button
+                          variant="bare"
+                          size="none"
+                          className={cn(JOINED_LOOKS.segment, 'inline-flex items-center')}
+                          onClick={() => {
+                            onMarkWatched(shownEpisodes, !isSeasonWatched);
+                          }}
+                        >
+                          <Icon
+                            of={isSeasonWatched ? CircleCheckFilledIcon : CircleCheckIcon}
+                            size={15}
+                          />
+                          {isSeasonWatched
+                            ? chooseFrom.length < 2
+                              ? say('screens.showDialog.markAllUnwatched')
+                              : say('common.markSeasonUnwatched')
+                            : chooseFrom.length < 2
+                              ? say('screens.showDialog.markAllWatched')
+                              : say('common.markSeasonWatched')}
+                        </Button>
+                      )}
+
+                      {chooseFrom.length < 2 ? null : (
+                        <SeasonPicker
+                          seasons={chooseFrom}
+                          value={showing}
+                          onChange={setChosenSeason}
+                        />
+                      )}
+                    </span>
+                  )}
+                </span>
               </header>
 
               {show !== null && asked.isError ? (
@@ -801,8 +809,6 @@ const ShowDialog = ({
                           chosenSeason ?? laidOut.choices[0]?.seasonNumber ?? null,
                           at,
                         )}
-                        isJoining={isJoining}
-                        {...(mayJoin ? { onJoin: join } : {})}
                         seasonNumber={chosenSeason ?? laidOut.choices[0]?.seasonNumber ?? null}
                         logoMediaId={lettered?.id ?? null}
                         castMediaId={shownEpisodes[0]?.id ?? shown.coverMediaId}

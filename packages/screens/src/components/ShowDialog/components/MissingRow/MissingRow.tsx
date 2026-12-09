@@ -13,8 +13,7 @@ import { say } from '@ValenceI18n/say';
 /**
  * An episode the catalogue says exists and this library does not have, drawn in place among the ones
  * it does — so a gap is visible where it falls rather than being something to notice by counting.
- * Where somebody has asked for it already, it says how far it has got in place of asking for it,
- * and offers to add whoever is watching to that request where somebody else made it.
+ * Where somebody has asked for it already, it says how far it has got in place of asking for it.
  *
  * @param showTitle - The show it is from.
  * @param episodeNumber - Which episode is missing.
@@ -29,8 +28,6 @@ import { say } from '@ValenceI18n/say';
  * @param onOpenPerson - Told which performer to open, where opening one is offered.
  * @param onRequest - Told to ask for what is missing, where whoever is watching may ask.
  * @param onTheWay - How far it has got, where somebody asked for it.
- * @param onJoin - Told to add whoever is watching to the request for it, where they may.
- * @param isJoining - Whether that is under way.
  */
 const MissingRow = ({
   showTitle,
@@ -46,8 +43,6 @@ const MissingRow = ({
   onOpenPerson,
   onRequest,
   onTheWay = null,
-  onJoin,
-  isJoining = false,
 }: MissingRowProps) => {
   const [isReading, setIsReading] = useState(false);
   const named =
@@ -56,16 +51,9 @@ const MissingRow = ({
           episodeNumber: episodeNumber.toString(),
         })
       : `${episodeNumber.toString()}. ${title}`;
-  const standing = describeMissingEpisode(airs ?? '', onTheWay);
+  const standing = describeMissingEpisode(airs ?? '', null);
   const hasOverview = overview !== undefined && overview !== null && overview !== '';
-  const asks =
-    onTheWay === null
-      ? onRequest === undefined
-        ? null
-        : { label: say('common.request'), onPress: onRequest, isLoading: false }
-      : onJoin === undefined
-        ? null
-        : { label: say('common.iWantThisToo'), onPress: onJoin, isLoading: isJoining };
+  const asks = onTheWay === null ? (onRequest ?? null) : null;
 
   return (
     <div className="flex flex-wrap items-center gap-3 py-3">
@@ -89,9 +77,9 @@ const MissingRow = ({
 
       {asks === null && onTheWay === null && !hasOverview ? null : (
         <span className="ms-auto flex shrink-0 items-center gap-2">
-          {onTheWay === null || asks !== null ? null : (
+          {onTheWay === null ? null : (
             <Badge
-              size="sm"
+              size="md"
               tone={
                 onTheWay === 'downloading'
                   ? STATUS_LOOK.working.tone
@@ -109,11 +97,10 @@ const MissingRow = ({
               <Button
                 variant="confirm"
                 size="md"
-                isLoading={asks.isLoading}
                 {...(hasOverview ? { joins: 'next' as const } : {})}
-                onClick={asks.onPress}
+                onClick={asks}
               >
-                {asks.label}
+                {say('common.request')}
               </Button>
             )}
 
@@ -151,8 +138,6 @@ const MissingRow = ({
         onOpenPerson={onOpenPerson}
         onRequest={onRequest}
         onTheWay={onTheWay}
-        onJoin={onJoin}
-        isJoining={isJoining}
         onClose={() => {
           setIsReading(false);
         }}
