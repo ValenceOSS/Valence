@@ -145,6 +145,29 @@ describe('planSearches', () => {
     ]);
   });
 
+  it('falls back on the whole season for the one episode wanted, once the season has aired', () => {
+    const second = anEpisode(1, 2);
+    const next = anEpisode(2, 2, '2025-01-24');
+    const items = [anEpisode(1, 1), second, anEpisode(2, 1, '2025-01-17'), next];
+    const airing = [...items, anEpisode(2, 3, '2026-12-01')];
+
+    expect(planSearches(SEVERANCE, items, [second], '2026-09-19')).toEqual([
+      {
+        search: { query: 'Severance', mode: 'tv', season: 1, episode: 2, ...IDS },
+        itemIds: ['1x2'],
+        fallback: [
+          { search: { query: 'Severance', mode: 'tv', season: 1, ...IDS }, itemIds: ['1x2'] },
+        ],
+      },
+    ]);
+    expect(planSearches(SEVERANCE, airing, [next], '2026-09-19')).toEqual([
+      {
+        search: { query: 'Severance', mode: 'tv', season: 2, episode: 2, ...IDS },
+        itemIds: ['2x2'],
+      },
+    ]);
+  });
+
   it('asks for the whole run first where what is wanted spans more than one season', () => {
     const first = anEpisode(1, 1);
     const second = anEpisode(2, 1, '2025-01-17');

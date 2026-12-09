@@ -24,7 +24,9 @@ type Plannable = Pick<
  * film by its title, its year and ids; a book once for each format, an ebook among the indexers' books and
  * an audiobook among their audiobooks; a season that has finished airing, with more
  * than one episode of it wanted, as a whole, since a season is usually released as one; and any
- * other episode on its own. An album is searched among the indexers' music, by its artist and title.
+ * other episode on its own, the one episode wanted of a season that has finished airing falling
+ * back on the whole season where it is not found alone, since a pack may be all there is of it. An
+ * album is searched among the indexers' music, by its artist and title.
  *
  * Where what is wanted spans more than one season, the whole run is asked for first, without a
  * season named — which is what a `tvsearch` with no season returns, and what every pack of several
@@ -136,13 +138,20 @@ const planSearches = (
         ];
       }
 
-      return inSeason.flatMap((item) =>
+      return inSeason.flatMap((item): PlannedSearch[] =>
         item.episode === null
           ? []
           : [
               {
                 search: { query, mode: 'tv', season, episode: item.episode, ...ids },
                 itemIds: [item.id],
+                ...(hasAired
+                  ? {
+                      fallback: [
+                        { search: { query, mode: 'tv', season, ...ids }, itemIds: [item.id] },
+                      ],
+                    }
+                  : {}),
               },
             ],
       );

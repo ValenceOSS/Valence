@@ -37,6 +37,19 @@ describe('planAnimeSearches', () => {
     });
   });
 
+  it('falls back on the batch for the one episode wanted of a finished cour, once it is not found alone', () => {
+    const lone = items.filter((item) => item.cour === 3).slice(0, 1);
+    const plans = planAnimeSearches(REQUEST, anime, items, lone, '2026-01-01');
+
+    expect(plans.map((plan) => plan.search.mode)).toEqual(['search', 'tv']);
+    expect(plans[0]?.fallback).toBeUndefined();
+    expect(plans[1]?.fallback).toMatchObject([
+      { search: { mode: 'search' }, itemIds: lone.map((item) => item.id) },
+      { search: { mode: 'tv', season: 2, tmdbId: 7 }, itemIds: lone.map((item) => item.id) },
+    ]);
+    expect(plans[1]?.fallback?.[1]?.search).not.toHaveProperty('episode');
+  });
+
   it('asks for an episode of a cour still airing on its own, in both numberings', () => {
     const [first] = items;
     const plans = planAnimeSearches(
