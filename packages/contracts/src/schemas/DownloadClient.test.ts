@@ -125,6 +125,19 @@ describe('DownloadClientDraftSchema', () => {
 });
 
 describe('DownloadClientChangeSchema', () => {
+  it('refuses a rule by a name no longer kept, rather than dropping it, and still takes none', () => {
+    expect(DownloadClientChangeSchema.safeParse({ giveUpRules: { slowDays: null } }).success).toBe(
+      false,
+    );
+    expect(DownloadClientChangeSchema.safeParse({ giveUpRules: { stalledHours: 6 } }).success).toBe(
+      false,
+    );
+    expect(DownloadClientChangeSchema.parse({ giveUpRules: {} })).toEqual({ giveUpRules: {} });
+    expect(DownloadClientChangeSchema.parse({ giveUpRules: { slowMinutes: null } })).toEqual({
+      giveUpRules: { slowMinutes: null },
+    });
+  });
+
   it('takes a change to one thing alone', () => {
     expect(DownloadClientChangeSchema.parse({ isEnabled: false })).toEqual({ isEnabled: false });
   });

@@ -32964,6 +32964,26 @@
     "context": "The label in the give up rules list (from `stalledWaitChoices`)."
   },
   {
+    "handler": "screens.giveUpRulesList.waitChoice.hours.one",
+    "text": "hour",
+    "context": "Written inside the field for a custom wait before Valence gives up on a download, after the number typed, as in 1 hour."
+  },
+  {
+    "handler": "screens.giveUpRulesList.waitChoice.hours.other",
+    "text": "hours",
+    "context": "Written inside the field for a custom wait before Valence gives up on a download, after the number typed, as in 36 hours."
+  },
+  {
+    "handler": "screens.giveUpRulesList.waitChoice.minutes.one",
+    "text": "minute",
+    "context": "Written inside the field for a custom wait before Valence gives up on a download, after the number typed, as in 1 minute."
+  },
+  {
+    "handler": "screens.giveUpRulesList.waitChoice.minutes.other",
+    "text": "minutes",
+    "context": "Written inside the field for a custom wait before Valence gives up on a download, after the number typed, as in 45 minutes."
+  },
+  {
     "handler": "screens.giveUpRulesList.waitRow.giveUpAfter",
     "text": "Renunciar después de",
     "context": "The name in the wait row in the give up rules list."

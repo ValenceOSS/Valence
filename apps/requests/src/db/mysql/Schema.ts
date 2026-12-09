@@ -94,8 +94,8 @@ const setting = requestsSchema('setting', {
 const giveUpRules = requestsSchema('give_up_rules', {
   id: int('id').primaryKey().default(1),
   metadataMinutes: int('metadata_minutes'),
-  stalledHours: int('stalled_hours'),
-  slowDays: int('slow_days'),
+  stalledMinutes: int('stalled_minutes'),
+  slowMinutes: int('slow_minutes'),
   refusesUnknownFiles: boolean('refuses_unknown_files').notNull().default(true),
   updatedAt: momentNow('updated_at').notNull(),
 });

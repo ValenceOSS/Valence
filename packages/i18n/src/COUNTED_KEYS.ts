@@ -198,6 +198,8 @@ const COUNTED_KEYS = [
   'screens.describeLinkLife.linkWorksForDays',
   'screens.describeLinkLife.linkWorksForHours',
   'screens.downloadDialog.queueCountEpisodes',
+  'screens.giveUpRulesList.waitChoice.hours',
+  'screens.giveUpRulesList.waitChoice.minutes',
   'screens.importWizard.arrImportStep.indexersThroughProwlarr',
   'screens.importWizard.arrImportStep.monitoredArtists',
   'screens.importWizard.arrImportStep.monitoredFilms',

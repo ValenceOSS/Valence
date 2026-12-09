@@ -379,6 +379,13 @@
       "when": 1796821976322,
       "tag": "0053_indexers_keep_their_privacy_and_downloads_their_indexer",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1796823487857,
+      "tag": "0054_waits_are_counted_in_minutes",
+      "breakpoints": true
     }
   ]
 }

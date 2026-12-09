@@ -44,7 +44,7 @@ describe('GiveUpRulesList', () => {
     await actor.click(await screen.findByRole('button', { name: /Stalled/ }));
     await actor.click(await screen.findByRole('menuitemradio', { name: /Never/ }));
 
-    expect(changeGiveUpRules).toHaveBeenCalledWith({ ...GIVE_UP_DEFAULTS, stalledHours: null });
+    expect(changeGiveUpRules).toHaveBeenCalledWith({ ...GIVE_UP_DEFAULTS, stalledMinutes: null });
     expect(screen.getByRole('button', { name: /Stalled/ })).toHaveTextContent('Never');
 
     await actor.click(
@@ -53,7 +53,7 @@ describe('GiveUpRulesList', () => {
 
     expect(changeGiveUpRules).toHaveBeenLastCalledWith({
       ...GIVE_UP_DEFAULTS,
-      stalledHours: null,
+      stalledMinutes: null,
       refusesUnknownFiles: false,
     });
   });
@@ -79,14 +79,14 @@ describe('GiveUpRulesList', () => {
 
     expect(changeGiveUpRules).toHaveBeenCalledTimes(1);
 
-    finishFirst({ value: { ...GIVE_UP_DEFAULTS, stalledHours: null }, refusal: null });
+    finishFirst({ value: { ...GIVE_UP_DEFAULTS, stalledMinutes: null }, refusal: null });
 
     await waitFor(() => {
       expect(changeGiveUpRules).toHaveBeenCalledTimes(2);
     });
     expect(changeGiveUpRules).toHaveBeenLastCalledWith({
       ...GIVE_UP_DEFAULTS,
-      stalledHours: null,
+      stalledMinutes: null,
       refusesUnknownFiles: false,
     });
   });
@@ -96,7 +96,7 @@ describe('GiveUpRulesList', () => {
     let failFirst: (why: Error) => void = () => undefined;
     let finishSecond: (sent: Awaited<ReturnType<typeof Rules.changeGiveUpRules>>) => void = () =>
       undefined;
-    const bothSaved = { ...GIVE_UP_DEFAULTS, stalledHours: null, refusesUnknownFiles: false };
+    const bothSaved = { ...GIVE_UP_DEFAULTS, stalledMinutes: null, refusesUnknownFiles: false };
 
     changeGiveUpRules.mockImplementationOnce(
       () =>

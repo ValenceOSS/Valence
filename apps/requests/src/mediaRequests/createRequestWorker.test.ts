@@ -1254,7 +1254,7 @@ describe('createRequestWorker', () => {
       const { worker, blocked, remove } = aWorker({
         items: [aRequestItem({ state: 'downloading', downloadId: aSentDownload().id })],
         sent: [aSentDownload({ state: 'stalled', updatedAt: '2026-09-18T12:00:00.000Z' })],
-        rules: { ...GIVE_UP_DEFAULTS, stalledHours: null },
+        rules: { ...GIVE_UP_DEFAULTS, stalledMinutes: null },
       });
 
       await worker.tick();
@@ -1267,7 +1267,7 @@ describe('createRequestWorker', () => {
       const left = aWorker({
         items: [aRequestItem({ state: 'downloading', downloadId: aSentDownload().id })],
         sent: [aSentDownload({ state: 'stalled', updatedAt: '2026-09-18T12:00:00.000Z' })],
-        ownRules: { stalledHours: null },
+        ownRules: { stalledMinutes: null },
       });
 
       await left.worker.tick();
@@ -1277,8 +1277,8 @@ describe('createRequestWorker', () => {
       const given = aWorker({
         items: [aRequestItem({ state: 'downloading', downloadId: aSentDownload().id })],
         sent: [aSentDownload({ state: 'stalled', updatedAt: '2026-09-18T12:00:00.000Z' })],
-        rules: { ...GIVE_UP_DEFAULTS, stalledHours: null },
-        ownRules: { stalledHours: 1 },
+        rules: { ...GIVE_UP_DEFAULTS, stalledMinutes: null },
+        ownRules: { stalledMinutes: 1 },
       });
 
       await given.worker.tick();

@@ -203,10 +203,10 @@ describe('requestsQueries', () => {
   });
 
   it('asks for when a download is given up on', async () => {
-    fetchGiveUpRules.mockResolvedValue({ stalledHours: 6 });
+    fetchGiveUpRules.mockResolvedValue({ stalledMinutes: 6 });
 
     await expect(aCache().fetchQuery(requestsQueries.giveUpRules())).resolves.toEqual({
-      stalledHours: 6,
+      stalledMinutes: 6,
     });
   });
 
