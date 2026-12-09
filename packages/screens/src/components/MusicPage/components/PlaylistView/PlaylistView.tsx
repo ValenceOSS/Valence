@@ -210,7 +210,9 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
             {playlist.description === null ? null : (
               <span className="w-full pb-1 text-text">{playlist.description}</span>
             )}
-            <span className="font-semibold text-text">{nameOfOwner(playlist.owner)}</span>
+            <span className="font-semibold text-text">
+              {editors === null ? nameOfOwner(playlist.owner) : say('common.valence')}
+            </span>
             <span>
               ·{' '}
               {sayCount(

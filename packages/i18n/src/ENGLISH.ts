@@ -10606,7 +10606,7 @@ const ENGLISH = {
     'Looks for new books and release dates in the audiobook series people follow, and sends a webhook for each.',
   'server.jobs.jobDefinitions.tellTheHouseholdAboutNewMedia': 'Notify users about new media',
   'server.jobs.jobDefinitions.throwsAwayAndRedrawsChartCovers':
-    'Throws away every chart cover — the tiled flags and the city photographs — draws them again, and gives followed catalogue playlists their new covers.',
+    'Throws away every chart cover, both the tiled flags and the city photographs, draws them again, and gives followed catalogue playlists their new covers.',
   'server.jobs.jobDefinitions.warnsBeforeADiskFillsUp': 'Warns before a disk fills up.',
   'server.jobs.jobDefinitions.workThroughTheReEncodingQueue': 'Process the re-encoding queue',
   'server.jobs.jobDefinitions.writeMissingSubtitles': 'Write missing subtitles',

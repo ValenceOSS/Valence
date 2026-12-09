@@ -41933,7 +41933,7 @@
   },
   {
     "handler": "server.jobs.jobDefinitions.throwsAwayAndRedrawsChartCovers",
-    "text": "Throws away every chart cover — the tiled flags and the city photographs — draws them again, and gives followed catalogue playlists their new covers.",
+    "text": "Throws away every chart cover, both the tiled flags and the city photographs, draws them again, and gives followed catalogue playlists their new covers.",
     "context": "The description in the jobs on the server (from `jobDefinitions`)."
   },
   {
