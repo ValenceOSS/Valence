@@ -49,6 +49,16 @@ const GENRES_FAVOURED = 3;
 const ENOUGH_IN_GENRE = 8;
 
 /**
+ * Whether a catalogue name is the same as the name a shelf is about, ignoring case and space.
+ *
+ * @param found - The name from the catalogue.
+ * @param wanted - The name the shelf is about.
+ * @returns Whether the two names are the same.
+ */
+const isSameName = (found: string, wanted: string): boolean =>
+  found.trim().toLowerCase() === wanted.trim().toLowerCase();
+
+/**
  * A place in a series as a number, for putting books in order; none where it has no place.
  *
  * @param position - The place, as Audible gives it.
@@ -288,14 +298,17 @@ const createAudiobookDiscovery = async ({
     ),
     Promise.all(
       authors.map(async (name) => {
-        const books = fresh(await byAuthor(name));
+        const books = fresh(await byAuthor(name)).filter((book) =>
+          book.authors.some((author) => isSameName(author, name)),
+        );
 
         if (books.length > 0) {
           return { about: name, books: books.map(itemOf) };
         }
 
         const fallback = (await openLibraryByAuthor(name)).filter(
-          (book) => ownedId(book.title, book.author) === undefined,
+          (book) =>
+            ownedId(book.title, book.author) === undefined && isSameName(book.author ?? '', name),
         );
 
         return {
