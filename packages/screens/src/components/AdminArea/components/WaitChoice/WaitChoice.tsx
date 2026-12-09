@@ -13,9 +13,10 @@ const NEVER = 'never';
 
 /**
  * How long Valence waits on one kind of trouble before giving up on a download: one of the waits on
- * offer, never, or Custom, which turns the control into a field for a wait of somebody's own with
- * the menu still beside it, to go back to one of the others. A wait none of the choices names shows
- * in that field. Where there is a lead choice, such as following the defaults, it comes first and
+ * offer, never, or Custom, which turns the control into a field for a wait of somebody's own,
+ * starting from the wait in force, with the menu still beside it to go back to one of the others.
+ * A wait none of the choices names shows in that field, which follows the wait in force whenever
+ * it changes, as when a save is refused and the rules are read again. Where there is a lead choice, such as following the defaults, it comes first and
  * stands for no wait of this one's own.
  *
  * @param label - The rule, read out.
@@ -62,8 +63,9 @@ const WaitChoice = ({ label, choices, value, unit, most, lead, onChange }: WaitC
     return (
       <div className="flex w-56 max-w-full items-start">
         <CustomWait
+          key={String(value)}
           label={label}
-          value={isOwn ? value : null}
+          value={typeof value === 'number' ? value : null}
           unit={unit}
           most={most}
           hasFocusOnMount={isTyping}

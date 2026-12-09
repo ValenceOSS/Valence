@@ -88,7 +88,9 @@ describe('WaitChoice', () => {
     const field = screen.getByRole('textbox', { name: 'Too slow' });
 
     expect(field).toHaveFocus();
+    expect(field).toHaveValue('6');
 
+    await actor.clear(field);
     await actor.type(field, '36{Enter}');
 
     expect(onChange).toHaveBeenLastCalledWith(36);
@@ -107,6 +109,17 @@ describe('WaitChoice', () => {
 
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
     expect(menu()).toHaveTextContent('Six hours');
+  });
+
+  it('shows the wait in force in the field whenever it changes', async () => {
+    const actor = userEvent.setup();
+    const { showing } = drawn(36);
+
+    await actor.clear(screen.getByRole('textbox', { name: 'Too slow' }));
+    await actor.keyboard('40');
+    showing(48);
+
+    expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('48');
   });
 
   it('puts a lead choice first, standing for no wait of its own', async () => {
