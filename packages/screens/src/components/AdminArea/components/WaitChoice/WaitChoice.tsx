@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ChevronsUpDown as ChevronsUpDownIcon } from '@keyline-icons/react/fill';
 import { Icon } from '@ValenceUI/Icon';
 import { OptionMenu } from '@ValenceUI/OptionMenu';
@@ -6,15 +7,16 @@ import { CustomWait } from './components/CustomWait/CustomWait';
 import type { WaitChoiceProps } from './WaitChoice.types';
 import { say } from '@ValenceI18n/say';
 
+const CUSTOM = 'custom';
+
 const NEVER = 'never';
 
-const OWN = 'own';
-
 /**
- * How long Valence waits on one kind of trouble before giving up on a download, as one menu: the
- * waits on offer, never, and at its foot a wait of somebody's own, typed in. The control says the
- * wait in words, whichever it is. Where there is a lead choice, such as following the defaults, it
- * comes first and stands for no wait of this one's own.
+ * How long Valence waits on one kind of trouble before giving up on a download: one of the waits on
+ * offer, never, or Custom, which turns the control into a field for a wait of somebody's own with
+ * the menu still beside it, to go back to one of the others. A wait none of the choices names shows
+ * in that field. Where there is a lead choice, such as following the defaults, it comes first and
+ * stands for no wait of this one's own.
  *
  * @param label - The rule, read out.
  * @param choices - The waits on offer, without never.
@@ -25,54 +27,80 @@ const OWN = 'own';
  * @param onChange - Told the wait chosen, null for never, or nothing for the lead choice.
  */
 const WaitChoice = ({ label, choices, value, unit, most, lead, onChange }: WaitChoiceProps) => {
+  const [isTyping, setIsTyping] = useState(false);
   const isOwn = typeof value === 'number' && !choices.some((choice) => choice.id === String(value));
+  const isCustom = isTyping || isOwn;
   const options = [
     ...(lead === undefined ? [] : [lead]),
     ...choices,
+    { id: CUSTOM, label: say('screens.adminArea.addLibraryDialog.custom') },
     { id: NEVER, label: say('common.never') },
   ];
-  const selectedId = isOwn
-    ? OWN
+  const selectedId = isCustom
+    ? CUSTOM
     : value === undefined
       ? (lead?.id ?? NEVER)
       : value === null
         ? NEVER
         : String(value);
-  const shown = value === undefined ? (lead?.label ?? '') : nameOfWait(value, unit, choices);
+  const groups = [
+    {
+      name: say('screens.giveUpRulesList.waitRow.giveUpAfter'),
+      selectedId,
+      onSelect: (id: string) => {
+        setIsTyping(id === CUSTOM);
+
+        if (id !== CUSTOM) {
+          onChange(id === NEVER ? null : id === lead?.id ? undefined : Number(id));
+        }
+      },
+      options,
+    },
+  ];
+
+  if (isCustom) {
+    return (
+      <div className="flex w-56 max-w-full items-start">
+        <CustomWait
+          label={label}
+          value={isOwn ? value : null}
+          unit={unit}
+          most={most}
+          hasFocusOnMount={isTyping}
+          onCommit={(wait) => {
+            setIsTyping(false);
+            onChange(wait);
+          }}
+        />
+        <OptionMenu
+          label={label}
+          groups={groups}
+          trigger={<Icon of={ChevronsUpDownIcon} size={15} tone="muted" />}
+          triggerShape="fieldJoined"
+          align="end"
+          matchTriggerWidth={false}
+          className="shrink-0 px-2"
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="w-56 max-w-full">
       <OptionMenu
         label={label}
-        groups={[
-          {
-            name: say('screens.giveUpRulesList.waitRow.giveUpAfter'),
-            selectedId,
-            onSelect: (id) => {
-              onChange(id === NEVER ? null : id === lead?.id ? undefined : Number(id));
-            },
-            options,
-          },
-        ]}
-        footer={
-          <CustomWait
-            label={label}
-            value={isOwn ? value : null}
-            isChosen={isOwn}
-            unit={unit}
-            most={most}
-            onCommit={onChange}
-          />
-        }
+        groups={groups}
         trigger={
           <>
-            <span className="truncate">{shown}</span>
+            <span className="truncate">
+              {value === undefined ? (lead?.label ?? '') : nameOfWait(value, unit, choices)}
+            </span>
             <Icon of={ChevronsUpDownIcon} size={15} tone="muted" className="shrink-0" />
           </>
         }
         triggerShape="field"
         align="end"
-        matchTriggerWidth={false}
+        matchTriggerWidth
       />
     </div>
   );
