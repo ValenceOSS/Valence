@@ -30,18 +30,16 @@ const drawn = (value: number | null | undefined, withLead = false) => {
 };
 
 describe('WaitChoice', () => {
-  it('shows the wait chosen, or never', () => {
+  it('says the wait in words, whichever it is', () => {
     expect(drawn(6).menu).toHaveTextContent('Six hours');
   });
 
-  it('shows never for a rule that never gives up, with no field to type in', () => {
+  it('says never for a rule that never gives up', () => {
     expect(drawn(null).menu).toHaveTextContent('Never');
-    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
   });
 
-  it('shows a wait none of the choices names as one of somebody’s own, in a field beside it', () => {
-    expect(drawn(36).menu).toHaveTextContent('Custom');
-    expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('36');
+  it('says a wait of somebody’s own as a number in its unit', () => {
+    expect(drawn(36).menu).toHaveTextContent('36 hours');
   });
 
   it('tells the wait chosen, and null for never', async () => {
@@ -59,21 +57,20 @@ describe('WaitChoice', () => {
     expect(onChange).toHaveBeenLastCalledWith(null);
   });
 
-  it('starts a wait of somebody’s own from the wait now, and keeps it once it is typed', async () => {
+  it('takes a wait of somebody’s own typed at the foot of the menu, keeping the keys typed', async () => {
     const actor = userEvent.setup();
     const { onChange, menu } = drawn(6);
 
     await actor.click(menu);
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Custom/ }));
-
-    expect(onChange).not.toHaveBeenCalled();
+    await actor.click(await screen.findByRole('textbox', { name: 'Too slow' }));
+    await actor.keyboard('36');
 
     const field = screen.getByRole('textbox', { name: 'Too slow' });
 
-    expect(field).toHaveValue('6');
+    expect(field).toHaveValue('36');
+    expect(field).toHaveFocus();
 
-    await actor.clear(field);
-    await actor.type(field, '36{Enter}');
+    await actor.keyboard('{Enter}');
 
     expect(onChange).toHaveBeenLastCalledWith(36);
   });

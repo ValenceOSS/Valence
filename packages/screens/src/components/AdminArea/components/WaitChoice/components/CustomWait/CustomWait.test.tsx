@@ -4,19 +4,26 @@ import { describe, expect, it, vi } from 'vitest';
 import { CustomWait } from './CustomWait';
 
 /**
- * Draws the field holding the wait given.
+ * Draws the row holding the wait given, in hours.
  */
-const drawn = (value: number | null, unit: 'minutes' | 'hours' = 'hours') => {
+const drawn = (value: number | null, isChosen = value !== null) => {
   const onCommit = vi.fn();
 
-  render(
+  const { container } = render(
     <>
-      <CustomWait label="Too slow" value={value} unit={unit} most={2160} onCommit={onCommit} />
+      <CustomWait
+        label="Too slow"
+        value={value}
+        isChosen={isChosen}
+        unit="hours"
+        most={2160}
+        onCommit={onCommit}
+      />
       <p>Elsewhere</p>
     </>,
   );
 
-  return { onCommit, field: screen.getByRole('textbox', { name: 'Too slow' }) };
+  return { onCommit, container, field: screen.getByRole('textbox', { name: 'Too slow' }) };
 };
 
 describe('CustomWait', () => {
@@ -33,6 +40,28 @@ describe('CustomWait', () => {
     await actor.click(screen.getByText('Elsewhere'));
 
     expect(onCommit).toHaveBeenLastCalledWith(48);
+  });
+
+  it('counts in the next unit up where that is chosen, and keeps the wait in the rule’s own', async () => {
+    const actor = userEvent.setup();
+    const { onCommit, field } = drawn(null);
+
+    await actor.type(field, '2');
+    await actor.click(screen.getByRole('button', { name: 'Days' }));
+
+    expect(onCommit).toHaveBeenLastCalledWith(48);
+
+    await actor.clear(field);
+    await actor.type(field, '5{Enter}');
+
+    expect(onCommit).toHaveBeenLastCalledWith(120);
+  });
+
+  it('starts in the next unit up where the wait is a whole number of them', () => {
+    const { field } = drawn(48);
+
+    expect(field).toHaveValue('2');
+    expect(screen.getByRole('button', { name: 'Days' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('keeps nothing that is not a whole number from one to the most, and says why', async () => {
@@ -57,27 +86,10 @@ describe('CustomWait', () => {
     expect(onCommit).not.toHaveBeenCalled();
   });
 
-  it('names its unit as the number typed needs', async () => {
-    const actor = userEvent.setup();
-    const { field } = drawn(1);
+  it('marks itself as the wait in force only where it is', () => {
+    const chosen = drawn(36).container;
 
-    expect(screen.getByText('hour')).toBeInTheDocument();
-
-    await actor.type(field, '0');
-
-    expect(screen.getByText('hours')).toBeInTheDocument();
-
-    render(
-      <CustomWait
-        label="Missing metadata"
-        value={45}
-        unit="minutes"
-        most={10_080}
-        onCommit={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByText('minutes')).toBeInTheDocument();
+    expect(chosen.querySelector('.rounded-full')).not.toBeNull();
   });
 
   it('sets a display name so devtools can identify it', () => {
