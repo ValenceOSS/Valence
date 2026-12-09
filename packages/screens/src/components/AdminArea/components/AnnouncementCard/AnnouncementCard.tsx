@@ -11,6 +11,7 @@ import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { AnnouncementNotice } from '@ValenceScreens/components/AnnouncementNotice/AnnouncementNotice';
 import { announcementQueries } from '@ValenceClient/query/announcementQueries';
 import { postAnnouncement } from '@ValenceClient/announcements/postAnnouncement';
+import { trimMessage } from '@ValenceCore/functions/trimMessage';
 import { ANNOUNCEMENT_LIMIT } from '@ValenceContracts/schemas/Announcement';
 import type { AnnouncementSeverity } from '@ValenceContracts/schemas/Announcement';
 import { say } from '@ValenceI18n/say';
@@ -137,10 +138,8 @@ const AnnouncementCard = () => {
           </span>
           <AnnouncementNotice
             severity={severity}
-            text={
-              text.trim() === '' ? say('screens.adminArea.announcementCard.serverRestarting') : text
-            }
-            isPlaceholder={text.trim() === ''}
+            text={text === '' ? say('screens.adminArea.announcementCard.serverRestarting') : text}
+            isPlaceholder={text === ''}
           />
         </section>
 
@@ -205,12 +204,12 @@ const AnnouncementCard = () => {
               variant="confirm"
               size="sm"
               isLoading={isPosting}
-              disabled={isPosting || text.trim() === ''}
+              disabled={isPosting || trimMessage(text) === ''}
               onClick={() => {
                 const forMs = LASTS[lasts];
 
                 send({
-                  text: text.trim(),
+                  text: trimMessage(text),
                   severity,
                   endsAt: forMs === null ? null : new Date(Date.now() + forMs).toISOString(),
                 });

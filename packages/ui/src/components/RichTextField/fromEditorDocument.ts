@@ -30,7 +30,7 @@ const runsOf = (paragraph: Node): MarkRun[] => {
 /**
  * Writes what an editor holds as a message in marks, one line for each paragraph: a paragraph in a
  * quote as a quoted line and one in a list as a list item, the innermost winning where they nest.
- * Empty lines at the end are left off, so a list or quote left open writes nothing extra.
+ * Empty lines are kept, so what is drawn from it matches the editor, an empty list item included.
  *
  * @param doc - The editor's document.
  * @returns The message, written.
@@ -54,10 +54,6 @@ const fromEditorDocument = (doc: Node): string => {
   };
 
   walk(doc, 'line');
-
-  while (lines.length > 0 && lines.at(-1)?.runs.every((run) => run.text.trim() === '') === true) {
-    lines.pop();
-  }
 
   return writeMessageLines(lines);
 };

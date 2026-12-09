@@ -35,7 +35,7 @@ describe('fromEditorDocument', () => {
     );
   });
 
-  it('leaves off empty lines at the end, so an open list or quote writes nothing extra', () => {
+  it('keeps empty lines, an open list item included, as the editor shows them', () => {
     const editor = holding({
       type: 'doc',
       content: [
@@ -45,7 +45,7 @@ describe('fromEditorDocument', () => {
       ],
     });
 
-    expect(fromEditorDocument(editor.state.doc)).toBe('a');
+    expect(fromEditorDocument(editor.state.doc)).toBe('a\n- \n');
   });
 
   it('writes a list held inside a quote as list items, the innermost winning', () => {

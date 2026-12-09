@@ -122,7 +122,7 @@ const TOOLS: readonly Tool[] = [
  * hidden until shown — makes quotes and bulleted lists, and links words to a web page, each button
  * lit while the cursor sits in what it makes; the usual keys and a chat app's typed marks, such as
  * `**` around a word, do the same. It counts the message as it will be sent and takes no more than
- * its limit.
+ * its limit. Its box can be dragged taller or shorter from its corner, as a text box can.
  *
  * @param label - The field's name, shown above it.
  * @param value - The message, written in marks.
@@ -161,7 +161,7 @@ const RichTextField = ({
         'aria-describedby': noteId,
         ...(placeholder === undefined ? {} : { 'aria-placeholder': placeholder }),
         class: cn(
-          'max-h-96 min-h-24 w-full overflow-y-auto px-3 py-2.5 text-[0.8125rem] leading-relaxed text-text outline-none',
+          'min-h-24 w-full resize-y overflow-y-auto px-3 py-2.5 text-[0.8125rem] leading-relaxed text-text outline-none',
           '[&_blockquote]:my-1 [&_blockquote]:border-s-2 [&_blockquote]:border-[var(--surface-line)] [&_blockquote]:ps-3.5 [&_blockquote]:text-text-muted',
           '[&_ul]:my-1 [&_ul]:list-disc [&_ul]:ps-5 [&_li]:ps-0.5 [&_li::marker]:text-text-muted',
           'coarse:text-[length:max(1rem,1em)]',

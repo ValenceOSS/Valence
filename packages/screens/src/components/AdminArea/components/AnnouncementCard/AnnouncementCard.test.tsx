@@ -104,6 +104,20 @@ describe('AnnouncementCard', () => {
     expect(within(box).getByText('back soon').tagName).toBe('STRONG');
   });
 
+  it('previews a list started with nothing in it yet, without the placeholder, and will not post it', async () => {
+    const user = userEvent.setup();
+
+    renderInAnAddress(<AnnouncementCard />);
+    await user.click(screen.getByRole('textbox', { name: 'Message' }));
+    await user.click(screen.getByRole('button', { name: 'Bulleted list' }));
+
+    const preview = screen.getByRole('region', { name: 'Preview' });
+
+    expect(within(preview).queryByText('Server restarting at 10pm')).not.toBeInTheDocument();
+    expect(preview.querySelector('[class*="before:content"]')).not.toBeNull();
+    expect(screen.getByRole('button', { name: 'Post' })).toBeDisabled();
+  });
+
   it('will not post nothing', () => {
     renderInAnAddress(<AnnouncementCard />);
 
