@@ -181,7 +181,10 @@ const RichTextField = ({
       return {
         lit: TOOLS.filter((tool) => current.isActive(tool.name)).map((tool) => tool.name),
         href: current.isActive('link') && typeof link['href'] === 'string' ? link['href'] : null,
-        isEmpty: current.isEmpty,
+        isBlank:
+          current.state.doc.childCount === 1 &&
+          current.state.doc.firstChild?.type.name === 'paragraph' &&
+          current.state.doc.firstChild.content.size === 0,
         canUndo: current.can().undo(),
         canRedo: current.can().redo(),
       };
@@ -271,7 +274,7 @@ const RichTextField = ({
         </div>
         <div id={fieldId} className="relative">
           <EditorContent editor={editor} />
-          {shown.isEmpty && placeholder !== undefined ? (
+          {shown.isBlank && placeholder !== undefined ? (
             <span
               aria-hidden
               className="pointer-events-none absolute start-3 top-2.5 text-[0.8125rem] leading-relaxed text-text-muted coarse:text-[length:max(1rem,1em)]"

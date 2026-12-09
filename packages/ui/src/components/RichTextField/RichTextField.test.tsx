@@ -57,6 +57,16 @@ describe('RichTextField', () => {
     expect(screen.queryByText('Server restarting at 10pm')).not.toBeInTheDocument();
   });
 
+  it('takes the placeholder away once a list or quote is started, though nothing is written yet', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<Harness />);
+
+    await user.click(screen.getByRole('textbox', { name: 'Message' }));
+    await user.click(screen.getByRole('button', { name: 'Bulleted list' }));
+
+    expect(screen.queryByText('Server restarting at 10pm')).not.toBeInTheDocument();
+  });
+
   it('shows a message it is given with its formatting', () => {
     render(<Harness start="**Restarting** at ||10pm||" />);
 
