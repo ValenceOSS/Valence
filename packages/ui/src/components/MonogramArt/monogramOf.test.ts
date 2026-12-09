@@ -14,6 +14,21 @@ describe('monogramOf', () => {
     expect(monogramOf('"Christmas" - Hits')).toBe('CH');
   });
 
+  it('takes letters from any script', () => {
+    expect(monogramOf('Ελληνικά Νέα')).toBe('ΕΝ');
+    expect(monogramOf('שלום עולם')).toBe('שע');
+    expect(monogramOf('千と千尋の神隠し')).toBe('千');
+  });
+
+  it('keeps a letter whole, with the accent or vowel sign it was written with', () => {
+    expect(monogramOf('e\u0301cole')).toBe('É');
+    expect(monogramOf('हिंदी')).toBe('हिं');
+  });
+
+  it('takes only the first letter of a ligature', () => {
+    expect(monogramOf('ﬁre walk')).toBe('FW');
+  });
+
   it('gives nothing where no word has a letter', () => {
     expect(monogramOf('— !')).toBe('');
   });

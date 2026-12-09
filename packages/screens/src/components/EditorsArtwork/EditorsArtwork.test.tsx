@@ -1,6 +1,6 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import { renderWithAnswers } from '@ValenceScreens/testing/renderWithAnswers';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { EditorsPlaylist } from '@ValenceContracts/schemas/MusicEditors';
 import { EditorsArtwork } from './EditorsArtwork';
 
@@ -15,12 +15,22 @@ const PLAYLIST: EditorsPlaylist = {
   chart: null,
 };
 
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
 describe('EditorsArtwork', () => {
-  it('draws a playlist as a mix with its lead artist’s picture', () => {
+  it('draws a playlist as a mix with its lead artist’s picture', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(new Response(null, { status: 200 }))),
+    );
     const { container } = renderWithAnswers(<EditorsArtwork playlist={PLAYLIST} />);
 
     expect(screen.getAllByText('Christmas Hits').length).toBeGreaterThan(0);
-    expect(container.innerHTML).toContain('Mariah%20Carey');
+    await waitFor(() => {
+      expect(container.innerHTML).toContain('Mariah%20Carey');
+    });
   });
 
   it('draws a chart as its country’s flag', () => {
