@@ -15,6 +15,8 @@ describe('EditorsShelvesSchema', () => {
               curator: null,
               coverUrl: null,
               source: 'apple',
+              leadArtist: null,
+              chart: null,
             },
           ],
         },

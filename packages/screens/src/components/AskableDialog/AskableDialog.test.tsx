@@ -743,14 +743,19 @@ describe('AskableDialog', () => {
       }),
     );
 
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(new Response(new Uint8Array([1]), { status: 200 }))),
+    );
     open('artist:deezer-2');
 
     const albums = await screen.findByRole('region', { name: 'Albums' });
 
-    expect(within(albums).getByRole('img')).toHaveAttribute(
+    expect(await within(albums).findByRole('img')).toHaveAttribute(
       'src',
       '/api/music/catalogue/covers/6ba7b810-9dad-11d1-80b4-00c04fd430c8',
     );
+    vi.unstubAllGlobals();
   });
 
   it('says why something could not be asked for', async () => {

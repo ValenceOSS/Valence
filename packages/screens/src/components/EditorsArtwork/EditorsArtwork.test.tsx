@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderWithAnswers } from '@ValenceScreens/testing/renderWithAnswers';
 import { describe, expect, it } from 'vitest';
 import type { EditorsPlaylist } from '@ValenceContracts/schemas/MusicEditors';
 import { EditorsArtwork } from './EditorsArtwork';
@@ -16,14 +17,14 @@ const PLAYLIST: EditorsPlaylist = {
 
 describe('EditorsArtwork', () => {
   it('draws a playlist as a mix with its lead artist’s picture', () => {
-    const { container } = render(<EditorsArtwork playlist={PLAYLIST} />);
+    const { container } = renderWithAnswers(<EditorsArtwork playlist={PLAYLIST} />);
 
     expect(screen.getByText('Christmas Hits')).toBeInTheDocument();
     expect(container.innerHTML).toContain('Mariah%20Carey');
   });
 
   it('draws a chart as its country’s flag', () => {
-    const { container } = render(
+    const { container } = renderWithAnswers(
       <EditorsArtwork
         playlist={{
           ...PLAYLIST,

@@ -159,7 +159,7 @@ describe('TheMusic', () => {
       { wrapper: CacheScope },
     );
 
-    expect(await drawn.findByText('Your top mixes')).toBeTruthy();
+    expect(await drawn.findByText('Top mixes from your library')).toBeTruthy();
 
     await userEvent.press(drawn.getByText('2020s Mix'));
 

@@ -23,12 +23,12 @@ import type { CustomiseMusicHomeProps, SectionRow } from './CustomiseMusicHome.t
 import { say } from '@ValenceI18n/say';
 
 const HERO_NAMES: Record<MusicHero, () => string> = {
-  newest: () => say('screens.musicHome.hero.newest'),
-  recentlyPlayed: () => say('screens.musicHome.hero.recentlyPlayed'),
+  newest: () => say('screens.musicHome.musicFeature.newestInYourLibrary'),
+  recentlyPlayed: () => say('screens.smartRules.lastPlayed'),
   followedReleases: () => say('screens.musicHome.hero.followedReleases'),
   trending: () => say('screens.musicHome.hero.trending'),
   featuredMix: () => say('screens.musicHome.hero.featuredMix'),
-  off: () => say('screens.musicHome.hero.off'),
+  off: () => say('screens.adminArea.sourcedField.nothing'),
 };
 
 /**
@@ -82,7 +82,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
       : []),
     {
       id: 'name',
-      header: isShown ? say('screens.musicHome.sections') : say('screens.musicHome.hiddenSections'),
+      header: isShown ? say('common.sections') : say('common.hidden'),
       enableSorting: false,
       meta: { fills: true },
       cell: ({ row }) => {
@@ -103,7 +103,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
       meta: { shrinks: true },
       cell: ({ row }) => (
         <Switch
-          label={say('screens.musicHome.showName', {
+          label={say('ui.pageDots.showName', {
             name: describeMusicHomeSection(row.original.id).name,
           })}
           isLabelHidden
@@ -171,7 +171,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
 
           <DataTable
             height="compact"
-            label={say('screens.musicHome.sections')}
+            label={say('common.sections')}
             columns={columnsFor(true)}
             rows={shown.map((id) => ({ id }))}
             getRowId={(section) => section.id}
@@ -181,7 +181,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
           {hidden.length === 0 ? null : (
             <DataTable
               height="compact"
-              label={say('screens.musicHome.hiddenSections')}
+              label={say('common.hidden')}
               columns={columnsFor(false)}
               rows={hidden.map((id) => ({ id }))}
               getRowId={(section) => section.id}
@@ -202,7 +202,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
             }}
           >
             <Icon of={ResetIcon} size={16} />
-            {say('screens.musicHome.resetLayout')}
+            {say('screens.jobRunner.describeJobGroup.reset')}
           </Button>
         }
         confirm={{ label: say('common.done'), onChoose: onClose }}

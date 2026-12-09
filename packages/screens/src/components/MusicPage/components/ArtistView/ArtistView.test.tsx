@@ -192,7 +192,7 @@ describe('ArtistView', () => {
     renderInAnAddress(<ArtistView artistId={ARTIST_ID} />);
 
     expect(await screen.findByRole('region', { name: 'Full discography' })).toBeInTheDocument();
-    expect(screen.getByText('Sundowning')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Sundowning/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Library only' })).not.toBeInTheDocument();
   });
 

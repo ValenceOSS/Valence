@@ -59,7 +59,7 @@ const FindInLibraryDialog = ({ song, onClose, onPick }: FindInLibraryDialogProps
       <DialogContent>
         <div className="flex flex-col gap-4">
           <TextField
-            label={say('screens.playlistView.searchTheLibrary')}
+            label={say('screens.searchArea.searchTheLibrary')}
             isLabelHidden
             type="search"
             icon={<Icon of={SearchIcon} size={16} />}

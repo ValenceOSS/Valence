@@ -33,7 +33,7 @@ const ChartArtwork = ({ size, place, country, isCity = false }: ChartArtworkProp
       <span className={cn('absolute inset-x-0 bottom-0', isCity ? 'top-[18.5cqi]' : 'top-0')}>
         <MusicArtwork
           src={isCity ? cityCoverUrl(place) : chartCoverUrl(country)}
-          label={label}
+          label=""
           className="size-full"
         />
       </span>

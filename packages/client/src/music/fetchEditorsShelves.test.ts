@@ -16,6 +16,8 @@ const SHELF = {
       curator: 'Apple Music Holiday',
       coverUrl: null,
       source: 'apple',
+      leadArtist: null,
+      chart: null,
     },
   ],
 };

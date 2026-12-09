@@ -6,6 +6,7 @@ import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
 import type { RadioIconScope } from '@ValenceContracts/schemas/RadioStation';
 import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
 import { Button } from '@ValenceUI/Button';
+import { MonogramArt } from '@ValenceUI/MonogramArt';
 import { Dialog } from '@ValenceUI/Dialog';
 import { DialogContent } from '@ValenceUI/DialogContent';
 import { DialogFooter } from '@ValenceUI/DialogFooter';
@@ -40,14 +41,15 @@ const PICTURES = 'image/jpeg,image/png,image/webp,image/avif,image/gif';
 const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps) => {
   const cache = useQueryClient();
   const { may } = useWhatIMayDo();
-  const isAdmin = may('server.settings');
+  const isAdmin = may('library.edit');
   const [scope, setScope] = useState<RadioIconScope>(isAdmin ? 'everyone' : 'mine');
   const [address, setAddress] = useState('');
   const [framing, setFraming] = useState<File | null>(null);
   const [picked, setPicked] = useState<{ file: File; frame: PhotoFrame; url: string } | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const isWeb = /^https?:\/\/\S+$/iu.test(address.trim());
-  const preview = picked?.url ?? (isWeb ? address.trim() : station.logoUrl);
+  const preview =
+    picked?.url ?? (isWeb && address.trim() !== '' ? address.trim() : station.logoUrl);
   const mayReset = station.iconScope !== null && (station.iconScope === 'mine' || isAdmin);
 
   useEffect(
@@ -86,9 +88,11 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
             {(['rounded-md', 'rounded-full'] as const).map((shape) => (
               <span
                 key={shape}
-                className={`flex size-24 items-center justify-center overflow-hidden bg-surface-raised ${shape}`}
+                className={`relative flex size-24 items-center justify-center overflow-hidden bg-surface-raised ${shape}`}
               >
-                {preview === null ? null : (
+                {preview === null ? (
+                  <MonogramArt title={station.name} />
+                ) : (
                   <img src={preview} alt="" className="h-full w-full object-contain" />
                 )}
               </span>
@@ -99,7 +103,7 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
             <SegmentedRow
               label={say('screens.radio.whoTheIconIsFor')}
               items={[
-                { id: 'everyone', label: say('screens.radio.forEveryone') },
+                { id: 'everyone', label: say('screens.adminArea.contentRatingField.forEveryone') },
                 { id: 'mine', label: say('screens.radio.justForMe') },
               ]}
               value={scope}
@@ -111,14 +115,14 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
           ) : null}
 
           <FilePicker
-            label={say('screens.radio.uploadAPicture')}
+            label={say('screens.accountsPanel.accountAvatarPicker.uploadAPicture')}
             accept={PICTURES}
             variant="secondary"
             size="md"
             onPick={setFraming}
           >
             <Icon of={ImagePlusIcon} size={16} />
-            {say('screens.radio.uploadAPicture')}
+            {say('screens.accountsPanel.accountAvatarPicker.uploadAPicture')}
           </FilePicker>
 
           <TextField
@@ -145,7 +149,7 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
                   void resetStationIcon(station.key, station.iconScope ?? scope).then(finish);
                 }}
               >
-                {say('screens.radio.resetToDefault')}
+                {say('screens.adminArea.customMessageCard.resetToDefault')}
               </Button>
             ) : undefined
           }

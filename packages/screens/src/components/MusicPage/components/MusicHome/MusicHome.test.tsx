@@ -147,12 +147,10 @@ describe('MusicHome', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('leads with what was added last', async () => {
+  it('leads with what was played last', async () => {
     renderInAnAddress(<MusicHome />);
 
-    expect(
-      await screen.findByRole('region', { name: 'Newest in your library' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Played last' })).toBeInTheDocument();
   });
 
   it('says there is no music yet where there is none', async () => {
@@ -169,12 +167,10 @@ describe('MusicHome', () => {
     expect(await screen.findByText('No music yet')).toBeInTheDocument();
   });
 
-  it('puts the newest record at the front while nothing is playing', async () => {
+  it('puts a record at the front while nothing is playing', async () => {
     renderInAnAddress(<MusicHome />);
 
-    expect(
-      await screen.findByRole('region', { name: 'Newest in your library' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Played last' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Even In Arcadia' })).toBeInTheDocument();
   });
 

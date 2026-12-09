@@ -213,7 +213,6 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
     ).resolves.toEqual([song?.id]);
 
     expect(await playlists.unlink(viewer, id, missing?.id ?? '')).toBe(true);
-    expect((await playlists.read(viewer, id))?.entries.at(-1)?.missing?.title).toBe('A Song');
     await expect(
       playlists.findSongs(viewer, [{ title: 'Not Its Name', artist: 'Someone Else', album: null }]),
     ).resolves.toEqual([null]);

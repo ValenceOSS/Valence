@@ -76,7 +76,7 @@ const BOOK_STATUSES: readonly BookStatus[] = [
 const BookLibrary = ({
   libraryId,
   title,
-  heading = say('screens.bookLibrary.inLibrary'),
+  heading = say('screens.askableDialog.describeCatalogueCard.inLibrary'),
   keeps = 'read',
   onOpen,
 }: BookLibraryProps) => {
@@ -110,10 +110,9 @@ const BookLibrary = ({
     [books, chosen, sort, status, statusOf],
   );
   const statusNames: Record<BookStatus, string> = {
-    notStarted: say('screens.bookLibrary.notStarted'),
-    inProgress: say('screens.bookLibrary.inProgress'),
-    finished:
-      keeps === 'heard' ? say('screens.bookDialog.finished') : say('screens.bookDialog.read'),
+    notStarted: say('screens.smartRules.notStarted'),
+    inProgress: say('common.inProgress'),
+    finished: keeps === 'heard' ? say('common.finished') : say('common.read'),
     didNotFinish: say('screens.bookDialog.didNotFinish'),
   };
   const sortNames: Record<BookSort, string> = {
@@ -189,7 +188,7 @@ const BookLibrary = ({
                 }
                 groups={[
                   {
-                    name: say('screens.bookLibrary.status'),
+                    name: say('common.status'),
                     options: [
                       { id: EVERY_STATUS, label: say('screens.bookLibrary.everyStatus') },
                       ...BOOK_STATUSES.map((one) => ({ id: one, label: statusNames[one] })),

@@ -180,7 +180,7 @@ const radioIconAddressRoute = createRoute({
   tags: ['Radio'],
   summary: 'Give a station an icon from an image address',
   description:
-    'For everyone, which needs the server settings permission, or for this profile alone. It is drawn in place of the logo the station came with, which is kept and survives refreshes of the directory.',
+    'For everyone, which needs the permission to edit the library, or for this profile alone. It is drawn in place of the logo the station came with, which is kept and survives refreshes of the directory.',
   request: {
     params: z.object({ key: z.string().min(1).max(255) }),
     body: { content: { 'application/json': { schema: RadioIconAddressSchema } }, required: true },

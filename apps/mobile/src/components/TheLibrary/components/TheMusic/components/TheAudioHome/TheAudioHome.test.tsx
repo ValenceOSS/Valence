@@ -158,7 +158,7 @@ describe('TheAudioHome', () => {
       'Continue listening',
       'Made for you',
       'Next in your series',
-      'Your top mixes',
+      'Top mixes from your library',
       'Recommended stations',
       'Recently added',
       'Your playlists',

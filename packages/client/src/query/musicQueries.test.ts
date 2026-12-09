@@ -108,6 +108,8 @@ describe('musicQueries, asked', () => {
       reader.mockResolvedValue('read');
     }
 
+    playlists.fetchPlaylists.mockResolvedValue([]);
+
     await cache.fetchQuery(musicQueries.albums());
     await cache.fetchQuery(musicQueries.artists(true));
     await cache.fetchQuery(musicQueries.album('a'));

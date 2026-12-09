@@ -238,7 +238,7 @@ describe('Music', () => {
 
     expect(drawn.getByText('Made for Marques')).toBeTruthy();
     expect(drawn.getByText('Recommended stations')).toBeTruthy();
-    expect(drawn.getByText('Your top mixes')).toBeTruthy();
+    expect(drawn.getByText('Top mixes from your library')).toBeTruthy();
 
     await userEvent.press(
       drawn.getByRole('button', { name: 'Sleep Token Radio, Sleep Token and more' }),

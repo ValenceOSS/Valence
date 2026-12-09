@@ -69,7 +69,9 @@ const GuideOffsetMenu = ({ channel }: GuideOffsetMenuProps) => {
               : say('screens.liveTvPage.guideMovedBy', { shift: describeShift(now) }),
           options: [
             ...STEPS.map((step) => ({ id: step.toString(), label: describeShift(step) })),
-            ...(now === 0 ? [] : [{ id: RESET, label: say('screens.liveTvPage.resetTheGuide') }]),
+            ...(now === 0
+              ? []
+              : [{ id: RESET, label: say('screens.jobRunner.describeJobGroup.reset') }]),
           ],
           selectedId: '',
           onSelect: (id) => {

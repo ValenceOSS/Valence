@@ -59,7 +59,7 @@ describe('CustomiseMusicHome', () => {
     opened();
 
     const shown = await screen.findByRole('table', { name: 'Sections' });
-    const hidden = screen.getByRole('table', { name: 'Hidden' });
+    const hidden = await screen.findByRole('table', { name: 'Hidden' });
 
     expect(
       within(shown).getAllByRole('img', { name: 'Drag to change the order' }).length,

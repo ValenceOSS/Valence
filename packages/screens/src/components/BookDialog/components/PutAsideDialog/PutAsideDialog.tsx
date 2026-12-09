@@ -47,7 +47,7 @@ const PutAsideDialog = ({ title, isOpen, onClose, onPutAside }: PutAsideDialogPr
 
       <DialogContent>
         <TextField
-          label={say('screens.bookDialog.putAsideNote')}
+          label={say('screens.adminArea.titleDetails.note')}
           placeholder={say('screens.bookDialog.putAsideNoteExample')}
           value={note}
           onValueChange={(next) => {

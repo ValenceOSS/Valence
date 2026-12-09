@@ -113,7 +113,7 @@ const serveRadio = (
       return profileId;
     }
 
-    return requires !== undefined && (await requires(headers, 'server.settings')) ? null : false;
+    return requires !== undefined && (await requires(headers, 'library.edit')) ? null : false;
   };
 
   app.openapi(myRadioRoute, async (context) => {

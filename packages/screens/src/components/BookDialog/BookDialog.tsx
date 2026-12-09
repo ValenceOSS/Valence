@@ -168,8 +168,8 @@ const BookDialog = ({
           label:
             standing?.status === 'finished'
               ? isHeardBook
-                ? say('screens.bookDialog.finished')
-                : say('screens.bookDialog.read')
+                ? say('common.finished')
+                : say('common.read')
               : standing?.status === 'paused'
                 ? say('screens.bookDialog.didNotFinish')
                 : say('screens.bookDialog.markAs'),
@@ -589,7 +589,7 @@ const BookDialog = ({
                     heading={
                       readable.length < 2 || onReadChapter === undefined
                         ? say('common.chapters')
-                        : say('screens.bookDialog.audiobookChapters')
+                        : say('phone.aBook.audiobookChapters')
                     }
                   >
                     <AudiobookChapterList chapters={heardChapters} />

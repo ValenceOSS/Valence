@@ -7,7 +7,7 @@ const NAMES: Record<MusicHomeSection, () => { name: string; about: string }> = {
     about: say('screens.musicHome.section.quickPicksAbout'),
   }),
   madeForYou: () => ({
-    name: say('screens.musicHome.section.madeForYou'),
+    name: say('common.madeForYou'),
     about: say('screens.musicHome.section.madeForYouAbout'),
   }),
   releases: () => ({
@@ -15,11 +15,11 @@ const NAMES: Record<MusicHomeSection, () => { name: string; about: string }> = {
     about: say('screens.musicHome.section.releasesAbout'),
   }),
   trendingArtists: () => ({
-    name: say('screens.musicHome.section.trendingArtists'),
+    name: say('screens.musicPage.musicChartView.trendingArtists'),
     about: say('screens.musicHome.section.trendingArtistsAbout'),
   }),
   popularAlbums: () => ({
-    name: say('screens.musicHome.section.popularAlbums'),
+    name: say('server.catalogue.discoverShelves.popularAlbums'),
     about: say('screens.musicHome.section.popularAlbumsAbout'),
   }),
   topMixes: () => ({
@@ -27,19 +27,19 @@ const NAMES: Record<MusicHomeSection, () => { name: string; about: string }> = {
     about: say('screens.musicHome.section.topMixesAbout'),
   }),
   recents: () => ({
-    name: say('screens.musicHome.section.recents'),
+    name: say('screens.musicPage.musicHome.recents'),
     about: say('screens.musicHome.section.recentsAbout'),
   }),
   stations: () => ({
-    name: say('screens.musicHome.section.stations'),
+    name: say('screens.musicPage.musicHome.recommendedStations'),
     about: say('screens.musicHome.section.stationsAbout'),
   }),
   favouriteStations: () => ({
-    name: say('screens.musicHome.section.favouriteStations'),
+    name: say('screens.radio.yourFavourites'),
     about: say('screens.musicHome.section.favouriteStationsAbout'),
   }),
   recentStations: () => ({
-    name: say('screens.musicHome.section.recentStations'),
+    name: say('screens.radio.recentlyPlayedStations'),
     about: say('screens.musicHome.section.recentStationsAbout'),
   }),
   popularStations: () => ({
@@ -47,7 +47,7 @@ const NAMES: Record<MusicHomeSection, () => { name: string; about: string }> = {
     about: say('screens.musicHome.section.popularStationsAbout'),
   }),
   yourPlaylists: () => ({
-    name: say('screens.musicHome.section.yourPlaylists'),
+    name: say('common.yourPlaylists'),
     about: say('screens.musicHome.section.yourPlaylistsAbout'),
   }),
   editorsPlaylists: () => ({

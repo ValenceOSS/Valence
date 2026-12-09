@@ -31050,11 +31050,6 @@
     "context": "The heading of the section in a book's dialog about who wrote it."
   },
   {
-    "handler": "screens.bookDialog.audiobookChapters",
-    "text": "Audiobook chapters",
-    "context": "In a book's details: the heading over the chapters of its audiobook, used where the book also has chapters to be read, which are listed under 'Chapters'."
-  },
-  {
     "handler": "screens.bookDialog.booksLikeThis",
     "text": "Samankaltaiset kirjat",
     "context": "The heading of a row in a book's dialog listing books about the same things."
@@ -31113,11 +31108,6 @@
     "handler": "screens.bookDialog.ebookAndAudiobook",
     "text": "E-kirja ja äänikirja",
     "context": "Shown in the book dialog."
-  },
-  {
-    "handler": "screens.bookDialog.finished",
-    "text": "Finished",
-    "context": "In a book's details: the label of the status button on an audiobook this profile marked finished."
   },
   {
     "handler": "screens.bookDialog.firstPublished",
@@ -31200,11 +31190,6 @@
     "context": "In the dialog for marking a book did not finish (DNF): what doing so does."
   },
   {
-    "handler": "screens.bookDialog.putAsideNote",
-    "text": "Note",
-    "context": "In the dialog for marking a book did not finish (DNF): the label of an optional note saying why, or for when."
-  },
-  {
     "handler": "screens.bookDialog.putAsideNoteExample",
     "text": "The narrator wasn’t for me, or come back later",
     "context": "In the dialog for marking a book did not finish (DNF): an example in the empty note field."
@@ -31218,11 +31203,6 @@
     "handler": "screens.bookDialog.ratingOutOfFive",
     "text": "{rating} / 5",
     "context": "How a book was rated by Open Library's readers. {rating} is a number such as 4.1."
-  },
-  {
-    "handler": "screens.bookDialog.read",
-    "text": "Read",
-    "context": "In a book's details: the label of the status button on an ebook this profile marked read (past tense)."
   },
   {
     "handler": "screens.bookDialog.readersRating",
@@ -31305,24 +31285,9 @@
     "context": "The choice in the series filter for books that are part of a series. On the Books page (from `BookLibrary`)."
   },
   {
-    "handler": "screens.bookLibrary.inLibrary",
-    "text": "In library",
-    "context": "The heading over every book a library holds, beside how many there are, under the rows of what to read or hear next. On the Books and Audiobooks pages (from `BookLibrary`)."
-  },
-  {
-    "handler": "screens.bookLibrary.inProgress",
-    "text": "In progress",
-    "context": "In a book or audiobook library, in the status filter: books this profile is partway through."
-  },
-  {
     "handler": "screens.bookLibrary.nothingInThatGenre",
     "text": "Tässä genressä ei ole vielä kirjoja.",
     "context": "Shown in place of the grid when the genre chosen has no books. On the Books page (from `BookLibrary`)."
-  },
-  {
-    "handler": "screens.bookLibrary.notStarted",
-    "text": "Not started",
-    "context": "In a book or audiobook library, in the status filter: books this profile has not opened."
   },
   {
     "handler": "screens.bookLibrary.showBooksBy",
@@ -31338,11 +31303,6 @@
     "handler": "screens.bookLibrary.standalone",
     "text": "Yksittäinen",
     "context": "The choice in the series filter for books that stand on their own. On the Books page (from `BookLibrary`)."
-  },
-  {
-    "handler": "screens.bookLibrary.status",
-    "text": "Status",
-    "context": "In a book or audiobook library: the heading over the status filter's choices (not started, in progress, finished, did not finish)."
   },
   {
     "handler": "screens.bookRail.thatShelfCouldNotBeRead",
@@ -34545,11 +34505,6 @@
     "context": "Label of the progress bar showing how far through the current programme a live channel is."
   },
   {
-    "handler": "screens.liveTvPage.resetTheGuide",
-    "text": "Reset",
-    "context": "In the live TV 'Guide is wrong?' menu: takes the correction away, so the guide's times are as the provider sent them."
-  },
-  {
     "handler": "screens.liveTvPage.showChannelsAs",
     "text": "Näytä kanavat",
     "context": "Label of the choice between a list and a timeline guide on the live TV page."
@@ -34861,11 +34816,6 @@
     "context": "Shown in capitals in the top corner of a mix's cover, marking it as a mix Valence made (a station says Radio there instead)."
   },
   {
-    "handler": "screens.mixArtwork.radio",
-    "text": "Radio",
-    "context": "Short uppercase label in the top corner of a radio station's cover art in the music section."
-  },
-  {
     "handler": "screens.mixArtwork.station",
     "text": "Asema",
     "context": "Written small at the corner of the picture Valence makes for a station. Keep it short."
@@ -35016,21 +34966,6 @@
     "context": "On the music home, over the title of the album or mix at the head of the page: why it leads."
   },
   {
-    "handler": "screens.musicHome.hero.newest",
-    "text": "Newest in your library",
-    "context": "In the dialog for customising the music home, in the menu of what the head of the page leads with: one choice."
-  },
-  {
-    "handler": "screens.musicHome.hero.off",
-    "text": "Nothing",
-    "context": "In the dialog for customising the music home, in the menu of what the head of the page leads with: one choice."
-  },
-  {
-    "handler": "screens.musicHome.hero.recentlyPlayed",
-    "text": "Last played",
-    "context": "In the dialog for customising the music home, in the menu of what the head of the page leads with: one choice."
-  },
-  {
     "handler": "screens.musicHome.hero.recentlyPlayedEyebrow",
     "text": "Played last",
     "context": "On the music home, over the title of the album or mix at the head of the page: why it leads."
@@ -35044,11 +34979,6 @@
     "handler": "screens.musicHome.hero.trendingEyebrow",
     "text": "Trending, and in your library",
     "context": "On the music home, over the title of the album or mix at the head of the page: why it leads."
-  },
-  {
-    "handler": "screens.musicHome.hiddenSections",
-    "text": "Hidden",
-    "context": "In the dialog for customising the music home: the heading over the sections that are hidden."
   },
   {
     "handler": "screens.musicHome.leadWith",
@@ -35081,24 +35011,9 @@
     "context": "Button on the music home's banner when it shows a new record the library does not have; opens the record's page to request it."
   },
   {
-    "handler": "screens.musicHome.resetLayout",
-    "text": "Reset",
-    "context": "In the dialog for customising the music home: a button putting every section back in its usual place and showing them all, and the head back to the newest album."
-  },
-  {
-    "handler": "screens.musicHome.section.audiobooksForYou",
-    "text": "Audiobooks for you",
-    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
-  },
-  {
     "handler": "screens.musicHome.section.audiobooksForYouAbout",
     "text": "Audiobooks in the library you have not started.",
     "context": "On the music home: one line under the heading of the 'Audiobooks for you' section, saying what it holds and where it comes from."
-  },
-  {
-    "handler": "screens.musicHome.section.continueListening",
-    "text": "Continue listening",
-    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
   },
   {
     "handler": "screens.musicHome.section.continueListeningAbout",
@@ -35126,29 +35041,14 @@
     "context": "On the music home's customise list: one line under the 'Editors’ playlists' section, saying what it holds and where it comes from."
   },
   {
-    "handler": "screens.musicHome.section.favouriteStations",
-    "text": "Your favourite stations",
-    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
-  },
-  {
     "handler": "screens.musicHome.section.favouriteStationsAbout",
     "text": "The radio stations you keep.",
     "context": "On the music home: one line under the heading of the 'Your favourite stations' section, saying what it holds and where it comes from."
   },
   {
-    "handler": "screens.musicHome.section.madeForYou",
-    "text": "Made for you",
-    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
-  },
-  {
     "handler": "screens.musicHome.section.madeForYouAbout",
     "text": "Mixes made today from what you play, some reaching beyond your library.",
     "context": "On the music home: one line under the heading of the 'Made for you' section, saying what it holds and where it comes from."
-  },
-  {
-    "handler": "screens.musicHome.section.newEpisodes",
-    "text": "New episodes",
-    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
   },
   {
     "handler": "screens.musicHome.section.newEpisodesAbout",
@@ -35166,19 +35066,9 @@
     "context": "On the music home: one line under the heading of the 'Next in your audiobooks' section, saying what it holds and where it comes from."
   },
   {
-    "handler": "screens.musicHome.section.podcastShows",
-    "text": "Your shows",
-    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
-  },
-  {
     "handler": "screens.musicHome.section.podcastShowsAbout",
     "text": "The podcasts you follow.",
     "context": "On the music home: one line under the heading of the 'Your shows' section, saying what it holds and where it comes from."
-  },
-  {
-    "handler": "screens.musicHome.section.popularAlbums",
-    "text": "Popular albums",
-    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
   },
   {
     "handler": "screens.musicHome.section.popularAlbumsAbout",
@@ -35206,19 +35096,9 @@
     "context": "On the music home: one line under the heading of the 'Quick picks' section, saying what it holds and where it comes from."
   },
   {
-    "handler": "screens.musicHome.section.recents",
-    "text": "Recents",
-    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
-  },
-  {
     "handler": "screens.musicHome.section.recentsAbout",
     "text": "The albums you played lately.",
     "context": "On the music home: one line under the heading of the 'Recents' section, saying what it holds and where it comes from."
-  },
-  {
-    "handler": "screens.musicHome.section.recentStations",
-    "text": "Recently played stations",
-    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
   },
   {
     "handler": "screens.musicHome.section.recentStationsAbout",
@@ -35236,11 +35116,6 @@
     "context": "On the music home: one line under the heading of the 'New and upcoming releases' section, saying what it holds and where it comes from."
   },
   {
-    "handler": "screens.musicHome.section.stations",
-    "text": "Recommended stations",
-    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
-  },
-  {
     "handler": "screens.musicHome.section.stationsAbout",
     "text": "Endless radio built around the artists you play.",
     "context": "On the music home: one line under the heading of the 'Recommended stations' section, saying what it holds and where it comes from."
@@ -35256,34 +35131,14 @@
     "context": "On the music home: one line under the heading of the 'Top mixes' section, saying what it holds and where it comes from."
   },
   {
-    "handler": "screens.musicHome.section.trendingArtists",
-    "text": "Trending artists",
-    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
-  },
-  {
     "handler": "screens.musicHome.section.trendingArtistsAbout",
     "text": "The artists people in your country are listening to most right now.",
     "context": "On the music home: one line under the heading of the 'Trending artists' section, saying what it holds and where it comes from."
   },
   {
-    "handler": "screens.musicHome.section.yourPlaylists",
-    "text": "Your playlists",
-    "context": "In the dialog for customising the music home: the name of one of its sections, which can be shown, hidden or moved."
-  },
-  {
     "handler": "screens.musicHome.section.yourPlaylistsAbout",
     "text": "The playlists you made.",
     "context": "On the music home: one line under the heading of the 'Your playlists' section, saying what it holds and where it comes from."
-  },
-  {
-    "handler": "screens.musicHome.sections",
-    "text": "Sections",
-    "context": "In the dialog for customising the music home: the heading over the list of its sections."
-  },
-  {
-    "handler": "screens.musicHome.showName",
-    "text": "Show {name}",
-    "context": "In the dialog for customising the music home: the label of the switch that shows or hides a section. {name} is the section, such as Recents."
   },
   {
     "handler": "screens.musicMenuFor.goToRadio",
@@ -37231,11 +37086,6 @@
     "context": "The Find in library dialog found nothing for what was typed."
   },
   {
-    "handler": "screens.playlistView.searchTheLibrary",
-    "text": "Search the library",
-    "context": "The hidden label of the search box in the Find in library dialog."
-  },
-  {
     "handler": "screens.playlistView.thatSongCouldNotBeLinked",
     "text": "That song couldn’t be linked. Try again.",
     "context": "A toast when linking a playlist song to a library track fails."
@@ -37986,11 +37836,6 @@
     "context": "On the Radio page of the Audio section, of live internet radio stations: the choice of no particular country."
   },
   {
-    "handler": "screens.radio.forEveryone",
-    "text": "For everyone",
-    "context": "Choice in the Change icon dialog: the icon is shown to every profile on the server."
-  },
-  {
     "handler": "screens.radio.genres",
     "text": "Genres (optional)",
     "context": "On the Radio page of the Audio section, of live internet radio stations: the field for a station's genres."
@@ -38046,11 +37891,6 @@
     "context": "On the Radio page, in the menu of countries: a choice that, ticked, makes the country chosen this profile's own, so Radio and the music charts start there. {name} is the country, such as United Kingdom."
   },
   {
-    "handler": "screens.radio.resetToDefault",
-    "text": "Reset to default",
-    "context": "Button in the Change icon dialog that puts back the logo the station came with."
-  },
-  {
     "handler": "screens.radio.saveIcon",
     "text": "Save icon",
     "context": "The Change icon dialog's confirm button."
@@ -38079,11 +37919,6 @@
     "handler": "screens.radio.thatFileIsTooBig",
     "text": "That file is too big to be a list of stations.",
     "context": "On the Radio page of the Audio section, of live internet radio stations: shown when the file chosen to import is too large."
-  },
-  {
-    "handler": "screens.radio.uploadAPicture",
-    "text": "Upload a picture",
-    "context": "Button in the Change icon dialog that picks a picture file to frame and use as a station's icon."
   },
   {
     "handler": "screens.radio.whoTheIconIsFor",

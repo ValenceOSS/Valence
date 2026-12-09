@@ -54,7 +54,9 @@ describe('useMusicPreferences', () => {
     });
 
     expect(kept).toBe(true);
-    expect(result.current.preferences?.hidden).toEqual(['recents']);
+    await waitFor(() => {
+      expect(result.current.preferences?.hidden).toEqual(['recents']);
+    });
   });
 
   it('puts a change back where the server would not keep it', async () => {

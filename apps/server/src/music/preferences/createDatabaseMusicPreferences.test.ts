@@ -16,6 +16,8 @@ describe('createDatabaseMusicPreferences', { timeout: STARTING_POSTGRES_MS }, ()
       hidden: [],
       hero: null,
       heroLeavesOutRequests: true,
+      blockedArtists: [],
+      blockedGenres: [],
     });
   });
 
@@ -33,6 +35,8 @@ describe('createDatabaseMusicPreferences', { timeout: STARTING_POSTGRES_MS }, ()
       hidden: ['popularStations'],
       hero: 'off',
       heroLeavesOutRequests: true,
+      blockedArtists: [],
+      blockedGenres: [],
     });
   });
 

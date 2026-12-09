@@ -109,7 +109,7 @@ const MixArtwork = ({ mix, number = 1, reachesBeyond = false, badge }: MixArtwor
           <span className="absolute end-[6cqi] top-[6.25cqi] flex items-center gap-[2cqi] text-text">
             {reachesBeyond ? <Icon of={GlobeIcon} className="size-[6cqi]" /> : null}
             <span className="text-[6cqi] font-bold uppercase leading-none tracking-[0.04em] text-text">
-              {say('screens.mixArtwork.radio')}
+              {say('screens.mixArtwork.station')}
             </span>
           </span>
 
