@@ -1,9 +1,7 @@
-import { Download } from '@keyline-icons/react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ABadge } from '@ValenceMobile/components/ABadge/ABadge';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
+import { ATonedPicture } from '@ValenceMobile/components/ATonedPicture/ATonedPicture';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { EPISODE_STILL } from '@ValenceMobile/components/AShow/components/EPISODE_STILL';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
@@ -12,16 +10,21 @@ import { describeMissingEpisode } from '@ValenceClient/library/describeMissingEp
 import { nameEpisodeOnTheWay } from '@ValenceClient/requests/nameEpisodeOnTheWay';
 import { say } from '@ValenceI18n/say';
 import { numberedEpisodeTitle } from '@ValenceCore/functions/numberedEpisodeTitle';
+import type { PictureTone } from '@ValenceCore/pictures/PictureTone';
+
+const GREY: PictureTone = { saturate: 0, hueRotate: 0, contrast: 1, brightness: 1, layer: null };
 
 const styles = StyleSheet.create({
   facts: { flex: 1, gap: 4 },
   faded: { height: '100%', opacity: 0.4, position: 'absolute', width: '100%' },
+  whole: { height: '100%', width: '100%' },
   row: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 12 },
 });
 
 /**
  * An episode the catalogue says exists and this library does not have, drawn in its place among the
- * ones it does, as the web draws it — so a gap is seen where it falls rather than found by counting.
+ * ones it does, as the web draws it — its still faded and grey in a dashed frame — so a gap is seen
+ * where it falls rather than found by counting.
  *
  * @param at - Which episode is missing.
  * @param title - What the catalogue calls it, where it says.
@@ -46,15 +49,17 @@ const AMissingEpisode = ({ at, title, stillUrl, airs, onTheWay = null }: AMissin
         ]}
       >
         {stillUrl === null || isMissing ? null : (
-          <ARemotePicture
-            style={styles.faded}
-            uri={stillUrl}
-            onMissing={() => {
-              setIsMissing(true);
-            }}
-          />
+          <View style={styles.faded}>
+            <ATonedPicture
+              style={styles.whole}
+              uri={stillUrl}
+              tone={GREY}
+              onMissing={() => {
+                setIsMissing(true);
+              }}
+            />
+          </View>
         )}
-        <Icon of={Download} size={20} colour={colours.textMuted} />
       </View>
 
       <View style={styles.facts}>
