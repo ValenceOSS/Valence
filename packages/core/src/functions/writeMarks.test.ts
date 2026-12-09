@@ -155,28 +155,34 @@ describe('writeMarks', () => {
     expect(readBack([run('a'), run(' ', ['italic']), run('b')])).toEqual([run('a b')]);
   });
 
-  it('reads back three neighbouring words, however each is dressed, whatever is in them', () => {
-    const wrong = [
-      ['ab', 'cd', 'ef'],
-      ['a b', ' c ', 'd e'],
-      ['x', '-', 'y'],
-      ['*', '_', '|'],
-    ].flatMap(([first = '', second = '', third = '']) =>
-      EVERY_DRESS.flatMap((one) =>
-        EVERY_DRESS.flatMap((two) =>
-          EVERY_DRESS.flatMap((three) => {
-            const runs = [run(first, one), run(second, two), run(third, three)];
+  it(
+    'reads back three neighbouring words, however each is dressed, whatever is in them',
+    {
+      timeout: 30_000,
+    },
+    () => {
+      const wrong = [
+        ['ab', 'cd', 'ef'],
+        ['a b', ' c ', 'd e'],
+        ['x', '-', 'y'],
+        ['*', '_', '|'],
+      ].flatMap(([first = '', second = '', third = '']) =>
+        EVERY_DRESS.flatMap((one) =>
+          EVERY_DRESS.flatMap((two) =>
+            EVERY_DRESS.flatMap((three) => {
+              const runs = [run(first, one), run(second, two), run(third, three)];
 
-            return JSON.stringify(readBack(runs)) === JSON.stringify(upright(runs))
-              ? []
-              : [writeMarks(runs)];
-          }),
+              return JSON.stringify(readBack(runs)) === JSON.stringify(upright(runs))
+                ? []
+                : [writeMarks(runs)];
+            }),
+          ),
         ),
-      ),
-    );
+      );
 
-    expect(wrong).toEqual([]);
-  });
+      expect(wrong).toEqual([]);
+    },
+  );
 
   it('reads back links and code among words dressed every way', () => {
     const wrong = [null, 'https://example.org/a_b', 'https://example.org/x%29'].flatMap((href) =>

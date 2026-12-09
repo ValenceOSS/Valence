@@ -4,6 +4,7 @@ import { afterEach } from 'vitest';
 import { tidyAfterATest } from './src/testing/tidyAfterATest';
 import '@valence/ui/src/testing/stubTheLight';
 import '@valence/ui/src/testing/stubMediaElements';
+import '@valence/ui/src/testing/stubLayout';
 import { MotionGlobalConfig } from 'motion/react';
 
 class LayoutlessResizeObserver implements ResizeObserver {
