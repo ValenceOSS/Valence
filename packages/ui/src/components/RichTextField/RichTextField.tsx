@@ -1,0 +1,262 @@
+import { Fragment, useEffect, useId } from 'react';
+import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
+import {
+  Bold as BoldIcon,
+  Code as CodeIcon,
+  EyeOff as EyeOffIcon,
+  Italic as ItalicIcon,
+  List as ListIcon,
+  Quote as QuoteIcon,
+  Strikethrough as StrikethroughIcon,
+  Underline as UnderlineIcon,
+} from '@keyline-icons/react';
+import type { Editor } from '@tiptap/core';
+import { Button } from '@ValenceUI/Button';
+import { Icon } from '@ValenceUI/Icon';
+import { cn } from '@ValenceUI/cn';
+import { FIELD_DISABLED } from '@ValenceUI/tokens/FIELD_DISABLED';
+import { FIELD_SURFACE } from '@ValenceUI/tokens/FIELD_SURFACE';
+import { FIELD_TEXT } from '@ValenceUI/tokens/FIELD_TEXT';
+import type { IconGlyph } from '@ValenceUI/Icon.types';
+import { say } from '@ValenceI18n/say';
+import { LinkPanel } from './components/LinkPanel/LinkPanel';
+import { fromEditorDocument } from './fromEditorDocument';
+import { messageExtensions } from './messageExtensions';
+import { toEditorContent } from './toEditorContent';
+import type { RichTextFieldProps } from './RichTextField.types';
+
+type Tool = {
+  name:
+    | 'bold'
+    | 'italic'
+    | 'underline'
+    | 'strike'
+    | 'code'
+    | 'spoiler'
+    | 'blockquote'
+    | 'bulletList';
+  label: () => string;
+  icon: IconGlyph;
+  group: number;
+  apply: (editor: Editor) => void;
+};
+
+/**
+ * A toolbar button's action that toggles a style on the chosen words.
+ *
+ * @param name - The style.
+ * @returns The action.
+ */
+const toggles = (name: string) => (editor: Editor) => {
+  editor.chain().focus().toggleMark(name).run();
+};
+
+const TOOLS: readonly Tool[] = [
+  {
+    name: 'bold',
+    label: () => say('client.playback.nameCaptionWeight.bold'),
+    icon: BoldIcon,
+    group: 0,
+    apply: toggles('bold'),
+  },
+  {
+    name: 'italic',
+    label: () => say('screens.adminArea.announcementCard.italic'),
+    icon: ItalicIcon,
+    group: 0,
+    apply: toggles('italic'),
+  },
+  {
+    name: 'underline',
+    label: () => say('screens.adminArea.announcementCard.underline'),
+    icon: UnderlineIcon,
+    group: 0,
+    apply: toggles('underline'),
+  },
+  {
+    name: 'strike',
+    label: () => say('screens.adminArea.announcementCard.strikethrough'),
+    icon: StrikethroughIcon,
+    group: 0,
+    apply: toggles('strike'),
+  },
+  {
+    name: 'code',
+    label: () => say('screens.adminArea.announcementCard.code'),
+    icon: CodeIcon,
+    group: 1,
+    apply: toggles('code'),
+  },
+  {
+    name: 'spoiler',
+    label: () => say('screens.adminArea.announcementCard.spoiler'),
+    icon: EyeOffIcon,
+    group: 1,
+    apply: toggles('spoiler'),
+  },
+  {
+    name: 'blockquote',
+    label: () => say('screens.adminArea.announcementCard.quote'),
+    icon: QuoteIcon,
+    group: 2,
+    apply: (editor) => {
+      editor.chain().focus().toggleWrap('blockquote').run();
+    },
+  },
+  {
+    name: 'bulletList',
+    label: () => say('screens.adminArea.announcementCard.bulletedList'),
+    icon: ListIcon,
+    group: 2,
+    apply: (editor) => {
+      editor.chain().focus().toggleList('bulletList', 'listItem').run();
+    },
+  },
+];
+
+/**
+ * A field for a short formatted message that shows its formatting as it is written, as a word
+ * processor does, and hands back the message written in the marks every Valence app reads. A
+ * toolbar over it styles the chosen words — bold, italic, underlined, struck through, as code or
+ * hidden until shown — makes quotes and bulleted lists, and links words to a web page, each button
+ * lit while the cursor sits in what it makes; the usual keys and a chat app's typed marks, such as
+ * `**` around a word, do the same. It counts the message as it will be sent and takes no more than
+ * its limit.
+ *
+ * @param label - The field's name, shown above it.
+ * @param value - The message, written in marks.
+ * @param onValueChange - Told the message whenever it changes.
+ * @param limit - The most characters the message may take, written.
+ * @param placeholder - What is shown faintly while it is empty.
+ * @param description - A line under it saying where the message goes.
+ * @param disabled - Whether it is shut for now.
+ * @param className - Extra classes for the whole field.
+ */
+const RichTextField = ({
+  label,
+  value,
+  onValueChange,
+  limit,
+  placeholder,
+  description,
+  disabled = false,
+  className,
+}: RichTextFieldProps) => {
+  const fieldId = useId();
+  const labelId = `${fieldId}-label`;
+  const noteId = `${fieldId}-note`;
+
+  const editor = useEditor({
+    extensions: messageExtensions(limit),
+    content: toEditorContent(value),
+    editable: !disabled,
+    immediatelyRender: true,
+    shouldRerenderOnTransaction: false,
+    editorProps: {
+      attributes: {
+        role: 'textbox',
+        'aria-multiline': 'true',
+        'aria-labelledby': labelId,
+        'aria-describedby': noteId,
+        ...(placeholder === undefined ? {} : { 'aria-placeholder': placeholder }),
+        class: cn(
+          'valence-field max-h-96 min-h-[4.25rem] w-full overflow-y-auto px-3 py-2 text-[0.8125rem] leading-snug text-text outline-none',
+          FIELD_SURFACE,
+          FIELD_DISABLED,
+          'transition-[color,border-color,box-shadow] duration-[var(--duration-instant)] ease-[var(--ease-out)] motion-reduce:transition-none',
+          'hover:border-[var(--surface-divider)] focus-visible:focus-ring',
+          '[&_blockquote]:border-s-2 [&_blockquote]:border-[var(--surface-line)] [&_blockquote]:ps-3.5',
+          '[&_ul]:list-disc [&_ul]:ps-5',
+          'coarse:text-[length:max(1rem,1em)]',
+        ),
+      },
+    },
+    onUpdate: ({ editor: changed }) => {
+      onValueChange(fromEditorDocument(changed.state.doc));
+    },
+  });
+
+  const shown = useEditorState({
+    editor,
+    selector: ({ editor: current }) => {
+      const link = current.getAttributes('link');
+
+      return {
+        lit: TOOLS.filter((tool) => current.isActive(tool.name)).map((tool) => tool.name),
+        href: current.isActive('link') && typeof link['href'] === 'string' ? link['href'] : null,
+        isEmpty: current.isEmpty,
+      };
+    },
+  });
+
+  useEffect(() => {
+    if (value !== fromEditorDocument(editor.state.doc)) {
+      editor.commands.setContent(toEditorContent(value), { emitUpdate: false });
+    }
+  }, [editor, value]);
+
+  useEffect(() => {
+    editor.setEditable(!disabled, false);
+  }, [editor, disabled]);
+
+  return (
+    <div data-slot="field" className={cn('flex flex-col gap-1.5', className)}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span id={labelId} className={FIELD_TEXT.label}>
+          {label}
+        </span>
+        <div
+          role="toolbar"
+          aria-label={say('screens.adminArea.announcementCard.formatting')}
+          aria-controls={fieldId}
+          className="flex flex-wrap items-center gap-0.5"
+        >
+          {TOOLS.map((tool, at) => (
+            <Fragment key={tool.name}>
+              {at > 0 && TOOLS[at - 1]?.group !== tool.group ? (
+                <span aria-hidden className="mx-1 h-4 w-px bg-[var(--surface-line)]" />
+              ) : null}
+              <Button
+                variant="ghost"
+                size="xs"
+                isIconOnly
+                label={tool.label()}
+                isActive={shown.lit.includes(tool.name)}
+                disabled={disabled}
+                className="rounded-md"
+                onClick={() => {
+                  tool.apply(editor);
+                }}
+              >
+                <Icon of={tool.icon} size={15} />
+              </Button>
+            </Fragment>
+          ))}
+          <span aria-hidden className="mx-1 h-4 w-px bg-[var(--surface-line)]" />
+          <LinkPanel editor={editor} href={shown.href} disabled={disabled} />
+        </div>
+      </div>
+      <div id={fieldId} className="relative">
+        <EditorContent editor={editor} />
+        {shown.isEmpty && placeholder !== undefined ? (
+          <span
+            aria-hidden
+            className="pointer-events-none absolute start-3 top-2 text-[0.8125rem] leading-snug text-text-muted coarse:text-[length:max(1rem,1em)]"
+          >
+            {placeholder}
+          </span>
+        ) : null}
+      </div>
+      <div className="flex items-start justify-between gap-3 text-xs text-text-muted">
+        <span id={noteId}>{description}</span>
+        <span className="shrink-0 tabular-nums">
+          {say('common.doneOfTotal', { done: value.length.toString(), total: limit.toString() })}
+        </span>
+      </div>
+    </div>
+  );
+};
+
+RichTextField.displayName = 'RichTextField';
+
+export { RichTextField };

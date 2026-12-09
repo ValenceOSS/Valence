@@ -1,3 +1,4 @@
+import { isWebAddress } from '@ValenceCore/functions/isWebAddress';
 import type { Mark } from '@ValenceCore/functions/readMarks.types';
 
 type Rule = {
@@ -5,22 +6,33 @@ type Rule = {
   make: (found: RegExpExecArray) => Mark;
 };
 
-/**
- * Whether an address is a page on the web, judged by parsing it as a browser would rather than by
- * its look, so nothing that merely starts like one — and nothing a browser would run as a script —
- * is ever made a link.
- *
- * @param address - The address.
- * @returns Whether it is an http or https address.
- */
-const isWebAddress = (address: string): boolean => {
-  try {
-    const { protocol } = new URL(address);
+const TICK = '`';
 
-    return protocol === 'http:' || protocol === 'https:';
-  } catch {
-    return false;
-  }
+const PIECE = String.raw`\\.|${TICK}[^${TICK}]+${TICK}|${TICK}(?![^${TICK}]+${TICK})`;
+
+const SPAN = String.raw`(?:${PIECE}|[^\\${TICK}])+?`;
+
+/**
+ * A pattern for words between a pair of marks, read a piece at a time so that an escaped mark or
+ * code never closes the pair early.
+ *
+ * @param mark - The mark on either side, as a pattern.
+ * @returns The pattern.
+ */
+const between = (mark: string): RegExp => new RegExp(`${mark}(${SPAN})${mark}`, 'u');
+
+/**
+ * A pattern for italic words between a pair of single marks, which may neither start nor end with a
+ * space nor hold the mark itself, read a piece at a time like the others.
+ *
+ * @param mark - The mark on either side.
+ * @returns Its inside, as a pattern.
+ */
+const italicBetween = (mark: string): string => {
+  const edge = String.raw`(?:${PIECE}|[^${mark}\s\\${TICK}])`;
+  const inner = String.raw`(?:${PIECE}|[^${mark}\\${TICK}])`;
+
+  return `(${edge}(?:${inner}*${edge})?)`;
 };
 
 const NESTED =
@@ -28,22 +40,25 @@ const NESTED =
   (found: RegExpExecArray): Mark => ({ kind, marks: readMarks(found[1] ?? '') });
 
 const RULES: readonly Rule[] = [
-  { pattern: /\\([*_~|`\\[\]])/u, make: (found) => ({ kind: 'text', text: found[1] ?? '' }) },
+  { pattern: /\\([*_~|`\\[\]>-])/u, make: (found) => ({ kind: 'text', text: found[1] ?? '' }) },
   { pattern: /`([^`]+)`/u, make: (found) => ({ kind: 'code', text: found[1] ?? '' }) },
   {
-    pattern: /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/u,
+    pattern: new RegExp(
+      String.raw`\[((?:${PIECE}|[^\]\\${TICK}])+)\]\((https?:\/\/[^\s)]+)\)`,
+      'u',
+    ),
     make: (found) =>
       isWebAddress(found[2] ?? '')
         ? { kind: 'link', href: found[2] ?? '', marks: readMarks(found[1] ?? '') }
         : { kind: 'text', text: found[0] },
   },
-  { pattern: /\*\*(.+?)\*\*/u, make: NESTED('bold') },
-  { pattern: /__(.+?)__/u, make: NESTED('underline') },
-  { pattern: /~~(.+?)~~/u, make: NESTED('strike') },
-  { pattern: /\|\|(.+?)\|\|/u, make: NESTED('spoiler') },
-  { pattern: /\*([^*\s](?:[^*]*[^*\s])?)\*/u, make: NESTED('italic') },
+  { pattern: between(String.raw`\*\*`), make: NESTED('bold') },
+  { pattern: between('__'), make: NESTED('underline') },
+  { pattern: between('~~'), make: NESTED('strike') },
+  { pattern: between(String.raw`\|\|`), make: NESTED('spoiler') },
+  { pattern: new RegExp(String.raw`\*${italicBetween('*')}\*`, 'u'), make: NESTED('italic') },
   {
-    pattern: /(?<![\p{L}\p{N}])_([^_\s](?:[^_]*[^_\s])?)_(?![\p{L}\p{N}])/u,
+    pattern: new RegExp(String.raw`(?<![\p{L}\p{N}])_${italicBetween('_')}_(?![\p{L}\p{N}])`, 'u'),
     make: NESTED('italic'),
   },
   {
@@ -59,7 +74,8 @@ const RULES: readonly Rule[] = [
  * Reads the light formatting a chat app such as Discord lets a message carry: `**bold**`,
  * `*italic*` or `_italic_`, `__underlined__`, `~~struck through~~`, `||hidden until shown||`,
  * `` `code` ``, `[words](https://…)` and bare web addresses as links, and a backslash before any of
- * those marks to write it as it is. Formatting nests, except inside code. Only web addresses become
+ * those marks, or before a `>` or `-` that would start a quote or a list, to write it as it is.
+ * Formatting nests, except inside code, and an escaped mark or code inside formatting never closes it. Only web addresses become
  * links, so nothing written can run a script or open anything but a page. Anything that is not
  * formatting is kept as it was written.
  *

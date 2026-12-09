@@ -97,6 +97,36 @@ describe('readMarks', () => {
     ]);
   });
 
+  it('never lets an escaped mark or code inside formatting close it early', () => {
+    expect(readMarks('**2\\*\\* and `**`**')).toEqual([
+      {
+        kind: 'bold',
+        marks: [
+          { kind: 'text', text: '2** and ' },
+          { kind: 'code', text: '**' },
+        ],
+      },
+    ]);
+  });
+
+  it('writes a quote or list mark as it is where a backslash comes before it', () => {
+    expect(readMarks('\\> and \\- too')).toEqual([{ kind: 'text', text: '> and - too' }]);
+  });
+
+  it('keeps a lone backtick inside formatting as it was written', () => {
+    expect(readMarks('**it`s**')).toEqual([
+      { kind: 'bold', marks: [{ kind: 'text', text: 'it`s' }] },
+    ]);
+  });
+
+  it('reads a long message of escapes and backticks in no time at all', () => {
+    const started = performance.now();
+
+    readMarks(`**${'\\`'.repeat(200)}${'`a'.repeat(100)}`);
+
+    expect(performance.now() - started).toBeLessThan(100);
+  });
+
   it('reads a long message built to make a pattern backtrack in no time at all', () => {
     const started = performance.now();
 

@@ -44676,6 +44676,31 @@
     "context": "The label of a button in the rail. {title} is filled in by the app."
   },
   {
+    "handler": "ui.richTextField.addLink",
+    "text": "Add link",
+    "context": "A button in the small panel a link button in a message editor’s formatting toolbar opens, where a link’s web address is typed, which makes the chosen words a link to the address, or adds the address as a link where nothing is chosen."
+  },
+  {
+    "handler": "ui.richTextField.linkAddress",
+    "text": "Link address",
+    "context": "The label of the field in the small panel a link button in a message editor’s formatting toolbar opens, where a link’s web address is typed."
+  },
+  {
+    "handler": "ui.richTextField.linkAddressExample",
+    "text": "https://example.org",
+    "context": "An example shown faintly in the empty field in the small panel a link button in a message editor’s formatting toolbar opens, where a link’s web address is typed. Keep the address as it is."
+  },
+  {
+    "handler": "ui.richTextField.removeLink",
+    "text": "Remove link",
+    "context": "A button in the small panel a link button in a message editor’s formatting toolbar opens, where a link’s web address is typed, shown when the words already link somewhere, which leaves them as plain words."
+  },
+  {
+    "handler": "ui.richTextField.saveLink",
+    "text": "Save link",
+    "context": "A button in the small panel a link button in a message editor’s formatting toolbar opens, where a link’s web address is typed, shown instead of Add link when the words already link somewhere, which changes where they link to."
+  },
+  {
     "handler": "ui.selectionBar.count.selectAll.one",
     "text": "Chọn tất cả {count}",
     "context": "A button beside how many rows of a table are ticked that ticks every row there is, those not shown yet too. {count} is how many there are in all."

@@ -5,6 +5,7 @@ import { afterEach, vi } from 'vitest';
 import { tidyAfterATest } from './src/testing/tidyAfterATest';
 import { MotionGlobalConfig } from 'motion/react';
 import { quietLateRenderWarnings } from './src/testing/quietLateRenderWarnings';
+import './src/testing/stubLayout';
 
 class LayoutlessResizeObserver implements ResizeObserver {
   observe(): void {

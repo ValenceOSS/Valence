@@ -9,4 +9,17 @@ type MessageLine = {
   marks: Mark[];
 };
 
-export type { Mark, MessageLine };
+type MarkStyle = 'bold' | 'italic' | 'underline' | 'strike' | 'spoiler' | 'code';
+
+type MarkRun = {
+  text: string;
+  styles: readonly MarkStyle[];
+  href: string | null;
+};
+
+type RunLine = {
+  kind: MessageLine['kind'];
+  runs: readonly MarkRun[];
+};
+
+export type { Mark, MarkRun, MarkStyle, MessageLine, RunLine };

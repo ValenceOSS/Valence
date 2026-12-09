@@ -65,22 +65,30 @@ describe('AnnouncementCard', () => {
     expect(screen.getByText('11 of 500')).toBeInTheDocument();
   });
 
-  it('formats what is chosen from the toolbar, as a word processor does', async () => {
+  it('formats what is chosen from the toolbar, and posts it in marks', async () => {
     const user = userEvent.setup();
 
     renderInAnAddress(<AnnouncementCard />);
 
-    const box = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Message' });
+    const box = screen.getByRole('textbox', { name: 'Message' });
 
     await user.type(box, 'back soon');
-    box.setSelectionRange(5, 9);
+    await user.keyboard('{Control>}a{/Control}');
     await user.click(
       within(screen.getByRole('toolbar', { name: 'Formatting' })).getByRole('button', {
         name: 'Bold',
       }),
     );
 
-    expect(box).toHaveValue('back **soon**');
+    expect(within(box).getByText('back soon').tagName).toBe('STRONG');
+
+    await user.click(screen.getByRole('button', { name: 'Post' }));
+
+    await waitFor(() => {
+      expect(postAnnouncement).toHaveBeenCalledWith(
+        expect.objectContaining({ text: '**back soon**' }),
+      );
+    });
   });
 
   it('takes the same shortcut for bold that a word processor does', async () => {
@@ -88,13 +96,12 @@ describe('AnnouncementCard', () => {
 
     renderInAnAddress(<AnnouncementCard />);
 
-    const box = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Message' });
+    const box = screen.getByRole('textbox', { name: 'Message' });
 
     await user.type(box, 'back soon');
-    box.setSelectionRange(0, 4);
-    await user.keyboard('{Control>}b{/Control}');
+    await user.keyboard('{Control>}a{/Control}{Control>}b{/Control}');
 
-    expect(box).toHaveValue('**back** soon');
+    expect(within(box).getByText('back soon').tagName).toBe('STRONG');
   });
 
   it('will not post nothing', () => {
