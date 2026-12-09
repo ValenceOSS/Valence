@@ -63,13 +63,12 @@ import { Server as ServerDuotoneIcon } from '@keyline-icons/react/duotone';
 import type { ShowCopy } from '@ValenceScreens/library/useShowCopies';
 import { useHeldWhileLeaving } from '@ValenceClient/shell/useHeldWhileLeaving';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { episodeOnTheWayOf } from '@ValenceClient/requests/episodeOnTheWayOf';
 import { useEpisodesOnTheWay } from '@ValenceClient/requests/useEpisodesOnTheWay';
-import { joinMediaRequest } from '@ValenceClient/requests/fetchMediaRequests';
+import { useJoinTheRequest } from '@ValenceClient/requests/useJoinTheRequest';
+import { hasEpisodesToAskFor } from '@ValenceClient/library/hasEpisodesToAskFor';
 import { mayJoinTheRequest } from '@ValenceClient/requests/mayJoinTheRequest';
 import { useMe } from '@ValenceClient/requests/useMe';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { MediaPreview } from '@ValenceScreens/components/MediaPreview/MediaPreview';
 import { scrollToTopOf } from '@ValenceScreens/navigation/scrollToTopOf';
@@ -172,7 +171,7 @@ const ShowDialog = ({
     onRequestMore === undefined ? null : (detail?.tmdbId ?? null),
   );
   const me = useMe();
-  const [isJoining, setIsJoining] = useState(false);
+  const { isJoining, join: joinTheRequest } = useJoinTheRequest();
   const mayJoin = requestStanding !== null && mayJoinTheRequest(requestStanding, me);
 
   const join = () => {
@@ -182,22 +181,12 @@ const ShowDialog = ({
       return;
     }
 
-    setIsJoining(true);
-    void joinMediaRequest(requestId)
-      .then((sent) => {
-        tellOutcome(
-          say('screens.showDialog.addedYouToTheRequestFor', { title: show.title }),
-          failureOfRefusal(sent.refusal) ??
-            (sent.value === null ? say('common.thatCouldNotBeRequested') : null),
-        );
-        void cache.invalidateQueries({ queryKey: requestsQueries.key });
-      })
-      .catch(() => {
-        tellOutcome('', say('common.thatCouldNotBeRequested'));
-      })
-      .finally(() => {
-        setIsJoining(false);
-      });
+    void joinTheRequest(requestId).then((failure) => {
+      tellOutcome(
+        say('screens.showDialog.addedYouToTheRequestFor', { title: show.title }),
+        failure,
+      );
+    });
   };
   const trailer = (detail?.extras ?? []).find((one) => one.extraKind === 'trailer') ?? null;
   const trailerKey = trailer === null ? (detail?.trailerKey ?? null) : null;
@@ -323,10 +312,7 @@ const ShowDialog = ({
   const shownEpisodes = inOrder.flatMap(({ episode }) => (episode === null ? [] : [episode]));
   const seasonShown = showing ?? null;
   const tmdbIdShown = detail?.tmdbId ?? null;
-  const isAnyUnasked = inOrder.some(
-    ({ at, episode, hasAired }) =>
-      episode === null && hasAired && episodeOnTheWayOf(onTheWay, seasonShown, at) === null,
-  );
+  const isAnyUnasked = hasEpisodesToAskFor(inOrder, onTheWay, seasonShown);
   const askForTheRest =
     onRequestMore === undefined || tmdbIdShown === null || !isAnyUnasked
       ? null

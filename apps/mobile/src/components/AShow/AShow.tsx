@@ -3,7 +3,9 @@ import {
   Download,
   ListVideo,
   MoreHorizontal,
+  Plus,
   Share,
+  UserPlus,
 } from '@keyline-icons/react-native';
 import {
   CircleCheck as CircleCheckFilled,
@@ -17,10 +19,14 @@ import { isWatchedThrough } from '@ValenceClient/library/isWatchedThrough';
 import { markWatchedInPlace } from '@ValenceClient/playback/markWatchedInPlace';
 import { startTransition, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Linking, StyleSheet, View } from 'react-native';
+import { Alert, Linking, StyleSheet, View } from 'react-native';
 import { describeAirDate } from '@ValenceCore/functions/describeAirDate';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { useEpisodesOnTheWay } from '@ValenceClient/requests/useEpisodesOnTheWay';
+import { useJoinTheRequest } from '@ValenceClient/requests/useJoinTheRequest';
+import { mayJoinTheRequest } from '@ValenceClient/requests/mayJoinTheRequest';
+import { useMe } from '@ValenceClient/requests/useMe';
+import { hasEpisodesToAskFor } from '@ValenceClient/library/hasEpisodesToAskFor';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { byMediaId } from '@ValenceClient/playback/watchProgress';
 import { resumeFor } from '@ValenceClient/playback/resumeFor';
@@ -153,7 +159,9 @@ const AShow = ({
   const mayShare = may('sharing.link');
   const kinds = useRequestableKinds();
   const mayAskForProgrammes = may('requests.ask') && kinds.has('series');
-  const { episodes: onTheWay } = useEpisodesOnTheWay(
+  const me = useMe();
+  const { isJoining, join } = useJoinTheRequest();
+  const { episodes: onTheWay, standing: requestStanding } = useEpisodesOnTheWay(
     onRequestMore === undefined || !mayAskForProgrammes ? null : (asking.data?.tmdbId ?? null),
   );
   const watching = useWatchingProfile();
@@ -552,6 +560,43 @@ const AShow = ({
                 </View>
               ) : null}
             </View>
+
+            {onRequestMore === undefined ||
+            tmdbId === null ||
+            !hasEpisodesToAskFor(laid.rows, onTheWay, laid.showing) ? null : (
+              <AWideButton
+                icon={Plus}
+                says={say('screens.showDialog.requestTheRest')}
+                label={say('screens.showDialog.requestTheRest')}
+                onPress={() => {
+                  onRequestMore(tmdbId);
+                }}
+              />
+            )}
+
+            {requestStanding === null ||
+            requestStanding.requestId === null ||
+            onTheWay.length === 0 ||
+            !mayJoinTheRequest(requestStanding, me) ? null : (
+              <AWideButton
+                icon={UserPlus}
+                says={say('common.iWantThisToo')}
+                label={say('common.iWantThisToo')}
+                onPress={() => {
+                  const { requestId } = requestStanding;
+
+                  if (requestId === null || isJoining) {
+                    return;
+                  }
+
+                  void join(requestId).then((failure) => {
+                    if (failure !== null) {
+                      Alert.alert(failure);
+                    }
+                  });
+                }}
+              />
+            )}
 
             {shown.length === 0 ? null : (
               <AWideButton
