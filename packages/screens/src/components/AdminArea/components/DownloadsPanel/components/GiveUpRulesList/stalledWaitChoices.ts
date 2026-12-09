@@ -7,7 +7,6 @@ const stalledWaitChoices = [
   { id: '12', label: say('screens.giveUpRulesList.stalledWaitChoices.twelveHours') },
   { id: '24', label: say('common.aDay') },
   { id: '72', label: say('common.threeDays') },
-  { id: 'never', label: say('common.never') },
 ];
 
 export { stalledWaitChoices };

@@ -34644,6 +34644,26 @@
     "context": "The label in the give up rules list (from `stalledWaitChoices`)."
   },
   {
+    "handler": "screens.giveUpRulesList.waitChoice.hours.one",
+    "text": "hour",
+    "context": "Written after the number in a custom wait before Valence gives up on a download, as in 1 hour. The number is typed in a field just before it."
+  },
+  {
+    "handler": "screens.giveUpRulesList.waitChoice.hours.other",
+    "text": "hours",
+    "context": "Written after the number in a custom wait before Valence gives up on a download, as in 36 hours. The number is typed in a field just before it."
+  },
+  {
+    "handler": "screens.giveUpRulesList.waitChoice.minutes.one",
+    "text": "minute",
+    "context": "Written after the number in a custom wait before Valence gives up on a download, as in 1 minute. The number is typed in a field just before it."
+  },
+  {
+    "handler": "screens.giveUpRulesList.waitChoice.minutes.other",
+    "text": "minutes",
+    "context": "Written after the number in a custom wait before Valence gives up on a download, as in 45 minutes. The number is typed in a field just before it."
+  },
+  {
     "handler": "screens.giveUpRulesList.waitRow.giveUpAfter",
     "text": "Адмовіцца праз",
     "context": "The name in the wait row in the give up rules list."

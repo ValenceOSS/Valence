@@ -13,7 +13,7 @@ const rulesOfClient = (defaults: GiveUpRules, own: ClientGiveUpRules | undefined
   metadataMinutes:
     own?.metadataMinutes === undefined ? defaults.metadataMinutes : own.metadataMinutes,
   stalledHours: own?.stalledHours === undefined ? defaults.stalledHours : own.stalledHours,
-  slowDays: own?.slowDays === undefined ? defaults.slowDays : own.slowDays,
+  slowHours: own?.slowHours === undefined ? defaults.slowHours : own.slowHours,
   refusesUnknownFiles:
     own?.refusesUnknownFiles === undefined ? defaults.refusesUnknownFiles : own.refusesUnknownFiles,
 });

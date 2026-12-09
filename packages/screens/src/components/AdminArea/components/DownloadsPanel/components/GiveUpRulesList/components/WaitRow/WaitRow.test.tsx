@@ -6,7 +6,6 @@ import { WaitRow } from './WaitRow';
 const CHOICES = [
   { id: '6', label: 'Six hours' },
   { id: '24', label: 'A day' },
-  { id: 'never', label: 'Never' },
 ];
 
 /**
@@ -22,6 +21,7 @@ const drawn = (value: number | null) => {
       choices={CHOICES}
       value={value}
       unit="hours"
+      most={720}
       onChange={onChange}
     />,
   );
@@ -30,22 +30,11 @@ const drawn = (value: number | null) => {
 };
 
 describe('WaitRow', () => {
-  it('shows the wait chosen', () => {
+  it('names the trouble and shows the wait chosen', () => {
     drawn(6);
 
+    expect(screen.getByText('No peers are sending it.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Stalled/ })).toHaveTextContent('Six hours');
-  });
-
-  it('shows never for a rule that never gives up', () => {
-    drawn(null);
-
-    expect(screen.getByRole('button', { name: /Stalled/ })).toHaveTextContent('Never');
-  });
-
-  it('says a wait none of the choices names in its own unit', () => {
-    drawn(5);
-
-    expect(screen.getByRole('button', { name: /Stalled/ })).toHaveTextContent('5 hours');
   });
 
   it('tells the wait chosen, and null for never', async () => {

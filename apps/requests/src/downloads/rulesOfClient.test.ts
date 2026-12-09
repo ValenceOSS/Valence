@@ -15,6 +15,6 @@ describe('rulesOfClient', () => {
   });
 
   it('keeps a wait the client set to never, rather than the default', () => {
-    expect(rulesOfClient(GIVE_UP_DEFAULTS, { slowDays: null }).slowDays).toBeNull();
+    expect(rulesOfClient(GIVE_UP_DEFAULTS, { slowHours: null }).slowHours).toBeNull();
   });
 });

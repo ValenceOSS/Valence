@@ -15,7 +15,7 @@ describe('createDatabaseGiveUpRuleStore', () => {
     const rules = {
       metadataMinutes: null,
       stalledHours: 24,
-      slowDays: 14,
+      slowHours: 336,
       refusesUnknownFiles: false,
     };
 

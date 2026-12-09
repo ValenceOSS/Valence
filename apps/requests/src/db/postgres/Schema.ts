@@ -90,7 +90,7 @@ const giveUpRules = requestsSchema.table('give_up_rules', {
   id: integer('id').primaryKey().default(1),
   metadataMinutes: integer('metadata_minutes'),
   stalledHours: integer('stalled_hours'),
-  slowDays: integer('slow_days'),
+  slowHours: integer('slow_hours'),
   refusesUnknownFiles: boolean('refuses_unknown_files').notNull().default(true),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });

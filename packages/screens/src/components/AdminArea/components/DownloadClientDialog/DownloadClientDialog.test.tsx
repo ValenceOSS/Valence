@@ -490,7 +490,7 @@ describe('DownloadClientDialog', () => {
 
     await waitFor(() => {
       expect(addDownloadClient).toHaveBeenCalledWith(
-        expect.objectContaining({ giveUpRules: { slowDays: null } }),
+        expect.objectContaining({ giveUpRules: { slowHours: null } }),
       );
     });
   });

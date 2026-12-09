@@ -207,8 +207,6 @@ const FEEDS_EVERY_MS = 15 * 60 * 1000;
 
 const HOUR_MS = 60 * MINUTE_MS;
 
-const DAY_MS = 24 * HOUR_MS;
-
 const SETTLES_FOR_MS = 15 * 60 * 1000;
 
 const NUDGE_AFTER_MS = 1000;
@@ -1236,7 +1234,7 @@ const createRequestWorker = ({
         metadataForMs: within(rules.metadataMinutes, MINUTE_MS),
         stalledForMs: within(rules.stalledHours, HOUR_MS),
         settlesForMs,
-        wouldTakeLongerThanMs: within(rules.slowDays, DAY_MS),
+        wouldTakeLongerThanMs: within(rules.slowHours, HOUR_MS),
       });
 
       if (!judged.isDoomed) {

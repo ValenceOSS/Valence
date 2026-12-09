@@ -29,7 +29,7 @@ describe('fetchGiveUpRules', () => {
 
 describe('changeGiveUpRules', () => {
   it('sends the rules whole, and reads them back as kept', async () => {
-    const rules = { ...GIVE_UP_DEFAULTS, slowDays: null };
+    const rules = { ...GIVE_UP_DEFAULTS, slowHours: null };
     const fetchMock = answering(rules);
 
     expect((await changeGiveUpRules(rules)).value).toEqual(rules);

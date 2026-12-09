@@ -8,11 +8,11 @@ import type { GiveUpRules } from '@ValenceContracts/schemas/GiveUpRules';
 const TORRENT_RULES = [
   'metadataMinutes',
   'stalledHours',
-  'slowDays',
+  'slowHours',
   'refusesUnknownFiles',
 ] as const;
 
-const OTHER_RULES = ['slowDays'] as const;
+const OTHER_RULES = ['slowHours'] as const;
 
 /**
  * The rules a client's downloads can be given up by. Only a torrent waits for its metadata, stalls
