@@ -252,5 +252,4 @@ describe('createAudiobookDiscovery', () => {
 
     expect(shelf?.books.map((book) => book.key)).toEqual(['ol:5']);
   });
-
 });
