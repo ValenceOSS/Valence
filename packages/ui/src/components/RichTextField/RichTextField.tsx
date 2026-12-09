@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useId } from 'react';
+import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import {
   Bold as BoldIcon,
@@ -20,11 +20,16 @@ import { FIELD_SURFACE } from '@ValenceUI/tokens/FIELD_SURFACE';
 import { FIELD_TEXT } from '@ValenceUI/tokens/FIELD_TEXT';
 import type { IconGlyph } from '@ValenceUI/Icon.types';
 import { say } from '@ValenceI18n/say';
+import { HeightGrip } from './components/HeightGrip/HeightGrip';
 import { LinkPanel } from './components/LinkPanel/LinkPanel';
 import { fromEditorDocument } from './fromEditorDocument';
 import { messageExtensions } from './messageExtensions';
 import { toEditorContent } from './toEditorContent';
 import type { RichTextFieldProps } from './RichTextField.types';
+
+const MIN_HEIGHT = 128;
+
+const MAX_HEIGHT = 640;
 
 type Tool = {
   name:
@@ -122,7 +127,8 @@ const TOOLS: readonly Tool[] = [
  * hidden until shown — makes quotes and bulleted lists, and links words to a web page, each button
  * lit while the cursor sits in what it makes; the usual keys and a chat app's typed marks, such as
  * `**` around a word, do the same. It counts the message as it will be sent and takes no more than
- * its limit. Its box can be dragged taller or shorter from its corner, as a text box can.
+ * its limit. Its box grows with what is written until the grip in its corner is dragged, and from
+ * then on stays as tall as it was left, scrolling what does not fit.
  *
  * @param label - The field's name, shown above it.
  * @param value - The message, written in marks.
@@ -146,6 +152,8 @@ const RichTextField = ({
   const fieldId = useId();
   const labelId = `${fieldId}-label`;
   const noteId = `${fieldId}-note`;
+  const frame = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number | null>(null);
 
   const editor = useEditor({
     extensions: messageExtensions(limit),
@@ -207,9 +215,11 @@ const RichTextField = ({
         {label}
       </span>
       <div
+        ref={frame}
+        {...(height === null ? {} : { style: { height } })}
         className={cn(
           FIELD_SURFACE,
-          'flex min-h-32 resize-y flex-col overflow-hidden',
+          'relative flex min-h-32 flex-col overflow-hidden',
           'transition-[border-color,box-shadow] duration-[var(--duration-instant)] ease-[var(--ease-out)] motion-reduce:transition-none',
           disabled
             ? 'cursor-not-allowed bg-transparent opacity-70 shadow-none'
@@ -283,6 +293,15 @@ const RichTextField = ({
             </span>
           ) : null}
         </div>
+        <HeightGrip
+          label={say('screens.pageReader.height')}
+          height={height}
+          measure={() => frame.current?.getBoundingClientRect().height ?? MIN_HEIGHT}
+          min={MIN_HEIGHT}
+          max={MAX_HEIGHT}
+          onHeightChange={setHeight}
+          disabled={disabled}
+        />
       </div>
       <div className="flex items-start justify-between gap-3 text-xs text-text-muted">
         <span id={noteId}>{description}</span>

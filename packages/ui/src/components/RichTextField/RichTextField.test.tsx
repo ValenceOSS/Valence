@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { RichTextField } from './RichTextField';
@@ -127,12 +127,15 @@ describe('RichTextField', () => {
     expect(screen.getByRole('status', { name: 'Written' })).toHaveTextContent('**Films**');
   });
 
-  it('lets its box be dragged taller or shorter, as a text box can', () => {
+  it('keeps the box as tall as its grip leaves it', () => {
     render(<Harness />);
 
-    expect(screen.getByRole('textbox', { name: 'Message' }).closest('.resize-y')).toContainElement(
-      screen.getByRole('toolbar', { name: 'Formatting' }),
-    );
+    const grip = screen.getByRole('separator', { name: 'Height' });
+
+    fireEvent.pointerDown(grip, { pointerId: 1, clientY: 0 });
+    fireEvent.pointerMove(grip, { pointerId: 1, clientY: 300 });
+
+    expect(grip.parentElement).toHaveStyle({ height: '300px' });
   });
 
   it('counts the message as it will be sent', () => {
