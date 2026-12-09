@@ -20,14 +20,13 @@ const NEVER = 'never';
  * stands for no wait of this one's own.
  *
  * @param label - The rule, read out.
- * @param choices - The waits on offer, without never.
- * @param value - The wait now, null for never, or nothing where the lead choice stands.
- * @param unit - What the wait is counted in.
- * @param most - The longest wait the rule allows.
+ * @param choices - The waits on offer, each by its minutes, without never.
+ * @param value - The wait now, in minutes, null for never, or nothing where the lead choice stands.
+ * @param most - The longest wait the rule allows, in minutes.
  * @param lead - A choice to put first, which stands for no wait of this one's own.
  * @param onChange - Told the wait chosen, null for never, or nothing for the lead choice.
  */
-const WaitChoice = ({ label, choices, value, unit, most, lead, onChange }: WaitChoiceProps) => {
+const WaitChoice = ({ label, choices, value, most, lead, onChange }: WaitChoiceProps) => {
   const [isTyping, setIsTyping] = useState(false);
   const isOwn = typeof value === 'number' && !choices.some((choice) => choice.id === String(value));
   const isCustom = isTyping || isOwn;
@@ -66,7 +65,6 @@ const WaitChoice = ({ label, choices, value, unit, most, lead, onChange }: WaitC
           key={String(value)}
           label={label}
           value={typeof value === 'number' ? value : null}
-          unit={unit}
           most={most}
           hasFocusOnMount={isTyping}
           onCommit={(wait) => {
@@ -95,7 +93,7 @@ const WaitChoice = ({ label, choices, value, unit, most, lead, onChange }: WaitC
         trigger={
           <>
             <span className="truncate">
-              {value === undefined ? (lead?.label ?? '') : nameOfWait(value, unit, choices)}
+              {value === undefined ? (lead?.label ?? '') : nameOfWait(value, choices)}
             </span>
             <Icon of={ChevronsUpDownIcon} size={15} tone="muted" className="shrink-0" />
           </>

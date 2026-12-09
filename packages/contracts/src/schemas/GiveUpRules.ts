@@ -2,14 +2,14 @@ import { z } from 'zod';
 
 const GIVE_UP_MOST = {
   metadataMinutes: 10_080,
-  stalledHours: 720,
-  slowHours: 2160,
+  stalledMinutes: 43_200,
+  slowMinutes: 129_600,
 } as const;
 
 const GiveUpRulesSchema = z.object({
   metadataMinutes: z.number().int().min(1).max(GIVE_UP_MOST.metadataMinutes).nullable(),
-  stalledHours: z.number().int().min(1).max(GIVE_UP_MOST.stalledHours).nullable(),
-  slowHours: z.number().int().min(1).max(GIVE_UP_MOST.slowHours).nullable(),
+  stalledMinutes: z.number().int().min(1).max(GIVE_UP_MOST.stalledMinutes).nullable(),
+  slowMinutes: z.number().int().min(1).max(GIVE_UP_MOST.slowMinutes).nullable(),
   refusesUnknownFiles: z.boolean(),
 });
 
@@ -21,8 +21,8 @@ type ClientGiveUpRules = z.infer<typeof ClientGiveUpRulesSchema>;
 
 const GIVE_UP_DEFAULTS: GiveUpRules = {
   metadataMinutes: 60,
-  stalledHours: 6,
-  slowHours: 168,
+  stalledMinutes: 360,
+  slowMinutes: 10_080,
   refusesUnknownFiles: true,
 };
 

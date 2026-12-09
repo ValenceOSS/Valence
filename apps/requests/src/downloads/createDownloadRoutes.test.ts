@@ -354,11 +354,11 @@ describe('createDownloadRoutes', () => {
 
     it('keeps changed rules, and refuses what is not rules', async () => {
       const { ask, rules } = theRoutes();
-      const next = { ...GIVE_UP_DEFAULTS, stalledHours: null };
+      const next = { ...GIVE_UP_DEFAULTS, stalledMinutes: null };
 
       expect(await (await ask('/give-up-rules', 'PUT', next)).json()).toEqual(next);
       expect(rules.write).toHaveBeenCalledWith(next);
-      expect((await ask('/give-up-rules', 'PUT', { stalledHours: 'soon' })).status).toBe(400);
+      expect((await ask('/give-up-rules', 'PUT', { stalledMinutes: 'soon' })).status).toBe(400);
     });
   });
 });

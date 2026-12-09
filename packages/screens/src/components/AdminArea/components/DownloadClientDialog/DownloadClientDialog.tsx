@@ -69,22 +69,19 @@ const WAIT_RULES = {
     title: say('screens.downloadsPanel.giveUpRulesList.missingMetadata'),
     description: say('screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat'),
     choices: metadataWaitChoices,
-    unit: 'minutes',
     most: GIVE_UP_MOST.metadataMinutes,
   },
-  stalledHours: {
+  stalledMinutes: {
     title: say('common.stalled'),
     description: say('screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending'),
     choices: stalledWaitChoices,
-    unit: 'hours',
-    most: GIVE_UP_MOST.stalledHours,
+    most: GIVE_UP_MOST.stalledMinutes,
   },
-  slowHours: {
+  slowMinutes: {
     title: say('screens.downloadsPanel.giveUpRulesList.tooSlow'),
     description: say('screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged'),
     choices: slowWaitChoices,
-    unit: 'hours',
-    most: GIVE_UP_MOST.slowHours,
+    most: GIVE_UP_MOST.slowMinutes,
   },
 } as const;
 
@@ -376,7 +373,6 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
           label={shown.title}
           choices={shown.choices}
           value={values.giveUpRules[rule]}
-          unit={shown.unit}
           most={shown.most}
           lead={{
             id: FOLLOWS_THE_DEFAULT,
@@ -384,7 +380,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
               defaults === null
                 ? say('common.default')
                 : say('screens.adminArea.downloadClientDialog.defaultValue', {
-                    value: nameOfWait(defaults[rule], shown.unit, shown.choices),
+                    value: nameOfWait(defaults[rule], shown.choices),
                   }),
           }}
           onChange={(next) => {
@@ -729,7 +725,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                     <>
                       <p className="text-sm text-text-muted">
                         {say('screens.adminArea.downloadClientDialog.eachRuleFollowsTheRulesPage')}
-                        {applying.includes('stalledHours')
+                        {applying.includes('stalledMinutes')
                           ? ''
                           : ` ${say('screens.adminArea.downloadClientDialog.onlyATorrentCanStall')}`}
                       </p>

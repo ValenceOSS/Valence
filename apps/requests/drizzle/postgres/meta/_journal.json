@@ -384,7 +384,7 @@
       "idx": 54,
       "version": "7",
       "when": 1796823487857,
-      "tag": "0054_too_slow_is_counted_in_hours",
+      "tag": "0054_waits_are_counted_in_minutes",
       "breakpoints": true
     }
   ]

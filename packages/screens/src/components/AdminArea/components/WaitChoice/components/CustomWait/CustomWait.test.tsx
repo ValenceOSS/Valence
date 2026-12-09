@@ -4,9 +4,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { CustomWait } from './CustomWait';
 
 /**
- * Draws the field holding the wait given.
+ * Draws the field holding the wait given, in minutes.
  */
-const drawn = (value: number | null, unit: 'minutes' | 'hours' = 'hours', hasFocus = false) => {
+const drawn = (value: number | null, hasFocus = false) => {
   const onCommit = vi.fn();
 
   render(
@@ -14,8 +14,7 @@ const drawn = (value: number | null, unit: 'minutes' | 'hours' = 'hours', hasFoc
       <CustomWait
         label="Too slow"
         value={value}
-        unit={unit}
-        most={2160}
+        most={129_600}
         hasFocusOnMount={hasFocus}
         onCommit={onCommit}
       />
@@ -23,26 +22,53 @@ const drawn = (value: number | null, unit: 'minutes' | 'hours' = 'hours', hasFoc
     </>,
   );
 
-  return { onCommit, field: screen.getByRole('textbox', { name: 'Too slow' }) };
+  return {
+    onCommit,
+    field: screen.getByRole('textbox', { name: 'Too slow' }),
+    unit: () => screen.getByRole('button', { name: /Unit/ }),
+  };
 };
 
 describe('CustomWait', () => {
-  it('keeps a whole number in range once Enter is pressed, or the field is left', async () => {
+  it('keeps a whole number of hours, in minutes, once Enter is pressed or the field is left', async () => {
     const actor = userEvent.setup();
     const { onCommit, field } = drawn(null);
 
     await actor.type(field, '36{Enter}');
 
-    expect(onCommit).toHaveBeenLastCalledWith(36);
+    expect(onCommit).toHaveBeenLastCalledWith(2160);
 
     await actor.clear(field);
     await actor.type(field, '48');
     await actor.click(screen.getByText('Elsewhere'));
 
-    expect(onCommit).toHaveBeenLastCalledWith(48);
+    expect(onCommit).toHaveBeenLastCalledWith(2880);
   });
 
-  it('keeps nothing that is not a whole number from one to the most, and says why', async () => {
+  it('keeps the number in the unit chosen, as soon as it is chosen', async () => {
+    const actor = userEvent.setup();
+    const { onCommit, field, unit } = drawn(null);
+
+    await actor.type(field, '30');
+    await actor.click(unit());
+    await actor.click(await screen.findByRole('menuitemradio', { name: 'Minutes' }));
+
+    expect(onCommit).toHaveBeenLastCalledWith(30);
+
+    await actor.click(unit());
+    await actor.click(await screen.findByRole('menuitemradio', { name: 'Days' }));
+
+    expect(onCommit).toHaveBeenLastCalledWith(43_200);
+  });
+
+  it('starts in the largest unit the wait is a whole number of', () => {
+    const { field, unit } = drawn(2880);
+
+    expect(field).toHaveValue('2');
+    expect(unit()).toHaveTextContent('days');
+  });
+
+  it('keeps nothing that is not a whole number from one to the most, and says why in its unit', async () => {
     const actor = userEvent.setup();
     const { onCommit, field } = drawn(null);
 
@@ -57,7 +83,7 @@ describe('CustomWait', () => {
 
   it('keeps nothing where the wait is what it already was', async () => {
     const actor = userEvent.setup();
-    const { onCommit, field } = drawn(36);
+    const { onCommit, field } = drawn(2160);
 
     await actor.type(field, '{Enter}');
 
@@ -66,23 +92,17 @@ describe('CustomWait', () => {
 
   it('names its unit as the number typed needs', async () => {
     const actor = userEvent.setup();
-    const { field } = drawn(1);
+    const { field, unit } = drawn(60);
 
-    expect(screen.getByText('hour')).toBeInTheDocument();
+    expect(unit()).toHaveTextContent('hour');
 
     await actor.type(field, '0');
 
-    expect(screen.getByText('hours')).toBeInTheDocument();
-  });
-
-  it('counts in minutes for a rule that does', () => {
-    drawn(45, 'minutes');
-
-    expect(screen.getByText('minutes')).toBeInTheDocument();
+    expect(unit()).toHaveTextContent('hours');
   });
 
   it('takes the focus as it appears only where asked', () => {
-    expect(drawn(null, 'hours', true).field).toHaveFocus();
+    expect(drawn(null, true).field).toHaveFocus();
   });
 
   it('sets a display name so devtools can identify it', () => {

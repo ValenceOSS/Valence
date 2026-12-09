@@ -26,8 +26,8 @@ const createDatabaseGiveUpRuleStore = (db: RequestsDatabase): GiveUpRuleStore =>
       ? GIVE_UP_DEFAULTS
       : {
           metadataMinutes: row.metadataMinutes,
-          stalledHours: row.stalledHours,
-          slowHours: row.slowHours,
+          stalledMinutes: row.stalledMinutes,
+          slowMinutes: row.slowMinutes,
           refusesUnknownFiles: row.refusesUnknownFiles,
         };
   },

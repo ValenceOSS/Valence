@@ -4,8 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { WaitChoice } from './WaitChoice';
 
 const CHOICES = [
-  { id: '6', label: 'Six hours' },
-  { id: '24', label: 'A day' },
+  { id: '360', label: 'Six hours' },
+  { id: '1440', label: 'A day' },
 ];
 
 /**
@@ -19,8 +19,7 @@ const drawn = (value: number | null | undefined, withLead = false) => {
       label="Too slow"
       choices={CHOICES}
       value={value}
-      unit="hours"
-      most={2160}
+      most={129_600}
       {...(withLead ? { lead: { id: 'default', label: 'Default (a week)' } } : {})}
       onChange={onChange}
     />,
@@ -35,8 +34,7 @@ const drawn = (value: number | null | undefined, withLead = false) => {
           label="Too slow"
           choices={CHOICES}
           value={next}
-          unit="hours"
-          most={2160}
+          most={129_600}
           onChange={onChange}
         />,
       );
@@ -46,7 +44,7 @@ const drawn = (value: number | null | undefined, withLead = false) => {
 
 describe('WaitChoice', () => {
   it('says the wait in words, or never', () => {
-    expect(drawn(6).menu()).toHaveTextContent('Six hours');
+    expect(drawn(360).menu()).toHaveTextContent('Six hours');
   });
 
   it('says never for a rule that never gives up, with no field to type in', () => {
@@ -55,7 +53,7 @@ describe('WaitChoice', () => {
   });
 
   it('shows a wait none of the choices names in a field, with the menu still beside it', () => {
-    drawn(36);
+    drawn(2160);
 
     expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('36');
     expect(screen.getByRole('button', { name: /Too slow/ })).toBeInTheDocument();
@@ -63,12 +61,12 @@ describe('WaitChoice', () => {
 
   it('tells the wait chosen, and null for never', async () => {
     const actor = userEvent.setup();
-    const { onChange, menu } = drawn(6);
+    const { onChange, menu } = drawn(360);
 
     await actor.click(menu());
     await actor.click(await screen.findByRole('menuitemradio', { name: /A day/ }));
 
-    expect(onChange).toHaveBeenLastCalledWith(24);
+    expect(onChange).toHaveBeenLastCalledWith(1440);
 
     await actor.click(menu());
     await actor.click(await screen.findByRole('menuitemradio', { name: /Never/ }));
@@ -78,7 +76,7 @@ describe('WaitChoice', () => {
 
   it('turns into a field once Custom is chosen, and keeps what is typed there', async () => {
     const actor = userEvent.setup();
-    const { onChange, menu } = drawn(6);
+    const { onChange, menu } = drawn(360);
 
     await actor.click(menu());
     await actor.click(await screen.findByRole('menuitemradio', { name: /Custom/ }));
@@ -93,19 +91,19 @@ describe('WaitChoice', () => {
     await actor.clear(field);
     await actor.type(field, '36{Enter}');
 
-    expect(onChange).toHaveBeenLastCalledWith(36);
+    expect(onChange).toHaveBeenLastCalledWith(2160);
   });
 
   it('goes back to one of the waits on offer from the menu beside the field', async () => {
     const actor = userEvent.setup();
-    const { onChange, menu, showing } = drawn(36);
+    const { onChange, menu, showing } = drawn(2160);
 
     await actor.click(menu());
     await actor.click(await screen.findByRole('menuitemradio', { name: /Six hours/ }));
 
-    expect(onChange).toHaveBeenLastCalledWith(6);
+    expect(onChange).toHaveBeenLastCalledWith(360);
 
-    showing(6);
+    showing(360);
 
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
     expect(menu()).toHaveTextContent('Six hours');
@@ -113,13 +111,13 @@ describe('WaitChoice', () => {
 
   it('shows the wait in force in the field whenever it changes', async () => {
     const actor = userEvent.setup();
-    const { showing } = drawn(36);
+    const { showing } = drawn(2160);
 
     await actor.clear(screen.getByRole('textbox', { name: 'Too slow' }));
     await actor.keyboard('40');
-    showing(48);
+    showing(2880);
 
-    expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('48');
+    expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('2');
   });
 
   it('puts a lead choice first, standing for no wait of its own', async () => {
@@ -133,7 +131,7 @@ describe('WaitChoice', () => {
     await actor.click(menu());
     await actor.click(await screen.findByRole('menuitemradio', { name: /Default/ }));
 
-    expect(onChange.mock.calls).toEqual([[6], [undefined]]);
+    expect(onChange.mock.calls).toEqual([[360], [undefined]]);
   });
 
   it('sets a display name so devtools can identify it', () => {

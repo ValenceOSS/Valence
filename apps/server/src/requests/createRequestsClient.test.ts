@@ -701,7 +701,7 @@ describe('createRequestsClient with download clients', () => {
     fetch.mock.calls.map(([url, init]) => `${init.method ?? 'GET'} ${url}`);
 
   it('reads and changes when a download is given up on', async () => {
-    const rules = { ...GIVE_UP_DEFAULTS, stalledHours: null };
+    const rules = { ...GIVE_UP_DEFAULTS, stalledMinutes: null };
     const { client, fetch } = aClient(200, rules);
 
     expect(await client.readGiveUpRules()).toEqual({ kind: 'answered', value: rules });

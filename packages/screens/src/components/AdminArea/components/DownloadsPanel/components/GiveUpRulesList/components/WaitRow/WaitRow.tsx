@@ -10,18 +10,16 @@ import type { WaitRowProps } from './WaitRow.types';
  * @param title - What the trouble is.
  * @param description - What it looks like.
  * @param choices - The waits on offer, without never.
- * @param value - The wait now, or null for never.
- * @param unit - What the wait is counted in.
- * @param most - The longest wait the rule allows.
+ * @param value - The wait now, in minutes, or null for never.
+ * @param most - The longest wait the rule allows, in minutes.
  * @param onChange - Told the wait chosen, or null for never.
  */
-const WaitRow = ({ title, description, choices, value, unit, most, onChange }: WaitRowProps) => (
+const WaitRow = ({ title, description, choices, value, most, onChange }: WaitRowProps) => (
   <SettingRow title={title} description={description}>
     <WaitChoice
       label={title}
       choices={choices}
       value={value}
-      unit={unit}
       most={most}
       onChange={(next) => {
         if (next !== undefined) {

@@ -223,7 +223,7 @@
       "idx": 31,
       "version": "5",
       "when": 1796823488389,
-      "tag": "0031_too_slow_is_counted_in_hours",
+      "tag": "0031_waits_are_counted_in_minutes",
       "breakpoints": true
     }
   ]

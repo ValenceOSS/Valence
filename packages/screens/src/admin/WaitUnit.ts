@@ -1,3 +1,3 @@
-type WaitUnit = 'minutes' | 'hours';
+type WaitUnit = 'minutes' | 'hours' | 'days';
 
 export type { WaitUnit };

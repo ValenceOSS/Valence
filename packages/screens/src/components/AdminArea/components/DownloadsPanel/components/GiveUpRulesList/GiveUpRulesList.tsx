@@ -108,7 +108,6 @@ const GiveUpRulesList = () => {
           description={say('screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat')}
           choices={metadataWaitChoices}
           value={kept.metadataMinutes}
-          unit="minutes"
           most={GIVE_UP_MOST.metadataMinutes}
           onChange={(metadataMinutes) => {
             change(
@@ -122,11 +121,10 @@ const GiveUpRulesList = () => {
           title={say('common.stalled')}
           description={say('screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending')}
           choices={stalledWaitChoices}
-          value={kept.stalledHours}
-          unit="hours"
-          most={GIVE_UP_MOST.stalledHours}
-          onChange={(stalledHours) => {
-            change({ stalledHours }, say('common.stalled'));
+          value={kept.stalledMinutes}
+          most={GIVE_UP_MOST.stalledMinutes}
+          onChange={(stalledMinutes) => {
+            change({ stalledMinutes }, say('common.stalled'));
           }}
         />
 
@@ -134,11 +132,10 @@ const GiveUpRulesList = () => {
           title={say('screens.downloadsPanel.giveUpRulesList.tooSlow')}
           description={say('screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged')}
           choices={slowWaitChoices}
-          value={kept.slowHours}
-          unit="hours"
-          most={GIVE_UP_MOST.slowHours}
-          onChange={(slowHours) => {
-            change({ slowHours }, say('screens.downloadsPanel.giveUpRulesList.tooSlow'));
+          value={kept.slowMinutes}
+          most={GIVE_UP_MOST.slowMinutes}
+          onChange={(slowMinutes) => {
+            change({ slowMinutes }, say('screens.downloadsPanel.giveUpRulesList.tooSlow'));
           }}
         />
 

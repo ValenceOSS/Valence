@@ -12,8 +12,8 @@ import type { ClientGiveUpRules, GiveUpRules } from '@ValenceContracts/schemas/G
 const rulesOfClient = (defaults: GiveUpRules, own: ClientGiveUpRules | undefined): GiveUpRules => ({
   metadataMinutes:
     own?.metadataMinutes === undefined ? defaults.metadataMinutes : own.metadataMinutes,
-  stalledHours: own?.stalledHours === undefined ? defaults.stalledHours : own.stalledHours,
-  slowHours: own?.slowHours === undefined ? defaults.slowHours : own.slowHours,
+  stalledMinutes: own?.stalledMinutes === undefined ? defaults.stalledMinutes : own.stalledMinutes,
+  slowMinutes: own?.slowMinutes === undefined ? defaults.slowMinutes : own.slowMinutes,
   refusesUnknownFiles:
     own?.refusesUnknownFiles === undefined ? defaults.refusesUnknownFiles : own.refusesUnknownFiles,
 });

@@ -14,8 +14,8 @@ describe('createDatabaseGiveUpRuleStore', () => {
     const store = createDatabaseGiveUpRuleStore(await aScratchDatabase());
     const rules = {
       metadataMinutes: null,
-      stalledHours: 24,
-      slowHours: 336,
+      stalledMinutes: 24,
+      slowMinutes: 336,
       refusesUnknownFiles: false,
     };
 
@@ -26,9 +26,9 @@ describe('createDatabaseGiveUpRuleStore', () => {
   it('writes over the rules rather than keeping a second set', async () => {
     const store = createDatabaseGiveUpRuleStore(await aScratchDatabase());
 
-    await store.write({ ...GIVE_UP_DEFAULTS, stalledHours: 1 });
-    await store.write({ ...GIVE_UP_DEFAULTS, stalledHours: 3 });
+    await store.write({ ...GIVE_UP_DEFAULTS, stalledMinutes: 1 });
+    await store.write({ ...GIVE_UP_DEFAULTS, stalledMinutes: 3 });
 
-    expect((await store.read()).stalledHours).toBe(3);
+    expect((await store.read()).stalledMinutes).toBe(3);
   });
 });

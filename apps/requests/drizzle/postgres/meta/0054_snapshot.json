@@ -431,14 +431,14 @@
           "primaryKey": false,
           "notNull": false
         },
-        "stalled_hours": {
-          "name": "stalled_hours",
+        "stalled_minutes": {
+          "name": "stalled_minutes",
           "type": "integer",
           "primaryKey": false,
           "notNull": false
         },
-        "slow_hours": {
-          "name": "slow_hours",
+        "slow_minutes": {
+          "name": "slow_minutes",
           "type": "integer",
           "primaryKey": false,
           "notNull": false
