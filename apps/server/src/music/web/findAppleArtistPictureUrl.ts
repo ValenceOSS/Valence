@@ -13,16 +13,25 @@ const PICTURE_EDGE = 1200;
  *
  * @param web - The way out to the web.
  * @param name - The artist.
+ * @param appleArtistId - Their Apple Music id, where it is known already, which goes straight to
+ *   their page rather than finding them by name first.
  * @returns Where their photograph is, or nothing where none was found.
  */
-const findAppleArtistPictureUrl = async (web: MusicWeb, name: string): Promise<string | null> => {
-  const artist = await findAppleArtist(web, name);
+const findAppleArtistPictureUrl = async (
+  web: MusicWeb,
+  name: string,
+  appleArtistId: string | null = null,
+): Promise<string | null> => {
+  const link =
+    appleArtistId === null
+      ? ((await findAppleArtist(web, name))?.link ?? null)
+      : `https://music.apple.com/us/artist/${encodeURIComponent(appleArtistId)}`;
 
-  if (artist?.link === null || artist?.link === undefined) {
+  if (link === null) {
     return null;
   }
 
-  const page = await web.text(artist.link);
+  const page = await web.text(link);
   const shared =
     page === null
       ? null

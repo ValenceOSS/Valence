@@ -20,7 +20,11 @@ const albumHitOf = (group: MusicBrainzReleaseGroup): MusicCatalogueHit => ({
   disambiguation: group.disambiguation === '' ? null : group.disambiguation,
   type: releaseTypeOf(group['primary-type'], group['secondary-types']),
   year: yearOfDate(group['first-release-date']),
-  coverUrl: releaseGroupCoverUrl(group.id, { title: group.title, artist: creditedArtistOf(group) }),
+  coverUrl: releaseGroupCoverUrl(group.id, {
+    title: group.title,
+    artist: creditedArtistOf(group),
+    type: releaseTypeOf(group['primary-type'], group['secondary-types']),
+  }),
 });
 
 export { albumHitOf };

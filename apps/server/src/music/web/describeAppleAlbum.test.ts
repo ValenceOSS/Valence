@@ -81,3 +81,83 @@ describe('describeAppleAlbum', () => {
     ).toBeNull();
   });
 });
+
+describe('describeAppleAlbum by barcode', () => {
+  it('finds the album by its barcodes and reads its songs from the same lookup', async () => {
+    const web = aWebThatAnswers(
+      {
+        'upc=4050538279': {
+          results: [
+            {
+              wrapperType: 'collection',
+              collectionId: 11,
+              collectionName: 'Short n’ Sweet',
+              collectionViewUrl: null,
+              artworkUrl100: null,
+              primaryGenreName: 'Pop',
+              copyright: null,
+              trackCount: 1,
+            },
+            {
+              wrapperType: 'track',
+              kind: 'song',
+              collectionId: 11,
+              discNumber: 1,
+              trackNumber: 1,
+              trackName: 'Taste',
+              trackTimeMillis: 157_280,
+            },
+            {
+              wrapperType: 'track',
+              kind: 'song',
+              collectionId: 11,
+              discNumber: 1,
+              trackNumber: 1,
+              trackName: 'Taste',
+              trackTimeMillis: 157_280,
+            },
+            {
+              wrapperType: 'track',
+              kind: 'song',
+              collectionId: 12,
+              discNumber: 1,
+              trackNumber: 1,
+              trackName: 'From another edition',
+              trackTimeMillis: 1000,
+            },
+          ],
+        },
+      },
+      {},
+    );
+
+    expect(
+      await describeAppleAlbum(web, {
+        title: 'Short n’ Sweet',
+        artistName: 'Sabrina Carpenter',
+        barcodes: ['4050538279'],
+      }),
+    ).toMatchObject({ genre: 'Pop', tracks: [{ number: 1, title: 'Taste', seconds: 157 }] });
+    expect(
+      (
+        await describeAppleAlbum(web, {
+          title: 'Short n’ Sweet',
+          artistName: 'Sabrina Carpenter',
+          barcodes: ['4050538279'],
+        })
+      )?.tracks,
+    ).toHaveLength(1);
+  });
+
+  it('finds the album by its name where no edition was found by barcode', async () => {
+    const web = aWebThatAnswers(ALBUM, { 'music.apple.com/us/album/short-n-sweet': PAGE });
+
+    expect(
+      await describeAppleAlbum(web, {
+        title: 'Short n’ Sweet',
+        artistName: 'Sabrina Carpenter',
+        barcodes: ['4050538279'],
+      }),
+    ).toMatchObject({ genre: 'Pop' });
+  });
+});

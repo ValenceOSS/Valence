@@ -3,12 +3,13 @@ import { APPLE_ID_PREFIX } from '@ValenceServer/requests/apple/APPLE_ID_PREFIX';
 import { DEEZER_ID_PREFIX } from '@ValenceServer/requests/catalogue/DEEZER_ID_PREFIX';
 import type { AlbumFacts, CatalogueTitleDetail } from '@ValenceContracts/schemas/CatalogueTitle';
 import type {
+  ReleaseType,
   MediaRequestKind,
   MusicRequestKind,
   RequestCatalogue,
 } from '@ValenceContracts/schemas/MediaRequest';
 import type { OpenLibraryDescription } from '@ValenceServer/requests/openLibrary/describeOpenLibraryBook';
-import type { AppleAlbumDetail } from '@ValenceServer/music/web/describeAppleAlbum';
+import type { AppleAlbumDetail } from '@ValenceServer/music/web/AppleAlbumDetailSchema';
 import type { CatalogueDescription } from '@ValenceServer/library/MetadataProvider';
 
 type UnstoodDetail = Omit<CatalogueTitleDetail, 'standing' | 'episodesOnTheWay'>;
@@ -25,6 +26,8 @@ type DescriptionSources = {
   describeAppleAlbum: (album: {
     title: string;
     artistName: string;
+    releaseGroupId: string;
+    type: ReleaseType | null;
   }) => Promise<AppleAlbumDetail | null>;
   readLogo?: (tmdbId: string, kind: 'tv' | 'movie') => Promise<string | null>;
   readAlbumFacts?: (musicBrainzId: string) => Promise<AlbumFacts | null>;
@@ -160,15 +163,24 @@ const describeCatalogueTitle = async (
   }
 
   const musicBrainzId = await musicBrainzIdOf(sources, kind, id);
-  const found = musicBrainzId === null ? null : await sources.describeMusic(musicBrainzId, kind);
+  const [found, facts] =
+    musicBrainzId === null
+      ? [null, null]
+      : await Promise.all([
+          sources.describeMusic(musicBrainzId, kind),
+          kind === 'album'
+            ? (sources.readAlbumFacts?.(musicBrainzId).catch(() => null) ?? null)
+            : null,
+        ]);
   const apple =
-    kind !== 'album' || found === null || found.artist === null
+    kind !== 'album' || musicBrainzId === null || found === null || found.artist === null
       ? null
-      : await sources.describeAppleAlbum({ title: found.title, artistName: found.artist });
-  const facts =
-    kind !== 'album' || musicBrainzId === null || found === null
-      ? null
-      : ((await sources.readAlbumFacts?.(musicBrainzId).catch(() => null)) ?? null);
+      : await sources.describeAppleAlbum({
+          title: found.title,
+          artistName: found.artist,
+          releaseGroupId: musicBrainzId,
+          type: found.albums[0]?.type ?? null,
+        });
 
   return musicBrainzId === null || found === null
     ? null
@@ -196,6 +208,7 @@ const describeCatalogueTitle = async (
                 coverUrl: releaseGroupCoverUrl(album.id, {
                   title: album.title,
                   artist: found.title,
+                  type: album.type,
                 }),
               }))
             : [],

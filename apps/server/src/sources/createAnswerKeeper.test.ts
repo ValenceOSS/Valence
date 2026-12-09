@@ -29,6 +29,7 @@ const aDisk = (held: Record<string, JsonValue> = {}) => {
 
         return Promise.resolve();
       },
+      sweep: () => Promise.resolve(0),
     },
     written,
   };
@@ -247,5 +248,65 @@ describe('createAnswerKeeper', () => {
     });
 
     await expect(keeper.keep('one', () => Promise.resolve('asked'))).resolves.toBe('kept');
+  });
+});
+
+describe('createAnswerKeeper warming', () => {
+  it('reads an answer ahead and keeps it, so asking for it after asks nobody', async () => {
+    const keeper = createAnswerKeeper<string | null>(1000);
+    const { read, asked } = counting(() => Promise.resolve('ahead'));
+
+    expect(await keeper.warm('one', read)).toBe(true);
+    expect(await keeper.keep('one', read)).toBe('ahead');
+    expect(asked()).toBe(1);
+  });
+
+  it('asks nobody for an answer it already holds, in memory or on disk', async () => {
+    const disk = aDisk({ two: 'kept' });
+    const stored = { answers: disk.answers, schema: z.string().nullable(), livesForMs: 1000 };
+    const keeper = createAnswerKeeper<string | null>(1000, { stored });
+    const { read, asked } = counting(() => Promise.resolve('fresh'));
+
+    await keeper.keep('one', read);
+
+    expect(await keeper.warm('one', read)).toBe(true);
+    expect(await keeper.warm('two', read)).toBe(true);
+    expect(await keeper.keep('two', read)).toBe('kept');
+    expect(asked()).toBe(1);
+  });
+
+  it('leaves somebody asking while it warms to ask for themselves, not wait on it', async () => {
+    const keeper = createAnswerKeeper<string | null>(1000);
+    let finish: (answer: string) => void = () => {};
+    const slow = new Promise<string>((resolve) => {
+      finish = resolve;
+    });
+
+    const warming = keeper.warm('one', () => slow);
+
+    expect(await keeper.keep('one', () => Promise.resolve('asked'))).toBe('asked');
+
+    finish('ahead');
+
+    expect(await warming).toBe(true);
+    expect(await keeper.keep('one', () => Promise.resolve('again'))).toBe('asked');
+  });
+
+  it('keeps nothing and says so where the site was failing, without telling whoever started it', async () => {
+    const keeper = createAnswerKeeper<string | null>(1000);
+    const { read, asked } = counting(() => {
+      troubleWatch.report({ source: 'MusicBrainz', reason: 'rateLimited' });
+
+      return Promise.resolve(null);
+    });
+
+    const { value, trouble } = await troubleWatch.during(() => keeper.warm('one', read));
+
+    expect(value).toBe(false);
+    expect(trouble).toBeNull();
+
+    await keeper.keep('one', read);
+
+    expect(asked()).toBe(2);
   });
 });

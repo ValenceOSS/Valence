@@ -157,6 +157,7 @@ describe('createMusicWeb', () => {
 
   it('waits as long as a busy site asks before asking again, up to fifteen seconds', async () => {
     const waited: number[] = [];
+    let clock = 0;
     const web = createMusicWeb({
       userAgent: 'x',
       spacingMs: {},
@@ -165,8 +166,10 @@ describe('createMusicWeb', () => {
         new Response(null, { status: 429, headers: { 'retry-after': '600' } }),
         Response.json({ at: 'last' }),
       ),
+      now: () => clock,
       wait: (ms) => {
         waited.push(ms);
+        clock += ms;
 
         return Promise.resolve();
       },
@@ -174,6 +177,34 @@ describe('createMusicWeb', () => {
 
     expect(await web.json('https://a.test/')).toEqual({ at: 'last' });
     expect(waited.filter((ms) => ms >= 2000)).toEqual([6000, 15_000]);
+  });
+
+  it('tells of a page’s lookup that waited three seconds for its turn, and of others after twenty', async () => {
+    let clock = 0;
+    const told: string[] = [];
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: {},
+      now: () => clock,
+      fetchImpl: async () => {
+        clock += 4000;
+
+        return Promise.resolve(Response.json({}));
+      },
+      onLongWait: (host, waitedMs, ahead, level) => {
+        told.push(`${host} ${level} ${waitedMs.toString()} ${ahead.toString()}`);
+      },
+    });
+
+    const urgent = web.urgent ?? web;
+
+    await Promise.all([
+      web.json('https://a.test/1'),
+      web.json('https://a.test/2'),
+      urgent.json('https://a.test/3'),
+    ]);
+
+    expect(told).toEqual(['a.test urgent 4000 1']);
   });
 
   it('gives up on a site that does not answer', async () => {
@@ -214,6 +245,85 @@ describe('createMusicWeb', () => {
     expect(trouble).toEqual({ source: 'MusicBrainz', reason });
   });
 
+  it('asks again as soon as MusicBrainz says where it is busy for everybody, and a few times more', async () => {
+    const waited: number[] = [];
+    let clock = 0;
+    const busy = () =>
+      new Response(null, {
+        status: 503,
+        headers: { 'retry-after': '1', 'x-ratelimit-zone': 'global' },
+      });
+    const fetchImpl = vi.fn<WebFetch>(
+      answering(busy(), busy(), busy(), busy(), Response.json({ found: true })),
+    );
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: { 'musicbrainz.org': 0 },
+      fetchImpl,
+      now: () => clock,
+      wait: (ms) => {
+        waited.push(ms);
+        clock += ms;
+
+        return Promise.resolve();
+      },
+    });
+
+    expect(await web.json('https://musicbrainz.org/ws/2/x')).toEqual({ found: true });
+    expect(fetchImpl).toHaveBeenCalledTimes(5);
+    expect(waited).toEqual([1000, 1000, 1000, 1000]);
+  });
+
+  it('asks again as soon as MusicBrainz says where the search everybody shares is busy', async () => {
+    const waited: number[] = [];
+    let clock = 0;
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: { 'musicbrainz.org': 0 },
+      fetchImpl: answering(
+        new Response(null, {
+          status: 503,
+          headers: { 'retry-after': '1', 'x-ratelimit-zone': 'search' },
+        }),
+        Response.json({ found: true }),
+      ),
+      now: () => clock,
+      wait: (ms) => {
+        waited.push(ms);
+        clock += ms;
+
+        return Promise.resolve();
+      },
+    });
+
+    expect(await web.json('https://musicbrainz.org/ws/2/release-group/?query=x')).toEqual({
+      found: true,
+    });
+    expect(waited).toEqual([1000]);
+  });
+
+  it('backs off further each time where MusicBrainz is busy with this server alone, not after the last try', async () => {
+    const waited: number[] = [];
+    let clock = 0;
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: { 'musicbrainz.org': 0 },
+      fetchImpl: () =>
+        Promise.resolve(new Response(null, { status: 503, headers: { 'retry-after': '1' } })),
+      now: () => clock,
+      wait: (ms) => {
+        waited.push(ms);
+        clock += ms;
+
+        return Promise.resolve();
+      },
+    });
+
+    await web.json('https://musicbrainz.org/ws/2/x');
+
+    expect(waited).toEqual([2000, 4000]);
+  });
+
   it('reports MusicBrainz staying busy as rate limiting, which is what its 503 means', async () => {
     const web = createMusicWeb({
       userAgent: 'x',
@@ -225,6 +335,385 @@ describe('createMusicWeb', () => {
     const { trouble } = await troubleWatch.during(() => web.json('https://musicbrainz.org/ws/2/x'));
 
     expect(trouble).toEqual({ source: 'MusicBrainz', reason: 'rateLimited' });
+  });
+
+  it('reports an answer cut off before its end as a fault, so nothing keeps it as having nothing', async () => {
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: {},
+      fetchImpl: () => Promise.resolve(new Response('{"title":"cut', { status: 200 })),
+    });
+
+    const { value, trouble } = await troubleWatch.during(() =>
+      web.json('https://musicbrainz.org/ws/2/x'),
+    );
+
+    expect(value).toBeNull();
+    expect(trouble).toEqual({ source: 'MusicBrainz', reason: 'faulty' });
+    expect(web.failures?.()).toBe(1);
+  });
+
+  it('lets the newest urgent ask go first, so a page just opened is not held behind one left', async () => {
+    const asked: string[] = [];
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: {},
+      wait: () => Promise.resolve(),
+      fetchImpl: async (url) => {
+        asked.push(new URL(url).pathname);
+
+        if (url.endsWith('/first')) {
+          await held;
+        }
+
+        return Response.json({});
+      },
+    });
+    const urgent = web.urgent ?? web;
+
+    const all = Promise.all([
+      urgent.json('https://musicbrainz.org/first'),
+      web.json('https://musicbrainz.org/background'),
+      urgent.json('https://musicbrainz.org/left'),
+      urgent.json('https://musicbrainz.org/opened'),
+    ]);
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    release();
+    await all;
+
+    expect(asked).toEqual(['/first', '/opened', '/left', '/background']);
+  });
+
+  it('moves a picture lookup asked for again to the front of the pictures, though it was queued first', async () => {
+    const asked: string[] = [];
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: {},
+      wait: () => Promise.resolve(),
+      fetchImpl: async (url) => {
+        asked.push(new URL(url).pathname);
+
+        if (url.endsWith('/first')) {
+          await held;
+        }
+
+        return Response.json({});
+      },
+    });
+    const soon = web.soon ?? web;
+
+    const all = Promise.all([
+      soon.json('https://itunes.apple.com/first'),
+      web.json('https://itunes.apple.com/kendrick'),
+      soon.json('https://itunes.apple.com/dance-1'),
+      soon.json('https://itunes.apple.com/dance-2'),
+      soon.json('https://itunes.apple.com/kendrick'),
+    ]);
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    release();
+    await all;
+
+    expect(asked).toEqual(['/first', '/kendrick', '/dance-2', '/dance-1']);
+  });
+
+  it('brings what followed work asked for to the front of the pictures when somebody hurries it', async () => {
+    const asked: string[] = [];
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: {},
+      wait: () => Promise.resolve(),
+      fetchImpl: async (url) => {
+        asked.push(new URL(url).pathname);
+
+        if (url.endsWith('/first')) {
+          await held;
+        }
+
+        return Response.json({});
+      },
+    });
+    const soon = web.soon ?? web;
+    const first = soon.json('https://music.apple.com/first');
+    const warming = web.tracked?.(async () => web.text('https://music.apple.com/warmed'));
+    const others = [
+      soon.json('https://music.apple.com/later-1'),
+      soon.json('https://music.apple.com/later-2'),
+    ];
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    warming?.hurry();
+    release();
+    await Promise.all([first, warming?.answer, ...others]);
+
+    expect(asked).toEqual(['/first', '/warmed', '/later-2', '/later-1']);
+  });
+
+  it('chooses what to ask next only once a site may be asked again, so a page arriving in the gap goes first', async () => {
+    const asked: string[] = [];
+    const rests: (() => void)[] = [];
+    let clock = 0;
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: { 'itunes.apple.com': 3000 },
+      now: () => clock,
+      wait: async (ms) =>
+        new Promise<void>((done) => {
+          rests.push(() => {
+            clock += ms;
+            done();
+          });
+        }),
+      fetchImpl: async (url) => {
+        asked.push(new URL(url).pathname);
+
+        return Promise.resolve(Response.json({}));
+      },
+    });
+
+    await web.json('https://itunes.apple.com/first');
+
+    const idle = (web.idle ?? web).json('https://itunes.apple.com/ahead');
+    const page = (web.urgent ?? web).json('https://itunes.apple.com/page');
+
+    while (asked.length < 3) {
+      rests.shift()?.();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+
+    await Promise.all([idle, page]);
+
+    expect(asked).toEqual(['/first', '/page', '/ahead']);
+  });
+
+  it('asks once for the same JSON asked for twice at once, and tells both askers of its trouble', async () => {
+    const fetchImpl = vi.fn<WebFetch>(() => Promise.resolve(new Response(null, { status: 500 })));
+    const web = createMusicWeb({ userAgent: 'x', spacingMs: {}, fetchImpl });
+
+    const [one, other] = await Promise.all([
+      troubleWatch.during(() => web.json('https://itunes.apple.com/lookup?id=1')),
+      troubleWatch.during(() => (web.urgent ?? web).json('https://itunes.apple.com/lookup?id=1')),
+    ]);
+
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(one.trouble?.reason).toBe('faulty');
+    expect(other.trouble?.reason).toBe('faulty');
+  });
+
+  it('makes a queued lookup urgent once somebody is waiting on it', async () => {
+    const asked: string[] = [];
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: {},
+      wait: () => Promise.resolve(),
+      fetchImpl: async (url) => {
+        asked.push(new URL(url).pathname);
+
+        if (url.endsWith('/first')) {
+          await held;
+        }
+
+        return Response.json({ url });
+      },
+    });
+
+    const all = Promise.all([
+      web.json('https://musicbrainz.org/first'),
+      web.json('https://musicbrainz.org/scan'),
+      web.json('https://musicbrainz.org/page'),
+      (web.urgent ?? web).json('https://musicbrainz.org/page'),
+    ]);
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    release();
+    const [, , background, urgent] = await all;
+
+    expect(asked).toEqual(['/first', '/page', '/scan']);
+    expect(background).toEqual(urgent);
+  });
+
+  it('makes a lookup somebody joins as new as their asking, so it goes before older urgent ones', async () => {
+    const asked: string[] = [];
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: {},
+      wait: () => Promise.resolve(),
+      fetchImpl: async (url) => {
+        asked.push(new URL(url).pathname);
+
+        if (url.endsWith('/first')) {
+          await held;
+        }
+
+        return Response.json({});
+      },
+    });
+    const urgent = web.urgent ?? web;
+
+    const all = Promise.all([
+      urgent.json('https://musicbrainz.org/first'),
+      urgent.json('https://musicbrainz.org/opened'),
+      urgent.json('https://musicbrainz.org/hovered'),
+      urgent.json('https://musicbrainz.org/opened'),
+    ]);
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    release();
+    await all;
+
+    expect(asked).toEqual(['/first', '/opened', '/hovered']);
+  });
+
+  it('lets an urgent lookup that has waited five seconds go before newer ones, and says it waited', async () => {
+    const asked: string[] = [];
+    const waits: [string, number, number][] = [];
+    let clock = 0;
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: { 'music.apple.com': 0 },
+      now: () => clock,
+      wait: () => Promise.resolve(),
+      onLongWait: (host, waitedMs, ahead) => {
+        waits.push([host, waitedMs, ahead]);
+      },
+      fetchImpl: async (url) => {
+        asked.push(new URL(url).pathname);
+
+        if (url.endsWith('/first')) {
+          await held;
+        }
+
+        return Response.json({});
+      },
+    });
+    const urgent = web.urgent ?? web;
+
+    const all = Promise.all([
+      urgent.json('https://music.apple.com/first'),
+      urgent.json('https://music.apple.com/page'),
+    ]);
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    clock = 25_000;
+    const newer = Promise.all([
+      urgent.json('https://music.apple.com/newer-1'),
+      urgent.json('https://music.apple.com/newer-2'),
+    ]);
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    release();
+    await Promise.all([all, newer]);
+
+    expect(asked).toEqual(['/first', '/page', '/newer-2', '/newer-1']);
+    expect(waits).toEqual([['music.apple.com', 25_000, 0]]);
+  });
+
+  it('lets pictures through after what somebody is waiting on and before the background, newest first', async () => {
+    const asked: string[] = [];
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: {},
+      wait: () => Promise.resolve(),
+      fetchImpl: async (url) => {
+        asked.push(new URL(url).pathname);
+
+        if (url.endsWith('/first')) {
+          await held;
+        }
+
+        return Response.json({});
+      },
+    });
+
+    const all = Promise.all([
+      web.json('https://itunes.apple.com/first'),
+      web.json('https://itunes.apple.com/scan'),
+      (web.soon ?? web).json('https://itunes.apple.com/picture-1'),
+      (web.soon ?? web).json('https://itunes.apple.com/picture-2'),
+      (web.urgent ?? web).json('https://itunes.apple.com/album-page'),
+    ]);
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    release();
+    await all;
+
+    expect(asked).toEqual(['/first', '/album-page', '/picture-2', '/picture-1', '/scan']);
+  });
+
+  it('lets what nobody is waiting on through only when nothing else is waiting', async () => {
+    const asked: string[] = [];
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: {},
+      wait: () => Promise.resolve(),
+      fetchImpl: async (url) => {
+        asked.push(new URL(url).pathname);
+
+        if (url.endsWith('/first')) {
+          await held;
+        }
+
+        return Response.json({});
+      },
+    });
+
+    const all = Promise.all([
+      web.json('https://musicbrainz.org/first'),
+      (web.idle ?? web).json('https://musicbrainz.org/ahead'),
+      web.json('https://musicbrainz.org/scan'),
+      (web.idle ?? web).json('https://musicbrainz.org/wanted'),
+      (web.urgent ?? web).json('https://musicbrainz.org/page'),
+      web.json('https://musicbrainz.org/wanted'),
+    ]);
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    release();
+    await all;
+
+    expect(asked).toEqual(['/first', '/page', '/scan', '/wanted', '/ahead']);
+  });
+
+  it('asks again for JSON asked for after the first answer came back', async () => {
+    const fetchImpl = vi.fn<WebFetch>(() => Promise.resolve(Response.json({})));
+    const web = createMusicWeb({ userAgent: 'x', spacingMs: {}, fetchImpl });
+
+    await web.json('https://itunes.apple.com/lookup?id=1');
+    await web.json('https://itunes.apple.com/lookup?id=1');
+
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
   });
 
   it('reports nothing for a site that only has nothing', async () => {

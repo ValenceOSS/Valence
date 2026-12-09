@@ -1,7 +1,8 @@
 import { z } from 'zod';
-import { nameKey } from '@ValenceServer/music/nameKey';
 import { findAppleArtist } from './findAppleArtist';
-import { tidyAlbumTitle } from './tidyAlbumTitle';
+import { appleEditionRank } from './appleEditionRank';
+import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
+import { appleAlbumTitleKey } from './appleAlbumTitleKey';
 import type { MusicWeb } from './createMusicWeb';
 
 const AlbumsSchema = z.object({
@@ -29,50 +30,51 @@ type AppleAlbum = {
 };
 
 /**
- * An album title reduced to what two catalogues agree on: no year, edition or EP after it, and no
- * " - Single" or " - EP" the way Apple lists them.
- *
- * @param title - The title.
- * @returns What it is matched on.
- */
-const matchable = (title: string): string =>
-  nameKey(tidyAlbumTitle(title.replace(/\s+-\s+(?:EP|Single)\s*$/i, '')));
-
-/**
  * Finds an album in the iTunes catalogue, which needs no key.
  *
  * The artist is found first and only their own albums are looked through, since a search by title
- * alone turns up covers, tributes and karaoke versions by other people; the album is then taken
- * only where its title is the same once years and editions are set aside, and one with a cover
- * before one without.
+ * alone turns up covers, tributes and karaoke versions by other people. The album is then taken
+ * only where its title is the same once years and editions are set aside: one marked the way its
+ * type is first, so a single named after its album does not take the album's cover, and one with a
+ * cover before one without.
  *
  * @param web - The way out to the web.
- * @param album - What the album is called and who it is by.
+ * @param album - What the album is called, who it is by and, where known, what type of release.
+ * @param appleArtistId - The artist's Apple id, where Apple has already said it, which lists their
+ *   albums without searching for them first.
  * @returns Its catalogue id, its Apple Music page, its cover, genre and copyright line, or nothing
  *   where it was not found.
  */
 const findAppleAlbum = async (
   web: MusicWeb,
-  album: { title: string; artistName: string },
+  album: { title: string; artistName: string; type?: ReleaseType | null },
+  appleArtistId: string | null = null,
 ): Promise<AppleAlbum | null> => {
-  const artist = await findAppleArtist(web, album.artistName);
+  const artistId =
+    appleArtistId ?? (await findAppleArtist(web, album.artistName, true))?.id.toString();
 
-  if (artist === null) {
+  if (artistId === undefined) {
     return null;
   }
 
   const listed = AlbumsSchema.safeParse(
     await web.json(
-      `https://itunes.apple.com/lookup?id=${artist.id.toString()}&entity=album&limit=200`,
+      `https://itunes.apple.com/lookup?id=${encodeURIComponent(artistId)}&entity=album&limit=200`,
     ),
   );
-  const wanted = matchable(album.title);
-  const matches = listed.success
-    ? listed.data.results.filter(
-        (one) => one.wrapperType === 'collection' && matchable(one.collectionName) === wanted,
-      )
-    : [];
-  const found = matches.find((one) => one.artworkUrl100 !== null) ?? matches.at(0);
+  const wanted = appleAlbumTitleKey(album.title);
+  const found = (listed.success ? listed.data.results : [])
+    .filter(
+      (one) =>
+        one.wrapperType === 'collection' && appleAlbumTitleKey(one.collectionName) === wanted,
+    )
+    .toSorted(
+      (one, other) =>
+        appleEditionRank(one.collectionName, album.type) -
+          appleEditionRank(other.collectionName, album.type) ||
+        Number(other.artworkUrl100 !== null) - Number(one.artworkUrl100 !== null),
+    )
+    .at(0);
 
   return found === undefined
     ? null

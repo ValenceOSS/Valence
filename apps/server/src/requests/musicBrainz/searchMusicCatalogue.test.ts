@@ -72,7 +72,7 @@ describe('searchMusicCatalogue', () => {
         type: 'album',
         year: 1973,
         coverUrl:
-          '/api/music/catalogue/covers/f5093c06-23e3-404f-aeaa-40f72885ee3a?title=The+Dark+Side+of+the+Moon&artist=Pink+Floyd',
+          '/api/music/catalogue/covers/f5093c06-23e3-404f-aeaa-40f72885ee3a?title=The+Dark+Side+of+the+Moon&artist=Pink+Floyd&type=album',
       },
     ]);
     expect(web.json).toHaveBeenCalledWith(

@@ -52,17 +52,66 @@ describe('createArtistStories', () => {
           title: 'Intimacy',
           type: 'album',
           year: 2008,
-          coverUrl: `/api/music/catalogue/covers/${ALBUM_TWO}?title=Intimacy&artist=Bloc+Party`,
+          coverUrl: `/api/music/catalogue/covers/${ALBUM_TWO}?title=Intimacy&artist=Bloc+Party&type=album`,
         },
         {
           releaseGroupId: EP,
           title: 'The Nextwave Sessions',
           type: 'ep',
           year: null,
-          coverUrl: `/api/music/catalogue/covers/${EP}?title=The+Nextwave+Sessions&artist=Bloc+Party`,
+          coverUrl: `/api/music/catalogue/covers/${EP}?title=The+Nextwave+Sessions&artist=Bloc+Party&type=ep`,
         },
       ],
     });
+  });
+
+  it('asks after an artist the library already knows on MusicBrainz by that, without a search', async () => {
+    await createArtistStories(aWebThatAnswers({})).about(
+      { name: 'Bloc Party', musicBrainzId: 'mb-known' },
+      [],
+    );
+
+    expect(findArtistOnMusicBrainz).not.toHaveBeenCalled();
+    expect(describeArtistForRequest).toHaveBeenCalledWith(expect.anything(), 'mb-known', 2);
+  });
+
+  it('finds the artist and reads their records the way it is given, as the page showing them does', async () => {
+    const findArtist = vi.fn(() => Promise.resolve('mb-shared'));
+    const readAlbums = vi.fn(() => Promise.resolve(DESCRIBED.albums));
+
+    const told = await createArtistStories(aWebThatAnswers({}), { findArtist, readAlbums }).about(
+      { name: 'Bloc Party' },
+      [],
+    );
+
+    expect(findArtist).toHaveBeenCalledWith('Bloc Party');
+    expect(readAlbums).toHaveBeenCalledWith('mb-shared');
+    expect(findArtistBio).toHaveBeenCalledWith(expect.anything(), 'mb-shared');
+    expect(findArtistOnMusicBrainz).not.toHaveBeenCalled();
+    expect(describeArtistForRequest).not.toHaveBeenCalled();
+    expect(told.missing.map((album) => album.title)).toContain('Intimacy');
+  });
+
+  it('reads the sentences about an artist the way it is given, where they are kept apart', async () => {
+    const readBio = vi.fn(() => Promise.resolve({ bio: 'Kept.', sourceUrl: null }));
+
+    const told = await createArtistStories(aWebThatAnswers({}), { readBio }).about(
+      { name: 'Bloc Party', musicBrainzId: 'mb-known' },
+      [],
+    );
+
+    expect(readBio).toHaveBeenCalledWith('mb-known');
+    expect(findArtistBio).not.toHaveBeenCalled();
+    expect(told.bio).toBe('Kept.');
+  });
+
+  it('keeps what it found about an artist known on MusicBrainz apart from another of the same name', async () => {
+    const stories = createArtistStories(aWebThatAnswers({}));
+
+    await stories.about({ name: 'Bloc Party' }, []);
+    await stories.about({ name: 'Bloc Party', musicBrainzId: 'mb-known' }, []);
+
+    expect(describeArtistForRequest).toHaveBeenCalledWith(expect.anything(), 'mb-known', 2);
   });
 
   it('says nothing where the artist is not found on MusicBrainz', async () => {

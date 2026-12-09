@@ -1,3 +1,5 @@
+import { ReleaseTypeSchema } from '@ValenceContracts/schemas/MediaRequest';
+import { prefersOnlyWhetherReady } from '@ValenceServer/music/prefersOnlyWhetherReady';
 import { prefersAnAnswerNow } from '@ValenceServer/music/prefersAnAnswerNow';
 import { registerPlaylistImportRoutes } from '@ValenceServer/music/registerPlaylistImportRoutes';
 import { frameFromQuery } from '@ValenceServer/pictures/frameFromQuery';
@@ -54,6 +56,8 @@ import type { MusicServices } from './MusicServices';
 import { refuse } from '@ValenceI18n/refuse';
 import { narrowAsAsked } from '@ValenceServer/images/narrowAsAsked';
 import { createRateLimiter } from '@ValenceServer/linking/createRateLimiter';
+import { createExpiringCache } from '@ValenceServer/library/createExpiringCache';
+import { readAheadAtOnce } from '@ValenceServer/music/web/readAheadAtOnce';
 import { isCatalogueId } from './isCatalogueId';
 import { isShortLookup } from './isShortLookup';
 import { createDirectTickets } from '@ValenceServer/linking/content/createDirectTickets';
@@ -66,7 +70,9 @@ type MusicRouteOptions = {
   peerOf?: (headers: Headers) => string | undefined;
 };
 
-const STILL_LOOKING = { 'retry-after': '2', 'cache-control': 'no-store' };
+const ONLY_WHETHER_READY = { 'cache-control': 'no-store', vary: 'prefer' };
+
+const STILL_LOOKING = { 'retry-after': '2', 'cache-control': 'no-store', vary: 'prefer' };
 
 const NOBODY = refuse('error.common.nobodyIsSignedIn');
 
@@ -79,6 +85,16 @@ const PICKS_LIMIT = 30;
 const LOOKUPS_AT_MOST = 240;
 
 const LOOKUPS_WITHIN_MS = 60_000;
+
+const LOOKED_UP_REMEMBERED_FOR = 10;
+
+const COVERS_READ_AT_ONCE = 10;
+
+const COVERS_READ_AHEAD = 100;
+
+const COVERS_READ_AHEAD_AGAIN_AFTER_MS = 10 * 60 * 1000;
+
+const LOOKED_UP_HELD = 50_000;
 
 /**
  * The profile a viewer is acting as, where they are signed in and acting as one.
@@ -106,6 +122,37 @@ const registerMusicRoutes = (
   { viewerOf, music, requires, peerOf }: MusicRouteOptions,
 ): void => {
   const mayLookUp = createRateLimiter({ most: LOOKUPS_AT_MOST, withinMs: LOOKUPS_WITHIN_MS });
+  const lookedUp = createExpiringCache<true>(LOOKUPS_WITHIN_MS * LOOKED_UP_REMEMBERED_FOR, {
+    holds: LOOKED_UP_HELD,
+  });
+  const coversReadAhead = createExpiringCache<true>(COVERS_READ_AHEAD_AGAIN_AFTER_MS, {
+    holds: LOOKED_UP_HELD,
+  });
+
+  /**
+   * Whether somebody may have a picture looked up: once against how many they may start a minute
+   * for each picture, and freely again while they ask after one already started.
+   *
+   * @param caller - Who is asking.
+   * @param url - The picture's address, as asked for.
+   * @returns Whether it may be looked up.
+   */
+  const mayStartLookUp = (caller: string, url: string): boolean => {
+    const { pathname, search } = new URL(url);
+    const key = `${caller}\n${pathname}${search}`;
+
+    if (lookedUp.get(key) !== undefined) {
+      return true;
+    }
+
+    if (!mayLookUp(caller)) {
+      return false;
+    }
+
+    lookedUp.set(key, true);
+
+    return true;
+  };
   const callerOf = (viewer: Viewer, headers: Headers): string =>
     viewer.kind === 'account'
       ? viewer.accountId
@@ -436,9 +483,11 @@ const registerMusicRoutes = (
       return context.json(refuse('error.music.noSuchArtist'), 404);
     }
 
+    const links = await music.library.readArtistLinks(viewer, context.req.param('artistId'));
+
     return context.json(
       await music.stories.about(
-        { name: detail.artist.name },
+        { name: detail.artist.name, musicBrainzId: links?.musicBrainzId ?? null },
         [...detail.albums, ...detail.appearsOn].map((album) => album.title),
       ),
       200,
@@ -459,23 +508,35 @@ const registerMusicRoutes = (
       return context.json(refuse('error.music.noCoverWasFoundForThat'), 404);
     }
 
-    const hint = title === undefined || artist === undefined ? null : { title, artist };
+    const type = ReleaseTypeSchema.safeParse(context.req.query('type'));
+    const hint =
+      title === undefined || artist === undefined
+        ? null
+        : { title, artist, type: type.success ? type.data : null };
 
-    if (
-      !(await music.pictures.knowsCover(context.req.param('releaseGroupId'), hint)) &&
-      !mayLookUp(callerOf(viewer, context.req.raw.headers))
-    ) {
+    const isKnown = await music.pictures.knowsCover(context.req.param('releaseGroupId'), hint);
+
+    if (!isKnown && !mayStartLookUp(callerOf(viewer, context.req.raw.headers), context.req.url)) {
       return context.body(null, 429, { 'retry-after': '60' });
+    }
+
+    if (!isKnown && prefersAnAnswerNow(context.req.raw.headers)) {
+      void music.pictures.cover(context.req.param('releaseGroupId'), hint).catch(() => null);
+
+      return context.body(null, 202, STILL_LOOKING);
     }
 
     const picture = await music.pictures.cover(context.req.param('releaseGroupId'), hint);
 
     return picture === null
       ? context.json(refuse('error.music.noCoverWasFoundForThat'), 404)
-      : context.body(picture.body, 200, {
-          'content-type': picture.contentType,
-          'cache-control': 'private, max-age=604800',
-        });
+      : prefersOnlyWhetherReady(context.req.raw.headers)
+        ? context.body(null, 204, ONLY_WHETHER_READY)
+        : context.body(picture.body, 200, {
+            'content-type': picture.contentType,
+            'cache-control': 'private, max-age=604800',
+            vary: 'prefer',
+          });
   });
 
   app.get('/api/music/catalogue/release-covers/:releaseId', async (context) => {
@@ -492,11 +553,15 @@ const registerMusicRoutes = (
       return context.json(refuse('error.music.noCoverWasFoundForThat'), 404);
     }
 
-    const hint = title === undefined || artist === undefined ? null : { title, artist };
+    const type = ReleaseTypeSchema.safeParse(context.req.query('type'));
+    const hint =
+      title === undefined || artist === undefined
+        ? null
+        : { title, artist, type: type.success ? type.data : null };
 
     const isKnown = await music.pictures.knowsReleaseCover(context.req.param('releaseId'), hint);
 
-    if (!isKnown && !mayLookUp(callerOf(viewer, context.req.raw.headers))) {
+    if (!isKnown && !mayStartLookUp(callerOf(viewer, context.req.raw.headers), context.req.url)) {
       return context.body(null, 429, { 'retry-after': '60' });
     }
 
@@ -510,10 +575,13 @@ const registerMusicRoutes = (
 
     return picture === null
       ? context.json(refuse('error.music.noCoverWasFoundForThat'), 404)
-      : context.body(picture.body, 200, {
-          'content-type': picture.contentType,
-          'cache-control': 'private, max-age=604800',
-        });
+      : prefersOnlyWhetherReady(context.req.raw.headers)
+        ? context.body(null, 204, ONLY_WHETHER_READY)
+        : context.body(picture.body, 200, {
+            'content-type': picture.contentType,
+            'cache-control': 'private, max-age=604800',
+            vary: 'prefer',
+          });
   });
 
   app.get('/api/music/catalogue/named-covers', async (context) => {
@@ -530,28 +598,34 @@ const registerMusicRoutes = (
       return context.json(refuse('error.music.noCoverWasFoundForThat'), 404);
     }
 
+    const typed = ReleaseTypeSchema.safeParse(context.req.query('type'));
+    const kind = typed.success ? typed.data : null;
     const isNamed = title.trim() !== '' && artist.trim() !== '';
 
-    const isKnown = !isNamed || (await music.pictures.knowsNamedCover({ title, artist }));
+    const isKnown =
+      !isNamed || (await music.pictures.knowsNamedCover({ title, artist, type: kind }));
 
-    if (!isKnown && !mayLookUp(callerOf(viewer, context.req.raw.headers))) {
+    if (!isKnown && !mayStartLookUp(callerOf(viewer, context.req.raw.headers), context.req.url)) {
       return context.body(null, 429, { 'retry-after': '60' });
     }
 
     if (!isKnown && prefersAnAnswerNow(context.req.raw.headers)) {
-      void music.pictures.namedCover({ title, artist }).catch(() => null);
+      void music.pictures.namedCover({ title, artist, type: kind }).catch(() => null);
 
       return context.body(null, 202, STILL_LOOKING);
     }
 
-    const picture = isNamed ? await music.pictures.namedCover({ title, artist }) : null;
+    const picture = isNamed ? await music.pictures.namedCover({ title, artist, type: kind }) : null;
 
     return picture === null
       ? context.json(refuse('error.music.noCoverWasFoundForThat'), 404)
-      : context.body(picture.body, 200, {
-          'content-type': picture.contentType,
-          'cache-control': 'private, max-age=604800',
-        });
+      : prefersOnlyWhetherReady(context.req.raw.headers)
+        ? context.body(null, 204, ONLY_WHETHER_READY)
+        : context.body(picture.body, 200, {
+            'content-type': picture.contentType,
+            'cache-control': 'private, max-age=604800',
+            vary: 'prefer',
+          });
   });
 
   app.get('/api/music/editors/cities/:place', async (context) => {
@@ -606,7 +680,7 @@ const registerMusicRoutes = (
 
     const isKnown = !isNamed || (await music.pictures.knowsArtistPicture(name, coverOf));
 
-    if (!isKnown && !mayLookUp(callerOf(viewer, context.req.raw.headers))) {
+    if (!isKnown && !mayStartLookUp(callerOf(viewer, context.req.raw.headers), context.req.url)) {
       return context.body(null, 429, { 'retry-after': '60' });
     }
 
@@ -620,10 +694,13 @@ const registerMusicRoutes = (
 
     return picture === null
       ? context.json(refuse('error.music.noPictureWasFoundForThat'), 404)
-      : context.body(picture.body, 200, {
-          'content-type': picture.contentType,
-          'cache-control': 'private, max-age=604800',
-        });
+      : prefersOnlyWhetherReady(context.req.raw.headers)
+        ? context.body(null, 204, ONLY_WHETHER_READY)
+        : context.body(picture.body, 200, {
+            'content-type': picture.contentType,
+            'cache-control': 'private, max-age=604800',
+            vary: 'prefer',
+          });
   });
 
   app.get('/api/playlists/:playlistId/artwork', async (context) => {
@@ -937,6 +1014,35 @@ const registerMusicRoutes = (
     await music.imports?.bringUpToDate(viewer, playlistId);
 
     const found = await music.playlists.read(viewer, playlistId);
+
+    if (found !== null && coversReadAhead.get(playlistId) === undefined) {
+      coversReadAhead.set(playlistId, true);
+
+      const missingSongs = found.entries
+        .flatMap((entry) => (entry.missing === null ? [] : [entry.missing]))
+        .slice(0, COVERS_READ_AHEAD);
+
+      void (music.imports?.readAgain(playlistId) ?? Promise.resolve())
+        .then(async () =>
+          music.pictures.findReleaseCovers(
+            missingSongs.flatMap((missing) => missing.releaseId ?? []),
+          ),
+        )
+        .catch(() => undefined)
+        .then(async () =>
+          readAheadAtOnce(missingSongs, COVERS_READ_AT_ONCE, (missing) => {
+            const named = {
+              title: missing.album ?? missing.title,
+              artist: missing.artist,
+              type: missing.albumType ?? null,
+            };
+
+            return missing.releaseId === null
+              ? music.pictures.namedCover(named)
+              : music.pictures.releaseCover(missing.releaseId, named);
+          }),
+        );
+    }
 
     return found === null
       ? context.json(refuse('error.music.noSuchPlaylist'), 404)

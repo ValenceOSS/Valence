@@ -1,3 +1,4 @@
+import { appleArtworkAt } from '@ValenceServer/music/web/appleArtworkAt';
 import { z } from 'zod';
 import type { ImportedList } from '@ValenceServer/playlists/import/ImportedSong';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
@@ -9,13 +10,36 @@ const SongSchema = z.object({
   title: z.string().min(1),
   artistName: z.string().min(1),
   tertiaryLinks: z.array(z.object({ title: z.string() })).catch([]),
+  artwork: z
+    .object({ dictionary: z.object({ url: z.string().startsWith('https://') }) })
+    .nullable()
+    .catch(null),
+  subtitleLinks: z
+    .array(
+      z.object({
+        title: z.string(),
+        segue: z.object({
+          destination: z.object({
+            contentDescriptor: z.object({
+              kind: z.string(),
+              identifiers: z.object({ storeAdamID: z.string() }),
+            }),
+          }),
+        }),
+      }),
+    )
+    .catch([]),
 });
+
+const COVER_EDGE = 1200;
 
 const HeaderSchema = z.object({ title: z.string().min(1) });
 
 /**
  * Reads the songs of a public Apple Music playlist from its link, through the playlist's own web
- * page, which needs no developer account.
+ * page, which needs no developer account, each with the cover of the record it is on, whether
+ * that record is a single or an EP, which Apple marks on its name, and the Apple ids of its
+ * artists.
  *
  * @param web - The way out to the web.
  * @param link - The playlist's link.
@@ -53,9 +77,41 @@ const readApplePlaylist = async (web: MusicWeb, link: string): Promise<ImportedL
       return [];
     }
 
-    const album = song.data.tertiaryLinks[0]?.title.replace(/ - (?:Single|EP)$/, '') ?? null;
+    const listedAs = song.data.tertiaryLinks[0]?.title ?? null;
+    const album = listedAs?.replace(/ - (?:Single|EP)$/, '') ?? null;
+    const albumType: 'single' | 'ep' | null = listedAs?.endsWith(' - Single')
+      ? 'single'
+      : listedAs?.endsWith(' - EP')
+        ? 'ep'
+        : null;
 
-    return [{ title: song.data.title, artist: song.data.artistName, album }];
+    const artwork = song.data.artwork?.dictionary.url ?? null;
+
+    return [
+      {
+        title: song.data.title,
+        artist: song.data.artistName,
+        album,
+        ...(albumType === null ? {} : { albumType }),
+        appleArtists: song.data.subtitleLinks.flatMap((link) =>
+          link.segue.destination.contentDescriptor.kind === 'artist'
+            ? [
+                {
+                  name: link.title,
+                  id: link.segue.destination.contentDescriptor.identifiers.storeAdamID,
+                },
+              ]
+            : [],
+        ),
+        coverUrl:
+          artwork === null
+            ? null
+            : appleArtworkAt(
+                artwork.replace('{w}', '100').replace('{h}', '100').replace('{f}', 'jpg'),
+                COVER_EDGE,
+              ),
+      },
+    ];
   });
 
   return listed.length === 0

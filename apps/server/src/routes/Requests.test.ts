@@ -2997,6 +2997,47 @@ describe('requests for films and series, through the server', () => {
       });
     });
 
+    it('says MusicBrainz was busy, rather than that it has no such album, where it could not be asked', async () => {
+      const { ask } = await build({
+        isOn: true,
+        granted: ['requests.askMusic'],
+        service: aWillingKeeper,
+        discovery: {
+          ...WITH_BOOKS,
+          describeMusic: () => {
+            troubleWatch.report({ source: 'MusicBrainz', reason: 'rateLimited' });
+
+            return Promise.resolve(null);
+          },
+        },
+      });
+
+      const response = await ask(
+        '/api/requests/catalogue/title/album/8a103b36-a632-425f-8980-da934b0c1eb3',
+      );
+
+      expect(response.status).toBe(503);
+      expect(await response.json()).toMatchObject({
+        code: 'error.sources.sourceIsLimitingHowOften',
+        values: { source: 'MusicBrainz' },
+      });
+    });
+
+    it('says an album MusicBrainz answered for without trouble is not in the catalogue', async () => {
+      const { ask } = await build({
+        isOn: true,
+        granted: ['requests.askMusic'],
+        service: aWillingKeeper,
+        discovery: { ...WITH_BOOKS, describeMusic: () => Promise.resolve(null) },
+      });
+
+      const response = await ask(
+        '/api/requests/catalogue/title/album/8a103b36-a632-425f-8980-da934b0c1eb3',
+      );
+
+      expect(response.status).toBe(404);
+    });
+
     it('describes a book with its authors and subjects', async () => {
       const { ask } = await build({
         isOn: true,

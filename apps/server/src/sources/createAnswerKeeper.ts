@@ -9,6 +9,7 @@ import type { TroubleReason } from './SourceTrouble';
 type AnswerKeeper<Answer> = {
   keep: (key: string, read: () => Promise<Answer>) => Promise<Answer>;
   refresh: (key: string, read: () => Promise<Answer>) => Promise<void>;
+  warm: (key: string, read: () => Promise<Answer>) => Promise<boolean>;
   holds: (key: string) => boolean;
   forgetWhere: (isForgotten: (key: string) => boolean) => void;
   clear: () => void;
@@ -39,6 +40,10 @@ const PASSING: ReadonlySet<TroubleReason> = new Set(['rateLimited', 'faulty', 'u
  * handed out, so whoever asks in the meantime never waits on the site; a refresh that fails or
  * meets trouble keeps the answer it had for as long again, so a site having a bad moment means a
  * while longer on the last good answer rather than somebody waiting on the site once it runs out.
+ *
+ * An answer can also be warmed — read ahead of anybody asking, from disk where it is kept there —
+ * without anybody who asks meanwhile waiting on that read: they ask for themselves, so a page is
+ * never held behind work done only in case it was wanted.
  *
  * @param livesForMs - How long an answer is kept.
  * @param options - How many answers to hold at most, what the time is, and where on disk answers
@@ -145,6 +150,34 @@ const createAnswerKeeper = <Answer>(
 
       kept.set(key, Promise.resolve(fresh));
       remember(key, fresh.value);
+    },
+
+    warm: async (key, read) => {
+      if (kept.get(key) !== undefined) {
+        return true;
+      }
+
+      const recalled = await recall(key);
+
+      if (recalled !== null) {
+        kept.set(key, Promise.resolve({ value: recalled.value, trouble: null }));
+
+        return true;
+      }
+
+      const fresh = await troubleWatch.contain(read).catch(() => null);
+
+      if (fresh === null || fresh.trouble !== null) {
+        return false;
+      }
+
+      if (kept.get(key) === undefined) {
+        kept.set(key, Promise.resolve(fresh));
+      }
+
+      remember(key, fresh.value);
+
+      return true;
     },
 
     holds: (key) => kept.get(key) !== undefined || troubled.get(key) !== undefined,

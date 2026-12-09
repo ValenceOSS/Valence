@@ -334,6 +334,30 @@ describe('createDatabaseBookService', { timeout: STARTING_POSTGRES_MS }, () => {
     await expect(access(chosen)).rejects.toThrow();
   });
 
+  it('searches and corrects through the way a page asks, where there is one, not the background’s', async () => {
+    const db = await aMigratedDatabase();
+    const cacheDir = await mkdtemp(join(tmpdir(), 'valence-books-'));
+    const background = {
+      ...MATCHING,
+      search: vi.fn(MATCHING.search),
+      describe: vi.fn(MATCHING.describe),
+    };
+    const now = { ...MATCHING, search: vi.fn(MATCHING.search), describe: vi.fn(MATCHING.describe) };
+    const service = createDatabaseBookService(db, cacheDir, { ...background, now });
+
+    await db.insert(library).values({ id: 'books', name: 'Books', kind: 'books', path: '/books' });
+
+    const id = await service.upsertBook(DUNE);
+
+    await service.searchMatches('dune');
+    await service.correct(id ?? '', 1);
+
+    expect(now.search).toHaveBeenCalledWith('dune');
+    expect(now.describe).toHaveBeenCalledWith(1);
+    expect(background.search).not.toHaveBeenCalled();
+    expect(background.describe).not.toHaveBeenCalled();
+  });
+
   it('says a correction or its forgetting changed nothing for a book that is not there', async () => {
     const { service } = await aShelf();
 

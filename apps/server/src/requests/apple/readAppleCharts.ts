@@ -49,6 +49,7 @@ const readAppleCharts = async (
                   ? `${APPLE_ID_PREFIX}artist:${name}`
                   : `${APPLE_ID_PREFIX}artistid:${song.artistId}`,
               name,
+              appleArtistId: song.artistId,
             },
           ] as const;
         }),
@@ -64,7 +65,10 @@ const readAppleCharts = async (
         artist: album.artist,
         coverUrl: album.artworkUrl?.replace(/\d+x\d+bb/u, BIG_ARTWORK) ?? null,
       })),
-    artists: artists.map((artist) => ({ ...artist, pictureUrl: artistPictureUrl(artist.name) })),
+    artists: artists.map(({ appleArtistId, ...artist }) => ({
+      ...artist,
+      pictureUrl: artistPictureUrl(artist.name, null, appleArtistId),
+    })),
   };
 };
 

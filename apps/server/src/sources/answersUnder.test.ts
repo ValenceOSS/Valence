@@ -12,6 +12,7 @@ describe('answersUnder', () => {
 
         return Promise.resolve();
       },
+      sweep: () => Promise.resolve(0),
     };
     const next = answersUnder('next-episode', answers);
     const season = answersUnder('airing-season', answers);

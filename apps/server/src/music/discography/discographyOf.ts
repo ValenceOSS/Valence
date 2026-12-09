@@ -47,7 +47,11 @@ const discographyOf = (
       type: album.type,
       year: album.firstReleased === null ? null : Number(album.firstReleased.slice(0, 4)),
       released: album.firstReleased ?? '',
-      coverUrl: releaseGroupCoverUrl(album.id, { title: album.title, artist: artist.name }),
+      coverUrl: releaseGroupCoverUrl(album.id, {
+        title: album.title,
+        artist: artist.name,
+        type: album.type,
+      }),
       albumId: byGroup.get(album.id) ?? byTitle.get(comparedBy(album.title)) ?? null,
     }))
     .toSorted((one, other) => other.released.localeCompare(one.released))

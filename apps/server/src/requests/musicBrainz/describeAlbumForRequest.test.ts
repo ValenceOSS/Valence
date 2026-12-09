@@ -34,7 +34,7 @@ describe('describeAlbumForRequest', () => {
       year: 1979,
       aliases: [],
       overview: null,
-      posterUrl: `/api/music/catalogue/covers/${THE_WALL}?title=The+Wall&artist=Pink+Floyd`,
+      posterUrl: `/api/music/catalogue/covers/${THE_WALL}?title=The+Wall&artist=Pink+Floyd&type=album`,
       runtimeMinutes: null,
       releaseDates: { theatrical: null, digital: null, physical: null },
       episodes: [],
@@ -43,7 +43,7 @@ describe('describeAlbumForRequest', () => {
       albums: [{ id: THE_WALL, title: 'The Wall', type: 'album', firstReleased: '1979-11-30' }],
     });
     expect(web.json).toHaveBeenCalledWith(
-      `https://musicbrainz.org/ws/2/release-group/${THE_WALL}?inc=artist-credits&fmt=json`,
+      `https://musicbrainz.org/ws/2/release-group/${THE_WALL}?inc=artist-credits+genres&fmt=json`,
     );
   });
 

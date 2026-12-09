@@ -1,15 +1,10 @@
+import { readAlbumGroup } from '@ValenceServer/requests/musicBrainz/readAlbumGroup';
+import { releaseFactsAddress } from '@ValenceServer/requests/musicBrainz/releaseFactsAddress';
 import { z } from 'zod';
 import type { AlbumFacts } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 
 const MOST_GENRES = 3;
-
-const ReleaseGroupSchema = z.object({
-  'primary-type': z.string().nullish(),
-  'secondary-types': z.array(z.string()).nullish(),
-  'first-release-date': z.string().nullish(),
-  genres: z.array(z.object({ name: z.string(), count: z.number().nullish() })).nullish(),
-});
 
 const ReleasesSchema = z.object({
   'release-count': z.number().nullish(),
@@ -43,20 +38,13 @@ const readAlbumFacts = async (
   web: Pick<MusicWeb, 'json'>,
   musicBrainzId: string,
 ): Promise<AlbumFacts | null> => {
-  const id = encodeURIComponent(musicBrainzId);
-  const group = ReleaseGroupSchema.safeParse(
-    await web.json(`https://musicbrainz.org/ws/2/release-group/${id}?inc=genres&fmt=json`),
-  );
+  const group = await readAlbumGroup(web, musicBrainzId);
 
-  if (!group.success) {
+  if (group === null) {
     return null;
   }
 
-  const read = ReleasesSchema.safeParse(
-    await web.json(
-      `https://musicbrainz.org/ws/2/release?release-group=${id}&status=official&inc=labels+media&limit=100&fmt=json`,
-    ),
-  );
+  const read = ReleasesSchema.safeParse(await web.json(releaseFactsAddress(musicBrainzId)));
   const releases = read.success ? read.data.releases : [];
   const first = [...releases]
     .filter((release) => (release.date ?? '') !== '')
@@ -72,15 +60,12 @@ const readAlbumFacts = async (
     }
   }
 
-  const kinds = [group.data['primary-type'], ...(group.data['secondary-types'] ?? [])].filter(
-    (kind): kind is string => kind !== null && kind !== undefined && kind !== '',
+  const kinds = [group['primary-type'], ...group['secondary-types']].filter(
+    (kind): kind is string => kind !== null && kind !== '',
   );
 
   return {
-    releasedOn:
-      (group.data['first-release-date'] ?? '') === ''
-        ? null
-        : (group.data['first-release-date'] ?? null),
+    releasedOn: group['first-release-date'] === '' ? null : group['first-release-date'],
     type: kinds.length === 0 ? null : kinds.join(' · '),
     label: labelled?.label?.name ?? null,
     catalogueNumber:
@@ -89,8 +74,8 @@ const readAlbumFacts = async (
       .sort((one, other) => other[1] - one[1])
       .map(([format]) => format),
     editions: read.success ? (read.data['release-count'] ?? releases.length) : 0,
-    genres: [...(group.data.genres ?? [])]
-      .sort((one, other) => (other.count ?? 0) - (one.count ?? 0))
+    genres: [...group.genres]
+      .sort((one, other) => other.count - one.count)
       .slice(0, MOST_GENRES)
       .map((genre) => genre.name),
   };

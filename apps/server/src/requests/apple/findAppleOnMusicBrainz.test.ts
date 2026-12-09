@@ -83,4 +83,24 @@ describe('findAppleOnMusicBrainz', () => {
       ),
     ).resolves.toBeNull();
   });
+
+  it('asks Apple nothing for an album whose chart already gave its title and artist', async () => {
+    const asked: string[] = [];
+    const web = {
+      json: (url: string) => {
+        asked.push(new URL(url).host);
+
+        return Promise.resolve({ 'release-groups': [] });
+      },
+      bytes: () => Promise.resolve(null),
+      text: () => Promise.resolve(null),
+    };
+
+    await findAppleOnMusicBrainz(web, 'album', '1772699510', {
+      title: 'An Album',
+      artist: 'A Band',
+    });
+
+    expect(asked).not.toContain('itunes.apple.com');
+  });
 });

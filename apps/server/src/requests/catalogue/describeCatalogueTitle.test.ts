@@ -134,7 +134,7 @@ describe('describeCatalogueTitle', () => {
       albums: [
         {
           ...ALBUM,
-          coverUrl: `/api/music/catalogue/covers/${ALBUM.id}?title=The+Wall&artist=Pink+Floyd`,
+          coverUrl: `/api/music/catalogue/covers/${ALBUM.id}?title=The+Wall&artist=Pink+Floyd&type=album`,
         },
       ],
     });
@@ -154,6 +154,8 @@ describe('describeCatalogueTitle', () => {
     expect(asked.describeAppleAlbum).toHaveBeenCalledWith({
       title: 'Pink Floyd',
       artistName: 'Pink Floyd',
+      releaseGroupId: ALBUM.id,
+      type: 'album',
     });
   });
 
@@ -189,6 +191,33 @@ describe('describeCatalogueTitle', () => {
       label: 'Parlophone',
       albumFacts: facts,
     });
+  });
+
+  it('asks for what else MusicBrainz knows of an album while the album itself is still being read', async () => {
+    const asked = sources();
+    const described = asked.describeMusic.getMockImplementation();
+    let isFactsAsked = false;
+
+    asked.describeMusic.mockImplementation(async (...args) => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+
+      return isFactsAsked ? (described?.(...args) ?? null) : null;
+    });
+
+    expect(
+      await describeCatalogueTitle(
+        {
+          ...asked,
+          readAlbumFacts: () => {
+            isFactsAsked = true;
+
+            return Promise.resolve(null);
+          },
+        },
+        'album',
+        ALBUM.id,
+      ),
+    ).not.toBeNull();
   });
 
   it('takes the label from MusicBrainz ahead of Apple Music', async () => {

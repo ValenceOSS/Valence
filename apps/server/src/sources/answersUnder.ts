@@ -11,6 +11,7 @@ import type { DiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
 const answersUnder = (prefix: string, answers: DiskAnswers): DiskAnswers => ({
   read: (key, livesForMs) => answers.read(`${prefix}:${key}`, livesForMs),
   write: (key, value) => answers.write(`${prefix}:${key}`, value),
+  sweep: (olderThanMs) => answers.sweep(olderThanMs),
 });
 
 export { answersUnder };

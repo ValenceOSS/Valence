@@ -26,12 +26,15 @@ const LookupSchema = z.object({
  * @param kind - Whether it is an artist or an album.
  * @param appleId - What it was charted under, after the prefix: an album's Apple id, `artistid:` and
  *   an artist's Apple id, or `artist:` and the artist's name.
+ * @param told - An album's title and artist where its chart gave them already, so Apple is not
+ *   asked for them again.
  * @returns Its MusicBrainz id, or null where it was not found surely.
  */
 const findAppleOnMusicBrainz = async (
   web: MusicWeb,
   kind: MusicRequestKind,
   appleId: string,
+  told: { title: string; artist: string } | null = null,
 ): Promise<string | null> => {
   if (appleId.startsWith(ARTIST_ID)) {
     const read = LookupSchema.safeParse(
@@ -48,10 +51,18 @@ const findAppleOnMusicBrainz = async (
     return findNamedOnMusicBrainz(web, 'artist', appleId.slice(ARTIST.length), null);
   }
 
-  const read = LookupSchema.safeParse(
-    await web.json(`https://itunes.apple.com/lookup?id=${encodeURIComponent(appleId)}`),
-  );
-  const album = read.success ? read.data.results[0] : undefined;
+  const read =
+    told === null
+      ? LookupSchema.safeParse(
+          await web.json(`https://itunes.apple.com/lookup?id=${encodeURIComponent(appleId)}`),
+        )
+      : null;
+  const album =
+    told === null
+      ? read?.success === true
+        ? read.data.results[0]
+        : undefined
+      : { collectionName: told.title, artistName: told.artist };
 
   if (album?.collectionName === undefined) {
     return null;
