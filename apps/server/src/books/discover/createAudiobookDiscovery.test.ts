@@ -208,7 +208,7 @@ describe('createAudiobookDiscovery', () => {
     expect(popular?.books.map((book) => book.title)).toEqual(fantasy.map((book) => book.title));
   });
 
-  it('shows only books by the author a More from shelf is about', async () => {
+  it('shows only books by the exact author on a More from shelf', async () => {
     const byAuthor = () =>
       Promise.resolve([
         anAudible('A1', 'Exact', { authors: ['Brandon Sanderson'] }),
