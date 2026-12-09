@@ -14,6 +14,7 @@ type ASeasonRow = {
     overview?: string | null | undefined;
   } | null;
   airs: string;
+  hasAired: boolean;
 };
 
 type SeasonsLaidOut = {
@@ -25,7 +26,7 @@ type SeasonsLaidOut = {
 /**
  * Lays a programme's seasons out as its page shows them: every season it has and every season the
  * catalogue says it is missing, in order, and for the one showing, its episodes and the ones it is
- * missing between them, each with when it airs where the catalogue knows.
+ * missing between them, each with when it airs where the catalogue knows, and whether it has.
  *
  * @param detail - The programme, with the catalogue's shape of it where one was fetched.
  * @param chosenSeason - The season somebody chose, or null for the first.
@@ -51,12 +52,19 @@ const laySeasonsOut = (
       ? (listedHere?.episodes.map((one) => one.episodeNumber) ?? [])
       : (gaps.episodes.get(showing ?? -1) ?? []);
 
-  const airsOf = (episodeNumber: number): string => {
-    const airDate = listedHere?.episodes.find(
-      (one) => one.episodeNumber === episodeNumber,
-    )?.airDate;
+  const airDateOf = (episodeNumber: number): string | null =>
+    listedHere?.episodes.find((one) => one.episodeNumber === episodeNumber)?.airDate ?? null;
 
-    return airDate === undefined || airDate === null ? '' : describeAirDate(airDate, today);
+  const airsOf = (episodeNumber: number): string => {
+    const airDate = airDateOf(episodeNumber);
+
+    return airDate === null ? '' : describeAirDate(airDate, today);
+  };
+
+  const hasAired = (episodeNumber: number): boolean => {
+    const airDate = airDateOf(episodeNumber);
+
+    return airDate !== null && airDate <= today;
   };
 
   const rows = [
@@ -66,6 +74,7 @@ const laySeasonsOut = (
       episode,
       listed: null,
       airs: airsOf(episode.episodeNumber ?? 0),
+      hasAired: hasAired(episode.episodeNumber ?? 0),
     })),
     ...missingHere.map((number) => ({
       key: `missing-${number.toString()}`,
@@ -73,6 +82,7 @@ const laySeasonsOut = (
       episode: null,
       listed: listedHere?.episodes.find((one) => one.episodeNumber === number) ?? null,
       airs: airsOf(number),
+      hasAired: hasAired(number),
     })),
   ].sort((left, right) => left.at - right.at);
 

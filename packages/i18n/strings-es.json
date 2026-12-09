@@ -39775,6 +39775,11 @@
     "context": "The label of a button in the show dialog."
   },
   {
+    "handler": "screens.showDialog.requestTheRest",
+    "text": "Request the rest",
+    "context": "The button above a show's episodes that asks for the episodes of the season shown that no library has and nobody has asked for yet."
+  },
+  {
     "handler": "screens.showDialog.resumeStartSeconds",
     "text": "Reanudar {startSeconds}",
     "context": "Shown in the show dialog. {startSeconds} is filled in by the app."

@@ -16,6 +16,7 @@ const aSeasonOf = (count: number) =>
     at: at + 1,
     listed: null,
     airs: '',
+    hasAired: true,
     episode: MediaSummarySchema.parse({
       id: `3fa85f64-5717-4562-b3fc-${(at + 1).toString().padStart(12, '0')}`,
       libraryId: '3fa85f64-5717-4562-b3fc-2c963f66afa7',

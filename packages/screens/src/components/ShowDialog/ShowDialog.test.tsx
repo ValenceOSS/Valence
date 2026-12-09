@@ -185,6 +185,40 @@ describe('ShowDialog', () => {
     expect(onRequestMore).toHaveBeenCalledWith(95396);
   });
 
+  it('offers once, above the episodes, to request the rest of a season nobody has asked for', async () => {
+    const onRequestMore = vi.fn();
+
+    fetchShowMock.mockResolvedValue({
+      ...detail([{ seasonNumber: 1, episodes: [1] }]),
+      tmdbId: 95396,
+      shape: [
+        {
+          seasonNumber: 1,
+          episodeCount: 3,
+          episodes: [
+            { episodeNumber: 1, title: '', airDate: '2022-02-18' },
+            { episodeNumber: 2, title: '', airDate: '2022-02-25' },
+            { episodeNumber: 3, title: '', airDate: '2022-03-04' },
+          ],
+        },
+      ],
+    });
+
+    renderInAnAddress(
+      <ShowDialog
+        show={summary}
+        onClose={vi.fn()}
+        onPlay={vi.fn()}
+        onRequestMore={onRequestMore}
+      />,
+    );
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Request the rest' }));
+
+    expect(onRequestMore).toHaveBeenCalledWith(95396);
+    expect(screen.queryByRole('button', { name: 'Request' })).not.toBeInTheDocument();
+  });
+
   describe('an episode somebody asked for', () => {
     const REQUEST_ID = '6ba7b810-9dad-11d1-80b4-00c04fd430c8';
 
@@ -240,7 +274,7 @@ describe('ShowDialog', () => {
       me.value = { accountId: 'sam', profileId: null };
       await drawn();
 
-      expect(screen.queryByRole('button', { name: 'Request' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Request the rest' })).not.toBeInTheDocument();
       expect(screen.getAllByRole('button', { name: 'I want this too' })).toHaveLength(1);
 
       await userEvent.click(screen.getByRole('button', { name: 'I want this too' }));

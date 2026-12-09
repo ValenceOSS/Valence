@@ -10025,6 +10025,7 @@ const ENGLISH = {
   'screens.showDialog.onSomeEpisodes': '{label} on some episodes',
   'screens.showDialog.playValueEpisodeValue2': 'Play {value}, episode {value2}',
   'screens.showDialog.readingTheEpisodes': 'Loading episodes',
+  'screens.showDialog.requestTheRest': 'Request the rest',
   'screens.showDialog.resumeStartSeconds': 'Resume {startSeconds}',
   'screens.showDialog.theEpisodesCouldNotBeRead': 'Couldn’t load the episodes.',
   'screens.showStatusBadge.cancelled': 'Cancelled',

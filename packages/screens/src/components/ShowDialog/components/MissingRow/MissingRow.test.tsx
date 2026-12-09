@@ -83,14 +83,18 @@ describe('MissingRow', () => {
     expect(screen.queryByRole('button', { name: 'Request' })).not.toBeInTheDocument();
   });
 
-  it('still asks for an episode nobody asked for', async () => {
+  it('leaves asking for an episode to the page about it, rather than a button of its own', async () => {
     const onRequest = vi.fn();
 
-    renderWithAnswers(<MissingRow showTitle="A show" episodeNumber={3} onRequest={onRequest} />);
+    renderWithAnswers(
+      <MissingRow showTitle="A show" episodeNumber={3} overview="A heist." onRequest={onRequest} />,
+    );
 
-    await userEvent.click(screen.getByRole('button', { name: 'Request' }));
+    expect(screen.queryByRole('button', { name: 'Request' })).not.toBeInTheDocument();
 
-    expect(onRequest).toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: /About Episode 3/ }));
+
+    expect(await screen.findByRole('button', { name: 'Request' })).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

@@ -327,6 +327,18 @@ const ShowDialog = ({
   const { showing } = laidOut;
   const inOrder = laidOut.rows;
   const shownEpisodes = inOrder.flatMap(({ episode }) => (episode === null ? [] : [episode]));
+  const seasonShown = showing ?? null;
+  const tmdbIdShown = detail?.tmdbId ?? null;
+  const isAnyUnasked = inOrder.some(
+    ({ at, episode, hasAired }) =>
+      episode === null && hasAired && episodeOnTheWayOf(onTheWay, seasonShown, at) === null,
+  );
+  const askForTheRest =
+    onRequestMore === undefined || tmdbIdShown === null || !isAnyUnasked
+      ? null
+      : () => {
+          onRequestMore(tmdbIdShown);
+        };
   const isSeasonWatched =
     shownEpisodes.length > 0 && shownEpisodes.every((episode) => isFinished?.(episode.id) === true);
 
@@ -736,6 +748,12 @@ const ShowDialog = ({
                   {!mayJoin || onTheWay.length === 0 ? null : (
                     <Button variant="secondary" size="md" isLoading={isJoining} onClick={join}>
                       {say('common.iWantThisToo')}
+                    </Button>
+                  )}
+
+                  {askForTheRest === null ? null : (
+                    <Button variant="confirm" size="md" onClick={askForTheRest}>
+                      {say('screens.showDialog.requestTheRest')}
                     </Button>
                   )}
 

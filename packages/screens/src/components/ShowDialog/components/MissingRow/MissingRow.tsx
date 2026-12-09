@@ -13,7 +13,8 @@ import { say } from '@ValenceI18n/say';
 /**
  * An episode the catalogue says exists and this library does not have, drawn in place among the ones
  * it does — so a gap is visible where it falls rather than being something to notice by counting.
- * Where somebody has asked for it already, it says how far it has got in place of asking for it.
+ * Where somebody has asked for it already, it says how far it has got. Asking for it is done from
+ * the page about it, or for the rest of the season above the list.
  *
  * @param showTitle - The show it is from.
  * @param episodeNumber - Which episode is missing.
@@ -26,7 +27,8 @@ import { say } from '@ValenceI18n/say';
  * @param castMediaId - An episode of the show to read the cast from.
  * @param genres - The show's genres.
  * @param onOpenPerson - Told which performer to open, where opening one is offered.
- * @param onRequest - Told to ask for what is missing, where whoever is watching may ask.
+ * @param onRequest - Told to ask for what is missing, from the page about it, where whoever is
+ *   watching may ask.
  * @param onTheWay - How far it has got, where somebody asked for it.
  */
 const MissingRow = ({
@@ -53,7 +55,6 @@ const MissingRow = ({
       : `${episodeNumber.toString()}. ${title}`;
   const standing = describeMissingEpisode(airs ?? '', null);
   const hasOverview = overview !== undefined && overview !== null && overview !== '';
-  const asks = onTheWay === null ? (onRequest ?? null) : null;
 
   return (
     <div className="flex flex-wrap items-center gap-3 py-3">
@@ -75,7 +76,7 @@ const MissingRow = ({
         </span>
       </span>
 
-      {asks === null && onTheWay === null && !hasOverview ? null : (
+      {onTheWay === null && !hasOverview ? null : (
         <span className="ms-auto flex shrink-0 items-center gap-2">
           {onTheWay === null ? null : (
             <Badge
@@ -92,34 +93,19 @@ const MissingRow = ({
             </Badge>
           )}
 
-          <span className="flex items-center">
-            {asks === null ? null : (
-              <Button
-                variant="confirm"
-                size="md"
-                {...(hasOverview ? { joins: 'next' as const } : {})}
-                onClick={asks}
-              >
-                {say('common.request')}
-              </Button>
-            )}
-
-            {!hasOverview ? null : (
-              <Button
-                variant="secondary"
-                size="md"
-                isIconOnly
-                {...(asks === null ? {} : { joins: 'previous' as const })}
-                className={asks === null ? '' : 'border-s-0'}
-                label={say('common.aboutTitle', { title: title ?? named })}
-                onClick={() => {
-                  setIsReading(true);
-                }}
-              >
-                <Icon of={InfoIcon} size={16} />
-              </Button>
-            )}
-          </span>
+          {!hasOverview ? null : (
+            <Button
+              variant="secondary"
+              size="md"
+              isIconOnly
+              label={say('common.aboutTitle', { title: title ?? named })}
+              onClick={() => {
+                setIsReading(true);
+              }}
+            >
+              <Icon of={InfoIcon} size={16} />
+            </Button>
+          )}
         </span>
       )}
 
