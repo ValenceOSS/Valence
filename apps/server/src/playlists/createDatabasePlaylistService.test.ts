@@ -178,6 +178,7 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
           releaseId: null,
           albumType: null,
           coverUrl: '/api/music/catalogue/named-covers?title=Nowhere+Yet&artist=Low',
+          previewUrl: '/api/music/catalogue/named-previews?title=Nowhere+Yet&artist=Low',
         },
       ],
       [
@@ -190,6 +191,7 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
           albumType: null,
           coverUrl:
             '/api/music/catalogue/release-covers/959621bf-6536-4f37-a60d-148168d98700?title=Distant&artist=Low',
+          previewUrl: '/api/music/catalogue/named-previews?title=Far+Off&artist=Low&album=Distant',
         },
       ],
       [
@@ -201,6 +203,7 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
           releaseId: null,
           albumType: 'single',
           coverUrl: '/api/music/catalogue/named-covers?title=Echo&artist=Low&type=single',
+          previewUrl: '/api/music/catalogue/named-previews?title=Echo&artist=Low&album=Echo',
         },
       ],
     ]);

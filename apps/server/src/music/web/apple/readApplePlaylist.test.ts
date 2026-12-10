@@ -114,6 +114,29 @@ describe('readApplePlaylist', () => {
     ]);
   });
 
+  it('reads each song’s own Apple id, in the store the playlist is from', async () => {
+    const web = aWeb(
+      pageOf([
+        {
+          itemKind: 'trackLockup',
+          items: [
+            {
+              title: 'Man I Need',
+              artistName: 'Olivia Dean',
+              contentDescriptor: { kind: 'song', identifiers: { storeAdamID: '1810367521' } },
+            },
+            { title: 'Rein Me In', artistName: 'Sam Fender & Olivia Dean' },
+          ],
+        },
+      ]),
+    );
+    const songs = (await readApplePlaylist(web, 'https://music.apple.com/GB/playlist/pl.f4d1'))
+      ?.songs;
+
+    expect(songs?.[0]?.appleSong).toEqual({ id: '1810367521', store: 'gb' });
+    expect(songs?.[1]?.appleSong).toBeUndefined();
+  });
+
   it('reads nothing from a link that is not an Apple Music playlist', async () => {
     const web = aWeb(null);
 

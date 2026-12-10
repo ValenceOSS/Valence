@@ -46,6 +46,7 @@ const MixSuggestedSongSchema = z.object({
   artist: z.string(),
   album: z.string().nullable(),
   coverUrl: z.string().nullable(),
+  previewUrl: z.string().nullable().optional(),
   before: z.number().int().nonnegative(),
 });
 

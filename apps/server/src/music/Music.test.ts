@@ -630,6 +630,24 @@ describe('the music routes', () => {
     expect((await me.ask('/api/music/mixes/decade-1950')).status).toBe(404);
   });
 
+  it('read a mix with where each song the library does not have plays its preview', async () => {
+    const song = { title: 'Glue', artist: 'Bicep', album: 'Bicep', coverUrl: null, before: 0 };
+
+    context.music.mixes.read.mockResolvedValueOnce({ ...MIX, suggested: [song] });
+
+    const me = await listening(context);
+    const found = await me.ask('/api/music/mixes/decade-2020');
+
+    expect(await found.json()).toMatchObject({
+      suggested: [
+        {
+          ...song,
+          previewUrl: '/api/music/catalogue/named-previews?title=Glue&artist=Bicep&album=Bicep',
+        },
+      ],
+    });
+  });
+
   it('keep mixes to somebody signed in', async () => {
     expect((await context.app.request(`${BASE}/api/music/mixes`)).status).toBe(401);
   });
@@ -773,6 +791,55 @@ describe('the music routes', () => {
     );
     expect(elsewhere.status).toBe(404);
     expect(reachPreview).toHaveBeenCalledTimes(1);
+  });
+
+  it('finds a named song’s preview, says while it looks and once it is ready, and plays it', async () => {
+    const app = new OpenAPIHono();
+    const preview =
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a/mzaf_2.plus.aac.p.m4a';
+    const found = new Map<string, string | null>();
+    const find = vi.fn(async ({ title }: { title: string }) => {
+      const answer = title === 'Glue' ? preview : null;
+
+      found.set(title, answer);
+
+      return Promise.resolve(answer);
+    });
+    const reachPreview = vi.fn(async () =>
+      Promise.resolve(new Response(new Uint8Array([1]), { status: 200 })),
+    );
+
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music: {
+        ...fakeMusic(),
+        previews: { knows: ({ title }) => found.has(title), find },
+      },
+      requires: () => Promise.resolve(true),
+      reachPreview,
+    });
+
+    const named = (title: string) =>
+      `${BASE}/api/music/catalogue/named-previews?title=${title}&artist=Bicep&album=Bicep`;
+    const minimal = { prefer: 'respond-async, return=minimal' };
+
+    expect((await app.request(named('Glue'), { headers: minimal })).status).toBe(202);
+    await vi.waitFor(() => {
+      expect(found.has('Glue')).toBe(true);
+    });
+    expect(find).toHaveBeenCalledWith({ title: 'Glue', artist: 'Bicep', album: 'Bicep' });
+    expect((await app.request(named('Glue'), { headers: minimal })).status).toBe(204);
+    expect(reachPreview).not.toHaveBeenCalled();
+
+    const played = await app.request(named('Glue'));
+
+    expect(played.status).toBe(200);
+    expect(played.headers.get('content-type')).toBe('audio/mp4');
+    expect(reachPreview).toHaveBeenCalledWith(preview, expect.anything());
+    expect((await app.request(named('Vale'))).status).toBe(404);
+    expect(
+      (await app.request(`${BASE}/api/music/catalogue/named-previews?title=Glue`)).status,
+    ).toBe(404);
   });
 
   it('reads an artist’s top songs for whoever asks', async () => {

@@ -1,3 +1,4 @@
+import type { SongPreviews } from '@ValenceServer/music/web/createSongPreviews';
 import type { MusicPreferenceStore } from '@ValenceServer/music/preferences/MusicPreferenceStore';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import type { ArtistDiscography } from '@ValenceContracts/schemas/ArtistDiscography';
@@ -38,6 +39,7 @@ type MusicServices = {
   readImage: (path: string) => Promise<Uint8Array | null>;
   discography?: (viewer: Viewer, artistId: string) => Promise<ArtistDiscography | null>;
   topSongs?: (viewer: Viewer, artist: string) => Promise<ArtistTopSongs>;
+  previews?: SongPreviews;
   preferences?: MusicPreferenceStore;
 };
 

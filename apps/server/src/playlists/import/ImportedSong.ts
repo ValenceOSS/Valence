@@ -5,6 +5,7 @@ type ImportedSong = {
   albumType?: 'single' | 'ep';
   coverUrl?: string | null;
   appleArtists?: { name: string; id: string }[];
+  appleSong?: { id: string; store: string };
 };
 
 type ImportedList = {

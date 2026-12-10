@@ -405,6 +405,7 @@ import { readAlbumFacts } from '@ValenceServer/requests/musicBrainz/readAlbumFac
 import type { AppleAlbumDetail } from '@ValenceServer/music/web/AppleAlbumDetailSchema';
 import { AppleAlbumDetailSchema } from '@ValenceServer/music/web/AppleAlbumDetailSchema';
 import { answersUnder } from '@ValenceServer/sources/answersUnder';
+import { createSongPreviews } from '@ValenceServer/music/web/createSongPreviews';
 import { answerInTime } from '@ValenceServer/api/answerInTime';
 import { AudibleBookSchema } from '@ValenceServer/books/discover/AudibleBookSchema';
 import { findArtistBio } from '@ValenceServer/music/web/findArtistBio';
@@ -2102,8 +2103,9 @@ const chartPicture = async (chart: {
 /**
  * Tells the cover store where the record each song of a playlist is on has its cover, under the
  * record's kind where it is a single or an EP, so an album of the same name never takes it, and
- * remembers its artists' Apple ids, as the list names them, so neither the playlist's page nor its
- * artists' pictures ask Apple to search for them.
+ * remembers its artists' and songs' Apple ids, as the list names them, so neither the playlist's
+ * page nor its artists' pictures ask Apple to search for them, and its songs' previews are found in
+ * one lookup.
  *
  * @param list - The playlist as read, or nothing where it could not be.
  * @returns The same playlist.
@@ -2112,6 +2114,10 @@ const learnCoversOf = (list: ImportedList | null): ImportedList | null => {
   for (const song of list?.songs ?? []) {
     for (const artist of song.appleArtists ?? []) {
       appleTold.learnArtist(artist.name, artist.id);
+    }
+
+    if (song.appleSong !== undefined) {
+      appleTold.learnSong(song, song.appleSong.id, song.appleSong.store);
     }
 
     if (song.coverUrl !== undefined && song.coverUrl !== null) {
@@ -2126,6 +2132,20 @@ const learnCoversOf = (list: ImportedList | null): ImportedList | null => {
 
   return list;
 };
+
+const SONG_PREVIEWS_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
+
+const songPreviews = createSongPreviews({
+  web: musicWeb.soon ?? musicWeb,
+  told: appleTold,
+  kept: createAnswerKeeper<string | null>(SONG_PREVIEWS_KEPT_MS, {
+    stored: {
+      answers: answersUnder('song-previews', diskAnswers),
+      schema: z.string().nullable(),
+      livesForMs: SONG_PREVIEWS_KEPT_MS,
+    },
+  }),
+});
 
 const TOP_SONGS_WAITED_FOR_MS = 2000;
 
@@ -2286,6 +2306,7 @@ const musicServices: MusicServices = {
   flagCovers,
   cityPictures,
   topSongs: readTopSongs,
+  previews: songPreviews,
   stories: createArtistStories(musicWebNow, {
     findArtist: async (name) =>
       foundOnMusicBrainz.keep(`artist-name:${name}`, () =>

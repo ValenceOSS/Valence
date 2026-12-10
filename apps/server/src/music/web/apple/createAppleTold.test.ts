@@ -31,7 +31,24 @@ describe('createAppleTold', () => {
     expect(told.albumOf('../x')).toBeNull();
   });
 
-  it('keeps the artists’ ids on disk, so a restart recalls them', async () => {
+  it('recalls a song’s Apple id and its store by its title and artist, however written', () => {
+    const told = createAppleTold();
+
+    told.learnSong({ title: 'Man I Need', artist: 'Olivia Dean' }, '1810367521', 'GB');
+
+    expect(told.songOf({ title: 'man i need ', artist: 'OLIVIA DEAN' })).toEqual({
+      id: '1810367521',
+      store: 'gb',
+    });
+    expect(told.songOf({ title: 'So Easy', artist: 'Olivia Dean' })).toBeNull();
+
+    told.learnSong({ title: 'Bad', artist: 'Nobody' }, 'not-an-id', 'gb');
+    told.learnSong({ title: 'Bad', artist: 'Nobody' }, '123', 'nowhere');
+
+    expect(told.songOf({ title: 'Bad', artist: 'Nobody' })).toBeNull();
+  });
+
+  it('keeps the artists’ and songs’ ids on disk, so a restart recalls them', async () => {
     vi.useFakeTimers();
 
     try {
@@ -46,7 +63,10 @@ describe('createAppleTold', () => {
         sweep: () => Promise.resolve(0),
       };
 
-      createAppleTold(answers).learnArtist('Olivia Dean', '1487253329');
+      const told = createAppleTold(answers);
+
+      told.learnArtist('Olivia Dean', '1487253329');
+      told.learnSong({ title: 'Man I Need', artist: 'Olivia Dean' }, '1810367521', 'gb');
       await vi.advanceTimersByTimeAsync(6000);
 
       const again = createAppleTold(answers);
@@ -54,6 +74,10 @@ describe('createAppleTold', () => {
       await vi.advanceTimersByTimeAsync(0);
 
       expect(again.artistIdOf('Olivia Dean')).toBe('1487253329');
+      expect(again.songOf({ title: 'Man I Need', artist: 'Olivia Dean' })).toEqual({
+        id: '1810367521',
+        store: 'gb',
+      });
     } finally {
       vi.useRealTimers();
     }

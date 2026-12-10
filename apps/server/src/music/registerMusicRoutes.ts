@@ -53,6 +53,7 @@ import {
 import { renditionFor } from './renditionFor';
 import { deviceOwnerOf } from '@ValenceServer/devices/deviceOwnerOf';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { namedPreviewUrl } from '@ValenceServer/music/web/namedPreviewUrl';
 import type { Permission } from '@ValenceContracts/schemas/Permission';
 import type { MusicServices } from './MusicServices';
 import { refuse } from '@ValenceI18n/refuse';
@@ -166,6 +167,37 @@ const registerMusicRoutes = (
     lookedUp.set(key, true);
 
     return true;
+  };
+  /**
+   * Passes one of Apple's song previews on through this server, a range at a time where one is
+   * asked for, labelled as audio every app can play.
+   *
+   * @param from - The preview's address at Apple.
+   * @param request - The request asking for it.
+   * @returns The preview, or why it could not be had.
+   */
+  const passPreviewOn = async (from: string, request: Request): Promise<Response> => {
+    const range = request.headers.get('range');
+    const answer = await reachPreview(from, {
+      headers: range === null ? {} : { range },
+      signal: request.signal,
+    }).catch(() => null);
+
+    if (answer === null || answer.body === null || (!answer.ok && answer.status !== 206)) {
+      return Response.json(refuse('error.music.thatPreviewCannotBePlayed'), { status: 502 });
+    }
+
+    const headers = new Headers({ 'content-type': 'audio/mp4', 'cache-control': PREVIEW_KEPT_FOR });
+
+    for (const name of PREVIEW_HEADERS_PASSED_ON) {
+      const value = answer.headers.get(name);
+
+      if (value !== null) {
+        headers.set(name, value);
+      }
+    }
+
+    return new Response(answer.body, { status: answer.status, headers });
   };
   const callerOf = (viewer: Viewer, headers: Headers): string =>
     viewer.kind === 'account'
@@ -476,7 +508,7 @@ const registerMusicRoutes = (
         ...rest,
         faces: faces.map((face) => ({ ...face, pictureUrl: face.pictureUrl ?? null })),
         coverUrls,
-        suggested,
+        suggested: suggested.map((song) => ({ ...song, previewUrl: namedPreviewUrl(song) })),
         trackCount: trackIds.length + suggested.length,
         tracks: await music.library.listTracks(viewer, trackIds),
       },
@@ -631,27 +663,56 @@ const registerMusicRoutes = (
       return context.json(refuse('error.music.thatPreviewCannotBePlayed'), 404);
     }
 
-    const range = context.req.header('range');
-    const answer = await reachPreview(from, {
-      headers: range === undefined ? {} : { range },
-      signal: context.req.raw.signal,
-    }).catch(() => null);
+    return passPreviewOn(from, context.req.raw);
+  });
 
-    if (answer === null || answer.body === null || (!answer.ok && answer.status !== 206)) {
-      return context.json(refuse('error.music.thatPreviewCannotBePlayed'), 502);
+  app.get('/api/music/catalogue/named-previews', async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
     }
 
-    const headers = new Headers({ 'content-type': 'audio/mp4', 'cache-control': PREVIEW_KEPT_FOR });
+    const title = context.req.query('title') ?? '';
+    const artist = context.req.query('artist') ?? '';
+    const album = context.req.query('album') ?? '';
+    const previews = music.previews;
 
-    for (const name of PREVIEW_HEADERS_PASSED_ON) {
-      const value = answer.headers.get(name);
-
-      if (value !== null) {
-        headers.set(name, value);
-      }
+    if (
+      previews === undefined ||
+      title.trim() === '' ||
+      artist.trim() === '' ||
+      !isShortLookup(title, artist, album)
+    ) {
+      return context.json(refuse('error.music.thatPreviewCannotBePlayed'), 404);
     }
 
-    return new Response(answer.body, { status: answer.status, headers });
+    const song = { title, artist, album: album.trim() === '' ? null : album };
+    const isKnown = previews.knows(song);
+
+    if (!isKnown && !mayStartLookUp(callerOf(viewer, context.req.raw.headers), context.req.url)) {
+      return context.body(null, 429, { 'retry-after': '60' });
+    }
+
+    if (!isKnown && prefersAnAnswerNow(context.req.raw.headers)) {
+      void previews.find(song).catch(() => null);
+
+      return context.body(null, 202, STILL_LOOKING);
+    }
+
+    const found = await previews.find(song).catch(() => undefined);
+
+    if (found === undefined) {
+      return context.body(null, 503, STILL_LOOKING);
+    }
+
+    if (found === null) {
+      return context.json(refuse('error.music.thatPreviewCannotBePlayed'), 404);
+    }
+
+    return prefersOnlyWhetherReady(context.req.raw.headers)
+      ? context.body(null, 204, ONLY_WHETHER_READY)
+      : passPreviewOn(found, context.req.raw);
   });
 
   app.get('/api/music/catalogue/named-covers', async (context) => {

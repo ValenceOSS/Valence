@@ -48,6 +48,7 @@ import { leadArtist } from '@ValenceServer/playlists/import/leadArtist';
 import { titleCore } from '@ValenceServer/playlists/import/titleCore';
 import type { ImportedSong } from '@ValenceServer/playlists/import/ImportedSong';
 import { missingCoverUrl } from '@ValenceServer/music/web/missingCoverUrl';
+import { namedPreviewUrl } from '@ValenceServer/music/web/namedPreviewUrl';
 import { ARTWORK_LIMITS } from '@ValenceServer/playlists/ARTWORK_LIMITS';
 import {
   extensionFor,
@@ -683,6 +684,11 @@ const createDatabasePlaylistService = (
                       title: row.missingAlbum ?? row.missingTitle,
                       artist: row.missingArtist,
                       type: albumTypeOf(row.missingAlbumType),
+                    }),
+                    previewUrl: namedPreviewUrl({
+                      title: row.missingTitle,
+                      artist: row.missingArtist,
+                      album: row.missingAlbum,
                     }),
                   }
                 : null,
