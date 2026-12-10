@@ -59,6 +59,8 @@ import { ReleaseTypeChooser } from '@ValenceScreens/components/ReleaseTypeChoose
 import { SlidingList } from '@ValenceScreens/components/SlidingList/SlidingList';
 import { AlbumTracks } from '@ValenceScreens/components/AskableDialog/components/AlbumTracks/AlbumTracks';
 import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
+import { useLoadedImage } from '@ValenceScreens/music/useLoadedImage';
+import { catalogueArtistPictureUrl } from '@ValenceClient/music/catalogueArtistPictureUrl';
 import { Checkbox } from '@ValenceUI/Checkbox';
 import { ChooseQualityDialog } from '@ValenceScreens/components/AskableDialog/components/ChooseQualityDialog/ChooseQualityDialog';
 import { SeasonChooser } from '@ValenceScreens/components/SeasonChooser/SeasonChooser';
@@ -202,6 +204,11 @@ const AskableDialog = ({
   const [unlettered, setUnlettered] = useState<string | null>(null);
   const openByName = useOpenByName();
   const title = found.data ?? null;
+  const artistPicture = useLoadedImage(
+    isPage && title?.kind === 'album' && title.subtitle !== null
+      ? catalogueArtistPictureUrl(title.subtitle)
+      : null,
+  );
   const arriving =
     isPage && named !== null && isMusicRequest(named.kind)
       ? askableWhileReading(cache, named.kind, named.id)
@@ -754,7 +761,8 @@ const AskableDialog = ({
                           : (title.albumFacts?.type ?? say('common.album'))
                       }
                       title={title.title}
-                      backdrop={title.posterUrl}
+                      backdrop={artistPicture ?? title.posterUrl}
+                      isBackdropSharp={artistPicture !== null}
                       artwork={
                         <MusicArtwork
                           src={title.posterUrl}

@@ -9,7 +9,8 @@ import { Icon } from '@ValenceUI/Icon';
 import { NothingHere } from '@ValenceUI/NothingHere';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
+import { albumArtworkUrl, artistBannerUrl, artistImageUrl } from '@ValenceClient/music/fetchMusic';
+import { useLoadedImage } from '@ValenceScreens/music/useLoadedImage';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { ExplicitMark } from '@ValenceScreens/components/ExplicitMark/ExplicitMark';
@@ -28,7 +29,8 @@ import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 
 /**
- * An album's page: its cover large on a wash of its colour, who it is by and when, and every track
+ * An album's page: its cover large, in front of its artist's banner or photograph where the library
+ * has one and on a wash of its colour where it does not, who it is by and when, and every track
  * in the order the record plays them, with a button to play it from the top or shuffled, and one
  * to add the whole of it to a playlist.
  *
@@ -41,6 +43,11 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
   const playlists = useMyPlaylists();
   const detail = asked.data;
   const cover = detail?.album.hasArtwork === true ? albumArtworkUrl(albumId) : null;
+  const artistId =
+    detail === undefined || detail.album.isCompilation ? null : detail.album.artist.id;
+  const banner = useLoadedImage(artistId === null ? null : artistBannerUrl(artistId));
+  const face = useLoadedImage(artistId === null ? null : artistImageUrl(artistId));
+  const artistPicture = banner ?? face;
   useLightTheMusic(cover);
 
   if (asked.isError) {
@@ -72,7 +79,8 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
       <MusicHeader
         eyebrow={album.isCompilation ? say('common.compilation') : say('common.album')}
         title={album.title}
-        backdrop={cover}
+        backdrop={artistPicture ?? cover}
+        isBackdropSharp={artistPicture !== null}
         artwork={
           <CoverLanding names={[`album:${albumId}`]} isFinal className="w-full">
             <MusicArtwork src={cover} label={album.title} className="w-full" />
