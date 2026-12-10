@@ -13,6 +13,7 @@ import { rowsOf } from '@ValenceTv/screens/MusicCollection/rowsOf';
 import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { useCollection } from './useCollection';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import type { MusicCollectionProps } from './MusicCollection.types';
 import { say } from '@ValenceI18n/say';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
@@ -42,6 +43,8 @@ const KINDS = {
  */
 const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionProps) => {
   const collection = useCollection(view);
+
+  useStopsPreviewsOnLeaving();
   const { state, player } = useMusicPlayer(theMusicPlayer());
   const room = useRoomToFill();
   const art = collection?.item.art ?? null;

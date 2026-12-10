@@ -9,7 +9,16 @@ afterEach(() => {
 describe('fetchArtistTopSongs', () => {
   it('reads an artist’s most played songs by their name', async () => {
     const answer = {
-      songs: [{ title: 'Glue', album: 'Bicep', seconds: 268, previewUrl: null, track: null }],
+      songs: [
+        {
+          title: 'Glue',
+          album: 'Bicep',
+          seconds: 268,
+          previewUrl: null,
+          coverUrl: null,
+          track: null,
+        },
+      ],
     };
     const fetchMock = aServerAnswering(answer);
 

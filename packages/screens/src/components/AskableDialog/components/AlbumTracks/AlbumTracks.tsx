@@ -6,6 +6,7 @@ import { say } from '@ValenceI18n/say';
 import { HoverHighlight } from '@ValenceUI/HoverHighlight';
 import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
 import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowColumns';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import type { AlbumTracksProps } from './AlbumTracks.types';
 
 /**
@@ -19,6 +20,8 @@ import type { AlbumTracksProps } from './AlbumTracks.types';
 const AlbumTracks = ({ tracks, label }: AlbumTracksProps) => {
   const discs = [...new Set(tracks.map((track) => track.disc))];
   const { containerRef, rect, follow, clear } = useSlidingHighlight();
+
+  useStopsPreviewsOnLeaving();
 
   return (
     <div

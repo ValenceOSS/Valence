@@ -20,6 +20,7 @@ import { firstOfTheMix } from '@ValenceClient/music/firstOfTheMix';
 import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import type { MixedTopSongs } from '@ValenceClient/music/mixTopSongs';
 import type { ATrackListMissingSong } from '@ValenceMobile/components/ATrackList/ATrackList.types';
 import { Button } from '@ValenceMobile/components/Button/Button';
@@ -67,6 +68,8 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
   });
   const [isLibraryOnly, setIsLibraryOnly] = useState(false);
   const mayRequestMusic = useMayRequestMusic();
+
+  useStopsPreviewsOnLeaving();
   const player = thePhonesMusicPlayer();
   const [isAllOfIt, setIsAllOfIt] = useState(false);
 

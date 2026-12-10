@@ -4,6 +4,7 @@ import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { APreviewButton } from '@ValenceMobile/components/APreviewButton/APreviewButton';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import type { TheTracksProps } from './TheTracks.types';
 import { say } from '@ValenceI18n/say';
 
@@ -30,6 +31,8 @@ const styles = StyleSheet.create({
  */
 const TheTracks = ({ tracks, label }: TheTracksProps) => {
   const colours = useTheColours();
+
+  useStopsPreviewsOnLeaving();
   const discs = [...new Set(tracks.map((track) => track.disc))];
 
   return (

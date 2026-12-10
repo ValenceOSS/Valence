@@ -18,6 +18,7 @@ import { MusicMatchList } from '@ValenceScreens/components/AdminArea/components/
 import { matchArtist } from '@ValenceClient/admin/matchArtist';
 import { searchArtistMatches } from '@ValenceClient/admin/searchArtistMatches';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
 import { MergeArtistsDialog } from '@ValenceScreens/components/MusicPage/components/ArtistView/components/MergeArtistsDialog/MergeArtistsDialog';
 import { Button } from '@ValenceUI/Button';
@@ -85,6 +86,8 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
   const [isLibraryOnly, setIsLibraryOnly] = useState(false);
   const [askingAbout, setAskingAbout] = useState<PlaylistMissingSong | null>(null);
   const mayRequestMusic = useMayRequestMusic();
+
+  useStopsPreviewsOnLeaving();
   const releases = discography.data?.releases ?? [];
   const albumsOut = releases.filter((release) => release.type === 'album');
   const [isMerging, setIsMerging] = useState(false);
