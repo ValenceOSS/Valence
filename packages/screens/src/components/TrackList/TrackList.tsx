@@ -244,6 +244,7 @@ const TrackList = ({
             <MusicArtwork
               src={track.album.hasArtwork ? albumArtworkUrl(track.album.id) : null}
               label={track.album.title}
+              shape="row"
               className="size-10"
             />
           ) : null}
