@@ -3,7 +3,7 @@ import type { CatalogueTrack } from '@ValenceContracts/schemas/CatalogueTitle';
 type AlbumTracksProps = {
   tracks: readonly CatalogueTrack[];
   label: string | null;
-  artist?: string | null;
+  artist: string;
   onArtist?: (() => void) | undefined;
 };
 

@@ -15,13 +15,14 @@ describe('AlbumTracks', () => {
           { disc: 1, number: 2, title: 'Espresso', seconds: 175 },
         ]}
         label="Island Records"
+        artist="Sabrina Carpenter"
       />,
     );
 
     const [taste, espresso] = screen.getAllByRole('listitem');
 
-    expect(taste).toHaveTextContent('1Taste2:37');
-    expect(espresso).toHaveTextContent('2Espresso2:55');
+    expect(taste).toHaveTextContent('1TasteSabrina Carpenter · Not in your library2:37');
+    expect(espresso).toHaveTextContent('2EspressoSabrina Carpenter · Not in your library2:55');
     expect(screen.getByText('Island Records')).toBeInTheDocument();
     expect(screen.queryByText(/Disc/)).toBeNull();
   });
@@ -34,6 +35,7 @@ describe('AlbumTracks', () => {
           { disc: 2, number: 1, title: 'Hey You', seconds: null },
         ]}
         label={null}
+        artist="Pink Floyd"
       />,
     );
 
@@ -41,10 +43,10 @@ describe('AlbumTracks', () => {
     expect(screen.getByText('Disc 2')).toBeInTheDocument();
     expect(
       within(screen.getAllByRole('list')[1] ?? document.body).getByRole('listitem'),
-    ).toHaveTextContent(/^1Hey You$/);
+    ).toHaveTextContent(/^1Hey YouPink Floyd · Not in your library$/);
   });
 
-  it('names who the album is by under each song, and opens them when their name is pressed', async () => {
+  it('names who the album is by under each song with a word that it is not in the library, and opens them when their name is pressed', async () => {
     const onArtist = vi.fn();
     render(
       <AlbumTracks
@@ -58,7 +60,9 @@ describe('AlbumTracks', () => {
       />,
     );
 
-    expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('1Better DaysTom Misch2:53');
+    expect(screen.getAllByRole('listitem')[0]).toHaveTextContent(
+      '1Better DaysTom Misch · Not in your library2:53',
+    );
 
     await userEvent.click(screen.getAllByRole('button', { name: 'Tom Misch' })[1] ?? document.body);
 
@@ -91,6 +95,7 @@ describe('AlbumTracks', () => {
           { disc: 1, number: 2, title: 'Vale', seconds: 300, previewUrl: null },
         ]}
         label={null}
+        artist="Sigur Rós"
       />,
     );
 

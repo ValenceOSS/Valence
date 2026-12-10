@@ -831,7 +831,7 @@ const AskableDialog = ({
                         <AlbumTracks
                           tracks={title.tracks}
                           label={title.label}
-                          artist={title.subtitle}
+                          artist={title.subtitle ?? ''}
                           {...(title.subtitle === null
                             ? {}
                             : {
@@ -1092,7 +1092,11 @@ const AskableDialog = ({
                 <DialogSections isOpen className="flex flex-col gap-10 px-1 pb-8 pt-10 sm:px-2">
                   {title.tracks.length === 0 || (isPage && isMusicRequest(title.kind)) ? null : (
                     <DialogSection heading={say('common.songs2')}>
-                      <AlbumTracks tracks={title.tracks} label={title.label} />
+                      <AlbumTracks
+                        tracks={title.tracks}
+                        label={title.label}
+                        artist={title.subtitle ?? ''}
+                      />
                     </DialogSection>
                   )}
 
