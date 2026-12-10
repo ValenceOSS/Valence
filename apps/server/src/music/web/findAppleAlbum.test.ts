@@ -98,4 +98,73 @@ describe('findAppleAlbum by type', () => {
       )?.id,
     ).toBe(10);
   });
+
+  it('finds the album in one search of its title and artist where that lists it', async () => {
+    const web = aWebThatAnswers({
+      'entity=album&limit=25': {
+        results: [
+          {
+            wrapperType: 'collection',
+            collectionId: 9,
+            collectionName: 'Silent Alarm',
+            artistName: 'Bloc Party',
+            artworkUrl100: 'https://img/a/100x100bb.jpg',
+          },
+        ],
+      },
+    });
+
+    expect(
+      await findAppleAlbum(web, { title: 'Silent Alarm', artistName: 'Bloc Party' }),
+    ).toMatchObject({ id: 9 });
+    expect(web.json).toHaveBeenCalledTimes(1);
+  });
+
+  it('takes an album found by searching only where it is by the same artist, or the one credited first', async () => {
+    const web = aWebThatAnswers({
+      'entity=album&limit=25': {
+        results: [
+          {
+            wrapperType: 'collection',
+            collectionId: 3,
+            collectionName: 'Silent Alarm',
+            artistName: 'The Bloc Party Tribute Band',
+          },
+          {
+            wrapperType: 'collection',
+            collectionId: 4,
+            collectionName: 'Silent Alarm',
+            artistName: 'Bloc Party',
+          },
+        ],
+      },
+    });
+
+    expect(
+      await findAppleAlbum(web, { title: 'Silent Alarm', artistName: 'Bloc Party & Friends' }),
+    ).toMatchObject({ id: 4 });
+  });
+
+  it('lists the artist’s own albums where searching finds none of theirs', async () => {
+    const web = aWebThatAnswers({
+      'entity=album&limit=25': {
+        results: [
+          {
+            wrapperType: 'collection',
+            collectionId: 3,
+            collectionName: 'Silent Alarm',
+            artistName: 'Somebody Else',
+          },
+        ],
+      },
+      ...ARTIST,
+      'itunes.apple.com/lookup': {
+        results: [{ wrapperType: 'collection', collectionId: 1, collectionName: 'Silent Alarm' }],
+      },
+    });
+
+    expect(
+      await findAppleAlbum(web, { title: 'Silent Alarm', artistName: 'Bloc Party' }),
+    ).toMatchObject({ id: 1 });
+  });
 });
