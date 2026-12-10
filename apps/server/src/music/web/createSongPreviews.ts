@@ -16,6 +16,7 @@ type SongPreviews = {
 
 type SongPreviewsOptions = {
   web: MusicWeb;
+  searchWeb?: MusicWeb;
   told: Pick<AppleTold, 'songOf'>;
   kept: AnswerKeeper<string | null>;
   gatheredForMs?: number;
@@ -75,12 +76,14 @@ const askApple = async (web: MusicWeb, address: string) => {
  * song it named looked up at once as it is read, before anybody asks after one, since asks
  * arriving a few at a time would otherwise each make a lookup of their own.
  *
- * @param options - The way out to the web, the Apple ids learned from Apple's own lists, where the
- *   answers are kept, and how long to gather songs to look up together.
+ * @param options - The way out to the web, and a slower one for searching, since a search is made
+ *   for every song and must not hold up the covers on the same page, the Apple ids learned from
+ *   Apple's own lists, where the answers are kept, and how long to gather songs to look up together.
  * @returns A way to find a song's preview, and to tell whether it has been found already.
  */
 const createSongPreviews = ({
   web,
+  searchWeb = web,
   told,
   kept,
   gatheredForMs = 50,
@@ -142,7 +145,7 @@ const createSongPreviews = ({
 
   const search = async (song: NamedSong): Promise<string | null> => {
     const results = await askApple(
-      web,
+      searchWeb,
       `https://itunes.apple.com/search?term=${encodeURIComponent(`${song.artist} ${song.title}`)}&entity=song&limit=${SEARCHED_FOR.toString()}`,
     );
     const title = titleKey(song.title);

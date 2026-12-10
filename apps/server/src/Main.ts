@@ -2104,6 +2104,7 @@ const SONG_PREVIEWS_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
 
 const songPreviews = createSongPreviews({
   web: musicWeb.soon ?? musicWeb,
+  searchWeb: musicWeb,
   told: appleTold,
   kept: createAnswerKeeper<string | null>(SONG_PREVIEWS_KEPT_MS, {
     stored: {

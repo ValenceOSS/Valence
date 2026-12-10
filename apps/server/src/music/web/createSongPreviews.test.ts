@@ -138,6 +138,24 @@ describe('createSongPreviews', () => {
     );
   });
 
+  it('searches through the slower way out where it is given one', async () => {
+    const web = aWeb(() => null);
+    const searchWeb = aWeb(() => ({
+      results: [{ trackName: 'Glue', artistName: 'Bicep', previewUrl: PREVIEW('g') }],
+    }));
+    const previews = createSongPreviews({
+      web,
+      searchWeb,
+      told: { songOf: () => null },
+      kept: kept(),
+    });
+
+    await expect(previews.find({ title: 'Glue', artist: 'Bicep', album: null })).resolves.toBe(
+      PREVIEW('g'),
+    );
+    expect(web.json).not.toHaveBeenCalled();
+  });
+
   it('matches a song whatever its "featuring" part, and by its first artist', async () => {
     const web = aWeb(() => ({
       results: [
