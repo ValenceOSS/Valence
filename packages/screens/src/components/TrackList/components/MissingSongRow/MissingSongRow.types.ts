@@ -4,6 +4,8 @@ type MissingSongRowProps = {
   artist: string;
   album: string | null;
   coverUrl: string | null;
+  seconds?: number | null;
+  previewUrl?: string | null;
   showsAlbum: boolean;
   showsArtwork: boolean;
   onChoose?: (() => void) | undefined;

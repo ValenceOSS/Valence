@@ -9,6 +9,8 @@ import {
 import { Bin as BinFilledIcon } from '@keyline-icons/react/fill';
 import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { Button } from '@ValenceUI/Button';
+import { PreviewButton } from '@ValenceScreens/components/PreviewButton/PreviewButton';
+import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { Icon } from '@ValenceUI/Icon';
 import { cn } from '@ValenceUI/cn';
 import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowColumns';
@@ -18,7 +20,7 @@ import { say } from '@ValenceI18n/say';
 /**
  * A song a playlist holds that the library does not have yet, drawn in its place among the songs
  * it does — numbered with them, muted, its album's cover faded under a download mark, as a missing
- * episode is drawn among a programme's. Pressing
+ * episode is drawn among a programme's, with a preview of it to play where there is one. Pressing
  * it finds the album it is on to request, where that may be done, and its menu takes it out of a
  * playlist of yours.
  *
@@ -27,6 +29,8 @@ import { say } from '@ValenceI18n/say';
  * @param artist - Who it is by.
  * @param album - The album it is on, where the playlist says.
  * @param coverUrl - Its album's cover, where one is known, drawn once the server has found it.
+ * @param seconds - How long it runs, where that is known.
+ * @param previewUrl - Where a short preview of it plays from, where Apple Music has one.
  * @param showsAlbum - Whether the list names each song's album.
  * @param showsArtwork - Whether the list draws each song's cover.
  * @param onChoose - Finds its album to request, where somebody may.
@@ -40,6 +44,8 @@ const MissingSongRow = ({
   artist,
   album,
   coverUrl,
+  seconds = null,
+  previewUrl = null,
   showsAlbum,
   showsArtwork,
   onChoose,
@@ -111,9 +117,13 @@ const MissingSongRow = ({
         </span>
       ) : null}
 
-      <span />
+      <span className="flex justify-end">
+        <PreviewButton src={previewUrl} title={title} />
+      </span>
 
-      <span />
+      <span className="text-end text-sm tabular-nums text-text-muted">
+        {seconds === null ? '' : formatDuration(seconds)}
+      </span>
 
       {onChoose === undefined &&
       onRemove === undefined &&

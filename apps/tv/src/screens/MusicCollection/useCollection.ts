@@ -5,6 +5,8 @@ import { artistItem } from '@ValenceTv/music/artistItem';
 import { LIKED_SONGS } from '@ValenceTv/music/LIKED_SONGS';
 import { mixItem } from '@ValenceTv/music/mixItem';
 import { playlistItem } from '@ValenceTv/music/playlistItem';
+import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
+import type { MixedTopSongs } from '@ValenceClient/music/mixTopSongs';
 import type { QueueSource } from '@ValenceClient/music/playQueue';
 import type { MusicTrack } from '@ValenceContracts/schemas/Music';
 import type { MusicItem } from '@ValenceTv/music/MusicItem';
@@ -17,6 +19,7 @@ type Collection = {
   by: string | null;
   facts: string;
   tracks: readonly MusicTrack[];
+  missing: MixedTopSongs['missing'];
   albums: readonly MusicItem[];
   source: QueueSource;
   isOrdered: boolean;
@@ -45,6 +48,7 @@ const lengthOf = (tracks: readonly MusicTrack[]): string => {
 /**
  * Reads what a page of the music section holds — an album, an artist, a playlist, a mix Valence
  * made or somebody's liked songs — as one shape: what it is, the songs on it, and, for an artist,
+ * their most played songs on Apple Music mixed in, those the library lacks kept apart to preview,
  * their albums.
  *
  * @param view - The page.
@@ -58,6 +62,10 @@ const useCollection = (view: ListenedView): Collection | null => {
   const artist = useQuery({
     ...musicQueries.artist(view.kind === 'artist' ? view.id : ''),
     enabled: view.kind === 'artist',
+  });
+  const top = useQuery({
+    ...musicQueries.topSongs(artist.data?.artist.name ?? ''),
+    enabled: view.kind === 'artist' && artist.data !== undefined,
   });
   const playlist = useQuery({
     ...musicQueries.playlist(view.kind === 'playlist' ? view.id : ''),
@@ -78,6 +86,7 @@ const useCollection = (view: ListenedView): Collection | null => {
       by: album.data.album.artist.name,
       facts: [album.data.album.year?.toString(), lengthOf(tracks)].filter(Boolean).join(' · '),
       tracks,
+      missing: [],
       albums: [],
       source: { kind: 'album', id: view.id, name: item.title },
       isOrdered: false,
@@ -85,8 +94,9 @@ const useCollection = (view: ListenedView): Collection | null => {
     };
   }
 
-  if (view.kind === 'artist' && artist.data !== undefined) {
+  if (view.kind === 'artist' && artist.data !== undefined && !top.isPending) {
     const item = artistItem(artist.data.artist);
+    const mixed = mixTopSongs(artist.data.popular, top.data?.songs ?? []);
 
     return {
       item,
@@ -95,7 +105,8 @@ const useCollection = (view: ListenedView): Collection | null => {
         sayCount('common.count.albums', artist.data.artist.albumCount),
         sayCount('common.count.songs', artist.data.artist.trackCount),
       ].join(' · '),
-      tracks: artist.data.popular,
+      tracks: mixed.tracks,
+      missing: mixed.missing,
       albums: [...artist.data.albums, ...artist.data.appearsOn].map(albumItem),
       source: { kind: 'artist', id: view.id, name: item.title },
       isOrdered: false,
@@ -114,6 +125,7 @@ const useCollection = (view: ListenedView): Collection | null => {
       by: playlist.data.playlist.owner?.name ?? null,
       facts: lengthOf(tracks),
       tracks,
+      missing: [],
       albums: [],
       source: { kind: 'playlist', id: view.id, name: item.title },
       isOrdered: playlist.data.playlist.isOrdered,
@@ -129,6 +141,7 @@ const useCollection = (view: ListenedView): Collection | null => {
       by: null,
       facts: [mix.data.detail, lengthOf(mix.data.tracks)].filter(Boolean).join(' · '),
       tracks: mix.data.tracks,
+      missing: [],
       albums: [],
       source: { kind: 'tracks', id: view.id, name: item.title },
       isOrdered: false,
@@ -142,6 +155,7 @@ const useCollection = (view: ListenedView): Collection | null => {
       by: null,
       facts: lengthOf(liked.data),
       tracks: liked.data,
+      missing: [],
       albums: [],
       source: { kind: 'liked', id: null, name: LIKED_SONGS.title },
       isOrdered: false,
@@ -151,5 +165,7 @@ const useCollection = (view: ListenedView): Collection | null => {
 
   return null;
 };
+
+export type { Collection };
 
 export { useCollection };

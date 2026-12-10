@@ -35247,6 +35247,11 @@
     "context": "The title of a nothing here in the artist view in the music page."
   },
   {
+    "handler": "screens.musicPage.artistView.onlySongsInYourLibrary",
+    "text": "Only songs in your library",
+    "context": "A switch beside an artist's Songs list on their page: when on, the list leaves out the artist's popular songs on Apple Music that the library does not have."
+  },
+  {
     "handler": "screens.musicPage.artistView.readingTheArtist",
     "text": "아티스트 불러오는 중",
     "context": "The label of a skeleton in the artist view in the music page."

@@ -3,6 +3,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
+import { APreviewButton } from '@ValenceMobile/components/APreviewButton/APreviewButton';
 import type { TheTracksProps } from './TheTracks.types';
 import { say } from '@ValenceI18n/say';
 
@@ -20,8 +21,9 @@ const styles = StyleSheet.create({
 });
 
 /**
- * An album's songs, numbered and timed, split by disc where there is more than one, with the label
- * it came out on beneath — so somebody can see what they are asking for before they ask.
+ * An album's songs, numbered and timed, each with a short preview to play where Apple Music has
+ * one, split by disc where there is more than one, with the label it came out on beneath — so
+ * somebody can see and hear what they are asking for before they ask.
  *
  * @param tracks - The songs, in order.
  * @param label - The label it came out on, where it is known.
@@ -50,6 +52,7 @@ const TheTracks = ({ tracks, label }: TheTracksProps) => {
                 <Text style={[styles.title, { color: colours.text }]} numberOfLines={1}>
                   {track.title}
                 </Text>
+                <APreviewButton src={track.previewUrl ?? null} title={track.title} />
                 {track.seconds === null ? null : (
                   <Text style={[styles.seconds, { color: colours.textMuted }]}>
                     {formatDuration(track.seconds)}

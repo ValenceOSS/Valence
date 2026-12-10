@@ -14,6 +14,14 @@ import { AMusicScreen } from '@ValenceMobile/components/AMusicScreen/AMusicScree
 import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
 import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
 import { ATrackList } from '@ValenceMobile/components/ATrackList/ATrackList';
+import { ALabelledToggle } from '@ValenceMobile/components/ALabelledToggle/ALabelledToggle';
+import { requestTheAlbumOf } from '@ValenceMobile/music/requestTheAlbumOf';
+import { firstOfTheMix } from '@ValenceClient/music/firstOfTheMix';
+import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
+import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
+import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import type { MixedTopSongs } from '@ValenceClient/music/mixTopSongs';
+import type { ATrackListMissingSong } from '@ValenceMobile/components/ATrackList/ATrackList.types';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { APluginPanels } from '@ValenceMobile/components/APluginPanels/APluginPanels';
@@ -33,7 +41,9 @@ const POPULAR_AT_FIRST = 5;
 
 /**
  * One artist, as the web's artist page draws them: their picture, a way to follow them, their
- * most-played tracks — a handful, and the rest on asking — and their albums and the albums they
+ * most-played tracks — Apple Music's mixed with the library's, those the library lacks there to
+ * preview and ask for unless only the library's are wanted, a handful, and the rest on asking —
+ * and their albums and the albums they
  * appear on, lit from behind in the colours of their picture. Playing them plays their popular
  * tracks. Where MusicBrainz knows them, the head says how many of their albums the library holds,
  * and a shelf shows the albums and EPs it does not, each opening the page for asking for it.
@@ -51,6 +61,12 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
   const cache = useQueryClient();
   const read = useQuery(musicQueries.artist(artistId));
   const discography = useQuery(musicQueries.discography(artistId));
+  const top = useQuery({
+    ...musicQueries.topSongs(read.data?.artist.name ?? ''),
+    enabled: read.data !== undefined,
+  });
+  const [isLibraryOnly, setIsLibraryOnly] = useState(false);
+  const mayRequestMusic = useMayRequestMusic();
   const player = thePhonesMusicPlayer();
   const [isAllOfIt, setIsAllOfIt] = useState(false);
 
@@ -72,7 +88,33 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
 
   const { artist, albums, appearsOn, popular } = read.data;
   const source = { kind: 'artist' as const, id: artist.id, name: artist.name };
-  const shown = isAllOfIt ? popular : popular.slice(0, POPULAR_AT_FIRST);
+  const mixed: MixedTopSongs = isLibraryOnly
+    ? { tracks: [...popular], missing: [] }
+    : mixTopSongs(popular, top.data?.songs ?? []);
+  const songs = mixed.tracks;
+  const rowCount = mixed.tracks.length + mixed.missing.length;
+  const shown = isAllOfIt ? mixed : firstOfTheMix(mixed, POPULAR_AT_FIRST);
+  const shownMissing: ATrackListMissingSong[] = shown.missing.map(({ before, song }) => ({
+    key: `${song.title}-${String(song.album)}`,
+    before,
+    title: song.title,
+    artist: artist.name,
+    coverUrl: song.coverUrl,
+    previewUrl: song.previewUrl,
+    ...(mayRequestMusic
+      ? {
+          onChoose: () => {
+            void requestTheAlbumOf(
+              { title: song.title, artist: artist.name, album: song.album, releaseId: null },
+              () => {
+                void cache.invalidateQueries({ queryKey: requestsQueries.key });
+              },
+            );
+          },
+        }
+      : {}),
+  }));
+  const hasAppleSongs = (top.data?.songs ?? []).some((song) => song.track === null);
   const albumsOut = (discography.data?.releases ?? []).filter(
     (release) => release.type === 'album',
   );
@@ -124,12 +166,12 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
                 count: albumsOut.length.toString(),
               })
         }
-        canPlay={popular.length > 0}
+        canPlay={songs.length > 0}
         onPlay={() => {
-          player.play(popular, 0, { source });
+          player.play(songs, 0, { source });
         }}
         onShuffle={() => {
-          player.play(popular, Math.floor(Math.random() * popular.length), {
+          player.play(songs, Math.floor(Math.random() * songs.length), {
             source,
             isShuffled: true,
           });
@@ -147,17 +189,25 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
         />
       </AMusicHead>
 
-      {popular.length === 0 ? null : (
+      {rowCount === 0 || top.isPending ? null : (
         <>
           <Words size="heading">{say('common.popular')}</Words>
+          {hasAppleSongs ? (
+            <ALabelledToggle
+              label={say('screens.musicPage.artistView.onlySongsInYourLibrary')}
+              isOn={isLibraryOnly}
+              onToggle={setIsLibraryOnly}
+            />
+          ) : null}
           <ATrackList
-            tracks={shown}
+            tracks={shown.tracks}
+            missing={shownMissing}
             source={source}
             onAlbum={onAlbum}
             onArtist={onArtist}
             {...(onPlaylist === undefined ? {} : { onPlaylist })}
           />
-          {popular.length > POPULAR_AT_FIRST ? (
+          {rowCount > POPULAR_AT_FIRST ? (
             <Button
               tone="ghost"
               onPress={() => {

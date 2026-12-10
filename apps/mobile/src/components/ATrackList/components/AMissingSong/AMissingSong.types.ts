@@ -3,6 +3,7 @@ type AMissingSongProps = {
   artist: string;
   hasCover: boolean;
   coverUrl: string | null;
+  previewUrl?: string | null;
   onChoose?: (() => void) | undefined;
   onRemove?: (() => void) | undefined;
 };

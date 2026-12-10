@@ -8910,6 +8910,7 @@ const ENGLISH = {
     'Choosing one already in your library merges the two.',
   'screens.musicPage.artistView.mergeArtists': 'Merge artists…',
   'screens.musicPage.artistView.nothingOfTheirsYouCanHear': 'No playable tracks by this artist',
+  'screens.musicPage.artistView.onlySongsInYourLibrary': 'Only songs in your library',
   'screens.musicPage.artistView.readingTheArtist': 'Loading artist',
   'screens.musicPage.artistView.songsByName': 'Songs by {name}',
   'screens.musicPage.artistView.thisArtistCouldNotBeRead': 'Couldn’t load this artist.',

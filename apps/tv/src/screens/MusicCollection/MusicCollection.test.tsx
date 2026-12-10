@@ -265,9 +265,22 @@ describe('MusicCollection', () => {
         appearsOn: [],
         popular: TRACKS.slice(0, 2),
       });
+      cache.setQueryData(musicQueries.topSongs(ARTIST.name).queryKey, {
+        songs: [
+          {
+            title: 'Caramel',
+            album: null,
+            seconds: 300,
+            previewUrl: null,
+            coverUrl: null,
+            track: null,
+          },
+        ],
+      });
     });
 
     expect(drawn.getByText('Artist')).toBeTruthy();
+    expect(drawn.getByText('Caramel')).toBeTruthy();
     expect(drawn.getByText('1 album · 2 songs')).toBeTruthy();
 
     expect(drawn.getByText('Albums')).toBeTruthy();

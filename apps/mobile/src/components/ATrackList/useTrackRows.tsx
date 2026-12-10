@@ -181,6 +181,7 @@ const useTrackRows = ({
             artist={shown.song.artist}
             hasCover={!isAnAlbum}
             coverUrl={shown.song.coverUrl}
+            previewUrl={shown.song.previewUrl ?? null}
             onChoose={shown.song.onChoose}
             onRemove={shown.song.onRemove}
           />

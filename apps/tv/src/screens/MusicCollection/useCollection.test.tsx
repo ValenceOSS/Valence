@@ -157,7 +157,7 @@ describe('useCollection', () => {
     expect(collection?.facts).toBe('25 songs, 1 hr 15 min');
   });
 
-  it('reads an artist as their most liked songs, ending with their albums and those they appear on', async () => {
+  it('reads an artist as Apple Music’s most played songs of theirs mixed with their most liked, ending with their albums and those they appear on', async () => {
     const popular = [aTrack(4), aTrack(5)];
     const own = anAlbum();
     const guest = anAlbum({ id: '00000000-0000-4000-8000-00000000a1b2', title: 'Guest Spot' });
@@ -168,6 +168,18 @@ describe('useCollection', () => {
         appearsOn: [guest],
         popular,
       });
+      cache.setQueryData(musicQueries.topSongs('Sleep Token').queryKey, {
+        songs: [
+          {
+            title: 'Caramel',
+            album: null,
+            seconds: null,
+            previewUrl: null,
+            coverUrl: null,
+            track: null,
+          },
+        ],
+      });
     });
 
     expect(collection?.item).toEqual(
@@ -175,7 +187,10 @@ describe('useCollection', () => {
     );
     expect(collection?.by).toBeNull();
     expect(collection?.facts).toBe('4 albums · 52 songs');
-    expect(collection?.tracks).toBe(popular);
+    expect(collection?.tracks).toEqual(popular);
+    expect(collection?.missing.map((one) => [one.before, one.song.title])).toEqual([
+      [0, 'Caramel'],
+    ]);
     expect(collection?.albums.map((album) => album.title)).toEqual([
       'Even In Arcadia',
       'Guest Spot',
@@ -229,6 +244,7 @@ describe('useCollection', () => {
       by: null,
       facts: '2 songs, 7 min',
       tracks: liked,
+      missing: [],
       albums: [],
       source: { kind: 'liked', id: null, name: 'Liked Songs' },
       isOrdered: false,

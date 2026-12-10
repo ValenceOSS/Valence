@@ -53,7 +53,9 @@ const AlbumTracks = ({ tracks, label }: AlbumTracksProps) => {
                   <span className="min-w-0 truncate text-[0.9375rem] font-medium text-text">
                     {track.title}
                   </span>
-                  <PreviewButton src={track.previewUrl ?? null} title={track.title} />
+                  <span className="flex justify-end">
+                    <PreviewButton src={track.previewUrl ?? null} title={track.title} />
+                  </span>
                   <span className="text-end text-sm tabular-nums text-text-muted">
                     {track.seconds === null ? '' : formatDuration(track.seconds)}
                   </span>

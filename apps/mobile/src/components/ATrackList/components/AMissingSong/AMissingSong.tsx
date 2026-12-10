@@ -3,6 +3,7 @@ import { Download, MoreHorizontal } from '@keyline-icons/react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
+import { APreviewButton } from '@ValenceMobile/components/APreviewButton/APreviewButton';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Words } from '@ValenceMobile/components/Words/Words';
@@ -33,7 +34,7 @@ const styles = StyleSheet.create({
 /**
  * A song a playlist holds that the library does not have yet, drawn in its place among the songs it
  * does, as the web draws it: muted, with its album's cover faded under a download mark where the
- * list shows covers. Pressing it
+ * list shows covers, and a preview of it to play where there is one. Pressing it
  * finds its album to request, where that may be done, and its menu takes it out of a playlist of
  * yours.
  *
@@ -41,6 +42,7 @@ const styles = StyleSheet.create({
  * @param artist - Who it is by.
  * @param hasCover - Whether the list shows covers.
  * @param coverUrl - Its album's cover, where one is known.
+ * @param previewUrl - Where a short preview of it plays from, where Apple Music has one.
  * @param onChoose - Finds its album to request, where somebody may.
  * @param onRemove - Takes it out, where this is a playlist of yours.
  */
@@ -49,6 +51,7 @@ const AMissingSong = ({
   artist,
   hasCover,
   coverUrl,
+  previewUrl = null,
   onChoose,
   onRemove,
 }: AMissingSongProps) => {
@@ -116,6 +119,8 @@ const AMissingSong = ({
           </Button>
         )}
       </View>
+
+      <APreviewButton src={previewUrl} title={title} />
 
       {choices.length === 0 ? null : (
         <Button
