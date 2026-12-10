@@ -6,6 +6,7 @@ import { signedHeadersFor } from '@ValenceTv/platform/theSessionToken';
 import { pictureSource } from '@ValenceTv/platform/pictureSource';
 import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
 import { tokens } from '@ValenceTv/theme/tokens';
+import { isPictureHeld } from '@ValenceTv/platform/isPictureHeld';
 import type { ArtworkProps } from './Artwork.types';
 
 /**
@@ -17,7 +18,8 @@ import type { ArtworkProps } from './Artwork.types';
  *
  * A picture the server finds on another site, such as the cover of an album nobody here has, is
  * asked after first, every few seconds, showing the surface while the server looks, so no download
- * is kept open waiting and given up on as missing before the picture is found.
+ * is kept open waiting and given up on as missing before the picture is found. One the television
+ * has kept from drawing it before is drawn at once, without asking.
  *
  * It appears at once rather than fading in, and is kept in memory as well as on disk, so a shelf
  * scrolled back to draws straight from memory. Each picture is known by where it is served, so a
@@ -47,6 +49,7 @@ const Artwork = ({
   const lookedUp = useLookedUpPicture(path === null ? null : onTheServer(path), {
     headers: path === null ? {} : signedHeadersFor(path),
     isPictureWanted: false,
+    isHeld: isPictureHeld,
     ...(onMissing === undefined ? {} : { onGivenUp: onMissing }),
   });
 

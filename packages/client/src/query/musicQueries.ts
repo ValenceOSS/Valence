@@ -149,7 +149,8 @@ const discography = (artistId: string) =>
   });
 
 /**
- * An artist's most played songs on Apple Music, with the library's copy of each it has.
+ * An artist's most played songs on Apple Music, with the library's copy of each it has, asked
+ * again whenever none came back, as when Apple was too slow to wait on.
  *
  * @param artist - The artist's name.
  * @returns The query.
@@ -159,7 +160,7 @@ const topSongs = (artist: string) =>
     queryKey: [...MUSIC, 'top-songs', artist],
     queryFn: ({ signal }) => fetchArtistTopSongs(artist, signal),
     retry: false,
-    staleTime: 60 * 60_000,
+    staleTime: (query) => (query.state.data?.songs.length === 0 ? 0 : 60 * 60_000),
   });
 
 const SONGS_A_PAGE = 100;

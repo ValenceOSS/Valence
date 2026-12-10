@@ -45,6 +45,47 @@ describe('useLookedUpPicture', () => {
     });
   });
 
+  it('draws a looked-up picture the app holds already, without asking after it', async () => {
+    const fetchMock = vi.fn();
+    const src = 'https://valence.test/api/music/catalogue/covers/a?title=A&artist=B';
+    const isHeld = vi.fn(() => Promise.resolve(true));
+
+    vi.stubGlobal('fetch', fetchMock);
+
+    const { result } = renderHook(
+      () => useLookedUpPicture(src, { isPictureWanted: false, isHeld }),
+      { wrapper },
+    );
+
+    expect(result.current).toEqual({ src: null, isLooking: true });
+    await waitFor(() => {
+      expect(result.current).toEqual({ src, isLooking: false });
+    });
+    expect(isHeld).toHaveBeenCalledWith(src);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('asks after a looked-up picture the app does not hold, or cannot tell', async () => {
+    const fetchMock = vi.fn(() => Promise.resolve(new Response(null, { status: 204 })));
+    const src = 'https://valence.test/api/music/catalogue/covers/a?title=A&artist=B';
+
+    vi.stubGlobal('fetch', fetchMock);
+
+    const { result } = renderHook(
+      () =>
+        useLookedUpPicture(src, {
+          isPictureWanted: false,
+          isHeld: () => Promise.reject(new Error('cannot tell')),
+        }),
+      { wrapper },
+    );
+
+    await waitFor(() => {
+      expect(result.current).toEqual({ src, isLooking: false });
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it('draws a looked-up picture only once the server says it is ready', async () => {
     const src = '/api/music/catalogue/artists/picture?name=Drake';
 

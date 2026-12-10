@@ -2127,17 +2127,24 @@ const learnCoversOf = (list: ImportedList | null): ImportedList | null => {
   return list;
 };
 
+const TOP_SONGS_WAITED_FOR_MS = 2000;
+
 /**
  * An artist's most played songs on Apple Music, each with where its preview plays and its cover,
  * which Apple's answer gives and is kept from it, and the library's own copy where somebody's
- * library has one.
+ * library has one. Apple is waited on for two seconds at most, so a busy queue never holds the
+ * page; a slower answer is kept for the next time it is asked.
  *
  * @param viewer - Who is asking, whose library is looked in.
  * @param artist - The artist's name.
  * @returns Their songs.
  */
 const readTopSongs = async (viewer: Viewer, artist: string): Promise<ArtistTopSongs> => {
-  const songs = await readArtistTopSongs(musicWebNow, artist, appleTold.artistIdOf(artist));
+  const songs = await answerInTime(
+    readArtistTopSongs(musicWebNow, artist, appleTold.artistIdOf(artist)),
+    [],
+    TOP_SONGS_WAITED_FOR_MS,
+  );
   const found = await musicPlaylists.findSongs(
     viewer,
     songs.map((song) => ({ title: song.title, artist, album: song.album })),

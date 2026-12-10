@@ -1,4 +1,5 @@
 import { QueryClient } from '@tanstack/react-query';
+import type { ArtistTopSongs } from '@ValenceContracts/schemas/ArtistTopSongs';
 import { describe, expect, it, vi } from 'vitest';
 import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
 import { musicQueries } from './musicQueries';
@@ -93,6 +94,28 @@ describe('musicQueries', () => {
   it("keeps an artist's story apart from the artist, and for an hour", () => {
     expect(musicQueries.artistStory('b').queryKey).not.toEqual(musicQueries.artist('b').queryKey);
     expect(musicQueries.artistStory('b').staleTime).toBe(60 * 60 * 1000);
+  });
+
+  it("keeps an artist's top songs for an hour, but asks again where none came back", async () => {
+    const cache = new QueryClient();
+    const song = {
+      title: 'Glue',
+      album: null,
+      seconds: null,
+      previewUrl: null,
+      coverUrl: null,
+      track: null,
+    };
+    const queryFn = vi
+      .fn(() => Promise.resolve<ArtistTopSongs>({ songs: [song] }))
+      .mockResolvedValueOnce({ songs: [] });
+    const options = { ...musicQueries.topSongs('Bicep'), queryFn };
+
+    await cache.fetchQuery(options);
+    await cache.fetchQuery(options);
+    await cache.fetchQuery(options);
+
+    expect(queryFn).toHaveBeenCalledTimes(2);
   });
 });
 
