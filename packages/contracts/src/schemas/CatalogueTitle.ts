@@ -144,6 +144,7 @@ const CatalogueTitleDetailSchema = CatalogueTitleSchema.extend({
     .object({ asin: z.string().min(1), name: z.string().min(1), position: z.string().nullable() })
     .nullish(),
   episodesOnTheWay: z.array(EpisodeOnTheWaySchema).default([]),
+  isStillReading: z.boolean().default(false),
 });
 
 const CATALOGUE_SEARCH_KINDS = ['film', 'series', 'artist', 'album', 'book'] as const;

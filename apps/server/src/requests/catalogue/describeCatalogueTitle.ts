@@ -29,7 +29,7 @@ type DescriptionSources = {
     artistName: string;
     releaseGroupId: string;
     type: ReleaseType | null;
-  }) => Promise<AppleAlbumDetail | null>;
+  }) => Promise<AppleAlbumDetail | null | undefined>;
   readLogo?: (tmdbId: string, kind: 'tv' | 'movie') => Promise<string | null>;
   readAlbumFacts?: (musicBrainzId: string) => Promise<AlbumFacts | null>;
   findBookSeries?: (
@@ -74,7 +74,8 @@ const musicBrainzIdOf = async (
  * subjects from Open Library — one named by Audible or Hardcover first found there, as the work a
  * request for it is made by — or an artist with their albums and an album with its artist from
  * MusicBrainz. A title from Deezer's charts is found in MusicBrainz
- * first, so it can be asked for by the id a request needs.
+ * first, so it can be asked for by the id a request needs. An album whose Apple Music details are
+ * still being read is answered without them, and says so, so its page need not wait on Apple.
  *
  * @param sources - Where each kind is described.
  * @param kind - What kind of title it is.
@@ -118,6 +119,7 @@ const describeCatalogueTitle = async (
           albumFacts: null,
           label: null,
           trailerKey: found.trailerKey,
+          isStillReading: false,
           rating: found.rating ?? null,
           certification: found.certifications?.[region] ?? null,
           certificationRegion: region,
@@ -156,6 +158,7 @@ const describeCatalogueTitle = async (
           albumFacts: null,
           label: null,
           trailerKey: null,
+          isStillReading: false,
         };
   }
 
@@ -215,7 +218,7 @@ const describeCatalogueTitle = async (
             : [],
         authors: [],
         tracks:
-          apple !== null && apple.tracks.length > 0
+          apple !== null && apple !== undefined && apple.tracks.length > 0
             ? apple.tracks
             : kind === 'album'
               ? (found.albums[0]?.tracks ?? []).map((track, at) => ({
@@ -236,6 +239,7 @@ const describeCatalogueTitle = async (
         label: facts?.label ?? apple?.label ?? null,
         albumFacts: facts,
         trailerKey: null,
+        isStillReading: apple === undefined,
       };
 };
 

@@ -125,6 +125,7 @@ const aTitle = (overrides: Partial<CatalogueTitleDetail> = {}): CatalogueTitleDe
   trailerKey: null,
   episodesOnTheWay: [],
   standing: ASKABLE,
+  isStillReading: false,
   ...overrides,
 });
 

@@ -5441,7 +5441,7 @@ const keptRead = <Answer>([keeper, key, read]: readonly [
 
 const readsNow = albumPageReads(musicWebNow);
 
-const APPLE_ALBUM_WAITED_FOR_MS = 1500;
+const APPLE_ALBUM_WAITED_FOR_MS = 250;
 
 const TAUGHT_COVER_EDGE = 1200;
 
@@ -5562,7 +5562,11 @@ const discovery: Discovery = {
     }),
   readAlbumFacts: (musicBrainzId) => keptRead(readsNow.facts(musicBrainzId)),
   describeAppleAlbum: (album) =>
-    answerInTime(keptRead(readsNow.apple(album)), null, APPLE_ALBUM_WAITED_FOR_MS),
+    answerInTime<AppleAlbumDetail | null | undefined>(
+      keptRead(readsNow.apple(album)),
+      undefined,
+      APPLE_ALBUM_WAITED_FOR_MS,
+    ),
   findAppleOnMusicBrainz: (kind, appleId) => keptRead(readsNow.appleOnMusicBrainz(kind, appleId)),
   findOnMusicBrainz: (kind, deezerId) =>
     foundOnMusicBrainz.keep(`${kind}:${deezerId.toString()}`, () =>

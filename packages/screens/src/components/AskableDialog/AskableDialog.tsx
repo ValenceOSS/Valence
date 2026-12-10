@@ -1,4 +1,5 @@
 import { useMe } from '@ValenceClient/requests/useMe';
+import { askableReadAgainIn } from '@ValenceClient/requests/askableReadAgainIn';
 import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
 import { useEffect, useState } from 'react';
 import { Play as PlayFilledIcon, Stop as StopFilledIcon } from '@keyline-icons/react/fill';
@@ -181,7 +182,7 @@ const AskableDialog = ({
   const found = useQuery({
     ...requestsQueries.askable(named?.kind ?? 'film', named?.id ?? null),
     refetchInterval: (query) =>
-      query.state.data?.standing.status === 'requested' ? FOLLOWED_EVERY_MS : false,
+      askableReadAgainIn(query.state.data, query.state.dataUpdateCount, FOLLOWED_EVERY_MS),
   });
   const [seasons, setSeasons] = useState<number[] | null>(
     named?.season === undefined ? null : [named.season],

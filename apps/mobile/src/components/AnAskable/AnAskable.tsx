@@ -1,4 +1,5 @@
 import { CircleSlash, Download, Hourglass, X } from '@keyline-icons/react-native';
+import { askableReadAgainIn } from '@ValenceClient/requests/askableReadAgainIn';
 import { Plus } from '@keyline-icons/react-native/fill';
 import { useMe } from '@ValenceClient/requests/useMe';
 import { useEffect, useState } from 'react';
@@ -167,7 +168,7 @@ const AnAskable = ({
   const asking = useQuery({
     ...requestsQueries.askable(kind, id),
     refetchInterval: (query) =>
-      query.state.data?.standing.status === 'requested' ? WHILE_IT_MOVES : false,
+      askableReadAgainIn(query.state.data, query.state.dataUpdateCount, WHILE_IT_MOVES),
   });
   const requests = useQuery(requestsQueries.mediaRequests());
   const offered = useQuery(requestsQueries.profilesOnOffer(kind));

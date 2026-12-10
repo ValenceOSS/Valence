@@ -1,4 +1,5 @@
 import { useMe } from '@ValenceClient/requests/useMe';
+import { askableReadAgainIn } from '@ValenceClient/requests/askableReadAgainIn';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, StyleSheet, Text, View } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -87,7 +88,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
   const found = useQuery({
     ...requestsQueries.askable(kind, id),
     refetchInterval: (query) =>
-      query.state.data?.standing.status === 'requested' ? FOLLOWED_EVERY_MS : false,
+      askableReadAgainIn(query.state.data, query.state.dataUpdateCount, FOLLOWED_EVERY_MS),
   });
   const title = found.data ?? null;
   const isElsewhere = title?.standing.status === 'linked';
