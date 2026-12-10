@@ -43,7 +43,9 @@ const PLAY = [
  * @param onRequest - Asks for it, where none of it is in the library to play — drawn in the play
  *   button's place.
  * @param isPlaying - Whether it is what is playing, which keeps its button up and has it pause.
- * @param onPointingAt - Told when the pointer reaches it, so what it opens can be read ahead.
+ * @param onPointingAt - Told when the pointer reaches it, or focus does, so what it opens can be
+ *   read ahead.
+ * @param onPointingAway - Told when the pointer or focus leaves it again.
  * @param menu - What can be done to it, from a menu that opens where it is right-clicked.
  * @param shape - Square for a record, round for a person, which the shadow under it follows.
  * @param badge - A word laid over the corner of its picture, such as whether it is out yet.
@@ -59,12 +61,27 @@ const MusicTile = ({
   onRequest,
   isPlaying = false,
   onPointingAt,
+  onPointingAway,
   menu,
   shape = 'square',
   badge,
 }: MusicTileProps) => {
   const tile = (
-    <div className="group/tile relative min-w-0" onPointerEnter={onPointingAt}>
+    <div
+      className="group/tile relative min-w-0"
+      onPointerEnter={onPointingAt}
+      onPointerLeave={onPointingAway}
+      onFocus={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          onPointingAt?.();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          onPointingAway?.();
+        }
+      }}
+    >
       <Button
         variant="bare"
         size="none"

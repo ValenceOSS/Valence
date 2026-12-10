@@ -27,7 +27,7 @@ describe('discographyOf', () => {
         title: 'Second',
         type: 'album',
         year: 2014,
-        coverUrl: releaseGroupCoverUrl(GROUP_B, { title: 'Second', artist: 'Band' }),
+        coverUrl: releaseGroupCoverUrl(GROUP_B, { title: 'Second', artist: 'Band', type: 'album' }),
         albumId: null,
       },
       {
@@ -35,7 +35,7 @@ describe('discographyOf', () => {
         title: 'Debut',
         type: 'album',
         year: 2010,
-        coverUrl: releaseGroupCoverUrl(GROUP_A, { title: 'Debut', artist: 'Band' }),
+        coverUrl: releaseGroupCoverUrl(GROUP_A, { title: 'Debut', artist: 'Band', type: 'album' }),
         albumId: null,
       },
     ]);

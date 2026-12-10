@@ -1525,7 +1525,9 @@ const createDatabaseBookService = (
     },
 
     searchMatches: async (query) =>
-      query.trim() === '' || matching === null ? [] : matching.search(query.trim()),
+      query.trim() === '' || matching === null
+        ? []
+        : (matching.now ?? matching).search(query.trim()),
 
     correct: async (bookId, openLibraryId) => {
       const [held] = await db
@@ -1538,16 +1540,17 @@ const createDatabaseBookService = (
         return false;
       }
 
-      const found = matching === null ? null : await matching.describe(openLibraryId);
+      const asking = matching === null ? null : (matching.now ?? matching);
+      const found = asking === null ? null : await asking.describe(openLibraryId);
 
-      if (found === null || matching === null) {
+      if (found === null || asking === null) {
         return false;
       }
 
       const picture =
         found.posterUrl === null
           ? null
-          : await matching.picture(found.posterUrl.replace(/-M\.jpg$/, '-L.jpg'));
+          : await asking.picture(found.posterUrl.replace(/-M\.jpg$/, '-L.jpg'));
 
       const drawn =
         picture === null

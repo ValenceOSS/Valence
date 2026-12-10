@@ -146,7 +146,7 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
     await expect(playlists.dropMany(viewer, made?.id ?? '', ['x'])).resolves.toBeNull();
   });
 
-  it('keeps a song the library does not have in its place, counted apart from what has gone', async () => {
+  it('keeps a song the library does not have in its place, and the kind of record it is on, counted apart from what has gone', async () => {
     const { db, viewer, playlists, id } = await aPlaylist();
 
     await playlists.add(viewer, id, [
@@ -157,13 +157,14 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
         album: 'Distant',
         releaseId: '959621bf-6536-4f37-a60d-148168d98700',
       },
+      { title: 'Echo', artist: 'Low', album: 'Echo', releaseId: null, albumType: 'single' },
     ]);
     await db.delete(mediaItem).where(eq(mediaItem.id, 'film'));
 
     const [summary] = await playlists.list(viewer);
     const read = await playlists.read(viewer, id);
 
-    expect(summary).toMatchObject({ entryCount: 2, lostCount: 1, missingCount: 2 });
+    expect(summary).toMatchObject({ entryCount: 2, lostCount: 1, missingCount: 3 });
     expect(read?.entries.map((entry) => [entry.item?.title ?? null, entry.missing])).toEqual([
       [null, null],
       ['A Song', null],
@@ -175,6 +176,7 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
           artist: 'Low',
           album: null,
           releaseId: null,
+          albumType: null,
           coverUrl: '/api/music/catalogue/named-covers?title=Nowhere+Yet&artist=Low',
         },
       ],
@@ -185,8 +187,20 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
           artist: 'Low',
           album: 'Distant',
           releaseId: '959621bf-6536-4f37-a60d-148168d98700',
+          albumType: null,
           coverUrl:
             '/api/music/catalogue/release-covers/959621bf-6536-4f37-a60d-148168d98700?title=Distant&artist=Low',
+        },
+      ],
+      [
+        null,
+        {
+          title: 'Echo',
+          artist: 'Low',
+          album: 'Echo',
+          releaseId: null,
+          albumType: 'single',
+          coverUrl: '/api/music/catalogue/named-covers?title=Echo&artist=Low&type=single',
         },
       ],
     ]);

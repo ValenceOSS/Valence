@@ -105,6 +105,15 @@ const kindOf = (libraryKind: string, seriesTitle: string | null): MediaKind => {
 };
 
 /**
+ * The kind of record a missing song is on, as kept, where it is a single or an EP.
+ *
+ * @param kept - What was kept.
+ * @returns The kind, or null for an album or one not known.
+ */
+const albumTypeOf = (kept: string | null): 'single' | 'ep' | null =>
+  kept === 'single' || kept === 'ep' ? kept : null;
+
+/**
  * Playlists: a named, ordered list of media items, owned by a profile and shared in one action.
  *
  * A playlist holds media items rather than tracks, so a film-night list works exactly as a mixtape
@@ -385,7 +394,7 @@ const createDatabasePlaylistService = (
   const append = async (
     viewer: Viewer,
     playlistId: string,
-    items: readonly (string | PlaylistMissingSong)[],
+    items: readonly (string | (PlaylistMissingSong & { albumType?: 'single' | 'ep' }))[],
   ): Promise<number> => {
     const asked = [...new Set(items.filter((item) => typeof item === 'string'))];
     const allowed =
@@ -423,6 +432,7 @@ const createDatabasePlaylistService = (
               missingArtist: item.artist,
               missingAlbum: item.album,
               missingReleaseId: item.releaseId,
+              missingAlbumType: item.albumType ?? null,
             }),
       })),
     );
@@ -525,6 +535,7 @@ const createDatabasePlaylistService = (
               missingArtist: null,
               missingAlbum: null,
               missingReleaseId: null,
+              missingAlbumType: null,
             })
             .where(eq(playlistEntry.id, entry.id));
         }
@@ -626,6 +637,7 @@ const createDatabasePlaylistService = (
           missingArtist: playlistEntry.missingArtist,
           missingAlbum: playlistEntry.missingAlbum,
           missingReleaseId: playlistEntry.missingReleaseId,
+          missingAlbumType: playlistEntry.missingAlbumType,
         })
         .from(playlistEntry)
         .leftJoin(mediaItem, eq(mediaItem.id, playlistEntry.mediaItemId))
@@ -665,10 +677,12 @@ const createDatabasePlaylistService = (
                     artist: row.missingArtist,
                     album: row.missingAlbum,
                     releaseId: row.missingReleaseId,
+                    albumType: albumTypeOf(row.missingAlbumType),
                     coverUrl: missingCoverUrl({
                       releaseId: row.missingReleaseId,
                       title: row.missingAlbum ?? row.missingTitle,
                       artist: row.missingArtist,
+                      type: albumTypeOf(row.missingAlbumType),
                     }),
                   }
                 : null,
@@ -925,6 +939,7 @@ const createDatabasePlaylistService = (
           missingArtist: null,
           missingAlbum: null,
           missingReleaseId: null,
+          missingAlbumType: null,
         })
         .where(eq(playlistEntry.id, entryId));
 
@@ -975,6 +990,7 @@ const createDatabasePlaylistService = (
           missingArtist: linked.artist,
           missingAlbum: linked.album,
           missingReleaseId: null,
+          missingAlbumType: null,
         })
         .where(eq(playlistEntry.id, entryId));
       await db.delete(songLink).where(eq(songLink.mediaItemId, linked.id));

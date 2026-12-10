@@ -1224,6 +1224,7 @@ const catalogueTitleRoute = createRoute({
     }),
   },
   responses: requestFailures({
+    ...SOURCE_TROUBLE_RESPONSE,
     200: {
       description: 'The title, with its artwork, cast or albums',
       content: { 'application/json': { schema: CatalogueTitleDetailSchema } },

@@ -6,7 +6,7 @@ import { Spinner } from '@ValenceUI/Spinner';
 import { cn } from '@ValenceUI/cn';
 import { OriginMark } from '@ValenceUI/OriginMark';
 import { liquidSpring, stillTransition } from '@ValenceUI/animations/reveal';
-import { useLookedUpPicture } from '@ValenceScreens/music/useLookedUpPicture';
+import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
 import type { MusicArtworkProps } from './MusicArtwork.types';
 
 /**

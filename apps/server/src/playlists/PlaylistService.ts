@@ -30,12 +30,12 @@ type PlaylistService = {
   replaceEntries: (
     viewer: Viewer,
     playlistId: string,
-    items: readonly (string | PlaylistMissingSong)[],
+    items: readonly (string | (PlaylistMissingSong & { albumType?: 'single' | 'ep' }))[],
   ) => Promise<number | null>;
   add: (
     viewer: Viewer,
     playlistId: string,
-    items: readonly (string | PlaylistMissingSong)[],
+    items: readonly (string | (PlaylistMissingSong & { albumType?: 'single' | 'ep' }))[],
   ) => Promise<number | null>;
   move: (
     viewer: Viewer,

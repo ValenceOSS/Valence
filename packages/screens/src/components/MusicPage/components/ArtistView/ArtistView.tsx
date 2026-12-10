@@ -25,7 +25,6 @@ import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { Icon } from '@ValenceUI/Icon';
 import { NothingHere } from '@ValenceUI/NothingHere';
 import { Skeleton } from '@ValenceUI/Skeleton';
-import { Spinner } from '@ValenceUI/Spinner';
 import {
   albumArtworkUrl,
   artistImageUrl,
@@ -37,6 +36,7 @@ import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader';
 import { AlbumShelf } from '@ValenceScreens/components/AlbumShelf/AlbumShelf';
+import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
 import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
 import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
@@ -48,6 +48,10 @@ import { ArtistStory } from '@ValenceScreens/components/MusicPage/components/Art
 import type { ArtistViewProps } from './ArtistView.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
+
+const LEAST_TILES_WHILE_READING = 6;
+
+const MOST_TILES_WHILE_READING = 12;
 
 /**
  * An artist's page: their picture, a button to follow them, the songs of theirs this household
@@ -234,9 +238,30 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
         )}
 
         {discography.isPending ? (
-          <div className={`flex justify-center py-10 ${MUSIC_LANES.tracks}`}>
-            <Spinner label={say('common.fullDiscography')} />
-          </div>
+          <MusicShelf
+            heading={say('common.fullDiscography')}
+            layout="grid"
+            tiles={Array.from(
+              {
+                length: Math.min(
+                  Math.max(albums.length, LEAST_TILES_WHILE_READING),
+                  MOST_TILES_WHILE_READING,
+                ),
+              },
+              (_unused, at) => ({
+                key: at.toString(),
+                tile:
+                  at === 0 ? (
+                    <Skeleton
+                      label={say('common.fullDiscography')}
+                      className="aspect-square w-full"
+                    />
+                  ) : (
+                    <Skeleton className="aspect-square w-full" />
+                  ),
+              }),
+            )}
+          />
         ) : releases.length > 0 ? (
           <ArtistDiscography releases={releases} />
         ) : (

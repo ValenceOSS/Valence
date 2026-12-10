@@ -40,3 +40,26 @@ describe('createDiskAnswers', () => {
     ).resolves.toBeUndefined();
   });
 });
+
+describe('createDiskAnswers sweeping', () => {
+  it('removes answers written longer ago than any answer may live, and keeps the rest', async () => {
+    const folder = await mkdtemp(join(tmpdir(), 'valence-answers-'));
+    let now = Date.now();
+    const answers = createDiskAnswers(folder, () => now);
+
+    await answers.write('old', 1);
+    now += 10_000;
+    await answers.write('new', 2);
+    now += 10_000;
+
+    await expect(answers.sweep(15_000)).resolves.toBe(1);
+    await expect(answers.read('old', Number.POSITIVE_INFINITY)).resolves.toBeUndefined();
+    await expect(answers.read('new', Number.POSITIVE_INFINITY)).resolves.toBe(2);
+  });
+
+  it('sweeps nothing from a folder that is not there', async () => {
+    const answers = createDiskAnswers(join(tmpdir(), 'valence-answers-never-made'));
+
+    await expect(answers.sweep(0)).resolves.toBe(0);
+  });
+});

@@ -6,11 +6,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { aWebThatAnswers } from '@ValenceServer/testing/aWebThatAnswers';
 import { createCataloguePictures } from './createCataloguePictures';
 import { findAppleAlbumCoverUrl } from './findAppleAlbumCoverUrl';
+import { findReleaseCoversByBarcode } from './findReleaseCoversByBarcode';
 import { findAppleArtistPictureUrl } from './findAppleArtistPictureUrl';
 import { findDeezerArtistPictureUrl } from './findDeezerArtistPictureUrl';
 import type { CataloguePicture } from './createCataloguePictures';
 
 vi.mock('./findAppleAlbumCoverUrl', () => ({ findAppleAlbumCoverUrl: vi.fn() }));
+vi.mock('./findReleaseCoversByBarcode', () => ({ findReleaseCoversByBarcode: vi.fn() }));
 vi.mock('./findAppleArtistPictureUrl', () => ({ findAppleArtistPictureUrl: vi.fn() }));
 vi.mock('./findDeezerArtistPictureUrl', () => ({ findDeezerArtistPictureUrl: vi.fn() }));
 
@@ -68,16 +70,61 @@ describe('createCataloguePictures', () => {
     );
   });
 
+  it('keeps a single’s cover apart from the album it shares a name with', async () => {
+    vi.mocked(findAppleAlbumCoverUrl).mockImplementation((_web, album) =>
+      Promise.resolve(
+        album.type === 'single' ? 'https://apple/single.jpg' : 'https://apple/album.jpg',
+      ),
+    );
+    const { found } = await pictures(['https://apple/single.jpg', 'https://apple/album.jpg']);
+
+    expect(
+      said(await found.cover('rg-1', { title: 'Helicopter', artist: 'Bloc Party', type: 'album' })),
+    ).toBe('https://apple/album.jpg');
+    expect(
+      said(
+        await found.cover('rg-2', { title: 'Helicopter', artist: 'Bloc Party', type: 'single' }),
+      ),
+    ).toBe('https://apple/single.jpg');
+  });
+
+  it('learns a record’s cover from a list that names it, so nobody is asked, but keeps one known', async () => {
+    vi.mocked(findAppleAlbumCoverUrl).mockClear().mockResolvedValue('https://apple/found.jpg');
+    const { found } = await pictures(['https://apple/listed.jpg', 'https://apple/found.jpg']);
+
+    await found.learnNamedCover({ title: 'Isles', artist: 'Bicep' }, 'https://apple/listed.jpg');
+
+    expect(said(await found.namedCover({ title: 'Isles', artist: 'Bicep' }))).toBe(
+      'https://apple/listed.jpg',
+    );
+    expect(findAppleAlbumCoverUrl).not.toHaveBeenCalled();
+
+    await found.namedCover({ title: 'Intimacy', artist: 'Bloc Party' });
+    await found.learnNamedCover(
+      { title: 'Intimacy', artist: 'Bloc Party' },
+      'https://apple/listed.jpg',
+    );
+
+    expect(said(await found.namedCover({ title: 'Intimacy', artist: 'Bloc Party' }))).toBe(
+      'https://apple/found.jpg',
+    );
+  });
+
   it('reads a cover from Apple’s catalogue first, before the archive', async () => {
     const { found, readImage } = await pictures(['https://apple/cover.jpg', ARCHIVED]);
 
     expect(said(await found.cover('rg-1', { title: 'Intimacy', artist: 'Bloc Party' }))).toBe(
       'https://apple/cover.jpg',
     );
-    expect(findAppleAlbumCoverUrl).toHaveBeenCalledWith(expect.anything(), {
-      title: 'Intimacy',
-      artistName: 'Bloc Party',
-    });
+    expect(findAppleAlbumCoverUrl).toHaveBeenCalledWith(
+      expect.anything(),
+      {
+        title: 'Intimacy',
+        artistName: 'Bloc Party',
+        type: null,
+      },
+      null,
+    );
     expect(readImage).not.toHaveBeenCalledWith(ARCHIVED);
   });
 
@@ -88,14 +135,107 @@ describe('createCataloguePictures', () => {
     expect(findAppleAlbumCoverUrl).not.toHaveBeenCalled();
   });
 
-  it('reads a release’s cover from Apple by its name first, and its small cover from the archive otherwise', async () => {
+  it('hurries what a picture already being found waits on when somebody else asks for it', async () => {
+    const hurry = vi.fn();
+    const directory = await mkdtemp(join(tmpdir(), 'valence-catalogue-'));
+    const web = {
+      ...aWebThatAnswers({}),
+      tracked: <Answer>(work: () => Promise<Answer>) => ({ answer: work(), hurry }),
+    };
+    const found = createCataloguePictures({
+      directory,
+      web,
+      readImage: async (url) => Promise.resolve(pictureOf(url)),
+    });
+    const named = { title: 'GNX', artist: 'Kendrick Lamar' };
+
+    await Promise.all([found.namedCover(named), found.namedCover(named)]);
+
+    expect(hurry).toHaveBeenCalled();
+  });
+
+  it('takes a cover a list gives in place of a search that found none', async () => {
+    vi.mocked(findAppleAlbumCoverUrl).mockResolvedValue(null);
+    const { found } = await pictures(['https://list/cover.jpg']);
+    const named = { title: 'Isles', artist: 'Bicep' };
+
+    expect(await found.namedCover(named)).toBeNull();
+
+    await found.learnNamedCover(named, 'https://list/cover.jpg');
+
+    expect(said(await found.namedCover(named))).toBe('https://list/cover.jpg');
+  });
+
+  it('does not keep a cover asked for by its type waiting on a list, which gives covers without one', async () => {
+    const { found } = await pictures(['https://apple/cover.jpg']);
+    let finish = (): void => undefined;
+    const reading = found.whileListRead(
+      new Promise<void>((done) => {
+        finish = done;
+      }),
+    );
+
+    expect(said(await found.namedCover({ title: 'Isles', artist: 'Bicep', type: 'album' }))).toBe(
+      'https://apple/cover.jpg',
+    );
+
+    finish();
+    await reading;
+  });
+
+  it('waits for a list being read before searching for a cover it may give, and takes the list’s', async () => {
+    const { found } = await pictures(['https://list/cover.jpg']);
+    const named = { title: '3 2 1', artist: 'CHRYSTAL & Rudimental' };
+    let finish = (): void => undefined;
+    const reading = found.whileListRead(
+      new Promise<void>((done) => {
+        finish = done;
+      }).then(async () => found.learnNamedCover(named, 'https://list/cover.jpg')),
+    );
+
+    const asked = found.namedCover(named);
+
+    await Promise.resolve();
+    finish();
+    await reading;
+
+    expect(said(await asked)).toBe('https://list/cover.jpg');
+    expect(findAppleAlbumCoverUrl).not.toHaveBeenCalled();
+  });
+
+  it('keeps the covers found for many releases at once, so each is drawn without asking again', async () => {
+    vi.mocked(findReleaseCoversByBarcode).mockResolvedValue(
+      new Map([['rel-9', 'https://apple/batch.jpg']]),
+    );
+    const { found, readImage } = await pictures(['https://apple/batch.jpg']);
+
+    await found.findReleaseCovers(['rel-9']);
+    readImage.mockClear();
+
+    expect(said(await found.releaseCover('rel-9', { title: 'Isles', artist: 'Bicep' }))).toBe(
+      'https://apple/batch.jpg',
+    );
+    expect(readImage).not.toHaveBeenCalledWith(
+      'https://coverartarchive.org/release/rel-9/front-250',
+    );
+
+    await found.findReleaseCovers(['rel-9']);
+
+    expect(findReleaseCoversByBarcode).toHaveBeenCalledTimes(1);
+  });
+
+  it('reads an exact release’s own cover from the archive first, asking Apple only where it has none', async () => {
+    vi.mocked(findAppleAlbumCoverUrl).mockClear();
     const release = 'https://coverartarchive.org/release/rel-1/front-250';
     const { found } = await pictures([release, 'https://apple/cover.jpg']);
 
     expect(said(await found.releaseCover('rel-1', { title: 'Isles', artist: 'Bicep' }))).toBe(
+      release,
+    );
+    expect(findAppleAlbumCoverUrl).not.toHaveBeenCalled();
+    expect(said(await found.releaseCover('rel-2', { title: 'Isles', artist: 'Bicep' }))).toBe(
       'https://apple/cover.jpg',
     );
-    expect(said(await found.releaseCover('rel-1', null))).toBe(release);
     expect(await found.releaseCover('rel-3', null)).toBeNull();
   });
 
@@ -105,10 +245,15 @@ describe('createCataloguePictures', () => {
     expect(said(await found.namedCover({ title: 'Isles', artist: 'Bicep' }))).toBe(
       'https://apple/cover.jpg',
     );
-    expect(findAppleAlbumCoverUrl).toHaveBeenCalledWith(expect.anything(), {
-      title: 'Isles',
-      artistName: 'Bicep',
-    });
+    expect(findAppleAlbumCoverUrl).toHaveBeenCalledWith(
+      expect.anything(),
+      {
+        title: 'Isles',
+        artistName: 'Bicep',
+        type: null,
+      },
+      null,
+    );
   });
 
   it('remembers where a cover was found, so it is not looked for again', async () => {
@@ -221,10 +366,15 @@ describe('createCataloguePictures', () => {
     await found.cover('rg-1', { title: 'Intimacy', artist: 'Bloc Party' });
 
     expect(findAppleAlbumCoverUrl).toHaveBeenCalledTimes(2);
-    expect(findAppleAlbumCoverUrl).toHaveBeenLastCalledWith(expect.anything(), {
-      title: 'Intimacy',
-      artistName: 'Bloc Party',
-    });
+    expect(findAppleAlbumCoverUrl).toHaveBeenLastCalledWith(
+      expect.anything(),
+      {
+        title: 'Intimacy',
+        artistName: 'Bloc Party',
+        type: null,
+      },
+      null,
+    );
   });
 
   it('keeps no more answers than it was given room for', async () => {

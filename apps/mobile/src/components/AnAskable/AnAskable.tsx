@@ -58,6 +58,8 @@ import { ARising } from '@ValenceMobile/components/ARising/ARising';
 import { AGlassCircle } from '@ValenceMobile/components/AGlassCircle/AGlassCircle';
 import { ATintedGround } from '@ValenceMobile/components/ATintedGround/ATintedGround';
 import { ATitleHead } from '@ValenceMobile/components/ATitleHead/ATitleHead';
+import { askableWhileReading } from '@ValenceClient/requests/askableWhileReading';
+import { saidByTheServer } from '@ValenceClient/query/saidByTheServer';
 import { catalogueTrailerStreamUrl } from '@ValenceClient/requests/catalogueTrailerStreamUrl';
 import { TheCast } from '@ValenceMobile/components/TheCast/TheCast';
 import { usePictureTint } from '@ValenceMobile/hooks/usePictureTint';
@@ -100,6 +102,7 @@ const styles = StyleSheet.create({
   headline: { alignItems: 'center', gap: 8 },
   release: { gap: 2, paddingVertical: 8 },
   releases: { gap: 4 },
+  round: { borderRadius: 999 },
 });
 
 /**
@@ -330,17 +333,56 @@ const AnAskable = ({
   };
 
   if (asking.isPending) {
-    return (
+    const glimpse =
+      kind === 'album' || kind === 'artist' ? askableWhileReading(cache, kind, id) : null;
+
+    return glimpse === null ? (
       <Screen centres onBack={onBack}>
+        <ASpinner colour={colours.textMuted} />
+      </Screen>
+    ) : (
+      <Screen scrolls title={glimpse.title} onBack={onBack}>
+        {glimpse.posterUrl === null ? null : (
+          <ARemotePicture
+            style={[
+              styles.cover,
+              glimpse.kind === 'artist' ? styles.round : null,
+              { backgroundColor: colours.surfaceRaised },
+            ]}
+            uri={pictureOnThisServer(glimpse.posterUrl)}
+          />
+        )}
+        <View style={styles.headline}>
+          <Words size="title" isCentred>
+            {glimpse.title}
+          </Words>
+          {glimpse.subtitle === null ? null : (
+            <Words size="lead" tone="muted" isCentred>
+              {glimpse.subtitle}
+            </Words>
+          )}
+        </View>
         <ASpinner colour={colours.textMuted} />
       </Screen>
     );
   }
 
   if (title === undefined) {
+    const why = saidByTheServer(asking.error);
+
     return (
       <Screen centres onBack={onBack}>
         <Words tone="danger">{say('common.thatTitleCouldNotBeRead')}</Words>
+        {why === null ? null : <Words tone="muted">{why}</Words>}
+        <Button
+          tone="quiet"
+          isBusy={asking.isFetching}
+          onPress={() => {
+            void asking.refetch();
+          }}
+        >
+          {say('common.tryAgain')}
+        </Button>
       </Screen>
     );
   }

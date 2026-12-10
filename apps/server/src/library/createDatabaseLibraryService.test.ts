@@ -1828,6 +1828,7 @@ describe('a season read from another show', { timeout: STARTING_POSTGRES_MS }, (
 
           return Promise.resolve();
         },
+        sweep: () => Promise.resolve(0),
       };
       let title = 'Three';
       const describeNextEpisode = vi.fn(() =>

@@ -53,3 +53,49 @@ describe('findAppleAlbum', () => {
     ).toBeNull();
   });
 });
+
+describe('findAppleAlbum by type', () => {
+  const BOTH = {
+    ...ARTIST,
+    'itunes.apple.com/lookup': {
+      results: [
+        {
+          wrapperType: 'collection',
+          collectionId: 10,
+          collectionName: 'Helicopter - Single',
+          artworkUrl100: 'https://img/single/100x100bb.jpg',
+        },
+        {
+          wrapperType: 'collection',
+          collectionId: 11,
+          collectionName: 'Helicopter',
+          artworkUrl100: 'https://img/album/100x100bb.jpg',
+        },
+      ],
+    },
+  };
+
+  it('takes the album, not the single named after it, for an album', async () => {
+    expect(
+      (
+        await findAppleAlbum(aWebThatAnswers(BOTH), {
+          title: 'Helicopter',
+          artistName: 'Bloc Party',
+          type: 'album',
+        })
+      )?.id,
+    ).toBe(11);
+  });
+
+  it('takes the single, not the album named the same, for a single', async () => {
+    expect(
+      (
+        await findAppleAlbum(aWebThatAnswers(BOTH), {
+          title: 'Helicopter',
+          artistName: 'Bloc Party',
+          type: 'single',
+        })
+      )?.id,
+    ).toBe(10);
+  });
+});

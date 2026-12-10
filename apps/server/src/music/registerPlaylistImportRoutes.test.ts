@@ -18,6 +18,7 @@ const anImporter = (made: Awaited<ReturnType<PlaylistImports['start']>>) =>
     start: vi.fn(() => Promise.resolve(made)),
     bringUpToDate: vi.fn(() => Promise.resolve()),
     follow: vi.fn(() => Promise.resolve(true)),
+    readAgain: vi.fn(() => Promise.resolve()),
   }) satisfies PlaylistImports;
 
 const aServer = (imports: PlaylistImports, viewer: Viewer | null) => {

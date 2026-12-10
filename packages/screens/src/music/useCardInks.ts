@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
 import { inkOverPixels } from '@ValenceScreens/library/inkOverPixels';
 import type { Ink } from '@ValenceScreens/library/inkOverPixels';
 
@@ -13,10 +14,12 @@ const ALL_LIGHT: CardInks = { mark: 'light', badge: 'light', name: 'light' };
  * at its top left, what kind of card it is at its top right, and its name at its foot. Until the
  * picture has loaded, and where it cannot be read, all three are light.
  *
- * @param src - The picture across the card, or nothing.
+ * @param asked - The picture across the card, or nothing. One the server is still finding is read
+ *   once it has.
  * @returns The ink for the mark, the badge and the name.
  */
-const useCardInks = (src: string | null): CardInks => {
+const useCardInks = (asked: string | null): CardInks => {
+  const { src } = useLookedUpPicture(asked);
   const [read, setRead] = useState<{ src: string; inks: CardInks } | null>(null);
 
   useEffect(() => {

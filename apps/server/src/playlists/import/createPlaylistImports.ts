@@ -18,6 +18,7 @@ type PlaylistImports = {
   ) => Promise<PlaylistImportResult | 'unread' | 'noKey' | null>;
   bringUpToDate: (viewer: Viewer, playlistId: string) => Promise<void>;
   follow: (viewer: Viewer, playlistId: string) => Promise<boolean>;
+  readAgain: (playlistId: string) => Promise<void>;
 };
 
 type PlaylistImportsOptions = {
@@ -40,7 +41,10 @@ const SYNCED_EVERY_MS = 6 * 60 * 60 * 1000;
  * Music or ListenBrainz playlist, or a Last.fm user's loved or most played tracks. Each song is matched to the library's copy where
  * there is one and kept as a missing song where there is not, to be requested or filled in once the
  * library has it. One from anywhere but a file can be kept in step, brought up to date when its
- * owner opens it, at most every few hours.
+ * owner opens it, at most every few hours. Opening a copy already made reads its source again once
+ * a run, out of sight, so what reading it brings, such as its songs' covers, is there for its page,
+ * and anything waiting on what that reading brings can wait for it to finish;
+ * and its own cover is made out of sight too, so nobody opening it waits on the picture.
  *
  * @param options - The playlists, where synced ones are remembered, and how each source is read.
  * @returns The imports.
@@ -79,11 +83,13 @@ const createPlaylistImports = ({
         title: song.title.trim().slice(0, LONGEST_NAME),
         artist: song.artist.trim().slice(0, LONGEST_NAME),
         album: song.album?.trim().slice(0, LONGEST_NAME) || null,
+        ...(song.albumType === undefined ? {} : { albumType: song.albumType }),
       }))
       .filter((song) => song.title !== '' && song.artist !== '');
     const found = await playlists.findSongs(viewer, songs);
     const entries = songs.map(
-      (song, at): string | PlaylistMissingSong => found[at] ?? { ...song, releaseId: null },
+      (song, at): string | (PlaylistMissingSong & { albumType?: 'single' | 'ep' }) =>
+        found[at] ?? { ...song, releaseId: null },
     );
 
     return {
@@ -92,6 +98,8 @@ const createPlaylistImports = ({
       skipped: list.skipped + (list.songs.length - songs.length),
     };
   };
+
+  const readAgainThisRun = new Map<string, Promise<void>>();
 
   return {
     listenBrainz,
@@ -105,7 +113,17 @@ const createPlaylistImports = ({
 
         if (already !== undefined) {
           if (!already.hasOwnArtwork) {
-            await coverWith(viewer, already.id, asked.source);
+            void coverWith(viewer, already.id, asked.source).catch(() => undefined);
+          }
+
+          if (!readAgainThisRun.has(already.id)) {
+            readAgainThisRun.set(
+              already.id,
+              read(asked.source).then(
+                () => undefined,
+                () => undefined,
+              ),
+            );
           }
 
           return {
@@ -134,7 +152,7 @@ const createPlaylistImports = ({
       const { entries, matched, skipped } = await entriesOf(viewer, list);
 
       await playlists.add(viewer, made.id, entries);
-      await coverWith(viewer, made.id, asked.source);
+      void coverWith(viewer, made.id, asked.source).catch(() => undefined);
 
       if (asked.keepsSynced === true && asked.source.kind !== 'file') {
         await store.keep(made.id, asked.source, asked.isPreview !== true);
@@ -155,6 +173,8 @@ const createPlaylistImports = ({
       return true;
     },
 
+    readAgain: async (playlistId) => readAgainThisRun.get(playlistId),
+
     bringUpToDate: async (viewer, playlistId) => {
       const synced = await store.read(playlistId);
 
@@ -165,7 +185,7 @@ const createPlaylistImports = ({
       const shown = (await playlists.list(viewer)).find((playlist) => playlist.id === playlistId);
 
       if (shown?.isMine === true && !shown.hasOwnArtwork) {
-        await coverWith(viewer, playlistId, synced.source);
+        void coverWith(viewer, playlistId, synced.source).catch(() => undefined);
       }
 
       if (now() - synced.syncedAt.getTime() < SYNCED_EVERY_MS) {

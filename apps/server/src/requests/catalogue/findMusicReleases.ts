@@ -3,6 +3,7 @@ import { creditedArtistOf } from '@ValenceServer/requests/musicBrainz/creditedAr
 import { readReleaseGroupsBetween } from '@ValenceServer/requests/musicBrainz/readReleaseGroupsBetween';
 import { releaseGroupCoverUrl } from '@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl';
 import { yearOfDate } from '@ValenceServer/requests/musicBrainz/yearOfDate';
+import { releaseTypeOf } from '@ValenceServer/requests/musicBrainz/releaseTypeOf';
 import type { FoundRelease } from '@ValenceServer/requests/catalogue/FoundRelease';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 
@@ -82,7 +83,11 @@ const findMusicReleases = async (
           subtitle: by,
           year: yearOfDate(date),
           overview: null,
-          posterUrl: releaseGroupCoverUrl(group.id, { title: group.title, artist: by }),
+          posterUrl: releaseGroupCoverUrl(group.id, {
+            title: group.title,
+            artist: by,
+            type: releaseTypeOf(group['primary-type'], group['secondary-types']),
+          }),
         },
         date,
         isOut: at <= now,

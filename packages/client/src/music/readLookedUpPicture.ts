@@ -1,32 +1,56 @@
 type LookedUpPicture = 'ready' | 'looking' | 'missing';
 
+type LookedUpAsking = {
+  headers?: Readonly<Record<string, string>>;
+  isPictureWanted?: boolean;
+};
+
 /**
  * Asks after a picture the server finds on another site, without being kept waiting while it
- * looks: the server says it is ready (and the picture comes with the answer, to be kept by the
- * browser for the page to draw), that it is still looking, or that there is none.
+ * looks: the server says it is ready, that it is still looking, or that there is none. A browser
+ * takes the picture with the answer, to be kept for the page to draw; an app that loads pictures
+ * its own way asks only whether it is ready, so it is not fetched twice, and where it cannot reach
+ * the server at all lets its own loader try, which may hold the picture already. Only the server
+ * saying it has none is taken as none: a refusal or a fault while it restarts is asked again.
  *
  * @param src - The picture's address.
+ * @param asking - Headers to sign the asking with, and whether the picture should come with the
+ *   answer, as it does unless told otherwise.
  * @returns How it stands.
  */
-const readLookedUpPicture = async (src: string): Promise<LookedUpPicture> => {
+const readLookedUpPicture = async (
+  src: string,
+  { headers = {}, isPictureWanted = true }: LookedUpAsking = {},
+): Promise<LookedUpPicture> => {
   const answer = await fetch(src, {
-    headers: { prefer: 'respond-async' },
+    headers: {
+      ...headers,
+      prefer: isPictureWanted ? 'respond-async' : 'respond-async, return=minimal',
+    },
     credentials: 'same-origin',
   }).catch(() => null);
 
-  if (answer === null || answer.status === 202 || answer.status === 429) {
-    return 'looking';
+  if (answer === null) {
+    return isPictureWanted ? 'looking' : 'ready';
   }
 
-  if (!answer.ok) {
+  if (answer.status === 404 || answer.status === 410) {
     return 'missing';
   }
 
-  await answer.arrayBuffer().catch(() => undefined);
+  if (!answer.ok || answer.status === 202) {
+    return 'looking';
+  }
+
+  if (isPictureWanted) {
+    await answer.arrayBuffer().catch(() => undefined);
+  } else {
+    await answer.body?.cancel().catch(() => undefined);
+  }
 
   return 'ready';
 };
 
-export type { LookedUpPicture };
+export type { LookedUpAsking, LookedUpPicture };
 
 export { readLookedUpPicture };

@@ -1,6 +1,8 @@
 import { chartedTitles } from '@ValenceServer/requests/catalogue/chartedTitles';
 import { isAskedByMe } from '@ValenceContracts/functions/isAskedByMe';
 import { findSayingWhy } from '@ValenceServer/sources/findSayingWhy';
+import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
+import { refuseForTrouble } from '@ValenceServer/sources/refuseForTrouble';
 import { heldAlbumsOf } from '@ValenceServer/requests/arrivals/heldAlbumsOf';
 import { filedInto } from '@ValenceServer/requests/filedInto';
 import { withAskerProfiles } from '@ValenceServer/requests/withAskerProfiles';
@@ -1117,15 +1119,15 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_YOURS, 403);
     }
 
-    const described = await describeCatalogueTitle(
-      discovery,
-      kind,
-      id,
-      (await settings.read()).certificationRegion,
+    const region = (await settings.read()).certificationRegion;
+    const { value: described, trouble } = await troubleWatch.during(() =>
+      describeCatalogueTitle(discovery, kind, id, region),
     );
 
     if (described === null) {
-      return context.json(refuse('error.common.theCatalogueDoesNotKnowThat'), 404);
+      return trouble === null
+        ? context.json(refuse('error.common.theCatalogueDoesNotKnowThat'), 404)
+        : context.json(refuseForTrouble(trouble), 503);
     }
 
     const requests = await everyRequest();

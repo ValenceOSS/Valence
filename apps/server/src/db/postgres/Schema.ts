@@ -1733,6 +1733,7 @@ const playlistEntry = pgTable(
     missingArtist: text('missingArtist'),
     missingAlbum: text('missingAlbum'),
     missingReleaseId: text('missingReleaseId'),
+    missingAlbumType: text('missingAlbumType'),
     position: doublePrecision('position').notNull(),
     addedAt: timestamp('addedAt').notNull().defaultNow(),
   },

@@ -19,6 +19,12 @@ describe('releaseGroupCoverUrl', () => {
     );
   });
 
+  it('carries what type of release it is, so a single is not given its album’s cover', () => {
+    expect(
+      releaseGroupCoverUrl('f5093c06', { title: 'Money', artist: 'Pink Floyd', type: 'single' }),
+    ).toBe('/api/music/catalogue/covers/f5093c06?title=Money&artist=Pink+Floyd&type=single');
+  });
+
   it('leaves the hint off where there is no artist to search with', () => {
     expect(releaseGroupCoverUrl('f5093c06', { title: 'Untitled', artist: null })).toBe(
       '/api/music/catalogue/covers/f5093c06',

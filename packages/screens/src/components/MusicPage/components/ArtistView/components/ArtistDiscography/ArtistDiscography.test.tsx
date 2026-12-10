@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -6,6 +6,13 @@ import { ArtistDiscography } from './ArtistDiscography';
 import type { DiscographyRelease } from '@ValenceContracts/schemas/ArtistDiscography';
 
 vi.mock('@ValenceClient/requests/useMayRequestMusic', () => ({ useMayRequestMusic: () => true }));
+
+const fetchAskable = vi.fn(() => new Promise<never>(() => {}));
+
+vi.mock('@ValenceClient/requests/fetchAskable', async (original) => ({
+  ...(await original<object>()),
+  fetchAskable: () => fetchAskable(),
+}));
 
 const aRelease = (
   id: string,
@@ -37,6 +44,52 @@ describe('ArtistDiscography', () => {
     expect(screen.queryByRole('button', { name: /^An EP/ })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Owned Album/ })).toHaveTextContent(
       'In your library',
+    );
+  });
+
+  it('reads a missing album ahead once the pointer rests on it, and not one swept past', () => {
+    vi.useFakeTimers();
+
+    try {
+      renderInAnAddress(<ArtistDiscography releases={RELEASES} />);
+
+      const missing = screen.getByRole('button', { name: /^Missing Album/ });
+
+      fireEvent.pointerEnter(missing);
+      act(() => {
+        vi.advanceTimersByTime(100);
+      });
+      fireEvent.pointerLeave(missing);
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+
+      expect(fetchAskable).not.toHaveBeenCalled();
+
+      fireEvent.pointerEnter(missing);
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+
+      expect(fetchAskable).toHaveBeenCalledTimes(1);
+
+      fireEvent.pointerEnter(screen.getByRole('button', { name: /Owned Album/ }));
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+
+      expect(fetchAskable).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('draws an album in the library with its own artwork, asking nobody for a cover', () => {
+    renderInAnAddress(<ArtistDiscography releases={RELEASES} />);
+
+    expect(screen.getByRole('img', { name: 'Owned Album' })).toHaveAttribute(
+      'src',
+      expect.stringContaining('/api/music/albums/album-1/artwork'),
     );
   });
 

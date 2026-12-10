@@ -577,8 +577,11 @@ const personWork = (personId: number | null, isEnabled: boolean) =>
     enabled: personId !== null && isEnabled,
   });
 
+const ASKABLE_STAYS_FRESH_MS = 10 * 60_000;
+
 /**
- * One title that can be asked for, as its page shows it.
+ * One title that can be asked for, as its page shows it, aborted once nobody is looking at it and
+ * read again after ten minutes rather than every time the window comes back into view.
  *
  * @param kind - What kind of title it is.
  * @param id - The id it was listed under, or nothing before one is chosen.
@@ -587,8 +590,9 @@ const personWork = (personId: number | null, isEnabled: boolean) =>
 const askable = (kind: MediaRequestKind, id: string | null) =>
   queryOptions({
     queryKey: [...REQUESTS, 'askable', kind, id],
-    queryFn: () => fetchAskable(kind, id ?? ''),
+    queryFn: ({ signal }) => fetchAskable(kind, id ?? '', signal),
     enabled: id !== null,
+    staleTime: ASKABLE_STAYS_FRESH_MS,
   });
 
 /**

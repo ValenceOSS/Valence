@@ -142,7 +142,7 @@ const liked = () => queryOptions({ queryKey: [...MUSIC, 'liked'], queryFn: fetch
 const discography = (artistId: string) =>
   queryOptions({
     queryKey: [...MUSIC, 'discography', artistId],
-    queryFn: () => fetchArtistDiscography(artistId),
+    queryFn: ({ signal }) => fetchArtistDiscography(artistId, signal),
     retry: false,
     staleTime: 60 * 60_000,
   });

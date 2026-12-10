@@ -1,6 +1,6 @@
 import { createElement as mockCreateElement } from 'react';
 import { Image as mockNativeImage } from 'react-native';
-import { fireEvent, render } from '@testing-library/react-native';
+import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { rememberServerAddress } from '@ValenceClient/session/serverAddress';
 import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
 import { keepTheSessionToken } from '@ValenceTv/platform/theSessionToken';
@@ -57,6 +57,56 @@ describe('Artwork', () => {
         source: { uri: 'https://image.tmdb.org/poster.jpg' },
       }),
     );
+  });
+
+  it('shows only its surface while the server finds a picture from another site, as whoever is signed in', async () => {
+    const asked = jest.fn(() => Promise.resolve(new Response(null, { status: 202 })));
+
+    jest.spyOn(globalThis, 'fetch').mockImplementation(asked);
+
+    await render(<Artwork path="/api/music/catalogue/covers/a?title=A&artist=B" />);
+
+    await waitFor(() => {
+      expect(asked).toHaveBeenCalledWith(
+        'https://valence.test/api/music/catalogue/covers/a?title=A&artist=B',
+        expect.objectContaining({
+          headers: { authorization: 'Bearer a-session', prefer: 'respond-async, return=minimal' },
+        }),
+      );
+    });
+    expect(mockDrawnImage).not.toHaveBeenCalled();
+  });
+
+  it('draws a picture from another site once the server says it is ready', async () => {
+    jest
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(() => Promise.resolve(new Response(null, { status: 204 })));
+
+    const drawn = await render(<Artwork path="/api/music/catalogue/covers/b?title=A&artist=B" />);
+
+    await waitFor(() => {
+      expect(
+        drawn.getByRole('image', {
+          name: 'https://valence.test/api/music/catalogue/covers/b?title=A&artist=B',
+        }),
+      ).toBeTruthy();
+    });
+  });
+
+  it('says so where the server finds no picture on another site', async () => {
+    const onMissing = jest.fn();
+
+    jest
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(() => Promise.resolve(new Response(null, { status: 404 })));
+
+    await render(
+      <Artwork path="/api/music/catalogue/covers/c?title=A&artist=B" onMissing={onMissing} />,
+    );
+
+    await waitFor(() => {
+      expect(onMissing).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('shows only its surface where there is no picture', async () => {

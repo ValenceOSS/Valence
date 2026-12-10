@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
 import {
   MoreHorizontal as MoreHorizontalIcon,
   Ban as BanIcon,
@@ -25,7 +26,7 @@ import { say } from '@ValenceI18n/say';
  * @param title - The song.
  * @param artist - Who it is by.
  * @param album - The album it is on, where the playlist says.
- * @param coverUrl - Its album's cover, where one is known.
+ * @param coverUrl - Its album's cover, where one is known, drawn once the server has found it.
  * @param showsAlbum - Whether the list names each song's album.
  * @param showsArtwork - Whether the list draws each song's cover.
  * @param onChoose - Finds its album to request, where somebody may.
@@ -47,6 +48,7 @@ const MissingSongRow = ({
   onBlock,
 }: MissingSongRowProps) => {
   const [isCoverMissing, setIsCoverMissing] = useState(false);
+  const cover = useLookedUpPicture(coverUrl).src;
 
   return (
     <li
@@ -63,9 +65,9 @@ const MissingSongRow = ({
       <span className="flex min-w-0 items-center gap-3">
         {showsArtwork ? (
           <span className="relative size-10 shrink-0 overflow-hidden rounded-sm bg-surface-raised ring-1 ring-dashed ring-line">
-            {coverUrl === null || isCoverMissing ? null : (
+            {cover === null || isCoverMissing ? null : (
               <img
-                src={coverUrl}
+                src={cover}
                 alt=""
                 loading="lazy"
                 className="h-full w-full object-cover opacity-40 grayscale"
