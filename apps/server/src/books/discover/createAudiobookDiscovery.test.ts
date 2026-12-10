@@ -221,7 +221,22 @@ describe('createAudiobookDiscovery', () => {
     );
 
     expect(shelf?.books.map((book) => book.title)).toEqual(['Exact']);
-  });
+  })
+
+  it('keeps the exact author when a similar name deduplicates it first', async () => {
+    const byAuthor = () =>
+      Promise.resolve([
+        anAudible('W0', 'Warbreaker', { authors: ['Branden Sanderson'] }),
+        anAudible('W1', 'Warbreaker', { authors: ['Brandon Sanderson'] }),
+      ]);
+    const found = await discover({ byAuthor });
+    const shelf = found.shelves.find(
+      (one) => one.kind === 'author' && one.about === 'Brandon Sanderson',
+    );
+
+    expect(shelf?.books.map((book) => book.key)).toEqual(['W1']);
+  })
+;
 
   it('does not fill a followed author shelf with a similarly named writer', async () => {
     const found = await discover({
