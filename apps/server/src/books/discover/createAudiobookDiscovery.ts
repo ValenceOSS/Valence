@@ -298,8 +298,10 @@ const createAudiobookDiscovery = async ({
     ),
     Promise.all(
       authors.map(async (name) => {
-        const books = fresh(await byAuthor(name)).filter((book) =>
-          book.authors.some((author) => isSameName(author, name)),
+        const books = fresh(
+          (await byAuthor(name)).filter((book) =>
+            book.authors.some((author) => isSameName(author, name)),
+          ),
         );
 
         if (books.length > 0) {
