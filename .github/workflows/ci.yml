@@ -3,7 +3,7 @@ name: Full checks
 # Everything that costs real minutes: the tests, the Rust checks, the Windows builds and the phone's
 # and television's native config. Nothing here runs on its own. Somebody asks for it, from the Run
 # workflow button on this workflow's page or with `gh workflow run ci.yml --ref <branch>`, once a pull
-# request is ready, and again after any commit that follows. main requires `Full checks passed` on a
+# request is ready, and again after any commit that follows. main requires `Full checks` on a
 # pull request's last commit before it can merge, so asking is the only way to merge. Lint, format
 # and typecheck run on every commit without being asked, in checks.yml.
 #
@@ -488,7 +488,7 @@ jobs:
   # on the commit without the pull request seeing it, and main would wait for it for ever. A commit
   # status counts however the run began.
   passed:
-    name: Full checks passed
+    name: Full checks
     needs:
       [changes, test, test-shards, rust, kodi, transcoder-windows, desktop-native, expo-prebuild]
     if: always()
@@ -505,14 +505,16 @@ jobs:
         run: |
           if echo "$RESULTS" | jq -e 'all(. == "success" or . == "skipped")'; then
             state=success
+            verdict=passed
           else
             state=failure
+            verdict=failed
           fi
 
           gh api --method POST "repos/$REPOSITORY/statuses/$SHA" \
             -f state="$state" \
-            -f context='Full checks passed' \
+            -f context='Full checks' \
             -f target_url="$RUN" \
-            -f description="The tests, Rust and native checks: $state"
+            -f description="The tests, Rust and native checks $verdict"
 
           [ "$state" = success ]
