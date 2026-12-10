@@ -221,7 +221,7 @@ describe('createAudiobookDiscovery', () => {
     );
 
     expect(shelf?.books.map((book) => book.title)).toEqual(['Exact']);
-  })
+  });
 
   it('keeps the exact author when a similar name deduplicates it first', async () => {
     const byAuthor = () =>
@@ -235,8 +235,7 @@ describe('createAudiobookDiscovery', () => {
     );
 
     expect(shelf?.books.map((book) => book.key)).toEqual(['W1']);
-  })
-;
+  });
 
   it('does not fill a followed author shelf with a similarly named writer', async () => {
     const found = await discover({
