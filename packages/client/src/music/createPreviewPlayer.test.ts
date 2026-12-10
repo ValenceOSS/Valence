@@ -25,10 +25,15 @@ const anAudio = () => {
   return { audio, say: (type: string) => heard.get(type)?.() };
 };
 
-const aMusicPlayer = (isPlaying: boolean) => {
+const aPlayer = (isPlaying: boolean) => {
   const listeners = new Set<() => void>();
   const state = { isPlaying };
-  const music = {
+  const tell = () => {
+    listeners.forEach((listener) => {
+      listener();
+    });
+  };
+  const player = {
     read: vi.fn(() => ({ isPlaying: state.isPlaying })),
     subscribe: vi.fn((listener: () => void) => {
       listeners.add(listener);
@@ -39,41 +44,34 @@ const aMusicPlayer = (isPlaying: boolean) => {
     }),
     pause: vi.fn(() => {
       state.isPlaying = false;
-      listeners.forEach((listener) => {
-        listener();
-      });
+      tell();
     }),
     resume: vi.fn(() => {
       state.isPlaying = true;
-      listeners.forEach((listener) => {
-        listener();
-      });
+      tell();
     }),
   };
 
   return {
-    music,
-    startMusic: () => {
+    player,
+    listening: () => listeners.size,
+    start: () => {
       state.isPlaying = true;
-      listeners.forEach((listener) => {
-        listener();
-      });
+      tell();
     },
   };
 };
 
 describe('createPreviewPlayer', () => {
-  it('pauses the music for a preview and carries it on when the preview ends', async () => {
+  it('pauses the music for a preview and carries it on when the preview ends', () => {
     const { audio, say } = anAudio();
-    const { music } = aMusicPlayer(true);
-    const previews = createPreviewPlayer(audio, music);
+    const music = aPlayer(true);
+    const previews = createPreviewPlayer(audio, () => [music.player]);
 
     previews.toggle('/preview/a');
-    await Promise.resolve();
 
-    expect(music.pause).toHaveBeenCalled();
+    expect(music.player.pause).toHaveBeenCalled();
     expect(audio.src).toBe('/preview/a');
-    expect(previews.read().src).toBe('/preview/a');
 
     audio.currentTime = 12;
     audio.duration = 30;
@@ -88,78 +86,107 @@ describe('createPreviewPlayer', () => {
     say('ended');
 
     expect(previews.read().src).toBeNull();
-    expect(music.resume).toHaveBeenCalledTimes(1);
+    expect(music.player.resume).toHaveBeenCalledTimes(1);
   });
 
-  it('stops a preview pressed again, and leaves music alone that was not playing', () => {
+  it('pauses a book that is playing and carries only that on, leaving paused music alone', () => {
     const { audio } = anAudio();
-    const { music } = aMusicPlayer(false);
-    const previews = createPreviewPlayer(audio, music);
+    const music = aPlayer(false);
+    const book = aPlayer(true);
+    const previews = createPreviewPlayer(audio, () => [music.player, book.player]);
+
+    previews.toggle('/preview/a');
+    previews.stop();
+
+    expect(book.player.pause).toHaveBeenCalled();
+    expect(book.player.resume).toHaveBeenCalledTimes(1);
+    expect(music.player.pause).not.toHaveBeenCalled();
+    expect(music.player.resume).not.toHaveBeenCalled();
+  });
+
+  it('stops a preview pressed again', () => {
+    const { audio } = anAudio();
+    const previews = createPreviewPlayer(audio, () => []);
 
     previews.toggle('/preview/a');
     previews.toggle('/preview/a');
 
     expect(audio.pause).toHaveBeenCalled();
     expect(previews.read().src).toBeNull();
-    expect(music.pause).not.toHaveBeenCalled();
-    expect(music.resume).not.toHaveBeenCalled();
   });
 
   it('moves from one preview to another and carries the music on only once both are done', () => {
     const { audio } = anAudio();
-    const { music } = aMusicPlayer(true);
-    const previews = createPreviewPlayer(audio, music);
+    const music = aPlayer(true);
+    const previews = createPreviewPlayer(audio, () => [music.player]);
 
     previews.toggle('/preview/a');
     previews.toggle('/preview/b');
 
     expect(audio.src).toBe('/preview/b');
-    expect(music.resume).not.toHaveBeenCalled();
+    expect(music.player.resume).not.toHaveBeenCalled();
 
     previews.stop();
 
-    expect(music.resume).toHaveBeenCalledTimes(1);
+    expect(music.player.resume).toHaveBeenCalledTimes(1);
   });
 
-  it('gives way to music started while a preview plays, without pausing it again', () => {
+  it('gives way to music or a book started while a preview plays, without pausing it again', () => {
     const { audio } = anAudio();
-    const { music, startMusic } = aMusicPlayer(false);
-    const previews = createPreviewPlayer(audio, music);
+    const book = aPlayer(false);
+    const previews = createPreviewPlayer(audio, () => [book.player]);
 
     previews.toggle('/preview/a');
-    startMusic();
+    book.start();
 
     expect(previews.read().src).toBeNull();
     expect(audio.pause).toHaveBeenCalled();
-    expect(music.pause).not.toHaveBeenCalled();
+    expect(book.player.pause).not.toHaveBeenCalled();
+    expect(book.listening()).toBe(0);
   });
 
   it('keeps playing while the music it paused still says it plays', () => {
     const { audio } = anAudio();
-    const { music, startMusic } = aMusicPlayer(true);
+    const music = aPlayer(true);
 
-    music.pause.mockImplementation(() => undefined);
+    music.player.pause.mockImplementation(() => undefined);
 
-    const previews = createPreviewPlayer(audio, music);
+    const previews = createPreviewPlayer(audio, () => [music.player]);
 
     previews.toggle('/preview/a');
-    startMusic();
+    music.start();
 
     expect(previews.read().src).toBe('/preview/a');
   });
 
+  it('pauses the players there are when each preview starts', () => {
+    const { audio } = anAudio();
+    const first = aPlayer(true);
+    const second = aPlayer(true);
+    let now = first;
+    const previews = createPreviewPlayer(audio, () => [now.player]);
+
+    previews.toggle('/preview/a');
+    previews.stop();
+    now = second;
+    previews.toggle('/preview/a');
+
+    expect(second.player.pause).toHaveBeenCalled();
+    expect(first.listening()).toBe(0);
+  });
+
   it('stops a preview that cannot play, and carries the music on', async () => {
     const { audio } = anAudio();
-    const { music } = aMusicPlayer(true);
+    const music = aPlayer(true);
 
     audio.play = vi.fn(async () => Promise.reject(new Error('cannot')));
 
-    const previews = createPreviewPlayer(audio, music);
+    const previews = createPreviewPlayer(audio, () => [music.player]);
 
     previews.toggle('/preview/a');
     await vi.waitFor(() => {
       expect(previews.read().src).toBeNull();
     });
-    expect(music.resume).toHaveBeenCalled();
+    expect(music.player.resume).toHaveBeenCalled();
   });
 });

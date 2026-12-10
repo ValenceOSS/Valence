@@ -1,4 +1,3 @@
-import type { MusicPlayer } from './createMusicPlayer';
 import type { PreviewAudio } from './PreviewAudio';
 
 type PreviewState = {
@@ -15,27 +14,35 @@ type PreviewPlayer = {
   stop: () => void;
 };
 
+type HeldPlayer = {
+  read: () => { isPlaying: boolean };
+  subscribe: (listener: () => void) => () => void;
+  pause: () => void;
+  resume: () => void;
+};
+
 const STILL: PreviewState = { src: null, isPlaying: false, positionSeconds: 0, durationSeconds: 0 };
 
 /**
- * Plays short song previews in place of the music for as long as they last: starting one pauses
- * whatever music is playing and stopping it, or its end, carries the music on from where it was.
- * Only one plays at a time, pressing it again stops it, and music started meanwhile ends it without
- * being paused for it again; music still saying it plays as it pauses for the preview does not. A preview never goes into the music's queue or its history.
+ * Plays short song previews in place of whatever else is playing for as long as they last: starting
+ * one pauses the music or the book that was playing, and stopping it, or its end, carries that on
+ * from where it was. Only one plays at a time, pressing it again stops it, and music or a book
+ * started meanwhile ends it without being paused for it again; one still saying it plays as it
+ * pauses for the preview does not. A preview never goes into a queue or a history.
  *
- * @param audio - What a preview plays through, apart from the music's own audio.
- * @param music - The music player it pauses and carries on.
+ * @param audio - What a preview plays through, apart from everything else's audio.
+ * @param players - The players a preview pauses, asked for afresh for each one, since a player may
+ *   be made again between them.
  * @returns The preview player.
  */
 const createPreviewPlayer = (
   audio: PreviewAudio,
-  music: Pick<MusicPlayer, 'subscribe' | 'pause' | 'resume'> & {
-    read: () => { isPlaying: boolean };
-  },
+  players: () => readonly HeldPlayer[],
 ): PreviewPlayer => {
   const listeners = new Set<() => void>();
   let state = STILL;
-  let isMusicHeld = false;
+  let held: HeldPlayer[] = [];
+  let unwatch: (() => void)[] = [];
 
   const change = (next: Partial<PreviewState>) => {
     state = { ...state, ...next };
@@ -44,21 +51,41 @@ const createPreviewPlayer = (
     });
   };
 
-  const stop = (isMusicCarriedOn = true) => {
+  const stop = (isCarriedOn = true) => {
     if (state.src === null) {
       return;
     }
 
     audio.pause();
+    unwatch.forEach((stopWatching) => {
+      stopWatching();
+    });
+    unwatch = [];
     change(STILL);
 
-    if (isMusicHeld) {
-      isMusicHeld = false;
+    const carriedOn = held;
 
-      if (isMusicCarriedOn) {
-        music.resume();
-      }
+    held = [];
+
+    if (isCarriedOn) {
+      carriedOn.forEach((player) => {
+        player.resume();
+      });
     }
+  };
+
+  const watch = (player: HeldPlayer) => {
+    let wasPlaying = player.read().isPlaying;
+
+    return player.subscribe(() => {
+      const isPlaying = player.read().isPlaying;
+
+      if (isPlaying && !wasPlaying) {
+        stop(false);
+      }
+
+      wasPlaying = isPlaying;
+    });
   };
 
   const follow = () => {
@@ -81,19 +108,6 @@ const createPreviewPlayer = (
     stop();
   });
 
-  let wasMusicPlaying = music.read().isPlaying;
-
-  music.subscribe(() => {
-    const isMusicPlaying = music.read().isPlaying;
-
-    if (state.src !== null && isMusicPlaying && !wasMusicPlaying) {
-      isMusicHeld = false;
-      stop(false);
-    }
-
-    wasMusicPlaying = isMusicPlaying;
-  });
-
   return {
     read: () => state,
     subscribe: (listener) => {
@@ -110,16 +124,23 @@ const createPreviewPlayer = (
         return;
       }
 
-      if (music.read().isPlaying) {
-        isMusicHeld = true;
-        music.pause();
+      if (state.src === null) {
+        const all = players();
+
+        held = all.filter((player) => player.read().isPlaying);
+        held.forEach((player) => {
+          player.pause();
+        });
+        unwatch = all.map(watch);
       }
 
       change({ src, isPlaying: false, positionSeconds: 0, durationSeconds: 0 });
       audio.src = src;
       audio.currentTime = 0;
       void audio.play().catch(() => {
-        stop();
+        if (state.src === src) {
+          stop();
+        }
       });
     },
     stop: () => {
@@ -128,6 +149,6 @@ const createPreviewPlayer = (
   };
 };
 
-export type { PreviewPlayer, PreviewState };
+export type { HeldPlayer, PreviewPlayer, PreviewState };
 
 export { createPreviewPlayer };
