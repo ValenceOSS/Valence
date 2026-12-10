@@ -11,6 +11,8 @@ import { say } from '@ValenceI18n/say';
 
 const NUMBER_EDGE = 30;
 
+const PLAY_BALANCED = 0.07;
+
 const FOLLOWS_FOR_MS = 260;
 
 const TURNS_FOR_MS = 140;
@@ -54,7 +56,8 @@ const styles = StyleSheet.create({
  * A song's preview, played in place of the music from a mark laid over its cover, or in place of
  * its number where the list shows no covers. Playing, the mark turns from play to pause and a bar
  * along its foot glides along as the preview plays; with Reduce Motion on, the mark only fades and
- * the bar keeps step without gliding. Where the song has no preview, what was given to stand there
+ * the bar keeps step without gliding. The play mark sits a little right of the middle, where its
+ * weight looks centred. Where the song has no preview, what was given to stand there
  * otherwise is drawn, or nothing.
  *
  * @param src - Where the preview plays from, or nothing.
@@ -149,7 +152,9 @@ const APreviewButton = ({ src, title, over, otherwise = null }: APreviewButtonPr
           />
         ) : null}
         <Animated.View style={[styles.mark, markOf(false)]}>
-          <Icon of={Play} size={size} colour={ink} />
+          <View style={{ transform: [{ translateX: size * PLAY_BALANCED }] }}>
+            <Icon of={Play} size={size} colour={ink} />
+          </View>
         </Animated.View>
         <Animated.View style={[styles.mark, markOf(true)]}>
           <Icon of={Pause} size={size} colour={ink} />

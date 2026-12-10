@@ -28,13 +28,16 @@ const RING_MOVES =
 const RING_FILLS =
   '[transition:opacity_var(--duration-base)_var(--ease-out),transform_var(--duration-base)_var(--ease-out),--preview-turn_260ms_linear] motion-reduce:[transition:opacity_var(--duration-base)_var(--ease-out)] [background:conic-gradient(currentColor_calc(var(--preview-turn)*1turn),transparent_0)]';
 
+const PLAY_BALANCED = 'translate-x-[7%]';
+
 const MARK =
   'absolute transition-[opacity,transform] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-opacity';
 
 /**
  * A song's preview, played in place of the music from a mark laid over its cover or its number, as
- * a song's own play mark is: it fades in while a pointer rests on the song's row or focus is in it
- * and stays while the preview plays. Pressed, the mark gives a little; playing, it turns from play
+ * a song's own play mark is: it fades in gently while a pointer rests on the song's row or focus is
+ * in it and stays while the preview plays. The play mark sits a little right of the middle, where
+ * its weight looks centred. Pressed, the mark gives a little; playing, it turns from play
  * to pause and a ring grows round it and sweeps round as the preview plays. Nothing is drawn where
  * the song has no preview, leaving the cover or number as it was.
  *
@@ -65,7 +68,7 @@ const PreviewButton = ({ src, title, over }: PreviewButtonProps) => {
       }
       isActive={preview.isPlaying}
       className={cn(
-        'group/preview flex items-center justify-center transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+        'group/preview flex items-center justify-center transition-opacity duration-[var(--duration-base)] ease-[ease]',
         OVER[over],
         preview.isPlaying
           ? 'opacity-100'
@@ -100,7 +103,7 @@ const PreviewButton = ({ src, title, over }: PreviewButtonProps) => {
         <Icon
           of={PlayFilledIcon}
           size={10}
-          className={cn(MARK, preview.isPlaying ? HIDDEN : SHOWN)}
+          className={cn(MARK, PLAY_BALANCED, preview.isPlaying ? HIDDEN : SHOWN)}
         />
         <Icon
           of={PauseFilledIcon}
