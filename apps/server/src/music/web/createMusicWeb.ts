@@ -11,6 +11,8 @@ import type { Resolve } from '@ValenceServer/live/isPublicWebAddress';
 import type { TroubleReason } from '@ValenceServer/sources/SourceTrouble';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import type { Watched } from '@ValenceServer/sources/createTroubleWatch';
+import type { MusicBrainzServer } from '@ValenceContracts/schemas/MusicBrainzServer';
+import { mirroredMusicBrainzAddress } from './mirroredMusicBrainzAddress';
 
 type WebFetch = (
   url: string,
@@ -54,6 +56,8 @@ type MusicWebOptions = {
   timeoutMs?: number;
   resolve?: Resolve;
   onLongWait?: (host: string, waitedMs: number, ahead: number, level: Level) => void;
+  musicBrainzServer?: () => Promise<MusicBrainzServer>;
+  onMirrorUnreachable?: (address: string) => void;
 };
 
 const DEFAULT_SPACING_MS = 250;
@@ -75,6 +79,8 @@ const GIVES_UP_AFTER_MS = 20_000;
 const BACKOFF_MS = 2000;
 
 const LONGEST_RETRY_WAIT_MS = 15_000;
+
+const MIRROR_RESTS_FOR_MS = 60_000;
 
 /**
  * How long a site that said it was busy asked to be left before being asked again, from its
@@ -147,12 +153,18 @@ const isBusyEverywhere = (answer: Response): boolean =>
  * answer at all — is reported to the trouble watch as well, so a cache does not keep it and a
  * search can say why it found nothing.
  *
+ * A MusicBrainz lookup is asked of the admin's own MusicBrainz server first where there is one, as
+ * fast as it answers. Where that server cannot be reached or is failing, the lookup is asked of
+ * musicbrainz.org at its own pace instead, unless the admin said not to, and the server is left
+ * alone for a minute before it is tried again; its saying it has nothing is taken as it stands.
+ *
  * Pictures and pages are fetched only from public addresses, checked again at every redirect, and
  * only up to thirty-two mebibytes of them are read.
  *
  * @param options - Who to say is asking, how far apart to space each site's requests, how long to
- *   wait for an answer, who to tell when a lookup waited twenty seconds or more for its turn, and —
- *   for a test — how to fetch, wait and tell the time.
+ *   wait for an answer, who to tell when a lookup waited twenty seconds or more for its turn, which
+ *   MusicBrainz server to ask and who to tell when it could not be reached, and — for a test — how
+ *   to fetch, wait and tell the time.
  * @returns A way to ask for JSON, and one that answers nothing at all where the site couldn't be
  *   reached, apart from null where it refused; to send a query for JSON; to ask for a picture and a page; and how many asks so
  *   far could not be answered; to follow some work and hurry what it asks; and the same, asked ahead of everything else, ahead of the
@@ -167,6 +179,8 @@ const createMusicWeb = ({
   timeoutMs = GIVES_UP_AFTER_MS,
   resolve,
   onLongWait,
+  musicBrainzServer,
+  onMirrorUnreachable,
 }: MusicWebOptions): MusicWeb & QueryWeb => {
   const plain: WebFetch = fetchImpl ?? ((url, init) => fetch(url, init));
   const pinned: WebFetch =
@@ -189,6 +203,7 @@ const createMusicWeb = ({
   const asking = new AsyncLocalStorage<{ priorities: Set<Priority>; isHurried: boolean }>();
   let failed = 0;
   let asks = 0;
+  let mirrorRestsUntil = 0;
 
   const priorityOf = (level: Level): Priority => {
     asks += 1;
@@ -251,6 +266,7 @@ const createMusicWeb = ({
     host: string,
     work: () => Promise<T>,
     priority: Priority,
+    spacedMs: number,
   ): Promise<T> => {
     await new Promise<void>((go) => {
       const line = waiting.get(host) ?? [];
@@ -266,7 +282,7 @@ const createMusicWeb = ({
         await wait(gap);
       }
 
-      nextAllowed.set(host, now() + (spacingMs[host] ?? DEFAULT_SPACING_MS));
+      nextAllowed.set(host, now() + spacedMs);
 
       return await work();
     } finally {
@@ -300,21 +316,23 @@ const createMusicWeb = ({
     return null;
   };
 
-  const reach = async (
+  const reachAt = async (
     url: string,
     accept: string,
-    body: JsonValue | null = null,
-    isChecked = false,
-    priority: Priority = priorityOf('background'),
+    body: JsonValue | null,
+    isChecked: boolean,
+    priority: Priority,
+    reportedAs: string | null,
+    spacedMs: number,
   ): Promise<Response | null | undefined> => {
     const host = new URL(url).host;
     let status = 0;
 
-    followed(priority);
-
     const failing = (reason: TroubleReason) => {
-      failed += 1;
-      troubleWatch.report({ source: nameOfSource(url), reason });
+      if (reportedAs !== null) {
+        failed += 1;
+        troubleWatch.report({ source: nameOfSource(reportedAs), reason });
+      }
 
       return undefined;
     };
@@ -338,6 +356,7 @@ const createMusicWeb = ({
           return (isChecked ? sentChecked(url, sent) : plain(url, sent)).catch(() => null);
         },
         priority,
+        spacedMs,
       );
 
       if (answer === null) {
@@ -351,7 +370,9 @@ const createMusicWeb = ({
           return failing('faulty');
         }
 
-        reportStatus(url, status);
+        if (reportedAs !== null) {
+          reportStatus(reportedAs, status);
+        }
 
         return answer.ok ? answer : null;
       }
@@ -377,6 +398,52 @@ const createMusicWeb = ({
 
     return failing(
       status === 429 || (status === 503 && LIMITS_WITH_503.has(host)) ? 'rateLimited' : 'faulty',
+    );
+  };
+
+  const reach = async (
+    url: string,
+    accept: string,
+    body: JsonValue | null = null,
+    isChecked = false,
+    priority: Priority = priorityOf('background'),
+  ): Promise<Response | null | undefined> => {
+    followed(priority);
+
+    const server = await musicBrainzServer?.();
+    const mirrored = server === undefined ? null : mirroredMusicBrainzAddress(url, server.address);
+
+    if (
+      server !== undefined &&
+      mirrored !== null &&
+      (!server.fallsBack || now() >= mirrorRestsUntil)
+    ) {
+      const answer = await reachAt(
+        mirrored,
+        accept,
+        body,
+        isChecked,
+        priority,
+        server.fallsBack ? null : url,
+        0,
+      );
+
+      if (answer !== undefined || !server.fallsBack) {
+        return answer;
+      }
+
+      mirrorRestsUntil = now() + MIRROR_RESTS_FOR_MS;
+      onMirrorUnreachable?.(server.address);
+    }
+
+    return reachAt(
+      url,
+      accept,
+      body,
+      isChecked,
+      priority,
+      url,
+      spacingMs[new URL(url).host] ?? DEFAULT_SPACING_MS,
     );
   };
 

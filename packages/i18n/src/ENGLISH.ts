@@ -2251,6 +2251,10 @@ const ENGLISH = {
   'error.admin.thatJobNeedsALibrary': 'That job needs a library.',
   'error.admin.thatJobStartsItselfWhenThere':
     'That job starts automatically when there’s work for it.',
+  'error.admin.thatMusicBrainzServerCannotBeReached':
+    "Valence couldn't reach a MusicBrainz server at that address. Check it's running and that this server can reach it.",
+  'error.admin.thatMusicBrainzServerCannotSearch':
+    'That MusicBrainz server answers lookups but not searches. Set it up with its search indexes, which Valence needs.',
   'error.admin.thatRunIsNotInThe': 'That run isn’t in the history.',
   'error.admin.thatTabIsNotOpen': 'That tab isn’t open.',
   'error.admin.thatTabIsNotWatchingAnything': 'That tab isn’t playing anything.',
@@ -6012,6 +6016,24 @@ const ENGLISH = {
     'The files move on the disk into that library’s folder, in the same folders they’re in now. Valence moves them along with everything it knows about them, so what everyone has watched stays, and that library then reads them again as what it holds.',
   'screens.adminArea.moveToLibraryDialog.thereIsNoOtherLibrary':
     'There’s no other library of films or shows to move this into.',
+  'screens.adminArea.musicBrainzServerRows.addressExample': 'http://192.168.1.20:5000',
+  'screens.adminArea.musicBrainzServerRows.asksMusicBrainzOrg':
+    'Valence looks music up on musicbrainz.org, one request a second.',
+  'screens.adminArea.musicBrainzServerRows.asksYourOwn': 'Valence looks music up on {address}.',
+  'screens.adminArea.musicBrainzServerRows.musicBrainzOrg': 'musicbrainz.org',
+  'screens.adminArea.musicBrainzServerRows.musicBrainzServer': 'MusicBrainz server',
+  'screens.adminArea.musicBrainzServerRows.musicBrainzServerAbout':
+    "Music that isn't in your library, and every music scan, is looked up on MusicBrainz. musicbrainz.org answers one request a second, and turns some away when it's busy. A copy of MusicBrainz you run yourself answers as fast as it can.",
+  'screens.adminArea.musicBrainzServerRows.musicBrainzServerSaved': 'MusicBrainz server saved.',
+  'screens.adminArea.musicBrainzServerRows.serverAddress': 'MusicBrainz server address',
+  'screens.adminArea.musicBrainzServerRows.useMusicBrainzOrg': 'Use musicbrainz.org',
+  'screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDown':
+    "Use musicbrainz.org when your server can't be reached",
+  'screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDownAbout':
+    "When your MusicBrainz server doesn't answer, Valence asks musicbrainz.org instead, at its usual pace, and tries your server again a minute later.",
+  'screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDownDetail':
+    "Off, music pages can't look anything up while your server is down.",
+  'screens.adminArea.musicBrainzServerRows.useYourOwn': 'Use your own',
   'screens.adminArea.musicMatchList.foundInMusicBrainz': 'Found in MusicBrainz',
   'screens.adminArea.nameCouldNotBeScanned': 'Couldn’t scan {name}.',
   'screens.adminArea.needsYouCard.failedRequests': 'Failed requests',
@@ -6055,6 +6077,7 @@ const ENGLISH = {
     'A free API key from your Last.fm account. Without one, Valence asks Deezer instead.',
   'screens.adminArea.onlineServicesCard.lastFmKeyCouldNotBeSaved': 'Couldn’t save the Last.fm key.',
   'screens.adminArea.onlineServicesCard.lastFmKeySaved': 'Last.fm key saved.',
+  'screens.adminArea.onlineServicesCard.musicBrainz': 'MusicBrainz',
   'screens.adminArea.onlineServicesCard.musicDetails': 'Music details',
   'screens.adminArea.onlineServicesCard.musicDetailsAbout':
     'Album covers come from the Cover Art Archive, artist photos and music videos from TheAudioDB, and lyrics from LRCLIB. Each album, artist and song is looked up once, on the next scan, and nothing already in a file is replaced.',

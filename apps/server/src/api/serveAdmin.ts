@@ -1,4 +1,6 @@
 import { isBookKind } from '@ValenceContracts/functions/isBookKind';
+import { checkMusicBrainzServer } from '@ValenceServer/music/web/checkMusicBrainzServer';
+import { valenceUserAgent } from '@ValenceCore/network/valenceUserAgent';
 import { isShownAsASession } from '@ValenceServer/presence/isShownAsASession';
 import { stopPlayingOn } from '@ValenceServer/presence/stopPlayingOn';
 import { SETTINGS_FOLD_WITHIN_MS } from '@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS';
@@ -79,6 +81,7 @@ const DAY_MS = 86_400_000;
 const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
   const {
     settings,
+    SERVER_VERSION,
     permissions,
     library,
     playback,
@@ -299,6 +302,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
           hasOmdbKey: current.omdbKey !== '',
           hasFanartKey: current.fanartKey !== '',
           hasLastFmKey: current.lastFmKey !== '',
+          musicBrainz: current.musicBrainz,
           hasYouTubeKey: current.youTubeKey !== '',
           hasHardcoverKey: current.hardcoverKey !== '',
           hardwareAccel: current.hardwareAccel,
@@ -371,8 +375,25 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const before = await settings.read();
+    const asked = patch.musicBrainz?.address ?? '';
+    const answered =
+      asked === '' || asked === before.musicBrainz.address
+        ? 'answers'
+        : await checkMusicBrainzServer(asked, valenceUserAgent(SERVER_VERSION, true));
+
+    if (answered !== 'answers') {
+      return context.json(
+        refuse(
+          answered === 'searchless'
+            ? 'error.admin.thatMusicBrainzServerCannotSearch'
+            : 'error.admin.thatMusicBrainzServerCannotBeReached',
+        ),
+        400,
+      );
+    }
 
     const updated = await settings.write({
+      ...(patch.musicBrainz === undefined ? {} : { musicBrainz: patch.musicBrainz }),
       ...(patch.catalogueApiKey === undefined ? {} : { catalogueApiKey: patch.catalogueApiKey }),
       ...(patch.audioDbKey === undefined ? {} : { audioDbKey: patch.audioDbKey }),
       ...(patch.omdbKey === undefined ? {} : { omdbKey: patch.omdbKey }),
@@ -476,6 +497,7 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
         hasOmdbKey: updated.omdbKey !== '',
         hasFanartKey: updated.fanartKey !== '',
         hasLastFmKey: updated.lastFmKey !== '',
+        musicBrainz: updated.musicBrainz,
         hasYouTubeKey: updated.youTubeKey !== '',
         hasHardcoverKey: updated.hardcoverKey !== '',
         trustedOrigins: updated.trustedOrigins,

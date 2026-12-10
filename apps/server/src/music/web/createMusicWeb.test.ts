@@ -791,4 +791,116 @@ describe('createMusicWeb', () => {
       server.close();
     }
   });
+
+  describe('with a MusicBrainz server of the admin’s own', () => {
+    const MIRROR = 'http://192.168.1.20:5000';
+
+    const LOOKUP = 'https://musicbrainz.org/ws/2/artist/a?fmt=json';
+
+    const serving = (fallsBack: boolean) => () => Promise.resolve({ address: MIRROR, fallsBack });
+
+    it('asks it instead of musicbrainz.org, without musicbrainz.org’s pace', async () => {
+      const fetchImpl = vi.fn<WebFetch>(() => Promise.resolve(Response.json({ id: 'a' })));
+      const wait = vi.fn(() => Promise.resolve());
+      const web = createMusicWeb({
+        userAgent: 'x',
+        spacingMs: { 'musicbrainz.org': 1000 },
+        fetchImpl,
+        wait,
+        musicBrainzServer: serving(true),
+      });
+
+      expect(await web.json(LOOKUP)).toEqual({ id: 'a' });
+      expect(await web.json('https://musicbrainz.org/ws/2/artist/b?fmt=json')).toEqual({ id: 'a' });
+      expect(fetchImpl.mock.calls.map(([url]) => url)).toEqual([
+        `${MIRROR}/ws/2/artist/a?fmt=json`,
+        `${MIRROR}/ws/2/artist/b?fmt=json`,
+      ]);
+      expect(wait).not.toHaveBeenCalledWith(1000);
+    });
+
+    it('leaves lookups elsewhere where they were', async () => {
+      const fetchImpl = vi.fn<WebFetch>(() => Promise.resolve(Response.json({})));
+      const web = createMusicWeb({
+        userAgent: 'x',
+        spacingMs: {},
+        fetchImpl,
+        musicBrainzServer: serving(true),
+      });
+
+      await web.json('https://api.deezer.com/artist/1');
+
+      expect(fetchImpl.mock.calls[0]?.[0]).toBe('https://api.deezer.com/artist/1');
+    });
+
+    it('takes its saying it has nothing as it stands', async () => {
+      const fetchImpl = vi.fn<WebFetch>(() => Promise.resolve(new Response(null, { status: 404 })));
+      const web = createMusicWeb({
+        userAgent: 'x',
+        spacingMs: {},
+        fetchImpl,
+        musicBrainzServer: serving(true),
+      });
+
+      expect(await web.json(LOOKUP)).toBeNull();
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+      expect(web.failures?.()).toBe(0);
+    });
+
+    it('asks musicbrainz.org where it cannot be reached, says so, and rests it for a minute', async () => {
+      let at = 0;
+      const fetchImpl = vi.fn<WebFetch>((url) =>
+        url.startsWith(MIRROR)
+          ? Promise.reject(new TypeError('refused'))
+          : Promise.resolve(Response.json({ from: 'musicbrainz.org' })),
+      );
+      const onMirrorUnreachable = vi.fn();
+      const web = createMusicWeb({
+        userAgent: 'x',
+        spacingMs: {},
+        fetchImpl,
+        now: () => at,
+        wait: () => Promise.resolve(),
+        musicBrainzServer: serving(true),
+        onMirrorUnreachable,
+      });
+
+      const { value, trouble } = await troubleWatch.during(() => web.json(LOOKUP));
+
+      expect(value).toEqual({ from: 'musicbrainz.org' });
+      expect(trouble).toBeNull();
+      expect(onMirrorUnreachable).toHaveBeenCalledWith(MIRROR);
+
+      at = 30_000;
+      await web.json('https://musicbrainz.org/ws/2/artist/b?fmt=json');
+
+      expect(fetchImpl.mock.calls.map(([url]) => url)).toEqual([
+        `${MIRROR}/ws/2/artist/a?fmt=json`,
+        LOOKUP,
+        'https://musicbrainz.org/ws/2/artist/b?fmt=json',
+      ]);
+
+      at = 61_000;
+      await web.json('https://musicbrainz.org/ws/2/artist/c?fmt=json');
+
+      expect(fetchImpl.mock.calls.at(-2)?.[0]).toBe(`${MIRROR}/ws/2/artist/c?fmt=json`);
+    });
+
+    it('answers nothing, as MusicBrainz trouble, where it cannot be reached and musicbrainz.org may not be asked', async () => {
+      const fetchImpl = vi.fn<WebFetch>(() => Promise.reject(new TypeError('refused')));
+      const web = createMusicWeb({
+        userAgent: 'x',
+        spacingMs: {},
+        fetchImpl,
+        musicBrainzServer: serving(false),
+      });
+
+      const { value, trouble } = await troubleWatch.during(() => web.json(LOOKUP));
+
+      expect(value).toBeNull();
+      expect(trouble).toEqual({ source: 'MusicBrainz', reason: 'unreachable' });
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+      expect(web.failures?.()).toBe(1);
+    });
+  });
 });

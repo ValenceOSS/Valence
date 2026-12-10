@@ -26,6 +26,8 @@ The Settings panel is four cards: **Server**, **Sign-in screen**, **Online servi
 | OMDb                    | Settings › Online services › API keys         | Empty                    | A key for Rotten Tomatoes scores.                                                                           |
 | fanart.tv               | Settings › Online services › API keys         | Empty                    | A key for more posters, backgrounds and logos.                                                              |
 | TheAudioDB              | Settings › Online services › API keys         | Empty                    | A personal key for artist lookups.                                                                          |
+| MusicBrainz server      | Settings › Online services › MusicBrainz      | musicbrainz.org          | Where music is looked up. A copy of your own answers as fast as it can.                                     |
+| Use musicbrainz.org     | Settings › Online services › MusicBrainz      | On                       | Whether musicbrainz.org is asked while your own server can't be reached.                                    |
 | Trailers                | Settings › Online services › Features         | Off                      | Offers trailers for titles that have none on disk.                                                          |
 | Music details           | Settings › Online services › Features         | Off                      | Cover art, artist photos, music videos and lyrics.                                                          |
 | Phone notifications     | Settings › Online services › Features         | Off                      | Whether the phone app is woken through Valence's push relay.                                                |
@@ -134,6 +136,11 @@ Each key row shows whether a key is set. **Add key** opens a field for one; once
   The Movie Database, OMDb, fanart.tv and TheAudioDB keys are stored on the server and only ever
   reported as set or not set. The panel cannot show them back to you, so keep your own copy.
 </Callout>
+
+### MusicBrainz
+
+- **MusicBrainz server.** musicbrainz.org unless you change it. Music that isn't in your library, and every music scan, is looked up there, one request a second. **Use your own** points Valence at a copy of MusicBrainz you run yourself, which it asks as fast as it answers; Valence checks the copy answers a lookup and a search before saving it. **Use musicbrainz.org** goes back. The toast reads "MusicBrainz server saved." See [Your own MusicBrainz server](/install/musicbrainz-server).
+- **Use musicbrainz.org when your server can't be reached.** Shown once your own server is set, and on by default. While your server doesn't answer, musicbrainz.org is asked instead, and your server is tried again a minute later.
 
 ### Features
 

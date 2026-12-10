@@ -9700,6 +9700,16 @@
     "context": "An error the server answers with (HTTP 409) in the app on the server (from `serveAdmin`)."
   },
   {
+    "handler": "error.admin.thatMusicBrainzServerCannotBeReached",
+    "text": "Valence couldn't reach a MusicBrainz server at that address. Check it's running and that this server can reach it.",
+    "context": "Sent by the server when an administrator saves their own MusicBrainz server's address and it does not answer a lookup."
+  },
+  {
+    "handler": "error.admin.thatMusicBrainzServerCannotSearch",
+    "text": "That MusicBrainz server answers lookups but not searches. Set it up with its search indexes, which Valence needs.",
+    "context": "Sent by the server when an administrator saves their own MusicBrainz server's address and it answers lookups but has no search."
+  },
+  {
     "handler": "error.admin.thatRunIsNotInThe",
     "text": "이 실행은 기록에 없어요.",
     "context": "An error the server answers with (HTTP 404) in the app on the server (from `serveAdmin`)."
@@ -23855,6 +23865,71 @@
     "context": "The dialog, in the admin’s list of media, that moves a film or programme filed in the wrong library into another. Shown where there is nowhere to move it."
   },
   {
+    "handler": "screens.adminArea.musicBrainzServerRows.addressExample",
+    "text": "http://192.168.1.20:5000",
+    "context": "In the admin's online services settings, the MusicBrainz server row: the example address shown in the empty field. Keep it an address."
+  },
+  {
+    "handler": "screens.adminArea.musicBrainzServerRows.asksMusicBrainzOrg",
+    "text": "Valence looks music up on musicbrainz.org, one request a second.",
+    "context": "In the admin's online services settings, the MusicBrainz server row: its description while no server of the admin's own is set."
+  },
+  {
+    "handler": "screens.adminArea.musicBrainzServerRows.asksYourOwn",
+    "text": "Valence looks music up on {address}.",
+    "context": "In the admin's online services settings, the MusicBrainz server row: its description while the admin's own server is set. {address} is that server's address."
+  },
+  {
+    "handler": "screens.adminArea.musicBrainzServerRows.musicBrainzOrg",
+    "text": "musicbrainz.org",
+    "context": "In the admin's online services settings, the MusicBrainz server row: the badge saying musicbrainz.org is the server used. Keep the site's name."
+  },
+  {
+    "handler": "screens.adminArea.musicBrainzServerRows.musicBrainzServer",
+    "text": "MusicBrainz server",
+    "context": "In the admin's online services settings, the MusicBrainz server row: its title."
+  },
+  {
+    "handler": "screens.adminArea.musicBrainzServerRows.musicBrainzServerAbout",
+    "text": "Music that isn't in your library, and every music scan, is looked up on MusicBrainz. musicbrainz.org answers one request a second, and turns some away when it's busy. A copy of MusicBrainz you run yourself answers as fast as it can.",
+    "context": "In the admin's online services settings, the MusicBrainz server row: what it is for, in the info beside its title."
+  },
+  {
+    "handler": "screens.adminArea.musicBrainzServerRows.musicBrainzServerSaved",
+    "text": "MusicBrainz server saved.",
+    "context": "In the admin's online services settings, the MusicBrainz server row: said once a change to it is saved."
+  },
+  {
+    "handler": "screens.adminArea.musicBrainzServerRows.serverAddress",
+    "text": "MusicBrainz server address",
+    "context": "In the admin's online services settings, the MusicBrainz server row: the hidden label of the field the address is typed into."
+  },
+  {
+    "handler": "screens.adminArea.musicBrainzServerRows.useMusicBrainzOrg",
+    "text": "Use musicbrainz.org",
+    "context": "In the admin's online services settings, the MusicBrainz server row: the button that goes back to musicbrainz.org from the admin's own server."
+  },
+  {
+    "handler": "screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDown",
+    "text": "Use musicbrainz.org when your server can't be reached",
+    "context": "In the admin's online services settings, the MusicBrainz server row: the title of the switch under it."
+  },
+  {
+    "handler": "screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDownAbout",
+    "text": "When your MusicBrainz server doesn't answer, Valence asks musicbrainz.org instead, at its usual pace, and tries your server again a minute later.",
+    "context": "In the admin's online services settings, the MusicBrainz server row: what the switch does, in the info beside it."
+  },
+  {
+    "handler": "screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDownDetail",
+    "text": "Off, music pages can't look anything up while your server is down.",
+    "context": "In the admin's online services settings, the MusicBrainz server row: the switch's description."
+  },
+  {
+    "handler": "screens.adminArea.musicBrainzServerRows.useYourOwn",
+    "text": "Use your own",
+    "context": "In the admin's online services settings, the MusicBrainz server row: the button that opens the field while musicbrainz.org is used."
+  },
+  {
     "handler": "screens.adminArea.musicMatchList.foundInMusicBrainz",
     "text": "MusicBrainz에서 찾음",
     "context": "Read aloud by screen readers as the name in the music match list in the admin area."
@@ -24013,6 +24088,11 @@
     "handler": "screens.adminArea.onlineServicesCard.lastFmKeySaved",
     "text": "Last.fm key saved.",
     "context": "Shown when the Last.fm key is saved in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.onlineServicesCard.musicBrainz",
+    "text": "MusicBrainz",
+    "context": "In the admin's online services settings, the heading over which MusicBrainz server music is looked up on. Keep the site's name."
   },
   {
     "handler": "screens.adminArea.onlineServicesCard.musicDetails",

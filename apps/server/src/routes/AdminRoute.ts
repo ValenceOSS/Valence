@@ -1,4 +1,8 @@
 import { WayInMessageSchema } from '@ValenceContracts/schemas/WayInMessage';
+import {
+  MusicBrainzServerChangeSchema,
+  MusicBrainzServerSchema,
+} from '@ValenceContracts/schemas/MusicBrainzServer';
 import { SOURCE_TROUBLE_RESPONSE } from './SOURCE_TROUBLE_RESPONSE';
 import { StreamLimitSchema } from '@ValenceContracts/schemas/StreamLimit';
 import { HardwareSchema } from '@ValenceContracts/schemas/Hardware';
@@ -73,6 +77,7 @@ const AdminSettingsSchema = z
     hasOmdbKey: z.boolean(),
     hasFanartKey: z.boolean().optional(),
     hasLastFmKey: z.boolean().optional(),
+    musicBrainz: MusicBrainzServerSchema.optional(),
     hasYouTubeKey: z.boolean().optional(),
     hasHardcoverKey: z.boolean().optional(),
     trustedOrigins: z.array(z.string()),
@@ -186,6 +191,7 @@ const AdminSettingsRequestSchema = z
     omdbKey: z.string().optional(),
     fanartKey: z.string().optional(),
     lastFmKey: z.string().optional(),
+    musicBrainz: MusicBrainzServerChangeSchema.optional(),
     youTubeKey: z.string().optional(),
     hardcoverKey: z.string().optional(),
     hardwareAccel: z.string().optional(),

@@ -120,6 +120,9 @@ import {
 import { createSubtitleSweep } from '@ValenceServer/subtitles/finding/createSubtitleSweep';
 import { checkServerVersion } from '@ValenceDatabase/checkServerVersion';
 import { SEERR_DEFAULTS } from '@ValenceContracts/schemas/SeerrLink';
+import { MUSICBRAINZ_SERVER_DEFAULTS } from '@ValenceContracts/schemas/MusicBrainzServer';
+import type { MusicBrainzServer } from '@ValenceContracts/schemas/MusicBrainzServer';
+import { rememberFor } from '@ValenceServer/smart/rememberFor';
 import { EMAIL_DEFAULTS } from '@ValenceContracts/schemas/EmailSettings';
 import {
   DEFAULT_RELEASE_TYPES,
@@ -867,6 +870,7 @@ const settings = createDatabaseSettingsStore({
     hiddenAlerts: [],
     preTranscoding: PRE_TRANSCODING_DEFAULTS,
     seerr: SEERR_DEFAULTS,
+    musicBrainz: MUSICBRAINZ_SERVER_DEFAULTS,
     email: EMAIL_DEFAULTS,
     subtitles: SUBTITLE_DEFAULTS,
     pluginTrustedKeys: [],
@@ -1851,9 +1855,25 @@ const ALBUM_LOOKUPS_KEPT_MS = 10 * 60 * 1000;
 
 const ALBUM_LOOKUPS_HELD = 100;
 
+const MUSICBRAINZ_SERVER_HELD_MS = 5000;
+
+const musicBrainzServerHeld = rememberFor<MusicBrainzServer>(MUSICBRAINZ_SERVER_HELD_MS, Date.now);
+
 const appleKeptWeb = keepCatalogueAnswers(
   createMusicWeb({
     userAgent: valenceUserAgent(SERVER_VERSION, true),
+    musicBrainzServer: () =>
+      musicBrainzServerHeld.get(
+        'musicbrainz',
+        'server',
+        async () => (await settings.read()).musicBrainz,
+      ),
+    onMirrorUnreachable: (address) => {
+      log.warn(
+        'music',
+        `your MusicBrainz server at ${address} could not be reached, so musicbrainz.org was asked instead; it is tried again in a minute`,
+      );
+    },
     onLongWait: (host, waitedMs, ahead, level) => {
       log.warn(
         'music',

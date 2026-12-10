@@ -2238,6 +2238,70 @@ describe('changing one setting without disturbing the others', () => {
     expect((await settings.read()).trustedOrigins).toEqual(before);
   });
 
+  it('refuses a MusicBrainz server that cannot be reached, and keeps musicbrainz.org', async () => {
+    const { app, auth, store, permissions, settings } = build();
+    const cookie = await signedInAsAdmin(app, auth, store, permissions);
+
+    const response = await app.request(`${BASE}/api/admin/settings`, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', cookie, origin: BASE },
+      body: JSON.stringify({ musicBrainz: { address: 'http://127.0.0.1:1', fallsBack: true } }),
+    });
+
+    expect(response.status).toBe(400);
+    await expect(response.json()).resolves.toMatchObject({
+      code: 'error.admin.thatMusicBrainzServerCannotBeReached',
+    });
+    expect((await settings.read()).musicBrainz.address).toBe('');
+  });
+
+  it('changes whether musicbrainz.org is asked, without checking a server already saved again', async () => {
+    const { app, auth, store, permissions, settings } = build();
+    const cookie = await signedInAsAdmin(app, auth, store, permissions);
+
+    await settings.write({ musicBrainz: { address: 'http://127.0.0.1:1', fallsBack: true } });
+
+    const response = await app.request(`${BASE}/api/admin/settings`, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', cookie, origin: BASE },
+      body: JSON.stringify({ musicBrainz: { address: 'http://127.0.0.1:1', fallsBack: false } }),
+    });
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({
+      musicBrainz: { address: 'http://127.0.0.1:1', fallsBack: false },
+    });
+  });
+
+  it('goes back to musicbrainz.org without asking anything', async () => {
+    const { app, auth, store, permissions, settings } = build();
+    const cookie = await signedInAsAdmin(app, auth, store, permissions);
+
+    await settings.write({ musicBrainz: { address: 'http://127.0.0.1:1', fallsBack: true } });
+
+    const response = await app.request(`${BASE}/api/admin/settings`, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', cookie, origin: BASE },
+      body: JSON.stringify({ musicBrainz: { address: '', fallsBack: true } }),
+    });
+
+    expect(response.status).toBe(200);
+    expect((await settings.read()).musicBrainz).toEqual({ address: '', fallsBack: true });
+  });
+
+  it('refuses a MusicBrainz server address that is not a web address', async () => {
+    const { app, auth, store, permissions } = build();
+    const cookie = await signedInAsAdmin(app, auth, store, permissions);
+
+    const response = await app.request(`${BASE}/api/admin/settings`, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', cookie, origin: BASE },
+      body: JSON.stringify({ musicBrainz: { address: 'mb.local:5000', fallsBack: true } }),
+    });
+
+    expect(response.status).toBe(400);
+  });
+
   it('changes the preview preset, and remakes the previews of every library at it', async () => {
     const { app, auth, store, permissions, settings, library } = build();
     const remake = vi.spyOn(library, 'remakePreviews');
