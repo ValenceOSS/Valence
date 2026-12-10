@@ -11,6 +11,7 @@ type NamedSong = { title: string; artist: string; album: string | null };
 type SongPreviews = {
   knows: (song: NamedSong) => boolean;
   find: (song: NamedSong) => Promise<string | null>;
+  warm: (songs: readonly NamedSong[]) => void;
 };
 
 type SongPreviewsOptions = {
@@ -70,7 +71,9 @@ const askApple = async (web: MusicWeb, address: string) => {
  * together with every other one asked after at the same moment, in one lookup for each store they
  * are in, so a whole chart costs Apple a single question; any other is searched for on its own,
  * matching its title, without any "featuring" part, and its artist or the first of them, and
- * preferring the record it is on where the list names it.
+ * preferring the record it is on where the list names it. A list read from Apple can have every
+ * song it named looked up at once as it is read, before anybody asks after one, since asks
+ * arriving a few at a time would otherwise each make a lookup of their own.
  *
  * @param options - The way out to the web, the Apple ids learned from Apple's own lists, where the
  *   answers are kept, and how long to gather songs to look up together.
@@ -165,15 +168,24 @@ const createSongPreviews = ({
     return (onTheRecord ?? matching[0])?.previewUrl ?? null;
   };
 
+  const find = (song: NamedSong) =>
+    kept.keep(keyOf(song), async () => {
+      const known = told.songOf(song);
+      const found = (known === null ? null : await lookUp(known)) ?? (await search(song));
+
+      return found !== null && isApplePreview(found) ? found : null;
+    });
+
   return {
     knows: (song) => kept.holds(keyOf(song)),
-    find: (song) =>
-      kept.keep(keyOf(song), async () => {
-        const known = told.songOf(song);
-        const found = (known === null ? null : await lookUp(known)) ?? (await search(song));
-
-        return found !== null && isApplePreview(found) ? found : null;
-      }),
+    find,
+    warm: (songs) => {
+      for (const song of songs) {
+        if (told.songOf(song) !== null && !kept.holds(keyOf(song))) {
+          void find(song).catch(() => null);
+        }
+      }
+    },
   };
 };
 

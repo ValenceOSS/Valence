@@ -813,7 +813,7 @@ describe('the music routes', () => {
       viewerOf: () => Promise.resolve(asTheServer),
       music: {
         ...fakeMusic(),
-        previews: { knows: ({ title }) => found.has(title), find },
+        previews: { knows: ({ title }) => found.has(title), find, warm: vi.fn() },
       },
       requires: () => Promise.resolve(true),
       reachPreview,

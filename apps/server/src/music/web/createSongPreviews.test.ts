@@ -70,6 +70,42 @@ describe('createSongPreviews', () => {
     expect(previews.knows({ title: 'Ordinary', artist: 'Alex Warren', album: null })).toBe(true);
   });
 
+  it('looks up every song an Apple list named at once as it is read, and searches for none', async () => {
+    const web = aWeb(() => ({
+      results: [
+        {
+          trackId: 1,
+          trackName: 'Man I Need',
+          artistName: 'Olivia Dean',
+          previewUrl: PREVIEW('a'),
+        },
+        { trackId: 2, trackName: 'Rein Me In', artistName: 'Sam Fender', previewUrl: PREVIEW('b') },
+      ],
+    }));
+    const ids = new Map([
+      ['Man I Need', { id: '1', store: 'gb' }],
+      ['Rein Me In', { id: '2', store: 'gb' }],
+    ]);
+    const previews = createSongPreviews({
+      web,
+      told: { songOf: (song) => ids.get(song.title) ?? null },
+      kept: kept(),
+      gatheredForMs: 1,
+    });
+    const manINeed = { title: 'Man I Need', artist: 'Olivia Dean', album: null };
+    const reinMeIn = { title: 'Rein Me In', artist: 'Sam Fender', album: null };
+    const unnamed = { title: 'Unnamed', artist: 'Nobody', album: null };
+
+    previews.warm([manINeed, reinMeIn, unnamed]);
+
+    await vi.waitFor(() => {
+      expect(previews.knows(reinMeIn)).toBe(true);
+    });
+    await expect(previews.find(manINeed)).resolves.toBe(PREVIEW('a'));
+    expect(web.json).toHaveBeenCalledTimes(1);
+    expect(previews.knows(unnamed)).toBe(false);
+  });
+
   it('searches for any other song by its title and artist, preferring the record named', async () => {
     const web = aWeb(() => ({
       results: [
