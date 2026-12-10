@@ -224,7 +224,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
         }
       />
 
-      <div className={`pb-10 ${MUSIC_LANES.tracks}`}>
+      <div className={`pb-3 ${MUSIC_LANES.tracks}`}>
         {asked.isPending ? (
           <Skeleton label={say('common.madeForYou')} className="h-40 w-full" />
         ) : (

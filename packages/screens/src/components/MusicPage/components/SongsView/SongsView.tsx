@@ -238,7 +238,7 @@ const SongsView = () => {
         </div>
       </header>
 
-      <div className={`pb-10 ${MUSIC_LANES.tracks}`}>
+      <div className={`pb-3 ${MUSIC_LANES.tracks}`}>
         {asked.isPending ? (
           <Spinner isPageCentered label={say('screens.musicPage.songsView.readingTheSongs')} />
         ) : tracks.length === 0 ? (

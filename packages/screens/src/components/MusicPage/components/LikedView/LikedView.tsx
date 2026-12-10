@@ -91,7 +91,7 @@ const LikedView = () => {
         }
       />
 
-      <div className={`pb-10 ${MUSIC_LANES.tracks}`}>
+      <div className={`pb-3 ${MUSIC_LANES.tracks}`}>
         {asked.isPending ? (
           <Skeleton
             label={say('screens.musicPage.likedView.readingYourLikedSongs')}

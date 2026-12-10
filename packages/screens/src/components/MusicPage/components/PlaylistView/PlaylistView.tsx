@@ -429,7 +429,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
         }
       />
 
-      <div className={`flex flex-col gap-8 pb-10 ${MUSIC_LANES.tracks}`}>
+      <div className={`flex flex-col gap-8 pb-3 ${MUSIC_LANES.tracks}`}>
         {entries.length === 0 ? (
           <NothingHere
             of={ListMusicIcon}

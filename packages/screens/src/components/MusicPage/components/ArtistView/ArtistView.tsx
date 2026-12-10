@@ -257,7 +257,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
         }
       />
 
-      <div className="flex flex-col gap-12 pb-10">
+      <div className="flex flex-col gap-12 pb-3">
         {asked.isPlaceholderData || top.isPending ? (
           <div className={`flex flex-col gap-2 ${MUSIC_LANES.tracks}`}>
             <Skeleton className="h-14 w-full" />
