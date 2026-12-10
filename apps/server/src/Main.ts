@@ -5424,7 +5424,7 @@ const albumPageReads = (web: MusicWeb) => ({
       async () =>
         describeDeezerAlbum(web, {
           ...album,
-          barcodes: await readAlbumBarcodes(web, album.releaseGroupId),
+          barcodes: () => readAlbumBarcodes(web, album.releaseGroupId),
         }),
     ] as const,
   appleOnMusicBrainz: (kind: MusicRequestKind, appleId: string) =>

@@ -42,17 +42,17 @@ type DeezerAlbumDetail = { tracks: CatalogueTrack[] };
 /**
  * The songs on an album as Deezer lists them, in order, disc by disc, each with how long it runs and
  * where its short preview plays from through this server, where Deezer has one. The album is found
- * by its editions' barcodes where it can be, taking only one called what was asked for, and by
- * searching its title and artist where it cannot, taking only one by the same artist or the artist
- * credited first, so a cover or a tribute by somebody else is never taken.
+ * by searching its title and artist, taking only one by the same artist or the artist credited
+ * first, so a cover or a tribute by somebody else is never taken, and by its editions' barcodes
+ * where that finds nothing, read only then, taking only one called what was asked for.
  *
  * @param web - The way out to the web.
- * @param album - What the album is called, who it is by, and its editions' barcodes.
+ * @param album - What the album is called, who it is by, and how to read its editions' barcodes.
  * @returns Its songs, or nothing where Deezer does not have it.
  */
 const describeDeezerAlbum = async (
   web: MusicWeb,
-  album: { title: string; artistName: string; barcodes: readonly string[] },
+  album: { title: string; artistName: string; barcodes: () => Promise<readonly string[]> },
 ): Promise<DeezerAlbumDetail | null> => {
   const wanted = webAlbumTitleKey(album.title);
   const credited = new Set(
@@ -60,11 +60,18 @@ const describeDeezerAlbum = async (
       webNameKey,
     ),
   );
-  let albumId: number | undefined;
+  const searched = SearchedSchema.safeParse(
+    await web.json(
+      `https://api.deezer.com/search/album?q=${encodeURIComponent(`${album.artistName} ${album.title}`)}&limit=10`,
+    ),
+  );
+  let albumId = (searched.success ? searched.data.data : []).find(
+    (one) => webAlbumTitleKey(one.title) === wanted && credited.has(webNameKey(one.artist.name)),
+  )?.id;
 
-  for (const barcode of album.barcodes
-    .filter((one) => /^\d{8,14}$/u.test(one))
-    .slice(0, MOST_BARCODES)) {
+  for (const barcode of albumId === undefined
+    ? (await album.barcodes()).filter((one) => /^\d{8,14}$/u.test(one)).slice(0, MOST_BARCODES)
+    : []) {
     const found = AlbumSchema.safeParse(
       await web.json(`https://api.deezer.com/album/upc:${barcode}`),
     );
@@ -74,18 +81,6 @@ const describeDeezerAlbum = async (
 
       break;
     }
-  }
-
-  if (albumId === undefined) {
-    const searched = SearchedSchema.safeParse(
-      await web.json(
-        `https://api.deezer.com/search/album?q=${encodeURIComponent(`${album.artistName} ${album.title}`)}&limit=10`,
-      ),
-    );
-
-    albumId = (searched.success ? searched.data.data : []).find(
-      (one) => webAlbumTitleKey(one.title) === wanted && credited.has(webNameKey(one.artist.name)),
-    )?.id;
   }
 
   if (albumId === undefined) {

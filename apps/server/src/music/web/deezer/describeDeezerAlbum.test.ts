@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { aWebThatAnswers } from '@ValenceServer/testing/aWebThatAnswers';
 import { describeDeezerAlbum } from './describeDeezerAlbum';
 
@@ -26,7 +26,7 @@ const TRACKS = {
 };
 
 describe('describeDeezerAlbum', () => {
-  it('finds the album by a barcode and lists its songs in order, with their previews', async () => {
+  it('finds the album by a barcode where searching does not, and lists its songs in order, with their previews', async () => {
     const web = aWebThatAnswers({
       'album/upc:634904064761': { id: 8085134, title: 'Jungle' },
       ...TRACKS,
@@ -36,7 +36,7 @@ describe('describeDeezerAlbum', () => {
       await describeDeezerAlbum(web, {
         title: 'Jungle',
         artistName: 'Jungle',
-        barcodes: ['634904064761'],
+        barcodes: () => Promise.resolve(['634904064761']),
       }),
     ).toEqual({
       tracks: [
@@ -50,10 +50,11 @@ describe('describeDeezerAlbum', () => {
         },
       ],
     });
-    expect(web.json).toHaveBeenCalledTimes(2);
+    expect(web.json).toHaveBeenCalledTimes(3);
   });
 
-  it('searches by title and artist where no barcode finds it, taking only the artist’s own', async () => {
+  it('searches by title and artist first, taking only the artist’s own, without reading barcodes', async () => {
+    const barcodes = vi.fn(() => Promise.resolve(['111111111']));
     const web = aWebThatAnswers({
       'album/upc:': { error: { code: 800 } },
       'search/album': {
@@ -70,10 +71,11 @@ describe('describeDeezerAlbum', () => {
         await describeDeezerAlbum(web, {
           title: 'Jungle',
           artistName: 'Jungle',
-          barcodes: ['111111111'],
+          barcodes,
         })
       )?.tracks,
     ).toHaveLength(2);
+    expect(barcodes).not.toHaveBeenCalled();
   });
 
   it('does not take an album a barcode finds under another title', async () => {
@@ -86,7 +88,7 @@ describe('describeDeezerAlbum', () => {
       await describeDeezerAlbum(web, {
         title: 'Jungle',
         artistName: 'Jungle',
-        barcodes: ['111111111'],
+        barcodes: () => Promise.resolve(['111111111']),
       }),
     ).toBeNull();
   });
@@ -96,7 +98,7 @@ describe('describeDeezerAlbum', () => {
       await describeDeezerAlbum(aWebThatAnswers({}), {
         title: 'Jungle',
         artistName: 'Jungle',
-        barcodes: [],
+        barcodes: () => Promise.resolve([]),
       }),
     ).toBeNull();
   });
