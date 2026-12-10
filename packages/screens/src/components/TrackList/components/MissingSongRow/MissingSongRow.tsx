@@ -20,7 +20,7 @@ import { say } from '@ValenceI18n/say';
 
 /**
  * A song a playlist holds that the library does not have yet, drawn in its place among the songs
- * it does — numbered with them, muted, its album's cover faded under a download mark, as a missing
+ * it does — numbered with them, muted, its album's cover faded, as a missing
  * episode is drawn among a programme's. Where there is a preview of it, a play mark over its cover,
  * or its number where the list shows no covers, plays it. Its Request button finds the album it is
  * on to request, where that may be done, and its menu takes it out of a playlist of yours.
@@ -89,9 +89,6 @@ const MissingSongRow = ({
               />
             )}
 
-            <span className="absolute inset-0 flex items-center justify-center text-text-muted">
-              <Icon of={PlusIcon} size={16} />
-            </span>
             <PreviewButton src={previewUrl} title={title} over="cover" />
           </span>
         ) : null}

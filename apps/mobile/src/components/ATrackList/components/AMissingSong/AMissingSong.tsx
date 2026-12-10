@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
 
 /**
  * A song a playlist holds that the library does not have yet, drawn in its place among the songs it
- * does, as the web draws it: muted, with its album's cover faded under a download mark where the
+ * does, as the web draws it: muted, with its album's cover faded where the
  * list shows covers. Where there is a preview of it, a play mark over its cover, or in place of the
  * download mark where the list shows no covers, plays it. Its request button finds its album to
  * request, where that may be done, and its menu opens its artist or album and takes it out of a
@@ -85,7 +85,6 @@ const AMissingSong = ({
               }}
             />
           )}
-          <Icon of={Download} size={18} colour={colours.textMuted} />
           <APreviewButton src={previewUrl} title={title} over="cover" />
         </View>
       ) : (
