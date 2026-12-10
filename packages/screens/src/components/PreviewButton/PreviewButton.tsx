@@ -7,7 +7,7 @@ import { say } from '@ValenceI18n/say';
 import type { PreviewButtonProps } from './PreviewButton.types';
 
 const RING =
-  'absolute inset-0 rounded-full [mask:radial-gradient(farthest-side,transparent_calc(100%-2px),#000_calc(100%-2px))]';
+  'absolute inset-0 rounded-full [mask:radial-gradient(farthest-side,transparent_calc(100%-1.5px),#000_calc(100%-1.5px))]';
 
 /**
  * A song's Preview button, playing a short preview of it in place of the music, with a ring
@@ -41,7 +41,7 @@ const PreviewButton = ({ src, title, className }: PreviewButtonProps) => {
         preview.toggle();
       }}
     >
-      <span className="relative flex size-5 items-center justify-center">
+      <span className="relative flex size-[1.375rem] items-center justify-center">
         {preview.isPlaying ? (
           <>
             <span aria-hidden className={cn(RING, 'bg-current opacity-20')} />
@@ -54,7 +54,7 @@ const PreviewButton = ({ src, title, className }: PreviewButtonProps) => {
             />
           </>
         ) : null}
-        <Icon of={preview.isPlaying ? PauseFilledIcon : PlayFilledIcon} size={10} />
+        <Icon of={preview.isPlaying ? PauseFilledIcon : PlayFilledIcon} size={8} />
       </span>
       {say('screens.adminArea.mediaTitlePage.showInTheApp')}
     </Button>
