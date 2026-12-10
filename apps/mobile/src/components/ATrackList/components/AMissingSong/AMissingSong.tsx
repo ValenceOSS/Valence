@@ -1,5 +1,5 @@
 import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
-import { Download, MoreHorizontal, Plus } from '@keyline-icons/react-native';
+import { Download, MoreHorizontal } from '@keyline-icons/react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
@@ -127,7 +127,7 @@ const AMissingSong = ({
           onPress={onChoose}
         >
           <View style={styles.menu}>
-            <Icon of={Plus} size={20} colour={colours.text} />
+            <Icon of={Download} size={20} colour={colours.text} />
           </View>
         </Button>
       )}

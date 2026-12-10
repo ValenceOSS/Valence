@@ -3,7 +3,7 @@ import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
 import {
   MoreHorizontal as MoreHorizontalIcon,
   Ban as BanIcon,
-  Plus as PlusIcon,
+  Download as DownloadIcon,
   Search as SearchIcon,
 } from '@keyline-icons/react';
 import { Bin as BinFilledIcon } from '@keyline-icons/react/fill';
@@ -149,7 +149,7 @@ const MissingSongRow = ({
             onClick={onChoose}
           >
             {say('common.request')}
-            <Icon of={PlusIcon} size={14} />
+            <Icon of={DownloadIcon} size={14} />
           </Button>
         )}
       </span>
