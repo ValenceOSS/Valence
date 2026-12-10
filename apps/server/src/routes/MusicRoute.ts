@@ -285,13 +285,22 @@ const listEditorsShelvesRoute = createRoute({
   },
 });
 
+const MixKindsAskedSchema = z.object({
+  kinds: z
+    .string()
+    .max(1000)
+    .optional()
+    .openapi({ description: 'The kinds of mix the app can show, comma separated' }),
+});
+
 const listMixesRoute = createRoute({
   method: 'get',
   path: '/api/music/mixes',
   tags: ['Music'],
   summary: 'The mixes Valence has made for this profile today',
   description:
-    'Daily mixes of the artists this profile plays together, what it has had on repeat this month, what it played a lot and has not lately, and a mix for each genre and decade there is plenty of. They are made once a day.',
+    'Daily mixes of the artists this profile plays together, what it has had on repeat this month, what it played a lot and has not lately, the best of the artists it plays most, a mix for each genre and decade there is plenty of, and what it has not played this year. They are made once a day. An app names the kinds of mix it can show; one that names none gets only the kinds every app has always read, with a plain library mix of a newer kind sent as a genre mix.',
+  request: { query: MixKindsAskedSchema },
   responses: {
     200: json('The mixes, the personal ones first', MusicMixListSchema.openapi('MusicMixList')),
     401: json('Not signed in', MusicError),
@@ -337,7 +346,12 @@ const readMixRoute = createRoute({
   path: '/api/music/mixes/{mixId}',
   tags: ['Music'],
   summary: 'One of the mixes Valence has made for this profile, with its songs',
-  request: { params: z.object({ mixId: z.string().min(1).max(120) }) },
+  description:
+    'An app names the kinds of mix it can show, as it does for the list; one that names none is sent a plain library mix of a newer kind as a genre mix.',
+  request: {
+    params: z.object({ mixId: z.string().min(1).max(120) }),
+    query: MixKindsAskedSchema,
+  },
   responses: {
     200: json('The mix', MusicMixSchema.openapi('MusicMix')),
     401: json('Not signed in', MusicError),

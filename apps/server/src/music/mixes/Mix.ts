@@ -12,7 +12,9 @@ type MixKind =
   | 'genreDiscovery'
   | 'throwback'
   | 'mood'
-  | 'blend';
+  | 'blend'
+  | 'bestOf'
+  | 'unplayed';
 
 type MixFace = {
   id: string;

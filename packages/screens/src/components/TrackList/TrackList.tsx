@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { TRACK_HEADING } from '@ValenceScreens/components/TrackList/TRACK_HEADING';
 import { SONG_SEPARATOR } from '@ValenceScreens/components/TrackList/SONG_SEPARATOR';
 import type { ReactNode } from 'react';
 import { useTable } from '@tanstack/react-table';
@@ -376,12 +377,7 @@ const TrackList = ({
   return (
     <div ref={containerRef} className="relative" onPointerMove={follow} onPointerLeave={clear}>
       {hasHeading ? (
-        <div
-          className={cn(
-            'mb-2 grid items-center gap-3 border-b border-border/50 px-3 pb-2 text-xs font-medium text-text-muted',
-            columns,
-          )}
-        >
+        <div className={cn(TRACK_HEADING, columns)}>
           {sortedBy('position', '#', 'flex size-8 items-center justify-center')}
           {sortedBy('title', say('common.title'), '')}
           {showsAlbum ? sortedBy('album', say('common.album'), 'hidden md:flex') : null}

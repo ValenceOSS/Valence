@@ -51,6 +51,7 @@ vi.mock('@ValenceClient/requests/askableWhileReading', () => ({
 
 vi.mock('@ValenceClient/requests/fetchAskable', () => ({
   fetchAskable: (...given: Parameters<typeof Askable.fetchAskable>) => fetchAskable(...given),
+  searchAskable: () => Promise.resolve([]),
 }));
 
 const fetchBookDetails = vi.fn<typeof Details.fetchBookDetails>(() => Promise.resolve(null));

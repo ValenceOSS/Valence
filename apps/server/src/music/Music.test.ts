@@ -619,6 +619,31 @@ describe('the music routes', () => {
     });
   });
 
+  it('send a newer kind of mix to an app that names it, and to one that names none as a genre mix', async () => {
+    const best = { ...MIX, id: 'best-of-a', kind: 'bestOf' as const, title: 'Best of A' };
+
+    context.music.mixes.list.mockResolvedValue([MIX, best]);
+    context.music.mixes.read.mockResolvedValue(best);
+
+    const me = await listening(context);
+    const kindsOf = async (path: string) =>
+      z
+        .object({ mixes: z.array(z.object({ id: z.string(), kind: z.string() })) })
+        .parse(await (await me.ask(path)).json())
+        .mixes.map((mix) => `${mix.id}:${mix.kind}`);
+    const kindOf = async (path: string) =>
+      z.object({ kind: z.string() }).parse(await (await me.ask(path)).json()).kind;
+
+    expect(await kindsOf('/api/music/mixes')).toEqual(['decade-2020:decade', 'best-of-a:genre']);
+    expect(await kindsOf('/api/music/mixes?kinds=decade,bestOf')).toEqual([
+      'decade-2020:decade',
+      'best-of-a:bestOf',
+    ]);
+    expect(await kindsOf('/api/music/mixes?kinds=bestOf')).toEqual(['best-of-a:bestOf']);
+    expect(await kindOf('/api/music/mixes/best-of-a')).toBe('genre');
+    expect(await kindOf('/api/music/mixes/best-of-a?kinds=bestOf')).toBe('bestOf');
+  });
+
   it('read a mix with its songs, and say when there is no such mix today', async () => {
     const me = await listening(context);
 

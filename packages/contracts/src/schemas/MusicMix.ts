@@ -16,6 +16,8 @@ const MIX_KINDS = [
   'throwback',
   'mood',
   'blend',
+  'bestOf',
+  'unplayed',
 ] as const;
 
 const MixKindSchema = z.enum(MIX_KINDS);

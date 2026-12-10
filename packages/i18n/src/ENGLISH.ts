@@ -8891,7 +8891,7 @@ const ENGLISH = {
   'screens.musicHome.section.stationsAbout': 'Endless radio built around the artists you play.',
   'screens.musicHome.section.topMixes': 'Top mixes',
   'screens.musicHome.section.topMixesAbout':
-    'Mixes of what you have played most, all from your library.',
+    'Mixes from your library: the artists you play most, its genres and decades, and what you have not played.',
   'screens.musicHome.section.trendingArtistsAbout':
     'The artists people in your country are listening to most right now.',
   'screens.musicHome.section.yourPlaylistsAbout': 'The playlists you made.',
@@ -10800,6 +10800,8 @@ const ENGLISH = {
   'server.music.couldNotKeepTrack': 'The file was read but couldn’t be saved: {reason}',
   'server.music.couldNotReadTrack': 'Couldn’t read this file as a track.',
   'server.music.mixes.artistRadio': '{artist} Radio',
+  'server.music.mixes.bestOf': 'Best of {artist}',
+  'server.music.mixes.bestOfDetail': 'The songs of theirs you play most',
   'server.music.mixes.blend': 'Blend with {name}',
   'server.music.mixes.blendDetail': 'What you and {name} play most',
   'server.music.mixes.chill': 'Chill',
@@ -10824,6 +10826,8 @@ const ENGLISH = {
   'server.music.mixes.rediscoverDetail': 'Songs you played a lot and haven’t heard lately',
   'server.music.mixes.throwback': '{decade}s Throwback',
   'server.music.mixes.throwbackDetail': 'The biggest songs of the {decade}s',
+  'server.music.mixes.unplayed': 'Unplayed',
+  'server.music.mixes.unplayedDetail': 'Songs from your library you have not played this year',
   'server.music.mixes.withArtistsAndMore': 'With {artists} and more',
   'server.music.mixes.withNames': '{names} and more',
   'server.music.mixes.workout': 'Workout',

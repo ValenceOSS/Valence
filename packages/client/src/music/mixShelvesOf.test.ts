@@ -14,10 +14,12 @@ describe('mixShelvesOf', () => {
       aMix('decade', 'decade'),
       aMix('station', 'station'),
       aMix('blend', 'blend'),
+      aMix('unplayed', 'unplayed'),
+      aMix('best-of', 'bestOf'),
     ]);
 
     expect(shelves.madeFor.map((mix) => mix.id)).toEqual(['daily', 'blend', 'rediscover']);
-    expect(shelves.top.map((mix) => mix.id)).toEqual(['genre', 'decade']);
+    expect(shelves.top.map((mix) => mix.id)).toEqual(['genre', 'decade', 'unplayed', 'best-of']);
     expect(shelves.stations.map((mix) => mix.id)).toEqual(['radio', 'station']);
   });
 });

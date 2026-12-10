@@ -104,6 +104,69 @@ describe('buildMixes', () => {
     expect(tens?.faces.map((face) => face.id).toSorted()).toEqual(['drake', 'kendrick']);
   });
 
+  it('makes a mix for every decade there is plenty of, the newest first', () => {
+    const songs = [1960, 1970, 1980, 1990, 2000, 2010].flatMap((year) =>
+      songsBy(`band-${year.toString()}`, 'Rock', year, 20),
+    );
+
+    expect(
+      build({ songs })
+        .filter((mix) => mix.kind === 'decade')
+        .map((mix) => mix.id),
+    ).toEqual([
+      'decade-2010',
+      'decade-2000',
+      'decade-1990',
+      'decade-1980',
+      'decade-1970',
+      'decade-1960',
+    ]);
+  });
+
+  it('makes the best of each artist played most this year, their most played songs first', () => {
+    const overTheYear = [
+      { trackId: 'kendrick-4', plays: 9, lastPlayedAtMs: NOW - DAY_MS },
+      { trackId: 'kendrick-2', plays: 5, lastPlayedAtMs: NOW - DAY_MS },
+      { trackId: 'drake-1', plays: 3, lastPlayedAtMs: NOW - DAY_MS },
+    ];
+
+    const best = build({ overTheYear }).filter((mix) => mix.kind === 'bestOf');
+
+    expect(best.map((mix) => mix.title)).toEqual(['Best of KENDRICK', 'Best of DRAKE']);
+    expect(best[0]?.trackIds.slice(0, 2)).toEqual(['kendrick-4', 'kendrick-2']);
+    expect(best[0]?.trackIds.every((id) => id.startsWith('kendrick-'))).toBe(true);
+    expect(best[0]?.faces[0]?.id).toBe('kendrick');
+    expect(best[0]?.detail).toBe('The songs of theirs you play most');
+  });
+
+  it('makes no best of an artist with too few songs to fill one', () => {
+    const songs = [...SONGS, ...songsBy('single', 'Pop', 2021, 3)];
+    const overTheYear = [{ trackId: 'single-1', plays: 40, lastPlayedAtMs: NOW - DAY_MS }];
+
+    expect(build({ songs, overTheYear }).some((mix) => mix.kind === 'bestOf')).toBe(false);
+  });
+
+  it('makes a mix of the songs not played this year, and leaves it out when there are too few', () => {
+    const overTheYear = SONGS.filter((song) => !song.id.startsWith('sleep-')).map((song) => ({
+      trackId: song.id,
+      plays: 1,
+      lastPlayedAtMs: NOW - DAY_MS,
+    }));
+
+    const unplayed = build({ overTheYear }).find((mix) => mix.id === 'unplayed');
+
+    expect(unplayed?.trackIds).toHaveLength(25);
+    expect(unplayed?.trackIds.every((id) => id.startsWith('sleep-'))).toBe(true);
+
+    const everything = SONGS.map((song) => ({
+      trackId: song.id,
+      plays: 1,
+      lastPlayedAtMs: NOW - DAY_MS,
+    }));
+
+    expect(build({ overTheYear: everything }).some((mix) => mix.id === 'unplayed')).toBe(false);
+  });
+
   it('makes a cover only of the albums that have artwork', () => {
     const songs = [
       ...SONGS,

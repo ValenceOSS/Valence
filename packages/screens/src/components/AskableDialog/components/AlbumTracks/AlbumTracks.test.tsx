@@ -2,7 +2,8 @@ import { render, screen, within } from '@testing-library/react';
 import { forgetThePreviewPlayer } from '@ValenceClient/music/thePreviewPlayer';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import { AlbumTracks } from './AlbumTracks';
 
 describe('AlbumTracks', () => {
@@ -41,6 +42,27 @@ describe('AlbumTracks', () => {
     expect(
       within(screen.getAllByRole('list')[1] ?? document.body).getByRole('listitem'),
     ).toHaveTextContent(/^1Hey You$/);
+  });
+
+  it('names who the album is by under each song, and opens them when their name is pressed', async () => {
+    const onArtist = vi.fn();
+    render(
+      <AlbumTracks
+        tracks={[
+          { disc: 1, number: 1, title: 'Better Days', seconds: 173 },
+          { disc: 1, number: 2, title: 'Insecure', seconds: 195 },
+        ]}
+        label={null}
+        artist="Tom Misch"
+        onArtist={onArtist}
+      />,
+    );
+
+    expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('1Better DaysTom Misch2:53');
+
+    await userEvent.click(screen.getAllByRole('button', { name: 'Tom Misch' })[1] ?? document.body);
+
+    expect(onArtist).toHaveBeenCalledTimes(1);
   });
 
   it('sets a display name so devtools can identify it', () => {

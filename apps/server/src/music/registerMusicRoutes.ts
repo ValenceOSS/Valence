@@ -1,3 +1,5 @@
+import { mixKindsAsked } from '@ValenceServer/music/mixes/mixKindsAsked';
+import { mixAsShown } from '@ValenceServer/music/mixes/mixAsShown';
 import { ReleaseTypeSchema } from '@ValenceContracts/schemas/MediaRequest';
 import { prefersOnlyWhetherReady } from '@ValenceServer/music/prefersOnlyWhetherReady';
 import { isApplePreview } from '@ValenceServer/music/web/isApplePreview';
@@ -482,7 +484,10 @@ const registerMusicRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    const mixes = (await music.mixes?.list(viewer)) ?? [];
+    const shown = mixKindsAsked(context.req.valid('query').kinds);
+    const mixes = ((await music.mixes?.list(viewer)) ?? []).flatMap(
+      (mix) => mixAsShown(mix, shown) ?? [],
+    );
 
     return context.json(
       {
@@ -505,7 +510,9 @@ const registerMusicRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    const mix = (await music.mixes?.read(viewer, context.req.valid('param').mixId)) ?? null;
+    const made = (await music.mixes?.read(viewer, context.req.valid('param').mixId)) ?? null;
+    const mix =
+      made === null ? null : mixAsShown(made, mixKindsAsked(context.req.valid('query').kinds));
 
     if (mix === null) {
       return context.json(refuse('error.music.thereIsNoSuchMixToday'), 404);

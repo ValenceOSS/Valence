@@ -57,6 +57,7 @@ import { Skeleton } from '@ValenceUI/Skeleton';
 import { ReleaseTypeChooser } from '@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser';
 import { SlidingList } from '@ValenceScreens/components/SlidingList/SlidingList';
 import { AlbumTracks } from '@ValenceScreens/components/AskableDialog/components/AlbumTracks/AlbumTracks';
+import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
 import { Checkbox } from '@ValenceUI/Checkbox';
 import { ChooseQualityDialog } from '@ValenceScreens/components/AskableDialog/components/ChooseQualityDialog/ChooseQualityDialog';
 import { SeasonChooser } from '@ValenceScreens/components/SeasonChooser/SeasonChooser';
@@ -198,6 +199,7 @@ const AskableDialog = ({
   const [askedAlbums, setAskedAlbums] = useState<ReadonlySet<string>>(new Set());
   const [problem, setProblem] = useState<string | null>(null);
   const [unlettered, setUnlettered] = useState<string | null>(null);
+  const openByName = useOpenByName();
   const title = found.data ?? null;
   const arriving =
     isPage && named !== null && isMusicRequest(named.kind)
@@ -762,7 +764,19 @@ const AskableDialog = ({
                       }
                       details={
                         <>
-                          {title.subtitle === null ? null : (
+                          {title.subtitle === null ? null : title.kind === 'album' ? (
+                            <Button
+                              variant="link"
+                              size="none"
+                              hasTooltip={false}
+                              className="font-semibold text-text"
+                              onClick={() => {
+                                openByName({ kind: 'artist', artist: title.subtitle ?? '' });
+                              }}
+                            >
+                              {title.subtitle}
+                            </Button>
+                          ) : (
                             <span className="font-semibold text-text">{title.subtitle}</span>
                           )}
                           {[
@@ -810,6 +824,22 @@ const AskableDialog = ({
                             {note}
                           </span>
                         )}
+                      </div>
+                    )}
+                    {title.tracks.length === 0 ? null : (
+                      <div className="min-w-0 pb-4">
+                        <AlbumTracks
+                          tracks={title.tracks}
+                          label={title.label}
+                          artist={title.subtitle}
+                          {...(title.subtitle === null
+                            ? {}
+                            : {
+                                onArtist: () => {
+                                  openByName({ kind: 'artist', artist: title.subtitle ?? '' });
+                                },
+                              })}
+                        />
                       </div>
                     )}
                   </>
@@ -952,36 +982,38 @@ const AskableDialog = ({
 
                 <DialogHeadline className="grid gap-x-12 gap-y-5 px-1 pt-2 sm:px-2 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
                   <div className="flex min-w-0 flex-col gap-4">
-                    <DialogHeadlinePart className="flex flex-col gap-2.5">
-                      <span className="text-base text-text-muted">
-                        {[
-                          title.rating === null || title.rating === undefined
-                            ? told?.rating === null || told?.rating === undefined
+                    {isPage && isMusicRequest(title.kind) ? null : (
+                      <DialogHeadlinePart className="flex flex-col gap-2.5">
+                        <span className="text-base text-text-muted">
+                          {[
+                            title.rating === null || title.rating === undefined
+                              ? told?.rating === null || told?.rating === undefined
+                                ? null
+                                : `★ ${told.rating.average.toFixed(1)}`
+                              : `★ ${title.rating.toFixed(1)}`,
+                            describeAskableFacts({ ...title, genres: [] }),
+                            told?.pages === null || told?.pages === undefined
                               ? null
-                              : `★ ${told.rating.average.toFixed(1)}`
-                            : `★ ${title.rating.toFixed(1)}`,
-                          describeAskableFacts({ ...title, genres: [] }),
-                          told?.pages === null || told?.pages === undefined
-                            ? null
-                            : sayCount('common.count.pages', told.pages),
-                        ]
-                          .filter((fact) => fact !== null && fact !== '')
-                          .join(' · ')}
-                      </span>
-
-                      {title.certification === null ||
-                      title.certification === undefined ||
-                      title.certification === '' ||
-                      title.certificationRegion === null ||
-                      title.certificationRegion === undefined ? null : (
-                        <span className="flex">
-                          <AgeRating
-                            certification={title.certification}
-                            region={title.certificationRegion}
-                          />
+                              : sayCount('common.count.pages', told.pages),
+                          ]
+                            .filter((fact) => fact !== null && fact !== '')
+                            .join(' · ')}
                         </span>
-                      )}
-                    </DialogHeadlinePart>
+
+                        {title.certification === null ||
+                        title.certification === undefined ||
+                        title.certification === '' ||
+                        title.certificationRegion === null ||
+                        title.certificationRegion === undefined ? null : (
+                          <span className="flex">
+                            <AgeRating
+                              certification={title.certification}
+                              region={title.certificationRegion}
+                            />
+                          </span>
+                        )}
+                      </DialogHeadlinePart>
+                    )}
 
                     {whoElse === null && myProfileAsk === null ? null : (
                       <DialogHeadlinePart className="flex flex-col gap-1 text-sm text-text-muted">
@@ -1058,7 +1090,7 @@ const AskableDialog = ({
                 </DialogHeadline>
 
                 <DialogSections isOpen className="flex flex-col gap-10 px-1 pb-8 pt-10 sm:px-2">
-                  {title.tracks.length === 0 ? null : (
+                  {title.tracks.length === 0 || (isPage && isMusicRequest(title.kind)) ? null : (
                     <DialogSection heading={say('common.songs2')}>
                       <AlbumTracks tracks={title.tracks} label={title.label} />
                     </DialogSection>
