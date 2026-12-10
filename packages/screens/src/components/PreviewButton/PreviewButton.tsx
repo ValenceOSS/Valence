@@ -9,15 +9,23 @@ import type { PreviewButtonProps } from './PreviewButton.types';
 const RING =
   'absolute inset-0 rounded-full [mask:radial-gradient(farthest-side,transparent_calc(100%-1.5px),#000_calc(100%-1.5px))]';
 
+const OVER = {
+  cover: 'absolute inset-0 rounded-[inherit] bg-scrim/60 text-on-scrim',
+  number:
+    'absolute inset-0 m-auto size-8 rounded-full bg-[var(--surface-active)] text-text shadow-[var(--shadow-lifted)]',
+} as const;
+
 /**
- * A song's Preview button, playing a short preview of it in place of the music, with a ring
- * round its mark that fills as the preview plays; nothing at all where the song has no preview.
+ * A song's preview, played in place of the music from a mark laid over its cover or its number, as
+ * a song's own play mark is: it shows while the pointer or focus is on the song's row and stays
+ * while the preview plays, a ring round it filling as it does. Nothing is drawn where the song has
+ * no preview, leaving the cover or number as it was.
  *
  * @param src - Where the preview plays from, or nothing.
- * @param title - The song, for anybody who cannot see the button.
- * @param className - Where it sits.
+ * @param title - The song, for anybody who cannot see the mark.
+ * @param over - Whether it lies over the song's cover or its number.
  */
-const PreviewButton = ({ src, title, className }: PreviewButtonProps) => {
+const PreviewButton = ({ src, title, over }: PreviewButtonProps) => {
   const preview = usePreview(src);
 
   if (!preview.isAvailable) {
@@ -26,16 +34,22 @@ const PreviewButton = ({ src, title, className }: PreviewButtonProps) => {
 
   return (
     <Button
-      variant="soft"
-      size="sm"
-      isPill
+      variant="bare"
+      size="none"
+      hasTooltip={false}
       label={
         preview.isPlaying
           ? say('screens.previewButton.stopThePreviewOf', { title })
           : say('screens.previewButton.playAPreviewOf', { title })
       }
       isActive={preview.isPlaying}
-      className={cn('shrink-0', className)}
+      className={cn(
+        'flex items-center justify-center transition-opacity duration-150',
+        OVER[over],
+        preview.isPlaying
+          ? 'opacity-100'
+          : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100',
+      )}
       onClick={(event) => {
         event.stopPropagation();
         preview.toggle();
@@ -44,7 +58,7 @@ const PreviewButton = ({ src, title, className }: PreviewButtonProps) => {
       <span className="relative flex size-[1.375rem] items-center justify-center">
         {preview.isPlaying ? (
           <>
-            <span aria-hidden className={cn(RING, 'bg-current opacity-20')} />
+            <span aria-hidden className={cn(RING, 'bg-current opacity-25')} />
             <span
               aria-hidden
               className={RING}
@@ -54,9 +68,8 @@ const PreviewButton = ({ src, title, className }: PreviewButtonProps) => {
             />
           </>
         ) : null}
-        <Icon of={preview.isPlaying ? PauseFilledIcon : PlayFilledIcon} size={8} />
+        <Icon of={preview.isPlaying ? PauseFilledIcon : PlayFilledIcon} size={9} />
       </span>
-      {say('screens.adminArea.mediaTitlePage.showInTheApp')}
     </Button>
   );
 };

@@ -28,7 +28,7 @@ describe('PreviewButton', () => {
     const audio = anAudio();
 
     installPlatform(aFakePlatform({ previewAudio: () => audio }));
-    render(<PreviewButton src="/preview/glue" title="Glue" />);
+    render(<PreviewButton src="/preview/glue" title="Glue" over="cover" />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Play a preview of Glue' }));
 
@@ -42,7 +42,7 @@ describe('PreviewButton', () => {
   it('is not there for a song with no preview', () => {
     installPlatform(aFakePlatform({ previewAudio: anAudio }));
 
-    const { container } = render(<PreviewButton src={null} title="Glue" />);
+    const { container } = render(<PreviewButton src={null} title="Glue" over="number" />);
 
     expect(container).toBeEmptyDOMElement();
   });

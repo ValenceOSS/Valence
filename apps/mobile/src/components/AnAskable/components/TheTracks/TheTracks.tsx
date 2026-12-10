@@ -15,6 +15,7 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
     width: 26,
   },
+  place: { alignItems: 'flex-start', justifyContent: 'center', width: 30 },
   row: { alignItems: 'center', flexDirection: 'row', gap: 10, paddingVertical: 7 },
   seconds: { fontFamily: FONTS.sans.medium, fontSize: 13, fontVariant: ['tabular-nums'] },
   title: { flex: 1, fontFamily: FONTS.sans.semibold, fontSize: 15 },
@@ -22,8 +23,8 @@ const styles = StyleSheet.create({
 });
 
 /**
- * An album's songs, numbered and timed, each with a short preview to play where Apple Music has
- * one, split by disc where there is more than one, with the label it came out on beneath — so
+ * An album's songs, numbered and timed, each with a short preview to play in place of its number
+ * where Apple Music has one, split by disc where there is more than one, with the label it came out on beneath — so
  * somebody can see and hear what they are asking for before they ask.
  *
  * @param tracks - The songs, in order.
@@ -51,11 +52,21 @@ const TheTracks = ({ tracks, label }: TheTracksProps) => {
             .filter((track) => track.disc === disc)
             .map((track) => (
               <View key={`${disc.toString()}-${track.number.toString()}`} style={styles.row}>
-                <Text style={[styles.number, { color: colours.textMuted }]}>{track.number}</Text>
+                <View style={styles.place}>
+                  <APreviewButton
+                    src={track.previewUrl ?? null}
+                    title={track.title}
+                    over="number"
+                    otherwise={
+                      <Text style={[styles.number, { color: colours.textMuted }]}>
+                        {track.number}
+                      </Text>
+                    }
+                  />
+                </View>
                 <Text style={[styles.title, { color: colours.text }]} numberOfLines={1}>
                   {track.title}
                 </Text>
-                <APreviewButton src={track.previewUrl ?? null} title={track.title} />
                 {track.seconds === null ? null : (
                   <Text style={[styles.seconds, { color: colours.textMuted }]}>
                     {formatDuration(track.seconds)}

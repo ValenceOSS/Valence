@@ -10,8 +10,8 @@ import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviews
 import type { AlbumTracksProps } from './AlbumTracks.types';
 
 /**
- * The songs on an album somebody might ask for, in order, each with how long it runs and a short
- * preview of it where Apple Music has one, under one
+ * The songs on an album somebody might ask for, in order, each with how long it runs and, where
+ * Apple Music has one, a short preview played from a mark over its number, under one
  * highlight that slides between them, split by disc where there is more than one, and the label it came out on beneath them.
  *
  * @param tracks - The songs, in order.
@@ -46,19 +46,22 @@ const AlbumTracks = ({ tracks, label }: AlbumTracksProps) => {
                   key={`${track.disc.toString()}:${track.number.toString()}:${track.title}`}
                   data-highlight
                   className={cn(
-                    'relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2.5',
+                    'group relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2.5',
                     trackRowColumns(false),
                   )}
                 >
-                  <span className="flex size-8 items-center justify-center text-sm tabular-nums text-text-muted">
+                  <span className="relative flex size-8 items-center justify-center text-sm tabular-nums text-text-muted">
                     {track.number}
+                    <PreviewButton
+                      src={track.previewUrl ?? null}
+                      title={track.title}
+                      over="number"
+                    />
                   </span>
                   <span className="min-w-0 truncate text-[0.9375rem] font-medium text-text">
                     {track.title}
                   </span>
-                  <span className="flex justify-end">
-                    <PreviewButton src={track.previewUrl ?? null} title={track.title} />
-                  </span>
+                  <span />
                   <span className="text-end text-sm tabular-nums text-text-muted">
                     {track.seconds === null ? '' : formatDuration(track.seconds)}
                   </span>

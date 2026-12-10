@@ -1,4 +1,5 @@
 import { fireEvent, render } from '@testing-library/react-native';
+import { Text } from 'react-native';
 import { forgetTheMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { forgetThePreviewPlayer } from '@ValenceClient/music/thePreviewPlayer';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
@@ -28,7 +29,7 @@ describe('APreviewButton', () => {
     forgetThePreviewPlayer();
     installPlatform(aFakePlatform({ previewAudio: () => audio }));
 
-    const drawn = await render(<APreviewButton src="/preview/glue" title="Glue" />);
+    const drawn = await render(<APreviewButton src="/preview/glue" title="Glue" over="cover" />);
 
     await fireEvent.press(drawn.getByLabelText('Play a preview of Glue'));
 
@@ -40,13 +41,16 @@ describe('APreviewButton', () => {
     expect(drawn.getByLabelText('Play a preview of Glue')).toBeTruthy();
   });
 
-  it('is not there for a song with no preview', async () => {
+  it('draws what stands in its place for a song with no preview', async () => {
     forgetThePreviewPlayer();
     installPlatform(aFakePlatform({ previewAudio: anAudio }));
 
-    const drawn = await render(<APreviewButton src={null} title="Glue" />);
+    const drawn = await render(
+      <APreviewButton src={null} title="Glue" over="number" otherwise={<Text>7</Text>} />,
+    );
 
     expect(drawn.queryByLabelText('Play a preview of Glue')).toBeNull();
+    expect(drawn.getByText('7')).toBeTruthy();
   });
 
   it('sets a display name so devtools can identify it', () => {

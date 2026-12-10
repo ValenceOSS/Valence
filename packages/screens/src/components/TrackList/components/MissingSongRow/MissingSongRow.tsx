@@ -21,9 +21,9 @@ import { say } from '@ValenceI18n/say';
 /**
  * A song a playlist holds that the library does not have yet, drawn in its place among the songs
  * it does — numbered with them, muted, its album's cover faded under a download mark, as a missing
- * episode is drawn among a programme's, with a preview of it to play where there is one. Pressing
- * it finds the album it is on to request, where that may be done, and its menu takes it out of a
- * playlist of yours.
+ * episode is drawn among a programme's. Where there is a preview of it, a play mark over its cover,
+ * or its number where the list shows no covers, plays it. Its Request button finds the album it is
+ * on to request, where that may be done, and its menu takes it out of a playlist of yours.
  *
  * @param number - Where it sits in the list.
  * @param title - The song.
@@ -69,8 +69,9 @@ const MissingSongRow = ({
         trackRowColumns(showsAlbum),
       )}
     >
-      <span className="flex size-8 items-center justify-center text-sm tabular-nums text-text-muted">
+      <span className="relative flex size-8 items-center justify-center text-sm tabular-nums text-text-muted">
         {number.toString()}
+        {showsArtwork ? null : <PreviewButton src={previewUrl} title={title} over="number" />}
       </span>
 
       <span className="flex min-w-0 items-center gap-3">
@@ -91,24 +92,12 @@ const MissingSongRow = ({
             <span className="absolute inset-0 flex items-center justify-center text-text-muted">
               <Icon of={PlusIcon} size={16} />
             </span>
+            <PreviewButton src={previewUrl} title={title} over="cover" />
           </span>
         ) : null}
 
         <span className="flex min-w-0 flex-col">
-          {onChoose === undefined ? (
-            <span className="truncate text-[0.9375rem] font-medium text-text-muted">{title}</span>
-          ) : (
-            <Button
-              variant="bare"
-              size="none"
-              hasTooltip={false}
-              label={say('common.requestTheAlbumTitleIsOn', { title })}
-              className="truncate text-start text-[0.9375rem] font-medium text-text-muted"
-              onClick={onChoose}
-            >
-              {title}
-            </Button>
-          )}
+          <span className="truncate text-[0.9375rem] font-medium text-text-muted">{title}</span>
 
           <span className="truncate text-[0.8125rem] text-text-muted">
             {onArtist === undefined ? (
@@ -150,7 +139,19 @@ const MissingSongRow = ({
       ) : null}
 
       <span className="flex justify-end">
-        <PreviewButton src={previewUrl} title={title} />
+        {onChoose === undefined ? null : (
+          <Button
+            variant="soft"
+            size="sm"
+            isPill
+            label={say('common.requestTheAlbumTitleIsOn', { title })}
+            hasTooltip={false}
+            onClick={onChoose}
+          >
+            {say('common.request')}
+            <Icon of={PlusIcon} size={14} />
+          </Button>
+        )}
       </span>
 
       <span className="text-end text-sm tabular-nums text-text-muted">
