@@ -7,6 +7,7 @@ import { APreviewButton } from '@ValenceMobile/components/APreviewButton/APrevie
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Words } from '@ValenceMobile/components/Words/Words';
+import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AMissingSongProps } from './AMissingSong.types';
 import { say } from '@ValenceI18n/say';
@@ -41,7 +42,7 @@ const styles = StyleSheet.create({
  * @param title - The song.
  * @param artist - Who it is by.
  * @param hasCover - Whether the list shows covers.
- * @param coverUrl - Its album's cover, where one is known.
+ * @param coverUrl - Its album's cover, where one is known, on this server or elsewhere.
  * @param previewUrl - Where a short preview of it plays from, where Apple Music has one.
  * @param onChoose - Finds its album to request, where somebody may.
  * @param onRemove - Takes it out, where this is a playlist of yours.
@@ -73,7 +74,7 @@ const AMissingSong = ({
           {coverUrl === null || isCoverMissing ? null : (
             <ARemotePicture
               style={styles.faded}
-              uri={coverUrl}
+              uri={onThisServer(coverUrl)}
               onMissing={() => {
                 setIsCoverMissing(true);
               }}

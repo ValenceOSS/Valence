@@ -6,7 +6,6 @@ import { LIKED_SONGS } from '@ValenceTv/music/LIKED_SONGS';
 import { mixItem } from '@ValenceTv/music/mixItem';
 import { playlistItem } from '@ValenceTv/music/playlistItem';
 import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
-import type { MixedTopSongs } from '@ValenceClient/music/mixTopSongs';
 import type { QueueSource } from '@ValenceClient/music/playQueue';
 import type { MusicTrack } from '@ValenceContracts/schemas/Music';
 import type { MusicItem } from '@ValenceTv/music/MusicItem';
@@ -14,12 +13,20 @@ import type { ListenedView } from '@ValenceTv/music/ListenedView';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 
+type MissingSong = {
+  before: number;
+  title: string;
+  artist: string;
+  seconds: number | null;
+  previewUrl: string | null;
+};
+
 type Collection = {
   item: MusicItem;
   by: string | null;
   facts: string;
   tracks: readonly MusicTrack[];
-  missing: MixedTopSongs['missing'];
+  missing: readonly MissingSong[];
   albums: readonly MusicItem[];
   source: QueueSource;
   isOrdered: boolean;
@@ -48,7 +55,8 @@ const lengthOf = (tracks: readonly MusicTrack[]): string => {
 /**
  * Reads what a page of the music section holds — an album, an artist, a playlist, a mix Valence
  * made or somebody's liked songs — as one shape: what it is, the songs on it, and, for an artist,
- * their most played songs on Apple Music mixed in, those the library lacks kept apart to preview,
+ * their most played songs on Apple Music mixed in; the songs a playlist, a mix or an artist's
+ * most played names that the library lacks are kept apart, each in its place, to preview, and
  * their albums.
  *
  * @param view - The page.
@@ -106,7 +114,13 @@ const useCollection = (view: ListenedView): Collection | null => {
         sayCount('common.count.songs', artist.data.artist.trackCount),
       ].join(' · '),
       tracks: mixed.tracks,
-      missing: mixed.missing,
+      missing: mixed.missing.map(({ before, song }) => ({
+        before,
+        title: song.title,
+        artist: item.title,
+        seconds: song.seconds,
+        previewUrl: song.previewUrl,
+      })),
       albums: [...artist.data.albums, ...artist.data.appearsOn].map(albumItem),
       source: { kind: 'artist', id: view.id, name: item.title },
       isOrdered: false,
@@ -115,9 +129,23 @@ const useCollection = (view: ListenedView): Collection | null => {
   }
 
   if (view.kind === 'playlist' && playlist.data !== undefined) {
-    const tracks = playlist.data.entries.flatMap((entry) =>
-      entry.item === null || entry.item.track === null ? [] : [entry.item.track],
-    );
+    const tracks: MusicTrack[] = [];
+    const missing: MissingSong[] = [];
+
+    for (const entry of playlist.data.entries) {
+      if (entry.item?.track !== null && entry.item?.track !== undefined) {
+        tracks.push(entry.item.track);
+      } else if (entry.missing !== null) {
+        missing.push({
+          before: tracks.length,
+          title: entry.missing.title,
+          artist: entry.missing.artist,
+          seconds: null,
+          previewUrl: entry.missing.previewUrl ?? null,
+        });
+      }
+    }
+
     const item = playlistItem(playlist.data.playlist);
 
     return {
@@ -125,7 +153,7 @@ const useCollection = (view: ListenedView): Collection | null => {
       by: playlist.data.playlist.owner?.name ?? null,
       facts: lengthOf(tracks),
       tracks,
-      missing: [],
+      missing,
       albums: [],
       source: { kind: 'playlist', id: view.id, name: item.title },
       isOrdered: playlist.data.playlist.isOrdered,
@@ -141,7 +169,13 @@ const useCollection = (view: ListenedView): Collection | null => {
       by: null,
       facts: [mix.data.detail, lengthOf(mix.data.tracks)].filter(Boolean).join(' · '),
       tracks: mix.data.tracks,
-      missing: [],
+      missing: mix.data.suggested.map((song) => ({
+        before: song.before,
+        title: song.title,
+        artist: song.artist,
+        seconds: null,
+        previewUrl: song.previewUrl ?? null,
+      })),
       albums: [],
       source: { kind: 'tracks', id: view.id, name: item.title },
       isOrdered: false,
@@ -166,6 +200,6 @@ const useCollection = (view: ListenedView): Collection | null => {
   return null;
 };
 
-export type { Collection };
+export type { Collection, MissingSong };
 
 export { useCollection };

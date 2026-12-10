@@ -188,9 +188,7 @@ describe('useCollection', () => {
     expect(collection?.by).toBeNull();
     expect(collection?.facts).toBe('4 albums · 52 songs');
     expect(collection?.tracks).toEqual(popular);
-    expect(collection?.missing.map((one) => [one.before, one.song.title])).toEqual([
-      [0, 'Caramel'],
-    ]);
+    expect(collection?.missing.map((one) => [one.before, one.title])).toEqual([[0, 'Caramel']]);
     expect(collection?.albums.map((album) => album.title)).toEqual([
       'Even In Arcadia',
       'Guest Spot',
@@ -250,6 +248,52 @@ describe('useCollection', () => {
       isOrdered: false,
       showsAlbum: true,
     });
+  });
+
+  it('keeps the songs a playlist or a mix holds that the library lacks, each in its place', async () => {
+    const preview = '/api/music/catalogue/named-previews?title=Glue&artist=Bicep';
+    const playlist = await read({ kind: 'playlist', id: PLAYLIST_ID }, (cache) => {
+      cache.setQueryData(musicQueries.playlist(PLAYLIST_ID).queryKey, {
+        playlist: aPlaylist(),
+        entries: [
+          anEntry(1, aTrack(1)),
+          {
+            ...anEntry(2, null, true),
+            missing: {
+              title: 'Glue',
+              artist: 'Bicep',
+              album: null,
+              releaseId: null,
+              coverUrl: null,
+              previewUrl: preview,
+            },
+          },
+          anEntry(3, aTrack(3)),
+        ],
+      });
+    });
+    const mix = await read({ kind: 'mix', id: 'daily-1' }, (cache) => {
+      cache.setQueryData(musicQueries.mix('daily-1').queryKey, {
+        id: 'daily-1',
+        kind: 'daily',
+        suggested: [{ title: 'Vale', artist: 'Bicep', album: null, coverUrl: null, before: 0 }],
+        title: 'Daily Mix 1',
+        detail: '',
+        trackCount: 2,
+        coverAlbumIds: [],
+        coverUrls: [],
+        faces: [],
+        tracks: [aTrack(1)],
+      });
+    });
+
+    expect(playlist?.tracks).toEqual([aTrack(1), aTrack(3)]);
+    expect(playlist?.missing).toEqual([
+      { before: 1, title: 'Glue', artist: 'Bicep', seconds: null, previewUrl: preview },
+    ]);
+    expect(mix?.missing).toEqual([
+      { before: 0, title: 'Vale', artist: 'Bicep', seconds: null, previewUrl: null },
+    ]);
   });
 
   it('reads a mix Valence made as its songs, saying what it is made of, played as a list of songs', async () => {

@@ -51,6 +51,7 @@ import { MissingSongDialog } from '@ValenceScreens/components/MissingSongDialog/
 import { RequestMissingSongsDialog } from '@ValenceScreens/components/RequestMissingSongsDialog/RequestMissingSongsDialog';
 import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
 import { DownloadToListen } from '@ValenceScreens/components/DownloadToListen/DownloadToListen';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import type { TrackListMissingSong } from '@ValenceScreens/components/TrackList/TrackList.types';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
 import { editorsPictureUrl } from '@ValenceClient/music/editorsPictureUrl';
@@ -89,6 +90,8 @@ import { sayCount } from '@ValenceI18n/sayCount';
 const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewProps) => {
   const cache = useQueryClient();
   const asked = useQuery(musicQueries.playlist(playlistId));
+
+  useStopsPreviewsOnLeaving();
   const { open } = useMusicNavigation();
   const { replace } = usePlace();
   const { player } = useMusicPlayer();
@@ -164,6 +167,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
         artist: song.artist,
         album: song.album,
         coverUrl: song.coverUrl,
+        previewUrl: song.previewUrl ?? null,
         ...(mayRequestMusic
           ? {
               onChoose: () => {

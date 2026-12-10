@@ -1,5 +1,5 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { act, renderHook, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { forgetTheMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { forgetThePreviewPlayer } from '@ValenceClient/music/thePreviewPlayer';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
@@ -58,5 +58,30 @@ describe('usePreview', () => {
     installPlatform(aFakePlatform({ previewAudio: anAudio }));
 
     expect(renderHook(() => usePreview(null)).result.current.isAvailable).toBe(false);
+  });
+
+  it('offers a preview found by the song’s name only once the server has found it', async () => {
+    forgetThePreviewPlayer();
+    installPlatform(aFakePlatform({ previewAudio: anAudio }));
+
+    const fetchMock = vi
+      .fn(() => Promise.resolve(new Response(null, { status: 204 })))
+      .mockResolvedValueOnce(new Response(null, { status: 202 }));
+
+    vi.stubGlobal('fetch', fetchMock);
+
+    const named = '/api/music/catalogue/named-previews?title=Glue&artist=Bicep';
+    const { result } = renderHook(() => usePreview(named));
+
+    expect(result.current.isAvailable).toBe(false);
+    await waitFor(
+      () => {
+        expect(result.current.isAvailable).toBe(true);
+      },
+      { timeout: 5000 },
+    );
+    expect(fetchMock).toHaveBeenCalledWith(named, expect.objectContaining({ method: 'HEAD' }));
+
+    vi.unstubAllGlobals();
   });
 });

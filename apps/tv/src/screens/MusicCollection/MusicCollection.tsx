@@ -145,7 +145,7 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
                 {item.kind === 'missing' ? (
                   <PreviewRow
                     title={item.song.title}
-                    artist={collection.item.title}
+                    artist={item.song.artist}
                     seconds={item.song.seconds}
                     previewUrl={item.song.previewUrl}
                   />

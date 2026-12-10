@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
 import { requestTheAlbumOf } from '@ValenceMobile/music/requestTheAlbumOf';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import type { ATrackListMissingSong } from '@ValenceMobile/components/ATrackList/ATrackList.types';
 
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -36,6 +37,8 @@ const AMix = ({ mixId, onAlbum, onArtist, onPlaylist, onBack }: AMixProps) => {
   const cache = useQueryClient();
   const mayRequestMusic = useMayRequestMusic();
   const read = useQuery(musicQueries.mix(mixId));
+
+  useStopsPreviewsOnLeaving();
   const player = thePhonesMusicPlayer();
   const mix = read.data;
   const tracks = mix?.tracks ?? [];
@@ -64,6 +67,7 @@ const AMix = ({ mixId, onAlbum, onArtist, onPlaylist, onBack }: AMixProps) => {
     title: song.title,
     artist: song.artist,
     coverUrl: song.coverUrl,
+    previewUrl: song.previewUrl ?? null,
     ...(mayRequestMusic
       ? {
           onChoose: () => {

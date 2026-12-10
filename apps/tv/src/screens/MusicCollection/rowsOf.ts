@@ -1,10 +1,9 @@
-import type { Collection } from '@ValenceTv/screens/MusicCollection/useCollection';
+import type { Collection, MissingSong } from '@ValenceTv/screens/MusicCollection/useCollection';
 import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import type { ArtistTopSong } from '@ValenceContracts/schemas/ArtistTopSongs';
 
 type CollectionRow =
   | { kind: 'track'; key: string; track: MusicTrack; at: number }
-  | { kind: 'missing'; key: string; song: ArtistTopSong };
+  | { kind: 'missing'; key: string; song: MissingSong };
 
 /**
  * A music page's rows in the order they are shown: its songs, with the songs the library does not
@@ -20,8 +19,8 @@ const rowsOf = (collection: Pick<Collection, 'tracks' | 'missing'>): CollectionR
         ? [
             {
               kind: 'missing',
-              key: `missing:${which.toString()}:${one.song.title}`,
-              song: one.song,
+              key: `missing:${which.toString()}:${one.title}`,
+              song: one,
             },
           ]
         : [],

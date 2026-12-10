@@ -1,14 +1,11 @@
 import { aTrack } from '@ValenceClient/testing/aTrack';
 import { rowsOf } from '@ValenceTv/screens/MusicCollection/rowsOf';
-import type { ArtistTopSong } from '@ValenceContracts/schemas/ArtistTopSongs';
 
-const aSong = (title: string): ArtistTopSong => ({
+const aSong = (title: string) => ({
   title,
-  album: null,
+  artist: 'Bicep',
   seconds: null,
   previewUrl: null,
-  coverUrl: null,
-  track: null,
 });
 
 describe('rowsOf', () => {
@@ -16,9 +13,9 @@ describe('rowsOf', () => {
     const rows = rowsOf({
       tracks: [aTrack(1), aTrack(2)],
       missing: [
-        { before: 0, song: aSong('First') },
-        { before: 1, song: aSong('Middle') },
-        { before: 2, song: aSong('Last') },
+        { before: 0, ...aSong('First') },
+        { before: 1, ...aSong('Middle') },
+        { before: 2, ...aSong('Last') },
       ],
     });
 

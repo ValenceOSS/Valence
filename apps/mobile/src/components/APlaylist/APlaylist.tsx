@@ -20,6 +20,7 @@ import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
 import { requestTheAlbumOf } from '@ValenceMobile/music/requestTheAlbumOf';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
 import type { ATrackListMissingSong } from '@ValenceMobile/components/ATrackList/ATrackList.types';
 import { AMusicHead } from '@ValenceMobile/components/AMusicHead/AMusicHead';
@@ -74,6 +75,8 @@ const APlaylist = ({
   const cache = useQueryClient();
   const mayRequestMusic = useMayRequestMusic();
   const read = useQuery(musicQueries.playlist(playlistId));
+
+  useStopsPreviewsOnLeaving();
   const player = thePhonesMusicPlayer();
   const ownCover = read.data === undefined ? null : playlistArtworkUrl(read.data.playlist);
   const [isEditing, setIsEditing] = useState(false);
@@ -120,6 +123,7 @@ const APlaylist = ({
             title: song.title,
             artist: song.artist,
             coverUrl: song.coverUrl === null ? null : onThisServer(song.coverUrl),
+            previewUrl: song.previewUrl ?? null,
             ...(mayRequestMusic
               ? {
                   onChoose: () => {

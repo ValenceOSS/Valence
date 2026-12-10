@@ -6,6 +6,7 @@ import { Icon } from '@ValenceUI/Icon';
 import { PLAY_ON_ARTWORK } from '@ValenceScreens/music/PLAY_ON_ARTWORK';
 import { useMixFaces } from '@ValenceScreens/music/useMixFaces';
 import { MixAlbumsDialog } from './components/MixAlbumsDialog/MixAlbumsDialog';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import type { MixAlbum } from './components/MixAlbumsDialog/MixAlbumsDialog.types';
 import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
 import { useQuery } from '@tanstack/react-query';
@@ -43,6 +44,8 @@ import { sayCount } from '@ValenceI18n/sayCount';
  */
 const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
   const asked = useQuery(musicQueries.mix(mixId));
+
+  useStopsPreviewsOnLeaving();
   const { player } = useMusicPlayer();
   const mix = asked.data;
   const tracks = mix?.tracks ?? [];
@@ -59,6 +62,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
     artist: song.artist,
     album: song.album,
     coverUrl: song.coverUrl,
+    previewUrl: song.previewUrl ?? null,
     onBlock: () => {
       void blocks.blockArtist(song.artist);
     },
