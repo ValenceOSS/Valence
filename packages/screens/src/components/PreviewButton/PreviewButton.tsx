@@ -9,6 +9,8 @@ import type { PreviewButtonProps } from './PreviewButton.types';
 const RING =
   'absolute inset-0 rounded-full [mask:radial-gradient(farthest-side,transparent_calc(100%-1.5px),#000_calc(100%-1.5px))]';
 
+const RING_EDGE = { cover: 'size-[1.875rem]', number: 'size-[1.625rem]' } as const;
+
 const OVER = {
   cover: 'absolute inset-0 rounded-[inherit] bg-scrim/60 text-on-scrim',
   number:
@@ -55,7 +57,7 @@ const PreviewButton = ({ src, title, over }: PreviewButtonProps) => {
         preview.toggle();
       }}
     >
-      <span className="relative flex size-[1.375rem] items-center justify-center">
+      <span className={cn('relative flex items-center justify-center', RING_EDGE[over])}>
         {preview.isPlaying ? (
           <>
             <span aria-hidden className={cn(RING, 'bg-current opacity-25')} />
@@ -68,7 +70,7 @@ const PreviewButton = ({ src, title, over }: PreviewButtonProps) => {
             />
           </>
         ) : null}
-        <Icon of={preview.isPlaying ? PauseFilledIcon : PlayFilledIcon} size={9} />
+        <Icon of={preview.isPlaying ? PauseFilledIcon : PlayFilledIcon} size={10} />
       </span>
     </Button>
   );
