@@ -34,6 +34,7 @@ import { say } from '@ValenceI18n/say';
  * @param previewUrl - Where a short preview of it plays from, where Apple Music has one.
  * @param showsAlbum - Whether the list names each song's album.
  * @param showsArtwork - Whether the list draws each song's cover.
+ * @param columns - The columns its list lays every row out in, so it lines up with them.
  * @param onChoose - Finds its album to request, where somebody may.
  * @param onRemove - Takes it out, where this is a playlist of yours.
  * @param onFind - Looks for it in the library to link by hand, where this is a playlist of yours.
@@ -51,6 +52,7 @@ const MissingSongRow = ({
   previewUrl = null,
   showsAlbum,
   showsArtwork,
+  columns,
   onChoose,
   onRemove,
   onFind,
@@ -66,7 +68,7 @@ const MissingSongRow = ({
       data-highlight
       className={cn(
         'group relative grid items-center gap-3 rounded-md px-3 py-1.5',
-        trackRowColumns(showsAlbum),
+        columns ?? trackRowColumns(showsAlbum),
       )}
     >
       <span className="relative flex size-8 items-center justify-center text-sm tabular-nums text-text-muted">

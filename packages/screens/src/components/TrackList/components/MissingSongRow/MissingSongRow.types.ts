@@ -8,6 +8,7 @@ type MissingSongRowProps = {
   previewUrl?: string | null;
   showsAlbum: boolean;
   showsArtwork: boolean;
+  columns?: string;
   onChoose?: (() => void) | undefined;
   onRemove?: (() => void) | undefined;
   onFind?: (() => void) | undefined;

@@ -102,6 +102,10 @@ const TrackList = ({
     },
   });
   const isSorted = sorting.length > 0;
+  const columns = trackRowColumns(
+    showsAlbum,
+    missing.some((song) => song.onChoose !== undefined),
+  );
   const sortedIndices = table.getRowModel().rows.map((row) => row.original.index);
 
   const tracksKey = tracks.map((track) => track.id).join(',');
@@ -136,6 +140,7 @@ const TrackList = ({
       album={song.album}
       showsAlbum={showsAlbum}
       showsArtwork={showsArtwork}
+      columns={columns}
       onChoose={song.onChoose}
       onRemove={song.onRemove}
       onFind={song.onFind}
@@ -372,7 +377,7 @@ const TrackList = ({
         <div
           className={cn(
             'mb-2 grid items-center gap-3 border-b border-border/50 px-3 pb-2 text-xs font-medium text-text-muted',
-            trackRowColumns(showsAlbum),
+            columns,
           )}
         >
           {sortedBy('position', '#', 'flex size-8 items-center justify-center')}
@@ -417,7 +422,7 @@ const TrackList = ({
                 data-highlight
                 className={cn(
                   'group relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2',
-                  trackRowColumns(showsAlbum),
+                  columns,
                 )}
                 onDoubleClick={() => {
                   onPlay(entry.index);
@@ -463,7 +468,7 @@ const TrackList = ({
                   className={cn(
                     'group relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2',
                     isDraggable ? 'cursor-grab active:cursor-grabbing' : '',
-                    trackRowColumns(showsAlbum),
+                    columns,
                   )}
                   onDoubleClick={() => {
                     onPlay(index);
