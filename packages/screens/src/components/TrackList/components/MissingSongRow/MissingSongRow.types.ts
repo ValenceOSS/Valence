@@ -12,6 +12,8 @@ type MissingSongRowProps = {
   onRemove?: (() => void) | undefined;
   onFind?: (() => void) | undefined;
   onBlock?: (() => void) | undefined;
+  onArtist?: (() => void) | undefined;
+  onAlbum?: (() => void) | undefined;
 };
 
 export type { MissingSongRowProps };

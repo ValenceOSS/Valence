@@ -19,6 +19,7 @@ import { matchArtist } from '@ValenceClient/admin/matchArtist';
 import { searchArtistMatches } from '@ValenceClient/admin/searchArtistMatches';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
+import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
 import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
 import { MergeArtistsDialog } from '@ValenceScreens/components/MusicPage/components/ArtistView/components/MergeArtistsDialog/MergeArtistsDialog';
 import { Button } from '@ValenceUI/Button';
@@ -88,6 +89,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
   const mayRequestMusic = useMayRequestMusic();
 
   useStopsPreviewsOnLeaving();
+  const openByName = useOpenByName();
   const releases = discography.data?.releases ?? [];
   const albumsOut = releases.filter((release) => release.type === 'album');
   const [isMerging, setIsMerging] = useState(false);
@@ -147,6 +149,13 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
         coverUrl: song.coverUrl,
         seconds: song.seconds,
         previewUrl: song.previewUrl,
+        ...(song.album === null
+          ? {}
+          : {
+              onAlbum: () => {
+                openByName({ kind: 'album', album: song.album ?? '', artist: artist.name });
+              },
+            }),
         ...(mayRequestMusic
           ? {
               onChoose: () => {

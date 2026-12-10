@@ -331,7 +331,9 @@ describe('PlaylistView', () => {
     ).toEqual(['Track 1', 'Low Tide', 'Track 2']);
     expect(screen.getByText('· 1 song not in your library')).toBeInTheDocument();
     expect(screen.getByText('· 3 songs')).toBeInTheDocument();
-    expect(screen.getByText('Mara Quill · Not in your library')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mara Quill' }).parentElement).toHaveTextContent(
+      'Mara Quill · Not in your library',
+    );
     expect(
       screen.queryByRole('button', { name: 'Request the album Low Tide is on' }),
     ).not.toBeInTheDocument();

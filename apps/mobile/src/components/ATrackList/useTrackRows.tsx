@@ -184,6 +184,8 @@ const useTrackRows = ({
             previewUrl={shown.song.previewUrl ?? null}
             onChoose={shown.song.onChoose}
             onRemove={shown.song.onRemove}
+            onArtist={shown.song.onArtist}
+            onAlbum={shown.song.onAlbum}
           />
         );
       }

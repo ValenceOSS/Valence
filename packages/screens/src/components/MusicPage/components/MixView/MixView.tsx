@@ -7,6 +7,7 @@ import { PLAY_ON_ARTWORK } from '@ValenceScreens/music/PLAY_ON_ARTWORK';
 import { useMixFaces } from '@ValenceScreens/music/useMixFaces';
 import { MixAlbumsDialog } from './components/MixAlbumsDialog/MixAlbumsDialog';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
+import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
 import type { MixAlbum } from './components/MixAlbumsDialog/MixAlbumsDialog.types';
 import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
 import { useQuery } from '@tanstack/react-query';
@@ -46,6 +47,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
   const asked = useQuery(musicQueries.mix(mixId));
 
   useStopsPreviewsOnLeaving();
+  const openByName = useOpenByName();
   const { player } = useMusicPlayer();
   const mix = asked.data;
   const tracks = mix?.tracks ?? [];
@@ -63,6 +65,16 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
     album: song.album,
     coverUrl: song.coverUrl,
     previewUrl: song.previewUrl ?? null,
+    onArtist: () => {
+      openByName({ kind: 'artist', artist: song.artist });
+    },
+    ...(song.album === null
+      ? {}
+      : {
+          onAlbum: () => {
+            openByName({ kind: 'album', album: song.album ?? '', artist: song.artist });
+          },
+        }),
     onBlock: () => {
       void blocks.blockArtist(song.artist);
     },

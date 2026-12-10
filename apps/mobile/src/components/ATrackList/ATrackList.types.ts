@@ -12,6 +12,8 @@ type ATrackListMissingSong = {
   previewUrl?: string | null;
   onChoose?: (() => void) | undefined;
   onRemove?: (() => void) | undefined;
+  onArtist?: (() => void) | undefined;
+  onAlbum?: (() => void) | undefined;
 };
 
 type ATrackListProps = {

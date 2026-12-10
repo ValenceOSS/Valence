@@ -37415,6 +37415,21 @@
     "context": "Shown in the offline shelf."
   },
   {
+    "handler": "screens.openByName.artistInstead",
+    "text": "{album} couldn't be found, so {artist} is open instead.",
+    "context": "A notice shown when somebody pressed an album's name in a playlist of songs from elsewhere, the album could not be found, and its artist's page opened in its place."
+  },
+  {
+    "handler": "screens.openByName.couldNotFind",
+    "text": "{name} couldn't be found.",
+    "context": "A notice shown when somebody pressed the name of an artist or album in a playlist of songs from elsewhere and neither the library nor the catalogue has it."
+  },
+  {
+    "handler": "screens.openByName.finding",
+    "text": "Finding {name}…",
+    "context": "A notice shown while an artist or album named in a playlist of songs from elsewhere is looked up after somebody pressed its name, before its page opens."
+  },
+  {
     "handler": "screens.openInTheApp.haveTheValenceApp",
     "text": "יש לך את אפליקציית Valence?",
     "context": "Text shown in the open in the app."

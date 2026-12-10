@@ -9,6 +9,7 @@ import {
 import { Bin as BinFilledIcon } from '@keyline-icons/react/fill';
 import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { Button } from '@ValenceUI/Button';
+import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
 import { PreviewButton } from '@ValenceScreens/components/PreviewButton/PreviewButton';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { Icon } from '@ValenceUI/Icon';
@@ -37,6 +38,8 @@ import { say } from '@ValenceI18n/say';
  * @param onRemove - Takes it out, where this is a playlist of yours.
  * @param onFind - Looks for it in the library to link by hand, where this is a playlist of yours.
  * @param onBlock - Never suggests its artist again, where it was suggested.
+ * @param onArtist - Opens its artist, where pressing their name may.
+ * @param onAlbum - Opens the album it is on, where pressing its name may.
  */
 const MissingSongRow = ({
   number,
@@ -52,6 +55,8 @@ const MissingSongRow = ({
   onRemove,
   onFind,
   onBlock,
+  onArtist,
+  onAlbum,
 }: MissingSongRowProps) => {
   const [isCoverMissing, setIsCoverMissing] = useState(false);
   const cover = useLookedUpPicture(coverUrl).src;
@@ -106,14 +111,41 @@ const MissingSongRow = ({
           )}
 
           <span className="truncate text-[0.8125rem] text-text-muted">
-            {say('common.artistNotInYourLibrary', { artist })}
+            {onArtist === undefined ? (
+              say('common.artistNotInYourLibrary', { artist })
+            ) : (
+              <Sentence
+                words="common.artistNotInYourLibrary"
+                fillings={{
+                  artist: (
+                    <Button variant="subtle" size="none" hasTooltip={false} onClick={onArtist}>
+                      {artist}
+                    </Button>
+                  ),
+                }}
+              />
+            )}
           </span>
         </span>
       </span>
 
       {showsAlbum ? (
         <span className="hidden min-w-0 truncate text-[0.8125rem] text-text-muted md:block">
-          {album ?? ''}
+          {album === null ? (
+            ''
+          ) : onAlbum === undefined ? (
+            album
+          ) : (
+            <Button
+              variant="subtle"
+              size="none"
+              hasTooltip={false}
+              className="truncate"
+              onClick={onAlbum}
+            >
+              {album}
+            </Button>
+          )}
         </span>
       ) : null}
 

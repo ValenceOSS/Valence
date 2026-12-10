@@ -77,4 +77,32 @@ describe('AMissingSong', () => {
 
     expect(onRemove).toHaveBeenCalledTimes(1);
   });
+
+  it('opens its artist or its album from its menu, where it may', async () => {
+    const onArtist = jest.fn();
+    const onAlbum = jest.fn();
+    let offered: readonly string[] = [];
+
+    jest.spyOn(theSheetsAsked(), 'ask').mockImplementation((asked, told) => {
+      offered = asked.options;
+      told(asked.options.indexOf('Go to artist'));
+    });
+
+    const drawn = await render(
+      <AMissingSong
+        title="Low Tide"
+        artist="Mara Quill"
+        hasCover={false}
+        coverUrl={null}
+        onArtist={onArtist}
+        onAlbum={onAlbum}
+      />,
+    );
+
+    await fireEvent.press(drawn.getByLabelText('More for Low Tide'));
+
+    expect(offered).toEqual(['Go to artist', 'Go to album', 'Cancel']);
+    expect(onArtist).toHaveBeenCalledTimes(1);
+    expect(onAlbum).not.toHaveBeenCalled();
+  });
 });

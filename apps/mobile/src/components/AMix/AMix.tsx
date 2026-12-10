@@ -4,6 +4,7 @@ import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
 import { requestTheAlbumOf } from '@ValenceMobile/music/requestTheAlbumOf';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
+import { namedLinks } from '@ValenceMobile/music/namedLinks';
 import type { ATrackListMissingSong } from '@ValenceMobile/components/ATrackList/ATrackList.types';
 
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -29,10 +30,11 @@ import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
  * @param mixId - Which mix.
  * @param onAlbum - Told to open an album.
  * @param onArtist - Told to open an artist.
+ * @param onAskAbout - Told to open the page for asking for something, where it may.
  * @param onPlaylist - Told to open a playlist a song was added to.
  * @param onBack - Told to go back.
  */
-const AMix = ({ mixId, onAlbum, onArtist, onPlaylist, onBack }: AMixProps) => {
+const AMix = ({ mixId, onAlbum, onArtist, onAskAbout, onPlaylist, onBack }: AMixProps) => {
   const colours = useTheColours();
   const cache = useQueryClient();
   const mayRequestMusic = useMayRequestMusic();
@@ -68,6 +70,7 @@ const AMix = ({ mixId, onAlbum, onArtist, onPlaylist, onBack }: AMixProps) => {
     artist: song.artist,
     coverUrl: song.coverUrl,
     previewUrl: song.previewUrl ?? null,
+    ...namedLinks(song, { onArtist, onAlbum, onAskAbout }),
     ...(mayRequestMusic
       ? {
           onChoose: () => {

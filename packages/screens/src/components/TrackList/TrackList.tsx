@@ -140,6 +140,8 @@ const TrackList = ({
       onRemove={song.onRemove}
       onFind={song.onFind}
       onBlock={song.onBlock}
+      onArtist={song.onArtist}
+      onAlbum={song.onAlbum}
     />
   );
 

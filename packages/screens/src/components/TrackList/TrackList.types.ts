@@ -13,6 +13,8 @@ type TrackListMissingSong = {
   onRemove?: (() => void) | undefined;
   onFind?: (() => void) | undefined;
   onBlock?: (() => void) | undefined;
+  onArtist?: (() => void) | undefined;
+  onAlbum?: (() => void) | undefined;
 };
 
 type TrackListProps = {

@@ -52,6 +52,7 @@ import { RequestMissingSongsDialog } from '@ValenceScreens/components/RequestMis
 import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
 import { DownloadToListen } from '@ValenceScreens/components/DownloadToListen/DownloadToListen';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
+import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
 import type { TrackListMissingSong } from '@ValenceScreens/components/TrackList/TrackList.types';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
 import { editorsPictureUrl } from '@ValenceClient/music/editorsPictureUrl';
@@ -92,6 +93,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
   const asked = useQuery(musicQueries.playlist(playlistId));
 
   useStopsPreviewsOnLeaving();
+  const openByName = useOpenByName();
   const { open } = useMusicNavigation();
   const { replace } = usePlace();
   const { player } = useMusicPlayer();
@@ -168,6 +170,16 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
         album: song.album,
         coverUrl: song.coverUrl,
         previewUrl: song.previewUrl ?? null,
+        onArtist: () => {
+          openByName({ kind: 'artist', artist: song.artist });
+        },
+        ...(song.album === null
+          ? {}
+          : {
+              onAlbum: () => {
+                openByName({ kind: 'album', album: song.album ?? '', artist: song.artist });
+              },
+            }),
         ...(mayRequestMusic
           ? {
               onChoose: () => {

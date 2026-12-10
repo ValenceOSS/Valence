@@ -46,6 +46,8 @@ const styles = StyleSheet.create({
  * @param previewUrl - Where a short preview of it plays from, where Apple Music has one.
  * @param onChoose - Finds its album to request, where somebody may.
  * @param onRemove - Takes it out, where this is a playlist of yours.
+ * @param onArtist - Opens its artist, where its menu may.
+ * @param onAlbum - Opens the album it is on, where its menu may.
  */
 const AMissingSong = ({
   title,
@@ -55,6 +57,8 @@ const AMissingSong = ({
   previewUrl = null,
   onChoose,
   onRemove,
+  onArtist,
+  onAlbum,
 }: AMissingSongProps) => {
   const colours = useTheColours();
   const [isCoverMissing, setIsCoverMissing] = useState(false);
@@ -99,6 +103,8 @@ const AMissingSong = ({
     </View>
   );
   const choices = [
+    ...(onArtist === undefined ? [] : [{ label: say('common.goToArtist'), run: onArtist }]),
+    ...(onAlbum === undefined ? [] : [{ label: say('common.goToAlbum'), run: onAlbum }]),
     ...(onChoose === undefined ? [] : [{ label: say('common.requestItsAlbum'), run: onChoose }]),
     ...(onRemove === undefined
       ? []
