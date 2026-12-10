@@ -250,7 +250,7 @@ const MusicPage = () => {
         >
           <div
             ref={scrollerRef}
-            className="h-full overflow-x-hidden overflow-y-auto overscroll-contain pb-8 [overflow-anchor:none]"
+            className="h-full overflow-x-hidden overflow-y-auto overscroll-contain [overflow-anchor:none]"
           >
             <motion.div
               key={pageKey}
