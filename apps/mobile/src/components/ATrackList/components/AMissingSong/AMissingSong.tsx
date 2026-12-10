@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
  * @param artist - Who it is by.
  * @param hasCover - Whether the list shows covers.
  * @param coverUrl - Its album's cover, where one is known, on this server or elsewhere.
- * @param previewUrl - Where a short preview of it plays from, where Apple Music has one.
+ * @param previewUrl - Where a short preview of it plays from, where Deezer has one.
  * @param onChoose - Finds its album to request, where somebody may.
  * @param onRemove - Takes it out, where this is a playlist of yours.
  * @param onArtist - Opens its artist, where its menu may.

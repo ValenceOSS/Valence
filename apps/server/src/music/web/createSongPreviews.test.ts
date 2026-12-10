@@ -5,8 +5,7 @@ import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 import { createSongPreviews } from './createSongPreviews';
 import type { SongFound } from './SongFoundSchema';
 
-const PREVIEW = (name: string) =>
-  `https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview/${name}.m4a`;
+const PREVIEW = 'https://cdnt-preview.dzcdn.net/api/1/1/a.mp3?hdnea=exp=1';
 
 const aWeb = (answer: (address: string) => JsonValue | null) => {
   const web = {
@@ -18,221 +17,114 @@ const aWeb = (answer: (address: string) => JsonValue | null) => {
   return web satisfies MusicWeb;
 };
 
+const track = (
+  id: number,
+  title: string,
+  artist: string,
+  album: string,
+  preview = PREVIEW,
+): JsonValue => ({
+  id,
+  title,
+  title_short: title,
+  duration: 180 + id,
+  preview,
+  artist: { name: artist },
+  album: { title: album },
+});
+
 const kept = () => createAnswerKeeper<SongFound | null>(60_000);
 
 describe('createSongPreviews', () => {
-  it('looks up every song an Apple list named in one question for each store', async () => {
-    const web = aWeb((address) => ({
-      results: address.includes('country=gb')
-        ? [
-            {
-              trackId: 1,
-              trackName: 'Man I Need',
-              artistName: 'Olivia Dean',
-              previewUrl: PREVIEW('a'),
-            },
-            {
-              trackId: 2,
-              trackName: 'Rein Me In',
-              artistName: 'Sam Fender',
-              previewUrl: PREVIEW('b'),
-            },
-          ]
-        : [
-            {
-              trackId: 3,
-              trackName: 'Ordinary',
-              artistName: 'Alex Warren',
-              previewUrl: PREVIEW('c'),
-            },
-          ],
-    }));
-    const ids = new Map([
-      ['Man I Need', { id: '1', store: 'gb' }],
-      ['Rein Me In', { id: '2', store: 'gb' }],
-      ['Ordinary', { id: '3', store: 'us' }],
-    ]);
-    const previews = createSongPreviews({
-      web,
-      told: { songOf: (song) => ids.get(song.title) ?? null },
-      kept: kept(),
-      gatheredForMs: 1,
-    });
+  it('finds a song on Deezer by its title and artist, keeping its track and its length', async () => {
+    const web = aWeb(() => ({ data: [track(1, 'Man I Need', 'Olivia Dean', 'Man I Need')] }));
+    const previews = createSongPreviews({ web, kept: kept() });
+    const song = { title: 'Man I Need', artist: 'Olivia Dean', album: null };
 
-    const found = await Promise.all([
-      previews.find({ title: 'Man I Need', artist: 'Olivia Dean', album: null }),
-      previews.find({ title: 'Rein Me In', artist: 'Sam Fender', album: null }),
-      previews.find({ title: 'Ordinary', artist: 'Alex Warren', album: null }),
-    ]);
-
-    expect(found).toEqual([PREVIEW('a'), PREVIEW('b'), PREVIEW('c')]);
-    expect(web.json).toHaveBeenCalledTimes(2);
-    expect(web.json).toHaveBeenCalledWith('https://itunes.apple.com/lookup?id=1,2&country=gb');
-    expect(previews.knows({ title: 'Ordinary', artist: 'Alex Warren', album: null })).toBe(true);
+    expect(previews.knows(song)).toBe(false);
+    expect(await previews.find(song)).toBe(1);
+    expect(previews.knows(song)).toBe(true);
+    expect(previews.lengthOf(song)).toBe(181);
+    expect(web.json.mock.calls[0]?.[0]).toBe(
+      'https://api.deezer.com/search/track?q=Olivia%20Dean%20Man%20I%20Need&limit=15',
+    );
   });
 
-  it('looks up every song an Apple list named at once as it is read, and searches for none', async () => {
+  it('matches the title without its featuring part, and the artist or the first credited', async () => {
     const web = aWeb(() => ({
-      results: [
-        {
-          trackId: 1,
-          trackName: 'Man I Need',
-          artistName: 'Olivia Dean',
-          previewUrl: PREVIEW('a'),
-        },
-        { trackId: 2, trackName: 'Rein Me In', artistName: 'Sam Fender', previewUrl: PREVIEW('b') },
+      data: [
+        track(1, 'Sweet (Karaoke)', 'Orion Sun', 'Hits'),
+        track(2, 'Sweet', 'Somebody Else', 'Sweet'),
+        track(3, 'Sweet (feat. Liv)', 'Orion Sun', 'Orion'),
       ],
     }));
-    const ids = new Map([
-      ['Man I Need', { id: '1', store: 'gb' }],
-      ['Rein Me In', { id: '2', store: 'gb' }],
-    ]);
-    const previews = createSongPreviews({
-      web,
-      told: { songOf: (song) => ids.get(song.title) ?? null },
-      kept: kept(),
-      gatheredForMs: 1,
-    });
-    const manINeed = { title: 'Man I Need', artist: 'Olivia Dean', album: null };
-    const reinMeIn = { title: 'Rein Me In', artist: 'Sam Fender', album: null };
-    const unnamed = { title: 'Unnamed', artist: 'Nobody', album: null };
+    const previews = createSongPreviews({ web, kept: kept() });
 
-    previews.warm([manINeed, reinMeIn, unnamed]);
-
-    await vi.waitFor(() => {
-      expect(previews.knows(reinMeIn)).toBe(true);
-    });
-    await expect(previews.find(manINeed)).resolves.toBe(PREVIEW('a'));
-    expect(web.json).toHaveBeenCalledTimes(1);
-    expect(previews.knows(unnamed)).toBe(false);
+    expect(await previews.find({ title: 'Sweet', artist: 'Orion Sun & Liv', album: null })).toBe(3);
   });
 
-  it('holds the length of each song it found to hand, and none of a song not yet found', async () => {
+  it('prefers the record the list names, and takes none without a preview', async () => {
     const web = aWeb(() => ({
-      results: [
-        {
-          trackName: 'Glue',
-          artistName: 'Bicep',
-          previewUrl: PREVIEW('g'),
-          trackTimeMillis: 268_400,
-        },
+      data: [
+        track(1, 'Glue', 'Bicep', 'Glue - Single'),
+        track(2, 'Glue', 'Bicep', 'Bicep'),
+        track(3, 'Apricots', 'Bicep', 'Bicep', ''),
       ],
     }));
-    const previews = createSongPreviews({ web, told: { songOf: () => null }, kept: kept() });
+    const previews = createSongPreviews({ web, kept: kept() });
+
+    expect(await previews.find({ title: 'Glue', artist: 'Bicep', album: 'Bicep' })).toBe(2);
+    expect(await previews.find({ title: 'Apricots', artist: 'Bicep', album: null })).toBeNull();
+  });
+
+  it('asks again later where Deezer could not be asked or was too busy, rather than keeping nothing', async () => {
+    let isBusy = true;
+    const web = aWeb(() =>
+      isBusy
+        ? { error: { type: 'Exception', message: 'Quota limit exceeded', code: 4 } }
+        : { data: [track(1, 'Glue', 'Bicep', 'Bicep')] },
+    );
+    const previews = createSongPreviews({ web, kept: kept() });
+    const song = { title: 'Glue', artist: 'Bicep', album: null };
+
+    await expect(previews.find(song)).rejects.toThrow();
+
+    isBusy = false;
+
+    expect(await previews.find(song)).toBe(1);
+  });
+
+  it('reads a fresh link to a track’s preview, holding it for a few minutes', async () => {
+    let at = 0;
+    const web = aWeb((address) =>
+      address.endsWith('/track/7') ? { id: 7, preview: `${PREVIEW}&at=${at.toString()}` } : null,
+    );
+    const previews = createSongPreviews({ web, kept: kept(), now: () => at });
+
+    expect(await previews.linkOf(7)).toBe(`${PREVIEW}&at=0`);
+
+    at = 60_000;
+
+    expect(await previews.linkOf(7)).toBe(`${PREVIEW}&at=0`);
+
+    at = 6 * 60_000;
+
+    expect(await previews.linkOf(7)).toBe(`${PREVIEW}&at=360000`);
+  });
+
+  it('looks for every song of a list not looked for yet, through the slower way', async () => {
+    const web = aWeb(() => ({ data: [] }));
+    const searchWeb = aWeb(() => ({ data: [track(1, 'Glue', 'Bicep', 'Bicep')] }));
+    const previews = createSongPreviews({ web, searchWeb, kept: kept() });
     const glue = { title: 'Glue', artist: 'Bicep', album: null };
 
-    expect(previews.lengthOf(glue)).toBeNull();
-
-    await previews.find(glue);
-
-    expect(previews.lengthOf(glue)).toBe(268);
-    expect(web.json).toHaveBeenCalledTimes(1);
-  });
-
-  it('searches for any other song by its title and artist, preferring the record named', async () => {
-    const web = aWeb(() => ({
-      results: [
-        { trackName: 'Glue (Live)', artistName: 'Bicep', previewUrl: PREVIEW('live') },
-        { trackName: 'Glue', artistName: 'Somebody Else', previewUrl: PREVIEW('other') },
-        {
-          trackName: 'Glue',
-          artistName: 'Bicep',
-          collectionName: 'Glue - Single',
-          previewUrl: PREVIEW('single'),
-        },
-        {
-          trackName: 'Glue',
-          artistName: 'Bicep',
-          collectionName: 'Bicep',
-          previewUrl: PREVIEW('album'),
-        },
-      ],
-    }));
-    const previews = createSongPreviews({ web, told: { songOf: () => null }, kept: kept() });
-
-    await expect(previews.find({ title: 'Glue', artist: 'Bicep', album: 'Bicep' })).resolves.toBe(
-      PREVIEW('album'),
-    );
-    expect(web.json).toHaveBeenCalledWith(
-      'https://itunes.apple.com/search?term=Bicep%20Glue&entity=song&limit=15',
-    );
-    await expect(previews.find({ title: 'Glue', artist: 'Bicep', album: null })).resolves.toBe(
-      PREVIEW('album'),
-    );
-  });
-
-  it('searches through the slower way out where it is given one', async () => {
-    const web = aWeb(() => null);
-    const searchWeb = aWeb(() => ({
-      results: [{ trackName: 'Glue', artistName: 'Bicep', previewUrl: PREVIEW('g') }],
-    }));
-    const previews = createSongPreviews({
-      web,
-      searchWeb,
-      told: { songOf: () => null },
-      kept: kept(),
+    previews.warm([glue, glue]);
+    await vi.waitFor(() => {
+      expect(previews.knows(glue)).toBe(true);
     });
 
-    await expect(previews.find({ title: 'Glue', artist: 'Bicep', album: null })).resolves.toBe(
-      PREVIEW('g'),
-    );
+    expect(searchWeb.json).toHaveBeenCalledTimes(1);
     expect(web.json).not.toHaveBeenCalled();
-  });
-
-  it('matches a song whatever its "featuring" part, and by its first artist', async () => {
-    const web = aWeb(() => ({
-      results: [
-        { trackName: 'Raindance (feat. Tems)', artistName: 'Dave', previewUrl: PREVIEW('r') },
-      ],
-    }));
-    const previews = createSongPreviews({ web, told: { songOf: () => null }, kept: kept() });
-
-    await expect(
-      previews.find({ title: 'Raindance', artist: 'Dave & Tems', album: null }),
-    ).resolves.toBe(PREVIEW('r'));
-  });
-
-  it('says there is none where Apple has no such song, or offers something not a preview', async () => {
-    const web = aWeb(() => ({
-      results: [
-        { trackName: 'Glue', artistName: 'Bicep', previewUrl: 'https://example.com/glue.m4a' },
-      ],
-    }));
-    const previews = createSongPreviews({ web, told: { songOf: () => null }, kept: kept() });
-
-    await expect(
-      previews.find({ title: 'Glue', artist: 'Bicep', album: null }),
-    ).resolves.toBeNull();
-    await expect(
-      previews.find({ title: 'Vale', artist: 'Bicep', album: null }),
-    ).resolves.toBeNull();
-  });
-
-  it('searches for a song whose Apple id finds nothing', async () => {
-    const web = aWeb((address) =>
-      address.includes('/lookup')
-        ? { results: [] }
-        : { results: [{ trackName: 'Glue', artistName: 'Bicep', previewUrl: PREVIEW('g') }] },
-    );
-    const previews = createSongPreviews({
-      web,
-      told: { songOf: () => ({ id: '9', store: 'gb' }) },
-      kept: kept(),
-      gatheredForMs: 1,
-    });
-
-    await expect(previews.find({ title: 'Glue', artist: 'Bicep', album: null })).resolves.toBe(
-      PREVIEW('g'),
-    );
-  });
-
-  it('refuses where Apple cannot be asked, rather than keeping the song as having none', async () => {
-    const previews = createSongPreviews({
-      web: aWeb(() => null),
-      told: { songOf: () => null },
-      kept: kept(),
-    });
-
-    await expect(previews.find({ title: 'Glue', artist: 'Bicep', album: null })).rejects.toThrow();
+    expect(await previews.find(glue)).toBe(1);
   });
 });

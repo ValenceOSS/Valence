@@ -8,7 +8,7 @@ import { tidyAlbumTitle } from './tidyAlbumTitle';
  * @param title - The title.
  * @returns What it is matched on.
  */
-const appleAlbumTitleKey = (title: string): string =>
+const webAlbumTitleKey = (title: string): string =>
   nameKey(tidyAlbumTitle(title.replace(/\s+-\s+(?:EP|Single)\s*$/i, '')));
 
-export { appleAlbumTitleKey };
+export { webAlbumTitleKey };

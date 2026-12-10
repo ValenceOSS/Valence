@@ -33,7 +33,7 @@ import { say } from '@ValenceI18n/say';
  * @param album - The album it is on, where the playlist says.
  * @param coverUrl - Its album's cover, where one is known, drawn once the server has found it.
  * @param seconds - How long it runs, where that is known.
- * @param previewUrl - Where a short preview of it plays from, where Apple Music has one.
+ * @param previewUrl - Where a short preview of it plays from, where Deezer has one.
  * @param showsAlbum - Whether the list names each song's album.
  * @param showsArtwork - Whether the list draws each song's cover.
  * @param columns - The columns its list lays every row out in, so it lines up with them.

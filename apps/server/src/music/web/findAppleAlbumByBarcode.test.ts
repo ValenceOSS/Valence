@@ -22,25 +22,22 @@ const SONG = (collectionId: number, trackNumber: number) => ({
 });
 
 describe('findAppleAlbumByBarcode', () => {
-  it('finds an album by its editions’ barcodes, with its songs, in one lookup', async () => {
+  it('finds an album by its editions’ barcodes in one lookup', async () => {
     const answer = { results: [EDITION, SONG(11, 1), SONG(11, 2)] };
     const json = vi.fn((_url: string) => Promise.resolve(answer));
 
     expect(
       await findAppleAlbumByBarcode({ json }, ['4050538279', '0756786615'], 'Relaxed'),
     ).toEqual({
-      album: {
-        id: 11,
-        link: 'https://music.apple.com/gb/album/relaxed/11',
-        artworkUrl: 'https://img/11/100x100bb.jpg',
-        genre: 'Alternative',
-        copyright: '℗ 2017 A Label',
-      },
-      songs: answer,
+      id: 11,
+      link: 'https://music.apple.com/gb/album/relaxed/11',
+      artworkUrl: 'https://img/11/100x100bb.jpg',
+      genre: 'Alternative',
+      copyright: '℗ 2017 A Label',
     });
     expect(json).toHaveBeenCalledTimes(1);
     expect(json.mock.calls[0]?.[0]).toBe(
-      'https://itunes.apple.com/lookup?upc=4050538279,0756786615&entity=song&limit=200',
+      'https://itunes.apple.com/lookup?upc=4050538279,0756786615',
     );
   });
 
@@ -67,15 +64,14 @@ describe('findAppleAlbumByBarcode', () => {
 
     const found = await findAppleAlbumByBarcode({ json }, ['4050538279', '0756786615'], 'Relaxed');
 
-    expect(found?.album.id).toBe(11);
-    expect(found?.songs).not.toBeNull();
+    expect(found?.id).toBe(11);
   });
 
   it('takes an edition of the album where none is called exactly what was asked for', async () => {
     const deluxe = { ...EDITION, collectionName: 'Relaxed (Deluxe)' };
     const json = () => Promise.resolve({ results: [deluxe, SONG(11, 1), SONG(11, 2)] });
 
-    expect((await findAppleAlbumByBarcode({ json }, ['4050538279'], 'Relaxed'))?.album.id).toBe(11);
+    expect((await findAppleAlbumByBarcode({ json }, ['4050538279'], 'Relaxed'))?.id).toBe(11);
   });
 
   it('takes the album ahead of the single named after it that its barcodes also bring', async () => {
@@ -88,12 +84,12 @@ describe('findAppleAlbumByBarcode', () => {
     const json = () =>
       Promise.resolve({ results: [single, EDITION, SONG(13, 1), SONG(11, 1), SONG(11, 2)] });
 
-    expect(
-      (await findAppleAlbumByBarcode({ json }, ['4050538279'], 'Relaxed', 'album'))?.album.id,
-    ).toBe(11);
-    expect(
-      (await findAppleAlbumByBarcode({ json }, ['4050538279'], 'Relaxed', 'single'))?.album.id,
-    ).toBe(13);
+    expect((await findAppleAlbumByBarcode({ json }, ['4050538279'], 'Relaxed', 'album'))?.id).toBe(
+      11,
+    );
+    expect((await findAppleAlbumByBarcode({ json }, ['4050538279'], 'Relaxed', 'single'))?.id).toBe(
+      13,
+    );
   });
 
   it('takes the edition with the fewest songs where none is called exactly the album', async () => {
@@ -107,7 +103,7 @@ describe('findAppleAlbumByBarcode', () => {
     const json = () =>
       Promise.resolve({ results: [superDeluxe, remastered, SONG(14, 1), SONG(14, 2)] });
 
-    expect((await findAppleAlbumByBarcode({ json }, ['4050538279'], 'Relaxed'))?.album.id).toBe(14);
+    expect((await findAppleAlbumByBarcode({ json }, ['4050538279'], 'Relaxed'))?.id).toBe(14);
   });
 
   it('takes the explicit edition ahead of the clean one called the same', async () => {
@@ -115,7 +111,7 @@ describe('findAppleAlbumByBarcode', () => {
     const explicit = { ...EDITION, collectionId: 17, collectionExplicitness: 'explicit' };
     const json = () => Promise.resolve({ results: [clean, explicit, SONG(17, 1), SONG(17, 2)] });
 
-    expect((await findAppleAlbumByBarcode({ json }, ['4050538279'], 'Relaxed'))?.album.id).toBe(17);
+    expect((await findAppleAlbumByBarcode({ json }, ['4050538279'], 'Relaxed'))?.id).toBe(17);
   });
 
   it('takes nothing called something else, so a wrong barcode cannot bring the wrong album', async () => {
@@ -123,12 +119,6 @@ describe('findAppleAlbumByBarcode', () => {
       Promise.resolve({ results: [{ ...EDITION, collectionName: 'Unwound' }, SONG(11, 1)] });
 
     expect(await findAppleAlbumByBarcode({ json }, ['4050538279'], 'Relaxed')).toBeNull();
-  });
-
-  it('leaves the songs to be asked for where the answer was cut off before all of them', async () => {
-    const json = () => Promise.resolve({ results: [EDITION, SONG(11, 1)] });
-
-    expect((await findAppleAlbumByBarcode({ json }, ['4050538279'], 'Relaxed'))?.songs).toBeNull();
   });
 
   it('asks nothing where there is no barcode worth asking with', async () => {

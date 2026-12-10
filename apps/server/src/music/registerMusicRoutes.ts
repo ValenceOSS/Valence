@@ -2,7 +2,7 @@ import { mixKindsAsked } from '@ValenceServer/music/mixes/mixKindsAsked';
 import { mixAsShown } from '@ValenceServer/music/mixes/mixAsShown';
 import { ReleaseTypeSchema } from '@ValenceContracts/schemas/MediaRequest';
 import { prefersOnlyWhetherReady } from '@ValenceServer/music/prefersOnlyWhetherReady';
-import { isApplePreview } from '@ValenceServer/music/web/isApplePreview';
+import { isDeezerPreview } from '@ValenceServer/music/web/deezer/isDeezerPreview';
 import { createPublicOnlyFetch } from '@ValenceServer/live/createPublicOnlyFetch';
 import { prefersAnAnswerNow } from '@ValenceServer/music/prefersAnAnswerNow';
 import { registerPlaylistImportRoutes } from '@ValenceServer/music/registerPlaylistImportRoutes';
@@ -171,14 +171,18 @@ const registerMusicRoutes = (
     return true;
   };
   /**
-   * Passes one of Apple's song previews on through this server, a range at a time where one is
-   * asked for, labelled as audio every app can play.
+   * Passes one of Deezer's song previews on through this server, a range at a time where one is
+   * asked for, labelled as the audio it is.
    *
-   * @param from - The preview's address at Apple.
+   * @param from - A fresh link to the preview at Deezer, or nothing where there is none.
    * @param request - The request asking for it.
    * @returns The preview, or why it could not be had.
    */
-  const passPreviewOn = async (from: string, request: Request): Promise<Response> => {
+  const passPreviewOn = async (from: string | null, request: Request): Promise<Response> => {
+    if (from === null || !isDeezerPreview(from)) {
+      return Response.json(refuse('error.music.thatPreviewCannotBePlayed'), { status: 404 });
+    }
+
     const range = request.headers.get('range');
     const answer = await reachPreview(from, {
       headers: range === null ? {} : { range },
@@ -189,7 +193,10 @@ const registerMusicRoutes = (
       return Response.json(refuse('error.music.thatPreviewCannotBePlayed'), { status: 502 });
     }
 
-    const headers = new Headers({ 'content-type': 'audio/mp4', 'cache-control': PREVIEW_KEPT_FOR });
+    const headers = new Headers({
+      'content-type': answer.headers.get('content-type') ?? 'audio/mpeg',
+      'cache-control': PREVIEW_KEPT_FOR,
+    });
 
     for (const name of PREVIEW_HEADERS_PASSED_ON) {
       const value = answer.headers.get(name);
@@ -671,20 +678,20 @@ const registerMusicRoutes = (
     return context.json(await music.topSongs(viewer, artist.trim()), 200);
   });
 
-  app.get('/api/music/catalogue/previews', async (context) => {
+  app.get('/api/music/catalogue/deezer-previews/:trackId', async (context) => {
     const viewer = await viewerOf(context.req.raw.headers);
 
     if (viewer === null) {
       return context.json(NOBODY, 401);
     }
 
-    const from = context.req.query('from') ?? '';
+    const trackId = Number(context.req.param('trackId'));
 
-    if (!isApplePreview(from)) {
+    if (!Number.isSafeInteger(trackId) || trackId <= 0 || music.previews === undefined) {
       return context.json(refuse('error.music.thatPreviewCannotBePlayed'), 404);
     }
 
-    return passPreviewOn(from, context.req.raw);
+    return passPreviewOn(await music.previews.linkOf(trackId), context.req.raw);
   });
 
   app.get('/api/music/catalogue/named-previews', async (context) => {
@@ -733,7 +740,7 @@ const registerMusicRoutes = (
 
     return prefersOnlyWhetherReady(context.req.raw.headers)
       ? context.body(null, 204, ONLY_WHETHER_READY)
-      : passPreviewOn(found, context.req.raw);
+      : passPreviewOn(await previews.linkOf(found), context.req.raw);
   });
 
   app.get('/api/music/catalogue/named-covers', async (context) => {

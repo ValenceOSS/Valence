@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const SongFoundSchema = z.object({
-  preview: z.string().nullable(),
+  trackId: z.number().int().positive().nullable(),
   seconds: z.number().nonnegative().nullable(),
 });
 

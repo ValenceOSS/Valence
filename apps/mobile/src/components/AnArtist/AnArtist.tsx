@@ -42,7 +42,7 @@ const POPULAR_AT_FIRST = 5;
 
 /**
  * One artist, as the web's artist page draws them: their picture, a way to follow them, their
- * most-played tracks — Apple Music's mixed with the library's, those the library lacks there to
+ * most-played tracks — Deezer's mixed with the library's, those the library lacks there to
  * preview and ask for unless only the library's are wanted, a handful, and the rest on asking —
  * and their albums and the albums they
  * appear on, lit from behind in the colours of their picture. Playing them plays their popular
@@ -117,7 +117,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
         }
       : {}),
   }));
-  const hasAppleSongs = (top.data?.songs ?? []).some((song) => song.track === null);
+  const hasCatalogueSongs = (top.data?.songs ?? []).some((song) => song.track === null);
   const albumsOut = (discography.data?.releases ?? []).filter(
     (release) => release.type === 'album',
   );
@@ -195,7 +195,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
       {rowCount === 0 || top.isPending ? null : (
         <>
           <Words size="heading">{say('common.popular')}</Words>
-          {hasAppleSongs ? (
+          {hasCatalogueSongs ? (
             <ALabelledToggle
               label={say('screens.musicPage.artistView.onlySongsInYourLibrary')}
               isOn={isLibraryOnly}

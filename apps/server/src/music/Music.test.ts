@@ -773,19 +773,23 @@ describe('the music routes', () => {
     });
   });
 
-  it('plays an Apple Music preview through the server, a range at a time, and nothing else', async () => {
+  it('plays a Deezer preview through the server by its track, from a fresh link, a range at a time, and nothing else', async () => {
     const app = new OpenAPIHono();
-    const preview =
-      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a/mzaf_1.plus.aac.p.m4a';
+    const preview = 'https://cdnt-preview.dzcdn.net/api/1/1/a.mp3?hdnea=exp=1';
+    const linkOf = vi.fn(async (trackId: number) =>
+      Promise.resolve(
+        trackId === 7 ? preview : trackId === 8 ? 'https://example.test/a.mp3' : null,
+      ),
+    );
     const reachPreview = vi.fn(async () =>
       Promise.resolve(
         new Response(new Uint8Array([1, 2]), {
           status: 206,
           headers: {
-            'content-type': 'audio/x-m4p',
+            'content-type': 'audio/mpeg',
             'content-range': 'bytes 0-1/10',
             'accept-ranges': 'bytes',
-            'set-cookie': 'from=apple',
+            'set-cookie': 'from=deezer',
           },
         }),
       ),
@@ -793,45 +797,56 @@ describe('the music routes', () => {
 
     registerMusicRoutes(app, {
       viewerOf: () => Promise.resolve(asTheServer),
-      music: fakeMusic(),
+      music: {
+        ...fakeMusic(),
+        previews: {
+          knows: () => true,
+          find: () => Promise.resolve(null),
+          linkOf,
+          warm: vi.fn(),
+          lengthOf: () => null,
+        },
+      },
       requires: () => Promise.resolve(true),
       reachPreview,
     });
 
-    const played = await app.request(
-      `${BASE}/api/music/catalogue/previews?from=${encodeURIComponent(preview)}`,
-      { headers: { range: 'bytes=0-1' } },
-    );
-    const elsewhere = await app.request(
-      `${BASE}/api/music/catalogue/previews?from=${encodeURIComponent('https://example.test/a.m4a')}`,
-    );
+    const played = await app.request(`${BASE}/api/music/catalogue/deezer-previews/7`, {
+      headers: { range: 'bytes=0-1' },
+    });
 
     expect(played.status).toBe(206);
-    expect(played.headers.get('content-type')).toBe('audio/mp4');
+    expect(played.headers.get('content-type')).toBe('audio/mpeg');
     expect(played.headers.get('content-range')).toBe('bytes 0-1/10');
     expect(played.headers.get('set-cookie')).toBeNull();
     expect(reachPreview).toHaveBeenCalledWith(
       preview,
       expect.objectContaining({ headers: { range: 'bytes=0-1' } }),
     );
-    expect(elsewhere.status).toBe(404);
+    expect((await app.request(`${BASE}/api/music/catalogue/deezer-previews/8`)).status).toBe(404);
+    expect((await app.request(`${BASE}/api/music/catalogue/deezer-previews/9`)).status).toBe(404);
+    expect((await app.request(`${BASE}/api/music/catalogue/deezer-previews/x`)).status).toBe(404);
     expect(reachPreview).toHaveBeenCalledTimes(1);
   });
 
   it('finds a named song’s preview, says while it looks and once it is ready, and plays it', async () => {
     const app = new OpenAPIHono();
-    const preview =
-      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a/mzaf_2.plus.aac.p.m4a';
-    const found = new Map<string, string | null>();
+    const preview = 'https://cdnt-preview.dzcdn.net/api/1/1/b.mp3?hdnea=exp=1';
+    const found = new Map<string, number | null>();
     const find = vi.fn(async ({ title }: { title: string }) => {
-      const answer = title === 'Glue' ? preview : null;
+      const answer = title === 'Glue' ? 11 : null;
 
       found.set(title, answer);
 
       return Promise.resolve(answer);
     });
     const reachPreview = vi.fn(async () =>
-      Promise.resolve(new Response(new Uint8Array([1]), { status: 200 })),
+      Promise.resolve(
+        new Response(new Uint8Array([1]), {
+          status: 200,
+          headers: { 'content-type': 'audio/mpeg' },
+        }),
+      ),
     );
 
     registerMusicRoutes(app, {
@@ -841,6 +856,7 @@ describe('the music routes', () => {
         previews: {
           knows: ({ title }) => found.has(title),
           find,
+          linkOf: (trackId) => Promise.resolve(trackId === 11 ? preview : null),
           warm: vi.fn(),
           lengthOf: () => null,
         },
@@ -864,7 +880,7 @@ describe('the music routes', () => {
     const played = await app.request(named('Glue'));
 
     expect(played.status).toBe(200);
-    expect(played.headers.get('content-type')).toBe('audio/mp4');
+    expect(played.headers.get('content-type')).toBe('audio/mpeg');
     expect(reachPreview).toHaveBeenCalledWith(preview, expect.anything());
     expect((await app.request(named('Vale'))).status).toBe(404);
     expect(
@@ -885,6 +901,7 @@ describe('the music routes', () => {
         previews: {
           knows: () => true,
           find: () => Promise.resolve(null),
+          linkOf: () => Promise.resolve(null),
           warm: vi.fn(),
           lengthOf: ({ title }) => (title === 'Glue' ? 268 : null),
         },

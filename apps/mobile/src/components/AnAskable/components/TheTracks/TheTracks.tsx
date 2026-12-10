@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
 
 /**
  * An album's songs, numbered and timed, each with a short preview to play in place of its number
- * where Apple Music has one, split by disc where there is more than one, with the label it came out on beneath — so
+ * where Deezer has one, split by disc where there is more than one, with the label it came out on beneath — so
  * somebody can see and hear what they are asking for before they ask.
  *
  * @param tracks - The songs, in order.

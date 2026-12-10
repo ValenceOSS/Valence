@@ -149,8 +149,8 @@ const discography = (artistId: string) =>
   });
 
 /**
- * An artist's most played songs on Apple Music, with the library's copy of each it has, asked
- * again whenever none came back, as when Apple was too slow to wait on.
+ * An artist's most played songs on Deezer, with the library's copy of each it has, asked
+ * again whenever none came back, as when Deezer was too slow to wait on.
  *
  * @param artist - The artist's name.
  * @returns The query.

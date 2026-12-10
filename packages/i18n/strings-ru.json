@@ -11441,7 +11441,7 @@
   {
     "handler": "error.music.thatPreviewCannotBePlayed",
     "text": "That preview can't be played.",
-    "context": "An error the server answers with (HTTP 404 or 502) in the music on the server (from `registerMusicRoutes`), where a song's short Apple Music preview could not be fetched."
+    "context": "An error the server answers with (HTTP 404 or 502) in the music on the server (from `registerMusicRoutes`), where a song's short Deezer preview could not be fetched."
   },
   {
     "handler": "error.music.thereIsNoSuchMixToday",
@@ -37177,7 +37177,7 @@
   {
     "handler": "screens.musicPage.artistView.onlySongsInYourLibrary",
     "text": "Only songs in your library",
-    "context": "A switch beside an artist's Songs list on their page: when on, the list leaves out the artist's popular songs on Apple Music that the library does not have."
+    "context": "A switch beside an artist's Songs list on their page: when on, the list leaves out the artist's popular songs on Deezer that the library does not have."
   },
   {
     "handler": "screens.musicPage.artistView.readingTheArtist",
@@ -39547,7 +39547,7 @@
   {
     "handler": "screens.previewButton.playAPreviewOf",
     "text": "Play a preview of {title}",
-    "context": "On a song's Preview button in a list of songs, read aloud to somebody who cannot see it: plays a short preview of the song from Apple Music."
+    "context": "On a song's Preview button in a list of songs, read aloud to somebody who cannot see it: plays a short preview of the song from Deezer."
   },
   {
     "handler": "screens.previewButton.stopThePreviewOf",

@@ -62,7 +62,7 @@ const LEAST_TILES_WHILE_READING = 6;
 const MOST_TILES_WHILE_READING = 12;
 
 /**
- * An artist's page: their picture, a button to follow them, their most played songs on Apple Music
+ * An artist's page: their picture, a button to follow them, their most played songs on Deezer
  * mixed with the ones of theirs this household likes most, those the library lacks there to preview
  * and ask for unless only the library's are wanted, every album of theirs, and the ones they turn up on as a guest — which is what
  * crediting each track's artists separately is for. Where MusicBrainz knows the artist, the head

@@ -11,6 +11,7 @@ import type {
 } from '@ValenceContracts/schemas/MediaRequest';
 import type { OpenLibraryDescription } from '@ValenceServer/requests/openLibrary/describeOpenLibraryBook';
 import type { AppleAlbumDetail } from '@ValenceServer/music/web/AppleAlbumDetailSchema';
+import type { DeezerAlbumDetail } from '@ValenceServer/music/web/deezer/describeDeezerAlbum';
 import type { CatalogueDescription } from '@ValenceServer/library/MetadataProvider';
 
 type UnstoodDetail = Omit<CatalogueTitleDetail, 'standing' | 'episodesOnTheWay'>;
@@ -30,6 +31,11 @@ type DescriptionSources = {
     releaseGroupId: string;
     type: ReleaseType | null;
   }) => Promise<AppleAlbumDetail | null | undefined>;
+  describeDeezerAlbum: (album: {
+    title: string;
+    artistName: string;
+    releaseGroupId: string;
+  }) => Promise<DeezerAlbumDetail | null | undefined>;
   readLogo?: (tmdbId: string, kind: 'tv' | 'movie') => Promise<string | null>;
   readAlbumFacts?: (musicBrainzId: string) => Promise<AlbumFacts | null>;
   findBookSeries?: (
@@ -74,8 +80,10 @@ const musicBrainzIdOf = async (
  * subjects from Open Library — one named by Audible or Hardcover first found there, as the work a
  * request for it is made by — or an artist with their albums and an album with its artist from
  * MusicBrainz. A title from Deezer's charts is found in MusicBrainz
- * first, so it can be asked for by the id a request needs. An album whose Apple Music details are
- * still being read is answered without them, and says so, so its page need not wait on Apple.
+ * first, so it can be asked for by the id a request needs. An album's songs, with their previews,
+ * come from Deezer, or from MusicBrainz with previews found by name where Deezer does not have it,
+ * and its notes and genre from Apple Music. One whose Deezer or Apple details are still being read
+ * is answered without them, and says so, so its page need not wait on either.
  *
  * @param sources - Where each kind is described.
  * @param kind - What kind of title it is.
@@ -176,15 +184,22 @@ const describeCatalogueTitle = async (
             ? (sources.readAlbumFacts?.(musicBrainzId).catch(() => null) ?? null)
             : null,
         ]);
-  const apple =
+  const [apple, deezer] =
     kind !== 'album' || musicBrainzId === null || found === null || found.artist === null
-      ? null
-      : await sources.describeAppleAlbum({
-          title: found.title,
-          artistName: found.artist,
-          releaseGroupId: musicBrainzId,
-          type: found.albums[0]?.type ?? null,
-        });
+      ? [null, null]
+      : await Promise.all([
+          sources.describeAppleAlbum({
+            title: found.title,
+            artistName: found.artist,
+            releaseGroupId: musicBrainzId,
+            type: found.albums[0]?.type ?? null,
+          }),
+          sources.describeDeezerAlbum({
+            title: found.title,
+            artistName: found.artist,
+            releaseGroupId: musicBrainzId,
+          }),
+        ]);
 
   return musicBrainzId === null || found === null
     ? null
@@ -218,8 +233,8 @@ const describeCatalogueTitle = async (
             : [],
         authors: [],
         tracks:
-          apple !== null && apple !== undefined && apple.tracks.length > 0
-            ? apple.tracks
+          deezer !== null && deezer !== undefined && deezer.tracks.length > 0
+            ? deezer.tracks
             : kind === 'album'
               ? (found.albums[0]?.tracks ?? []).map((track, at) => ({
                   disc: 1,
@@ -239,7 +254,7 @@ const describeCatalogueTitle = async (
         label: facts?.label ?? apple?.label ?? null,
         albumFacts: facts,
         trailerKey: null,
-        isStillReading: apple === undefined,
+        isStillReading: apple === undefined || deezer === undefined,
       };
 };
 

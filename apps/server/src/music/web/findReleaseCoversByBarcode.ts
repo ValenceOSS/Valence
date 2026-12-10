@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { ReleaseTypeSchema } from '@ValenceContracts/schemas/MediaRequest';
 import { nameKey } from '@ValenceServer/music/nameKey';
-import { appleAlbumTitleKey } from './appleAlbumTitleKey';
+import { webAlbumTitleKey } from './webAlbumTitleKey';
 import { appleArtworkAt } from './appleArtworkAt';
 import { appleEditionRank } from './appleEditionRank';
 import type { MusicWeb } from './createMusicWeb';
@@ -110,7 +110,7 @@ const findReleaseCoversByBarcode = async (
   const covers = new Map<string, string>();
 
   for (const release of barcoded) {
-    const title = appleAlbumTitleKey(release.title);
+    const title = webAlbumTitleKey(release.title);
     const artists = new Set(release['artist-credit'].map((credit) => nameKey(credit.name)));
     const typed = ReleaseTypeSchema.safeParse(
       release['release-group']?.['primary-type']?.toLowerCase(),
@@ -122,7 +122,7 @@ const findReleaseCoversByBarcode = async (
     const ranked = collections
       .flatMap((one) =>
         one.artworkUrl100 !== null &&
-        appleAlbumTitleKey(one.collectionName) === title &&
+        webAlbumTitleKey(one.collectionName) === title &&
         artists.has(nameKey(one.artistName))
           ? [{ artwork: one.artworkUrl100, fit: fitOf(one.collectionName) }]
           : [],

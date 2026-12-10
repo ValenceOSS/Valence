@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import { splitArtists } from '@ValenceServer/music/splitArtists';
-import { appleNameKey } from '@ValenceServer/music/web/appleNameKey';
-import { isApplePreview } from '@ValenceServer/music/web/isApplePreview';
+import { webNameKey } from '@ValenceServer/music/web/webNameKey';
+import { readDeezerPreviewLink } from '@ValenceServer/music/web/deezer/readDeezerPreviewLink';
+import { rememberFor } from '@ValenceServer/smart/rememberFor';
 import type { AnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
-import type { AppleSong, AppleTold } from '@ValenceServer/music/web/apple/createAppleTold';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 import type { SongFound } from '@ValenceServer/music/web/SongFoundSchema';
 
@@ -11,7 +11,8 @@ type NamedSong = { title: string; artist: string; album: string | null };
 
 type SongPreviews = {
   knows: (song: NamedSong) => boolean;
-  find: (song: NamedSong) => Promise<string | null>;
+  find: (song: NamedSong) => Promise<number | null>;
+  linkOf: (trackId: number) => Promise<string | null>;
   warm: (songs: readonly NamedSong[]) => void;
   lengthOf: (song: NamedSong) => number | null;
 };
@@ -19,203 +20,109 @@ type SongPreviews = {
 type SongPreviewsOptions = {
   web: MusicWeb;
   searchWeb?: MusicWeb;
-  told: Pick<AppleTold, 'songOf'>;
   kept: AnswerKeeper<SongFound | null>;
-  gatheredForMs?: number;
+  now?: () => number;
 };
 
 const ResultsSchema = z.object({
-  results: z
+  data: z
     .array(
       z.object({
-        trackId: z.number().optional().catch(undefined),
-        trackName: z.string().catch(''),
-        artistName: z.string().catch(''),
-        collectionName: z.string().nullable().catch(null),
-        previewUrl: z.string().nullable().catch(null),
-        trackTimeMillis: z.number().nullable().optional().catch(undefined),
+        id: z.number().int().positive(),
+        title: z.string().catch(''),
+        title_short: z.string().catch(''),
+        duration: z.number().nonnegative().nullable().catch(null),
+        preview: z.string().catch(''),
+        artist: z.object({ name: z.string().catch('') }).catch({ name: '' }),
+        album: z.object({ title: z.string().catch('') }).catch({ title: '' }),
       }),
     )
     .catch([]),
+  error: z.object({}).passthrough().optional(),
 });
-
-const MOST_IDS_ASKED = 150;
 
 const SEARCHED_FOR = 15;
 
+const LINKS_LAST_MS = 5 * 60 * 1000;
+
 const FEATURING = /\s*[([](?:feat\.?|ft\.?|featuring|with)\s[^)\]]*[)\]]/giu;
 
-const MARKED = / - (?:Single|EP)$/u;
+const titleKey = (title: string): string => webNameKey(title.replace(FEATURING, ''));
 
-const titleKey = (title: string): string => appleNameKey(title.replace(FEATURING, ''));
-
-const keyOf = (song: NamedSong): string => `${appleNameKey(song.artist)}\n${titleKey(song.title)}`;
+const keyOf = (song: NamedSong): string => `${webNameKey(song.artist)}\n${titleKey(song.title)}`;
 
 /**
- * What Apple said of a song: its preview, where it is one of Apple's own, and its length.
+ * Finds the short preview Deezer has of a song somebody does not have, and its length, by its title
+ * and artist, and keeps the answer, the length held to hand for a list of songs to show. A song is
+ * searched for on its own, matching its title, without any "featuring" part, and its artist or the
+ * first of them, and preferring the record it is on where the list names it. The track is kept by
+ * its Deezer id, since Deezer's links to its previews expire; a fresh link is asked for when the
+ * preview is played, and held for a few minutes. A list's songs can all be looked for as soon as it
+ * is read, before anybody asks after one.
  *
- * @param one - Apple's answer for the song.
- * @returns The song's preview and length.
- */
-const foundOf = (one: {
-  previewUrl: string | null;
-  trackTimeMillis?: number | null | undefined;
-}): SongFound => ({
-  preview: one.previewUrl !== null && isApplePreview(one.previewUrl) ? one.previewUrl : null,
-  seconds:
-    one.trackTimeMillis === null || one.trackTimeMillis === undefined
-      ? null
-      : Math.round(one.trackTimeMillis / 1000),
-});
-
-/**
- * Reads Apple's answer to a lookup or a search, refusing where Apple could not be asked, so a
- * passing fault is asked again rather than kept as a song with no preview.
- *
- * @param web - The way out to the web.
- * @param address - What to ask Apple.
- * @returns Apple's results.
- */
-const askApple = async (web: MusicWeb, address: string) => {
-  const answer = await web.json(address);
-
-  if (answer === null) {
-    throw new Error(`Apple did not answer ${address}`);
-  }
-
-  return ResultsSchema.parse(answer).results;
-};
-
-/**
- * Finds the short preview Apple Music has of a song somebody does not have, and its length, by its
- * title and artist, and keeps the answer, the length held to hand for a list of songs to show. A song an Apple playlist or chart named is looked up by its Apple id
- * together with every other one asked after at the same moment, in one lookup for each store they
- * are in, so a whole chart costs Apple a single question; any other is searched for on its own,
- * matching its title, without any "featuring" part, and its artist or the first of them, and
- * preferring the record it is on where the list names it. A list read from Apple can have every
- * song it named looked up at once as it is read, before anybody asks after one, since asks
- * arriving a few at a time would otherwise each make a lookup of their own.
- *
- * @param options - The way out to the web, and a slower one for searching, since a search is made
- *   for every song and must not hold up the covers on the same page, the Apple ids learned from
- *   Apple's own lists, where the answers are kept, and how long to gather songs to look up together.
- * @returns A way to find a song's preview, and to tell whether it has been found already.
+ * @param options - The way out to the web, and a slower one for searching ahead, which must not
+ *   hold up the covers on the same page, where the answers are kept, and how to tell the time.
+ * @returns A way to find a song's preview, read a fresh link to one, and tell whether a song has
+ *   been looked for already.
  */
 const createSongPreviews = ({
   web,
   searchWeb = web,
-  told,
   kept,
-  gatheredForMs = 50,
+  now = () => Date.now(),
 }: SongPreviewsOptions): SongPreviews => {
-  const gathered = new Map<string, Map<string, ((found: SongFound | null) => void)[]>>();
   const lengths = new Map<string, number>();
-  let sending: ReturnType<typeof setTimeout> | null = null;
+  const links = rememberFor<string | null>(LINKS_LAST_MS, now);
 
-  const send = () => {
-    sending = null;
+  const search = async (song: NamedSong, through: MusicWeb): Promise<SongFound | null> => {
+    const answer = await through.json(
+      `https://api.deezer.com/search/track?q=${encodeURIComponent(`${song.artist} ${song.title}`)}&limit=${SEARCHED_FOR.toString()}`,
+    );
+    const read = ResultsSchema.safeParse(answer);
 
-    const stores = [...gathered];
-
-    gathered.clear();
-
-    for (const [store, waiting] of stores) {
-      const ids = [...waiting.keys()];
-
-      for (let at = 0; at < ids.length; at += MOST_IDS_ASKED) {
-        const asked = ids.slice(at, at + MOST_IDS_ASKED);
-        const tell = (previewOf: (id: string) => SongFound | null) => {
-          for (const id of asked) {
-            waiting.get(id)?.forEach((told) => {
-              told(previewOf(id));
-            });
-          }
-        };
-
-        void askApple(
-          web,
-          `https://itunes.apple.com/lookup?id=${asked.join(',')}&country=${store}`,
-        ).then(
-          (results) => {
-            const previews = new Map(
-              results.flatMap((one) =>
-                one.trackId === undefined ? [] : [[one.trackId.toString(), foundOf(one)] as const],
-              ),
-            );
-
-            tell((id) => previews.get(id) ?? null);
-          },
-          () => {
-            tell(() => null);
-          },
-        );
-      }
+    if (answer === null || !read.success || read.data.error !== undefined) {
+      throw new Error(`Deezer could not be asked about ${song.title}`);
     }
-  };
 
-  const lookUp = (song: AppleSong) =>
-    new Promise<SongFound | null>((resolve) => {
-      const waiting =
-        gathered.get(song.store) ?? new Map<string, ((found: SongFound | null) => void)[]>();
-
-      gathered.set(song.store, waiting);
-      waiting.set(song.id, [...(waiting.get(song.id) ?? []), resolve]);
-      sending ??= setTimeout(send, gatheredForMs);
-    });
-
-  const search = async (song: NamedSong): Promise<SongFound | null> => {
-    const results = await askApple(
-      searchWeb,
-      `https://itunes.apple.com/search?term=${encodeURIComponent(`${song.artist} ${song.title}`)}&entity=song&limit=${SEARCHED_FOR.toString()}`,
-    );
     const title = titleKey(song.title);
-    const artist = appleNameKey(song.artist);
-    const first = appleNameKey(
-      splitArtists([song.artist], 'ampersandsAndCommas')[0] ?? song.artist,
-    );
-    const matching = results.filter(
+    const artist = webNameKey(song.artist);
+    const first = webNameKey(splitArtists([song.artist], 'ampersandsAndCommas')[0] ?? song.artist);
+    const matching = read.data.data.filter(
       (one) =>
-        one.previewUrl !== null &&
-        titleKey(one.trackName) === title &&
-        (appleNameKey(one.artistName) === artist || appleNameKey(one.artistName).startsWith(first)),
+        one.preview !== '' &&
+        (titleKey(one.title) === title || titleKey(one.title_short) === title) &&
+        (webNameKey(one.artist.name) === artist || webNameKey(one.artist.name).startsWith(first)),
     );
     const onTheRecord =
       song.album === null
         ? undefined
-        : matching.find(
-            (one) =>
-              appleNameKey((one.collectionName ?? '').replace(MARKED, '')) ===
-              appleNameKey(song.album ?? ''),
-          );
-
+        : matching.find((one) => webNameKey(one.album.title) === webNameKey(song.album ?? ''));
     const best = onTheRecord ?? matching[0];
 
-    return best === undefined ? null : foundOf(best);
+    return best === undefined ? null : { trackId: best.id, seconds: best.duration };
   };
 
-  const find = async (song: NamedSong) => {
+  const findThrough = async (song: NamedSong, through: MusicWeb) => {
     const key = keyOf(song);
-    const found = await kept.keep(key, async () => {
-      const known = told.songOf(song);
-
-      return (known === null ? null : await lookUp(known)) ?? (await search(song));
-    });
+    const found = await kept.keep(key, () => search(song, through));
 
     if (found?.seconds !== null && found?.seconds !== undefined) {
       lengths.set(key, found.seconds);
     }
 
-    return found?.preview ?? null;
+    return found?.trackId ?? null;
   };
 
   return {
     knows: (song) => kept.holds(keyOf(song)),
-    find,
+    find: (song) => findThrough(song, web),
+    linkOf: (trackId) =>
+      links.get('links', trackId.toString(), () => readDeezerPreviewLink(web, trackId)),
     lengthOf: (song) => lengths.get(keyOf(song)) ?? null,
     warm: (songs) => {
       for (const song of songs) {
-        if (told.songOf(song) !== null && !kept.holds(keyOf(song))) {
-          void find(song).catch(() => null);
+        if (!kept.holds(keyOf(song))) {
+          void findThrough(song, searchWeb).catch(() => null);
         }
       }
     },

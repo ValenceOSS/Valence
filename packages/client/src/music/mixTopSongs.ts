@@ -7,12 +7,12 @@ type MixedTopSongs = {
 };
 
 /**
- * Mixes an artist's most played songs on Apple Music into the library's own most played of theirs:
- * Apple's songs first, in Apple's order, each the library's copy where it has one and a song it
+ * Mixes an artist's most played songs on Deezer into the library's own most played of theirs:
+ * Deezer's songs first, in Deezer's order, each the library's copy where it has one and a song it
  * does not have in its place where it has none, then the library's others in their own order.
  *
  * @param popular - The library's most played songs by the artist, most played first.
- * @param top - The artist's most played songs on Apple Music, most played first.
+ * @param top - The artist's most played songs on Deezer, most played first.
  * @returns The songs that can be played, and those that cannot, each with how many playable songs
  *   come before it.
  */

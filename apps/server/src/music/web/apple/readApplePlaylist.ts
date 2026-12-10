@@ -8,17 +8,8 @@ import { seconds } from '@ValenceServer/playlists/import/seconds';
 
 const LINK = /music\.apple\.com\/([a-z]{2})\/playlist\/(?:[^/?#]+\/)?(pl\.[\w-]+)/i;
 
-const SongIdSchema = z
-  .object({
-    kind: z.literal('song'),
-    identifiers: z.object({ storeAdamID: z.string().regex(/^\d{1,15}$/u) }),
-  })
-  .nullable()
-  .catch(null);
-
 const SongSchema = z.object({
   title: z.string().min(1),
-  contentDescriptor: SongIdSchema,
   duration: z.number().nullable().optional().catch(undefined),
   artistName: z.string().min(1),
   tertiaryLinks: z.array(z.object({ title: z.string() })).catch([]),
@@ -51,7 +42,7 @@ const HeaderSchema = z.object({ title: z.string().min(1) });
  * Reads the songs of a public Apple Music playlist from its link, through the playlist's own web
  * page, which needs no developer account, each with the cover of the record it is on, whether
  * that record is a single or an EP, which Apple marks on its name, the Apple ids of its artists,
- * its own Apple id in the playlist's store, which finds its preview, and its length.
+ * and its length.
  *
  * @param web - The way out to the web.
  * @param link - The playlist's link.
@@ -116,14 +107,6 @@ const readApplePlaylist = async (web: MusicWeb, link: string): Promise<ImportedL
               ]
             : [],
         ),
-        ...(song.data.contentDescriptor === null
-          ? {}
-          : {
-              appleSong: {
-                id: song.data.contentDescriptor.identifiers.storeAdamID,
-                store: country.toLowerCase(),
-              },
-            }),
         coverUrl:
           artwork === null
             ? null

@@ -2,8 +2,8 @@ import { z } from 'zod';
 import { findAppleArtist } from './findAppleArtist';
 import { appleEditionRank } from './appleEditionRank';
 import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
-import { appleAlbumTitleKey } from './appleAlbumTitleKey';
-import { appleNameKey } from './appleNameKey';
+import { webAlbumTitleKey } from './webAlbumTitleKey';
+import { webNameKey } from './webNameKey';
 import { splitArtists } from '@ValenceServer/music/splitArtists';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import type { MusicWeb } from './createMusicWeb';
@@ -55,14 +55,14 @@ const findAppleAlbum = async (
   album: { title: string; artistName: string; type?: ReleaseType | null },
   appleArtistId: string | null = null,
 ): Promise<AppleAlbum | null> => {
-  const wanted = appleAlbumTitleKey(album.title);
+  const wanted = webAlbumTitleKey(album.title);
   const pick = (listed: JsonValue | null) => {
     const read = AlbumsSchema.safeParse(listed);
 
     return (read.success ? read.data.results : [])
       .filter(
         (one) =>
-          one.wrapperType === 'collection' && appleAlbumTitleKey(one.collectionName) === wanted,
+          one.wrapperType === 'collection' && webAlbumTitleKey(one.collectionName) === wanted,
       )
       .toSorted(
         (one, other) =>
@@ -73,7 +73,7 @@ const findAppleAlbum = async (
   };
   const credited = new Set(
     [album.artistName, ...splitArtists([album.artistName], 'ampersandsAndCommas').slice(0, 1)].map(
-      appleNameKey,
+      webNameKey,
     ),
   );
   const searched =
@@ -82,7 +82,7 @@ const findAppleAlbum = async (
           await web.json(
             `https://itunes.apple.com/search?term=${encodeURIComponent(`${album.artistName} ${album.title}`)}&entity=album&limit=25`,
           ),
-        ).find((one) => credited.has(appleNameKey(one.artistName)))
+        ).find((one) => credited.has(webNameKey(one.artistName)))
       : undefined;
   const artistId =
     searched === undefined

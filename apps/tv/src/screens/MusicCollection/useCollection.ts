@@ -55,7 +55,7 @@ const lengthOf = (tracks: readonly MusicTrack[]): string => {
 /**
  * Reads what a page of the music section holds — an album, an artist, a playlist, a mix Valence
  * made or somebody's liked songs — as one shape: what it is, the songs on it, and, for an artist,
- * their most played songs on Apple Music mixed in; the songs a playlist, a mix or an artist's
+ * their most played songs on Deezer mixed in; the songs a playlist, a mix or an artist's
  * most played names that the library lacks are kept apart, each in its place, to preview, and
  * their albums.
  *
