@@ -15,6 +15,7 @@ import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { Icon } from '@ValenceUI/Icon';
 import { cn } from '@ValenceUI/cn';
 import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowColumns';
+import { SONG_SEPARATOR } from '@ValenceScreens/components/TrackList/SONG_SEPARATOR';
 import type { MissingSongRowProps } from './MissingSongRow.types';
 import { say } from '@ValenceI18n/say';
 
@@ -68,7 +69,8 @@ const MissingSongRow = ({
     <li
       data-highlight
       className={cn(
-        'group relative grid items-center gap-3 rounded-md px-3 py-1.5',
+        'group relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2',
+        SONG_SEPARATOR,
         columns ?? trackRowColumns(showsAlbum),
       )}
     >

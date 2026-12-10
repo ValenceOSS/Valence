@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { SONG_SEPARATOR } from '@ValenceScreens/components/TrackList/SONG_SEPARATOR';
 import type { ReactNode } from 'react';
 import { useTable } from '@tanstack/react-table';
 import type { SortingState } from '@tanstack/react-table';
@@ -422,6 +423,7 @@ const TrackList = ({
                 data-highlight
                 className={cn(
                   'group relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2',
+                  SONG_SEPARATOR,
                   columns,
                 )}
                 onDoubleClick={() => {
@@ -467,6 +469,7 @@ const TrackList = ({
                   }}
                   className={cn(
                     'group relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2',
+                    SONG_SEPARATOR,
                     isDraggable ? 'cursor-grab active:cursor-grabbing' : '',
                     columns,
                   )}

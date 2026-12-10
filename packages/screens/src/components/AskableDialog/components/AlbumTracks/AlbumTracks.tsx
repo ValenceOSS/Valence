@@ -7,6 +7,7 @@ import { HoverHighlight } from '@ValenceUI/HoverHighlight';
 import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
 import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowColumns';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
+import { SONG_SEPARATOR } from '@ValenceScreens/components/TrackList/SONG_SEPARATOR';
 import type { AlbumTracksProps } from './AlbumTracks.types';
 
 /**
@@ -47,6 +48,7 @@ const AlbumTracks = ({ tracks, label }: AlbumTracksProps) => {
                   data-highlight
                   className={cn(
                     'group relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2.5',
+                    SONG_SEPARATOR,
                     trackRowColumns(false),
                   )}
                 >
