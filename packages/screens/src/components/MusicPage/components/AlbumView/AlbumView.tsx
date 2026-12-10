@@ -80,7 +80,7 @@ const AlbumView = ({ albumId }: AlbumViewProps) => {
         eyebrow={album.isCompilation ? say('common.compilation') : say('common.album')}
         title={album.title}
         backdrop={artistPicture ?? cover}
-        isBackdropSharp={artistPicture !== null}
+        backdropLook={artistPicture === null ? 'melted' : 'behind'}
         artwork={
           <CoverLanding names={[`album:${albumId}`]} isFinal className="w-full">
             <MusicArtwork src={cover} label={album.title} className="w-full" />

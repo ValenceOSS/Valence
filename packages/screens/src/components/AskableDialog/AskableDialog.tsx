@@ -762,7 +762,7 @@ const AskableDialog = ({
                       }
                       title={title.title}
                       backdrop={artistPicture ?? title.posterUrl}
-                      isBackdropSharp={artistPicture !== null}
+                      backdropLook={artistPicture === null ? 'melted' : 'behind'}
                       artwork={
                         <MusicArtwork
                           src={title.posterUrl}

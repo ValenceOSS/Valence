@@ -176,7 +176,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
         eyebrow={say('common.artist')}
         title={artist.name}
         backdrop={banner ?? picture}
-        isBackdropSharp={banner !== null || artist.hasImage}
+        backdropLook={banner !== null || artist.hasImage ? 'sharp' : 'melted'}
         artwork={
           artist.hasImage ? undefined : (
             <MusicArtwork src={picture} label={artist.name} shape="round" className="w-full" />
