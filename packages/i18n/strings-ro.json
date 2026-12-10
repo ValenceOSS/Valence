@@ -4608,7 +4608,7 @@
   {
     "handler": "common.findInLibrary",
     "text": "Find in library",
-    "context": "A menu choice, and the title of the dialog it opens, on a playlist song the library was not found to hold: look for the track by hand to link it."
+    "context": "A menu choice, and the title of the dialog it opens, on a playlist song Valence did not match to one in the library: look for the library's copy by hand and link it, for a song the library has under a different title or spelling."
   },
   {
     "handler": "common.findSomebody",
@@ -38142,7 +38142,7 @@
   {
     "handler": "screens.playlistView.findTitleByArtist",
     "text": "“{title}” by {artist}",
-    "context": "Under the Find in library title: the song the playlist names that is being looked for."
+    "context": "Under the Link to a song you have title: says the playlist's song wasn't matched to one in the library, perhaps because the library's copy is named differently, and that picking it links the two."
   },
   {
     "handler": "screens.playlistView.linkToTitle",

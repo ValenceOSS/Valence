@@ -23,7 +23,8 @@ import { say } from '@ValenceI18n/say';
  * it does — numbered with them, muted, its album's cover faded, as a missing
  * episode is drawn among a programme's. Where there is a preview of it, a play mark over its cover,
  * or its number where the list shows no covers, plays it. Its Request button finds the album it is
- * on to request, where that may be done, and its menu takes it out of a playlist of yours.
+ * on to request, where that may be done, and its menu links it to the library's own copy or takes
+ * it out of a playlist of yours.
  *
  * @param number - Where it sits in the list.
  * @param title - The song.
@@ -157,10 +158,7 @@ const MissingSongRow = ({
         {seconds === null ? '' : formatDuration(seconds)}
       </span>
 
-      {onChoose === undefined &&
-      onRemove === undefined &&
-      onFind === undefined &&
-      onBlock === undefined ? (
+      {onRemove === undefined && onFind === undefined && onBlock === undefined ? (
         <span />
       ) : (
         <ActionMenu
@@ -180,16 +178,6 @@ const MissingSongRow = ({
                         label: say('common.findInLibrary'),
                         icon: <Icon of={SearchIcon} size={16} />,
                         onChoose: onFind,
-                      },
-                    ]),
-                ...(onChoose === undefined
-                  ? []
-                  : [
-                      {
-                        id: 'request',
-                        label: say('common.requestItsAlbum'),
-                        icon: <Icon of={PlusIcon} size={16} />,
-                        onChoose,
                       },
                     ]),
                 ...(onRemove === undefined

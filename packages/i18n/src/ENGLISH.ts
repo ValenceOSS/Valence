@@ -1025,7 +1025,7 @@ const ENGLISH = {
   'common.filters': 'Filters',
   'common.filterTheRequests': 'Filter the requests',
   'common.findATitle': 'Find a title',
-  'common.findInLibrary': 'Find in library',
+  'common.findInLibrary': 'Link to a song you have',
   'common.findSomebody': 'Find someone',
   'common.finished': 'Finished',
   'common.firefox': 'Firefox',
@@ -9352,7 +9352,8 @@ const ENGLISH = {
     'Paste the link to a public YouTube or YouTube Music playlist. This needs a YouTube key, which your admin sets up under Online services.',
   'screens.playlistShelf.byARemovedProfile': 'By a removed profile',
   'screens.playlistShelf.byOwner': 'By {owner}',
-  'screens.playlistView.findTitleByArtist': '“{title}” by {artist}',
+  'screens.playlistView.findTitleByArtist':
+    "Valence didn't match “{title}” by {artist} to a song you have. Pick your copy to play it here.",
   'screens.playlistView.linkToTitle': 'Link to {title}',
   'screens.playlistView.lookingInTheLibrary': 'Looking in the library…',
   'screens.playlistView.noTrackInTheLibraryMatches':

@@ -111,7 +111,6 @@ const AMissingSong = ({
   const choices = [
     ...(onArtist === undefined ? [] : [{ label: say('common.goToArtist'), run: onArtist }]),
     ...(onAlbum === undefined ? [] : [{ label: say('common.goToAlbum'), run: onAlbum }]),
-    ...(onChoose === undefined ? [] : [{ label: say('common.requestItsAlbum'), run: onChoose }]),
     ...(onRemove === undefined
       ? []
       : [{ label: say('common.removeFromThisPlaylist'), run: onRemove }]),
