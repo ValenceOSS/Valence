@@ -409,6 +409,9 @@ import { answerInTime } from '@ValenceServer/api/answerInTime';
 import { AudibleBookSchema } from '@ValenceServer/books/discover/AudibleBookSchema';
 import { findArtistBio } from '@ValenceServer/music/web/findArtistBio';
 import { appleArtworkAt } from '@ValenceServer/music/web/appleArtworkAt';
+import { missingCoverUrl } from '@ValenceServer/music/web/missingCoverUrl';
+import { readArtistTopSongs } from '@ValenceServer/music/web/readArtistTopSongs';
+import type { ArtistTopSongs } from '@ValenceContracts/schemas/ArtistTopSongs';
 import { describeAlbumForRequest } from '@ValenceServer/requests/musicBrainz/describeAlbumForRequest';
 import { readAlbumBarcodes } from '@ValenceServer/requests/musicBrainz/readAlbumBarcodes';
 import { describeArtistForRequest } from '@ValenceServer/requests/musicBrainz/describeArtistForRequest';
@@ -2124,6 +2127,50 @@ const learnCoversOf = (list: ImportedList | null): ImportedList | null => {
   return list;
 };
 
+/**
+ * An artist's most played songs on Apple Music, each with where its preview plays and its cover,
+ * which Apple's answer gives and is kept from it, and the library's own copy where somebody's
+ * library has one.
+ *
+ * @param viewer - Who is asking, whose library is looked in.
+ * @param artist - The artist's name.
+ * @returns Their songs.
+ */
+const readTopSongs = async (viewer: Viewer, artist: string): Promise<ArtistTopSongs> => {
+  const songs = await readArtistTopSongs(musicWebNow, artist, appleTold.artistIdOf(artist));
+  const found = await musicPlaylists.findSongs(
+    viewer,
+    songs.map((song) => ({ title: song.title, artist, album: song.album })),
+  );
+  const tracks = await musicLibrary.listTracks(
+    viewer,
+    found.flatMap((id) => (id === null ? [] : [id])),
+  );
+  const trackOf = new Map(tracks.map((track) => [track.id, track]));
+
+  for (const song of songs) {
+    if (song.appleCoverUrl !== null && song.album !== null) {
+      void cataloguePictures
+        .learnNamedCover({ title: song.album, artist, type: song.albumType }, song.appleCoverUrl)
+        .catch(() => undefined);
+    }
+  }
+
+  return {
+    songs: songs.map((song, at) => ({
+      title: song.title,
+      album: song.album,
+      seconds: song.seconds,
+      previewUrl: song.previewUrl,
+      coverUrl:
+        song.album === null
+          ? null
+          : missingCoverUrl({ releaseId: null, title: song.album, artist, type: song.albumType }),
+      track: trackOf.get(found[at] ?? '') ?? null,
+    })),
+  };
+};
+
 const musicServices: MusicServices = {
   library: musicLibrary,
   mixes: createMixes({
@@ -2231,6 +2278,7 @@ const musicServices: MusicServices = {
   }),
   flagCovers,
   cityPictures,
+  topSongs: readTopSongs,
   stories: createArtistStories(musicWebNow, {
     findArtist: async (name) =>
       foundOnMusicBrainz.keep(`artist-name:${name}`, () =>
@@ -5258,7 +5306,7 @@ musicServices.preferences = createDatabaseMusicPreferences(
 
 const appleAlbums = createAnswerKeeper<AppleAlbumDetail | null>(CHARTS_LIVE_FOR_MS, {
   stored: {
-    answers: answersUnder('apple-album', diskAnswers),
+    answers: answersUnder('apple-album-previews', diskAnswers),
     schema: AppleAlbumDetailSchema.nullable(),
     livesForMs: DESCRIPTIONS_KEPT_MS,
   },

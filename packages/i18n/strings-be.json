@@ -11439,6 +11439,11 @@
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
   },
   {
+    "handler": "error.music.thatPreviewCannotBePlayed",
+    "text": "That preview can't be played.",
+    "context": "An error the server answers with (HTTP 404 or 502) in the music on the server (from `registerMusicRoutes`), where a song's short Apple Music preview could not be fetched."
+  },
+  {
     "handler": "error.music.thereIsNoSuchMixToday",
     "text": "Сёння такога міксу няма.",
     "context": "An error the server answers with (HTTP 404) when a mix Valence makes is asked for that was not made today (from registerMusicRoutes)."
@@ -39518,6 +39523,16 @@
     "handler": "screens.posterWall.label",
     "text": "Сцяна пастараў",
     "context": "The button in the top bar that opens a full-screen wall of every film and show poster, and the name of that wall."
+  },
+  {
+    "handler": "screens.previewButton.playAPreviewOf",
+    "text": "Play a preview of {title}",
+    "context": "On a song's Preview button in a list of songs, read aloud to somebody who cannot see it: plays a short preview of the song from Apple Music."
+  },
+  {
+    "handler": "screens.previewButton.stopThePreviewOf",
+    "text": "Stop the preview of {title}",
+    "context": "On a song's Preview button while its preview plays, read aloud to somebody who cannot see it: stops the preview and carries on the music that was playing."
   },
   {
     "handler": "screens.previewMomentPicker.backToAutomatic",

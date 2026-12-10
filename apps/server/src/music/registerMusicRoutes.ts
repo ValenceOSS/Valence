@@ -1,5 +1,7 @@
 import { ReleaseTypeSchema } from '@ValenceContracts/schemas/MediaRequest';
 import { prefersOnlyWhetherReady } from '@ValenceServer/music/prefersOnlyWhetherReady';
+import { isApplePreview } from '@ValenceServer/music/web/isApplePreview';
+import { createPublicOnlyFetch } from '@ValenceServer/live/createPublicOnlyFetch';
 import { prefersAnAnswerNow } from '@ValenceServer/music/prefersAnAnswerNow';
 import { registerPlaylistImportRoutes } from '@ValenceServer/music/registerPlaylistImportRoutes';
 import { frameFromQuery } from '@ValenceServer/pictures/frameFromQuery';
@@ -68,7 +70,12 @@ type MusicRouteOptions = {
   music: MusicServices;
   requires: (headers: Headers, permission: Permission) => Promise<boolean>;
   peerOf?: (headers: Headers) => string | undefined;
+  reachPreview?: typeof fetch;
 };
+
+const PREVIEW_HEADERS_PASSED_ON = ['content-length', 'content-range', 'accept-ranges'] as const;
+
+const PREVIEW_KEPT_FOR = 'private, max-age=86400';
 
 const ONLY_WHETHER_READY = { 'cache-control': 'no-store', vary: 'prefer' };
 
@@ -114,12 +121,19 @@ const profileOf = (viewer: Viewer | null): string | null =>
  * from somebody is left out here the same as everywhere else.
  *
  * @param app - The application to add the routes to.
- * @param options - How to tell who is asking, the services music is read through, and which linked
- *   server a request came in from, where it did.
+ * @param options - How to tell who is asking, the services music is read through, which linked
+ *   server a request came in from, where it did, and — for a test — how an Apple Music preview is
+ *   fetched.
  */
 const registerMusicRoutes = (
   app: OpenAPIHono,
-  { viewerOf, music, requires, peerOf }: MusicRouteOptions,
+  {
+    viewerOf,
+    music,
+    requires,
+    peerOf,
+    reachPreview = createPublicOnlyFetch(fetch),
+  }: MusicRouteOptions,
 ): void => {
   const mayLookUp = createRateLimiter({ most: LOOKUPS_AT_MOST, withinMs: LOOKUPS_WITHIN_MS });
   const lookedUp = createExpiringCache<true>(LOOKUPS_WITHIN_MS * LOOKED_UP_REMEMBERED_FOR, {
@@ -582,6 +596,62 @@ const registerMusicRoutes = (
             'cache-control': 'private, max-age=604800',
             vary: 'prefer',
           });
+  });
+
+  app.get('/api/music/catalogue/top-songs', async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const artist = context.req.query('artist') ?? '';
+
+    if (artist.trim() === '' || !isShortLookup(artist, artist) || music.topSongs === undefined) {
+      return context.json({ songs: [] }, 200);
+    }
+
+    if (!mayStartLookUp(callerOf(viewer, context.req.raw.headers), context.req.url)) {
+      return context.body(null, 429, { 'retry-after': '60' });
+    }
+
+    return context.json(await music.topSongs(viewer, artist.trim()), 200);
+  });
+
+  app.get('/api/music/catalogue/previews', async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const from = context.req.query('from') ?? '';
+
+    if (!isApplePreview(from)) {
+      return context.json(refuse('error.music.thatPreviewCannotBePlayed'), 404);
+    }
+
+    const range = context.req.header('range');
+    const answer = await reachPreview(from, {
+      headers: range === undefined ? {} : { range },
+      signal: context.req.raw.signal,
+    }).catch(() => null);
+
+    if (answer === null || answer.body === null || (!answer.ok && answer.status !== 206)) {
+      return context.json(refuse('error.music.thatPreviewCannotBePlayed'), 502);
+    }
+
+    const headers = new Headers({ 'content-type': 'audio/mp4', 'cache-control': PREVIEW_KEPT_FOR });
+
+    for (const name of PREVIEW_HEADERS_PASSED_ON) {
+      const value = answer.headers.get(name);
+
+      if (value !== null) {
+        headers.set(name, value);
+      }
+    }
+
+    return new Response(answer.body, { status: answer.status, headers });
   });
 
   app.get('/api/music/catalogue/named-covers', async (context) => {

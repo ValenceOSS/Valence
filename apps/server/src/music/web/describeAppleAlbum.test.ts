@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { aWebThatAnswers } from '@ValenceServer/testing/aWebThatAnswers';
 import { describeAppleAlbum } from './describeAppleAlbum';
 
+const PREVIEW = 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/taste.m4a';
+
 const ALBUM = {
   'itunes.apple.com/search': {
     results: [{ artistId: 7, artistName: 'Sabrina Carpenter' }],
@@ -36,6 +38,7 @@ const ALBUM = {
         discNumber: 1,
         trackNumber: 1,
         trackName: 'Taste',
+        previewUrl: PREVIEW,
         trackTimeMillis: 157_280,
       },
       { wrapperType: 'track', kind: 'music-video', trackNumber: 3, trackName: 'Espresso (Video)' },
@@ -48,7 +51,7 @@ const PAGE = `<script id="serialized-server-data">${JSON.stringify({
 })}</script>`;
 
 describe('describeAppleAlbum', () => {
-  it('says what Apple Music knows of an album: its notes, genre, label and songs in order', async () => {
+  it('says what Apple Music knows of an album: its notes, genre, label and songs in order, with their previews', async () => {
     const web = aWebThatAnswers(ALBUM, { 'music.apple.com/us/album/short-n-sweet': PAGE });
 
     expect(
@@ -58,8 +61,14 @@ describe('describeAppleAlbum', () => {
       genre: 'Pop',
       label: 'Island Records, a division of UMG Recordings, Inc.',
       tracks: [
-        { disc: 1, number: 1, title: 'Taste', seconds: 157 },
-        { disc: 1, number: 2, title: 'Espresso', seconds: 175 },
+        {
+          disc: 1,
+          number: 1,
+          title: 'Taste',
+          seconds: 157,
+          previewUrl: `/api/music/catalogue/previews?from=${encodeURIComponent(PREVIEW)}`,
+        },
+        { disc: 1, number: 2, title: 'Espresso', seconds: 175, previewUrl: null },
       ],
     });
     expect(web.text).toHaveBeenCalledWith(

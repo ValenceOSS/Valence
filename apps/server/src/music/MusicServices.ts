@@ -1,6 +1,7 @@
 import type { MusicPreferenceStore } from '@ValenceServer/music/preferences/MusicPreferenceStore';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import type { ArtistDiscography } from '@ValenceContracts/schemas/ArtistDiscography';
+import type { ArtistTopSongs } from '@ValenceContracts/schemas/ArtistTopSongs';
 import type { TranscoderStreamedFile } from '@ValenceServer/transcoder/TranscoderClient';
 import type { PlaylistService } from '@ValenceServer/playlists/PlaylistService';
 import type { PlaylistImports } from '@ValenceServer/playlists/import/createPlaylistImports';
@@ -36,6 +37,7 @@ type MusicServices = {
   ) => Promise<TranscoderStreamedFile | null>;
   readImage: (path: string) => Promise<Uint8Array | null>;
   discography?: (viewer: Viewer, artistId: string) => Promise<ArtistDiscography | null>;
+  topSongs?: (viewer: Viewer, artist: string) => Promise<ArtistTopSongs>;
   preferences?: MusicPreferenceStore;
 };
 

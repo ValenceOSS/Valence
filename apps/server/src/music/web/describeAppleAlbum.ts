@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { appleEditorialNotesIn } from './appleEditorialNotesIn';
 import { findAppleAlbum } from './findAppleAlbum';
 import { findAppleAlbumByBarcode } from './findAppleAlbumByBarcode';
+import { previewAddressOf } from './previewAddressOf';
 import type { AppleAlbumDetail } from './AppleAlbumDetailSchema';
 import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
 import type { MusicWeb } from './createMusicWeb';
@@ -17,6 +18,7 @@ const SongsSchema = z.object({
         trackNumber: z.number().int().nonnegative().catch(0),
         trackName: z.string().catch(''),
         trackTimeMillis: z.number().nonnegative().nullable().catch(null),
+        previewUrl: z.string().nullable().catch(null),
       }),
     )
     .catch([]),
@@ -26,7 +28,8 @@ const MARKED_YEAR = /^\s*[℗©](?:\s*\d{4})?\s*/u;
 
 /**
  * What Apple Music says of an album that MusicBrainz does not: what its editors wrote about it,
- * its genre, the label it came out on and its songs in order, disc by disc. The songs and the rest
+ * its genre, the label it came out on and its songs in order, disc by disc, each with where its
+ * short preview plays from through this server, where Apple has one. The songs and the rest
  * come from the iTunes catalogue and the notes from the album's public page, neither of which needs
  * a key. The album is found by its editions' barcodes where it can be, which also lists its songs,
  * and by its name and artist where it cannot.
@@ -81,6 +84,7 @@ const describeAppleAlbum = async (
         number: one.trackNumber,
         title: one.trackName,
         seconds: one.trackTimeMillis === null ? null : Math.round(one.trackTimeMillis / 1000),
+        previewUrl: previewAddressOf(one.previewUrl),
       }))
       .filter(
         (one, at, all) =>

@@ -103,6 +103,7 @@ const CatalogueTrackSchema = z.object({
   number: z.number().int().nonnegative(),
   title: z.string(),
   seconds: z.number().nonnegative().nullable(),
+  previewUrl: z.string().nullable().optional(),
 });
 
 const AlbumFactsSchema = z.object({

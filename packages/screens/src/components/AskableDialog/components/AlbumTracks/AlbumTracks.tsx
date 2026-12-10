@@ -1,4 +1,5 @@
 import { cn } from '@ValenceUI/cn';
+import { PreviewButton } from '@ValenceScreens/components/PreviewButton/PreviewButton';
 import { GROUP_LABEL } from '@ValenceUI/tokens/GROUP_LABEL';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { say } from '@ValenceI18n/say';
@@ -8,7 +9,8 @@ import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowCo
 import type { AlbumTracksProps } from './AlbumTracks.types';
 
 /**
- * The songs on an album somebody might ask for, in order, each with how long it runs, under one
+ * The songs on an album somebody might ask for, in order, each with how long it runs and a short
+ * preview of it where Apple Music has one, under one
  * highlight that slides between them, split by disc where there is more than one, and the label it came out on beneath them.
  *
  * @param tracks - The songs, in order.
@@ -51,7 +53,7 @@ const AlbumTracks = ({ tracks, label }: AlbumTracksProps) => {
                   <span className="min-w-0 truncate text-[0.9375rem] font-medium text-text">
                     {track.title}
                   </span>
-                  <span />
+                  <PreviewButton src={track.previewUrl ?? null} title={track.title} />
                   <span className="text-end text-sm tabular-nums text-text-muted">
                     {track.seconds === null ? '' : formatDuration(track.seconds)}
                   </span>

@@ -1,3 +1,4 @@
+import type { PreviewAudio } from '@ValenceClient/music/PreviewAudio';
 import type { AudioLike } from '@ValenceClient/music/createMusicPlayer';
 import type { ListeningAudio } from '@ValenceClient/books/createAudiobookPlayer';
 import type { Connect } from '@ValenceClient/realtime/createRealtimeClient';
@@ -114,6 +115,7 @@ type Platform = {
   notifyLocally: (notice: LocalNotice) => void;
   setUnreadBadge: (count: number) => void;
   musicAudio: () => MusicAudio;
+  previewAudio?: () => PreviewAudio;
   listeningAudio: () => ListeningAudio;
   passkeys: () => Passkeys;
 };

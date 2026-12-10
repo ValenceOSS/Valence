@@ -1,4 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
+import { forgetThePreviewPlayer } from '@ValenceClient/music/thePreviewPlayer';
+import { installPlatform } from '@ValenceClient/platform/installPlatform';
+import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { describe, expect, it } from 'vitest';
 import { AlbumTracks } from './AlbumTracks';
 
@@ -42,5 +45,36 @@ describe('AlbumTracks', () => {
 
   it('sets a display name so devtools can identify it', () => {
     expect(AlbumTracks.displayName).toBe('AlbumTracks');
+  });
+
+  it('offers a preview of each song Apple Music has one of, and none of the rest', () => {
+    forgetThePreviewPlayer();
+    installPlatform(
+      aFakePlatform({
+        previewAudio: () => ({
+          src: '',
+          currentTime: 0,
+          duration: Number.NaN,
+          paused: true,
+          play: () => Promise.resolve(),
+          pause: () => {},
+          addEventListener: () => {},
+        }),
+      }),
+    );
+    render(
+      <AlbumTracks
+        tracks={[
+          { disc: 1, number: 1, title: 'Glue', seconds: 268, previewUrl: '/preview/glue' },
+          { disc: 1, number: 2, title: 'Vale', seconds: 300, previewUrl: null },
+        ]}
+        label={null}
+      />,
+    );
+
+    expect(screen.getByRole('button', { name: 'Play a preview of Glue' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Play a preview of Vale' })).toBeNull();
+
+    forgetThePreviewPlayer();
   });
 });

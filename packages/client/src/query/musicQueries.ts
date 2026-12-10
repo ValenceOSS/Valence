@@ -1,6 +1,7 @@
 import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
 import { fetchSongs } from '@ValenceClient/music/fetchSongs';
 import { fetchArtistDiscography } from '@ValenceClient/music/fetchArtistDiscography';
+import { fetchArtistTopSongs } from '@ValenceClient/music/fetchArtistTopSongs';
 import { fetchMusicPreferences } from '@ValenceClient/music/fetchMusicPreferences';
 import type { SongsWanted } from '@ValenceClient/music/SongsWanted';
 import { SUGGESTED_MIX_KINDS } from '@ValenceClient/music/SUGGESTED_MIX_KINDS';
@@ -143,6 +144,20 @@ const discography = (artistId: string) =>
   queryOptions({
     queryKey: [...MUSIC, 'discography', artistId],
     queryFn: ({ signal }) => fetchArtistDiscography(artistId, signal),
+    retry: false,
+    staleTime: 60 * 60_000,
+  });
+
+/**
+ * An artist's most played songs on Apple Music, with the library's copy of each it has.
+ *
+ * @param artist - The artist's name.
+ * @returns The query.
+ */
+const topSongs = (artist: string) =>
+  queryOptions({
+    queryKey: [...MUSIC, 'top-songs', artist],
+    queryFn: ({ signal }) => fetchArtistTopSongs(artist, signal),
     retry: false,
     staleTime: 60 * 60_000,
   });
@@ -323,6 +338,7 @@ const musicQueries = {
   liked,
   songs,
   discography,
+  topSongs,
   editors,
   lyrics,
   mix,

@@ -730,6 +730,92 @@ describe('the music routes', () => {
     });
   });
 
+  it('plays an Apple Music preview through the server, a range at a time, and nothing else', async () => {
+    const app = new OpenAPIHono();
+    const preview =
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a/mzaf_1.plus.aac.p.m4a';
+    const reachPreview = vi.fn(async () =>
+      Promise.resolve(
+        new Response(new Uint8Array([1, 2]), {
+          status: 206,
+          headers: {
+            'content-type': 'audio/x-m4p',
+            'content-range': 'bytes 0-1/10',
+            'accept-ranges': 'bytes',
+            'set-cookie': 'from=apple',
+          },
+        }),
+      ),
+    );
+
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music: fakeMusic(),
+      requires: () => Promise.resolve(true),
+      reachPreview,
+    });
+
+    const played = await app.request(
+      `${BASE}/api/music/catalogue/previews?from=${encodeURIComponent(preview)}`,
+      { headers: { range: 'bytes=0-1' } },
+    );
+    const elsewhere = await app.request(
+      `${BASE}/api/music/catalogue/previews?from=${encodeURIComponent('https://example.test/a.m4a')}`,
+    );
+
+    expect(played.status).toBe(206);
+    expect(played.headers.get('content-type')).toBe('audio/mp4');
+    expect(played.headers.get('content-range')).toBe('bytes 0-1/10');
+    expect(played.headers.get('set-cookie')).toBeNull();
+    expect(reachPreview).toHaveBeenCalledWith(
+      preview,
+      expect.objectContaining({ headers: { range: 'bytes=0-1' } }),
+    );
+    expect(elsewhere.status).toBe(404);
+    expect(reachPreview).toHaveBeenCalledTimes(1);
+  });
+
+  it('reads an artist’s top songs for whoever asks', async () => {
+    const app = new OpenAPIHono();
+    const music = fakeMusic();
+    const topSongs = vi.fn(async () =>
+      Promise.resolve({
+        songs: [
+          {
+            title: 'Glue',
+            album: 'Bicep',
+            seconds: 268,
+            previewUrl: null,
+            coverUrl: null,
+            track: null,
+          },
+        ],
+      }),
+    );
+
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music: { ...music, topSongs },
+      requires: () => Promise.resolve(true),
+    });
+
+    const answer = await app.request(`${BASE}/api/music/catalogue/top-songs?artist=Bicep`);
+
+    expect(await answer.json()).toEqual({
+      songs: [
+        {
+          title: 'Glue',
+          album: 'Bicep',
+          seconds: 268,
+          previewUrl: null,
+          coverUrl: null,
+          track: null,
+        },
+      ],
+    });
+    expect(topSongs).toHaveBeenCalledWith(asTheServer, 'Bicep');
+  });
+
   it('never lets the asker choose whose photograph an artist is given', async () => {
     const app = new OpenAPIHono();
     const music = fakeMusic();
