@@ -69,7 +69,7 @@ const PreviewButton = ({ src, title, over }: PreviewButtonProps) => {
         OVER[over],
         preview.isPlaying
           ? 'opacity-100'
-          : 'opacity-0 hover-hover:group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100',
+          : 'opacity-0 hover-hover:group-hover:opacity-100 group-has-focus-visible:opacity-100',
       )}
       onClick={(event) => {
         event.stopPropagation();
