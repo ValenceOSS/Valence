@@ -321,7 +321,7 @@ const TrackList = ({
           }
           hasTooltip={false}
           className={cn(
-            'transition-opacity',
+            'justify-self-end transition-opacity',
             isLiked
               ? 'text-text'
               : 'text-text-muted opacity-0 group-hover:opacity-100 focus-visible:opacity-100',
