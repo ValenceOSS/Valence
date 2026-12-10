@@ -134,6 +134,20 @@ describe('createPreviewPlayer', () => {
     expect(music.pause).not.toHaveBeenCalled();
   });
 
+  it('keeps playing while the music it paused still says it plays', () => {
+    const { audio } = anAudio();
+    const { music, startMusic } = aMusicPlayer(true);
+
+    music.pause.mockImplementation(() => undefined);
+
+    const previews = createPreviewPlayer(audio, music);
+
+    previews.toggle('/preview/a');
+    startMusic();
+
+    expect(previews.read().src).toBe('/preview/a');
+  });
+
   it('stops a preview that cannot play, and carries the music on', async () => {
     const { audio } = anAudio();
     const { music } = aMusicPlayer(true);

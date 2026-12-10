@@ -21,7 +21,7 @@ const STILL: PreviewState = { src: null, isPlaying: false, positionSeconds: 0, d
  * Plays short song previews in place of the music for as long as they last: starting one pauses
  * whatever music is playing and stopping it, or its end, carries the music on from where it was.
  * Only one plays at a time, pressing it again stops it, and music started meanwhile ends it without
- * being paused for it again. A preview never goes into the music's queue or its history.
+ * being paused for it again; music still saying it plays as it pauses for the preview does not. A preview never goes into the music's queue or its history.
  *
  * @param audio - What a preview plays through, apart from the music's own audio.
  * @param music - The music player it pauses and carries on.
@@ -81,11 +81,17 @@ const createPreviewPlayer = (
     stop();
   });
 
+  let wasMusicPlaying = music.read().isPlaying;
+
   music.subscribe(() => {
-    if (state.src !== null && music.read().isPlaying) {
+    const isMusicPlaying = music.read().isPlaying;
+
+    if (state.src !== null && isMusicPlaying && !wasMusicPlaying) {
       isMusicHeld = false;
       stop(false);
     }
+
+    wasMusicPlaying = isMusicPlaying;
   });
 
   return {
