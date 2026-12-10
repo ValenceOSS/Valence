@@ -813,7 +813,12 @@ describe('the music routes', () => {
       viewerOf: () => Promise.resolve(asTheServer),
       music: {
         ...fakeMusic(),
-        previews: { knows: ({ title }) => found.has(title), find, warm: vi.fn() },
+        previews: {
+          knows: ({ title }) => found.has(title),
+          find,
+          warm: vi.fn(),
+          lengthOf: () => null,
+        },
       },
       requires: () => Promise.resolve(true),
       reachPreview,
@@ -840,6 +845,31 @@ describe('the music routes', () => {
     expect(
       (await app.request(`${BASE}/api/music/catalogue/named-previews?title=Glue`)).status,
     ).toBe(404);
+  });
+
+  it('fills in the length of a mix’s song the library lacks, where its preview has been found', async () => {
+    const app = new OpenAPIHono();
+    const music = fakeMusic();
+    const song = { title: 'Glue', artist: 'Bicep', album: null, coverUrl: null, before: 0 };
+
+    music.mixes.read.mockResolvedValueOnce({ ...MIX, suggested: [song] });
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music: {
+        ...music,
+        previews: {
+          knows: () => true,
+          find: () => Promise.resolve(null),
+          warm: vi.fn(),
+          lengthOf: ({ title }) => (title === 'Glue' ? 268 : null),
+        },
+      },
+      requires: () => Promise.resolve(true),
+    });
+
+    const answer = await app.request(`${BASE}/api/music/mixes/${MIX.id}`);
+
+    expect(await answer.json()).toMatchObject({ suggested: [{ title: 'Glue', seconds: 268 }] });
   });
 
   it('reads an artist’s top songs for whoever asks', async () => {

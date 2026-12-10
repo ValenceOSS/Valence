@@ -65,6 +65,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
     album: song.album,
     coverUrl: song.coverUrl,
     previewUrl: song.previewUrl ?? null,
+    seconds: song.seconds ?? null,
     onArtist: () => {
       openByName({ kind: 'artist', artist: song.artist });
     },

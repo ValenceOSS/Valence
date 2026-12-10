@@ -1,0 +1,1 @@
+ALTER TABLE `playlist_entry` ADD `missingSeconds` int;

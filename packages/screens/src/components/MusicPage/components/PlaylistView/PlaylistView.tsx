@@ -170,6 +170,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
         album: song.album,
         coverUrl: song.coverUrl,
         previewUrl: song.previewUrl ?? null,
+        seconds: song.seconds ?? null,
         onArtist: () => {
           openByName({ kind: 'artist', artist: song.artist });
         },

@@ -266,6 +266,7 @@ describe('useCollection', () => {
               releaseId: null,
               coverUrl: null,
               previewUrl: preview,
+              seconds: 268,
             },
           },
           anEntry(3, aTrack(3)),
@@ -289,7 +290,7 @@ describe('useCollection', () => {
 
     expect(playlist?.tracks).toEqual([aTrack(1), aTrack(3)]);
     expect(playlist?.missing).toEqual([
-      { before: 1, title: 'Glue', artist: 'Bicep', seconds: null, previewUrl: preview },
+      { before: 1, title: 'Glue', artist: 'Bicep', seconds: 268, previewUrl: preview },
     ]);
     expect(mix?.missing).toEqual([
       { before: 0, title: 'Vale', artist: 'Bicep', seconds: null, previewUrl: null },

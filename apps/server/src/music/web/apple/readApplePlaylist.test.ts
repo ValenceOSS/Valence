@@ -114,7 +114,7 @@ describe('readApplePlaylist', () => {
     ]);
   });
 
-  it('reads each song’s own Apple id, in the store the playlist is from', async () => {
+  it('reads each song’s own Apple id, in the store the playlist is from, and its length', async () => {
     const web = aWeb(
       pageOf([
         {
@@ -124,6 +124,7 @@ describe('readApplePlaylist', () => {
               title: 'Man I Need',
               artistName: 'Olivia Dean',
               contentDescriptor: { kind: 'song', identifiers: { storeAdamID: '1810367521' } },
+              duration: 262_960,
             },
             { title: 'Rein Me In', artistName: 'Sam Fender & Olivia Dean' },
           ],
@@ -134,6 +135,8 @@ describe('readApplePlaylist', () => {
       ?.songs;
 
     expect(songs?.[0]?.appleSong).toEqual({ id: '1810367521', store: 'gb' });
+    expect(songs?.[0]?.seconds).toBe(263);
+    expect(songs?.[1]?.seconds).toBeUndefined();
     expect(songs?.[1]?.appleSong).toBeUndefined();
   });
 

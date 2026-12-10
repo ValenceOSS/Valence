@@ -1,10 +1,10 @@
+import type { MissingSongToKeep } from '@ValenceServer/playlists/MissingSongToKeep';
 import type {
   ImportPlaylist,
   ListenBrainzPlaylists,
   PlaylistImportResult,
 } from '@ValenceContracts/schemas/PlaylistImport';
 import type { PlaylistImportSource } from '@ValenceContracts/schemas/PlaylistImportSource';
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
 import type { PlaylistArtwork, PlaylistService } from '@ValenceServer/playlists/PlaylistService';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import type { ImportedList } from './ImportedSong';
@@ -84,12 +84,12 @@ const createPlaylistImports = ({
         artist: song.artist.trim().slice(0, LONGEST_NAME),
         album: song.album?.trim().slice(0, LONGEST_NAME) || null,
         ...(song.albumType === undefined ? {} : { albumType: song.albumType }),
+        ...(song.seconds === undefined ? {} : { seconds: song.seconds }),
       }))
       .filter((song) => song.title !== '' && song.artist !== '');
     const found = await playlists.findSongs(viewer, songs);
     const entries = songs.map(
-      (song, at): string | (PlaylistMissingSong & { albumType?: 'single' | 'ep' }) =>
-        found[at] ?? { ...song, releaseId: null },
+      (song, at): string | MissingSongToKeep => found[at] ?? { ...song, releaseId: null },
     );
 
     return {

@@ -146,7 +146,7 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
     await expect(playlists.dropMany(viewer, made?.id ?? '', ['x'])).resolves.toBeNull();
   });
 
-  it('keeps a song the library does not have in its place, and the kind of record it is on, counted apart from what has gone', async () => {
+  it('keeps a song the library does not have in its place, the kind of record it is on and its length, counted apart from what has gone', async () => {
     const { db, viewer, playlists, id } = await aPlaylist();
 
     await playlists.add(viewer, id, [
@@ -157,7 +157,14 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
         album: 'Distant',
         releaseId: '959621bf-6536-4f37-a60d-148168d98700',
       },
-      { title: 'Echo', artist: 'Low', album: 'Echo', releaseId: null, albumType: 'single' },
+      {
+        title: 'Echo',
+        artist: 'Low',
+        album: 'Echo',
+        releaseId: null,
+        albumType: 'single',
+        seconds: 215,
+      },
     ]);
     await db.delete(mediaItem).where(eq(mediaItem.id, 'film'));
 
@@ -177,6 +184,7 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
           album: null,
           releaseId: null,
           albumType: null,
+          seconds: null,
           coverUrl: '/api/music/catalogue/named-covers?title=Nowhere+Yet&artist=Low',
           previewUrl: '/api/music/catalogue/named-previews?title=Nowhere+Yet&artist=Low',
         },
@@ -189,6 +197,7 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
           album: 'Distant',
           releaseId: '959621bf-6536-4f37-a60d-148168d98700',
           albumType: null,
+          seconds: null,
           coverUrl:
             '/api/music/catalogue/release-covers/959621bf-6536-4f37-a60d-148168d98700?title=Distant&artist=Low',
           previewUrl: '/api/music/catalogue/named-previews?title=Far+Off&artist=Low&album=Distant',
@@ -202,6 +211,7 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
           album: 'Echo',
           releaseId: null,
           albumType: 'single',
+          seconds: 215,
           coverUrl: '/api/music/catalogue/named-covers?title=Echo&artist=Low&type=single',
           previewUrl: '/api/music/catalogue/named-previews?title=Echo&artist=Low&album=Echo',
         },

@@ -140,7 +140,7 @@ const useCollection = (view: ListenedView): Collection | null => {
           before: tracks.length,
           title: entry.missing.title,
           artist: entry.missing.artist,
-          seconds: null,
+          seconds: entry.missing.seconds ?? null,
           previewUrl: entry.missing.previewUrl ?? null,
         });
       }
@@ -173,7 +173,7 @@ const useCollection = (view: ListenedView): Collection | null => {
         before: song.before,
         title: song.title,
         artist: song.artist,
-        seconds: null,
+        seconds: song.seconds ?? null,
         previewUrl: song.previewUrl ?? null,
       })),
       albums: [],

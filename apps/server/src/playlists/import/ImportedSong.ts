@@ -3,6 +3,7 @@ type ImportedSong = {
   artist: string;
   album: string | null;
   albumType?: 'single' | 'ep';
+  seconds?: number;
   coverUrl?: string | null;
   appleArtists?: { name: string; id: string }[];
   appleSong?: { id: string; store: string };

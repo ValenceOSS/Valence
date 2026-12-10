@@ -3,6 +3,7 @@ import { createAnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 import { createSongPreviews } from './createSongPreviews';
+import type { SongFound } from './SongFoundSchema';
 
 const PREVIEW = (name: string) =>
   `https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview/${name}.m4a`;
@@ -17,7 +18,7 @@ const aWeb = (answer: (address: string) => JsonValue | null) => {
   return web satisfies MusicWeb;
 };
 
-const kept = () => createAnswerKeeper<string | null>(60_000);
+const kept = () => createAnswerKeeper<SongFound | null>(60_000);
 
 describe('createSongPreviews', () => {
   it('looks up every song an Apple list named in one question for each store', async () => {
@@ -104,6 +105,28 @@ describe('createSongPreviews', () => {
     await expect(previews.find(manINeed)).resolves.toBe(PREVIEW('a'));
     expect(web.json).toHaveBeenCalledTimes(1);
     expect(previews.knows(unnamed)).toBe(false);
+  });
+
+  it('holds the length of each song it found to hand, and none of a song not yet found', async () => {
+    const web = aWeb(() => ({
+      results: [
+        {
+          trackName: 'Glue',
+          artistName: 'Bicep',
+          previewUrl: PREVIEW('g'),
+          trackTimeMillis: 268_400,
+        },
+      ],
+    }));
+    const previews = createSongPreviews({ web, told: { songOf: () => null }, kept: kept() });
+    const glue = { title: 'Glue', artist: 'Bicep', album: null };
+
+    expect(previews.lengthOf(glue)).toBeNull();
+
+    await previews.find(glue);
+
+    expect(previews.lengthOf(glue)).toBe(268);
+    expect(web.json).toHaveBeenCalledTimes(1);
   });
 
   it('searches for any other song by its title and artist, preferring the record named', async () => {

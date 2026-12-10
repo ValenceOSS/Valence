@@ -1,9 +1,9 @@
+import type { MissingSongToKeep } from '@ValenceServer/playlists/MissingSongToKeep';
 import type { ImportedSong } from '@ValenceServer/playlists/import/ImportedSong';
 import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
 import type {
   CreatePlaylist,
   PlaylistDetail,
-  PlaylistMissingSong,
   PlaylistSummary,
   UpdatePlaylist,
 } from '@ValenceContracts/schemas/Playlist';
@@ -30,12 +30,12 @@ type PlaylistService = {
   replaceEntries: (
     viewer: Viewer,
     playlistId: string,
-    items: readonly (string | (PlaylistMissingSong & { albumType?: 'single' | 'ep' }))[],
+    items: readonly (string | MissingSongToKeep)[],
   ) => Promise<number | null>;
   add: (
     viewer: Viewer,
     playlistId: string,
-    items: readonly (string | (PlaylistMissingSong & { albumType?: 'single' | 'ep' }))[],
+    items: readonly (string | MissingSongToKeep)[],
   ) => Promise<number | null>;
   move: (
     viewer: Viewer,

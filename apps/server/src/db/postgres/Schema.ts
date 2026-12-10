@@ -1734,6 +1734,7 @@ const playlistEntry = pgTable(
     missingAlbum: text('missingAlbum'),
     missingReleaseId: text('missingReleaseId'),
     missingAlbumType: text('missingAlbumType'),
+    missingSeconds: integer('missingSeconds'),
     position: doublePrecision('position').notNull(),
     addedAt: timestamp('addedAt').notNull().defaultNow(),
   },

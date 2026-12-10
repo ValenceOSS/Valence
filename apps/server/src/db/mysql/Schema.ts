@@ -1725,6 +1725,7 @@ const playlistEntry = mysqlTable(
     missingAlbum: mediumtext('missingAlbum'),
     missingReleaseId: identifier('missingReleaseId'),
     missingAlbumType: mediumtext('missingAlbumType'),
+    missingSeconds: int('missingSeconds'),
     position: double('position').notNull(),
     addedAt: momentNow('addedAt').notNull(),
   },

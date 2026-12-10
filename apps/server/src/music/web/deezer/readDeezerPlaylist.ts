@@ -3,6 +3,8 @@ import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
 import type { ImportedList } from '@ValenceServer/playlists/import/ImportedSong';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 import { DeezerTrackSchema } from './DeezerTrackSchema';
+import { secondsOf } from '@ValenceServer/playlists/import/secondsOf';
+import { seconds } from '@ValenceServer/playlists/import/seconds';
 
 const LINK = /deezer\.com\/(?:[a-z]{2}\/)?playlist\/(\d+)/i;
 
@@ -49,6 +51,7 @@ const readDeezerPlaylist = async (web: MusicWeb, link: string): Promise<Imported
         title: track.data.title,
         artist: track.data.artist.name,
         album: track.data.album?.title ?? null,
+        ...seconds(secondsOf(track.data.duration)),
       },
     ];
   });

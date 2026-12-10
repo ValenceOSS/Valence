@@ -199,6 +199,16 @@ const registerMusicRoutes = (
 
     return new Response(answer.body, { status: answer.status, headers });
   };
+  /**
+   * The length of a song the library does not have, where its preview has been looked for already,
+   * for a list that did not say how long it is.
+   *
+   * @param song - The song, as its list names it.
+   * @returns Its length in seconds, or nothing where it is not known yet.
+   */
+  const lengthKnownOf = (song: { title: string; artist: string; album: string | null }) =>
+    music.previews?.lengthOf(song) ?? null;
+
   const callerOf = (viewer: Viewer, headers: Headers): string =>
     viewer.kind === 'account'
       ? viewer.accountId
@@ -508,7 +518,11 @@ const registerMusicRoutes = (
         ...rest,
         faces: faces.map((face) => ({ ...face, pictureUrl: face.pictureUrl ?? null })),
         coverUrls,
-        suggested: suggested.map((song) => ({ ...song, previewUrl: namedPreviewUrl(song) })),
+        suggested: suggested.map((song) => ({
+          ...song,
+          previewUrl: namedPreviewUrl(song),
+          seconds: lengthKnownOf(song),
+        })),
         trackCount: trackIds.length + suggested.length,
         tracks: await music.library.listTracks(viewer, trackIds),
       },
@@ -1177,7 +1191,20 @@ const registerMusicRoutes = (
 
     return found === null
       ? context.json(refuse('error.music.noSuchPlaylist'), 404)
-      : context.json(found, 200);
+      : context.json(
+          {
+            ...found,
+            entries: found.entries.map((entry) =>
+              entry.missing === null || (entry.missing.seconds ?? null) !== null
+                ? entry
+                : {
+                    ...entry,
+                    missing: { ...entry.missing, seconds: lengthKnownOf(entry.missing) },
+                  },
+            ),
+          },
+          200,
+        );
   });
 
   app.openapi(updatePlaylistRoute, async (context) => {

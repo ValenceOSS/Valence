@@ -406,6 +406,8 @@ import type { AppleAlbumDetail } from '@ValenceServer/music/web/AppleAlbumDetail
 import { AppleAlbumDetailSchema } from '@ValenceServer/music/web/AppleAlbumDetailSchema';
 import { answersUnder } from '@ValenceServer/sources/answersUnder';
 import { createSongPreviews } from '@ValenceServer/music/web/createSongPreviews';
+import { SongFoundSchema } from '@ValenceServer/music/web/SongFoundSchema';
+import type { SongFound } from '@ValenceServer/music/web/SongFoundSchema';
 import { answerInTime } from '@ValenceServer/api/answerInTime';
 import { AudibleBookSchema } from '@ValenceServer/books/discover/AudibleBookSchema';
 import { findArtistBio } from '@ValenceServer/music/web/findArtistBio';
@@ -2106,10 +2108,10 @@ const songPreviews = createSongPreviews({
   web: musicWeb.soon ?? musicWeb,
   searchWeb: musicWeb,
   told: appleTold,
-  kept: createAnswerKeeper<string | null>(SONG_PREVIEWS_KEPT_MS, {
+  kept: createAnswerKeeper<SongFound | null>(SONG_PREVIEWS_KEPT_MS, {
     stored: {
-      answers: answersUnder('song-previews', diskAnswers),
-      schema: z.string().nullable(),
+      answers: answersUnder('songs-found', diskAnswers),
+      schema: SongFoundSchema.nullable(),
       livesForMs: SONG_PREVIEWS_KEPT_MS,
     },
   }),
