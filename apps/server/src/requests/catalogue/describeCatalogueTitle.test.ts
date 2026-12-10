@@ -172,6 +172,36 @@ describe('describeCatalogueTitle', () => {
     });
   });
 
+  it('plays a preview found by name of each song on an album Apple Music does not have', async () => {
+    const asked = sources();
+
+    asked.describeAppleAlbum.mockResolvedValue(null);
+    asked.describeMusic.mockResolvedValue({
+      title: 'The Wall',
+      year: 1979,
+      aliases: [],
+      overview: null,
+      posterUrl: null,
+      runtimeMinutes: null,
+      releaseDates: { theatrical: null, digital: null, physical: null },
+      episodes: [],
+      isEnded: true,
+      artist: 'Pink Floyd',
+      albums: [{ ...ALBUM, tracks: [{ title: 'Hey You', seconds: 280 }] }],
+    });
+
+    expect((await describeCatalogueTitle(asked, 'album', ALBUM.id))?.tracks).toEqual([
+      {
+        disc: 1,
+        number: 1,
+        title: 'Hey You',
+        seconds: 280,
+        previewUrl:
+          '/api/music/catalogue/named-previews?title=Hey+You&artist=Pink+Floyd&album=The+Wall',
+      },
+    ]);
+  });
+
   it('adds what else MusicBrainz knows of an album: when it came out, its label and genres', async () => {
     const facts = {
       releasedOn: '1997-05-21',

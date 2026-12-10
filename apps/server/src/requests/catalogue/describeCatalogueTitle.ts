@@ -1,4 +1,5 @@
 import { releaseGroupCoverUrl } from '@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl';
+import { namedPreviewUrl } from '@ValenceServer/music/web/namedPreviewUrl';
 import { APPLE_ID_PREFIX } from '@ValenceServer/requests/apple/APPLE_ID_PREFIX';
 import { DEEZER_ID_PREFIX } from '@ValenceServer/requests/catalogue/DEEZER_ID_PREFIX';
 import type { AlbumFacts, CatalogueTitleDetail } from '@ValenceContracts/schemas/CatalogueTitle';
@@ -222,6 +223,14 @@ const describeCatalogueTitle = async (
                   number: at + 1,
                   title: track.title,
                   seconds: track.seconds,
+                  previewUrl:
+                    found.artist === null
+                      ? null
+                      : namedPreviewUrl({
+                          title: track.title,
+                          artist: found.artist,
+                          album: found.title,
+                        }),
                 }))
               : [],
         label: facts?.label ?? apple?.label ?? null,
