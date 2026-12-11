@@ -266,4 +266,34 @@ describe('createAudiobookDiscovery', () => {
 
     expect(shelf?.books.map((book) => book.key)).toEqual(['ol:5']);
   });
+
+  it('leaves a hidden book out of a followed author shelf filled from Open Library', async () => {
+    const found = await discover({
+      preferences: {
+        follows: [{ kind: 'author', key: 'Robin Hobb', name: 'Robin Hobb' }],
+        hidden: [{ kind: 'book', key: 'ol:5', name: 'Assassin’s Apprentice' }],
+      },
+      byAuthor: () => Promise.resolve([]),
+      openLibraryByAuthor: () =>
+        Promise.resolve([
+          {
+            openLibraryId: 5,
+            title: 'Assassin’s Apprentice',
+            author: 'Robin Hobb',
+            year: 1995,
+            coverUrl: null,
+          },
+          {
+            openLibraryId: 7,
+            title: 'Royal Assassin',
+            author: 'Robin Hobb',
+            year: 1996,
+            coverUrl: null,
+          },
+        ]),
+    });
+    const shelf = found.shelves.find((one) => one.kind === 'author' && one.about === 'Robin Hobb');
+
+    expect(shelf?.books.map((book) => book.key)).toEqual(['ol:7']);
+  });
 });

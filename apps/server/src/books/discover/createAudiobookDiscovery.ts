@@ -310,7 +310,9 @@ const createAudiobookDiscovery = async ({
 
         const fallback = (await openLibraryByAuthor(name)).filter(
           (book) =>
-            ownedId(book.title, book.author) === undefined && isSameName(book.author ?? '', name),
+            ownedId(book.title, book.author) === undefined &&
+            isSameName(book.author ?? '', name) &&
+            !hiddenBooks.has(`ol:${book.openLibraryId.toString()}`),
         );
 
         return {
