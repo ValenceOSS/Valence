@@ -45236,6 +45236,11 @@
     "context": "Text shown in the data table. {holding} is filled in by the app; {length} is filled in by the app."
   },
   {
+    "handler": "ui.filterBar.filterAndSort",
+    "text": "Filter and sort",
+    "context": "The button that gathers a list's filters and its sort into one menu where there is no room to show them in a row."
+  },
+  {
     "handler": "ui.filterMenu.clearFilters",
     "text": "Xóa bộ lọc",
     "context": "Text shown in the filter menu."

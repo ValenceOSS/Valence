@@ -11450,6 +11450,7 @@ const ENGLISH = {
   'ui.dataTable.rowsFromToOfCount': '{from}–{to} of {count}',
   'ui.dataTable.showingHoldingOfLengthScrollFor':
     'Showing {holding} of {length} · scroll to load more',
+  'ui.filterBar.filterAndSort': 'Filter and sort',
   'ui.filterMenu.clearFilters': 'Clear filters',
   'ui.freshnessNote.checkingForChanges': 'Checking for changes',
   'ui.freshnessNote.couldNotCheckForChanges': 'Couldn’t check for changes',

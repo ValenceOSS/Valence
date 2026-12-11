@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LockedLibrary } from '@ValenceScreens/components/LockedLibrary/LockedLibrary';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
 import { arrangeForBrowsing } from '@ValenceClient/library/arrangeForBrowsing';
 import { BrowseOrderSchema } from '@ValenceClient/library/BrowseOrder';
 import {
@@ -49,8 +48,6 @@ import { BookRow } from '@ValenceScreens/components/BookRow/BookRow';
 import { AppliedFilters } from '@ValenceUI/AppliedFilters';
 import { BackToTop } from '@ValenceUI/BackToTop';
 import { FilterBar } from '@ValenceUI/FilterBar';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
-import { cn } from '@ValenceUI/cn';
 import { useLibraryFilters } from '@ValenceClient/library/useLibraryFilters';
 import { say } from '@ValenceI18n/say';
 import { PageTitle } from '@ValenceScreens/components/PageTitle/PageTitle';
@@ -342,61 +339,58 @@ const BrowseArea = ({
 
         {isFilterable ? (
           <div className="flex items-center gap-3">
-            {filters.groups.length === 0 ? (
-              <span className="flex-1" />
-            ) : (
-              <FilterBar
-                label={say('screens.browseArea.filterTitle', { title: page.title.toLowerCase() })}
-                groups={filters.groups}
-                selected={filters.selected}
-                onChange={filters.change}
-                className="flex-1"
-              />
-            )}
+            <FilterBar
+              label={say('screens.browseArea.filterTitle', { title: page.title.toLowerCase() })}
+              groups={filters.groups}
+              selected={filters.selected}
+              onChange={filters.change}
+              menus={
+                isReading || items.length === 0
+                  ? []
+                  : [
+                      {
+                        label: say('screens.browseArea.orderTitle', {
+                          title: page.title.toLowerCase(),
+                        }),
+                        trigger: (
+                          <>
+                            <Icon of={SortIcon} size={16} />
+                            {nameBrowseOrder(arrangement.order)}
+                          </>
+                        ),
+                        groups: [
+                          {
+                            name: say('common.order'),
+                            options: BrowseOrderSchema.options.map((order) => ({
+                              id: order,
+                              label: nameBrowseOrder(order),
+                            })),
+                            selectedId: arrangement.order,
+                            onSelect: (id) => {
+                              const chosen = BrowseOrderSchema.safeParse(id);
 
-            {isReading || items.length === 0 ? null : (
-              <div className={cn(JOINED_LOOKS.track, 'shrink-0')}>
-                <OptionMenu
-                  label={say('screens.browseArea.orderTitle', { title: page.title.toLowerCase() })}
-                  align="end"
-                  triggerShape="segment"
-                  trigger={
-                    <>
-                      <Icon of={SortIcon} size={16} />
-                      {nameBrowseOrder(arrangement.order)}
-                    </>
-                  }
-                  groups={[
-                    {
-                      name: say('common.order'),
-                      options: BrowseOrderSchema.options.map((order) => ({
-                        id: order,
-                        label: nameBrowseOrder(order),
-                      })),
-                      selectedId: arrangement.order,
-                      onSelect: (id) => {
-                        const chosen = BrowseOrderSchema.safeParse(id);
-
-                        if (chosen.success) {
-                          arrange({ ...arrangement, order: chosen.data });
-                        }
+                              if (chosen.success) {
+                                arrange({ ...arrangement, order: chosen.data });
+                              }
+                            },
+                          },
+                          {
+                            name: say('common.show'),
+                            options: [
+                              { id: 'everything', label: say('common.everything') },
+                              { id: 'unwatched', label: say('common.onlyWhatYouHaveNotWatched') },
+                            ],
+                            selectedId: arrangement.isHidingWatched ? 'unwatched' : 'everything',
+                            onSelect: (id) => {
+                              arrange({ ...arrangement, isHidingWatched: id === 'unwatched' });
+                            },
+                          },
+                        ],
                       },
-                    },
-                    {
-                      name: say('common.show'),
-                      options: [
-                        { id: 'everything', label: say('common.everything') },
-                        { id: 'unwatched', label: say('common.onlyWhatYouHaveNotWatched') },
-                      ],
-                      selectedId: arrangement.isHidingWatched ? 'unwatched' : 'everything',
-                      onSelect: (id) => {
-                        arrange({ ...arrangement, isHidingWatched: id === 'unwatched' });
-                      },
-                    },
-                  ]}
-                />
-              </div>
-            )}
+                    ]
+              }
+              className="flex-1"
+            />
 
             {isReading || items.length === 0 ? null : (
               <GridSizeChooser

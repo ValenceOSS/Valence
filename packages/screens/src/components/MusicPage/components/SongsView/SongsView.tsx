@@ -13,12 +13,10 @@ import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { FilterBar } from '@ValenceUI/FilterBar';
 import { Icon } from '@ValenceUI/Icon';
 import { NothingHere } from '@ValenceUI/NothingHere';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
 import { Spinner } from '@ValenceUI/Spinner';
 import { SplitButton } from '@ValenceUI/SplitButton';
 import { TextField } from '@ValenceUI/TextField';
 import { cn } from '@ValenceUI/cn';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { MUSIC_SONG_SORTS } from '@ValenceContracts/constants/MUSIC_SONG_SORTS';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -156,58 +154,55 @@ const SongsView = () => {
           groups={filterGroups}
           selected={chosen}
           onChange={setChosen}
+          menus={[
+            {
+              label: say('screens.musicPage.songsView.sortTheSongs'),
+              trigger: (
+                <>
+                  <Icon of={SortIcon} size={16} />
+                  {sortNames[sort]}
+                </>
+              ),
+              groups: [
+                {
+                  name: say('common.order'),
+                  options: MUSIC_SONG_SORTS.map((one) => ({ id: one, label: sortNames[one] })),
+                  selectedId: sort,
+                  onSelect: (id) => {
+                    const picked = MUSIC_SONG_SORTS.find((one) => one === id);
+
+                    if (picked !== undefined) {
+                      setSort(picked);
+                      setOrder(
+                        picked === 'added' || picked === 'plays' || picked === 'year'
+                          ? 'desc'
+                          : 'asc',
+                      );
+                    }
+                  },
+                },
+                {
+                  name: say('screens.musicPage.songsView.direction'),
+                  options: [
+                    {
+                      id: 'asc',
+                      label: say('screens.definitionSettingsFields.describeOptionLabel.ascending'),
+                    },
+                    {
+                      id: 'desc',
+                      label: say('screens.definitionSettingsFields.describeOptionLabel.descending'),
+                    },
+                  ],
+                  selectedId: order,
+                  onSelect: (id) => {
+                    setOrder(id === 'desc' ? 'desc' : 'asc');
+                  },
+                },
+              ],
+            },
+          ]}
           className="min-w-0 flex-1"
         />
-
-        <div className={cn(JOINED_LOOKS.track, 'shrink-0')}>
-          <OptionMenu
-            label={say('screens.musicPage.songsView.sortTheSongs')}
-            align="end"
-            triggerShape="segment"
-            trigger={
-              <>
-                <Icon of={SortIcon} size={16} />
-                {sortNames[sort]}
-              </>
-            }
-            groups={[
-              {
-                name: say('common.order'),
-                options: MUSIC_SONG_SORTS.map((one) => ({ id: one, label: sortNames[one] })),
-                selectedId: sort,
-                onSelect: (id) => {
-                  const picked = MUSIC_SONG_SORTS.find((one) => one === id);
-
-                  if (picked !== undefined) {
-                    setSort(picked);
-                    setOrder(
-                      picked === 'added' || picked === 'plays' || picked === 'year'
-                        ? 'desc'
-                        : 'asc',
-                    );
-                  }
-                },
-              },
-              {
-                name: say('screens.musicPage.songsView.direction'),
-                options: [
-                  {
-                    id: 'asc',
-                    label: say('screens.definitionSettingsFields.describeOptionLabel.ascending'),
-                  },
-                  {
-                    id: 'desc',
-                    label: say('screens.definitionSettingsFields.describeOptionLabel.descending'),
-                  },
-                ],
-                selectedId: order,
-                onSelect: (id) => {
-                  setOrder(id === 'desc' ? 'desc' : 'asc');
-                },
-              },
-            ]}
-          />
-        </div>
 
         <SplitButton
           size="md"
