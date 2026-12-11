@@ -1,5 +1,3 @@
-import { ArtistTopSongsSchema } from '@ValenceContracts/schemas/ArtistTopSongs';
-import { MusicMixSchema } from '@ValenceContracts/schemas/MusicMix';
 import { aShownRequest } from '@ValenceServer/testing/aShownRequest';
 import type { MusicPreferences } from '@ValenceContracts/schemas/MusicPreferences';
 import type { MusicPreferenceStore } from '@ValenceServer/music/preferences/MusicPreferenceStore';
@@ -7,6 +5,8 @@ import sharp from 'sharp';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { OpenAPIHono } from '@hono/zod-openapi';
+import { ArtistTopSongsSchema } from '@ValenceContracts/schemas/ArtistTopSongs';
+import { MusicMixSchema } from '@ValenceContracts/schemas/MusicMix';
 import { createApp } from '@ValenceServer/App';
 import { asTheServer } from '@ValenceServer/visibility/asTheServer';
 import { registerMusicRoutes } from './registerMusicRoutes';
