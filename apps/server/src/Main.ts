@@ -70,7 +70,7 @@ import { readAppleEditorsShelves } from '@ValenceServer/music/web/apple/readAppl
 import { readDeezerEditorsShelf } from '@ValenceServer/music/web/deezer/readDeezerEditorsShelf';
 import { createEditorsShelves } from '@ValenceServer/music/editors/createEditorsShelves';
 import { createEditorsShelvesFile } from '@ValenceServer/music/editors/createEditorsShelvesFile';
-import { leadArtistOf } from '@ValenceServer/music/editors/leadArtistOf';
+import { leadArtistsOf } from '@ValenceServer/music/editors/leadArtistsOf';
 import { createFlagCovers } from '@ValenceServer/music/editors/createFlagCovers';
 import { createCityPictures } from '@ValenceServer/music/editors/createCityPictures';
 import { readLastFmSimilarArtists } from '@ValenceServer/music/web/lastFm/readLastFmSimilarArtists';
@@ -2106,6 +2106,8 @@ const chartPicture = async (chart: {
 
 const SONG_PREVIEWS_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
 
+const LEADS_TRIED = 5;
+
 const songPreviews = createSongPreviews({
   web: musicWeb.soon ?? musicWeb,
   searchWeb: musicWeb,
@@ -2277,26 +2279,28 @@ const musicServices: MusicServices = {
           ? learnCoversOf(await readApplePlaylist(musicWeb.soon ?? musicWeb, playlist.url))
           : await readDeezerPlaylist(musicWeb.soon ?? musicWeb, playlist.url);
 
-      const lead = list === null ? null : leadArtistOf(list);
+      const leads = list === null ? [] : leadArtistsOf(list, LEADS_TRIED);
 
-      if (lead === null) {
+      if (leads[0] === undefined) {
         log.warn('music', `catalogue playlists: found no main artist for "${playlist.title}"`);
 
         return null;
       }
 
-      log.info('music', `catalogue playlists: "${playlist.title}" is led by ${lead}`);
+      for (const lead of leads) {
+        if ((await cataloguePictures.artistPicture(lead, null).catch(() => null)) !== null) {
+          log.info('music', `catalogue playlists: "${playlist.title}" is led by ${lead}`);
 
-      void cataloguePictures
-        .artistPicture(lead, null)
-        .catch(() => null)
-        .then((face) => {
-          if (face === null) {
-            log.warn('music', `catalogue playlists: found no photograph of ${lead}`);
-          }
-        });
+          return lead;
+        }
+      }
 
-      return lead;
+      log.warn(
+        'music',
+        `catalogue playlists: found no photograph of any of the main artists of "${playlist.title}"`,
+      );
+
+      return leads[0];
     },
     readCover: async (playlist) => {
       if (playlist.chart !== null) {
