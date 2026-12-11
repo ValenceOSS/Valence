@@ -36,6 +36,12 @@ describe('songInRelease', () => {
     expect(holds('Music - Björk - 02. Jóga [FLAC]')).toBe(true);
   });
 
+  it('refuses another recording of the song, such as a radio edit or a live take, from its own single', () => {
+    expect(holds('Björk - Jóga (1997) - 01 - Jóga (Radio Edit) [FLAC]')).toBe(false);
+    expect(holds('Björk - Jóga [Live] [MP3 320]')).toBe(false);
+    expect(holds('Björk - Jóga (2014 Remaster) [FLAC]')).toBe(true);
+  });
+
   it('refuses another artist, or another of the artist’s songs', () => {
     expect(holds('Sigur Rós - Jóga [FLAC]')).toBe(false);
     expect(holds('Björk - Debut (1993) [FLAC]')).toBe(false);

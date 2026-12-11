@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { marksAnotherVersion } from '@ValenceCore/releases/marksAnotherVersion';
 import { splitArtists } from '@ValenceServer/music/splitArtists';
 import { webNameKey } from '@ValenceServer/music/web/webNameKey';
 import { readDeezerPreviewLink } from '@ValenceServer/music/web/deezer/readDeezerPreviewLink';
@@ -49,9 +50,6 @@ const FEATURING = /\s*[([](?:feat\.?|ft\.?|featuring|with)\s[^)\]]*[)\]]/giu;
 
 const BRACKETED = /\s*[([][^)\]]*[)\]]/gu;
 
-const ANOTHER_VERSION =
-  /\b(?:remix|mix|live|acoustic|instrumental|karaoke|sped up|slowed|demo|cover|version)\b/iu;
-
 const MOST_LENGTHS_HELD = 20_000;
 
 const titleKey = (title: string): string => webNameKey(title.replace(FEATURING, ''));
@@ -59,7 +57,7 @@ const titleKey = (title: string): string => webNameKey(title.replace(FEATURING, 
 const bareTitleKey = (title: string): string => webNameKey(title.replace(BRACKETED, ''));
 
 const isAnotherVersion = (title: string): boolean =>
-  (title.match(BRACKETED) ?? []).some((part) => ANOTHER_VERSION.test(part));
+  (title.match(BRACKETED) ?? []).some(marksAnotherVersion);
 
 const keyOf = (song: NamedSong): string => `${webNameKey(song.artist)}\n${titleKey(song.title)}`;
 

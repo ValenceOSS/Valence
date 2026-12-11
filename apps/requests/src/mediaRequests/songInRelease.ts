@@ -1,4 +1,5 @@
 import { MOST_RELEASE_NAME_CHARACTERS } from '@ValenceCore/releases/MOST_RELEASE_NAME_CHARACTERS';
+import { marksAnotherVersion } from '@ValenceCore/releases/marksAnotherVersion';
 import { albumsInRelease } from '@ValenceRequests/mediaRequests/albumsInRelease';
 import { isSameTitle } from '@ValenceRequests/mediaRequests/isSameTitle';
 import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
@@ -12,15 +13,37 @@ const BRACKETED = /\s*[([][^()[\]]*[)\]]\s*$/;
 
 /**
  * One part of a release's name, without the track number before it or the brackets after it,
- * as in `03 Jóga [FLAC]`.
+ * as in `03 Jóga [FLAC]`, but keeping brackets that mark another recording, as in `Jóga (Live)`.
  *
  * @param part - The part.
  * @returns What it names.
  */
 const bareOf = (part: string): string => {
-  const shorter = part.replace(BRACKETED, '').replace(TRACK_NUMBER, '').trim();
+  const shorter = part
+    .replace(BRACKETED, (note) => (marksAnotherVersion(note) ? note : ''))
+    .replace(TRACK_NUMBER, '')
+    .trim();
 
   return shorter === part.trim() || shorter === '' ? shorter : bareOf(shorter);
+};
+
+/**
+ * Whether a part of a release's name is the song with a note marking another recording of it, as
+ * in `Jóga (Radio Edit)`, where the song asked for is not itself named so.
+ *
+ * @param part - The part, bare of its track number and other notes.
+ * @param song - The song's title.
+ * @returns Whether it is another recording of the song.
+ */
+const isAnotherRecordingOf = (part: string, song: string): boolean => {
+  const note = BRACKETED.exec(part)?.[0];
+
+  return (
+    note !== undefined &&
+    marksAnotherVersion(note) &&
+    !isSameTitle(part, song) &&
+    isSameTitle(part.slice(0, part.length - note.length).trim(), song)
+  );
 };
 
 /**
@@ -28,7 +51,8 @@ const bareOf = (part: string): string => {
  * then the song, as its single does, or the album it is on, as the album does — named `Artist -
  * Album` as most name them, as a scene release names it, or as Soulseek names a song in a folder,
  * `Artist - Album - 03 - Song`. Where the artist is not checked, as when a release was picked by
- * hand, the song or the album alone is.
+ * hand, the song or the album alone is. A name that gives the song as another recording, such as a
+ * radio edit or a live take, never holds it.
  *
  * @param request - The song asked for, the album it is on, and who by.
  * @param items - What it waits for: the song.
@@ -49,6 +73,12 @@ const songInRelease = <Item extends Pick<RequestItemRecord, 'id' | 'title'>>(
     ...(request.song === undefined || request.song === null ? [] : [request.song.album]),
   ];
   const artists = [request.artistName ?? request.title, ...request.aliases];
+  const parts = title.split(DASHES).map(bareOf);
+
+  if (parts.some((part) => isAnotherRecordingOf(part, request.title))) {
+    return [];
+  }
+
   const asAlbum = albumsInRelease(
     request,
     named.map((one) => ({ id: one, title: one })),
@@ -60,7 +90,6 @@ const songInRelease = <Item extends Pick<RequestItemRecord, 'id' | 'title'>>(
     return [...items];
   }
 
-  const parts = title.split(DASHES).map(bareOf);
   const afterArtist = isArtistChecked
     ? parts.findIndex((part) => artists.some((artist) => isSameTitle(part, artist)))
     : -1;
