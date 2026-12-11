@@ -113,7 +113,7 @@ The pull request template checklist:
 
 ### What CI checks
 
-Lint, format, `pnpm db:check` and typecheck run on every push to a pull request, as the `Fast checks` check. The tests, the Rust checks and the native builds run on every push too, as the `Full checks` check, including on a pull request from your fork. Full checks run only the jobs your change calls for: a change to the docs alone skips the Rust checks and the native builds. Both must pass on the pull request's last commit before it can merge. The full picture is in [Local setup](/develop/local-setup#hooks-and-ci).
+Lint, format, `pnpm db:check` and typecheck run on every push to a pull request, as the `Fast checks` check. The tests, the Rust checks and the native builds run on every push too, as the `Full checks` check, including on a pull request from your fork. Full checks run only the jobs your change calls for: a change to this documentation site alone skips the Rust checks and the native builds. Both must pass on the pull request's last commit before it can merge. The full picture is in [Local setup](/develop/local-setup#hooks-and-ci).
 
 A failure in a test you did not touch, that differs on each run, is usually load on a shared runner rather than a regression. Say so on the pull request and re-run the job. Do not change unrelated tests to get past it.
 
