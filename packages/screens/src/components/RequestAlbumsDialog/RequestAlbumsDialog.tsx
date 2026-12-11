@@ -258,8 +258,8 @@ const RequestAlbumsDialog = ({
           note={
             songsDone === null
               ? null
-              : say('common.requestedSongsDoneOfTotal', {
-                  done: songsDone,
+              : say('common.requestingSongCurrentOfTotal', {
+                  current: Math.min(songsDone + 1, songsTicked.length),
                   total: songsTicked.length,
                 })
           }

@@ -8072,14 +8072,14 @@
     "context": "The label of a glass circle, used in several places, among them the library of the phone app and the search of the phone app."
   },
   {
-    "handler": "common.requestedSongsDoneOfTotal",
-    "text": "Requested {done} of {total}…",
-    "context": "A note in the window for requesting missing songs, on the web, while the songs are requested one after another. {done} is how many have been requested so far, starting at 0, and {total} how many there are."
-  },
-  {
     "handler": "common.requestHere",
     "text": "اطلب هنا",
     "context": "Button asking for a copy of a title on this server, though a linked server already has it."
+  },
+  {
+    "handler": "common.requestingSongCurrentOfTotal",
+    "text": "Requesting song {current} of {total}…",
+    "context": "A note in the window for requesting missing songs, on the web, while the songs are requested one after another. {current} is which of them is being requested now, starting at 1, whether or not the ones before it could be requested, and {total} how many there are."
   },
   {
     "handler": "common.requestItsAlbum",

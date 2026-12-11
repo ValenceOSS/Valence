@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -149,18 +149,34 @@ describe('RequestAlbumsDialog', () => {
   it('holds the choice and the albums still while the songs are being asked for', async () => {
     let finish: (outcome: { asked: number; refused: number; notAlone: [] }) => void = () => {};
 
+    let progress: (done: number) => void = () => {};
+
     maySongs.is = true;
-    askForEverySong.mockReturnValue(
-      new Promise((resolve) => {
-        finish = resolve;
-      }),
+    askForEverySong.mockImplementation(
+      (_songs: readonly object[], onProgress: (done: number) => void) =>
+        new Promise((resolve) => {
+          progress = onProgress;
+          finish = resolve;
+        }),
     );
     show([ALBUM]);
 
     await userEvent.click(screen.getByRole('button', { name: /Request 3 songs$/u }));
 
     expect(screen.getByRole('button', { name: 'Whole albums' })).toBeDisabled();
-    expect(screen.getByText('Requested 0 of 3…')).toBeInTheDocument();
+    expect(screen.getByText('Requesting song 1 of 3…')).toBeInTheDocument();
+
+    act(() => {
+      progress(1);
+    });
+
+    expect(screen.getByText('Requesting song 2 of 3…')).toBeInTheDocument();
+
+    act(() => {
+      progress(3);
+    });
+
+    expect(screen.getByText('Requesting song 3 of 3…')).toBeInTheDocument();
 
     finish({ asked: 3, refused: 0, notAlone: [] });
 
