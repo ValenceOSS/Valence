@@ -1,4 +1,5 @@
 import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
+import type { MissingSongToAsk } from '@ValenceScreens/components/RequestAlbumsDialog/components/MissingSongList/MissingSongList.types';
 
 type MixAlbum = {
   key: string;
@@ -11,6 +12,7 @@ type MixAlbum = {
 
 type MixAlbumsDialogProps = {
   albums: readonly MixAlbum[];
+  songs?: readonly MissingSongToAsk[];
   isOpen: boolean;
   onClose: () => void;
 };

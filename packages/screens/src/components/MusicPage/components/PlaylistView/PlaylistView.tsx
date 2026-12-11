@@ -619,6 +619,22 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
       {mayRequestMusic ? (
         <RequestMissingSongsDialog
           playlistId={playlist.id}
+          songs={entries.flatMap((entry) =>
+            entry.missing === null
+              ? []
+              : [
+                  {
+                    key: entry.id,
+                    song: {
+                      title: entry.missing.title,
+                      artist: entry.missing.artist,
+                      album: entry.missing.album,
+                      releaseId: entry.missing.releaseId,
+                    },
+                    coverUrl: entry.missing.coverUrl,
+                  },
+                ],
+          )}
           isOpen={isAskingForMissing || isRequestingMissing}
           onClose={() => {
             setIsAskingForMissing(false);

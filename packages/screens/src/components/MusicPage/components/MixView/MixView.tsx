@@ -244,6 +244,11 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
 
       <MixAlbumsDialog
         albums={albums}
+        songs={(mix?.suggested ?? []).map((song, at) => ({
+          key: missing[at]?.key ?? song.title,
+          song: { title: song.title, artist: song.artist, album: song.album, releaseId: null },
+          coverUrl: song.coverUrl,
+        }))}
         isOpen={isChoosingAlbum}
         onClose={() => {
           setIsChoosingAlbum(false);

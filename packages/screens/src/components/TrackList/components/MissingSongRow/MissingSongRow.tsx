@@ -23,8 +23,9 @@ import { say } from '@ValenceI18n/say';
  * A song a playlist holds that the library does not have yet, drawn in its place among the songs
  * it does — numbered with them, muted, its album's cover faded, as a missing
  * episode is drawn among a programme's. Where there is a preview of it, a play mark over its cover,
- * or its number where the list shows no covers, plays it. Its Request button finds the album it is
- * on to request, where that may be done, and its menu links it to the library's own copy or takes
+ * or its number where the list shows no covers, plays it. Its Request button asks for the song, or
+ * finds the album it is on where the server cannot fetch a song on its own, where that may be done,
+ * and its menu links it to the library's own copy or takes
  * it out of a playlist of yours.
  *
  * @param number - Where it sits in the list.
@@ -37,7 +38,8 @@ import { say } from '@ValenceI18n/say';
  * @param showsAlbum - Whether the list names each song's album.
  * @param showsArtwork - Whether the list draws each song's cover.
  * @param columns - The columns its list lays every row out in, so it lines up with them.
- * @param onChoose - Finds its album to request, where somebody may.
+ * @param asksForTheSong - Whether its Request button asks for the song itself, not its album.
+ * @param onChoose - Requests it, or its album, where somebody may.
  * @param onRemove - Takes it out, where this is a playlist of yours.
  * @param onFind - Looks for it in the library to link by hand, where this is a playlist of yours.
  * @param onBlock - Never suggests its artist again, where it was suggested.
@@ -55,6 +57,7 @@ const MissingSongRow = ({
   showsAlbum,
   showsArtwork,
   columns,
+  asksForTheSong = false,
   onChoose,
   onRemove,
   onFind,
@@ -146,7 +149,11 @@ const MissingSongRow = ({
             variant="soft"
             size="sm"
             isPill
-            label={say('common.requestTheAlbumTitleIsOn', { title })}
+            label={
+              asksForTheSong
+                ? say('common.requestTitle', { title })
+                : say('common.requestTheAlbumTitleIsOn', { title })
+            }
             hasTooltip={false}
             onClick={onChoose}
           >

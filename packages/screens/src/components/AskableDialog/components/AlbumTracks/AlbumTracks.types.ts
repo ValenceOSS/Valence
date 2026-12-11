@@ -5,6 +5,7 @@ type AlbumTracksProps = {
   label: string | null;
   artist: string;
   onArtist?: (() => void) | undefined;
+  onRequest?: ((track: CatalogueTrack) => void) | undefined;
 };
 
 export type { AlbumTracksProps };

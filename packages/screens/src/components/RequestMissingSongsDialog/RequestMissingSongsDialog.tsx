@@ -10,14 +10,17 @@ import { say } from '@ValenceI18n/say';
  * way of any that cannot — in the library already, requested already, or not found. The server
  * goes on looking if the dialog is closed, so nobody need wait on it, and nothing can be requested
  * until every album has been looked for. Switch off any not wanted; requesting asks for every album
- * switched on, at the server's quality for music, by the same rules as asking for one.
+ * switched on, at the server's quality for music, by the same rules as asking for one. Where the
+ * server can fetch a song on its own, the songs themselves are offered first.
  *
  * @param playlistId - The playlist.
+ * @param songs - Its missing songs, to ask for one by one where the server can.
  * @param isOpen - Whether it is showing.
  * @param onClose - Told it was dismissed, or the albums requested.
  */
 const RequestMissingSongsDialog = ({
   playlistId,
+  songs,
   isOpen,
   onClose,
 }: RequestMissingSongsDialogProps) => {
@@ -28,6 +31,7 @@ const RequestMissingSongsDialog = ({
       title={say('common.requestMissingSongs')}
       detail={say('common.requestsTheAlbumsTheMissingSongsAreOn')}
       albums={matching.data?.albums}
+      {...(songs === undefined ? {} : { songs })}
       isMatching={matching.data?.isMatching !== false}
       failure={
         matching.isError

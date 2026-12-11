@@ -1,3 +1,4 @@
+import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { TRACK_HEADING } from '@ValenceScreens/components/TrackList/TRACK_HEADING';
 import { SONG_SEPARATOR } from '@ValenceScreens/components/TrackList/SONG_SEPARATOR';
@@ -89,6 +90,7 @@ const TrackList = ({
   const favourites = useFavourites(useWatchingProfile());
   const playingId = state.current?.id ?? null;
   const { containerRef, rect, follow, clear } = useSlidingHighlight();
+  const maySongs = useMayRequestSongs();
   const [order, setOrder] = useState<number[]>(() => tracks.map((_, index) => index));
   const draggedRef = useRef<number | null>(null);
 
@@ -143,6 +145,7 @@ const TrackList = ({
       showsAlbum={showsAlbum}
       showsArtwork={showsArtwork}
       columns={columns}
+      asksForTheSong={maySongs}
       onChoose={song.onChoose}
       onRemove={song.onRemove}
       onFind={song.onFind}

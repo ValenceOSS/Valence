@@ -2060,6 +2060,11 @@
     "context": "Shown in the requests (from `describeRequestProgress`). {artistName} is filled in by the app."
   },
   {
+    "handler": "client.requests.describeRequestProgress.byArtistNameFromAlbum",
+    "text": "By {artistName}, from {album}",
+    "context": "Under a request for one song on its own, in the list of requests. {artistName} is who it is by and {album} the album it is from."
+  },
+  {
     "handler": "client.requests.describeRequestProgress.episodesHere.one",
     "text": "{here} of {count} episode in the library",
     "context": "How much of a series request is in the library. {here} is how many episodes are; {count} is how many were found to fetch."
@@ -2743,6 +2748,11 @@
     "handler": "common.askingEveryIndexer",
     "text": "Searching all indexers",
     "context": "The label of a spinner, used in the release search panel in the admin area and in the request releases tab in the request detail dialog."
+  },
+  {
+    "handler": "common.askingForSongsDoneOfTotal",
+    "text": "Asking for {done} of {total}…",
+    "context": "A note in the window for requesting missing songs, on the web and the phone, while the songs are asked for one after another. {done} is how many have been asked for so far and {total} how many there are."
   },
   {
     "handler": "common.askingTheCatalogue",
@@ -3586,6 +3596,16 @@
     "context": "The button that requests the albums ticked in the window for requesting a playlist's missing songs, on the web and the phone. {count} is how many are ticked."
   },
   {
+    "handler": "common.count.requestSongs.one",
+    "text": "Request {count} song",
+    "context": "The button that requests the songs ticked in the window for requesting a playlist's or a mix's missing songs, each song on its own, on the web and the phone. {count} is how many are ticked."
+  },
+  {
+    "handler": "common.count.requestSongs.other",
+    "text": "Request {count} songs",
+    "context": "The button that requests the songs ticked in the window for requesting a playlist's or a mix's missing songs, each song on its own, on the web and the phone. {count} is how many are ticked."
+  },
+  {
     "handler": "common.count.results.one",
     "text": "{count} result",
     "context": "How many results a search found."
@@ -3666,6 +3686,26 @@
     "context": "How many songs, such as in a notification about what arrived in the library. {count} is the number."
   },
   {
+    "handler": "common.count.songsCouldNotBeRequested.one",
+    "text": "{count} song couldn’t be requested",
+    "context": "A notice after a playlist's or a mix's missing songs were requested one by one, on the web and the phone, when the server refused some. {count} is how many."
+  },
+  {
+    "handler": "common.count.songsCouldNotBeRequested.other",
+    "text": "{count} songs couldn’t be requested",
+    "context": "A notice after a playlist's or a mix's missing songs were requested one by one, on the web and the phone, when the server refused some. {count} is how many."
+  },
+  {
+    "handler": "common.count.songsNotFoundOnTheirOwn.one",
+    "text": "{count} song can’t be found on its own. Request its album instead.",
+    "context": "Shown above the albums in the window for requesting missing songs, on the web and the phone, after some songs could not be found on their own on MusicBrainz. {count} is how many."
+  },
+  {
+    "handler": "common.count.songsNotFoundOnTheirOwn.other",
+    "text": "{count} songs can’t be found on their own. Request their albums instead.",
+    "context": "Shown above the albums in the window for requesting missing songs, on the web and the phone, after some songs could not be found on their own on MusicBrainz. {count} is how many."
+  },
+  {
     "handler": "common.count.songsNotInYourLibrary.one",
     "text": "{count} song not in your library",
     "context": "Among the details at the top of a playlist, on the web and the phone: how many of its songs the library does not have yet. {count} is how many."
@@ -3674,6 +3714,16 @@
     "handler": "common.count.songsNotInYourLibrary.other",
     "text": "{count} songs not in your library",
     "context": "Among the details at the top of a playlist, on the web and the phone: how many of its songs the library does not have yet. {count} is how many."
+  },
+  {
+    "handler": "common.count.songsRequested.one",
+    "text": "{count} song requested",
+    "context": "A notice after a playlist's or a mix's missing songs were requested one by one, on the web and the phone. {count} is how many songs were requested."
+  },
+  {
+    "handler": "common.count.songsRequested.other",
+    "text": "{count} songs requested",
+    "context": "A notice after a playlist's or a mix's missing songs were requested one by one, on the web and the phone. {count} is how many songs were requested."
   },
   {
     "handler": "common.count.stars.one",
@@ -6706,14 +6756,34 @@
     "context": "The label, used in several places, among them the requests page of the television app and the admin (from `groupPermissions`)."
   },
   {
+    "handler": "common.requestsEachMissingSongOnItsOwn",
+    "text": "Requests each song that isn’t in your library on its own, filed with its album. Untick any you don’t want.",
+    "context": "The explanation in the window for requesting a playlist's or a mix's missing songs, on the web and the phone, when songs are requested one by one rather than their whole albums."
+  },
+  {
     "handler": "common.requestsTheAlbumsTheMissingSongsAreOn",
     "text": "Requests the albums that the songs not in your library are on. Untick any you don’t want.",
     "context": "Under the title of the window for requesting a playlist's missing songs, on the web and the phone."
   },
   {
+    "handler": "common.requestsTitleOnItsOwn",
+    "text": "Requests just “{title}”, filed with its album.",
+    "context": "The explanation in the window for requesting one song on its own, on the web and the phone, when the playlist doesn't say which album it is on. {title} is the song."
+  },
+  {
+    "handler": "common.requestsTitleOnItsOwnFiledWithAlbum",
+    "text": "Requests just “{title}”, filed with the rest of {album}.",
+    "context": "The explanation in the window for requesting one song on its own, on the web and the phone. {title} is the song and {album} the album it is on."
+  },
+  {
     "handler": "common.requestTheAlbumTitleIsOn",
     "text": "Request the album {title} is on",
     "context": "The label of a song in a playlist that the library does not have yet, on the web and the phone, which opens a way to request its album. {title} is the song."
+  },
+  {
+    "handler": "common.requestThisSong",
+    "text": "Request this song",
+    "context": "The title of the window, and the button in it, for requesting one song that isn't in the library on its own, on the web and the phone."
   },
   {
     "handler": "common.requestTitle",
@@ -7219,6 +7289,11 @@
     "handler": "common.songsAndMinutes",
     "text": "{songs}, {minutes} min",
     "context": "How long a collection of songs lasts, under an hour. {songs} is how many songs, such as 12 songs; {minutes} is a number of minutes."
+  },
+  {
+    "handler": "common.songsOrWholeAlbums",
+    "text": "Request songs or whole albums",
+    "context": "The accessible name of the choice, in the windows for requesting missing songs on the web and the phone, between requesting each song on its own and requesting the albums they are on."
   },
   {
     "handler": "common.source",
@@ -7756,6 +7831,11 @@
     "context": "Shown in the job history (from `describeRunSubject`)."
   },
   {
+    "handler": "common.thisSong",
+    "text": "This song",
+    "context": "One side of the choice, in the window for requesting a song not in the library, on the web and the phone: request just this song, filed with its album. The other side is the whole album."
+  },
+  {
     "handler": "common.thoseChangesWereNotSaved",
     "text": "Couldn’t save your changes.",
     "context": "Shown, used in the profile in the account of the phone app and in the account dialog."
@@ -7801,6 +7881,11 @@
     "context": "Shown, used in several places, among them the stream stats in the player of the television app and the encoding panel in the admin area."
   },
   {
+    "handler": "common.titleByArtistIsMissing",
+    "text": "{title} by {artist} isn’t in your library.",
+    "context": "The line under the title of the window for requesting a song that isn't in the library on its own, on the web and the phone. {title} is the song and {artist} who it is by."
+  },
+  {
     "handler": "common.titleByArtistIsNotInYourLibrary",
     "text": "{title} by {artist} isn’t in your library. Choose the album it’s on to request it.",
     "context": "The text above the albums found for a missing song, on the web and the phone. {title} is the song and {artist} who it is by."
@@ -7819,6 +7904,11 @@
     "handler": "common.titleIsRequested",
     "text": "{title} requested",
     "context": "A message in an alert in the artist story in the artist of the phone app. {title} is filled in by the app. Also said by the phone once a missing song's album is requested from a playlist."
+  },
+  {
+    "handler": "common.titleRequested",
+    "text": "“{title}” requested",
+    "context": "A notice after one song was requested on its own, on the web and the phone. {title} is the song."
   },
   {
     "handler": "common.titleTheTrailer",
@@ -8294,6 +8384,11 @@
     "handler": "common.whoIsWatching",
     "text": "Who’s watching?",
     "context": "Text shown, used in several places, among them the way in of the phone app and the who is watching of the television app."
+  },
+  {
+    "handler": "common.wholeAlbum",
+    "text": "Whole album",
+    "context": "One side of the choice, in the window for requesting a song not in the library, on the web and the phone: request the whole album the song is on. The other side is just this song."
   },
   {
     "handler": "common.wholeLibraries",
@@ -20918,7 +21013,7 @@
   {
     "handler": "screens.adminArea.giveUpRulesList.whatSaved",
     "text": "{what} saved.",
-    "context": "A short message once a rule for giving up on downloads is saved. {what} is the rule's name."
+    "context": "A short message once a setting in the admin area's downloads rules is saved, such as a rule for giving up on downloads or the order music sources are searched in. {what} is the setting's name."
   },
   {
     "handler": "screens.adminArea.graphics",
@@ -32488,12 +32583,52 @@
   {
     "handler": "screens.downloadsPanel.giveUpRulesList.whatCouldNotBeSaved",
     "text": "Couldn’t save {what}.",
-    "context": "Shown in the give up rules list in the downloads panel. {what} is filled in by the app."
+    "context": "Shown when a setting in the admin area's downloads rules, such as a rule for giving up on downloads or the order music sources are searched in, could not be saved. {what} is the setting's name."
   },
   {
     "handler": "screens.downloadsPanel.giveUpRulesList.whenDownloadsAreGivenUpOnCouldNotBeRead",
     "text": "Couldn’t load the download failure rules.",
     "context": "Shown where when downloads are given up on could not be read from the server, followed by a sentence about why and a button to try again."
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.albumOrder",
+    "text": "Order for albums",
+    "context": "Said once the order the kinds of source are searched in for an album is saved, or its setting changed, on the rules tab of the admin area's downloads page: 'Order for albums saved.'"
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.aSongIsSearchedForInTurn",
+    "text": "A song asked for on its own is searched for in each kind of source in turn, from the top, until one has it. Drag to change the order.",
+    "context": "The explanation under the music sources heading on the rules tab of the admin area's downloads page."
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.musicSources",
+    "text": "Music sources",
+    "context": "The heading, on the rules tab of the admin area's downloads page, over the order the kinds of source (Soulseek, torrent, usenet) are searched in for music."
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.offEverySourceIsSearchedAtOnce",
+    "text": "Off, every kind of source is searched at once and the best release wins, wherever it came from.",
+    "context": "The description of the setting for searching albums in order, on the rules tab of the admin area's downloads page."
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.readingTheMusicSources",
+    "text": "Reading the music sources…",
+    "context": "Shown while the order the kinds of source are searched in for music is read, on the rules tab of the admin area's downloads page."
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.searchAlbumsInOrder",
+    "text": "Search albums in order",
+    "context": "A setting on the rules tab of the admin area's downloads page. On, albums are searched for in the kinds of source one after another in an order set beneath; off, every kind is searched at once."
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.songOrder",
+    "text": "Order for songs",
+    "context": "Said once the order the kinds of source are searched in for a song asked for on its own is saved, on the rules tab of the admin area's downloads page: 'Order for songs saved.'"
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.theMusicSourcesCouldNotBeRead",
+    "text": "The music sources couldn’t be read.",
+    "context": "Shown when the order the kinds of source are searched in for music could not be read, on the rules tab of the admin area's downloads page."
   },
   {
     "handler": "screens.editorsShelves.popularPlaylists",

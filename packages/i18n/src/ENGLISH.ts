@@ -557,6 +557,7 @@ const ENGLISH = {
   'client.requests.describeRequestProgress.albumsHere.other':
     '{here} of {count} albums in the library',
   'client.requests.describeRequestProgress.byArtistName': 'By {artistName}',
+  'client.requests.describeRequestProgress.byArtistNameFromAlbum': 'By {artistName}, from {album}',
   'client.requests.describeRequestProgress.episodesHere.one':
     '{here} of {count} episode in the library',
   'client.requests.describeRequestProgress.episodesHere.other':
@@ -708,6 +709,7 @@ const ENGLISH = {
   'common.askedFromAddress': 'Asked from {address}',
   'common.askIfYouAreStillWatching': 'Ask if you’re still watching',
   'common.askingEveryIndexer': 'Searching all indexers',
+  'common.askingForSongsDoneOfTotal': 'Asking for {done} of {total}…',
   'common.askingTheCatalogue': 'Searching the catalogue',
   'common.askName': 'Ask {name}',
   'common.askTheServerAdminToAdd': 'Ask the server admin to add one.',
@@ -880,6 +882,8 @@ const ENGLISH = {
   'common.count.removed.other': '{count} removed',
   'common.count.requestAlbums.one': 'Request {count} album',
   'common.count.requestAlbums.other': 'Request {count} albums',
+  'common.count.requestSongs.one': 'Request {count} song',
+  'common.count.requestSongs.other': 'Request {count} songs',
   'common.count.results.one': '{count} result',
   'common.count.results.other': '{count} results',
   'common.count.returnedFiles.one': '{count} back',
@@ -896,8 +900,16 @@ const ENGLISH = {
   'common.count.shows.other': '{count} shows',
   'common.count.songs.one': '{count} song',
   'common.count.songs.other': '{count} songs',
+  'common.count.songsCouldNotBeRequested.one': '{count} song couldn’t be requested',
+  'common.count.songsCouldNotBeRequested.other': '{count} songs couldn’t be requested',
+  'common.count.songsNotFoundOnTheirOwn.one':
+    '{count} song can’t be found on its own. Request its album instead.',
+  'common.count.songsNotFoundOnTheirOwn.other':
+    '{count} songs can’t be found on their own. Request their albums instead.',
   'common.count.songsNotInYourLibrary.one': '{count} song not in your library',
   'common.count.songsNotInYourLibrary.other': '{count} songs not in your library',
+  'common.count.songsRequested.one': '{count} song requested',
+  'common.count.songsRequested.other': '{count} songs requested',
   'common.count.stars.one': '{count} star',
   'common.count.stars.other': '{count} stars',
   'common.count.stillLookingForAlbums.one':
@@ -1540,9 +1552,15 @@ const ENGLISH = {
   'common.requestMissingSongs': 'Request missing songs',
   'common.requestMore': 'Request more…',
   'common.requests': 'Requests',
+  'common.requestsEachMissingSongOnItsOwn':
+    'Requests each song that isn’t in your library on its own, filed with its album. Untick any you don’t want.',
   'common.requestsTheAlbumsTheMissingSongsAreOn':
     'Requests the albums that the songs not in your library are on. Untick any you don’t want.',
+  'common.requestsTitleOnItsOwn': 'Requests just “{title}”, filed with its album.',
+  'common.requestsTitleOnItsOwnFiledWithAlbum':
+    'Requests just “{title}”, filed with the rest of {album}.',
   'common.requestTheAlbumTitleIsOn': 'Request the album {title} is on',
+  'common.requestThisSong': 'Request this song',
   'common.requestTitle': 'Request {title}',
   'common.resetAndRebuild': 'Reset and rebuild',
   'common.resetPosition': 'Reset position',
@@ -1645,6 +1663,7 @@ const ENGLISH = {
   'common.sonarr': 'Sonarr',
   'common.songs2': 'Songs',
   'common.songsAndMinutes': '{songs}, {minutes} min',
+  'common.songsOrWholeAlbums': 'Request songs or whole albums',
   'common.source': 'Source',
   'common.sources': 'Sources',
   'common.specials': 'Specials',
@@ -1761,6 +1780,7 @@ const ENGLISH = {
   'common.thisItem': 'This item',
   'common.thisLinkNoLongerWorks': 'This link no longer works.',
   'common.thisServer': 'This server',
+  'common.thisSong': 'This song',
   'common.thoseChangesWereNotSaved': 'Couldn’t save your changes.',
   'common.thoseCouldNotBeRead': 'Couldn’t load these.',
   'common.threeDays': 'Three days',
@@ -1770,11 +1790,13 @@ const ENGLISH = {
   'common.timeLeft': 'Time left',
   'common.timeline': 'Timeline',
   'common.title': 'Title',
+  'common.titleByArtistIsMissing': '{title} by {artist} isn’t in your library.',
   'common.titleByArtistIsNotInYourLibrary':
     '{title} by {artist} isn’t in your library. Choose the album it’s on to request it.',
   'common.titleCountEpisodes.one': '{title} — {count} episode',
   'common.titleCountEpisodes.other': '{title} — {count} episodes',
   'common.titleIsRequested': '{title} requested',
+  'common.titleRequested': '“{title}” requested',
   'common.titleTheTrailer': '{title} trailer',
   'common.titleYear': '{title} ({year})',
   'common.today': 'Today',
@@ -1873,6 +1895,7 @@ const ENGLISH = {
   'common.whoeverRunsThisServerHasTurned':
     'Whoever runs this server has turned this app off. Valence still works in a web browser.',
   'common.whoIsWatching': 'Who’s watching?',
+  'common.wholeAlbum': 'Whole album',
   'common.wholeLibraries': 'Whole libraries',
   'common.wholeSeries': 'Whole series',
   'common.whoMayWatchThis': 'Who can watch this',
@@ -8248,6 +8271,17 @@ const ENGLISH = {
   'screens.downloadsPanel.giveUpRulesList.whatCouldNotBeSaved': 'Couldn’t save {what}.',
   'screens.downloadsPanel.giveUpRulesList.whenDownloadsAreGivenUpOnCouldNotBeRead':
     'Couldn’t load the download failure rules.',
+  'screens.downloadsPanel.musicSourcesList.albumOrder': 'Order for albums',
+  'screens.downloadsPanel.musicSourcesList.aSongIsSearchedForInTurn':
+    'A song asked for on its own is searched for in each kind of source in turn, from the top, until one has it. Drag to change the order.',
+  'screens.downloadsPanel.musicSourcesList.musicSources': 'Music sources',
+  'screens.downloadsPanel.musicSourcesList.offEverySourceIsSearchedAtOnce':
+    'Off, every kind of source is searched at once and the best release wins, wherever it came from.',
+  'screens.downloadsPanel.musicSourcesList.readingTheMusicSources': 'Reading the music sources…',
+  'screens.downloadsPanel.musicSourcesList.searchAlbumsInOrder': 'Search albums in order',
+  'screens.downloadsPanel.musicSourcesList.songOrder': 'Order for songs',
+  'screens.downloadsPanel.musicSourcesList.theMusicSourcesCouldNotBeRead':
+    'The music sources couldn’t be read.',
   'screens.editorsShelves.popularPlaylists': 'Popular playlists',
   'screens.encodingPanel.describeSaving.costsAboutValue': 'Costs about {value}',
   'screens.encodingPanel.describeSaving.costsAboutValueAndBuys':

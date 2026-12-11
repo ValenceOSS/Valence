@@ -56,6 +56,22 @@ describe('describeRequestProgress', () => {
     expect(describeRequestProgress(aMediaRequest({ kind: 'album' }))).toBeNull();
   });
 
+  it('says who a song is by and what it is from', () => {
+    const song = aMediaRequest({
+      kind: 'song',
+      artistName: 'Björk',
+      song: {
+        recordingId: '1c3b8e0f-5a5d-4c1e-9d6a-2b7f0e3a4c51',
+        albumMusicBrainzId: '6ba7b810-9dad-11d1-80b4-00c04fd430c8',
+        album: 'Homogenic',
+        place: 2,
+      },
+    });
+
+    expect(describeRequestProgress(song)).toBe('By Björk, from Homogenic');
+    expect(describeRequestProgress({ ...song, song: null })).toBe('By Björk');
+  });
+
   it('says nothing of a film', () => {
     expect(describeRequestProgress(aMediaRequest())).toBeNull();
   });
