@@ -857,7 +857,8 @@ const registerMusicRoutes = (
         ? context.body(null, 204, ONLY_WHETHER_READY)
         : context.body(picture.body, 200, {
             'content-type': picture.contentType,
-            'cache-control': 'private, max-age=604800',
+            'cache-control':
+              picture.isStandIn === true ? 'private, max-age=60' : 'private, max-age=604800',
             vary: 'prefer',
           });
   });

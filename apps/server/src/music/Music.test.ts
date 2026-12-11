@@ -184,7 +184,7 @@ const fakeMusic = () => {
     },
     pictures: {
       cover: vi.fn<CataloguePictures['cover']>(() => Promise.resolve(null)),
-      artistPicture: vi.fn(() => Promise.resolve(null)),
+      artistPicture: vi.fn<CataloguePictures['artistPicture']>(() => Promise.resolve(null)),
       namedCover: vi.fn(() => Promise.resolve(null)),
       learnNamedCover: vi.fn(() => Promise.resolve()),
       findReleaseCovers: vi.fn(() => Promise.resolve()),
@@ -968,6 +968,29 @@ describe('the music routes', () => {
     await app.request(`${BASE}/api/music/catalogue/artists/picture?name=Someone&apple=12345`);
 
     expect(music.pictures.artistPicture).toHaveBeenCalledWith('Someone', null);
+  });
+
+  it('lets a browser keep a face that only stands in for a minute, and a settled one for a week', async () => {
+    const app = new OpenAPIHono();
+    const music = fakeMusic();
+    const face = { body: new Uint8Array([1]).buffer, contentType: 'image/jpeg' };
+
+    music.pictures.knowsArtistPicture.mockResolvedValue(true);
+    music.pictures.artistPicture
+      .mockResolvedValueOnce({ ...face, isStandIn: true })
+      .mockResolvedValueOnce(face);
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music,
+      requires: () => Promise.resolve(true),
+    });
+
+    const address = `${BASE}/api/music/catalogue/artists/picture?name=Someone`;
+
+    expect((await app.request(address)).headers.get('cache-control')).toBe('private, max-age=60');
+    expect((await app.request(address)).headers.get('cache-control')).toBe(
+      'private, max-age=604800',
+    );
   });
 
   it('says a cover is ready without sending it to a caller that fetches it itself', async () => {

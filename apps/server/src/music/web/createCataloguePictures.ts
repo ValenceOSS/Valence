@@ -19,6 +19,7 @@ const NOTHING_LASTS_MS = 7 * 24 * 60 * 60 * 1000;
 type CataloguePicture = {
   body: ArrayBuffer;
   contentType: string;
+  isStandIn?: boolean;
 };
 
 type CataloguePicturesOptions = {
@@ -55,7 +56,9 @@ type CataloguePictures = {
  * that names the exact release it is on, whose cover is that release's own on the archive first,
  * which is exact and asks Apple nothing, and Apple's only where the archive has none; an
  * artist's face from their public Apple Music page, or Deezer, or else the cover of their newest
- * record. None of them needs a key. Where each picture came from is remembered beside it, and so is
+ * record. None of them needs a key. An artist's face is Apple's wherever Apple has one: while Apple
+ * is still being asked, Deezer's stands in, marked as standing in so it is not kept for long, and
+ * it is forgotten as soon as Apple's is found; where Apple has none, Deezer's is the face. Where each picture came from is remembered beside it, and so is
  * finding nothing, for a week, so a search that turns up the same records again asks nobody.
  * Nothing found because a site was failing is not remembered, so the next search asks again.
  * Asking twice at once for a picture not yet found finds it once, and the second asking brings
@@ -197,6 +200,13 @@ const createCataloguePictures = ({
     return looking;
   };
 
+  const forget = (key: string): Promise<void> => rm(fileFor(key), { force: true });
+
+  const faceKeysOf = (name: string) => ({
+    apple: `apple-face:${nameKey(name)}`,
+    deezer: `deezer-face:${nameKey(name)}`,
+  });
+
   const readable = async (address: string | null): Promise<string | null> =>
     address !== null && (await readImage(address)) !== null ? address : null;
 
@@ -336,11 +346,15 @@ const createCataloguePictures = ({
       );
     },
     knowsArtistPicture: async (name, coverOf) => {
-      const face = await remembered(`apple-first-face:${nameKey(name)}`);
+      const keys = faceKeysOf(name);
+      const [apple, deezer] = await Promise.all([remembered(keys.apple), remembered(keys.deezer)]);
 
       return (
-        face !== undefined &&
-        (face !== null || coverOf === null || (await knowsCover(coverOf, null)))
+        (apple !== undefined && apple !== null) ||
+        (deezer !== undefined && deezer !== null) ||
+        (apple === null &&
+          deezer === null &&
+          (coverOf === null || (await knowsCover(coverOf, null))))
       );
     },
     releaseCover: async (releaseId, named) => {
@@ -355,15 +369,50 @@ const createCataloguePictures = ({
       return named === null ? null : namedCover(named);
     },
     artistPicture: async (name, coverOf) => {
-      const address = await whereIs(
-        `apple-first-face:${nameKey(name)}`,
-        async () =>
-          (await readable(await findAppleArtistPictureUrl(web, name, appleArtistIdOf(name)))) ??
-          readable(await findDeezerArtistPictureUrl(web, name)),
-      );
+      const keys = faceKeysOf(name);
+      const known = await remembered(keys.apple);
 
-      if (address !== null) {
-        return readImage(address);
+      if (known !== undefined && known !== null) {
+        await forget(keys.deezer);
+
+        return readImage(known);
+      }
+
+      const asking =
+        known === null
+          ? null
+          : whereIs(keys.apple, async () =>
+              readable(await findAppleArtistPictureUrl(web, name, appleArtistIdOf(name))),
+            )
+              .then(async (found) => {
+                if (found !== null) {
+                  await forget(keys.deezer);
+                }
+
+                return found;
+              })
+              .catch(() => null);
+      const standIn = await whereIs(keys.deezer, async () =>
+        readable(await findDeezerArtistPictureUrl(web, name)),
+      );
+      const arrived = await remembered(keys.apple);
+
+      if (arrived !== undefined && arrived !== null) {
+        await forget(keys.deezer);
+
+        return readImage(arrived);
+      }
+
+      if (standIn !== null) {
+        const picture = await readImage(standIn);
+
+        return picture === null ? null : { ...picture, isStandIn: asking !== null };
+      }
+
+      const apple = asking === null ? null : await asking;
+
+      if (apple !== null) {
+        return readImage(apple);
       }
 
       return coverOf === null ? null : cover(coverOf, null);
