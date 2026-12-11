@@ -71,6 +71,23 @@ describe('AMissingSong', () => {
     expect(drawn.getByLabelText('Request Low Tide')).toBeTruthy();
   });
 
+  it('says a song asked for already is requested, offering no request', async () => {
+    const drawn = await render(
+      <AMissingSong
+        title="Low Tide"
+        artist="Mara Quill"
+        hasCover
+        coverUrl={null}
+        asksForTheSong
+        isRequested
+        onChoose={jest.fn()}
+      />,
+    );
+
+    expect(drawn.getByText('Requested')).toBeTruthy();
+    expect(drawn.queryByLabelText('Request Low Tide')).toBeNull();
+  });
+
   it('takes it out of a playlist of yours from its menu', async () => {
     const onRemove = jest.fn();
 

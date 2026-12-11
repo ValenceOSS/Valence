@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { whySearchFailed } from '@ValenceClient/query/whySearchFailed';
 import { Callout } from '@ValenceUI/Callout';
 import { Dialog } from '@ValenceUI/Dialog';
@@ -12,6 +12,7 @@ import { notify } from '@ValenceUI/notify';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { askForSong } from '@ValenceClient/requests/askForSong';
 import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
+import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfterSongRequest';
 import { AskableMusicTile } from '@ValenceScreens/components/RequestsPage/components/AskableMusicTile/AskableMusicTile';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { MissingSongDialogProps } from './MissingSongDialog.types';
@@ -31,7 +32,7 @@ import { say } from '@ValenceI18n/say';
  */
 const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDialogProps) => {
   const { go } = usePlace();
-  const cache = useQueryClient();
+  const reread = useRereadAfterSongRequest();
   const maySongs = useMayRequestSongs();
   const isOnItsAlbum = albumMusicBrainzId !== undefined;
   const [choice, setChoice] = useState<'song' | 'album'>('song');
@@ -63,8 +64,8 @@ const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDia
       setIsAsking(false);
 
       if (outcome.kind === 'asked') {
-        void cache.invalidateQueries({ queryKey: requestsQueries.key });
-        notify.worked(say('common.titleRequested', { title: asked.title }));
+        reread();
+        notify.worked(say('common.titleIsRequested', { title: asked.title }));
         close();
       } else if (outcome.kind === 'notAlone' && !isOnItsAlbum) {
         setIsNotAlone(true);

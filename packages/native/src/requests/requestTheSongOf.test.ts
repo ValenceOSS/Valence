@@ -52,7 +52,7 @@ describe('requestTheSongOf', () => {
     expect(sheet.mock.calls[0]?.[0].options).toEqual(['This song', 'Whole album', 'Cancel']);
     expect(askForSong).toHaveBeenCalledWith(SONG, undefined);
     expect(onRequested).toHaveBeenCalledTimes(1);
-    expect(alert.mock.calls[0]?.[0]).toBe('“Low Tide” requested');
+    expect(alert.mock.calls[0]?.[0]).toBe('Low Tide requested');
   });
 
   it('looks for the album when the whole album is chosen', () => {

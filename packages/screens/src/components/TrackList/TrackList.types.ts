@@ -9,6 +9,7 @@ type TrackListMissingSong = {
   coverUrl: string | null;
   seconds?: number | null;
   previewUrl?: string | null;
+  isRequested?: boolean;
   onChoose?: (() => void) | undefined;
   onRemove?: (() => void) | undefined;
   onFind?: (() => void) | undefined;

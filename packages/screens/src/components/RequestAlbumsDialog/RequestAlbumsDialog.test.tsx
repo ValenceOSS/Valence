@@ -19,11 +19,19 @@ const SONGS = [
     key: 'one',
     song: { title: 'Cruel Summer', artist: 'Taylor Swift', album: 'Lover', releaseId: null },
     coverUrl: null,
+    albumKey: 'a',
   },
   {
     key: 'two',
     song: { title: 'The Archer', artist: 'Taylor Swift', album: 'Lover', releaseId: null },
     coverUrl: null,
+    albumKey: 'a',
+  },
+  {
+    key: 'three',
+    song: { title: 'Willow', artist: 'Taylor Swift', album: 'Evermore', releaseId: null },
+    coverUrl: null,
+    albumKey: 'b',
   },
 ];
 
@@ -44,6 +52,13 @@ const ALBUM: MissingAlbum = {
     posterUrl: null,
     standing: { status: 'askable', mediaId: null, requestId: null, requestState: null },
   },
+};
+
+const OTHER_ALBUM: MissingAlbum = {
+  ...ALBUM,
+  key: 'b',
+  title: 'Evermore',
+  found: ALBUM.found === null ? null : { ...ALBUM.found, id: 'evermore', title: 'Evermore' },
 };
 
 const show = (albums: MissingAlbum[] | undefined, onClose = vi.fn()) =>
@@ -102,28 +117,77 @@ describe('RequestAlbumsDialog', () => {
     expect(screen.getByRole('button', { name: 'Songs' })).toHaveAttribute('aria-pressed', 'true');
 
     await userEvent.click(screen.getByRole('switch', { name: 'Request The Archer' }));
-    await userEvent.click(screen.getByRole('button', { name: /Request 1 song$/u }));
+    await userEvent.click(screen.getByRole('button', { name: /Request 2 songs$/u }));
 
-    expect(askForEverySong).toHaveBeenCalledWith([SONGS[0]?.song], expect.any(Function));
+    expect(askForEverySong).toHaveBeenCalledWith(
+      [SONGS[0]?.song, SONGS[2]?.song],
+      expect.any(Function),
+    );
     await waitFor(() => {
       expect(onClose).toHaveBeenCalledOnce();
     });
   });
 
-  it('turns to the albums when songs cannot be found on their own, and says how many', async () => {
+  it('turns to the albums when songs cannot be found on their own, switching on only theirs', async () => {
     const onClose = vi.fn();
 
     maySongs.is = true;
-    askForEverySong.mockResolvedValue({ asked: 1, refused: 0, notAlone: [SONGS[1]?.song] });
-    show([ALBUM], onClose);
+    askForEverySong.mockResolvedValue({ asked: 2, refused: 0, notAlone: [SONGS[1]?.song] });
+    show([ALBUM, OTHER_ALBUM], onClose);
 
-    await userEvent.click(screen.getByRole('button', { name: /Request 2 songs$/u }));
+    await userEvent.click(screen.getByRole('button', { name: /Request 3 songs$/u }));
 
     expect(
       await screen.findByText('1 song can’t be found on its own. Request its album instead.'),
     ).toBeInTheDocument();
-    expect(screen.getByRole('switch', { name: 'Request Lover' })).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'Request Lover' })).toBeChecked();
+    expect(screen.getByRole('switch', { name: 'Request Evermore' })).not.toBeChecked();
+    expect(screen.getByRole('button', { name: /Request 1 album$/u })).toBeEnabled();
     expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('holds the choice and the albums still while the songs are being asked for', async () => {
+    let finish: (outcome: { asked: number; refused: number; notAlone: [] }) => void = () => {};
+
+    maySongs.is = true;
+    askForEverySong.mockReturnValue(
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+    );
+    show([ALBUM]);
+
+    await userEvent.click(screen.getByRole('button', { name: /Request 3 songs$/u }));
+
+    expect(screen.getByRole('button', { name: 'Whole albums' })).toBeDisabled();
+    expect(screen.getByText('Requested 0 of 3…')).toBeInTheDocument();
+
+    finish({ asked: 3, refused: 0, notAlone: [] });
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Whole albums' })).toBeEnabled();
+    });
+  });
+
+  it('puts every choice back as it was once closed', async () => {
+    maySongs.is = true;
+    askForEverySong.mockResolvedValue({ asked: 0, refused: 0, notAlone: [SONGS[0]?.song] });
+    show([ALBUM, OTHER_ALBUM]);
+
+    await userEvent.click(screen.getByRole('switch', { name: 'Request Willow' }));
+    await userEvent.click(screen.getByRole('button', { name: /Request 2 songs$/u }));
+    await screen.findByText('1 song can’t be found on its own. Request its album instead.');
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+    expect(screen.getByRole('button', { name: 'Songs' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('switch', { name: 'Request Willow' })).toBeChecked();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Whole albums' }));
+
+    expect(
+      screen.queryByText('1 song can’t be found on its own. Request its album instead.'),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'Request Evermore' })).toBeChecked();
   });
 
   it('sets a display name so devtools can identify it', () => {

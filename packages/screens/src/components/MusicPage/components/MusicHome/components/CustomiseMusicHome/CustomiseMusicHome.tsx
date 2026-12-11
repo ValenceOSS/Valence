@@ -1,8 +1,4 @@
-import {
-  GripVertical as GripVerticalIcon,
-  RotateCcw as ResetIcon,
-  X as XIcon,
-} from '@keyline-icons/react';
+import { RotateCcw as ResetIcon, X as XIcon } from '@keyline-icons/react';
 import { DataTable } from '@ValenceUI/DataTable';
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import { Button } from '@ValenceUI/Button';
@@ -35,9 +31,9 @@ const HERO_NAMES: Record<MusicHero, () => string> = {
 
 /**
  * Where a profile lays out its music home: what the head of the page leads with, and every section,
- * each shown or hidden and dragged into its place, kept for this profile as soon as it is changed. Reset
- * puts every section back in its usual place, shown, under the newest album. Under them are the
- * artists and genres it never wants suggested.
+ * each shown or hidden and dragged, or moved with the arrow keys on its handle, into its place,
+ * kept for this profile as soon as it is changed. Reset puts every section back in its usual place,
+ * shown, under the newest album. Under them are the artists and genres it never wants suggested.
  *
  * @param isOpen - Whether it is open.
  * @param onClose - Closes it.
@@ -64,24 +60,6 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
   };
 
   const columnsFor = (isShown: boolean): DataTableColumn<SectionRow>[] => [
-    ...(isShown
-      ? [
-          {
-            id: 'drag',
-            header: '',
-            enableSorting: false,
-            meta: { shrinks: true },
-            cell: () => (
-              <Icon
-                of={GripVerticalIcon}
-                size={16}
-                tone="muted"
-                label={say('common.dragToChangeTheOrder')}
-              />
-            ),
-          } satisfies DataTableColumn<SectionRow>,
-        ]
-      : []),
     {
       id: 'name',
       header: isShown ? say('common.sections') : say('common.hidden'),
@@ -177,6 +155,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
             columns={columnsFor(true)}
             rows={shown.map((id) => ({ id }))}
             getRowId={(section) => section.id}
+            getRowName={(section) => describeMusicHomeSection(section.id).name}
             onReorder={putInOrder}
             className="m-0"
           />

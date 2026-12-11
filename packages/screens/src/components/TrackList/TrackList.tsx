@@ -146,6 +146,7 @@ const TrackList = ({
       showsArtwork={showsArtwork}
       columns={columns}
       asksForTheSong={maySongs}
+      isRequested={song.isRequested ?? false}
       onChoose={song.onChoose}
       onRemove={song.onRemove}
       onFind={song.onFind}

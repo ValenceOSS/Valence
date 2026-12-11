@@ -209,17 +209,6 @@ const AskableDialog = ({
   const openByName = useOpenByName();
   const maySongs = useMayRequestSongs();
   const title = found.data ?? null;
-  const requestsTrack =
-    maySongs && title?.kind === 'album'
-      ? (track: CatalogueTrack) => {
-          setAskingSong({
-            title: track.title,
-            artist: title.subtitle ?? '',
-            album: title.title,
-            releaseId: null,
-          });
-        }
-      : undefined;
   const artistPicture = useLoadedImage(
     isPage && title?.kind === 'album' && title.subtitle !== null
       ? catalogueArtistPictureUrl(title.subtitle)
@@ -258,6 +247,17 @@ const AskableDialog = ({
     (title?.standing.status === 'askable' ||
       (isMore && title?.standing.status === 'library') ||
       (isElsewhere && title.standing.requestId === null));
+  const requestsTrack =
+    maySongs && isAskable && title.kind === 'album'
+      ? (track: CatalogueTrack) => {
+          setAskingSong({
+            title: track.title,
+            artist: title.subtitle ?? '',
+            album: title.title,
+            releaseId: null,
+          });
+        }
+      : undefined;
 
   useEffect(() => {
     if (heldKind !== null && heldId !== null) {

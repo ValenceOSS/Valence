@@ -250,7 +250,7 @@ describe('useCollection', () => {
     });
   });
 
-  it('keeps the songs a playlist or a mix holds that the library lacks, each in its place', async () => {
+  it('keeps the songs a playlist or a mix holds that the library lacks, each in its place, and whether each was asked for', async () => {
     const preview = '/api/music/catalogue/named-previews?title=Glue&artist=Bicep';
     const playlist = await read({ kind: 'playlist', id: PLAYLIST_ID }, (cache) => {
       cache.setQueryData(musicQueries.playlist(PLAYLIST_ID).queryKey, {
@@ -270,6 +270,17 @@ describe('useCollection', () => {
             },
           },
           anEntry(3, aTrack(3)),
+          {
+            ...anEntry(4, null, true),
+            missing: {
+              title: 'Atlas',
+              artist: 'Bicep',
+              album: 'Isles',
+              releaseId: null,
+              coverUrl: null,
+              isRequested: true,
+            },
+          },
         ],
       });
     });
@@ -298,6 +309,17 @@ describe('useCollection', () => {
         releaseId: '00000000-0000-4000-8000-0000000015e5',
         seconds: 268,
         previewUrl: preview,
+        isRequested: false,
+      },
+      {
+        before: 2,
+        title: 'Atlas',
+        artist: 'Bicep',
+        album: 'Isles',
+        releaseId: null,
+        seconds: null,
+        previewUrl: null,
+        isRequested: true,
       },
     ]);
     expect(mix?.missing).toEqual([
@@ -309,6 +331,7 @@ describe('useCollection', () => {
         releaseId: null,
         seconds: null,
         previewUrl: null,
+        isRequested: false,
       },
     ]);
   });

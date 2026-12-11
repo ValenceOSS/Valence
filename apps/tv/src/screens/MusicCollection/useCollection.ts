@@ -21,6 +21,7 @@ type MissingSong = {
   releaseId: string | null;
   seconds: number | null;
   previewUrl: string | null;
+  isRequested: boolean;
 };
 
 type Collection = {
@@ -124,6 +125,7 @@ const useCollection = (view: ListenedView): Collection | null => {
         releaseId: null,
         seconds: song.seconds,
         previewUrl: song.previewUrl,
+        isRequested: false,
       })),
       albums: [...artist.data.albums, ...artist.data.appearsOn].map(albumItem),
       source: { kind: 'artist', id: view.id, name: item.title },
@@ -148,6 +150,7 @@ const useCollection = (view: ListenedView): Collection | null => {
           releaseId: entry.missing.releaseId,
           seconds: entry.missing.seconds ?? null,
           previewUrl: entry.missing.previewUrl ?? null,
+          isRequested: entry.missing.isRequested === true,
         });
       }
     }
@@ -183,6 +186,7 @@ const useCollection = (view: ListenedView): Collection | null => {
         releaseId: null,
         seconds: song.seconds ?? null,
         previewUrl: song.previewUrl ?? null,
+        isRequested: false,
       })),
       albums: [],
       source: { kind: 'tracks', id: view.id, name: item.title, isMix: true },

@@ -4,11 +4,14 @@ import type { ReorderRowProps } from './ReorderRow.types';
 // oxlint-disable-next-line valence/no-hard-coded-strings -- a CSS selector, not words anyone reads
 const CONTROLS = 'button, a, input, select, textarea, [role="combobox"], [role="switch"]';
 
+// oxlint-disable-next-line valence/no-hard-coded-strings -- a CSS selector, not words anyone reads
+const GRIP = '[data-reorder-grip]';
+
 /**
- * A top-level row of a table that may be dragged into a new order: picked up from anywhere on it
- * but its own controls, so pressing a button or opening a menu in the row does what it says rather
- * than starting a drag. A table that cannot be reordered keeps its rows still, rather than letting
- * them slide into place as it appears.
+ * A top-level row of a table that may be dragged into a new order: picked up from its handle or
+ * from anywhere on it but its own controls, so pressing a button or opening a menu in the row does
+ * what it says rather than starting a drag. A table that cannot be reordered keeps its rows still,
+ * rather than letting them slide into place as it appears.
  *
  * @param id - The row's id, which the order is made of.
  * @param isReordering - Whether the table can be reordered at all.
@@ -58,7 +61,11 @@ const ReorderRow = ({
       dragControls={controls}
       layout="position"
       onPointerDown={(event) => {
-        if (!(event.target instanceof Element && event.target.closest(CONTROLS) !== null)) {
+        const target = event.target instanceof Element ? event.target : null;
+        const isOnOwnControl =
+          (target?.closest(CONTROLS) ?? null) !== null && (target?.closest(GRIP) ?? null) === null;
+
+        if (!isOnOwnControl) {
           controls.start(event);
         }
       }}

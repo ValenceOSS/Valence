@@ -8,11 +8,13 @@ const SONGS = [
     key: 'joga',
     song: { title: 'Jóga', artist: 'Björk', album: 'Homogenic', releaseId: null },
     coverUrl: null,
+    albumKey: 'homogenic',
   },
   {
     key: 'army',
     song: { title: 'Army of Me', artist: 'Björk', album: null, releaseId: null },
     coverUrl: null,
+    albumKey: 'army of me',
   },
 ];
 

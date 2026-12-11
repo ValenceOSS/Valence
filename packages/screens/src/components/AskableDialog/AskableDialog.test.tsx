@@ -39,6 +39,12 @@ const { mayStream, fetchStreamOffers, playStream } = vi.hoisted(() => ({
 }));
 
 vi.mock('@ValenceClient/streams/useMayStream', () => ({ useMayStream: () => mayStream() }));
+
+const maySongs = vi.hoisted(() => vi.fn(() => false));
+
+vi.mock('@ValenceClient/requests/useMayRequestSongs', () => ({
+  useMayRequestSongs: () => maySongs(),
+}));
 vi.mock('@ValenceClient/streams/fetchStreamOffers', () => ({ fetchStreamOffers }));
 vi.mock('@ValenceClient/streams/playStream', () => ({ playStream }));
 
@@ -131,6 +137,7 @@ const aTitle = (overrides: Partial<CatalogueTitleDetail> = {}): CatalogueTitleDe
 
 beforeEach(() => {
   mayStream.mockReset().mockReturnValue(false);
+  maySongs.mockReset().mockReturnValue(false);
   fetchStreamOffers.mockReset().mockResolvedValue({
     offers: [aStreamOffer({ id: 'best' })],
     problems: [],
@@ -249,6 +256,51 @@ describe('AskableDialog', () => {
 
     expect(await screen.findByText('A Song')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'An Album' })).toBe(head);
+  });
+
+  it('offers each song of an album still to be asked for on its own, where songs may be', async () => {
+    maySongs.mockReturnValue(true);
+    fetchAskable.mockResolvedValue(
+      aTitle({
+        kind: 'album',
+        id: '8a103b36-a632-425f-8980-da934b0c1eb3',
+        title: 'An Album',
+        subtitle: 'A Band',
+        runtimeMinutes: null,
+        cast: [],
+        tracks: [{ disc: 1, number: 1, title: 'A Song', seconds: 200 }],
+      }),
+    );
+
+    open('album:8a103b36-a632-425f-8980-da934b0c1eb3');
+
+    expect(await screen.findByRole('button', { name: 'Request A Song' })).toBeInTheDocument();
+  });
+
+  it('offers no song of an album already requested on its own', async () => {
+    maySongs.mockReturnValue(true);
+    fetchAskable.mockResolvedValue(
+      aTitle({
+        kind: 'album',
+        id: '8a103b36-a632-425f-8980-da934b0c1eb3',
+        title: 'An Album',
+        subtitle: 'A Band',
+        runtimeMinutes: null,
+        cast: [],
+        tracks: [{ disc: 1, number: 1, title: 'A Song', seconds: 200 }],
+        standing: {
+          status: 'requested',
+          mediaId: null,
+          requestId: '0b4f5b8e-6a59-4c39-9a5c-3c2c3a3f2f10',
+          requestState: 'downloading',
+        },
+      }),
+    );
+
+    open('album:8a103b36-a632-425f-8980-da934b0c1eb3');
+
+    expect(await screen.findByText('A Song')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Request A Song' })).not.toBeInTheDocument();
   });
 
   it('says why a title could not be read where the server said', async () => {

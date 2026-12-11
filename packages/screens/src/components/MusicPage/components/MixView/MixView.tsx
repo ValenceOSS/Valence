@@ -248,6 +248,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
           key: missing[at]?.key ?? song.title,
           song: { title: song.title, artist: song.artist, album: song.album, releaseId: null },
           coverUrl: song.coverUrl,
+          albumKey: song.album === null ? '' : `${song.artist}\n${song.album}`,
         }))}
         isOpen={isChoosingAlbum}
         onClose={() => {

@@ -24,7 +24,7 @@ describe('requestSongAlone', () => {
 
     expect(askForSong).toHaveBeenCalledWith(SONG, 'album-id');
     expect(onRequested).toHaveBeenCalledTimes(1);
-    expect(alert.mock.calls[0]?.[0]).toBe('“Low Tide” requested');
+    expect(alert.mock.calls[0]?.[0]).toBe('Low Tide requested');
   });
 
   it('says why it was refused', async () => {

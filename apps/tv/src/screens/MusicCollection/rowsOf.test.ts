@@ -8,6 +8,7 @@ const aSong = (title: string) => ({
   releaseId: null,
   seconds: null,
   previewUrl: null,
+  isRequested: false,
 });
 
 describe('rowsOf', () => {

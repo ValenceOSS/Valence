@@ -23,7 +23,7 @@ const requestSongAlone = async (
   if (outcome.kind === 'asked') {
     onRequested();
     Alert.alert(
-      say('common.titleRequested', { title: song.title }),
+      say('common.titleIsRequested', { title: song.title }),
       say('common.youCanFollowItUnderSearch'),
     );
 

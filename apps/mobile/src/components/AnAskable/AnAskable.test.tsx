@@ -14,6 +14,7 @@ import { askLinkedServer } from '@ValenceClient/linking/askLinkedServer';
 import { aLinkedServerFace } from '@ValenceClient/testing/aLinkedServerFace';
 import type { LinkedServerFace } from '@ValenceContracts/schemas/LinkSharing';
 import { useMayStream } from '@ValenceClient/streams/useMayStream';
+import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
 import { playStream } from '@ValenceClient/streams/playStream';
 import { fetchStreamOffers } from '@ValenceClient/streams/fetchStreamOffers';
 import { aStreamOffer } from '@ValenceClient/testing/aStreamOffer';
@@ -38,6 +39,10 @@ jest.mock('@ValenceClient/requests/fetchMediaRequests', () => ({
 }));
 
 jest.mock('@ValenceClient/streams/useMayStream', () => ({ useMayStream: jest.fn(() => false) }));
+
+jest.mock('@ValenceClient/requests/useMayRequestSongs', () => ({
+  useMayRequestSongs: jest.fn(() => false),
+}));
 
 jest.mock('@ValenceClient/streams/playStream', () => ({ playStream: jest.fn() }));
 
@@ -117,6 +122,7 @@ const drawIt = async (onOpen = jest.fn()) =>
 
 beforeEach(() => {
   jest.mocked(useMayStream).mockReset().mockReturnValue(false);
+  jest.mocked(useMayRequestSongs).mockReset().mockReturnValue(false);
   jest
     .mocked(fetchStreamOffers)
     .mockReset()
@@ -190,6 +196,49 @@ describe('AnAskable', () => {
     );
 
     expect(await drawn.findByText('An Album')).toBeTruthy();
+  });
+
+  it('offers each song of an album still to be asked for on its own, where songs may be', async () => {
+    jest.mocked(useMayRequestSongs).mockReturnValue(true);
+    answering({
+      detail: aCatalogueTitleDetail({
+        kind: 'album',
+        title: 'An Album',
+        subtitle: 'A Band',
+        tracks: [{ disc: 1, number: 1, title: 'A Song', seconds: 200 }],
+      }),
+    });
+
+    const drawn = await render(
+      around(<AnAskable kind="album" id="an-album" onOpen={jest.fn()} onBack={jest.fn()} />),
+    );
+
+    expect(await drawn.findByRole('button', { name: 'Request A Song' })).toBeTruthy();
+  });
+
+  it('offers no song of an album already requested on its own', async () => {
+    jest.mocked(useMayRequestSongs).mockReturnValue(true);
+    answering({
+      detail: aCatalogueTitleDetail({
+        kind: 'album',
+        title: 'An Album',
+        subtitle: 'A Band',
+        tracks: [{ disc: 1, number: 1, title: 'A Song', seconds: 200 }],
+        standing: {
+          status: 'requested',
+          mediaId: null,
+          requestId: REQUEST_ID,
+          requestState: 'downloading',
+        },
+      }),
+    });
+
+    const drawn = await render(
+      around(<AnAskable kind="album" id="an-album" onOpen={jest.fn()} onBack={jest.fn()} />),
+    );
+
+    expect(await drawn.findByText('A Song')).toBeTruthy();
+    expect(drawn.queryByRole('button', { name: 'Request A Song' })).toBeNull();
   });
 
   it('draws a film from a search while it is read as it always has, not as an album', async () => {

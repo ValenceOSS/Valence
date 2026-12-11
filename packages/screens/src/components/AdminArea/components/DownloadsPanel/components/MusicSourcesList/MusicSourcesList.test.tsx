@@ -49,6 +49,34 @@ describe('MusicSourcesList', () => {
     });
   });
 
+  it('moves a kind of source with the arrow keys on its handle, saving the order and saying where it went', async () => {
+    const user = userEvent.setup();
+
+    renderInAnAddress(<MusicSourcesList />);
+
+    (await screen.findByRole('button', { name: 'Move Soulseek' })).focus();
+    await user.keyboard('{ArrowDown}');
+
+    expect(changeMusicSources).toHaveBeenCalledWith({
+      ...EVERY,
+      songs: ['torrent', 'soulseek', 'usenet'],
+    });
+    expect(screen.getByText('Moved to 2 of 3')).toHaveAttribute('aria-live', 'polite');
+    await waitFor(() => {
+      expect(screen.getByRole('table', { name: 'Order for songs' })).toHaveTextContent(
+        /Torrent.*Soulseek.*Usenet/u,
+      );
+    });
+
+    await user.keyboard('{ArrowUp}');
+
+    expect(changeMusicSources).toHaveBeenLastCalledWith({
+      ...EVERY,
+      songs: ['soulseek', 'torrent', 'usenet'],
+    });
+    expect(screen.getByText('Moved to 1 of 3')).toBeInTheDocument();
+  });
+
   it('lists only the kinds of source the server has', async () => {
     fetchMusicSources.mockResolvedValue({ ...EVERY, available: ['torrent', 'usenet'] });
     renderInAnAddress(<MusicSourcesList />);

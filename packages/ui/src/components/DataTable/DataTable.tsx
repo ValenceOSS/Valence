@@ -22,6 +22,7 @@ import { ScrollTrack } from '@ValenceUI/ScrollTrack';
 import { dataTableFeatures } from './dataTableFeatures';
 import { DrawnCell } from './DrawnCell';
 import { ReorderRow } from './components/ReorderRow/ReorderRow';
+import { ReorderGrip } from './components/ReorderGrip/ReorderGrip';
 import type {
   ColumnFiltersState,
   ExpandedState,
@@ -30,7 +31,7 @@ import type {
   SortingState,
 } from '@tanstack/react-table';
 import type { ReactNode } from 'react';
-import type { DataTableProps } from './DataTable.types';
+import type { DataTableColumn, DataTableProps } from './DataTable.types';
 import { say } from '@ValenceI18n/say';
 
 /**
@@ -115,10 +116,12 @@ const HEIGHT_CLASSES = {
  * @param expandsOnChoose - Whether pressing a row with rows beneath it opens or shuts them instead
  *   of choosing it, so a group opens where it is and only its own rows lead somewhere.
  * @param onReorder - Told every row's id in its new order once a row is dragged to another place,
- *   where rows can be put in order by hand; the columns are not sorted then, since a sorted table
- *   has no order of its own to change.
+ *   or moved a place up or down with the arrow keys on the handle the table then draws at the start
+ *   of each row, which says where the row has gone to anybody listening; the columns are not sorted
+ *   then, since a sorted table has no order of its own to change.
  * @param getRowId - Names a row by what it is about rather than where it sits, so a row a person
  *   is mid-interaction with keeps its own identity when a live update inserts or reorders around it.
+ * @param getRowName - What a row is called, for the name of the handle it is moved by.
  * @param toolbar - Controls to sit above the table, such as a search box.
  * @param getSubRows - The rows that open beneath a row, such as a series' episodes, drawn in the
  *   same columns and indented by how deep they sit, sliding open and shut. A cell opens and closes
@@ -163,6 +166,7 @@ const DataTable = <Row extends RowData>({
   onChooseRow,
   expandsOnChoose = false,
   getRowId,
+  getRowName,
   toolbar,
   getSubRows,
   isOpenAtFirst = false,
@@ -192,6 +196,48 @@ const DataTable = <Row extends RowData>({
     dragOrder === null
       ? rows
       : dragOrder.flatMap((id) => rows.filter((row, at) => idOf(row, at) === id));
+  const [moved, setMoved] = useState('');
+
+  const move = (id: string, by: -1 | 1): boolean => {
+    const ids = orderedRows.map(idOf);
+    const from = ids.indexOf(id);
+    const to = from + by;
+
+    if (from === -1 || to < 0 || to >= ids.length) {
+      return false;
+    }
+
+    const next = ids.filter((one) => one !== id);
+
+    next.splice(to, 0, id);
+    setDragged({ from: givenOrder, ids: next });
+    setMoved(
+      say('ui.dataTable.movedToAtOfCount', {
+        at: (to + 1).toLocaleString(),
+        count: ids.length.toLocaleString(),
+      }),
+    );
+    onReorder?.(next);
+
+    return true;
+  };
+
+  const gripColumn: DataTableColumn<Row> = {
+    id: 'reorder',
+    header: '',
+    enableSorting: false,
+    meta: { shrinks: true },
+    cell: ({ row }) => (
+      <ReorderGrip
+        label={
+          getRowName === undefined
+            ? say('common.move')
+            : say('screens.filesPanel.moveEntryDialog.moveName', { name: getRowName(row.original) })
+        }
+        onMove={(by) => move(row.id, by)}
+      />
+    ),
+  };
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [expanded, setExpanded] = useState<ExpandedState>(isOpenAtFirst ? true : {});
   const [ownPage, setOwnPage] = useState(0);
@@ -304,7 +350,7 @@ const DataTable = <Row extends RowData>({
     features: dataTableFeatures,
     data: orderedRows,
     enableSorting: !isReordering,
-    columns,
+    columns: isReordering ? [gripColumn, ...columns] : columns,
     manualPagination: totalRows !== undefined || onReachEnd !== undefined,
     manualSorting: onSortingChange !== undefined && !sortsHeldRows,
     manualFiltering: onFiltersChange !== undefined,
@@ -697,6 +743,12 @@ const DataTable = <Row extends RowData>({
           </Reorder.Group>
         </table>
       </div>
+
+      {isReordering ? (
+        <p aria-live="polite" className="sr-only">
+          {moved}
+        </p>
+      ) : null}
 
       <ScrollTrack targetRef={containerRef} className="px-3 py-2" />
 

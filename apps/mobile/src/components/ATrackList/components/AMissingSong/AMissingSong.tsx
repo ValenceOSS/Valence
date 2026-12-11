@@ -37,8 +37,8 @@ const styles = StyleSheet.create({
  * does, as the web draws it: muted, with its album's cover faded where the
  * list shows covers. Where there is a preview of it, a play mark over its cover, or in place of the
  * download mark where the list shows no covers, plays it. Its request button finds its album to
- * request, where that may be done, and its menu opens its artist or album and takes it out of a
- * playlist of yours.
+ * request, where that may be done, or says it is requested where somebody has asked for it already,
+ * and its menu opens its artist or album and takes it out of a playlist of yours.
  *
  * @param title - The song.
  * @param artist - Who it is by.
@@ -46,6 +46,7 @@ const styles = StyleSheet.create({
  * @param coverUrl - Its album's cover, where one is known, on this server or elsewhere.
  * @param previewUrl - Where a short preview of it plays from, where Deezer has one.
  * @param asksForTheSong - Whether its request offers the song itself, not only its album.
+ * @param isRequested - Whether somebody has asked for the song on its own already.
  * @param onChoose - Requests it, or its album, where somebody may.
  * @param onRemove - Takes it out, where this is a playlist of yours.
  * @param onArtist - Opens its artist, where its menu may.
@@ -58,6 +59,7 @@ const AMissingSong = ({
   coverUrl,
   previewUrl = null,
   asksForTheSong = false,
+  isRequested = false,
   onChoose,
   onRemove,
   onArtist,
@@ -122,7 +124,11 @@ const AMissingSong = ({
     <View style={styles.row}>
       <View style={styles.said}>{said}</View>
 
-      {onChoose === undefined ? null : (
+      {isRequested ? (
+        <Words size="small" tone="muted">
+          {say('common.requested')}
+        </Words>
+      ) : onChoose === undefined ? null : (
         <Button
           tone="bare"
           label={

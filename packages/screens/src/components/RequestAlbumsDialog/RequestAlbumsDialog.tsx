@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
+import { useRef, useState } from 'react';
 import { Callout } from '@ValenceUI/Callout';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { Dialog } from '@ValenceUI/Dialog';
@@ -10,14 +9,15 @@ import { SegmentedRow } from '@ValenceUI/SegmentedRow';
 import { Spinner } from '@ValenceUI/Spinner';
 import { Switch } from '@ValenceUI/Switch';
 import { notify } from '@ValenceUI/notify';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { albumKeysOf } from '@ValenceClient/requests/albumKeysOf';
 import { askForEveryAlbum } from '@ValenceClient/requests/askForEveryAlbum';
 import { askForEverySong } from '@ValenceClient/requests/askForEverySong';
+import { toggledIn } from '@ValenceClient/requests/toggledIn';
 import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
+import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfterSongRequest';
 import { describeStanding } from '@ValenceClient/requests/describeStanding';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { MissingSongList } from './components/MissingSongList/MissingSongList';
-import { toggledIn } from './toggledIn';
 import type { RequestAlbumsDialogProps } from './RequestAlbumsDialog.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
@@ -29,8 +29,9 @@ import { sayCount } from '@ValenceI18n/sayCount';
  * requested until every album has been looked for. Switch off any not wanted; requesting asks for
  * every album switched on, at the server's quality for music, by the same rules as asking for one.
  * Where the songs wanted are given and the server can fetch a song on its own, it offers them first,
- * each to be asked for by itself; any that cannot be found on its own is said so, and its album is
- * offered instead.
+ * each to be asked for by itself; any that cannot be found on its own is said so, and the albums are
+ * offered instead, switched on only where one of those songs is on it. Nothing can be switched or
+ * requested while songs are being asked for, and closing it puts every choice back as it was.
  *
  * @param title - What the dialog is called.
  * @param detail - The line beneath, saying where the albums come from.
@@ -51,21 +52,25 @@ const RequestAlbumsDialog = ({
   isOpen,
   onClose,
 }: RequestAlbumsDialogProps) => {
-  const cache = useQueryClient();
+  const reread = useRereadAfterSongRequest();
   const maySongs = useMayRequestSongs() && songs.length > 0;
   const [choice, setChoice] = useState<'songs' | 'albums'>('songs');
-  const [leftOut, setLeftOut] = useState<ReadonlySet<string>>(new Set());
+  const [flipped, setFlipped] = useState<ReadonlySet<string>>(new Set());
+  const [wanted, setWanted] = useState<ReadonlySet<string> | null>(null);
   const [songsLeftOut, setSongsLeftOut] = useState<ReadonlySet<string>>(new Set());
   const [isAsking, setIsAsking] = useState(false);
   const [songsDone, setSongsDone] = useState<number | null>(null);
   const [notAlone, setNotAlone] = useState(0);
+  const opening = useRef(0);
+  const isBusy = isAsking || songsDone !== null;
   const isSongs = maySongs && choice === 'songs';
   const songsTicked = songs.filter((one) => !songsLeftOut.has(one.key));
   const shown = albums ?? [];
+  const isTicked = (key: string) => (wanted === null || wanted.has(key)) !== flipped.has(key);
   const ticked = [
     ...new Set(
       shown.flatMap((album) =>
-        album.found !== null && album.found.standing.status === 'askable' && !leftOut.has(album.key)
+        album.found !== null && album.found.standing.status === 'askable' && isTicked(album.key)
           ? [album.found.id]
           : [],
       ),
@@ -73,12 +78,24 @@ const RequestAlbumsDialog = ({
   ];
   const looking = shown.filter((album) => !album.isMatched).length;
 
+  const close = () => {
+    opening.current += 1;
+    setChoice('songs');
+    setFlipped(new Set());
+    setWanted(null);
+    setSongsLeftOut(new Set());
+    setNotAlone(0);
+    onClose();
+  };
+
   const send = () => {
+    const asking = opening.current;
+
     setIsAsking(true);
 
     void askForEveryAlbum(ticked, null).then(({ asked, refused }) => {
       setIsAsking(false);
-      void cache.invalidateQueries({ queryKey: requestsQueries.key });
+      reread();
 
       if (asked > 0) {
         notify.worked(sayCount('common.count.albumsRequested', asked));
@@ -88,11 +105,15 @@ const RequestAlbumsDialog = ({
         notify.failed(sayCount('common.count.albumsCouldNotBeRequested', refused));
       }
 
-      onClose();
+      if (asking === opening.current) {
+        close();
+      }
     });
   };
 
   const sendSongs = () => {
+    const asking = opening.current;
+
     setSongsDone(0);
 
     void askForEverySong(
@@ -100,7 +121,7 @@ const RequestAlbumsDialog = ({
       setSongsDone,
     ).then((outcome) => {
       setSongsDone(null);
-      void cache.invalidateQueries({ queryKey: requestsQueries.key });
+      reread();
 
       if (outcome.asked > 0) {
         notify.worked(sayCount('common.count.songsRequested', outcome.asked));
@@ -110,19 +131,25 @@ const RequestAlbumsDialog = ({
         notify.failed(sayCount('common.count.songsCouldNotBeRequested', outcome.refused));
       }
 
+      if (asking !== opening.current) {
+        return;
+      }
+
       if (outcome.notAlone.length === 0) {
-        onClose();
+        close();
 
         return;
       }
 
       setNotAlone(outcome.notAlone.length);
+      setWanted(albumKeysOf(songsTicked, outcome.notAlone));
+      setFlipped(new Set());
       setChoice('albums');
     });
   };
 
   return (
-    <Dialog label={title} isOpen={isOpen} onClose={onClose}>
+    <Dialog label={title} isOpen={isOpen} onClose={close}>
       <DialogTitle
         title={title}
         detail={isSongs ? say('common.requestsEachMissingSongOnItsOwn') : detail}
@@ -138,6 +165,7 @@ const RequestAlbumsDialog = ({
               { id: 'albums', label: say('client.music.levellingChoices.wholeAlbums') },
             ]}
             value={choice}
+            isDisabled={isBusy}
             onSelect={(id) => {
               setChoice(id === 'albums' ? 'albums' : 'songs');
             }}
@@ -211,10 +239,10 @@ const RequestAlbumsDialog = ({
                     <Switch
                       label={say('common.requestTitle', { title: named })}
                       isLabelHidden
-                      isOn={!leftOut.has(album.key)}
-                      disabled={isAsking}
+                      isOn={isTicked(album.key)}
+                      disabled={isBusy}
                       onToggle={() => {
-                        setLeftOut((before) => toggledIn(before, album.key));
+                        setFlipped((before) => toggledIn(before, album.key));
                       }}
                     />
                   )}
@@ -230,12 +258,12 @@ const RequestAlbumsDialog = ({
           note={
             songsDone === null
               ? null
-              : say('common.askingForSongsDoneOfTotal', {
+              : say('common.requestedSongsDoneOfTotal', {
                   done: songsDone,
                   total: songsTicked.length,
                 })
           }
-          dismiss={{ onChoose: onClose }}
+          dismiss={{ onChoose: close }}
           confirm={{
             label: sayCount('common.count.requestSongs', songsTicked.length),
             isDisabled: songsTicked.length === 0,
@@ -246,10 +274,10 @@ const RequestAlbumsDialog = ({
       ) : (
         <DialogFooter
           note={looking === 0 ? null : sayCount('common.count.stillLookingForAlbums', looking)}
-          dismiss={{ onChoose: onClose }}
+          dismiss={{ onChoose: close }}
           confirm={{
             label: sayCount('common.count.requestAlbums', ticked.length),
-            isDisabled: isMatching || ticked.length === 0,
+            isDisabled: isMatching || ticked.length === 0 || songsDone !== null,
             isLoading: isAsking,
             onChoose: send,
           }}

@@ -9,7 +9,6 @@ import {
   ArrowDown as ArrowDownFilledIcon,
   ArrowUp as ArrowUpFilledIcon,
   Bin as BinFilledIcon,
-  GripVertical as GripVerticalIcon,
   Pen as PenFilledIcon,
   Plus as PlusFilledIcon,
   SearchList as SearchListFilledIcon,
@@ -159,20 +158,6 @@ const ProfilesPanel = () => {
   const columns = useMemo<DataTableColumn<QualityProfile>[]>(
     () => [
       {
-        id: 'drag',
-        header: '',
-        enableSorting: false,
-        meta: { shrinks: true },
-        cell: () => (
-          <Icon
-            of={GripVerticalIcon}
-            size={16}
-            tone="muted"
-            label={say('common.dragToChangeTheOrder')}
-          />
-        ),
-      },
-      {
         id: 'name',
         meta: { fills: true },
         header: say('common.profile'),
@@ -300,7 +285,7 @@ const ProfilesPanel = () => {
     [named, profiles.data, move],
   );
   const musicColumns = columns.filter(
-    (column) => column.id !== 'drag' && column.id !== 'askers' && column.id !== 'libraries',
+    (column) => column.id !== 'askers' && column.id !== 'libraries',
   );
   const music = musicProfileOf(profiles.data ?? []);
   const rowsOf = (kind: ProfileKind | 'all') =>
@@ -456,6 +441,7 @@ const ProfilesPanel = () => {
                         columns={group.id === 'music' ? musicColumns : columns}
                         rows={rowsOf(group.id)}
                         getRowId={(profile) => profile.id}
+                        getRowName={(profile) => profile.name}
                         {...(group.id === 'music'
                           ? {}
                           : {
@@ -474,6 +460,7 @@ const ProfilesPanel = () => {
                   columns={kind.id === 'music' ? musicColumns : columns}
                   rows={rowsOf(kind.id)}
                   getRowId={(profile) => profile.id}
+                  getRowName={(profile) => profile.name}
                   {...(kind.id === 'music'
                     ? {}
                     : {

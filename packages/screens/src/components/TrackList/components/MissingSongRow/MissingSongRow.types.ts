@@ -10,6 +10,7 @@ type MissingSongRowProps = {
   showsArtwork: boolean;
   columns?: string;
   asksForTheSong?: boolean;
+  isRequested?: boolean;
   onChoose?: (() => void) | undefined;
   onRemove?: (() => void) | undefined;
   onFind?: (() => void) | undefined;

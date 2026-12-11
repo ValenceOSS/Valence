@@ -13,6 +13,7 @@ type SegmentedRowProps = {
   onSelect: (id: string) => void;
   fills?: boolean;
   isShown?: boolean;
+  isDisabled?: boolean;
 };
 
 export type { Segment, SegmentedRowProps };

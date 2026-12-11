@@ -1,10 +1,9 @@
 import { useCallback, useEffect } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { Download, Play, Shuffle } from '@keyline-icons/react-native';
-import { useQueryClient } from '@tanstack/react-query';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
 import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
+import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfterSongRequest';
 import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
 import { chooseOnScreen } from '@ValenceTv/requests/chooseOnScreen';
 import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
@@ -42,7 +41,7 @@ const KINDS = {
  * Choosing a song plays the list from there and opens what is playing; the page is lit by its own
  * picture. A song the library does not have has a Request button beside it, where somebody may ask
  * for music: it asks for the song on its own or its whole album, or only the album where the server
- * cannot fetch a song by itself.
+ * cannot fetch a song by itself. A playlist's song somebody already asked for says so instead.
  *
  * @param view - Which page it is.
  * @param onPlayed - Told once something has started playing, to show it.
@@ -51,7 +50,7 @@ const KINDS = {
  */
 const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionProps) => {
   const collection = useCollection(view);
-  const cache = useQueryClient();
+  const reread = useRereadAfterSongRequest();
   const mayRequestMusic = useMayRequestMusic();
   const maySongs = useMayRequestSongs();
 
@@ -163,9 +162,12 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
                         previewUrl={item.song.previewUrl}
                       />
                     </View>
-                    {mayRequestMusic ? (
+                    {item.song.isRequested ? (
+                      <Text style={styles.requested}>{say('common.requested')}</Text>
+                    ) : mayRequestMusic ? (
                       <Button
                         label={say('common.request')}
+                        spokenLabel={say('common.requestTitle', { title: item.song.title })}
                         icon={Download}
                         variant="soft"
                         isPill
@@ -179,9 +181,7 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
                             },
                             maySongs,
                             chooseOnScreen,
-                            () => {
-                              void cache.invalidateQueries({ queryKey: requestsQueries.key });
-                            },
+                            reread,
                           );
                         }}
                       />
@@ -249,6 +249,12 @@ const styles = StyleSheet.create({
   track: { paddingHorizontal: tokens.space.edge - tokens.space.md },
   missing: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.md },
   preview: { flex: 1 },
+  requested: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+    paddingHorizontal: tokens.space.md,
+  },
   footer: { marginTop: tokens.space.lg },
 });
 

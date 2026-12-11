@@ -1,9 +1,7 @@
-import { GripVertical as GripVerticalIcon } from '@keyline-icons/react';
 import { useQuery } from '@tanstack/react-query';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { DataTable } from '@ValenceUI/DataTable';
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import { Icon } from '@ValenceUI/Icon';
 import { SettingList } from '@ValenceUI/SettingList';
 import { SettingRow } from '@ValenceUI/SettingRow';
 import { Spinner } from '@ValenceUI/Spinner';
@@ -18,26 +16,12 @@ import type { MusicSourceRow } from './MusicSourcesList.types';
 import { say } from '@ValenceI18n/say';
 
 /**
- * The columns of a table of the kinds of source, its handle to drag a row by and each kind's name.
+ * The columns of a table of the kinds of source: each kind's name.
  *
  * @param heading - What the table is the order for.
  * @returns The columns.
  */
 const columnsOf = (heading: string): DataTableColumn<MusicSourceRow>[] => [
-  {
-    id: 'drag',
-    header: '',
-    enableSorting: false,
-    meta: { shrinks: true },
-    cell: () => (
-      <Icon
-        of={GripVerticalIcon}
-        size={16}
-        tone="muted"
-        label={say('common.dragToChangeTheOrder')}
-      />
-    ),
-  },
   {
     id: 'name',
     header: heading,
@@ -54,7 +38,8 @@ const columnsOf = (heading: string): DataTableColumn<MusicSourceRow>[] => [
  * after another for a song asked for on its own, until one has it, and for an album either all at
  * once, the best release winning, or in an order of its own. Only the kinds of source the server
  * has are listed, and nothing shows until there are two to put in order. Each order is changed by
- * dragging its rows, and saved as it is changed.
+ * dragging its rows or moving them with the arrow keys on their handles, and saved as it is
+ * changed.
  */
 const MusicSourcesList = () => {
   const sources = useQuery(requestsQueries.musicSources());
@@ -107,6 +92,7 @@ const MusicSourcesList = () => {
           columns={columnsOf(say('common.songs2'))}
           rows={rowsOf(kept.songs)}
           getRowId={(row) => row.id}
+          getRowName={(row) => MUSIC_SOURCE_NAMES[row.id]()}
           onReorder={(ids) => {
             const songs = inSourceOrder(ids, kept.songs, offered);
 
@@ -145,6 +131,7 @@ const MusicSourcesList = () => {
             columns={columnsOf(say('common.albums'))}
             rows={rowsOf(kept.albums)}
             getRowId={(row) => row.id}
+            getRowName={(row) => MUSIC_SOURCE_NAMES[row.id]()}
             onReorder={(ids) => {
               const albums = inSourceOrder(ids, kept.albums ?? kept.songs, offered);
 
