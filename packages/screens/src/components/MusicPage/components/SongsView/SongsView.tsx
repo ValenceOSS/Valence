@@ -143,7 +143,7 @@ const SongsView = () => {
           label={say('screens.musicPage.songsView.searchTheSongs')}
           isLabelHidden
           isPill
-          size="lg"
+          size="md"
           value={typed}
           placeholder={say('screens.musicPage.songsView.titleArtistOrAlbum')}
           icon={<Icon of={SearchIcon} size={16} />}
@@ -210,6 +210,7 @@ const SongsView = () => {
         </div>
 
         <SplitButton
+          size="md"
           isDisabled={tracks.length === 0}
           className="shrink-0"
           onClick={() => {

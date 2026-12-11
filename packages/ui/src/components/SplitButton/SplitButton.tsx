@@ -55,8 +55,8 @@ const PARTED_FACE =
  * @param onSelect - Called with what was chosen.
  * @param tone - How loudly it stands.
  * @param size - How large it stands: as large as a title's Play button, matching the play face and
- *   anything joined beside it; large for the answer of a page, level with the fields and joined
- *   choices of a row; small for a card's heading.
+ *   anything joined beside it; large for the answer of a page; medium to stand level with the
+ *   fields and joined choices of a row; small for a card's heading.
  * @param shape - Whether the end runs on from the action behind a hairline, or sits a sliver apart
  *   as its own square, the way Play and Start again stand on a title.
  * @param isDisabled - Whether neither part can be pressed.
@@ -76,9 +76,11 @@ const SplitButton = (props: SplitButtonProps) => {
   const endSize =
     size === 'sm'
       ? 'size-7 before:inset-y-1.5'
-      : size === 'play' && shape === 'joined'
-        ? cn(PLAY_ARROW, 'before:inset-y-3.5')
-        : '';
+      : size === 'md'
+        ? 'size-8 before:inset-y-2'
+        : size === 'play' && shape === 'joined'
+          ? cn(PLAY_ARROW, 'before:inset-y-3.5')
+          : '';
 
   return (
     <div
