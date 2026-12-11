@@ -25091,11 +25091,6 @@
     "context": "Shown under the switch that makes a video quality profile the one always used, in the admin's quality profile editor."
   },
   {
-    "handler": "screens.adminArea.profileEditor.everyMusicRequestUsesThis",
-    "text": "Varje musikförfrågan använder den här profilen. Endast en musikprofil kan göra det.",
-    "context": "Shown under the switch that makes a music quality profile the one always used, in the admin's quality profile editor."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.everyReleaseASearchFindsIs",
     "text": "Varje utgåva som en sökning hittar kontrolleras mot en profil: utgåvor som bryter mot dess regler avvisas, och resten rangordnas efter hur väl de matchar.",
     "context": "The detail of a dialog title in the profile editor in the admin area."
@@ -25151,19 +25146,9 @@
     "context": "Shown in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.leaveOffToUseTheOneForNoQuality",
-    "text": "Leave off to use the profile for when no quality is chosen. Nobody is asked which quality they want for music.",
-    "context": "In the admin's quality profile editor, the info beside the switch that makes a music profile the one every music request uses: what happens with it off."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.matching",
     "text": "Matchning",
     "context": "The label in the profile editor in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.musicRequestsThatChooseNoQuality",
-    "text": "Musikförfrågningar som inte väljer en kvalitet använder den här profilen, om inte deras bibliotek har en egen. Endast en musikprofil kan göra det.",
-    "context": "Shown under the switch that makes a music quality profile the one used when a request doesn't choose one, in the admin's quality profile editor."
   },
   {
     "handler": "screens.adminArea.profileEditor.nameHasThisNow",
@@ -25239,11 +25224,6 @@
     "handler": "screens.adminArea.profileEditor.thereAreNoFilmOrSeriesLibraries",
     "text": "Det finns inga bibliotek med filmer eller serier än.",
     "context": "Shown in the admin's quality profile editor, in place of the libraries a video profile could be used for, when there are none."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.thereAreNoMusicLibraries",
-    "text": "Det finns inga musikbibliotek än.",
-    "context": "Shown in the admin's quality profile editor, in place of the libraries a music profile could be used for, when there are none."
   },
   {
     "handler": "screens.adminArea.profileEditor.tickWhatMayBeTakenBest",

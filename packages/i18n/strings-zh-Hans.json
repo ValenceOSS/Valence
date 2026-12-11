@@ -25091,11 +25091,6 @@
     "context": "Shown under the switch that makes a video quality profile the one always used, in the admin's quality profile editor."
   },
   {
-    "handler": "screens.adminArea.profileEditor.everyMusicRequestUsesThis",
-    "text": "每个音乐请求都会使用此配置。只能有一个音乐配置如此设置。",
-    "context": "Shown under the switch that makes a music quality profile the one always used, in the admin's quality profile editor."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.everyReleaseASearchFindsIs",
     "text": "搜索找到的每个发布版本都会按配置进行检查：违反其规则的发布版本将被拒绝，其余则按匹配程度排序。",
     "context": "The detail of a dialog title in the profile editor in the admin area."
@@ -25151,19 +25146,9 @@
     "context": "Shown in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.leaveOffToUseTheOneForNoQuality",
-    "text": "Leave off to use the profile for when no quality is chosen. Nobody is asked which quality they want for music.",
-    "context": "In the admin's quality profile editor, the info beside the switch that makes a music profile the one every music request uses: what happens with it off."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.matching",
     "text": "匹配",
     "context": "The label in the profile editor in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.musicRequestsThatChooseNoQuality",
-    "text": "未选择画质的音乐请求将使用此配置，除非其媒体库有自己的配置。只能有一个音乐配置如此设置。",
-    "context": "Shown under the switch that makes a music quality profile the one used when a request doesn't choose one, in the admin's quality profile editor."
   },
   {
     "handler": "screens.adminArea.profileEditor.nameHasThisNow",
@@ -25239,11 +25224,6 @@
     "handler": "screens.adminArea.profileEditor.thereAreNoFilmOrSeriesLibraries",
     "text": "尚无电影或剧集媒体库。",
     "context": "Shown in the admin's quality profile editor, in place of the libraries a video profile could be used for, when there are none."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.thereAreNoMusicLibraries",
-    "text": "尚无音乐媒体库。",
-    "context": "Shown in the admin's quality profile editor, in place of the libraries a music profile could be used for, when there are none."
   },
   {
     "handler": "screens.adminArea.profileEditor.tickWhatMayBeTakenBest",

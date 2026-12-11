@@ -25095,11 +25095,6 @@
     "context": "Shown under the switch that makes a video quality profile the one always used, in the admin's quality profile editor."
   },
   {
-    "handler": "screens.adminArea.profileEditor.everyMusicRequestUsesThis",
-    "text": "모든 음악 요청은 이 프로필을 써요. 이것은 한 음악 프로필만 할 수 있어요.",
-    "context": "Shown under the switch that makes a music quality profile the one always used, in the admin's quality profile editor."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.everyReleaseASearchFindsIs",
     "text": "검색으로 찾은 모든 출시본은 프로필과 비교해요. 규칙을 어기는 출시본은 거부되고, 나머지는 얼마나 잘 맞는지에 따라 순위가 매겨져요.",
     "context": "The detail of a dialog title in the profile editor in the admin area."
@@ -25155,19 +25150,9 @@
     "context": "Shown in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.leaveOffToUseTheOneForNoQuality",
-    "text": "Leave off to use the profile for when no quality is chosen. Nobody is asked which quality they want for music.",
-    "context": "In the admin's quality profile editor, the info beside the switch that makes a music profile the one every music request uses: what happens with it off."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.matching",
     "text": "일치",
     "context": "The label in the profile editor in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.musicRequestsThatChooseNoQuality",
-    "text": "화질을 고르지 않은 음악 요청은 라이브러리에 자체 프로필이 없으면 이 프로필을 써요. 이것은 한 음악 프로필만 할 수 있어요.",
-    "context": "Shown under the switch that makes a music quality profile the one used when a request doesn't choose one, in the admin's quality profile editor."
   },
   {
     "handler": "screens.adminArea.profileEditor.nameHasThisNow",
@@ -25243,11 +25228,6 @@
     "handler": "screens.adminArea.profileEditor.thereAreNoFilmOrSeriesLibraries",
     "text": "아직 영화나 시리즈 라이브러리가 없어요.",
     "context": "Shown in the admin's quality profile editor, in place of the libraries a video profile could be used for, when there are none."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.thereAreNoMusicLibraries",
-    "text": "아직 음악 라이브러리가 없어요.",
-    "context": "Shown in the admin's quality profile editor, in place of the libraries a music profile could be used for, when there are none."
   },
   {
     "handler": "screens.adminArea.profileEditor.tickWhatMayBeTakenBest",

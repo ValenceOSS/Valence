@@ -309,18 +309,12 @@ describe('ProfileEditor', () => {
     });
   });
 
-  it('asks a music profile for formats, sizes an album, and offers music libraries', async () => {
-    const user = userEvent.setup({ delay: null });
-
+  it('asks a music profile for formats and sizes an album, with nothing to say about who it is for', () => {
     open(null, 'Music');
     expect(screen.getByRole('list', { name: 'Formats' })).toBeInTheDocument();
     expect(screen.queryByRole('list', { name: 'Resolutions' })).not.toBeInTheDocument();
     expect(screen.getByRole('spinbutton', { name: 'Maximum (MB per album)' })).toBeInTheDocument();
-
-    await goTo(user, 'Access');
-
-    expect(await screen.findByRole('switch', { name: 'Albums' })).toBeInTheDocument();
-    expect(screen.queryByRole('switch', { name: 'Films' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: 'Access' })).not.toBeInTheDocument();
   });
 
   it('says there are no libraries of the kind yet', async () => {

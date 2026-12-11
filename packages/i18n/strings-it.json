@@ -25104,11 +25104,6 @@
     "context": "Shown under the switch that makes a video quality profile the one always used, in the admin's quality profile editor."
   },
   {
-    "handler": "screens.adminArea.profileEditor.everyMusicRequestUsesThis",
-    "text": "Ogni richiesta di musica usa questo profilo. Solo un profilo musicale può farlo.",
-    "context": "Shown under the switch that makes a music quality profile the one always used, in the admin's quality profile editor."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.everyReleaseASearchFindsIs",
     "text": "Ogni release trovata da una ricerca viene confrontata con un profilo: le release che infrangono le sue regole vengono rifiutate, e le altre vengono ordinate in base a quanto corrispondono.",
     "context": "The detail of a dialog title in the profile editor in the admin area."
@@ -25164,19 +25159,9 @@
     "context": "Shown in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.leaveOffToUseTheOneForNoQuality",
-    "text": "Leave off to use the profile for when no quality is chosen. Nobody is asked which quality they want for music.",
-    "context": "In the admin's quality profile editor, the info beside the switch that makes a music profile the one every music request uses: what happens with it off."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.matching",
     "text": "Corrispondenza",
     "context": "The label in the profile editor in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.musicRequestsThatChooseNoQuality",
-    "text": "Le richieste di musica che non scelgono una qualità usano questo profilo, a meno che la loro libreria non ne abbia uno proprio. Solo un profilo musicale può farlo.",
-    "context": "Shown under the switch that makes a music quality profile the one used when a request doesn't choose one, in the admin's quality profile editor."
   },
   {
     "handler": "screens.adminArea.profileEditor.nameHasThisNow",
@@ -25252,11 +25237,6 @@
     "handler": "screens.adminArea.profileEditor.thereAreNoFilmOrSeriesLibraries",
     "text": "Non ci sono ancora librerie di film o serie.",
     "context": "Shown in the admin's quality profile editor, in place of the libraries a video profile could be used for, when there are none."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.thereAreNoMusicLibraries",
-    "text": "Non ci sono ancora librerie musicali.",
-    "context": "Shown in the admin's quality profile editor, in place of the libraries a music profile could be used for, when there are none."
   },
   {
     "handler": "screens.adminArea.profileEditor.tickWhatMayBeTakenBest",

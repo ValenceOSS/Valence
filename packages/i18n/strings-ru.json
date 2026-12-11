@@ -26529,11 +26529,6 @@
     "context": "Shown under the switch that makes a video quality profile the one always used, in the admin's quality profile editor."
   },
   {
-    "handler": "screens.adminArea.profileEditor.everyMusicRequestUsesThis",
-    "text": "Каждый музыкальный запрос использует этот профиль. Так может быть только один музыкальный профиль.",
-    "context": "Shown under the switch that makes a music quality profile the one always used, in the admin's quality profile editor."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.everyReleaseASearchFindsIs",
     "text": "Каждый релиз, найденный поиском, проверяется по профилю: релизы, нарушающие его правила, отклоняются, а остальные ранжируются по тому, насколько хорошо подходят.",
     "context": "The detail of a dialog title in the profile editor in the admin area."
@@ -26589,19 +26584,9 @@
     "context": "Shown in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.leaveOffToUseTheOneForNoQuality",
-    "text": "Leave off to use the profile for when no quality is chosen. Nobody is asked which quality they want for music.",
-    "context": "In the admin's quality profile editor, the info beside the switch that makes a music profile the one every music request uses: what happens with it off."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.matching",
     "text": "Сопоставление",
     "context": "The label in the profile editor in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.musicRequestsThatChooseNoQuality",
-    "text": "Музыкальные запросы без выбранного качества используют этот профиль, если в их библиотеке нет своего. Так может быть только один музыкальный профиль.",
-    "context": "Shown under the switch that makes a music quality profile the one used when a request doesn't choose one, in the admin's quality profile editor."
   },
   {
     "handler": "screens.adminArea.profileEditor.nameHasThisNow",
@@ -26677,11 +26662,6 @@
     "handler": "screens.adminArea.profileEditor.thereAreNoFilmOrSeriesLibraries",
     "text": "Библиотек фильмов или сериалов пока нет.",
     "context": "Shown in the admin's quality profile editor, in place of the libraries a video profile could be used for, when there are none."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.thereAreNoMusicLibraries",
-    "text": "Музыкальных библиотек пока нет.",
-    "context": "Shown in the admin's quality profile editor, in place of the libraries a music profile could be used for, when there are none."
   },
   {
     "handler": "screens.adminArea.profileEditor.tickWhatMayBeTakenBest",

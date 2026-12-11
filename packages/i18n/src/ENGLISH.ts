@@ -6354,8 +6354,6 @@ const ENGLISH = {
     'Each one a release contains adds to its score. Separate them with commas; a word between slashes, such as /hdr10\\+?/, is a regular expression.',
   'screens.adminArea.profileEditor.everyFilmAndSeriesRequestUsesThis':
     'Every film and series request uses this profile.',
-  'screens.adminArea.profileEditor.everyMusicRequestUsesThis':
-    'Every music request uses this profile.',
   'screens.adminArea.profileEditor.everyReleaseASearchFindsIs':
     'Every release a search finds is checked against a profile: releases that break its rules are rejected, and the rest are ranked by how well they match.',
   'screens.adminArea.profileEditor.for': 'For',
@@ -6373,11 +6371,7 @@ const ENGLISH = {
     'Leave both empty to let anyone choose this profile. Select roles or people to restrict it to them.',
   'screens.adminArea.profileEditor.leaveOffToLetPeoplePick':
     'Leave off to let people choose a quality themselves.',
-  'screens.adminArea.profileEditor.leaveOffToUseTheOneForNoQuality':
-    'Leave off to use the profile for when no quality is chosen. Nobody is asked which quality they want for music.',
   'screens.adminArea.profileEditor.matching': 'Matching',
-  'screens.adminArea.profileEditor.musicRequestsThatChooseNoQuality':
-    'Music requests use this profile, unless another is set to always be used or their library has one of its own. Nobody is asked which quality they want for music.',
   'screens.adminArea.profileEditor.nameHasThisNow':
     '{name} has this now. Switching it on here moves it from {name}.',
   'screens.adminArea.profileEditor.onceItCanBeBoughtOrStreamed':
@@ -6399,7 +6393,6 @@ const ENGLISH = {
   'screens.adminArea.profileEditor.theBestThereIs': 'Highest available',
   'screens.adminArea.profileEditor.thereAreNoFilmOrSeriesLibraries':
     'There are no film or series libraries yet.',
-  'screens.adminArea.profileEditor.thereAreNoMusicLibraries': 'There are no music libraries yet.',
   'screens.adminArea.profileEditor.tickWhatMayBeTakenBest':
     'Select the allowed options, best first. This order ranks releases before anything else.',
   'screens.adminArea.profileEditor.untilTheFormatIs': 'Until the format is',

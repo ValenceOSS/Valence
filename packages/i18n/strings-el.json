@@ -25103,11 +25103,6 @@
     "context": "Shown under the switch that makes a video quality profile the one always used, in the admin's quality profile editor."
   },
   {
-    "handler": "screens.adminArea.profileEditor.everyMusicRequestUsesThis",
-    "text": "Κάθε αίτημα μουσικής χρησιμοποιεί αυτό το προφίλ. Μόνο ένα προφίλ μουσικής μπορεί να το κάνει αυτό.",
-    "context": "Shown under the switch that makes a music quality profile the one always used, in the admin's quality profile editor."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.everyReleaseASearchFindsIs",
     "text": "Κάθε κυκλοφορία που βρίσκει μια αναζήτηση ελέγχεται έναντι ενός προφίλ: οι κυκλοφορίες που παραβιάζουν τους κανόνες του απορρίπτονται, και οι υπόλοιπες κατατάσσονται ανάλογα με το πόσο ταιριάζουν.",
     "context": "The detail of a dialog title in the profile editor in the admin area."
@@ -25163,19 +25158,9 @@
     "context": "Shown in the profile editor in the admin area."
   },
   {
-    "handler": "screens.adminArea.profileEditor.leaveOffToUseTheOneForNoQuality",
-    "text": "Leave off to use the profile for when no quality is chosen. Nobody is asked which quality they want for music.",
-    "context": "In the admin's quality profile editor, the info beside the switch that makes a music profile the one every music request uses: what happens with it off."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.matching",
     "text": "Αντιστοίχιση",
     "context": "The label in the profile editor in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.musicRequestsThatChooseNoQuality",
-    "text": "Τα αιτήματα μουσικής που δεν επιλέγουν ποιότητα χρησιμοποιούν αυτό το προφίλ, εκτός αν η βιβλιοθήκη τους έχει δικό της. Μόνο ένα προφίλ μουσικής μπορεί να το κάνει αυτό.",
-    "context": "Shown under the switch that makes a music quality profile the one used when a request doesn't choose one, in the admin's quality profile editor."
   },
   {
     "handler": "screens.adminArea.profileEditor.nameHasThisNow",
@@ -25251,11 +25236,6 @@
     "handler": "screens.adminArea.profileEditor.thereAreNoFilmOrSeriesLibraries",
     "text": "Δεν υπάρχουν ακόμα βιβλιοθήκες ταινιών ή σειρών.",
     "context": "Shown in the admin's quality profile editor, in place of the libraries a video profile could be used for, when there are none."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.thereAreNoMusicLibraries",
-    "text": "Δεν υπάρχουν ακόμα βιβλιοθήκες μουσικής.",
-    "context": "Shown in the admin's quality profile editor, in place of the libraries a music profile could be used for, when there are none."
   },
   {
     "handler": "screens.adminArea.profileEditor.tickWhatMayBeTakenBest",

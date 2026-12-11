@@ -139,7 +139,9 @@ const anyOr = (options: readonly { id: string; label: string }[], anything: stri
  *
  * Adding one starts by asking what it is for, films and series or music, the way adding a library
  * asks its type, and goes on to the tabs from there, with a way back to the choice. It starts afresh
- * each time it opens, so adding another never opens on the last one added.
+ * each time it opens, so adding another never opens on the last one added. Music has one profile,
+ * which every music request uses, so music is offered only where there is none yet, and the music
+ * profile has no say over who may ask with it or which libraries it is for.
  *
  * @param isOpen - Whether the dialog is showing.
  * @param profile - The profile being changed, or null to add one.
@@ -155,7 +157,10 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
   const [shownFor, setShownFor] = useState(profile);
   const [wasOpen, setWasOpen] = useState(isOpen);
   const [tab, setTab] = useState<ProfileTab>('quality');
-  const [isChoosing, setIsChoosing] = useState(profile === null);
+  const hasMusic = (profiles.data ?? []).some(
+    (one) => one.kind === 'music' && one.id !== profile?.id,
+  );
+  const [isChoosing, setIsChoosing] = useState(profile === null && !hasMusic);
   const [direction, setDirection] = useState(1);
   const [isForSome, setIsForSome] = useState(
     formFor(profile).roleIds.length > 0 || formFor(profile).accountIds.length > 0,
@@ -194,7 +199,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
     setShownFor(profile);
     form.reset(opened);
     setTab('quality');
-    setIsChoosing(profile === null);
+    setIsChoosing(profile === null && !hasMusic);
     setDirection(1);
     setIsForSome(opened.roleIds.length > 0 || opened.accountIds.length > 0);
   }
@@ -202,6 +207,8 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
   const change = form.assign;
 
   const isVideo = values.kind === 'video';
+  const kinds = KINDS.filter((one) => one.id === 'video' || !hasMusic);
+  const tabs = TABS.filter((one) => isVideo || one.id !== 'access');
   const forKind = (libraries.data ?? []).filter((library) =>
     isVideo ? isVideoKind(library.kind) : library.kind === 'music',
   );
@@ -274,7 +281,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                     tone="underlined"
                     size="sm"
                     value={tab}
-                    groups={[{ items: TABS.map(({ id, label }) => ({ id, label })) }]}
+                    groups={[{ items: tabs.map(({ id, label }) => ({ id, label })) }]}
                     className="-mx-5 px-5"
                   />
                 ),
@@ -310,7 +317,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                       aria-label={say('screens.adminArea.profileEditor.whatToAdd')}
                       className="flex flex-col gap-1"
                     >
-                      {KINDS.map((one) => {
+                      {kinds.map((one) => {
                         const shown =
                           one.id === 'video' ? LIBRARY_KIND_NAMES.movies : LIBRARY_KIND_NAMES.music;
 
@@ -353,11 +360,11 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                         />
                       </SettingRow>
 
-                      {profile === null ? null : (
+                      {profile === null || profile.kind === 'music' || kinds.length < 2 ? null : (
                         <SettingRow title={say('screens.adminArea.profileEditor.for')}>
                           <SettingChoice
                             label={say('screens.adminArea.profileEditor.for')}
-                            options={KINDS}
+                            options={kinds}
                             selectedId={values.kind}
                             onSelect={(next) => {
                               const kind = KINDS.find((one) => one.id === next)?.id;
@@ -618,18 +625,14 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                     </SettingList>
                   ) : null}
 
-                  {!isChoosing && tab === 'access' ? (
+                  {!isChoosing && tab === 'access' && isVideo ? (
                     <SettingList>
                       <SettingRow
                         title={say('screens.adminArea.profileEditor.alwaysUseThisProfile')}
                         info={
                           <SettingInfo
                             name={say('screens.adminArea.profileEditor.alwaysUseThisProfile')}
-                            detail={
-                              isVideo
-                                ? `${say('screens.adminArea.profileEditor.everyFilmAndSeriesRequestUsesThis')}\n\n${say('screens.adminArea.profileEditor.leaveOffToLetPeoplePick')}`
-                                : `${say('screens.adminArea.profileEditor.everyMusicRequestUsesThis')}\n\n${say('screens.adminArea.profileEditor.leaveOffToUseTheOneForNoQuality')}`
-                            }
+                            detail={`${say('screens.adminArea.profileEditor.everyFilmAndSeriesRequestUsesThis')}\n\n${say('screens.adminArea.profileEditor.leaveOffToLetPeoplePick')}`}
                           />
                         }
                         {...(holdsDefault === undefined || values.isDefault
@@ -656,15 +659,9 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                           info={
                             <SettingInfo
                               name={say('screens.adminArea.profileEditor.useWhenNoQualityIsChosen')}
-                              detail={
-                                isVideo
-                                  ? say(
-                                      'screens.adminArea.profileEditor.videoRequestsThatChooseNoQuality',
-                                    )
-                                  : say(
-                                      'screens.adminArea.profileEditor.musicRequestsThatChooseNoQuality',
-                                    )
-                              }
+                              detail={say(
+                                'screens.adminArea.profileEditor.videoRequestsThatChooseNoQuality',
+                              )}
                             />
                           }
                           {...(holdsFallback === undefined || values.isFallback
@@ -776,11 +773,9 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                         >
                           <span className="text-sm text-text-muted tabular-nums">
                             {forKind.length === 0
-                              ? isVideo
-                                ? say(
-                                    'screens.adminArea.profileEditor.thereAreNoFilmOrSeriesLibraries',
-                                  )
-                                : say('screens.adminArea.profileEditor.thereAreNoMusicLibraries')
+                              ? say(
+                                  'screens.adminArea.profileEditor.thereAreNoFilmOrSeriesLibraries',
+                                )
                               : values.libraryIds.length === 0
                                 ? say('common.everyLibrary2')
                                 : say('common.doneOfTotal', {
@@ -818,7 +813,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                 transition={revealTransition(prefersReducedMotion)}
               >
                 <DialogFooter
-                  {...(profile === null
+                  {...(profile === null && !hasMusic
                     ? {
                         dismiss: {
                           label: say('common.back'),

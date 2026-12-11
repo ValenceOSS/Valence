@@ -177,7 +177,7 @@ describe('AskForMediaDialog', () => {
     expect(onClose).toHaveBeenCalled();
   });
 
-  it('watches an artist found in MusicBrainz for the kinds of release ticked', async () => {
+  it('watches an artist found in MusicBrainz for the kinds of release ticked, at the music quality', async () => {
     const user = userEvent.setup({ delay: null });
     const { onAsked } = open();
 
@@ -192,11 +192,9 @@ describe('AskForMediaDialog', () => {
     await user.click(screen.getByRole('button', { name: 'Releases' }));
     await user.click(screen.getByRole('menuitemcheckbox', { name: 'Live' }));
     await user.keyboard('{Escape}');
-    await user.click(screen.getByRole('button', { name: 'Quality' }));
 
-    expect(screen.queryByRole('menuitemradio', { name: 'UHD' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Quality' })).not.toBeInTheDocument();
 
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Lossless' }));
     await user.click(screen.getByRole('button', { name: 'Request' }));
 
     await waitFor(() => {
@@ -206,7 +204,6 @@ describe('AskForMediaDialog', () => {
     expect(askForMedia).toHaveBeenCalledWith({
       kind: 'artist',
       musicBrainzId: '83d91898-7763-47d7-b03b-b92132375c47',
-      profileId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
       isPickedByHand: false,
       releaseTypes: ['album', 'mixtape', 'ep', 'live'],
     });

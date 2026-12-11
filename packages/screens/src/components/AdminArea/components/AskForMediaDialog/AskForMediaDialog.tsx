@@ -449,16 +449,18 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
               </Button>
             </div>
 
-            <SelectField
-              label={say('common.quality')}
-              description={say('common.theProfileItsReleasesAreJudged')}
-              options={qualities}
-              value={profileId ?? THE_LIBRARYS}
-              onSelect={(next) => {
-                setProfileId(next === THE_LIBRARYS ? null : next);
-              }}
-              placeholder={say('common.theLibrarysOwnProfile')}
-            />
+            {isMusic ? null : (
+              <SelectField
+                label={say('common.quality')}
+                description={say('common.theProfileItsReleasesAreJudged')}
+                options={qualities}
+                value={profileId ?? THE_LIBRARYS}
+                onSelect={(next) => {
+                  setProfileId(next === THE_LIBRARYS ? null : next);
+                }}
+                placeholder={say('common.theLibrarysOwnProfile')}
+              />
+            )}
 
             {kind !== 'artist' ? null : (
               <ReleaseTypeChooser value={releaseTypes} onChange={setReleaseTypes} />
