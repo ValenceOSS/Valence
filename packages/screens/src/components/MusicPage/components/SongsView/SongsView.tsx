@@ -9,13 +9,13 @@ import {
   Shuffle as ShuffleIcon,
 } from '@keyline-icons/react';
 import { Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { FilterBar } from '@ValenceUI/FilterBar';
 import { Icon } from '@ValenceUI/Icon';
 import { NothingHere } from '@ValenceUI/NothingHere';
 import { OptionMenu } from '@ValenceUI/OptionMenu';
 import { Spinner } from '@ValenceUI/Spinner';
+import { SplitButton } from '@ValenceUI/SplitButton';
 import { TextField } from '@ValenceUI/TextField';
 import { cn } from '@ValenceUI/cn';
 import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
@@ -143,7 +143,7 @@ const SongsView = () => {
           label={say('screens.musicPage.songsView.searchTheSongs')}
           isLabelHidden
           isPill
-          size="sm"
+          size="lg"
           value={typed}
           placeholder={say('screens.musicPage.songsView.titleArtistOrAlbum')}
           icon={<Icon of={SearchIcon} size={16} />}
@@ -209,35 +209,26 @@ const SongsView = () => {
           />
         </div>
 
-        <div className="flex items-center gap-1">
-          <Button
-            variant="confirm"
-            size="sm"
-            disabled={tracks.length === 0}
-            onClick={() => {
-              player.play(tracks, 0, { source: SOURCE });
-            }}
-          >
-            <Icon of={PlayFilledIcon} size={16} />
-            {say('common.play')}
-          </Button>
-
-          <Button
-            variant="ghost"
-            size="sm"
-            isIconOnly
-            label={say('screens.musicPage.songsView.shuffleTheSongs')}
-            disabled={tracks.length === 0}
-            onClick={() => {
+        <SplitButton
+          isDisabled={tracks.length === 0}
+          className="shrink-0"
+          onClick={() => {
+            player.play(tracks, 0, { source: SOURCE });
+          }}
+          then={{
+            label: say('screens.musicPage.songsView.shuffleTheSongs'),
+            icon: <Icon of={ShuffleIcon} size={16} />,
+            onClick: () => {
               player.play(tracks, Math.floor(Math.random() * tracks.length), {
                 source: SOURCE,
                 isShuffled: true,
               });
-            }}
-          >
-            <Icon of={ShuffleIcon} size={18} />
-          </Button>
-        </div>
+            },
+          }}
+        >
+          <Icon of={PlayFilledIcon} size={16} />
+          {say('common.play')}
+        </SplitButton>
       </header>
 
       <div className={`pb-3 ${MUSIC_LANES.tracks}`}>

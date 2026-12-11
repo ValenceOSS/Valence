@@ -83,6 +83,39 @@ describe('SplitButton', () => {
     );
   });
 
+  it('does a second action from its end where it has one instead of a choice', async () => {
+    const onClick = vi.fn();
+    const onShuffle = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <SplitButton onClick={onClick} then={{ label: 'Shuffle', icon: null, onClick: onShuffle }}>
+        Play
+      </SplitButton>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Shuffle' }));
+
+    expect(onShuffle).toHaveBeenCalledOnce();
+    expect(onClick).not.toHaveBeenCalled();
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+  });
+
+  it('can be pressed in neither part while it is disabled', () => {
+    render(
+      <SplitButton
+        onClick={vi.fn()}
+        isDisabled
+        then={{ label: 'Shuffle', icon: null, onClick: vi.fn() }}
+      >
+        Play
+      </SplitButton>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Play' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Shuffle' })).toBeDisabled();
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(SplitButton.displayName).toBe('SplitButton');
   });
