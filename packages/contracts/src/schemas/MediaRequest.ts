@@ -107,6 +107,7 @@ const AlbumTrackSchema = z.object({
   seconds: z.number().int().nonnegative().nullable(),
   recordingId: z.string().max(100).nullish(),
   place: z.number().int().positive().nullish(),
+  disc: z.number().int().positive().nullish(),
 });
 
 const SongFactsSchema = z.object({

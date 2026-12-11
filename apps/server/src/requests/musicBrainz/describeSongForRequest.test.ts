@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { describeSongForRequest } from './describeSongForRequest';
+import type { AlbumTrack, RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 
@@ -8,6 +9,8 @@ const HOMOGENIC = '6ba7b810-9dad-11d1-80b4-00c04fd430c8';
 const JOGA = '1c3b8e0f-5a5d-4c1e-9d6a-2b7f0e3a4c51';
 
 const HUNTER = '2d4c9f1a-6b6e-4d2f-8e7b-3c8a1f4b5d62';
+
+const BONUS = '3e5daf2b-7c7f-4e3a-9f8c-4d9b2a5c6e73';
 
 const GROUP = {
   id: HOMOGENIC,
@@ -79,6 +82,31 @@ const aWeb = () =>
     text: vi.fn(),
   }) satisfies MusicWeb;
 
+/**
+ * Homogenic as a request reads it, with the tracks given.
+ */
+const anAlbum = (tracks: AlbumTrack[] | undefined): RequestCatalogue => ({
+  title: 'Homogenic',
+  year: 1997,
+  aliases: [],
+  overview: null,
+  posterUrl: null,
+  runtimeMinutes: null,
+  releaseDates: { theatrical: null, digital: null, physical: null },
+  episodes: [],
+  isEnded: false,
+  artist: 'Björk',
+  albums: [
+    {
+      id: HOMOGENIC,
+      title: 'Homogenic',
+      type: 'album',
+      firstReleased: null,
+      ...(tracks === undefined ? {} : { tracks }),
+    },
+  ],
+});
+
 const SONG = {
   recordingId: JOGA,
   albumMusicBrainzId: HOMOGENIC,
@@ -137,30 +165,12 @@ describe('describeSongForRequest', () => {
 
   it('gives the disc a song is on where its album has more than one', async () => {
     const readAlbum = vi.fn(() =>
-      Promise.resolve({
-        title: 'Homogenic',
-        year: 1997,
-        aliases: [],
-        overview: null,
-        posterUrl: null,
-        runtimeMinutes: null,
-        releaseDates: { theatrical: null, digital: null, physical: null },
-        episodes: [],
-        isEnded: false,
-        artist: 'Björk',
-        albums: [
-          {
-            id: HOMOGENIC,
-            title: 'Homogenic',
-            type: 'album' as const,
-            firstReleased: null,
-            tracks: [
-              { title: 'Hunter', seconds: 255, recordingId: HUNTER, place: 1 },
-              { title: 'Jóga', seconds: 305, recordingId: JOGA, place: 1 },
-            ],
-          },
-        ],
-      }),
+      Promise.resolve(
+        anAlbum([
+          { title: 'Hunter', seconds: 255, recordingId: HUNTER, place: 1, disc: 1 },
+          { title: 'Jóga', seconds: 305, recordingId: JOGA, place: 1, disc: 2 },
+        ]),
+      ),
     );
 
     expect(
@@ -170,6 +180,65 @@ describe('describeSongForRequest', () => {
         readAlbum,
       ),
     ).toMatchObject({ song: { ...SONG, place: 1, disc: 2 } });
+  });
+
+  it('gives no disc to a song of a one-disc standard edition, and the deluxe’s to a bonus track', async () => {
+    const readAlbum = vi.fn(() =>
+      Promise.resolve(
+        anAlbum([
+          { title: 'Hunter', seconds: 255, recordingId: HUNTER, place: 1, disc: null },
+          { title: 'Jóga', seconds: 305, recordingId: JOGA, place: 2, disc: null },
+          { title: 'Jóga (Live)', seconds: 310, recordingId: BONUS, place: 1, disc: 2 },
+        ]),
+      ),
+    );
+
+    expect(
+      await describeSongForRequest(
+        aWeb(),
+        { musicBrainzId: JOGA, albumMusicBrainzId: HOMOGENIC },
+        readAlbum,
+      ),
+    ).toMatchObject({ song: SONG });
+    expect(
+      await describeSongForRequest(
+        aWeb(),
+        { musicBrainzId: BONUS, albumMusicBrainzId: HOMOGENIC },
+        readAlbum,
+      ),
+    ).toMatchObject({
+      title: 'Jóga (Live)',
+      song: { ...SONG, recordingId: BONUS, place: 1, disc: 2 },
+    });
+  });
+
+  it('gives no disc to a track that names none', async () => {
+    const readAlbum = vi.fn(() =>
+      Promise.resolve(
+        anAlbum([
+          { title: 'Hunter', seconds: 255, recordingId: HUNTER, place: 1 },
+          { title: 'Jóga', seconds: 305, recordingId: JOGA, place: 2 },
+        ]),
+      ),
+    );
+
+    expect(
+      await describeSongForRequest(
+        aWeb(),
+        { musicBrainzId: JOGA, albumMusicBrainzId: HOMOGENIC },
+        readAlbum,
+      ),
+    ).toMatchObject({ song: SONG });
+  });
+
+  it('knows nothing of a song on an album with no tracklist', async () => {
+    expect(
+      await describeSongForRequest(
+        aWeb(),
+        { musicBrainzId: JOGA, albumMusicBrainzId: HOMOGENIC },
+        vi.fn(() => Promise.resolve(anAlbum(undefined))),
+      ),
+    ).toBeNull();
   });
 
   it('knows nothing of a song not on the album', async () => {

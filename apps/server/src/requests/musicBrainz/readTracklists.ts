@@ -10,25 +10,31 @@ type Tracklist = {
   tracks: readonly AlbumTrack[];
 };
 
-type Edition = { times: number; places: ReadonlyMap<string, number> };
+type Spot = { place: number; disc: number | null };
+
+type Edition = { times: number; discs: number; places: ReadonlyMap<string, Spot> };
 
 const RELEASES_PER_PAGE = 100;
 
 const MOST_PAGES = 10;
 
 /**
- * Where each recording of a release is on its disc, the first place it is at where it is at two.
+ * Where each recording of a release is, its place on its disc and that disc where the release has
+ * more than one, the first it is at where it is at two.
  *
  * @param release - The release.
- * @returns Each recording's place.
+ * @returns Each recording's place and disc.
  */
-const placesOf = (release: MusicBrainzRelease): ReadonlyMap<string, number> => {
-  const places = new Map<string, number>();
+const placesOf = (release: MusicBrainzRelease): ReadonlyMap<string, Spot> => {
+  const places = new Map<string, Spot>();
 
-  for (const medium of release.media) {
+  for (const [disc, medium] of release.media.entries()) {
     for (const [at, track] of medium.tracks.entries()) {
       if (track.recording !== null && !places.has(track.recording.id)) {
-        places.set(track.recording.id, at + 1);
+        places.set(track.recording.id, {
+          place: at + 1,
+          disc: release.media.length > 1 ? disc + 1 : null,
+        });
       }
     }
   }
@@ -42,13 +48,14 @@ const placesOf = (release: MusicBrainzRelease): ReadonlyMap<string, number> => {
  * runs, which recording it is and where it is on its disc. How many tracks a complete copy holds is
  * the standard edition's count, the one most of its releases share, the shorter where two tie, since
  * a deluxe reissue or a box set is pressed far less often and hardly anybody shares one; a track on
- * the standard edition is placed where that edition has it, and only a bonus track where the longest
- * edition does. Read a page at a time, since MusicBrainz answers once a second.
+ * the standard edition is placed where that edition's pressing on the fewest discs has it, on a
+ * disc only where that pressing has more than one, and only a bonus track where the longest edition
+ * does. Read a page at a time, since MusicBrainz answers once a second.
  *
  * @param web - The way out to the web, paced as MusicBrainz asks.
  * @param of - The artist, or the one release group, whose releases to read.
- * @returns Each release group's longest edition, by its id, with its standard edition's count and
- *   places; empty where MusicBrainz cannot be asked.
+ * @returns Each release group's longest edition, by its id, with its standard edition's count,
+ *   places and discs; empty where MusicBrainz cannot be asked.
  */
 const readTracklists = async (
   web: MusicWeb,
@@ -81,8 +88,12 @@ const readTracklists = async (
 
       pressed.set(
         trackCount,
-        edition === undefined
-          ? { times: 1, places: placesOf(release) }
+        edition === undefined || release.media.length < edition.discs
+          ? {
+              times: (edition?.times ?? 0) + 1,
+              discs: release.media.length,
+              places: placesOf(release),
+            }
           : { ...edition, times: edition.times + 1 },
       );
       editions.set(group, pressed);
@@ -95,12 +106,13 @@ const readTracklists = async (
               track.recording === null ? [] : [track.recording.id],
             ),
           ),
-          tracks: release.media.flatMap((medium) =>
+          tracks: release.media.flatMap((medium, disc) =>
             medium.tracks.map((track, at) => ({
               title: track.title,
               seconds: track.length === null ? null : Math.round(track.length / 1000),
               recordingId: track.recording?.id ?? null,
               place: at + 1,
+              disc: release.media.length > 1 ? disc + 1 : null,
             })),
           ),
         });
@@ -126,12 +138,12 @@ const readTracklists = async (
           ...tracklist,
           trackCount: standard?.[0] ?? tracklist.trackCount,
           tracks: tracklist.tracks.map((track) => {
-            const place =
+            const spot =
               track.recordingId === null || track.recordingId === undefined
                 ? undefined
                 : places?.get(track.recordingId);
 
-            return place === undefined ? track : { ...track, place };
+            return spot === undefined ? track : { ...track, ...spot };
           }),
         },
       ];

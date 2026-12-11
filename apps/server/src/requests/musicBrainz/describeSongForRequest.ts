@@ -1,6 +1,5 @@
 import { MusicBrainzIdSchema } from '@ValenceContracts/schemas/MediaRequest';
 import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
-import { discOfTrack } from '@ValenceServer/requests/musicBrainz/discOfTrack';
 import { describeAlbumForRequest } from '@ValenceServer/requests/musicBrainz/describeAlbumForRequest';
 import { findSongOnMusicBrainz } from '@ValenceServer/requests/musicBrainz/findSongOnMusicBrainz';
 import type { RequestCatalogue, SongFacts } from '@ValenceContracts/schemas/MediaRequest';
@@ -19,7 +18,8 @@ type SongAsked = {
  * to search for it by and file it under. The song is found by its recording and album where those
  * are known — as they are of a song already asked for — by its title on that album where only the
  * album is, and by its title and artist where another service named it. Its place and disc are
- * where the album's standard edition has it, and no disc is given on an album of one.
+ * where the album's standard edition has it, or its longest where it is a bonus track, and no disc
+ * is given where that edition is one disc.
  *
  * @param web - The way out to the web, paced as MusicBrainz asks.
  * @param asked - The song, by whichever of those was asked with.
@@ -70,7 +70,7 @@ const describeSongForRequest = async (
           albumMusicBrainzId: found.albumMusicBrainzId,
           album: album.title,
           place: track.place ?? null,
-          disc: discOfTrack(tracks, at),
+          disc: track.disc ?? null,
         },
       };
 };
