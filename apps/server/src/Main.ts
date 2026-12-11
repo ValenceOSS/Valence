@@ -6053,8 +6053,8 @@ const matchArrivedRequests = async (): Promise<void> => {
 const libraryHolds = createDatabaseLibraryHolds(db);
 
 /**
- * Follows every request whose film, series or album has left the library under the id it arrived
- * as: to the item a scan found it as instead, or, where the library holds it no more, back to
+ * Follows every request whose film, series, album or song has left the library under the id it
+ * arrived as: to the item a scan found it as instead, or, where the library holds it no more, back to
  * failed, so nobody is sent to something that is not there and nothing fetches it again unasked.
  */
 const matchDepartedRequests = async (): Promise<void> => {

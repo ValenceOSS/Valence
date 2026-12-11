@@ -1,6 +1,7 @@
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import { heldNowAs } from '@ValenceServer/requests/arrivals/heldNowAs';
+import { songKeyOf } from '@ValenceServer/requests/catalogue/songKeyOf';
 import type { CatalogueLookup } from '@ValenceServer/requests/catalogue/CatalogueLookup';
 import type { HeldKind } from '@ValenceServer/requests/arrivals/HeldKind';
 
@@ -16,9 +17,14 @@ type MatchDeparturesOptions = {
  * Which kind of thing in the library a request's item is: the film, the series, or the album.
  *
  * @param request - The request.
- * @returns The kind, or null for a book, which is not followed.
+ * @returns The kind, or null for a book, which is not followed, and a song, which is followed by
+ *   itself rather than by its album.
  */
 const heldKindOf = (request: MediaRequest): HeldKind | null => {
+  if (request.kind === 'song') {
+    return null;
+  }
+
   if (isMusicRequest(request.kind)) {
     return 'album';
   }
@@ -29,7 +35,8 @@ const heldKindOf = (request: MediaRequest): HeldKind | null => {
 /**
  * Every request whose item the library no longer holds under the id it arrived as: followed to the
  * item the library holds it as now, where a scan found it again under another, or let go where the
- * library holds it no more.
+ * library holds it no more. A song is looked for itself, all at once, on any copy of its album, so
+ * one taken out of an album that stays is let go too.
  *
  * @param requests - Every request.
  * @param held - Which of some films, series or albums the libraries still hold.
@@ -63,7 +70,25 @@ const matchDepartures = async ({
       ),
     ),
   );
-  const departed: Departure[] = [];
+  const songs = requests.flatMap((request) =>
+    request.kind !== 'song' ||
+    request.mediaId === null ||
+    request.song === null ||
+    request.song === undefined
+      ? []
+      : [{ request, mediaId: request.mediaId, album: request.song.albumMusicBrainzId }],
+  );
+  const songsHeld =
+    songs.length === 0
+      ? new Map<string, { albumId: string }>()
+      : await lookup.songs(
+          songs.map(({ request, album }) => ({ releaseGroupId: album, title: request.title })),
+        );
+  const departed: Departure[] = songs.flatMap(({ request, mediaId, album }) => {
+    const now = songsHeld.get(songKeyOf(album, request.title))?.albumId ?? null;
+
+    return now === mediaId ? [] : [{ request, mediaId: now }];
+  });
 
   for (const { request, kind, mediaId } of linked) {
     if (stillHeld.get(kind)?.has(mediaId) === true) {
