@@ -14184,6 +14184,11 @@
     "context": "The reason in the downloads in the requests service (from `judgeDownload`)."
   },
   {
+    "handler": "requests.downloads.judgeDownload.nobodyStartedSendingIt",
+    "text": "Nobody sharing it started sending it",
+    "context": "The reason in the downloads in the requests service (from `judgeDownload`): a Soulseek download sat in the queue of the person sharing it without starting, so another release is tried."
+  },
+  {
     "handler": "requests.downloads.linkFetcher.aLinkWentToHostWhich",
     "text": "Odkaz vedl na {host}, ze kterého plugin nesmí stahovat.",
     "context": "Why a download from a plugin's download client failed while copying its files (from `createLinkFetcher`). {host} is the host."

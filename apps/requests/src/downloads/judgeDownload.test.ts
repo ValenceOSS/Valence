@@ -185,6 +185,25 @@ describe('judgeDownload', () => {
     ).toStrictEqual({ isDoomed: false, reason: null });
   });
 
+  it('gives up on a Soulseek download nobody has started sending, once a magnet would have been', () => {
+    const waiting = aDownload({ protocol: 'soulseek', state: 'queued', doneBytes: 0 });
+
+    expect(judgeDownload(waiting, at(4 * MINUTE), RULES).isDoomed).toBe(false);
+    const judged = judgeDownload(waiting, at(5 * MINUTE), RULES);
+
+    expect(judged.isDoomed).toBe(true);
+    expect(judged.reason?.code).toBe('requests.downloads.judgeDownload.nobodyStartedSendingIt');
+    expect(judgeDownload({ ...waiting, doneBytes: 1000 }, at(5 * MINUTE), RULES).isDoomed).toBe(
+      false,
+    );
+    expect(judgeDownload({ ...waiting, wasPaused: true }, at(5 * MINUTE), RULES).isDoomed).toBe(
+      false,
+    );
+    expect(judgeDownload(waiting, at(5 * HOUR), { ...RULES, metadataForMs: null }).isDoomed).toBe(
+      false,
+    );
+  });
+
   it('measures the rate from when a download first moved, not from when it was sent', () => {
     const queuedForSixHours = aDownload({
       doneBytes: 100_000_000,

@@ -13436,6 +13436,11 @@
     "context": "The reason in the downloads in the requests service (from `judgeDownload`)."
   },
   {
+    "handler": "requests.downloads.judgeDownload.nobodyStartedSendingIt",
+    "text": "Nobody sharing it started sending it",
+    "context": "The reason in the downloads in the requests service (from `judgeDownload`): a Soulseek download sat in the queue of the person sharing it without starting, so another release is tried."
+  },
+  {
     "handler": "requests.downloads.linkFetcher.aLinkWentToHostWhich",
     "text": "A link went to {host}, which the plugin isn’t allowed to download from.",
     "context": "Why a download from a plugin's download client failed while copying its files (from `createLinkFetcher`). {host} is the host."
@@ -32537,7 +32542,7 @@
   },
   {
     "handler": "screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat",
-    "text": "A magnet link that never fetches its file list, usually because there are no seeders.",
+    "text": "A magnet link that never fetches its file list, usually because there are no seeders, or a Soulseek download the person sharing it never starts sending.",
     "context": "The description of a wait row in the give up rules list in the downloads panel."
   },
   {
@@ -32562,7 +32567,7 @@
   },
   {
     "handler": "screens.downloadsPanel.giveUpRulesList.missingMetadata",
-    "text": "Missing metadata",
+    "text": "Never starts",
     "context": "Shown in the give up rules list in the downloads panel."
   },
   {

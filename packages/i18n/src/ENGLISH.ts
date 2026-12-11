@@ -3232,6 +3232,7 @@ const ENGLISH = {
   'requests.downloads.judgeDownload.itNeverGotItsFileList':
     'It never received its file list, so it never started',
   'requests.downloads.judgeDownload.itStalledWithNobodyToFetch': 'It stalled with no seeders',
+  'requests.downloads.judgeDownload.nobodyStartedSendingIt': 'Nobody sharing it started sending it',
   'requests.downloads.linkFetcher.aLinkWentToHostWhich':
     'A link went to {host}, which the plugin isn’t allowed to download from.',
   'requests.downloads.linkFetcher.nameCouldNotBeDownloadedStatus':
@@ -8254,7 +8255,7 @@ const ENGLISH = {
   'screens.downloadsPanel.downloadQueueTable.withoutWaitingForTheNextTry':
     'Without waiting for the next automatic try',
   'screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat':
-    'A magnet link that never fetches its file list, usually because there are no seeders.',
+    'A magnet link that never fetches its file list, usually because there are no seeders, or a Soulseek download the person sharing it never starts sending.',
   'screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes':
     'It has no files Valence can import, such as RAR archives or a disc image. When on, Valence removes it straight away and tries another release.',
   'screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged':
@@ -8263,7 +8264,7 @@ const ENGLISH = {
     'These apply to every download client, unless you change them in that client’s settings.',
   'screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending':
     'It started, but no peers are sending it any more.',
-  'screens.downloadsPanel.giveUpRulesList.missingMetadata': 'Missing metadata',
+  'screens.downloadsPanel.giveUpRulesList.missingMetadata': 'Never starts',
   'screens.downloadsPanel.giveUpRulesList.nothingToImport': 'Nothing to import',
   'screens.downloadsPanel.giveUpRulesList.readingWhenDownloadsAreGivenUp':
     'Loading download failure rules',

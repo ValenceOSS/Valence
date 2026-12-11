@@ -26,7 +26,7 @@ describe('GiveUpRulesList', () => {
   it('shows how long each kind of trouble is waited out', async () => {
     renderInAnAddress(<GiveUpRulesList />);
 
-    expect(await screen.findByRole('button', { name: /Missing metadata/ })).toHaveTextContent(
+    expect(await screen.findByRole('button', { name: /Never starts/ })).toHaveTextContent(
       'An hour',
     );
     expect(screen.getByRole('button', { name: /Stalled/ })).toHaveTextContent('Six hours');
