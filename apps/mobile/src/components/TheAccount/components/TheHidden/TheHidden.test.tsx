@@ -31,6 +31,7 @@ describe('TheHidden', () => {
         requestPath: null,
         keepsShowsTogether: true,
         higherProfileAsks: 'ask',
+        coverShape: 'square',
       },
     ]);
     const drawn = await render(<TheHidden />, { wrapper: CacheScope });

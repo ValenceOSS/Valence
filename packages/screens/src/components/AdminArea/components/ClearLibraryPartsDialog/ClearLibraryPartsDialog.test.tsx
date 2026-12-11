@@ -32,6 +32,7 @@ const MOVIES: Library = {
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 };
 
 const MUSIC: Library = { ...MOVIES, id: 'lib-music', name: 'Music', kind: 'music' };

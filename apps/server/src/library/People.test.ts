@@ -74,6 +74,7 @@ const build = (media: MediaDetail[] = []) => {
           requestPath: null,
           keepsShowsTogether: true,
           higherProfileAsks: 'ask',
+          coverShape: 'square',
         },
       ],
       media,

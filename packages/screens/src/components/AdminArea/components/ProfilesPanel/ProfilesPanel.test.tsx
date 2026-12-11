@@ -59,6 +59,7 @@ beforeEach(() => {
       requestPath: null,
       keepsShowsTogether: true,
       higherProfileAsks: 'ask',
+      coverShape: 'square',
     },
   ]);
 });
@@ -180,6 +181,7 @@ describe('ProfilesPanel', () => {
         requestPath: null,
         keepsShowsTogether: true,
         higherProfileAsks: 'ask',
+        coverShape: 'square',
         fulfilment: {
           appId: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
           rootFolderPath: '/movies',

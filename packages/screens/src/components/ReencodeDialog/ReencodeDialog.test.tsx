@@ -72,6 +72,7 @@ const LIBRARIES = [
     requestPath: null,
     keepsShowsTogether: true,
     higherProfileAsks: 'ask' as const,
+    coverShape: 'square' as const,
   },
   {
     id: 'library-2',
@@ -87,6 +88,7 @@ const LIBRARIES = [
     requestPath: null,
     keepsShowsTogether: true,
     higherProfileAsks: 'ask' as const,
+    coverShape: 'square' as const,
   },
 ];
 

@@ -44,6 +44,7 @@ const LIBRARY = {
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask' as const,
+  coverShape: 'square' as const,
 };
 
 const build = (

@@ -496,6 +496,7 @@ const createMemoryLibraryService = (
       keepsShowsTogether: true,
       metadataLanguage: null,
       usesOriginalTitle: false,
+      coverShape: 'square',
       higherProfileAsks: 'ask',
       fulfilment: null,
     };
@@ -554,6 +555,10 @@ const createMemoryLibraryService = (
 
     if (input.measuresLoudness !== undefined) {
       found.measuresLoudness = input.measuresLoudness;
+    }
+
+    if (input.coverShape !== undefined) {
+      found.coverShape = input.coverShape;
     }
 
     if (input.keepsShowsTogether !== undefined) {

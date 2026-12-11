@@ -1,6 +1,7 @@
 import { MUSIC_PLAYED_FROM_KINDS } from '@ValenceContracts/schemas/MusicPlayedFrom';
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
+import { COVER_SHAPES } from '@ValenceContracts/schemas/CoverShape';
 import { AUDIOBOOK_MATCH_STATES } from '@ValenceContracts/schemas/AudiobookMatch';
 import { sql } from 'drizzle-orm';
 import {
@@ -222,6 +223,7 @@ const library = pgTable('library', {
   looksUpArtwork: boolean('looksUpArtwork').notNull().default(true),
   splitsArtistsOn: text('splitsArtistsOn', { enum: ARTIST_SEPARATORS }).notNull().default('listed'),
   measuresLoudness: boolean('measuresLoudness').notNull().default(true),
+  coverShape: text('coverShape', { enum: COVER_SHAPES }).notNull().default('square'),
 });
 
 const viewerProfile = pgTable(

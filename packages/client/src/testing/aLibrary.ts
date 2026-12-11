@@ -20,6 +20,7 @@ const aLibrary = (change: Partial<Library> = {}): Library => ({
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
   linkedServerId: null,
   ...change,
 });

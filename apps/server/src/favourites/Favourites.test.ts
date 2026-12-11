@@ -74,6 +74,7 @@ const build = () => {
           requestPath: null,
           keepsShowsTogether: true,
           higherProfileAsks: 'ask',
+          coverShape: 'square',
         },
       ],
       media: [FILM],

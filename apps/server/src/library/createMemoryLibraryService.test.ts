@@ -43,6 +43,7 @@ const theLibrary = {
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask' as const,
+  coverShape: 'square' as const,
 } as const;
 
 describe('what a library offers to filter by', () => {
@@ -269,6 +270,7 @@ describe("a programme's own extras", () => {
     requestPath: null,
     keepsShowsTogether: true,
     higherProfileAsks: 'ask' as const,
+    coverShape: 'square' as const,
   } as const;
 
   const service = createMemoryLibraryService({
@@ -398,6 +400,7 @@ describe('deleting a library', () => {
     requestPath: null,
     keepsShowsTogether: true,
     higherProfileAsks: 'ask' as const,
+    coverShape: 'square' as const,
   };
 
   it('forgets the library and everything in it', async () => {

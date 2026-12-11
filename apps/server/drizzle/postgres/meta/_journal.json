@@ -1345,6 +1345,13 @@
       "when": 1796957248760,
       "tag": "0191_playlist_folders",
       "breakpoints": true
+    },
+    {
+      "idx": 192,
+      "version": "7",
+      "when": 1796994353511,
+      "tag": "0192_audiobook_libraries_choose_their_cover_shape",
+      "breakpoints": true
     }
   ]
 }

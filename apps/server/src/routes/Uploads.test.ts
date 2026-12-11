@@ -40,6 +40,7 @@ const LIBRARIES: Library[] = [
     requestPath: null,
     keepsShowsTogether: true,
     higherProfileAsks: 'ask',
+    coverShape: 'square',
   },
 ];
 

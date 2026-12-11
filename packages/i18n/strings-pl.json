@@ -3038,7 +3038,7 @@
   {
     "handler": "common.book",
     "text": "Książka",
-    "context": "Shown, used in the media kind in the schemas and in the request kind names in the requests."
+    "context": "Shown, used in the media kind in the schemas and in the request kind names in the requests. Also the tall cover shape an audiobook library can choose in its settings."
   },
   {
     "handler": "common.bookmarks",
@@ -23180,6 +23180,16 @@
     "context": "Shown in the admin area: what a menu in a library's settings says while nothing is chosen."
   },
   {
+    "handler": "screens.adminArea.librarySettingsDialog.coversAreDrawnInThisShape",
+    "text": "Covers in this library are drawn in this shape. Choose Book where most are a printed book's tall cover. A cover of another shape is shown whole.",
+    "context": "On an audiobook library's settings in the admin area. The explanation behind the info icon for the cover shape. Book is the name of one of the shapes."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.coverShape",
+    "text": "Cover shape",
+    "context": "On an audiobook library's settings in the admin area: the setting for the shape its covers are drawn in across Valence, square or a printed book's tall shape."
+  },
+  {
     "handler": "screens.adminArea.librarySettingsDialog.eachFilesOwnDefault",
     "text": "Domyślna ścieżka pliku",
     "context": "The label in the library settings dialog in the admin area."
@@ -23348,6 +23358,11 @@
     "handler": "screens.adminArea.librarySettingsDialog.splitsArtistsDetail",
     "text": "How a tag naming several artists is read. Semicolons, slashes and “feat.” always separate them. Ampersands and commas are kept by default, since some acts have one in their name. Changing this reads the whole library again.",
     "context": "On a music library's settings in the admin area. The explanation behind the info icon for splitting artists."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.square",
+    "text": "Square",
+    "context": "On an audiobook library's settings in the admin area: the cover shape for art made square, as audiobook stores sell it."
   },
   {
     "handler": "screens.adminArea.librarySettingsDialog.switchToTheHigherProfile",

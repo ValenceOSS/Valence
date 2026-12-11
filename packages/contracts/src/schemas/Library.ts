@@ -1,6 +1,7 @@
 import { ArtistSeparatorsSchema } from '@ValenceContracts/schemas/ArtistSeparators';
 import { AdvisorySchema } from './Advisory';
 import { z } from 'zod';
+import { CoverShapeSchema } from '@ValenceContracts/schemas/CoverShape';
 import { ArtworkAddressesSchema } from './ArtworkAddresses';
 import { MediaItemSchema } from './MediaItem';
 import { FulfilmentSchema } from './ArrApp';
@@ -82,6 +83,7 @@ const LibrarySchema = z.object({
   looksUpArtwork: z.boolean().optional(),
   splitsArtistsOn: ArtistSeparatorsSchema.optional(),
   measuresLoudness: z.boolean().optional(),
+  coverShape: CoverShapeSchema.default('square'),
   higherProfileAsks: HigherProfileAsksSchema.default('ask'),
   fulfilment: FulfilmentSchema.nullable().optional(),
   linkedServerId: z.string().uuid().nullable().optional(),
@@ -107,6 +109,7 @@ const UpdateLibraryRequestSchema = z.object({
   looksUpArtwork: z.boolean().optional(),
   splitsArtistsOn: ArtistSeparatorsSchema.optional(),
   measuresLoudness: z.boolean().optional(),
+  coverShape: CoverShapeSchema.optional(),
   higherProfileAsks: HigherProfileAsksSchema.optional(),
   fulfilment: FulfilmentSchema.nullable().optional(),
 });

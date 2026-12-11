@@ -43,6 +43,7 @@ const shelf = (id: string, name: string, kind: Library['kind']): Library => ({
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 });
 
 const film = (id: string, libraryId: string, title: string, extra = {}): MediaDetail => ({

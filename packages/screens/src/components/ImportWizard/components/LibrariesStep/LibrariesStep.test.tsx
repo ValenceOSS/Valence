@@ -114,6 +114,7 @@ const SHOWS: Library = {
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 };
 
 const FILMS: Library = { ...SHOWS, id: 'valence-films', name: 'Our films', kind: 'movies' };

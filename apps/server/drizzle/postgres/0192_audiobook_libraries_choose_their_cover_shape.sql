@@ -1,0 +1,1 @@
+ALTER TABLE "library" ADD COLUMN "coverShape" text DEFAULT 'square' NOT NULL;

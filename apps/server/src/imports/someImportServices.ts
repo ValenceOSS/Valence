@@ -78,6 +78,7 @@ const libraryOf = (row: typeof libraryTable.$inferSelect): Library => ({
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 });
 
 /**

@@ -5503,6 +5503,9 @@ const ENGLISH = {
   'screens.adminArea.librarySettingsDialog.chooseARootFolderAndA':
     'Choose a root folder and a quality profile from the app.',
   'screens.adminArea.librarySettingsDialog.chooseOne': 'Choose one',
+  'screens.adminArea.librarySettingsDialog.coversAreDrawnInThisShape':
+    "Covers in this library are drawn in this shape. Choose Book where most are a printed book's tall cover. A cover of another shape is shown whole.",
+  'screens.adminArea.librarySettingsDialog.coverShape': 'Cover shape',
   'screens.adminArea.librarySettingsDialog.eachFilesOwnDefault': 'File’s default track',
   'screens.adminArea.librarySettingsDialog.filesAtOnce': 'Files processed at once',
   'screens.adminArea.librarySettingsDialog.forceDefaultAudioTrack': 'Force default audio track',
@@ -5551,6 +5554,7 @@ const ENGLISH = {
   'screens.adminArea.librarySettingsDialog.splitArtistsOn': 'Split artists on',
   'screens.adminArea.librarySettingsDialog.splitsArtistsDetail':
     'How a tag naming several artists is read. Semicolons, slashes and “feat.” always separate them. Ampersands and commas are kept by default, since some acts have one in their name. Changing this reads the whole library again.',
+  'screens.adminArea.librarySettingsDialog.square': 'Square',
   'screens.adminArea.librarySettingsDialog.switchToTheHigherProfile':
     'Switch to the higher profile',
   'screens.adminArea.librarySettingsDialog.takesRequests': 'Accept requests',

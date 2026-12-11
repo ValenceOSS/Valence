@@ -22,6 +22,7 @@ const aLibrary = (id: string, name: string, itemCount = 0): Library => ({
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 });
 
 const FILMS = aLibrary('00000000-0000-4000-8000-000000000001', 'Films', 12);

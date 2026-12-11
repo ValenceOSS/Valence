@@ -81,6 +81,7 @@ const build = async (naming: { address?: string } | null = null) => {
           requestPath: null,
           keepsShowsTogether: true,
           higherProfileAsks: 'ask',
+          coverShape: 'square',
         },
       ],
       media: [FILM],

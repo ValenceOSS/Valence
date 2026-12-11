@@ -161,6 +161,7 @@ const FILMS: Library = {
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 };
 
 const MUSIC: Library = {
@@ -177,6 +178,7 @@ const MUSIC: Library = {
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 };
 
 const BOOKS: Library = {
@@ -193,6 +195,7 @@ const BOOKS: Library = {
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 };
 
 const SHOWS: Library = {

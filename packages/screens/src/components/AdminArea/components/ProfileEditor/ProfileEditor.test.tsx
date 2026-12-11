@@ -67,6 +67,7 @@ const aLibrary = (id: string, name: string, kind: Library['kind']): Library => (
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 });
 
 beforeEach(() => {

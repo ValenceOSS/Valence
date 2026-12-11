@@ -838,6 +838,7 @@ describe('deleting a library', () => {
               requestPath: null,
               keepsShowsTogether: true,
               higherProfileAsks: 'ask',
+              coverShape: 'square',
             },
           ],
           media: [],

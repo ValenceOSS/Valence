@@ -76,6 +76,7 @@ const build = (isOriginalWithinLimits = true) => {
         requestPath: null,
         keepsShowsTogether: true,
         higherProfileAsks: 'ask',
+        coverShape: 'square',
       },
     ],
     media: [FILM],

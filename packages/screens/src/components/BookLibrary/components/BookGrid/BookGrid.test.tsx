@@ -1,7 +1,8 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
+import { answerMusicRequests } from '@ValenceScreens/testing/answerMusicRequests';
 import { BookGrid } from './BookGrid';
 import type { Book } from '@ValenceContracts/schemas/Book';
 
@@ -22,6 +23,10 @@ const BOOK: Book = {
   updatedAt: '2026-09-18T00:00:00.000Z',
 };
 
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
 describe('BookGrid', () => {
   it('opens the book chosen', async () => {
     const onOpen = vi.fn();
@@ -38,6 +43,36 @@ describe('BookGrid', () => {
       <BookGrid books={[BOOK]} label="Audiobooks" onOpen={vi.fn()} isHeard />,
     );
 
+    expect(container.querySelector('img.object-contain')).not.toBeNull();
+  });
+
+  it('draws audiobooks on tall cards where their library says its covers are a book’s', async () => {
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/libraries': [
+          {
+            id: BOOK.libraryId,
+            name: 'Audiobooks',
+            kind: 'audiobooks',
+            path: '/books',
+            itemCount: 1,
+            lastScannedAt: null,
+            defaultAudioLanguage: null,
+            filesAtOnce: null,
+            coverShape: 'book',
+          },
+        ],
+      }),
+    );
+
+    const { container } = renderInAnAddress(
+      <BookGrid books={[BOOK]} label="Audiobooks" onOpen={vi.fn()} isHeard />,
+    );
+
+    await vi.waitFor(() => {
+      expect(container.querySelector('[class*="aspect-[2/3]"]')).not.toBeNull();
+    });
     expect(container.querySelector('img.object-contain')).not.toBeNull();
   });
 
