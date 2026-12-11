@@ -151,6 +151,13 @@ const ALERT_GROUPS: readonly AlertGroup[] = [
         title: say('screens.adminArea.alertsPanel.noCatalogueKey'),
         description: say('screens.adminArea.alertsPanel.showsWhenNoCatalogueKeyIsSet'),
       },
+      {
+        id: 'musicbrainz',
+        title: say('screens.adminArea.alertsPanel.musicBrainzServerUnreachable'),
+        description: say(
+          'screens.adminArea.alertsPanel.showsWhenYourMusicBrainzServerCantBeReached',
+        ),
+      },
     ],
   },
 ];

@@ -22,6 +22,8 @@ import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { useSavedSetting } from '@ValenceScreens/admin/useSavedSetting';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { ServiceKeyRow } from '@ValenceScreens/components/AdminArea/components/SettingsPanel/components/ServiceKeyRow/ServiceKeyRow';
+import { MusicBrainzServerRows } from '@ValenceScreens/components/AdminArea/components/SettingsPanel/components/MusicBrainzServerRows/MusicBrainzServerRows';
+import { MUSICBRAINZ_SERVER_DEFAULTS } from '@ValenceContracts/schemas/MusicBrainzServer';
 import { TelemetryPreviewDialog } from './components/TelemetryPreviewDialog/TelemetryPreviewDialog';
 import { say } from '@ValenceI18n/say';
 import type { ReactNode } from 'react';
@@ -32,9 +34,9 @@ const OMDB_FREE_KEY = 'https://www.omdbapi.com/apikey.aspx';
 const FANART_FREE_KEY = 'https://fanart.tv/get-an-api-key/';
 
 /**
- * Everything Valence reaches outside this server, in two groups: the services that need a key, each
- * saying whether one is set, and the features that go online, each a switch that saves as it is
- * turned. Usage statistics shows exactly what it sends, and says so where the environment forbids
+ * Everything Valence reaches outside this server, in three groups: the services that need a key, each
+ * saying whether one is set, which MusicBrainz server music is looked up on, and the features that go
+ * online, each a switch that saves as it is turned. Usage statistics shows exactly what it sends, and says so where the environment forbids
  * sending at all.
  *
  * @param overview - What the server reports about itself.
@@ -196,6 +198,16 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
           save={saveAudioDbKey}
           done={say('screens.adminArea.settingsPanel.theAudioDBKeySaved')}
           failed={say('screens.adminArea.settingsPanel.theTheAudioDBKeyCouldNotBe')}
+          onSaved={reread}
+        />
+      </SettingList>
+
+      <h3 className="border-t border-[var(--surface-line)] px-5 pt-4 text-xs font-medium text-text-muted">
+        {say('screens.adminArea.onlineServicesCard.musicBrainz')}
+      </h3>
+      <SettingList isInset>
+        <MusicBrainzServerRows
+          server={settings?.musicBrainz ?? MUSICBRAINZ_SERVER_DEFAULTS}
           onSaved={reread}
         />
       </SettingList>

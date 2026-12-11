@@ -1,0 +1,63 @@
+---
+title: Your own MusicBrainz server
+description: Run a copy of MusicBrainz yourself so music pages and scans look things up as fast as it answers, instead of one request a second from musicbrainz.org.
+order: 6
+---
+
+Valence looks music up on MusicBrainz: every album and artist page for music that isn't in your library, every search to request music, and each scan of your music while **Music details** is on. musicbrainz.org answers one request a second from each server, and turns some away when it's busy for everybody. A big library, or a page that needs several lookups, waits on that.
+
+A copy of MusicBrainz you run yourself has no such limit. Valence asks it as fast as it answers.
+
+Covers still come from the Cover Art Archive, and previews and other details still come from where they always do. Only MusicBrainz lookups move.
+
+## What it needs
+
+MusicBrainz keeps its own Docker setup for running a copy, [`musicbrainz-docker`](https://github.com/metabrainz/musicbrainz-docker). Valence needs it **with search**, because finding an artist by name, searching to request and matching chart albums all use MusicBrainz's search. Their recommendation for that is:
+
+- 350 GB of disk
+- 16 GB of RAM
+- 16 CPU threads
+
+It runs on Linux or macOS. On Windows, run it inside WSL 2 with Docker Desktop, and keep the folder inside the WSL file system rather than on a Windows drive, which is far slower.
+
+## Setting it up
+
+Follow [their installation guide](https://github.com/metabrainz/musicbrainz-docker#installation). In short:
+
+```bash
+git clone https://github.com/metabrainz/musicbrainz-docker.git
+cd musicbrainz-docker
+docker compose build
+docker compose run --rm musicbrainz createdb.sh -fetch
+docker compose up -d
+```
+
+Creating the database downloads MusicBrainz's latest data and takes a few hours.
+
+Then add search. Downloading the ready-made search indexes is much quicker than building them yourself, which takes about four and a half hours on the recommended hardware:
+
+```bash
+docker compose up -d musicbrainz search
+docker compose exec search fetch-backup-archives
+docker compose exec search load-backup-archives
+```
+
+That downloads about 60 GB. Once searches work, `docker compose exec search remove-backup-archives` frees that space again.
+
+To keep the copy up to date, [turn on replication](https://github.com/metabrainz/musicbrainz-docker#enable-replication), which needs a free MetaBrainz access token. Search indexes aren't replicated, so rebuild them now and then, as their guide describes.
+
+When it's done, `http://<that machine>:5000/ws/2/artist/?query=nirvana&fmt=json` should answer with JSON from another computer on your network.
+
+## Pointing Valence at it
+
+In **Settings › Online services**, under **MusicBrainz**, choose **Use your own** and enter the server's address, such as `http://192.168.1.20:5000`. Valence checks it answers both a lookup and a search before saving it, and says which one failed if it doesn't.
+
+The Valence server is the one that asks, not your browser, so the address has to work from wherever Valence runs. In Docker, that's from inside Valence's container: use the machine's address on your network, not `localhost`.
+
+## When it's down
+
+**Use musicbrainz.org when your server can't be reached** is on by default. While your server doesn't answer, Valence asks musicbrainz.org instead, at its usual pace, and tries your server again a minute later. The admin area shows an alert while your server can't be reached, and the server log says when it stops and starts answering.
+
+Turned off, Valence never asks musicbrainz.org. While your server is down, music pages can't look anything up and say the details couldn't be read.
+
+Either way, a server that answers that it has nothing is taken at its word. Valence doesn't ask musicbrainz.org about something your copy says doesn't exist.

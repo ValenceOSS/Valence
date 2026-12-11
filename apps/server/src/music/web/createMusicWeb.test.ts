@@ -791,4 +791,180 @@ describe('createMusicWeb', () => {
       server.close();
     }
   });
+
+  describe('with a MusicBrainz server of the admin’s own', () => {
+    const MIRROR = 'http://192.168.1.20:5000';
+
+    const LOOKUP = 'https://musicbrainz.org/ws/2/artist/a?fmt=json';
+
+    const serving = (fallsBack: boolean) => () => Promise.resolve({ address: MIRROR, fallsBack });
+
+    it('asks it instead of musicbrainz.org, without musicbrainz.org’s pace', async () => {
+      const fetchImpl = vi.fn<WebFetch>(() => Promise.resolve(Response.json({ id: 'a' })));
+      const wait = vi.fn(() => Promise.resolve());
+      const web = createMusicWeb({
+        userAgent: 'x',
+        spacingMs: { 'musicbrainz.org': 1000 },
+        fetchImpl,
+        wait,
+        musicBrainzServer: serving(true),
+      });
+
+      expect(await web.json(LOOKUP)).toEqual({ id: 'a' });
+      expect(await web.json('https://musicbrainz.org/ws/2/artist/b?fmt=json')).toEqual({ id: 'a' });
+      expect(fetchImpl.mock.calls.map(([url]) => url)).toEqual([
+        `${MIRROR}/ws/2/artist/a?fmt=json`,
+        `${MIRROR}/ws/2/artist/b?fmt=json`,
+      ]);
+      expect(wait).not.toHaveBeenCalledWith(1000);
+    });
+
+    it('leaves lookups elsewhere where they were, without reading which server to ask', async () => {
+      const fetchImpl = vi.fn<WebFetch>(() => Promise.resolve(Response.json({})));
+      const musicBrainzServer = vi.fn(() => Promise.reject(new Error('settings unreadable')));
+      const web = createMusicWeb({ userAgent: 'x', spacingMs: {}, fetchImpl, musicBrainzServer });
+
+      expect(await web.json('https://api.deezer.com/artist/1')).toEqual({});
+      expect(fetchImpl.mock.calls[0]?.[0]).toBe('https://api.deezer.com/artist/1');
+      expect(musicBrainzServer).not.toHaveBeenCalled();
+    });
+
+    it('asks musicbrainz.org where which server to ask cannot be read', async () => {
+      const fetchImpl = vi.fn<WebFetch>(() => Promise.resolve(Response.json({ id: 'a' })));
+      const web = createMusicWeb({
+        userAgent: 'x',
+        spacingMs: {},
+        fetchImpl,
+        musicBrainzServer: () => Promise.reject(new Error('settings unreadable')),
+      });
+
+      expect(await web.json(LOOKUP)).toEqual({ id: 'a' });
+      expect(fetchImpl.mock.calls[0]?.[0]).toBe(LOOKUP);
+    });
+
+    it('keeps musicbrainz.org’s pace where the server named is musicbrainz.org itself', async () => {
+      let at = 0;
+      const wait = vi.fn((ms: number) => {
+        at += ms;
+
+        return Promise.resolve();
+      });
+      const web = createMusicWeb({
+        userAgent: 'x',
+        spacingMs: { 'musicbrainz.org': 1000 },
+        fetchImpl: () => Promise.resolve(Response.json({ id: 'a' })),
+        now: () => at,
+        wait,
+        musicBrainzServer: () =>
+          Promise.resolve({ address: 'https://musicbrainz.org', fallsBack: true }),
+      });
+
+      await web.json(LOOKUP);
+      await web.json('https://musicbrainz.org/ws/2/artist/b?fmt=json');
+
+      expect(wait).toHaveBeenCalledWith(1000);
+    });
+
+    it('says it refused a lookup, though musicbrainz.org may be asked where it cannot be reached', async () => {
+      const fetchImpl = vi.fn<WebFetch>(() => Promise.resolve(new Response(null, { status: 403 })));
+      const web = createMusicWeb({
+        userAgent: 'x',
+        spacingMs: {},
+        fetchImpl,
+        musicBrainzServer: serving(true),
+      });
+
+      const { value, trouble } = await troubleWatch.during(() => web.json(LOOKUP));
+
+      expect(value).toBeNull();
+      expect(trouble).toEqual({ source: 'MusicBrainz', reason: 'refused' });
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+    });
+
+    it('takes its saying it has nothing as it stands', async () => {
+      const fetchImpl = vi.fn<WebFetch>(() => Promise.resolve(new Response(null, { status: 404 })));
+      const web = createMusicWeb({
+        userAgent: 'x',
+        spacingMs: {},
+        fetchImpl,
+        musicBrainzServer: serving(true),
+      });
+
+      expect(await web.json(LOOKUP)).toBeNull();
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+      expect(web.failures?.()).toBe(0);
+    });
+
+    it('asks musicbrainz.org where it cannot be reached, says so, and rests it for a minute', async () => {
+      let at = 0;
+      const fetchImpl = vi.fn<WebFetch>((url) =>
+        url.startsWith(MIRROR)
+          ? Promise.reject(new TypeError('refused'))
+          : Promise.resolve(Response.json({ from: 'musicbrainz.org' })),
+      );
+      const onMirrorHeard = vi.fn();
+      const web = createMusicWeb({
+        userAgent: 'x',
+        spacingMs: {},
+        fetchImpl,
+        now: () => at,
+        wait: () => Promise.resolve(),
+        musicBrainzServer: serving(true),
+        onMirrorHeard,
+      });
+
+      const { value, trouble } = await troubleWatch.during(() => web.json(LOOKUP));
+
+      expect(value).toEqual({ from: 'musicbrainz.org' });
+      expect(trouble).toBeNull();
+      expect(onMirrorHeard).toHaveBeenCalledWith({ address: MIRROR, fallsBack: true }, false);
+
+      at = 30_000;
+      await web.json('https://musicbrainz.org/ws/2/artist/b?fmt=json');
+
+      expect(fetchImpl.mock.calls.map(([url]) => url)).toEqual([
+        `${MIRROR}/ws/2/artist/a?fmt=json`,
+        LOOKUP,
+        'https://musicbrainz.org/ws/2/artist/b?fmt=json',
+      ]);
+
+      at = 61_000;
+      await web.json('https://musicbrainz.org/ws/2/artist/c?fmt=json');
+
+      expect(fetchImpl.mock.calls.at(-2)?.[0]).toBe(`${MIRROR}/ws/2/artist/c?fmt=json`);
+      expect(onMirrorHeard).toHaveBeenCalledTimes(2);
+    });
+
+    it('says it answered once it does', async () => {
+      const onMirrorHeard = vi.fn();
+      const web = createMusicWeb({
+        userAgent: 'x',
+        spacingMs: {},
+        fetchImpl: () => Promise.resolve(Response.json({ id: 'a' })),
+        musicBrainzServer: serving(false),
+        onMirrorHeard,
+      });
+
+      await web.json(LOOKUP);
+
+      expect(onMirrorHeard).toHaveBeenCalledWith({ address: MIRROR, fallsBack: false }, true);
+    });
+
+    it('answers nothing, as MusicBrainz trouble, where it cannot be reached and musicbrainz.org may not be asked', async () => {
+      const fetchImpl = vi.fn<WebFetch>(() => Promise.reject(new TypeError('refused')));
+      const web = createMusicWeb({
+        userAgent: 'x',
+        spacingMs: {},
+        fetchImpl,
+        musicBrainzServer: serving(false),
+      });
+
+      const { value, trouble } = await troubleWatch.during(() => web.json(LOOKUP));
+
+      expect(value).toBeNull();
+      expect(trouble).toEqual({ source: 'MusicBrainz', reason: 'unreachable' });
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+      expect(web.failures?.()).toBe(1);
+    });
+  });
 });

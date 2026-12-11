@@ -18,6 +18,10 @@ import {
 } from '@ValenceContracts/schemas/PreTranscoding';
 import { SEERR_DEFAULTS, SeerrSettingsSchema } from '@ValenceContracts/schemas/SeerrLink';
 import {
+  MUSICBRAINZ_SERVER_DEFAULTS,
+  MusicBrainzServerSchema,
+} from '@ValenceContracts/schemas/MusicBrainzServer';
+import {
   PRE_ROLL_DEFAULTS,
   PreRollSettingsSchema,
 } from '@ValenceContracts/schemas/PreRollSettings';
@@ -67,6 +71,7 @@ const ServerSettingsSchema = z.object({
   omdbKey: z.string().default(''),
   fanartKey: z.string().default(''),
   lastFmKey: z.string().default(''),
+  musicBrainz: MusicBrainzServerSchema.default(MUSICBRAINZ_SERVER_DEFAULTS),
   youTubeKey: z.string().default(''),
   hardcoverKey: z.string().default(''),
   ownerAccountId: z.string().default(''),
