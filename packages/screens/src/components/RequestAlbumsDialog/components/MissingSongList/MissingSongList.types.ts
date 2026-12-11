@@ -1,10 +1,4 @@
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
-
-type MissingSongToAsk = {
-  key: string;
-  song: PlaylistMissingSong;
-  coverUrl: string | null;
-};
+import type { MissingSongToAsk } from '@ValenceClient/requests/MissingSongToAsk';
 
 type MissingSongListProps = {
   songs: readonly MissingSongToAsk[];
@@ -13,4 +7,4 @@ type MissingSongListProps = {
   onToggle: (key: string) => void;
 };
 
-export type { MissingSongListProps, MissingSongToAsk };
+export type { MissingSongListProps };

@@ -1,5 +1,5 @@
 import type { MissingAlbum } from '@ValenceContracts/schemas/MissingAlbums';
-import type { MissingSongToAsk } from './components/MissingSongList/MissingSongList.types';
+import type { MissingSongToAsk } from '@ValenceClient/requests/MissingSongToAsk';
 
 type RequestAlbumsFailure = {
   said: string;

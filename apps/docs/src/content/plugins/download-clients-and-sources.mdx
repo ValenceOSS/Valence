@@ -87,7 +87,7 @@ A plugin's download can't be paused, so Valence doesn't offer to. Removing it ca
 Soulseek has no indexers: a release is found by searching the network itself, through a program such as [slskd](https://github.com/slskd/slskd). A client whose `protocol` is `soulseek` gives one more handler, `search`, and Valence asks it beside the indexers whenever it looks for music or a book, or an administrator searches by hand. It needs `apiVersion` `^1.6`.
 
 ```ts
-search: async ({ valence }, { mode, query, artist, album }) => ({
+search: async ({ valence }, { mode, query, artist, album, track }) => ({
   releases: [
     {
       ref: 'someone/Music/Björk - Homogenic (1997) [FLAC]',
@@ -103,12 +103,15 @@ search: async ({ valence }, { mode, query, artist, album }) => ({
 | Field       | Rules                                                                                           |
 | ----------- | ----------------------------------------------------------------------------------------------- |
 | `mode`      | `music`, `book` or `search`. A client is never asked to find a film or an episode               |
+| `track`     | The song's title when one song is wanted on its own, without its album, otherwise `null`        |
 | `releases`  | Up to 100, or `{ refused }`                                                                     |
 | `ref`       | Your own reference for the release, up to 2000 characters, handed back to `add` if it is chosen |
 | `title`     | How the release is named, which Valence reads its quality from, so name the format in it        |
 | `sizeBytes` | Optional: its whole size                                                                        |
 | `files`     | Optional: how many files it holds                                                               |
 | `sources`   | Optional: how many people share it, shown where a torrent shows its seeds                       |
+
+When `track` is given, answer with releases that hold that song, one file each where you can, named so its format can be read. Valence takes only that song from what arrives, and files it in its album's folder. A release holding the whole album still counts, and only the song is kept.
 
 What a client finds is judged by the request's quality profile like any other release. One that is chosen goes back to the client that found it, never another, as a fourth kind of release: `found`, with its `title` and your `ref`.
 

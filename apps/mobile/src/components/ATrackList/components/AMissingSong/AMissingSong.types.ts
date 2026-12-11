@@ -4,6 +4,7 @@ type AMissingSongProps = {
   hasCover: boolean;
   coverUrl: string | null;
   previewUrl?: string | null;
+  asksForTheSong?: boolean;
   onChoose?: (() => void) | undefined;
   onRemove?: (() => void) | undefined;
   onArtist?: (() => void) | undefined;

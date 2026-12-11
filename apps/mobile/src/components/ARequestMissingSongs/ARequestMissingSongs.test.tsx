@@ -163,4 +163,90 @@ describe('ARequestMissingSongs', () => {
     });
     expect(askForMedia).toHaveBeenCalledTimes(1);
   });
+
+  it('offers the songs first where the server can fetch one on its own, and asks for each', async () => {
+    const onClose = jest.fn();
+
+    jest.mocked(askForMedia).mockResolvedValue({
+      value: aMediaRequest({ kind: 'song', tmdbId: null }),
+      refusal: null,
+    });
+
+    const drawn = await render(
+      <ARequestMissingSongs
+        playlistId={PLAYLIST_ID}
+        songs={[
+          {
+            key: 'low',
+            song: { title: 'Low Tide', artist: 'Mara Quill', album: 'Coastal', releaseId: null },
+            coverUrl: null,
+          },
+          {
+            key: 'high',
+            song: { title: 'High Water', artist: 'Mara Quill', album: null, releaseId: null },
+            coverUrl: null,
+          },
+        ]}
+        maySongs
+        isOpen
+        onClose={onClose}
+        onRequested={jest.fn()}
+      />,
+      { wrapper: CacheScope },
+    );
+
+    expect(drawn.getByText('Mara Quill · Coastal')).toBeTruthy();
+
+    await fireEvent(
+      drawn.getByRole('switch', { name: 'Request High Water' }),
+      'valueChange',
+      false,
+    );
+    await userEvent.press(drawn.getByText('Request 1 song'));
+
+    await waitFor(() => {
+      expect(onClose).toHaveBeenCalled();
+    });
+    expect(askForMedia).toHaveBeenCalledTimes(1);
+    expect(jest.mocked(askForMedia).mock.calls[0]?.[0]).toMatchObject({
+      kind: 'song',
+      named: { title: 'Low Tide' },
+    });
+    expect(alerted).toHaveBeenCalledWith('1 song requested', expect.stringContaining('Search'));
+  });
+
+  it('turns to the albums when a song cannot be found on its own, and says how many', async () => {
+    jest.mocked(askForMedia).mockResolvedValue({
+      value: null,
+      refusal: {
+        message: 'MusicBrainz can’t find that song on an album.',
+        code: 'error.server.thatSongCannotBeFoundOnItsOwn',
+      },
+    });
+
+    const drawn = await render(
+      <ARequestMissingSongs
+        playlistId={PLAYLIST_ID}
+        songs={[
+          {
+            key: 'low',
+            song: { title: 'Low Tide', artist: 'Mara Quill', album: 'Coastal', releaseId: null },
+            coverUrl: null,
+          },
+        ]}
+        maySongs
+        isOpen
+        onClose={jest.fn()}
+        onRequested={jest.fn()}
+      />,
+      { wrapper: CacheScope },
+    );
+
+    await userEvent.press(drawn.getByText('Request 1 song'));
+
+    expect(
+      await drawn.findByText('1 song can’t be found on its own. Request its album instead.'),
+    ).toBeTruthy();
+    expect(await drawn.findByRole('switch', { name: 'Request Coastal' })).toBeTruthy();
+  });
 });

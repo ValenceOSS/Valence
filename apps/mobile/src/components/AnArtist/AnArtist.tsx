@@ -15,7 +15,8 @@ import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
 import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
 import { ATrackList } from '@ValenceMobile/components/ATrackList/ATrackList';
 import { ALabelledToggle } from '@ValenceMobile/components/ALabelledToggle/ALabelledToggle';
-import { requestTheAlbumOf } from '@ValenceMobile/music/requestTheAlbumOf';
+import { requestTheSongOf } from '@ValenceMobile/music/requestTheSongOf';
+import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
 import { firstOfTheMix } from '@ValenceClient/music/firstOfTheMix';
 import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
@@ -68,6 +69,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
   });
   const [isLibraryOnly, setIsLibraryOnly] = useState(false);
   const mayRequestMusic = useMayRequestMusic();
+  const maySongs = useMayRequestSongs();
 
   useStopsPreviewsOnLeaving();
   const player = thePhonesMusicPlayer();
@@ -106,9 +108,11 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
     previewUrl: song.previewUrl,
     ...(mayRequestMusic
       ? {
+          asksForTheSong: maySongs,
           onChoose: () => {
-            void requestTheAlbumOf(
+            requestTheSongOf(
               { title: song.title, artist: artist.name, album: song.album, releaseId: null },
+              maySongs,
               () => {
                 void cache.invalidateQueries({ queryKey: requestsQueries.key });
               },

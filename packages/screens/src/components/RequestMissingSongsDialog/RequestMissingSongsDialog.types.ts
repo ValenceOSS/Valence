@@ -1,4 +1,4 @@
-import type { MissingSongToAsk } from '@ValenceScreens/components/RequestAlbumsDialog/components/MissingSongList/MissingSongList.types';
+import type { MissingSongToAsk } from '@ValenceClient/requests/MissingSongToAsk';
 
 type RequestMissingSongsDialogProps = {
   playlistId: string;

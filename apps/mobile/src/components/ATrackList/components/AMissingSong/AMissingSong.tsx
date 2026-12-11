@@ -45,7 +45,8 @@ const styles = StyleSheet.create({
  * @param hasCover - Whether the list shows covers.
  * @param coverUrl - Its album's cover, where one is known, on this server or elsewhere.
  * @param previewUrl - Where a short preview of it plays from, where Deezer has one.
- * @param onChoose - Finds its album to request, where somebody may.
+ * @param asksForTheSong - Whether its request offers the song itself, not only its album.
+ * @param onChoose - Requests it, or its album, where somebody may.
  * @param onRemove - Takes it out, where this is a playlist of yours.
  * @param onArtist - Opens its artist, where its menu may.
  * @param onAlbum - Opens the album it is on, where its menu may.
@@ -56,6 +57,7 @@ const AMissingSong = ({
   hasCover,
   coverUrl,
   previewUrl = null,
+  asksForTheSong = false,
   onChoose,
   onRemove,
   onArtist,
@@ -123,7 +125,11 @@ const AMissingSong = ({
       {onChoose === undefined ? null : (
         <Button
           tone="bare"
-          label={say('common.requestTheAlbumTitleIsOn', { title })}
+          label={
+            asksForTheSong
+              ? say('common.requestTitle', { title })
+              : say('common.requestTheAlbumTitleIsOn', { title })
+          }
           onPress={onChoose}
         >
           <View style={styles.menu}>

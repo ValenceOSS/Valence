@@ -1,3 +1,5 @@
+import { requestSongAlone } from '@ValenceMobile/music/requestSongAlone';
+import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
 import { CircleSlash, Download, Hourglass, X } from '@keyline-icons/react-native';
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
 import { askableReadAgainIn } from '@ValenceClient/requests/askableReadAgainIn';
@@ -175,6 +177,7 @@ const AnAskable = ({
   const offered = useQuery(requestsQueries.profilesOnOffer(kind, !isMusicRequest(kind)));
   const me = useMe();
   const kinds = useRequestableKinds();
+  const maySongs = useMayRequestSongs();
   const [seasons, setSeasons] = useState<number[] | null>(season === undefined ? null : [season]);
   const [followsNew, setFollowsNew] = useState(true);
   const [adding, setAdding] = useState<number[] | null>([]);
@@ -798,7 +801,30 @@ const AnAskable = ({
           </ACardPart>
         )}
 
-        {title.tracks.length === 0 ? null : <TheTracks tracks={title.tracks} label={title.label} />}
+        {title.tracks.length === 0 ? null : (
+          <TheTracks
+            tracks={title.tracks}
+            label={title.label}
+            onRequest={
+              maySongs && title.kind === 'album'
+                ? (track) => {
+                    void requestSongAlone(
+                      {
+                        title: track.title,
+                        artist: title.subtitle ?? '',
+                        album: title.title,
+                        releaseId: null,
+                      },
+                      title.id,
+                      () => {
+                        void cache.invalidateQueries({ queryKey: requestsQueries.key });
+                      },
+                    );
+                  }
+                : undefined
+            }
+          />
+        )}
 
         {groupReleases(title.albums).map((group) => (
           <View key={group.id} style={styles.releases}>

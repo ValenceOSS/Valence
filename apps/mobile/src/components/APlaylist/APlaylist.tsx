@@ -19,7 +19,8 @@ import { whereAnEntryLands } from '@ValenceClient/music/whereAnEntryLands';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { requestTheAlbumOf } from '@ValenceMobile/music/requestTheAlbumOf';
+import { requestTheSongOf } from '@ValenceMobile/music/requestTheSongOf';
+import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import { namedLinks } from '@ValenceMobile/music/namedLinks';
 import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
@@ -77,6 +78,7 @@ const APlaylist = ({
   const colours = useTheColours();
   const cache = useQueryClient();
   const mayRequestMusic = useMayRequestMusic();
+  const maySongs = useMayRequestSongs();
   const read = useQuery(musicQueries.playlist(playlistId));
 
   useStopsPreviewsOnLeaving();
@@ -130,8 +132,9 @@ const APlaylist = ({
             ...namedLinks(song, { onArtist, onAlbum, onAskAbout }),
             ...(mayRequestMusic
               ? {
+                  asksForTheSong: maySongs,
                   onChoose: () => {
-                    void requestTheAlbumOf(song, () => {
+                    requestTheSongOf(song, maySongs, () => {
                       void cache.invalidateQueries({ queryKey: requestsQueries.key });
                     });
                   },
@@ -265,6 +268,23 @@ const APlaylist = ({
       {mayRequestMusic ? (
         <ARequestMissingSongs
           playlistId={playlist.id}
+          maySongs={maySongs}
+          songs={entries.flatMap((entry) =>
+            entry.missing === null
+              ? []
+              : [
+                  {
+                    key: entry.id,
+                    song: {
+                      title: entry.missing.title,
+                      artist: entry.missing.artist,
+                      album: entry.missing.album,
+                      releaseId: entry.missing.releaseId,
+                    },
+                    coverUrl: entry.missing.coverUrl,
+                  },
+                ],
+          )}
           isOpen={isAskingForMissing}
           onClose={() => {
             setIsAskingForMissing(false);
