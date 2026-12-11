@@ -1141,6 +1141,60 @@ describe('createRequestWorker', () => {
       ]);
     });
 
+    it('searches on for a song after one release’s send fails, and sends its album', async () => {
+      const { worker, send, items } = aWorker({
+        requests: [
+          aMediaRequest({
+            kind: 'song',
+            title: 'Revolution 909',
+            artistName: 'Daft Punk',
+            song: {
+              recordingId: '0a6e234d-0c9d-41e0-bce7-5c0ca09befbd',
+              albumMusicBrainzId: '00054665-89fa-33d5-a8f0-1728ea8c32c3',
+              album: 'Homework',
+              place: 3,
+              disc: null,
+            },
+          }),
+        ],
+        items: [aRequestItem({ title: 'Revolution 909', state: 'wanted' })],
+        found: (search) =>
+          search.track === undefined
+            ? search.album === 'Homework'
+              ? [aRelease('Daft Punk - Homework (1997) [FLAC]', { seeders: 20 })]
+              : []
+            : [aRelease('Daft Punk - Revolution 909 (1997) [FLAC]', { seeders: 30 })],
+        refuseSend: sayVerbatim('The client says it failed.'),
+        refuseSendIsTheRelease: true,
+        refusesOnly: (release) => release.title.includes('Revolution'),
+      });
+
+      await worker.tick();
+
+      expect(send.mock.calls.map(([release]) => release.title)).toEqual([
+        'Daft Punk - Revolution 909 (1997) [FLAC]',
+        'Daft Punk - Homework (1997) [FLAC]',
+      ]);
+      expect(await theItem(items)).toMatchObject({
+        state: 'downloading',
+        releaseTitle: 'Daft Punk - Homework (1997) [FLAC]',
+      });
+    });
+
+    it('keeps why a send failed when nothing else is found for it', async () => {
+      const { worker, items } = aWorker({
+        found: () => [aRelease('Dune.2021.1080p.WEB-DL.x264-GONE', { seeders: 50 })],
+        refuseSend: sayVerbatim('The client is not set up.'),
+      });
+
+      await worker.tick();
+
+      expect(await theItem(items)).toMatchObject({
+        state: 'wanted',
+        problem: { message: 'The client is not set up.' },
+      });
+    });
+
     it('tries five releases at most in one search when nobody sharing them can be reached', async () => {
       const { worker, send, items, blocked } = aWorker({
         found: () =>

@@ -673,7 +673,7 @@ const createRequestWorker = ({
     if ('refused' in sent) {
       for (const item of holding) {
         await update(item, {
-          state: item.state === 'searching' || item.state === 'chosen' ? 'wanted' : item.state,
+          state: item.state === 'chosen' ? 'wanted' : item.state,
           problem: sent.refused,
           problemCode: sent.problemCode,
           lastSearchedAt: at(),
@@ -963,7 +963,7 @@ const createRequestWorker = ({
       }
 
       for (const item of fetching.filter((one) => one.state === 'wanted')) {
-        await update(item, { state: 'searching' });
+        await update(item, { state: 'searching', problem: null, problemCode: null });
       }
 
       return { found: held, fetching };
@@ -1135,9 +1135,12 @@ const createRequestWorker = ({
             item.state === 'searching'
               ? wasStopped
                 ? SEARCH_STOPPED
-                : NOTHING_FOUND
+                : (item.problem ?? NOTHING_FOUND)
               : item.problem,
-          problemCode: item.state === 'searching' ? null : item.problemCode,
+          problemCode:
+            item.state === 'searching' && (wasStopped || item.problem === null)
+              ? null
+              : item.problemCode,
           lastSearchedAt: at(),
         });
       }
