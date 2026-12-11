@@ -1,4 +1,5 @@
 import { Spinner } from '@ValenceUI/Spinner';
+import { RADIO_GENRES } from '@ValenceScreens/music/RADIO_GENRES';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -27,23 +28,14 @@ const EVERY = '';
 
 const GENRES_FOR_THEM = 3;
 
-const TAGS_OFFERED = 40;
-
 const MINE = 'mine';
 
-/**
- * A station directory's genre tag as it is shown: the directory writes every tag in lower case, so
- * its first letter is raised to sit beside the rest of the page.
- *
- * @param tag - The tag, such as "indie rock".
- * @returns How it is shown, such as "Indie rock".
- */
-const genreLabel = (tag: string): string => tag.charAt(0).toLocaleUpperCase() + tag.slice(1);
 /**
  * Live radio: the stations this profile keeps — favourites and those played lately — stations of
  * the genres it listens to, and the most listened to and rising stations everywhere, from the open
  * directory Radio Browser. A search, or a genre or another country chosen, shows every station that
- * matches instead. Stations of its own can be added by address or from an M3U or PLS file.
+ * matches instead. The genres offered are a fixed set of real ones, in alphabetical order, rather than
+ * the directory's own most-used tags, which mix in places and words in other languages. Stations of its own can be added by address or from an M3U or PLS file.
  *
  * It starts in the profile's own country, or else the server's, so the stations nearest to home
  * lead rather than tens of thousands from everywhere; every country is a choice away, and the
@@ -104,7 +96,7 @@ const RadioView = () => {
     ...radioQueries.search({ tag: theirGenres[0]?.tag ?? '', ...inCountry }),
     enabled: !isSearching && theirGenres.length > 0,
   });
-  const tags = browse.data?.tags.slice(0, TAGS_OFFERED) ?? [];
+  const genres = [...RADIO_GENRES].sort((one, other) => one.label.localeCompare(other.label));
   const countryName =
     country === EVERY || !countries.some((one) => one.code === country)
       ? undefined
@@ -139,7 +131,8 @@ const RadioView = () => {
               trigger={
                 <>
                   <Icon of={TagIcon} size={16} />
-                  {tag === EVERY ? say('screens.bookLibrary.everyGenre') : genreLabel(tag)}
+                  {genres.find((one) => one.tag === tag)?.label ??
+                    say('screens.bookLibrary.everyGenre')}
                 </>
               }
               groups={[
@@ -147,7 +140,7 @@ const RadioView = () => {
                   name: say('common.genre'),
                   options: [
                     { id: EVERY, label: say('screens.bookLibrary.everyGenre') },
-                    ...tags.map((one) => ({ id: one, label: genreLabel(one) })),
+                    ...genres.map((one) => ({ id: one.tag, label: one.label })),
                   ],
                   selectedId: tag,
                   onSelect: setTag,

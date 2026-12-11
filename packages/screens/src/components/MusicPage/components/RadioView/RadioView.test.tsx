@@ -111,6 +111,32 @@ describe('RadioView', () => {
     );
   });
 
+  it('offers real genres in alphabetical order, none of the directory’s places or odd tags', async () => {
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/radio/mine': { favourites: [], recent: [], own: [] },
+        '/api/radio/browse': { tags: ['usa', 'united states', 'pop', 'music'], countries: [] },
+        '/api/music/albums': { albums: [] },
+        '/api/radio/stations': { stations: [] },
+      }),
+    );
+
+    renderInAnAddress(<RadioView />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Choose a genre' }));
+
+    const named = (await screen.findAllByRole('menuitemradio'))
+      .map((item) => item.textContent)
+      .slice(1);
+
+    expect(named).toContain('Pop');
+    expect(named).toContain('Jazz');
+    expect(named).not.toContain('Usa');
+    expect(named).not.toContain('Music');
+    expect(named).toEqual([...named].sort((one, other) => one.localeCompare(other)));
+  });
+
   it('searches the directory', async () => {
     vi.stubGlobal(
       'fetch',

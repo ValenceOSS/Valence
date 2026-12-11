@@ -37968,6 +37968,121 @@
     "context": "On the Radio page of the Audio section, of live internet radio stations: the field for a station's genres."
   },
   {
+    "handler": "screens.radio.genres.ambient",
+    "text": "Ambient",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.chillOut",
+    "text": "Chill-out",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.christian",
+    "text": "Christian",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.classicRock",
+    "text": "Classic rock",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.comedy",
+    "text": "Comedy",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.disco",
+    "text": "Disco",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.eighties",
+    "text": "1980s",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.folk",
+    "text": "Folk",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.funk",
+    "text": "Funk",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.gospel",
+    "text": "Gospel",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.house",
+    "text": "House",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.indie",
+    "text": "Indie",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.lounge",
+    "text": "Lounge",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.nineties",
+    "text": "1990s",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.oldies",
+    "text": "Oldies",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.punk",
+    "text": "Punk",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.seventies",
+    "text": "1970s",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.sixties",
+    "text": "1960s",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.sport",
+    "text": "Sport",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.talk",
+    "text": "Talk",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.techno",
+    "text": "Techno",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.trance",
+    "text": "Trance",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.worldMusic",
+    "text": "World music",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
     "handler": "screens.radio.genresDetail",
     "text": "Separate them with commas, such as jazz, news.",
     "context": "On the Radio page of the Audio section, of live internet radio stations: beneath the genres field."
