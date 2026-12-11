@@ -115,7 +115,7 @@ When `track` is given, answer with releases that hold that song, one file each w
 
 What a client finds is judged by the request's quality profile like any other release. One that is chosen goes back to the client that found it, never another, as a fourth kind of release: `found`, with its `title` and your `ref`.
 
-Its files are not fetched over the internet either. The client's program writes each download into a folder it shares with Valence: the client's download folder on the server is mounted into both. Once an item is `done`, `files` answers `{ folder }` with the download's folder inside that shared one, such as `Björk - Homogenic (1997) [FLAC]`, with no leading slash and no `..`. Valence files it from there, moving the files into the library.
+Its files are not fetched over the internet either. The client's program writes each download into a folder it shares with Valence: the client's download folder on the server is mounted into both. Once an item is `done`, `files` answers `{ folder }` with the download's folder inside that shared one, such as `Björk - Homogenic (1997) [FLAC]`, with no leading slash and no `..`. Valence files it from there, moving the files into the library. Answer `{ folder }` before it is done as well: when the administrator removes a download partway and asks for its files to go too, Valence asks for its folder first and deletes what has arrived.
 
 ### What an administrator does
 

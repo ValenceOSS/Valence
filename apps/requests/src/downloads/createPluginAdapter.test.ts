@@ -1,4 +1,5 @@
-import { mkdir, mkdtemp, readFile, stat } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, stat, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -406,6 +407,26 @@ describe('a download client a plugin provides', () => {
       },
     ]);
     expect(started.size).toBe(0);
+  });
+
+  it('deletes what came of a Soulseek download taken away part-fetched, then forgets it', async () => {
+    const shared = join(folder, 'valence', 'b7');
+
+    await mkdir(shared, { recursive: true });
+    await writeFile(join(shared, '01 Track.flac'), 'part');
+
+    const { adapter, call } = build(
+      (method) => (method === 'files' ? { folder: 'valence/b7' } : null),
+      [SENT],
+      folder,
+      'valence-films',
+      'soulseek',
+    );
+
+    await adapter.remove('7', true);
+
+    expect(existsSync(shared)).toBe(false);
+    expect(call.mock.calls.map(([, , method]) => method)).toEqual(['files', 'remove']);
   });
 
   it('fails a Soulseek download it has no folder of its own to find', async () => {

@@ -481,6 +481,10 @@ const createPluginAdapter = ({
     remove: async (remoteId, deleteData) => {
       const one = (await sent()).find((each) => each.remoteId === remoteId);
 
+      if (isShared && deleteData) {
+        await sharedFolderOf(remoteId);
+      }
+
       removing.add(remoteId);
       fetcher.forget(copyOf(remoteId));
       finished.delete(remoteId);
