@@ -229,9 +229,16 @@ describe('ArtistView', () => {
 
     expect(screen.getByText('Lost Song 11')).toBeInTheDocument();
 
+    const section = screen.getByRole('region', { name: 'Songs' });
+    const scrolled = vi.fn();
+
+    section.scrollIntoView = scrolled;
+    vi.spyOn(section, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, -800, 800, 4000));
+
     await userEvent.click(screen.getByRole('button', { name: 'Show fewer' }));
 
     expect(screen.queryByText('Lost Song 11')).not.toBeInTheDocument();
+    expect(scrolled).toHaveBeenCalledWith({ block: 'start', behavior: 'smooth' });
   });
 
   it('says a top song they lack that somebody asked for already is requested', async () => {
