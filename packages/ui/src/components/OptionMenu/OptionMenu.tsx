@@ -356,7 +356,7 @@ const OptionMenu = ({
         >
           <div
             ref={containerRef}
-            className="relative flex flex-col overflow-y-auto"
+            className="relative flex flex-col overflow-y-auto overflow-x-hidden"
             onPointerMove={follow}
             onPointerLeave={clear}
             onFocusCapture={follow}

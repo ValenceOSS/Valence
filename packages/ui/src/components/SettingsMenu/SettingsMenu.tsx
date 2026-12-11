@@ -145,7 +145,7 @@ const SettingsMenu = ({
             onPointerLeave={clear}
             onFocusCapture={follow}
             onBlurCapture={clear}
-            className="relative flex max-h-[66vh] flex-col overflow-y-auto"
+            className="relative flex max-h-[66vh] flex-col overflow-y-auto overflow-x-hidden"
           >
             <HoverHighlight rect={rect} radius="nested" />
 

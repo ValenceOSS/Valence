@@ -47,7 +47,7 @@ const MenuPages = ({ page, direction, fitsWidth = false, children, className }: 
 
   return (
     <motion.div
-      className={cn('relative shrink-0 overflow-clip', className)}
+      className={cn('relative shrink-0 overflow-hidden', className)}
       initial={false}
       animate={size}
       transition={prefersReducedMotion === true ? { duration: 0 } : spring}
