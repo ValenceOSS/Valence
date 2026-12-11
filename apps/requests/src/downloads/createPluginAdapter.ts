@@ -498,11 +498,14 @@ const createPluginAdapter = ({
 
       inTheSharedFolder.delete(remoteId);
 
-      if (deleteData && folder !== null) {
-        await rm(folder, { recursive: true, force: true });
+      try {
+        await ask('remove', { id: remoteId }, NOTHING);
+      } finally {
+        if (deleteData && folder !== null) {
+          await rm(folder, { recursive: true, force: true });
+        }
       }
 
-      await ask('remove', { id: remoteId }, NOTHING);
       removing.delete(remoteId);
     },
 

@@ -409,14 +409,21 @@ describe('a download client a plugin provides', () => {
     expect(started.size).toBe(0);
   });
 
-  it('deletes what came of a Soulseek download taken away part-fetched, then forgets it', async () => {
+  it('deletes what came of a Soulseek download taken away part-fetched, once it is stopped', async () => {
     const shared = join(folder, 'valence', 'b7');
 
     await mkdir(shared, { recursive: true });
     await writeFile(join(shared, '01 Track.flac'), 'part');
 
+    const heldWhenCancelled: boolean[] = [];
     const { adapter, call } = build(
-      (method) => (method === 'files' ? { folder: 'valence/b7' } : null),
+      (method) => {
+        if (method === 'remove') {
+          heldWhenCancelled.push(existsSync(shared));
+        }
+
+        return method === 'files' ? { folder: 'valence/b7' } : null;
+      },
       [SENT],
       folder,
       'valence-films',
@@ -427,6 +434,7 @@ describe('a download client a plugin provides', () => {
 
     expect(existsSync(shared)).toBe(false);
     expect(call.mock.calls.map(([, , method]) => method)).toEqual(['files', 'remove']);
+    expect(heldWhenCancelled).toEqual([true]);
   });
 
   it('fails a Soulseek download it has no folder of its own to find', async () => {
