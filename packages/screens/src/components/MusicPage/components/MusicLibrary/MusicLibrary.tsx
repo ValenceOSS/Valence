@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
+import { revealTransition } from '@ValenceUI/animations/reveal';
 import { PlaylistCover } from '@ValenceScreens/components/PlaylistCover/PlaylistCover';
 import { NameDialog } from '@ValenceScreens/components/NameDialog/NameDialog';
 import { usePlaylistFolderEditing } from '@ValenceScreens/music/usePlaylistFolderEditing';
@@ -75,8 +77,8 @@ type Entry = {
   detail: string;
   artwork: ReactNode;
   view: MusicView;
-  depth?: number;
   menu?: ActionMenuGroup[];
+  inside?: Entry[];
   folderId?: string;
   dragsPlaylist?: string;
 };
@@ -84,8 +86,6 @@ type Entry = {
 const COVER = 'size-10 rounded-[0.625rem]';
 
 const PLAYED_FROM_SETTLES_MS = 1_500;
-
-const DEPTH_REM = 0.875;
 
 const PLAYLIST_DRAGGED = 'application/x-valence-playlist';
 
@@ -124,6 +124,7 @@ const MusicLibrary = () => {
   const editing = usePlaylistFolderEditing();
   const [openFolders, setOpenFolders] = useState(readOpenPlaylistFolders);
   const [dropOn, setDropOn] = useState<string | null>(null);
+  const prefersReducedMotion = useReducedMotionConfig();
 
   const toggleFolder = (folderId: string) => {
     setOpenFolders((was) => {
@@ -143,6 +144,7 @@ const MusicLibrary = () => {
     onDragOver: (event: DragEvent) => {
       if (event.dataTransfer.types.includes(PLAYLIST_DRAGGED)) {
         event.preventDefault();
+        event.stopPropagation();
         event.dataTransfer.dropEffect = 'move';
         setDropOn(folderId ?? TOP);
       }
@@ -160,6 +162,7 @@ const MusicLibrary = () => {
       }
 
       event.preventDefault();
+      event.stopPropagation();
       void editing.file(
         playlistId,
         folderId === null ? null : (editing.findFolder(folderId)?.folder ?? null),
@@ -243,7 +246,7 @@ const MusicLibrary = () => {
   const matching = (entries: Entry[]) =>
     entries.filter((entry) => typed === '' || entry.name.toLowerCase().includes(typed));
 
-  const playlistEntry = (playlist: PlaylistSummary, depth: number): Entry => {
+  const playlistEntry = (playlist: PlaylistSummary): Entry => {
     const to = { kind: 'playlist', id: playlist.id } as const;
 
     return {
@@ -255,7 +258,6 @@ const MusicLibrary = () => {
           : say('screens.musicPage.musicLibrary.playlistOwner', { owner: playlist.owner.name }),
       artwork: <PlaylistArt playlist={playlist} className={COVER} />,
       view: to,
-      depth,
       dragsPlaylist: playlist.id,
       menu: [
         ...musicMenuFor(to, playlist.name, player, open, addingTo),
@@ -267,30 +269,26 @@ const MusicLibrary = () => {
   const treeEntries = (
     folders: readonly PlaylistTreeFolder[],
     inside: readonly PlaylistSummary[],
-    depth: number,
   ): Entry[] => [
-    ...folders.flatMap((one) => [
-      {
-        key: `folder-${one.folder.id}`,
-        name: one.folder.name,
-        detail: sayCount('common.count.playlists', one.count),
-        artwork: (
-          <PlaylistCover
-            name={one.folder.name}
-            albumIds={[]}
-            standIn={FolderFilledIcon}
-            iconSize={18}
-            className={COVER}
-          />
-        ),
-        view: { kind: 'folder', id: one.folder.id } as const,
-        depth,
-        folderId: one.folder.id,
-        menu: editing.folderGroupsFor(one.folder),
-      },
-      ...(openFolders.has(one.folder.id) ? treeEntries(one.folders, one.playlists, depth + 1) : []),
-    ]),
-    ...inside.map((playlist) => playlistEntry(playlist, depth)),
+    ...folders.map((one): Entry => ({
+      key: `folder-${one.folder.id}`,
+      name: one.folder.name,
+      detail: sayCount('common.count.playlists', one.count),
+      artwork: (
+        <PlaylistCover
+          name={one.folder.name}
+          albumIds={[]}
+          standIn={FolderFilledIcon}
+          iconSize={18}
+          className={COVER}
+        />
+      ),
+      view: { kind: 'folder', id: one.folder.id } as const,
+      folderId: one.folder.id,
+      menu: editing.folderGroupsFor(one.folder),
+      inside: treeEntries(one.folders, one.playlists),
+    })),
+    ...inside.map(playlistEntry),
   ];
 
   const sections: {
@@ -353,8 +351,8 @@ const MusicLibrary = () => {
       ),
       entries:
         typed === ''
-          ? treeEntries(editing.tree.folders, editing.tree.playlists, 0)
-          : matching((playlists.data ?? []).map((playlist) => playlistEntry(playlist, 0))),
+          ? treeEntries(editing.tree.folders, editing.tree.playlists)
+          : matching((playlists.data ?? []).map(playlistEntry)),
     },
     {
       heading: say('common.following'),
@@ -397,6 +395,124 @@ const MusicLibrary = () => {
       ),
     },
   ];
+
+  const drawEntry = (entry: Entry): ReactNode => {
+    const isHere = isSameView(entry.view, view);
+
+    return (
+      <li
+        key={entry.key}
+        className="flex flex-col"
+        draggable={entry.dragsPlaylist !== undefined && typed === ''}
+        onDragStart={(event) => {
+          if (entry.dragsPlaylist !== undefined) {
+            event.dataTransfer.setData(PLAYLIST_DRAGGED, entry.dragsPlaylist);
+            event.dataTransfer.effectAllowed = 'move';
+          }
+        }}
+        {...(entry.folderId === undefined ? {} : dropTargetFor(entry.folderId))}
+        onPointerEnter={() => {
+          if (entry.view.kind === 'artist') {
+            void cache.prefetchQuery(musicQueries.artist(entry.view.id));
+          }
+        }}
+      >
+        <div data-highlight className="relative">
+          <ContextMenu
+            label={entry.name}
+            groups={entry.menu ?? musicMenuFor(entry.view, entry.name, player, open, addingTo)}
+          >
+            <Button
+              variant="bare"
+              size="none"
+              hasTooltip={false}
+              aria-current={isHere ? 'page' : undefined}
+              className={cn(
+                'flex w-full items-center gap-3 rounded-md p-1.5 text-start',
+                isHere || (entry.folderId !== undefined && dropOn === entry.folderId)
+                  ? 'bg-hover'
+                  : '',
+                entry.folderId === undefined ? '' : 'pe-9',
+              )}
+              onClick={() => {
+                open(entry.view);
+              }}
+            >
+              {entry.artwork}
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span
+                  className={cn(
+                    'truncate text-sm text-text',
+                    isHere ? 'font-semibold' : 'font-medium',
+                  )}
+                >
+                  {entry.name}
+                </span>
+                <span className="truncate text-xs text-text-muted">{entry.detail}</span>
+              </span>
+              {isPlayingFrom(entry.view, state) ? (
+                <Equaliser
+                  label={say('common.playing')}
+                  isMoving={state.isPlaying}
+                  className="me-1.5 shrink-0 text-text"
+                />
+              ) : null}
+            </Button>
+          </ContextMenu>
+
+          {entry.folderId === undefined ? null : (
+            <Button
+              variant="ghost"
+              size="sm"
+              isIconOnly
+              label={
+                openFolders.has(entry.folderId)
+                  ? say('screens.music.playlistFolders.hideWhatIsInName', {
+                      name: entry.name,
+                    })
+                  : say('screens.music.playlistFolders.showWhatIsInName', {
+                      name: entry.name,
+                    })
+              }
+              aria-expanded={openFolders.has(entry.folderId)}
+              className="absolute end-1 top-1/2 -translate-y-1/2"
+              onClick={() => {
+                if (entry.folderId !== undefined) {
+                  toggleFolder(entry.folderId);
+                }
+              }}
+            >
+              <Icon
+                of={ChevronRightIcon}
+                size={14}
+                className={cn(
+                  'transition-transform duration-[var(--duration-fast)] rtl:-scale-x-100',
+                  openFolders.has(entry.folderId) ? 'rotate-90' : '',
+                )}
+              />
+            </Button>
+          )}
+        </div>
+
+        {entry.inside === undefined || entry.folderId === undefined ? null : (
+          <AnimatePresence initial={false}>
+            {openFolders.has(entry.folderId) ? (
+              <motion.ul
+                key="inside"
+                className="flex flex-col overflow-hidden ps-3.5"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={revealTransition(prefersReducedMotion)}
+              >
+                {entry.inside.map(drawEntry)}
+              </motion.ul>
+            ) : null}
+          </AnimatePresence>
+        )}
+      </li>
+    );
+  };
 
   return (
     <nav aria-label={say('common.yourLibrary')} className="flex h-full min-h-0 flex-col">
@@ -461,114 +577,7 @@ const MusicLibrary = () => {
                 {action}
               </div>
 
-              <ul className="flex flex-col">
-                {entries.map((entry) => {
-                  const isHere = isSameView(entry.view, view);
-
-                  return (
-                    <li
-                      key={entry.key}
-                      data-highlight
-                      className="relative"
-                      style={
-                        entry.depth === undefined || entry.depth === 0
-                          ? undefined
-                          : { paddingInlineStart: `${(entry.depth * DEPTH_REM).toString()}rem` }
-                      }
-                      draggable={entry.dragsPlaylist !== undefined && typed === ''}
-                      onDragStart={(event) => {
-                        if (entry.dragsPlaylist !== undefined) {
-                          event.dataTransfer.setData(PLAYLIST_DRAGGED, entry.dragsPlaylist);
-                          event.dataTransfer.effectAllowed = 'move';
-                        }
-                      }}
-                      {...(entry.folderId === undefined ? {} : dropTargetFor(entry.folderId))}
-                      onPointerEnter={() => {
-                        if (entry.view.kind === 'artist') {
-                          void cache.prefetchQuery(musicQueries.artist(entry.view.id));
-                        }
-                      }}
-                    >
-                      <ContextMenu
-                        label={entry.name}
-                        groups={
-                          entry.menu ?? musicMenuFor(entry.view, entry.name, player, open, addingTo)
-                        }
-                      >
-                        <Button
-                          variant="bare"
-                          size="none"
-                          hasTooltip={false}
-                          aria-current={isHere ? 'page' : undefined}
-                          className={cn(
-                            'flex w-full items-center gap-3 rounded-md p-1.5 text-start',
-                            isHere || (entry.folderId !== undefined && dropOn === entry.folderId)
-                              ? 'bg-hover'
-                              : '',
-                            entry.folderId === undefined ? '' : 'pe-9',
-                          )}
-                          onClick={() => {
-                            open(entry.view);
-                          }}
-                        >
-                          {entry.artwork}
-                          <span className="flex min-w-0 flex-1 flex-col">
-                            <span
-                              className={cn(
-                                'truncate text-sm text-text',
-                                isHere ? 'font-semibold' : 'font-medium',
-                              )}
-                            >
-                              {entry.name}
-                            </span>
-                            <span className="truncate text-xs text-text-muted">{entry.detail}</span>
-                          </span>
-                          {isPlayingFrom(entry.view, state) ? (
-                            <Equaliser
-                              label={say('common.playing')}
-                              isMoving={state.isPlaying}
-                              className="me-1.5 shrink-0 text-text"
-                            />
-                          ) : null}
-                        </Button>
-                      </ContextMenu>
-
-                      {entry.folderId === undefined ? null : (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          isIconOnly
-                          label={
-                            openFolders.has(entry.folderId)
-                              ? say('screens.music.playlistFolders.hideWhatIsInName', {
-                                  name: entry.name,
-                                })
-                              : say('screens.music.playlistFolders.showWhatIsInName', {
-                                  name: entry.name,
-                                })
-                          }
-                          aria-expanded={openFolders.has(entry.folderId)}
-                          className="absolute end-1 top-1/2 -translate-y-1/2"
-                          onClick={() => {
-                            if (entry.folderId !== undefined) {
-                              toggleFolder(entry.folderId);
-                            }
-                          }}
-                        >
-                          <Icon
-                            of={ChevronRightIcon}
-                            size={14}
-                            className={cn(
-                              'transition-transform duration-[var(--duration-fast)] rtl:-scale-x-100',
-                              openFolders.has(entry.folderId) ? 'rotate-90' : '',
-                            )}
-                          />
-                        </Button>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
+              <ul className="flex flex-col">{entries.map(drawEntry)}</ul>
             </section>
           ),
         )}
