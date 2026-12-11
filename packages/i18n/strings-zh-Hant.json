@@ -23798,7 +23798,7 @@
   {
     "handler": "screens.adminArea.mediaTitlePage.showInTheApp",
     "text": "預覽",
-    "context": "Two places. A button on a title's admin page that opens, over the admin page, the same title dialog people see from the home screen, so an administrator can see how the title looks to viewers. And the small heading in the profile picture editor over the face shown at the sizes Valence draws it. A noun or a verb both fit; keep it to one short word."
+    "context": "Three places. A button on a title's admin page that opens, over the admin page, the same title dialog people see from the home screen, so an administrator can see how the title looks to viewers. The small heading in the profile picture editor over the face shown at the sizes Valence draws it. And, on the television, the mark on a song the library doesn't have that plays a short clip of it when pressed. A noun or a verb both fit; keep it to one short word."
   },
   {
     "handler": "screens.adminArea.mediaTitlePage.unlockedEveryField",
@@ -34901,6 +34901,11 @@
     "handler": "screens.music.chartGenres.classical",
     "text": "Classical",
     "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
+  },
+  {
+    "handler": "screens.music.chartGenres.countryMusic",
+    "text": "Country music",
+    "context": "The music genre, not a nation: one of the genres of the Discover charts (from `MUSIC_CHART_GENRES`) and of the stations on the Radio page (from `RADIO_GENRES`)."
   },
   {
     "handler": "screens.music.chartGenres.dance",

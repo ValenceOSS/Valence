@@ -182,6 +182,7 @@ const MusicLibrary = () => {
 
     const later = setTimeout(() => {
       void cache.invalidateQueries({ queryKey: musicQueries.recentlyPlayed().queryKey });
+      void cache.invalidateQueries({ queryKey: musicQueries.albums('played').queryKey });
     }, PLAYED_FROM_SETTLES_MS);
 
     return () => {
@@ -290,7 +291,15 @@ const MusicLibrary = () => {
       ),
       view: { kind: 'folder', id: one.folder.id } as const,
       folderId: one.folder.id,
-      menu: editing.folderGroupsFor(one.folder),
+      menu: editing.folderGroupsFor(one.folder, () => {
+        if (view.kind === 'folder' && view.id === one.folder.id) {
+          open(
+            one.folder.parentId === null
+              ? { kind: 'playlists' }
+              : { kind: 'folder', id: one.folder.parentId },
+          );
+        }
+      }),
       inside: treeEntries(one.folders, one.playlists),
     })),
     ...inside.map(playlistEntry),

@@ -4,7 +4,7 @@ import {
   ChevronRight as ChevronRightIcon,
 } from '@keyline-icons/react';
 import { Lock as LockFilledIcon } from '@keyline-icons/react/fill';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as RadixPopover from '@radix-ui/react-popover';
 import { Button } from '@ValenceUI/Button';
 import { HoverHighlight } from '@ValenceUI/HoverHighlight';
@@ -83,6 +83,20 @@ const SettingsMenu = ({
   const [openId, setOpenId] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const { containerRef, rect, follow, clear } = useSlidingHighlight();
+  const hasMoved = useRef(false);
+
+  useEffect(() => {
+    if (!hasMoved.current) {
+      return;
+    }
+
+    hasMoved.current = false;
+    containerRef.current
+      ?.querySelector<HTMLElement>(
+        '[data-menu-page]:not([inert]) :is(button, input, [role="switch"], [tabindex="0"]):not([disabled])',
+      )
+      ?.focus();
+  }, [openId, containerRef]);
 
   const opened =
     rows.find(
@@ -204,6 +218,7 @@ const SettingsMenu = ({
                           }
 
                           clear();
+                          hasMoved.current = true;
                           setOpenId(row.id);
                         }}
                         className={cn(ROW, 'shrink-0 ')}
@@ -225,7 +240,10 @@ const SettingsMenu = ({
                       key="back"
                       variant="bare"
                       size="none"
-                      onClick={close}
+                      onClick={() => {
+                        hasMoved.current = true;
+                        close();
+                      }}
                       className={cn(ROW, 'shrink-0 border-b border-[var(--surface-line)]')}
                     >
                       <Icon of={ChevronLeftIcon} size={18} />

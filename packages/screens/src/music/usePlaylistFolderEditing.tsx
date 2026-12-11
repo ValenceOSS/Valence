@@ -76,6 +76,10 @@ const usePlaylistFolderEditing = () => {
   const reread = () => cache.invalidateQueries({ queryKey: musicQueries.playlistsKey });
 
   const file = async (playlistId: string, folder: PlaylistFolder | null) => {
+    if ((folderOf(playlistId)?.id ?? null) === (folder?.id ?? null)) {
+      return;
+    }
+
     const isFiled = await filePlaylist(playlistId, folder?.id ?? null);
 
     await reread();
@@ -115,12 +119,14 @@ const usePlaylistFolderEditing = () => {
     }
 
     const made = await createPlaylistFolder(name, naming.parentId);
-
-    if (made !== null && naming.filing !== null) {
-      await filePlaylist(naming.filing, made.id);
-    }
+    const isFiled =
+      made === null || naming.filing === null ? true : await filePlaylist(naming.filing, made.id);
 
     await reread();
+
+    if (!isFiled) {
+      notify.failed(say('common.thatCouldNotBeSavedTryAgain'));
+    }
 
     return made !== null;
   };
@@ -149,7 +155,13 @@ const usePlaylistFolderEditing = () => {
       const folder = makingIn?.folder ?? null;
 
       void (folder === null ? Promise.resolve(true) : filePlaylist(playlistId, folder.id)).then(
-        () => reread(),
+        async (isFiled) => {
+          await reread();
+
+          if (!isFiled) {
+            notify.failed(say('common.thatCouldNotBeSavedTryAgain'));
+          }
+        },
       );
       open({ kind: 'playlist', id: playlistId });
     },
@@ -274,9 +286,9 @@ const usePlaylistFolderEditing = () => {
     moveGroupFor,
     makingGroupFor,
     managingGroupsFor,
-    folderGroupsFor: (folder: PlaylistFolder): ActionMenuGroup[] => [
+    folderGroupsFor: (folder: PlaylistFolder, onRemoved?: () => void): ActionMenuGroup[] => [
       makingGroupFor(folder),
-      ...managingGroupsFor(folder),
+      ...managingGroupsFor(folder, onRemoved),
     ],
   };
 };

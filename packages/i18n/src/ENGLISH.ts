@@ -8831,6 +8831,7 @@ const ENGLISH = {
   'screens.music.chartGenres.alternative': 'Alternative',
   'screens.music.chartGenres.blues': 'Blues',
   'screens.music.chartGenres.classical': 'Classical',
+  'screens.music.chartGenres.countryMusic': 'Country music',
   'screens.music.chartGenres.dance': 'Dance',
   'screens.music.chartGenres.electronic': 'Electronic',
   'screens.music.chartGenres.filmAndGame': 'Soundtracks',

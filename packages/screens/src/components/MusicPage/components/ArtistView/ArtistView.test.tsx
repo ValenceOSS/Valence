@@ -196,6 +196,7 @@ describe('ArtistView', () => {
     await userEvent.click(screen.getByRole('switch', { name: 'Only songs in your library' }));
 
     expect(screen.queryByText('Caramel')).not.toBeInTheDocument();
+    expect(screen.getByText(aTrack(2).title)).toBeInTheDocument();
   });
 
   it('follows them', async () => {

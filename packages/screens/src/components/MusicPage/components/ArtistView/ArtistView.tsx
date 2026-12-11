@@ -137,7 +137,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
   const isFollowed = following ?? artist.isFavourite;
   const source = { kind: 'artist' as const, id: artist.id, name: artist.name };
   const mixed = mixTopSongs(popular, top.data?.songs ?? []);
-  const songs = isLibraryOnly ? popular : mixed.tracks;
+  const songs = mixed.tracks;
   const missing: TrackListMissingSong[] = isLibraryOnly
     ? []
     : mixed.missing.map(({ before, song }) => ({
@@ -264,7 +264,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
             <Skeleton className="h-14 w-full" />
             <Skeleton className="h-14 w-full" />
           </div>
-        ) : songs.length === 0 && missing.length === 0 ? (
+        ) : songs.length === 0 && mixed.missing.length === 0 ? (
           <NothingHere
             of={UserIcon}
             title={say('screens.musicPage.artistView.nothingOfTheirsYouCanHear')}

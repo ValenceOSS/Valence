@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useInfiniteQuery, useIsFetching, useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { Search as SearchIcon, Tag as TagIcon } from '@keyline-icons/react';
 import { Icon } from '@ValenceUI/Icon';
 import { Spinner } from '@ValenceUI/Spinner';
@@ -43,16 +43,19 @@ const PodcastsView = ({ chart = null }: PodcastsViewProps) => {
   const mine = useQuery(podcastQueries.mine());
   const top = useInfiniteQuery({ ...podcastQueries.top(genre), enabled: !isSearching });
   const endOfTop = useLoadsMoreNearTheEnd(
-    !isRows && top.hasNextPage,
+    !isRows && top.hasNextPage && !top.isFetchNextPageError,
     top.isFetchingNextPage,
     () => {
       void top.fetchNextPage();
     },
   );
-  const isReadingCharts = useIsFetching({ queryKey: [...podcastQueries.key, 'top'] }) > 0;
+  const lastShelf = useInfiniteQuery({
+    ...podcastQueries.top(PODCAST_GENRES[shelves - 1]?.id ?? null),
+    enabled: isRows && !isSearching,
+  });
   const endOfShelves = useLoadsMoreNearTheEnd(
-    shelves < PODCAST_GENRES.length,
-    isReadingCharts,
+    isRows && shelves < PODCAST_GENRES.length,
+    lastShelf.isPending,
     () => {
       setShelves((shown) => shown + SHELVES_AT_ONCE);
     },
@@ -183,6 +186,14 @@ const PodcastsView = ({ chart = null }: PodcastsViewProps) => {
               ))}
               {shelves < PODCAST_GENRES.length ? <div ref={endOfShelves} aria-hidden /> : null}
             </>
+          ) : top.isFetchNextPageError ? (
+            <CouldNotRead
+              said={say('common.theTopPodcastsCouldNotBeRead')}
+              isTryingAgain={top.isFetchingNextPage}
+              onTryAgain={() => {
+                void top.fetchNextPage();
+              }}
+            />
           ) : top.hasNextPage ? (
             <div ref={endOfTop} className="flex justify-center">
               <Spinner label={say('screens.podcasts.loadingMorePodcasts')} />

@@ -96,6 +96,7 @@ const FilterBar = ({
       <div aria-hidden inert className="pointer-events-none absolute inset-0 overflow-hidden">
         <div ref={whole} className="invisible flex w-max items-center gap-3">
           {filters}
+          <span />
           {drawMenus(menus)}
         </div>
       </div>

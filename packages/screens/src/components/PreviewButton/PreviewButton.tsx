@@ -66,7 +66,6 @@ const PreviewButton = ({ src, title, over }: PreviewButtonProps) => {
           ? say('screens.previewButton.stopThePreviewOf', { title })
           : say('screens.previewButton.playAPreviewOf', { title })
       }
-      isActive={preview.isPlaying}
       className={cn(
         'group/preview flex items-center justify-center transition-opacity duration-[var(--duration-base)] ease-[ease]',
         OVER[over],

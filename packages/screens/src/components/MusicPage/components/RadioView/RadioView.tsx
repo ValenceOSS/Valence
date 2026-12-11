@@ -48,6 +48,8 @@ const RadioView = () => {
   const mine = useQuery(radioQueries.mine());
   const browse = useQuery(radioQueries.browse());
   const played = useQuery(musicQueries.albums('played'));
+  const preferencesAsked = useQuery(musicQueries.preferences());
+  const isHomeKnown = !browse.isPending && !preferencesAsked.isPending;
   const countries = browse.data?.countries ?? [];
   const home =
     countries.find((one) => one.code.toUpperCase() === preferences?.homeCountry)?.code ?? EVERY;
@@ -65,11 +67,11 @@ const RadioView = () => {
   });
   const popular = useQuery({
     ...radioQueries.search({ order: 'clickcount', ...inCountry }),
-    enabled: !isSearching,
+    enabled: isHomeKnown && !isSearching,
   });
   const rising = useQuery({
     ...radioQueries.search({ order: 'trend', ...inCountry }),
-    enabled: !isSearching,
+    enabled: isHomeKnown && !isSearching,
   });
   const theirGenres = useMemo(() => {
     const counted = new Map<string, { name: string; times: number }>();
@@ -92,7 +94,7 @@ const RadioView = () => {
   }, [played.data]);
   const forThem = useQuery({
     ...radioQueries.search({ tag: theirGenres[0]?.tag ?? '', ...inCountry }),
-    enabled: !isSearching && theirGenres.length > 0,
+    enabled: isHomeKnown && !isSearching && theirGenres.length > 0,
   });
   const genres = [...RADIO_GENRES].sort((one, other) => one.label.localeCompare(other.label));
   const countryName =

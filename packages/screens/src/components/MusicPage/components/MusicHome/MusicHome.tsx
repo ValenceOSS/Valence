@@ -280,7 +280,7 @@ const MusicHome = () => {
       <PlaylistShelf
         heading={say('common.yourPlaylists')}
         playlists={mine}
-        action={<SeeAllButton what={'playlists'} view={{ kind: 'playlists' }} />}
+        action={<SeeAllButton what={say('common.playlists')} view={{ kind: 'playlists' }} />}
       />
     ),
   };

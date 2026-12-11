@@ -10,7 +10,7 @@ const RADIO_GENRES: readonly { tag: string; label: string }[] = [
   { tag: 'classic rock', label: say('screens.radio.genres.classicRock') },
   { tag: 'classical', label: say('screens.music.chartGenres.classical') },
   { tag: 'comedy', label: say('screens.radio.genres.comedy') },
-  { tag: 'country', label: say('screens.adminArea.settingsPanel.country') },
+  { tag: 'country', label: say('screens.music.chartGenres.countryMusic') },
   { tag: 'dance', label: say('screens.music.chartGenres.dance') },
   { tag: 'disco', label: say('screens.radio.genres.disco') },
   { tag: 'electronic', label: say('screens.music.chartGenres.electronic') },
