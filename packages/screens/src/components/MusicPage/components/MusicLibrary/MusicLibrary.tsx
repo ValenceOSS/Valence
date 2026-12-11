@@ -309,6 +309,7 @@ const MusicLibrary = () => {
         <ActionMenu
           label={say('common.create')}
           trigger={<Icon of={PlusIcon} size={16} />}
+          size="sm"
           align="end"
           groups={[
             {
