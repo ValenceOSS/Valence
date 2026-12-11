@@ -100,6 +100,16 @@ describe('describeArtistForRequest', () => {
     expect(web.json).toHaveBeenCalledTimes(4);
   });
 
+  it('asks only for the release groups put out officially, leaving out bootlegs', async () => {
+    const web = aWeb([aGroup(1)]);
+
+    await describeArtistForRequest(web, PINK_FLOYD);
+
+    expect(web.json).toHaveBeenCalledWith(
+      expect.stringMatching(/\/release-group\?artist=[^&]+&release-group-status=website-default&/u),
+    );
+  });
+
   it('knows nothing of an artist MusicBrainz does not know, or cannot be asked about', async () => {
     expect(await describeArtistForRequest(aWeb([], { error: 'Not Found' }), PINK_FLOYD)).toBeNull();
   });
