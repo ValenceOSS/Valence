@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   albumArtworkUrl,
   artistImageUrl,
+  artistBannerUrl,
   fetchAlbums,
   fetchArtistStory,
   fetchArtists,
@@ -58,6 +59,17 @@ describe('fetchMusic', () => {
     await fetchArtists(true);
 
     expect(fetchMock).toHaveBeenCalledWith('/api/music/artists?favourites=true', expect.anything());
+  });
+
+  it('asks for the artists whose music was added latest first where told to', async () => {
+    answerWith({ artists: [] });
+
+    await fetchArtists(false, 100, 0, 'recent');
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/music/artists?order=recent&limit=100&offset=0',
+      expect.anything(),
+    );
   });
 
   it('asks nothing for no tracks', async () => {
@@ -147,6 +159,7 @@ describe('fetchMusic', () => {
     expect(albumArtworkUrl('a')).toBe('/api/music/albums/a/artwork');
     expect(albumArtworkUrl('a', 'small')).toBe('/api/music/albums/a/artwork?size=small');
     expect(artistImageUrl('b')).toBe('/api/music/artists/b/image');
+    expect(artistBannerUrl('b')).toBe('/api/music/artists/b/banner');
   });
 
   it('asks nothing for picks to go with no songs', async () => {

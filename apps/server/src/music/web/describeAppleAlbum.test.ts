@@ -19,28 +19,6 @@ const ALBUM = {
       },
     ],
   },
-  'entity=song': {
-    results: [
-      { wrapperType: 'collection', collectionId: 1752214909 },
-      {
-        wrapperType: 'track',
-        kind: 'song',
-        discNumber: 1,
-        trackNumber: 2,
-        trackName: 'Espresso',
-        trackTimeMillis: 175_459,
-      },
-      {
-        wrapperType: 'track',
-        kind: 'song',
-        discNumber: 1,
-        trackNumber: 1,
-        trackName: 'Taste',
-        trackTimeMillis: 157_280,
-      },
-      { wrapperType: 'track', kind: 'music-video', trackNumber: 3, trackName: 'Espresso (Video)' },
-    ],
-  },
 };
 
 const PAGE = `<script id="serialized-server-data">${JSON.stringify({
@@ -48,36 +26,73 @@ const PAGE = `<script id="serialized-server-data">${JSON.stringify({
 })}</script>`;
 
 describe('describeAppleAlbum', () => {
-  it('says what Apple Music knows of an album: its notes, genre, label and songs in order', async () => {
+  it('says what Apple Music’s editors wrote about an album', async () => {
     const web = aWebThatAnswers(ALBUM, { 'music.apple.com/us/album/short-n-sweet': PAGE });
 
     expect(
       await describeAppleAlbum(web, { title: 'Short n’ Sweet', artistName: 'Sabrina Carpenter' }),
     ).toEqual({
       notes: 'Some people kill their nemeses with kindness.',
-      genre: 'Pop',
-      label: 'Island Records, a division of UMG Recordings, Inc.',
-      tracks: [
-        { disc: 1, number: 1, title: 'Taste', seconds: 157 },
-        { disc: 1, number: 2, title: 'Espresso', seconds: 175 },
-      ],
     });
     expect(web.text).toHaveBeenCalledWith(
       'https://music.apple.com/us/album/short-n-sweet/1752214909',
     );
   });
 
-  it('keeps the songs and the rest where the page has no notes', async () => {
+  it('says there are no notes where the page has none', async () => {
     const web = aWebThatAnswers(ALBUM);
 
     expect(
       await describeAppleAlbum(web, { title: 'Short n’ Sweet', artistName: 'Sabrina Carpenter' }),
-    ).toMatchObject({ notes: null, genre: 'Pop' });
+    ).toEqual({ notes: null });
   });
 
   it('says nothing of an album Apple Music does not have', async () => {
     expect(
       await describeAppleAlbum(aWebThatAnswers({}), { title: 'Nope', artistName: 'Nobody' }),
     ).toBeNull();
+  });
+});
+
+describe('describeAppleAlbum by barcode', () => {
+  it('finds the album by its barcodes', async () => {
+    const web = aWebThatAnswers(
+      {
+        'upc=4050538279': {
+          results: [
+            {
+              wrapperType: 'collection',
+              collectionId: 11,
+              collectionName: 'Short n’ Sweet',
+              primaryGenreName: 'Pop',
+              copyright: '℗ 2024 Island Records',
+              trackCount: 12,
+            },
+          ],
+        },
+      },
+      {},
+    );
+
+    expect(
+      await describeAppleAlbum(web, {
+        title: 'Short n’ Sweet',
+        artistName: 'Sabrina Carpenter',
+        barcodes: ['4050538279'],
+      }),
+    ).toEqual({ notes: null });
+    expect(web.json).toHaveBeenCalledTimes(1);
+  });
+
+  it('finds the album by its name where no edition was found by barcode', async () => {
+    const web = aWebThatAnswers(ALBUM, { 'music.apple.com/us/album/short-n-sweet': PAGE });
+
+    expect(
+      await describeAppleAlbum(web, {
+        title: 'Short n’ Sweet',
+        artistName: 'Sabrina Carpenter',
+        barcodes: ['4050538279'],
+      }),
+    ).toEqual({ notes: 'Some people kill their nemeses with kindness.' });
   });
 });

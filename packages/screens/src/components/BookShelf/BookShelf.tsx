@@ -103,6 +103,7 @@ const BookShelf = ({ onOpen, onAddLibrary, libraryId = null, keeps = 'read' }: B
           key={library.id}
           libraryId={library.id}
           title={library.name}
+          {...(shelves.length > 1 ? { heading: library.name } : {})}
           keeps={keeps}
           onOpen={onOpen}
         />

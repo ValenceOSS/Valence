@@ -23,6 +23,8 @@ const PlaylistSummarySchema = z.object({
   durationSeconds: z.number().nonnegative(),
   artworkAlbumIds: z.array(z.string().uuid()).max(4),
   hasOwnArtwork: z.boolean(),
+  catalogueUrl: z.string().url().nullable().default(null),
+  isPreview: z.boolean().default(false),
   isSmart: z.boolean().default(false),
   rules: SongRulesSchema.nullable().default(null),
   updatedAt: z.string(),
@@ -46,6 +48,9 @@ const PlaylistMissingSongSchema = z.object({
 
 const PlaylistMissingEntrySchema = PlaylistMissingSongSchema.extend({
   coverUrl: z.string().nullable(),
+  albumType: z.enum(['single', 'ep']).nullable().optional(),
+  previewUrl: z.string().nullable().optional(),
+  seconds: z.number().nonnegative().nullable().optional(),
 });
 
 const PlaylistEntrySchema = z.object({

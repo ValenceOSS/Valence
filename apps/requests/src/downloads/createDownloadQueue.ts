@@ -12,7 +12,7 @@ import { sortTorrentFiles } from '@ValenceRequests/downloads/sortTorrentFiles';
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
 import { waitThenRun } from '@ValenceRequests/timing/waitThenRun';
 import { hasSeededEnough } from '@ValenceRequests/downloads/hasSeededEnough';
-import { seedingRuleFor } from '@ValenceRequests/downloads/seedingRuleFor';
+import { removesByDefault, seedingRuleFor } from '@ValenceRequests/downloads/seedingRuleFor';
 import type { NotSent } from '@ValenceRequests/downloads/NotSent';
 import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
 import type {
@@ -57,7 +57,7 @@ type CreateDownloadQueueOptions = {
 
 type SeedingIndexer = Pick<
   Indexer,
-  'id' | 'privacy' | 'removesWhenDone' | 'seedSeconds' | 'seedRatio'
+  'id' | 'name' | 'privacy' | 'removesWhenDone' | 'seedSeconds' | 'seedRatio'
 >;
 
 type Live = Pick<
@@ -108,6 +108,31 @@ const NOTHING_LIVE: Omit<Live, 'progress' | 'doneBytes'> = {
 };
 
 /**
+ * Whether a download is Valence's to clear up once it is done, as the indexer it came from is set
+ * now, so changing an indexer changes what becomes of what it already sent. A download that does
+ * not say which indexer it came from is matched by name, where only one indexer has that name, and
+ * one whose indexer cannot be found keeps what was decided when it was sent.
+ *
+ * @param record - The download.
+ * @param indexers - The indexers there are.
+ * @returns Whether to clear it up.
+ */
+const removesNow = (
+  record: Pick<SentDownloadRecord, 'indexerId' | 'indexerName' | 'removesWhenDone'>,
+  indexers: readonly SeedingIndexer[],
+): boolean => {
+  const { indexerId = null } = record;
+  const [indexer, another] =
+    indexerId === null
+      ? indexers.filter((one) => one.name === record.indexerName)
+      : indexers.filter((one) => one.id === indexerId);
+
+  return indexer === undefined || another !== undefined
+    ? record.removesWhenDone
+    : (indexer.removesWhenDone ?? removesByDefault(indexer));
+};
+
+/**
  * The queue of everything Valence has handed to a download client: sending a release to the right
  * client, under the client's category for the kind of library it is for, following each download as
  * its client reports it, and pausing, resuming or removing it.
@@ -124,9 +149,9 @@ const NOTHING_LIVE: Omit<Live, 'progress' | 'doneBytes'> = {
  * took it out, it will not finish now — once it has had a minute to appear, since a client can take
  * a moment to list something it has just been given.
  *
- * A torrent from an indexer Valence is allowed to clear up is removed, with its files, once it has
- * been filed into the library, or nothing needs it any more, and it has given back whatever its
- * tracker asked for. See
+ * A torrent from an indexer Valence is allowed to clear up, as the indexer is set now, is removed,
+ * with its files, once it has been filed into the library, or nothing needs it any more, and it has
+ * given back whatever its tracker asked for. See
  * [`seedingRuleFor`] for whose rule wins, and [`hasSeededEnough`] for when it is met. A download
  * from a plugin's client seeds nothing here, so it is cleared away, at the service and its copy
  * here, as soon as it has been filed or nothing needs it.
@@ -432,6 +457,7 @@ const createDownloadQueue = ({
     item: ClientItem | null,
     adapter: DownloadClientAdapter,
     client: Pick<DownloadClientRecord, 'name' | 'kind'>,
+    seeders: () => Promise<SeedingIndexer[]>,
   ): Promise<boolean> => {
     const clientName = client.name;
 
@@ -447,9 +473,9 @@ const createDownloadQueue = ({
 
     if (
       !isCopy &&
-      (!record.removesWhenDone ||
-        record.wasPaused ||
-        !hasSeededEnough({ ...item, sizeBytes: item.sizeBytes ?? record.sizeBytes }, record))
+      (record.wasPaused ||
+        !hasSeededEnough({ ...item, sizeBytes: item.sizeBytes ?? record.sizeBytes }, record) ||
+        !removesNow(record, await seeders()))
     ) {
       return false;
     }
@@ -480,6 +506,8 @@ const createDownloadQueue = ({
 
   const round = async (): Promise<void> => {
     const [kept, sent] = await Promise.all([clients.records(), downloads.list()]);
+    let listed: Promise<SeedingIndexer[]> | null = null;
+    const seeders = () => (listed ??= indexers.records().catch(() => []));
 
     await Promise.all(
       kept
@@ -505,7 +533,7 @@ const createDownloadQueue = ({
             for (const record of sent.filter((one) => one.clientId === client.id)) {
               const item = byId.get(record.remoteId.toLowerCase()) ?? null;
 
-              if (await clearUp(record, item, adapter, client)) {
+              if (await clearUp(record, item, adapter, client, seeders)) {
                 continue;
               }
 
@@ -699,6 +727,7 @@ const createDownloadQueue = ({
           filingAttempts: 0,
           filesChecked: false,
           wasPaused: false,
+          indexerId: read.indexerId,
           ...seedingRuleFor(
             (await indexers.records()).find((one) => one.id === read.indexerId) ?? null,
             read,

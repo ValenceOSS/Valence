@@ -59,6 +59,12 @@ describe('ScrollFade', () => {
     expect(screen.getByText('Short').parentElement).not.toHaveAttribute('tabindex');
   });
 
+  it('is marked as whatever it is told to be', () => {
+    render(<ScrollFade slot="dialog-scroller">Inside</ScrollFade>);
+
+    expect(screen.getByText('Inside').closest('[data-slot="dialog-scroller"]')).not.toBeNull();
+  });
+
   it('is a region named for what it holds, where it is given a name', () => {
     render(
       <ScrollFade label="What has arrived">

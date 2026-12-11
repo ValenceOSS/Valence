@@ -17,6 +17,8 @@ const aStation = (key: string, name: string): RadioStation => ({
   name,
   streamUrl: `https://example.test/${key}`,
   logoUrl: null,
+  defaultLogoUrl: null,
+  iconScope: null,
   country: null,
   tags: ['jazz'],
   codec: null,

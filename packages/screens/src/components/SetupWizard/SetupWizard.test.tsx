@@ -37,6 +37,7 @@ const LIBRARY: Library = {
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 };
 
 const completeSetup = vi.hoisted(() =>

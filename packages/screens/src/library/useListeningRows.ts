@@ -26,7 +26,7 @@ const useListeningRows = (): ListeningRow[] => {
   const mixes = useQuery({ ...musicQueries.mixes(), enabled: hasMusic });
 
   useFreshMixes();
-  const played = useQuery({ ...musicQueries.albums('played'), enabled: hasMusic });
+  const played = useQuery({ ...musicQueries.recentlyPlayed(), enabled: hasMusic });
   const recent = useQuery({ ...musicQueries.albums('recent'), enabled: hasMusic });
 
   return useMemo(

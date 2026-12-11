@@ -1,4 +1,3 @@
-import { MUSIC_QUALITIES } from '@ValenceContracts/schemas/ParsedRelease';
 import { VIDEO_QUALITY_IDS } from '@ValenceContracts/schemas/QualityProfile';
 import type { Resolution } from '@ValenceContracts/schemas/ParsedRelease';
 import type { QualityProfileDraft, VideoQualityId } from '@ValenceContracts/schemas/QualityProfile';
@@ -34,12 +33,6 @@ const STARTER_PROFILES: readonly QualityProfileDraft[] = [
     kind: 'music',
     musicQualities: ['flac24', 'flac', 'alac'],
     isFallback: true,
-  },
-  { name: 'MP3 320', kind: 'music', musicQualities: ['mp3-320', 'mp3-v0', 'aac'] },
-  {
-    name: say('requests.profiles.starterProfiles.anyMusic'),
-    kind: 'music',
-    musicQualities: [...MUSIC_QUALITIES],
   },
 ];
 

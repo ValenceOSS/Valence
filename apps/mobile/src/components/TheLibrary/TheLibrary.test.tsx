@@ -60,6 +60,7 @@ const aLibrary = (id: string, name: string): Library => ({
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 });
 
 const aTitle = (title: string): MediaSummary => ({

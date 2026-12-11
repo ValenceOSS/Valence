@@ -61,7 +61,7 @@ const tracksFor = async (view: MusicView, name: string): Promise<Playable | null
 
     return {
       tracks: read.tracks,
-      source: { kind: 'tracks', id: view.id, name },
+      source: { kind: 'tracks', id: view.id, name, isMix: true },
       isOrdered: false,
     };
   }

@@ -1,10 +1,14 @@
 import { sourceOfMix } from '@ValenceScreens/music/sourceOfMix';
+import { SpacedTime } from '@ValenceUI/SpacedTime';
 import { useEffect, useRef, useState } from 'react';
-import { Plus as PlusIcon } from '@keyline-icons/react';
+import { Download as DownloadIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { PLAY_ON_ARTWORK } from '@ValenceScreens/music/PLAY_ON_ARTWORK';
+import { useMixFaces } from '@ValenceScreens/music/useMixFaces';
 import { MixAlbumsDialog } from './components/MixAlbumsDialog/MixAlbumsDialog';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
+import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
 import type { MixAlbum } from './components/MixAlbumsDialog/MixAlbumsDialog.types';
 import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
 import { useQuery } from '@tanstack/react-query';
@@ -21,6 +25,7 @@ import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader'
 import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
 import { MissingSongDialog } from '@ValenceScreens/components/MissingSongDialog/MissingSongDialog';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
+import { useSuggestionBlocks } from '@ValenceClient/music/useSuggestionBlocks';
 import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
 import type { TrackListMissingSong } from '@ValenceScreens/components/TrackList/TrackList.types';
 import type { MixViewProps } from './MixView.types';
@@ -41,13 +46,18 @@ import { sayCount } from '@ValenceI18n/sayCount';
  */
 const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
   const asked = useQuery(musicQueries.mix(mixId));
+
+  useStopsPreviewsOnLeaving();
+  const openByName = useOpenByName();
   const { player } = useMusicPlayer();
   const mix = asked.data;
   const tracks = mix?.tracks ?? [];
   const covers = mix?.coverAlbumIds ?? [];
   const mayRequestMusic = useMayRequestMusic();
+  const stationFaces = useMixFaces(mix?.faces ?? []);
   const [askingAbout, setAskingAbout] = useState<PlaylistMissingSong | null>(null);
   const [isChoosingAlbum, setIsChoosingAlbum] = useState(false);
+  const blocks = useSuggestionBlocks();
   const missing: TrackListMissingSong[] = (mix?.suggested ?? []).map((song, at) => ({
     key: `${song.artist}-${song.title}-${at.toString()}`,
     before: song.before,
@@ -55,6 +65,21 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
     artist: song.artist,
     album: song.album,
     coverUrl: song.coverUrl,
+    previewUrl: song.previewUrl ?? null,
+    seconds: song.seconds ?? null,
+    onArtist: () => {
+      openByName({ kind: 'artist', artist: song.artist });
+    },
+    ...(song.album === null
+      ? {}
+      : {
+          onAlbum: () => {
+            openByName({ kind: 'album', album: song.album ?? '', artist: song.artist });
+          },
+        }),
+    onBlock: () => {
+      void blocks.blockArtist(song.artist);
+    },
     ...(mayRequestMusic
       ? {
           onChoose: () => {
@@ -69,29 +94,37 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
       : {}),
   }));
   const albums: MixAlbum[] = [
-    ...new Map(
-      (mix?.suggested ?? []).flatMap((song) =>
-        song.album === null
-          ? []
-          : [
-              [
-                `${song.artist}\n${song.album}`,
-                {
-                  key: `${song.artist}\n${song.album}`,
-                  album: song.album,
+    ...(mix?.suggested ?? [])
+      .reduce((byAlbum, song) => {
+        if (song.album === null) {
+          return byAlbum;
+        }
+
+        const key = `${song.artist}\n${song.album}`;
+        const was = byAlbum.get(key);
+
+        byAlbum.set(
+          key,
+          was === undefined
+            ? {
+                key,
+                album: song.album,
+                artist: song.artist,
+                coverUrl: song.coverUrl,
+                songCount: 1,
+                song: {
+                  title: song.title,
                   artist: song.artist,
-                  coverUrl: song.coverUrl,
-                  song: {
-                    title: song.title,
-                    artist: song.artist,
-                    album: song.album,
-                    releaseId: null,
-                  },
+                  album: song.album,
+                  releaseId: null,
                 },
-              ] as const,
-            ],
-      ),
-    ).values(),
+              }
+            : { ...was, songCount: was.songCount + 1 },
+        );
+
+        return byAlbum;
+      }, new Map<string, MixAlbum>())
+      .values(),
   ];
   const isOnlyAsked = tracks.length === 0 && albums.length > 0 && mayRequestMusic;
   const mayAskForMissing = albums.length > 0 && mayRequestMusic;
@@ -114,6 +147,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
     }
   });
   const title = mix?.title ?? '';
+  const isStation = mix?.kind === 'station' || mix?.kind === 'radio';
   const source = sourceOfMix({ id: mixId, kind: mix?.kind ?? 'daily', title });
   const total = tracks.reduce((sum, track) => sum + track.durationSeconds, 0);
 
@@ -140,6 +174,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
         eyebrow={say('common.mixByValence')}
         title={title}
         backdrop={heading}
+        faces={isStation ? stationFaces.map((face) => ({ src: face.src, label: face.name })) : []}
         artwork={
           mix === undefined ? undefined : (
             <MixArtwork mix={mix} number={Number(mixId.replace('daily-', '')) || 1} />
@@ -148,7 +183,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
         details={
           <span>
             {mix?.detail} · {sayCount('common.count.songs', tracks.length)} ·{' '}
-            {formatDuration(total)}
+            <SpacedTime time={formatDuration(total)} />
             {missing.length === 0
               ? null
               : ` · ${sayCount('common.count.songsNotInYourLibrary', missing.length)}`}
@@ -163,8 +198,8 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
               className={PLAY_ON_ARTWORK}
               onClick={askForMissing}
             >
-              <Icon of={PlusIcon} size={20} />
               {say('common.request')}
+              <Icon of={DownloadIcon} size={20} />
             </Button>
           ) : (
             <>
@@ -182,7 +217,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
                   label={say('screens.musicPage.mixView.requestTheMissingSongs')}
                   onClick={askForMissing}
                 >
-                  <Icon of={PlusIcon} size={22} />
+                  <Icon of={DownloadIcon} size={22} />
                 </Button>
               ) : null}
             </>
@@ -190,7 +225,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
         }
       />
 
-      <div className={`pb-10 ${MUSIC_LANES.tracks}`}>
+      <div className={`pb-3 ${MUSIC_LANES.tracks}`}>
         {asked.isPending ? (
           <Skeleton label={say('common.madeForYou')} className="h-40 w-full" />
         ) : (
@@ -212,10 +247,6 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
         isOpen={isChoosingAlbum}
         onClose={() => {
           setIsChoosingAlbum(false);
-        }}
-        onChoose={(song) => {
-          setIsChoosingAlbum(false);
-          setAskingAbout(song);
         }}
       />
 

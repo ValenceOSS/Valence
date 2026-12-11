@@ -5,6 +5,7 @@ const ImportPlaylistSchema = z.object({
   name: z.string().trim().min(1).max(100).optional(),
   source: PlaylistImportSourceSchema,
   keepsSynced: z.boolean().optional(),
+  isPreview: z.boolean().optional(),
 });
 
 const PlaylistImportResultSchema = z.object({

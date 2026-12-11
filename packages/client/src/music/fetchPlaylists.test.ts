@@ -4,10 +4,12 @@ import {
   createPlaylist,
   dropFromPlaylist,
   dropPlaylistArtwork,
+  linkPlaylistEntry,
   moveInPlaylist,
   playlistArtworkUrl,
   removePlaylist,
   savePlaylistArtwork,
+  unlinkPlaylistEntry,
   updatePlaylist,
 } from './fetchPlaylists';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
@@ -34,6 +36,8 @@ const SUMMARY = {
   durationSeconds: 0,
   artworkAlbumIds: [],
   hasOwnArtwork: false,
+  catalogueUrl: null,
+  isPreview: false,
   isSmart: false,
   rules: null,
   updatedAt: '2026-09-18T00:00:00.000Z',
@@ -155,6 +159,25 @@ describe('fetchPlaylists', () => {
     await expect(dropPlaylistArtwork(SUMMARY.id)).resolves.toBe(true);
     expect(fetchMock).toHaveBeenCalledWith(
       `/api/playlists/${SUMMARY.id}/artwork`,
+      expect.objectContaining({ method: 'DELETE' }),
+    );
+  });
+
+  it('links a missing entry to a track, and unlinks it again', async () => {
+    const fetchMock = vi.fn(() => Promise.resolve(new Response('{}', { status: 200 })));
+
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(linkPlaylistEntry('list', 'entry', 'track')).resolves.toBe(true);
+    await expect(unlinkPlaylistEntry('list', 'entry')).resolves.toBe(true);
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      1,
+      '/api/playlists/list/entries/entry/link',
+      expect.objectContaining({ method: 'PUT', body: '{"trackId":"track"}' }),
+    );
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      2,
+      '/api/playlists/list/entries/entry/link',
       expect.objectContaining({ method: 'DELETE' }),
     );
   });

@@ -40,6 +40,7 @@ const anIndexer = (overrides: Partial<IndexerRecord> = {}): IndexerRecord => ({
   categories: [],
   requestsPerMinute: null,
   timeoutSeconds: 30,
+  privacy: null,
   removesWhenDone: null,
   seedSeconds: null,
   seedRatio: null,
@@ -820,6 +821,17 @@ search:
       ]);
 
       expect((await service.list()).map((one) => one.privacy)).toEqual([null, null]);
+    });
+
+    it('shows the privacy an indexer keeps, such as one Prowlarr gave it, where it has no definition', async () => {
+      const { service } = withDefinitions([
+        kept({ privacy: 'private' }),
+        anIndexer({ id: SECOND, name: 'Torznab', privacy: 'public' }),
+      ]);
+
+      expect(
+        Object.fromEntries((await service.list()).map((one) => [one.name, one.privacy])),
+      ).toEqual({ Jackett: 'semi-private', Torznab: 'public' });
     });
 
     it('keeps a secret left blank, replaces one given, and forgets the session', async () => {

@@ -58,6 +58,7 @@ const kept = (overrides: Partial<IndexerRecord>): IndexerRecord => ({
   categories: [],
   requestsPerMinute: null,
   timeoutSeconds: 30,
+  privacy: null,
   removesWhenDone: null,
   seedSeconds: null,
   seedRatio: null,
@@ -179,6 +180,26 @@ describe('createProwlarrSync', () => {
         sourceIndexerId: 2,
       },
     ]);
+  });
+
+  it('keeps each indexer public, semi-private or private as Prowlarr says, and changes it as Prowlarr does', async () => {
+    const { store, sync } = aSync(
+      [
+        listed({ privacy: 'public' }),
+        listed({ id: 2, name: 'SemiTracker', privacy: 'semiPrivate' }),
+        listed({ id: 3, name: 'GeneralTracker', privacy: 'private' }),
+        listed({ id: 4, name: 'OldProwlarr' }),
+        listed({ id: 5, name: 'NewKind', privacy: 'invitationOnly' }),
+      ],
+      [kept({ sourceAppId: PROWLARR.id, sourceIndexerId: 3, name: 'GeneralTracker' })],
+    );
+
+    expect((await sync.sync(PROWLARR)).updated).toBe(1);
+    expect(
+      (await store.list())
+        .toSorted((left, right) => (left.sourceIndexerId ?? 0) - (right.sourceIndexerId ?? 0))
+        .map((record) => record.privacy),
+    ).toEqual(['public', 'semi-private', 'private', null, null]);
   });
 
   it('keeps step with Prowlarr, and never touches an indexer made by hand', async () => {

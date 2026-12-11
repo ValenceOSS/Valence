@@ -151,6 +151,54 @@ describe('ArtistView', () => {
     expect(fake.player.play).toHaveBeenCalledWith(POPULAR, 0, expect.anything());
   });
 
+  it('mixes in their most played songs on Apple Music, which can be left out', async () => {
+    requests = answerMusicRequests({
+      [`/api/music/artists/${ARTIST_ID}`]: {
+        artist: ARTIST,
+        albums: [ALBUM],
+        appearsOn: [],
+        popular: POPULAR,
+      },
+      '/api/music/catalogue/top-songs': {
+        songs: [
+          {
+            title: 'Caramel',
+            album: 'Even In Arcadia',
+            seconds: 300,
+            previewUrl: null,
+            coverUrl: null,
+            track: null,
+          },
+          {
+            title: aTrack(2).title,
+            album: null,
+            seconds: null,
+            previewUrl: null,
+            coverUrl: null,
+            track: aTrack(2),
+          },
+        ],
+      },
+    });
+    vi.stubGlobal('fetch', requests);
+    renderInAnAddress(<ArtistView artistId={ARTIST_ID} />);
+
+    expect(await screen.findByText('Caramel')).toBeInTheDocument();
+    expect(requests).toHaveBeenCalledWith(
+      '/api/music/catalogue/top-songs?artist=Sleep+Token',
+      expect.anything(),
+    );
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Play' }));
+
+    expect(fake.player.play).toHaveBeenCalledWith([aTrack(2), aTrack(1)], 0, expect.anything());
+
+    await userEvent.click(screen.getByRole('switch', { name: 'Only songs in your library' }));
+
+    expect(screen.queryByText('Caramel')).not.toBeInTheDocument();
+    expect(screen.getByText(aTrack(2).title)).toBeInTheDocument();
+  });
+
   it('follows them', async () => {
     renderInAnAddress(<ArtistView artistId={ARTIST_ID} />);
 
@@ -163,6 +211,37 @@ describe('ArtistView', () => {
         expect.objectContaining({ method: 'PUT' }),
       );
     });
+  });
+
+  it('shows everything a guest artist put out, where none of the albums held is their own', async () => {
+    requests = answerMusicRequests({
+      [`/api/music/artists/${ARTIST_ID}`]: {
+        artist: { ...ARTIST, albumCount: 0 },
+        albums: [],
+        appearsOn: [ALBUM],
+        popular: POPULAR,
+      },
+      [`/api/music/artists/${ARTIST_ID}/discography`]: {
+        musicBrainzId: '00000000-0000-4000-8000-0000000000aa',
+        releases: [
+          {
+            id: '00000000-0000-4000-8000-0000000000bb',
+            title: 'Sundowning',
+            type: 'album',
+            year: 2019,
+            coverUrl: null,
+            albumId: null,
+          },
+        ],
+      },
+    });
+    vi.stubGlobal('fetch', requests);
+
+    renderInAnAddress(<ArtistView artistId={ARTIST_ID} />);
+
+    expect(await screen.findByRole('button', { name: /^Sundowning/ })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Full discography' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Library only' })).not.toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

@@ -59,8 +59,12 @@ describe('readAppleCharts', () => {
         },
       ],
       artists: [
-        { id: 'apple-artist:Drake', name: 'Drake', pictureUrl: artistPictureUrl('Drake') },
-        { id: 'apple-artistid:11', name: long, pictureUrl: artistPictureUrl(long) },
+        {
+          id: 'apple-artist:Drake',
+          name: 'Drake',
+          pictureUrl: artistPictureUrl('Drake', null, '10'),
+        },
+        { id: 'apple-artistid:11', name: long, pictureUrl: artistPictureUrl(long, null, '11') },
       ],
     });
   });

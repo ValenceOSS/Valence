@@ -1,3 +1,4 @@
+import { BackHandler } from 'react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, userEvent } from '@testing-library/react-native';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -9,6 +10,8 @@ import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import type { MusicAlbum, MusicArtist } from '@ValenceContracts/schemas/Music';
 import type { MusicMixSummary } from '@ValenceContracts/schemas/MusicMix';
 import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
+import type { PlaylistFolders } from '@ValenceContracts/schemas/PlaylistFolder';
+import type { MusicItem } from '@ValenceTv/music/MusicItem';
 
 const anId = (n: number) => `00000000-0000-4000-8000-${n.toString().padStart(12, '0')}`;
 
@@ -37,6 +40,8 @@ const aPlaylist = (n: number, change: Partial<PlaylistSummary> = {}): PlaylistSu
   durationSeconds: 200,
   artworkAlbumIds: [],
   hasOwnArtwork: false,
+  catalogueUrl: null,
+  isPreview: false,
   isSmart: false,
   rules: null,
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -61,6 +66,7 @@ type Seed = {
   playlists?: PlaylistSummary[];
   mixes?: MusicMixSummary[];
   compilations?: MusicAlbum[];
+  folders?: PlaylistFolders;
   name?: string;
 };
 
@@ -68,7 +74,7 @@ const draw = async (seed: Seed = {}) => {
   const cache = new QueryClient({
     defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } },
   });
-  const onOpen = jest.fn();
+  const onOpen = jest.fn<undefined, [MusicItem]>();
   const onFeature = jest.fn();
 
   if (seed.albums !== null) {
@@ -80,6 +86,10 @@ const draw = async (seed: Seed = {}) => {
 
   cache.setQueryData(musicQueries.artists().queryKey, seed.artists ?? [anArtist(1)]);
   cache.setQueryData(musicQueries.playlists().queryKey, seed.playlists ?? [aPlaylist(1)]);
+  cache.setQueryData(
+    musicQueries.playlistFolders().queryKey,
+    seed.folders ?? { folders: [], filed: [] },
+  );
   cache.setQueryData(musicQueries.albums('played').queryKey, seed.played ?? []);
   cache.setQueryData(musicQueries.mixes().queryKey, seed.mixes ?? []);
   cache.setQueryData(musicQueries.albums('recent', true).queryKey, seed.compilations ?? []);
@@ -179,6 +189,63 @@ describe('Music', () => {
     expect(drawn.queryByRole('button', { name: 'Album 6' })).toBeNull();
   });
 
+  it('shows folders among the playlists, opening one where it stands with a way back', async () => {
+    const folder = { id: anId(900), parentId: null, name: 'Moving' };
+    const { drawn, onOpen } = await draw({
+      playlists: [aPlaylist(1), aPlaylist(2)],
+      folders: { folders: [folder], filed: [{ playlistId: anId(301), folderId: folder.id }] },
+    });
+
+    await userEvent.press(drawn.getAllByText('Playlists')[0] ?? drawn.getByText('Playlists'));
+
+    expect(await drawn.findByText('Moving')).toBeTruthy();
+    expect(drawn.queryByText('Playlist 1')).toBeNull();
+
+    await userEvent.press(drawn.getByText('Moving'));
+
+    const chosen = onOpen.mock.calls.at(-1)?.[0];
+
+    await act(() => {
+      chosen?.act?.();
+    });
+
+    expect(await drawn.findByText('Playlist 1')).toBeTruthy();
+    expect(drawn.queryByText('Playlist 2')).toBeNull();
+  });
+
+  it('goes back up out of a folder with the remote’s back button', async () => {
+    const pressed: { back: Parameters<typeof BackHandler.addEventListener>[1] | null } = {
+      back: null,
+    };
+
+    jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_type, handler) => {
+      pressed.back = handler;
+
+      return { remove: jest.fn() };
+    });
+
+    const folder = { id: anId(900), parentId: null, name: 'Moving' };
+    const { drawn, onOpen } = await draw({
+      playlists: [aPlaylist(1), aPlaylist(2)],
+      folders: { folders: [folder], filed: [{ playlistId: anId(301), folderId: folder.id }] },
+    });
+
+    await userEvent.press(drawn.getAllByText('Playlists')[0] ?? drawn.getByText('Playlists'));
+    await userEvent.press(await drawn.findByText('Moving'));
+    await act(() => {
+      onOpen.mock.calls.at(-1)?.[0]?.act?.();
+    });
+
+    expect(await drawn.findByText('Playlist 1')).toBeTruthy();
+
+    await act(() => {
+      expect(pressed.back?.({ type: 'hardwareBackPress', timeStamp: 0 })).toBe(true);
+    });
+
+    expect(await drawn.findByText('Playlist 2')).toBeTruthy();
+    jest.restoreAllMocks();
+  });
+
   it('opens what is chosen', async () => {
     const { drawn, onOpen } = await draw();
 
@@ -236,7 +303,7 @@ describe('Music', () => {
 
     expect(drawn.getByText('Made for Marques')).toBeTruthy();
     expect(drawn.getByText('Recommended stations')).toBeTruthy();
-    expect(drawn.getByText('Your top mixes')).toBeTruthy();
+    expect(drawn.getByText('Top mixes from your library')).toBeTruthy();
 
     await userEvent.press(
       drawn.getByRole('button', { name: 'Sleep Token Radio, Sleep Token and more' }),

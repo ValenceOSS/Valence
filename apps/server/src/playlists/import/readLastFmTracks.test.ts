@@ -18,14 +18,16 @@ describe('readLastFmTracks', () => {
     expect(web.json.mock.calls[0]?.[0]).toContain('api_key=key');
   });
 
-  it('reads the songs somebody played most', async () => {
+  it('reads the songs somebody played most, with their lengths', async () => {
     const web = aWebThatAnswers({
-      'user.gettoptracks': { toptracks: { track: [{ name: 'Top', artist: { name: 'B' } }] } },
+      'user.gettoptracks': {
+        toptracks: { track: [{ name: 'Top', artist: { name: 'B' }, duration: '268' }] },
+      },
     });
 
     await expect(readLastFmTracks(web, 'key', 'someone', 'top')).resolves.toEqual({
       name: null,
-      songs: [{ title: 'Top', artist: 'B', album: null }],
+      songs: [{ title: 'Top', artist: 'B', album: null, seconds: 268 }],
       skipped: 0,
     });
   });

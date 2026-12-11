@@ -26,15 +26,19 @@ import { artworkAddresses } from '@ValenceClient/library/artworkAddresses';
  * @param schema - The shape the answer must be in.
  * @param headers - Anything the request has to carry beyond asking for json, such as which face is
  *   watching, where what comes back depends on it.
+ * @param signal - What stops the request once nobody wants the answer, such as somebody leaving
+ *   the page that asked.
  * @returns The answer, parsed.
  */
 const readFromServer = async <Value>(
   path: string,
   schema: { parse: (body: JsonValue) => Value },
   headers: Record<string, string> = {},
+  signal: AbortSignal | null = null,
 ): Promise<Value> => {
   const response = await fetch(path, {
     headers: { accept: 'application/json', ...headers },
+    ...(signal === null ? {} : { signal }),
   });
 
   if (!response.ok) {

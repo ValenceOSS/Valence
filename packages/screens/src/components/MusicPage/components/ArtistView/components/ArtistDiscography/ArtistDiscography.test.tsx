@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -6,6 +6,14 @@ import { ArtistDiscography } from './ArtistDiscography';
 import type { DiscographyRelease } from '@ValenceContracts/schemas/ArtistDiscography';
 
 vi.mock('@ValenceClient/requests/useMayRequestMusic', () => ({ useMayRequestMusic: () => true }));
+
+const fetchAskable = vi.fn((_signal: AbortSignal | null) => new Promise<never>(() => {}));
+
+vi.mock('@ValenceClient/requests/fetchAskable', async (original) => ({
+  ...(await original<object>()),
+  fetchAskable: (_kind: string, _id: string, signal: AbortSignal | null = null) =>
+    fetchAskable(signal),
+}));
 
 const aRelease = (
   id: string,
@@ -29,7 +37,7 @@ const RELEASES = [
 
 describe('ArtistDiscography', () => {
   it('shows the albums at first, marking those in the library', () => {
-    renderInAnAddress(<ArtistDiscography releases={RELEASES} onLibraryOnly={vi.fn()} />);
+    renderInAnAddress(<ArtistDiscography releases={RELEASES} />);
 
     expect(screen.getByRole('region', { name: /Full discography/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Owned Album/ })).toBeInTheDocument();
@@ -40,8 +48,78 @@ describe('ArtistDiscography', () => {
     );
   });
 
+  it('reads a missing album ahead once the pointer rests on it, and not one swept past', () => {
+    vi.useFakeTimers();
+
+    try {
+      renderInAnAddress(<ArtistDiscography releases={RELEASES} />);
+
+      const missing = screen.getByRole('button', { name: /^Missing Album/ });
+
+      fireEvent.pointerEnter(missing);
+      act(() => {
+        vi.advanceTimersByTime(100);
+      });
+      fireEvent.pointerLeave(missing);
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+
+      expect(fetchAskable).not.toHaveBeenCalled();
+
+      fireEvent.pointerEnter(missing);
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+
+      expect(fetchAskable).toHaveBeenCalledTimes(1);
+
+      fireEvent.pointerEnter(screen.getByRole('button', { name: /Owned Album/ }));
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+
+      expect(fetchAskable).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('stops reading an album ahead once another is opened', () => {
+    vi.useFakeTimers();
+    fetchAskable.mockClear();
+
+    try {
+      renderInAnAddress(<ArtistDiscography releases={RELEASES} />);
+
+      fireEvent.pointerEnter(screen.getByRole('button', { name: /^Missing Album/ }));
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+
+      const signal = fetchAskable.mock.calls[0]?.[0];
+
+      expect(signal?.aborted).toBe(false);
+
+      fireEvent.click(screen.getByRole('button', { name: /Owned Album/ }));
+
+      expect(signal?.aborted).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('draws an album in the library with its own artwork, asking nobody for a cover', () => {
+    renderInAnAddress(<ArtistDiscography releases={RELEASES} />);
+
+    expect(screen.getByRole('img', { name: 'Owned Album' })).toHaveAttribute(
+      'src',
+      expect.stringContaining('/api/music/albums/album-1/artwork'),
+    );
+  });
+
   it('opens an album in the library, and asks for one that is not', async () => {
-    renderInAnAddress(<ArtistDiscography releases={RELEASES} onLibraryOnly={vi.fn()} />);
+    renderInAnAddress(<ArtistDiscography releases={RELEASES} />);
 
     await userEvent.click(screen.getByRole('button', { name: /^Missing Album/ }));
 
@@ -58,21 +136,10 @@ describe('ArtistDiscography', () => {
     expect(window.location.search).toContain('album-1');
   });
 
-  it('shows every release where there are no albums, and goes back to the library alone', async () => {
-    const onLibraryOnly = vi.fn();
-
-    renderInAnAddress(
-      <ArtistDiscography
-        releases={[aRelease('03', 'An EP', { type: 'ep' })]}
-        onLibraryOnly={onLibraryOnly}
-      />,
-    );
+  it('shows every release where there are no albums', () => {
+    renderInAnAddress(<ArtistDiscography releases={[aRelease('03', 'An EP', { type: 'ep' })]} />);
 
     expect(screen.getByRole('button', { name: /^An EP/ })).toBeInTheDocument();
-
-    await userEvent.click(screen.getByRole('button', { name: 'Library only' }));
-
-    expect(onLibraryOnly).toHaveBeenCalled();
   });
 
   it('sets a display name so devtools can identify it', () => {

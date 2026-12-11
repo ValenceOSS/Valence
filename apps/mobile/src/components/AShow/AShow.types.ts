@@ -5,7 +5,7 @@ type AShowProps = {
   onLookAt: (mediaId: string) => void;
   onLookAtShow: (libraryId: string, showId: string) => void;
   onBack: () => void;
-  onRequestMore?: (tmdbId: number) => void;
+  onRequestMore?: (tmdbId: number, season?: number) => void;
   onToTheRemote?: () => void;
 };
 

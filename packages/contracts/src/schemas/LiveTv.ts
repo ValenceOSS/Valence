@@ -185,6 +185,7 @@ const LiveChannelSchema = z.object({
   isEmbedded: z.boolean().default(false),
   isAdult: z.boolean().default(false),
   archiveDays: z.number().int().positive().nullable().default(null),
+  guideOffsetMinutes: z.number().int().optional(),
 });
 
 const LiveProgrammeSchema = z.object({

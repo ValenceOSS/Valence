@@ -17,6 +17,8 @@ const anImporter = (made: Awaited<ReturnType<PlaylistImports['start']>>) =>
     listenBrainz: vi.fn(() => Promise.resolve([])),
     start: vi.fn(() => Promise.resolve(made)),
     bringUpToDate: vi.fn(() => Promise.resolve()),
+    follow: vi.fn(() => Promise.resolve(true)),
+    readAgain: vi.fn(() => Promise.resolve()),
   }) satisfies PlaylistImports;
 
 const aServer = (imports: PlaylistImports, viewer: Viewer | null) => {
@@ -73,5 +75,22 @@ describe('registerPlaylistImportRoutes', () => {
       (await aServer(imports, null).request('/api/music/playlists/import/listenbrainz?user=rob'))
         .status,
     ).toBe(401);
+  });
+
+  it('follows a playlist being looked at, and says where there is none', async () => {
+    const imports = anImporter(null);
+    const app = aServer(imports, VIEWER);
+    const id = '00000000-0000-4000-8000-000000000001';
+
+    expect((await app.request(`/api/music/playlists/${id}/follow`, { method: 'PUT' })).status).toBe(
+      204,
+    );
+    expect(imports.follow).toHaveBeenCalledWith(VIEWER, id);
+
+    imports.follow.mockResolvedValueOnce(false);
+
+    expect((await app.request(`/api/music/playlists/${id}/follow`, { method: 'PUT' })).status).toBe(
+      404,
+    );
   });
 });

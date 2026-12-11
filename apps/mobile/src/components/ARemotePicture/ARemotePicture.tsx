@@ -2,6 +2,8 @@ import { Image } from 'expo-image';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { heldCookies } from '@ValenceMobile/platform/heldCookies';
+import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
+import { isPictureHeld } from '@ValenceMobile/platform/isPictureHeld';
 import type { ARemotePictureProps } from './ARemotePicture.types';
 
 const FADES_IN_OVER = 120;
@@ -18,6 +20,11 @@ const FADES_IN_OVER = 120;
  * The cookies are read once for a server and held, so a picture drawn after the first is drawn at
  * once, straight from memory where it is there. Only where they have not been read yet does it hold
  * its place, as an empty box of the same size in the colour it was given, until they have.
+ *
+ * A picture the server finds on another site, such as the cover of an album nobody here has, is
+ * asked after first, every few seconds, holding its place the same way while the server looks, so
+ * no download is kept open waiting and given up on as missing before the picture is found. One the
+ * phone has kept from drawing it before is drawn at once, without asking.
  *
  * @param uri - Where the picture is.
  * @param style - How big to draw it and where.
@@ -77,12 +84,19 @@ const ARemotePicture = ({
     [uri, cookie],
   );
 
+  const lookedUp = useLookedUpPicture(source === null ? null : uri, {
+    ...(cookie === null || cookie === undefined ? {} : { headers: { Cookie: cookie } }),
+    isPictureWanted: false,
+    isHeld: isPictureHeld,
+    ...(onMissing === undefined ? {} : { onGivenUp: onMissing }),
+  });
+
   const drawnOn = useMemo(
     () => (ground === undefined ? style : [style, { backgroundColor: ground }]),
     [style, ground],
   );
 
-  if (source === null) {
+  if (source === null || lookedUp.src === null) {
     return <View style={drawnOn} />;
   }
 

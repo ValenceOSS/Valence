@@ -1,4 +1,4 @@
-type Channel = 'music' | 'book';
+type Channel = 'music' | 'book' | 'preview';
 
 type NativeMusic = {
   load: (channel: Channel, url: string, cookie: string | null) => void;

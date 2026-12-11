@@ -471,7 +471,7 @@ describe('DownloadClientDialog', () => {
   });
 
   it('follows the Rules page until a rule is changed, keeping only what it changes', async () => {
-    fetchGiveUpRules.mockResolvedValue({ ...GIVE_UP_DEFAULTS, stalledHours: 12 });
+    fetchGiveUpRules.mockResolvedValue({ ...GIVE_UP_DEFAULTS, stalledMinutes: 720 });
 
     const user = userEvent.setup({ delay: null });
 
@@ -490,7 +490,7 @@ describe('DownloadClientDialog', () => {
 
     await waitFor(() => {
       expect(addDownloadClient).toHaveBeenCalledWith(
-        expect.objectContaining({ giveUpRules: { slowDays: null } }),
+        expect.objectContaining({ giveUpRules: { slowMinutes: null } }),
       );
     });
   });

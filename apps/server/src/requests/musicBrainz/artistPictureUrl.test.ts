@@ -13,4 +13,10 @@ describe('artistPictureUrl', () => {
       '/api/music/catalogue/artists/picture?name=Pink+Floyd&cover=rg-1',
     );
   });
+
+  it('carries their Apple Music id where it is known, so their page is read directly', () => {
+    expect(artistPictureUrl('Drake', null, '10')).toBe(
+      '/api/music/catalogue/artists/picture?name=Drake&apple=10',
+    );
+  });
 });

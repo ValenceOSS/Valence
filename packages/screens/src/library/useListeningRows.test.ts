@@ -58,6 +58,7 @@ describe('useListeningRows', () => {
         '/api/listening': { listenings: [JsonValueSchema.parse(aListening())] },
         '/api/music/mixes': { mixes: [MIX] },
         '/api/music/albums': { albums: [ALBUM] },
+        '/api/music/recently-played': { items: [{ kind: 'liked' }] },
       }),
     );
 

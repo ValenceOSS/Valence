@@ -10,7 +10,7 @@ const MUSIC_CHART_GENRES: readonly { id: number; label: string }[] = [
   { id: 7, label: say('screens.music.chartGenres.electronic') },
   { id: 15, label: say('screens.music.chartGenres.rAndB') },
   { id: 1153, label: say('screens.music.chartGenres.metal') },
-  { id: 6, label: say('screens.adminArea.settingsPanel.country') },
+  { id: 6, label: say('screens.music.chartGenres.countryMusic') },
   { id: 10, label: say('screens.music.chartGenres.folk') },
   { id: 11, label: say('screens.music.chartGenres.jazz') },
   { id: 2, label: say('screens.music.chartGenres.blues') },

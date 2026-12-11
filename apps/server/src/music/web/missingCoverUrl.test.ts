@@ -19,4 +19,10 @@ describe('missingCoverUrl', () => {
       '/api/music/catalogue/named-covers?title=Isles&artist=Bicep',
     );
   });
+
+  it('says where the record is a single or an EP, so it is not given an album’s cover', () => {
+    expect(missingCoverUrl({ releaseId: null, title: 'Isles', artist: 'Bicep', type: 'ep' })).toBe(
+      '/api/music/catalogue/named-covers?title=Isles&artist=Bicep&type=ep',
+    );
+  });
 });

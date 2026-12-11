@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { createHash, randomUUID } from 'node:crypto';
+import { mkdir, readFile, readdir, rename, rm, stat, utimes, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { z } from 'zod';
 import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
@@ -8,7 +8,10 @@ import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 type DiskAnswers = {
   read: (key: string, livesForMs: number) => Promise<JsonValue | undefined>;
   write: (key: string, value: JsonValue) => Promise<void>;
+  sweep: (olderThanMs: number) => Promise<number>;
 };
+
+const SWEPT_AT_ONCE = 64;
 
 const KeptSchema = z.object({ keptAt: z.number(), value: JsonValueSchema });
 
@@ -19,7 +22,8 @@ const KeptSchema = z.object({ keptAt: z.number(), value: JsonValueSchema });
  *
  * @param directory - Where the answers are kept.
  * @param now - The clock.
- * @returns A way to read a kept answer and to keep one.
+ * @returns A way to read a kept answer, to keep one, and to remove every answer written longer
+ *   ago than any answer may live, returning how many went.
  */
 const createDiskAnswers = (directory: string, now: () => number = Date.now): DiskAnswers => {
   const fileOf = (key: string) =>
@@ -38,12 +42,41 @@ const createDiskAnswers = (directory: string, now: () => number = Date.now): Dis
 
     write: async (key, value) => {
       const file = fileOf(key);
-      const writing = `${file}.writing`;
+      const writing = `${file}.${randomUUID()}.writing`;
+      const keptAt = now();
 
       await mkdir(directory, { recursive: true })
-        .then(async () => writeFile(writing, JSON.stringify({ keptAt: now(), value })))
+        .then(async () => writeFile(writing, JSON.stringify({ keptAt, value })))
+        .then(async () => utimes(writing, keptAt / 1000, keptAt / 1000).catch(() => undefined))
         .then(async () => rename(writing, file))
         .catch(() => undefined);
+    },
+
+    sweep: async (olderThanMs) => {
+      const names = await readdir(directory).catch(() => []);
+      let swept = 0;
+
+      for (let at = 0; at < names.length; at += SWEPT_AT_ONCE) {
+        const batch = await Promise.all(
+          names.slice(at, at + SWEPT_AT_ONCE).map(async (name) => {
+            const file = join(directory, name);
+            const written = await stat(file).catch(() => null);
+
+            if (written === null || now() - written.mtimeMs <= olderThanMs) {
+              return false;
+            }
+
+            return rm(file, { force: true }).then(
+              () => true,
+              () => false,
+            );
+          }),
+        );
+
+        swept += batch.filter(Boolean).length;
+      }
+
+      return swept;
     },
   };
 };

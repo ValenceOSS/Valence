@@ -73,6 +73,7 @@ const films = (overrides: Partial<Library> = {}): Library => ({
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
   ...overrides,
 });
 
@@ -445,6 +446,47 @@ describe('LibrarySettingsDialog', () => {
         }),
       );
     });
+  });
+
+  it('lets an audiobook library draw its covers in a book’s tall shape', async () => {
+    const user = userEvent.setup();
+
+    updateLibraryMock.mockResolvedValue(films({ kind: 'audiobooks' }));
+
+    render(
+      <LibrarySettingsDialog
+        library={films({ kind: 'audiobooks' })}
+        isOpen
+        onClose={vi.fn()}
+        onUpdated={vi.fn()}
+        onRegenerate={vi.fn()}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Cover shape' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: 'Book' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => {
+      expect(updateLibraryMock).toHaveBeenCalledWith(
+        films().id,
+        expect.objectContaining({ coverShape: 'book' }),
+      );
+    });
+  });
+
+  it('offers a cover shape to no library but one of audiobooks', () => {
+    render(
+      <LibrarySettingsDialog
+        library={films({ kind: 'books' })}
+        isOpen
+        onClose={vi.fn()}
+        onUpdated={vi.fn()}
+        onRegenerate={vi.fn()}
+      />,
+    );
+
+    expect(screen.queryByRole('button', { name: 'Cover shape' })).not.toBeInTheDocument();
   });
 
   it('offers the music settings to no other kind of library', async () => {

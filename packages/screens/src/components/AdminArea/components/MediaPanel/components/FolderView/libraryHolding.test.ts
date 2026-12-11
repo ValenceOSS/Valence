@@ -17,6 +17,7 @@ const library = (id: string, path: string): Library => ({
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 });
 
 const FILMS = library('films', '/media/Films');

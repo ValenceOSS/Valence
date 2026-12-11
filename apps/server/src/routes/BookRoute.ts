@@ -130,6 +130,7 @@ const readBookCoverRoute = createRoute({
   },
   responses: {
     200: { description: 'The cover' },
+    304: { description: 'The cover has not changed since it was last read' },
     404: { description: 'No cover', content: { 'application/json': { schema: BookError } } },
   },
 });

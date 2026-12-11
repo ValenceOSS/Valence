@@ -3,13 +3,13 @@ import { aWebThatAnswers } from '@ValenceServer/testing/aWebThatAnswers';
 import { readListenBrainzPlaylist } from './readListenBrainzPlaylist';
 
 describe('readListenBrainzPlaylist', () => {
-  it('reads a playlist’s name and songs, counting what it could not read', async () => {
+  it('reads a playlist’s name and songs with their lengths, counting what it could not read', async () => {
     const web = aWebThatAnswers({
       '/1/playlist/p1': {
         playlist: {
           title: 'Weekly Jams',
           track: [
-            { title: 'One', creator: 'A', album: 'Alpha' },
+            { title: 'One', creator: 'A', album: 'Alpha', duration: 215_400 },
             { title: 'Two', creator: 'B' },
             { title: 'Broken' },
           ],
@@ -20,7 +20,7 @@ describe('readListenBrainzPlaylist', () => {
     await expect(readListenBrainzPlaylist(web, 'p1')).resolves.toEqual({
       name: 'Weekly Jams',
       songs: [
-        { title: 'One', artist: 'A', album: 'Alpha' },
+        { title: 'One', artist: 'A', album: 'Alpha', seconds: 215 },
         { title: 'Two', artist: 'B', album: null },
       ],
       skipped: 1,

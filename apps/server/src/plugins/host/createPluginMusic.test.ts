@@ -83,6 +83,7 @@ const built = () => {
     readTrackFile: unused,
     readAlbumArtwork: unused,
     readArtistImage: unused,
+    readArtistBanner: unused,
     readArtistPicture: unused,
     keepArtist: unused,
     dropArtist: unused,

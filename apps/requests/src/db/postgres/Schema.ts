@@ -89,8 +89,8 @@ const setting = requestsSchema.table('setting', {
 const giveUpRules = requestsSchema.table('give_up_rules', {
   id: integer('id').primaryKey().default(1),
   metadataMinutes: integer('metadata_minutes'),
-  stalledHours: integer('stalled_hours'),
-  slowDays: integer('slow_days'),
+  stalledMinutes: integer('stalled_minutes'),
+  slowMinutes: integer('slow_minutes'),
   refusesUnknownFiles: boolean('refuses_unknown_files').notNull().default(true),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
@@ -111,6 +111,7 @@ const indexer = requestsSchema.table(
     categories: jsonb('categories').$type<number[]>().notNull().default([]),
     requestsPerMinute: integer('requests_per_minute'),
     timeoutSeconds: integer('timeout_seconds').notNull().default(30),
+    privacy: text('privacy', { enum: ['public', 'semi-private', 'private'] }),
     removesWhenDone: boolean('removes_when_done'),
     seedSeconds: integer('seed_seconds'),
     seedRatio: doublePrecision('seed_ratio'),
@@ -195,6 +196,7 @@ const sentDownload = requestsSchema.table(
     libraryKind: text('library_kind', { enum: LIBRARY_KINDS }).notNull().default('movies'),
     title: text('title').notNull(),
     indexerName: text('indexer_name'),
+    indexerId: uuid('indexer_id'),
     state: text('state', { enum: QUEUED_DOWNLOAD_STATES }).notNull().default('queued'),
     problem: jsonb('problem').$type<Said>(),
     problemCode: text('problem_code').$type<ProblemCode>(),

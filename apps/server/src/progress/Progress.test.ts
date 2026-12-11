@@ -109,6 +109,7 @@ const build = () => {
           requestPath: null,
           keepsShowsTogether: true,
           higherProfileAsks: 'ask',
+          coverShape: 'square',
         },
         {
           id: LINKED_LIBRARY_ID,
@@ -124,6 +125,7 @@ const build = () => {
           requestPath: null,
           keepsShowsTogether: true,
           higherProfileAsks: 'ask',
+          coverShape: 'square',
           linkedServerId: 'a-linked-server',
         },
       ],

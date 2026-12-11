@@ -3,6 +3,7 @@ import {
   PodcastDetailSchema,
   PodcastShowsSchema,
 } from '@ValenceContracts/schemas/Podcast';
+import type { PodcastGenre } from '@ValenceContracts/schemas/PodcastGenre';
 import { readFromServer } from '@ValenceClient/query/readFromServer';
 import type {
   MyPodcasts,
@@ -26,16 +27,21 @@ const searchPodcasts = async (query: string): Promise<PodcastShow[]> =>
   ).shows;
 
 /**
- * A page of the podcasts listened to most in this server's country.
+ * A page of the podcasts listened to most in this server's country, of every kind or of one.
  *
  * @param page - Which page, from 0.
+ * @param genre - Apple's id for the kind, or null for every kind.
  * @returns The shows, and whether there are more.
  */
 const fetchTopPodcasts = async (
   page: number,
+  genre: PodcastGenre | null = null,
 ): Promise<{ shows: PodcastShow[]; hasMore: boolean }> => {
   const read = await readFromServer(
-    `/api/podcasts/top?page=${page.toString()}`,
+    `/api/podcasts/top?${new URLSearchParams({
+      page: page.toString(),
+      ...(genre === null ? {} : { genre }),
+    }).toString()}`,
     PodcastShowsSchema,
   );
 

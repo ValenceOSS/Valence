@@ -1,4 +1,5 @@
 import { DeviceIdentitySchema } from '@ValenceContracts/schemas/DeviceIdentity';
+import { MusicBrainzServerSchema } from '@ValenceContracts/schemas/MusicBrainzServer';
 import { WayInMessageSchema } from '@ValenceContracts/schemas/WayInMessage';
 import { searchSayingWhy } from '@ValenceClient/admin/searchSayingWhy';
 import { StreamLimitSchema } from '@ValenceContracts/schemas/StreamLimit';
@@ -67,6 +68,8 @@ const AdminOverviewSchema = z.object({
     hasOmdbKey: z.boolean().default(false),
     hasFanartKey: z.boolean().default(false),
     hasLastFmKey: z.boolean().optional(),
+    musicBrainz: MusicBrainzServerSchema.optional(),
+    musicBrainzIsReachable: z.boolean().nullable().optional(),
     hasYouTubeKey: z.boolean().optional(),
     hasHardcoverKey: z.boolean().optional(),
     trustedOrigins: z.array(z.string()),

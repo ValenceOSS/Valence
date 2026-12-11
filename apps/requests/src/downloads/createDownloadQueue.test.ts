@@ -108,6 +108,7 @@ const aQueue = ({
   sent = [],
   adapter = anAdapter(),
   indexers = [],
+  listIndexers = () => Promise.resolve(indexers),
   fetchRelease = vi.fn((indexerId: string, url: string) => {
     void indexerId;
     void url;
@@ -121,7 +122,13 @@ const aQueue = ({
   clients?: DownloadClientRecord[];
   sent?: SentDownloadRecord[];
   adapter?: ReturnType<typeof anAdapter>;
-  indexers?: Pick<Indexer, 'id' | 'privacy' | 'removesWhenDone' | 'seedSeconds' | 'seedRatio'>[];
+  indexers?: Pick<
+    Indexer,
+    'id' | 'name' | 'privacy' | 'removesWhenDone' | 'seedSeconds' | 'seedRatio'
+  >[];
+  listIndexers?: () => Promise<
+    Pick<Indexer, 'id' | 'name' | 'privacy' | 'removesWhenDone' | 'seedSeconds' | 'seedRatio'>[]
+  >;
   fetchRelease?: (indexerId: string, url: string) => Promise<ReleaseFile | null>;
   judgeFiles?: (record: SentDownloadRecord, videos: readonly string[]) => Promise<FilesJudged>;
   refusesUnknownFiles?: () => Promise<boolean>;
@@ -144,7 +151,7 @@ const aQueue = ({
     clients: { records: () => store.list(), adapterOf: () => adapter },
     downloads,
     events,
-    indexers: { records: () => Promise.resolve(indexers) },
+    indexers: { records: listIndexers },
     fetchRelease,
     ...(judgeFiles === undefined ? {} : { judgeFiles }),
     ...(refusesUnknownFiles === undefined ? {} : { refusesUnknownFiles }),
@@ -460,7 +467,7 @@ describe('createDownloadQueue', () => {
         sizeBytes: 1000,
         sentAt: AT.toISOString(),
       });
-      expect((await downloads.list())[0]?.remoteId).toBe(HASH);
+      expect((await downloads.list())[0]).toMatchObject({ remoteId: HASH, indexerId: INDEXER_ID });
       expect(await events.pending()).toEqual([
         {
           id: 1,
@@ -1231,6 +1238,80 @@ describe('createDownloadQueue', () => {
       await queue.check();
 
       expect(adapter.remove).not.toHaveBeenCalled();
+    });
+
+    it('follows its indexer as it is set now, rather than as it was when the torrent was sent', async () => {
+      const indexer = {
+        id: INDEXER_ID,
+        name: 'Public Tracker',
+        privacy: 'public' as const,
+        removesWhenDone: null,
+        seedSeconds: null,
+        seedRatio: null,
+      };
+      const cleared = anAdapter([done()]);
+      const kept = anAdapter([done()]);
+
+      await aQueue({
+        sent: [filed({ removesWhenDone: false, indexerId: INDEXER_ID })],
+        adapter: cleared,
+        indexers: [indexer],
+      }).queue.check();
+      await aQueue({
+        sent: [filed({ removesWhenDone: true, indexerId: INDEXER_ID })],
+        adapter: kept,
+        indexers: [{ ...indexer, removesWhenDone: false }],
+      }).queue.check();
+
+      expect(cleared.remove).toHaveBeenCalledWith(HASH, true);
+      expect(kept.remove).not.toHaveBeenCalled();
+    });
+
+    it('finds the indexer of a torrent that does not say which by its name, where no other has it', async () => {
+      const jackett = {
+        id: INDEXER_ID,
+        name: 'Jackett',
+        privacy: 'public' as const,
+        removesWhenDone: null,
+        seedSeconds: null,
+        seedRatio: null,
+      };
+      const named = anAdapter([done()]);
+      const ambiguous = anAdapter([done()]);
+
+      await aQueue({
+        sent: [filed({ removesWhenDone: false })],
+        adapter: named,
+        indexers: [jackett],
+      }).queue.check();
+      await aQueue({
+        sent: [filed({ removesWhenDone: false })],
+        adapter: ambiguous,
+        indexers: [jackett, { ...jackett, id: crypto.randomUUID() }],
+      }).queue.check();
+
+      expect(named.remove).toHaveBeenCalledWith(HASH, true);
+      expect(ambiguous.remove).not.toHaveBeenCalled();
+    });
+
+    it('goes by what was decided when it was sent where the indexers cannot be listed', async () => {
+      const cleared = anAdapter([done()]);
+      const kept = anAdapter([done()]);
+      const failing = () => Promise.reject(new Error('The database is down'));
+
+      await aQueue({ sent: [filed()], adapter: cleared, listIndexers: failing }).queue.check();
+
+      const { queue } = aQueue({
+        sent: [filed({ removesWhenDone: false })],
+        adapter: kept,
+        listIndexers: failing,
+      });
+
+      await queue.check();
+
+      expect(cleared.remove).toHaveBeenCalledWith(HASH, true);
+      expect(kept.remove).not.toHaveBeenCalled();
+      expect((await queue.queue()).clients[0]).toMatchObject({ isReachable: true });
     });
 
     it('keeps one that has finished but has not been filed', async () => {

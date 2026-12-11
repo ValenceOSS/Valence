@@ -1,6 +1,6 @@
+import { readAlbumGroup } from '@ValenceServer/requests/musicBrainz/readAlbumGroup';
 import { creditedArtistOf } from '@ValenceServer/requests/musicBrainz/creditedArtistOf';
 import { catalogueAlbumOf } from '@ValenceServer/requests/musicBrainz/catalogueAlbumOf';
-import { MusicBrainzReleaseGroupSchema } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema';
 import { releaseGroupCoverUrl } from '@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl';
 import { readTracklists } from '@ValenceServer/requests/musicBrainz/readTracklists';
 import type { Tracklist } from '@ValenceServer/requests/musicBrainz/readTracklists';
@@ -24,21 +24,19 @@ const describeAlbumForRequest = async (
   musicBrainzId: string,
   isReadingTracks = false,
 ): Promise<RequestCatalogue | null> => {
-  const read = MusicBrainzReleaseGroupSchema.safeParse(
-    await web.json(
-      `https://musicbrainz.org/ws/2/release-group/${encodeURIComponent(musicBrainzId)}?inc=artist-credits&fmt=json`,
-    ),
-  );
+  const [group, tracklists] = await Promise.all([
+    readAlbumGroup(web, musicBrainzId),
+    isReadingTracks
+      ? readTracklists(web, { releaseGroup: musicBrainzId })
+      : Promise.resolve(new Map<string, Tracklist>()),
+  ]);
 
-  if (!read.success) {
+  if (group === null) {
     return null;
   }
 
-  const tracklists = isReadingTracks
-    ? await readTracklists(web, { releaseGroup: musicBrainzId })
-    : new Map<string, Tracklist>();
-  const [counted = catalogueAlbumOf(read.data)] = isReadingTracks
-    ? withTracklists([catalogueAlbumOf(read.data)], tracklists)
+  const [counted = catalogueAlbumOf(group)] = isReadingTracks
+    ? withTracklists([catalogueAlbumOf(group)], tracklists)
     : [];
   const tracks = tracklists.get(musicBrainzId)?.tracks;
   const album = tracks === undefined ? counted : { ...counted, tracks: [...tracks] };
@@ -47,16 +45,17 @@ const describeAlbumForRequest = async (
     title: album.title,
     year: album.firstReleased === null ? null : Number(album.firstReleased.slice(0, 4)),
     aliases: [],
-    overview: read.data.disambiguation === '' ? null : read.data.disambiguation,
+    overview: group.disambiguation === '' ? null : group.disambiguation,
     posterUrl: releaseGroupCoverUrl(album.id, {
       title: album.title,
-      artist: creditedArtistOf(read.data),
+      artist: creditedArtistOf(group),
+      type: album.type,
     }),
     runtimeMinutes: null,
     releaseDates: { theatrical: null, digital: null, physical: null },
     episodes: [],
     isEnded: false,
-    artist: creditedArtistOf(read.data),
+    artist: creditedArtistOf(group),
     albums: [album],
   };
 };

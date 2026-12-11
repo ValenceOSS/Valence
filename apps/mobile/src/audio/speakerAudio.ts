@@ -6,7 +6,7 @@ import type { AudioLike } from '@ValenceClient/music/createMusicPlayer';
 import type { Channel, NativeMusic } from '@ValenceMobile/music/NativeMusic.types';
 
 const AudioEventSchema = z.object({
-  channel: z.enum(['music', 'book']),
+  channel: z.enum(['music', 'book', 'preview']),
   type: z.string(),
   currentTime: z.number(),
   duration: z.number(),
@@ -17,8 +17,8 @@ const AudioEventSchema = z.object({
 /**
  * One of the phone's speakers, dressed as the audio element the shared players were written
  * against, so the queue, a book's chapters, the reporting and everything else the web does is done
- * here by the same code. Music and books each have a speaker, named by its channel, so a book does
- * not throw away the song that was loaded.
+ * here by the same code. Music, books and song previews each have a speaker, named by its channel,
+ * so a book or a preview does not throw away the song that was loaded.
  *
  * It keeps its own note of where the file is, how long it is and whether it is paused, taken from
  * what the speaker last said, so the player can read them without waiting on it. A file is asked

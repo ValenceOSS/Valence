@@ -1,118 +1,286 @@
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { useReducedMotionConfig, motion } from 'motion/react';
-import { BackdropScrim } from '@ValenceUI/BackdropScrim';
+import { ArrowRight as ArrowRightIcon } from '@keyline-icons/react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, useReducedMotionConfig, motion } from 'motion/react';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { revealTransition, revealVariants, staggerVariants } from '@ValenceUI/animations/reveal';
 import { albumArtworkUrl, fetchAlbum } from '@ValenceClient/music/fetchMusic';
+import { fetchMix } from '@ValenceClient/music/fetchMixes';
+import { sourceOfMix } from '@ValenceScreens/music/sourceOfMix';
 import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { MusicBackdrop } from '@ValenceScreens/components/MusicBackdrop/MusicBackdrop';
 import { PLAY_ON_ARTWORK } from '@ValenceScreens/music/PLAY_ON_ARTWORK';
-import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { isPlayingFrom } from '@ValenceScreens/music/isPlayingFrom';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import type { MusicFeatureProps } from './MusicFeature.types';
+import { cn } from '@ValenceUI/cn';
+import type { MusicFeatured, MusicFeatureProps } from './MusicFeature.types';
 import { say } from '@ValenceI18n/say';
 
+const STAYS_MS = 8000;
+
 /**
- * The head of the music home: the newest record in the library, ready to start, on its cover spread
- * across the page. What is playing has the player bar to itself, so this leaves it there and stays
- * low enough for the rails to be seen beneath it.
+ * What a slide shows and opens: its title, who it is by, its cover and where pressing it goes.
  *
- * @param newest - The album most recently added.
+ * @param slide - The slide.
+ * @returns What to draw for it.
+ */
+const leadOf = (slide: MusicFeatured) =>
+  slide.kind === 'album'
+    ? {
+        key: `album:${slide.album.id}`,
+        title: slide.album.title,
+        byline: slide.album.artist.name,
+        cover: slide.album.hasArtwork ? albumArtworkUrl(slide.album.id) : null,
+      }
+    : slide.kind === 'mix'
+      ? {
+          key: `mix:${slide.mix.id}`,
+          title: slide.mix.title,
+          byline: slide.mix.detail,
+          cover:
+            slide.mix.coverUrls[0] ??
+            (slide.mix.coverAlbumIds[0] === undefined
+              ? null
+              : albumArtworkUrl(slide.mix.coverAlbumIds[0])),
+        }
+      : {
+          key: `release:${slide.title.id}`,
+          title: slide.title.title,
+          byline: slide.title.subtitle ?? '',
+          cover: slide.title.posterUrl,
+        };
+
+/**
+ * The head of the music home: a banner that turns through what is new for this profile — what it
+ * chose to lead with, then the newest album in the library, a new record from an artist it follows,
+ * a mix made for it today and the album it played last — each washed in its cover's colour with the
+ * cover standing at the far side, under a line saying why it is there. It moves on by itself every
+ * eight seconds, the dot of the slide showing filling as its time runs, unless the keyboard is on it
+ * or stillness was asked for, and a dot for each slide goes straight to it. An album or mix starts from its button; a record the library does
+ * not have opens its page to ask for it.
+ *
+ * @param slides - What it turns through, in order, or none for no head at all.
+ * @param onAsk - Opens the page of a record to ask for.
+ * @param corner - A control for the banner's top corner, such as a way to lay out the page.
  * @param player - The player to drive, which is the window's own unless a test says otherwise.
  */
-const MusicFeature = ({ newest, player: given }: MusicFeatureProps) => {
+const MusicFeature = ({ slides, onAsk, corner, player: given }: MusicFeatureProps) => {
   const { state, player } = useMusicPlayer(given ?? theMusicPlayer());
   const { open } = useMusicNavigation();
   const prefersReducedMotion = useReducedMotionConfig();
   const rises = revealVariants(prefersReducedMotion);
   const moves = revealTransition(prefersReducedMotion);
+  const [at, setAt] = useState(0);
+  const [isHeld, setIsHeld] = useState(false);
+  const count = slides.length;
+  const isStill = prefersReducedMotion === true || isHeld || count < 2;
 
-  if (newest === null) {
+  useEffect(() => {
+    if (isStill) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setAt((was) => (was + 1) % count);
+    }, STAYS_MS);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [isStill, count, at]);
+
+  const slide = slides[at % Math.max(count, 1)];
+
+  if (slide === undefined) {
     return null;
   }
 
-  const cover = newest.hasArtwork ? albumArtworkUrl(newest.id) : null;
-  const isOn = isPlayingFrom({ kind: 'album', id: newest.id }, state);
+  const lead = leadOf(slide);
+  const view =
+    slide.kind === 'album'
+      ? ({ kind: 'album', id: slide.album.id } as const)
+      : slide.kind === 'mix'
+        ? ({ kind: 'mix', id: slide.mix.id } as const)
+        : null;
+  const isOn = view !== null && isPlayingFrom(view, state);
   const isPlaying = isOn && state.isPlaying;
+
+  const go = () => {
+    if (slide.kind === 'release') {
+      onAsk?.(`${slide.title.kind}:${slide.title.id}`);
+
+      return;
+    }
+
+    if (view !== null) {
+      open(view);
+    }
+  };
+
+  const start = () => {
+    if (slide.kind === 'album') {
+      void fetchAlbum(slide.album.id).then((read) => {
+        player.play(read.tracks, 0, {
+          source: { kind: 'album', id: slide.album.id, name: slide.album.title },
+        });
+      });
+    }
+
+    if (slide.kind === 'mix') {
+      void fetchMix(slide.mix.id).then((read) => {
+        player.play(read.tracks, 0, { source: sourceOfMix(slide.mix) });
+      });
+    }
+  };
 
   return (
     <section
-      aria-label={say('screens.musicHome.musicFeature.newestInYourLibrary')}
-      className={`relative flex h-[clamp(15rem,36vh,20rem)] items-end overflow-hidden pb-6 ${MUSIC_LANES.page}`}
+      aria-label={slide.eyebrow}
+      aria-roledescription={say('screens.musicHome.musicFeature.carousel')}
+      className="-mb-2"
+      onFocus={(event) => {
+        if (event.target.matches(':focus-visible')) {
+          setIsHeld(true);
+        }
+      }}
+      onBlur={(event) => {
+        if (
+          !(
+            event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)
+          )
+        ) {
+          setIsHeld(false);
+        }
+      }}
     >
-      <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]">
-        <MusicBackdrop src={cover} />
-        <BackdropScrim />
-      </div>
-
-      <div className="relative flex w-full items-end gap-5 sm:gap-6">
-        <Button
-          variant="bare"
-          size="none"
-          label={say('common.openTitle', { title: newest.title })}
-          hasTooltip={false}
-          className="hidden w-28 shrink-0 sm:block lg:w-36"
-          onClick={() => {
-            open({ kind: 'album', id: newest.id });
-          }}
-        >
-          <MusicArtwork src={cover} label={newest.title} isLifted className="w-full" />
-        </Button>
+      <div className="@container relative isolate flex min-h-[clamp(18rem,42vh,26rem)] items-end overflow-hidden">
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={lead.key}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: prefersReducedMotion === true ? 0 : 0.6 }}
+          >
+            <MusicBackdrop src={lead.cover} />
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--color-shade)_70%,transparent),transparent_75%)]" />
+            <Button
+              variant="bare"
+              size="none"
+              label={say('common.openTitle', { title: lead.title })}
+              hasTooltip={false}
+              className="absolute end-[5cqi] top-1/2 hidden w-[min(30cqi,17rem)] -translate-y-1/2 rotate-[3deg] transition-transform duration-300 ease-out hover:rotate-0 sm:block"
+              onClick={go}
+            >
+              <MusicArtwork src={lead.cover} label={lead.title} isLifted className="w-full" />
+            </Button>
+          </motion.div>
+        </AnimatePresence>
 
         <motion.div
+          key={lead.key}
           variants={staggerVariants}
           initial="hidden"
           animate="shown"
-          className="@container flex min-w-0 flex-1 flex-col gap-1.5"
+          className="relative flex w-full min-w-0 flex-col gap-2 px-[var(--music-lane)] pt-6 pb-10 sm:max-w-[60cqi] sm:pb-12"
         >
           <motion.span
             variants={rises}
             transition={moves}
-            className="text-xs font-semibold text-on-scrim"
+            className="text-sm font-semibold text-on-scrim/80"
           >
-            {say('screens.musicHome.musicFeature.newestInYourLibrary')}
+            {slide.eyebrow}
           </motion.span>
 
           <motion.h2
             variants={rises}
             transition={moves}
-            className="truncate text-[clamp(1.75rem,7cqi,3rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-on-scrim"
+            className="line-clamp-2 text-[clamp(2.25rem,7cqi,4.75rem)] font-extrabold leading-[0.92] tracking-[-0.04em] text-on-scrim"
           >
-            {newest.title}
+            {lead.title}
           </motion.h2>
 
-          <motion.p variants={rises} transition={moves} className="text-sm text-on-scrim">
-            {newest.artist.name}
+          <motion.p variants={rises} transition={moves} className="text-base text-on-scrim/80">
+            {lead.byline}
           </motion.p>
 
-          <motion.div variants={rises} transition={moves} className="mt-2">
-            <Button
-              variant="confirm"
-              size="none"
-              className={`${PLAY_ON_ARTWORK} sm:w-56`}
-              onClick={() => {
-                if (isOn) {
-                  player.toggle();
+          <motion.div variants={rises} transition={moves} className="mt-3">
+            {slide.kind === 'release' ? (
+              <Button
+                variant="confirm"
+                size="none"
+                className={`${PLAY_ON_ARTWORK} sm:w-48`}
+                onClick={go}
+              >
+                {say('screens.musicHome.musicFeature.takeALook')}
+                <Icon of={ArrowRightIcon} size={18} />
+              </Button>
+            ) : (
+              <Button
+                variant="confirm"
+                size="none"
+                className={`${PLAY_ON_ARTWORK} sm:w-48`}
+                onClick={() => {
+                  if (isOn) {
+                    player.toggle();
 
-                  return;
-                }
+                    return;
+                  }
 
-                void fetchAlbum(newest.id).then((read) => {
-                  player.play(read.tracks, 0, {
-                    source: { kind: 'album', id: newest.id, name: newest.title },
-                  });
-                });
-              }}
-            >
-              <Icon of={isPlaying ? PauseFilledIcon : PlayFilledIcon} size={18} />
-              {isPlaying ? say('common.pause') : say('common.play')}
-            </Button>
+                  start();
+                }}
+              >
+                <Icon of={isPlaying ? PauseFilledIcon : PlayFilledIcon} size={18} />
+                {isPlaying ? say('common.pause') : say('common.play')}
+              </Button>
+            )}
           </motion.div>
         </motion.div>
+
+        {corner === undefined ? null : (
+          <div className="absolute end-[var(--music-lane)] top-4 z-10">{corner}</div>
+        )}
+
+        {count < 2 ? null : (
+          <div className="absolute inset-x-0 bottom-4 z-10 flex items-center justify-center gap-1.5">
+            {slides.map((one, index) => {
+              const shown = leadOf(one);
+
+              return (
+                <Button
+                  key={shown.key}
+                  variant="bare"
+                  size="none"
+                  hasTooltip={false}
+                  label={say('screens.musicHome.musicFeature.showTitle', { title: shown.title })}
+                  aria-current={index === at % count}
+                  className={cn(
+                    'relative h-1.5 overflow-hidden rounded-full bg-on-scrim/50 transition-[width] duration-300',
+                    index === at % count ? 'w-6' : 'w-1.5 hover:bg-on-scrim/80',
+                  )}
+                  onClick={() => {
+                    setAt(index);
+                  }}
+                >
+                  {index === at % count ? (
+                    <motion.span
+                      key={at}
+                      aria-hidden
+                      className="absolute inset-0 origin-left rounded-full bg-on-scrim rtl:origin-right"
+                      initial={{ scaleX: isStill ? 1 : 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: isStill ? 0 : STAYS_MS / 1000, ease: 'linear' }}
+                    />
+                  ) : null}
+                </Button>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

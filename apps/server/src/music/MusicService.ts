@@ -12,6 +12,7 @@ import type { Viewer } from '@ValenceServer/visibility/Viewer';
 type AlbumOrder = 'recent' | 'title' | 'artist' | 'year' | 'played' | 'mostPlayed' | 'rated';
 
 type ListAlbumsOptions = {
+  ids?: readonly string[];
   order?: AlbumOrder;
   onlyCompilations?: boolean;
   genre?: string;
@@ -23,7 +24,9 @@ type ListAlbumsOptions = {
 type GenreCount = { name: string; albums: number; songs: number };
 
 type ListArtistsOptions = {
+  ids?: readonly string[];
   onlyFavourites?: boolean;
+  order?: 'title' | 'recent';
   limit?: number;
   offset?: number;
 };
@@ -81,6 +84,7 @@ type MusicService = {
   readTrackFile: (viewer: Viewer, trackId: string) => Promise<TrackFile | null>;
   readAlbumArtwork: (viewer: Viewer, albumId: string) => Promise<string | null>;
   readArtistImage: (viewer: Viewer, artistId: string) => Promise<string | null>;
+  readArtistBanner: (viewer: Viewer, artistId: string) => Promise<string | null>;
   readArtistPicture: (viewer: Viewer, artistId: string) => Promise<string | null>;
   keepArtist: (profileId: string, artistId: string) => Promise<boolean>;
   dropArtist: (profileId: string, artistId: string) => Promise<boolean>;

@@ -1,11 +1,15 @@
 name: Full checks
 
 # Everything that costs real minutes: the tests, the Rust checks, the Windows builds and the phone's
-# and television's native config. Nothing here runs on its own. Somebody asks for it, from the Run
-# workflow button on this workflow's page or with `gh workflow run ci.yml --ref <branch>`, once a pull
-# request is ready, and again after any commit that follows. main requires `Full checks passed` on a
-# pull request's last commit before it can merge, so asking is the only way to merge. Lint, format
-# and typecheck run on every commit without being asked, in checks.yml.
+# and television's native config. It runs on every push to a pull request, a contributor's fork
+# included, and can still be asked for on a branch of this repository from the Run workflow button
+# on this workflow's page or with `gh workflow run ci.yml --ref <branch>`. main requires `Full
+# checks` on a pull request's last commit before it can merge. Lint, format and typecheck run as
+# well, quicker, in checks.yml.
+#
+# A pull request from a fork runs here with a token that can only read and with none of this
+# repository's secrets, which none of these jobs needs, so a contributor's code can run without
+# being able to change anything.
 #
 # One stage. Every job starts as soon as the changes are known, rather than waiting on a build job
 # first: each restores the newest turbo cache an earlier run left, the typecheck in checks.yml among
@@ -38,6 +42,7 @@ name: Full checks
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 concurrency:
@@ -483,12 +488,15 @@ jobs:
   # whenever a job here is added, renamed or split. A job the changes did not call for is skipped,
   # and counts as passing; one that failed or was cancelled does not.
   #
-  # The verdict is also posted as a commit status of the same name. A pull request counts only the
-  # check runs of workflows its own events started, so the check run of a run somebody asked for sits
-  # on the commit without the pull request seeing it, and main would wait for it for ever. A commit
-  # status counts however the run began.
+  # The verdict is also posted as a commit status of the same name, on the pull request's last commit
+  # where a pull request started the run. A pull request counts only the check runs of workflows its
+  # own events started, so the check run of a run somebody asked for sits on the commit without the
+  # pull request seeing it, and main would wait for it for ever; a commit status counts however the
+  # run began. A pull request's run posts it too, so a later pass replaces an earlier failure asked
+  # for by hand, which main would otherwise still read. A fork's run has no right to post one, and
+  # its check run is what counts.
   passed:
-    name: Full checks passed
+    name: Full checks
     needs:
       [changes, test, test-shards, rust, kodi, transcoder-windows, desktop-native, expo-prebuild]
     if: always()
@@ -500,19 +508,24 @@ jobs:
           RESULTS: ${{ toJSON(needs.*.result) }}
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
-          SHA: ${{ github.sha }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          IS_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if echo "$RESULTS" | jq -e 'all(. == "success" or . == "skipped")'; then
             state=success
+            verdict=passed
           else
             state=failure
+            verdict=failed
           fi
 
-          gh api --method POST "repos/$REPOSITORY/statuses/$SHA" \
-            -f state="$state" \
-            -f context='Full checks passed' \
-            -f target_url="$RUN" \
-            -f description="The tests, Rust and native checks: $state"
+          if [ "$IS_FORK" != 'true' ]; then
+            gh api --method POST "repos/$REPOSITORY/statuses/$SHA" \
+              -f state="$state" \
+              -f context='Full checks' \
+              -f target_url="$RUN" \
+              -f description="The tests, Rust and native checks $verdict"
+          fi
 
           [ "$state" = success ]

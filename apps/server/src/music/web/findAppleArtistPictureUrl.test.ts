@@ -54,4 +54,17 @@ describe('findAppleArtistPictureUrl', () => {
   it('takes nothing where the page cannot be read', async () => {
     expect(await findAppleArtistPictureUrl(aWebThatAnswers(FOUND), 'Sleep Token')).toBeNull();
   });
+
+  it('goes straight to the page of an artist whose Apple Music id is known, asking no search', async () => {
+    const web = aWebThatAnswers(
+      {},
+      {
+        'music.apple.com/us/artist/10':
+          '<meta property="og:image" content="https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages1/a/b.png/1200x630cw.png">',
+      },
+    );
+
+    expect(await findAppleArtistPictureUrl(web, 'Drake', '10')).not.toBeNull();
+    expect(web.json).not.toHaveBeenCalled();
+  });
 });

@@ -430,6 +430,11 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         viewer,
         and(
           chosen.where,
+          options.ids === undefined
+            ? undefined
+            : options.ids.length === 0
+              ? sql`false`
+              : inArray(musicAlbum.id, [...options.ids]),
           options.onlyCompilations === true ? eq(musicAlbum.isCompilation, true) : undefined,
           options.genre === undefined
             ? undefined
@@ -454,6 +459,11 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         viewer,
         and(
           isAnAct,
+          options.ids === undefined
+            ? undefined
+            : options.ids.length === 0
+              ? sql`false`
+              : inArray(musicArtist.id, [...options.ids]),
           options.onlyFavourites === true
             ? profileId === null
               ? sql`false`
@@ -477,7 +487,16 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
                   ),
               ),
         ),
-        [asc(musicArtist.sortName), asc(musicArtist.id)],
+        options.order === 'recent'
+          ? [
+              nullsLast(
+                sql`(select max(${musicAlbum.addedAt}) from ${musicAlbum} where ${musicAlbum.artistId} = ${musicArtist.id} and ${albumHasSomethingStillThere(db)})`,
+                'desc',
+              ),
+              asc(musicArtist.sortName),
+              asc(musicArtist.id),
+            ]
+          : [asc(musicArtist.sortName), asc(musicArtist.id)],
         options.limit ?? 500,
         options.offset ?? 0,
       );
@@ -517,7 +536,24 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         .innerJoin(library, eq(library.id, musicAlbum.libraryId))
         .where(
           and(
-            eq(musicAlbum.artistId, artistId),
+            or(
+              eq(musicAlbum.artistId, artistId),
+              exists(
+                db
+                  .select({ one: sql`1` })
+                  .from(musicTrack)
+                  .innerJoin(
+                    musicTrackArtist,
+                    eq(musicTrackArtist.mediaItemId, musicTrack.mediaItemId),
+                  )
+                  .where(
+                    and(
+                      eq(musicTrack.albumId, musicAlbum.id),
+                      eq(musicTrackArtist.artistId, artistId),
+                    ),
+                  ),
+              ),
+            ),
             librariesVisibleToViewer(db, viewer),
             eq(library.kind, 'music'),
             albumHasVisibleTrack(viewer),
@@ -935,6 +971,23 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
           and(
             eq(musicArtist.id, artistId),
             isNotNull(musicArtist.imagePath),
+            librariesVisibleToViewer(db, viewer),
+          ),
+        )
+        .limit(1);
+
+      return row?.path ?? null;
+    },
+
+    readArtistBanner: async (viewer, artistId) => {
+      const [row] = await db
+        .select({ path: musicArtist.bannerPath })
+        .from(musicArtist)
+        .innerJoin(library, eq(library.id, musicArtist.libraryId))
+        .where(
+          and(
+            eq(musicArtist.id, artistId),
+            isNotNull(musicArtist.bannerPath),
             librariesVisibleToViewer(db, viewer),
           ),
         )

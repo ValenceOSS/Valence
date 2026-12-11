@@ -22,6 +22,11 @@ Your films, programmes, music and books, on every screen in the house, from a se
 
 </div>
 
+> [!WARNING]
+> **Valence is in development and is not production ready.** Expect breaking changes, missing
+> features and bugs between releases, including changes that need a fresh database. Keep backups
+> of anything you point it at, and do not rely on it as your only way to reach your media yet.
+
 <div align="center">
 
 <img src="assets/valence.jpg" alt="The Valence home page: Reasonable Doubt in the hero with Play and More info, above the Coming up row, with Home, Shows, Films, Music, Books, Discover and Calendar along the top" width="900" />

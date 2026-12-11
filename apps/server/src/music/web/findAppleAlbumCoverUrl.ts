@@ -1,3 +1,4 @@
+import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
 import { appleArtworkAt } from './appleArtworkAt';
 import { findAppleAlbum } from './findAppleAlbum';
 import type { MusicWeb } from './createMusicWeb';
@@ -12,14 +13,16 @@ const COVER_EDGE = 1200;
  * `findAppleAlbum`.
  *
  * @param web - The way out to the web.
- * @param album - What the album is called and who it is by.
+ * @param album - What the album is called, who it is by and, where known, what type of release.
+ * @param appleArtistId - The artist's Apple id, where Apple has already said it.
  * @returns Where the cover is, or nothing where none was found.
  */
 const findAppleAlbumCoverUrl = async (
   web: MusicWeb,
-  album: { title: string; artistName: string },
+  album: { title: string; artistName: string; type?: ReleaseType | null },
+  appleArtistId: string | null = null,
 ): Promise<string | null> => {
-  const found = await findAppleAlbum(web, album);
+  const found = await findAppleAlbum(web, album, appleArtistId);
 
   return found?.artworkUrl === undefined || found.artworkUrl === null
     ? null

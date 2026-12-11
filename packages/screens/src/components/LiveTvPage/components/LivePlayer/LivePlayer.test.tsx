@@ -4,6 +4,10 @@ import { aLiveChannel } from '@ValenceClient/testing/aLiveChannel';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { LivePlayer } from '@ValenceScreens/components/LiveTvPage/components/LivePlayer/LivePlayer';
 
+vi.mock('@ValenceClient/session/useWhatIMayDo', () => ({
+  useWhatIMayDo: () => ({ mayAdminister: false, may: () => false }),
+}));
+
 const watchLiveChannel = vi.hoisted(() => vi.fn());
 const watchLiveRecording = vi.hoisted(() => vi.fn());
 const attachShaka = vi.hoisted(() => vi.fn());

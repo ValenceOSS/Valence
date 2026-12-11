@@ -4,6 +4,7 @@ type ScrollFadeProps = {
   children: ReactNode;
   fade?: number;
   label?: string;
+  slot?: string;
   className?: string;
 };
 

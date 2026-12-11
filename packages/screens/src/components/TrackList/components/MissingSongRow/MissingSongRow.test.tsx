@@ -29,6 +29,18 @@ describe('MissingSongRow', () => {
     expect(screen.getByText('2')).toBeInTheDocument();
   });
 
+  it('opens its artist and its album when their names are pressed, where they may be', async () => {
+    const onArtist = vi.fn();
+    const onAlbum = vi.fn();
+
+    draw({ onArtist, onAlbum });
+    await userEvent.click(screen.getByRole('button', { name: 'Mara Quill' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Coastal' }));
+
+    expect(onArtist).toHaveBeenCalledOnce();
+    expect(onAlbum).toHaveBeenCalledOnce();
+  });
+
   it('finds its album to request when pressed, where somebody may', async () => {
     const onChoose = vi.fn();
 
@@ -54,5 +66,17 @@ describe('MissingSongRow', () => {
     );
 
     expect(onRemove).toHaveBeenCalledOnce();
+  });
+
+  it('stops its artist being suggested from its menu', async () => {
+    const onBlock = vi.fn();
+
+    draw({ onBlock });
+    await userEvent.click(screen.getByRole('button', { name: 'More for Low Tide' }));
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Don’t suggest Mara Quill' }),
+    );
+
+    expect(onBlock).toHaveBeenCalledOnce();
   });
 });

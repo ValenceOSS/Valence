@@ -1,8 +1,9 @@
 import { useMe } from '@ValenceClient/requests/useMe';
+import { SpacedTime } from '@ValenceUI/SpacedTime';
+import { askableReadAgainIn } from '@ValenceClient/requests/askableReadAgainIn';
 import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
 import { useEffect, useState } from 'react';
-import { Play as PlayFilledIcon, Stop as StopFilledIcon } from '@keyline-icons/react/fill';
-import { useSample } from '@ValenceScreens/requests/useSample';
+import { Play as PlayFilledIcon } from '@keyline-icons/react/fill';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import {
@@ -15,7 +16,6 @@ import {
   Plus as PlusIcon,
   Send as SendIcon,
   SquarePlay as SquarePlayIcon,
-  X as XIcon,
 } from '@keyline-icons/react';
 import { DownloadProgressReadout } from '@ValenceScreens/components/DownloadProgressReadout/DownloadProgressReadout';
 import { Badge } from '@ValenceUI/Badge';
@@ -28,10 +28,10 @@ import { DialogContent } from '@ValenceUI/DialogContent';
 import { Icon } from '@ValenceUI/Icon';
 import { ProgressBar } from '@ValenceUI/ProgressBar';
 import { ReadMore } from '@ValenceUI/ReadMore';
-import { Skeleton } from '@ValenceUI/Skeleton';
 import { Spinner } from '@ValenceUI/Spinner';
-import { cn } from '@ValenceUI/cn';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { saidByTheServer } from '@ValenceClient/query/saidByTheServer';
+import { askableWhileReading } from '@ValenceClient/requests/askableWhileReading';
 import {
   askForMedia,
   joinMediaRequest,
@@ -53,9 +53,13 @@ import { CastGrid } from '@ValenceScreens/components/CastGrid/CastGrid';
 import type { CastMember } from '@ValenceScreens/components/CastGrid/CastGrid.types';
 import { AgeRating } from '@ValenceUI/AgeRating';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
+import { Skeleton } from '@ValenceUI/Skeleton';
 import { ReleaseTypeChooser } from '@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser';
 import { SlidingList } from '@ValenceScreens/components/SlidingList/SlidingList';
 import { AlbumTracks } from '@ValenceScreens/components/AskableDialog/components/AlbumTracks/AlbumTracks';
+import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
+import { useLoadedImage } from '@ValenceScreens/music/useLoadedImage';
+import { catalogueArtistPictureUrl } from '@ValenceClient/music/catalogueArtistPictureUrl';
 import { Checkbox } from '@ValenceUI/Checkbox';
 import { ChooseQualityDialog } from '@ValenceScreens/components/AskableDialog/components/ChooseQualityDialog/ChooseQualityDialog';
 import { SeasonChooser } from '@ValenceScreens/components/SeasonChooser/SeasonChooser';
@@ -75,6 +79,9 @@ import { iconOfQuality } from '@ValenceScreens/library/iconOfQuality';
 import { BookAboutSections } from '@ValenceScreens/components/BookAboutSections/BookAboutSections';
 import { TitleHero } from '@ValenceScreens/components/TitleHero/TitleHero';
 import { TintedGround } from '@ValenceScreens/components/TintedGround/TintedGround';
+import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader';
+import { formatDuration } from '@ValenceCore/functions/formatDuration';
+import { nameTheReleaseDay } from '@ValenceClient/calendar/nameTheReleaseDay';
 import { ArtworkCloseButton } from '@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton';
 import { ArtworkBackButton } from '@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton';
 import { RoundActions } from '@ValenceScreens/components/RoundActions/RoundActions';
@@ -107,6 +114,8 @@ import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 
 const FOLLOWED_EVERY_MS = 5000;
+
+const ARRIVING_SONG_ROWS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 
 type Choosing = { asked: MediaRequestAsk; onAsked: () => void };
 
@@ -155,6 +164,7 @@ const BOOK_FORMAT_CHOICES: readonly {
  * @param onAsk - Told to ask about another book instead, from a book's rows of others, and left
  *   out where those rows show only what the library holds.
  * @param onBack - Told to go back to whatever opened this, offered in place of closing it.
+ * @param isPage - Whether to draw it as a page of its own, in place of a dialog over the page.
  * @param backLabel - What going back is called.
  */
 const AskableDialog = ({
@@ -166,15 +176,18 @@ const AskableDialog = ({
   onAsk,
   onBack,
   backLabel,
+  isPage = false,
 }: AskableDialogProps) => {
   const cache = useQueryClient();
   const named = readAsking(asking);
   const found = useQuery({
     ...requestsQueries.askable(named?.kind ?? 'film', named?.id ?? null),
     refetchInterval: (query) =>
-      query.state.data?.standing.status === 'requested' ? FOLLOWED_EVERY_MS : false,
+      askableReadAgainIn(query.state.data, query.state.dataUpdateCount, FOLLOWED_EVERY_MS),
   });
-  const [seasons, setSeasons] = useState<number[] | null>(null);
+  const [seasons, setSeasons] = useState<number[] | null>(
+    named?.season === undefined ? null : [named.season],
+  );
   const [followsNew, setFollowsNew] = useState(true);
   const [adding, setAdding] = useState<number[] | null>([]);
   const [addsFollowing, setAddsFollowing] = useState(false);
@@ -188,7 +201,17 @@ const AskableDialog = ({
   const [askedAlbums, setAskedAlbums] = useState<ReadonlySet<string>>(new Set());
   const [problem, setProblem] = useState<string | null>(null);
   const [unlettered, setUnlettered] = useState<string | null>(null);
+  const openByName = useOpenByName();
   const title = found.data ?? null;
+  const artistPicture = useLoadedImage(
+    isPage && title?.kind === 'album' && title.subtitle !== null
+      ? catalogueArtistPictureUrl(title.subtitle)
+      : null,
+  );
+  const arriving =
+    isPage && named !== null && isMusicRequest(named.kind)
+      ? askableWhileReading(cache, named.kind, named.id)
+      : null;
   const told = useQuery(
     bookQueries.details(
       title === null || title.kind !== 'book'
@@ -224,7 +247,6 @@ const AskableDialog = ({
       onOpen(heldKind, heldId);
     }
   }, [heldKind, heldId, onOpen]);
-  const sample = useSample();
   const requestId = title?.standing.requestId ?? null;
   const requests = useQuery({ ...requestsQueries.mediaRequests(), enabled: requestId !== null });
   const request = requests.data?.find((one) => one.id === requestId) ?? null;
@@ -255,16 +277,17 @@ const AskableDialog = ({
       onPlay(mediaId);
     },
   );
+  const isMusic = title !== null && isMusicRequest(title.kind);
   const offered = useQuery(
     requestsQueries.profilesOnOffer(
       title?.kind ?? 'film',
-      isAskable,
+      isAskable && !isMusic,
       title !== null && (title.kind === 'film' || title.kind === 'series')
         ? Number(title.id)
         : undefined,
     ),
   );
-  const choices = offered.data?.forcedId === null ? offered.data.choices : [];
+  const choices = offered.data?.forcedId === null && !isMusic ? offered.data.choices : [];
   const formatChoices =
     title?.kind === 'book'
       ? BOOK_FORMAT_CHOICES.filter((choice) =>
@@ -567,538 +590,662 @@ const AskableDialog = ({
       : []),
   ];
 
-  return (
-    <Dialog
-      label={title?.title ?? say('screens.askableDialog.somethingToAskFor')}
-      isOpen={named !== null && heldId === null}
-      onClose={onClose}
-      size="stage"
-      edge={tint}
-    >
-      <DialogContent className="p-3 sm:p-4">
-        {found.isError ? (
-          <CouldNotRead
-            said={say('screens.askableDialog.thisTitleCouldNotBeRead')}
-            isTryingAgain={found.isFetching}
-            onTryAgain={() => {
-              void found.refetch();
-            }}
-          />
-        ) : title === null ? (
-          <div aria-busy className="flex flex-col gap-4">
-            <div className="relative overflow-hidden rounded-2xl">
-              <Skeleton shape="soft" className="h-[34vh] min-h-[14rem] w-full sm:h-[22rem]" />
-              <div className="absolute end-4 top-4">
-                <Button isIconOnly variant="overlay" label={say('common.close')} onClick={onClose}>
-                  <Icon of={XIcon} size={20} />
-                </Button>
-              </div>
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-text-muted">
-                <Spinner size="lg" label={say('screens.askableDialog.fetchingItsDetails')} />
-                <span aria-hidden className="text-sm font-medium">
-                  {say('screens.askableDialog.fetchingItsDetails')}
-                </span>
-              </div>
-            </div>
-            <Skeleton shape="soft" className="h-28 w-full" />
-            <Skeleton shape="soft" className="h-40 w-full" />
-          </div>
-        ) : (
-          <TintedGround tint={tint}>
-            <DialogArrival key={`${title.kind}:${title.id}`} className="flex flex-col">
-              <TitleHero
-                preview={
-                  <TrailerBackdrop
-                    label={say('common.titleTheTrailer', { title: title.title })}
-                    trailerUrl={
-                      title.backdropUrl === null ||
-                      title.trailerKey === null ||
-                      (title.kind !== 'film' && title.kind !== 'series')
-                        ? null
-                        : catalogueTrailerStreamUrl(title.kind, title.id)
-                    }
-                    closing={
-                      onBack === undefined ? (
-                        <ArtworkCloseButton onClose={onClose} />
-                      ) : (
-                        <ArtworkBackButton
-                          label={
-                            backLabel === undefined
-                              ? say('common.back')
-                              : say('common.backToName', { name: backLabel })
-                          }
-                          onBack={onBack}
-                        />
-                      )
-                    }
-                    backdrop={
-                      title.backdropUrl === null ? (
-                        <div className="absolute inset-0 overflow-hidden">
-                          {title.posterUrl === null ? null : (
-                            <img
-                              src={title.posterUrl}
-                              alt=""
-                              className="size-full scale-110 object-cover opacity-60 blur-2xl"
-                            />
-                          )}
-                        </div>
-                      ) : (
-                        <img
-                          src={title.backdropUrl}
-                          alt=""
-                          className="absolute inset-0 size-full object-cover"
-                        />
-                      )
-                    }
-                  />
+  const albumSeconds =
+    title === null ? 0 : title.tracks.reduce((sum, track) => sum + (track.seconds ?? 0), 0);
+  const requestButtons =
+    title === null || (mainAction === null && actions.length === 0) ? null : (
+      <>
+        {mainAction === null ? null : (
+          <div data-music-play className="w-full md:w-[21rem]">
+            {!isStreamable &&
+            mainAsk !== null &&
+            (choices.length > 1 || formatChoices.length > 1) &&
+            mainAction.isDisabled !== true &&
+            !isAsking ? (
+              <ActionMenu
+                label={mainAction.label}
+                align="start"
+                look="play"
+                trigger={
+                  <>
+                    <Icon of={mainAction.icon} size={18} />
+                    {mainAction.label}
+                    <Icon of={ChevronDownIcon} size={16} />
+                  </>
                 }
-              >
-                <DialogHeadline className="flex flex-col items-start gap-8">
-                  <div className="flex items-end gap-5">
-                    {isMusicRequest(title.kind) ? (
-                      <DialogHeadlinePart className="hidden w-32 sm:flex">
+                groups={[
+                  formatChoices.length > 1
+                    ? {
+                        name: say('screens.adminArea.profileEditor.formats'),
+                        items: formatChoices.map((choice) => ({
+                          id: choice.id,
+                          label: choice.label(),
+                          icon: <Icon of={choice.icon} size={18} />,
+                          onChoose: () => {
+                            send(
+                              askingFor(
+                                title,
+                                seasons,
+                                releaseTypes,
+                                followsNew,
+                                [...choice.formats],
+                                isWholeSeries,
+                              ),
+                              mainAsk.onAsked,
+                            );
+                          },
+                        })),
+                      }
+                    : {
+                        name: say('common.quality'),
+                        items: choices.map((choice) => ({
+                          id: choice.id,
+                          label: choice.name,
+                          icon: <Icon of={iconOfQuality(choice.name)} size={18} />,
+                          onChoose: () => {
+                            send({ ...mainAsk.asked, profileId: choice.id }, mainAsk.onAsked);
+                          },
+                        })),
+                      },
+                ]}
+              />
+            ) : (
+              <PlayWithRestart>
+                <Button
+                  variant="confirm"
+                  size="none"
+                  className={PLAY_FACE}
+                  disabled={mainAction.isDisabled === true}
+                  isLoading={mainAction.isLoading === true}
+                  onClick={() => {
+                    mainAction.onChoose?.();
+                  }}
+                >
+                  <Icon of={mainAction.icon} size={18} />
+                  {mainAction.label}
+                </Button>
+              </PlayWithRestart>
+            )}
+          </div>
+        )}
+
+        {actions.length === 0 ? null : (
+          <RoundActions
+            label={say('screens.askableDialog.moreToDoWithThis')}
+            actions={actions}
+            isCompact
+            className="md:ms-auto"
+          />
+        )}
+      </>
+    );
+
+  const body = (
+    <>
+      {found.isError ? (
+        <CouldNotRead
+          said={say('screens.askableDialog.thisTitleCouldNotBeRead')}
+          why={saidByTheServer(found.error)}
+          isTryingAgain={found.isFetching}
+          onTryAgain={() => {
+            void found.refetch();
+          }}
+        />
+      ) : title === null && arriving === null ? (
+        <div
+          aria-busy
+          className="flex min-h-[24rem] flex-col items-center justify-center gap-3 text-text-muted"
+        >
+          <Spinner size="lg" label={say('screens.askableDialog.fetchingItsDetails')} />
+          <span aria-hidden className="text-sm font-medium">
+            {say('screens.askableDialog.fetchingItsDetails')}
+          </span>
+        </div>
+      ) : (
+        <TintedGround tint={tint}>
+          <DialogArrival key={asking} className="flex flex-col">
+            {title === null ? (
+              arriving === null ? null : (
+                <>
+                  <>
+                    <MusicHeader
+                      eyebrow={
+                        arriving.kind === 'artist' ? say('common.artist') : say('common.album')
+                      }
+                      title={arriving.title}
+                      backdrop={arriving.posterUrl}
+                      artwork={
+                        <MusicArtwork
+                          src={arriving.posterUrl}
+                          label={say('common.theCoverOfTitle', { title: arriving.title })}
+                          shape={arriving.kind === 'artist' ? 'round' : 'square'}
+                          className="w-full"
+                        />
+                      }
+                      details={
+                        <>
+                          {arriving.subtitle === null ? null : (
+                            <span className="font-semibold text-text">{arriving.subtitle}</span>
+                          )}
+                          {arriving.year === null ? null : (
+                            <span>
+                              {arriving.subtitle === null ? '' : '· '}
+                              {arriving.year.toString()}
+                            </span>
+                          )}
+                        </>
+                      }
+                      actions={<Skeleton shape="round" className="h-11 w-32" />}
+                    />
+                  </>
+                  <div aria-busy className="flex flex-col gap-2 px-1 pb-8 pt-10 sm:px-2">
+                    <Skeleton
+                      label={say('screens.askableDialog.fetchingItsDetails')}
+                      className="h-6 w-24"
+                    />
+                    {ARRIVING_SONG_ROWS.map((row) => (
+                      <Skeleton key={row} className="h-11 w-full" />
+                    ))}
+                  </div>
+                </>
+              )
+            ) : (
+              <>
+                {isPage && isMusicRequest(title.kind) ? (
+                  <>
+                    <MusicHeader
+                      eyebrow={
+                        title.kind === 'artist'
+                          ? say('common.artist')
+                          : (title.albumFacts?.type ?? say('common.album'))
+                      }
+                      title={title.title}
+                      backdrop={artistPicture ?? title.posterUrl}
+                      backdropLook={artistPicture === null ? 'melted' : 'behind'}
+                      artwork={
                         <MusicArtwork
                           src={title.posterUrl}
                           label={say('common.theCoverOfTitle', { title: title.title })}
                           shape={title.kind === 'artist' ? 'round' : 'square'}
-                          isLifted
                           className="w-full"
                         />
-                      </DialogHeadlinePart>
-                    ) : (title.kind === 'book' || title.kind === 'bookSeries') &&
-                      title.posterUrl !== null ? (
-                      <DialogHeadlinePart className="hidden w-32 sm:flex">
-                        <img
-                          src={title.posterUrl}
-                          alt=""
-                          className="aspect-[2/3] w-full rounded-lg object-cover shadow-2xl"
-                        />
-                      </DialogHeadlinePart>
-                    ) : null}
-
-                    <div className="flex min-w-0 flex-col gap-2">
-                      {standing === null ? null : (
-                        <DialogHeadlinePart as="span">
-                          <Badge size="sm" tone={standing.tone}>
-                            {standing.label}
-                          </Badge>
-                        </DialogHeadlinePart>
-                      )}
-                      <DialogHeadlinePart
-                        as="h2"
-                        isTitle
-                        className={
-                          title.logoUrl === null || unlettered === title.id
-                            ? 'text-[clamp(1.75rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim'
-                            : 'flex'
-                        }
-                      >
-                        {title.logoUrl === null || unlettered === title.id ? (
-                          title.title
-                        ) : (
-                          <TitleLogo
-                            src={title.logoUrl}
-                            alt={title.title}
-                            className="max-h-[20svh] w-auto max-w-[min(70vw,30rem)] object-contain object-left"
-                            onError={() => {
-                              setUnlettered(title.id);
-                            }}
-                          />
-                        )}
-                      </DialogHeadlinePart>
-
-                      {going === null ? null : (
-                        <DialogHeadlinePart>
+                      }
+                      details={
+                        <>
+                          {title.subtitle === null ? null : title.kind === 'album' ? (
+                            <Button
+                              variant="link"
+                              size="none"
+                              hasTooltip={false}
+                              className="font-semibold text-text"
+                              onClick={() => {
+                                openByName({ kind: 'artist', artist: title.subtitle ?? '' });
+                              }}
+                            >
+                              {title.subtitle}
+                            </Button>
+                          ) : (
+                            <span className="font-semibold text-text">{title.subtitle}</span>
+                          )}
+                          {[
+                            title.albumFacts?.releasedOn === null ||
+                            title.albumFacts?.releasedOn === undefined
+                              ? title.year === null
+                                ? null
+                                : title.year.toString()
+                              : nameTheReleaseDay(title.albumFacts.releasedOn),
+                            title.tracks.length === 0
+                              ? null
+                              : sayCount('common.count.songs', title.tracks.length),
+                            albumSeconds === 0 ? null : formatDuration(albumSeconds),
+                          ]
+                            .filter((fact) => fact !== null)
+                            .map((fact, at, facts) => (
+                              <span key={fact}>
+                                {at === 0 && title.subtitle === null ? '' : '· '}
+                                {albumSeconds !== 0 && at === facts.length - 1 ? (
+                                  <SpacedTime time={fact} />
+                                ) : (
+                                  fact
+                                )}
+                              </span>
+                            ))}
+                          {standing === null ? null : (
+                            <span className="ms-1 flex">
+                              <Badge size="sm" tone={standing.tone}>
+                                {standing.label}
+                              </Badge>
+                            </span>
+                          )}
+                        </>
+                      }
+                      actions={requestButtons ?? undefined}
+                    />
+                    {going === null && note === null ? null : (
+                      <div className="flex flex-col gap-2 px-2 pb-4 sm:px-3">
+                        {going === null ? null : (
                           <ProgressBar
                             label={say('common.howFarTitleHasDownloaded', { title: title.title })}
                             value={Math.round(going.progress * 1000) / 10}
                             className="max-w-md"
-                            readout={
-                              <DownloadProgressReadout
-                                progress={going}
-                                className="text-on-scrim/75"
-                              />
-                            }
+                            readout={<DownloadProgressReadout progress={going} />}
                           />
-                        </DialogHeadlinePart>
-                      )}
-                    </div>
-                  </div>
-
-                  {mainAction === null && actions.length === 0 ? null : (
-                    <DialogHeadlinePart className="flex w-full flex-wrap items-center gap-3">
-                      {mainAction === null ? null : (
-                        <div className="w-full md:w-[21rem]">
-                          {!isStreamable &&
-                          mainAsk !== null &&
-                          (choices.length > 1 || formatChoices.length > 1) &&
-                          mainAction.isDisabled !== true &&
-                          !isAsking ? (
-                            <ActionMenu
-                              label={mainAction.label}
-                              align="start"
-                              look="play"
-                              trigger={
-                                <>
-                                  <Icon of={mainAction.icon} size={18} />
-                                  {mainAction.label}
-                                  <Icon of={ChevronDownIcon} size={16} />
-                                </>
-                              }
-                              groups={[
-                                formatChoices.length > 1
-                                  ? {
-                                      name: say('screens.adminArea.profileEditor.formats'),
-                                      items: formatChoices.map((choice) => ({
-                                        id: choice.id,
-                                        label: choice.label(),
-                                        icon: <Icon of={choice.icon} size={18} />,
-                                        onChoose: () => {
-                                          send(
-                                            askingFor(
-                                              title,
-                                              seasons,
-                                              releaseTypes,
-                                              followsNew,
-                                              [...choice.formats],
-                                              isWholeSeries,
-                                            ),
-                                            mainAsk.onAsked,
-                                          );
-                                        },
-                                      })),
-                                    }
-                                  : {
-                                      name: say('common.quality'),
-                                      items: choices.map((choice) => ({
-                                        id: choice.id,
-                                        label: choice.name,
-                                        icon: <Icon of={iconOfQuality(choice.name)} size={18} />,
-                                        onChoose: () => {
-                                          send(
-                                            { ...mainAsk.asked, profileId: choice.id },
-                                            mainAsk.onAsked,
-                                          );
-                                        },
-                                      })),
-                                    },
-                              ]}
-                            />
+                        )}
+                        {note === null ? null : (
+                          <span role="alert" className="text-sm font-medium text-text">
+                            {note}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    {title.tracks.length === 0 ? null : (
+                      <div className="min-w-0 pb-4">
+                        <AlbumTracks
+                          tracks={title.tracks}
+                          label={title.label}
+                          artist={title.subtitle ?? ''}
+                          {...(title.subtitle === null
+                            ? {}
+                            : {
+                                onArtist: () => {
+                                  openByName({ kind: 'artist', artist: title.subtitle ?? '' });
+                                },
+                              })}
+                        />
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <TitleHero
+                    preview={
+                      <TrailerBackdrop
+                        label={say('common.titleTheTrailer', { title: title.title })}
+                        trailerUrl={
+                          title.backdropUrl === null ||
+                          title.trailerKey === null ||
+                          (title.kind !== 'film' && title.kind !== 'series')
+                            ? null
+                            : catalogueTrailerStreamUrl(title.kind, title.id)
+                        }
+                        closing={
+                          onBack === undefined ? (
+                            <ArtworkCloseButton onClose={onClose} />
                           ) : (
-                            <PlayWithRestart>
-                              <Button
-                                variant="confirm"
-                                size="none"
-                                className={PLAY_FACE}
-                                disabled={mainAction.isDisabled === true}
-                                isLoading={mainAction.isLoading === true}
-                                onClick={() => {
-                                  mainAction.onChoose?.();
+                            <ArtworkBackButton
+                              label={
+                                backLabel === undefined
+                                  ? say('common.back')
+                                  : say('common.backToName', { name: backLabel })
+                              }
+                              onBack={onBack}
+                            />
+                          )
+                        }
+                        backdrop={
+                          title.backdropUrl === null ? (
+                            <div className="absolute inset-0 overflow-hidden">
+                              {title.posterUrl === null ? null : (
+                                <img
+                                  src={title.posterUrl}
+                                  alt=""
+                                  className="size-full scale-110 object-cover opacity-60 blur-2xl"
+                                />
+                              )}
+                            </div>
+                          ) : (
+                            <img
+                              src={title.backdropUrl}
+                              alt=""
+                              className="absolute inset-0 size-full object-cover"
+                            />
+                          )
+                        }
+                      />
+                    }
+                  >
+                    <DialogHeadline className="flex flex-col items-start gap-8">
+                      <div className="flex items-end gap-5">
+                        {isMusicRequest(title.kind) ? (
+                          <DialogHeadlinePart className="hidden w-32 sm:flex">
+                            <MusicArtwork
+                              src={title.posterUrl}
+                              label={say('common.theCoverOfTitle', { title: title.title })}
+                              shape={title.kind === 'artist' ? 'round' : 'square'}
+                              isLifted
+                              className="w-full"
+                            />
+                          </DialogHeadlinePart>
+                        ) : (title.kind === 'book' || title.kind === 'bookSeries') &&
+                          title.posterUrl !== null ? (
+                          <DialogHeadlinePart className="hidden w-32 sm:flex">
+                            <img
+                              src={title.posterUrl}
+                              alt=""
+                              className="aspect-[2/3] w-full rounded-lg object-cover shadow-2xl"
+                            />
+                          </DialogHeadlinePart>
+                        ) : null}
+
+                        <div className="flex min-w-0 flex-col gap-2">
+                          {standing === null ? null : (
+                            <DialogHeadlinePart as="span">
+                              <Badge size="sm" tone={standing.tone}>
+                                {standing.label}
+                              </Badge>
+                            </DialogHeadlinePart>
+                          )}
+                          <DialogHeadlinePart
+                            as="h2"
+                            isTitle
+                            className={
+                              title.logoUrl === null || unlettered === title.id
+                                ? 'text-[clamp(1.75rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim'
+                                : 'flex'
+                            }
+                          >
+                            {title.logoUrl === null || unlettered === title.id ? (
+                              title.title
+                            ) : (
+                              <TitleLogo
+                                src={title.logoUrl}
+                                alt={title.title}
+                                className="max-h-[20svh] w-auto max-w-[min(70vw,30rem)] object-contain object-left"
+                                onError={() => {
+                                  setUnlettered(title.id);
                                 }}
-                              >
-                                <Icon of={mainAction.icon} size={18} />
-                                {mainAction.label}
-                              </Button>
-                            </PlayWithRestart>
+                              />
+                            )}
+                          </DialogHeadlinePart>
+
+                          {going === null ? null : (
+                            <DialogHeadlinePart>
+                              <ProgressBar
+                                label={say('common.howFarTitleHasDownloaded', {
+                                  title: title.title,
+                                })}
+                                value={Math.round(going.progress * 1000) / 10}
+                                className="max-w-md"
+                                readout={
+                                  <DownloadProgressReadout
+                                    progress={going}
+                                    className="text-on-scrim/75"
+                                  />
+                                }
+                              />
+                            </DialogHeadlinePart>
                           )}
                         </div>
+                      </div>
+
+                      {requestButtons === null ? null : (
+                        <DialogHeadlinePart className="flex w-full flex-wrap items-center gap-3">
+                          {requestButtons}
+                        </DialogHeadlinePart>
                       )}
 
-                      {actions.length === 0 ? null : (
-                        <RoundActions
-                          label={say('screens.askableDialog.moreToDoWithThis')}
-                          actions={actions}
-                          isCompact
-                          className="md:ms-auto"
-                        />
+                      {note === null ? null : (
+                        <DialogHeadlinePart as="span" className="text-sm font-medium text-on-scrim">
+                          <span role="alert">{note}</span>
+                        </DialogHeadlinePart>
                       )}
-                    </DialogHeadlinePart>
-                  )}
-
-                  {note === null ? null : (
-                    <DialogHeadlinePart as="span" className="text-sm font-medium text-on-scrim">
-                      <span role="alert">{note}</span>
-                    </DialogHeadlinePart>
-                  )}
-                </DialogHeadline>
-              </TitleHero>
-
-              <DialogHeadline className="grid gap-x-12 gap-y-5 px-1 pt-2 sm:px-2 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
-                <div className="flex min-w-0 flex-col gap-4">
-                  <DialogHeadlinePart className="flex flex-col gap-2.5">
-                    <span className="text-base text-text-muted">
-                      {[
-                        title.rating === null || title.rating === undefined
-                          ? told?.rating === null || told?.rating === undefined
-                            ? null
-                            : `★ ${told.rating.average.toFixed(1)}`
-                          : `★ ${title.rating.toFixed(1)}`,
-                        describeAskableFacts({ ...title, genres: [] }),
-                        told?.pages === null || told?.pages === undefined
-                          ? null
-                          : sayCount('common.count.pages', told.pages),
-                      ]
-                        .filter((fact) => fact !== null && fact !== '')
-                        .join(' · ')}
-                    </span>
-
-                    {title.certification === null ||
-                    title.certification === undefined ||
-                    title.certification === '' ||
-                    title.certificationRegion === null ||
-                    title.certificationRegion === undefined ? null : (
-                      <span className="flex">
-                        <AgeRating
-                          certification={title.certification}
-                          region={title.certificationRegion}
-                        />
-                      </span>
-                    )}
-                  </DialogHeadlinePart>
-
-                  {whoElse === null && myProfileAsk === null ? null : (
-                    <DialogHeadlinePart className="flex flex-col gap-1 text-sm text-text-muted">
-                      {whoElse === null ? null : <span>{whoElse}</span>}
-                      {myProfileAsk === null ? null : <span>{myProfileAsk}</span>}
-                    </DialogHeadlinePart>
-                  )}
-
-                  {overview === null ? null : (
-                    <DialogHeadlinePart>
-                      <ReadMore
-                        lines={5}
-                        className="max-w-[65ch] whitespace-pre-line text-base leading-relaxed text-text"
-                      >
-                        {overview}
-                      </ReadMore>
-                    </DialogHeadlinePart>
-                  )}
-                </div>
-
-                <DialogHeadlinePart className="flex flex-col gap-3 text-sm leading-relaxed">
-                  {title.cast.length === 0 ? null : (
-                    <p>
-                      <span className="text-text-muted">{say('common.cast')}: </span>
-                      <span className="text-text">
-                        {title.cast
-                          .slice(0, 3)
-                          .map((member) => member.name)
-                          .join(', ')}
-                      </span>
-                    </p>
-                  )}
-
-                  {genres.length === 0 ? null : (
-                    <p>
-                      <span className="text-text-muted">{say('common.genres')}: </span>
-                      <span className="text-text">{genres.join(', ')}</span>
-                    </p>
-                  )}
-
-                  {told?.publishers[0] === undefined ? null : (
-                    <p>
-                      <span className="text-text-muted">
-                        {say('screens.bookDialog.publisher')}:{' '}
-                      </span>
-                      <span className="text-text">{told.publishers[0]}</span>
-                    </p>
-                  )}
-
-                  {told?.languages[0] === undefined ? null : (
-                    <p>
-                      <span className="text-text-muted">{say('common.language')}: </span>
-                      <span className="text-text">{told.languages[0]}</span>
-                    </p>
-                  )}
-
-                  {told?.rating === null || told?.rating === undefined ? null : (
-                    <p>
-                      <span className="text-text-muted">
-                        {say('screens.bookDialog.readersRating')}:{' '}
-                      </span>
-                      <span className="text-text">
-                        {say('screens.bookDialog.ratingOutOfFive', {
-                          rating: told.rating.average.toFixed(1),
-                        })}
-                      </span>
-                      <span className="text-text-muted">
-                        {' · '}
-                        {sayCount('screens.bookDialog.count.ratings', told.rating.count)}
-                      </span>
-                    </p>
-                  )}
-                </DialogHeadlinePart>
-              </DialogHeadline>
-
-              <DialogSections isOpen className="flex flex-col gap-10 px-1 pb-8 pt-10 sm:px-2">
-                {title.tracks.length === 0 ? null : (
-                  <DialogSection heading={say('common.songs2')}>
-                    <AlbumTracks tracks={title.tracks} label={title.label} />
-                  </DialogSection>
+                    </DialogHeadline>
+                  </TitleHero>
                 )}
 
-                {isAddingSeasons ? (
-                  <DialogSection>
-                    <SeasonChooser
-                      tmdbId={Number(title.id)}
-                      seasons={adding}
-                      onChange={setAdding}
-                      followsNew={addsFollowing}
-                      onFollowsNew={setAddsFollowing}
-                      alreadyAsked={askedSeasons}
-                      isFollowedAlready={isFollowedAlready}
-                    />
-                  </DialogSection>
-                ) : !isAskable ? null : title.kind === 'series' ? (
-                  <DialogSection>
-                    <SeasonChooser
-                      tmdbId={Number(title.id)}
-                      seasons={seasons}
-                      onChange={setSeasons}
-                      followsNew={followsNew}
-                      onFollowsNew={setFollowsNew}
-                    />
-                  </DialogSection>
-                ) : title.kind === 'artist' ? (
-                  <DialogSection>
-                    <ReleaseTypeChooser value={releaseTypes} onChange={setReleaseTypes} />
-                  </DialogSection>
-                ) : title.kind === 'book' && title.series !== null && title.series !== undefined ? (
-                  <DialogSection>
-                    <Checkbox
-                      label={say('screens.askableDialog.everyBookInSeries', {
-                        series: title.series.name,
-                      })}
-                      description={say('screens.askableDialog.andItsNewBooks')}
-                      checked={isWholeSeries}
-                      onCheckedChange={setIsWholeSeries}
-                    />
-                  </DialogSection>
-                ) : null}
+                <DialogHeadline className="grid gap-x-12 gap-y-5 px-1 pt-2 sm:px-2 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
+                  <div className="flex min-w-0 flex-col gap-4">
+                    {isPage && isMusicRequest(title.kind) ? null : (
+                      <DialogHeadlinePart className="flex flex-col gap-2.5">
+                        <span className="text-base text-text-muted">
+                          {[
+                            title.rating === null || title.rating === undefined
+                              ? told?.rating === null || told?.rating === undefined
+                                ? null
+                                : `★ ${told.rating.average.toFixed(1)}`
+                              : `★ ${title.rating.toFixed(1)}`,
+                            describeAskableFacts({ ...title, genres: [] }),
+                            told?.pages === null || told?.pages === undefined
+                              ? null
+                              : sayCount('common.count.pages', told.pages),
+                          ]
+                            .filter((fact) => fact !== null && fact !== '')
+                            .join(' · ')}
+                        </span>
 
-                {groupReleases(title.albums).map((group) => (
-                  <DialogSection key={group.id} heading={group.title}>
-                    <SlidingList
-                      items={group.albums}
-                      keyOf={(album) => album.id}
-                      renderItem={(album) => (
-                        <span className="group flex items-center gap-3 py-2">
-                          <span className="relative size-12 shrink-0">
+                        {title.certification === null ||
+                        title.certification === undefined ||
+                        title.certification === '' ||
+                        title.certificationRegion === null ||
+                        title.certificationRegion === undefined ? null : (
+                          <span className="flex">
+                            <AgeRating
+                              certification={title.certification}
+                              region={title.certificationRegion}
+                            />
+                          </span>
+                        )}
+                      </DialogHeadlinePart>
+                    )}
+
+                    {whoElse === null && myProfileAsk === null ? null : (
+                      <DialogHeadlinePart className="flex flex-col gap-1 text-sm text-text-muted">
+                        {whoElse === null ? null : <span>{whoElse}</span>}
+                        {myProfileAsk === null ? null : <span>{myProfileAsk}</span>}
+                      </DialogHeadlinePart>
+                    )}
+
+                    {overview === null ? null : (
+                      <DialogHeadlinePart>
+                        <ReadMore
+                          lines={5}
+                          className="max-w-[65ch] whitespace-pre-line text-base leading-relaxed text-text"
+                        >
+                          {overview}
+                        </ReadMore>
+                      </DialogHeadlinePart>
+                    )}
+                  </div>
+
+                  <DialogHeadlinePart className="flex flex-col gap-3 text-sm leading-relaxed">
+                    {title.cast.length === 0 ? null : (
+                      <p>
+                        <span className="text-text-muted">{say('common.cast')}: </span>
+                        <span className="text-text">
+                          {title.cast
+                            .slice(0, 3)
+                            .map((member) => member.name)
+                            .join(', ')}
+                        </span>
+                      </p>
+                    )}
+
+                    {genres.length === 0 ? null : (
+                      <p>
+                        <span className="text-text-muted">{say('common.genres')}: </span>
+                        <span className="text-text">{genres.join(', ')}</span>
+                      </p>
+                    )}
+
+                    {told?.publishers[0] === undefined ? null : (
+                      <p>
+                        <span className="text-text-muted">
+                          {say('screens.bookDialog.publisher')}:{' '}
+                        </span>
+                        <span className="text-text">{told.publishers[0]}</span>
+                      </p>
+                    )}
+
+                    {told?.languages[0] === undefined ? null : (
+                      <p>
+                        <span className="text-text-muted">{say('common.language')}: </span>
+                        <span className="text-text">{told.languages[0]}</span>
+                      </p>
+                    )}
+
+                    {told?.rating === null || told?.rating === undefined ? null : (
+                      <p>
+                        <span className="text-text-muted">
+                          {say('screens.bookDialog.readersRating')}:{' '}
+                        </span>
+                        <span className="text-text">
+                          {say('screens.bookDialog.ratingOutOfFive', {
+                            rating: told.rating.average.toFixed(1),
+                          })}
+                        </span>
+                        <span className="text-text-muted">
+                          {' · '}
+                          {sayCount('screens.bookDialog.count.ratings', told.rating.count)}
+                        </span>
+                      </p>
+                    )}
+                  </DialogHeadlinePart>
+                </DialogHeadline>
+
+                <DialogSections isOpen className="flex flex-col gap-10 px-1 pb-8 pt-10 sm:px-2">
+                  {title.tracks.length === 0 || (isPage && isMusicRequest(title.kind)) ? null : (
+                    <DialogSection heading={say('common.songs2')}>
+                      <AlbumTracks
+                        tracks={title.tracks}
+                        label={title.label}
+                        artist={title.subtitle ?? ''}
+                      />
+                    </DialogSection>
+                  )}
+
+                  {isAddingSeasons ? (
+                    <DialogSection>
+                      <SeasonChooser
+                        tmdbId={Number(title.id)}
+                        seasons={adding}
+                        onChange={setAdding}
+                        followsNew={addsFollowing}
+                        onFollowsNew={setAddsFollowing}
+                        alreadyAsked={askedSeasons}
+                        isFollowedAlready={isFollowedAlready}
+                      />
+                    </DialogSection>
+                  ) : !isAskable ? null : title.kind === 'series' ? (
+                    <DialogSection>
+                      <SeasonChooser
+                        tmdbId={Number(title.id)}
+                        seasons={seasons}
+                        onChange={setSeasons}
+                        followsNew={followsNew}
+                        onFollowsNew={setFollowsNew}
+                      />
+                    </DialogSection>
+                  ) : title.kind === 'artist' ? (
+                    <DialogSection>
+                      <ReleaseTypeChooser value={releaseTypes} onChange={setReleaseTypes} />
+                    </DialogSection>
+                  ) : title.kind === 'book' &&
+                    title.series !== null &&
+                    title.series !== undefined ? (
+                    <DialogSection>
+                      <Checkbox
+                        label={say('screens.askableDialog.everyBookInSeries', {
+                          series: title.series.name,
+                        })}
+                        description={say('screens.askableDialog.andItsNewBooks')}
+                        checked={isWholeSeries}
+                        onCheckedChange={setIsWholeSeries}
+                      />
+                    </DialogSection>
+                  ) : null}
+
+                  {groupReleases(title.albums).map((group) => (
+                    <DialogSection key={group.id} heading={group.title}>
+                      <SlidingList
+                        items={group.albums}
+                        keyOf={(album) => album.id}
+                        renderItem={(album) => (
+                          <span className="group flex items-center gap-3 py-2">
                             <MusicArtwork
                               src={album.coverUrl}
                               label={say('common.theCoverOfTitle', { title: album.title })}
-                              className="size-12"
+                              className="size-12 shrink-0"
                             />
-                            <span
-                              className={cn(
-                                'absolute inset-0 flex items-center justify-center rounded-md bg-shade/40 transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-out)] focus-within:opacity-100',
-                                sample.heard === album.id || sample.finding === album.id
-                                  ? 'opacity-100'
-                                  : 'opacity-0 group-hover:opacity-100',
-                              )}
-                            >
+                            <span className="flex min-w-0 flex-1 flex-col">
+                              <span className="truncate text-sm text-text">{album.title}</span>
+                              <span className="text-xs text-text-muted">
+                                {album.firstReleased?.slice(0, 4) ??
+                                  say('screens.askableDialog.noYearGiven')}
+                              </span>
+                            </span>
+                            {!kinds.has('album') ? null : askedAlbums.has(album.id) ? (
+                              <Badge size="sm" tone={STATUS_LOOK.queued.tone}>
+                                {say('common.requested')}
+                              </Badge>
+                            ) : (
                               <Button
-                                isIconOnly
-                                variant="overlay"
+                                variant="ghost"
                                 size="xs"
-                                label={
-                                  sample.heard === album.id
-                                    ? say('screens.askableDialog.stopTheSampleOfTitle', {
-                                        title: album.title,
-                                      })
-                                    : say('screens.askableDialog.playASampleOfTitle', {
-                                        title: album.title,
-                                      })
-                                }
-                                isActive={sample.heard === album.id}
-                                isLoading={sample.finding === album.id}
+                                isLoading={isAsking}
                                 onClick={() => {
-                                  void sample.toggle(album.id, title.title, album.title);
+                                  ask({ kind: 'album', musicBrainzId: album.id }, () => {
+                                    setAskedAlbums(new Set([...askedAlbums, album.id]));
+                                  });
                                 }}
                               >
-                                <Icon
-                                  of={sample.heard === album.id ? StopFilledIcon : PlayFilledIcon}
-                                  size={14}
-                                />
+                                {say('common.request')}
                               </Button>
-                            </span>
+                            )}
                           </span>
-                          <span className="flex min-w-0 flex-1 flex-col">
-                            <span className="truncate text-sm text-text">{album.title}</span>
-                            <span className="text-xs text-text-muted">
-                              {album.firstReleased?.slice(0, 4) ??
-                                say('screens.askableDialog.noYearGiven')}
-                            </span>
-                          </span>
-                          {!kinds.has('album') ? null : askedAlbums.has(album.id) ? (
-                            <Badge size="sm" tone={STATUS_LOOK.queued.tone}>
-                              {say('common.requested')}
-                            </Badge>
-                          ) : (
-                            <Button
-                              variant="ghost"
-                              size="xs"
-                              isLoading={isAsking}
-                              onClick={() => {
-                                ask({ kind: 'album', musicBrainzId: album.id }, () => {
-                                  setAskedAlbums(new Set([...askedAlbums, album.id]));
-                                });
-                              }}
-                            >
-                              {say('common.request')}
-                            </Button>
-                          )}
-                        </span>
-                      )}
-                    />
-                  </DialogSection>
-                ))}
+                        )}
+                      />
+                    </DialogSection>
+                  ))}
 
-                {title.cast.length === 0 ? null : (
-                  <DialogSection>
-                    <CastGrid
-                      members={title.cast.map((member) => ({
-                        personId: member.personId,
-                        name: member.name,
-                        role: member.role ?? '',
-                        imageUrl: member.photoUrl,
-                      }))}
-                      {...(onOpenPerson === undefined
+                  {title.cast.length === 0 ? null : (
+                    <DialogSection>
+                      <CastGrid
+                        members={title.cast.map((member) => ({
+                          personId: member.personId,
+                          name: member.name,
+                          role: member.role ?? '',
+                          imageUrl: member.photoUrl,
+                        }))}
+                        {...(onOpenPerson === undefined
+                          ? {}
+                          : {
+                              onOpenPerson: (member: CastMember) => {
+                                if (member.personId !== null && member.personId !== undefined) {
+                                  onOpenPerson(member.personId, member.role);
+                                }
+                              },
+                            })}
+                      />
+                    </DialogSection>
+                  )}
+
+                  {told === undefined || told === null || title.kind !== 'book' ? null : (
+                    <BookAboutSections
+                      known={told}
+                      author={title.authors[0] ?? title.subtitle}
+                      onOpenBook={(bookId) => {
+                        onOpen('book', bookId);
+                      }}
+                      {...(onAsk === undefined
                         ? {}
                         : {
-                            onOpenPerson: (member: CastMember) => {
-                              if (member.personId !== null && member.personId !== undefined) {
-                                onOpenPerson(member.personId, member.role);
-                              }
+                            onAsk: (another: string) => {
+                              setIsWholeSeries(false);
+                              onAsk(another);
                             },
                           })}
                     />
-                  </DialogSection>
-                )}
+                  )}
+                </DialogSections>
+              </>
+            )}
+          </DialogArrival>
+        </TintedGround>
+      )}
+    </>
+  );
 
-                {told === undefined || told === null || title.kind !== 'book' ? null : (
-                  <BookAboutSections
-                    known={told}
-                    author={title.authors[0] ?? title.subtitle}
-                    onOpenBook={(bookId) => {
-                      onOpen('book', bookId);
-                    }}
-                    {...(onAsk === undefined
-                      ? {}
-                      : {
-                          onAsk: (another: string) => {
-                            setIsWholeSeries(false);
-                            onAsk(another);
-                          },
-                        })}
-                  />
-                )}
-              </DialogSections>
-            </DialogArrival>
-          </TintedGround>
-        )}
-      </DialogContent>
-
+  const beside = (
+    <>
       <Dialog
         label={
           title === null
@@ -1193,6 +1340,28 @@ const AskableDialog = ({
           }
         }}
       />
+    </>
+  );
+
+  if (isPage) {
+    return named === null ? null : (
+      <div className="p-2">
+        {body}
+        {beside}
+      </div>
+    );
+  }
+
+  return (
+    <Dialog
+      label={title?.title ?? say('screens.askableDialog.somethingToAskFor')}
+      isOpen={named !== null && heldId === null}
+      onClose={onClose}
+      size="stage"
+      edge={tint}
+    >
+      <DialogContent className="p-3 sm:p-4">{body}</DialogContent>
+      {beside}
     </Dialog>
   );
 };

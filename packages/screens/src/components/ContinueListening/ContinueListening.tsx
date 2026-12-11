@@ -9,13 +9,22 @@ import { say } from '@ValenceI18n/say';
 /**
  * The audiobooks somebody is partway through, most recently heard first, each saying the chapter
  * they are on and how long is left — the listening counterpart of "continue reading". Nothing is
- * drawn until there is something to carry on with.
+ * drawn until there is something to carry on with. A book the profile finished, put aside or took
+ * out of the row stays out of it.
  *
  * @param onOpen - Told which book was chosen.
  */
 const ContinueListening = ({ onOpen }: ContinueListeningProps) => {
+  const standings = useQuery(bookQueries.standings());
+  const setAside = useMemo(
+    () => new Set((standings.data ?? []).map((standing) => standing.bookId)),
+    [standings.data],
+  );
   const asked = useQuery(bookQueries.listening());
-  const unfinished = useMemo(() => stillListening(asked.data ?? []), [asked.data]);
+  const unfinished = useMemo(
+    () => stillListening(asked.data ?? []).filter(({ book }) => !setAside.has(book.id)),
+    [asked.data, setAside],
+  );
   const progress = useMemo(
     () => new Map(unfinished.map(({ book, fraction, detail }) => [book.id, { fraction, detail }])),
     [unfinished],
@@ -31,7 +40,7 @@ const ContinueListening = ({ onOpen }: ContinueListeningProps) => {
       books={unfinished.map(({ book }) => book)}
       progress={progress}
       onOpen={onOpen}
-      isSquare
+      isHeard
     />
   );
 };

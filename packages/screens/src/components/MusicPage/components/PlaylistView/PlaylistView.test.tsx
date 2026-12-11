@@ -42,6 +42,8 @@ const summary = (overrides: Partial<PlaylistSummary> = {}): PlaylistSummary => (
   durationSeconds: 7600,
   artworkAlbumIds: [],
   hasOwnArtwork: false,
+  catalogueUrl: null,
+  isPreview: false,
   isSmart: false,
   rules: null,
   updatedAt: '2026-09-18T00:00:00.000Z',
@@ -328,7 +330,10 @@ describe('PlaylistView', () => {
       rows.map((row) => within(row).queryByText(/^(Track \d|Low Tide)$/u)?.textContent),
     ).toEqual(['Track 1', 'Low Tide', 'Track 2']);
     expect(screen.getByText('· 1 song not in your library')).toBeInTheDocument();
-    expect(screen.getByText('Mara Quill · Not in your library')).toBeInTheDocument();
+    expect(screen.getByText('· 3 songs')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mara Quill' }).parentElement).toHaveTextContent(
+      'Mara Quill · Not in your library',
+    );
     expect(
       screen.queryByRole('button', { name: 'Request the album Low Tide is on' }),
     ).not.toBeInTheDocument();
@@ -365,6 +370,25 @@ describe('PlaylistView', () => {
       await screen.findByRole('dialog', { name: 'Request missing songs' }),
     ).toBeInTheDocument();
   });
+  it('asks for the songs from the big button, in place of Play, where the library has none of them', async () => {
+    held.music = true;
+    serve(summary({ missingCount: 2 }), [missingEntry(1, 'Low Tide'), missingEntry(2, 'Undertow')]);
+    renderInAnAddress(<PlaylistView playlistId={PLAYLIST_ID} />);
+
+    const request = await screen.findByRole('button', { name: 'Request missing songs' });
+
+    expect(request).toHaveTextContent('Request');
+    expect(screen.queryByRole('button', { name: 'Play' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Shuffle' })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Request missing songs' })).toHaveLength(1);
+
+    await userEvent.click(request);
+
+    expect(
+      await screen.findByRole('dialog', { name: 'Request missing songs' }),
+    ).toBeInTheDocument();
+  });
+
   it('opens on requesting its missing songs where the notice that their albums were found leads', async () => {
     held.music = true;
     serve(summary({ missingCount: 1 }), [entry(1, aTrack(1)), missingEntry(2, 'Low Tide')]);
@@ -373,5 +397,28 @@ describe('PlaylistView', () => {
     expect(
       await screen.findByRole('dialog', { name: 'Request missing songs' }),
     ).toBeInTheDocument();
+  });
+
+  it('offers to follow a playlist opened only to look at, and asks the server to', async () => {
+    serve(summary({ isPreview: true }));
+    renderInAnAddress(<PlaylistView playlistId={PLAYLIST_ID} />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Follow' }));
+
+    await waitFor(() => {
+      expect(
+        requests.mock.calls.some(
+          ([input]) => input === `/api/music/playlists/${PLAYLIST_ID}/follow`,
+        ),
+      ).toBe(true);
+    });
+  });
+
+  it('offers no follow for a playlist already among this profile’s', async () => {
+    renderInAnAddress(<PlaylistView playlistId={PLAYLIST_ID} />);
+
+    await screen.findByRole('list', { name: 'Sunday morning' });
+
+    expect(screen.queryByRole('button', { name: 'Follow' })).not.toBeInTheDocument();
   });
 });

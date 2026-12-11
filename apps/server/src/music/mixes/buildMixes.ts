@@ -29,7 +29,9 @@ const NAMED_IN_DETAIL = 3;
 
 const MOST_GENRES = 6;
 
-const MOST_DECADES = 4;
+const MOST_BEST_OF = 4;
+
+const ENOUGH_OF_AN_ARTIST = 10;
 
 const FAMILIAR_SHARE = 0.6;
 
@@ -90,7 +92,7 @@ const genreOfEachArtist = (songs: readonly CatalogueSong[]): Map<string, string>
  * @param trackIds - The songs in the mix.
  * @param byId - The songs there are.
  * @param leadArtistId - The artist to put first whatever the count, for one it is named after.
- * @returns The artists, the most of it first.
+ * @returns Every artist in it, the most of it first.
  */
 const facesOf = (
   trackIds: readonly string[],
@@ -121,7 +123,6 @@ const facesOf = (
         Number(other.id === leadArtistId) - Number(one.id === leadArtistId) ||
         other.songs - one.songs,
     )
-    .slice(0, FACES + 1)
     .map(({ id, name, albumId }) => ({ id, name, albumId }));
 };
 
@@ -129,8 +130,10 @@ const facesOf = (
  * The mixes Valence makes for one profile, from the music it may hear and what it has heard: a few
  * daily mixes, each a cluster of the artists it plays together with music like them it has not
  * heard; what it has had on repeat this month; what it played a lot and has let go quiet; a station
- * for each artist it plays most, of them and the artists closest to them; and one mix for each genre
- * and each decade there is plenty of. Each says which artists are most of it, for its artwork.
+ * for each artist it plays most, of them and the artists closest to them; the best of each artist it
+ * has played most this year; one mix for each genre and each decade there is plenty of; and what it
+ * has not played this year. Each says which artists are most of it, for its artwork, led
+ * by one no mix before it is led by, unless it is named after its own.
  *
  * Every mix is in an order that holds for the day and changes the next, from the seed. A mix with
  * too little in it to be worth playing is left out rather than made thin.
@@ -286,6 +289,62 @@ const buildMixes = ({ songs, lately, overTheYear, liked, nowMs, seed }: MixMater
       }
     });
 
+  const yearOf = new Map(overTheYear.map((count) => [count.trackId, count.plays]));
+  const playedThisYear = new Map<string, number>();
+
+  for (const count of overTheYear) {
+    for (const artist of byId.get(count.trackId)?.artists ?? []) {
+      playedThisYear.set(artist.id, (playedThisYear.get(artist.id) ?? 0) + count.plays);
+    }
+  }
+
+  const songsOf = new Map<string, (typeof songs)[number][]>();
+
+  for (const song of songs) {
+    for (const artistId of new Set(song.artists.map((one) => one.id))) {
+      const theirs = songsOf.get(artistId);
+
+      if (theirs !== undefined) {
+        theirs.push(song);
+      } else if (playedThisYear.has(artistId)) {
+        songsOf.set(artistId, [song]);
+      }
+    }
+  }
+
+  [...playedThisYear]
+    .sort((one, other) => other[1] - one[1])
+    .map(([artistId]) => ({ artistId, theirs: songsOf.get(artistId) ?? [] }))
+    .filter(({ theirs }) => theirs.length >= ENOUGH_OF_AN_ARTIST)
+    .slice(0, MOST_BEST_OF)
+    .forEach(({ artistId, theirs }) => {
+      const name = theirs
+        .flatMap((song) => song.artists)
+        .find((artist) => artist.id === artistId)?.name;
+      const shuffled = seededShuffle(theirs, `${seed}:best-of:${artistId}`);
+      const best = shuffled
+        .map((song, at) => ({ song, at }))
+        .sort(
+          (one, other) =>
+            (yearOf.get(other.song.id) ?? 0) - (yearOf.get(one.song.id) ?? 0) ||
+            Number(liked.has(other.song.id)) - Number(liked.has(one.song.id)) ||
+            one.at - other.at,
+        )
+        .slice(0, REPEAT_LENGTH)
+        .map(({ song }) => song.id);
+
+      if (name !== undefined) {
+        mixes.push({
+          id: `best-of-${artistId}`,
+          kind: 'bestOf',
+          title: say('server.music.mixes.bestOf', { artist: name }),
+          detail: say('server.music.mixes.bestOfDetail'),
+          leadArtistId: artistId,
+          trackIds: best,
+        });
+      }
+    });
+
   const byGenre = new Map<string, CatalogueSong[]>();
 
   for (const song of songs) {
@@ -329,8 +388,6 @@ const buildMixes = ({ songs, lately, overTheYear, liked, nowMs, seed }: MixMater
 
   [...byDecade]
     .filter(([, inIt]) => inIt.length >= ENOUGH_FOR_A_MIX)
-    .sort((one, other) => other[1].length - one[1].length)
-    .slice(0, MOST_DECADES)
     .sort((one, other) => other[0] - one[0])
     .forEach(([decade, inIt]) => {
       mixes.push({
@@ -344,16 +401,48 @@ const buildMixes = ({ songs, lately, overTheYear, liked, nowMs, seed }: MixMater
       });
     });
 
+  const unplayed = seededShuffle(
+    songs.filter((song) => !yearOf.has(song.id)),
+    `${seed}:unplayed`,
+  ).slice(0, MIX_LENGTH);
+
+  if (unplayed.length >= ENOUGH_FOR_A_MIX) {
+    mixes.push({
+      id: 'unplayed',
+      kind: 'unplayed',
+      title: say('server.music.mixes.unplayed'),
+      detail: say('server.music.mixes.unplayedDetail'),
+      trackIds: unplayed.map((song) => song.id),
+    });
+  }
+
+  const leading = new Set<string>();
+
   return mixes.map(({ leadArtistId, ...mix }) => {
-    const faces = facesOf(mix.trackIds, byId, leadArtistId);
-    const named = faces
+    const everyone = facesOf(mix.trackIds, byId, leadArtistId);
+    const lead =
+      leadArtistId === undefined
+        ? (everyone.find((face) => !leading.has(face.id)) ?? everyone[0])
+        : everyone[0];
+    const faces =
+      lead === undefined
+        ? []
+        : [lead, ...everyone.filter((face) => face.id !== lead.id)].slice(0, FACES + 1);
+    const named = everyone
       .filter((face) => mix.kind !== 'station' || face.id !== leadArtistId)
       .slice(0, NAMED_IN_DETAIL);
+
+    if (lead !== undefined) {
+      leading.add(lead.id);
+    }
 
     return {
       ...mix,
       detail:
-        mix.kind !== 'onRepeat' && mix.kind !== 'rediscover' && named.length > 0
+        mix.kind !== 'onRepeat' &&
+        mix.kind !== 'rediscover' &&
+        mix.kind !== 'bestOf' &&
+        named.length > 0
           ? say('server.music.mixes.withNames', {
               names: named.map((face) => face.name).join(', '),
             })

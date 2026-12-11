@@ -41,6 +41,19 @@ const importPlaylistRoute = createRoute({
   },
 });
 
+const followPlaylistRoute = createRoute({
+  method: 'put',
+  path: '/api/music/playlists/{playlistId}/follow',
+  tags: ['Music'],
+  summary: 'Follow a catalogue playlist opened to look at, adding it to this profile’s playlists',
+  request: { params: z.object({ playlistId: z.string().uuid() }) },
+  responses: {
+    204: { description: 'It is followed' },
+    401: refused('Nobody is signed in, or no profile is chosen'),
+    404: refused('There is no such playlist being looked at'),
+  },
+});
+
 const listenBrainzPlaylistsRoute = createRoute({
   method: 'get',
   path: '/api/music/playlists/import/listenbrainz',
@@ -60,4 +73,4 @@ const listenBrainzPlaylistsRoute = createRoute({
   },
 });
 
-export { importPlaylistRoute, listenBrainzPlaylistsRoute };
+export { followPlaylistRoute, importPlaylistRoute, listenBrainzPlaylistsRoute };

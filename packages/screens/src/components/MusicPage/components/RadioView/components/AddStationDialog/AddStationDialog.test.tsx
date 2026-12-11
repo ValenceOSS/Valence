@@ -42,6 +42,8 @@ describe('AddStationDialog', () => {
       name: 'Mine',
       streamUrl: 'https://example.test/mine',
       logoUrl: null,
+      defaultLogoUrl: null,
+      iconScope: null,
       country: null,
       tags: ['jazz', 'late'],
       codec: null,

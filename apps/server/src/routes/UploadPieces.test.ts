@@ -60,6 +60,7 @@ const build = async (isAdministrator = true) => {
           requestPath: null,
           keepsShowsTogether: true,
           higherProfileAsks: 'ask',
+          coverShape: 'square',
         },
       ],
       media: [],

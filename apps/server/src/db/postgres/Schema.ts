@@ -1,5 +1,7 @@
+import { MUSIC_PLAYED_FROM_KINDS } from '@ValenceContracts/schemas/MusicPlayedFrom';
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
+import { COVER_SHAPES } from '@ValenceContracts/schemas/CoverShape';
 import { AUDIOBOOK_MATCH_STATES } from '@ValenceContracts/schemas/AudiobookMatch';
 import { sql } from 'drizzle-orm';
 import {
@@ -221,6 +223,7 @@ const library = pgTable('library', {
   looksUpArtwork: boolean('looksUpArtwork').notNull().default(true),
   splitsArtistsOn: text('splitsArtistsOn', { enum: ARTIST_SEPARATORS }).notNull().default('listed'),
   measuresLoudness: boolean('measuresLoudness').notNull().default(true),
+  coverShape: text('coverShape', { enum: COVER_SHAPES }).notNull().default('square'),
 });
 
 const viewerProfile = pgTable(
@@ -1490,6 +1493,8 @@ const musicArtist = pgTable(
     musicbrainzId: text('musicbrainzId'),
     imagePath: text('imagePath'),
     lookedUpAt: timestamp('lookedUpAt'),
+    bannerPath: text('bannerPath'),
+    bannerLookedUpAt: timestamp('bannerLookedUpAt'),
     addedAt: timestamp('addedAt').notNull().defaultNow(),
   },
   (table) => [
@@ -1616,6 +1621,68 @@ const favouriteArtist = pgTable(
   ],
 );
 
+const radioIcon = pgTable(
+  'radio_icon',
+  {
+    stationKey: text('stationKey').notNull(),
+    ownerId: text('ownerId').notNull(),
+    url: text('url'),
+    pictureName: text('pictureName'),
+    setAt: timestamp('setAt').notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.stationKey, table.ownerId] })],
+);
+
+const songLink = pgTable('song_link', {
+  key: text('key').primaryKey(),
+  mediaItemId: text('mediaItemId')
+    .notNull()
+    .references(() => mediaItem.id, { onDelete: 'cascade' }),
+  linkedAt: timestamp('linkedAt').notNull().defaultNow(),
+});
+
+const liveGuideOffset = pgTable(
+  'live_guide_offset',
+  {
+    scope: text('scope').notNull(),
+    key: text('key').notNull(),
+    minutes: integer('minutes').notNull(),
+    updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.scope, table.key] })],
+);
+
+const bookStanding = pgTable(
+  'book_standing',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    bookId: text('bookId')
+      .notNull()
+      .references(() => book.id, { onDelete: 'cascade' }),
+    status: text('status').notNull(),
+    note: text('note'),
+    droppedAt: doublePrecision('droppedAt'),
+    updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.profileId, table.bookId] })],
+);
+
+const musicPreference = pgTable('music_preference', {
+  profileId: text('profileId')
+    .primaryKey()
+    .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+  country: text('country'),
+  homeOrder: jsonb('homeOrder').$type<string[]>(),
+  homeHidden: jsonb('homeHidden').$type<string[]>(),
+  hero: text('hero'),
+  heroLeavesOutRequests: boolean('heroLeavesOutRequests').notNull().default(true),
+  blockedArtists: jsonb('blockedArtists').$type<string[]>(),
+  blockedGenres: jsonb('blockedGenres').$type<string[]>(),
+  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+});
+
 const musicPlay = pgTable(
   'music_play',
   {
@@ -1633,6 +1700,22 @@ const musicPlay = pgTable(
 
     index('music_play_recent_idx').on(table.profileId, table.playedAt),
     index('music_play_track_idx').on(table.profileId, table.trackId),
+  ],
+);
+
+const musicPlayedFrom = pgTable(
+  'music_played_from',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    kind: text('kind', { enum: MUSIC_PLAYED_FROM_KINDS }).notNull(),
+    refId: text('refId').notNull(),
+    playedAt: timestamp('playedAt').notNull().defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.kind, table.refId] }),
+    index('music_played_from_recent_idx').on(table.profileId, table.playedAt),
   ],
 );
 
@@ -1657,6 +1740,42 @@ const playlist = pgTable(
   ],
 );
 
+const playlistFolder = pgTable(
+  'playlist_folder',
+  {
+    id: text('id').primaryKey(),
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    parentId: text('parentId').references((): AnyPgColumn => playlistFolder.id, {
+      onDelete: 'cascade',
+    }),
+    name: text('name').notNull(),
+    createdAt: timestamp('createdAt').notNull().defaultNow(),
+    updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  },
+  (table) => [index('playlist_folder_owner_idx').on(table.profileId)],
+);
+
+const playlistFiling = pgTable(
+  'playlist_filing',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    playlistId: text('playlistId')
+      .notNull()
+      .references(() => playlist.id, { onDelete: 'cascade' }),
+    folderId: text('folderId')
+      .notNull()
+      .references(() => playlistFolder.id, { onDelete: 'cascade' }),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.playlistId] }),
+    index('playlist_filing_folder_idx').on(table.folderId),
+  ],
+);
+
 const playlistEntry = pgTable(
   'playlist_entry',
   {
@@ -1669,6 +1788,8 @@ const playlistEntry = pgTable(
     missingArtist: text('missingArtist'),
     missingAlbum: text('missingAlbum'),
     missingReleaseId: text('missingReleaseId'),
+    missingAlbumType: text('missingAlbumType'),
+    missingSeconds: integer('missingSeconds'),
     position: doublePrecision('position').notNull(),
     addedAt: timestamp('addedAt').notNull().defaultNow(),
   },
@@ -2534,6 +2655,7 @@ const playlistImport = pgTable('playlist_import', {
     .references(() => playlist.id, { onDelete: 'cascade' }),
   source: text('source').notNull(),
   syncedAt: timestamp('syncedAt').notNull().defaultNow(),
+  isFollowed: boolean('isFollowed').notNull().default(true),
 });
 
 const audiobookFollow = pgTable(
@@ -2691,7 +2813,15 @@ export {
   musicTrack,
   musicTrackArtist,
   favouriteArtist,
+  musicPreference,
+  bookStanding,
+  liveGuideOffset,
+  songLink,
+  radioIcon,
   musicPlay,
+  musicPlayedFrom,
+  playlistFiling,
+  playlistFolder,
   playlist,
   playlistEntry,
   collection,

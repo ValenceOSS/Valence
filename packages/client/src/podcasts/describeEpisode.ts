@@ -1,3 +1,4 @@
+import { episodeDateOf } from '@ValenceClient/podcasts/episodeDateOf';
 import type { PodcastEpisode } from '@ValenceContracts/schemas/Podcast';
 import { say } from '@ValenceI18n/say';
 
@@ -23,14 +24,7 @@ const describeEpisode = (episode: PodcastEpisode, namesShow: boolean): string =>
         : say('screens.adminArea.titlePage.minutesLong', {
             minutes: Math.max(Math.round(left / MINUTE), 1),
           });
-  const date =
-    episode.publishedAt === null
-      ? null
-      : new Date(episode.publishedAt).toLocaleDateString(undefined, {
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric',
-        });
+  const date = episodeDateOf(episode);
 
   return [namesShow ? episode.showTitle : null, date, length]
     .filter((part) => part !== null)

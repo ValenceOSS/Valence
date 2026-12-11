@@ -447,6 +447,19 @@ const collectConcerns = ({
     });
   }
 
+  if (overview !== null && overview.settings.musicBrainzIsReachable === false) {
+    concerns.push({
+      id: 'musicbrainz',
+      tone: ALERT_TONES.musicbrainz,
+      title: say('screens.adminArea.collectConcerns.yourMusicBrainzServerCantBeReached'),
+      detail:
+        overview.settings.musicBrainz?.fallsBack === false
+          ? say('screens.adminArea.collectConcerns.musicCantBeLookedUpUntilItAnswers')
+          : say('screens.adminArea.collectConcerns.musicIsLookedUpOnMusicBrainzOrgUntilItAnswers'),
+      panel: 'settings',
+    });
+  }
+
   return [...concerns].sort((a, b) => TONE_ORDER[a.tone] - TONE_ORDER[b.tone]);
 };
 

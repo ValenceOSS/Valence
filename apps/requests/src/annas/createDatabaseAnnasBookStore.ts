@@ -1,4 +1,5 @@
-import { count, eq, inArray, sql } from 'drizzle-orm';
+import { count, eq, inArray } from 'drizzle-orm';
+import { incoming } from '@ValenceDatabase/incoming';
 import { upsert } from '@ValenceDatabase/upsert';
 import { annasBook } from '#dialect/Schema';
 import { annasBookMatches } from '#dialect/annasBookMatches';
@@ -26,17 +27,17 @@ const createDatabaseAnnasBookStore = (db: RequestsDatabase) => ({
       values: [...books],
       target: annasBook.md5,
       set: {
-        title: sql`excluded.title`,
-        author: sql`excluded.author`,
-        language: sql`excluded.language`,
-        extension: sql`excluded.extension`,
-        sizeBytes: sql`excluded.size_bytes`,
-        year: sql`excluded.year`,
-        coverUrl: sql`excluded.cover_url`,
-        torrentGroup: sql`excluded.torrent_group`,
-        torrent: sql`excluded.torrent`,
-        fileInTorrent: sql`excluded.file_in_torrent`,
-        searchKey: sql`excluded.search_key`,
+        title: incoming(annasBook.title),
+        author: incoming(annasBook.author),
+        language: incoming(annasBook.language),
+        extension: incoming(annasBook.extension),
+        sizeBytes: incoming(annasBook.sizeBytes),
+        year: incoming(annasBook.year),
+        coverUrl: incoming(annasBook.coverUrl),
+        torrentGroup: incoming(annasBook.torrentGroup),
+        torrent: incoming(annasBook.torrent),
+        fileInTorrent: incoming(annasBook.fileInTorrent),
+        searchKey: incoming(annasBook.searchKey),
       },
     });
   },

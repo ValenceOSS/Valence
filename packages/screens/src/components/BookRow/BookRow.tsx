@@ -4,6 +4,7 @@ import { RevealItem } from '@ValenceUI/RevealItem';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { describeOnShelf } from '@ValenceScreens/components/BookRow/describeOnShelf';
 import { gatherSeries } from '@ValenceClient/books/gatherSeries';
+import { useAudiobookCoverShape } from '@ValenceScreens/books/useAudiobookCoverShape';
 import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type { BookRowProps } from './BookRow.types';
@@ -20,8 +21,6 @@ const SQUARE_LANES =
  * @param book - The book.
  * @param isNumbered - Whether the shelf is one series in order.
  * @returns The words, or nothing.
- * @param isSquare - Whether to draw each cover on a square card, as audiobooks are, rather than a
- *   tall one.
  */
 const eyebrowOf = (book: Book, isNumbered: boolean): string | null =>
   isNumbered && typeof book.series?.position === 'number'
@@ -49,6 +48,8 @@ const eyebrowOf = (book: Book, isNumbered: boolean): string | null =>
  * @param onOpen - Told which book was chosen.
  * @param onOpenSeries - Told which series was chosen, which gathers each series into one card.
  * @param isNumbered - Whether the row is one series in order, which puts each book's place on it.
+ * @param isHeard - Whether these are audiobooks, drawn in the shape their libraries choose, square
+ *   or a book's, each cover shown whole over a blur of itself where it is not that shape.
  */
 const BookRow = ({
   title,
@@ -57,9 +58,11 @@ const BookRow = ({
   onOpen,
   onOpenSeries,
   isNumbered = false,
-  isSquare = false,
+  isHeard = false,
 }: BookRowProps) => {
   const cardOrigin = useCardOrigin();
+  const heardShape = useAudiobookCoverShape(isHeard ? books : []);
+  const isSquare = isHeard && heardShape === 'square';
 
   return (
     <Rail
@@ -109,7 +112,7 @@ const BookRow = ({
             <MediaCard
               title={book.title}
               shape={isSquare ? 'square' : 'poster'}
-              {...(isSquare ? { fitsWhole: true } : {})}
+              {...(isHeard ? { fitsWhole: true } : {})}
               imageUrl={bookCoverUrl(book.id)}
               {...cardOrigin(book.libraryId)}
               subtitle={where?.detail ?? describeOnShelf(book)}

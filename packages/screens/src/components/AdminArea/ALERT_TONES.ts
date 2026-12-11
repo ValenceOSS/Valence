@@ -21,6 +21,7 @@ const ALERT_TONES: Readonly<Record<AdminAlert, ConcernTone>> = {
   unscanned: 'attention',
   'no-libraries': 'setup',
   'no-catalogue-key': 'setup',
+  musicbrainz: 'attention',
 };
 
 export { ALERT_TONES };

@@ -1,5 +1,8 @@
 import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
 import {
+  forgetBookStandingRoute,
+  listBookStandingsRoute,
+  saveBookStandingRoute,
   forgetListeningRoute,
   listListeningRoute,
   readListeningRoute,
@@ -11,6 +14,7 @@ import type { BookFormat } from '@ValenceContracts/schemas/Book';
 import type { TranscoderStreamedFile } from '@ValenceServer/transcoder/TranscoderClient';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import type { BookService } from './createDatabaseBookService';
+import type { BookStandingStore } from '@ValenceServer/books/standings/BookStandingStore';
 import { refuse } from '@ValenceI18n/refuse';
 
 type ListeningRouteOptions = {
@@ -19,6 +23,7 @@ type ListeningRouteOptions = {
   profileOf: (headers: Headers) => Promise<string | null>;
   isInReach: (headers: Headers, bookId: string, chapterId?: string) => Promise<boolean>;
   streamFile: (path: string, range: string | null) => Promise<TranscoderStreamedFile | null>;
+  standings?: BookStandingStore | undefined;
 };
 
 const NOBODY = refuse('error.common.nobodyIsSignedIn');
@@ -42,12 +47,56 @@ const SOUNDS: Partial<Record<BookFormat, string>> = {
  * since an m4b is AAC in an MP4 however little a file server knows the name.
  *
  * @param app - The application to add the routes to.
- * @param options - The books, who is asking and whether they may, and how a file is read.
+ * Where a profile has left a book is kept beside where it has got to: finished, put aside for later,
+ * or only taken out of the rows of what it is partway through.
+ *
+ * @param options - The books, who is asking and whether they may, how a file is read, and where
+ *   each profile has left its books.
  */
 const registerListeningRoutes = (
   app: OpenAPIHono,
-  { books, viewerOf, profileOf, isInReach, streamFile }: ListeningRouteOptions,
+  { books, viewerOf, profileOf, isInReach, streamFile, standings }: ListeningRouteOptions,
 ): void => {
+  app.openapi(listBookStandingsRoute, async (context) => {
+    const profileId = await profileOf(context.req.raw.headers);
+
+    if (profileId === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    return context.json(
+      { standings: standings === undefined ? [] : await standings.list(profileId) },
+      200,
+    );
+  });
+
+  app.openapi(saveBookStandingRoute, async (context) => {
+    const profileId = await profileOf(context.req.raw.headers);
+    const { bookId } = context.req.valid('param');
+
+    if (profileId === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    if (standings === undefined || !(await isInReach(context.req.raw.headers, bookId))) {
+      return context.json(refuse('error.book.noSuchBook'), 404);
+    }
+
+    return context.json(await standings.save(profileId, bookId, context.req.valid('json')), 200);
+  });
+
+  app.openapi(forgetBookStandingRoute, async (context) => {
+    const profileId = await profileOf(context.req.raw.headers);
+
+    if (profileId === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    await standings?.forget(profileId, context.req.valid('param').bookId);
+
+    return context.body(null, 204);
+  });
+
   app.openapi(streamChapterAudioRoute, async (context) => {
     const { bookId, chapterId } = context.req.valid('param');
 

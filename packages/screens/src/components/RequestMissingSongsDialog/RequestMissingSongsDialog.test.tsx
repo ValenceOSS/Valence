@@ -87,24 +87,19 @@ const answering = (
 };
 
 describe('RequestMissingSongsDialog', () => {
-  it('lists each album the server found, ticking those that can be requested, and requests them', async () => {
+  it('lists each album the server found, switching on those that can be requested, and requests them', async () => {
     const { fetched, asked } = answering({ isMatching: false, albums: MATCHED });
     const onClose = vi.fn();
 
     renderInAnAddress(
-      <RequestMissingSongsDialog
-        playlistId={PLAYLIST_ID}
-        name="Evening"
-        isOpen
-        onClose={onClose}
-      />,
+      <RequestMissingSongsDialog playlistId={PLAYLIST_ID} isOpen onClose={onClose} />,
     );
 
     expect(await screen.findByText('Mara Quill · 2 songs')).toBeInTheDocument();
     expect(screen.getByText('Not found')).toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: 'Request Coastal' })).toBeChecked();
-    expect(screen.getByRole('checkbox', { name: 'Request Inland' })).toBeChecked();
-    expect(screen.queryByRole('checkbox', { name: 'Request Kept' })).not.toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'Request Coastal' })).toBeChecked();
+    expect(screen.getByRole('switch', { name: 'Request Inland' })).toBeChecked();
+    expect(screen.queryByRole('switch', { name: 'Request Kept' })).not.toBeInTheDocument();
     expect(fetched).toHaveBeenCalledWith(
       `/api/requests/missing-albums/${PLAYLIST_ID}`,
       expect.objectContaining({ method: 'POST' }),
@@ -128,12 +123,7 @@ describe('RequestMissingSongsDialog', () => {
     });
 
     renderInAnAddress(
-      <RequestMissingSongsDialog
-        playlistId={PLAYLIST_ID}
-        name="Evening"
-        isOpen
-        onClose={vi.fn()}
-      />,
+      <RequestMissingSongsDialog playlistId={PLAYLIST_ID} isOpen onClose={vi.fn()} />,
     );
 
     expect(
@@ -142,33 +132,22 @@ describe('RequestMissingSongsDialog', () => {
     expect(screen.getByRole('button', { name: 'Request 1 album' })).toBeDisabled();
   });
 
-  it('leaves out an album unticked, and asks once which quality to request the rest at', async () => {
+  it('leaves out an album switched off, and requests the rest at the server’s quality, never asking which', async () => {
     const { asked } = answering({ isMatching: false, albums: MATCHED }, [
       { id: '00000000-0000-4000-8000-0000000000a1', name: 'Lossless', kind: 'music' },
       { id: '00000000-0000-4000-8000-0000000000a2', name: 'Small', kind: 'music' },
     ]);
 
     renderInAnAddress(
-      <RequestMissingSongsDialog
-        playlistId={PLAYLIST_ID}
-        name="Evening"
-        isOpen
-        onClose={vi.fn()}
-      />,
+      <RequestMissingSongsDialog playlistId={PLAYLIST_ID} isOpen onClose={vi.fn()} />,
     );
 
-    await userEvent.click(await screen.findByRole('checkbox', { name: 'Request Inland' }));
+    await userEvent.click(await screen.findByRole('switch', { name: 'Request Inland' }));
     await userEvent.click(screen.getByRole('button', { name: 'Request 1 album' }));
-    await userEvent.click(await screen.findByRole('button', { name: /Lossless/u }));
 
     await waitFor(() => {
-      expect(asked).toEqual([
-        {
-          kind: 'album',
-          musicBrainzId: COASTAL.id,
-          profileId: '00000000-0000-4000-8000-0000000000a1',
-        },
-      ]);
+      expect(asked).toEqual([{ kind: 'album', musicBrainzId: COASTAL.id }]);
     });
+    expect(screen.queryByRole('button', { name: /Lossless/u })).not.toBeInTheDocument();
   });
 });

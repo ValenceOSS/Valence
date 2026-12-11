@@ -191,6 +191,7 @@
       "@ValenceUI/ArtCard": ["./packages/ui/src/components/ArtCard/ArtCard.tsx"],
       "@ValenceUI/ArtCard.types": ["./packages/ui/src/components/ArtCard/ArtCard.types.ts"],
       "@ValenceUI/MediaCard": ["./packages/ui/src/components/MediaCard/MediaCard.tsx"],
+      "@ValenceUI/MonogramArt": ["./packages/ui/src/components/MonogramArt/MonogramArt.tsx"],
       "@ValenceUI/MediaCard.types": ["./packages/ui/src/components/MediaCard/MediaCard.types.ts"],
       "@ValenceUI/CountMark": ["./packages/ui/src/components/CountMark/CountMark.tsx"],
       "@ValenceUI/CountMark.types": ["./packages/ui/src/components/CountMark/CountMark.types.ts"],
@@ -301,6 +302,8 @@
       "@ValenceUI/AnimatedHeight": [
         "./packages/ui/src/components/AnimatedHeight/AnimatedHeight.tsx"
       ],
+      "@ValenceUI/MenuPages": ["./packages/ui/src/components/MenuPages/MenuPages.tsx"],
+      "@ValenceUI/SpacedTime": ["./packages/ui/src/components/SpacedTime/SpacedTime.tsx"],
       "@ValenceUI/AnimatedHeight.types": [
         "./packages/ui/src/components/AnimatedHeight/AnimatedHeight.types.ts"
       ],

@@ -9,15 +9,17 @@ import type { PodcastEpisodeShelfProps } from './PodcastEpisodeShelf.types';
  * far through it somebody is; pressing one plays it from there. Nothing is drawn where there are
  * none.
  *
+ * @param about - One line under the heading saying what the shelf holds and why.
  * @param heading - What the episodes are.
  * @param episodes - The episodes.
  */
-const PodcastEpisodeShelf = ({ heading, episodes }: PodcastEpisodeShelfProps) => {
+const PodcastEpisodeShelf = ({ heading, about, episodes }: PodcastEpisodeShelfProps) => {
   const play = usePlayEpisode();
 
   return episodes.length === 0 ? null : (
     <MusicShelf
       heading={heading}
+      about={about}
       tiles={episodes.map((episode) => ({
         key: episode.key,
         tile: (

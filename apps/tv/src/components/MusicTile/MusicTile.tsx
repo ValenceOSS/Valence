@@ -17,6 +17,7 @@ const SIZE = 260;
  * @param onFocus - Told when the remote lands on it.
  * @param isUrgent - Whether its picture is fetched ahead of the others'.
  * @param size - How wide its picture is.
+ * @param hasPreferredFocus - Whether the remote lands here as it is drawn.
  */
 const MusicTileCard = ({
   item,
@@ -24,9 +25,11 @@ const MusicTileCard = ({
   onFocus,
   isUrgent = false,
   size = SIZE,
+  hasPreferredFocus = false,
 }: MusicTileProps) => (
   <Focusable
     label={`${item.title}, ${item.detail}`}
+    hasPreferredFocus={hasPreferredFocus}
     shadow={{
       height: size,
       cornerRadius: item.kind === 'artist' ? size / 2 : tokens.radii.lg,

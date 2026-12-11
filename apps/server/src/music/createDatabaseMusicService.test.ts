@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
-import { mediaItem } from '#dialect/Schema';
+import { mediaItem, musicAlbum } from '#dialect/Schema';
 import { createDatabaseFavouriteService } from '@ValenceServer/favourites/createDatabaseFavouriteService';
 import { createDatabaseMusicPlays } from '@ValenceServer/music/mixes/createDatabaseMusicPlays';
 import { createDatabaseRatingService } from '@ValenceServer/ratings/createDatabaseRatingService';
@@ -152,6 +152,26 @@ describe('createDatabaseMusicService', { timeout: STARTING_POSTGRES_MS }, () => 
     expect((await music.listArtists(viewer)).map((artist) => artist.name)).not.toContain('Guest');
   });
 
+  it('links an artist to the albums they are credited on, where none is their own', async () => {
+    const { db, viewer, music } = await aShelf();
+    const store = createDatabaseMusicStore(db);
+    const guest = await store.keepArtist('music', 'Guest', null);
+    const [lowAlbum] = await music.listAlbums(viewer, { order: 'title' });
+
+    await store.keepTrack(
+      aTrackRow({
+        albumId: lowAlbum?.id ?? '',
+        artistIds: [guest.id],
+        path: '/music/guest spot.flac',
+      }),
+    );
+
+    expect(await music.readArtistLinks(viewer, guest.id)).toMatchObject({
+      name: 'Guest',
+      albums: [{ id: lowAlbum?.id, title: lowAlbum?.title }],
+    });
+  });
+
   it('lists albums and artists a page at a time, each page carrying on where the last stopped', async () => {
     const { viewer, music } = await aShelf();
 
@@ -170,6 +190,48 @@ describe('createDatabaseMusicService', { timeout: STARTING_POSTGRES_MS }, () => 
     expect(albumPages.map((album) => album.id)).toEqual(albums.map((album) => album.id));
     expect(artists).toHaveLength(2);
     expect(artistPages.map((artist) => artist.id)).toEqual(artists.map((artist) => artist.id));
+  });
+
+  it('lists artists A to Z, or those whose music was added latest first', async () => {
+    const { db, viewer, music, low, other, oldest, others } = await aShelf();
+
+    await db
+      .update(musicAlbum)
+      .set({ addedAt: new Date('2026-01-01T00:00:00.000Z') })
+      .where(eq(musicAlbum.artistId, low));
+    await db
+      .update(musicAlbum)
+      .set({ addedAt: new Date('2026-06-01T00:00:00.000Z') })
+      .where(eq(musicAlbum.id, others));
+
+    expect((await music.listArtists(viewer)).map((artist) => artist.id)).toEqual([low, other]);
+    expect(
+      (await music.listArtists(viewer, { order: 'recent' })).map((artist) => artist.id),
+    ).toEqual([other, low]);
+
+    await db
+      .update(musicAlbum)
+      .set({ addedAt: new Date('2026-09-01T00:00:00.000Z') })
+      .where(eq(musicAlbum.id, oldest));
+
+    expect(
+      (await music.listArtists(viewer, { order: 'recent' })).map((artist) => artist.id),
+    ).toEqual([low, other]);
+  });
+
+  it('lists only the albums and artists asked for by id, and none for no ids', async () => {
+    const { viewer, music, low, newest, oldest } = await aShelf();
+
+    expect(
+      (await music.listAlbums(viewer, { ids: [newest, oldest] }))
+        .map((album) => album.id)
+        .toSorted(),
+    ).toEqual([newest, oldest].toSorted());
+    expect(await music.listAlbums(viewer, { ids: [] })).toEqual([]);
+    expect((await music.listArtists(viewer, { ids: [low] })).map((artist) => artist.id)).toEqual([
+      low,
+    ]);
+    expect(await music.listArtists(viewer, { ids: [] })).toEqual([]);
   });
 
   it('counts an artist’s albums and songs, and pictures them by their newest dated cover', async () => {

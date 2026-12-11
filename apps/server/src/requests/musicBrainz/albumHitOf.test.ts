@@ -22,7 +22,7 @@ describe('albumHitOf', () => {
       type: 'album',
       year: 2021,
       coverUrl:
-        '/api/music/catalogue/covers/fa402a46-b4b1-40d6-8d3b-b051550eb687?title=Isles&artist=Bicep',
+        '/api/music/catalogue/covers/fa402a46-b4b1-40d6-8d3b-b051550eb687?title=Isles&artist=Bicep&type=album',
     });
   });
 });

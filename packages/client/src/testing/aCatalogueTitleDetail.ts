@@ -22,7 +22,10 @@ const aCatalogueTitleDetail = (
   authors: [],
   tracks: [],
   label: null,
+  albumFacts: null,
   trailerKey: null,
+  episodesOnTheWay: [],
+  isStillReading: false,
   ...overrides,
 });
 

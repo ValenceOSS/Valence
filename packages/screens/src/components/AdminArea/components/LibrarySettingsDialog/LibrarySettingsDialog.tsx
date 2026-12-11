@@ -4,6 +4,7 @@ import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
 import { isVideoKind } from '@ValenceContracts/functions/isVideoKind';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
 import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
+import type { CoverShape } from '@ValenceContracts/schemas/CoverShape';
 import type { ArtistSeparators } from '@ValenceContracts/schemas/ArtistSeparators';
 import type { HigherProfileAsks } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
@@ -163,6 +164,7 @@ const LibrarySettingsDialog = ({
     library?.splitsArtistsOn ?? 'listed',
   );
   const [measuresLoudness, setMeasuresLoudness] = useState(library?.measuresLoudness ?? true);
+  const [coverShape, setCoverShape] = useState<CoverShape>(library?.coverShape ?? 'square');
   const [higherProfileAsks, setHigherProfileAsks] = useState<HigherProfileAsks>(
     library?.higherProfileAsks ?? 'ask',
   );
@@ -188,6 +190,7 @@ const LibrarySettingsDialog = ({
     setLooksUpArtwork(library?.looksUpArtwork ?? true);
     setSplitsArtistsOn(library?.splitsArtistsOn ?? 'listed');
     setMeasuresLoudness(library?.measuresLoudness ?? true);
+    setCoverShape(library?.coverShape ?? 'square');
     setHigherProfileAsks(library?.higherProfileAsks ?? 'ask');
     setFulfilment(fulfilmentFormOf(library));
     setError(null);
@@ -246,6 +249,7 @@ const LibrarySettingsDialog = ({
         usesOriginalTitle,
         writesNfo,
         ...(library.kind === 'music' ? { looksUpArtwork, splitsArtistsOn, measuresLoudness } : {}),
+        ...((holds ?? library.kind) === 'audiobooks' ? { coverShape } : {}),
         higherProfileAsks,
         fulfilment: handedTo.fulfilment,
       });
@@ -297,6 +301,7 @@ const LibrarySettingsDialog = ({
     looksUpArtwork !== (library.looksUpArtwork ?? true) ||
     splitsArtistsOn !== (library.splitsArtistsOn ?? 'listed') ||
     measuresLoudness !== (library.measuresLoudness ?? true) ||
+    coverShape !== library.coverShape ||
     higherProfileAsks !== library.higherProfileAsks ||
     JSON.stringify(fulfilment) !== JSON.stringify(fulfilmentFormOf(library));
   const arrKind = arrKindOf(holds ?? library.kind);
@@ -434,6 +439,35 @@ const LibrarySettingsDialog = ({
                                       { id: 'anime', label: say('common.anime') },
                                     ]
                               }
+                            />
+                          </SettingRow>
+                        ) : null}
+
+                        {(holds ?? library.kind) === 'audiobooks' ? (
+                          <SettingRow
+                            title={say('screens.adminArea.librarySettingsDialog.coverShape')}
+                            info={
+                              <SettingInfo
+                                name={say('screens.adminArea.librarySettingsDialog.coverShape')}
+                                detail={say(
+                                  'screens.adminArea.librarySettingsDialog.coversAreDrawnInThisShape',
+                                )}
+                              />
+                            }
+                          >
+                            <SettingChoice
+                              label={say('screens.adminArea.librarySettingsDialog.coverShape')}
+                              selectedId={coverShape}
+                              onSelect={(chosen) => {
+                                setCoverShape(chosen === 'book' ? 'book' : 'square');
+                              }}
+                              options={[
+                                {
+                                  id: 'square',
+                                  label: say('screens.adminArea.librarySettingsDialog.square'),
+                                },
+                                { id: 'book', label: say('common.book') },
+                              ]}
                             />
                           </SettingRow>
                         ) : null}

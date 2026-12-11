@@ -107,7 +107,11 @@ type MusicStore = {
 };
 
 type MusicArtwork = {
-  keep: (kind: 'album' | 'artist', id: string, source: ArtworkSource) => Promise<string | null>;
+  keep: (
+    kind: 'album' | 'artist' | 'banner',
+    id: string,
+    source: ArtworkSource,
+  ) => Promise<string | null>;
   isKept: (path: string) => Promise<boolean>;
 };
 

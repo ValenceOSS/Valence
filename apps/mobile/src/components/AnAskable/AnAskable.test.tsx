@@ -18,6 +18,8 @@ import { playStream } from '@ValenceClient/streams/playStream';
 import { fetchStreamOffers } from '@ValenceClient/streams/fetchStreamOffers';
 import { aStreamOffer } from '@ValenceClient/testing/aStreamOffer';
 import { AnAskable } from './AnAskable';
+import { musicQueries } from '@ValenceClient/query/musicQueries';
+import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import type { ReactNode } from 'react';
 import type {
   CatalogueStanding,
@@ -162,6 +164,92 @@ describe('AnAskable', () => {
     expect(onLookAtPerson).toHaveBeenCalledWith(1190668);
   });
 
+  it('draws an album chosen from a discography at once, while the rest of it is read', async () => {
+    const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const albumId = '8a103b36-a632-425f-8980-da934b0c1eb3';
+
+    cache.setQueryData(musicQueries.discography('an-artist').queryKey, {
+      musicBrainzId: '09cd958e-754b-414d-b8da-e2376135dcd0',
+      releases: [
+        {
+          id: albumId,
+          title: 'An Album',
+          type: 'album',
+          year: 2017,
+          coverUrl: null,
+          albumId: null,
+        },
+      ],
+    });
+    globalThis.fetch = jest.fn(() => new Promise<Response>(() => {}));
+
+    const drawn = await render(
+      <QueryClientProvider client={cache}>
+        <AnAskable kind="album" id={albumId} onOpen={jest.fn()} onBack={jest.fn()} />
+      </QueryClientProvider>,
+    );
+
+    expect(await drawn.findByText('An Album')).toBeTruthy();
+  });
+
+  it('draws a film from a search while it is read as it always has, not as an album', async () => {
+    const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+
+    cache.setQueryData(requestsQueries.askableSearch('dune', 'film').queryKey, [
+      {
+        kind: 'film',
+        id: '438631',
+        title: 'Dune',
+        subtitle: null,
+        year: 2021,
+        overview: null,
+        posterUrl: '/poster.jpg',
+        standing: { status: 'askable', mediaId: null, requestId: null, requestState: null },
+      },
+    ]);
+    globalThis.fetch = jest.fn(() => new Promise<Response>(() => {}));
+
+    const drawn = await render(
+      <QueryClientProvider client={cache}>
+        <AnAskable kind="film" id="438631" onOpen={jest.fn()} onBack={jest.fn()} />
+      </QueryClientProvider>,
+    );
+
+    expect(drawn.queryByText('Dune')).toBeNull();
+  });
+
+  it('says why a title could not be read, and asks again when told to', async () => {
+    const asked = jest.fn((_input: RequestInfo | URL) =>
+      Promise.resolve(
+        Response.json(
+          {
+            error: 'MusicBrainz is limiting how often Valence can ask. Try again in a minute.',
+            code: 'error.sources.sourceIsLimitingHowOften',
+            values: { source: 'MusicBrainz' },
+          },
+          { status: 503 },
+        ),
+      ),
+    );
+
+    globalThis.fetch = asked;
+
+    const drawn = await drawIt();
+
+    expect(await drawn.findByText(/MusicBrainz is limiting/)).toBeTruthy();
+
+    const titleAsks = () =>
+      asked.mock.calls.filter(([input]) => theAddressOf(input).includes('/catalogue/title/'))
+        .length;
+    const before = titleAsks();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Try again' }));
+
+    await waitFor(() => {
+      expect(titleAsks()).toBe(before + 1);
+    });
+  });
+
   it('says what it is', async () => {
     answering({});
 
@@ -259,6 +347,39 @@ describe('AnAskable', () => {
     expect(onOpen).not.toHaveBeenCalled();
     expect(askForMedia).toHaveBeenCalledWith(
       expect.objectContaining({ kind: 'series', tmdbId: 438631 }),
+    );
+  });
+
+  it('asks for the one season it was opened for, of a programme the library holds some of', async () => {
+    const standing: CatalogueStanding = {
+      status: 'library',
+      mediaId: 'm-1',
+      requestId: null,
+      requestState: null,
+    };
+
+    answering({
+      standing,
+      detail: aCatalogueTitleDetail({ standing, kind: 'series', id: '438631' }),
+    });
+
+    const drawn = await render(
+      around(
+        <AnAskable
+          kind="series"
+          id="438631"
+          isMore
+          season={2}
+          onOpen={jest.fn()}
+          onBack={jest.fn()}
+        />,
+      ),
+    );
+
+    await userEvent.press(await drawn.findByRole('button', { name: 'Request' }));
+
+    expect(askForMedia).toHaveBeenCalledWith(
+      expect.objectContaining({ kind: 'series', tmdbId: 438631, seasons: [2] }),
     );
   });
 

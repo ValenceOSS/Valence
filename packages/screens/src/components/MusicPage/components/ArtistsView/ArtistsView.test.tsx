@@ -26,6 +26,26 @@ describe('ArtistsView', () => {
     expect(screen.getByRole('button', { name: /^Sleep Token/ })).toBeInTheDocument();
   });
 
+  it('puts the artists A to Z, or those whose music was added latest first', async () => {
+    const requests = answerMusicRequests({ '/api/music/artists': { artists: [ARTIST] } });
+
+    vi.stubGlobal('fetch', requests);
+
+    renderInAnAddress(<ArtistsView />);
+
+    expect(await screen.findByRole('button', { name: 'A–Z' })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Recently added' }));
+
+    await vi.waitFor(() => {
+      expect(
+        requests.mock.calls.some(
+          ([url]) => typeof url === 'string' && url.includes('/api/music/artists?order=recent'),
+        ),
+      ).toBe(true);
+    });
+  });
+
   it('says how to follow somebody where nobody is followed', async () => {
     vi.stubGlobal('fetch', answerMusicRequests({ '/api/music/artists': { artists: [] } }));
 

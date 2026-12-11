@@ -46,6 +46,7 @@ const shelf = (id: string, name: string): Library => ({
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 });
 
 const build = () => {

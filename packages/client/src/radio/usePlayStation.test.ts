@@ -25,6 +25,8 @@ const STATION: RadioStation = {
   name: 'Jazz FM',
   streamUrl: 'https://example.test/jazz',
   logoUrl: 'https://example.test/logo.png',
+  defaultLogoUrl: null,
+  iconScope: null,
   country: null,
   tags: [],
   codec: 'MP3',

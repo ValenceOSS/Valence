@@ -105,6 +105,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           kind={page.about}
           id={page.id}
           isMore={page.isMore === true}
+          {...(page.season === undefined ? {} : { season: page.season })}
           onOpen={(kind, mediaId) => {
             ways.swap(pageInTheLibrary(kind, mediaId));
           }}
@@ -200,6 +201,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           isRequestingMissing={page.isRequestingMissing === true}
           onAlbum={ways.toAlbum}
           onArtist={ways.toArtist}
+          onAskAbout={ways.askAbout}
           onBack={ways.back}
         />
       );
@@ -247,6 +249,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           mixId={page.mixId}
           onAlbum={ways.toAlbum}
           onArtist={ways.toArtist}
+          onAskAbout={ways.askAbout}
           onPlaylist={ways.toPlaylist}
           onBack={ways.back}
         />

@@ -1,4 +1,5 @@
 import { AudiobookDiscoverRows } from '@ValenceScreens/components/AudiobookDiscoverRows/AudiobookDiscoverRows';
+import { RecentlyPlayedShelf } from '@ValenceScreens/components/RecentlyPlayedShelf/RecentlyPlayedShelf';
 import { RadioRow } from '@ValenceScreens/components/RadioRow/RadioRow';
 import { useQuery } from '@tanstack/react-query';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -26,7 +27,7 @@ const ListeningRow = ({ row }: ListeningRowProps) => {
   const { go } = usePlace();
   const watching = useQuery({ ...profileQueries.watching(), enabled: row === 'madeForYou' });
   const mixes = useQuery({ ...musicQueries.mixes(), enabled: row === 'madeForYou' });
-  const played = useQuery({ ...musicQueries.albums('played'), enabled: row === 'played' });
+  const played = useQuery({ ...musicQueries.recentlyPlayed(), enabled: row === 'played' });
   const recent = useQuery({ ...musicQueries.albums('recent'), enabled: row === 'newMusic' });
 
   switch (row) {
@@ -60,9 +61,9 @@ const ListeningRow = ({ row }: ListeningRowProps) => {
       );
     case 'played':
       return (
-        <AlbumShelf
+        <RecentlyPlayedShelf
           heading={say('screens.musicPage.musicHome.recentlyPlayed')}
-          albums={(played.data ?? []).slice(0, ROW_LENGTH)}
+          items={(played.data ?? []).slice(0, ROW_LENGTH)}
         />
       );
     case 'newMusic':

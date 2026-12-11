@@ -37,6 +37,8 @@ const StationHeart = ({ station, className }: StationHeartProps) => {
             name: station.name,
             streamUrl: station.streamUrl,
             logoUrl: station.logoUrl,
+            defaultLogoUrl: null,
+            iconScope: null,
             country: null,
             tags: [],
             codec: station.codec,

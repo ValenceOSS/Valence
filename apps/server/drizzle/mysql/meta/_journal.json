@@ -603,6 +603,97 @@
       "when": 1796663902972,
       "tag": "0085_audiobooks_keep_what_a_match_gave_them",
       "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "5",
+      "when": 1796740637802,
+      "tag": "0086_music_preferences_per_profile",
+      "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "5",
+      "when": 1796741620781,
+      "tag": "0087_book_standing_per_profile",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "5",
+      "when": 1796741979160,
+      "tag": "0088_live_guide_offset",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "5",
+      "when": 1796742309776,
+      "tag": "0089_song_link",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "5",
+      "when": 1796742654892,
+      "tag": "0090_radio_icon",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "5",
+      "when": 1796747100936,
+      "tag": "0091_artist_banner",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "5",
+      "when": 1796748181441,
+      "tag": "0092_music_blocks",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "5",
+      "when": 1796764965751,
+      "tag": "0093_playlist_preview",
+      "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "5",
+      "when": 1796858460687,
+      "tag": "0094_missing_song_kind",
+      "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "5",
+      "when": 1796869164852,
+      "tag": "0095_missing_song_seconds",
+      "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "5",
+      "when": 1796955264726,
+      "tag": "0096_music_played_from",
+      "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "5",
+      "when": 1796957249472,
+      "tag": "0097_playlist_folders",
+      "breakpoints": true
+    },
+    {
+      "idx": 98,
+      "version": "5",
+      "when": 1796994354226,
+      "tag": "0098_audiobook_libraries_choose_their_cover_shape",
+      "breakpoints": true
     }
   ]
 }

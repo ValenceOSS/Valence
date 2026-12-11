@@ -146,7 +146,7 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
     await expect(playlists.dropMany(viewer, made?.id ?? '', ['x'])).resolves.toBeNull();
   });
 
-  it('keeps a song the library does not have in its place, counted apart from what has gone', async () => {
+  it('keeps a song the library does not have in its place, the kind of record it is on and its length, counted apart from what has gone', async () => {
     const { db, viewer, playlists, id } = await aPlaylist();
 
     await playlists.add(viewer, id, [
@@ -157,13 +157,21 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
         album: 'Distant',
         releaseId: '959621bf-6536-4f37-a60d-148168d98700',
       },
+      {
+        title: 'Echo',
+        artist: 'Low',
+        album: 'Echo',
+        releaseId: null,
+        albumType: 'single',
+        seconds: 215,
+      },
     ]);
     await db.delete(mediaItem).where(eq(mediaItem.id, 'film'));
 
     const [summary] = await playlists.list(viewer);
     const read = await playlists.read(viewer, id);
 
-    expect(summary).toMatchObject({ entryCount: 2, lostCount: 1, missingCount: 2 });
+    expect(summary).toMatchObject({ entryCount: 2, lostCount: 1, missingCount: 3 });
     expect(read?.entries.map((entry) => [entry.item?.title ?? null, entry.missing])).toEqual([
       [null, null],
       ['A Song', null],
@@ -175,7 +183,10 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
           artist: 'Low',
           album: null,
           releaseId: null,
+          albumType: null,
+          seconds: null,
           coverUrl: '/api/music/catalogue/named-covers?title=Nowhere+Yet&artist=Low',
+          previewUrl: '/api/music/catalogue/named-previews?title=Nowhere+Yet&artist=Low',
         },
       ],
       [
@@ -185,11 +196,53 @@ describe('createDatabasePlaylistService', { timeout: STARTING_POSTGRES_MS }, () 
           artist: 'Low',
           album: 'Distant',
           releaseId: '959621bf-6536-4f37-a60d-148168d98700',
+          albumType: null,
+          seconds: null,
           coverUrl:
             '/api/music/catalogue/release-covers/959621bf-6536-4f37-a60d-148168d98700?title=Distant&artist=Low',
+          previewUrl: '/api/music/catalogue/named-previews?title=Far+Off&artist=Low&album=Distant',
+        },
+      ],
+      [
+        null,
+        {
+          title: 'Echo',
+          artist: 'Low',
+          album: 'Echo',
+          releaseId: null,
+          albumType: 'single',
+          seconds: 215,
+          coverUrl: '/api/music/catalogue/named-covers?title=Echo&artist=Low&type=single',
+          previewUrl: '/api/music/catalogue/named-previews?title=Echo&artist=Low&album=Echo',
         },
       ],
     ]);
+  });
+
+  it('links a missing song to a track by hand, remembers it, and unlinks it again', async () => {
+    const { db, viewer, playlists, id } = await aPlaylist();
+    const [song] = await db
+      .select({ id: mediaItem.id })
+      .from(mediaItem)
+      .where(eq(mediaItem.libraryId, 'music'))
+      .limit(1);
+
+    await playlists.add(viewer, id, [
+      { title: 'Not Its Name', artist: 'Someone Else', album: null, releaseId: null },
+    ]);
+
+    const missing = (await playlists.read(viewer, id))?.entries.at(-1);
+
+    expect(await playlists.link(viewer, id, missing?.id ?? '', song?.id ?? '')).toBe(true);
+    expect((await playlists.read(viewer, id))?.entries.at(-1)?.item?.id).toBe(song?.id);
+    await expect(
+      playlists.findSongs(viewer, [{ title: 'not its name', artist: 'SOMEONE ELSE', album: null }]),
+    ).resolves.toEqual([song?.id]);
+
+    expect(await playlists.unlink(viewer, id, missing?.id ?? '')).toBe(true);
+    await expect(
+      playlists.findSongs(viewer, [{ title: 'Not Its Name', artist: 'Someone Else', album: null }]),
+    ).resolves.toEqual([null]);
   });
 
   it('fills a missing song in where it stands once the library has it, for its owner', async () => {

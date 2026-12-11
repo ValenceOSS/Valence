@@ -203,10 +203,10 @@ describe('requestsQueries', () => {
   });
 
   it('asks for when a download is given up on', async () => {
-    fetchGiveUpRules.mockResolvedValue({ stalledHours: 6 });
+    fetchGiveUpRules.mockResolvedValue({ stalledMinutes: 6 });
 
     await expect(aCache().fetchQuery(requestsQueries.giveUpRules())).resolves.toEqual({
-      stalledHours: 6,
+      stalledMinutes: 6,
     });
   });
 
@@ -370,7 +370,7 @@ describe('requestsQueries', () => {
     expect(askables.fetchDiscover).toHaveBeenCalledOnce();
     expect(askables.fetchCatalogueGenres).toHaveBeenCalledWith('film');
     expect(askables.searchAskable).toHaveBeenCalledWith('dune', 'film');
-    expect(askables.fetchAskable).toHaveBeenCalledWith('film', '1');
+    expect(askables.fetchAskable).toHaveBeenCalledWith('film', '1', expect.any(AbortSignal));
     expect(askables.findMissingAlbums).toHaveBeenCalledWith('playlist-1');
     expect(askables.fetchRequestProgress).toHaveBeenCalledOnce();
     expect(askables.fetchCatalogueBrowse).toHaveBeenCalledWith(browsing, 1, { genre: '18' });

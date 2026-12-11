@@ -55,9 +55,33 @@ describe('MixShelf', () => {
 
     await waitFor(() => {
       expect(fake.player.play).toHaveBeenCalledWith([aTrack(1)], 0, {
-        source: { kind: 'tracks', id: 'decade-2020', name: '2020s Mix' },
+        source: { kind: 'tracks', id: 'decade-2020', name: '2020s Mix', isMix: true },
       });
     });
+  });
+
+  it('says how much of a mix reaching beyond the library is in it', () => {
+    renderInAnAddress(
+      <MixShelf heading="Made for you" mixes={[{ ...MIX, trackCount: 30, ownedCount: 12 }]} />,
+    );
+
+    expect(screen.getByText('Music from the 2020s · 12 of 30 in your library')).toBeInTheDocument();
+  });
+
+  it('says nothing of the library for a mix the library holds whole', () => {
+    renderInAnAddress(<MixShelf heading="Made for you" mixes={[MIX]} />);
+
+    expect(screen.getByText('Music from the 2020s')).toBeInTheDocument();
+  });
+
+  it('says what the shelf is, with no tag beside its heading', () => {
+    renderInAnAddress(
+      <MixShelf heading="Made for you" about="Mixes of what you play" mixes={[MIX]} />,
+    );
+
+    expect(screen.queryByText('Beyond your library')).not.toBeInTheDocument();
+    expect(screen.getByText('Mixes of what you play')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Made for you' })).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

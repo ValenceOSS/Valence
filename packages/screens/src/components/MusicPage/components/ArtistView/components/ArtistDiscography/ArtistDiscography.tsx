@@ -1,9 +1,13 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
+import { useEffect, useRef, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { FilterBar } from '@ValenceUI/FilterBar';
 import { RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
 import { RELEASE_TYPE_NAMES } from '@ValenceClient/requests/RELEASE_TYPE_NAMES';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
+import { CoverOrigin } from '@ValenceScreens/components/CoverOrigin/CoverOrigin';
+import { takeOffCover } from '@ValenceScreens/music/coverFlight';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
 import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
@@ -32,17 +36,24 @@ const isShown = (release: DiscographyRelease, chosen: ReadonlySet<string>): bool
   );
 };
 
+const READ_AHEAD_AFTER_MS = 250;
+
 /**
- * Everything an artist has put out, newest first, in place of the albums the library holds: those
+ * Everything an artist has put out, newest first, shown on their page from the start: those
  * in the library marked so and opening as ever, the rest dimmed and opening the page for asking for
- * them — with a button to ask straight away, for somebody who may. It can be narrowed to what is in
+ * them — with a button to ask straight away, for somebody who may. A missing one the pointer or
+ * focus rests on for a moment is read ahead, one at a time, so its page is usually there by the
+ * time it is opened, without reading every one swept past or holding up the one opened: opening
+ * another, or leaving the page, stops the one being read ahead. It can be narrowed to what is in
  * the library or missing from it and to kinds of release, and starts at the albums, since an artist
  * with years of singles and live recordings would otherwise bury them.
  *
  * @param releases - Everything the artist has put out.
- * @param onLibraryOnly - Told to go back to the albums in the library.
  */
-const ArtistDiscography = ({ releases, onLibraryOnly }: ArtistDiscographyProps) => {
+const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
+  const cache = useQueryClient();
+  const resting = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const readingAhead = useRef<string | null>(null);
   const { open } = useMusicNavigation();
   const { go } = usePlace();
   const mayRequestMusic = useMayRequestMusic();
@@ -66,9 +77,59 @@ const ArtistDiscography = ({ releases, onLibraryOnly }: ArtistDiscographyProps) 
     },
   ];
 
+  const letGoOfReadingAhead = (exceptId: string | null = null) => {
+    const reading = readingAhead.current;
+
+    if (reading !== null && reading !== exceptId) {
+      readingAhead.current = null;
+      void cache.cancelQueries({ queryKey: requestsQueries.askable('album', reading).queryKey });
+    }
+  };
+
   const ask = (release: DiscographyRelease) => {
+    letGoOfReadingAhead(release.id);
     go({ asking: `album:${release.id}` });
   };
+
+  const stopResting = () => {
+    if (resting.current !== null) {
+      clearTimeout(resting.current);
+      resting.current = null;
+    }
+  };
+
+  const restOn = (release: DiscographyRelease) => {
+    stopResting();
+    resting.current = setTimeout(() => {
+      resting.current = null;
+
+      if (readingAhead.current !== null) {
+        return;
+      }
+
+      readingAhead.current = release.id;
+      void cache.prefetchQuery(requestsQueries.askable('album', release.id)).finally(() => {
+        if (readingAhead.current === release.id) {
+          readingAhead.current = null;
+        }
+      });
+    }, READ_AHEAD_AFTER_MS);
+  };
+
+  useEffect(
+    () => () => {
+      if (resting.current !== null) {
+        clearTimeout(resting.current);
+      }
+
+      if (readingAhead.current !== null) {
+        void cache.cancelQueries({
+          queryKey: requestsQueries.askable('album', readingAhead.current).queryKey,
+        });
+      }
+    },
+    [cache],
+  );
 
   return (
     <MusicShelf
@@ -76,20 +137,22 @@ const ArtistDiscography = ({ releases, onLibraryOnly }: ArtistDiscographyProps) 
       layout="grid"
       count={shown.length}
       action={
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          <FilterBar
-            label={say('screens.musicPage.artistDiscography.filterTheDiscography')}
-            groups={groups}
-            selected={chosen}
-            onChange={setChosen}
-          />
-          <Button variant="secondary" size="sm" onClick={onLibraryOnly}>
-            {say('screens.musicPage.artistDiscography.libraryOnly')}
-          </Button>
-        </div>
+        <FilterBar
+          label={say('screens.musicPage.artistDiscography.filterTheDiscography')}
+          groups={groups}
+          selected={chosen}
+          onChange={setChosen}
+        />
       }
       tiles={shown.map((release) => {
         const { albumId } = release;
+        const cover = (
+          <MusicArtwork
+            src={albumId === null ? release.coverUrl : albumArtworkUrl(albumId)}
+            label={release.title}
+            className="w-full"
+          />
+        );
 
         return {
           key: release.id,
@@ -103,15 +166,27 @@ const ArtistDiscography = ({ releases, onLibraryOnly }: ArtistDiscographyProps) 
                 .filter((part) => part !== undefined)
                 .join(' · ')}
               artwork={
-                <div className={albumId === null ? 'opacity-55' : undefined}>
-                  <MusicArtwork src={release.coverUrl} label={release.title} className="w-full" />
-                </div>
+                albumId === null ? (
+                  <div className="opacity-55">{cover}</div>
+                ) : (
+                  <CoverOrigin name={`album:${albumId}`}>{cover}</CoverOrigin>
+                )
               }
               {...(albumId === null ? {} : { badge: say('common.inYourLibrary') })}
+              {...(albumId === null
+                ? {
+                    onPointingAt: () => {
+                      restOn(release);
+                    },
+                    onPointingAway: stopResting,
+                  }
+                : {})}
               onOpen={() => {
                 if (albumId === null) {
                   ask(release);
                 } else {
+                  takeOffCover(`album:${albumId}`, cover);
+                  letGoOfReadingAhead();
                   open({ kind: 'album', id: albumId });
                 }
               }}

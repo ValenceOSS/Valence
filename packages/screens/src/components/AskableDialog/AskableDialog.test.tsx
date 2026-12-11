@@ -5,7 +5,9 @@ import { aMediaRequest } from '@ValenceClient/testing/aMediaRequest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { AskableDialog } from './AskableDialog';
 import type { CatalogueTitleDetail } from '@ValenceContracts/schemas/CatalogueTitle';
+import { RequestFailed } from '@ValenceClient/query/RequestFailed';
 import type * as Askable from '@ValenceClient/requests/fetchAskable';
+import type * as Glimpse from '@ValenceClient/requests/askableWhileReading';
 import type * as Details from '@ValenceClient/books/fetchBookDetails';
 import type * as Requests from '@ValenceClient/requests/fetchMediaRequests';
 import type { ProfilesOnOffer } from '@ValenceContracts/schemas/QualityProfile';
@@ -40,8 +42,16 @@ vi.mock('@ValenceClient/streams/useMayStream', () => ({ useMayStream: () => mayS
 vi.mock('@ValenceClient/streams/fetchStreamOffers', () => ({ fetchStreamOffers }));
 vi.mock('@ValenceClient/streams/playStream', () => ({ playStream }));
 
+const askableWhileReading = vi.fn<typeof Glimpse.askableWhileReading>(() => null);
+
+vi.mock('@ValenceClient/requests/askableWhileReading', () => ({
+  askableWhileReading: (...given: Parameters<typeof Glimpse.askableWhileReading>) =>
+    askableWhileReading(...given),
+}));
+
 vi.mock('@ValenceClient/requests/fetchAskable', () => ({
   fetchAskable: (...given: Parameters<typeof Askable.fetchAskable>) => fetchAskable(...given),
+  searchAskable: () => Promise.resolve([]),
 }));
 
 const fetchBookDetails = vi.fn<typeof Details.fetchBookDetails>(() => Promise.resolve(null));
@@ -111,8 +121,11 @@ const aTitle = (overrides: Partial<CatalogueTitleDetail> = {}): CatalogueTitleDe
   authors: [],
   tracks: [],
   label: null,
+  albumFacts: null,
   trailerKey: null,
+  episodesOnTheWay: [],
   standing: ASKABLE,
+  isStillReading: false,
   ...overrides,
 });
 
@@ -125,6 +138,7 @@ beforeEach(() => {
   playStream.mockReset().mockResolvedValue({ kind: 'ready', mediaId: 'streamed-1' });
   requested.requests = [];
   fetchAskable.mockReset().mockResolvedValue(aTitle());
+  askableWhileReading.mockReset().mockReturnValue(null);
   askForMedia.mockReset().mockResolvedValue({ value: aMediaRequest(), refusal: null });
   joinMediaRequest.mockReset().mockResolvedValue({ value: aMediaRequest(), refusal: null });
   fetchProfilesOnOffer.mockReset().mockResolvedValue({ choices: [], forcedId: null });
@@ -146,6 +160,113 @@ const open = (asking = 'film:438631') => {
 };
 
 describe('AskableDialog', () => {
+  it('draws an artist as a page of its own, with no dialog round it, where it is one', async () => {
+    fetchAskable.mockResolvedValue(
+      aTitle({ kind: 'artist', id: 'deezer-13', title: 'Elton John', subtitle: null }),
+    );
+
+    renderInAnAddress(
+      <AskableDialog
+        isPage
+        asking="artist:deezer-13"
+        onClose={vi.fn()}
+        onOpen={vi.fn()}
+        onPlay={vi.fn()}
+      />,
+    );
+
+    expect(await screen.findByRole('heading', { name: 'Elton John' })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('draws an album chosen from a list at once, with nothing to press until its page is read', () => {
+    fetchAskable.mockReturnValue(new Promise(() => {}));
+    askableWhileReading.mockReturnValue({
+      kind: 'album',
+      id: '8a103b36-a632-425f-8980-da934b0c1eb3',
+      title: 'An Album',
+      subtitle: 'A Band',
+      year: 2017,
+      posterUrl: null,
+    });
+
+    renderInAnAddress(
+      <AskableDialog
+        isPage
+        asking="album:8a103b36-a632-425f-8980-da934b0c1eb3"
+        onClose={vi.fn()}
+        onOpen={vi.fn()}
+        onPlay={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByRole('heading', { name: 'An Album' })).toBeInTheDocument();
+    expect(screen.getByText('A Band')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Request' })).not.toBeInTheDocument();
+  });
+
+  it('keeps the album’s head in place when the rest of its page arrives', async () => {
+    let arrive: (title: CatalogueTitleDetail) => void = () => {};
+
+    fetchAskable.mockReturnValue(
+      new Promise((resolve) => {
+        arrive = resolve;
+      }),
+    );
+    askableWhileReading.mockReturnValue({
+      kind: 'album',
+      id: '8a103b36-a632-425f-8980-da934b0c1eb3',
+      title: 'An Album',
+      subtitle: 'A Band',
+      year: 2017,
+      posterUrl: null,
+    });
+
+    renderInAnAddress(
+      <AskableDialog
+        isPage
+        asking="album:8a103b36-a632-425f-8980-da934b0c1eb3"
+        onClose={vi.fn()}
+        onOpen={vi.fn()}
+        onPlay={vi.fn()}
+      />,
+    );
+
+    const head = screen.getByRole('heading', { name: 'An Album' });
+
+    arrive(
+      aTitle({
+        kind: 'album',
+        id: '8a103b36-a632-425f-8980-da934b0c1eb3',
+        musicBrainzId: '8a103b36-a632-425f-8980-da934b0c1eb3',
+        title: 'An Album',
+        subtitle: 'A Band',
+        runtimeMinutes: null,
+        cast: [],
+        tracks: [{ disc: 1, number: 1, title: 'A Song', seconds: 200 }],
+      }),
+    );
+
+    expect(await screen.findByText('A Song')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'An Album' })).toBe(head);
+  });
+
+  it('says why a title could not be read where the server said', async () => {
+    fetchAskable.mockRejectedValue(
+      new RequestFailed(
+        '/api/requests/catalogue/title/album/x',
+        503,
+        false,
+        'MusicBrainz is limiting how often Valence can ask. Try again in a minute.',
+      ),
+    );
+
+    open('album:8a103b36-a632-425f-8980-da934b0c1eb3');
+
+    expect(await screen.findByText(/MusicBrainz/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument();
+  });
+
   it('shows a book with its author and subjects, and asks for it by its Open Library number', async () => {
     fetchAskable.mockResolvedValue(
       aTitle({
@@ -279,7 +400,7 @@ describe('AskableDialog', () => {
     await waitFor(() => {
       expect(askForMedia).toHaveBeenCalledWith({ kind: 'film', tmdbId: 438631 });
     });
-    expect(fetchAskable).toHaveBeenCalledWith('film', '438631');
+    expect(fetchAskable).toHaveBeenCalledWith('film', '438631', expect.any(AbortSignal));
   });
 
   it('splits an artist’s releases by what each one is', async () => {
@@ -375,6 +496,40 @@ describe('AskableDialog', () => {
         profileId: 'hd',
       });
     });
+  });
+
+  it('never asks which quality to request music at, leaving it to the server', async () => {
+    fetchProfilesOnOffer.mockResolvedValue({
+      choices: [
+        { id: 'lossless', name: 'Lossless', kind: 'music' },
+        { id: 'small', name: 'MP3 320', kind: 'music' },
+      ],
+      forcedId: null,
+    });
+    fetchAskable.mockResolvedValue(
+      aTitle({
+        kind: 'album',
+        id: '6ba7b810-9dad-11d1-80b4-00c04fd430c8',
+        title: 'The Wall',
+        subtitle: 'Pink Floyd',
+      }),
+    );
+
+    open('album:6ba7b810-9dad-11d1-80b4-00c04fd430c8');
+
+    const request = await screen.findByRole('button', { name: 'Request' });
+
+    expect(request).not.toHaveAttribute('aria-haspopup');
+
+    await userEvent.click(request);
+
+    await waitFor(() => {
+      expect(askForMedia).toHaveBeenCalledWith({
+        kind: 'album',
+        musicBrainzId: '6ba7b810-9dad-11d1-80b4-00c04fd430c8',
+      });
+    });
+    expect(fetchProfilesOnOffer).not.toHaveBeenCalledWith('album', expect.anything());
   });
 
   it('does not ask where there is only one quality to ask at', async () => {
@@ -677,6 +832,34 @@ describe('AskableDialog', () => {
     expect(handlers.onOpen).not.toHaveBeenCalled();
   });
 
+  it('asks for the one season the address names of a show already in the library', async () => {
+    fetchAskable.mockResolvedValue(
+      aTitle({
+        kind: 'series',
+        id: '95396',
+        title: 'Severance',
+        standing: { status: 'library', mediaId: 'show-1', requestId: null, requestState: null },
+      }),
+    );
+
+    renderInAnAddress(
+      <AskableDialog
+        asking="series:95396:more:2"
+        onClose={vi.fn()}
+        onOpen={vi.fn()}
+        onPlay={vi.fn()}
+      />,
+    );
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Request' }));
+
+    await waitFor(() => {
+      expect(askForMedia).toHaveBeenCalledWith(
+        expect.objectContaining({ kind: 'series', tmdbId: 95396, seasons: [2] }),
+      );
+    });
+  });
+
   it('opens what is in the library already in its own dialog, without showing this one', async () => {
     fetchAskable.mockResolvedValue(
       aTitle({
@@ -700,6 +883,7 @@ describe('AskableDialog', () => {
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
     expect(screen.getByRole('status', { name: 'Fetching its details…' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
   });
 
   it('shows each of an artist’s records with its cover', async () => {
@@ -722,14 +906,19 @@ describe('AskableDialog', () => {
       }),
     );
 
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(new Response(new Uint8Array([1]), { status: 200 }))),
+    );
     open('artist:deezer-2');
 
     const albums = await screen.findByRole('region', { name: 'Albums' });
 
-    expect(within(albums).getByRole('img')).toHaveAttribute(
+    expect(await within(albums).findByRole('img')).toHaveAttribute(
       'src',
       '/api/music/catalogue/covers/6ba7b810-9dad-11d1-80b4-00c04fd430c8',
     );
+    vi.unstubAllGlobals();
   });
 
   it('says why something could not be asked for', async () => {

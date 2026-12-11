@@ -1,3 +1,4 @@
+import { releasesAddress } from '@ValenceServer/requests/musicBrainz/releasesAddress';
 import { MusicBrainzReleasePageSchema } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleasePageSchema';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 import type { AlbumTrack } from '@ValenceContracts/schemas/MediaRequest';
@@ -8,7 +9,7 @@ type Tracklist = {
   tracks: readonly AlbumTrack[];
 };
 
-const PAGE = 100;
+const RELEASES_PER_PAGE = 100;
 
 const MOST_PAGES = 10;
 
@@ -27,17 +28,11 @@ const readTracklists = async (
   web: MusicWeb,
   of: { artist: string } | { releaseGroup: string },
 ): Promise<Map<string, Tracklist>> => {
-  const filter =
-    'artist' in of
-      ? `artist=${encodeURIComponent(of.artist)}`
-      : `release-group=${encodeURIComponent(of.releaseGroup)}`;
   const longest = new Map<string, Tracklist>();
 
   for (let page = 0; page < MOST_PAGES; page += 1) {
     const read = MusicBrainzReleasePageSchema.safeParse(
-      await web.json(
-        `https://musicbrainz.org/ws/2/release?${filter}&status=official&inc=recordings+release-groups&limit=${PAGE.toString()}&offset=${(page * PAGE).toString()}&fmt=json`,
-      ),
+      await web.json(releasesAddress(of, page, RELEASES_PER_PAGE)),
     );
 
     if (!read.success) {
@@ -73,7 +68,7 @@ const readTracklists = async (
       }
     }
 
-    if ((page + 1) * PAGE >= read.data['release-count']) {
+    if ((page + 1) * RELEASES_PER_PAGE >= read.data['release-count']) {
       break;
     }
   }

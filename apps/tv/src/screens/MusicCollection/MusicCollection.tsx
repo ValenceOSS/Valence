@@ -8,9 +8,12 @@ import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
 import { MusicCover } from '@ValenceTv/components/MusicCover/MusicCover';
 import { MusicShelf } from '@ValenceTv/components/MusicShelf/MusicShelf';
 import { TrackRow } from '@ValenceTv/components/TrackRow/TrackRow';
+import { PreviewRow } from '@ValenceTv/components/PreviewRow/PreviewRow';
+import { rowsOf } from '@ValenceTv/screens/MusicCollection/rowsOf';
 import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { useCollection } from './useCollection';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import type { MusicCollectionProps } from './MusicCollection.types';
 import { say } from '@ValenceI18n/say';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
@@ -40,6 +43,8 @@ const KINDS = {
  */
 const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionProps) => {
   const collection = useCollection(view);
+
+  useStopsPreviewsOnLeaving();
   const { state, player } = useMusicPlayer(theMusicPlayer());
   const room = useRoomToFill();
   const art = collection?.item.art ?? null;
@@ -119,8 +124,8 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
         {room.height === null ? null : (
           <FlatList
             style={{ height: room.height }}
-            data={collection.tracks}
-            keyExtractor={(track, at) => `${track.id}:${at.toString()}`}
+            data={rowsOf(collection)}
+            keyExtractor={(row) => row.key}
             contentContainerStyle={styles.inside}
             showsVerticalScrollIndicator={false}
             ListHeaderComponent={header}
@@ -135,16 +140,25 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
                 </View>
               )
             }
-            renderItem={({ item, index }) => (
+            renderItem={({ item }) => (
               <View style={styles.track}>
-                <TrackRow
-                  track={item}
-                  place={index}
-                  isCurrent={state.current?.id === item.id}
-                  isPlaying={state.isPlaying}
-                  showsAlbum={collection.showsAlbum}
-                  onPress={playFrom}
-                />
+                {item.kind === 'missing' ? (
+                  <PreviewRow
+                    title={item.song.title}
+                    artist={item.song.artist}
+                    seconds={item.song.seconds}
+                    previewUrl={item.song.previewUrl}
+                  />
+                ) : (
+                  <TrackRow
+                    track={item.track}
+                    place={item.at}
+                    isCurrent={state.current?.id === item.track.id}
+                    isPlaying={state.isPlaying}
+                    showsAlbum={collection.showsAlbum}
+                    onPress={playFrom}
+                  />
+                )}
               </View>
             )}
           />

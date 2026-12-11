@@ -77,6 +77,8 @@ const PLAYLIST: PlaylistSummary = {
   durationSeconds: 0,
   artworkAlbumIds: [],
   hasOwnArtwork: false,
+  catalogueUrl: null,
+  isPreview: false,
   isSmart: false,
   rules: null,
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -263,9 +265,22 @@ describe('MusicCollection', () => {
         appearsOn: [],
         popular: TRACKS.slice(0, 2),
       });
+      cache.setQueryData(musicQueries.topSongs(ARTIST.name).queryKey, {
+        songs: [
+          {
+            title: 'Caramel',
+            album: null,
+            seconds: 300,
+            previewUrl: null,
+            coverUrl: null,
+            track: null,
+          },
+        ],
+      });
     });
 
     expect(drawn.getByText('Artist')).toBeTruthy();
+    expect(drawn.getByText('Caramel')).toBeTruthy();
     expect(drawn.getByText('1 album · 2 songs')).toBeTruthy();
 
     expect(drawn.getByText('Albums')).toBeTruthy();
@@ -313,7 +328,9 @@ describe('MusicCollection', () => {
     expect(player.play).toHaveBeenCalledWith(
       TRACKS,
       0,
-      expect.objectContaining({ source: { kind: 'tracks', id: 'daily-1', name: 'Daily Mix 1' } }),
+      expect.objectContaining({
+        source: { kind: 'tracks', id: 'daily-1', name: 'Daily Mix 1', isMix: true },
+      }),
     );
     expect(onPlayed).toHaveBeenCalled();
   });

@@ -1,3 +1,5 @@
+import { guideOffsetOf } from './guideOffsetOf';
+import { guideOffsetKeyOf } from './guideOffsetKeyOf';
 import { addToGroup } from '@ValenceCore/functions/addToGroup';
 import { randomUUID } from 'node:crypto';
 import {
@@ -750,12 +752,20 @@ const createLiveTvService = ({
     },
 
     guide: async (profileId, from, until, showsAdult = true) => {
-      const [sources, channels, programmes, favourites] = await Promise.all([
+      const [sources, channels, offsets, favourites] = await Promise.all([
         store.listSources(),
         store.listChannels(),
-        store.listProgrammes(from, until),
+        store.listGuideOffsets(),
         profileId === null ? Promise.resolve(new Set<string>()) : store.favouritesOf(profileId),
       ]);
+      const reach = Math.max(0, ...offsets.map((offset) => Math.abs(offset.minutes))) * MINUTE_MS;
+      const programmes = await store.listProgrammes(
+        new Date(from.getTime() - reach),
+        new Date(until.getTime() + reach),
+      );
+      const offsetOf = new Map(
+        channels.map((channel) => [channel.id, guideOffsetOf(channel, offsets) * MINUTE_MS]),
+      );
       const order = new Map(sources.map((source, at) => [source.id, at]));
       const embedded = new Set(
         sources.filter((source) => source.kind === 'embed').map((source) => source.id),
@@ -793,19 +803,45 @@ const createLiveTvService = ({
           isEmbedded: embedded.has(channel.sourceId),
           isAdult: channel.isAdult ?? false,
           archiveDays: channel.archiveDays ?? null,
+          guideOffsetMinutes: (offsetOf.get(channel.id) ?? 0) / MINUTE_MS,
         })),
         programmes: programmes.flatMap((programme) =>
-          (byGuide.get(`${programme.sourceId}\n${programme.guideId}`) ?? []).map((channelId) => ({
-            channelId,
-            startsAt: programme.startsAt.toISOString(),
-            endsAt: programme.endsAt.toISOString(),
-            title: programme.title,
-            subtitle: programme.subtitle,
-            description: programme.description,
-            category: programme.category,
-          })),
+          (byGuide.get(`${programme.sourceId}\n${programme.guideId}`) ?? []).flatMap(
+            (channelId) => {
+              const moved = offsetOf.get(channelId) ?? 0;
+              const startsAt = programme.startsAt.getTime() + moved;
+              const endsAt = programme.endsAt.getTime() + moved;
+
+              return endsAt <= from.getTime() || startsAt >= until.getTime()
+                ? []
+                : [
+                    {
+                      channelId,
+                      startsAt: new Date(startsAt).toISOString(),
+                      endsAt: new Date(endsAt).toISOString(),
+                      title: programme.title,
+                      subtitle: programme.subtitle,
+                      description: programme.description,
+                      category: programme.category,
+                    },
+                  ];
+            },
+          ),
         ),
       };
+    },
+
+    offsetGuide: async (channelId, scope, minutes) => {
+      const channel = await store.readChannel(channelId);
+      const key = channel === null ? null : guideOffsetKeyOf(channel, scope);
+
+      if (channel === null || key === null) {
+        return null;
+      }
+
+      await store.setGuideOffset(scope, key, minutes);
+
+      return guideOffsetOf(channel, await store.listGuideOffsets());
     },
 
     channel: (id) => store.readChannel(id),

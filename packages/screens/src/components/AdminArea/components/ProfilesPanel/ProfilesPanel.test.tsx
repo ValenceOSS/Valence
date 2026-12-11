@@ -59,6 +59,7 @@ beforeEach(() => {
       requestPath: null,
       keepsShowsTogether: true,
       higherProfileAsks: 'ask',
+      coverShape: 'square',
     },
   ]);
 });
@@ -103,8 +104,29 @@ describe('ProfilesPanel', () => {
     await user.click(await screen.findByRole('menuitemradio', { name: 'Music' }));
 
     expect(await screen.findByText('Lossless')).toBeInTheDocument();
-    expect(within(rowOf('Lossless')).getByText('Every library')).toBeInTheDocument();
+    expect(within(rowOf('Lossless')).queryByText('Every library')).not.toBeInTheDocument();
     expect(screen.queryByText('HD')).not.toBeInTheDocument();
+  });
+
+  it('shows music as the one profile every music request uses, to change but not move or forget', async () => {
+    const user = userEvent.setup();
+
+    fetchProfiles.mockResolvedValue([
+      HD,
+      { ...LOSSLESS, id: '00000000-0000-4000-8000-0000000000a1', name: 'MP3 320' },
+      { ...LOSSLESS, isFallback: true },
+    ]);
+    renderInAnAddress(<ProfilesPanel />);
+
+    expect(await screen.findByText('Lossless')).toBeInTheDocument();
+    expect(screen.queryByText('MP3 320')).not.toBeInTheDocument();
+    expect(within(rowOf('Lossless')).queryByText('Used when no quality is chosen')).toBeNull();
+
+    await user.click(await screen.findByRole('button', { name: 'Actions for Lossless' }));
+
+    expect(await screen.findByRole('menuitem', { name: /Change/ })).toBeInTheDocument();
+    expect(screen.queryByRole('menuitem', { name: /Forget/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('menuitem', { name: /Move/ })).not.toBeInTheDocument();
   });
 
   it('opens the dialog to add a profile, and to change one', async () => {
@@ -159,6 +181,7 @@ describe('ProfilesPanel', () => {
         requestPath: null,
         keepsShowsTogether: true,
         higherProfileAsks: 'ask',
+        coverShape: 'square',
         fulfilment: {
           appId: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
           rootFolderPath: '/movies',

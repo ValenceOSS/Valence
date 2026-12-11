@@ -1,5 +1,5 @@
-import { isMyAsk } from '@ValenceContracts/functions/isMyAsk';
 import type { Me } from '@ValenceContracts/functions/isMyAsk';
+import { mayJoinTheRequest } from '@ValenceClient/requests/mayJoinTheRequest';
 import type { CatalogueStanding } from '@ValenceContracts/schemas/CatalogueTitle';
 
 /**
@@ -11,11 +11,6 @@ import type { CatalogueStanding } from '@ValenceContracts/schemas/CatalogueTitle
  * @returns Whether to offer it.
  */
 const mayJoinRequest = (standing: CatalogueStanding, me: Me | null): boolean =>
-  standing.status === 'requested' &&
-  standing.requestId !== null &&
-  standing.requestState !== 'refused' &&
-  (standing.askedBy ?? []).length > 0 &&
-  me !== null &&
-  !(standing.askedBy ?? []).some((asker) => isMyAsk(asker, me));
+  standing.status === 'requested' && mayJoinTheRequest(standing, me);
 
 export { mayJoinRequest };

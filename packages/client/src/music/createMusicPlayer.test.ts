@@ -461,6 +461,20 @@ describe('createMusicPlayer', () => {
     );
   });
 
+  it('says where what is playing was started from, and nowhere for the whole library', () => {
+    const { player, deps } = build();
+
+    player.play(THREE, 0, { source: { kind: 'playlist', id: 'p1', name: 'Road trip' } });
+
+    expect(deps.report).toHaveBeenLastCalledWith(
+      expect.objectContaining({ from: { kind: 'playlist', id: 'p1' } }),
+    );
+
+    player.play(THREE, 0, { source: { kind: 'tracks', id: null, name: 'Songs' } });
+
+    expect(deps.report).toHaveBeenLastCalledWith(expect.objectContaining({ from: null }));
+  });
+
   it('says it has stopped when told to stop', () => {
     const { player, deps } = build();
 
@@ -563,6 +577,7 @@ describe('createMusicPlayer', () => {
       isMuted: false,
       quality: 'lossless' as const,
       upNext: [THREE[2]?.id ?? ''],
+      from: null,
       reportedAtMs: 1000,
       ...overrides,
     });
@@ -818,6 +833,7 @@ describe('createMusicPlayer', () => {
         isMuted: false,
         quality: 'lossless',
         upNext: [],
+        from: null,
         reportedAtMs: 1000,
       });
 

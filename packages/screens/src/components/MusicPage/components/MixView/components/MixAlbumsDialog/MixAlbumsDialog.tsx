@@ -1,63 +1,52 @@
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { say } from '@ValenceI18n/say';
+import { useQueries } from '@tanstack/react-query';
+import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { RequestAlbumsDialog } from '@ValenceScreens/components/RequestAlbumsDialog/RequestAlbumsDialog';
+import type { MissingAlbum } from '@ValenceContracts/schemas/MissingAlbums';
+import { closestAlbum } from './closestAlbum';
 import type { MixAlbumsDialogProps } from './MixAlbumsDialog.types';
+import { say } from '@ValenceI18n/say';
 
 /**
- * Asks which album to request, for a mix none of whose songs are in the library yet and whose songs
- * come from more than one album: each album with its cover and artist, the one chosen going on to
- * be found in the catalogue and requested.
+ * Requests the albums a mix's songs come from, for a mix none of whose songs are in the library yet:
+ * each album looked for in the catalogue as the dialog opens, and requested together with the
+ * others switched on.
  *
  * @param albums - The albums the mix's songs come from.
  * @param isOpen - Whether it is open.
- * @param onClose - Told to close.
- * @param onChoose - Told which album was chosen, by one of its songs.
+ * @param onClose - Told it was dismissed, or the albums requested.
  */
-const MixAlbumsDialog = ({ albums, isOpen, onClose, onChoose }: MixAlbumsDialogProps) => (
-  <Dialog label={say('screens.mixAlbumsDialog.requestAnAlbum')} isOpen={isOpen} onClose={onClose}>
-    <DialogTitle
-      title={say('screens.mixAlbumsDialog.requestAnAlbum')}
+const MixAlbumsDialog = ({ albums, isOpen, onClose }: MixAlbumsDialogProps) => {
+  const searches = useQueries({
+    queries: albums.map((album) =>
+      requestsQueries.askableSearch(`${album.artist} ${album.album}`, 'album', isOpen),
+    ),
+  });
+  const found: MissingAlbum[] = albums.map((album, at) => {
+    const search = searches[at];
+
+    return {
+      key: album.key,
+      title: album.album,
+      artist: album.artist,
+      coverUrl: album.coverUrl,
+      songCount: album.songCount,
+      isMatched: search?.isPending !== true,
+      found: search?.data === undefined ? null : closestAlbum(search.data, album.album),
+    };
+  });
+
+  return (
+    <RequestAlbumsDialog
+      title={say('common.requestMissingSongs')}
       detail={say('screens.mixAlbumsDialog.noneOfThisMixIsInYourLibrary')}
+      albums={found}
+      isMatching={found.some((album) => !album.isMatched)}
+      failure={null}
+      isOpen={isOpen}
+      onClose={onClose}
     />
-
-    <DialogContent>
-      <ul className="flex flex-col gap-1">
-        {albums.map((album) => (
-          <li key={album.key}>
-            <Button
-              variant="ghost"
-              size="none"
-              className="flex w-full items-center gap-3 rounded-md p-2 text-start"
-              onClick={() => {
-                onChoose(album.song);
-              }}
-            >
-              <span className="size-12 shrink-0 overflow-hidden rounded-sm bg-surface-raised">
-                {album.coverUrl === null ? null : (
-                  <img
-                    src={album.coverUrl}
-                    alt=""
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                )}
-              </span>
-              <span className="flex min-w-0 flex-col">
-                <span className="truncate text-sm text-text">{album.album}</span>
-                <span className="truncate text-sm text-text-muted">{album.artist}</span>
-              </span>
-            </Button>
-          </li>
-        ))}
-      </ul>
-    </DialogContent>
-
-    <DialogFooter dismiss={{ onChoose: onClose }} />
-  </Dialog>
-);
+  );
+};
 
 MixAlbumsDialog.displayName = 'MixAlbumsDialog';
 

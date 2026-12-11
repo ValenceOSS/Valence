@@ -44,6 +44,8 @@ const summaryOf = (playlist: FakePlaylist): PlaylistSummary => ({
   durationSeconds: 0,
   artworkAlbumIds: [],
   hasOwnArtwork: false,
+  catalogueUrl: null,
+  isPreview: false,
   isSmart: false,
   rules: null,
   updatedAt: new Date(0).toISOString(),
@@ -76,6 +78,7 @@ const libraryOf = (row: typeof libraryTable.$inferSelect): Library => ({
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 });
 
 /**
@@ -280,6 +283,8 @@ const someImportServices = (
           description: made.description ?? null,
           isOrdered: made.isOrdered ?? false,
           hasOwnArtwork: false,
+          catalogueUrl: null,
+          isPreview: false,
           isSmart: false,
           holds: ['film', 'series'],
           rules: null,

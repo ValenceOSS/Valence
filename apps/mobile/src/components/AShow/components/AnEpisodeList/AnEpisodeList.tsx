@@ -6,6 +6,7 @@ import { AnEpisode } from '@ValenceMobile/components/AShow/components/AnEpisode/
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { BRINGS_INTO_VIEW } from '@ValenceMobile/components/Screen/BRINGS_INTO_VIEW';
+import { episodeOnTheWayOf } from '@ValenceClient/requests/episodeOnTheWayOf';
 import type { AnEpisodeListProps } from './AnEpisodeList.types';
 
 const AT_FIRST = 20;
@@ -30,6 +31,8 @@ const styles = StyleSheet.create({
  * @param onLookAt - Told to open an episode's own page.
  * @param onMarkWatched - Told to mark an episode watched, or unwatched again.
  * @param goTo - The episode to scroll to, where there is one.
+ * @param season - The season the rows are from, where they have one.
+ * @param onTheWay - The show's episodes somebody asked for, and how far each has got.
  */
 const AnEpisodeList = ({
   rows,
@@ -39,6 +42,8 @@ const AnEpisodeList = ({
   onLookAt,
   onMarkWatched,
   goTo = null,
+  season = null,
+  onTheWay = [],
 }: AnEpisodeListProps) => {
   const colours = useTheColours();
   const [drawn, setDrawn] = useState(() =>
@@ -88,6 +93,7 @@ const AnEpisodeList = ({
               title={row.listed?.title ?? null}
               stillUrl={row.listed?.stillUrl ?? null}
               airs={row.airs}
+              onTheWay={episodeOnTheWayOf(onTheWay, season, row.at)}
             />
           ) : (
             <AnEpisode

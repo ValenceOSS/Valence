@@ -1,4 +1,5 @@
 import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
+import { SpacedTime } from '@ValenceUI/SpacedTime';
 import { useQuery } from '@tanstack/react-query';
 import { Heart as HeartIcon } from '@keyline-icons/react';
 import { Heart as HeartFilledIcon } from '@keyline-icons/react/fill';
@@ -67,7 +68,8 @@ const LikedView = () => {
         }
         details={
           <span>
-            {sayCount('common.count.songs', tracks.length)} · {formatDuration(total)}
+            {sayCount('common.count.songs', tracks.length)} ·{' '}
+            <SpacedTime time={formatDuration(total)} />
           </span>
         }
         actions={
@@ -91,7 +93,7 @@ const LikedView = () => {
         }
       />
 
-      <div className={`pb-10 ${MUSIC_LANES.tracks}`}>
+      <div className={`pb-3 ${MUSIC_LANES.tracks}`}>
         {asked.isPending ? (
           <Skeleton
             label={say('screens.musicPage.likedView.readingYourLikedSongs')}

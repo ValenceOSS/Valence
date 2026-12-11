@@ -126,6 +126,34 @@ const dropFromPlaylist = async (playlistId: string, entryId: string): Promise<bo
   (await change(`/api/playlists/${playlistId}/entries/${entryId}`, 'DELETE'))?.ok === true;
 
 /**
+ * Links an entry of one of this profile's playlists, a song the library was not found to hold, to a
+ * track it does hold. The link is remembered for the same song in later playlists.
+ *
+ * @param playlistId - The playlist.
+ * @param entryId - The entry.
+ * @param trackId - The track in the library.
+ * @returns Whether it was linked.
+ */
+const linkPlaylistEntry = async (
+  playlistId: string,
+  entryId: string,
+  trackId: string,
+): Promise<boolean> =>
+  (await change(`/api/playlists/${playlistId}/entries/${entryId}/link`, 'PUT', { trackId }))?.ok ===
+  true;
+
+/**
+ * Unlinks an entry of one of this profile's playlists from the track it plays, leaving the song it
+ * names missing from the library again.
+ *
+ * @param playlistId - The playlist.
+ * @param entryId - The entry.
+ * @returns Whether it was unlinked.
+ */
+const unlinkPlaylistEntry = async (playlistId: string, entryId: string): Promise<boolean> =>
+  (await change(`/api/playlists/${playlistId}/entries/${entryId}/link`, 'DELETE'))?.ok === true;
+
+/**
  * Where a playlist's own cover is read from, versioned by when the playlist last changed so a new
  * cover is fetched rather than an old one read from a cache.
  *
@@ -186,9 +214,11 @@ export {
   dropPlaylistArtwork,
   fetchPlaylist,
   fetchPlaylists,
+  linkPlaylistEntry,
   moveInPlaylist,
   playlistArtworkUrl,
   removePlaylist,
   savePlaylistArtwork,
+  unlinkPlaylistEntry,
   updatePlaylist,
 };

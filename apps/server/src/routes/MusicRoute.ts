@@ -15,6 +15,12 @@ import { MusicSearchSchema } from '@ValenceContracts/schemas/MusicSearch';
 import { ArtistDiscographySchema } from '@ValenceContracts/schemas/ArtistDiscography';
 import { MusicSongPageSchema, MusicSongsQuerySchema } from '@ValenceContracts/schemas/MusicSongs';
 import { MusicMixListSchema, MusicMixSchema } from '@ValenceContracts/schemas/MusicMix';
+import { EditorsShelvesSchema } from '@ValenceContracts/schemas/MusicEditors';
+import { MusicRecentlyPlayedSchema } from '@ValenceContracts/schemas/MusicRecentlyPlayed';
+import {
+  MusicPreferencesChangeSchema,
+  MusicPreferencesSchema,
+} from '@ValenceContracts/schemas/MusicPreferences';
 import {
   MusicDeviceListSchema,
   ReportNowPlayingSchema,
@@ -76,6 +82,7 @@ const listArtistsRoute = createRoute({
   summary: 'List the artists with an album in a music library you can see, or the ones you follow',
   request: {
     query: z.object({
+      order: z.enum(['title', 'recent']).optional(),
       favourites: z
         .enum(['true', 'false'])
         .transform((value) => value === 'true')
@@ -150,6 +157,15 @@ const readArtistImageRoute = createRoute({
   path: '/api/music/artists/{artistId}/image',
   tags: ['Music'],
   summary: 'Read an artist’s picture',
+  request: { params: z.object({ artistId: z.string().uuid() }) },
+  responses: { 200: { description: 'The picture' }, ...refused },
+});
+
+const readArtistBannerRoute = createRoute({
+  method: 'get',
+  path: '/api/music/artists/{artistId}/banner',
+  tags: ['Music'],
+  summary: 'Read the wide picture an artist’s page is headed with',
   request: { params: z.object({ artistId: z.string().uuid() }) },
   responses: { 200: { description: 'The picture' }, ...refused },
 });
@@ -258,16 +274,89 @@ const listGenresRoute = createRoute({
   },
 });
 
+const listEditorsShelvesRoute = createRoute({
+  method: 'get',
+  path: '/api/music/editors',
+  tags: ['Music'],
+  summary: 'The playlists the catalogues’ editors are showing',
+  description:
+    'Rows of playlists from Apple Music’s browse page for this server’s country, the season’s among them, or Deezer’s most played where Apple has none. Following one imports it, kept in step.',
+  responses: {
+    200: json('The rows', EditorsShelvesSchema.openapi('MusicEditorsShelves')),
+    401: json('Not signed in', MusicError),
+  },
+});
+
+const MixKindsAskedSchema = z.object({
+  kinds: z
+    .string()
+    .max(1000)
+    .optional()
+    .openapi({ description: 'The kinds of mix the app can show, comma separated' }),
+});
+
 const listMixesRoute = createRoute({
   method: 'get',
   path: '/api/music/mixes',
   tags: ['Music'],
   summary: 'The mixes Valence has made for this profile today',
   description:
-    'Daily mixes of the artists this profile plays together, what it has had on repeat this month, what it played a lot and has not lately, and a mix for each genre and decade there is plenty of. They are made once a day.',
+    'Daily mixes of the artists this profile plays together, what it has had on repeat this month, what it played a lot and has not lately, the best of the artists it plays most, a mix for each genre and decade there is plenty of, and what it has not played this year. They are made once a day. An app names the kinds of mix it can show; one that names none gets only the kinds every app has always read, with a plain library mix of a newer kind sent as a genre mix.',
+  request: { query: MixKindsAskedSchema },
   responses: {
     200: json('The mixes, the personal ones first', MusicMixListSchema.openapi('MusicMixList')),
     401: json('Not signed in', MusicError),
+  },
+});
+
+const listRecentlyPlayedRoute = createRoute({
+  method: 'get',
+  path: '/api/music/recently-played',
+  tags: ['Music'],
+  summary: 'The places this profile played music from lately',
+  description:
+    'The albums, artists, playlists and mixes this profile started playing, and its liked songs, the latest first, each once. A song found by searching counts as its album; all the songs in the library, and a radio started from a song or a page, count as nowhere. A place that has gone, or that this profile can no longer see, is left out. An app names the kinds of mix it can show, as it does for the mixes.',
+  request: { query: MixKindsAskedSchema },
+  responses: {
+    200: json(
+      'What was played lately, the latest first',
+      MusicRecentlyPlayedSchema.openapi('MusicRecentlyPlayed'),
+    ),
+    401: json('Not signed in', MusicError),
+  },
+});
+
+const readMusicPreferencesRoute = createRoute({
+  method: 'get',
+  path: '/api/music/preferences',
+  tags: ['Music'],
+  summary: 'What this profile chose for its music',
+  description:
+    'Its country, which radio and the charts start from, falling back to the server’s; the order of the music home’s sections and which are hidden; and what the home leads with. A section left out of the order takes its usual place.',
+  responses: {
+    200: json('What the profile chose', MusicPreferencesSchema.openapi('MusicPreferences')),
+    ...refused,
+  },
+});
+
+const changeMusicPreferencesRoute = createRoute({
+  method: 'patch',
+  path: '/api/music/preferences',
+  tags: ['Music'],
+  summary: 'Change what this profile chose for its music',
+  description: 'Changes only what is named, and answers with everything the profile has chosen.',
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: MusicPreferencesChangeSchema.openapi('MusicPreferencesChange'),
+        },
+      },
+    },
+  },
+  responses: {
+    200: json('What the profile chose now', MusicPreferencesSchema),
+    ...refused,
   },
 });
 
@@ -276,7 +365,12 @@ const readMixRoute = createRoute({
   path: '/api/music/mixes/{mixId}',
   tags: ['Music'],
   summary: 'One of the mixes Valence has made for this profile, with its songs',
-  request: { params: z.object({ mixId: z.string().min(1).max(120) }) },
+  description:
+    'An app names the kinds of mix it can show, as it does for the list; one that names none is sent a plain library mix of a newer kind as a genre mix.',
+  request: {
+    params: z.object({ mixId: z.string().min(1).max(120) }),
+    query: MixKindsAskedSchema,
+  },
   responses: {
     200: json('The mix', MusicMixSchema.openapi('MusicMix')),
     401: json('Not signed in', MusicError),
@@ -490,31 +584,65 @@ const dropPlaylistEntryRoute = createRoute({
   responses: { 200: json('Taken out', z.object({ removed: z.boolean() })), ...fillsItself },
 });
 
+const linkPlaylistEntryRoute = createRoute({
+  method: 'put',
+  path: '/api/playlists/{playlistId}/entries/{entryId}/link',
+  tags: ['Playlists'],
+  summary: 'Link an entry of one of your playlists to a track in the library',
+  description:
+    'For a song a playlist names that the library was not found to hold. The link is remembered, so the same song in any playlist imported later finds the same track.',
+  request: {
+    params: z.object({ playlistId: z.string().uuid(), entryId: z.string().uuid() }),
+    body: {
+      content: { 'application/json': { schema: z.object({ trackId: z.string().min(1) }) } },
+      required: true,
+    },
+  },
+  responses: { 200: json('Linked', z.object({ linked: z.boolean() })), ...fillsItself },
+});
+
+const unlinkPlaylistEntryRoute = createRoute({
+  method: 'delete',
+  path: '/api/playlists/{playlistId}/entries/{entryId}/link',
+  tags: ['Playlists'],
+  summary: 'Unlink an entry of one of your playlists from the track it plays',
+  description:
+    'The entry is kept as the song it names, not found in the library, and the track is no longer remembered for that song.',
+  request: { params: z.object({ playlistId: z.string().uuid(), entryId: z.string().uuid() }) },
+  responses: { 200: json('Unlinked', z.object({ linked: z.boolean() })), ...fillsItself },
+});
+
 export {
   addPlaylistEntriesRoute,
   castTrackRoute,
+  changeMusicPreferencesRoute,
   commandDeviceRoute,
   createPlaylistRoute,
   dropPlaylistEntryRoute,
   followArtistRoute,
+  linkPlaylistEntryRoute,
   listAlbumsRoute,
   listArtistsRoute,
   listDevicesRoute,
-  listLikedRoute,
-  listSongsRoute,
-  readDiscographyRoute,
+  listEditorsShelvesRoute,
   listGenresRoute,
+  listLikedRoute,
   listMixesRoute,
+  listRecentlyPlayedRoute,
   listPicksRoute,
   listPlaylistsRoute,
+  listSongsRoute,
   listTracksRoute,
   movePlaylistEntryRoute,
   readAlbumArtworkRoute,
   readAlbumRoute,
+  readArtistBannerRoute,
   readArtistImageRoute,
   readArtistRoute,
+  readDiscographyRoute,
   readLyricsRoute,
   readMixRoute,
+  readMusicPreferencesRoute,
   readPlaylistRoute,
   removePlaylistRoute,
   reportNowPlayingRoute,
@@ -522,5 +650,6 @@ export {
   streamCastTrackRoute,
   streamTrackRoute,
   unfollowArtistRoute,
+  unlinkPlaylistEntryRoute,
   updatePlaylistRoute,
 };

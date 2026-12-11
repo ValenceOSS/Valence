@@ -205,10 +205,6 @@ const FIRST_MISSING_AFTER_MS = 2 * 60 * 1000;
 
 const FEEDS_EVERY_MS = 15 * 60 * 1000;
 
-const HOUR_MS = 60 * MINUTE_MS;
-
-const DAY_MS = 24 * HOUR_MS;
-
 const SETTLES_FOR_MS = 15 * 60 * 1000;
 
 const NUDGE_AFTER_MS = 1000;
@@ -1234,9 +1230,9 @@ const createRequestWorker = ({
       const rules = rulesOfClient(defaults, ownRules.get(download.clientId));
       const judged = judgeDownload(download, now(), {
         metadataForMs: within(rules.metadataMinutes, MINUTE_MS),
-        stalledForMs: within(rules.stalledHours, HOUR_MS),
+        stalledForMs: within(rules.stalledMinutes, MINUTE_MS),
         settlesForMs,
-        wouldTakeLongerThanMs: within(rules.slowDays, DAY_MS),
+        wouldTakeLongerThanMs: within(rules.slowMinutes, MINUTE_MS),
       });
 
       if (!judged.isDoomed) {
@@ -2487,11 +2483,12 @@ const createRequestWorker = ({
    * whole while the catalogue lists it as airing weekly, and
    * any it was chosen for but holds no video of is let go to be searched for again, remembered as
    * missing from it so it is never chosen for them again. Where it holds nothing still wanted, it
-   * is refused. Videos of episodes already in the library are left out of a torrent from a public
-   * indexer; a private or semi-private tracker's is fetched whole, to be seeded as it asks. Where no
-   * video's name numbers an episode, nothing is changed, as what it holds cannot be told; nor where
-   * somebody picked it by hand and its videos' names leave out an episode they picked it for, as
-   * they may know what it holds better than its names do.
+   * is refused. Videos of episodes already in the library, or on their way in another download, are
+   * left out of a torrent from a public indexer; a private or semi-private tracker's is fetched
+   * whole, to be seeded as it asks. Where no video's name numbers an episode, nothing is changed,
+   * as what it holds cannot be told; nor where somebody picked it by hand and its videos' names
+   * leave out an episode they picked it for, as they may know what it holds better than its names
+   * do.
    *
    * @param download - The download.
    * @param request - The series it was sent for.
@@ -2611,7 +2608,10 @@ const createRequestWorker = ({
               its.every(
                 (item) =>
                   !fetching.has(item.id) &&
-                  (item.state === 'available' || item.state === 'filed' || !item.isFollowed),
+                  (item.state === 'available' ||
+                    item.state === 'filed' ||
+                    !item.isFollowed ||
+                    item.downloadId !== null),
               )
             );
           })

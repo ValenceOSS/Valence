@@ -43,7 +43,9 @@ const aStore = () =>
   }) satisfies AlbumCorrectingStore;
 
 const anArtwork = () => ({
-  keep: vi.fn((kind: 'album' | 'artist', id: string) => Promise.resolve(`/art/${kind}-${id}.webp`)),
+  keep: vi.fn((kind: 'album' | 'artist' | 'banner', id: string) =>
+    Promise.resolve(`/art/${kind}-${id}.webp`),
+  ),
   isKept: vi.fn(() => Promise.resolve(true)),
 });
 

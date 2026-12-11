@@ -9,8 +9,11 @@ type ATrackListMissingSong = {
   title: string;
   artist: string;
   coverUrl: string | null;
+  previewUrl?: string | null;
   onChoose?: (() => void) | undefined;
   onRemove?: (() => void) | undefined;
+  onArtist?: (() => void) | undefined;
+  onAlbum?: (() => void) | undefined;
 };
 
 type ATrackListProps = {

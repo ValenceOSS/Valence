@@ -58,6 +58,44 @@ describe('PodcastView', () => {
     expect(play).toHaveBeenCalledWith(EPISODE);
   });
 
+  it('plays the newest episode not yet finished from the wide button, resuming it', async () => {
+    const started = {
+      ...EPISODE,
+      key: 'e2',
+      title: 'Halfway',
+      isFinished: false,
+      positionSeconds: 600,
+    };
+
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/podcasts/shows/': { show: SHOW, episodes: [EPISODE, started] },
+      }),
+    );
+
+    renderInAnAddress(<PodcastView showKey="itunes:1" />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Resume' }));
+
+    expect(play).toHaveBeenCalledWith(started);
+    expect(screen.getByText('50 min left')).toBeInTheDocument();
+  });
+
+  it('says what the show is about, offering more only where it does not fit', async () => {
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/podcasts/shows/': { show: SHOW, about: 'Talk. '.repeat(60), episodes: [EPISODE] },
+      }),
+    );
+
+    renderInAnAddress(<PodcastView showKey="itunes:1" />);
+
+    expect(await screen.findByText(/^Talk\. Talk\./u)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Show more' })).not.toBeInTheDocument();
+  });
+
   it('follows a show', async () => {
     const answers = answerMusicRequests({
       '/api/podcasts/shows/': {

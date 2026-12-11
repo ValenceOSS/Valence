@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { SpacedTime } from '@ValenceUI/SpacedTime';
+import { useIsStuck } from '@ValenceScreens/library/useIsStuck';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import {
   ArrowDownWideNarrow as SortIcon,
@@ -7,16 +9,14 @@ import {
   Shuffle as ShuffleIcon,
 } from '@keyline-icons/react';
 import { Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { FilterBar } from '@ValenceUI/FilterBar';
 import { Icon } from '@ValenceUI/Icon';
 import { NothingHere } from '@ValenceUI/NothingHere';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
 import { Spinner } from '@ValenceUI/Spinner';
+import { SplitButton } from '@ValenceUI/SplitButton';
 import { TextField } from '@ValenceUI/TextField';
 import { cn } from '@ValenceUI/cn';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { MUSIC_SONG_SORTS } from '@ValenceContracts/constants/MUSIC_SONG_SORTS';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -42,6 +42,7 @@ const SOURCE = { kind: 'tracks', id: null, name: say('common.songs2') } as const
  * read a page at a time as the list is scrolled, so a library of tens of thousands opens at once.
  */
 const SongsView = () => {
+  const { stickRef, isStuck } = useIsStuck();
   const [typed, setTyped] = useState('');
   const [sort, setSort] = useState<MusicSongSort>('title');
   const [order, setOrder] = useState<'asc' | 'desc'>('asc');
@@ -118,59 +119,33 @@ const SongsView = () => {
 
   return (
     <article className="flex flex-col">
+      <div ref={stickRef} aria-hidden className="h-px" />
       <header
-        className={cn('flex flex-wrap items-end justify-between gap-4 pt-6 pb-4', MUSIC_LANES.page)}
+        className={cn(
+          'sticky top-0 z-20 mb-2 flex flex-wrap items-center gap-2 bg-[var(--frame-panel)] py-2.5 transition-shadow duration-200',
+          isStuck ? 'shadow-[var(--shadow-raised)]' : '',
+          MUSIC_LANES.page,
+        )}
       >
-        <h2 className="flex flex-wrap items-baseline gap-x-2 text-lg font-semibold tracking-tight text-text">
+        <h2 className="flex shrink-0 items-baseline gap-x-2 text-base font-semibold tracking-tight text-text">
           {say('common.songs2')}
           {first === undefined ? null : (
-            <span className="text-sm font-normal text-text-muted/70">
-              {sayCount('common.count.songs', first.total)} · {formatDuration(first.totalSeconds)}
+            <span className="hidden text-xs font-normal text-text-muted/70 md:inline">
+              {sayCount('common.count.songs', first.total)} ·{' '}
+              <SpacedTime time={formatDuration(first.totalSeconds)} />
             </span>
           )}
         </h2>
 
-        <div className="flex items-center gap-1">
-          <Button
-            variant="confirm"
-            size="sm"
-            disabled={tracks.length === 0}
-            onClick={() => {
-              player.play(tracks, 0, { source: SOURCE });
-            }}
-          >
-            <Icon of={PlayFilledIcon} size={16} />
-            {say('common.play')}
-          </Button>
-
-          <Button
-            variant="ghost"
-            size="sm"
-            isIconOnly
-            label={say('screens.musicPage.songsView.shuffleTheSongs')}
-            disabled={tracks.length === 0}
-            onClick={() => {
-              player.play(tracks, Math.floor(Math.random() * tracks.length), {
-                source: SOURCE,
-                isShuffled: true,
-              });
-            }}
-          >
-            <Icon of={ShuffleIcon} size={18} />
-          </Button>
-        </div>
-      </header>
-
-      <div className={cn('flex flex-wrap items-center gap-3 pb-4', MUSIC_LANES.page)}>
         <TextField
           label={say('screens.musicPage.songsView.searchTheSongs')}
           isLabelHidden
           isPill
-          size="sm"
+          size="md"
           value={typed}
           placeholder={say('screens.musicPage.songsView.titleArtistOrAlbum')}
           icon={<Icon of={SearchIcon} size={16} />}
-          className="w-full sm:w-72"
+          className="w-full sm:w-auto sm:max-w-56 sm:flex-[1_1_10rem]"
           onValueChange={setTyped}
         />
 
@@ -179,61 +154,81 @@ const SongsView = () => {
           groups={filterGroups}
           selected={chosen}
           onChange={setChosen}
+          menus={[
+            {
+              label: say('screens.musicPage.songsView.sortTheSongs'),
+              trigger: (
+                <>
+                  <Icon of={SortIcon} size={16} />
+                  {sortNames[sort]}
+                </>
+              ),
+              groups: [
+                {
+                  name: say('common.order'),
+                  options: MUSIC_SONG_SORTS.map((one) => ({ id: one, label: sortNames[one] })),
+                  selectedId: sort,
+                  onSelect: (id) => {
+                    const picked = MUSIC_SONG_SORTS.find((one) => one === id);
+
+                    if (picked !== undefined) {
+                      setSort(picked);
+                      setOrder(
+                        picked === 'added' || picked === 'plays' || picked === 'year'
+                          ? 'desc'
+                          : 'asc',
+                      );
+                    }
+                  },
+                },
+                {
+                  name: say('screens.musicPage.songsView.direction'),
+                  options: [
+                    {
+                      id: 'asc',
+                      label: say('screens.definitionSettingsFields.describeOptionLabel.ascending'),
+                    },
+                    {
+                      id: 'desc',
+                      label: say('screens.definitionSettingsFields.describeOptionLabel.descending'),
+                    },
+                  ],
+                  selectedId: order,
+                  onSelect: (id) => {
+                    setOrder(id === 'desc' ? 'desc' : 'asc');
+                  },
+                },
+              ],
+            },
+          ]}
           className="min-w-0 flex-1"
         />
 
-        <div className={cn(JOINED_LOOKS.track, 'shrink-0')}>
-          <OptionMenu
-            label={say('screens.musicPage.songsView.sortTheSongs')}
-            align="end"
-            triggerShape="segment"
-            trigger={
-              <>
-                <Icon of={SortIcon} size={16} />
-                {sortNames[sort]}
-              </>
-            }
-            groups={[
-              {
-                name: say('common.order'),
-                options: MUSIC_SONG_SORTS.map((one) => ({ id: one, label: sortNames[one] })),
-                selectedId: sort,
-                onSelect: (id) => {
-                  const picked = MUSIC_SONG_SORTS.find((one) => one === id);
+        <SplitButton
+          size="md"
+          endTone="secondary"
+          isDisabled={tracks.length === 0}
+          className="shrink-0"
+          onClick={() => {
+            player.play(tracks, 0, { source: SOURCE });
+          }}
+          then={{
+            label: say('screens.musicPage.songsView.shuffleTheSongs'),
+            icon: <Icon of={ShuffleIcon} size={16} />,
+            onClick: () => {
+              player.play(tracks, Math.floor(Math.random() * tracks.length), {
+                source: SOURCE,
+                isShuffled: true,
+              });
+            },
+          }}
+        >
+          <Icon of={PlayFilledIcon} size={16} />
+          {say('common.play')}
+        </SplitButton>
+      </header>
 
-                  if (picked !== undefined) {
-                    setSort(picked);
-                    setOrder(
-                      picked === 'added' || picked === 'plays' || picked === 'year'
-                        ? 'desc'
-                        : 'asc',
-                    );
-                  }
-                },
-              },
-              {
-                name: say('screens.musicPage.songsView.direction'),
-                options: [
-                  {
-                    id: 'asc',
-                    label: say('screens.definitionSettingsFields.describeOptionLabel.ascending'),
-                  },
-                  {
-                    id: 'desc',
-                    label: say('screens.definitionSettingsFields.describeOptionLabel.descending'),
-                  },
-                ],
-                selectedId: order,
-                onSelect: (id) => {
-                  setOrder(id === 'desc' ? 'desc' : 'asc');
-                },
-              },
-            ]}
-          />
-        </div>
-      </div>
-
-      <div className={`pb-10 ${MUSIC_LANES.tracks}`}>
+      <div className={`pb-3 ${MUSIC_LANES.tracks}`}>
         {asked.isPending ? (
           <Spinner isPageCentered label={say('screens.musicPage.songsView.readingTheSongs')} />
         ) : tracks.length === 0 ? (

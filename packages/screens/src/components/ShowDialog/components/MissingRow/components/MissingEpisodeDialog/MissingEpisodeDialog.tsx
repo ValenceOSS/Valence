@@ -19,11 +19,12 @@ import { TitleHero } from '@ValenceScreens/components/TitleHero/TitleHero';
 import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
 import { useArtworkTint } from '@ValenceScreens/library/useArtworkTint';
 import type { MissingEpisodeDialogProps } from './MissingEpisodeDialog.types';
+import { nameEpisodeOnTheWay } from '@ValenceClient/requests/nameEpisodeOnTheWay';
 import { say } from '@ValenceI18n/say';
 
 /**
  * The page about an episode the library does not have, laid out as the page about one it does: the
- * show's lettering over its still, asking for it where playing it would be, then what it is called,
+ * show's lettering over its still, asking for its season where playing it would be, then what it is called,
  * its facts and its cast. The cast is the show's, read from an episode that is here, since the
  * catalogue's listing of a missing episode does not name one.
  *
@@ -40,6 +41,7 @@ import { say } from '@ValenceI18n/say';
  * @param genres - The show's genres.
  * @param onOpenPerson - Told which performer to open, where opening one is offered.
  * @param onRequest - Told to ask for what is missing, where whoever is watching may ask.
+ * @param onTheWay - How far it has got, where somebody asked for it, said in place of asking.
  * @param onClose - Told to go back to the show.
  */
 const MissingEpisodeDialog = ({
@@ -56,6 +58,7 @@ const MissingEpisodeDialog = ({
   genres = [],
   onOpenPerson,
   onRequest,
+  onTheWay = null,
   onClose,
 }: MissingEpisodeDialogProps) => {
   const tint = useArtworkTint(isOpen ? (stillUrl ?? null) : null);
@@ -112,7 +115,7 @@ const MissingEpisodeDialog = ({
                   )}
                 </DialogHeadlinePart>
 
-                {onRequest === undefined ? null : (
+                {onTheWay !== null || onRequest === undefined ? null : (
                   <DialogHeadlinePart className="w-full sm:w-[21rem]">
                     <Button
                       variant="confirm"
@@ -123,7 +126,7 @@ const MissingEpisodeDialog = ({
                         onRequest();
                       }}
                     >
-                      {say('common.request')}
+                      {say('screens.missingEpisodeDialog.requestSeason')}
                     </Button>
                   </DialogHeadlinePart>
                 )}
@@ -138,7 +141,11 @@ const MissingEpisodeDialog = ({
 
                 <DialogHeadlinePart className="flex flex-col items-start gap-2.5">
                   <span className="text-base text-text-muted">{facts.join(' · ')}</span>
-                  <Badge size="sm">{say('common.notInTheLibrary')}</Badge>
+                  <Badge size="sm">
+                    {onTheWay === null
+                      ? say('common.notInTheLibrary')
+                      : nameEpisodeOnTheWay(onTheWay)}
+                  </Badge>
                 </DialogHeadlinePart>
 
                 {overview === null || overview === undefined || overview === '' ? null : (

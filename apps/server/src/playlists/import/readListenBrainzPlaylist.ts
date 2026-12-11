@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 import type { ImportedList } from './ImportedSong';
+import { secondsOf } from './secondsOf';
+import { seconds } from './seconds';
 
 const PlaylistSchema = z.object({
   playlist: z.object({
@@ -12,6 +14,7 @@ const PlaylistSchema = z.object({
             title: z.string(),
             creator: z.string(),
             album: z.string().optional(),
+            duration: z.number().nullable().optional().catch(undefined),
           })
           .nullable()
           .catch(null),
@@ -44,7 +47,16 @@ const readListenBrainzPlaylist = async (
   return {
     name: title === '' ? null : title,
     songs: track.flatMap((one) =>
-      one === null ? [] : [{ title: one.title, artist: one.creator, album: one.album ?? null }],
+      one === null
+        ? []
+        : [
+            {
+              title: one.title,
+              artist: one.creator,
+              album: one.album ?? null,
+              ...seconds(secondsOf(one.duration, 1000)),
+            },
+          ],
     ),
     skipped: track.filter((one) => one === null).length,
   };

@@ -33,7 +33,7 @@ const AudiobooksForYou = ({ onOpen }: AudiobooksForYouProps) => {
       title={say('screens.audiobooksForYou.audiobooksForYou')}
       books={books}
       onOpen={onOpen}
-      isSquare
+      isHeard
     />
   );
 };

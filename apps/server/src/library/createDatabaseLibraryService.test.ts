@@ -661,6 +661,20 @@ describe('createDatabaseLibraryService', { timeout: STARTING_POSTGRES_MS }, () =
     ).toMatchObject({ kind: 'movies' });
   });
 
+  it('keeps the shape a library chose for its covers, square until it chooses', async () => {
+    const { service } = await aLibrary();
+
+    expect((await service.list(SERVER)).find((one) => one.id === SHOWS_ID)).toMatchObject({
+      coverShape: 'square',
+    });
+    expect(
+      await service.update(SHOWS_ID, { defaultAudioLanguage: null, coverShape: 'book' }),
+    ).toMatchObject({ coverShape: 'book' });
+    expect((await service.list(SERVER)).find((one) => one.id === SHOWS_ID)).toMatchObject({
+      coverShape: 'book',
+    });
+  });
+
   it('counts the films in a library once each, whatever versions they come in', async () => {
     const { service } = await aLibrary();
 
@@ -1828,6 +1842,7 @@ describe('a season read from another show', { timeout: STARTING_POSTGRES_MS }, (
 
           return Promise.resolve();
         },
+        sweep: () => Promise.resolve(0),
       };
       let title = 'Three';
       const describeNextEpisode = vi.fn(() =>

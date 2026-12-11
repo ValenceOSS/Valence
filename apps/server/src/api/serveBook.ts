@@ -23,6 +23,7 @@ import type { AppContext } from '@ValenceServer/api/AppContext';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
 import { narrowAsAsked } from '@ValenceServer/images/narrowAsAsked';
+import { coverTagOf } from '@ValenceServer/books/coverTagOf';
 import { say } from '@ValenceI18n/say';
 
 /**
@@ -32,7 +33,15 @@ import { say } from '@ValenceI18n/say';
  * @param context - What they are answered with.
  */
 const serveBook = (app: OpenAPIHono, context: AppContext): void => {
-  const { books, streamBookFile, viewerOf, bookInReach, readProfileId, bookDevices } = context;
+  const {
+    books,
+    streamBookFile,
+    viewerOf,
+    bookInReach,
+    readProfileId,
+    bookDevices,
+    bookStandings,
+  } = context;
 
   app.openapi(findBooksRoute, async (context) => {
     const viewer = await viewerOf(context.req.raw.headers);
@@ -129,11 +138,19 @@ const serveBook = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refuse('error.book.noCoverForThatBook'), 404);
     }
 
-    const narrowed = await narrowAsAsked(cover.bytes, context.req.valid('query').size);
+    const size = context.req.valid('query').size;
+    const tag = coverTagOf(cover.bytes, size);
+    const kept = { etag: tag, 'cache-control': 'public, no-cache' };
+
+    if (context.req.header('if-none-match') === tag) {
+      return context.body(null, 304, kept);
+    }
+
+    const narrowed = await narrowAsAsked(cover.bytes, size);
 
     return context.body((narrowed ?? cover.bytes).slice().buffer, 200, {
+      ...kept,
       'content-type': narrowed === null ? cover.contentType : 'image/webp',
-      'cache-control': 'public, max-age=604800, immutable',
     });
   });
 
@@ -266,6 +283,7 @@ const serveBook = (app: OpenAPIHono, context: AppContext): void => {
       profileOf: readProfileId,
       isInReach: bookInReach,
       streamFile: streamBookFile,
+      standings: bookStandings,
     });
   }
 

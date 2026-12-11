@@ -4,12 +4,17 @@ type RailProps = {
   title: string;
   children: ReactNode;
   count?: number;
+  about?: string | undefined;
+  tag?: string | undefined;
   action?: ReactNode;
   onOpenTitle?: () => void;
   titleHref?: string;
   sizesCards?: boolean | undefined;
-  cards?: 'wide' | 'portrait' | 'large' | 'poster' | 'library' | undefined;
+  cards?: 'wide' | 'portrait' | 'compact' | 'large' | 'poster' | 'library' | 'banner' | undefined;
   hasArrows?: boolean | undefined;
+  turns?: 'arrows' | 'dots' | undefined;
+  arrowSize?: 'sm' | 'lg' | undefined;
+  isTitleHidden?: boolean | undefined;
   look?: 'title' | 'section' | undefined;
   className?: string;
 };

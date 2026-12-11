@@ -1,6 +1,8 @@
 import { chartedTitles } from '@ValenceServer/requests/catalogue/chartedTitles';
 import { isAskedByMe } from '@ValenceContracts/functions/isAskedByMe';
 import { findSayingWhy } from '@ValenceServer/sources/findSayingWhy';
+import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
+import { refuseForTrouble } from '@ValenceServer/sources/refuseForTrouble';
 import { heldAlbumsOf } from '@ValenceServer/requests/arrivals/heldAlbumsOf';
 import { filedInto } from '@ValenceServer/requests/filedInto';
 import { withAskerProfiles } from '@ValenceServer/requests/withAskerProfiles';
@@ -114,6 +116,7 @@ import { courSeasonsOf } from '@ValenceContracts/functions/courSeasonsOf';
 import { describeCatalogueTitle } from '@ValenceServer/requests/catalogue/describeCatalogueTitle';
 import { bookAsTitle } from '@ValenceServer/requests/catalogue/discoverShelves';
 import { standTitles } from '@ValenceServer/requests/catalogue/standTitles';
+import { episodesOnTheWay } from '@ValenceServer/requests/catalogue/episodesOnTheWay';
 import { withinReachOf } from '@ValenceServer/requests/catalogue/withinReachOf';
 import type { CatalogueMatch } from '@ValenceServer/library/MetadataProvider';
 import { titleOfMusicHit } from '@ValenceServer/requests/catalogue/titleOfMusicHit';
@@ -613,7 +616,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(musicChartRoute, async (context) => {
-    const { kind, genre } = context.req.valid('query');
+    const { kind, genre, country } = context.req.valid('query');
 
     if (requestsClient === null) {
       return context.json(REQUESTING_OFF, 404);
@@ -629,7 +632,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       return context.json({ titles: [], page: 1, hasMore: false }, 200);
     }
 
-    const charts = await discovery.charts(genre);
+    const charts = await discovery.charts(genre, country);
 
     return context.json(
       {
@@ -1116,24 +1119,35 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_YOURS, 403);
     }
 
-    const described = await describeCatalogueTitle(
-      discovery,
-      kind,
-      id,
-      (await settings.read()).certificationRegion,
+    const region = (await settings.read()).certificationRegion;
+    const { value: described, trouble } = await troubleWatch.during(() =>
+      describeCatalogueTitle(discovery, kind, id, region),
     );
 
     if (described === null) {
-      return context.json(refuse('error.common.theCatalogueDoesNotKnowThat'), 404);
+      return trouble === null
+        ? context.json(refuse('error.common.theCatalogueDoesNotKnowThat'), 404)
+        : context.json(refuseForTrouble(trouble), 503);
     }
 
+    const requests = await everyRequest();
     const [stood] = await standTitles(
       [described],
       await lookupFor(context.req.raw.headers),
-      await everyRequest(),
+      requests,
     );
+    const standing = stood?.standing ?? NOT_STOOD;
 
-    return context.json({ ...described, standing: stood?.standing ?? NOT_STOOD }, 200);
+    return context.json(
+      {
+        ...described,
+        standing,
+        episodesOnTheWay: episodesOnTheWay(
+          requests.find((request) => request.id === standing.requestId),
+        ),
+      },
+      200,
+    );
   });
 
   app.openapi(requestProgressRoute, async (context) => {

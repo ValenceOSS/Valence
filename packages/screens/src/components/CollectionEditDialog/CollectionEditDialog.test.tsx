@@ -74,7 +74,7 @@ describe('CollectionEditDialog', () => {
     );
 
     await userEvent.type(screen.getByLabelText('Name'), 'Saga', { delay: null });
-    await userEvent.click(screen.getByRole('switch', { name: 'The order matters' }));
+    await userEvent.click(screen.getByRole('switch', { name: 'Fixed order' }));
     await userEvent.click(screen.getByRole('button', { name: 'Create' }));
 
     await waitFor(() => {

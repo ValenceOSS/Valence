@@ -211,6 +211,27 @@
       "when": 1796692077623,
       "tag": "0029_each_download_client_keeps_its_own_give_up_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "5",
+      "when": 1796821976836,
+      "tag": "0030_indexers_keep_their_privacy_and_downloads_their_indexer",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "5",
+      "when": 1796823488389,
+      "tag": "0031_waits_are_counted_in_minutes",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "5",
+      "when": 1796951761358,
+      "tag": "0032_music_has_one_profile",
+      "breakpoints": true
     }
   ]
 }

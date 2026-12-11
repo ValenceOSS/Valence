@@ -9,6 +9,7 @@ type AskableDialogProps = {
   onAsk?: (asking: string) => void;
   onBack?: () => void;
   backLabel?: string;
+  isPage?: boolean;
 };
 
 export type { AskableDialogProps };

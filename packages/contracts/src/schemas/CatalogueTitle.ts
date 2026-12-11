@@ -103,6 +103,25 @@ const CatalogueTrackSchema = z.object({
   number: z.number().int().nonnegative(),
   title: z.string(),
   seconds: z.number().nonnegative().nullable(),
+  previewUrl: z.string().nullable().optional(),
+});
+
+const AlbumFactsSchema = z.object({
+  releasedOn: z.string().nullable(),
+  type: z.string().nullable(),
+  label: z.string().nullable(),
+  catalogueNumber: z.string().nullable(),
+  formats: z.array(z.string()),
+  editions: z.number().int().nonnegative(),
+  genres: z.array(z.string()),
+});
+
+const EPISODE_ON_THE_WAY_STATES = ['awaitingApproval', 'requested', 'downloading'] as const;
+
+const EpisodeOnTheWaySchema = z.object({
+  season: z.number().int().nonnegative(),
+  episode: z.number().int().nonnegative(),
+  state: z.enum(EPISODE_ON_THE_WAY_STATES),
 });
 
 const CatalogueTitleDetailSchema = CatalogueTitleSchema.extend({
@@ -116,6 +135,7 @@ const CatalogueTitleDetailSchema = CatalogueTitleSchema.extend({
   authors: z.array(z.string()).default([]),
   tracks: z.array(CatalogueTrackSchema).default([]),
   label: z.string().nullable().default(null),
+  albumFacts: AlbumFactsSchema.nullable().default(null),
   trailerKey: z.string().nullable(),
   rating: z.number().nullish(),
   certification: z.string().nullish(),
@@ -123,6 +143,8 @@ const CatalogueTitleDetailSchema = CatalogueTitleSchema.extend({
   series: z
     .object({ asin: z.string().min(1), name: z.string().min(1), position: z.string().nullable() })
     .nullish(),
+  episodesOnTheWay: z.array(EpisodeOnTheWaySchema).default([]),
+  isStillReading: z.boolean().default(false),
 });
 
 const CATALOGUE_SEARCH_KINDS = ['film', 'series', 'artist', 'album', 'book'] as const;
@@ -159,10 +181,14 @@ type PersonCredit = z.infer<typeof PersonCreditSchema>;
 type CatalogueRelease = z.infer<typeof CatalogueReleaseSchema>;
 type CatalogueShelf = z.infer<typeof CatalogueShelfSchema>;
 type CatalogueTitleDetail = z.infer<typeof CatalogueTitleDetailSchema>;
+type AlbumFacts = z.infer<typeof AlbumFactsSchema>;
 type CatalogueTrack = z.infer<typeof CatalogueTrackSchema>;
+
+type EpisodeOnTheWay = z.infer<typeof EpisodeOnTheWaySchema>;
 type RequestProgress = z.infer<typeof RequestProgressSchema>;
 
 export type {
+  AlbumFacts,
   CatalogueBrowse,
   CatalogueBrowseKind,
   CatalogueFilters,
@@ -181,10 +207,12 @@ export type {
   CatalogueTitle,
   CatalogueTitleDetail,
   CatalogueTrack,
+  EpisodeOnTheWay,
   RequestProgress,
 };
 
 export {
+  AlbumFactsSchema,
   CATALOGUE_BROWSE_KINDS,
   CATALOGUE_LISTS,
   CATALOGUE_SEARCH_KINDS,
@@ -205,5 +233,7 @@ export {
   CatalogueTitleDetailSchema,
   CatalogueTitleSchema,
   CatalogueTrackSchema,
+  EPISODE_ON_THE_WAY_STATES,
+  EpisodeOnTheWaySchema,
   RequestProgressSchema,
 };

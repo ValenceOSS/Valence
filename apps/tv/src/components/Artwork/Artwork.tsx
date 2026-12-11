@@ -4,7 +4,9 @@ import { Image } from 'expo-image';
 import { onTheServer } from '@ValenceTv/platform/theServersOrigin';
 import { signedHeadersFor } from '@ValenceTv/platform/theSessionToken';
 import { pictureSource } from '@ValenceTv/platform/pictureSource';
+import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
 import { tokens } from '@ValenceTv/theme/tokens';
+import { isPictureHeld } from '@ValenceTv/platform/isPictureHeld';
 import type { ArtworkProps } from './Artwork.types';
 
 /**
@@ -13,6 +15,11 @@ import type { ArtworkProps } from './Artwork.types';
  * What has no picture, or whose picture will not load, shows the raised surface it would have sat
  * on, so a shelf keeps its shape rather than collapsing around a gap. Another picture asked for in
  * its place is tried afresh, so one that failed does not leave the space empty for the next.
+ *
+ * A picture the server finds on another site, such as the cover of an album nobody here has, is
+ * asked after first, every few seconds, showing the surface while the server looks, so no download
+ * is kept open waiting and given up on as missing before the picture is found. One the television
+ * has kept from drawing it before is drawn at once, without asking.
  *
  * It appears at once rather than fading in, and is kept in memory as well as on disk, so a shelf
  * scrolled back to draws straight from memory. Each picture is known by where it is served, so a
@@ -39,10 +46,16 @@ const Artwork = ({
 }: ArtworkProps) => {
   const [missing, setMissing] = useState<string | null>(null);
   const isMissing = path !== null && missing === path;
+  const lookedUp = useLookedUpPicture(path === null ? null : onTheServer(path), {
+    headers: path === null ? {} : signedHeadersFor(path),
+    isPictureWanted: false,
+    isHeld: isPictureHeld,
+    ...(onMissing === undefined ? {} : { onGivenUp: onMissing }),
+  });
 
   return (
     <View style={[styles.frame, style]}>
-      {path === null || isMissing ? null : (
+      {path === null || isMissing || lookedUp.src === null ? null : (
         <Image
           source={pictureSource(onTheServer(path), signedHeadersFor(path))}
           style={StyleSheet.absoluteFill}

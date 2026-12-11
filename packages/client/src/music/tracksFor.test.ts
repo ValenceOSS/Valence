@@ -54,7 +54,7 @@ describe('tracksFor', () => {
   it('plays a mix made for this profile, saying it came from that mix', async () => {
     expect(await tracksFor({ kind: 'mix', id: 'decade-2020' }, '2020s Mix')).toEqual({
       tracks: [aTrack(5)],
-      source: { kind: 'tracks', id: 'decade-2020', name: '2020s Mix' },
+      source: { kind: 'tracks', id: 'decade-2020', name: '2020s Mix', isMix: true },
       isOrdered: false,
     });
   });

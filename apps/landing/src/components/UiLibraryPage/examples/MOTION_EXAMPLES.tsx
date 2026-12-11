@@ -13,6 +13,7 @@ import { TideGround } from '@ValenceUI/TideGround';
 import { AnimatedHeightDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/AnimatedHeightDemo';
 import { FormattedNumberDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/FormattedNumberDemo';
 import { HoverHighlightDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/HoverHighlightDemo';
+import { MenuPagesDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/MenuPagesDemo';
 import { MoodBackgroundDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/MoodBackgroundDemo';
 import { SlidingMarkDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/SlidingMarkDemo';
 import type { UiExample } from './UiExample.types';
@@ -34,6 +35,12 @@ const MOTION_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
     {
       title: 'Eases to what it holds',
       render: () => <AnimatedHeightDemo />,
+    },
+  ],
+  MenuPages: [
+    {
+      title: 'Slides and resizes between the pages of a menu',
+      render: () => <MenuPagesDemo />,
     },
   ],
   Reveal: [

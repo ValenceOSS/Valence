@@ -15,6 +15,12 @@
   initial-value: #315ef1;
 }
 
+@property --preview-turn {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
 @property --color-surface {
   syntax: '<color>';
   inherits: true;
@@ -306,6 +312,16 @@
   --color-shade: oklch(0 0 0);
   --color-glass: rgb(85 85 85 / 0.7);
   --color-glass-hover: rgb(105 105 105 / 0.74);
+  --page-control: color-mix(in oklab, var(--color-text) 7%, var(--color-surface-raised));
+  --page-control-hover: color-mix(in oklab, var(--color-text) 12%, var(--color-surface-raised));
+  --on-page-control: var(--color-text);
+  --page-control-tint-share: 14%;
+  --pick-wash: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--color-surface-raised) 62%, transparent),
+    color-mix(in oklab, var(--color-surface-raised) 86%, transparent)
+  );
+  --on-pick: var(--color-text);
 
   --color-paper-light: oklch(0.979 0.006 85);
   --color-ink-light: oklch(0.225 0.008 70);
@@ -446,6 +462,16 @@
       --bloom-strength: 1;
       --surface-line: color-mix(in oklab, white 10%, transparent);
       --surface-hover: color-mix(in oklab, white 10%, transparent);
+      --page-control: var(--color-glass);
+      --page-control-hover: var(--color-glass-hover);
+      --on-page-control: var(--color-on-scrim);
+      --page-control-tint-share: 40%;
+      --pick-wash: linear-gradient(
+        to right,
+        color-mix(in oklab, var(--color-shade) 35%, transparent),
+        color-mix(in oklab, var(--color-shade) 65%, transparent)
+      );
+      --on-pick: var(--color-on-scrim);
       --surface-active: color-mix(in oklab, white 20%, transparent);
       --surface-divider: color-mix(in oklab, white 24%, transparent);
       --card-shell: color-mix(in oklab, white 3%, transparent);
@@ -504,6 +530,16 @@
     --bloom-strength: 1;
     --surface-line: color-mix(in oklab, white 10%, transparent);
     --surface-hover: color-mix(in oklab, white 10%, transparent);
+    --page-control: var(--color-glass);
+    --page-control-hover: var(--color-glass-hover);
+    --on-page-control: var(--color-on-scrim);
+    --page-control-tint-share: 40%;
+    --pick-wash: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-shade) 35%, transparent),
+      color-mix(in oklab, var(--color-shade) 65%, transparent)
+    );
+    --on-pick: var(--color-on-scrim);
     --surface-active: color-mix(in oklab, white 20%, transparent);
     --surface-divider: color-mix(in oklab, white 24%, transparent);
     --card-shell: color-mix(in oklab, white 3%, transparent);

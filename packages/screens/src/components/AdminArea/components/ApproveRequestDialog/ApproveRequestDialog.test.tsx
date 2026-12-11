@@ -47,6 +47,7 @@ const aLibrary = (id: string, name: string, takesRequests = true): Library => ({
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 });
 
 beforeEach(() => {

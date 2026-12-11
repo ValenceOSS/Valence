@@ -5,6 +5,7 @@ type BookGridProps = {
   books: readonly Book[];
   label: string;
   size?: MediaGridSize;
+  isHeard?: boolean;
   onOpen: (book: Book) => void;
 };
 

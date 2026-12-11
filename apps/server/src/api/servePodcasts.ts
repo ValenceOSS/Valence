@@ -51,10 +51,11 @@ const servePodcasts = (
 
   app.openapi(topPodcastsRoute, async (context) => {
     const profileId = await readProfileId(context.req.raw.headers);
+    const { page, genre } = context.req.valid('query');
 
     return profileId === null
       ? context.json(nobody, 401)
-      : context.json(await podcasts.top(profileId, context.req.valid('query').page), 200);
+      : context.json(await podcasts.top(profileId, page, genre), 200);
   });
 
   app.openapi(myPodcastsRoute, async (context) => {

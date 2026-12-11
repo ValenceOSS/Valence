@@ -1,3 +1,4 @@
+import type { CoverShape } from '@ValenceContracts/schemas/CoverShape';
 import type { ArtistSeparators } from '@ValenceContracts/schemas/ArtistSeparators';
 import type { Occasion } from '@ValenceContracts/constants/OCCASIONS';
 import { artworkAddresses } from '@ValenceClient/library/artworkAddresses';
@@ -89,6 +90,7 @@ type UpdateLibraryInput = {
   looksUpArtwork?: boolean;
   splitsArtistsOn?: ArtistSeparators;
   measuresLoudness?: boolean;
+  coverShape?: CoverShape;
   higherProfileAsks?: HigherProfileAsks;
   fulfilment?: Fulfilment | null;
 };

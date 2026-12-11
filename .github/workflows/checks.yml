@@ -6,7 +6,7 @@ name: Checks
 #
 # The tests, the Rust checks and the native config are in ci.yml and run only when somebody asks for
 # them, since they cost many times the minutes. Both end in one check of their own, `Fast checks` here
-# and `Full checks passed` there, and main requires both on a pull request's last commit before it
+# and `Full checks` there, and main requires both on a pull request's last commit before it
 # can merge.
 #
 # Two jobs side by side rather than one after the other: lint needs nothing built, and typecheck

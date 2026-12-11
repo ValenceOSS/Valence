@@ -90,6 +90,7 @@ const HEIGHT_CLASSES = {
   fill: 'max-h-[calc(100dvh-16rem)]',
   parent: 'min-h-0 flex-1',
   fills: '',
+  whole: '',
 } as const;
 
 /**
@@ -140,7 +141,8 @@ const HEIGHT_CLASSES = {
  *   viewport, for a page that is otherwise this table alone, takes whatever room its parent gives
  *   it, as in a dialog whose table is the part that scrolls, or stands exactly as tall as the room
  *   left below it, reaching the foot of the screen however little it holds, so the page stays still
- *   and only the table scrolls, or about four rows, for a table set among other things on a page.
+ *   and only the table scrolls, about four rows, for a table set among other things on a page, or
+ *   as tall as every row, for a short list in something that scrolls itself.
  *   Wherever it scrolls, an edge with more beyond it fades, the top one below the header row.
  * @param sorting - How the rows are sorted, where the caller sorts them itself, such as on a server.
  * @param onSortingChange - Told how to sort them instead, which makes the sorting the caller's.

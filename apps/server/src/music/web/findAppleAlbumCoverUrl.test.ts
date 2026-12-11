@@ -60,12 +60,12 @@ describe('findAppleAlbumCoverUrl', () => {
     ).toBeNull();
   });
 
-  it('does not look for albums where the artist was not found', async () => {
+  it('does not list an artist’s albums where neither the album nor the artist was found', async () => {
     const web = aWebThatAnswers({});
 
     expect(
       await findAppleAlbumCoverUrl(web, { title: 'Silent Alarm', artistName: 'Bloc Party' }),
     ).toBeNull();
-    expect(web.json).toHaveBeenCalledTimes(1);
+    expect(web.json).toHaveBeenCalledTimes(2);
   });
 });

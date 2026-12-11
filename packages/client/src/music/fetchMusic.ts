@@ -28,6 +28,8 @@ import { MOST_IDS_IN_AN_ADDRESS } from '@ValenceClient/query/MOST_IDS_IN_AN_ADDR
 
 type AlbumOrder = 'recent' | 'title' | 'year' | 'played';
 
+type ArtistOrder = 'title' | 'recent';
+
 const PICKS_FROM = 1000;
 
 /**
@@ -70,14 +72,20 @@ const fetchAlbums = async (
  * @param onlyFavourites - Whether to read only followed artists.
  * @param limit - How many at most, where more than the server's usual are wanted.
  * @param offset - How many to skip, for a later page.
- * @returns The artists, alphabetically.
+ * @param order - Alphabetically, or those whose music was added latest first.
+ * @returns The artists, in that order.
  */
 const fetchArtists = async (
   onlyFavourites = false,
   limit?: number,
   offset?: number,
+  order: ArtistOrder = 'title',
 ): Promise<MusicArtist[]> => {
   const query = new URLSearchParams();
+
+  if (order !== 'title') {
+    query.set('order', order);
+  }
 
   if (onlyFavourites) {
     query.set('favourites', 'true');
@@ -257,11 +265,20 @@ const albumArtworkUrl = (albumId: string, size?: keyof typeof ARTWORK_WIDTHS): s
  */
 const artistImageUrl = (artistId: string): string => `/api/music/artists/${artistId}/image`;
 
-export type { AlbumOrder };
+/**
+ * The address of the wide picture an artist's page is headed with, where one was found for them.
+ *
+ * @param artistId - The artist.
+ * @returns The address.
+ */
+const artistBannerUrl = (artistId: string): string => `/api/music/artists/${artistId}/banner`;
+
+export type { AlbumOrder, ArtistOrder };
 
 export {
   albumArtworkUrl,
   artistImageUrl,
+  artistBannerUrl,
   fetchAlbum,
   fetchAlbums,
   fetchArtist,

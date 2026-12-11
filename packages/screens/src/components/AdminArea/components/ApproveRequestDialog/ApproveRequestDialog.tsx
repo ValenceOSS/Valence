@@ -175,16 +175,18 @@ const ApproveRequestDialog = ({
       />
 
       <DialogContent className="flex flex-col gap-4">
-        <SelectField
-          label={say('common.quality')}
-          description={say('common.theProfileItsReleasesAreJudged')}
-          options={qualities}
-          value={profileId ?? THE_LIBRARYS}
-          onSelect={(next) => {
-            setProfileId(next === THE_LIBRARYS ? null : next);
-          }}
-          placeholder={say('common.theLibrarysOwnProfile')}
-        />
+        {isMusic ? null : (
+          <SelectField
+            label={say('common.quality')}
+            description={say('common.theProfileItsReleasesAreJudged')}
+            options={qualities}
+            value={profileId ?? THE_LIBRARYS}
+            onSelect={(next) => {
+              setProfileId(next === THE_LIBRARYS ? null : next);
+            }}
+            placeholder={say('common.theLibrarysOwnProfile')}
+          />
+        )}
 
         {places.length < 2 ? null : (
           <SelectField

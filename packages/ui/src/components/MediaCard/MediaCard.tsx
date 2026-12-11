@@ -9,6 +9,7 @@ import { Tooltip } from '@ValenceUI/Tooltip';
 import { OriginMark } from '@ValenceUI/OriginMark';
 import { CountMark } from '@ValenceUI/CountMark';
 import { CardStatus } from './components/CardStatus/CardStatus';
+import { MonogramArt } from '@ValenceUI/MonogramArt';
 import { revealTransition } from '@ValenceUI/animations/reveal';
 import { CARD_HOVER, CARD_PRESS } from '@ValenceUI/animations/motion';
 import { WatchedBar } from '@ValenceUI/WatchedBar';
@@ -151,12 +152,7 @@ const MediaCard = ({
             )}
           >
             {!showsImage ? (
-              <span
-                aria-hidden
-                className="absolute bottom-[-0.15em] start-[-0.06em] text-[9rem] font-semibold leading-none tracking-tighter text-on-scrim/[0.07]"
-              >
-                {title.slice(0, 1).toUpperCase()}
-              </span>
+              <MonogramArt title={title} />
             ) : (
               <>
                 {fitsWhole ? (

@@ -28,6 +28,7 @@ import {
   tryDownloadClient,
 } from '@ValenceClient/requests/fetchDownloadClients';
 import { DOWNLOAD_CATEGORY_KINDS } from '@ValenceContracts/schemas/DownloadClient';
+import { GIVE_UP_MOST } from '@ValenceContracts/schemas/GiveUpRules';
 import { ChoiceRow } from '@ValenceScreens/components/ChoiceRow/ChoiceRow';
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
 import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
@@ -43,6 +44,8 @@ import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingC
 import { metadataWaitChoices } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/metadataWaitChoices';
 import { slowWaitChoices } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/slowWaitChoices';
 import { stalledWaitChoices } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/stalledWaitChoices';
+import { WaitChoice } from '@ValenceScreens/components/AdminArea/components/WaitChoice/WaitChoice';
+import { nameOfWait } from '@ValenceScreens/admin/nameOfWait';
 import { giveUpRulesOf } from './giveUpRulesOf';
 import { withOwnRule } from './withOwnRule';
 import {
@@ -66,25 +69,23 @@ const WAIT_RULES = {
     title: say('screens.downloadsPanel.giveUpRulesList.missingMetadata'),
     description: say('screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat'),
     choices: metadataWaitChoices,
-    unit: 'minutes',
+    most: GIVE_UP_MOST.metadataMinutes,
   },
-  stalledHours: {
+  stalledMinutes: {
     title: say('common.stalled'),
     description: say('screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending'),
     choices: stalledWaitChoices,
-    unit: 'hours',
+    most: GIVE_UP_MOST.stalledMinutes,
   },
-  slowDays: {
+  slowMinutes: {
     title: say('screens.downloadsPanel.giveUpRulesList.tooSlow'),
     description: say('screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged'),
     choices: slowWaitChoices,
-    unit: 'days',
+    most: GIVE_UP_MOST.slowMinutes,
   },
 } as const;
 
 const FOLLOWS_THE_DEFAULT = 'default';
-
-const NEVER = 'never';
 
 type ClientChoice = {
   key: string;
@@ -365,37 +366,26 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
 
   const waitRow = (rule: keyof typeof WAIT_RULES) => {
     const shown = WAIT_RULES[rule];
-    const own = values.giveUpRules[rule];
-    const idOf = (wait: number | null) => (wait === null ? NEVER : String(wait));
-    const nameOf = (wait: number | null) =>
-      shown.choices.find((choice) => choice.id === idOf(wait))?.label ??
-      `${String(wait)} ${shown.unit}`;
 
     return (
       <SettingRow key={rule} title={shown.title} description={shown.description}>
-        <SettingChoice
+        <WaitChoice
           label={shown.title}
-          options={[
-            {
-              id: FOLLOWS_THE_DEFAULT,
-              label:
-                defaults === null
-                  ? say('common.default')
-                  : say('screens.adminArea.downloadClientDialog.defaultValue', {
-                      value: nameOf(defaults[rule]),
-                    }),
-            },
-            ...shown.choices,
-          ]}
-          selectedId={own === undefined ? FOLLOWS_THE_DEFAULT : idOf(own)}
-          onSelect={(id) => {
-            change({
-              giveUpRules: withOwnRule(
-                values.giveUpRules,
-                rule,
-                id === FOLLOWS_THE_DEFAULT ? undefined : id === NEVER ? null : Number(id),
-              ),
-            });
+          choices={shown.choices}
+          value={values.giveUpRules[rule]}
+          most={shown.most}
+          {...(defaults === null ? {} : { leadWait: defaults[rule] })}
+          lead={{
+            id: FOLLOWS_THE_DEFAULT,
+            label:
+              defaults === null
+                ? say('common.default')
+                : say('screens.adminArea.downloadClientDialog.defaultValue', {
+                    value: nameOfWait(defaults[rule], shown.choices),
+                  }),
+          }}
+          onChange={(next) => {
+            change({ giveUpRules: withOwnRule(values.giveUpRules, rule, next) });
           }}
         />
       </SettingRow>
@@ -736,7 +726,7 @@ const DownloadClientDialog = ({ isOpen, client, onClose, onSaved }: DownloadClie
                     <>
                       <p className="text-sm text-text-muted">
                         {say('screens.adminArea.downloadClientDialog.eachRuleFollowsTheRulesPage')}
-                        {applying.includes('stalledHours')
+                        {applying.includes('stalledMinutes')
                           ? ''
                           : ` ${say('screens.adminArea.downloadClientDialog.onlyATorrentCanStall')}`}
                       </p>

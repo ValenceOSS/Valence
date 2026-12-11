@@ -277,6 +277,34 @@ describe('createDatabaseBookService', { timeout: STARTING_POSTGRES_MS }, () => {
     expect(await service.readCover(id ?? '')).toMatchObject({ contentType: 'image/webp' });
   });
 
+  it('shows an audiobook’s own picture over a cover Open Library was guessed to have', async () => {
+    const { service, cacheDir } = await aShelf();
+    const id = await service.upsertBook(DUNE);
+    const guessed = Uint8Array.from([9, 9, 9]);
+    const carried = await sharp({
+      create: { width: 8, height: 8, channels: 3, background: '#000' },
+    })
+      .png()
+      .toBuffer();
+
+    await service.upsertChapter('books', chapterOf('/books/Dune/1.mp3', 1, 'mp3'));
+    await mkdir(join(cacheDir, 'book-covers-found'), { recursive: true });
+    await writeFile(join(cacheDir, 'book-covers-found', `${id ?? ''}.webp`), guessed);
+    vi.mocked(openBookFile).mockResolvedValueOnce({
+      layout: 'audio',
+      durationSeconds: 600,
+      marks: [],
+      track: null,
+      readCover: () =>
+        Promise.resolve({ bytes: new Uint8Array(carried), contentType: 'image/png' }),
+    });
+
+    const cover = await service.readCover(id ?? '');
+
+    expect(cover).not.toBeNull();
+    expect(cover?.bytes).not.toEqual(guessed);
+  });
+
   it('drops the cover of an earlier correction when the new one will not draw', async () => {
     const db = await aMigratedDatabase();
     const cacheDir = await mkdtemp(join(tmpdir(), 'valence-books-'));
@@ -304,6 +332,30 @@ describe('createDatabaseBookService', { timeout: STARTING_POSTGRES_MS }, () => {
 
     await expect(service.correct(id ?? '', 1)).resolves.toBe(true);
     await expect(access(chosen)).rejects.toThrow();
+  });
+
+  it('searches and corrects through the way a page asks, where there is one, not the background’s', async () => {
+    const db = await aMigratedDatabase();
+    const cacheDir = await mkdtemp(join(tmpdir(), 'valence-books-'));
+    const background = {
+      ...MATCHING,
+      search: vi.fn(MATCHING.search),
+      describe: vi.fn(MATCHING.describe),
+    };
+    const now = { ...MATCHING, search: vi.fn(MATCHING.search), describe: vi.fn(MATCHING.describe) };
+    const service = createDatabaseBookService(db, cacheDir, { ...background, now });
+
+    await db.insert(library).values({ id: 'books', name: 'Books', kind: 'books', path: '/books' });
+
+    const id = await service.upsertBook(DUNE);
+
+    await service.searchMatches('dune');
+    await service.correct(id ?? '', 1);
+
+    expect(now.search).toHaveBeenCalledWith('dune');
+    expect(now.describe).toHaveBeenCalledWith(1);
+    expect(background.search).not.toHaveBeenCalled();
+    expect(background.describe).not.toHaveBeenCalled();
   });
 
   it('says a correction or its forgetting changed nothing for a book that is not there', async () => {

@@ -1,3 +1,5 @@
+import type { MusicPreferences } from '@ValenceContracts/schemas/MusicPreferences';
+import type { MusicPreferenceStore } from '@ValenceServer/music/preferences/MusicPreferenceStore';
 import sharp from 'sharp';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
@@ -22,6 +24,7 @@ import type { MusicService } from './MusicService';
 import type { MusicServices } from './MusicServices';
 import type { PlaylistService } from '@ValenceServer/playlists/PlaylistService';
 import type { Mix } from './mixes/Mix';
+import type { CataloguePictures } from '@ValenceServer/music/web/createCataloguePictures';
 
 const BASE = 'http://localhost:8420';
 
@@ -82,6 +85,8 @@ const PLAYLIST: PlaylistSummary = {
   durationSeconds: 0,
   artworkAlbumIds: [],
   hasOwnArtwork: false,
+  catalogueUrl: null,
+  isPreview: false,
   isSmart: false,
   rules: null,
   updatedAt: '2026-09-18T00:00:00.000Z',
@@ -129,6 +134,7 @@ const fakeMusic = () => {
     ),
     readAlbumArtwork: vi.fn(() => Promise.resolve('/cache/music/album.webp')),
     readArtistImage: vi.fn(() => Promise.resolve(null)),
+    readArtistBanner: vi.fn(() => Promise.resolve(null)),
     readArtistPicture: vi.fn(() => Promise.resolve(null)),
     keepArtist: vi.fn(() => Promise.resolve(true)),
     dropArtist: vi.fn(() => Promise.resolve(true)),
@@ -150,11 +156,34 @@ const fakeMusic = () => {
     readArtwork: vi.fn(() => Promise.resolve(null)),
     saveArtwork: vi.fn(() => Promise.resolve(null)),
     dropArtwork: vi.fn(() => Promise.resolve(false)),
+    link: vi.fn(() => Promise.resolve(true)),
+    unlink: vi.fn(() => Promise.resolve(true)),
   };
 
   const music = {
     library,
     playlists,
+    playedFrom: {
+      record: vi.fn(() => Promise.resolve()),
+      list: vi.fn(() =>
+        Promise.resolve([
+          { kind: 'mix' as const, id: 'decade-2020' },
+          { kind: 'playlist' as const, id: 'gone' },
+          { kind: 'album' as const, id: ALBUM_ID },
+          { kind: 'liked' as const, id: null },
+        ]),
+      ),
+    },
+    preferences: {
+      read: vi.fn<MusicPreferenceStore['read']>(() => Promise.resolve(PREFERENCES)),
+      change: vi.fn<MusicPreferenceStore['change']>((_profileId, change) =>
+        Promise.resolve({
+          ...PREFERENCES,
+          ...(change.country === undefined ? {} : { country: change.country }),
+          ...(change.hidden === undefined ? {} : { hidden: change.hidden }),
+        }),
+      ),
+    },
     devices: {
       list: vi.fn(() => []),
       report: vi.fn(() => true),
@@ -165,9 +194,12 @@ const fakeMusic = () => {
       order: vi.fn(() => false),
     },
     pictures: {
-      cover: vi.fn(() => Promise.resolve(null)),
-      artistPicture: vi.fn(() => Promise.resolve(null)),
+      cover: vi.fn<CataloguePictures['cover']>(() => Promise.resolve(null)),
+      artistPicture: vi.fn<CataloguePictures['artistPicture']>(() => Promise.resolve(null)),
       namedCover: vi.fn(() => Promise.resolve(null)),
+      learnNamedCover: vi.fn(() => Promise.resolve()),
+      findReleaseCovers: vi.fn(() => Promise.resolve()),
+      whileListRead: async <List>(reading: Promise<List>) => reading,
       releaseCover: vi.fn(() => Promise.resolve(null)),
       knowsCover: vi.fn(() => Promise.resolve(false)),
       knowsArtistPicture: vi.fn(() => Promise.resolve(false)),
@@ -204,6 +236,7 @@ const fakeMusic = () => {
       list: vi.fn(() => Promise.resolve([MIX])),
       read: vi.fn((_viewer, mixId: string) => Promise.resolve(mixId === MIX.id ? MIX : null)),
       forget: vi.fn(),
+      forgetEveryone: vi.fn(() => 0),
       prepare: vi.fn(() => Promise.resolve()),
     },
   } satisfies MusicServices;
@@ -262,6 +295,17 @@ const listening = async (context: ReturnType<typeof build>) => {
   };
 };
 
+const PREFERENCES: MusicPreferences = {
+  country: null,
+  homeCountry: 'GB',
+  order: [],
+  hidden: [],
+  hero: null,
+  heroLeavesOutRequests: true,
+  blockedArtists: [],
+  blockedGenres: [],
+};
+
 let context: ReturnType<typeof build>;
 
 beforeEach(() => {
@@ -273,6 +317,25 @@ describe('the music routes', () => {
     const response = await context.app.request(`${BASE}/api/music/albums`);
 
     expect(response.status).toBe(401);
+  });
+
+  it('read and change what the profile chose for its music, keeping out a bad section', async () => {
+    const me = await listening(context);
+
+    const read = await me.ask('/api/music/preferences');
+    const changed = await me.ask('/api/music/preferences', {
+      method: 'PATCH',
+      body: JSON.stringify({ country: 'SE', hidden: ['popularStations'] }),
+    });
+    const refused = await me.ask('/api/music/preferences', {
+      method: 'PATCH',
+      body: JSON.stringify({ hidden: ['weather'] }),
+    });
+
+    expect(await read.json()).toEqual(PREFERENCES);
+    expect(await changed.json()).toMatchObject({ country: 'SE', hidden: ['popularStations'] });
+    expect(refused.status).toBe(400);
+    expect(context.music.preferences.change).toHaveBeenCalledTimes(1);
   });
 
   it('list the albums a viewer can see', async () => {
@@ -567,6 +630,48 @@ describe('the music routes', () => {
     });
   });
 
+  it('list where the profile played from lately, leaving out a place that has gone', async () => {
+    const me = await listening(context);
+
+    const response = await me.ask('/api/music/recently-played');
+    const read = z
+      .object({ items: z.array(z.object({ kind: z.string() }).passthrough()) })
+      .parse(await response.json());
+
+    expect(response.status).toBe(200);
+    expect(read.items.map((item) => item.kind)).toEqual(['mix', 'album', 'liked']);
+    expect(read.items[0]).toMatchObject({ mix: { id: 'decade-2020', trackCount: 1 } });
+    expect(context.music.library.listAlbums).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ ids: [ALBUM_ID] }),
+    );
+  });
+
+  it('send a newer kind of mix to an app that names it, and to one that names none as a genre mix', async () => {
+    const best = { ...MIX, id: 'best-of-a', kind: 'bestOf' as const, title: 'Best of A' };
+
+    context.music.mixes.list.mockResolvedValue([MIX, best]);
+    context.music.mixes.read.mockResolvedValue(best);
+
+    const me = await listening(context);
+    const kindsOf = async (path: string) =>
+      z
+        .object({ mixes: z.array(z.object({ id: z.string(), kind: z.string() })) })
+        .parse(await (await me.ask(path)).json())
+        .mixes.map((mix) => `${mix.id}:${mix.kind}`);
+    const kindOf = async (path: string) =>
+      z.object({ kind: z.string() }).parse(await (await me.ask(path)).json()).kind;
+
+    expect(await kindsOf('/api/music/mixes')).toEqual(['decade-2020:decade', 'best-of-a:genre']);
+    expect(await kindsOf('/api/music/mixes?kinds=decade,bestOf')).toEqual([
+      'decade-2020:decade',
+      'best-of-a:bestOf',
+    ]);
+    expect(await kindsOf('/api/music/mixes?kinds=bestOf')).toEqual(['best-of-a:bestOf']);
+    expect(await kindOf('/api/music/mixes/best-of-a')).toBe('genre');
+    expect(await kindOf('/api/music/mixes/best-of-a?kinds=bestOf')).toBe('bestOf');
+  });
+
   it('read a mix with its songs, and say when there is no such mix today', async () => {
     const me = await listening(context);
 
@@ -576,6 +681,24 @@ describe('the music routes', () => {
     expect(await found.json()).toMatchObject({ id: 'decade-2020', tracks: [TRACK] });
     expect(context.music.library.listTracks).toHaveBeenCalledWith(expect.anything(), [TRACK_ID]);
     expect((await me.ask('/api/music/mixes/decade-1950')).status).toBe(404);
+  });
+
+  it('read a mix with where each song the library does not have plays its preview', async () => {
+    const song = { title: 'Glue', artist: 'Bicep', album: 'Bicep', coverUrl: null, before: 0 };
+
+    context.music.mixes.read.mockResolvedValueOnce({ ...MIX, suggested: [song] });
+
+    const me = await listening(context);
+    const found = await me.ask('/api/music/mixes/decade-2020');
+
+    expect(await found.json()).toMatchObject({
+      suggested: [
+        {
+          ...song,
+          previewUrl: '/api/music/catalogue/named-previews?title=Glue&artist=Bicep&album=Bicep',
+        },
+      ],
+    });
   });
 
   it('keep mixes to somebody signed in', async () => {
@@ -621,17 +744,400 @@ describe('the music routes', () => {
       peerOf: (headers) => headers.get('x-peer') ?? undefined,
     });
 
-    const asking = (peer: string) =>
-      app.request(`${BASE}/api/music/catalogue/named-covers?title=A&artist=B`, {
+    const asking = (peer: string, title: string) =>
+      app.request(`${BASE}/api/music/catalogue/named-covers?title=${title}&artist=B`, {
         headers: { 'x-peer': peer },
       });
 
     for (let count = 0; count < 240; count += 1) {
-      await asking('den');
+      await asking('den', `A${count.toString()}`);
     }
 
-    expect((await asking('den')).status).toBe(429);
-    expect((await asking('attic')).status).not.toBe(429);
+    expect((await asking('den', 'another')).status).toBe(429);
+    expect((await asking('attic', 'another')).status).not.toBe(429);
+  });
+
+  it('says it is still looking for a cover it does not know yet, rather than keeping the page waiting', async () => {
+    const app = new OpenAPIHono();
+    const music = fakeMusic();
+
+    music.pictures.knowsCover.mockResolvedValue(false);
+    music.pictures.cover.mockReturnValue(new Promise(() => {}));
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music,
+      requires: () => Promise.resolve(true),
+    });
+
+    const answer = await app.request(
+      `${BASE}/api/music/catalogue/covers/8a103b36-a632-425f-8980-da934b0c1eb3?title=A&artist=B&type=album`,
+      { headers: { prefer: 'respond-async' } },
+    );
+
+    expect(answer.status).toBe(202);
+    expect(music.pictures.cover).toHaveBeenCalledWith('8a103b36-a632-425f-8980-da934b0c1eb3', {
+      title: 'A',
+      artist: 'B',
+      type: 'album',
+    });
+  });
+
+  it('looks a record’s cover up by its kind where the address says it is a single or an EP', async () => {
+    const app = new OpenAPIHono();
+    const music = fakeMusic();
+
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music,
+      requires: () => Promise.resolve(true),
+    });
+
+    await app.request(`${BASE}/api/music/catalogue/named-covers?title=Echo&artist=Low&type=single`);
+
+    expect(music.pictures.namedCover).toHaveBeenCalledWith({
+      title: 'Echo',
+      artist: 'Low',
+      type: 'single',
+    });
+  });
+
+  it('plays a Deezer preview through the server by its track, from a fresh link, a range at a time, and nothing else', async () => {
+    const app = new OpenAPIHono();
+    const preview = 'https://cdnt-preview.dzcdn.net/api/1/1/a.mp3?hdnea=exp=1';
+    const linkOf = vi.fn(async (trackId: number) =>
+      Promise.resolve(
+        trackId === 7 ? preview : trackId === 8 ? 'https://example.test/a.mp3' : null,
+      ),
+    );
+    const reachPreview = vi.fn(async () =>
+      Promise.resolve(
+        new Response(new Uint8Array([1, 2]), {
+          status: 206,
+          headers: {
+            'content-type': 'audio/mpeg',
+            'content-range': 'bytes 0-1/10',
+            'accept-ranges': 'bytes',
+            'set-cookie': 'from=deezer',
+          },
+        }),
+      ),
+    );
+
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music: {
+        ...fakeMusic(),
+        previews: {
+          knows: () => true,
+          find: () => Promise.resolve(null),
+          linkOf,
+          warm: vi.fn(),
+          lengthOf: () => null,
+        },
+      },
+      requires: () => Promise.resolve(true),
+      reachPreview,
+    });
+
+    const played = await app.request(`${BASE}/api/music/catalogue/deezer-previews/7`, {
+      headers: { range: 'bytes=0-1' },
+    });
+
+    expect(played.status).toBe(206);
+    expect(played.headers.get('content-type')).toBe('audio/mpeg');
+    expect(played.headers.get('content-range')).toBe('bytes 0-1/10');
+    expect(played.headers.get('set-cookie')).toBeNull();
+    expect(reachPreview).toHaveBeenCalledWith(
+      preview,
+      expect.objectContaining({ headers: { range: 'bytes=0-1' } }),
+    );
+    expect((await app.request(`${BASE}/api/music/catalogue/deezer-previews/8`)).status).toBe(404);
+    expect((await app.request(`${BASE}/api/music/catalogue/deezer-previews/9`)).status).toBe(404);
+    expect((await app.request(`${BASE}/api/music/catalogue/deezer-previews/x`)).status).toBe(404);
+    expect(reachPreview).toHaveBeenCalledTimes(1);
+  });
+
+  it('finds a named song’s preview, says while it looks and once it is ready, and plays it', async () => {
+    const app = new OpenAPIHono();
+    const preview = 'https://cdnt-preview.dzcdn.net/api/1/1/b.mp3?hdnea=exp=1';
+    const found = new Map<string, number | null>();
+    const find = vi.fn(async ({ title }: { title: string }) => {
+      const answer = title === 'Glue' ? 11 : null;
+
+      found.set(title, answer);
+
+      return Promise.resolve(answer);
+    });
+    const reachPreview = vi.fn(async () =>
+      Promise.resolve(
+        new Response(new Uint8Array([1]), {
+          status: 200,
+          headers: { 'content-type': 'audio/mpeg' },
+        }),
+      ),
+    );
+
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music: {
+        ...fakeMusic(),
+        previews: {
+          knows: ({ title }) => found.has(title),
+          find,
+          linkOf: (trackId) => Promise.resolve(trackId === 11 ? preview : null),
+          warm: vi.fn(),
+          lengthOf: () => null,
+        },
+      },
+      requires: () => Promise.resolve(true),
+      reachPreview,
+    });
+
+    const named = (title: string) =>
+      `${BASE}/api/music/catalogue/named-previews?title=${title}&artist=Bicep&album=Bicep`;
+    const minimal = { prefer: 'respond-async, return=minimal' };
+
+    expect((await app.request(named('Glue'), { headers: minimal })).status).toBe(202);
+    await vi.waitFor(() => {
+      expect(found.has('Glue')).toBe(true);
+    });
+    expect(find).toHaveBeenCalledWith({ title: 'Glue', artist: 'Bicep', album: 'Bicep' });
+    expect((await app.request(named('Glue'), { headers: minimal })).status).toBe(204);
+    expect(reachPreview).not.toHaveBeenCalled();
+
+    const played = await app.request(named('Glue'));
+
+    expect(played.status).toBe(200);
+    expect(played.headers.get('content-type')).toBe('audio/mpeg');
+    expect(reachPreview).toHaveBeenCalledWith(preview, expect.anything());
+    expect((await app.request(named('Vale'))).status).toBe(404);
+    expect(
+      (await app.request(`${BASE}/api/music/catalogue/named-previews?title=Glue`)).status,
+    ).toBe(404);
+  });
+
+  it('fills in the length of a mix’s song the library lacks, where its preview has been found', async () => {
+    const app = new OpenAPIHono();
+    const music = fakeMusic();
+    const song = { title: 'Glue', artist: 'Bicep', album: null, coverUrl: null, before: 0 };
+
+    music.mixes.read.mockResolvedValueOnce({ ...MIX, suggested: [song] });
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music: {
+        ...music,
+        previews: {
+          knows: () => true,
+          find: () => Promise.resolve(null),
+          linkOf: () => Promise.resolve(null),
+          warm: vi.fn(),
+          lengthOf: ({ title }) => (title === 'Glue' ? 268 : null),
+        },
+      },
+      requires: () => Promise.resolve(true),
+    });
+
+    const answer = await app.request(`${BASE}/api/music/mixes/${MIX.id}`);
+
+    expect(await answer.json()).toMatchObject({ suggested: [{ title: 'Glue', seconds: 268 }] });
+  });
+
+  it('reads an artist’s top songs for whoever asks', async () => {
+    const app = new OpenAPIHono();
+    const music = fakeMusic();
+    const topSongs = vi.fn(async () =>
+      Promise.resolve({
+        songs: [
+          {
+            title: 'Glue',
+            album: 'Bicep',
+            seconds: 268,
+            previewUrl: null,
+            coverUrl: null,
+            track: null,
+          },
+        ],
+      }),
+    );
+
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music: { ...music, topSongs },
+      requires: () => Promise.resolve(true),
+    });
+
+    const answer = await app.request(`${BASE}/api/music/catalogue/top-songs?artist=Bicep`);
+
+    expect(await answer.json()).toEqual({
+      songs: [
+        {
+          title: 'Glue',
+          album: 'Bicep',
+          seconds: 268,
+          previewUrl: null,
+          coverUrl: null,
+          track: null,
+        },
+      ],
+    });
+    expect(topSongs).toHaveBeenCalledWith(asTheServer, 'Bicep');
+  });
+
+  it('never lets the asker choose whose photograph an artist is given', async () => {
+    const app = new OpenAPIHono();
+    const music = fakeMusic();
+
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music,
+      requires: () => Promise.resolve(true),
+    });
+
+    await app.request(`${BASE}/api/music/catalogue/artists/picture?name=Someone&apple=12345`);
+
+    expect(music.pictures.artistPicture).toHaveBeenCalledWith('Someone', null);
+  });
+
+  it('lets a browser keep a face that only stands in for a minute, and a settled one for a week', async () => {
+    const app = new OpenAPIHono();
+    const music = fakeMusic();
+    const face = { body: new Uint8Array([1]).buffer, contentType: 'image/jpeg' };
+
+    music.pictures.knowsArtistPicture.mockResolvedValue(true);
+    music.pictures.artistPicture
+      .mockResolvedValueOnce({ ...face, isStandIn: true })
+      .mockResolvedValueOnce(face);
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music,
+      requires: () => Promise.resolve(true),
+    });
+
+    const address = `${BASE}/api/music/catalogue/artists/picture?name=Someone`;
+
+    expect((await app.request(address)).headers.get('cache-control')).toBe('private, max-age=60');
+    expect((await app.request(address)).headers.get('cache-control')).toBe(
+      'private, max-age=604800',
+    );
+  });
+
+  it('says a cover is ready without sending it to a caller that fetches it itself', async () => {
+    const app = new OpenAPIHono();
+    const music = fakeMusic();
+    const address = `${BASE}/api/music/catalogue/covers/8a103b36-a632-425f-8980-da934b0c1eb3?title=A&artist=B`;
+
+    music.pictures.knowsCover.mockResolvedValue(true);
+    music.pictures.cover.mockResolvedValue({
+      body: new Uint8Array([1, 2, 3]).buffer,
+      contentType: 'image/jpeg',
+    });
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music,
+      requires: () => Promise.resolve(true),
+    });
+
+    const minimal = await app.request(address, {
+      headers: { prefer: 'respond-async, return=minimal' },
+    });
+    const whole = await app.request(address, { headers: { prefer: 'respond-async' } });
+
+    expect(minimal.status).toBe(204);
+    expect((await minimal.arrayBuffer()).byteLength).toBe(0);
+    expect(whole.status).toBe(200);
+    expect((await whole.arrayBuffer()).byteLength).toBe(3);
+  });
+
+  it('counts asking after the same picture again only once, so a page waiting on it is not turned away', async () => {
+    const app = new OpenAPIHono();
+
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music: fakeMusic(),
+      requires: () => Promise.resolve(true),
+      peerOf: () => 'den',
+    });
+
+    for (let count = 0; count < 300; count += 1) {
+      const answer = await app.request(
+        `${BASE}/api/music/catalogue/named-covers?title=A&artist=B`,
+        {
+          headers: { prefer: 'respond-async' },
+        },
+      );
+
+      expect(answer.status).not.toBe(429);
+    }
+  });
+
+  it('starts finding a playlist’s missing covers as soon as the playlist is read, once a while', async () => {
+    const app = new OpenAPIHono();
+    const music = fakeMusic();
+    const releaseId = '8a103b36-a632-425f-8980-da934b0c1eb3';
+    const missing = (title: string, album: string, release: string | null) => ({
+      id: '0b9a8a1c-1b2c-4d3e-8f4a-5b6c7d8e9f01',
+      position: 0,
+      addedAt: '2026-10-05T00:00:00.000Z',
+      item: null,
+      missing: { title, artist: 'Bicep', album, releaseId: release, coverUrl: null },
+    });
+
+    const detail = {
+      playlist: {
+        id: '0b9a8a1c-1b2c-4d3e-8f4a-5b6c7d8e9f02',
+        name: 'Weekly Jams',
+        description: null,
+        isShared: false,
+        isOrdered: false,
+        isMine: true,
+        owner: null,
+        entryCount: 0,
+        lostCount: 0,
+        missingCount: 2,
+        durationSeconds: 0,
+        artworkAlbumIds: [],
+        hasOwnArtwork: false,
+        catalogueUrl: null,
+        isPreview: false,
+        isSmart: false,
+        rules: null,
+        updatedAt: '2026-10-05T00:00:00.000Z',
+      },
+      entries: [
+        missing('Apricots', 'Isles', releaseId),
+        {
+          ...missing('Glue', 'Bicep', null),
+          missing: { ...missing('Glue', 'Bicep', null).missing, albumType: 'single' as const },
+        },
+      ],
+    };
+
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music: { ...music, playlists: { ...music.playlists, read: () => Promise.resolve(detail) } },
+      requires: () => Promise.resolve(true),
+    });
+
+    await app.request(`${BASE}/api/playlists/0b9a8a1c-1b2c-4d3e-8f4a-5b6c7d8e9f02`);
+
+    await vi.waitFor(() => {
+      expect(music.pictures.releaseCover).toHaveBeenCalledWith(releaseId, {
+        title: 'Isles',
+        artist: 'Bicep',
+        type: null,
+      });
+      expect(music.pictures.namedCover).toHaveBeenCalledWith({
+        title: 'Bicep',
+        artist: 'Bicep',
+        type: 'single',
+      });
+    });
+
+    await app.request(`${BASE}/api/playlists/0b9a8a1c-1b2c-4d3e-8f4a-5b6c7d8e9f02`);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(music.pictures.releaseCover).toHaveBeenCalledTimes(1);
+    expect(music.pictures.findReleaseCovers).toHaveBeenCalledTimes(1);
   });
 
   it('does not count a picture lookup the cache answers', async () => {

@@ -7,6 +7,8 @@ import {
   PodcastShowsSchema,
 } from '@ValenceContracts/schemas/Podcast';
 
+import { PodcastGenreSchema } from '@ValenceContracts/schemas/PodcastGenre';
+
 const PodcastError = RefusalSchema.openapi('PodcastError');
 
 /**
@@ -40,8 +42,14 @@ const topPodcastsRoute = createRoute({
   method: 'get',
   path: '/api/podcasts/top',
   tags: ['Podcasts'],
-  summary: 'The podcasts listened to most in this server’s country, a page at a time',
-  request: { query: z.object({ page: z.coerce.number().int().min(0).max(200).default(0) }) },
+  summary:
+    'The podcasts listened to most in this server’s country, of every kind or one, a page at a time',
+  request: {
+    query: z.object({
+      page: z.coerce.number().int().min(0).max(200).default(0),
+      genre: PodcastGenreSchema.optional(),
+    }),
+  },
   responses: {
     200: { description: 'The shows', content: { 'application/json': { schema: Shows } } },
     401: refused('Nobody is signed in'),

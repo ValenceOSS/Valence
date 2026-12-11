@@ -159,16 +159,21 @@ public class ValenceMusicModule: Module {
   }
 
   /// Plays a channel, taking the audio session and the lock screen for it first so it carries on in
-  /// the background and its buttons answer for it.
+  /// the background and its buttons answer for it. A song's preview takes the session but leaves the
+  /// lock screen and its buttons with the music or the book, which it only interrupts for a moment.
   private func play(_ channel: String) {
     let session = AVAudioSession.sharedInstance()
 
     try? session.setCategory(.playback, mode: .spokenAudioIfBook(channel), policy: .longFormAudio)
     try? session.setActive(true)
-    owner = channel
     wanted.insert(channel)
-    takeTheLockScreen()
-    offerTheCommands()
+
+    if channel != "preview" {
+      owner = channel
+      takeTheLockScreen()
+      offerTheCommands()
+    }
+
     speaker(channel).play()
     tellTheLockScreen(about: channel)
   }

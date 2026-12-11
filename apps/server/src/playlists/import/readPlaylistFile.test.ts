@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readPlaylistFile } from './readPlaylistFile';
 
 describe('readPlaylistFile', () => {
-  it('reads an M3U playlist from its descriptions, or else its file names', () => {
+  it('reads an M3U playlist from its descriptions and lengths, or else its file names', () => {
     expect(
       readPlaylistFile(
         'Road Trip.m3u8',
@@ -11,7 +11,7 @@ describe('readPlaylistFile', () => {
     ).toEqual({
       name: 'Road Trip',
       songs: [
-        { artist: 'Queen', title: 'Bohemian Rhapsody', album: null },
+        { artist: 'Queen', title: 'Bohemian Rhapsody', album: null, seconds: 215 },
         { artist: 'Muse', title: 'Uprising', album: null },
       ],
       skipped: 1,
@@ -39,7 +39,7 @@ describe('readPlaylistFile', () => {
       readPlaylistFile(
         'exported.xml',
         `<playlist version="1"><title>Mine &amp; Yours</title><trackList>
-          <track><title><![CDATA[Song One]]></title><creator>A</creator><album>Alpha</album></track>
+          <track><title><![CDATA[Song One]]></title><creator>A</creator><album>Alpha</album><duration>187500</duration></track>
           <track><location>file:///music/B%20-%20Two.mp3</location></track>
           <track><title>Lost</title></track>
         </trackList></playlist>`,
@@ -47,7 +47,7 @@ describe('readPlaylistFile', () => {
     ).toEqual({
       name: 'Mine & Yours',
       songs: [
-        { title: 'Song One', artist: 'A', album: 'Alpha' },
+        { title: 'Song One', artist: 'A', album: 'Alpha', seconds: 188 },
         { artist: 'B', title: 'Two', album: null },
       ],
       skipped: 1,

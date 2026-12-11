@@ -123,6 +123,7 @@ const createAppListening = ({
         isMuted: false,
         quality: track.isLossless ? 'lossless' : 'high',
         upNext: [],
+        from: null,
         reportedAtMs: atMs,
       };
 

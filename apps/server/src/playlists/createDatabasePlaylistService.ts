@@ -17,6 +17,7 @@ import {
   or,
   sql,
 } from 'drizzle-orm';
+import type { MissingSongToKeep } from '@ValenceServer/playlists/MissingSongToKeep';
 import type { SQL } from 'drizzle-orm';
 import { countAffected } from '@ValenceDatabase/countAffected';
 import {
@@ -28,8 +29,13 @@ import {
   musicTrackArtist,
   playlist,
   playlistEntry,
+  playlistImport,
+  songLink,
   viewerProfile,
 } from '#dialect/Schema';
+import { catalogueUrlOf } from '@ValenceServer/playlists/import/catalogueUrlOf';
+import { songLinkKeyOf } from '@ValenceServer/playlists/import/songLinkKeyOf';
+import { upsert } from '@ValenceDatabase/upsert';
 import { SongRulesSchema } from '@ValenceContracts/schemas/SmartRules';
 import { librariesVisibleToViewer } from '@ValenceServer/visibility/librariesVisibleToViewer';
 import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
@@ -43,6 +49,7 @@ import { leadArtist } from '@ValenceServer/playlists/import/leadArtist';
 import { titleCore } from '@ValenceServer/playlists/import/titleCore';
 import type { ImportedSong } from '@ValenceServer/playlists/import/ImportedSong';
 import { missingCoverUrl } from '@ValenceServer/music/web/missingCoverUrl';
+import { namedPreviewUrl } from '@ValenceServer/music/web/namedPreviewUrl';
 import { ARTWORK_LIMITS } from '@ValenceServer/playlists/ARTWORK_LIMITS';
 import {
   extensionFor,
@@ -50,11 +57,7 @@ import {
 } from '@ValenceServer/profiles/whatIsWrongWithThePicture';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type { MediaKind } from '@ValenceContracts/schemas/MediaKind';
-import type {
-  PlaylistEntry,
-  PlaylistMissingSong,
-  PlaylistSummary,
-} from '@ValenceContracts/schemas/Playlist';
+import type { PlaylistEntry, PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
 import type { SongRules } from '@ValenceContracts/schemas/SmartRules';
 import type { MusicService } from '@ValenceServer/music/MusicService';
 import type { SmartSong } from '@ValenceServer/smart/songsMatching';
@@ -98,6 +101,15 @@ const kindOf = (libraryKind: string, seriesTitle: string | null): MediaKind => {
 
   return libraryKind === 'movies' ? 'movie' : 'video';
 };
+
+/**
+ * The kind of record a missing song is on, as kept, where it is a single or an EP.
+ *
+ * @param kept - What was kept.
+ * @returns The kind, or null for an album or one not known.
+ */
+const albumTypeOf = (kept: string | null): 'single' | 'ep' | null =>
+  kept === 'single' || kept === 'ep' ? kept : null;
 
 /**
  * Playlists: a named, ordered list of media items, owned by a profile and shared in one action.
@@ -185,9 +197,12 @@ const createDatabasePlaylistService = (
         artworkPath: playlist.artworkPath,
         rules: playlist.rules,
         updatedAt: playlist.updatedAt,
+        source: playlistImport.source,
+        isFollowed: playlistImport.isFollowed,
       })
       .from(playlist)
       .leftJoin(viewerProfile, eq(viewerProfile.id, playlist.profileId))
+      .leftJoin(playlistImport, eq(playlistImport.playlistId, playlist.id))
       .where(and(readable(viewer), condition))
       .orderBy(desc(playlist.updatedAt));
 
@@ -319,6 +334,8 @@ const createDatabasePlaylistService = (
           0,
         artworkAlbumIds: tiled.get(row.id) ?? [],
         hasOwnArtwork: row.artworkPath !== null,
+        catalogueUrl: catalogueUrlOf(row.source),
+        isPreview: row.isFollowed === false,
         isSmart: row.rules !== null,
         rules: rulesOf(row.rules),
         updatedAt: row.updatedAt.toISOString(),
@@ -375,7 +392,7 @@ const createDatabasePlaylistService = (
   const append = async (
     viewer: Viewer,
     playlistId: string,
-    items: readonly (string | PlaylistMissingSong)[],
+    items: readonly (string | MissingSongToKeep)[],
   ): Promise<number> => {
     const asked = [...new Set(items.filter((item) => typeof item === 'string'))];
     const allowed =
@@ -413,6 +430,8 @@ const createDatabasePlaylistService = (
               missingArtist: item.artist,
               missingAlbum: item.album,
               missingReleaseId: item.releaseId,
+              missingAlbumType: item.albumType ?? null,
+              missingSeconds: item.seconds ?? null,
             }),
       })),
     );
@@ -515,6 +534,8 @@ const createDatabasePlaylistService = (
               missingArtist: null,
               missingAlbum: null,
               missingReleaseId: null,
+              missingAlbumType: null,
+              missingSeconds: null,
             })
             .where(eq(playlistEntry.id, entry.id));
         }
@@ -616,6 +637,8 @@ const createDatabasePlaylistService = (
           missingArtist: playlistEntry.missingArtist,
           missingAlbum: playlistEntry.missingAlbum,
           missingReleaseId: playlistEntry.missingReleaseId,
+          missingAlbumType: playlistEntry.missingAlbumType,
+          missingSeconds: playlistEntry.missingSeconds,
         })
         .from(playlistEntry)
         .leftJoin(mediaItem, eq(mediaItem.id, playlistEntry.mediaItemId))
@@ -655,10 +678,18 @@ const createDatabasePlaylistService = (
                     artist: row.missingArtist,
                     album: row.missingAlbum,
                     releaseId: row.missingReleaseId,
+                    albumType: albumTypeOf(row.missingAlbumType),
+                    seconds: row.missingSeconds,
                     coverUrl: missingCoverUrl({
                       releaseId: row.missingReleaseId,
                       title: row.missingAlbum ?? row.missingTitle,
                       artist: row.missingArtist,
+                      type: albumTypeOf(row.missingAlbumType),
+                    }),
+                    previewUrl: namedPreviewUrl({
+                      title: row.missingTitle,
+                      artist: row.missingArtist,
+                      album: row.missingAlbum,
                     }),
                   }
                 : null,
@@ -763,6 +794,17 @@ const createDatabasePlaylistService = (
 
     findSongs: async (viewer, songs) => {
       const chosen: (string | null)[] = [];
+      const keys = [...new Set(songs.map(songLinkKeyOf))];
+      const linked =
+        keys.length === 0
+          ? []
+          : await db
+              .select({ key: songLink.key, id: songLink.mediaItemId })
+              .from(songLink)
+              .innerJoin(mediaItem, eq(mediaItem.id, songLink.mediaItemId))
+              .innerJoin(library, eq(library.id, mediaItem.libraryId))
+              .where(and(entryVisible(viewer), inArray(songLink.key, keys)));
+      const linkOf = new Map(linked.map((row) => [row.key, row.id] as const));
 
       for (let at = 0; at < songs.length; at += MISSING_LOOKED_FOR_AT_ONCE) {
         const looking = songs.slice(at, at + MISSING_LOOKED_FOR_AT_ONCE);
@@ -790,7 +832,9 @@ const createDatabasePlaylistService = (
             ),
           );
 
-        chosen.push(...looking.map((song) => chooseTrack(song, found)));
+        chosen.push(
+          ...looking.map((song) => linkOf.get(songLinkKeyOf(song)) ?? chooseTrack(song, found)),
+        );
       }
 
       return chosen;
@@ -867,6 +911,98 @@ const createDatabasePlaylistService = (
       }
 
       await db.update(playlistEntry).set({ position }).where(eq(playlistEntry.id, entryId));
+      await touch(playlistId);
+
+      return true;
+    },
+
+    link: async (viewer, playlistId, entryId, trackId) => {
+      if (!(await owned(viewer, playlistId)) || (await isSmart(playlistId))) {
+        return false;
+      }
+
+      const [entry] = await db
+        .select({ title: playlistEntry.missingTitle, artist: playlistEntry.missingArtist })
+        .from(playlistEntry)
+        .where(and(eq(playlistEntry.id, entryId), eq(playlistEntry.playlistId, playlistId)))
+        .limit(1);
+      const [track] = await db
+        .select({ id: mediaItem.id })
+        .from(mediaItem)
+        .innerJoin(library, eq(library.id, mediaItem.libraryId))
+        .innerJoin(musicTrack, eq(musicTrack.mediaItemId, mediaItem.id))
+        .where(and(eq(mediaItem.id, trackId), entryVisible(viewer)))
+        .limit(1);
+
+      if (entry === undefined || track === undefined) {
+        return false;
+      }
+
+      await db
+        .update(playlistEntry)
+        .set({
+          mediaItemId: track.id,
+          missingTitle: null,
+          missingArtist: null,
+          missingAlbum: null,
+          missingReleaseId: null,
+          missingAlbumType: null,
+          missingSeconds: null,
+        })
+        .where(eq(playlistEntry.id, entryId));
+
+      if (entry.title !== null && entry.artist !== null) {
+        const key = songLinkKeyOf({ artist: entry.artist, title: entry.title });
+
+        await upsert(db, songLink, {
+          values: [{ key, mediaItemId: track.id, linkedAt: new Date() }],
+          target: songLink.key,
+          set: { mediaItemId: track.id, linkedAt: new Date() },
+        });
+      }
+
+      await touch(playlistId);
+
+      return true;
+    },
+
+    unlink: async (viewer, playlistId, entryId) => {
+      if (!(await owned(viewer, playlistId)) || (await isSmart(playlistId))) {
+        return false;
+      }
+
+      const [linked] = await db
+        .select({
+          id: mediaItem.id,
+          title: mediaItem.title,
+          artist: musicArtist.name,
+          album: musicAlbum.title,
+        })
+        .from(playlistEntry)
+        .innerJoin(mediaItem, eq(mediaItem.id, playlistEntry.mediaItemId))
+        .innerJoin(musicTrack, eq(musicTrack.mediaItemId, mediaItem.id))
+        .innerJoin(musicAlbum, eq(musicAlbum.id, musicTrack.albumId))
+        .innerJoin(musicArtist, eq(musicArtist.id, musicAlbum.artistId))
+        .where(and(eq(playlistEntry.id, entryId), eq(playlistEntry.playlistId, playlistId)))
+        .limit(1);
+
+      if (linked === undefined) {
+        return false;
+      }
+
+      await db
+        .update(playlistEntry)
+        .set({
+          mediaItemId: null,
+          missingTitle: linked.title,
+          missingArtist: linked.artist,
+          missingAlbum: linked.album,
+          missingReleaseId: null,
+          missingAlbumType: null,
+          missingSeconds: null,
+        })
+        .where(eq(playlistEntry.id, entryId));
+      await db.delete(songLink).where(eq(songLink.mediaItemId, linked.id));
       await touch(playlistId);
 
       return true;

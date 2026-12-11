@@ -1,3 +1,4 @@
+import { createMemoryHistory } from '@tanstack/react-router';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import userEvent from '@testing-library/user-event';
@@ -54,6 +55,18 @@ afterEach(() => {
 });
 
 describe('AppShell', () => {
+  it('puts back and forward beside Valence’s name where it is given a history, and not where not', () => {
+    const { view } = draw({ history: createMemoryHistory({ initialEntries: ['/'] }) });
+
+    expect(screen.getByRole('button', { name: 'Go back' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Go forward' })).toBeInTheDocument();
+
+    view.unmount();
+    draw();
+
+    expect(screen.queryByRole('button', { name: 'Go back' })).not.toBeInTheDocument();
+  });
+
   it('draws what it was given', () => {
     draw();
 
