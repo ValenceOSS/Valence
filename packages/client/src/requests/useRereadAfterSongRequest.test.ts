@@ -8,7 +8,7 @@ import { useRereadAfterSongRequest } from './useRereadAfterSongRequest';
 import type { ReactNode } from 'react';
 
 describe('useRereadAfterSongRequest', () => {
-  it('reads the requests and the playlists again, so a missing song shows it was asked for', () => {
+  it('reads the requests, playlists, mixes and top songs again, so a missing song shows it was asked for', () => {
     const cache = new QueryClient();
     const invalidate = vi.spyOn(cache, 'invalidateQueries');
     const { result } = renderHook(() => useRereadAfterSongRequest(), {
@@ -22,5 +22,7 @@ describe('useRereadAfterSongRequest', () => {
 
     expect(invalidate).toHaveBeenCalledWith({ queryKey: requestsQueries.key });
     expect(invalidate).toHaveBeenCalledWith({ queryKey: musicQueries.playlistsKey });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: musicQueries.mixesKey });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: musicQueries.topSongsKey });
   });
 });

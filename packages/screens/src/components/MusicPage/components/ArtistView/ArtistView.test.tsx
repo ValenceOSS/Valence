@@ -199,6 +199,37 @@ describe('ArtistView', () => {
     expect(screen.getByText(aTrack(2).title)).toBeInTheDocument();
   });
 
+  it('says a top song they lack that somebody asked for already is requested', async () => {
+    requests = answerMusicRequests({
+      [`/api/music/artists/${ARTIST_ID}`]: {
+        artist: ARTIST,
+        albums: [ALBUM],
+        appearsOn: [],
+        popular: POPULAR,
+      },
+      '/api/music/catalogue/top-songs': {
+        songs: [
+          {
+            title: 'Caramel',
+            album: 'Even In Arcadia',
+            seconds: 300,
+            previewUrl: null,
+            coverUrl: null,
+            track: null,
+            isRequested: true,
+          },
+        ],
+      },
+    });
+    vi.stubGlobal('fetch', requests);
+    renderInAnAddress(<ArtistView artistId={ARTIST_ID} />);
+
+    expect(await screen.findByText('Requested')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Request the album Caramel is on' }),
+    ).not.toBeInTheDocument();
+  });
+
   it('follows them', async () => {
     renderInAnAddress(<ArtistView artistId={ARTIST_ID} />);
 

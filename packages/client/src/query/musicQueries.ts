@@ -378,6 +378,8 @@ const musicQueries = {
   playlists,
   playlistFolders,
   playlistsKey: PLAYLISTS,
+  mixesKey: [...MUSIC, 'mixes'] as const,
+  topSongsKey: [...MUSIC, 'top-songs'] as const,
   recentlyPlayed,
   search,
   tracks,

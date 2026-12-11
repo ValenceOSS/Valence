@@ -67,6 +67,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
     coverUrl: song.coverUrl,
     previewUrl: song.previewUrl ?? null,
     seconds: song.seconds ?? null,
+    isRequested: song.isRequested === true,
     onArtist: () => {
       openByName({ kind: 'artist', artist: song.artist });
     },
@@ -96,7 +97,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
   const albums: MixAlbum[] = [
     ...(mix?.suggested ?? [])
       .reduce((byAlbum, song) => {
-        if (song.album === null) {
+        if (song.album === null || song.isRequested === true) {
           return byAlbum;
         }
 

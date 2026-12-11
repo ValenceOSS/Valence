@@ -21,7 +21,7 @@ import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
 import { firstOfTheMix } from '@ValenceClient/music/firstOfTheMix';
 import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfterSongRequest';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import type { MixedTopSongs } from '@ValenceClient/music/mixTopSongs';
 import type { ATrackListMissingSong } from '@ValenceMobile/components/ATrackList/ATrackList.types';
@@ -62,6 +62,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
   const askAboutAnAlbum = useAskAboutAnAlbum(onPlaylist);
   const colours = useTheColours();
   const cache = useQueryClient();
+  const reread = useRereadAfterSongRequest();
   const read = useQuery(musicQueries.artist(artistId));
   const discography = useQuery(musicQueries.discography(artistId));
   const top = useQuery({
@@ -107,6 +108,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
     artist: artist.name,
     coverUrl: song.coverUrl,
     previewUrl: song.previewUrl,
+    isRequested: song.isRequested === true,
     ...(mayRequestMusic
       ? {
           asksForTheSong: maySongs,
@@ -115,9 +117,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
               { title: song.title, artist: artist.name, album: song.album, releaseId: null },
               maySongs,
               showActionSheet,
-              () => {
-                void cache.invalidateQueries({ queryKey: requestsQueries.key });
-              },
+              reread,
             );
           },
         }

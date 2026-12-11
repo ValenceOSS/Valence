@@ -149,6 +149,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
         coverUrl: song.coverUrl,
         seconds: song.seconds,
         previewUrl: song.previewUrl,
+        isRequested: song.isRequested === true,
         ...(song.album === null
           ? {}
           : {

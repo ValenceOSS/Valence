@@ -51,6 +51,7 @@ const MixSuggestedSongSchema = z.object({
   previewUrl: z.string().nullable().optional(),
   seconds: z.number().nonnegative().nullable().optional(),
   before: z.number().int().nonnegative(),
+  isRequested: z.boolean().optional(),
 });
 
 const MusicMixSchema = MusicMixSummarySchema.extend({

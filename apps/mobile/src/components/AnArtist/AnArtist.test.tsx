@@ -49,6 +49,41 @@ describe('AnArtist', () => {
     expect(onAlbum).toHaveBeenCalledWith(anAlbum().id);
   });
 
+  it('says a top song they lack that somebody asked for already is requested', async () => {
+    jest.mocked(fetchArtist).mockResolvedValue({
+      artist: anArtist(),
+      albums: [],
+      appearsOn: [],
+      popular: [aTrack(1)],
+    });
+    jest.mocked(fetchArtistTopSongs).mockResolvedValueOnce({
+      songs: [
+        {
+          title: 'Caramel',
+          album: 'Even In Arcadia',
+          seconds: 300,
+          previewUrl: null,
+          coverUrl: null,
+          track: null,
+          isRequested: true,
+        },
+      ],
+    });
+
+    const drawn = await render(
+      <AnArtist
+        artistId={anArtist().id}
+        onAlbum={jest.fn()}
+        onArtist={jest.fn()}
+        onBack={jest.fn()}
+      />,
+      { wrapper: CacheScope },
+    );
+
+    expect(await drawn.findByText('Caramel')).toBeTruthy();
+    expect(drawn.getByText('Requested')).toBeTruthy();
+  });
+
   it('mixes in their most played songs on Apple Music, which can be left out', async () => {
     jest.mocked(fetchArtist).mockResolvedValue({
       artist: anArtist(),

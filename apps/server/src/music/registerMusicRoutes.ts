@@ -74,6 +74,7 @@ import { createDirectTickets } from '@ValenceServer/linking/content/createDirect
 import type { AudioQuality } from '@ValenceContracts/schemas/Music';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import { markRequestedSongs } from '@ValenceServer/playlists/markRequestedSongs';
+import { requestedSongsOf } from '@ValenceServer/playlists/requestedSongsOf';
 
 type MusicRouteOptions = {
   viewerOf: (headers: Headers) => Promise<Viewer | null>;
@@ -594,6 +595,9 @@ const registerMusicRoutes = (
     }
 
     const { trackIds, suggested = [], coverUrls = [], faces, ...rest } = mix;
+    const isRequested = requestedSongsOf(
+      suggested.length > 0 && everyRequest !== undefined ? await everyRequest() : [],
+    );
 
     return context.json(
       {
@@ -604,6 +608,7 @@ const registerMusicRoutes = (
           ...song,
           previewUrl: namedPreviewUrl(song),
           seconds: lengthKnownOf(song),
+          ...(isRequested(song.artist, song.title) ? { isRequested: true } : {}),
         })),
         trackCount: trackIds.length + suggested.length,
         tracks: await music.library.listTracks(viewer, trackIds),
@@ -743,7 +748,24 @@ const registerMusicRoutes = (
       return context.body(null, 429, { 'retry-after': '60' });
     }
 
-    return context.json(await music.topSongs(viewer, artist.trim()), 200);
+    const top = await music.topSongs(viewer, artist.trim());
+    const isRequested = requestedSongsOf(
+      top.songs.some((song) => song.track === null) && everyRequest !== undefined
+        ? await everyRequest()
+        : [],
+    );
+
+    return context.json(
+      {
+        ...top,
+        songs: top.songs.map((song) =>
+          song.track === null && isRequested(artist.trim(), song.title)
+            ? { ...song, isRequested: true }
+            : song,
+        ),
+      },
+      200,
+    );
   });
 
   app.get('/api/music/catalogue/deezer-previews/:trackId', async (context) => {
