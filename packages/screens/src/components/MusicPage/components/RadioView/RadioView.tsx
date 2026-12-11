@@ -32,6 +32,14 @@ const TAGS_OFFERED = 40;
 const MINE = 'mine';
 
 /**
+ * A station directory's genre tag as it is shown: the directory writes every tag in lower case, so
+ * its first letter is raised to sit beside the rest of the page.
+ *
+ * @param tag - The tag, such as "indie rock".
+ * @returns How it is shown, such as "Indie rock".
+ */
+const genreLabel = (tag: string): string => tag.charAt(0).toLocaleUpperCase() + tag.slice(1);
+/**
  * Live radio: the stations this profile keeps — favourites and those played lately — stations of
  * the genres it listens to, and the most listened to and rising stations everywhere, from the open
  * directory Radio Browser. A search, or a genre or another country chosen, shows every station that
@@ -74,23 +82,26 @@ const RadioView = () => {
     enabled: !isSearching,
   });
   const theirGenres = useMemo(() => {
-    const counted = new Map<string, number>();
+    const counted = new Map<string, { name: string; times: number }>();
 
     for (const album of played.data ?? []) {
       for (const genre of album.genres) {
-        const named = genre.toLowerCase();
+        const tag = genre.toLowerCase();
 
-        counted.set(named, (counted.get(named) ?? 0) + 1);
+        counted.set(tag, {
+          name: counted.get(tag)?.name ?? genre,
+          times: (counted.get(tag)?.times ?? 0) + 1,
+        });
       }
     }
 
     return [...counted]
-      .sort((one, other) => other[1] - one[1])
+      .sort((one, other) => other[1].times - one[1].times)
       .slice(0, GENRES_FOR_THEM)
-      .map(([genre]) => genre);
+      .map(([tag, { name }]) => ({ tag, name }));
   }, [played.data]);
   const forThem = useQuery({
-    ...radioQueries.search({ tag: theirGenres[0] ?? '', ...inCountry }),
+    ...radioQueries.search({ tag: theirGenres[0]?.tag ?? '', ...inCountry }),
     enabled: !isSearching && theirGenres.length > 0,
   });
   const tags = browse.data?.tags.slice(0, TAGS_OFFERED) ?? [];
@@ -128,7 +139,7 @@ const RadioView = () => {
               trigger={
                 <>
                   <Icon of={TagIcon} size={16} />
-                  {tag === EVERY ? say('screens.bookLibrary.everyGenre') : tag}
+                  {tag === EVERY ? say('screens.bookLibrary.everyGenre') : genreLabel(tag)}
                 </>
               }
               groups={[
@@ -136,7 +147,7 @@ const RadioView = () => {
                   name: say('common.genre'),
                   options: [
                     { id: EVERY, label: say('screens.bookLibrary.everyGenre') },
-                    ...tags.map((one) => ({ id: one, label: one })),
+                    ...tags.map((one) => ({ id: one, label: genreLabel(one) })),
                   ],
                   selectedId: tag,
                   onSelect: setTag,
@@ -235,7 +246,7 @@ const RadioView = () => {
           />
           {theirGenres[0] === undefined ? null : (
             <StationShelf
-              heading={say('screens.radio.stationsForGenre', { genre: theirGenres[0] })}
+              heading={say('screens.radio.stationsForGenre', { genre: theirGenres[0].name })}
               stations={forThem.data ?? []}
             />
           )}

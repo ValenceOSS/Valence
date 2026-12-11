@@ -32,35 +32,38 @@ afterEach(() => {
 });
 
 describe('RadioView', () => {
-  it('lays out a profile’s stations, ones for the genres it plays, and the directory’s', async () => {
-    vi.stubGlobal(
-      'fetch',
-      answerMusicRequests({
-        '/api/radio/mine': {
-          favourites: [aRadioStation({ key: 'f', name: 'Fave FM', isFavourite: true })],
-          recent: [],
-          own: [aRadioStation({ key: 'o', name: 'Own FM', isOwn: true })],
-        },
-        '/api/radio/browse': {
-          tags: ['jazz'],
-          countries: [{ code: 'GB', name: 'United Kingdom' }],
-        },
-        '/api/music/albums': { albums: [ALBUM] },
-        '/api/radio/stations': { stations: [aRadioStation({ key: 'p', name: 'Popular FM' })] },
-      }),
-    );
+  it('lays out a profile’s stations, ones for the genre it plays most named as its library names it, and the directory’s', async () => {
+    const requests = answerMusicRequests({
+      '/api/radio/mine': {
+        favourites: [aRadioStation({ key: 'f', name: 'Fave FM', isFavourite: true })],
+        recent: [],
+        own: [aRadioStation({ key: 'o', name: 'Own FM', isOwn: true })],
+      },
+      '/api/radio/browse': {
+        tags: ['jazz'],
+        countries: [{ code: 'GB', name: 'United Kingdom' }],
+      },
+      '/api/music/albums': { albums: [ALBUM] },
+      '/api/radio/stations': { stations: [aRadioStation({ key: 'p', name: 'Popular FM' })] },
+    });
 
+    vi.stubGlobal('fetch', requests);
     renderInAnAddress(<RadioView />);
 
     expect(
       await screen.findByRole('region', { name: 'Your favourite stations' }),
     ).toBeInTheDocument();
     expect(
-      await screen.findByRole('region', { name: 'jazz stations for you' }),
+      await screen.findByRole('region', { name: 'Jazz stations for you' }),
     ).toBeInTheDocument();
     expect(await screen.findByRole('region', { name: 'Most listened to' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Rising' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Stations you added' })).toBeInTheDocument();
+    expect(
+      requests.mock.calls.some(
+        ([asked]) => typeof asked === 'string' && asked.includes('tag=jazz'),
+      ),
+    ).toBe(true);
   });
 
   it('starts in the profile’s country, and can keep the one chosen as its own', async () => {

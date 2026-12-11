@@ -42035,7 +42035,7 @@
   {
     "handler": "screens.radio.stationsForGenre",
     "text": "{genre} stations for you",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: a row of stations of the genre somebody listens to most. {genre} is the genre, lower case as stations tag it."
+    "context": "On the Radio page of the Audio section, of live internet radio stations: a row of stations of the genre somebody listens to most. {genre} is the genre, written as the library writes it, such as Indie Rock."
   },
   {
     "handler": "screens.radio.stationsFound",
