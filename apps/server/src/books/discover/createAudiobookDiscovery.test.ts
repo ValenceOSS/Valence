@@ -207,4 +207,93 @@ describe('createAudiobookDiscovery', () => {
 
     expect(popular?.books.map((book) => book.title)).toEqual(fantasy.map((book) => book.title));
   });
+
+  it('shows only books by the exact author on a More from shelf', async () => {
+    const byAuthor = () =>
+      Promise.resolve([
+        anAudible('A1', 'Exact', { authors: ['Brandon Sanderson'] }),
+        anAudible('A2', 'Similar', { authors: ['Brandon Sandersonn'] }),
+        anAudible('A3', 'Another', { authors: ['Brandon Sandersen'] }),
+      ]);
+    const found = await discover({ byAuthor });
+    const shelf = found.shelves.find(
+      (one) => one.kind === 'author' && one.about === 'Brandon Sanderson',
+    );
+
+    expect(shelf?.books.map((book) => book.title)).toEqual(['Exact']);
+  });
+
+  it('keeps the exact author when a similar name deduplicates it first', async () => {
+    const byAuthor = () =>
+      Promise.resolve([
+        anAudible('W0', 'Warbreaker', { authors: ['Branden Sanderson'] }),
+        anAudible('W1', 'Warbreaker', { authors: ['Brandon Sanderson'] }),
+      ]);
+    const found = await discover({ byAuthor });
+    const shelf = found.shelves.find(
+      (one) => one.kind === 'author' && one.about === 'Brandon Sanderson',
+    );
+
+    expect(shelf?.books.map((book) => book.key)).toEqual(['W1']);
+  });
+
+  it('does not fill a followed author shelf with a similarly named writer', async () => {
+    const found = await discover({
+      preferences: {
+        follows: [{ kind: 'author', key: 'Robin Hobb', name: 'Robin Hobb' }],
+        hidden: [],
+      },
+      byAuthor: () => Promise.resolve([]),
+      openLibraryByAuthor: () =>
+        Promise.resolve([
+          {
+            openLibraryId: 5,
+            title: 'Assassin’s Apprentice',
+            author: 'Robin Hobb',
+            year: 1995,
+            coverUrl: null,
+          },
+          {
+            openLibraryId: 6,
+            title: 'Another Apprentice',
+            author: 'Robin Hobbs',
+            year: 1996,
+            coverUrl: null,
+          },
+        ]),
+    });
+    const shelf = found.shelves.find((one) => one.kind === 'author' && one.about === 'Robin Hobb');
+
+    expect(shelf?.books.map((book) => book.key)).toEqual(['ol:5']);
+  });
+
+  it('leaves a hidden book out of a followed author shelf filled from Open Library', async () => {
+    const found = await discover({
+      preferences: {
+        follows: [{ kind: 'author', key: 'Robin Hobb', name: 'Robin Hobb' }],
+        hidden: [{ kind: 'book', key: 'ol:5', name: 'Assassin’s Apprentice' }],
+      },
+      byAuthor: () => Promise.resolve([]),
+      openLibraryByAuthor: () =>
+        Promise.resolve([
+          {
+            openLibraryId: 5,
+            title: 'Assassin’s Apprentice',
+            author: 'Robin Hobb',
+            year: 1995,
+            coverUrl: null,
+          },
+          {
+            openLibraryId: 7,
+            title: 'Royal Assassin',
+            author: 'Robin Hobb',
+            year: 1996,
+            coverUrl: null,
+          },
+        ]),
+    });
+    const shelf = found.shelves.find((one) => one.kind === 'author' && one.about === 'Robin Hobb');
+
+    expect(shelf?.books.map((book) => book.key)).toEqual(['ol:7']);
+  });
 });
