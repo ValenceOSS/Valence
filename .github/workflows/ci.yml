@@ -488,11 +488,13 @@ jobs:
   # whenever a job here is added, renamed or split. A job the changes did not call for is skipped,
   # and counts as passing; one that failed or was cancelled does not.
   #
-  # A run a pull request started counts for it as it is. One somebody asked for by hand also posts
-  # its verdict as a commit status of the same name: a pull request counts only the check runs of
-  # workflows its own events started, so the check run of a run asked for sits on the commit without
-  # the pull request seeing it, and main would wait for it for ever. A commit status counts however
-  # the run began. A pull request's run posts none, since one from a fork has no right to.
+  # The verdict is also posted as a commit status of the same name, on the pull request's last commit
+  # where a pull request started the run. A pull request counts only the check runs of workflows its
+  # own events started, so the check run of a run somebody asked for sits on the commit without the
+  # pull request seeing it, and main would wait for it for ever; a commit status counts however the
+  # run began. A pull request's run posts it too, so a later pass replaces an earlier failure asked
+  # for by hand, which main would otherwise still read. A fork's run has no right to post one, and
+  # its check run is what counts.
   passed:
     name: Full checks
     needs:
@@ -506,8 +508,8 @@ jobs:
           RESULTS: ${{ toJSON(needs.*.result) }}
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
-          SHA: ${{ github.sha }}
-          EVENT: ${{ github.event_name }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          IS_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if echo "$RESULTS" | jq -e 'all(. == "success" or . == "skipped")'; then
@@ -518,7 +520,7 @@ jobs:
             verdict=failed
           fi
 
-          if [ "$EVENT" != 'pull_request' ]; then
+          if [ "$IS_FORK" != 'true' ]; then
             gh api --method POST "repos/$REPOSITORY/statuses/$SHA" \
               -f state="$state" \
               -f context='Full checks' \
