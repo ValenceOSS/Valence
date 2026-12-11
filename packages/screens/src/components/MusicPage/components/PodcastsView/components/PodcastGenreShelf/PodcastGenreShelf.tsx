@@ -1,9 +1,7 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
 import { podcastQueries } from '@ValenceClient/query/podcastQueries';
 import { PodcastShowShelf } from '@ValenceScreens/components/PodcastShowShelf/PodcastShowShelf';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { say } from '@ValenceI18n/say';
+import { SeeAllButton } from '@ValenceScreens/components/SeeAllButton/SeeAllButton';
 import type { PodcastGenreShelfProps } from './PodcastGenreShelf.types';
 
 /**
@@ -15,27 +13,13 @@ import type { PodcastGenreShelfProps } from './PodcastGenreShelf.types';
  * @param label - The category's name.
  */
 const PodcastGenreShelf = ({ genre, label }: PodcastGenreShelfProps) => {
-  const { open } = useMusicNavigation();
   const top = useInfiniteQuery(podcastQueries.top(genre));
 
   return (
     <PodcastShowShelf
       heading={label}
       shows={top.data?.pages[0]?.shows ?? []}
-      action={
-        <Button
-          variant="subtle"
-          size="none"
-          label={say('screens.musicPage.musicHome.seeAllWhat', { what: label })}
-          hasTooltip={false}
-          className="text-sm"
-          onClick={() => {
-            open({ kind: 'podcasts', genre });
-          }}
-        >
-          {say('common.seeAll')}
-        </Button>
-      }
+      action={<SeeAllButton what={label} view={{ kind: 'podcasts', chart: genre }} />}
     />
   );
 };

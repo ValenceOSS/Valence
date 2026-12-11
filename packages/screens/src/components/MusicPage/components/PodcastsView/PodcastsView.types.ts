@@ -1,7 +1,7 @@
 import type { PodcastGenre } from '@ValenceContracts/schemas/PodcastGenre';
 
 type PodcastsViewProps = {
-  genre?: PodcastGenre | null;
+  chart?: PodcastGenre | 'top' | null;
 };
 
 export type { PodcastsViewProps };

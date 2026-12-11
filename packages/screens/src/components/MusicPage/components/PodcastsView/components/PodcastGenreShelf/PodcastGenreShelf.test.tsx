@@ -43,7 +43,7 @@ describe('PodcastGenreShelf', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'See all Comedy' }));
 
-    expect(opened).toHaveBeenCalledWith({ kind: 'podcasts', genre: '1303' });
+    expect(opened).toHaveBeenCalledWith({ kind: 'podcasts', chart: '1303' });
   });
 
   it('draws nothing where the category has no podcasts', async () => {

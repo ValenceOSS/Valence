@@ -42,6 +42,36 @@ describe('PodcastsView', () => {
     ).toBeInTheDocument();
   });
 
+  it('offers the whole of the top podcasts beside their row', async () => {
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/podcasts/mine': { shows: [], continuing: [], newest: [] },
+        '/api/podcasts/top': { shows: [aShow('top', 'Top Show')], hasMore: false },
+      }),
+    );
+
+    renderInAnAddress(<PodcastsView />);
+
+    expect(await screen.findByRole('button', { name: 'See all Top podcasts' })).toBeInTheDocument();
+  });
+
+  it('shows the whole of the top podcasts without the rows', async () => {
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/podcasts/mine': { shows: [aShow('mine', 'My Show')], continuing: [], newest: [] },
+        '/api/podcasts/top': { shows: [aShow('top', 'Top Show')], hasMore: false },
+      }),
+    );
+
+    renderInAnAddress(<PodcastsView chart="top" />);
+
+    expect(await screen.findByRole('region', { name: 'Top podcasts' })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Your podcasts' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'See all Top podcasts' })).not.toBeInTheDocument();
+  });
+
   it('follows the top podcasts with a row for each category, the most listened to first', async () => {
     const requests = answerMusicRequests({
       '/api/podcasts/mine': { shows: [], continuing: [], newest: [] },
@@ -67,7 +97,7 @@ describe('PodcastsView', () => {
 
     vi.stubGlobal('fetch', requests);
 
-    renderInAnAddress(<PodcastsView genre="1303" />);
+    renderInAnAddress(<PodcastsView chart="1303" />);
 
     expect(await screen.findByRole('region', { name: 'Comedy' })).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'Your podcasts' })).not.toBeInTheDocument();

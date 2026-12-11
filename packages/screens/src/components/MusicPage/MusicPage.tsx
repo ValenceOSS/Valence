@@ -98,7 +98,7 @@ const MusicViewShown = ({ view }: { view: MusicView }) => {
   }
 
   if (view.kind === 'podcasts') {
-    return <PodcastsView key={view.genre ?? ''} genre={view.genre ?? null} />;
+    return <PodcastsView key={view.chart ?? ''} chart={view.chart ?? null} />;
   }
 
   if (view.kind === 'podcast') {

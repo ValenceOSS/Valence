@@ -10,7 +10,7 @@ type MusicView =
   | { kind: 'songs' }
   | { kind: 'audiobooks' }
   | { kind: 'radio' }
-  | { kind: 'podcasts'; genre?: PodcastGenre }
+  | { kind: 'podcasts'; chart?: PodcastGenre | 'top' }
   | { kind: 'podcast'; id: string }
   | { kind: 'chart'; chart: 'album' | 'artist' }
   | { kind: 'mix'; id: string; isRequestingMissing?: boolean }
@@ -27,11 +27,13 @@ const HOME: MusicView = { kind: 'home' };
 
 const REQUESTING = ':request';
 
+const TOP = 'top';
+
 /**
  * Reads which part of the music section an address is showing.
  *
  * One value in the address carries it — "album:…", "artist:…", "mix:…", "editors:…", "folder:…",
- * "search:…", "podcasts:…" for one category of podcast — so every page of the
+ * "search:…", "podcasts:…" for the whole chart of podcasts or of one category — so every page of the
  * section can be linked to, bookmarked and gone back to, without the router needing a path for
  * each of them. A playlist's ends ":request" where its missing songs are being requested, which is
  * where the notice that their albums were found leads.
@@ -49,8 +51,8 @@ const readMusicView = (listen: string | null): MusicView => {
   const rest = split === -1 ? '' : listen.slice(split + 1);
   const genre = PodcastGenreSchema.safeParse(rest);
 
-  if (kind === 'podcasts' && genre.success) {
-    return { kind, genre: genre.data };
+  if (kind === 'podcasts' && (genre.success || rest === TOP)) {
+    return { kind, chart: genre.success ? genre.data : TOP };
   }
 
   if (
@@ -107,8 +109,8 @@ const writeMusicView = (view: MusicView): string | null => {
     return null;
   }
 
-  if (view.kind === 'podcasts' && view.genre !== undefined) {
-    return `podcasts:${view.genre}`;
+  if (view.kind === 'podcasts' && view.chart !== undefined) {
+    return `podcasts:${view.chart}`;
   }
 
   if (

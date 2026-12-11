@@ -15,6 +15,7 @@ import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { PODCAST_GENRES } from '@ValenceScreens/podcasts/PODCAST_GENRES';
 import { useLoadsMoreNearTheEnd } from '@ValenceScreens/scrolling/useLoadsMoreNearTheEnd';
+import { SeeAllButton } from '@ValenceScreens/components/SeeAllButton/SeeAllButton';
 import { PodcastGenreShelf } from './components/PodcastGenreShelf/PodcastGenreShelf';
 import { say } from '@ValenceI18n/say';
 import type { PodcastsViewProps } from './PodcastsView.types';
@@ -26,13 +27,15 @@ const SHELVES_AT_ONCE = 4;
 /**
  * Podcasts: the episodes somebody is partway through, the newest from the shows they follow, those
  * shows, the shows listened to most in this server's country from Apple's charts, and then a row
- * for each category, more of them as the page is scrolled. A category chosen, from its row or the
- * menu, shows the whole of its chart instead, as a grid that loads more as it is scrolled; a search
- * shows every show that matches.
+ * for each category, more of them as the page is scrolled. Each row opens the whole of its chart,
+ * as does a category chosen from the menu: a grid that loads more as it is scrolled. A search shows
+ * every show that matches.
  *
- * @param genre - The category whose chart is shown, or null for every category.
+ * @param chart - The chart shown whole — of every category, or of one — or null for the rows.
  */
-const PodcastsView = ({ genre = null }: PodcastsViewProps) => {
+const PodcastsView = ({ chart = null }: PodcastsViewProps) => {
+  const genre = chart === 'top' ? null : chart;
+  const isRows = chart === null;
   const [query, setQuery] = useState('');
   const [shelves, setShelves] = useState(SHELVES_AT_ONCE);
   const { open } = useMusicNavigation();
@@ -40,7 +43,7 @@ const PodcastsView = ({ genre = null }: PodcastsViewProps) => {
   const mine = useQuery(podcastQueries.mine());
   const top = useInfiniteQuery({ ...podcastQueries.top(genre), enabled: !isSearching });
   const endOfTop = useLoadsMoreNearTheEnd(
-    genre !== null && top.hasNextPage,
+    !isRows && top.hasNextPage,
     top.isFetchingNextPage,
     () => {
       void top.fetchNextPage();
@@ -55,10 +58,9 @@ const PodcastsView = ({ genre = null }: PodcastsViewProps) => {
     },
   );
   const found = useQuery(podcastQueries.search(query.trim()));
-  const topShows =
-    genre === null
-      ? (top.data?.pages[0]?.shows ?? [])
-      : (top.data?.pages ?? []).flatMap((page) => page.shows);
+  const topShows = isRows
+    ? (top.data?.pages[0]?.shows ?? [])
+    : (top.data?.pages ?? []).flatMap((page) => page.shows);
   const genres = [...PODCAST_GENRES].sort((one, other) => one.label.localeCompare(other.label));
   const chosen = PODCAST_GENRES.find((one) => one.id === genre);
 
@@ -106,7 +108,7 @@ const PodcastsView = ({ genre = null }: PodcastsViewProps) => {
                     setQuery('');
                     open(
                       picked.success
-                        ? { kind: 'podcasts', genre: picked.data }
+                        ? { kind: 'podcasts', chart: picked.data }
                         : { kind: 'podcasts' },
                     );
                   },
@@ -127,11 +129,11 @@ const PodcastsView = ({ genre = null }: PodcastsViewProps) => {
             shows={found.data ?? []}
           />
         )
-      ) : top.isPending && (genre !== null || mine.isPending) ? (
+      ) : top.isPending && (!isRows || mine.isPending) ? (
         <Spinner isPageCentered label={say('screens.podcasts.readingThePodcasts')} />
       ) : (
         <>
-          {genre === null ? (
+          {isRows ? (
             <>
               <PodcastEpisodeShelf
                 heading={say('common.continueListening')}
@@ -160,11 +162,21 @@ const PodcastsView = ({ genre = null }: PodcastsViewProps) => {
           ) : (
             <PodcastShowShelf
               heading={chosen?.label ?? say('common.topPodcasts')}
-              layout={genre === null ? 'rail' : 'grid'}
+              layout={isRows ? 'rail' : 'grid'}
               shows={topShows}
+              {...(isRows
+                ? {
+                    action: (
+                      <SeeAllButton
+                        what={say('common.topPodcasts')}
+                        view={{ kind: 'podcasts', chart: 'top' }}
+                      />
+                    ),
+                  }
+                : {})}
             />
           )}
-          {genre === null ? (
+          {isRows ? (
             <>
               {PODCAST_GENRES.slice(0, shelves).map((one) => (
                 <PodcastGenreShelf key={one.id} genre={one.id} label={one.label} />

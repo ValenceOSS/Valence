@@ -30,13 +30,12 @@ import { Skeleton } from '@ValenceUI/Skeleton';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { MixShelf } from '@ValenceScreens/components/MixShelf/MixShelf';
+import { SeeAllButton } from '@ValenceScreens/components/SeeAllButton/SeeAllButton';
 import { PlaylistShelf } from '@ValenceScreens/components/PlaylistShelf/PlaylistShelf';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { MusicFeature } from './components/MusicFeature/MusicFeature';
 import { heroSlidesOf } from './heroSlidesOf';
-import type { MusicView } from '@ValenceClient/music/musicView';
 import { say } from '@ValenceI18n/say';
 
 const RECENT = 18;
@@ -66,7 +65,6 @@ const EYEBROWS: Record<MusicHero, () => string> = {
  * it holds, and whether it comes from the library or reaches beyond it.
  */
 const MusicHome = () => {
-  const { open } = useMusicNavigation();
   const { go } = usePlace();
   const albums = useQuery(musicQueries.albums('recent'));
   const played = useQuery(musicQueries.albums('played'));
@@ -128,21 +126,6 @@ const MusicHome = () => {
     ...musicQueries.album(heroAlbumId ?? ''),
     enabled: heroAlbumId !== null,
   });
-
-  const seeAll = (view: MusicView, what: string) => (
-    <Button
-      variant="subtle"
-      size="none"
-      label={say('screens.musicPage.musicHome.seeAllWhat', { what })}
-      hasTooltip={false}
-      className="text-sm"
-      onClick={() => {
-        open(view);
-      }}
-    >
-      {say('common.seeAll')}
-    </Button>
-  );
 
   if (albums.isPending) {
     return (
@@ -276,7 +259,7 @@ const MusicHome = () => {
       <StationShelf
         heading={say('screens.radio.yourFavourites')}
         stations={myRadio.data?.favourites ?? []}
-        action={seeAll({ kind: 'radio' }, say('screens.mixArtwork.station'))}
+        action={<SeeAllButton what={say('screens.mixArtwork.station')} view={{ kind: 'radio' }} />}
       />
     ),
     recentStations: (
@@ -289,7 +272,7 @@ const MusicHome = () => {
       <StationShelf
         heading={say('screens.radio.popularStations')}
         stations={popularStations.data ?? []}
-        action={seeAll({ kind: 'radio' }, say('screens.mixArtwork.station'))}
+        action={<SeeAllButton what={say('screens.mixArtwork.station')} view={{ kind: 'radio' }} />}
       />
     ),
     editorsPlaylists: <EditorsShelves />,
@@ -297,7 +280,7 @@ const MusicHome = () => {
       <PlaylistShelf
         heading={say('common.yourPlaylists')}
         playlists={mine}
-        action={seeAll({ kind: 'playlists' }, 'playlists')}
+        action={<SeeAllButton what={'playlists'} view={{ kind: 'playlists' }} />}
       />
     ),
   };
