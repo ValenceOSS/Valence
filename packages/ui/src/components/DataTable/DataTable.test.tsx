@@ -675,4 +675,12 @@ describe('DataTable', () => {
 
     expect(container.querySelector('.max-h-\\[12\\.5rem\\]')).not.toBeNull();
   });
+
+  it('stands as tall as every row when asked to be whole, capping nothing', () => {
+    const { container } = render(
+      <DataTable label="Libraries" columns={COLUMNS} rows={ROWS} height="whole" />,
+    );
+
+    expect(container.querySelector('[class*="max-h-"]')).toBeNull();
+  });
 });

@@ -172,7 +172,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
           </SettingList>
 
           <DataTable
-            height="compact"
+            height="whole"
             label={say('common.sections')}
             columns={columnsFor(true)}
             rows={shown.map((id) => ({ id }))}
@@ -183,7 +183,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
 
           {hidden.length === 0 ? null : (
             <DataTable
-              height="compact"
+              height="whole"
               label={say('common.hidden')}
               columns={columnsFor(false)}
               rows={hidden.map((id) => ({ id }))}
