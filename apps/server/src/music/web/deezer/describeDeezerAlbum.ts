@@ -10,6 +10,13 @@ const MOST_BARCODES = 3;
 
 const AlbumSchema = z.object({ id: z.number().int().positive(), title: z.string().catch('') });
 
+const FactsSchema = z.object({
+  label: z.string().nullable().catch(null),
+  genres: z
+    .object({ data: z.array(z.object({ name: z.string().catch('') })).catch([]) })
+    .catch({ data: [] }),
+});
+
 const SearchedSchema = z.object({
   data: z
     .array(
@@ -37,18 +44,19 @@ const TracksSchema = z.object({
     .catch([]),
 });
 
-type DeezerAlbumDetail = { tracks: CatalogueTrack[] };
+type DeezerAlbumDetail = { tracks: CatalogueTrack[]; genres: string[]; label: string | null };
 
 /**
  * The songs on an album as Deezer lists them, in order, disc by disc, each with how long it runs and
- * where its short preview plays from through this server, where Deezer has one. The album is found
+ * where its short preview plays from through this server, where Deezer has one, and the album's
+ * genres and the label it came out on. The album is found
  * by searching its title and artist, taking only one by the same artist or the artist credited
  * first, so a cover or a tribute by somebody else is never taken, and by its editions' barcodes
  * where that finds nothing, read only then, taking only one called what was asked for.
  *
  * @param web - The way out to the web.
  * @param album - What the album is called, who it is by, and how to read its editions' barcodes.
- * @returns Its songs, or nothing where Deezer does not have it.
+ * @returns Its songs, genres and label, or nothing where Deezer does not have it.
  */
 const describeDeezerAlbum = async (
   web: MusicWeb,
@@ -87,14 +95,22 @@ const describeDeezerAlbum = async (
     return null;
   }
 
-  const listed = TracksSchema.safeParse(
-    await web.json(`https://api.deezer.com/album/${albumId.toString()}/tracks?limit=200`),
-  );
+  const [listedAnswer, factsAnswer] = await Promise.all([
+    web.json(`https://api.deezer.com/album/${albumId.toString()}/tracks?limit=200`),
+    web.json(`https://api.deezer.com/album/${albumId.toString()}`),
+  ]);
+  const listed = TracksSchema.safeParse(listedAnswer);
+  const facts = FactsSchema.safeParse(factsAnswer);
   const tracks = listed.success ? listed.data.data : [];
+  const label = facts.success ? (facts.data.label?.trim() ?? '') : '';
 
   return tracks.length === 0
     ? null
     : {
+        genres: facts.success
+          ? facts.data.genres.data.map((genre) => genre.name).filter((name) => name !== '')
+          : [],
+        label: label === '' ? null : label,
         tracks: tracks
           .map((one, at) => ({
             disc: one.disk_number,

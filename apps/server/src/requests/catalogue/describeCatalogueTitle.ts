@@ -81,8 +81,8 @@ const musicBrainzIdOf = async (
  * request for it is made by — or an artist with their albums and an album with its artist from
  * MusicBrainz. A title from Deezer's charts is found in MusicBrainz
  * first, so it can be asked for by the id a request needs. An album's songs, with their previews,
- * come from Deezer, or from MusicBrainz with previews found by name where Deezer does not have it,
- * and its notes and genre from Apple Music. One whose Deezer or Apple details are still being read
+ * genres and label come from Deezer, or its songs from MusicBrainz with previews found by name
+ * where Deezer does not have it, and its notes from Apple Music. One whose Deezer or Apple details are still being read
  * is answered without them, and says so, so its page need not wait on either.
  *
  * @param sources - Where each kind is described.
@@ -215,9 +215,9 @@ const describeCatalogueTitle = async (
         backdropUrl: null,
         logoUrl: null,
         genres:
-          apple?.genre === null || apple?.genre === undefined
-            ? (facts?.genres ?? [])
-            : [apple.genre],
+          deezer !== null && deezer !== undefined && deezer.genres.length > 0
+            ? deezer.genres
+            : (facts?.genres ?? []),
         runtimeMinutes: null,
         cast: [],
         albums:
@@ -251,7 +251,7 @@ const describeCatalogueTitle = async (
                         }),
                 }))
               : [],
-        label: facts?.label ?? apple?.label ?? null,
+        label: facts?.label ?? deezer?.label ?? null,
         albumFacts: facts,
         trailerKey: null,
         isStillReading: apple === undefined || deezer === undefined,

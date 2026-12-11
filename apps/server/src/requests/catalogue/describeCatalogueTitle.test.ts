@@ -49,12 +49,12 @@ const sources = () => {
     describeAppleAlbum: vi.fn<DescriptionSources['describeAppleAlbum']>(() =>
       Promise.resolve({
         notes: 'A rock opera about isolation.',
-        genre: 'Rock',
-        label: 'Columbia Records',
       }),
     ),
     describeDeezerAlbum: vi.fn<DescriptionSources['describeDeezerAlbum']>(() =>
       Promise.resolve({
+        genres: ['Rock'],
+        label: 'Columbia Records',
         tracks: [
           {
             disc: 1,
@@ -261,7 +261,7 @@ describe('describeCatalogueTitle', () => {
     };
     const asked = { ...sources(), readAlbumFacts: vi.fn(() => Promise.resolve(facts)) };
 
-    asked.describeAppleAlbum.mockResolvedValue(null);
+    asked.describeDeezerAlbum.mockResolvedValue(null);
 
     expect(await describeCatalogueTitle(asked, 'album', ALBUM.id)).toMatchObject({
       genres: ['alternative rock'],
@@ -297,7 +297,7 @@ describe('describeCatalogueTitle', () => {
     ).not.toBeNull();
   });
 
-  it('takes the label from MusicBrainz ahead of Apple Music', async () => {
+  it('takes the label from MusicBrainz ahead of Deezer', async () => {
     const asked = {
       ...sources(),
       readAlbumFacts: vi.fn(() =>

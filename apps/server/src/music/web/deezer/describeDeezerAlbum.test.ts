@@ -30,6 +30,12 @@ describe('describeDeezerAlbum', () => {
     const web = aWebThatAnswers({
       'album/upc:634904064761': { id: 8085134, title: 'Jungle' },
       ...TRACKS,
+      'album/8085134': {
+        id: 8085134,
+        title: 'Jungle',
+        label: 'XL Recordings',
+        genres: { data: [{ name: 'Electro' }] },
+      },
     });
 
     expect(
@@ -39,6 +45,8 @@ describe('describeDeezerAlbum', () => {
         barcodes: () => Promise.resolve(['634904064761']),
       }),
     ).toEqual({
+      genres: ['Electro'],
+      label: 'XL Recordings',
       tracks: [
         { disc: 1, number: 1, title: 'The Heat', seconds: 196, previewUrl: null },
         {
@@ -50,7 +58,7 @@ describe('describeDeezerAlbum', () => {
         },
       ],
     });
-    expect(web.json).toHaveBeenCalledTimes(3);
+    expect(web.json).toHaveBeenCalledTimes(4);
   });
 
   it('searches by title and artist first, taking only the artist’s own, without reading barcodes', async () => {

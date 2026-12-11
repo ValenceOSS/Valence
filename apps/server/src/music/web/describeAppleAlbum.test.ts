@@ -26,27 +26,25 @@ const PAGE = `<script id="serialized-server-data">${JSON.stringify({
 })}</script>`;
 
 describe('describeAppleAlbum', () => {
-  it('says what Apple Music knows of an album: its notes, genre and label', async () => {
+  it('says what Apple Music’s editors wrote about an album', async () => {
     const web = aWebThatAnswers(ALBUM, { 'music.apple.com/us/album/short-n-sweet': PAGE });
 
     expect(
       await describeAppleAlbum(web, { title: 'Short n’ Sweet', artistName: 'Sabrina Carpenter' }),
     ).toEqual({
       notes: 'Some people kill their nemeses with kindness.',
-      genre: 'Pop',
-      label: 'Island Records, a division of UMG Recordings, Inc.',
     });
     expect(web.text).toHaveBeenCalledWith(
       'https://music.apple.com/us/album/short-n-sweet/1752214909',
     );
   });
 
-  it('keeps the rest where the page has no notes', async () => {
+  it('says there are no notes where the page has none', async () => {
     const web = aWebThatAnswers(ALBUM);
 
     expect(
       await describeAppleAlbum(web, { title: 'Short n’ Sweet', artistName: 'Sabrina Carpenter' }),
-    ).toMatchObject({ notes: null, genre: 'Pop' });
+    ).toEqual({ notes: null });
   });
 
   it('says nothing of an album Apple Music does not have', async () => {
@@ -82,7 +80,7 @@ describe('describeAppleAlbum by barcode', () => {
         artistName: 'Sabrina Carpenter',
         barcodes: ['4050538279'],
       }),
-    ).toEqual({ notes: null, genre: 'Pop', label: 'Island Records' });
+    ).toEqual({ notes: null });
     expect(web.json).toHaveBeenCalledTimes(1);
   });
 
@@ -95,6 +93,6 @@ describe('describeAppleAlbum by barcode', () => {
         artistName: 'Sabrina Carpenter',
         barcodes: ['4050538279'],
       }),
-    ).toMatchObject({ genre: 'Pop' });
+    ).toEqual({ notes: 'Some people kill their nemeses with kindness.' });
   });
 });

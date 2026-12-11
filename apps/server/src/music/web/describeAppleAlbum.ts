@@ -5,11 +5,8 @@ import type { AppleAlbumDetail } from './AppleAlbumDetailSchema';
 import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
 import type { MusicWeb } from './createMusicWeb';
 
-const MARKED_YEAR = /^\s*[℗©](?:\s*\d{4})?\s*/u;
-
 /**
- * What Apple Music says of an album that MusicBrainz does not: what its editors wrote about it, its
- * genre and the label it came out on. The album is found in the iTunes catalogue, which needs no
+ * What Apple Music's editors wrote about an album, which no other catalogue says. The album is found in the iTunes catalogue, which needs no
  * key, by its editions' barcodes where it can be and by its name and artist where it cannot, and
  * the notes come from its public page.
  *
@@ -36,13 +33,8 @@ const describeAppleAlbum = async (
   }
 
   const page = found.link === null ? null : await web.text(found.link.split('?')[0] ?? found.link);
-  const label = found.copyright?.replace(MARKED_YEAR, '').trim() ?? '';
 
-  return {
-    notes: page === null ? null : appleEditorialNotesIn(page),
-    genre: found.genre,
-    label: label === '' ? null : label,
-  };
+  return { notes: page === null ? null : appleEditorialNotesIn(page) };
 };
 
 export type { AppleAlbumDetail };
