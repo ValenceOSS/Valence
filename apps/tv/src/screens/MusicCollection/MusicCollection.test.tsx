@@ -328,7 +328,9 @@ describe('MusicCollection', () => {
     expect(player.play).toHaveBeenCalledWith(
       TRACKS,
       0,
-      expect.objectContaining({ source: { kind: 'tracks', id: 'daily-1', name: 'Daily Mix 1' } }),
+      expect.objectContaining({
+        source: { kind: 'tracks', id: 'daily-1', name: 'Daily Mix 1', isMix: true },
+      }),
     );
     expect(onPlayed).toHaveBeenCalled();
   });

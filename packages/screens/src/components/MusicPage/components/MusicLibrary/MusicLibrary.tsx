@@ -35,11 +35,12 @@ import { TextField } from '@ValenceUI/TextField';
 import { HoverHighlight } from '@ValenceUI/HoverHighlight';
 import { cn } from '@ValenceUI/cn';
 import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { pictureOf } from '@ValenceScreens/components/ArtistShelf/ArtistShelf';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
+import { RecentlyPlayedArtwork } from '@ValenceScreens/components/RecentlyPlayedArtwork/RecentlyPlayedArtwork';
+import { recentlyPlayedEntryOf } from '@ValenceScreens/music/recentlyPlayedEntryOf';
 import { PlaylistArt } from '@ValenceScreens/components/PlaylistArt/PlaylistArt';
 import { PlaylistDialog } from '@ValenceScreens/components/PlaylistDialog/PlaylistDialog';
 import { ImportPlaylistDialog } from '@ValenceScreens/components/ImportPlaylistDialog/ImportPlaylistDialog';
@@ -64,6 +65,8 @@ type Entry = {
 
 const COVER = 'size-10 rounded-[0.625rem]';
 
+const PLAYED_FROM_SETTLES_MS = 1_500;
+
 /**
  * Whether two views of the music section are the same page, so the one showing can be marked.
  *
@@ -77,7 +80,8 @@ const isSameView = (left: MusicView, right: MusicView): boolean =>
 /**
  * The sidebar of the music section, standing on the page with nothing round it: the places to go,
  * then what somebody keeps coming back to under a heading each — their playlists, the artists they
- * follow, the albums they played last — narrowed by name from the box above them.
+ * follow, and the albums, artists, playlists and mixes they started playing last — narrowed by name
+ * from the box above them.
  */
 const MusicLibrary = () => {
   const { view, open } = useMusicNavigation();
@@ -91,13 +95,21 @@ const MusicLibrary = () => {
   const canMakeSmart = useServerHas('library.smartLists') === true;
   const playlists = useQuery(musicQueries.playlists());
   const followed = useQuery(musicQueries.artists(true));
-  const albums = useQuery(musicQueries.albums('played'));
+  const recentlyPlayed = useQuery(musicQueries.recentlyPlayed());
   const playingId = state.current?.id ?? null;
 
   useEffect(() => {
-    if (playingId !== null) {
-      void cache.invalidateQueries({ queryKey: musicQueries.albums('played').queryKey });
+    if (playingId === null) {
+      return undefined;
     }
+
+    const later = setTimeout(() => {
+      void cache.invalidateQueries({ queryKey: musicQueries.recentlyPlayed().queryKey });
+    }, PLAYED_FROM_SETTLES_MS);
+
+    return () => {
+      clearTimeout(later);
+    };
   }, [cache, playingId]);
 
   const stock = useStockedKinds();
@@ -243,19 +255,22 @@ const MusicLibrary = () => {
     {
       heading: say('screens.musicPage.musicHome.recentlyPlayed'),
       entries: matching(
-        (albums.data ?? []).map((album) => ({
-          key: `album-${album.id}`,
-          name: album.title,
-          detail: album.artist.name,
-          artwork: (
-            <MusicArtwork
-              src={album.hasArtwork ? albumArtworkUrl(album.id) : null}
-              label={album.title}
-              className={COVER}
-            />
-          ),
-          view: { kind: 'album', id: album.id },
-        })),
+        (recentlyPlayed.data ?? []).map((item) => {
+          const entry = recentlyPlayedEntryOf(item);
+
+          return {
+            key: `played-${entry.key}`,
+            name: entry.name,
+            detail: entry.detail,
+            artwork: (
+              <RecentlyPlayedArtwork
+                item={item}
+                className={entry.shape === 'round' ? 'size-10' : COVER}
+              />
+            ),
+            view: entry.view,
+          };
+        }),
       ),
     },
   ];

@@ -192,6 +192,21 @@ describe('createDatabaseMusicService', { timeout: STARTING_POSTGRES_MS }, () => 
     expect(artistPages.map((artist) => artist.id)).toEqual(artists.map((artist) => artist.id));
   });
 
+  it('lists only the albums and artists asked for by id, and none for no ids', async () => {
+    const { viewer, music, low, newest, oldest } = await aShelf();
+
+    expect(
+      (await music.listAlbums(viewer, { ids: [newest, oldest] }))
+        .map((album) => album.id)
+        .toSorted(),
+    ).toEqual([newest, oldest].toSorted());
+    expect(await music.listAlbums(viewer, { ids: [] })).toEqual([]);
+    expect((await music.listArtists(viewer, { ids: [low] })).map((artist) => artist.id)).toEqual([
+      low,
+    ]);
+    expect(await music.listArtists(viewer, { ids: [] })).toEqual([]);
+  });
+
   it('counts an artist’s albums and songs, and pictures them by their newest dated cover', async () => {
     const { viewer, music, low, newest } = await aShelf();
 

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { AudioQualitySchema } from './Music';
 import { ClientKindSchema } from './ClientKind';
+import { MusicPlayedFromSchema } from './MusicPlayedFrom';
 import { nullWhereUnreadable } from '@ValenceContracts/functions/nullWhereUnreadable';
 import { MOST_TRACKS_PLAYED_REMOTELY } from '@ValenceContracts/constants/MOST_TRACKS_PLAYED_REMOTELY';
 import { MOST_TRACKS_QUEUED_REMOTELY } from '@ValenceContracts/constants/MOST_TRACKS_QUEUED_REMOTELY';
@@ -18,6 +19,7 @@ const MusicNowPlayingSchema = z.object({
   isMuted: z.boolean().default(false),
   quality: AudioQualitySchema.default('lossless'),
   upNext: z.array(z.string().uuid()).max(500).default([]),
+  from: MusicPlayedFromSchema.nullable().default(null),
   reportedAtMs: z.number().int().nonnegative(),
 });
 

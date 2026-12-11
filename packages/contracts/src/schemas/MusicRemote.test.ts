@@ -88,6 +88,25 @@ describe('MusicRemote', () => {
 
     expect(report.upNext).toEqual([]);
     expect(report.isMuted).toBe(false);
+    expect(report.from).toBeNull();
+  });
+
+  it('reads where a report says the music was started from', () => {
+    const report = MusicNowPlayingSchema.parse({
+      trackId: '00000000-0000-4000-8000-000000000001',
+      title: 'Caramel',
+      artists: ['Sleep Token'],
+      albumId: '00000000-0000-4000-8000-000000000002',
+      hasArtwork: true,
+      positionSeconds: 1,
+      durationSeconds: 290,
+      isPlaying: true,
+      volume: 0.5,
+      reportedAtMs: 1,
+      from: { kind: 'mix', id: 'daily-1' },
+    });
+
+    expect(report.from).toEqual({ kind: 'mix', id: 'daily-1' });
   });
 
   it('reads the commands that change another device’s queue', () => {

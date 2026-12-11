@@ -1,5 +1,6 @@
 import type { SongPreviews } from '@ValenceServer/music/web/createSongPreviews';
 import type { MusicPreferenceStore } from '@ValenceServer/music/preferences/MusicPreferenceStore';
+import type { MusicPlayedFromStore } from '@ValenceServer/music/recent/MusicPlayedFromStore';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import type { ArtistDiscography } from '@ValenceContracts/schemas/ArtistDiscography';
 import type { ArtistTopSongs } from '@ValenceContracts/schemas/ArtistTopSongs';
@@ -41,6 +42,7 @@ type MusicServices = {
   topSongs?: (viewer: Viewer, artist: string) => Promise<ArtistTopSongs>;
   previews?: SongPreviews;
   preferences?: MusicPreferenceStore;
+  playedFrom?: MusicPlayedFromStore;
 };
 
 export type { MusicServices };

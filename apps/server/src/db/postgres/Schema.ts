@@ -1,3 +1,4 @@
+import { MUSIC_PLAYED_FROM_KINDS } from '@ValenceContracts/schemas/MusicPlayedFrom';
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
 import { AUDIOBOOK_MATCH_STATES } from '@ValenceContracts/schemas/AudiobookMatch';
@@ -1700,6 +1701,22 @@ const musicPlay = pgTable(
   ],
 );
 
+const musicPlayedFrom = pgTable(
+  'music_played_from',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    kind: text('kind', { enum: MUSIC_PLAYED_FROM_KINDS }).notNull(),
+    refId: text('refId').notNull(),
+    playedAt: timestamp('playedAt').notNull().defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.kind, table.refId] }),
+    index('music_played_from_recent_idx').on(table.profileId, table.playedAt),
+  ],
+);
+
 const playlist = pgTable(
   'playlist',
   {
@@ -2764,6 +2781,7 @@ export {
   songLink,
   radioIcon,
   musicPlay,
+  musicPlayedFrom,
   playlist,
   playlistEntry,
   collection,

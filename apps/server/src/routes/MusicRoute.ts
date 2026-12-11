@@ -16,6 +16,7 @@ import { ArtistDiscographySchema } from '@ValenceContracts/schemas/ArtistDiscogr
 import { MusicSongPageSchema, MusicSongsQuerySchema } from '@ValenceContracts/schemas/MusicSongs';
 import { MusicMixListSchema, MusicMixSchema } from '@ValenceContracts/schemas/MusicMix';
 import { EditorsShelvesSchema } from '@ValenceContracts/schemas/MusicEditors';
+import { MusicRecentlyPlayedSchema } from '@ValenceContracts/schemas/MusicRecentlyPlayed';
 import {
   MusicPreferencesChangeSchema,
   MusicPreferencesSchema,
@@ -303,6 +304,23 @@ const listMixesRoute = createRoute({
   request: { query: MixKindsAskedSchema },
   responses: {
     200: json('The mixes, the personal ones first', MusicMixListSchema.openapi('MusicMixList')),
+    401: json('Not signed in', MusicError),
+  },
+});
+
+const listRecentlyPlayedRoute = createRoute({
+  method: 'get',
+  path: '/api/music/recently-played',
+  tags: ['Music'],
+  summary: 'The places this profile played music from lately',
+  description:
+    'The albums, artists, playlists and mixes this profile started playing, and its liked songs, the latest first, each once. A song found by searching counts as its album; all the songs in the library, and a radio started from a song or a page, count as nowhere. A place that has gone, or that this profile can no longer see, is left out. An app names the kinds of mix it can show, as it does for the mixes.',
+  request: { query: MixKindsAskedSchema },
+  responses: {
+    200: json(
+      'What was played lately, the latest first',
+      MusicRecentlyPlayedSchema.openapi('MusicRecentlyPlayed'),
+    ),
     401: json('Not signed in', MusicError),
   },
 });
@@ -609,6 +627,7 @@ export {
   listGenresRoute,
   listLikedRoute,
   listMixesRoute,
+  listRecentlyPlayedRoute,
   listPicksRoute,
   listPlaylistsRoute,
   listSongsRoute,

@@ -1,3 +1,4 @@
+import { MUSIC_PLAYED_FROM_KINDS } from '@ValenceContracts/schemas/MusicPlayedFrom';
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
 import { AUDIOBOOK_MATCH_STATES } from '@ValenceContracts/schemas/AudiobookMatch';
@@ -1691,6 +1692,22 @@ const musicPlay = mysqlTable(
   ],
 );
 
+const musicPlayedFrom = mysqlTable(
+  'music_played_from',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    kind: varchar('kind', { length: 16, enum: MUSIC_PLAYED_FROM_KINDS }).notNull(),
+    refId: varchar('refId', { length: 200 }).notNull(),
+    playedAt: momentNow('playedAt').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.kind, table.refId] }),
+    index('music_played_from_recent_idx').on(table.profileId, table.playedAt),
+  ],
+);
+
 const playlist = mysqlTable(
   'playlist',
   {
@@ -2764,6 +2781,7 @@ export {
   songLink,
   radioIcon,
   musicPlay,
+  musicPlayedFrom,
   playlist,
   playlistEntry,
   collection,

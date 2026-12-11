@@ -17,11 +17,12 @@ import { say } from '@ValenceI18n/say';
  * @returns Its kind, in words.
  */
 const kindOf = (pick: QuickPick): string =>
-  pick.isLiked === true
+  pick.kind ??
+  (pick.isLiked === true
     ? say('common.likedSongs2')
     : pick.to.kind === 'playlist'
       ? say('common.playlist')
-      : say('common.album');
+      : say('common.album'));
 
 const PER_COLUMN = 3;
 

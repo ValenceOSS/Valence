@@ -14,6 +14,7 @@ import {
   upcomingIn,
   weavePicks,
 } from '@ValenceClient/music/playQueue';
+import { playedFromOf } from '@ValenceClient/music/playedFromOf';
 import { playableQuality } from '@ValenceClient/music/playableQuality';
 import { gainFor } from '@ValenceCore/functions/gainFor';
 import { levelledVolume } from '@ValenceClient/music/levelledVolume';
@@ -328,6 +329,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
             volume: state.volume,
             isMuted: state.isMuted,
             quality: state.playingQuality ?? state.quality,
+            from: playedFromOf(state.queue?.source ?? null, current),
             upNext:
               state.queue === null
                 ? []

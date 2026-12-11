@@ -177,7 +177,7 @@ const useCollection = (view: ListenedView): Collection | null => {
         previewUrl: song.previewUrl ?? null,
       })),
       albums: [],
-      source: { kind: 'tracks', id: view.id, name: item.title },
+      source: { kind: 'tracks', id: view.id, name: item.title, isMix: true },
       isOrdered: false,
       showsAlbum: true,
     };

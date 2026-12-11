@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { answerMusicRequests } from '@ValenceScreens/testing/answerMusicRequests';
 import { ListeningRow } from './ListeningRow';
+import type { RecentlyPlayedShelfProps } from '@ValenceScreens/components/RecentlyPlayedShelf/RecentlyPlayedShelf.types';
 import type { AudiobookDiscoverRowsProps } from '@ValenceScreens/components/AudiobookDiscoverRows/AudiobookDiscoverRows.types';
 import type { ContinueListeningProps } from '@ValenceScreens/components/ContinueListening/ContinueListening.types';
 import type { AlbumShelfProps } from '@ValenceScreens/components/AlbumShelf/AlbumShelf.types';
@@ -39,6 +40,12 @@ vi.mock('@ValenceScreens/components/AudiobookDiscoverRows/AudiobookDiscoverRows'
 vi.mock('@ValenceScreens/components/AlbumShelf/AlbumShelf', () => ({
   AlbumShelf: ({ heading, albums }: AlbumShelfProps) => (
     <p>{`${heading}: ${albums.length.toString()}`}</p>
+  ),
+}));
+
+vi.mock('@ValenceScreens/components/RecentlyPlayedShelf/RecentlyPlayedShelf', () => ({
+  RecentlyPlayedShelf: ({ heading, items }: RecentlyPlayedShelfProps) => (
+    <p>{`${heading}: ${items.map((item) => item.kind).join(',')}`}</p>
   ),
 }));
 
@@ -111,11 +118,19 @@ describe('ListeningRow', () => {
   });
 
   it('shelves what was played lately, what is new, and the radio', async () => {
-    vi.stubGlobal('fetch', answerMusicRequests({ '/api/music/albums': { albums: [ALBUM] } }));
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/music/albums': { albums: [ALBUM] },
+        '/api/music/recently-played': {
+          items: [{ kind: 'liked' }, { kind: 'album', album: ALBUM }],
+        },
+      }),
+    );
 
     const view = renderInAnAddress(<ListeningRow row="played" />);
 
-    expect(await screen.findByText('Recently played: 1')).toBeInTheDocument();
+    expect(await screen.findByText('Recently played: liked,album')).toBeInTheDocument();
 
     view.rerender(<ListeningRow row="newMusic" />);
 

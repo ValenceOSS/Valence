@@ -436,6 +436,7 @@ import { getConnInfo } from '@hono/node-server/conninfo';
 import type { Context } from 'hono';
 import { createForwardingWarning } from '@ValenceServer/web/createForwardingWarning';
 import { createDatabaseMusicPlays } from '@ValenceServer/music/mixes/createDatabaseMusicPlays';
+import { createDatabaseMusicPlayedFrom } from '@ValenceServer/music/recent/createDatabaseMusicPlayedFrom';
 import { createMixes } from '@ValenceServer/music/mixes/createMixes';
 import { clientAddressOf } from '@ValenceServer/web/clientAddressOf';
 import { trustedProxyCheck } from '@ValenceServer/web/trustedProxyCheck';
@@ -2056,6 +2057,7 @@ const cataloguePictureCache = createImageCache({
 });
 
 const musicPlays = createDatabaseMusicPlays(db);
+const musicPlayedFrom = createDatabaseMusicPlayedFrom(db);
 
 const PLAY_COUNTS_AFTER_SECONDS = 30;
 
@@ -2258,6 +2260,7 @@ const readTopSongs = async (viewer: Viewer, artist: string): Promise<ArtistTopSo
 };
 
 const musicServices: MusicServices = {
+  playedFrom: musicPlayedFrom,
   library: musicLibrary,
   mixes: createMixes({
     music: musicLibrary,
@@ -2469,6 +2472,12 @@ const musicServices: MusicServices = {
       now: () => Date.now(),
       ...pluginsHearPlays<MusicNowPlaying>((report) => report.trackId),
       onStarted: (play) => {
+        const { profileId } = play.device;
+
+        if (profileId !== null && play.report.from !== null) {
+          void musicPlayedFrom.record(profileId, play.report.from).catch(() => undefined);
+        }
+
         inTurnPerDevice(play.device.clientId, async () => {
           const described = await describeListening(play);
 

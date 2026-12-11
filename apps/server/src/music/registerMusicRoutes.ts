@@ -1,5 +1,8 @@
 import { mixKindsAsked } from '@ValenceServer/music/mixes/mixKindsAsked';
 import { mixAsShown } from '@ValenceServer/music/mixes/mixAsShown';
+import { mixSummaryOf } from '@ValenceServer/music/mixes/mixSummaryOf';
+import type { MusicPlayedFromKind } from '@ValenceContracts/schemas/MusicPlayedFrom';
+import type { MusicRecentlyPlayedItem } from '@ValenceContracts/schemas/MusicRecentlyPlayed';
 import { ReleaseTypeSchema } from '@ValenceContracts/schemas/MediaRequest';
 import { prefersOnlyWhetherReady } from '@ValenceServer/music/prefersOnlyWhetherReady';
 import { isDeezerPreview } from '@ValenceServer/music/web/deezer/isDeezerPreview';
@@ -32,6 +35,7 @@ import {
   listGenresRoute,
   listEditorsShelvesRoute,
   listMixesRoute,
+  listRecentlyPlayedRoute,
   listPicksRoute,
   listPlaylistsRoute,
   listTracksRoute,
@@ -106,6 +110,9 @@ const COVERS_READ_AHEAD_AGAIN_AFTER_MS = 10 * 60 * 1000;
 
 const LOOKED_UP_HELD = 50_000;
 
+const RECENTLY_PLAYED_READ = 60;
+
+const RECENTLY_PLAYED_SHOWN = 30;
 /**
  * The profile a viewer is acting as, where they are signed in and acting as one.
  *
@@ -496,18 +503,73 @@ const registerMusicRoutes = (
       (mix) => mixAsShown(mix, shown) ?? [],
     );
 
-    return context.json(
-      {
-        mixes: mixes.map(({ trackIds, suggested = [], coverUrls = [], faces, ...mix }) => ({
-          ...mix,
-          faces: faces.map((face) => ({ ...face, pictureUrl: face.pictureUrl ?? null })),
-          coverUrls,
-          trackCount: trackIds.length + suggested.length,
-          ownedCount: trackIds.length,
-        })),
-      },
-      200,
+    return context.json({ mixes: mixes.map(mixSummaryOf) }, 200);
+  });
+
+  app.openapi(listRecentlyPlayedRoute, async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+    const profileId = profileOf(viewer);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const places =
+      profileId === null || music.playedFrom === undefined
+        ? []
+        : await music.playedFrom.list(profileId, RECENTLY_PLAYED_READ);
+    const idsOf = (kind: MusicPlayedFromKind) =>
+      places.flatMap((place) => (place.kind === kind && place.id !== null ? [place.id] : []));
+    const shown = mixKindsAsked(context.req.valid('query').kinds);
+    const [albums, artists, playlists, mixes] = await Promise.all([
+      idsOf('album').length === 0
+        ? Promise.resolve([])
+        : music.library.listAlbums(viewer, { ids: idsOf('album'), limit: RECENTLY_PLAYED_READ }),
+      idsOf('artist').length === 0
+        ? Promise.resolve([])
+        : music.library.listArtists(viewer, { ids: idsOf('artist'), limit: RECENTLY_PLAYED_READ }),
+      idsOf('playlist').length === 0 ? Promise.resolve([]) : music.playlists.list(viewer),
+      idsOf('mix').length === 0 || music.mixes === undefined
+        ? Promise.resolve([])
+        : music.mixes.list(viewer),
+    ]);
+    const albumById = new Map(albums.map((album) => [album.id, album]));
+    const artistById = new Map(artists.map((artist) => [artist.id, artist]));
+    const playlistById = new Map(
+      playlists
+        .filter((playlist) => !playlist.isPreview)
+        .map((playlist) => [playlist.id, playlist]),
     );
+    const mixById = new Map(
+      mixes.flatMap((mix) => {
+        const asShown = mixAsShown(mix, shown);
+
+        return asShown === null ? [] : [[asShown.id, mixSummaryOf(asShown)] as const];
+      }),
+    );
+    const items = places.flatMap((place): MusicRecentlyPlayedItem[] => {
+      if (place.kind === 'liked') {
+        return [{ kind: 'liked' }];
+      }
+
+      const id = place.id ?? '';
+      const album = albumById.get(id);
+      const artist = artistById.get(id);
+      const playlist = playlistById.get(id);
+      const mix = mixById.get(id);
+
+      return place.kind === 'album' && album !== undefined
+        ? [{ kind: 'album', album }]
+        : place.kind === 'artist' && artist !== undefined
+          ? [{ kind: 'artist', artist }]
+          : place.kind === 'playlist' && playlist !== undefined
+            ? [{ kind: 'playlist', playlist }]
+            : place.kind === 'mix' && mix !== undefined
+              ? [{ kind: 'mix', mix }]
+              : [];
+    });
+
+    return context.json({ items: items.slice(0, RECENTLY_PLAYED_SHOWN) }, 200);
   });
 
   app.openapi(readMixRoute, async (context) => {

@@ -36,6 +36,8 @@ const PLAYLIST = {
   updatedAt: '',
 };
 
+const PLAYED_PLAYLIST_ID = '00000000-0000-4000-8000-00000000d0d1';
+
 const ALBUM = {
   id: '00000000-0000-4000-8000-00000000a1b1',
   libraryId: '00000000-0000-4000-8000-00000000f1f1',
@@ -68,19 +70,25 @@ beforeEach(() => {
     answerMusicRequests({
       '/api/playlists': { playlists: [PLAYLIST] },
       '/api/music/artists?favourites=true': { artists: [ARTIST] },
-      '/api/music/albums': { albums: [ALBUM] },
+      '/api/music/recently-played': {
+        items: [
+          { kind: 'album', album: ALBUM },
+          { kind: 'playlist', playlist: { ...PLAYLIST, id: PLAYED_PLAYLIST_ID, name: 'Gym' } },
+        ],
+      },
     }),
   );
 });
 
 describe('MusicLibrary', () => {
-  it('lists liked songs, playlists, followed artists and albums', async () => {
+  it('lists liked songs, playlists, followed artists, and where music was played from lately', async () => {
     renderInAnAddress(<MusicLibrary />);
 
     expect(await screen.findByRole('button', { name: /Sunday morning/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Liked Songs/ })).toBeInTheDocument();
     expect(await screen.findByRole('button', { name: /Artist$/ })).toBeInTheDocument();
     expect(await screen.findByRole('button', { name: /Even In Arcadia/ })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /^Gym/ })).toBeInTheDocument();
   });
 
   it('opens what can be done to an entry where it is right-clicked', async () => {
@@ -100,22 +108,25 @@ describe('MusicLibrary', () => {
     vi.stubGlobal(
       'fetch',
       answerMusicRequests({
-        '/api/music/albums': {
-          albums: [
+        '/api/music/recently-played': {
+          items: [
             {
-              id: song.album.id,
-              libraryId: song.libraryId,
-              title: song.album.title,
-              artist: { id: '00000000-0000-4000-8000-00000000a7a7', name: 'Sleep Token' },
-              year: 2025,
-              genres: [],
-              hasArtwork: false,
-              isCompilation: false,
-              trackCount: 1,
-              durationSeconds: 200,
-              sizeBytes: 0,
-              isExplicit: false,
-              addedAt: '2026-09-18T00:00:00.000Z',
+              kind: 'album',
+              album: {
+                id: song.album.id,
+                libraryId: song.libraryId,
+                title: song.album.title,
+                artist: { id: '00000000-0000-4000-8000-00000000a7a7', name: 'Sleep Token' },
+                year: 2025,
+                genres: [],
+                hasArtwork: false,
+                isCompilation: false,
+                trackCount: 1,
+                durationSeconds: 200,
+                sizeBytes: 0,
+                isExplicit: false,
+                addedAt: '2026-09-18T00:00:00.000Z',
+              },
             },
           ],
         },

@@ -322,7 +322,7 @@ describe('useCollection', () => {
       facts: 'Sleep Token and more · 2 songs, 8 min',
       tracks,
       albums: [],
-      source: { kind: 'tracks', id: 'daily-1', name: 'Daily Mix 1' },
+      source: { kind: 'tracks', id: 'daily-1', name: 'Daily Mix 1', isMix: true },
       isOrdered: false,
       showsAlbum: true,
     });

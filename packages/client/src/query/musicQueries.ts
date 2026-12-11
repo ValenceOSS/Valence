@@ -19,6 +19,7 @@ import {
 import { fetchPlaylist, fetchPlaylists } from '@ValenceClient/music/fetchPlaylists';
 import { fetchMusicDevices } from '@ValenceClient/music/musicDevices';
 import { fetchMix, fetchMixes } from '@ValenceClient/music/fetchMixes';
+import { fetchRecentlyPlayed } from '@ValenceClient/music/fetchRecentlyPlayed';
 import { fetchEditorsShelves } from '@ValenceClient/music/fetchEditorsShelves';
 import { fetchMusicGenres } from '@ValenceClient/music/fetchMusicGenres';
 import type { AlbumOrder } from '@ValenceClient/music/fetchMusic';
@@ -319,6 +320,18 @@ const editors = () =>
         : false,
   });
 
+/**
+ * The places this profile played music from lately, which change whenever it starts playing
+ * something, so they are read again whenever they are shown.
+ *
+ * @returns The query.
+ */
+const recentlyPlayed = () =>
+  queryOptions({
+    queryKey: [...MUSIC, 'recentlyPlayed'],
+    queryFn: fetchRecentlyPlayed,
+  });
+
 const preferences = () =>
   queryOptions({
     queryKey: [...MUSIC, 'preferences'],
@@ -347,6 +360,7 @@ const musicQueries = {
   playlist,
   playlists,
   playlistsKey: PLAYLISTS,
+  recentlyPlayed,
   search,
   tracks,
 };

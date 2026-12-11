@@ -12,6 +12,7 @@ import type { Viewer } from '@ValenceServer/visibility/Viewer';
 type AlbumOrder = 'recent' | 'title' | 'artist' | 'year' | 'played' | 'mostPlayed' | 'rated';
 
 type ListAlbumsOptions = {
+  ids?: readonly string[];
   order?: AlbumOrder;
   onlyCompilations?: boolean;
   genre?: string;
@@ -23,6 +24,7 @@ type ListAlbumsOptions = {
 type GenreCount = { name: string; albums: number; songs: number };
 
 type ListArtistsOptions = {
+  ids?: readonly string[];
   onlyFavourites?: boolean;
   limit?: number;
   offset?: number;

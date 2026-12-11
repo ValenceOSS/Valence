@@ -430,6 +430,11 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         viewer,
         and(
           chosen.where,
+          options.ids === undefined
+            ? undefined
+            : options.ids.length === 0
+              ? sql`false`
+              : inArray(musicAlbum.id, [...options.ids]),
           options.onlyCompilations === true ? eq(musicAlbum.isCompilation, true) : undefined,
           options.genre === undefined
             ? undefined
@@ -454,6 +459,11 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         viewer,
         and(
           isAnAct,
+          options.ids === undefined
+            ? undefined
+            : options.ids.length === 0
+              ? sql`false`
+              : inArray(musicArtist.id, [...options.ids]),
           options.onlyFavourites === true
             ? profileId === null
               ? sql`false`

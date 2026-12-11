@@ -1,4 +1,6 @@
 import { mixShelvesOf } from '@ValenceClient/music/mixShelvesOf';
+import { RecentlyPlayedShelf } from '@ValenceScreens/components/RecentlyPlayedShelf/RecentlyPlayedShelf';
+import { recentlyPlayedEntryOf } from '@ValenceScreens/music/recentlyPlayedEntryOf';
 import { useFreshMixes } from '@ValenceClient/music/useFreshMixes';
 import { useQuery } from '@tanstack/react-query';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
@@ -27,7 +29,6 @@ import { NothingHere } from '@ValenceUI/NothingHere';
 import { Skeleton } from '@ValenceUI/Skeleton';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { AlbumShelf } from '@ValenceScreens/components/AlbumShelf/AlbumShelf';
 import { MixShelf } from '@ValenceScreens/components/MixShelf/MixShelf';
 import { PlaylistShelf } from '@ValenceScreens/components/PlaylistShelf/PlaylistShelf';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
@@ -69,6 +70,7 @@ const MusicHome = () => {
   const { go } = usePlace();
   const albums = useQuery(musicQueries.albums('recent'));
   const played = useQuery(musicQueries.albums('played'));
+  const recentlyPlayed = useQuery(musicQueries.recentlyPlayed());
   const watching = useQuery(profileQueries.watching());
   const playlists = useQuery(musicQueries.playlists());
   const mixes = useQuery(musicQueries.mixes());
@@ -177,6 +179,21 @@ const MusicHome = () => {
             isLiked: true,
           },
         ]),
+    ...(recentlyPlayed.data ?? []).flatMap((item) => {
+      const entry = recentlyPlayedEntryOf(item);
+
+      return entry.isLiked
+        ? []
+        : [
+            {
+              key: entry.key,
+              label: entry.name,
+              kind: entry.kindName,
+              to: entry.view,
+              artworkUrl: entry.artworkUrl,
+            },
+          ];
+    }),
     ...mine.slice(0, QUICK_PLAYLISTS).map((playlist) => ({
       key: `playlist:${playlist.id}`,
       label: playlist.name,
@@ -187,17 +204,15 @@ const MusicHome = () => {
           ? null
           : albumArtworkUrl(playlist.artworkAlbumIds[0])),
     })),
-    ...[
-      ...new Map(
-        [...(played.data ?? []), ...recent].map((album) => [album.id, album] as const),
-      ).values(),
-    ].map((album) => ({
+    ...recent.map((album) => ({
       key: `album:${album.id}`,
       label: album.title,
       to: { kind: 'album', id: album.id } as const,
       artworkUrl: album.hasArtwork ? albumArtworkUrl(album.id) : null,
     })),
-  ].slice(0, QUICK_PICKS);
+  ]
+    .filter((one, at, every) => every.findIndex((other) => other.key === one.key) === at)
+    .slice(0, QUICK_PICKS);
 
   const ask = (asking: string) => {
     go({ asking });
@@ -246,9 +261,9 @@ const MusicHome = () => {
       <MixShelf heading={say('screens.musicPage.musicHome.yourTopMixes')} mixes={shelved.top} />
     ),
     recents: (
-      <AlbumShelf
+      <RecentlyPlayedShelf
         heading={say('screens.musicPage.musicHome.recents')}
-        albums={(played.data ?? []).slice(0, RECENT)}
+        items={(recentlyPlayed.data ?? []).slice(0, RECENT)}
       />
     ),
     stations: (

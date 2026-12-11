@@ -163,6 +163,17 @@ const fakeMusic = () => {
   const music = {
     library,
     playlists,
+    playedFrom: {
+      record: vi.fn(() => Promise.resolve()),
+      list: vi.fn(() =>
+        Promise.resolve([
+          { kind: 'mix' as const, id: 'decade-2020' },
+          { kind: 'playlist' as const, id: 'gone' },
+          { kind: 'album' as const, id: ALBUM_ID },
+          { kind: 'liked' as const, id: null },
+        ]),
+      ),
+    },
     preferences: {
       read: vi.fn<MusicPreferenceStore['read']>(() => Promise.resolve(PREFERENCES)),
       change: vi.fn<MusicPreferenceStore['change']>((_profileId, change) =>
@@ -617,6 +628,23 @@ describe('the music routes', () => {
         },
       ],
     });
+  });
+
+  it('list where the profile played from lately, leaving out a place that has gone', async () => {
+    const me = await listening(context);
+
+    const response = await me.ask('/api/music/recently-played');
+    const read = z
+      .object({ items: z.array(z.object({ kind: z.string() }).passthrough()) })
+      .parse(await response.json());
+
+    expect(response.status).toBe(200);
+    expect(read.items.map((item) => item.kind)).toEqual(['mix', 'album', 'liked']);
+    expect(read.items[0]).toMatchObject({ mix: { id: 'decade-2020', trackCount: 1 } });
+    expect(context.music.library.listAlbums).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ ids: [ALBUM_ID] }),
+    );
   });
 
   it('send a newer kind of mix to an app that names it, and to one that names none as a genre mix', async () => {

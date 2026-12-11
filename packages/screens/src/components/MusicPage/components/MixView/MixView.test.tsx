@@ -40,7 +40,7 @@ describe('MixView', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Play' }));
 
     expect(fake.player.play).toHaveBeenCalledWith([aTrack(1), aTrack(2)], 0, {
-      source: { kind: 'tracks', id: 'decade-2020', name: '2020s Mix' },
+      source: { kind: 'tracks', id: 'decade-2020', name: '2020s Mix', isMix: true },
       isOrdered: false,
     });
   });
