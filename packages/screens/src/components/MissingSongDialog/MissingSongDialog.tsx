@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { albumsByTheArtist } from '@ValenceClient/requests/albumsByTheArtist';
+import { albumNamed } from '@ValenceClient/requests/albumNamed';
+import { askingOf } from '@ValenceScreens/requests/askingOf';
 import { useQuery } from '@tanstack/react-query';
 import { whySearchFailed } from '@ValenceClient/query/whySearchFailed';
 import { Callout } from '@ValenceUI/Callout';
@@ -22,10 +24,11 @@ import { say } from '@ValenceI18n/say';
 /**
  * Requests a song not in the library: on its own, where the server can fetch one, filed with its
  * album — or else its whole album, found in the catalogue by its artist and album, or its title
- * where the playlist does not say the album, among the albums credited to that artist, each shown
- * with where it stands, choosing one opening the page for asking for it. The song is offered
- * first; one that cannot be found on its own is said so, and its album offered instead. On an album's own page only the song is offered, as the
- * album can be asked for there already.
+ * where the playlist does not say the album, among the albums credited to that artist. The page for
+ * asking for the album opens straight away where one is the album the song names; otherwise each is
+ * shown with where it stands, choosing one opening that page. The song is offered first; one that
+ * cannot be found on its own is said so, and its album offered instead. On an album's own page only
+ * the song is offered, as the album can be asked for there already.
  *
  * @param song - The song, or nothing while the dialog is shut.
  * @param albumMusicBrainzId - The album it is on, where its page is what it was chosen from.
@@ -52,14 +55,30 @@ const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDia
     found.data === undefined || song === null
       ? undefined
       : albumsByTheArtist(found.data, song.artist);
+  const named =
+    albums === undefined || song === null || song.album === null || isSong || isNotAlone
+      ? null
+      : albumNamed(albums, song.album);
+  const namedAsking = named === null ? null : askingOf(named);
+  const opened = useRef<string | null>(null);
   const heading = isSong ? say('common.requestThisSong') : say('common.requestItsAlbum');
 
-  const close = () => {
+  const close = useCallback(() => {
     setChoice('song');
     setRefusal(null);
     setIsNotAlone(false);
     onClose();
-  };
+  }, [onClose]);
+
+  useEffect(() => {
+    if (namedAsking === null) {
+      opened.current = null;
+    } else if (opened.current !== namedAsking) {
+      opened.current = namedAsking;
+      close();
+      go({ asking: namedAsking });
+    }
+  }, [namedAsking, close, go]);
 
   const send = (asked: NonNullable<MissingSongDialogProps['song']>) => {
     setIsAsking(true);
@@ -138,7 +157,7 @@ const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDia
                   <p role="alert" className="text-sm text-text-muted">
                     {whySearchFailed(found.error)}
                   </p>
-                ) : albums === undefined ? (
+                ) : albums === undefined || named !== null ? (
                   <Spinner
                     size="sm"
                     label={say('screens.missingSongDialog.lookingForItsAlbum')}

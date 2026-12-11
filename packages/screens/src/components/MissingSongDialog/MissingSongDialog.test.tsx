@@ -39,17 +39,45 @@ beforeEach(() => {
 });
 
 describe('MissingSongDialog', () => {
-  it('looks for the album by its artist and name, and opens the page for asking for one chosen', async () => {
+  it('looks for the album by its artist and name, and opens the page for asking for it straight away', async () => {
     const fetched = answerMusicRequests({
       '/api/requests/catalogue/search': [
-        COASTAL,
         { ...COASTAL, id: '00000000-0000-4000-8000-00000000c0a6', subtitle: 'Somebody Else' },
+        { ...COASTAL, id: '00000000-0000-4000-8000-00000000c0a7', title: 'Coastal Lines' },
+        COASTAL,
       ],
     });
     const onClose = vi.fn();
 
     vi.stubGlobal('fetch', fetched);
     renderInAnAddress(<MissingSongDialog song={SONG} onClose={onClose} />);
+
+    await waitFor(() => {
+      expect(go).toHaveBeenCalledWith({ asking: `album:${COASTAL.id}` });
+    });
+    expect(go).toHaveBeenCalledOnce();
+    expect(onClose).toHaveBeenCalledOnce();
+    expect(fetched).toHaveBeenCalledWith(
+      expect.stringContaining('query=Mara+Quill+Coastal&kind=album'),
+      expect.anything(),
+    );
+  });
+
+  it('offers the artist’s albums where none is the one the song names, and opens the one chosen', async () => {
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/requests/catalogue/search': [
+          COASTAL,
+          { ...COASTAL, id: '00000000-0000-4000-8000-00000000c0a6', subtitle: 'Somebody Else' },
+        ],
+      }),
+    );
+    const onClose = vi.fn();
+
+    renderInAnAddress(
+      <MissingSongDialog song={{ ...SONG, album: 'Coastal Sessions' }} onClose={onClose} />,
+    );
 
     expect(
       screen.getByText(
@@ -60,10 +88,6 @@ describe('MissingSongDialog', () => {
     await userEvent.click(await screen.findByRole('button', { name: /Coastal/u }));
 
     expect(screen.queryByText('Somebody Else')).not.toBeInTheDocument();
-    expect(fetched).toHaveBeenCalledWith(
-      expect.stringContaining('query=Mara+Quill+Coastal&kind=album'),
-      expect.anything(),
-    );
     expect(onClose).toHaveBeenCalledOnce();
     expect(go).toHaveBeenCalledWith({ asking: `album:${COASTAL.id}` });
   });
