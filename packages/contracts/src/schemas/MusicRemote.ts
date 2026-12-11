@@ -19,7 +19,7 @@ const MusicNowPlayingSchema = z.object({
   isMuted: z.boolean().default(false),
   quality: AudioQualitySchema.default('lossless'),
   upNext: z.array(z.string().uuid()).max(500).default([]),
-  from: MusicPlayedFromSchema.nullable().default(null),
+  from: nullWhereUnreadable(MusicPlayedFromSchema).default(null),
   reportedAtMs: z.number().int().nonnegative(),
 });
 

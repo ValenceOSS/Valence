@@ -39,6 +39,19 @@ describe('fetchPlaylistFolders', () => {
     expect(await fetchPlaylistFolders()).toEqual({ folders: [], filed: [] });
   });
 
+  it('fails rather than saying there are no folders where the server failed or was not reached', async () => {
+    answering(502);
+
+    await expect(fetchPlaylistFolders()).rejects.toThrow();
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.reject(new TypeError('offline'))),
+    );
+
+    await expect(fetchPlaylistFolders()).rejects.toThrow();
+  });
+
   it('makes and changes a folder, reading back what came of it', async () => {
     const fetched = answering(201, FOLDER);
 

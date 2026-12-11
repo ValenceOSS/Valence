@@ -346,6 +346,7 @@ const recentlyPlayed = () =>
   queryOptions({
     queryKey: [...MUSIC, 'recentlyPlayed'],
     queryFn: fetchRecentlyPlayed,
+    staleTime: 0,
   });
 
 const preferences = () =>

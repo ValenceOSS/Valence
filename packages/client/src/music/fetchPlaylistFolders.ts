@@ -9,6 +9,8 @@ import type {
   PlaylistFolders,
 } from '@ValenceContracts/schemas/PlaylistFolder';
 
+const NOT_FOUND = 404;
+
 /**
  * Sends a change to the folders and reads back the answer.
  *
@@ -43,14 +45,19 @@ const folderFrom = async (response: Response | null): Promise<PlaylistFolder | n
 
 /**
  * Reads the folders this profile keeps its playlists in, and which folder each is filed in. A
- * server too old to keep folders has none.
+ * server too old to keep folders has none; one that could not be reached, or failed, throws, so the
+ * read is tried again rather than kept as there being no folders.
  *
  * @returns The folders and where each filed playlist is.
  */
 const fetchPlaylistFolders = async (): Promise<PlaylistFolders> => {
   const response = await send('/api/playlist-folders', 'GET');
 
-  if (response === null || !response.ok) {
+  if (response === null || (!response.ok && response.status !== NOT_FOUND)) {
+    throw new Error('The playlist folders could not be read');
+  }
+
+  if (!response.ok) {
     return { folders: [], filed: [] };
   }
 
