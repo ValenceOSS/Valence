@@ -34,7 +34,11 @@ describe('requestTheAlbumOf', () => {
 
     jest
       .mocked(searchAskable)
-      .mockResolvedValue([anAlbum('a1', 'Coastal', 'askable'), anAlbum('a2', 'Held', 'library')]);
+      .mockResolvedValue([
+        anAlbum('a1', 'Coastal', 'askable'),
+        anAlbum('a2', 'Held', 'library'),
+        { ...anAlbum('a3', 'Coastal Quill', 'askable'), subtitle: 'Somebody Else' },
+      ]);
     jest.mocked(askForMedia).mockResolvedValue({ value: aMediaRequest(), refusal: null });
 
     const sheet = jest.fn<void, Parameters<ChooseOne>>((_, told) => {

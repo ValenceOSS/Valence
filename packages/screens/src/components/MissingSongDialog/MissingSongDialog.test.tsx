@@ -40,7 +40,12 @@ beforeEach(() => {
 
 describe('MissingSongDialog', () => {
   it('looks for the album by its artist and name, and opens the page for asking for one chosen', async () => {
-    const fetched = answerMusicRequests({ '/api/requests/catalogue/search': [COASTAL] });
+    const fetched = answerMusicRequests({
+      '/api/requests/catalogue/search': [
+        COASTAL,
+        { ...COASTAL, id: '00000000-0000-4000-8000-00000000c0a6', subtitle: 'Somebody Else' },
+      ],
+    });
     const onClose = vi.fn();
 
     vi.stubGlobal('fetch', fetched);
@@ -54,6 +59,7 @@ describe('MissingSongDialog', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: /Coastal/u }));
 
+    expect(screen.queryByText('Somebody Else')).not.toBeInTheDocument();
     expect(fetched).toHaveBeenCalledWith(
       expect.stringContaining('query=Mara+Quill+Coastal&kind=album'),
       expect.anything(),

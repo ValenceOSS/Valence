@@ -1,5 +1,6 @@
 import { Alert } from 'react-native';
 import { searchAskable } from '@ValenceClient/requests/fetchAskable';
+import { albumsByTheArtist } from '@ValenceClient/requests/albumsByTheArtist';
 import { askForMedia } from '@ValenceClient/requests/fetchMediaRequests';
 import { describeStanding } from '@ValenceClient/requests/describeStanding';
 import { whySearchFailed } from '@ValenceClient/query/whySearchFailed';
@@ -12,8 +13,8 @@ const MOST_OFFERED = 6;
 
 /**
  * Finds the album a playlist's missing song is on and requests the one chosen, as the web's dialog
- * for it does: the catalogue's albums for its artist and its album, or its title where the playlist
- * does not say the album, offered to choose from with where each stands.
+ * for it does: the catalogue's albums credited to its artist that match its album, or its title where
+ * the playlist does not say the album, offered to choose from with where each stands.
  *
  * @param song - The song.
  * @param choose - Offers the albums, as the device offers a choice.
@@ -34,7 +35,7 @@ const requestTheAlbumOf = async (
     return;
   }
 
-  const found = searched
+  const found = albumsByTheArtist(searched, song.artist)
     .filter((album) => album.standing.status !== 'library')
     .slice(0, MOST_OFFERED);
 

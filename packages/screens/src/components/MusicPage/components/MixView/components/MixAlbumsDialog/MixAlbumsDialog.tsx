@@ -1,4 +1,5 @@
 import { useQueries } from '@tanstack/react-query';
+import { albumsByTheArtist } from '@ValenceClient/requests/albumsByTheArtist';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { RequestAlbumsDialog } from '@ValenceScreens/components/RequestAlbumsDialog/RequestAlbumsDialog';
 import type { MissingAlbum } from '@ValenceContracts/schemas/MissingAlbums';
@@ -32,7 +33,10 @@ const MixAlbumsDialog = ({ albums, songs, isOpen, onClose }: MixAlbumsDialogProp
       coverUrl: album.coverUrl,
       songCount: album.songCount,
       isMatched: search?.isPending !== true,
-      found: search?.data === undefined ? null : closestAlbum(search.data, album.album),
+      found:
+        search?.data === undefined
+          ? null
+          : closestAlbum(albumsByTheArtist(search.data, album.artist), album.album),
     };
   });
 
