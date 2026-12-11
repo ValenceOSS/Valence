@@ -8,6 +8,7 @@ const READ_AT_ONCE = 4;
 type EditorsShelves = {
   read: () => Promise<EditorsShelf[]>;
   find: (url: string) => Promise<EditorsPlaylist | null>;
+  learnLead: (url: string, lead: string) => Promise<void>;
   warm: () => Promise<void>;
   renew: (watch?: {
     onProgress?: (done: number, total: number) => void;
@@ -23,7 +24,8 @@ type EditorsShelves = {
  * nobody waits on the catalogues once they have been read. Each playlist's lead artist — whoever
  * has the most of its songs, whose picture its cover is drawn from — and its cover are read
  * afterwards, a few playlists at a time out of sight, and remembered, so the rows gain them as
- * they are found. Where a file is given, the rows and their lead artists are kept in it, so a
+ * they are found; renewing them keeps each lead until a new one is found, and a lead worked out
+ * from songs already read, as when somebody opens the playlist, can be told to it straight away. Where a file is given, the rows and their lead artists are kept in it, so a
  * restart picks up where the last run left off. Warming it reads everything before anybody asks.
  *
  * @param options - How to read Apple's rows for this server's country and Deezer's, a playlist's
@@ -213,6 +215,18 @@ const createEditorsShelves = ({
           .find((playlist) => playlist.url === url) ?? null
       );
     },
+    learnLead: async (url, lead) => {
+      await load();
+
+      const playlist = kept?.shelves
+        .flatMap((shelf) => shelf.playlists)
+        .find((one) => one.url === url);
+
+      if (playlist !== undefined && leads.get(playlist.id) !== lead) {
+        leads.set(playlist.id, lead);
+        await save();
+      }
+    },
     renew: async ({ onProgress = () => undefined, isCancelled = () => false } = {}) => {
       await load();
 
@@ -224,8 +238,14 @@ const createEditorsShelves = ({
 
       onRead(shelves.length, shelves.flatMap((shelf) => shelf.playlists).length);
       kept = { shelves, at: now() };
-      leads.clear();
       covered.clear();
+
+      const shown = new Set(shelves.flatMap((shelf) => shelf.playlists).map(({ id }) => id));
+
+      for (const id of [...leads.keys()].filter((one) => !shown.has(one))) {
+        leads.delete(id);
+      }
+
       await save();
 
       const playlists = [
@@ -252,7 +272,10 @@ const createEditorsShelves = ({
             readCover(playlist).catch(() => undefined),
           ]);
 
-          leads.set(playlist.id, lead);
+          if (lead !== null || !leads.has(playlist.id)) {
+            leads.set(playlist.id, lead);
+          }
+
           covered.add(playlist.id);
           done += 1;
           onProgress(done, playlists.length);

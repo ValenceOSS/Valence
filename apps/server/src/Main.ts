@@ -2108,6 +2108,64 @@ const SONG_PREVIEWS_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
 
 const LEADS_TRIED = 5;
 
+/**
+ * The artist an editors' playlist's card is drawn with: the first of the artists it is most made of
+ * who has a photograph, or the first of them where none has.
+ *
+ * @param title - The playlist's name, for the log.
+ * @param list - Its songs.
+ * @returns The artist, or nothing for an empty playlist.
+ */
+const pictureLeadOf = async (title: string, list: ImportedList): Promise<string | null> => {
+  const leads = leadArtistsOf(list, LEADS_TRIED);
+
+  if (leads[0] === undefined) {
+    log.warn('music', `catalogue playlists: found no main artist for "${title}"`);
+
+    return null;
+  }
+
+  for (const lead of leads) {
+    if ((await cataloguePictures.artistPicture(lead, null).catch(() => null)) !== null) {
+      log.info('music', `catalogue playlists: "${title}" is led by ${lead}`);
+
+      return lead;
+    }
+  }
+
+  log.warn(
+    'music',
+    `catalogue playlists: found no photograph of any of the main artists of "${title}"`,
+  );
+
+  return leads[0];
+};
+
+/**
+ * Gives an editors' playlist somebody has just opened a lead artist from the songs just read, where
+ * it has none with a photograph yet, so its card need not wait for the next time the editors' rows
+ * are read.
+ *
+ * @param url - The playlist's address at its catalogue.
+ * @param list - Its songs, as just read.
+ */
+const leadOpenedEditorsPlaylist = async (url: string, list: ImportedList): Promise<void> => {
+  const shown = await musicServices.editors?.find(url);
+
+  if (shown === null || shown === undefined || shown.chart !== null) {
+    return;
+  }
+
+  const hasFace =
+    shown.leadArtist !== null &&
+    (await cataloguePictures.artistPicture(shown.leadArtist, null).catch(() => null)) !== null;
+  const lead = hasFace ? null : await pictureLeadOf(shown.title, list);
+
+  if (lead !== null) {
+    await musicServices.editors?.learnLead(url, lead);
+  }
+};
+
 const songPreviews = createSongPreviews({
   web: musicWeb.soon ?? musicWeb,
   searchWeb: musicWeb,
@@ -2277,28 +2335,7 @@ const musicServices: MusicServices = {
           ? learnCoversOf(await readApplePlaylist(musicWeb.soon ?? musicWeb, playlist.url))
           : await readDeezerPlaylist(musicWeb.soon ?? musicWeb, playlist.url);
 
-      const leads = list === null ? [] : leadArtistsOf(list, LEADS_TRIED);
-
-      if (leads[0] === undefined) {
-        log.warn('music', `catalogue playlists: found no main artist for "${playlist.title}"`);
-
-        return null;
-      }
-
-      for (const lead of leads) {
-        if ((await cataloguePictures.artistPicture(lead, null).catch(() => null)) !== null) {
-          log.info('music', `catalogue playlists: "${playlist.title}" is led by ${lead}`);
-
-          return lead;
-        }
-      }
-
-      log.warn(
-        'music',
-        `catalogue playlists: found no photograph of any of the main artists of "${playlist.title}"`,
-      );
-
-      return leads[0];
+      return list === null ? null : pictureLeadOf(playlist.title, list);
     },
     readCover: async (playlist) => {
       if (playlist.chart !== null) {
@@ -2386,13 +2423,23 @@ const musicServices: MusicServices = {
 
             songPreviews.warm(list?.songs ?? []);
 
+            if (list !== null) {
+              void leadOpenedEditorsPlaylist(source.url, list).catch(() => undefined);
+            }
+
             return list;
           })(),
         );
       }
 
       if (source.kind === 'deezer') {
-        return readDeezerPlaylist(musicWebNow, source.url);
+        const list = await readDeezerPlaylist(musicWebNow, source.url);
+
+        if (list !== null) {
+          void leadOpenedEditorsPlaylist(source.url, list).catch(() => undefined);
+        }
+
+        return list;
       }
 
       const { lastFmKey, youTubeKey } = await settings.read();
