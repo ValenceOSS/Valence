@@ -308,6 +308,52 @@ describe('MusicCollection', () => {
     );
 
     expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ kind: 'album', id: ALBUM_ID }));
+    expect(drawn.queryByRole('button', { name: 'Show all' })).toBeNull();
+  });
+
+  it('shows ten of an artist’s songs until Show all is chosen', async () => {
+    aPlayer();
+
+    const { drawn } = await draw({ kind: 'artist', id: ARTIST_ID }, (cache) => {
+      cache.setQueryData(musicQueries.artist(ARTIST_ID).queryKey, {
+        artist: ARTIST,
+        albums: [],
+        appearsOn: [],
+        popular: [],
+      });
+      cache.setQueryData(musicQueries.topSongs(ARTIST.name).queryKey, {
+        songs: Array.from({ length: 12 }, (_unused, at) => ({
+          title: `Lost Song ${at.toString()}`,
+          album: null,
+          seconds: 300,
+          previewUrl: null,
+          coverUrl: null,
+          track: null,
+        })),
+      });
+    });
+
+    expect(drawn.getByText('Lost Song 9')).toBeTruthy();
+    expect(drawn.queryByText('Lost Song 10')).toBeNull();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Show all' }));
+    await fireEvent(drawn.getByTestId('collection-rows'), 'layout', {
+      nativeEvent: { layout: { x: 0, y: 0, width: 1920, height: 1080 } },
+    });
+    await fireEvent(drawn.getByTestId('collection-rows'), 'contentSizeChange', 1920, 4000);
+    await fireEvent.scroll(drawn.getByTestId('collection-rows'), {
+      nativeEvent: {
+        contentOffset: { x: 0, y: 2000 },
+        contentSize: { width: 1920, height: 4000 },
+        layoutMeasurement: { width: 1920, height: 1080 },
+      },
+    });
+
+    expect(await drawn.findByText('Lost Song 11')).toBeTruthy();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Show fewer' }));
+
+    expect(drawn.queryByText('Lost Song 11')).toBeNull();
   });
 
   it('calls liked songs a playlist', async () => {

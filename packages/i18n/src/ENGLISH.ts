@@ -1623,6 +1623,8 @@ const ENGLISH = {
   'common.shareLink': 'Share link',
   'common.shareWithTheHousehold': 'Share with the household',
   'common.show': 'Show',
+  'common.showAll': 'Show all',
+  'common.showFewer': 'Show fewer',
   'common.showMore': 'Show more',
   'common.shows': 'Shows',
   'common.showsForQuery': 'Shows for “{query}”',
@@ -2802,8 +2804,6 @@ const ENGLISH = {
     'It’ll be added to your library once it’s downloaded.',
   'phone.anArtist.anArtistStory.requestTitle': 'Request {title}?',
   'phone.anArtist.notInYourLibrary': 'Not in your library',
-  'phone.anArtist.showAll': 'Show all',
-  'phone.anArtist.showFewer': 'Show fewer',
   'phone.anArtist.thatArtistCouldNotBeRead': 'Couldn’t load that artist.',
   'phone.anAskable.anythingAlreadyDownloadedForItIs':
     'Any files already downloaded for it will be deleted.',

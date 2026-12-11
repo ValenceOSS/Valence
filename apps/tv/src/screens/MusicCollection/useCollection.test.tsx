@@ -131,6 +131,7 @@ describe('useCollection', () => {
       source: { kind: 'album', id: ALBUM_ID, name: 'Even In Arcadia' },
       isOrdered: false,
       showsAlbum: false,
+      rowsAtFirst: null,
     });
   });
 
@@ -157,7 +158,7 @@ describe('useCollection', () => {
     expect(collection?.facts).toBe('25 songs, 1 hr 15 min');
   });
 
-  it('reads an artist as Apple Music’s most played songs of theirs mixed with their most liked, ending with their albums and those they appear on', async () => {
+  it('reads an artist as their most played songs on Deezer, ten at first, ending with their albums and those they appear on', async () => {
     const popular = [aTrack(4), aTrack(5)];
     const own = anAlbum();
     const guest = anAlbum({ id: '00000000-0000-4000-8000-00000000a1b2', title: 'Guest Spot' });
@@ -198,6 +199,7 @@ describe('useCollection', () => {
     ]);
     expect(collection?.source).toEqual({ kind: 'artist', id: ARTIST_ID, name: 'Sleep Token' });
     expect(collection?.showsAlbum).toBe(true);
+    expect(collection?.rowsAtFirst).toBe(10);
   });
 
   it('reads a playlist as the songs still on it, by whoever made it, in the order it keeps', async () => {
@@ -250,6 +252,7 @@ describe('useCollection', () => {
       source: { kind: 'liked', id: null, name: 'Liked Songs' },
       isOrdered: false,
       showsAlbum: true,
+      rowsAtFirst: null,
     });
   });
 
@@ -387,6 +390,7 @@ describe('useCollection', () => {
       source: { kind: 'tracks', id: 'daily-1', name: 'Daily Mix 1', isMix: true },
       isOrdered: false,
       showsAlbum: true,
+      rowsAtFirst: null,
     });
   });
 });

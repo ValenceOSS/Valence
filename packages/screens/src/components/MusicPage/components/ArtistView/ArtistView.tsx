@@ -43,6 +43,7 @@ import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
 import { MissingSongDialog } from '@ValenceScreens/components/MissingSongDialog/MissingSongDialog';
 import { Switch } from '@ValenceUI/Switch';
 import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
+import { firstOfTheMix } from '@ValenceClient/music/firstOfTheMix';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
 import type { TrackListMissingSong } from '@ValenceScreens/components/TrackList/TrackList.types';
 import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
@@ -61,10 +62,12 @@ const LEAST_TILES_WHILE_READING = 6;
 
 const MOST_TILES_WHILE_READING = 12;
 
+const SONGS_AT_FIRST = 10;
+
 /**
- * An artist's page: their picture, a button to follow them, their most played songs on Deezer
- * mixed with the ones of theirs this household likes most, those the library lacks there to preview
- * and ask for unless only the library's are wanted, every album of theirs, and the ones they turn up on as a guest — which is what
+ * An artist's page: their picture, a button to follow them, their most played songs on Deezer, ten
+ * at first until all are asked for, those the library lacks there to preview and ask for unless only
+ * the library's are wanted, every album of theirs, and the ones they turn up on as a guest — which is what
  * crediting each track's artists separately is for. Where MusicBrainz knows the artist, the head
  * says how many of their albums the library holds, and the albums can be widened to everything they
  * have put out, the missing ones dimmed and there to ask for.
@@ -85,6 +88,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
     enabled: asked.data !== undefined && !asked.isPlaceholderData,
   });
   const [isLibraryOnly, setIsLibraryOnly] = useState(false);
+  const [isAllOfIt, setIsAllOfIt] = useState(false);
   const [askingAbout, setAskingAbout] = useState<PlaylistMissingSong | null>(null);
   const mayRequestMusic = useMayRequestMusic();
 
@@ -138,38 +142,39 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
   const source = { kind: 'artist' as const, id: artist.id, name: artist.name };
   const mixed = mixTopSongs(popular, top.data?.songs ?? []);
   const songs = mixed.tracks;
-  const missing: TrackListMissingSong[] = isLibraryOnly
-    ? []
-    : mixed.missing.map(({ before, song }) => ({
-        key: `${song.title}-${String(song.album)}`,
-        before,
-        title: song.title,
-        artist: artist.name,
-        album: song.album,
-        coverUrl: song.coverUrl,
-        seconds: song.seconds,
-        previewUrl: song.previewUrl,
-        isRequested: song.isRequested === true,
-        ...(song.album === null
-          ? {}
-          : {
-              onAlbum: () => {
-                openByName({ kind: 'album', album: song.album ?? '', artist: artist.name });
-              },
-            }),
-        ...(mayRequestMusic
-          ? {
-              onChoose: () => {
-                setAskingAbout({
-                  title: song.title,
-                  artist: artist.name,
-                  album: song.album,
-                  releaseId: null,
-                });
-              },
-            }
-          : {}),
-      }));
+  const listed = isLibraryOnly ? { tracks: songs, missing: [] } : mixed;
+  const rowCount = listed.tracks.length + listed.missing.length;
+  const shown = isAllOfIt ? listed : firstOfTheMix(listed, SONGS_AT_FIRST);
+  const missing: TrackListMissingSong[] = shown.missing.map(({ before, song }) => ({
+    key: `${song.title}-${String(song.album)}`,
+    before,
+    title: song.title,
+    artist: artist.name,
+    album: song.album,
+    coverUrl: song.coverUrl,
+    seconds: song.seconds,
+    previewUrl: song.previewUrl,
+    isRequested: song.isRequested === true,
+    ...(song.album === null
+      ? {}
+      : {
+          onAlbum: () => {
+            openByName({ kind: 'album', album: song.album ?? '', artist: artist.name });
+          },
+        }),
+    ...(mayRequestMusic
+      ? {
+          onChoose: () => {
+            setAskingAbout({
+              title: song.title,
+              artist: artist.name,
+              album: song.album,
+              releaseId: null,
+            });
+          },
+        }
+      : {}),
+  }));
 
   return (
     <article className="flex flex-col">
@@ -279,19 +284,35 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
               <h2 className="text-lg font-semibold tracking-tight text-text">
                 {say('common.songs2')}
               </h2>
-              {mixed.missing.length === 0 ? null : (
-                <Switch
-                  label={say('screens.musicPage.artistView.onlySongsInYourLibrary')}
-                  isOn={isLibraryOnly}
-                  onToggle={() => {
-                    setIsLibraryOnly(!isLibraryOnly);
-                  }}
-                />
-              )}
+              <div className="flex items-center gap-4">
+                {rowCount > SONGS_AT_FIRST ? (
+                  <Button
+                    variant="subtle"
+                    size="none"
+                    label={isAllOfIt ? say('common.showFewer') : say('common.showAll')}
+                    hasTooltip={false}
+                    className="text-sm"
+                    onClick={() => {
+                      setIsAllOfIt(!isAllOfIt);
+                    }}
+                  >
+                    {isAllOfIt ? say('common.showFewer') : say('common.showAll')}
+                  </Button>
+                ) : null}
+                {mixed.missing.length === 0 ? null : (
+                  <Switch
+                    label={say('screens.musicPage.artistView.onlySongsInYourLibrary')}
+                    isOn={isLibraryOnly}
+                    onToggle={() => {
+                      setIsLibraryOnly(!isLibraryOnly);
+                    }}
+                  />
+                )}
+              </div>
             </div>
             <TrackList
               label={say('screens.musicPage.artistView.songsByName', { name: artist.name })}
-              tracks={songs}
+              tracks={shown.tracks}
               missing={missing}
               showsArtwork
               showsAlbum={false}

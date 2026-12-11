@@ -55,6 +55,25 @@ describe('readArtistTopSongs', () => {
     ]);
   });
 
+  it('keeps the fifty most played of the songs it asks Deezer for', async () => {
+    const web = aWebThatAnswers({
+      ...ARTIST,
+      'artist/7/top': {
+        data: Array.from({ length: 60 }, (_unused, at) => ({
+          id: at + 1,
+          title: `Song ${at.toString()}`,
+          title_short: `Song ${at.toString()}`,
+          preview: '',
+          album: null,
+        })),
+      },
+    });
+    const songs = await readArtistTopSongs(web, 'Bicep');
+
+    expect(songs).toHaveLength(50);
+    expect(songs.at(-1)?.title).toBe('Song 49');
+  });
+
   it('reads nothing where Deezer does not know the artist', async () => {
     const web = aWebThatAnswers({ 'search/artist': { data: [{ id: 7, name: 'Somebody Else' }] } });
 

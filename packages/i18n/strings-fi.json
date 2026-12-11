@@ -7095,6 +7095,16 @@
     "context": "Shown, used in several places, among them the media panel in the admin area and the media requests panel in the admin area."
   },
   {
+    "handler": "common.showAll",
+    "text": "Näytä kaikki",
+    "context": "The label of a button that shows every row of a list shown cut short at first, such as the songs on an artist's page or a row of the music page."
+  },
+  {
+    "handler": "common.showFewer",
+    "text": "Näytä vähemmän",
+    "context": "The label of a button that cuts a list shown in full back to its first rows, such as the songs on an artist's page."
+  },
+  {
     "handler": "common.showMore",
     "text": "Näytä lisää",
     "context": "The label of a button, used in several places, among them the history in the account of the phone app and the history panel."
@@ -11808,16 +11818,6 @@
     "handler": "phone.anArtist.notInYourLibrary",
     "text": "Not in your library",
     "context": "On an artist's page on the phone: the heading of the shelf of the artist's albums and EPs the library does not have."
-  },
-  {
-    "handler": "phone.anArtist.showAll",
-    "text": "Näytä kaikki",
-    "context": "Shown in the artist of the phone app."
-  },
-  {
-    "handler": "phone.anArtist.showFewer",
-    "text": "Näytä vähemmän",
-    "context": "Shown in the artist of the phone app."
   },
   {
     "handler": "phone.anArtist.thatArtistCouldNotBeRead",

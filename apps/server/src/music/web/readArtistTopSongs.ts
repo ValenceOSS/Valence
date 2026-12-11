@@ -4,9 +4,9 @@ import { findDeezerArtist } from './deezer/findDeezerArtist';
 import { deezerPreviewUrl } from './deezer/deezerPreviewUrl';
 import type { MusicWeb } from './createMusicWeb';
 
-const SONGS_ASKED = 25;
+const SONGS_ASKED = 60;
 
-const SONGS_KEPT = 10;
+const SONGS_KEPT = 50;
 
 const TopSchema = z.object({
   data: z
@@ -40,7 +40,7 @@ type TopSong = {
 };
 
 /**
- * An artist's most played songs on Deezer, most played first, each named once however many records
+ * An artist's fifty most played songs on Deezer, most played first, each named once however many records
  * carry it, with the record it is from and whether that is a single or an EP, how long it lasts,
  * where its short preview plays from through this server, and its cover at Deezer.
  *

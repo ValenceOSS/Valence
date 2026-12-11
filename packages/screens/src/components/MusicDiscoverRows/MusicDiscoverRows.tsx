@@ -57,7 +57,7 @@ const MusicDiscoverRows = ({ onAsk, rows = EVERY_ROW }: MusicDiscoverRowsProps) 
         open({ kind: 'chart', chart });
       }}
     >
-      {say('phone.anArtist.showAll')}
+      {say('common.showAll')}
     </Button>
   );
 
