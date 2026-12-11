@@ -145,7 +145,7 @@ const SongsView = () => {
           value={typed}
           placeholder={say('screens.musicPage.songsView.titleArtistOrAlbum')}
           icon={<Icon of={SearchIcon} size={16} />}
-          className="w-full sm:w-56"
+          className="w-full sm:w-auto sm:max-w-56 sm:flex-[1_1_10rem]"
           onValueChange={setTyped}
         />
 
