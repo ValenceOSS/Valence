@@ -711,6 +711,26 @@ mod tests {
         directory
     }
 
+    /// A process that runs for the seconds given and does nothing else, standing in for ffmpeg.
+    /// Windows has no `sleep` of its own, and the one Git brings crashes on some runners, so there
+    /// it pings this machine once a second instead.
+    fn waiting_for(seconds: &str) -> Command {
+        if cfg!(windows) {
+            let pings = seconds.parse::<u32>().unwrap_or(0) + 1;
+            let mut command = Command::new("ping");
+
+            command.args(["-n", &pings.to_string(), "127.0.0.1"]);
+
+            command
+        } else {
+            let mut command = Command::new("sleep");
+
+            command.arg(seconds);
+
+            command
+        }
+    }
+
     /// Puts a channel in the registry as [`held`] does, writing into the directory given.
     async fn held_in(
         registry: &LiveRegistry,
@@ -720,14 +740,14 @@ mod tests {
         lasting: &str,
         directory: PathBuf,
     ) {
-        let mut child = Command::new("sleep")
-            .arg(lasting)
+        let mut child = waiting_for(lasting)
+            .stdout(std::process::Stdio::null())
             .kill_on_drop(true)
             .spawn()
-            .expect("sleep runs");
+            .expect("a stand-in for ffmpeg runs");
 
         if lasting == "0" {
-            child.wait().await.expect("sleep ends");
+            child.wait().await.expect("the stand-in ends");
         }
 
         registry.channels.lock().await.insert(
