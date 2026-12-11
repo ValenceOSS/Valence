@@ -75,7 +75,8 @@ describe('PlaylistFolderView', () => {
     expect(screen.getByRole('button', { name: 'Playlists' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Moving' })).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'New playlist' }));
+    await userEvent.click(screen.getByRole('button', { name: 'New' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: /New playlist/ }));
 
     expect(await screen.findByRole('dialog', { name: 'New playlist' })).toBeInTheDocument();
   });
@@ -86,6 +87,7 @@ describe('PlaylistFolderView', () => {
     renderInAnAddress(<PlaylistFolderView folderId={CARDIO.id} />);
 
     await userEvent.click(await screen.findByRole('button', { name: 'More for Cardio' }));
+    expect(screen.queryByRole('menuitem', { name: /New playlist/ })).not.toBeInTheDocument();
     await userEvent.click(await screen.findByRole('menuitem', { name: /Remove folder/ }));
 
     await vi.waitFor(() => {

@@ -72,20 +72,23 @@ const PlaylistFolderView = ({ folderId }: PlaylistFolderViewProps) => {
 
   const menu = (
     <div className="flex items-center gap-2">
-      <Button
-        variant="secondary"
+      <ActionMenu
+        label={say('screens.profileEditor.readProfileForm.new')}
+        look="labelled"
         size="sm"
-        onClick={() => {
-          editing.startNewPlaylist(here.folder);
-        }}
-      >
-        <Icon of={PlusIcon} size={16} />
-        {say('common.newPlaylist')}
-      </Button>
+        align="end"
+        trigger={
+          <span className="flex items-center gap-1.5">
+            {say('screens.profileEditor.readProfileForm.new')}
+            <Icon of={PlusIcon} size={14} />
+          </span>
+        }
+        groups={[editing.makingGroupFor(here.folder)]}
+      />
       <ActionMenu
         label={say('common.moreForName', { name: here.folder.name })}
         trigger={<Icon of={MoreHorizontalIcon} size={20} />}
-        groups={editing.folderGroupsFor(here.folder, () => {
+        groups={editing.managingGroupsFor(here.folder, () => {
           open(
             here.folder.parentId === null
               ? { kind: 'playlists' }

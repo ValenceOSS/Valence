@@ -197,37 +197,42 @@ const usePlaylistFolderEditing = () => {
     };
   };
 
-  const folderGroupsFor = (folder: PlaylistFolder, onRemoved?: () => void): ActionMenuGroup[] => [
+  const makingGroupFor = (folder: PlaylistFolder): ActionMenuGroup => ({
+    items: [
+      {
+        id: 'new-playlist',
+        label: say('common.newPlaylist'),
+        icon: <Icon of={PlusFilledIcon} size={16} />,
+        onChoose: () => {
+          setMakingIn({ folder, isSmart: false });
+        },
+      },
+      ...(canMakeSmart
+        ? [
+            {
+              id: 'new-smart-playlist',
+              label: say('common.newSmartPlaylist'),
+              icon: <Icon of={ListFilterFilledIcon} size={16} />,
+              onChoose: () => {
+                setMakingIn({ folder, isSmart: true });
+              },
+            },
+          ]
+        : []),
+      {
+        id: 'new-inside',
+        label: say('common.newFolder'),
+        icon: <Icon of={FolderPlusFilledIcon} size={16} />,
+        onChoose: () => {
+          setNaming({ kind: 'new', parentId: folder.id, filing: null });
+        },
+      },
+    ],
+  });
+
+  const managingGroupsFor = (folder: PlaylistFolder, onRemoved?: () => void): ActionMenuGroup[] => [
     {
       items: [
-        {
-          id: 'new-playlist',
-          label: say('common.newPlaylist'),
-          icon: <Icon of={PlusFilledIcon} size={16} />,
-          onChoose: () => {
-            setMakingIn({ folder, isSmart: false });
-          },
-        },
-        ...(canMakeSmart
-          ? [
-              {
-                id: 'new-smart-playlist',
-                label: say('common.newSmartPlaylist'),
-                icon: <Icon of={ListFilterFilledIcon} size={16} />,
-                onChoose: () => {
-                  setMakingIn({ folder, isSmart: true });
-                },
-              },
-            ]
-          : []),
-        {
-          id: 'new-inside',
-          label: say('common.newFolder'),
-          icon: <Icon of={FolderPlusFilledIcon} size={16} />,
-          onChoose: () => {
-            setNaming({ kind: 'new', parentId: folder.id, filing: null });
-          },
-        },
         {
           id: 'rename',
           label: say('screens.music.playlistFolders.renameFolder'),
@@ -261,16 +266,18 @@ const usePlaylistFolderEditing = () => {
     isReading,
     dialog,
     playlistDialog,
-    startNewPlaylist: (folder: PlaylistFolder) => {
-      setMakingIn({ folder, isSmart: false });
-    },
     findFolder: (folderId: string) => findPlaylistFolder(tree.folders, folderId),
     startNewFolder: (parentId: string | null) => {
       setNaming({ kind: 'new', parentId, filing: null });
     },
     file,
     moveGroupFor,
-    folderGroupsFor,
+    makingGroupFor,
+    managingGroupsFor,
+    folderGroupsFor: (folder: PlaylistFolder): ActionMenuGroup[] => [
+      makingGroupFor(folder),
+      ...managingGroupsFor(folder),
+    ],
   };
 };
 
