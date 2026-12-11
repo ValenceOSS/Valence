@@ -12,7 +12,7 @@ const NO_SUCH_PROFILE = refuse('error.common.noSuchProfile');
 
 /**
  * The quality profiles, as routes under `/api`: listing, adding, changing, putting in order and
- * removing them.
+ * removing them. Music has one profile, which every music request uses, so a second is refused.
  *
  * @param profiles - The profiles.
  * @returns The routes.
@@ -22,11 +22,18 @@ const createProfileRoutes = (profiles: ProfileService) => {
 
   routes.get('/profiles', async (context) => context.json(await profiles.list()));
 
+  const hasOtherMusic = async (id: string | null) =>
+    (await profiles.list()).some((profile) => profile.kind === 'music' && profile.id !== id);
+
   routes.post('/profiles', async (context) => {
     const draft = await readBody(context.req.raw, QualityProfileDraftSchema);
 
-    return draft === null
-      ? context.json(refuse('error.profile.thatIsNotAProfile'), 400)
+    if (draft === null) {
+      return context.json(refuse('error.profile.thatIsNotAProfile'), 400);
+    }
+
+    return draft.kind === 'music' && (await hasOtherMusic(null))
+      ? context.json(refuse('error.profile.musicHasOneProfile'), 409)
       : context.json(await profiles.add(draft), 201);
   });
 
@@ -43,6 +50,10 @@ const createProfileRoutes = (profiles: ProfileService) => {
 
     if (change === null) {
       return context.json(refuse('error.profile.thatIsNotAChangeTo'), 400);
+    }
+
+    if (change.kind === 'music' && (await hasOtherMusic(context.req.param('id')))) {
+      return context.json(refuse('error.profile.musicHasOneProfile'), 409);
     }
 
     const changed = await profiles.change(context.req.param('id'), change);

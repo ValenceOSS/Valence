@@ -11228,6 +11228,11 @@
     "context": "Refusal when a player asks for a pre-roll clip, played before a film or episode, that is no longer in the folder the administrator chose."
   },
   {
+    "handler": "error.profile.musicHasOneProfile",
+    "text": "Music has one quality profile. Change that one instead.",
+    "context": "An error the server answers with (HTTP 409) in the profiles in the requests service (from `createProfileRoutes`), when a second music profile would be made."
+  },
+  {
     "handler": "error.profile.noSuchProfileOrItIs",
     "text": "אין פרופיל כזה, או שזה הפרופיל היחיד שנותר.",
     "context": "An error the server answers with (HTTP 404) in the app on the server (from `serveProfile`)."
@@ -14736,11 +14741,6 @@
     "handler": "requests.profiles.qualityNames.sourceAtResolution",
     "text": "{source} ב-{resolution}",
     "context": "A combined video quality, such as 'A web download at 1080p', used where a release's quality is given, often at the start of a sentence. {source} is a source such as 'A web download' or 'Blu-ray'; {resolution} is a resolution such as 1080p."
-  },
-  {
-    "handler": "requests.profiles.starterProfiles.anyMusic",
-    "text": "כל מוזיקה",
-    "context": "The name in the starter profiles in the profiles in the requests service."
   },
   {
     "handler": "requests.profiles.whatTheFilesSay.fileNotTakenByProfile",

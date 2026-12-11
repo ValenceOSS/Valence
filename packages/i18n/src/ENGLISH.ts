@@ -2556,6 +2556,7 @@ const ENGLISH = {
   'error.podcasts.thatEpisodeCannotBePlayed': 'That episode can’t be played right now.',
   'error.podcasts.thatShowCouldNotBeRead': 'That podcast couldn’t be read. Its feed may be down.',
   'error.preRoll.noSuchClip': 'That clip isn’t in the pre-roll folder.',
+  'error.profile.musicHasOneProfile': 'Music has one quality profile. Change that one instead.',
   'error.profile.noSuchProfileOrItIs': 'No such profile, or it’s the only one left.',
   'error.profile.sayWhichOrderToPut': 'Say which order to put the profiles in.',
   'error.profile.thatAddressAlreadyHasAnAccount': 'That email address already has an account.',
@@ -3523,7 +3524,6 @@ const ENGLISH = {
   'requests.profiles.qualityNames.aWebDownload': 'A web download',
   'requests.profiles.qualityNames.aWebRip': 'A web rip',
   'requests.profiles.qualityNames.sourceAtResolution': '{source} at {resolution}',
-  'requests.profiles.starterProfiles.anyMusic': 'Any music',
   'requests.profiles.whatTheFilesSay.fileNotTakenByProfile':
     'Its file, {named}, is {quality}, which this profile doesn’t allow',
   'requests.solver.openInTurn.theBrowserDidNotOpenA': 'The browser didn’t open a tab in time',
