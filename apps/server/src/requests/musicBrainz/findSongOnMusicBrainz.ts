@@ -13,6 +13,8 @@ type FoundSong = { recordingId: string; albumMusicBrainzId: string };
 
 const HITS = 25;
 
+const AND = ' AND ';
+
 const UncreditedGroupSchema = MusicBrainzReleaseGroupSchema.omit({ 'artist-credit': true });
 
 const RecordingsSchema = z.object({
@@ -52,30 +54,28 @@ const RecordingsSchema = z.object({
 const isSameName = (one: string, other: string): boolean =>
   nameKey(one) === nameKey(other) || nameKey(baseTitleOf(one)) === nameKey(baseTitleOf(other));
 
+type Recordings = z.infer<typeof RecordingsSchema>;
+
+type Release = NonNullable<NonNullable<Recordings['recordings'][number]>['releases'][number]>;
+
+type Pair = {
+  recordingId: string;
+  isExact: boolean;
+  releases: number;
+  release: Release;
+};
+
 /**
- * Finds a song another service named, by its title and artist, as MusicBrainz knows it: the
- * recording, and the album to file it under — the release it was named on where the service said,
- * or else the album it named, or else the album the song is best known from, an album before a
- * single and either before a compilation. Only an official release counts, and only a recording of
- * that title credited to that artist is taken, so nothing is asked for that the person did not
- * mean; on the album, a recording titled exactly as asked comes before another version of it, and
- * then the one on the most releases.
+ * Each official release of each recording found that has the song's title and is credited to its
+ * artist, with whether the recording is titled exactly as asked and how many official releases
+ * carry it.
  *
- * @param web - The way out to the web, paced as MusicBrainz asks.
+ * @param recordings - The recordings MusicBrainz found.
  * @param song - The song.
- * @returns The recording and its album, or null where MusicBrainz knows none or cannot be asked.
+ * @returns The recordings paired with their official releases.
  */
-const findSongOnMusicBrainz = async (
-  web: MusicWeb,
-  song: PlaylistMissingSong,
-): Promise<FoundSong | null> => {
-  const query = `recording:"${escapedForMusicBrainz(song.title)}" AND artist:"${escapedForMusicBrainz(song.artist)}"`;
-  const read = RecordingsSchema.safeParse(
-    await web.json(
-      `https://musicbrainz.org/ws/2/recording/?query=${encodeURIComponent(query)}&fmt=json&limit=${HITS.toString()}`,
-    ),
-  );
-  const pairs = (read.success ? read.data.recordings : []).flatMap((recording) => {
+const pairsOf = (recordings: Recordings['recordings'], song: PlaylistMissingSong): Pair[] =>
+  recordings.flatMap((recording) => {
     if (
       recording === null ||
       !isSameName(recording.title, song.title) ||
@@ -95,6 +95,55 @@ const findSongOnMusicBrainz = async (
       release,
     }));
   });
+
+/**
+ * Finds a song another service named, by its title and artist, as MusicBrainz knows it: the
+ * recording, and the album to file it under — the release it was named on where the service said,
+ * or else the album it named, or else the album the song is best known from, an album before a
+ * single and either before a compilation. Only an official release counts, and only a recording of
+ * that title credited to that artist is taken, so nothing is asked for that the person did not
+ * mean; on the album, a recording titled exactly as asked comes before another version of it, and
+ * then the one on the most releases. It is looked for on the album named first, then among official
+ * releases, then at all, each only where the one before found nothing, since a well-known song's
+ * hits can be filled with bootleg recordings of it.
+ *
+ * @param web - The way out to the web, paced as MusicBrainz asks.
+ * @param song - The song.
+ * @returns The recording and its album, or null where MusicBrainz knows none or cannot be asked.
+ */
+const findSongOnMusicBrainz = async (
+  web: MusicWeb,
+  song: PlaylistMissingSong,
+): Promise<FoundSong | null> => {
+  const byName = `recording:"${escapedForMusicBrainz(song.title)}" AND artist:"${escapedForMusicBrainz(song.artist)}"`;
+  const officially = 'status:official';
+  const queries = [
+    ...(song.album === null
+      ? []
+      : [[byName, `release:"${escapedForMusicBrainz(song.album)}"`, officially].join(AND)]),
+    [byName, officially].join(AND),
+    byName,
+  ];
+  let pairs: Pair[] = [];
+
+  for (const query of queries) {
+    const read = RecordingsSchema.safeParse(
+      await web.json(
+        `https://musicbrainz.org/ws/2/recording/?query=${encodeURIComponent(query)}&fmt=json&limit=${HITS.toString()}`,
+      ),
+    );
+
+    if (!read.success) {
+      return null;
+    }
+
+    pairs = pairsOf(read.data.recordings, song);
+
+    if (pairs.length > 0) {
+      break;
+    }
+  }
+
   const bestFirst = pairs.toSorted(
     (left, right) => Number(right.isExact) - Number(left.isExact) || right.releases - left.releases,
   );

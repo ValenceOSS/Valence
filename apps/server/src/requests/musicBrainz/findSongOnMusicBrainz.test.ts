@@ -143,6 +143,52 @@ describe('findSongOnMusicBrainz', () => {
     ).toEqual({ recordingId: 'recording-joga', albumMusicBrainzId: ALBUM });
   });
 
+  it('looks on the album named first, then among official releases, past a page of bootlegs', async () => {
+    const bootleg = {
+      ...JOGA,
+      id: 'recording-live',
+      releases: [aRelease('live', BEST_OF, 'Live Somewhere', 'Album', [], 'Bootleg')],
+    };
+    const asked: string[] = [];
+    const web = {
+      json: vi.fn((url: string) => {
+        asked.push(decodeURIComponent(url));
+
+        return Promise.resolve<JsonValue | null>({
+          recordings:
+            url.includes('status%3Aofficial') && !url.includes('release%3A') ? [JOGA] : [bootleg],
+        });
+      }),
+      bytes: vi.fn(),
+      text: vi.fn(),
+    } satisfies MusicWeb;
+
+    expect(
+      await findSongOnMusicBrainz(web, {
+        title: 'Jóga',
+        artist: 'Björk',
+        album: 'Homogenic',
+        releaseId: null,
+      }),
+    ).toEqual({ recordingId: 'recording-joga', albumMusicBrainzId: ALBUM });
+    expect(asked).toHaveLength(2);
+    expect(asked[0]).toContain('AND release:"Homogenic" AND status:official');
+    expect(asked[1]).toContain('artist:"Björk" AND status:official');
+  });
+
+  it('asks only once where the first search finds it', async () => {
+    const web = aWeb([JOGA]);
+
+    await findSongOnMusicBrainz(web, {
+      title: 'Jóga',
+      artist: 'Björk',
+      album: null,
+      releaseId: null,
+    });
+
+    expect(web.json).toHaveBeenCalledOnce();
+  });
+
   it('finds nothing where MusicBrainz cannot be asked', async () => {
     const web = { json: vi.fn(() => Promise.resolve(null)), bytes: vi.fn(), text: vi.fn() };
 
