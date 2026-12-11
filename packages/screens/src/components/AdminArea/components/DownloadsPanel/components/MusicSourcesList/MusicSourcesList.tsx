@@ -86,66 +86,73 @@ const MusicSourcesList = () => {
   const rowsOf = (order: MusicSourceOrder) => order.map((id) => ({ id }));
 
   return (
-    <div className="flex flex-col gap-2 px-5 pb-2 pt-4">
-      <h3 className={GROUP_LABEL}>{say('screens.downloadsPanel.musicSourcesList.musicSources')}</h3>
-      <p className="text-sm text-text-muted">
-        {say('screens.downloadsPanel.musicSourcesList.aSongIsSearchedForInTurn')}
-      </p>
+    <div className="px-5 pb-2 pt-2">
+      <div className="flex flex-col gap-2 border-t border-[var(--surface-line)] pt-4">
+        <h3 className={GROUP_LABEL}>
+          {say('screens.downloadsPanel.musicSourcesList.musicSources')}
+        </h3>
+        <p className="text-sm text-text-muted">
+          {say('screens.downloadsPanel.musicSourcesList.aSongIsSearchedForInTurn')}
+        </p>
 
-      <DataTable
-        height="whole"
-        label={say('screens.downloadsPanel.musicSourcesList.songOrder')}
-        columns={columnsOf(say('common.songs2'))}
-        rows={rowsOf(kept.songs)}
-        getRowId={(row) => row.id}
-        onReorder={(ids) => {
-          const songs = inSourceOrder(ids);
-
-          if (songs !== null) {
-            save({ ...kept, songs }, say('screens.downloadsPanel.musicSourcesList.songOrder'));
-          }
-        }}
-        className="m-0"
-      />
-
-      <SettingList>
-        <SettingRow
-          title={say('screens.downloadsPanel.musicSourcesList.searchAlbumsInOrder')}
-          description={say(
-            'screens.downloadsPanel.musicSourcesList.offEverySourceIsSearchedAtOnce',
-          )}
-        >
-          <Switch
-            label={say('screens.downloadsPanel.musicSourcesList.searchAlbumsInOrder')}
-            isLabelHidden
-            isOn={kept.albums !== null}
-            onToggle={() => {
-              save(
-                { ...kept, albums: kept.albums === null ? [...kept.songs] : null },
-                say('screens.downloadsPanel.musicSourcesList.albumOrder'),
-              );
-            }}
-          />
-        </SettingRow>
-      </SettingList>
-
-      {kept.albums === null ? null : (
         <DataTable
           height="whole"
-          label={say('screens.downloadsPanel.musicSourcesList.albumOrder')}
-          columns={columnsOf(say('common.albums'))}
-          rows={rowsOf(kept.albums)}
+          label={say('screens.downloadsPanel.musicSourcesList.songOrder')}
+          columns={columnsOf(say('common.songs2'))}
+          rows={rowsOf(kept.songs)}
           getRowId={(row) => row.id}
           onReorder={(ids) => {
-            const albums = inSourceOrder(ids);
+            const songs = inSourceOrder(ids);
 
-            if (albums !== null) {
-              save({ ...kept, albums }, say('screens.downloadsPanel.musicSourcesList.albumOrder'));
+            if (songs !== null) {
+              save({ ...kept, songs }, say('screens.downloadsPanel.musicSourcesList.songOrder'));
             }
           }}
           className="m-0"
         />
-      )}
+
+        <SettingList>
+          <SettingRow
+            title={say('screens.downloadsPanel.musicSourcesList.searchAlbumsInOrder')}
+            description={say(
+              'screens.downloadsPanel.musicSourcesList.offEverySourceIsSearchedAtOnce',
+            )}
+          >
+            <Switch
+              label={say('screens.downloadsPanel.musicSourcesList.searchAlbumsInOrder')}
+              isLabelHidden
+              isOn={kept.albums !== null}
+              onToggle={() => {
+                save(
+                  { ...kept, albums: kept.albums === null ? [...kept.songs] : null },
+                  say('screens.downloadsPanel.musicSourcesList.albumOrder'),
+                );
+              }}
+            />
+          </SettingRow>
+        </SettingList>
+
+        {kept.albums === null ? null : (
+          <DataTable
+            height="whole"
+            label={say('screens.downloadsPanel.musicSourcesList.albumOrder')}
+            columns={columnsOf(say('common.albums'))}
+            rows={rowsOf(kept.albums)}
+            getRowId={(row) => row.id}
+            onReorder={(ids) => {
+              const albums = inSourceOrder(ids);
+
+              if (albums !== null) {
+                save(
+                  { ...kept, albums },
+                  say('screens.downloadsPanel.musicSourcesList.albumOrder'),
+                );
+              }
+            }}
+            className="m-0"
+          />
+        )}
+      </div>
     </div>
   );
 };
