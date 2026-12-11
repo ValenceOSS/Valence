@@ -63,6 +63,10 @@ const saidOf = (refusal: RemoteRefusal, client: string): Said => {
       return saying('requests.downloads.pluginAdapter.itIsBiggerThanClientWill', { client });
     case 'unavailable':
       return saying('requests.downloads.pluginAdapter.clientCouldNotBeReachedOr', { client });
+    case 'peerAway':
+      return saying('requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares', {
+        client,
+      });
     case 'notSetUp':
       return saying('requests.downloads.pluginAdapter.clientIsNotSetUpCheck', { client });
     case 'failed':
@@ -405,7 +409,11 @@ const createPluginAdapter = ({
       const { value } = await ask('add', release, AddAnswerSchema);
 
       if ('refused' in value) {
-        throw new DownloadClientFailure(saidOf(value.refused, client.name));
+        throw new DownloadClientFailure(
+          saidOf(value.refused, client.name),
+          null,
+          value.refused.reason === 'peerAway',
+        );
       }
 
       return value.id;

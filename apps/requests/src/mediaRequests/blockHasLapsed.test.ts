@@ -27,6 +27,18 @@ describe('blockHasLapsed', () => {
     ).toBe(false);
   });
 
+  it('lets a release whose one sharer could not be reached be tried again half a day later', () => {
+    expect(
+      blockHasLapsed(
+        blockOf(
+          'requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares',
+          '2026-11-08T23:00:00.000Z',
+        ),
+        NOW,
+      ),
+    ).toBe(true);
+  });
+
   it('keeps giving up on a release that failed for what it is', () => {
     expect(
       blockHasLapsed(

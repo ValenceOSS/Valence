@@ -668,6 +668,9 @@ describe('createDownloadQueue', () => {
           'DownloadClientUnreachable',
         ),
       );
+      refusing.add.mockRejectedValueOnce(
+        new DownloadClientFailure(sayVerbatim('Nobody sharing it is about'), null, true),
+      );
 
       const { queue } = aQueue({ adapter: refusing });
 
@@ -686,6 +689,7 @@ describe('createDownloadQueue', () => {
         problemCode: 'DownloadClientUnreachable',
         isTheRelease: false,
       });
+      expect(await queue.send(SEND)).toMatchObject({ isTheRelease: true });
     });
 
     it('keeps one download for a release sent twice', async () => {

@@ -13538,6 +13538,11 @@
     "context": "Why a download client a plugin provides refused or failed a download (from `createPluginAdapter`). {client} is the download client's name."
   },
   {
+    "handler": "requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares",
+    "text": "{client} couldn’t reach whoever shares it just now.",
+    "context": "Why a download client a plugin provides couldn't start a download: the one person sharing the release, such as someone on Soulseek, is offline or can't be reached, so another release is tried. {client} is the download client's name."
+  },
+  {
     "handler": "requests.downloads.pluginAdapter.clientFoundNoVideoInIt",
     "text": "{client} não encontrou vídeo nele.",
     "context": "Why a download client a plugin provides refused or failed a download (from `createPluginAdapter`). {client} is the download client's name."

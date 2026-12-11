@@ -3263,6 +3263,8 @@ const ENGLISH = {
     '{client} can’t save this download inside its download folder. Check the client’s folder and categories.',
   'requests.downloads.pluginAdapter.clientCouldNotBeReachedOr':
     '{client} couldn’t be reached, or doesn’t have it.',
+  'requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares':
+    '{client} couldn’t reach whoever shares it just now.',
   'requests.downloads.pluginAdapter.clientFoundNoVideoInIt': '{client} found no video in it.',
   'requests.downloads.pluginAdapter.clientHandedBackAFolderOnly':
     '{client} named a folder rather than the files to fetch, which only a Soulseek client may do',

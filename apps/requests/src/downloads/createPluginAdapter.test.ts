@@ -151,6 +151,20 @@ describe('a download client a plugin provides', () => {
     ).toBe('requests.downloads.pluginAdapter.clientSaysTheAccountHasReached');
   });
 
+  it('blames the release, not the client, when whoever shares it can’t be reached', async () => {
+    const away = build(() => ({ refused: { reason: 'peerAway' } }));
+    const limited = build(() => ({ refused: { reason: 'limitReached' } }));
+    const file = { kind: 'nzb', bytes: new Uint8Array([1]) } as const;
+
+    await expect(away.adapter.add(file, 'Film', 'films')).rejects.toMatchObject({
+      isTheRelease: true,
+      said: { code: 'requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares' },
+    });
+    await expect(limited.adapter.add(file, 'Film', 'films')).rejects.toMatchObject({
+      isTheRelease: false,
+    });
+  });
+
   it('refuses an answer that does not read as the SDK says', async () => {
     const { adapter } = build(() => ({ version: 7 }));
 

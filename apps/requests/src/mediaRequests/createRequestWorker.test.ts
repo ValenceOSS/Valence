@@ -1113,6 +1113,52 @@ describe('createRequestWorker', () => {
       });
     });
 
+    it('tries the next release from the same source when whoever shares one can’t be reached, leaving that one for now', async () => {
+      const { worker, send, items, blocked } = aWorker({
+        found: () => [
+          aRelease('Dune.2021.1080p.WEB-DL.x264-AWAY', { seeders: 50 }),
+          aRelease('Dune.2021.1080p.WEB-DL.x264-GONE', { seeders: 40 }),
+          aRelease('Dune.2021.1080p.WEB-DL.x264-HERE', { seeders: 30 }),
+        ],
+        refuseSend: saying('requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares', {
+          client: 'Soulseek',
+        }),
+        refuseSendIsTheRelease: true,
+        refusesOnly: (release) => !release.title.endsWith('HERE'),
+      });
+
+      await worker.tick();
+
+      expect(send).toHaveBeenCalledTimes(3);
+      expect(await theItem(items)).toMatchObject({
+        state: 'downloading',
+        releaseTitle: 'Dune.2021.1080p.WEB-DL.x264-HERE',
+      });
+      expect((await blocked.list()).map((block) => block.title).toSorted()).toEqual([
+        'Dune.2021.1080p.WEB-DL.x264-AWAY',
+        'Dune.2021.1080p.WEB-DL.x264-GONE',
+      ]);
+    });
+
+    it('tries five releases at most in one search when nobody sharing them can be reached', async () => {
+      const { worker, send, items, blocked } = aWorker({
+        found: () =>
+          ['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((group, place) =>
+            aRelease(`Dune.2021.1080p.WEB-DL.x264-${group}`, { seeders: 70 - place }),
+          ),
+        refuseSend: saying('requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares', {
+          client: 'Soulseek',
+        }),
+        refuseSendIsTheRelease: true,
+      });
+
+      await worker.tick();
+
+      expect(send).toHaveBeenCalledTimes(5);
+      expect(await blocked.list()).toHaveLength(5);
+      expect(await theItem(items)).toMatchObject({ state: 'wanted' });
+    });
+
     it('tries no other release when the download client is what refused', async () => {
       const { worker, send, items } = aWorker({
         found: () => [

@@ -701,7 +701,11 @@ const createDownloadQueue = ({
           .add(file, read.title, client.categories[categoryKindOf(read.libraryKind)]);
       } catch (error) {
         return error instanceof DownloadClientFailure
-          ? { refused: error.said, problemCode: error.problemCode, isTheRelease: false }
+          ? {
+              refused: error.said,
+              problemCode: error.problemCode,
+              isTheRelease: error.isTheRelease,
+            }
           : { refused: UNASKABLE, problemCode: null, isTheRelease: false };
       }
 

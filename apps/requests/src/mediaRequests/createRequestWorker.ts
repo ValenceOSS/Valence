@@ -14,6 +14,7 @@ import type { AnimeAnswer, AnimeFacts, AnimeNumbering } from '@ValenceContracts/
 import type { JudgedForRequest } from '@ValenceRequests/mediaRequests/judgeForRequest';
 import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
 import { blockHasLapsed } from '@ValenceRequests/mediaRequests/blockHasLapsed';
+import { PASSING_PROBLEMS } from '@ValenceRequests/mediaRequests/PASSING_PROBLEMS';
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
 import { MUSIC_SOURCES_DEFAULTS } from '@ValenceContracts/schemas/MusicSources';
 import type { MusicSources } from '@ValenceContracts/schemas/MusicSources';
@@ -224,6 +225,8 @@ const STILL_FETCHING: readonly QueuedDownloadState[] = [
 ];
 
 const MOST_FILING_ATTEMPTS = 5;
+
+const MOST_AWAY_TRIES = 5;
 
 /**
  * The releases a film or episode is missing from, with one more, each once.
@@ -635,13 +638,14 @@ const createRequestWorker = ({
     holding: readonly RequestItemRecord[],
     score: number,
     isPickedByHand = false,
-  ): Promise<{ refused: Said; isTheRelease: boolean } | null> => {
+  ): Promise<{ refused: Said; isTheRelease: boolean; isPassing: boolean } | null> => {
     const url = release.magnetUrl ?? release.downloadUrl;
 
     if (url === null) {
       return {
         refused: saying('requests.mediaRequests.requestWorker.theReleaseHasNoLinkTo'),
         isTheRelease: true,
+        isPassing: false,
       };
     }
 
@@ -675,7 +679,14 @@ const createRequestWorker = ({
         });
       }
 
-      return { refused: sent.refused, isTheRelease: sent.isTheRelease };
+      const isPassing =
+        sent.isTheRelease && sent.refused.code !== null && PASSING_PROBLEMS.has(sent.refused.code);
+
+      if (isPassing) {
+        await block(request.id, release.title, release.indexerId, sent.refused);
+      }
+
+      return { refused: sent.refused, isTheRelease: sent.isTheRelease, isPassing };
     }
 
     if (!(await isStillWanted(request.id))) {
@@ -854,7 +865,8 @@ const createRequestWorker = ({
     let sentTitle = first === null ? picked.title : null;
 
     if (first?.isTheRelease === true) {
-      const failedIndexers = new Set([picked.indexerId]);
+      const failedIndexers = new Set(first.isPassing ? [] : [picked.indexerId]);
+      let awayTries = first.isPassing ? 1 : 0;
 
       for (const release of fallbacks) {
         const holdingIt = judged.holding.get(release.id);
@@ -868,6 +880,10 @@ const createRequestWorker = ({
           continue;
         }
 
+        if (awayTries >= MOST_AWAY_TRIES) {
+          break;
+        }
+
         const problem = await send(request, release, holdingIt, scored.score);
 
         if (problem === null) {
@@ -879,7 +895,11 @@ const createRequestWorker = ({
           break;
         }
 
-        failedIndexers.add(release.indexerId);
+        if (problem.isPassing) {
+          awayTries += 1;
+        } else {
+          failedIndexers.add(release.indexerId);
+        }
       }
     }
 

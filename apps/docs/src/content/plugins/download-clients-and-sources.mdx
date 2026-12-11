@@ -183,10 +183,13 @@ A handler that can't do something returns a reason rather than throwing, so Vale
 | `noVideoFile`  | There is no video file in it                      | [Error 704](/use/playback-errors#error-704) |
 | `tooBig`       | It is larger than the service will send           | [Error 705](/use/playback-errors#error-705) |
 | `unavailable`  | The service couldn't be reached, or is down       | [Error 706](/use/playback-errors#error-706) |
+| `peerAway`     | Whoever shares it is offline or can't be reached  | [Error 706](/use/playback-errors#error-706) |
 | `notSetUp`     | The plugin can't sign in to the service           | [Error 707](/use/playback-errors#error-707) |
 | `failed`       | Anything else                                     | [Error 706](/use/playback-errors#error-706) |
 
 `message` is optional, up to 300 characters of the service's own words. Valence says what went wrong in its own words, so nobody is shown it.
+
+A download client returns `peerAway` when the one person sharing a release is offline or can't be reached, as on Soulseek, rather than the service itself. Valence then tries the next release it found, and leaves that one alone for half a day before trying it again.
 
 ## Trying it locally
 

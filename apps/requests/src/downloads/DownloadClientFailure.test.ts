@@ -20,4 +20,11 @@ describe('DownloadClientFailure', () => {
     ).toBe('DownloadClientLoginRefused');
     expect(new DownloadClientFailure(sayVerbatim('Something else')).problemCode).toBeNull();
   });
+
+  it('says whether the release was at fault rather than the client, which by default it was not', () => {
+    expect(new DownloadClientFailure(sayVerbatim('Nobody has it'), null, true).isTheRelease).toBe(
+      true,
+    );
+    expect(new DownloadClientFailure(sayVerbatim('Something else')).isTheRelease).toBe(false);
+  });
 });

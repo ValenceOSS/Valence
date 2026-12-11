@@ -13,6 +13,7 @@ describe('refusalOf', () => {
       'sourceNoFile',
       'sourceTooBig',
       'sourceUnreachable',
+      'sourceUnreachable',
       'sourceNotSetUp',
       'sourceUnreachable',
     ]);
