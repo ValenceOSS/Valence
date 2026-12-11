@@ -2124,7 +2124,7 @@ const songPreviews = createSongPreviews({
  * Tells the cover store where the record each song of a playlist is on has its cover, under the
  * record's kind where it is a single or an EP, so an album of the same name never takes it, and
  * remembers its artists' Apple ids, as the list names them, so its artists' pictures need not ask
- * Apple to search for them, and starts looking for its songs' previews straight away.
+ * Apple to search for them.
  *
  * @param list - The playlist as read, or nothing where it could not be.
  * @returns The same playlist.
@@ -2144,8 +2144,6 @@ const learnCoversOf = (list: ImportedList | null): ImportedList | null => {
         .catch(() => undefined);
     }
   }
-
-  songPreviews.warm(list?.songs ?? []);
 
   return list;
 };
@@ -2383,7 +2381,13 @@ const musicServices: MusicServices = {
 
       if (source.kind === 'apple') {
         return cataloguePictures.whileListRead(
-          (async () => learnCoversOf(await readApplePlaylist(musicWebNow, source.url)))(),
+          (async () => {
+            const list = learnCoversOf(await readApplePlaylist(musicWebNow, source.url));
+
+            songPreviews.warm(list?.songs ?? []);
+
+            return list;
+          })(),
         );
       }
 
