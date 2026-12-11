@@ -480,7 +480,7 @@ const MusicLibrary = () => {
                     })
               }
               aria-expanded={openFolders.has(entry.folderId)}
-              className="absolute end-1 top-1/2 -translate-y-1/2"
+              className="absolute inset-y-0 end-1 my-auto"
               onClick={() => {
                 if (entry.folderId !== undefined) {
                   toggleFolder(entry.folderId);
