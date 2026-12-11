@@ -6,7 +6,8 @@ describe('podcastQueries', () => {
     expect(podcastQueries.mine().queryKey).toEqual(['podcasts', 'mine']);
     expect(podcastQueries.search('news').queryKey).toEqual(['podcasts', 'search', 'news']);
     expect(podcastQueries.show('itunes:1').queryKey).toEqual(['podcasts', 'show', 'itunes:1']);
-    expect(podcastQueries.top().queryKey).toEqual(['podcasts', 'top']);
+    expect(podcastQueries.top().queryKey).toEqual(['podcasts', 'top', 'every']);
+    expect(podcastQueries.top('1303').queryKey).toEqual(['podcasts', 'top', '1303']);
   });
 
   it('searches only once something is typed', () => {

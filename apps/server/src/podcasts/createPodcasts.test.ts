@@ -103,6 +103,20 @@ describe('createPodcasts', () => {
     expect(chart).toHaveBeenCalledTimes(2);
   });
 
+  it('pages through one genre’s chart alone where one is asked for', async () => {
+    const chart = vi.fn(() => Promise.resolve(Array.from({ length: 40 }, (_, at) => aShow(at))));
+    const podcasts = createPodcasts(options({ chart }));
+
+    const second = await podcasts.top('pat', 1, '1303');
+
+    expect(second.shows.map((show) => show.key)).toEqual(
+      Array.from({ length: 10 }, (_, at) => `itunes:${(at + 30).toString()}`),
+    );
+    expect(second.hasMore).toBe(false);
+    expect(chart).toHaveBeenCalledTimes(1);
+    expect(chart).toHaveBeenCalledWith('1303');
+  });
+
   it('gathers the episodes a profile is partway through and the newest of its shows', async () => {
     const podcasts = createPodcasts(
       options({

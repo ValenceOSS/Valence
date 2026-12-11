@@ -42,6 +42,14 @@ describe('fetchPodcasts', () => {
     await expect(fetchTopPodcasts(0)).resolves.toEqual({ shows: [], hasMore: false });
   });
 
+  it('reads a page of one kind of podcast', async () => {
+    const fetchMock = aServerAnswering({ shows: [SHOW], hasMore: false });
+
+    await fetchTopPodcasts(1, '1303');
+
+    expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/podcasts/top?page=1&genre=1303');
+  });
+
   it('reads the profile’s podcasts and one show', async () => {
     aServerAnswering({ shows: [], continuing: [], newest: [] });
 

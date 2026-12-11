@@ -67,6 +67,12 @@ describe('musicView', () => {
     expect(writeMusicView({ kind: 'folder', id: 'f1' })).toBe('folder:f1');
   });
 
+  it('reads and writes one category of podcast, and every category where it is not one', () => {
+    expect(readMusicView('podcasts:1303')).toEqual({ kind: 'podcasts', genre: '1303' });
+    expect(writeMusicView({ kind: 'podcasts', genre: '1303' })).toBe('podcasts:1303');
+    expect(readMusicView('podcasts:comedy')).toEqual({ kind: 'podcasts' });
+  });
+
   it('reads and writes the pages of the library', () => {
     for (const kind of [
       'albums',

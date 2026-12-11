@@ -1,3 +1,6 @@
+import { PodcastGenreSchema } from '@ValenceContracts/schemas/PodcastGenre';
+import type { PodcastGenre } from '@ValenceContracts/schemas/PodcastGenre';
+
 type MusicView =
   | { kind: 'home' }
   | { kind: 'album'; id: string }
@@ -7,7 +10,7 @@ type MusicView =
   | { kind: 'songs' }
   | { kind: 'audiobooks' }
   | { kind: 'radio' }
-  | { kind: 'podcasts' }
+  | { kind: 'podcasts'; genre?: PodcastGenre }
   | { kind: 'podcast'; id: string }
   | { kind: 'chart'; chart: 'album' | 'artist' }
   | { kind: 'mix'; id: string; isRequestingMissing?: boolean }
@@ -28,7 +31,7 @@ const REQUESTING = ':request';
  * Reads which part of the music section an address is showing.
  *
  * One value in the address carries it — "album:…", "artist:…", "mix:…", "editors:…", "folder:…",
- * "search:…" — so every page of the
+ * "search:…", "podcasts:…" for one category of podcast — so every page of the
  * section can be linked to, bookmarked and gone back to, without the router needing a path for
  * each of them. A playlist's ends ":request" where its missing songs are being requested, which is
  * where the notice that their albums were found leads.
@@ -44,6 +47,11 @@ const readMusicView = (listen: string | null): MusicView => {
   const split = listen.indexOf(':');
   const kind = split === -1 ? listen : listen.slice(0, split);
   const rest = split === -1 ? '' : listen.slice(split + 1);
+  const genre = PodcastGenreSchema.safeParse(rest);
+
+  if (kind === 'podcasts' && genre.success) {
+    return { kind, genre: genre.data };
+  }
 
   if (
     kind === 'liked' ||
@@ -97,6 +105,10 @@ const readMusicView = (listen: string | null): MusicView => {
 const writeMusicView = (view: MusicView): string | null => {
   if (view.kind === 'home') {
     return null;
+  }
+
+  if (view.kind === 'podcasts' && view.genre !== undefined) {
+    return `podcasts:${view.genre}`;
   }
 
   if (

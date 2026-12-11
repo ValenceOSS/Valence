@@ -5159,7 +5159,7 @@
   {
     "handler": "common.history",
     "text": "Історія",
-    "context": "The title, used in several places, among them the account panels in the account of the phone app and the open library on the server (from `readOpenLibraryShelves`)."
+    "context": "The title, used in several places, among them the account panels in the account of the phone app and the open library on the server (from `readOpenLibraryShelves`), and one of the podcast categories on the Podcasts page (from `PODCAST_GENRES`)."
   },
   {
     "handler": "common.holds",
@@ -5829,7 +5829,7 @@
   {
     "handler": "common.music",
     "text": "Музика",
-    "context": "The label, used in several places, among them the library of the phone app and the search of the phone app."
+    "context": "The label, used in several places, among them the library of the phone app and the search of the phone app. Also one of the podcast categories on the Podcasts page (from `PODCAST_GENRES`)."
   },
   {
     "handler": "common.mute",
@@ -17581,7 +17581,7 @@
   {
     "handler": "screens.adminArea.announcementCard.news",
     "text": "Новини",
-    "context": "The announcement an administrator posts for everybody, from the admin area. The least serious kind of announcement."
+    "context": "The announcement an administrator posts for everybody, from the admin area. The least serious kind of announcement. Also one of the podcast categories on the Podcasts page (from `PODCAST_GENRES`)."
   },
   {
     "handler": "screens.adminArea.announcementCard.post",
@@ -39525,9 +39525,89 @@
     "context": "The title of a callout in the plugin surface view."
   },
   {
+    "handler": "screens.podcasts.chooseACategory",
+    "text": "Choose a category",
+    "context": "On the Podcasts page, the name read out for the menu that narrows the page to one category of podcast, such as Comedy or True crime."
+  },
+  {
     "handler": "screens.podcasts.continueThePodcasts",
     "text": "Continue your podcasts",
     "context": "On the Audio home: a row of podcast episodes somebody is partway through."
+  },
+  {
+    "handler": "screens.podcasts.everyCategory",
+    "text": "Every category",
+    "context": "On the Podcasts page, the first choice in the menu of podcast categories, and its label while none is chosen: the page shows every category, a shelf for each."
+  },
+  {
+    "handler": "screens.podcasts.genres.arts",
+    "text": "Arts",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.business",
+    "text": "Business",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.education",
+    "text": "Education",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.fiction",
+    "text": "Fiction",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.government",
+    "text": "Government",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.healthAndFitness",
+    "text": "Health and fitness",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.kidsAndFamily",
+    "text": "Kids and family",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.leisure",
+    "text": "Leisure",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.religionAndSpirituality",
+    "text": "Religion and spirituality",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.science",
+    "text": "Science",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.societyAndCulture",
+    "text": "Society and culture",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.technology",
+    "text": "Technology",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.trueCrime",
+    "text": "True crime",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.tvAndFilm",
+    "text": "TV and film",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
   },
   {
     "handler": "screens.podcasts.loadingMorePodcasts",
@@ -39992,7 +40072,7 @@
   {
     "handler": "screens.radio.genres.comedy",
     "text": "Comedy",
-    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`). Also one of the podcast categories on the Podcasts page (from `PODCAST_GENRES`)."
   },
   {
     "handler": "screens.radio.genres.disco",
@@ -40062,7 +40142,7 @@
   {
     "handler": "screens.radio.genres.sport",
     "text": "Sport",
-    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`). Also one of the podcast categories on the Podcasts page (from `PODCAST_GENRES`)."
   },
   {
     "handler": "screens.radio.genres.talk",

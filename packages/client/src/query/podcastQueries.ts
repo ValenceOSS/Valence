@@ -6,6 +6,8 @@ import {
   searchPodcasts,
 } from '@ValenceClient/podcasts/fetchPodcasts';
 
+import type { PodcastGenre } from '@ValenceContracts/schemas/PodcastGenre';
+
 const PODCASTS = ['podcasts'] as const;
 
 const DIRECTORY_KEPT_MS = 30 * 60_000;
@@ -32,14 +34,16 @@ const search = (query: string) =>
   });
 
 /**
- * The podcasts listened to most in this server's country, a page at a time, without end.
+ * The podcasts listened to most in this server's country, a page at a time: of every kind, without
+ * end, or of one kind.
  *
+ * @param genre - Apple's id for the kind, or null for every kind.
  * @returns The query.
  */
-const top = () =>
+const top = (genre: PodcastGenre | null = null) =>
   infiniteQueryOptions({
-    queryKey: [...PODCASTS, 'top'],
-    queryFn: ({ pageParam }) => fetchTopPodcasts(pageParam),
+    queryKey: [...PODCASTS, 'top', genre ?? 'every'],
+    queryFn: ({ pageParam }) => fetchTopPodcasts(pageParam, genre),
     initialPageParam: 0,
     getNextPageParam: (last, all) => (last.hasMore ? all.length : undefined),
     staleTime: DIRECTORY_KEPT_MS,
