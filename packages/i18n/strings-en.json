@@ -32412,7 +32412,7 @@
   },
   {
     "handler": "screens.downloadsPanel.describeDownloadState.itIsNumberPlaceInTheir",
-    "text": "The person sharing it is sending to others first. It’s number {place} in their queue.",
+    "text": "Number {place} in the sharer’s queue.",
     "context": "Why a Soulseek download is queued, shown beside its Download queued state in the downloads panel, where the person sharing it has said how far along their queue it is. {place} is its place, such as 3."
   },
   {
@@ -32452,7 +32452,7 @@
   },
   {
     "handler": "screens.downloadsPanel.describeDownloadState.thePersonSharingItIsSending",
-    "text": "The person sharing it is sending to others first, so it waits its turn.",
+    "text": "Waiting in the sharer’s queue.",
     "context": "Why a Soulseek download is queued, shown beside its Download queued state in the downloads panel: the one person sharing it is busy uploading to other people."
   },
   {

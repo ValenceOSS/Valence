@@ -8218,7 +8218,7 @@ const ENGLISH = {
     'From {client} into the download folder',
   'screens.downloadsPanel.describeDownloadState.importQueued': 'Import queued',
   'screens.downloadsPanel.describeDownloadState.itIsNumberPlaceInTheir':
-    'The person sharing it is sending to others first. It’s number {place} in their queue.',
+    'Number {place} in the sharer’s queue.',
   'screens.downloadsPanel.describeDownloadState.learningWhatFilesItHolds':
     'Fetching the file list.',
   'screens.downloadsPanel.describeDownloadState.linkingNameIntoFolder':
@@ -8230,7 +8230,7 @@ const ENGLISH = {
   'screens.downloadsPanel.describeDownloadState.nothingIsArriving': 'No data is being received.',
   'screens.downloadsPanel.describeDownloadState.onClient': 'On {client}',
   'screens.downloadsPanel.describeDownloadState.thePersonSharingItIsSending':
-    'The person sharing it is sending to others first, so it waits its turn.',
+    'Waiting in the sharer’s queue.',
   'screens.downloadsPanel.describeDownloadState.waitingItsTurnToImport':
     'Waiting its turn to import.',
   'screens.downloadsPanel.describeDownloadState.waitingToBeCopiedFromClient':

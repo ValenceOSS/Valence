@@ -50,10 +50,10 @@ describe('describeDownloadState', () => {
     const queued: QueuedDownload = { ...A_DOWNLOAD, state: 'queued', problem: null };
 
     expect(describeDownloadState({ ...queued, sharerQueue: { place: null } }).detail).toBe(
-      'The person sharing it is sending to others first, so it waits its turn.',
+      'Waiting in the sharer’s queue.',
     );
     expect(describeDownloadState({ ...queued, sharerQueue: { place: 3 } }).detail).toBe(
-      'The person sharing it is sending to others first. It’s number 3 in their queue.',
+      'Number 3 in the sharer’s queue.',
     );
     expect(describeDownloadState(queued).detail).toBeNull();
   });
