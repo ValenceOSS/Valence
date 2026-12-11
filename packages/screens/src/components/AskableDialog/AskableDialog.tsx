@@ -1,4 +1,5 @@
 import { useMe } from '@ValenceClient/requests/useMe';
+import { SpacedTime } from '@ValenceUI/SpacedTime';
 import { askableReadAgainIn } from '@ValenceClient/requests/askableReadAgainIn';
 import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
 import { useEffect, useState } from 'react';
@@ -799,10 +800,14 @@ const AskableDialog = ({
                             albumSeconds === 0 ? null : formatDuration(albumSeconds),
                           ]
                             .filter((fact) => fact !== null)
-                            .map((fact, at) => (
+                            .map((fact, at, facts) => (
                               <span key={fact}>
                                 {at === 0 && title.subtitle === null ? '' : '· '}
-                                {fact}
+                                {albumSeconds !== 0 && at === facts.length - 1 ? (
+                                  <SpacedTime time={fact} />
+                                ) : (
+                                  fact
+                                )}
                               </span>
                             ))}
                           {standing === null ? null : (

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { SpacedTime } from '@ValenceUI/SpacedTime';
 import { useIsStuck } from '@ValenceScreens/library/useIsStuck';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import {
@@ -132,7 +133,8 @@ const SongsView = () => {
           {say('common.songs2')}
           {first === undefined ? null : (
             <span className="hidden text-xs font-normal text-text-muted/70 md:inline">
-              {sayCount('common.count.songs', first.total)} · {formatDuration(first.totalSeconds)}
+              {sayCount('common.count.songs', first.total)} ·{' '}
+              <SpacedTime time={formatDuration(first.totalSeconds)} />
             </span>
           )}
         </h2>

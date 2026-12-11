@@ -1,4 +1,5 @@
 import { sourceOfMix } from '@ValenceScreens/music/sourceOfMix';
+import { SpacedTime } from '@ValenceUI/SpacedTime';
 import { useEffect, useRef, useState } from 'react';
 import { Download as DownloadIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
@@ -182,7 +183,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
         details={
           <span>
             {mix?.detail} · {sayCount('common.count.songs', tracks.length)} ·{' '}
-            {formatDuration(total)}
+            <SpacedTime time={formatDuration(total)} />
             {missing.length === 0
               ? null
               : ` · ${sayCount('common.count.songsNotInYourLibrary', missing.length)}`}

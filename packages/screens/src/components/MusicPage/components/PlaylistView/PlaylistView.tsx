@@ -1,4 +1,5 @@
 import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
+import { SpacedTime } from '@ValenceUI/SpacedTime';
 import { FramePictureDialog } from '@ValenceScreens/components/FramePictureDialog/FramePictureDialog';
 import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
 import { PLAY_ON_ARTWORK } from '@ValenceScreens/music/PLAY_ON_ARTWORK';
@@ -241,7 +242,9 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
               )}
             </span>
             {playlist.durationSeconds === 0 ? null : (
-              <span>· {formatDuration(playlist.durationSeconds)}</span>
+              <span>
+                · <SpacedTime time={formatDuration(playlist.durationSeconds)} />
+              </span>
             )}
             {playlist.isSmart ? <span>· {say('common.fillsItselfFromItsRules')}</span> : null}
             {playlist.isOrdered && !playlist.isSmart ? (
