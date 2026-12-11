@@ -4,6 +4,7 @@ import { MonogramArt } from '@ValenceUI/MonogramArt';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import type { PlaylistCoverProps } from './PlaylistCover.types';
 
+const BASE_TEXT_PX = 16;
 /**
  * A playlist's cover: the one its owner gave it, or else one made of the covers of what is in it —
  * the first album's alone where there is only one, four in a grid once there are four, and its
@@ -45,8 +46,13 @@ const PlaylistCover = ({
         standIn === undefined ? (
           <MonogramArt title={name} />
         ) : (
-          <span className="flex items-center justify-center">
-            <Icon of={standIn} size={iconSize} />
+          <span
+            className="flex items-center justify-center"
+            style={Object.fromEntries([
+              ['--cover-icon', `${(iconSize / BASE_TEXT_PX).toString()}rem`],
+            ])}
+          >
+            <Icon of={standIn} size={iconSize} className="size-[var(--cover-icon)]" />
           </span>
         )
       ) : (
