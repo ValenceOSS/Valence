@@ -1663,8 +1663,10 @@ const createAppContext = (options: CreateAppOptions) => {
    * is written for that library, then the one marked for when no quality is chosen, then their
    * first. Where profiles fit but none is theirs the ask is refused rather than handed to one of
    * somebody else's. Where no profile fits at all, none is named and requesting carries on as it
-   * does on a server with no profiles. Whoever manages requesting is left to the library's own, as
-   * they are never gated.
+   * does on a server with no profiles. Whoever manages requesting is left to the library's own for
+   * video, as they are never gated; music is never asked about a quality, so a music request that
+   * names none, whoever makes it, goes through the server's default music profile where one is
+   * marked, then the same order.
    *
    * Run before anything is drafted, because working out what a request would look like reveals what
    * libraries take requests, and somebody who may not ask should not learn that from being refused.
@@ -1719,15 +1721,17 @@ const createAppContext = (options: CreateAppOptions) => {
       };
     }
 
-    if (asked.profileId !== undefined || isManaging || fitting.length === 0) {
+    if (asked.profileId !== undefined || (isManaging && !isMusic) || fitting.length === 0) {
       return { kind: 'chosen', profileId: asked.profileId };
     }
 
+    const pool = isManaging ? fitting : choices;
     const chosenForThem =
-      choices.find((profile) => profile.id === into?.requestProfileId) ??
-      choices.find((profile) => into !== undefined && profile.libraryIds.includes(into.id)) ??
-      choices.find((profile) => profile.isFallback) ??
-      choices[0];
+      pool.find((profile) => profile.isDefault) ??
+      pool.find((profile) => profile.id === into?.requestProfileId) ??
+      pool.find((profile) => into !== undefined && profile.libraryIds.includes(into.id)) ??
+      pool.find((profile) => profile.isFallback) ??
+      pool[0];
 
     return chosenForThem === undefined
       ? { kind: 'refused', status: 403, ...refuse('error.server.noQualityHereIsAvailableTo') }

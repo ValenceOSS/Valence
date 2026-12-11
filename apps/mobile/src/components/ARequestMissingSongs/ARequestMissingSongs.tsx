@@ -7,7 +7,6 @@ import { describeStanding } from '@ValenceClient/requests/describeStanding';
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
 import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
 import { Button } from '@ValenceMobile/components/Button/Button';
-import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRow';
 import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
@@ -30,8 +29,7 @@ const styles = StyleSheet.create({
  * the web's dialog for it does: each album once, found by the server as the sheet opens and switched
  * on where it can be asked for, beside what stands in the way of any that cannot. The server goes on
  * looking if the sheet is put away, and nothing can be requested until every album has been looked
- * for. The quality is asked once, where there is a choice, and every album switched on is asked for
- * at it.
+ * for. Every album switched on is asked for at the server's quality for music.
  *
  * @param playlistId - The playlist.
  * @param isOpen - Whether the sheet is up.
@@ -48,10 +46,7 @@ const ARequestMissingSongs = ({
   const matching = useQuery(requestsQueries.missingAlbums(playlistId, isOpen));
   const albums = matching.data?.albums ?? [];
   const isMatching = matching.data?.isMatching !== false;
-  const offered = useQuery(requestsQueries.profilesOnOffer('album', isOpen));
-  const choices = offered.data?.forcedId === null ? offered.data.choices : [];
   const [leftOut, setLeftOut] = useState<ReadonlySet<string>>(new Set());
-  const [quality, setQuality] = useState<string | null>(null);
   const [isAsking, setIsAsking] = useState(false);
   const ticked = [
     ...new Set(
@@ -63,12 +58,11 @@ const ARequestMissingSongs = ({
     ),
   ];
   const looking = albums.filter((album) => !album.isMatched).length;
-  const needsQuality = choices.length > 1 && quality === null;
 
   const send = async () => {
     setIsAsking(true);
 
-    const { asked, refused } = await askForEveryAlbum(ticked, choices.length > 1 ? quality : null);
+    const { asked, refused } = await askForEveryAlbum(ticked, null);
 
     setIsAsking(false);
     onRequested();
@@ -89,15 +83,6 @@ const ARequestMissingSongs = ({
       onClose={onClose}
     >
       <Words tone="muted">{say('common.requestsTheAlbumsTheMissingSongsAreOn')}</Words>
-
-      {choices.length > 1 ? (
-        <SegmentedRow
-          label={say('common.quality')}
-          items={choices.map((choice) => ({ id: choice.id, label: choice.name }))}
-          value={quality}
-          onSelect={setQuality}
-        />
-      ) : null}
 
       {matching.isError ? (
         <Words tone="danger">{say('common.theMissingAlbumsCouldNotBeFound')}</Words>
@@ -175,7 +160,7 @@ const ARequestMissingSongs = ({
 
       <Button
         isBusy={isAsking}
-        isDisabled={isMatching || ticked.length === 0 || needsQuality}
+        isDisabled={isMatching || ticked.length === 0}
         onPress={() => {
           void send();
         }}

@@ -625,13 +625,11 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                         info={
                           <SettingInfo
                             name={say('screens.adminArea.profileEditor.alwaysUseThisProfile')}
-                            detail={`${
+                            detail={
                               isVideo
-                                ? say(
-                                    'screens.adminArea.profileEditor.everyFilmAndSeriesRequestUsesThis',
-                                  )
-                                : say('screens.adminArea.profileEditor.everyMusicRequestUsesThis')
-                            }\n\n${say('screens.adminArea.profileEditor.leaveOffToLetPeoplePick')}`}
+                                ? `${say('screens.adminArea.profileEditor.everyFilmAndSeriesRequestUsesThis')}\n\n${say('screens.adminArea.profileEditor.leaveOffToLetPeoplePick')}`
+                                : `${say('screens.adminArea.profileEditor.everyMusicRequestUsesThis')}\n\n${say('screens.adminArea.profileEditor.leaveOffToUseTheOneForNoQuality')}`
+                            }
                           />
                         }
                         {...(holdsDefault === undefined || values.isDefault

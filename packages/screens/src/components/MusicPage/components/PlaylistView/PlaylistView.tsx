@@ -616,7 +616,6 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
       {mayRequestMusic ? (
         <RequestMissingSongsDialog
           playlistId={playlist.id}
-          name={playlist.name}
           isOpen={isAskingForMissing || isRequestingMissing}
           onClose={() => {
             setIsAskingForMissing(false);

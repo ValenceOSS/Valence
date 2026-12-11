@@ -498,6 +498,40 @@ describe('AskableDialog', () => {
     });
   });
 
+  it('never asks which quality to request music at, leaving it to the server', async () => {
+    fetchProfilesOnOffer.mockResolvedValue({
+      choices: [
+        { id: 'lossless', name: 'Lossless', kind: 'music' },
+        { id: 'small', name: 'MP3 320', kind: 'music' },
+      ],
+      forcedId: null,
+    });
+    fetchAskable.mockResolvedValue(
+      aTitle({
+        kind: 'album',
+        id: '6ba7b810-9dad-11d1-80b4-00c04fd430c8',
+        title: 'The Wall',
+        subtitle: 'Pink Floyd',
+      }),
+    );
+
+    open('album:6ba7b810-9dad-11d1-80b4-00c04fd430c8');
+
+    const request = await screen.findByRole('button', { name: 'Request' });
+
+    expect(request).not.toHaveAttribute('aria-haspopup');
+
+    await userEvent.click(request);
+
+    await waitFor(() => {
+      expect(askForMedia).toHaveBeenCalledWith({
+        kind: 'album',
+        musicBrainzId: '6ba7b810-9dad-11d1-80b4-00c04fd430c8',
+      });
+    });
+    expect(fetchProfilesOnOffer).not.toHaveBeenCalledWith('album', expect.anything());
+  });
+
   it('does not ask where there is only one quality to ask at', async () => {
     fetchProfilesOnOffer.mockResolvedValue({ choices: [aQuality('hd', '1080p')], forcedId: null });
 

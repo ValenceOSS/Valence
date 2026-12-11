@@ -25151,13 +25151,18 @@
     "context": "Shown in the profile editor in the admin area."
   },
   {
+    "handler": "screens.adminArea.profileEditor.leaveOffToUseTheOneForNoQuality",
+    "text": "Leave off to use the profile for when no quality is chosen. Nobody is asked which quality they want for music.",
+    "context": "In the admin's quality profile editor, the info beside the switch that makes a music profile the one every music request uses: what happens with it off."
+  },
+  {
     "handler": "screens.adminArea.profileEditor.matching",
     "text": "Matching",
     "context": "The label in the profile editor in the admin area."
   },
   {
     "handler": "screens.adminArea.profileEditor.musicRequestsThatChooseNoQuality",
-    "text": "Music requests that don't choose a quality use this profile, unless their library has one of its own.",
+    "text": "Music requests use this profile, unless another is set to always be used or their library has one of its own. Nobody is asked which quality they want for music.",
     "context": "Shown under the switch that makes a music quality profile the one used when a request doesn't choose one, in the admin's quality profile editor."
   },
   {

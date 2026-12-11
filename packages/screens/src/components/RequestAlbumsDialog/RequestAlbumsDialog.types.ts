@@ -9,7 +9,6 @@ type RequestAlbumsFailure = {
 type RequestAlbumsDialogProps = {
   title: string;
   detail: string;
-  name: string;
   albums: readonly MissingAlbum[] | undefined;
   isMatching: boolean;
   failure: RequestAlbumsFailure | null;

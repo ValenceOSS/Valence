@@ -6373,9 +6373,11 @@ const ENGLISH = {
     'Leave both empty to let anyone choose this profile. Select roles or people to restrict it to them.',
   'screens.adminArea.profileEditor.leaveOffToLetPeoplePick':
     'Leave off to let people choose a quality themselves.',
+  'screens.adminArea.profileEditor.leaveOffToUseTheOneForNoQuality':
+    'Leave off to use the profile for when no quality is chosen. Nobody is asked which quality they want for music.',
   'screens.adminArea.profileEditor.matching': 'Matching',
   'screens.adminArea.profileEditor.musicRequestsThatChooseNoQuality':
-    "Music requests that don't choose a quality use this profile, unless their library has one of its own.",
+    'Music requests use this profile, unless another is set to always be used or their library has one of its own. Nobody is asked which quality they want for music.',
   'screens.adminArea.profileEditor.nameHasThisNow':
     '{name} has this now. Switching it on here moves it from {name}.',
   'screens.adminArea.profileEditor.onceItCanBeBoughtOrStreamed':

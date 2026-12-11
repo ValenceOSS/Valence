@@ -25151,6 +25151,11 @@
     "context": "Shown in the profile editor in the admin area."
   },
   {
+    "handler": "screens.adminArea.profileEditor.leaveOffToUseTheOneForNoQuality",
+    "text": "Leave off to use the profile for when no quality is chosen. Nobody is asked which quality they want for music.",
+    "context": "In the admin's quality profile editor, the info beside the switch that makes a music profile the one every music request uses: what happens with it off."
+  },
+  {
     "handler": "screens.adminArea.profileEditor.matching",
     "text": "Samsvarende",
     "context": "The label in the profile editor in the admin area."

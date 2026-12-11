@@ -276,16 +276,17 @@ const AskableDialog = ({
       onPlay(mediaId);
     },
   );
+  const isMusic = title !== null && isMusicRequest(title.kind);
   const offered = useQuery(
     requestsQueries.profilesOnOffer(
       title?.kind ?? 'film',
-      isAskable,
+      isAskable && !isMusic,
       title !== null && (title.kind === 'film' || title.kind === 'series')
         ? Number(title.id)
         : undefined,
     ),
   );
-  const choices = offered.data?.forcedId === null ? offered.data.choices : [];
+  const choices = offered.data?.forcedId === null && !isMusic ? offered.data.choices : [];
   const formatChoices =
     title?.kind === 'book'
       ? BOOK_FORMAT_CHOICES.filter((choice) =>

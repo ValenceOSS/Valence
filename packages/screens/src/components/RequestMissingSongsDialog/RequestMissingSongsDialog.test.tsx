@@ -92,12 +92,7 @@ describe('RequestMissingSongsDialog', () => {
     const onClose = vi.fn();
 
     renderInAnAddress(
-      <RequestMissingSongsDialog
-        playlistId={PLAYLIST_ID}
-        name="Evening"
-        isOpen
-        onClose={onClose}
-      />,
+      <RequestMissingSongsDialog playlistId={PLAYLIST_ID} isOpen onClose={onClose} />,
     );
 
     expect(await screen.findByText('Mara Quill · 2 songs')).toBeInTheDocument();
@@ -128,12 +123,7 @@ describe('RequestMissingSongsDialog', () => {
     });
 
     renderInAnAddress(
-      <RequestMissingSongsDialog
-        playlistId={PLAYLIST_ID}
-        name="Evening"
-        isOpen
-        onClose={vi.fn()}
-      />,
+      <RequestMissingSongsDialog playlistId={PLAYLIST_ID} isOpen onClose={vi.fn()} />,
     );
 
     expect(
@@ -142,33 +132,22 @@ describe('RequestMissingSongsDialog', () => {
     expect(screen.getByRole('button', { name: 'Request 1 album' })).toBeDisabled();
   });
 
-  it('leaves out an album switched off, and asks once which quality to request the rest at', async () => {
+  it('leaves out an album switched off, and requests the rest at the server’s quality, never asking which', async () => {
     const { asked } = answering({ isMatching: false, albums: MATCHED }, [
       { id: '00000000-0000-4000-8000-0000000000a1', name: 'Lossless', kind: 'music' },
       { id: '00000000-0000-4000-8000-0000000000a2', name: 'Small', kind: 'music' },
     ]);
 
     renderInAnAddress(
-      <RequestMissingSongsDialog
-        playlistId={PLAYLIST_ID}
-        name="Evening"
-        isOpen
-        onClose={vi.fn()}
-      />,
+      <RequestMissingSongsDialog playlistId={PLAYLIST_ID} isOpen onClose={vi.fn()} />,
     );
 
     await userEvent.click(await screen.findByRole('switch', { name: 'Request Inland' }));
     await userEvent.click(screen.getByRole('button', { name: 'Request 1 album' }));
-    await userEvent.click(await screen.findByRole('button', { name: /Lossless/u }));
 
     await waitFor(() => {
-      expect(asked).toEqual([
-        {
-          kind: 'album',
-          musicBrainzId: COASTAL.id,
-          profileId: '00000000-0000-4000-8000-0000000000a1',
-        },
-      ]);
+      expect(asked).toEqual([{ kind: 'album', musicBrainzId: COASTAL.id }]);
     });
+    expect(screen.queryByRole('button', { name: /Lossless/u })).not.toBeInTheDocument();
   });
 });

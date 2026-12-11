@@ -3839,6 +3839,45 @@ describe('requests for films and series, through the server', () => {
       expect(JSON.parse(bodySentTo('/api/requests'))).toMatchObject({ profileId: null });
     });
 
+    it('asks for music at the server’s default music quality, even for whoever manages requesting', async () => {
+      const LOSSLESS = '00000000-0000-4000-8000-0000000000c1';
+
+      PROFILES.push(
+        aProfile(HD, 'HD'),
+        aProfile(UHD, 'MP3 320', { kind: 'music' }),
+        aProfile(LOSSLESS, 'Lossless', { kind: 'music', isDefault: true }),
+      );
+
+      const { ask } = await build({
+        isOn: true,
+        granted: ['requests.manage', 'requests.ask', 'requests.askMusic'],
+        service: aWillingKeeper,
+        describeForRequest: () => Promise.resolve(DUNE),
+        describeMusicForRequest: () =>
+          Promise.resolve({ ...DUNE, title: 'Isles', artist: 'Bicep' }),
+        libraries: [FILMS, MUSIC],
+      });
+
+      sent.length = 0;
+
+      expect(
+        (
+          await ask('/api/requests/media', 'POST', {
+            kind: 'album',
+            musicBrainzId: 'fa402a46-b4b1-40d6-8d3b-b051550eb687',
+          })
+        ).status,
+      ).toBe(201);
+      expect(JSON.parse(bodySentTo('/api/requests'))).toMatchObject({ profileId: LOSSLESS });
+
+      sent.length = 0;
+
+      expect(
+        (await ask('/api/requests/media', 'POST', { kind: 'film', tmdbId: 438631 })).status,
+      ).toBe(201);
+      expect(JSON.parse(bodySentTo('/api/requests'))).toMatchObject({ profileId: null });
+    });
+
     it('refuses to say what is on offer to somebody who may not ask at all', async () => {
       const { ask } = await build({ isOn: true, granted: [], service: aWillingKeeper });
 

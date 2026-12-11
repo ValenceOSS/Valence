@@ -11,12 +11,11 @@ import { say } from '@ValenceI18n/say';
  * each album looked for in the catalogue as the dialog opens, and requested together with the
  * others switched on.
  *
- * @param name - The mix's name.
  * @param albums - The albums the mix's songs come from.
  * @param isOpen - Whether it is open.
  * @param onClose - Told it was dismissed, or the albums requested.
  */
-const MixAlbumsDialog = ({ name, albums, isOpen, onClose }: MixAlbumsDialogProps) => {
+const MixAlbumsDialog = ({ albums, isOpen, onClose }: MixAlbumsDialogProps) => {
   const searches = useQueries({
     queries: albums.map((album) =>
       requestsQueries.askableSearch(`${album.artist} ${album.album}`, 'album', isOpen),
@@ -40,7 +39,6 @@ const MixAlbumsDialog = ({ name, albums, isOpen, onClose }: MixAlbumsDialogProps
     <RequestAlbumsDialog
       title={say('common.requestMissingSongs')}
       detail={say('screens.mixAlbumsDialog.noneOfThisMixIsInYourLibrary')}
-      name={name}
       albums={found}
       isMatching={found.some((album) => !album.isMatched)}
       failure={null}

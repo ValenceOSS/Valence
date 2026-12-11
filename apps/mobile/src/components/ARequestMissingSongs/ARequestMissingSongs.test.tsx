@@ -131,7 +131,7 @@ describe('ARequestMissingSongs', () => {
     expect(askForMedia).not.toHaveBeenCalled();
   });
 
-  it('leaves out an album switched off, and requests the rest at the quality chosen', async () => {
+  it('leaves out an album switched off, and requests the rest at the server’s quality, never asking which', async () => {
     jest.mocked(fetchProfilesOnOffer).mockResolvedValue({
       choices: [
         { id: LOSSLESS, name: 'Lossless', kind: 'music' },
@@ -155,15 +155,11 @@ describe('ARequestMissingSongs', () => {
       'valueChange',
       false,
     );
-    await userEvent.press(await drawn.findByText('Lossless'));
+    expect(drawn.queryByText('Lossless')).toBeNull();
     await userEvent.press(drawn.getByText('Request 1 album'));
 
     await waitFor(() => {
-      expect(askForMedia).toHaveBeenCalledWith({
-        kind: 'album',
-        musicBrainzId: COASTAL.id,
-        profileId: LOSSLESS,
-      });
+      expect(askForMedia).toHaveBeenCalledWith({ kind: 'album', musicBrainzId: COASTAL.id });
     });
     expect(askForMedia).toHaveBeenCalledTimes(1);
   });

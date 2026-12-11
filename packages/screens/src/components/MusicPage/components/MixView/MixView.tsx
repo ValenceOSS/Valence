@@ -242,7 +242,6 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
       </div>
 
       <MixAlbumsDialog
-        name={title}
         albums={albums}
         isOpen={isChoosingAlbum}
         onClose={() => {
