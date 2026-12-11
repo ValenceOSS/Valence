@@ -1,6 +1,7 @@
 import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
 import { FramePictureDialog } from '@ValenceScreens/components/FramePictureDialog/FramePictureDialog';
 import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
+import { PLAY_ON_ARTWORK } from '@ValenceScreens/music/PLAY_ON_ARTWORK';
 import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
 import { useState } from 'react';
 import { PluginPanels } from '@ValenceScreens/components/PluginPanels/PluginPanels';
@@ -81,7 +82,8 @@ import { sayCount } from '@ValenceI18n/sayCount';
  * song at a time and emptied a song at a time. Anything in it that is not music — a film for a film
  * night — is listed below the songs, since this player only plays songs. A song it holds that the
  * library does not have yet is drawn in its place among them, with a way to request its album, and
- * every such song's album can be requested at once. A smart playlist holds whatever keeps its rules,
+ * every such song's album can be requested at once, from the big button in place of Play where the
+ * library has none of its songs. A smart playlist holds whatever keeps its rules,
  * so nothing in it is moved or taken out by hand; its owner changes its rules instead.
  *
  * @param playlistId - The playlist.
@@ -207,6 +209,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
   }
   const mayClearAbandoned = playlist.owner === null && may('account.manage');
   const source = { kind: 'playlist' as const, id: playlist.id, name: playlist.name };
+  const isAllMissing = mayRequestMusic && tracks.length === 0 && missing.length > 0;
   const options = { source, isOrdered: playlist.isOrdered };
 
   return (
@@ -257,13 +260,30 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
         }
         actions={
           <>
-            <PlayAndShuffle
-              tracks={tracks}
-              source={source}
-              isOrdered={playlist.isOrdered}
-              playLabel={say('common.play')}
-              shuffleLabel={say('common.shuffle')}
-            />
+            {isAllMissing ? (
+              <Button
+                variant="confirm"
+                size="none"
+                data-music-play
+                className={PLAY_ON_ARTWORK}
+                label={say('common.requestMissingSongs')}
+                hasTooltip={false}
+                onClick={() => {
+                  setIsAskingForMissing(true);
+                }}
+              >
+                {say('common.request')}
+                <Icon of={DownloadIcon} size={20} />
+              </Button>
+            ) : (
+              <PlayAndShuffle
+                tracks={tracks}
+                source={source}
+                isOrdered={playlist.isOrdered}
+                playLabel={say('common.play')}
+                shuffleLabel={say('common.shuffle')}
+              />
+            )}
 
             {playlist.isPreview ? (
               <Button
@@ -294,7 +314,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
               />
             )}
 
-            {mayRequestMusic && missing.length > 0 ? (
+            {mayRequestMusic && missing.length > 0 && !isAllMissing ? (
               <Button
                 variant="ghost"
                 size="md"

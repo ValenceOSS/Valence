@@ -1,6 +1,6 @@
 import { sourceOfMix } from '@ValenceScreens/music/sourceOfMix';
 import { useEffect, useRef, useState } from 'react';
-import { Plus as PlusIcon } from '@keyline-icons/react';
+import { Download as DownloadIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { PLAY_ON_ARTWORK } from '@ValenceScreens/music/PLAY_ON_ARTWORK';
@@ -197,8 +197,8 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
               className={PLAY_ON_ARTWORK}
               onClick={askForMissing}
             >
-              <Icon of={PlusIcon} size={20} />
               {say('common.request')}
+              <Icon of={DownloadIcon} size={20} />
             </Button>
           ) : (
             <>
@@ -216,7 +216,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
                   label={say('screens.musicPage.mixView.requestTheMissingSongs')}
                   onClick={askForMissing}
                 >
-                  <Icon of={PlusIcon} size={22} />
+                  <Icon of={DownloadIcon} size={22} />
                 </Button>
               ) : null}
             </>
