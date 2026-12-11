@@ -9,6 +9,8 @@ import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import type { MusicAlbum, MusicArtist } from '@ValenceContracts/schemas/Music';
 import type { MusicMixSummary } from '@ValenceContracts/schemas/MusicMix';
 import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
+import type { PlaylistFolders } from '@ValenceContracts/schemas/PlaylistFolder';
+import type { MusicItem } from '@ValenceTv/music/MusicItem';
 
 const anId = (n: number) => `00000000-0000-4000-8000-${n.toString().padStart(12, '0')}`;
 
@@ -63,6 +65,7 @@ type Seed = {
   playlists?: PlaylistSummary[];
   mixes?: MusicMixSummary[];
   compilations?: MusicAlbum[];
+  folders?: PlaylistFolders;
   name?: string;
 };
 
@@ -70,7 +73,7 @@ const draw = async (seed: Seed = {}) => {
   const cache = new QueryClient({
     defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } },
   });
-  const onOpen = jest.fn();
+  const onOpen = jest.fn<undefined, [MusicItem]>();
   const onFeature = jest.fn();
 
   if (seed.albums !== null) {
@@ -82,6 +85,10 @@ const draw = async (seed: Seed = {}) => {
 
   cache.setQueryData(musicQueries.artists().queryKey, seed.artists ?? [anArtist(1)]);
   cache.setQueryData(musicQueries.playlists().queryKey, seed.playlists ?? [aPlaylist(1)]);
+  cache.setQueryData(
+    musicQueries.playlistFolders().queryKey,
+    seed.folders ?? { folders: [], filed: [] },
+  );
   cache.setQueryData(musicQueries.albums('played').queryKey, seed.played ?? []);
   cache.setQueryData(musicQueries.mixes().queryKey, seed.mixes ?? []);
   cache.setQueryData(musicQueries.albums('recent', true).queryKey, seed.compilations ?? []);
@@ -179,6 +186,30 @@ describe('Music', () => {
     }
 
     expect(drawn.queryByRole('button', { name: 'Album 6' })).toBeNull();
+  });
+
+  it('shows folders among the playlists, opening one where it stands with a way back', async () => {
+    const folder = { id: anId(900), parentId: null, name: 'Moving' };
+    const { drawn, onOpen } = await draw({
+      playlists: [aPlaylist(1), aPlaylist(2)],
+      folders: { folders: [folder], filed: [{ playlistId: anId(301), folderId: folder.id }] },
+    });
+
+    await userEvent.press(drawn.getAllByText('Playlists')[0] ?? drawn.getByText('Playlists'));
+
+    expect(await drawn.findByText('Moving')).toBeTruthy();
+    expect(drawn.queryByText('Playlist 1')).toBeNull();
+
+    await userEvent.press(drawn.getByText('Moving'));
+
+    const chosen = onOpen.mock.calls.at(-1)?.[0];
+
+    await act(() => {
+      chosen?.act?.();
+    });
+
+    expect(await drawn.findByText('Playlist 1')).toBeTruthy();
+    expect(drawn.queryByText('Playlist 2')).toBeNull();
   });
 
   it('opens what is chosen', async () => {

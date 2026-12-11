@@ -16,6 +16,7 @@ import {
 } from '@ValenceClient/music/fetchPlaylistFolders';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { usePlaylistTree } from '@ValenceClient/music/usePlaylistTree';
+import { findPlaylistFolder } from '@ValenceClient/music/findPlaylistFolder';
 import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
 import type { PlaylistFolder } from '@ValenceContracts/schemas/PlaylistFolder';
 import type { PlaylistTreeFolder } from '@ValenceClient/music/PlaylistTree';
@@ -42,32 +43,6 @@ const flattened = (
   folders.flatMap((one) => [{ folder: one.folder, parent }, ...flattened(one.folders, one.folder)]);
 
 /**
- * Finds a folder anywhere in the tree.
- *
- * @param folders - The folders at one level.
- * @param folderId - The folder.
- * @returns It, with what it holds, or nothing where it is not there.
- */
-const findIn = (
-  folders: readonly PlaylistTreeFolder[],
-  folderId: string,
-): PlaylistTreeFolder | null => {
-  for (const one of folders) {
-    if (one.folder.id === folderId) {
-      return one;
-    }
-
-    const inside = findIn(one.folders, folderId);
-
-    if (inside !== null) {
-      return inside;
-    }
-  }
-
-  return null;
-};
-
-/**
  * Making, renaming, removing and filing into a profile's playlist folders, the same wherever
  * playlists are shown: the menu of a folder, the part of a playlist's menu that moves it into one,
  * filing a playlist dropped on a folder, and the dialog that names a folder. Each change reads the
@@ -82,7 +57,9 @@ const usePlaylistFolderEditing = () => {
   const every = flattened(tree.folders, null);
   const folderOf = (playlistId: string) =>
     every.find(({ folder }) =>
-      (findIn(tree.folders, folder.id)?.playlists ?? []).some((one) => one.id === playlistId),
+      (findPlaylistFolder(tree.folders, folder.id)?.playlists ?? []).some(
+        (one) => one.id === playlistId,
+      ),
     )?.folder ?? null;
 
   const reread = () => cache.invalidateQueries({ queryKey: musicQueries.playlistsKey });
@@ -236,7 +213,7 @@ const usePlaylistFolderEditing = () => {
     tree,
     isReading,
     dialog,
-    findFolder: (folderId: string) => findIn(tree.folders, folderId),
+    findFolder: (folderId: string) => findPlaylistFolder(tree.folders, folderId),
     startNewFolder: (parentId: string | null) => {
       setNaming({ kind: 'new', parentId, filing: null });
     },

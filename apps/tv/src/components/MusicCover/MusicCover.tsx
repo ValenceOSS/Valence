@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { BookOpen, MusicNote, Podcast, Radio, Sparkles, User } from '@keyline-icons/react-native';
+import {
+  BookOpen,
+  Folder,
+  MusicNote,
+  Podcast,
+  Radio,
+  Sparkles,
+  User,
+} from '@keyline-icons/react-native';
 import { Heart } from '@keyline-icons/react-native/fill';
 import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
 import { Icon } from '@ValenceTv/components/Icon/Icon';
@@ -54,7 +62,9 @@ const MusicCover = ({ kind, art, size, isUrgent = false, crossfadeMs, style }: M
                     ? Radio
                     : kind === 'book'
                       ? BookOpen
-                      : MusicNote
+                      : kind === 'folder'
+                        ? Folder
+                        : MusicNote
           }
           size={mark}
           colour={tokens.colours.muted}

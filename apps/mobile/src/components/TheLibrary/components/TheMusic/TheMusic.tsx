@@ -1,10 +1,8 @@
-import { ListMusic, Plus, User } from '@keyline-icons/react-native';
+import { User } from '@keyline-icons/react-native';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { albumArtworkUrl, artistImageUrl } from '@ValenceClient/music/fetchMusic';
-import { coverAlbumsOf } from '@ValenceClient/music/coverAlbumsOf';
-import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { AFilterChips } from '@ValenceMobile/components/AFilterChips/AFilterChips';
 import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
@@ -17,6 +15,7 @@ import { TheSongs } from '@ValenceMobile/components/TheLibrary/components/TheMus
 import { useAudiobooksPart } from '@ValenceMobile/components/TheLibrary/components/TheMusic/useAudiobooksPart';
 import { usePodcastsPart } from '@ValenceMobile/components/TheLibrary/components/TheMusic/usePodcastsPart';
 import { useRadioPart } from '@ValenceMobile/components/TheLibrary/components/TheMusic/useRadioPart';
+import { usePlaylistsPart } from '@ValenceMobile/components/TheLibrary/components/TheMusic/usePlaylistsPart';
 import { useAskAboutAnAlbum } from '@ValenceMobile/music/useAskAboutAnAlbum';
 import { tileRowsOf } from '@ValenceMobile/music/tileRowsOf';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
@@ -24,7 +23,6 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { PartOfAudio } from '@ValenceMobile/music/PartOfAudio';
 import type { TheMusicProps } from './TheMusic.types';
 import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
 
 const SECTIONS = [
   'home',
@@ -87,8 +85,6 @@ const TheMusic = ({
   const [section, setSection] = useState<Section>('home');
   const albums = useQuery({ ...musicQueries.albums('title'), enabled: section === 'albums' });
   const artists = useQuery({ ...musicQueries.artists(), enabled: section === 'artists' });
-  const playlists = useQuery({ ...musicQueries.playlists(), enabled: section === 'playlists' });
-  const liked = useQuery({ ...musicQueries.liked(), enabled: section === 'playlists' });
   const podcasts = usePodcastsPart(onPodcast, section === 'podcasts');
   const radio = useRadioPart(section === 'radio');
   const audiobooks = useAudiobooksPart(onBook, onAsk, section === 'audiobooks');
@@ -105,6 +101,12 @@ const TheMusic = ({
   const makePlaylist = () => {
     setIsMaking(true);
   };
+  const playlistsPart = usePlaylistsPart({
+    onPlaylist,
+    onLiked,
+    onNew: makePlaylist,
+    isWanted: section === 'playlists',
+  });
 
   const top = (
     <>
@@ -185,60 +187,7 @@ const TheMusic = ({
                   })),
                 }
               : section === 'playlists'
-                ? {
-                    above: waiting(playlists.isPending),
-                    tiles: [
-                      {
-                        key: 'liked',
-                        draw: (side) => (
-                          <AMusicTile
-                            side={side}
-                            title={say('common.likedSongs')}
-                            detail={sayCount('common.count.songs', (liked.data ?? []).length)}
-                            artwork={null}
-                            albumIds={coverAlbumsOf(liked.data ?? [])}
-                            onPress={onLiked}
-                          />
-                        ),
-                      },
-                      ...(playlists.data ?? []).map((playlist) => {
-                        const ownCover = playlistArtworkUrl(playlist);
-
-                        return {
-                          key: playlist.id,
-                          draw: (side: number) => (
-                            <AMusicTile
-                              side={side}
-                              title={playlist.name}
-                              detail={
-                                playlist.isMine || playlist.owner === null
-                                  ? sayCount('common.count.songs', playlist.entryCount)
-                                  : playlist.owner.name
-                              }
-                              artwork={ownCover === null ? null : onThisServer(ownCover)}
-                              {...(ownCover === null ? { albumIds: playlist.artworkAlbumIds } : {})}
-                              standIn={ListMusic}
-                              onPress={() => {
-                                onPlaylist(playlist.id);
-                              }}
-                            />
-                          ),
-                        };
-                      }),
-                      {
-                        key: 'new',
-                        draw: (side) => (
-                          <AMusicTile
-                            side={side}
-                            title={say('common.newPlaylist')}
-                            artwork={null}
-                            standIn={Plus}
-                            onPress={makePlaylist}
-                          />
-                        ),
-                      },
-                    ],
-                  }
+                ? playlistsPart
                 : {
                     above: (
                       <TheAudioHome

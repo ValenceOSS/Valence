@@ -1,4 +1,7 @@
 import { useServerHas } from '@ValenceClient/about/useServerHas';
+import { usePlaylistTree } from '@ValenceClient/music/usePlaylistTree';
+import { findPlaylistFolder } from '@ValenceClient/music/findPlaylistFolder';
+import { folderItem } from '@ValenceTv/music/folderItem';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
@@ -162,6 +165,8 @@ const MusicPage = ({
     enabled: hasCompilations,
   });
   const playlists = useQuery(musicQueries.playlists());
+  const filed = usePlaylistTree();
+  const [openFolderId, setOpenFolderId] = useState<string | null>(null);
   const mixes = useQuery(musicQueries.mixes());
   const watching = useQuery(profileQueries.watching());
   const listening = useQuery(bookQueries.listening());
@@ -376,12 +381,41 @@ const MusicPage = ({
         };
       case 'artists':
         return { shelves: [], grid: everyArtist, isWaiting: artists.isPending };
-      case 'playlists':
+      case 'playlists': {
+        const opened =
+          openFolderId === null ? null : findPlaylistFolder(filed.tree.folders, openFolderId);
+        const above =
+          opened?.folder.parentId === null || opened === null
+            ? null
+            : findPlaylistFolder(filed.tree.folders, opened.folder.parentId);
+
         return {
           shelves: [],
-          grid: [LIKED_SONGS, ...(playlists.data ?? NOTHING).map(playlistItem)],
-          isWaiting: playlists.isPending,
+          grid:
+            opened === null
+              ? [
+                  LIKED_SONGS,
+                  ...filed.tree.folders.map((one) => folderItem(one, setOpenFolderId)),
+                  ...filed.tree.playlists.map(playlistItem),
+                ]
+              : [
+                  {
+                    kind: 'folder' as const,
+                    id: `back:${opened.folder.id}`,
+                    title: above === null ? say('common.playlists') : above.folder.name,
+                    detail: say('common.back'),
+                    art: null,
+                    view: null,
+                    act: () => {
+                      setOpenFolderId(opened.folder.parentId);
+                    },
+                  },
+                  ...opened.folders.map((one) => folderItem(one, setOpenFolderId)),
+                  ...opened.playlists.map(playlistItem),
+                ],
+          isWaiting: filed.isReading,
         };
+      }
       case 'podcasts':
         return {
           shelves: [
@@ -460,8 +494,9 @@ const MusicPage = ({
     everyAlbum.isPending,
     everyArtist,
     artists.isPending,
-    playlists.data,
-    playlists.isPending,
+    filed.tree,
+    filed.isReading,
+    openFolderId,
     podcasts.data,
     topPodcasts.data,
     topPodcasts.isPending,
