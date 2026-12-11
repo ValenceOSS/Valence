@@ -177,6 +177,7 @@ describe('useCollection', () => {
             previewUrl: null,
             coverUrl: null,
             track: null,
+            isRequested: true,
           },
         ],
       });
@@ -188,7 +189,9 @@ describe('useCollection', () => {
     expect(collection?.by).toBeNull();
     expect(collection?.facts).toBe('4 albums · 52 songs');
     expect(collection?.tracks).toEqual(popular);
-    expect(collection?.missing.map((one) => [one.before, one.title])).toEqual([[0, 'Caramel']]);
+    expect(collection?.missing.map((one) => [one.before, one.title, one.isRequested])).toEqual([
+      [0, 'Caramel', true],
+    ]);
     expect(collection?.albums.map((album) => album.title)).toEqual([
       'Even In Arcadia',
       'Guest Spot',
@@ -288,7 +291,17 @@ describe('useCollection', () => {
       cache.setQueryData(musicQueries.mix('daily-1').queryKey, {
         id: 'daily-1',
         kind: 'daily',
-        suggested: [{ title: 'Vale', artist: 'Bicep', album: null, coverUrl: null, before: 0 }],
+        suggested: [
+          { title: 'Vale', artist: 'Bicep', album: null, coverUrl: null, before: 0 },
+          {
+            title: 'Apricots',
+            artist: 'Bicep',
+            album: null,
+            coverUrl: null,
+            before: 1,
+            isRequested: true,
+          },
+        ],
         title: 'Daily Mix 1',
         detail: '',
         trackCount: 2,
@@ -332,6 +345,16 @@ describe('useCollection', () => {
         seconds: null,
         previewUrl: null,
         isRequested: false,
+      },
+      {
+        before: 1,
+        title: 'Apricots',
+        artist: 'Bicep',
+        album: null,
+        releaseId: null,
+        seconds: null,
+        previewUrl: null,
+        isRequested: true,
       },
     ]);
   });
