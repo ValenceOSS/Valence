@@ -2,7 +2,12 @@ import { Spinner } from '@ValenceUI/Spinner';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Plus as PlusIcon, Search as SearchIcon } from '@keyline-icons/react';
+import {
+  Globe as GlobeIcon,
+  Plus as PlusIcon,
+  Search as SearchIcon,
+  Tag as TagIcon,
+} from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { OptionMenu } from '@ValenceUI/OptionMenu';
@@ -12,6 +17,9 @@ import { radioQueries } from '@ValenceClient/query/radioQueries';
 import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
 import { StationShelf } from '@ValenceScreens/components/StationShelf/StationShelf';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
+import { regionName } from '@ValenceScreens/live/regionName';
+import { cn } from '@ValenceUI/cn';
+import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
 import { AddStationDialog } from './components/AddStationDialog/AddStationDialog';
 import { say } from '@ValenceI18n/say';
 
@@ -86,26 +94,17 @@ const RadioView = () => {
     enabled: !isSearching && theirGenres.length > 0,
   });
   const tags = browse.data?.tags.slice(0, TAGS_OFFERED) ?? [];
-  const countryName = countries.find((one) => one.code === country)?.name;
+  const countryName =
+    country === EVERY || !countries.some((one) => one.code === country)
+      ? undefined
+      : regionName(country.toUpperCase());
 
   return (
     <div className="flex flex-col gap-10 pt-6 pb-12">
       <header className={`flex flex-col gap-4 ${MUSIC_LANES.page}`}>
-        <div className="flex items-end justify-between gap-4">
-          <h1 className="text-4xl font-bold tracking-tight text-text">
-            {say('screens.mixArtwork.station')}
-          </h1>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setIsAdding(true);
-            }}
-          >
-            <Icon of={PlusIcon} size={16} />
-            {say('screens.radio.addStation')}
-          </Button>
-        </div>
+        <h1 className="text-4xl font-bold tracking-tight text-text">
+          {say('screens.mixArtwork.station')}
+        </h1>
 
         <div className="flex flex-wrap items-center gap-2">
           <TextField
@@ -113,63 +112,93 @@ const RadioView = () => {
             isLabelHidden
             isPill
             type="search"
+            size="md"
             icon={<Icon of={SearchIcon} size={16} />}
             placeholder={say('screens.radio.searchStations')}
             value={query}
             onValueChange={setQuery}
-            className="min-w-60 flex-1"
+            className="w-full sm:w-auto sm:min-w-0 sm:max-w-80 sm:flex-[1_1_14rem]"
           />
-          <OptionMenu
-            label={say('common.chooseAGenre')}
-            triggerShape="button"
-            trigger={<>{tag === EVERY ? say('screens.bookLibrary.everyGenre') : tag}</>}
-            groups={[
-              {
-                name: say('common.genre'),
-                options: [
-                  { id: EVERY, label: say('screens.bookLibrary.everyGenre') },
-                  ...tags.map((one) => ({ id: one, label: one })),
-                ],
-                selectedId: tag,
-                onSelect: setTag,
-              },
-            ]}
-          />
-          <OptionMenu
-            label={say('screens.radio.chooseACountry')}
-            triggerShape="button"
-            trigger={<>{countryName ?? say('screens.radio.everyCountry')}</>}
-            groups={[
-              {
-                name: say('screens.adminArea.settingsPanel.country'),
-                options: [
-                  { id: EVERY, label: say('screens.radio.everyCountry') },
-                  ...countries.map((one) => ({ id: one.code, label: one.name })),
-                ],
-                selectedId: country,
-                onSelect: setPicked,
-              },
-              ...(country === EVERY || countryName === undefined
-                ? []
-                : [
-                    {
-                      name: say('screens.radio.yourCountry'),
-                      options: [
-                        {
-                          id: MINE,
-                          label: say('screens.radio.rememberNameAsMyCountry', {
-                            name: countryName,
-                          }),
+
+          <div className={cn(JOINED_LOOKS.track, 'min-w-0 shrink')}>
+            <OptionMenu
+              label={say('common.chooseAGenre')}
+              triggerShape="segment"
+              align="start"
+              trigger={
+                <>
+                  <Icon of={TagIcon} size={16} />
+                  {tag === EVERY ? say('screens.bookLibrary.everyGenre') : tag}
+                </>
+              }
+              groups={[
+                {
+                  name: say('common.genre'),
+                  options: [
+                    { id: EVERY, label: say('screens.bookLibrary.everyGenre') },
+                    ...tags.map((one) => ({ id: one, label: one })),
+                  ],
+                  selectedId: tag,
+                  onSelect: setTag,
+                },
+              ]}
+            />
+            <OptionMenu
+              label={say('screens.radio.chooseACountry')}
+              triggerShape="segment"
+              align="start"
+              trigger={
+                <>
+                  <Icon of={GlobeIcon} size={16} />
+                  {countryName ?? say('screens.radio.everyCountry')}
+                </>
+              }
+              groups={[
+                {
+                  name: say('screens.adminArea.settingsPanel.country'),
+                  options: [
+                    { id: EVERY, label: say('screens.radio.everyCountry') },
+                    ...countries
+                      .map((one) => ({ id: one.code, label: regionName(one.code.toUpperCase()) }))
+                      .sort((one, other) => one.label.localeCompare(other.label)),
+                  ],
+                  selectedId: country,
+                  onSelect: setPicked,
+                },
+                ...(country === EVERY || countryName === undefined
+                  ? []
+                  : [
+                      {
+                        name: say('screens.radio.yourCountry'),
+                        options: [
+                          {
+                            id: MINE,
+                            label: say('screens.radio.rememberNameAsMyCountry', {
+                              name: countryName,
+                            }),
+                          },
+                        ],
+                        selectedIds: preferences?.country === country.toUpperCase() ? [MINE] : [],
+                        onToggle: (_id: string, isChosen: boolean) => {
+                          void change({ country: isChosen ? country.toUpperCase() : null });
                         },
-                      ],
-                      selectedIds: preferences?.country === country.toUpperCase() ? [MINE] : [],
-                      onToggle: (_id: string, isChosen: boolean) => {
-                        void change({ country: isChosen ? country.toUpperCase() : null });
                       },
-                    },
-                  ]),
-            ]}
-          />
+                    ]),
+              ]}
+            />
+          </div>
+
+          <Button
+            variant="secondary"
+            size="md"
+            className="ms-auto shrink-0"
+            onClick={() => {
+              setIsAdding(true);
+            }}
+          >
+            {say('screens.radio.addStation')}
+            <Icon of={PlusIcon} size={16} />
+          </Button>
         </div>
       </header>
 
