@@ -44,13 +44,16 @@ const manifestWith = (permissions: Permission[], contributes: object = {}) =>
     id: 'broker-test',
     name: 'Broker Test',
     version: '1.0.0',
-    apiVersion: '^1.4',
+    apiVersion: '^1.6',
     author: { name: 'Tester' },
     description: 'Tests the broker.',
     permissions,
     contributes,
     entry: 'dist/plugin.js',
-    settings: [{ id: 'clientId', label: 'Client id', kind: 'text' }],
+    settings: [
+      { id: 'clientId', label: 'Client id', kind: 'text' },
+      { id: 'server', label: 'Server', kind: 'address' },
+    ],
   });
 
 const build = (
@@ -179,6 +182,14 @@ describe('the plugin broker', () => {
       method: 'GET',
       as: 'text',
     });
+  });
+
+  it('fetches with a local service alone, the fetch itself keeping it to that service', async () => {
+    const withLocal = build([{ kind: 'local', setting: 'server' }]);
+
+    expect(
+      await withLocal.ask('http.fetch', ['http://192.168.1.20:5030/api', { method: 'GET' }]),
+    ).toEqual({ status: 200, headers: {}, text: 'ok' });
   });
 
   it('fetches bytes as base64, with the same permission', async () => {

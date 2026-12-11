@@ -792,7 +792,9 @@ const createPluginBroker = ({
       }
       case 'http.fetch':
       case 'http.fetchBytes': {
-        needs('network');
+        if (find('local') === null) {
+          needs('network');
+        }
 
         const [url, init] = ARGS[method].parse(args);
         const as: 'base64' | 'text' = method === 'http.fetchBytes' ? 'base64' : 'text';
