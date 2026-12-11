@@ -54,6 +54,8 @@ const PARTED_FACE =
  * @param selectedId - What is chosen now.
  * @param onSelect - Called with what was chosen.
  * @param tone - How loudly it stands.
+ * @param endTone - How loudly its end stands, where that is quieter than the action, such as a grey
+ *   Shuffle beside a white Play; the two then meet without a hairline, their colours parting them.
  * @param size - How large it stands: as large as a title's Play button, matching the play face and
  *   anything joined beside it; large for the answer of a page; medium to stand level with the
  *   fields and joined choices of a row; small for a card's heading.
@@ -68,11 +70,13 @@ const SplitButton = (props: SplitButtonProps) => {
     children,
     onClick,
     tone = 'confirm',
+    endTone = tone,
     size = 'lg',
     shape = 'joined',
     isDisabled = false,
     className,
   } = props;
+  const endLook = endTone === tone ? '' : 'before:hidden';
   const endSize =
     size === 'sm'
       ? 'size-7 before:inset-y-1.5'
@@ -116,7 +120,7 @@ const SplitButton = (props: SplitButtonProps) => {
           trigger={
             <Icon of={ChevronDownIcon} size={size === 'sm' ? 14 : size === 'play' ? 18 : 16} />
           }
-          triggerShape={shape === 'parted' ? PARTED_SHAPES[tone] : JOINED_SHAPES[tone]}
+          triggerShape={shape === 'parted' ? PARTED_SHAPES[endTone] : JOINED_SHAPES[endTone]}
           align="end"
           isDisabled={isDisabled}
           groups={[
@@ -127,7 +131,7 @@ const SplitButton = (props: SplitButtonProps) => {
               onSelect: props.onSelect,
             },
           ]}
-          {...(endSize === '' ? {} : { className: endSize })}
+          {...(endSize === '' && endLook === '' ? {} : { className: cn(endSize, endLook) })}
           {...(props.footer === undefined ? {} : { footer: props.footer })}
         />
       ) : (
@@ -141,8 +145,9 @@ const SplitButton = (props: SplitButtonProps) => {
             'shrink-0 items-center',
             PRESS_MOTION,
             'disabled:cursor-not-allowed disabled:opacity-50',
-            shape === 'parted' ? PARTED_ACTIONS[tone] : JOINED_ACTIONS[tone],
+            shape === 'parted' ? PARTED_ACTIONS[endTone] : JOINED_ACTIONS[endTone],
             endSize,
+            endLook,
           )}
           onClick={props.then.onClick}
         >

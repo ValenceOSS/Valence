@@ -211,6 +211,7 @@ const SongsView = () => {
 
         <SplitButton
           size="md"
+          endTone="secondary"
           isDisabled={tracks.length === 0}
           className="shrink-0"
           onClick={() => {

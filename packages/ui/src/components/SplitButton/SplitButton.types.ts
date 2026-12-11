@@ -22,6 +22,7 @@ type SplitButtonProps = {
   children: ReactNode;
   onClick: () => void;
   tone?: SplitButtonTone;
+  endTone?: SplitButtonTone;
   size?: 'sm' | 'md' | 'lg' | 'play';
   shape?: 'joined' | 'parted';
   isDisabled?: boolean;
