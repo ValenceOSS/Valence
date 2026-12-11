@@ -47,7 +47,17 @@ const LINKS_LAST_MS = 5 * 60 * 1000;
 
 const FEATURING = /\s*[([](?:feat\.?|ft\.?|featuring|with)\s[^)\]]*[)\]]/giu;
 
+const BRACKETED = /\s*[([][^)\]]*[)\]]/gu;
+
+const ANOTHER_VERSION =
+  /\b(?:remix|mix|live|acoustic|instrumental|karaoke|sped up|slowed|demo|cover|version)\b/iu;
+
 const titleKey = (title: string): string => webNameKey(title.replace(FEATURING, ''));
+
+const bareTitleKey = (title: string): string => webNameKey(title.replace(BRACKETED, ''));
+
+const isAnotherVersion = (title: string): boolean =>
+  (title.match(BRACKETED) ?? []).some((part) => ANOTHER_VERSION.test(part));
 
 const keyOf = (song: NamedSong): string => `${webNameKey(song.artist)}\n${titleKey(song.title)}`;
 
@@ -55,7 +65,9 @@ const keyOf = (song: NamedSong): string => `${webNameKey(song.artist)}\n${titleK
  * Finds the short preview Deezer has of a song somebody does not have, and its length, by its title
  * and artist, and keeps the answer, the length held to hand for a list of songs to show. A song is
  * searched for on its own, matching its title, without any "featuring" part, and its artist or the
- * first of them, and preferring the record it is on where the list names it. The track is kept by
+ * first of them, and preferring the record it is on where the list names it. Where no title is the
+ * same, one that differs only by a note in brackets, such as the film it is from, is taken, but
+ * never one the brackets mark as another version, such as a remix or a live recording. The track is kept by
  * its Deezer id, since Deezer's links to its previews expire; a fresh link is asked for when the
  * preview is played, and held for a few minutes. A list's songs can all be looked for as soon as it
  * is read, before anybody asks after one.
@@ -85,14 +97,25 @@ const createSongPreviews = ({
     }
 
     const title = titleKey(song.title);
+    const bare = bareTitleKey(song.title);
     const artist = webNameKey(song.artist);
     const first = webNameKey(splitArtists([song.artist], 'ampersandsAndCommas')[0] ?? song.artist);
-    const matching = read.data.data.filter(
+    const byTheArtist = read.data.data.filter(
       (one) =>
         one.preview !== '' &&
-        (titleKey(one.title) === title || titleKey(one.title_short) === title) &&
         (webNameKey(one.artist.name) === artist || webNameKey(one.artist.name).startsWith(first)),
     );
+    const exactly = byTheArtist.filter(
+      (one) => titleKey(one.title) === title || titleKey(one.title_short) === title,
+    );
+    const matching =
+      exactly.length > 0
+        ? exactly
+        : byTheArtist.filter(
+            (one) =>
+              !isAnotherVersion(one.title) &&
+              (bareTitleKey(one.title) === bare || bareTitleKey(one.title_short) === bare),
+          );
     const onTheRecord =
       song.album === null
         ? undefined

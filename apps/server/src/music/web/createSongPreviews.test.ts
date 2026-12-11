@@ -63,6 +63,38 @@ describe('createSongPreviews', () => {
     expect(await previews.find({ title: 'Sweet', artist: 'Orion Sun & Liv', album: null })).toBe(3);
   });
 
+  it('takes a title that differs only by a note in brackets, but never another version of the song', async () => {
+    const web = aWeb(() => ({
+      data: [
+        track(1, 'The Saddest Song (Remix)', 'Damon Albarn', 'Remixes'),
+        track(
+          2,
+          'The Saddest Song (from Artificial Original Motion Picture Soundtrack)',
+          'Damon Albarn',
+          'Artificial',
+        ),
+        track(3, 'Panphallic (Live)', 'Damon Albarn', 'Live'),
+      ],
+    }));
+    const previews = createSongPreviews({ web, kept: kept() });
+
+    expect(
+      await previews.find({ title: 'The Saddest Song', artist: 'Damon Albarn', album: null }),
+    ).toBe(2);
+    expect(
+      await previews.find({ title: 'Panphallic', artist: 'Damon Albarn', album: null }),
+    ).toBeNull();
+  });
+
+  it('takes the title that is exactly the same ahead of one with a note in brackets', async () => {
+    const web = aWeb(() => ({
+      data: [track(1, 'Glue (2024 Edit)', 'Bicep', 'Glue'), track(2, 'Glue', 'Bicep', 'Bicep')],
+    }));
+    const previews = createSongPreviews({ web, kept: kept() });
+
+    expect(await previews.find({ title: 'Glue', artist: 'Bicep', album: null })).toBe(2);
+  });
+
   it('prefers the record the list names, and takes none without a preview', async () => {
     const web = aWeb(() => ({
       data: [
