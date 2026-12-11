@@ -284,31 +284,15 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
               <h2 className="text-lg font-semibold tracking-tight text-text">
                 {say('common.songs2')}
               </h2>
-              <div className="flex items-center gap-4">
-                {rowCount > SONGS_AT_FIRST ? (
-                  <Button
-                    variant="subtle"
-                    size="none"
-                    label={isAllOfIt ? say('common.showFewer') : say('common.showAll')}
-                    hasTooltip={false}
-                    className="text-sm"
-                    onClick={() => {
-                      setIsAllOfIt(!isAllOfIt);
-                    }}
-                  >
-                    {isAllOfIt ? say('common.showFewer') : say('common.showAll')}
-                  </Button>
-                ) : null}
-                {mixed.missing.length === 0 ? null : (
-                  <Switch
-                    label={say('screens.musicPage.artistView.onlySongsInYourLibrary')}
-                    isOn={isLibraryOnly}
-                    onToggle={() => {
-                      setIsLibraryOnly(!isLibraryOnly);
-                    }}
-                  />
-                )}
-              </div>
+              {mixed.missing.length === 0 ? null : (
+                <Switch
+                  label={say('screens.musicPage.artistView.onlySongsInYourLibrary')}
+                  isOn={isLibraryOnly}
+                  onToggle={() => {
+                    setIsLibraryOnly(!isLibraryOnly);
+                  }}
+                />
+              )}
             </div>
             <TrackList
               label={say('screens.musicPage.artistView.songsByName', { name: artist.name })}
@@ -320,6 +304,22 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
                 player.play(songs, index, { source });
               }}
             />
+            {rowCount > SONGS_AT_FIRST ? (
+              <div className="flex px-3">
+                <Button
+                  variant="subtle"
+                  size="none"
+                  label={isAllOfIt ? say('common.showFewer') : say('common.showAll')}
+                  hasTooltip={false}
+                  className="text-sm"
+                  onClick={() => {
+                    setIsAllOfIt(!isAllOfIt);
+                  }}
+                >
+                  {isAllOfIt ? say('common.showFewer') : say('common.showAll')}
+                </Button>
+              </div>
+            ) : null}
           </section>
         )}
 
