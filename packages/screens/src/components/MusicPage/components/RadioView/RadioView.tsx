@@ -28,24 +28,22 @@ const EVERY = '';
 
 const GENRES_FOR_THEM = 3;
 
-const MINE = 'mine';
-
 /**
  * Live radio: the stations this profile keeps — favourites and those played lately — stations of
  * the genres it listens to, and the most listened to and rising stations everywhere, from the open
  * directory Radio Browser. A search, or a genre or another country chosen, shows every station that
- * matches instead. The genres offered are a fixed set of real ones, in alphabetical order, rather than
- * the directory's own most-used tags, which mix in places and words in other languages. Stations of its own can be added by address or from an M3U or PLS file.
+ * matches instead. The genres offered are a fixed set of real ones, in alphabetical order, rather
+ * than the directory's own most-used tags, which mix in places and words in other languages.
+ * Stations of its own can be added by address or from an M3U or PLS file.
  *
  * It starts in the profile's own country, or else the server's, so the stations nearest to home
- * lead rather than tens of thousands from everywhere; every country is a choice away, and the
- * country chosen can be kept as the profile's own.
+ * lead rather than tens of thousands from everywhere; every country is a choice away.
  */
 const RadioView = () => {
   const [query, setQuery] = useState('');
   const [tag, setTag] = useState(EVERY);
   const [picked, setPicked] = useState<string | null>(null);
-  const { preferences, change } = useMusicPreferences();
+  const { preferences } = useMusicPreferences();
   const [isAdding, setIsAdding] = useState(false);
   const mine = useQuery(radioQueries.mine());
   const browse = useQuery(radioQueries.browse());
@@ -169,25 +167,6 @@ const RadioView = () => {
                   selectedId: country,
                   onSelect: setPicked,
                 },
-                ...(country === EVERY || countryName === undefined
-                  ? []
-                  : [
-                      {
-                        name: say('screens.radio.yourCountry'),
-                        options: [
-                          {
-                            id: MINE,
-                            label: say('screens.radio.rememberNameAsMyCountry', {
-                              name: countryName,
-                            }),
-                          },
-                        ],
-                        selectedIds: preferences?.country === country.toUpperCase() ? [MINE] : [],
-                        onToggle: (_id: string, isChosen: boolean) => {
-                          void change({ country: isChosen ? country.toUpperCase() : null });
-                        },
-                      },
-                    ]),
               ]}
             />
           </div>

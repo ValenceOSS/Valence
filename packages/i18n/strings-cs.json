@@ -40130,11 +40130,6 @@
     "context": "A row on the Audio home of the live radio stations somebody played lately."
   },
   {
-    "handler": "screens.radio.rememberNameAsMyCountry",
-    "text": "Remember {name} as my country",
-    "context": "On the Radio page, in the menu of countries: a choice that, ticked, makes the country chosen this profile's own, so Radio and the music charts start there. {name} is the country, such as United Kingdom."
-  },
-  {
     "handler": "screens.radio.saveIcon",
     "text": "Save icon",
     "context": "The Change icon dialog's confirm button."
@@ -40168,11 +40163,6 @@
     "handler": "screens.radio.whoTheIconIsFor",
     "text": "Who the icon is for",
     "context": "Hidden label of the choice, shown to administrators, between changing a station's icon for everyone or just for themselves."
-  },
-  {
-    "handler": "screens.radio.yourCountry",
-    "text": "Your country",
-    "context": "On the Radio page, in the menu of countries: the heading over the choice to keep the country chosen as this profile's own, which Radio then starts in."
   },
   {
     "handler": "screens.radio.yourFavourites",

@@ -66,7 +66,7 @@ describe('RadioView', () => {
     ).toBe(true);
   });
 
-  it('starts in the profile’s country, and can keep the one chosen as its own', async () => {
+  it('starts in the profile’s country', async () => {
     const requests = answerMusicRequests({
       '/api/radio/mine': { favourites: [], recent: [], own: [] },
       '/api/radio/browse': {
@@ -95,20 +95,9 @@ describe('RadioView', () => {
     renderInAnAddress(<RadioView />);
 
     expect(await screen.findByText('United Kingdom')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Choose a country' }));
-    await userEvent.click(
-      await screen.findByRole('menuitemcheckbox', {
-        name: 'Remember United Kingdom as my country',
-      }),
-    );
-
     expect(
       requests.mock.calls.some(([url]) => typeof url === 'string' && url.includes('country=GB')),
     ).toBe(true);
-    expect(requests).toHaveBeenCalledWith(
-      '/api/music/preferences',
-      expect.objectContaining({ method: 'PATCH', body: '{"country":"GB"}' }),
-    );
   });
 
   it('offers real genres in alphabetical order, none of the directory’s places or odd tags', async () => {
