@@ -60,6 +60,6 @@ describe('APlaylistDetails', () => {
     );
 
     expect(drawn.getByText('Edit playlist')).toBeTruthy();
-    expect(drawn.queryByText('The order matters')).toBeNull();
+    expect(drawn.queryByText('Fixed order')).toBeNull();
   });
 });

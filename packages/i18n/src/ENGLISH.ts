@@ -1037,7 +1037,7 @@ const ENGLISH = {
   'common.following': 'Following',
   'common.font': 'Font',
   'common.forChaptersASeriesInRelease':
-    'For chapters, a series in release order, or anything that should never shuffle or repeat.',
+    'Shuffle and repeat stay off. For chapters, or a series in release order.',
   'common.forget': 'Remove',
   'common.forgetEverything': 'Clear all history',
   'common.forgetName': 'Remove {name}',
@@ -1729,7 +1729,7 @@ const ENGLISH = {
   'common.theme': 'Theme',
   'common.themesFromPlugins': 'Themes from plugins',
   'common.theMissingAlbumsCouldNotBeFound': 'Couldn’t search for the albums.',
-  'common.theOrderMatters': 'The order matters',
+  'common.theOrderMatters': 'Fixed order',
   'common.thePluginCatalogueCouldNotBe': 'Couldn’t reach the plugin catalogue.',
   'common.theProfileItsReleasesAreJudged':
     'The quality profile used to choose releases. Manage profiles on the Profiles page.',

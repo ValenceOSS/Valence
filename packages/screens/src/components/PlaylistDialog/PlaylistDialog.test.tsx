@@ -76,7 +76,7 @@ describe('PlaylistDialog', () => {
     renderInAnAddress(<PlaylistDialog isOpen onClose={vi.fn()} />);
 
     await userEvent.type(screen.getByLabelText('Name'), 'Chapters', { delay: null });
-    await userEvent.click(screen.getByRole('switch', { name: 'The order matters' }));
+    await userEvent.click(screen.getByRole('switch', { name: 'Fixed order' }));
     await userEvent.click(screen.getByRole('button', { name: 'Create' }));
 
     await waitFor(() => {
@@ -123,7 +123,7 @@ describe('PlaylistDialog', () => {
     renderInAnAddress(<PlaylistDialog isOpen isSmart onClose={vi.fn()} />);
 
     expect(screen.getByRole('heading', { name: 'New smart playlist' })).toBeInTheDocument();
-    expect(screen.queryByRole('switch', { name: 'The order matters' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'Fixed order' })).not.toBeInTheDocument();
 
     await userEvent.type(screen.getByLabelText('Name'), 'Liked', { delay: null });
     await userEvent.click(screen.getByRole('button', { name: 'Add a rule' }));

@@ -4342,7 +4342,7 @@
   },
   {
     "handler": "common.forChaptersASeriesInRelease",
-    "text": "For chapters, a series in release order, or anything that should never shuffle or repeat.",
+    "text": "Shuffle and repeat stay off. For chapters, or a series in release order.",
     "context": "Text shown, used in the playlist details of the phone app and in the playlist dialog."
   },
   {
@@ -7627,7 +7627,7 @@
   },
   {
     "handler": "common.theOrderMatters",
-    "text": "The order matters",
+    "text": "Fixed order",
     "context": "The label of a toggle, used in the playlist details of the phone app and in the playlist dialog."
   },
   {
