@@ -13911,7 +13911,7 @@
   {
     "handler": "requests.mediaRequests.requestWorker.filedOfTotalTracks",
     "text": "Nur {filed} von {total} Titeln sind angekommen. Es wird nach einer vollständigen Kopie gesucht.",
-    "context": "Shown on an album of a music request that was filed with fewer tracks than its longest edition has. {filed} and {total} are numbers of tracks."
+    "context": "Shown on an album of a music request that was filed with fewer tracks than its standard edition has. {filed} and {total} are numbers of tracks."
   },
   {
     "handler": "requests.mediaRequests.requestWorker.filedSizeFromTitleIntoFolder",
@@ -14006,7 +14006,7 @@
   {
     "handler": "requests.mediaRequests.requestWorker.itWasMissingTracks",
     "text": "Es fehlten Titel.",
-    "context": "Why a release is on a music request's blocklist: the album it held had fewer tracks than its longest edition."
+    "context": "Why a release is on a music request's blocklist: the album it held had fewer tracks than its standard edition."
   },
   {
     "handler": "requests.mediaRequests.requestWorker.itWasNotInWhatWas",
@@ -29236,7 +29236,7 @@
   {
     "handler": "screens.adminArea.titlePage.itemList.filedOfTotalTracks",
     "text": "{filed} von {total} Titeln",
-    "context": "Under an album on a music request's page, when fewer of its tracks came than its longest edition has. {filed} and {total} are numbers."
+    "context": "Under an album on a music request's page, when fewer of its tracks came than its standard edition has. {filed} and {total} are numbers."
   },
   {
     "handler": "screens.adminArea.titlePage.itemList.youHaveItAsQuality",

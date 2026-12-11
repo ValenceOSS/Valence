@@ -29,6 +29,26 @@ const aWeb = (pages: readonly JsonValue[]) => {
 };
 
 describe('readTracklists', () => {
+  it('counts a complete copy by the standard edition, not a longer reissue', async () => {
+    const standard = ['a', 'b', 'c'];
+    const web = aWeb([
+      {
+        'release-count': 4,
+        releases: [
+          aRelease('album', standard),
+          aRelease('album', standard),
+          aRelease('album', standard, ['live-1', 'live-2']),
+          aRelease('album', ['a', 'b']),
+        ],
+      },
+    ]);
+
+    const read = await readTracklists(web, { releaseGroup: 'album' });
+
+    expect(read.get('album')?.trackCount).toBe(3);
+    expect(read.get('album')?.recordings).toEqual(['a', 'b', 'c', 'live-1', 'live-2']);
+  });
+
   it('keeps the longest edition of each release group, across pages', async () => {
     const web = aWeb([
       {
@@ -41,7 +61,7 @@ describe('readTracklists', () => {
     const read = await readTracklists(web, { artist: 'an-artist' });
 
     expect(read.get('album')).toEqual({
-      trackCount: 3,
+      trackCount: 2,
       recordings: ['a', 'b', 'c'],
       tracks: [
         { title: 'Track a', seconds: 61, recordingId: 'a', place: 1 },
