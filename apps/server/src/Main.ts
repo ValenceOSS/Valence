@@ -6978,7 +6978,8 @@ const startPlugins = (
     sealingKey: sealingKeyFrom(env.BETTER_AUTH_SECRET),
     redirectUri: `${env.BETTER_AUTH_URL}/api/plugins/oauth/callback`,
     apiVersion: PLUGIN_API_VERSION,
-    fetchFor: (pluginId, hosts) => createPluginFetch({ pluginId, hosts, devHosts }),
+    fetchFor: (pluginId, hosts, localOrigins = []) =>
+      createPluginFetch({ pluginId, hosts, localOrigins, devHosts }),
     segmentsOf: (mediaId) => segmentService.list(mediaId),
     onConnectionLapsed: async (lapse) => {
       const profile = await readProfile(lapse.profileId);
