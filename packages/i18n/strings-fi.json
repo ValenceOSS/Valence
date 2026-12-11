@@ -25470,6 +25470,11 @@
     "context": "A label in the profile editor in the admin area, read together with the choice after it: \"In cinemas\", \"Digitally\" or \"On disc\"."
   },
   {
+    "handler": "screens.adminArea.profileEditor.selectTheAllowedFormatsBestFirst",
+    "text": "Select the allowed formats, best first. This order ranks releases before anything else, except that the lossless formats rank the same, since they sound the same and only their sizes differ.",
+    "context": "The detail of the music formats section in the profile editor in the admin area."
+  },
+  {
     "handler": "screens.adminArea.profileEditor.sizes",
     "text": "Koot",
     "context": "The title of a section in the profile editor in the admin area."

@@ -6461,6 +6461,8 @@ const ENGLISH = {
     'A release that doesn’t give its source counts as the lowest quality allowed at its resolution.',
   'screens.adminArea.profileEditor.requiredWords': 'Required words',
   'screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut': 'Search for films once they’re out',
+  'screens.adminArea.profileEditor.selectTheAllowedFormatsBestFirst':
+    'Select the allowed formats, best first. This order ranks releases before anything else, except that the lossless formats rank the same, since they sound the same and only their sizes differ.',
   'screens.adminArea.profileEditor.sizes': 'Sizes',
   'screens.adminArea.profileEditor.smallestMBAnAlbum': 'Minimum (MB per album)',
   'screens.adminArea.profileEditor.theBestThereIs': 'Highest available',

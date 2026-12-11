@@ -10,6 +10,7 @@ import type {
 import type { MusicQuality } from '@ValenceContracts/schemas/ParsedRelease';
 import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
 import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { LOSSLESS_QUALITIES } from '@ValenceRequests/profiles/LOSSLESS_QUALITIES';
 
 type ItemDraft = Pick<
   RequestItemRecord,
@@ -41,8 +42,6 @@ type ItemChanges = {
   remove: string[];
   arrive: string[];
 };
-
-const LOSSLESS = new Set<MusicQuality>(['flac24', 'flac', 'alac']);
 
 const LETTING_GO = new Set<RequestItemRecord['state']>(['waiting', 'wanted', 'failed']);
 
@@ -80,7 +79,7 @@ const standingOfHeld = (
     return null;
   }
 
-  return request.upgradesToLossless === true && !LOSSLESS.has(held.quality)
+  return request.upgradesToLossless === true && !LOSSLESS_QUALITIES.has(held.quality)
     ? { isHere: false, quality: held.quality }
     : { isHere: true };
 };

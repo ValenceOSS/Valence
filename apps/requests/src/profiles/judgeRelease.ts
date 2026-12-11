@@ -6,6 +6,7 @@ import { QUALITY_NAMES } from '@ValenceRequests/profiles/QUALITY_NAMES';
 import type { Release } from '@ValenceContracts/schemas/Indexer';
 import { placeOfVideoQuality } from '@ValenceRequests/profiles/placeOfVideoQuality';
 import { formatScoreOf } from '@ValenceRequests/profiles/formatScoreOf';
+import { placeOfMusicQuality } from '@ValenceRequests/profiles/placeOfMusicQuality';
 import { videoQualityIdOf } from '@ValenceContracts/functions/videoQualityIdOf';
 import { nameVideoQuality } from '@ValenceRequests/profiles/nameVideoQuality';
 import type { MusicQuality, ParsedRelease } from '@ValenceContracts/schemas/ParsedRelease';
@@ -175,10 +176,10 @@ const judgeMusicQuality = (
     };
   }
 
-  const place = choices.indexOf(value);
+  const place = placeOfMusicQuality(value, choices);
   const quality = QUALITY_NAMES[value];
 
-  return place === -1
+  return place === null
     ? {
         score: 0,
         rejections: [saying('requests.profiles.judgeRelease.notTaken', { quality })],

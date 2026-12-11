@@ -26,6 +26,7 @@ import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaReq
 import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
 import type { Reading } from '@ValenceRequests/mediaRequests/matchAnimeRelease';
 import type { AnimeNumbering } from '@ValenceContracts/schemas/Anime';
+import { placeOfMusicQuality } from '@ValenceRequests/profiles/placeOfMusicQuality';
 
 const WORTH_ITS_BYTES = 2 / 3;
 
@@ -202,11 +203,11 @@ const judgeForRequest = ({
   ): boolean => {
     if (item.filedTitle === null) {
       const held = item.heldQuality ?? null;
-      const place = held === null ? -1 : judgedBy.musicQualities.indexOf(held);
+      const place = held === null ? null : placeOfMusicQuality(held, judgedBy.musicQualities);
 
       return (
         held !== null &&
-        judgement.quality <= (place === -1 ? 0 : judgedBy.musicQualities.length - place)
+        judgement.quality <= (place === null ? 0 : judgedBy.musicQualities.length - place)
       );
     }
 
