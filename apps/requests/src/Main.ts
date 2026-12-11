@@ -50,6 +50,7 @@ import { createDatabaseProfileStore } from '@ValenceRequests/profiles/createData
 import { seedStarterProfiles } from '@ValenceRequests/profiles/seedStarterProfiles';
 import { createDatabaseMusicSourceStore } from '@ValenceRequests/musicSources/createDatabaseMusicSourceStore';
 import { createMusicSourceRoutes } from '@ValenceRequests/musicSources/createMusicSourceRoutes';
+import { onlySourcesOn } from '@ValenceRequests/musicSources/onlySourcesOn';
 import { createDatabaseSettingStore } from '@ValenceRequests/stores/createDatabaseSettingStore';
 import { createProfileRoutes } from '@ValenceRequests/profiles/createProfileRoutes';
 import { createProfileService } from '@ValenceRequests/profiles/createProfileService';
@@ -335,7 +336,8 @@ const requestWorker = createRequestWorker({
   clients: downloadClients,
   queue: downloadQueue,
   giveUpRules: giveUpRules.read,
-  musicSources: musicSources.read,
+  musicSources: async () =>
+    onlySourcesOn(await musicSources.read(), await indexers.musicSourceKinds()),
   indexers,
   profiles,
   events,
