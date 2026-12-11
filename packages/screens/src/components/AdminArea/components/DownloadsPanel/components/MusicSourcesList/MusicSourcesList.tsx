@@ -8,7 +8,6 @@ import { SettingList } from '@ValenceUI/SettingList';
 import { SettingRow } from '@ValenceUI/SettingRow';
 import { Spinner } from '@ValenceUI/Spinner';
 import { Switch } from '@ValenceUI/Switch';
-import { GROUP_LABEL } from '@ValenceUI/tokens/GROUP_LABEL';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { changeMusicSources } from '@ValenceClient/requests/fetchMusicSources';
 import type { MusicSourceOrder } from '@ValenceContracts/schemas/MusicSources';
@@ -87,13 +86,12 @@ const MusicSourcesList = () => {
 
   return (
     <div className="px-5 pb-2 pt-2">
-      <div className="flex flex-col gap-2 border-t border-[var(--surface-line)] pt-4">
-        <h3 className={GROUP_LABEL}>
-          {say('screens.downloadsPanel.musicSourcesList.musicSources')}
-        </h3>
-        <p className="text-sm text-text-muted">
-          {say('screens.downloadsPanel.musicSourcesList.aSongIsSearchedForInTurn')}
-        </p>
+      <div className="flex flex-col gap-2 border-t border-[var(--surface-line)]">
+        <SettingRow
+          title={say('screens.downloadsPanel.musicSourcesList.musicSources')}
+          description={say('screens.downloadsPanel.musicSourcesList.aSongIsSearchedForInTurn')}
+          className="pb-2"
+        />
 
         <DataTable
           height="whole"
