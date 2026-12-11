@@ -30,7 +30,7 @@ const BEHIND_A_PICTURE = 0.06;
  *
  * @param profile - Whose face to draw.
  * @param size - How wide it is.
- * @param isFocused - Whether the remote is on it, which rings it in white. Square with small corners, as the web draws a face.
+ * @param isFocused - Whether the remote is on it, which rings it in white. Square with small corners, as the web draws a face. The ring lies over the picture rather than being the face's own border, since Android stops drawing what a rounded face clips once its border changes.
  * @param isRound - Whether it is drawn round, as it is in the bar along the top.
  */
 const Face = ({ profile, size, isFocused = false, isRound = false }: FaceProps) => {
@@ -74,7 +74,6 @@ const Face = ({ profile, size, isFocused = false, isRound = false }: FaceProps) 
                 : withAlpha(tokens.colours.text, BEHIND_A_PICTURE),
             }
           : paintStyleOf(profile.colour, colourTo),
-        isFocused && styles.focused,
       ]}
     >
       {isShowing ? null : (
@@ -115,6 +114,17 @@ const Face = ({ profile, size, isFocused = false, isRound = false }: FaceProps) 
           }}
         />
       )}
+
+      <View
+        testID="face-ring"
+        pointerEvents="none"
+        style={[
+          StyleSheet.absoluteFill,
+          styles.ring,
+          { borderRadius: corner },
+          isFocused && styles.focused,
+        ]}
+      />
     </View>
   );
 };
@@ -123,7 +133,8 @@ Face.displayName = 'Face';
 
 const styles = StyleSheet.create({
   face: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  focused: { borderWidth: 6, borderColor: tokens.colours.text },
+  ring: { borderWidth: 6, borderColor: 'transparent' },
+  focused: { borderColor: tokens.colours.text },
   initial: { fontFamily: FONT_FAMILIES.sans, fontWeight: '700' },
 });
 
