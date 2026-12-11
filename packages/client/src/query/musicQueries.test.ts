@@ -1,4 +1,5 @@
 import { QueryClient } from '@tanstack/react-query';
+import type { ArtistTopSongs } from '@ValenceContracts/schemas/ArtistTopSongs';
 import { describe, expect, it, vi } from 'vitest';
 import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
 import { musicQueries } from './musicQueries';
@@ -85,6 +86,13 @@ describe('musicQueries', () => {
     expect(musicQueries.artists(true).queryKey).not.toEqual(musicQueries.artists(false).queryKey);
   });
 
+  it('keeps each order of the artists apart, under the same key as the rest', () => {
+    expect(musicQueries.artists(false, 'recent').queryKey).toEqual([
+      ...musicQueries.artists(false).queryKey,
+      'recent',
+    ]);
+  });
+
   it('does not search for nothing', () => {
     expect(musicQueries.search('  ').enabled).toBe(false);
     expect(musicQueries.search('caramel').enabled).toBe(true);
@@ -93,6 +101,28 @@ describe('musicQueries', () => {
   it("keeps an artist's story apart from the artist, and for an hour", () => {
     expect(musicQueries.artistStory('b').queryKey).not.toEqual(musicQueries.artist('b').queryKey);
     expect(musicQueries.artistStory('b').staleTime).toBe(60 * 60 * 1000);
+  });
+
+  it("keeps an artist's top songs for an hour, but asks again where none came back", async () => {
+    const cache = new QueryClient();
+    const song = {
+      title: 'Glue',
+      album: null,
+      seconds: null,
+      previewUrl: null,
+      coverUrl: null,
+      track: null,
+    };
+    const queryFn = vi
+      .fn(() => Promise.resolve<ArtistTopSongs>({ songs: [song] }))
+      .mockResolvedValueOnce({ songs: [] });
+    const options = { ...musicQueries.topSongs('Bicep'), queryFn };
+
+    await cache.fetchQuery(options);
+    await cache.fetchQuery(options);
+    await cache.fetchQuery(options);
+
+    expect(queryFn).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -125,7 +155,7 @@ describe('musicQueries, asked', () => {
     await cache.fetchQuery(musicQueries.devices());
 
     expect(music.fetchAlbums).toHaveBeenCalledWith('recent', 500, 0, false);
-    expect(music.fetchArtists).toHaveBeenCalledWith(true, 1000, 0);
+    expect(music.fetchArtists).toHaveBeenCalledWith(true, 1000, 0, 'title');
     expect(music.fetchAlbum).toHaveBeenCalledWith('a');
     expect(music.fetchArtist).toHaveBeenCalledWith('b');
     expect(music.fetchArtistStory).toHaveBeenCalledWith('b');

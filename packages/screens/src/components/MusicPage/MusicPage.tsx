@@ -18,6 +18,7 @@ import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useReadAheadPlayingArtists } from '@ValenceScreens/music/useReadAheadPlayingArtists';
 import { PodcastsView } from './components/PodcastsView/PodcastsView';
 import { PodcastView } from './components/PodcastView/PodcastView';
+import { PlaylistFolderView } from './components/PlaylistFolderView/PlaylistFolderView';
 import { RadioView } from './components/RadioView/RadioView';
 import { AudiobooksView } from './components/AudiobooksView/AudiobooksView';
 import { AlbumView } from './components/AlbumView/AlbumView';
@@ -97,11 +98,15 @@ const MusicViewShown = ({ view }: { view: MusicView }) => {
   }
 
   if (view.kind === 'podcasts') {
-    return <PodcastsView />;
+    return <PodcastsView key={view.chart ?? ''} chart={view.chart ?? null} />;
   }
 
   if (view.kind === 'podcast') {
     return <PodcastView showKey={view.id} />;
+  }
+
+  if (view.kind === 'folder') {
+    return <PlaylistFolderView folderId={view.id} />;
   }
 
   if (view.kind === 'radio') {
@@ -250,7 +255,7 @@ const MusicPage = () => {
         >
           <div
             ref={scrollerRef}
-            className="h-full overflow-x-hidden overflow-y-auto overscroll-contain pb-8 [overflow-anchor:none]"
+            className="h-full overflow-x-hidden overflow-y-auto overscroll-contain [overflow-anchor:none]"
           >
             <motion.div
               key={pageKey}

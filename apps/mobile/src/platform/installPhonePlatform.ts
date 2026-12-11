@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
 import { thePhonesMusicOut } from '@ValenceMobile/music/thePhonesMusicOut';
+import { thePhonesPreviewAudio } from '@ValenceMobile/music/thePhonesPreviewAudio';
 import { thePhonesListeningAudio } from '@ValenceMobile/books/thePhonesListeningAudio';
 import { hintsAboutThisPhone } from '@ValenceMobile/platform/hintsAboutThisPhone';
 import { describeThisPhone } from '@ValenceMobile/platform/describeThisPhone';
@@ -60,6 +61,7 @@ const installPhonePlatform = (held: Map<string, string>): void => {
     notifyLocally: () => {},
     setUnreadBadge: () => {},
     musicAudio: thePhonesMusicOut,
+    previewAudio: thePhonesPreviewAudio,
     listeningAudio: thePhonesListeningAudio,
     passkeys: () => ({
       kind: 'none',

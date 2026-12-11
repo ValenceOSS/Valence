@@ -1,4 +1,5 @@
 import { readStreamLimit } from '@ValenceServer/streams/readStreamLimit';
+import { musicProfileOf } from '@ValenceContracts/functions/musicProfileOf';
 import { endWhatSignInsHeld } from '@ValenceServer/presence/endWhatSignInsHeld';
 import type { EndedSignIns } from '@ValenceServer/realtime/createSignedInSockets';
 import { readLibraryLocks } from '@ValenceServer/locks/readLibraryLocks';
@@ -1495,6 +1496,9 @@ const createAppContext = (options: CreateAppOptions) => {
    * what the house may ask for, and somebody who can edit the profiles is not the house — forcing
    * them would only mean editing a profile to make one request and editing it back.
    *
+   * Music is offered its one profile, as the only choice, to everybody: nobody is asked which
+   * quality they want for music, so it is fetched at whichever profile the server marks for it.
+   *
    * A book is offered nothing. A book is judged by its formats alone — EPUB before AZW3, M4B before
    * MP3 — never by a quality profile, so offering a quality would be asking a question that changes
    * nothing. The permission check above still runs, so refusing somebody who
@@ -1539,6 +1543,21 @@ const createAppContext = (options: CreateAppOptions) => {
     const fitting = answer.value.filter(
       (profile) => profile.kind === profileKind && isForLibrary(profile, into?.id ?? null),
     );
+
+    if (profileKind === 'music') {
+      const music = musicProfileOf(answer.value);
+
+      return {
+        kind: 'answered' as const,
+        value: {
+          choices: music === null ? [] : [music],
+          forcedId: music?.id ?? null,
+          fitting: music === null ? [] : [music],
+          into,
+          isManaging: await asker.holds('requests.manage'),
+        },
+      };
+    }
 
     if (await asker.holds('requests.manage')) {
       return {
@@ -1664,7 +1683,8 @@ const createAppContext = (options: CreateAppOptions) => {
    * first. Where profiles fit but none is theirs the ask is refused rather than handed to one of
    * somebody else's. Where no profile fits at all, none is named and requesting carries on as it
    * does on a server with no profiles. Whoever manages requesting is left to the library's own, as
-   * they are never gated.
+   * they are never gated. Music has one profile, which is what is offered for it, so every music
+   * request goes through that.
    *
    * Run before anything is drafted, because working out what a request would look like reveals what
    * libraries take requests, and somebody who may not ask should not learn that from being refused.

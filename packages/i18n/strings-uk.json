@@ -3038,7 +3038,7 @@
   {
     "handler": "common.book",
     "text": "Книга",
-    "context": "Shown, used in the media kind in the schemas and in the request kind names in the requests."
+    "context": "Shown, used in the media kind in the schemas and in the request kind names in the requests. Also the tall cover shape an audiobook library can choose in its settings."
   },
   {
     "handler": "common.bookmarks",
@@ -3944,6 +3944,16 @@
     "handler": "common.count.permissions.other",
     "text": "{count} дозволів",
     "context": "How many permissions a role grants, in the list of roles."
+  },
+  {
+    "handler": "common.count.playlists.one",
+    "text": "{count} playlist",
+    "context": "How many playlists, such as beneath a playlist folder. {count} is the number."
+  },
+  {
+    "handler": "common.count.playlists.other",
+    "text": "{count} playlists",
+    "context": "How many playlists, such as beneath a playlist folder. {count} is the number."
   },
   {
     "handler": "common.count.removeBookmarks.one",
@@ -4928,7 +4938,7 @@
   {
     "handler": "common.findInLibrary",
     "text": "Find in library",
-    "context": "A menu choice, and the title of the dialog it opens, on a playlist song the library was not found to hold: look for the track by hand to link it."
+    "context": "A menu choice, and the title of the dialog it opens, on a playlist song Valence did not match to one in the library: look for the library's copy by hand and link it, for a song the library has under a different title or spelling."
   },
   {
     "handler": "common.findSomebody",
@@ -5149,7 +5159,7 @@
   {
     "handler": "common.history",
     "text": "Історія",
-    "context": "The title, used in several places, among them the account panels in the account of the phone app and the open library on the server (from `readOpenLibraryShelves`)."
+    "context": "The title, used in several places, among them the account panels in the account of the phone app and the open library on the server (from `readOpenLibraryShelves`), and one of the podcast categories on the Podcasts page (from `PODCAST_GENRES`)."
   },
   {
     "handler": "common.holds",
@@ -5819,7 +5829,7 @@
   {
     "handler": "common.music",
     "text": "Музика",
-    "context": "The label, used in several places, among them the library of the phone app and the search of the phone app."
+    "context": "The label, used in several places, among them the library of the phone app and the search of the phone app. Also one of the podcast categories on the Podcasts page (from `PODCAST_GENRES`)."
   },
   {
     "handler": "common.mute",
@@ -11349,6 +11359,11 @@
     "context": "Refusal when the media list's spreadsheet export is asked for with a query the server can't read."
   },
   {
+    "handler": "error.music.aFolderCannotGoInsideItself",
+    "text": "A folder can’t go inside itself or a folder within it.",
+    "context": "An error the server answers with (HTTP 409) when moving a playlist folder would put it inside itself (from `registerPlaylistFolderRoutes`)."
+  },
+  {
     "handler": "error.music.aSmartPlaylistFillsItself",
     "text": "Розумний плейлист заповнюється сам за своїми правилами, тож додати, перемістити або прибрати в ньому нічого не можна.",
     "context": "An error the server answers with (HTTP 409) when somebody tries to add to, reorder or take something out of a smart playlist (from `registerMusicRoutes`)."
@@ -11357,6 +11372,11 @@
     "handler": "error.music.chooseAProfileFirst",
     "text": "Спочатку вибери профіль.",
     "context": "An error the server answers with in the music on the server (from `registerMusicRoutes`)."
+  },
+  {
+    "handler": "error.music.foldersGoNoDeeper",
+    "text": "Folders go no more than eight deep.",
+    "context": "Why a playlist folder couldn't be made or moved: it would sit more than eight folders deep."
   },
   {
     "handler": "error.music.importNeedsAKey",
@@ -11414,6 +11434,11 @@
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
   },
   {
+    "handler": "error.music.noSuchPlaylistFolder",
+    "text": "There’s no such folder.",
+    "context": "An error the server answers with (HTTP 404) when a playlist folder asked about is not one of this profile’s (from `registerPlaylistFolderRoutes`)."
+  },
+  {
     "handler": "error.music.onlyASmartPlaylistHasRules",
     "text": "Правила мають лише розумні плейлисти.",
     "context": "An error the server answers with (HTTP 409) when rules are given to a playlist somebody fills by hand (from `registerMusicRoutes`)."
@@ -11447,6 +11472,11 @@
     "handler": "error.music.thatPlaylistIsNotYoursTo2",
     "text": "Ти не можеш видалити цей плейлист, бо він не твій.",
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
+  },
+  {
+    "handler": "error.music.thatPreviewCannotBePlayed",
+    "text": "That preview can't be played.",
+    "context": "An error the server answers with (HTTP 404 or 502) in the music on the server (from `registerMusicRoutes`), where a song's short Deezer preview could not be fetched."
   },
   {
     "handler": "error.music.thereIsNoSuchMixToday",
@@ -11612,6 +11642,11 @@
     "handler": "error.preRoll.noSuchClip",
     "text": "Цього кліпу немає в теці для показу перед фільмом.",
     "context": "Refusal when a player asks for a pre-roll clip, played before a film or episode, that is no longer in the folder the administrator chose."
+  },
+  {
+    "handler": "error.profile.musicHasOneProfile",
+    "text": "Music has one quality profile. Change that one instead.",
+    "context": "An error the server answers with (HTTP 409) in the profiles in the requests service (from `createProfileRoutes`), when a second music profile would be made."
   },
   {
     "handler": "error.profile.noSuchProfileOrItIs",
@@ -15174,11 +15209,6 @@
     "context": "A combined video quality, such as 'A web download at 1080p', used where a release's quality is given, often at the start of a sentence. {source} is a source such as 'A web download' or 'Blu-ray'; {resolution} is a resolution such as 1080p."
   },
   {
-    "handler": "requests.profiles.starterProfiles.anyMusic",
-    "text": "Будь-яка музика",
-    "context": "The name in the starter profiles in the profiles in the requests service."
-  },
-  {
     "handler": "requests.profiles.whatTheFilesSay.fileNotTakenByProfile",
     "text": "Його файл {named} має якість {quality}, яку цей профіль не дозволяє",
     "context": "Why a download was thrown out once its files could be seen: a file’s own name shows a quality the request’s profile does not take. Shown with the download and the request in the admin area. {named} is the file’s name; {quality} is a quality such as 1080p or a web download."
@@ -17576,7 +17606,7 @@
   {
     "handler": "screens.adminArea.announcementCard.news",
     "text": "Новини",
-    "context": "The announcement an administrator posts for everybody, from the admin area. The least serious kind of announcement."
+    "context": "The announcement an administrator posts for everybody, from the admin area. The least serious kind of announcement. Also one of the podcast categories on the Podcasts page (from `PODCAST_GENRES`)."
   },
   {
     "handler": "screens.adminArea.announcementCard.post",
@@ -23194,6 +23224,16 @@
     "context": "Shown in the admin area: what a menu in a library's settings says while nothing is chosen."
   },
   {
+    "handler": "screens.adminArea.librarySettingsDialog.coversAreDrawnInThisShape",
+    "text": "Covers in this library are drawn in this shape. Choose Book where most are a printed book's tall cover. A cover of another shape is shown whole.",
+    "context": "On an audiobook library's settings in the admin area. The explanation behind the info icon for the cover shape. Book is the name of one of the shapes."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.coverShape",
+    "text": "Cover shape",
+    "context": "On an audiobook library's settings in the admin area: the setting for the shape its covers are drawn in across Valence, square or a printed book's tall shape."
+  },
+  {
     "handler": "screens.adminArea.librarySettingsDialog.eachFilesOwnDefault",
     "text": "Типова доріжка файлу",
     "context": "The label in the library settings dialog in the admin area."
@@ -23362,6 +23402,11 @@
     "handler": "screens.adminArea.librarySettingsDialog.splitsArtistsDetail",
     "text": "How a tag naming several artists is read. Semicolons, slashes and “feat.” always separate them. Ampersands and commas are kept by default, since some acts have one in their name. Changing this reads the whole library again.",
     "context": "On a music library's settings in the admin area. The explanation behind the info icon for splitting artists."
+  },
+  {
+    "handler": "screens.adminArea.librarySettingsDialog.square",
+    "text": "Square",
+    "context": "On an audiobook library's settings in the admin area: the cover shape for art made square, as audiobook stores sell it."
   },
   {
     "handler": "screens.adminArea.librarySettingsDialog.switchToTheHigherProfile",
@@ -25186,7 +25231,7 @@
   {
     "handler": "screens.adminArea.mediaTitlePage.showInTheApp",
     "text": "Перегляд",
-    "context": "Two places. A button on a title's admin page that opens, over the admin page, the same title dialog people see from the home screen, so an administrator can see how the title looks to viewers. And the small heading in the profile picture editor over the face shown at the sizes Valence draws it. A noun or a verb both fit; keep it to one short word."
+    "context": "Three places. A button on a title's admin page that opens, over the admin page, the same title dialog people see from the home screen, so an administrator can see how the title looks to viewers. The small heading in the profile picture editor over the face shown at the sizes Valence draws it. And, on the television, the mark on a song the library doesn't have that plays a short clip of it when pressed. A noun or a verb both fit; keep it to one short word."
   },
   {
     "handler": "screens.adminArea.mediaTitlePage.unlockedEveryField",
@@ -26629,11 +26674,6 @@
     "context": "Shown under the switch that makes a video quality profile the one always used, in the admin's quality profile editor."
   },
   {
-    "handler": "screens.adminArea.profileEditor.everyMusicRequestUsesThis",
-    "text": "Кожен музичний запит використовує цей профіль. Лише один музичний профіль може це робити.",
-    "context": "Shown under the switch that makes a music quality profile the one always used, in the admin's quality profile editor."
-  },
-  {
     "handler": "screens.adminArea.profileEditor.everyReleaseASearchFindsIs",
     "text": "Кожен реліз, який знаходить пошук, перевіряється за профілем: релізи, що порушують його правила, відхиляються, а решта ранжується за тим, наскільки добре вони відповідають.",
     "context": "The detail of a dialog title in the profile editor in the admin area."
@@ -26692,11 +26732,6 @@
     "handler": "screens.adminArea.profileEditor.matching",
     "text": "Співставлення",
     "context": "The label in the profile editor in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.musicRequestsThatChooseNoQuality",
-    "text": "Музичні запити, які не вибирають якість, використовують цей профіль, якщо в їхній бібліотеці немає власного. Лише один музичний профіль може це робити.",
-    "context": "Shown under the switch that makes a music quality profile the one used when a request doesn't choose one, in the admin's quality profile editor."
   },
   {
     "handler": "screens.adminArea.profileEditor.nameHasThisNow",
@@ -26772,11 +26807,6 @@
     "handler": "screens.adminArea.profileEditor.thereAreNoFilmOrSeriesLibraries",
     "text": "Бібліотек фільмів або серіалів ще немає.",
     "context": "Shown in the admin's quality profile editor, in place of the libraries a video profile could be used for, when there are none."
-  },
-  {
-    "handler": "screens.adminArea.profileEditor.thereAreNoMusicLibraries",
-    "text": "Музичних бібліотек ще немає.",
-    "context": "Shown in the admin's quality profile editor, in place of the libraries a music profile could be used for, when there are none."
   },
   {
     "handler": "screens.adminArea.profileEditor.tickWhatMayBeTakenBest",
@@ -32724,19 +32754,9 @@
     "context": "Shown in the askable dialog."
   },
   {
-    "handler": "screens.askableDialog.playASampleOfTitle",
-    "text": "Відтворити фрагмент «{title}»",
-    "context": "Shown in the askable dialog. {title} is filled in by the app."
-  },
-  {
     "handler": "screens.askableDialog.somethingToAskFor",
     "text": "Запитати назву",
     "context": "Shown in the askable dialog."
-  },
-  {
-    "handler": "screens.askableDialog.stopTheSampleOfTitle",
-    "text": "Зупинити фрагмент «{title}»",
-    "context": "Shown in the askable dialog. {title} is filled in by the app."
   },
   {
     "handler": "screens.askableDialog.thisTitleCouldNotBeRead",
@@ -36920,6 +36940,11 @@
     "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
   },
   {
+    "handler": "screens.music.chartGenres.countryMusic",
+    "text": "Country music",
+    "context": "The music genre, not a nation: one of the genres of the Discover charts (from `MUSIC_CHART_GENRES`) and of the stations on the Radio page (from `RADIO_GENRES`)."
+  },
+  {
     "handler": "screens.music.chartGenres.dance",
     "text": "Dance",
     "context": "One of the genres a chart of music can be narrowed to, in the menu above the whole chart on the music section's Discover (from `MUSIC_CHART_GENRES`)."
@@ -36988,6 +37013,51 @@
     "handler": "screens.music.nameOfOwner.removedProfile",
     "text": "Видалений профіль",
     "context": "In place of the owner's name on a shared playlist whose owner's profile has been removed."
+  },
+  {
+    "handler": "screens.music.playlistFolders.hideWhatIsInName",
+    "text": "Hide what’s in {name}",
+    "context": "The label of the arrow beside an opened playlist folder in the music sidebar, which folds it away again. {name} is the folder."
+  },
+  {
+    "handler": "screens.music.playlistFolders.inName",
+    "text": "In {name}",
+    "context": "Beneath a playlist folder's name in a menu, which folder it sits inside. {name} is that folder."
+  },
+  {
+    "handler": "screens.music.playlistFolders.movedToName",
+    "text": "Moved to {name}",
+    "context": "A brief notice after a playlist is filed in a folder. {name} is the folder."
+  },
+  {
+    "handler": "screens.music.playlistFolders.moveToFolder",
+    "text": "Move to folder",
+    "context": "The heading of the part of a playlist's menu that files it in one of the profile's playlist folders."
+  },
+  {
+    "handler": "screens.music.playlistFolders.nothingInThisFolderYet",
+    "text": "Nothing in this folder yet. Move a playlist here from its menu, or drag one onto the folder in the sidebar.",
+    "context": "Shown on a playlist folder's page while it holds nothing."
+  },
+  {
+    "handler": "screens.music.playlistFolders.removeFolder",
+    "text": "Remove folder",
+    "context": "A menu item that removes a playlist folder; the playlists and folders in it move up to where it sat."
+  },
+  {
+    "handler": "screens.music.playlistFolders.removeFromFolder",
+    "text": "Remove from folder",
+    "context": "A menu item that takes a playlist out of the folder it is filed in, back to the top of the profile's playlists."
+  },
+  {
+    "handler": "screens.music.playlistFolders.renameFolder",
+    "text": "Rename folder",
+    "context": "A menu item, and the title of the dialog, that renames a playlist folder."
+  },
+  {
+    "handler": "screens.music.playlistFolders.showWhatIsInName",
+    "text": "Show what’s in {name}",
+    "context": "The label of the arrow beside a playlist folder in the music sidebar, which opens it out to show the playlists inside. {name} is the folder."
   },
   {
     "handler": "screens.music.playlistGroupFor.addedToName",
@@ -37260,6 +37330,11 @@
     "context": "The label of a skeleton in the artists view in the music page."
   },
   {
+    "handler": "screens.musicPage.artistsView.sortArtistsBy",
+    "text": "Sort artists by",
+    "context": "The label read out for the segmented row on the Artists page of the music section that puts the artists in order: recently added or A to Z."
+  },
+  {
     "handler": "screens.musicPage.artistView.choosingOneInYourLibraryMerges",
     "text": "Choosing one already in your library merges the two.",
     "context": "Line under the title of the dialog that matches an artist to MusicBrainz."
@@ -37273,6 +37348,11 @@
     "handler": "screens.musicPage.artistView.nothingOfTheirsYouCanHear",
     "text": "Немає треків цього виконавця, які можна відтворити",
     "context": "The title of a nothing here in the artist view in the music page."
+  },
+  {
+    "handler": "screens.musicPage.artistView.onlySongsInYourLibrary",
+    "text": "Only songs in your library",
+    "context": "A switch beside an artist's Songs list on their page: when on, the list leaves out the artist's popular songs on Deezer that the library does not have."
   },
   {
     "handler": "screens.musicPage.artistView.readingTheArtist",
@@ -38530,6 +38610,21 @@
     "context": "Shown in the offline shelf."
   },
   {
+    "handler": "screens.openByName.artistInstead",
+    "text": "{album} couldn't be found, so {artist} is open instead.",
+    "context": "A notice shown when somebody pressed an album's name in a playlist of songs from elsewhere, the album could not be found, and its artist's page opened in its place."
+  },
+  {
+    "handler": "screens.openByName.couldNotFind",
+    "text": "{name} couldn't be found.",
+    "context": "A notice shown when somebody pressed the name of an artist or album in a playlist of songs from elsewhere and neither the library nor the catalogue has it."
+  },
+  {
+    "handler": "screens.openByName.finding",
+    "text": "Finding {name}…",
+    "context": "A notice shown while an artist or album named in a playlist of songs from elsewhere is looked up after somebody pressed its name, before its page opens."
+  },
+  {
     "handler": "screens.openInTheApp.haveTheValenceApp",
     "text": "Маєш застосунок Valence?",
     "context": "Text shown in the open in the app."
@@ -39227,7 +39322,7 @@
   {
     "handler": "screens.playlistView.findTitleByArtist",
     "text": "“{title}” by {artist}",
-    "context": "Under the Find in library title: the song the playlist names that is being looked for."
+    "context": "Under the Link to a song you have title: says the playlist's song wasn't matched to one in the library, perhaps because the library's copy is named differently, and that picking it links the two."
   },
   {
     "handler": "screens.playlistView.linkToTitle",
@@ -39565,9 +39660,89 @@
     "context": "The title of a callout in the plugin surface view."
   },
   {
+    "handler": "screens.podcasts.chooseACategory",
+    "text": "Choose a category",
+    "context": "On the Podcasts page, the name read out for the menu that narrows the page to one category of podcast, such as Comedy or True crime."
+  },
+  {
     "handler": "screens.podcasts.continueThePodcasts",
     "text": "Continue your podcasts",
     "context": "On the Audio home: a row of podcast episodes somebody is partway through."
+  },
+  {
+    "handler": "screens.podcasts.everyCategory",
+    "text": "Every category",
+    "context": "On the Podcasts page, the first choice in the menu of podcast categories, and its label while none is chosen: the page shows every category, a shelf for each."
+  },
+  {
+    "handler": "screens.podcasts.genres.arts",
+    "text": "Arts",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.business",
+    "text": "Business",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.education",
+    "text": "Education",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.fiction",
+    "text": "Fiction",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.government",
+    "text": "Government",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.healthAndFitness",
+    "text": "Health and fitness",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.kidsAndFamily",
+    "text": "Kids and family",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.leisure",
+    "text": "Leisure",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.religionAndSpirituality",
+    "text": "Religion and spirituality",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.science",
+    "text": "Science",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.societyAndCulture",
+    "text": "Society and culture",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.technology",
+    "text": "Technology",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.trueCrime",
+    "text": "True crime",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.podcasts.genres.tvAndFilm",
+    "text": "TV and film",
+    "context": "One of the kinds of podcast on the Podcasts page, which Apple keeps a chart of: a shelf of the shows listened to most of that kind, and a choice in the menu of categories (from `PODCAST_GENRES`)."
   },
   {
     "handler": "screens.podcasts.loadingMorePodcasts",
@@ -39623,6 +39798,16 @@
     "handler": "screens.posterWall.label",
     "text": "Стіна постерів",
     "context": "The button in the top bar that opens a full-screen wall of every film and show poster, and the name of that wall."
+  },
+  {
+    "handler": "screens.previewButton.playAPreviewOf",
+    "text": "Play a preview of {title}",
+    "context": "On a song's Preview button in a list of songs, read aloud to somebody who cannot see it: plays a short preview of the song from Deezer."
+  },
+  {
+    "handler": "screens.previewButton.stopThePreviewOf",
+    "text": "Stop the preview of {title}",
+    "context": "On a song's Preview button while its preview plays, read aloud to somebody who cannot see it: stops the preview and carries on the music that was playing."
   },
   {
     "handler": "screens.previewMomentPicker.backToAutomatic",
@@ -40000,6 +40185,121 @@
     "context": "On the Radio page of the Audio section, of live internet radio stations: the field for a station's genres."
   },
   {
+    "handler": "screens.radio.genres.ambient",
+    "text": "Ambient",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.chillOut",
+    "text": "Chill-out",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.christian",
+    "text": "Christian",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.classicRock",
+    "text": "Classic rock",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.comedy",
+    "text": "Comedy",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`). Also one of the podcast categories on the Podcasts page (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.disco",
+    "text": "Disco",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.eighties",
+    "text": "1980s",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.folk",
+    "text": "Folk",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.funk",
+    "text": "Funk",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.gospel",
+    "text": "Gospel",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.house",
+    "text": "House",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.indie",
+    "text": "Indie",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.lounge",
+    "text": "Lounge",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.nineties",
+    "text": "1990s",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.oldies",
+    "text": "Oldies",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.punk",
+    "text": "Punk",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.seventies",
+    "text": "1970s",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.sixties",
+    "text": "1960s",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.sport",
+    "text": "Sport",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`). Also one of the podcast categories on the Podcasts page (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.talk",
+    "text": "Talk",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.techno",
+    "text": "Techno",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.trance",
+    "text": "Trance",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
+    "handler": "screens.radio.genres.worldMusic",
+    "text": "World music",
+    "context": "One of the genres the stations on the Radio page can be narrowed to, in the genre menu (from `RADIO_GENRES`)."
+  },
+  {
     "handler": "screens.radio.genresDetail",
     "text": "Separate them with commas, such as jazz, news.",
     "context": "On the Radio page of the Audio section, of live internet radio stations: beneath the genres field."
@@ -40045,11 +40345,6 @@
     "context": "A row on the Audio home of the live radio stations somebody played lately."
   },
   {
-    "handler": "screens.radio.rememberNameAsMyCountry",
-    "text": "Remember {name} as my country",
-    "context": "On the Radio page, in the menu of countries: a choice that, ticked, makes the country chosen this profile's own, so Radio and the music charts start there. {name} is the country, such as United Kingdom."
-  },
-  {
     "handler": "screens.radio.saveIcon",
     "text": "Save icon",
     "context": "The Change icon dialog's confirm button."
@@ -40067,7 +40362,7 @@
   {
     "handler": "screens.radio.stationsForGenre",
     "text": "{genre} stations for you",
-    "context": "On the Radio page of the Audio section, of live internet radio stations: a row of stations of the genre somebody listens to most. {genre} is the genre, lower case as stations tag it."
+    "context": "On the Radio page of the Audio section, of live internet radio stations: a row of stations of the genre somebody listens to most. {genre} is the genre, written as the library writes it, such as Indie Rock."
   },
   {
     "handler": "screens.radio.stationsFound",
@@ -40083,11 +40378,6 @@
     "handler": "screens.radio.whoTheIconIsFor",
     "text": "Who the icon is for",
     "context": "Hidden label of the choice, shown to administrators, between changing a station's icon for everyone or just for themselves."
-  },
-  {
-    "handler": "screens.radio.yourCountry",
-    "text": "Your country",
-    "context": "On the Radio page, in the menu of countries: the heading over the choice to keep the country chosen as this profile's own, which Radio then starts in."
   },
   {
     "handler": "screens.radio.yourFavourites",
@@ -40913,11 +41203,6 @@
     "handler": "screens.requests.useCatalogueFilters.startS",
     "text": "{start}s",
     "context": "The label in the use catalogue filters in the requests. {start} is filled in by the app."
-  },
-  {
-    "handler": "screens.requests.useSample.thereIsNoSampleOfAlbum",
-    "text": "Немає фрагмента {album} для відтворення.",
-    "context": "Shown in the use sample in the requests. {album} is filled in by the app."
   },
   {
     "handler": "screens.requestsPage.anAdministratorCanAllowIt",
@@ -45010,6 +45295,16 @@
     "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The name of the mix of one artist the profile plays most and artists like them. {artist} is the artist."
   },
   {
+    "handler": "server.music.mixes.bestOf",
+    "text": "Best of {artist}",
+    "context": "A mix Valence makes for each profile from its music, shown on the music home under Top mixes. The name of the mix of an artist's songs this profile has played most this year. {artist} is the artist's name."
+  },
+  {
+    "handler": "server.music.mixes.bestOfDetail",
+    "text": "The songs of theirs you play most",
+    "context": "A mix Valence makes for each profile from its music, shown on the music home under Top mixes. What a best-of mix of one artist holds, beneath its name."
+  },
+  {
     "handler": "server.music.mixes.blend",
     "text": "Blend with {name}",
     "context": "A mix Valence makes for each profile from its music, shown on the music section under Made for you. The name of the mix of what this profile and another profile on the same account both play. {name} is the other profile's name."
@@ -45128,6 +45423,16 @@
     "handler": "server.music.mixes.throwbackDetail",
     "text": "The biggest songs of the {decade}s",
     "context": "A mix Valence makes for each profile, shown on the music section under Made for you, which can hold songs the library does not have yet, to be asked for. The line beneath a decade's throwback mix. {decade} is the decade as a year, such as 2000."
+  },
+  {
+    "handler": "server.music.mixes.unplayed",
+    "text": "Unplayed",
+    "context": "A mix Valence makes for each profile from its music, shown on the music home under Top mixes. The name of the mix of songs in the library this profile has not played in the last year."
+  },
+  {
+    "handler": "server.music.mixes.unplayedDetail",
+    "text": "Songs from your library you have not played this year",
+    "context": "A mix Valence makes for each profile from its music, shown on the music home under Top mixes. What the unplayed mix holds, beneath its name."
   },
   {
     "handler": "server.music.mixes.withArtistsAndMore",
@@ -47640,6 +47945,11 @@
     "handler": "ui.dataTable.showingHoldingOfLengthScrollFor",
     "text": "Показано {holding} з {length} · прокрути, щоб завантажити більше",
     "context": "Text shown in the data table. {holding} is filled in by the app; {length} is filled in by the app."
+  },
+  {
+    "handler": "ui.filterBar.filterAndSort",
+    "text": "Filter and sort",
+    "context": "The button that gathers a list's filters and its sort into one menu where there is no room to show them in a row."
   },
   {
     "handler": "ui.filterMenu.clearFilters",

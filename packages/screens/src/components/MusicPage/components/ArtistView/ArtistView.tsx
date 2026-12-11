@@ -18,6 +18,8 @@ import { MusicMatchList } from '@ValenceScreens/components/AdminArea/components/
 import { matchArtist } from '@ValenceClient/admin/matchArtist';
 import { searchArtistMatches } from '@ValenceClient/admin/searchArtistMatches';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
+import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
 import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
 import { MergeArtistsDialog } from '@ValenceScreens/components/MusicPage/components/ArtistView/components/MergeArtistsDialog/MergeArtistsDialog';
 import { Button } from '@ValenceUI/Button';
@@ -38,6 +40,12 @@ import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader'
 import { AlbumShelf } from '@ValenceScreens/components/AlbumShelf/AlbumShelf';
 import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
 import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
+import { MissingSongDialog } from '@ValenceScreens/components/MissingSongDialog/MissingSongDialog';
+import { Switch } from '@ValenceUI/Switch';
+import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
+import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
+import type { TrackListMissingSong } from '@ValenceScreens/components/TrackList/TrackList.types';
+import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
 import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { useLoadedImage } from '@ValenceScreens/music/useLoadedImage';
@@ -54,8 +62,9 @@ const LEAST_TILES_WHILE_READING = 6;
 const MOST_TILES_WHILE_READING = 12;
 
 /**
- * An artist's page: their picture, a button to follow them, the songs of theirs this household
- * likes most, every album of theirs, and the ones they turn up on as a guest — which is what
+ * An artist's page: their picture, a button to follow them, their most played songs on Deezer
+ * mixed with the ones of theirs this household likes most, those the library lacks there to preview
+ * and ask for unless only the library's are wanted, every album of theirs, and the ones they turn up on as a guest — which is what
  * crediting each track's artists separately is for. Where MusicBrainz knows the artist, the head
  * says how many of their albums the library holds, and the albums can be widened to everything they
  * have put out, the missing ones dimmed and there to ask for.
@@ -71,6 +80,16 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
   const { player } = useMusicPlayer();
   const [following, setFollowing] = useState<boolean | null>(null);
   const discography = useQuery(musicQueries.discography(artistId));
+  const top = useQuery({
+    ...musicQueries.topSongs(asked.data?.artist.name ?? ''),
+    enabled: asked.data !== undefined && !asked.isPlaceholderData,
+  });
+  const [isLibraryOnly, setIsLibraryOnly] = useState(false);
+  const [askingAbout, setAskingAbout] = useState<PlaylistMissingSong | null>(null);
+  const mayRequestMusic = useMayRequestMusic();
+
+  useStopsPreviewsOnLeaving();
+  const openByName = useOpenByName();
   const releases = discography.data?.releases ?? [];
   const albumsOut = releases.filter((release) => release.type === 'album');
   const [isMerging, setIsMerging] = useState(false);
@@ -117,6 +136,39 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
   const { artist, albums, appearsOn, popular } = detail;
   const isFollowed = following ?? artist.isFavourite;
   const source = { kind: 'artist' as const, id: artist.id, name: artist.name };
+  const mixed = mixTopSongs(popular, top.data?.songs ?? []);
+  const songs = mixed.tracks;
+  const missing: TrackListMissingSong[] = isLibraryOnly
+    ? []
+    : mixed.missing.map(({ before, song }) => ({
+        key: `${song.title}-${String(song.album)}`,
+        before,
+        title: song.title,
+        artist: artist.name,
+        album: song.album,
+        coverUrl: song.coverUrl,
+        seconds: song.seconds,
+        previewUrl: song.previewUrl,
+        ...(song.album === null
+          ? {}
+          : {
+              onAlbum: () => {
+                openByName({ kind: 'album', album: song.album ?? '', artist: artist.name });
+              },
+            }),
+        ...(mayRequestMusic
+          ? {
+              onChoose: () => {
+                setAskingAbout({
+                  title: song.title,
+                  artist: artist.name,
+                  album: song.album,
+                  releaseId: null,
+                });
+              },
+            }
+          : {}),
+      }));
 
   return (
     <article className="flex flex-col">
@@ -124,7 +176,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
         eyebrow={say('common.artist')}
         title={artist.name}
         backdrop={banner ?? picture}
-        isBackdropSharp={banner !== null || artist.hasImage}
+        backdropLook={banner !== null || artist.hasImage ? 'sharp' : 'melted'}
         artwork={
           artist.hasImage ? undefined : (
             <MusicArtwork src={picture} label={artist.name} shape="round" className="w-full" />
@@ -144,7 +196,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
         actions={
           <>
             <PlayAndShuffle
-              tracks={popular}
+              tracks={songs}
               source={source}
               playLabel={say('common.play')}
               shuffleLabel={say('common.shuffle')}
@@ -205,14 +257,14 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
         }
       />
 
-      <div className="flex flex-col gap-12 pb-10">
-        {asked.isPlaceholderData ? (
+      <div className="flex flex-col gap-12 pb-3">
+        {asked.isPlaceholderData || top.isPending ? (
           <div className={`flex flex-col gap-2 ${MUSIC_LANES.tracks}`}>
             <Skeleton className="h-14 w-full" />
             <Skeleton className="h-14 w-full" />
             <Skeleton className="h-14 w-full" />
           </div>
-        ) : popular.length === 0 ? (
+        ) : songs.length === 0 && mixed.missing.length === 0 ? (
           <NothingHere
             of={UserIcon}
             title={say('screens.musicPage.artistView.nothingOfTheirsYouCanHear')}
@@ -222,16 +274,28 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
             aria-label={say('common.songs2')}
             className={`flex flex-col gap-3 ${MUSIC_LANES.tracks}`}
           >
-            <h2 className="px-3 text-lg font-semibold tracking-tight text-text">
-              {say('common.songs2')}
-            </h2>
+            <div className="flex items-center justify-between gap-4 px-3">
+              <h2 className="text-lg font-semibold tracking-tight text-text">
+                {say('common.songs2')}
+              </h2>
+              {mixed.missing.length === 0 ? null : (
+                <Switch
+                  label={say('screens.musicPage.artistView.onlySongsInYourLibrary')}
+                  isOn={isLibraryOnly}
+                  onToggle={() => {
+                    setIsLibraryOnly(!isLibraryOnly);
+                  }}
+                />
+              )}
+            </div>
             <TrackList
               label={say('screens.musicPage.artistView.songsByName', { name: artist.name })}
-              tracks={popular}
+              tracks={songs}
+              missing={missing}
               showsArtwork
               showsAlbum={false}
               onPlay={(index) => {
-                player.play(popular, index, { source });
+                player.play(songs, index, { source });
               }}
             />
           </section>
@@ -326,6 +390,12 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
         artist={isMerging ? artist : null}
         onClose={() => {
           setIsMerging(false);
+        }}
+      />
+      <MissingSongDialog
+        song={askingAbout}
+        onClose={() => {
+          setAskingAbout(null);
         }}
       />
     </article>

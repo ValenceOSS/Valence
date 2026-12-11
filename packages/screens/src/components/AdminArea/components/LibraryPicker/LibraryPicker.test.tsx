@@ -18,6 +18,7 @@ const MOVIES: Library = {
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 };
 
 const SHOWS: Library = { ...MOVIES, id: 'lib-shows', name: 'Shows', kind: 'shows', itemCount: 1 };

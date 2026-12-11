@@ -44,6 +44,7 @@ describe('APodcast', () => {
   it('names the show and plays the first episode not yet heard', async () => {
     jest.mocked(fetchPodcast).mockResolvedValue({
       show: SHOW,
+      about: null,
       episodes: [anEpisode('e1', true), anEpisode('e2', false)],
     });
 
@@ -59,7 +60,7 @@ describe('APodcast', () => {
   });
 
   it('follows the show, going back where the server did not agree', async () => {
-    jest.mocked(fetchPodcast).mockResolvedValue({ show: SHOW, episodes: [] });
+    jest.mocked(fetchPodcast).mockResolvedValue({ show: SHOW, about: null, episodes: [] });
     jest.mocked(followPodcast).mockResolvedValue(false);
 
     const drawn = await render(<APodcast showKey="itunes:1" onBack={jest.fn()} />, {

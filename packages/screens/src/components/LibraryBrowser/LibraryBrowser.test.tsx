@@ -77,6 +77,7 @@ const films: Library = {
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 };
 
 const shows: Library = {

@@ -11,6 +11,7 @@ import { theTvsStore } from '@ValenceTv/platform/theTvsStore';
 import { thisTvsId } from '@ValenceTv/platform/thisTvsId';
 import { theServersOrigin } from '@ValenceTv/platform/theServersOrigin';
 import { theTvsMusicAudio } from '@ValenceTv/music/theTvsMusicAudio';
+import { theTvsPreviewAudio } from '@ValenceTv/music/theTvsPreviewAudio';
 import { theTvsListeningAudio } from '@ValenceTv/books/theTvsListeningAudio';
 import { say } from '@ValenceI18n/say';
 
@@ -42,6 +43,7 @@ const installTvPlatform = (): void => {
     notifyLocally: () => undefined,
     setUnreadBadge: () => undefined,
     musicAudio: theTvsMusicAudio,
+    previewAudio: theTvsPreviewAudio,
     listeningAudio: theTvsListeningAudio,
     passkeys: () => ({
       kind: 'none',

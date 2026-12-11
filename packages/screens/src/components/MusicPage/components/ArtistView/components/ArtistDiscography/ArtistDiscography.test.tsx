@@ -7,11 +7,12 @@ import type { DiscographyRelease } from '@ValenceContracts/schemas/ArtistDiscogr
 
 vi.mock('@ValenceClient/requests/useMayRequestMusic', () => ({ useMayRequestMusic: () => true }));
 
-const fetchAskable = vi.fn(() => new Promise<never>(() => {}));
+const fetchAskable = vi.fn((_signal: AbortSignal | null) => new Promise<never>(() => {}));
 
 vi.mock('@ValenceClient/requests/fetchAskable', async (original) => ({
   ...(await original<object>()),
-  fetchAskable: () => fetchAskable(),
+  fetchAskable: (_kind: string, _id: string, signal: AbortSignal | null = null) =>
+    fetchAskable(signal),
 }));
 
 const aRelease = (
@@ -79,6 +80,30 @@ describe('ArtistDiscography', () => {
       });
 
       expect(fetchAskable).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('stops reading an album ahead once another is opened', () => {
+    vi.useFakeTimers();
+    fetchAskable.mockClear();
+
+    try {
+      renderInAnAddress(<ArtistDiscography releases={RELEASES} />);
+
+      fireEvent.pointerEnter(screen.getByRole('button', { name: /^Missing Album/ }));
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+
+      const signal = fetchAskable.mock.calls[0]?.[0];
+
+      expect(signal?.aborted).toBe(false);
+
+      fireEvent.click(screen.getByRole('button', { name: /Owned Album/ }));
+
+      expect(signal?.aborted).toBe(true);
     } finally {
       vi.useRealTimers();
     }

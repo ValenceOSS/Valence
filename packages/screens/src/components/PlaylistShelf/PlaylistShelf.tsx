@@ -3,6 +3,8 @@ import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
 import { CoverOrigin } from '@ValenceScreens/components/CoverOrigin/CoverOrigin';
 import { takeOffCover } from '@ValenceScreens/music/coverFlight';
 import { PlaylistArt } from '@ValenceScreens/components/PlaylistArt/PlaylistArt';
+import { PlaylistCover } from '@ValenceScreens/components/PlaylistCover/PlaylistCover';
+import { Folder as FolderFilledIcon } from '@keyline-icons/react/fill';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
@@ -34,8 +36,8 @@ const describePlaylist = (playlist: PlaylistSummary): string =>
     .join(' · ');
 
 /**
- * A shelf of playlists under it, each opening its page or playing straight away — or
- * nothing at all where there are none.
+ * A shelf of playlists under it, each opening its page or playing straight away, any folders of
+ * them first — or nothing at all where there are none.
  *
  * @param about - One line under the heading saying what the shelf holds and why.
  * @param heading - What the playlists are.
@@ -43,6 +45,10 @@ const describePlaylist = (playlist: PlaylistSummary): string =>
  * @param layout - A rail to page through, or a grid that wraps, for a page that is only this.
  * @param action - Anything to do with the whole shelf, beside its heading.
  * @param leading - A tile to put before the playlists, such as somebody's liked songs.
+ * @param folders - Folders of playlists to put before them, each opening its own page.
+ * @param folderMenuFor - What can be done to a folder, from its tile's menu.
+ * @param playlistMenuFor - More that can be done to a playlist, added to its tile's menu, such as
+ *   moving it into a folder.
  */
 const PlaylistShelf = ({
   heading,
@@ -50,13 +56,16 @@ const PlaylistShelf = ({
   playlists,
   layout = 'rail',
   leading,
+  folders = [],
+  folderMenuFor,
+  playlistMenuFor,
   action,
 }: PlaylistShelfProps) => {
   const { open } = useMusicNavigation();
   const { state, player } = useMusicPlayer();
   const addingTo = useMyPlaylists();
 
-  if (playlists.length === 0 && leading === undefined) {
+  if (playlists.length === 0 && folders.length === 0 && leading === undefined) {
     return null;
   }
 
@@ -68,6 +77,28 @@ const PlaylistShelf = ({
       action={action}
       tiles={[
         ...(leading === undefined ? [] : [{ key: 'leading', tile: <MusicTile {...leading} /> }]),
+        ...folders.map(({ folder, count }) => ({
+          key: `folder:${folder.id}`,
+          tile: (
+            <MusicTile
+              title={folder.name}
+              detail={sayCount('common.count.playlists', count)}
+              artwork={
+                <PlaylistCover
+                  name={folder.name}
+                  albumIds={[]}
+                  standIn={FolderFilledIcon}
+                  iconSize={48}
+                  className="w-full"
+                />
+              }
+              onOpen={() => {
+                open({ kind: 'folder', id: folder.id });
+              }}
+              {...(folderMenuFor === undefined ? {} : { menu: folderMenuFor(folder) })}
+            />
+          ),
+        })),
         ...playlists.map((playlist) => ({
           key: playlist.id,
           tile: (
@@ -86,13 +117,16 @@ const PlaylistShelf = ({
                 );
                 open({ kind: 'playlist', id: playlist.id });
               }}
-              menu={musicMenuFor(
-                { kind: 'playlist', id: playlist.id },
-                playlist.name,
-                player,
-                open,
-                addingTo,
-              )}
+              menu={[
+                ...musicMenuFor(
+                  { kind: 'playlist', id: playlist.id },
+                  playlist.name,
+                  player,
+                  open,
+                  addingTo,
+                ),
+                ...(playlistMenuFor?.(playlist) ?? []),
+              ]}
               isPlaying={
                 state.isPlaying && isPlayingFrom({ kind: 'playlist', id: playlist.id }, state)
               }

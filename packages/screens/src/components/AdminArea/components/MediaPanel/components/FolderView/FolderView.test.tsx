@@ -43,6 +43,7 @@ const FILMS: Library = {
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 };
 
 const entry = (overrides: Partial<LibraryEntry>): LibraryEntry => ({

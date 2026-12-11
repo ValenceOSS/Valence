@@ -181,6 +181,7 @@ beforeEach(() => {
       requestPath: null,
       keepsShowsTogether: true,
       higherProfileAsks: 'ask',
+      coverShape: 'square',
     },
   ]);
   heard.onQueue = null;

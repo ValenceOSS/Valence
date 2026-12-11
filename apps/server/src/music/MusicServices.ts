@@ -1,6 +1,10 @@
+import type { SongPreviews } from '@ValenceServer/music/web/createSongPreviews';
 import type { MusicPreferenceStore } from '@ValenceServer/music/preferences/MusicPreferenceStore';
+import type { MusicPlayedFromStore } from '@ValenceServer/music/recent/MusicPlayedFromStore';
+import type { PlaylistFolderStore } from '@ValenceServer/playlists/folders/PlaylistFolderStore';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import type { ArtistDiscography } from '@ValenceContracts/schemas/ArtistDiscography';
+import type { ArtistTopSongs } from '@ValenceContracts/schemas/ArtistTopSongs';
 import type { TranscoderStreamedFile } from '@ValenceServer/transcoder/TranscoderClient';
 import type { PlaylistService } from '@ValenceServer/playlists/PlaylistService';
 import type { PlaylistImports } from '@ValenceServer/playlists/import/createPlaylistImports';
@@ -36,7 +40,11 @@ type MusicServices = {
   ) => Promise<TranscoderStreamedFile | null>;
   readImage: (path: string) => Promise<Uint8Array | null>;
   discography?: (viewer: Viewer, artistId: string) => Promise<ArtistDiscography | null>;
+  topSongs?: (viewer: Viewer, artist: string) => Promise<ArtistTopSongs>;
+  previews?: SongPreviews;
   preferences?: MusicPreferenceStore;
+  playedFrom?: MusicPlayedFromStore;
+  folders?: PlaylistFolderStore;
 };
 
 export type { MusicServices };

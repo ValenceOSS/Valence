@@ -14,6 +14,7 @@ type FeedEpisode = {
 type PodcastFeed = {
   title: string;
   author: string | null;
+  description: string | null;
   artworkUrl: string | null;
   episodes: FeedEpisode[];
 };
@@ -21,6 +22,8 @@ type PodcastFeed = {
 const MOST_EPISODES = 300;
 
 const SUMMARY_LENGTH = 600;
+
+const DESCRIPTION_LENGTH = 1_000;
 
 const ENTITIES: Readonly<Record<string, string>> = {
   amp: '&',
@@ -50,8 +53,25 @@ const decoded = (text: string): string =>
     return ENTITIES[name.toLowerCase()] ?? whole;
   });
 
+const BLOCKS = /<\/?(?:p|br|div|li|ul|ol|h[1-6]|blockquote|tr|td|hr)\b[^<>]*>/giu;
+
+const MARKUP = /<!--[\s\S]*?-->|<\/?[a-z][a-z0-9:-]*\b[^<>]*>/giu;
+
 /**
- * The text of the first element of a name in a piece of a feed, without its markup.
+ * Takes the markup out of some text: what breaks a line or starts a paragraph becomes a space, and
+ * anything else, such as bold or a link, goes without leaving a gap before the words after it. Only
+ * what is written as a tag is taken, so a "<3" or a "1 < 2" in the words stays.
+ *
+ * @param text - The text.
+ * @returns It, without its markup.
+ */
+const unmarked = (text: string): string => text.replace(BLOCKS, ' ').replace(MARKUP, '');
+
+/**
+ * The text of the first element of a name in a piece of a feed, without its markup. A feed often
+ * writes an episode's notes as markup escaped inside its own, so the text is unescaped twice and
+ * markup taken out each time — otherwise the notes would read "&nbsp;" and "<p>" where they meant
+ * a space and a paragraph.
  *
  * @param xml - The piece.
  * @param name - The element, with its namespace where it has one.
@@ -65,7 +85,7 @@ const textOf = (xml: string, name: string): string | null => {
   }
 
   const inner = /^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/u.exec(found)?.[1] ?? found;
-  const plain = decoded(inner.replace(/<[^>]*>/gu, ' '))
+  const plain = decoded(unmarked(decoded(unmarked(inner))))
     .replace(/\s+/gu, ' ')
     .trim();
 
@@ -144,6 +164,11 @@ const readPodcastFeed = async (web: MusicWeb, feedUrl: string): Promise<PodcastF
   return {
     title: textOf(channel, 'title') ?? feedUrl,
     author: textOf(channel, 'itunes:author'),
+    description:
+      (textOf(channel, 'itunes:summary') ?? textOf(channel, 'description'))?.slice(
+        0,
+        DESCRIPTION_LENGTH,
+      ) ?? null,
     artworkUrl: showArtwork,
     episodes: items.flatMap((item) => {
       const audioUrl = attributeOf(item, 'enclosure', 'url');

@@ -1,4 +1,6 @@
 import { useMe } from '@ValenceClient/requests/useMe';
+import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
+import { askableReadAgainIn } from '@ValenceClient/requests/askableReadAgainIn';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, StyleSheet, Text, View } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -87,7 +89,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
   const found = useQuery({
     ...requestsQueries.askable(kind, id),
     refetchInterval: (query) =>
-      query.state.data?.standing.status === 'requested' ? FOLLOWED_EVERY_MS : false,
+      askableReadAgainIn(query.state.data, query.state.dataUpdateCount, FOLLOWED_EVERY_MS),
   });
   const title = found.data ?? null;
   const isElsewhere = title?.standing.status === 'linked';
@@ -106,7 +108,9 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
         (seasons.data ?? []).some(
           (season) => season.standing === 'askable' || season.standing === 'partly',
         );
-  const offered = useQuery(requestsQueries.profilesOnOffer(kind, canRequest));
+  const offered = useQuery(
+    requestsQueries.profilesOnOffer(kind, canRequest && !isMusicRequest(kind)),
+  );
   const requestId = title?.standing.requestId ?? null;
   const requests = useQuery({ ...requestsQueries.mediaRequests(), enabled: requestId !== null });
   const request = requests.data?.find((one) => one.id === requestId) ?? null;
@@ -169,7 +173,8 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
   const picked =
     chosen ??
     new Set(stillToHave.filter((season) => season.season > 0).map((season) => season.season));
-  const choices = offered.data?.forcedId === null ? offered.data.choices : [];
+  const choices =
+    offered.data?.forcedId === null && !isMusicRequest(kind) ? offered.data.choices : [];
   const standing = nameTheStanding(title.standing);
   const mayCancel =
     request !== null &&

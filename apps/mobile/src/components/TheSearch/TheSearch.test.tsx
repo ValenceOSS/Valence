@@ -42,6 +42,7 @@ describe('TheSearch', () => {
         requestPath: null,
         keepsShowsTogether: true,
         higherProfileAsks: 'ask',
+        coverShape: 'square',
       },
     ]);
     const drawn = await render(aSearch(), { wrapper: CacheScope });

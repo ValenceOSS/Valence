@@ -63,7 +63,6 @@ describe('MixAlbumsDialog', () => {
 
     renderInAnAddress(
       <MixAlbumsDialog
-        name="Muse Radio"
         isOpen
         albums={[
           {

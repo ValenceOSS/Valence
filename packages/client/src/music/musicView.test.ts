@@ -63,6 +63,16 @@ describe('musicView', () => {
   it('reads and writes a playlist the editors made, by the name the shelves give it', () => {
     expect(readMusicView('editors:apple:pl.1')).toEqual({ kind: 'editors', id: 'apple:pl.1' });
     expect(writeMusicView({ kind: 'editors', id: 'apple:pl.1' })).toBe('editors:apple:pl.1');
+    expect(readMusicView('folder:f1')).toEqual({ kind: 'folder', id: 'f1' });
+    expect(writeMusicView({ kind: 'folder', id: 'f1' })).toBe('folder:f1');
+  });
+
+  it('reads and writes the whole chart of podcasts or of one category, and neither where it is not one', () => {
+    expect(readMusicView('podcasts:1303')).toEqual({ kind: 'podcasts', chart: '1303' });
+    expect(writeMusicView({ kind: 'podcasts', chart: '1303' })).toBe('podcasts:1303');
+    expect(readMusicView('podcasts:top')).toEqual({ kind: 'podcasts', chart: 'top' });
+    expect(writeMusicView({ kind: 'podcasts', chart: 'top' })).toBe('podcasts:top');
+    expect(readMusicView('podcasts:comedy')).toEqual({ kind: 'podcasts' });
   });
 
   it('reads and writes the pages of the library', () => {

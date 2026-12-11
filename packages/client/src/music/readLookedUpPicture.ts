@@ -9,7 +9,8 @@ type LookedUpAsking = {
  * Asks after a picture the server finds on another site, without being kept waiting while it
  * looks: the server says it is ready, that it is still looking, or that there is none. A browser
  * takes the picture with the answer, to be kept for the page to draw; an app that loads pictures
- * its own way asks only whether it is ready, so it is not fetched twice, and where it cannot reach
+ * its own way asks only whether it is ready, with a request that carries no picture back even from
+ * a server that would otherwise send it, so it is not fetched twice, and where it cannot reach
  * the server at all lets its own loader try, which may hold the picture already. Only the server
  * saying it has none is taken as none: a refusal or a fault while it restarts is asked again.
  *
@@ -23,6 +24,7 @@ const readLookedUpPicture = async (
   { headers = {}, isPictureWanted = true }: LookedUpAsking = {},
 ): Promise<LookedUpPicture> => {
   const answer = await fetch(src, {
+    method: isPictureWanted ? 'GET' : 'HEAD',
     headers: {
       ...headers,
       prefer: isPictureWanted ? 'respond-async' : 'respond-async, return=minimal',
@@ -44,8 +46,6 @@ const readLookedUpPicture = async (
 
   if (isPictureWanted) {
     await answer.arrayBuffer().catch(() => undefined);
-  } else {
-    await answer.body?.cancel().catch(() => undefined);
   }
 
   return 'ready';

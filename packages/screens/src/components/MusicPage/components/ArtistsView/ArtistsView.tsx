@@ -8,8 +8,14 @@ import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { ArtistShelf } from '@ValenceScreens/components/ArtistShelf/ArtistShelf';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
+import type { ArtistOrder } from '@ValenceClient/music/fetchMusic';
 import { say } from '@ValenceI18n/say';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+
+const ORDERS = [
+  { id: 'recent', label: say('common.recentlyAdded') },
+  { id: 'title', label: say('common.aZ') },
+] as const;
 
 const WHICH = [
   { id: 'all', label: say('common.everyone') },
@@ -17,24 +23,47 @@ const WHICH = [
 ] as const;
 
 /**
- * Every artist in the library as a grid of faces, or only the ones somebody follows.
+ * Whether a choice is one of the orders artists can be put in.
+ *
+ * @param id - The choice.
+ * @returns Whether it is an order.
+ */
+const isOrder = (id: string): id is ArtistOrder => ORDERS.some((order) => order.id === id);
+
+/**
+ * Every artist in the library as a grid of faces, or only the ones somebody follows, A to Z or
+ * those whose music was added latest first.
  */
 const ArtistsView = () => {
   const [isFollowedOnly, setIsFollowedOnly] = useState(false);
-  const artists = useQuery(musicQueries.artists(isFollowedOnly));
+  const [order, setOrder] = useState<ArtistOrder>('title');
+  const artists = useQuery(musicQueries.artists(isFollowedOnly, order));
 
   useLightTheMusic(null);
 
   const which = (
-    <SegmentedRow
-      label={say('common.whichArtistsToShow')}
-      size="sm"
-      items={WHICH}
-      value={isFollowedOnly ? 'followed' : 'all'}
-      onSelect={(id) => {
-        setIsFollowedOnly(id === 'followed');
-      }}
-    />
+    <div className="flex flex-wrap items-center justify-end gap-2">
+      <SegmentedRow
+        label={say('screens.musicPage.artistsView.sortArtistsBy')}
+        size="sm"
+        items={ORDERS}
+        value={order}
+        onSelect={(id) => {
+          if (isOrder(id)) {
+            setOrder(id);
+          }
+        }}
+      />
+      <SegmentedRow
+        label={say('common.whichArtistsToShow')}
+        size="sm"
+        items={WHICH}
+        value={isFollowedOnly ? 'followed' : 'all'}
+        onSelect={(id) => {
+          setIsFollowedOnly(id === 'followed');
+        }}
+      />
+    </div>
   );
 
   if (artists.isPending) {

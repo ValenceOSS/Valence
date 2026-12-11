@@ -45,7 +45,7 @@ describe('SongsView', () => {
 
     renderInAnAddress(<SongsView />);
 
-    expect(await screen.findByText(/^2 songs · /)).toBeInTheDocument();
+    expect(await screen.findByText(/^2 songs ·/)).toHaveTextContent('2 songs · 1:00:00');
 
     await userEvent.click(screen.getByRole('button', { name: 'Play' }));
 

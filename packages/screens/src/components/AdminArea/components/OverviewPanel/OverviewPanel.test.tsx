@@ -158,6 +158,7 @@ const library = (overrides: Partial<Library> = {}): Library => ({
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 });
 
 const job = (overrides: Partial<Job> = {}): Job => ({

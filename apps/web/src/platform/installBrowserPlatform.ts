@@ -2,6 +2,7 @@ import { theBrowsersKeptAnswers } from '@ValenceScreens/admin/theBrowsersKeptAns
 import { detectClientKind } from '@ValenceClient/playback/detectClientKind';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { theBrowserAudio } from '@ValenceScreens/music/theBrowserAudio';
+import { theBrowserPreviewAudio } from '@ValenceScreens/music/theBrowserPreviewAudio';
 import { theBrowsersListeningAudio } from '@ValenceScreens/listening/theBrowsersListeningAudio';
 import { theBrowsersStore } from '@ValenceClient/platform/theBrowsersStore';
 import { sessionCookies } from '@ValenceClient/platform/sessionCookies';
@@ -42,6 +43,7 @@ const installBrowserPlatform = (): void => {
     notifyLocally: () => {},
     setUnreadBadge: () => {},
     musicAudio: theBrowserAudio,
+    previewAudio: theBrowserPreviewAudio,
     listeningAudio: theBrowsersListeningAudio,
     passkeys: () => ({ kind: 'in-the-page' }),
   });

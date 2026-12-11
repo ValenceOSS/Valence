@@ -2,6 +2,7 @@ import { MediaCard } from '@ValenceUI/MediaCard';
 import { VirtualGrid } from '@ValenceUI/VirtualGrid';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { describeOnShelf } from '@ValenceScreens/components/BookRow/describeOnShelf';
+import { useAudiobookCoverShape } from '@ValenceScreens/books/useAudiobookCoverShape';
 import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
 import type { BookGridProps } from './BookGrid.types';
 
@@ -24,11 +25,14 @@ const UNDER_A_CARD = 72;
  * @param label - What the grid holds, read out to anybody who cannot see it.
  * @param onOpen - Told which book was chosen.
  * @param size - How large the covers are drawn, as a viewer chose.
- * @param isHeard - Whether these are audiobooks, whose covers are square, rather than books to read,
- *   whose covers are tall.
+ * @param isHeard - Whether these are audiobooks rather than books to read, whose covers are tall.
+ *   Audiobooks are drawn in the shape their libraries choose, square or a book's, each cover shown
+ *   whole over a blur of itself where it is not that shape.
  */
 const BookGrid = ({ books, label, onOpen, size = 'medium', isHeard = false }: BookGridProps) => {
   const cardOrigin = useCardOrigin();
+  const heardShape = useAudiobookCoverShape(isHeard ? books : []);
+  const shape = isHeard ? heardShape : 'poster';
 
   return (
     <VirtualGrid
@@ -36,7 +40,8 @@ const BookGrid = ({ books, label, onOpen, size = 'medium', isHeard = false }: Bo
       label={label}
       leastCardWidth={CARD_WIDTHS[size]}
       rowHeight={
-        CARD_WIDTHS[size] * (isHeard ? SQUARE_COVER_TO_WIDTH : COVER_TO_WIDTH) + UNDER_A_CARD
+        CARD_WIDTHS[size] * (shape === 'square' ? SQUARE_COVER_TO_WIDTH : COVER_TO_WIDTH) +
+        UNDER_A_CARD
       }
     >
       {(at) => {
@@ -46,7 +51,8 @@ const BookGrid = ({ books, label, onOpen, size = 'medium', isHeard = false }: Bo
           <MediaCard
             key={book.id}
             title={book.title}
-            shape={isHeard ? 'square' : 'poster'}
+            shape={shape}
+            {...(isHeard ? { fitsWhole: true } : {})}
             imageUrl={bookCoverUrl(book.id)}
             {...cardOrigin(book.libraryId)}
             subtitle={describeOnShelf(book)}

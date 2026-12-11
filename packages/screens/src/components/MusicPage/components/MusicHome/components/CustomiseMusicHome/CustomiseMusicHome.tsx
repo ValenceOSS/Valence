@@ -12,6 +12,8 @@ import { DialogFooter } from '@ValenceUI/DialogFooter';
 import { DialogTitle } from '@ValenceUI/DialogTitle';
 import { Icon } from '@ValenceUI/Icon';
 import { OptionMenu } from '@ValenceUI/OptionMenu';
+import { SettingList } from '@ValenceUI/SettingList';
+import { SettingRow } from '@ValenceUI/SettingRow';
 import { Switch } from '@ValenceUI/Switch';
 import { arrangeMusicHome } from '@ValenceClient/music/arrangeMusicHome';
 import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
@@ -90,8 +92,8 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
 
         return (
           <span className="flex min-w-0 flex-col gap-0.5">
-            <span className="truncate font-medium text-text">{name}</span>
-            <span className="truncate text-xs text-text-muted">{about}</span>
+            <span className="font-medium text-text">{name}</span>
+            <span className="text-xs text-text-muted">{about}</span>
           </span>
         );
       },
@@ -130,11 +132,8 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
 
       <DialogContent>
         <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-sm font-medium text-text">
-                {say('screens.musicHome.leadWith')}
-              </span>
+          <SettingList>
+            <SettingRow title={say('screens.musicHome.leadWith')}>
               <OptionMenu
                 label={say('screens.musicHome.leadWith')}
                 triggerShape="button"
@@ -155,36 +154,41 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
                   },
                 ]}
               />
-            </div>
+            </SettingRow>
             {hero === 'newest' ? (
-              <Switch
-                label={say('screens.musicHome.leaveOutRequested')}
-                isOn={preferences?.heroLeavesOutRequests ?? true}
-                onToggle={() => {
-                  void change({
-                    heroLeavesOutRequests: !(preferences?.heroLeavesOutRequests ?? true),
-                  });
-                }}
-              />
+              <SettingRow title={say('screens.musicHome.leaveOutRequested')}>
+                <Switch
+                  label={say('screens.musicHome.leaveOutRequested')}
+                  isLabelHidden
+                  isOn={preferences?.heroLeavesOutRequests ?? true}
+                  onToggle={() => {
+                    void change({
+                      heroLeavesOutRequests: !(preferences?.heroLeavesOutRequests ?? true),
+                    });
+                  }}
+                />
+              </SettingRow>
             ) : null}
-          </div>
+          </SettingList>
 
           <DataTable
-            height="compact"
+            height="whole"
             label={say('common.sections')}
             columns={columnsFor(true)}
             rows={shown.map((id) => ({ id }))}
             getRowId={(section) => section.id}
             onReorder={putInOrder}
+            className="m-0"
           />
 
           {hidden.length === 0 ? null : (
             <DataTable
-              height="compact"
+              height="whole"
               label={say('common.hidden')}
               columns={columnsFor(false)}
               rows={hidden.map((id) => ({ id }))}
               getRowId={(section) => section.id}
+              className="m-0"
             />
           )}
 

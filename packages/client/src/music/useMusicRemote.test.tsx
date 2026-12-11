@@ -29,6 +29,7 @@ const A_REPORT = {
   isMuted: false,
   quality: 'lossless' as const,
   upNext: [],
+  from: null,
   reportedAtMs: 1,
 };
 
@@ -94,6 +95,7 @@ describe('useMusicRemote', () => {
       isMuted: false,
       quality: 'lossless' as const,
       upNext: [],
+      from: null,
       reportedAtMs: 1,
     };
 

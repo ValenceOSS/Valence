@@ -17,6 +17,7 @@ import {
   or,
   sql,
 } from 'drizzle-orm';
+import type { MissingSongToKeep } from '@ValenceServer/playlists/MissingSongToKeep';
 import type { SQL } from 'drizzle-orm';
 import { countAffected } from '@ValenceDatabase/countAffected';
 import {
@@ -48,6 +49,7 @@ import { leadArtist } from '@ValenceServer/playlists/import/leadArtist';
 import { titleCore } from '@ValenceServer/playlists/import/titleCore';
 import type { ImportedSong } from '@ValenceServer/playlists/import/ImportedSong';
 import { missingCoverUrl } from '@ValenceServer/music/web/missingCoverUrl';
+import { namedPreviewUrl } from '@ValenceServer/music/web/namedPreviewUrl';
 import { ARTWORK_LIMITS } from '@ValenceServer/playlists/ARTWORK_LIMITS';
 import {
   extensionFor,
@@ -55,11 +57,7 @@ import {
 } from '@ValenceServer/profiles/whatIsWrongWithThePicture';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type { MediaKind } from '@ValenceContracts/schemas/MediaKind';
-import type {
-  PlaylistEntry,
-  PlaylistMissingSong,
-  PlaylistSummary,
-} from '@ValenceContracts/schemas/Playlist';
+import type { PlaylistEntry, PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
 import type { SongRules } from '@ValenceContracts/schemas/SmartRules';
 import type { MusicService } from '@ValenceServer/music/MusicService';
 import type { SmartSong } from '@ValenceServer/smart/songsMatching';
@@ -394,7 +392,7 @@ const createDatabasePlaylistService = (
   const append = async (
     viewer: Viewer,
     playlistId: string,
-    items: readonly (string | (PlaylistMissingSong & { albumType?: 'single' | 'ep' }))[],
+    items: readonly (string | MissingSongToKeep)[],
   ): Promise<number> => {
     const asked = [...new Set(items.filter((item) => typeof item === 'string'))];
     const allowed =
@@ -433,6 +431,7 @@ const createDatabasePlaylistService = (
               missingAlbum: item.album,
               missingReleaseId: item.releaseId,
               missingAlbumType: item.albumType ?? null,
+              missingSeconds: item.seconds ?? null,
             }),
       })),
     );
@@ -536,6 +535,7 @@ const createDatabasePlaylistService = (
               missingAlbum: null,
               missingReleaseId: null,
               missingAlbumType: null,
+              missingSeconds: null,
             })
             .where(eq(playlistEntry.id, entry.id));
         }
@@ -638,6 +638,7 @@ const createDatabasePlaylistService = (
           missingAlbum: playlistEntry.missingAlbum,
           missingReleaseId: playlistEntry.missingReleaseId,
           missingAlbumType: playlistEntry.missingAlbumType,
+          missingSeconds: playlistEntry.missingSeconds,
         })
         .from(playlistEntry)
         .leftJoin(mediaItem, eq(mediaItem.id, playlistEntry.mediaItemId))
@@ -678,11 +679,17 @@ const createDatabasePlaylistService = (
                     album: row.missingAlbum,
                     releaseId: row.missingReleaseId,
                     albumType: albumTypeOf(row.missingAlbumType),
+                    seconds: row.missingSeconds,
                     coverUrl: missingCoverUrl({
                       releaseId: row.missingReleaseId,
                       title: row.missingAlbum ?? row.missingTitle,
                       artist: row.missingArtist,
                       type: albumTypeOf(row.missingAlbumType),
+                    }),
+                    previewUrl: namedPreviewUrl({
+                      title: row.missingTitle,
+                      artist: row.missingArtist,
+                      album: row.missingAlbum,
                     }),
                   }
                 : null,
@@ -940,6 +947,7 @@ const createDatabasePlaylistService = (
           missingAlbum: null,
           missingReleaseId: null,
           missingAlbumType: null,
+          missingSeconds: null,
         })
         .where(eq(playlistEntry.id, entryId));
 
@@ -991,6 +999,7 @@ const createDatabasePlaylistService = (
           missingAlbum: linked.album,
           missingReleaseId: null,
           missingAlbumType: null,
+          missingSeconds: null,
         })
         .where(eq(playlistEntry.id, entryId));
       await db.delete(songLink).where(eq(songLink.mediaItemId, linked.id));

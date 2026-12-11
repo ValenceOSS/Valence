@@ -41,6 +41,7 @@ const NOW_PLAYING: MusicNowPlaying = {
   isMuted: false,
   quality: 'lossless',
   upNext: [],
+  from: null,
   reportedAtMs: 1,
 };
 

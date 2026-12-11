@@ -3,6 +3,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
 import { requestTheAlbumOf } from '@ValenceMobile/music/requestTheAlbumOf';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
+import { namedLinks } from '@ValenceMobile/music/namedLinks';
 import type { ATrackListMissingSong } from '@ValenceMobile/components/ATrackList/ATrackList.types';
 
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -28,14 +30,17 @@ import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
  * @param mixId - Which mix.
  * @param onAlbum - Told to open an album.
  * @param onArtist - Told to open an artist.
+ * @param onAskAbout - Told to open the page for asking for something, where it may.
  * @param onPlaylist - Told to open a playlist a song was added to.
  * @param onBack - Told to go back.
  */
-const AMix = ({ mixId, onAlbum, onArtist, onPlaylist, onBack }: AMixProps) => {
+const AMix = ({ mixId, onAlbum, onArtist, onAskAbout, onPlaylist, onBack }: AMixProps) => {
   const colours = useTheColours();
   const cache = useQueryClient();
   const mayRequestMusic = useMayRequestMusic();
   const read = useQuery(musicQueries.mix(mixId));
+
+  useStopsPreviewsOnLeaving();
   const player = thePhonesMusicPlayer();
   const mix = read.data;
   const tracks = mix?.tracks ?? [];
@@ -57,13 +62,15 @@ const AMix = ({ mixId, onAlbum, onArtist, onPlaylist, onBack }: AMixProps) => {
     );
   }
 
-  const source = { kind: 'tracks' as const, id: mix.id, name: mix.title };
+  const source = { kind: 'tracks' as const, id: mix.id, name: mix.title, isMix: true };
   const missing: ATrackListMissingSong[] = mix.suggested.map((song, at) => ({
     key: `suggested-${at.toString()}`,
     before: song.before,
     title: song.title,
     artist: song.artist,
     coverUrl: song.coverUrl,
+    previewUrl: song.previewUrl ?? null,
+    ...namedLinks(song, { onArtist, onAlbum, onAskAbout }),
     ...(mayRequestMusic
       ? {
           onChoose: () => {

@@ -29,7 +29,6 @@ const show = (albums: MissingAlbum[] | undefined) =>
     <RequestAlbumsDialog
       title="Request missing songs"
       detail="Asks for the albums."
-      name="Mix"
       albums={albums}
       isMatching={false}
       failure={null}

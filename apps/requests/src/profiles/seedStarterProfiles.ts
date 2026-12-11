@@ -20,7 +20,8 @@ type SeedStarterProfilesOptions = {
  * one whose name they had already taken is left alone.
  *
  * A starter marked as the fallback for its kind takes the mark only where no profile of that kind
- * holds it yet, so a starter reaching a server later never moves the operator's choice.
+ * holds it yet, so a starter reaching a server later never moves the operator's choice. Music has
+ * one profile, so a music starter is left out where the server already has a music profile.
  *
  * @param profiles - The profiles, to read and to add to.
  * @param seeded - The names seeded on this server before now.
@@ -45,13 +46,15 @@ const seedStarterProfiles = async ({
     existing.filter((profile) => profile.isFallback).map((profile) => profile.kind),
   );
   const added: string[] = [];
+  let hasMusic = existing.some((profile) => profile.kind === 'music');
 
   for (const draft of wanted) {
-    if (!taken.has(draft.name)) {
+    if (!taken.has(draft.name) && (draft.kind !== 'music' || !hasMusic)) {
       const isFallback = draft.isFallback === true && !marked.has(draft.kind);
 
       await profiles.add({ ...draft, isFallback });
       added.push(draft.name);
+      hasMusic ||= draft.kind === 'music';
 
       if (isFallback) {
         marked.add(draft.kind);

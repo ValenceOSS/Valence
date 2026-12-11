@@ -1,4 +1,6 @@
 import type { ImportedList, ImportedSong } from './ImportedSong';
+import { secondsOf } from './secondsOf';
+import { seconds } from './seconds';
 
 const BY = /\s+[-–—]\s+/u;
 
@@ -42,8 +44,8 @@ const songAt = (path: string): ImportedSong | null => {
 };
 
 /**
- * Reads the songs of an M3U or M3U8 playlist: by the artist and title its extended lines give, or
- * by each file's name where it gives none.
+ * Reads the songs of an M3U or M3U8 playlist: by the artist, title and length its extended lines
+ * give, or by each file's name where it gives none.
  *
  * @param lines - The file's lines.
  * @returns The list.
@@ -54,10 +56,15 @@ const readM3u = (lines: readonly string[]): ImportedList => {
   let described: ImportedSong | null = null;
 
   for (const line of lines) {
-    const info = /^#EXTINF:[^,]*,(.*)$/iu.exec(line);
+    const info = /^#EXTINF:([^,]*),(.*)$/iu.exec(line);
 
     if (info !== null) {
-      described = songNamed(info[1] ?? '');
+      const named = songNamed(info[2] ?? '');
+
+      described =
+        named === null
+          ? null
+          : { ...named, ...seconds(secondsOf(Number.parseFloat(info[1] ?? ''))) };
     } else if (line !== '' && !line.startsWith('#')) {
       const song = described ?? songAt(line);
 
@@ -132,7 +139,8 @@ const textOf = (xml: string, name: string): string | null => {
 };
 
 /**
- * Reads the songs of an XSPF playlist: by each track's title, creator and album, or its file's name.
+ * Reads the songs of an XSPF playlist: by each track's title, creator, album and length, or its
+ * file's name.
  *
  * @param xml - The file.
  * @returns The list.
@@ -144,7 +152,12 @@ const readXspf = (xml: string): ImportedList => {
     const location = textOf(track, 'location');
 
     return title !== null && artist !== null
-      ? { title, artist, album: textOf(track, 'album') }
+      ? {
+          title,
+          artist,
+          album: textOf(track, 'album'),
+          ...seconds(secondsOf(Number.parseFloat(textOf(track, 'duration') ?? ''), 1000)),
+        }
       : location === null
         ? null
         : songAt(location);

@@ -70,7 +70,7 @@ import { readAppleEditorsShelves } from '@ValenceServer/music/web/apple/readAppl
 import { readDeezerEditorsShelf } from '@ValenceServer/music/web/deezer/readDeezerEditorsShelf';
 import { createEditorsShelves } from '@ValenceServer/music/editors/createEditorsShelves';
 import { createEditorsShelvesFile } from '@ValenceServer/music/editors/createEditorsShelvesFile';
-import { leadArtistOf } from '@ValenceServer/music/editors/leadArtistOf';
+import { leadArtistsOf } from '@ValenceServer/music/editors/leadArtistsOf';
 import { createFlagCovers } from '@ValenceServer/music/editors/createFlagCovers';
 import { createCityPictures } from '@ValenceServer/music/editors/createCityPictures';
 import { readLastFmSimilarArtists } from '@ValenceServer/music/web/lastFm/readLastFmSimilarArtists';
@@ -405,14 +405,22 @@ import type { Discovery } from '@ValenceServer/requests/catalogue/Discovery';
 import type { AlbumFacts, CatalogueStudio } from '@ValenceContracts/schemas/CatalogueTitle';
 import { AlbumFactsSchema } from '@ValenceContracts/schemas/CatalogueTitle';
 import { describeAppleAlbum } from '@ValenceServer/music/web/describeAppleAlbum';
+import { describeDeezerAlbum } from '@ValenceServer/music/web/deezer/describeDeezerAlbum';
+import type { DeezerAlbumDetail } from '@ValenceServer/music/web/deezer/describeDeezerAlbum';
 import { readAlbumFacts } from '@ValenceServer/requests/musicBrainz/readAlbumFacts';
 import type { AppleAlbumDetail } from '@ValenceServer/music/web/AppleAlbumDetailSchema';
 import { AppleAlbumDetailSchema } from '@ValenceServer/music/web/AppleAlbumDetailSchema';
 import { answersUnder } from '@ValenceServer/sources/answersUnder';
+import { createSongPreviews } from '@ValenceServer/music/web/createSongPreviews';
+import { SongFoundSchema } from '@ValenceServer/music/web/SongFoundSchema';
+import type { SongFound } from '@ValenceServer/music/web/SongFoundSchema';
 import { answerInTime } from '@ValenceServer/api/answerInTime';
 import { AudibleBookSchema } from '@ValenceServer/books/discover/AudibleBookSchema';
 import { findArtistBio } from '@ValenceServer/music/web/findArtistBio';
 import { appleArtworkAt } from '@ValenceServer/music/web/appleArtworkAt';
+import { missingCoverUrl } from '@ValenceServer/music/web/missingCoverUrl';
+import { readArtistTopSongs } from '@ValenceServer/music/web/readArtistTopSongs';
+import type { ArtistTopSongs } from '@ValenceContracts/schemas/ArtistTopSongs';
 import { describeAlbumForRequest } from '@ValenceServer/requests/musicBrainz/describeAlbumForRequest';
 import { readAlbumBarcodes } from '@ValenceServer/requests/musicBrainz/readAlbumBarcodes';
 import { describeArtistForRequest } from '@ValenceServer/requests/musicBrainz/describeArtistForRequest';
@@ -432,6 +440,8 @@ import { getConnInfo } from '@hono/node-server/conninfo';
 import type { Context } from 'hono';
 import { createForwardingWarning } from '@ValenceServer/web/createForwardingWarning';
 import { createDatabaseMusicPlays } from '@ValenceServer/music/mixes/createDatabaseMusicPlays';
+import { createDatabaseMusicPlayedFrom } from '@ValenceServer/music/recent/createDatabaseMusicPlayedFrom';
+import { createDatabasePlaylistFolders } from '@ValenceServer/playlists/folders/createDatabasePlaylistFolders';
 import { createMixes } from '@ValenceServer/music/mixes/createMixes';
 import { clientAddressOf } from '@ValenceServer/web/clientAddressOf';
 import { trustedProxyCheck } from '@ValenceServer/web/trustedProxyCheck';
@@ -1899,7 +1909,7 @@ const appleKeptWeb = keepCatalogueAnswers(
       'flagcdn.com': 250,
       'upload.wikimedia.org': 250,
       'lrclib.net': 250,
-      'api.deezer.com': 250,
+      'api.deezer.com': 110,
       'api.listenbrainz.org': 1000,
       'ws.audioscrobbler.com': 250,
       'openlibrary.org': 1000,
@@ -2079,6 +2089,7 @@ const cataloguePictureCache = createImageCache({
 });
 
 const musicPlays = createDatabaseMusicPlays(db);
+const musicPlayedFrom = createDatabaseMusicPlayedFrom(db);
 
 const PLAY_COUNTS_AFTER_SECONDS = 30;
 
@@ -2127,11 +2138,85 @@ const chartPicture = async (chart: {
     ? cityPictures.read(chart.place).catch(() => null)
     : flagCovers.read(chart.country ?? 'GL').catch(() => null);
 
+const SONG_PREVIEWS_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
+
+const LEADS_TRIED = 5;
+
+/**
+ * The artist an editors' playlist's card is drawn with: the first of the artists it is most made of
+ * who has a photograph, or the first of them where none has.
+ *
+ * @param title - The playlist's name, for the log.
+ * @param list - Its songs.
+ * @returns The artist, or nothing for an empty playlist.
+ */
+const pictureLeadOf = async (title: string, list: ImportedList): Promise<string | null> => {
+  const leads = leadArtistsOf(list, LEADS_TRIED);
+
+  if (leads[0] === undefined) {
+    log.warn('music', `catalogue playlists: found no main artist for "${title}"`);
+
+    return null;
+  }
+
+  for (const lead of leads) {
+    if ((await cataloguePictures.artistPicture(lead, null).catch(() => null)) !== null) {
+      log.info('music', `catalogue playlists: "${title}" is led by ${lead}`);
+
+      return lead;
+    }
+  }
+
+  log.warn(
+    'music',
+    `catalogue playlists: found no photograph of any of the main artists of "${title}"`,
+  );
+
+  return leads[0];
+};
+
+/**
+ * Gives an editors' playlist somebody has just opened a lead artist from the songs just read, where
+ * it has none with a photograph yet, so its card need not wait for the next time the editors' rows
+ * are read.
+ *
+ * @param url - The playlist's address at its catalogue.
+ * @param list - Its songs, as just read.
+ */
+const leadOpenedEditorsPlaylist = async (url: string, list: ImportedList): Promise<void> => {
+  const shown = await musicServices.editors?.find(url);
+
+  if (shown === null || shown === undefined || shown.chart !== null) {
+    return;
+  }
+
+  const hasFace =
+    shown.leadArtist !== null &&
+    (await cataloguePictures.artistPicture(shown.leadArtist, null).catch(() => null)) !== null;
+  const lead = hasFace ? null : await pictureLeadOf(shown.title, list);
+
+  if (lead !== null) {
+    await musicServices.editors?.learnLead(url, lead);
+  }
+};
+
+const songPreviews = createSongPreviews({
+  web: musicWeb.soon ?? musicWeb,
+  searchWeb: musicWeb,
+  kept: createAnswerKeeper<SongFound | null>(SONG_PREVIEWS_KEPT_MS, {
+    stored: {
+      answers: answersUnder('deezer-songs-matched', diskAnswers),
+      schema: SongFoundSchema.nullable(),
+      livesForMs: SONG_PREVIEWS_KEPT_MS,
+    },
+  }),
+});
+
 /**
  * Tells the cover store where the record each song of a playlist is on has its cover, under the
  * record's kind where it is a single or an EP, so an album of the same name never takes it, and
- * remembers its artists' Apple ids, as the list names them, so neither the playlist's page nor its
- * artists' pictures ask Apple to search for them.
+ * remembers its artists' Apple ids, as the list names them, so its artists' pictures need not ask
+ * Apple to search for them.
  *
  * @param list - The playlist as read, or nothing where it could not be.
  * @returns The same playlist.
@@ -2155,7 +2240,60 @@ const learnCoversOf = (list: ImportedList | null): ImportedList | null => {
   return list;
 };
 
+const TOP_SONGS_WAITED_FOR_MS = 2000;
+
+/**
+ * An artist's most played songs on Deezer, each with where its preview plays and its cover, which
+ * Deezer's answer gives and is kept from it, and the library's own copy where somebody's library
+ * has one. Deezer is waited on for two seconds at most, so a busy queue never holds the page; a
+ * slower answer is kept for the next time it is asked.
+ *
+ * @param viewer - Who is asking, whose library is looked in.
+ * @param artist - The artist's name.
+ * @returns Their songs.
+ */
+const readTopSongs = async (viewer: Viewer, artist: string): Promise<ArtistTopSongs> => {
+  const songs = await answerInTime(
+    readArtistTopSongs(musicWebNow, artist),
+    [],
+    TOP_SONGS_WAITED_FOR_MS,
+  );
+  const found = await musicPlaylists.findSongs(
+    viewer,
+    songs.map((song) => ({ title: song.title, artist, album: song.album })),
+  );
+  const tracks = await musicLibrary.listTracks(
+    viewer,
+    found.flatMap((id) => (id === null ? [] : [id])),
+  );
+  const trackOf = new Map(tracks.map((track) => [track.id, track]));
+
+  for (const song of songs) {
+    if (song.coverUrl !== null && song.album !== null) {
+      void cataloguePictures
+        .learnNamedCover({ title: song.album, artist, type: song.albumType }, song.coverUrl)
+        .catch(() => undefined);
+    }
+  }
+
+  return {
+    songs: songs.map((song, at) => ({
+      title: song.title,
+      album: song.album,
+      seconds: song.seconds,
+      previewUrl: song.previewUrl,
+      coverUrl:
+        song.album === null
+          ? null
+          : missingCoverUrl({ releaseId: null, title: song.album, artist, type: song.albumType }),
+      track: trackOf.get(found[at] ?? '') ?? null,
+    })),
+  };
+};
+
 const musicServices: MusicServices = {
+  playedFrom: musicPlayedFrom,
+  folders: createDatabasePlaylistFolders(db),
   library: musicLibrary,
   mixes: createMixes({
     music: musicLibrary,
@@ -2233,26 +2371,7 @@ const musicServices: MusicServices = {
           ? learnCoversOf(await readApplePlaylist(musicWeb.soon ?? musicWeb, playlist.url))
           : await readDeezerPlaylist(musicWeb.soon ?? musicWeb, playlist.url);
 
-      const lead = list === null ? null : leadArtistOf(list);
-
-      if (lead === null) {
-        log.warn('music', `catalogue playlists: found no main artist for "${playlist.title}"`);
-
-        return null;
-      }
-
-      log.info('music', `catalogue playlists: "${playlist.title}" is led by ${lead}`);
-
-      void cataloguePictures
-        .artistPicture(lead, null)
-        .catch(() => null)
-        .then((face) => {
-          if (face === null) {
-            log.warn('music', `catalogue playlists: found no photograph of ${lead}`);
-          }
-        });
-
-      return lead;
+      return list === null ? null : pictureLeadOf(playlist.title, list);
     },
     readCover: async (playlist) => {
       if (playlist.chart !== null) {
@@ -2262,6 +2381,8 @@ const musicServices: MusicServices = {
   }),
   flagCovers,
   cityPictures,
+  topSongs: readTopSongs,
+  previews: songPreviews,
   stories: createArtistStories(musicWebNow, {
     findArtist: async (name) =>
       foundOnMusicBrainz.keep(`artist-name:${name}`, () =>
@@ -2333,12 +2454,28 @@ const musicServices: MusicServices = {
 
       if (source.kind === 'apple') {
         return cataloguePictures.whileListRead(
-          (async () => learnCoversOf(await readApplePlaylist(musicWebNow, source.url)))(),
+          (async () => {
+            const list = learnCoversOf(await readApplePlaylist(musicWebNow, source.url));
+
+            songPreviews.warm(list?.songs ?? []);
+
+            if (list !== null) {
+              void leadOpenedEditorsPlaylist(source.url, list).catch(() => undefined);
+            }
+
+            return list;
+          })(),
         );
       }
 
       if (source.kind === 'deezer') {
-        return readDeezerPlaylist(musicWebNow, source.url);
+        const list = await readDeezerPlaylist(musicWebNow, source.url);
+
+        if (list !== null) {
+          void leadOpenedEditorsPlaylist(source.url, list).catch(() => undefined);
+        }
+
+        return list;
       }
 
       const { lastFmKey, youTubeKey } = await settings.read();
@@ -2368,6 +2505,12 @@ const musicServices: MusicServices = {
       now: () => Date.now(),
       ...pluginsHearPlays<MusicNowPlaying>((report) => report.trackId),
       onStarted: (play) => {
+        const { profileId } = play.device;
+
+        if (profileId !== null && play.report.from !== null) {
+          void musicPlayedFrom.record(profileId, play.report.from).catch(() => undefined);
+        }
+
         inTurnPerDevice(play.device.clientId, async () => {
           const described = await describeListening(play);
 
@@ -5289,11 +5432,13 @@ musicServices.preferences = createDatabaseMusicPreferences(
 
 const appleAlbums = createAnswerKeeper<AppleAlbumDetail | null>(CHARTS_LIVE_FOR_MS, {
   stored: {
-    answers: answersUnder('apple-album', diskAnswers),
+    answers: answersUnder('apple-album-notes', diskAnswers),
     schema: AppleAlbumDetailSchema.nullable(),
     livesForMs: DESCRIPTIONS_KEPT_MS,
   },
 });
+
+const deezerAlbums = createAnswerKeeper<DeezerAlbumDetail | null>(CHARTS_LIVE_FOR_MS);
 
 const albumFactsKept = createAnswerKeeper<AlbumFacts | null>(CHARTS_LIVE_FOR_MS, {
   stored: {
@@ -5369,6 +5514,16 @@ const albumPageReads = (web: MusicWeb) => ({
           barcodes: await readAlbumBarcodes(web, album.releaseGroupId),
         }),
     ] as const,
+  deezer: (album: { title: string; artistName: string; releaseGroupId: string }) =>
+    [
+      deezerAlbums,
+      album.releaseGroupId,
+      async () =>
+        describeDeezerAlbum(web, {
+          ...album,
+          barcodes: () => readAlbumBarcodes(web, album.releaseGroupId),
+        }),
+    ] as const,
   appleOnMusicBrainz: (kind: MusicRequestKind, appleId: string) =>
     [
       foundOnMusicBrainz,
@@ -5391,7 +5546,9 @@ const keptRead = <Answer>([keeper, key, read]: readonly [
 
 const readsNow = albumPageReads(musicWebNow);
 
-const APPLE_ALBUM_WAITED_FOR_MS = 1500;
+const APPLE_ALBUM_WAITED_FOR_MS = 250;
+
+const DEEZER_ALBUM_WAITED_FOR_MS = 1000;
 
 const TAUGHT_COVER_EDGE = 1200;
 
@@ -5512,7 +5669,17 @@ const discovery: Discovery = {
     }),
   readAlbumFacts: (musicBrainzId) => keptRead(readsNow.facts(musicBrainzId)),
   describeAppleAlbum: (album) =>
-    answerInTime(keptRead(readsNow.apple(album)), null, APPLE_ALBUM_WAITED_FOR_MS),
+    answerInTime<AppleAlbumDetail | null | undefined>(
+      keptRead(readsNow.apple(album)),
+      undefined,
+      APPLE_ALBUM_WAITED_FOR_MS,
+    ),
+  describeDeezerAlbum: (album) =>
+    answerInTime<DeezerAlbumDetail | null | undefined>(
+      keptRead(readsNow.deezer(album)),
+      undefined,
+      DEEZER_ALBUM_WAITED_FOR_MS,
+    ),
   findAppleOnMusicBrainz: (kind, appleId) => keptRead(readsNow.appleOnMusicBrainz(kind, appleId)),
   findOnMusicBrainz: (kind, deezerId) =>
     foundOnMusicBrainz.keep(`${kind}:${deezerId.toString()}`, () =>
@@ -5569,16 +5736,17 @@ const warmAlbumPage = async (id: string): Promise<boolean> => {
 
   const found = await keptRead(readsAhead.description(musicBrainzId, 'album'));
 
-  return found === null || found.artist === null
-    ? true
-    : warmedRead(
-        readsAhead.apple({
-          title: found.title,
-          artistName: found.artist,
-          releaseGroupId: musicBrainzId,
-          type: found.albums[0]?.type ?? null,
-        }),
-      );
+  if (found === null || found.artist === null) {
+    return true;
+  }
+
+  const album = { title: found.title, artistName: found.artist, releaseGroupId: musicBrainzId };
+  const warmed = await Promise.all([
+    warmedRead(readsAhead.deezer(album)),
+    warmedRead(readsAhead.apple({ ...album, type: found.albums[0]?.type ?? null })),
+  ]);
+
+  return warmed.every(Boolean);
 };
 
 const WARMS_FIRST_AFTER_MS = 2 * 60 * 1000;

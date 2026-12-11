@@ -42,6 +42,7 @@ const playing = (title: string, isPlaying: boolean): MusicNowPlaying => ({
   isMuted: false,
   quality: 'lossless',
   upNext: [],
+  from: null,
   reportedAtMs: 0,
 });
 

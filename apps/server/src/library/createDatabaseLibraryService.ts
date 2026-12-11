@@ -260,6 +260,7 @@ const LIBRARY_COLUMNS = {
   looksUpArtwork: library.looksUpArtwork,
   splitsArtistsOn: library.splitsArtistsOn,
   measuresLoudness: library.measuresLoudness,
+  coverShape: library.coverShape,
   higherProfileAsks: library.higherProfileAsks,
   requestFulfilment: library.requestFulfilment,
   linkedServerId: library.linkedServerId,
@@ -1858,6 +1859,7 @@ const createDatabaseLibraryService = ({
         looksUpArtwork: row.looksUpArtwork,
         splitsArtistsOn: row.splitsArtistsOn,
         measuresLoudness: row.measuresLoudness,
+        coverShape: row.coverShape,
         higherProfileAsks: row.higherProfileAsks,
         fulfilment: row.requestFulfilment,
         linkedServerId: row.linkedServerId,
@@ -1897,6 +1899,7 @@ const createDatabaseLibraryService = ({
         looksUpArtwork: true,
         splitsArtistsOn: 'listed',
         measuresLoudness: true,
+        coverShape: 'square',
         higherProfileAsks: 'ask',
         fulfilment: null,
       };
@@ -1947,6 +1950,7 @@ const createDatabaseLibraryService = ({
           ...(input.measuresLoudness === undefined
             ? {}
             : { measuresLoudness: input.measuresLoudness }),
+          ...(input.coverShape === undefined ? {} : { coverShape: input.coverShape }),
           ...(input.fulfilment === undefined ? {} : { requestFulfilment: input.fulfilment }),
         })
         .where(eq(library.id, libraryId));
@@ -2004,6 +2008,7 @@ const createDatabaseLibraryService = ({
         looksUpArtwork: row.looksUpArtwork,
         splitsArtistsOn: row.splitsArtistsOn,
         measuresLoudness: row.measuresLoudness,
+        coverShape: row.coverShape,
         higherProfileAsks: row.higherProfileAsks,
         fulfilment: row.requestFulfilment,
         linkedServerId: row.linkedServerId,

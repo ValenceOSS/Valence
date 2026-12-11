@@ -1,13 +1,19 @@
 import { z } from 'zod';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 import type { ImportedList } from './ImportedSong';
+import { secondsOf } from './secondsOf';
+import { seconds } from './seconds';
 
 const MOST_LOVED = 1000;
 
 const MOST_TOP = 200;
 
 const TrackSchema = z
-  .object({ name: z.string(), artist: z.object({ name: z.string() }) })
+  .object({
+    name: z.string(),
+    artist: z.object({ name: z.string() }),
+    duration: z.union([z.string(), z.number()]).optional().catch(undefined),
+  })
   .nullable()
   .catch(null);
 
@@ -57,7 +63,16 @@ const readLastFmTracks = async (
     : {
         name: null,
         songs: tracks.flatMap((one) =>
-          one === null ? [] : [{ title: one.name, artist: one.artist.name, album: null }],
+          one === null
+            ? []
+            : [
+                {
+                  title: one.name,
+                  artist: one.artist.name,
+                  album: null,
+                  ...seconds(secondsOf(Number.parseFloat(String(one.duration ?? '')))),
+                },
+              ],
         ),
         skipped: tracks.filter((one) => one === null).length,
       };

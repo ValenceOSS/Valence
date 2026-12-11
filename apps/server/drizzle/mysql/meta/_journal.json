@@ -666,6 +666,34 @@
       "when": 1796858460687,
       "tag": "0094_missing_song_kind",
       "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "5",
+      "when": 1796869164852,
+      "tag": "0095_missing_song_seconds",
+      "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "5",
+      "when": 1796955264726,
+      "tag": "0096_music_played_from",
+      "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "5",
+      "when": 1796957249472,
+      "tag": "0097_playlist_folders",
+      "breakpoints": true
+    },
+    {
+      "idx": 98,
+      "version": "5",
+      "when": 1796994354226,
+      "tag": "0098_audiobook_libraries_choose_their_cover_shape",
+      "breakpoints": true
     }
   ]
 }

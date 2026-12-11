@@ -1,6 +1,8 @@
 import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
+import { SpacedTime } from '@ValenceUI/SpacedTime';
 import { FramePictureDialog } from '@ValenceScreens/components/FramePictureDialog/FramePictureDialog';
 import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
+import { PLAY_ON_ARTWORK } from '@ValenceScreens/music/PLAY_ON_ARTWORK';
 import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
 import { useState } from 'react';
 import { PluginPanels } from '@ValenceScreens/components/PluginPanels/PluginPanels';
@@ -51,6 +53,8 @@ import { MissingSongDialog } from '@ValenceScreens/components/MissingSongDialog/
 import { RequestMissingSongsDialog } from '@ValenceScreens/components/RequestMissingSongsDialog/RequestMissingSongsDialog';
 import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
 import { DownloadToListen } from '@ValenceScreens/components/DownloadToListen/DownloadToListen';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
+import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
 import type { TrackListMissingSong } from '@ValenceScreens/components/TrackList/TrackList.types';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
 import { editorsPictureUrl } from '@ValenceClient/music/editorsPictureUrl';
@@ -79,7 +83,8 @@ import { sayCount } from '@ValenceI18n/sayCount';
  * song at a time and emptied a song at a time. Anything in it that is not music — a film for a film
  * night — is listed below the songs, since this player only plays songs. A song it holds that the
  * library does not have yet is drawn in its place among them, with a way to request its album, and
- * every such song's album can be requested at once. A smart playlist holds whatever keeps its rules,
+ * every such song's album can be requested at once, from the big button in place of Play where the
+ * library has none of its songs. A smart playlist holds whatever keeps its rules,
  * so nothing in it is moved or taken out by hand; its owner changes its rules instead.
  *
  * @param playlistId - The playlist.
@@ -89,6 +94,9 @@ import { sayCount } from '@ValenceI18n/sayCount';
 const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewProps) => {
   const cache = useQueryClient();
   const asked = useQuery(musicQueries.playlist(playlistId));
+
+  useStopsPreviewsOnLeaving();
+  const openByName = useOpenByName();
   const { open } = useMusicNavigation();
   const { replace } = usePlace();
   const { player } = useMusicPlayer();
@@ -164,6 +172,18 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
         artist: song.artist,
         album: song.album,
         coverUrl: song.coverUrl,
+        previewUrl: song.previewUrl ?? null,
+        seconds: song.seconds ?? null,
+        onArtist: () => {
+          openByName({ kind: 'artist', artist: song.artist });
+        },
+        ...(song.album === null
+          ? {}
+          : {
+              onAlbum: () => {
+                openByName({ kind: 'album', album: song.album ?? '', artist: song.artist });
+              },
+            }),
         ...(mayRequestMusic
           ? {
               onChoose: () => {
@@ -190,6 +210,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
   }
   const mayClearAbandoned = playlist.owner === null && may('account.manage');
   const source = { kind: 'playlist' as const, id: playlist.id, name: playlist.name };
+  const isAllMissing = mayRequestMusic && tracks.length === 0 && missing.length > 0;
   const options = { source, isOrdered: playlist.isOrdered };
 
   return (
@@ -221,7 +242,9 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
               )}
             </span>
             {playlist.durationSeconds === 0 ? null : (
-              <span>· {formatDuration(playlist.durationSeconds)}</span>
+              <span>
+                · <SpacedTime time={formatDuration(playlist.durationSeconds)} />
+              </span>
             )}
             {playlist.isSmart ? <span>· {say('common.fillsItselfFromItsRules')}</span> : null}
             {playlist.isOrdered && !playlist.isSmart ? (
@@ -240,13 +263,30 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
         }
         actions={
           <>
-            <PlayAndShuffle
-              tracks={tracks}
-              source={source}
-              isOrdered={playlist.isOrdered}
-              playLabel={say('common.play')}
-              shuffleLabel={say('common.shuffle')}
-            />
+            {isAllMissing ? (
+              <Button
+                variant="confirm"
+                size="none"
+                data-music-play
+                className={PLAY_ON_ARTWORK}
+                label={say('common.requestMissingSongs')}
+                hasTooltip={false}
+                onClick={() => {
+                  setIsAskingForMissing(true);
+                }}
+              >
+                {say('common.request')}
+                <Icon of={DownloadIcon} size={20} />
+              </Button>
+            ) : (
+              <PlayAndShuffle
+                tracks={tracks}
+                source={source}
+                isOrdered={playlist.isOrdered}
+                playLabel={say('common.play')}
+                shuffleLabel={say('common.shuffle')}
+              />
+            )}
 
             {playlist.isPreview ? (
               <Button
@@ -277,7 +317,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
               />
             )}
 
-            {mayRequestMusic && missing.length > 0 ? (
+            {mayRequestMusic && missing.length > 0 && !isAllMissing ? (
               <Button
                 variant="ghost"
                 size="md"
@@ -412,7 +452,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
         }
       />
 
-      <div className={`flex flex-col gap-8 pb-10 ${MUSIC_LANES.tracks}`}>
+      <div className={`flex flex-col gap-8 pb-3 ${MUSIC_LANES.tracks}`}>
         {entries.length === 0 ? (
           <NothingHere
             of={ListMusicIcon}
@@ -579,7 +619,6 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
       {mayRequestMusic ? (
         <RequestMissingSongsDialog
           playlistId={playlist.id}
-          name={playlist.name}
           isOpen={isAskingForMissing || isRequestingMissing}
           onClose={() => {
             setIsAskingForMissing(false);

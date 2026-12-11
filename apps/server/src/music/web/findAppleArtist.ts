@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { nameKey } from '@ValenceServer/music/nameKey';
+import { webNameKey } from '@ValenceServer/music/web/webNameKey';
 import { splitArtists } from '@ValenceServer/music/splitArtists';
 import type { MusicWeb } from './createMusicWeb';
 
@@ -46,7 +46,8 @@ const findAppleArtist = async (
   );
   const results = found.success ? found.data.results : [];
   const credited = splitArtists([name], 'ampersandsAndCommas');
-  const listed = (part: string) => results.find((one) => nameKey(one.artistName) === nameKey(part));
+  const listed = (part: string) =>
+    results.find((one) => webNameKey(one.artistName) === webNameKey(part));
   const isJoint = credited.length > 1 && credited.filter((part) => listed(part)).length > 1;
   const artist =
     listed(name) ?? (isFirstCreditedEnough && isJoint ? listed(credited[0] ?? name) : undefined);

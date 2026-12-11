@@ -55,7 +55,7 @@ describe('MixShelf', () => {
 
     await waitFor(() => {
       expect(fake.player.play).toHaveBeenCalledWith([aTrack(1)], 0, {
-        source: { kind: 'tracks', id: 'decade-2020', name: '2020s Mix' },
+        source: { kind: 'tracks', id: 'decade-2020', name: '2020s Mix', isMix: true },
       });
     });
   });

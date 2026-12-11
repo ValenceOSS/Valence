@@ -38,6 +38,7 @@ const DETAIL: PodcastDetail = {
     genre: null,
     isFollowed: false,
   },
+  about: null,
   episodes: [anEpisode('e1', true), anEpisode('e2', false)],
 };
 

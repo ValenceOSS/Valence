@@ -25,7 +25,8 @@ const SQUARES_ON_ARTWORK = [
  * @param title - What it is called.
  * @param artwork - Its cover, where one stands in front of the picture.
  * @param backdrop - The picture across the head.
- * @param isBackdropSharp - Whether that picture is meant to be seen rather than melted into colour.
+ * @param backdropLook - Whether that picture is seen as it is, stands behind, or is melted into
+ *   colour.
  * @param details - The line beneath the name.
  * @param actions - The buttons that play it, and what else can be done.
  * @param faces - Its artists, drawn across the banner in place of the picture.
@@ -35,7 +36,7 @@ const MusicHeader = ({
   title,
   artwork,
   backdrop = null,
-  isBackdropSharp = false,
+  backdropLook = 'melted',
   details,
   actions,
   faces = [],
@@ -48,7 +49,7 @@ const MusicHeader = ({
   return (
     <header className="@container flex flex-col">
       <div className="relative isolate flex min-h-[clamp(18rem,44vh,26rem)] items-end overflow-hidden rounded-[1rem]">
-        <MusicBackdrop src={backdrop} isSharp={isBackdropSharp && !hasFaces} />
+        <MusicBackdrop src={backdrop} look={hasFaces ? 'melted' : backdropLook} />
 
         {hasFaces ? (
           <div

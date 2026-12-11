@@ -1,4 +1,6 @@
-import { mkdtemp, readdir, stat, utimes } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readdir, stat, utimes, writeFile } from 'node:fs/promises';
+import { nameKey } from '@ValenceServer/music/nameKey';
 import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -310,20 +312,63 @@ describe('createCataloguePictures', () => {
     ).toHaveLength(2);
   });
 
-  it('reads an artist’s face from Apple Music first, then Deezer', async () => {
+  it('shows Deezer’s face while Apple Music is still being asked, and Apple’s once it is found', async () => {
+    let tellApple: (address: string | null) => void = () => undefined;
+
+    vi.mocked(findAppleArtistPictureUrl).mockReturnValue(
+      new Promise((resolve) => {
+        tellApple = resolve;
+      }),
+    );
     vi.mocked(findDeezerArtistPictureUrl).mockResolvedValue('https://deezer/face.jpg');
-    vi.mocked(findAppleArtistPictureUrl).mockResolvedValue('https://apple/face.jpg');
     const { found } = await pictures(['https://apple/face.jpg', 'https://deezer/face.jpg']);
 
-    expect(said(await found.artistPicture('Bloc Party', null))).toBe('https://apple/face.jpg');
-    expect(findDeezerArtistPictureUrl).not.toHaveBeenCalled();
+    const standingIn = await found.artistPicture('Bloc Party', null);
+
+    expect(said(standingIn)).toBe('https://deezer/face.jpg');
+    expect(standingIn?.isStandIn).toBe(true);
+
+    tellApple('https://apple/face.jpg');
+    await vi.waitFor(async () => {
+      expect(said(await found.artistPicture('Bloc Party', null))).toBe('https://apple/face.jpg');
+    });
+
+    const settled = await found.artistPicture('Bloc Party', null);
+
+    expect(settled?.isStandIn).toBeUndefined();
+    expect(findDeezerArtistPictureUrl).toHaveBeenCalledTimes(1);
+    expect(await found.knowsArtistPicture('Bloc Party', null)).toBe(true);
   });
 
-  it('reads an artist’s face from Deezer where Apple Music has none', async () => {
+  it('keeps Deezer’s face as the face where Apple Music has none', async () => {
     vi.mocked(findDeezerArtistPictureUrl).mockResolvedValue('https://deezer/face.jpg');
     const { found } = await pictures(['https://deezer/face.jpg']);
 
-    expect(said(await found.artistPicture('Bloc Party', null))).toBe('https://deezer/face.jpg');
+    await found.artistPicture('Bloc Party', null);
+
+    const kept = await found.artistPicture('Bloc Party', null);
+
+    expect(said(kept)).toBe('https://deezer/face.jpg');
+    expect(kept?.isStandIn).toBe(false);
+    expect(findAppleArtistPictureUrl).toHaveBeenCalledTimes(1);
+  });
+
+  it('uses a face kept before faces were kept apart by where they came from, asking nobody', async () => {
+    const { found, directory } = await pictures(['https://apple/old-face.jpg']);
+
+    await writeFile(
+      join(
+        directory,
+        createHash('sha256')
+          .update(`apple-first-face:${nameKey('Bloc Party')}`)
+          .digest('hex'),
+      ),
+      'https://apple/old-face.jpg',
+    );
+
+    expect(said(await found.artistPicture('Bloc Party', null))).toBe('https://apple/old-face.jpg');
+    expect(findAppleArtistPictureUrl).not.toHaveBeenCalled();
+    expect(findDeezerArtistPictureUrl).not.toHaveBeenCalled();
   });
 
   it('shows the cover of a record of theirs where no face is found', async () => {

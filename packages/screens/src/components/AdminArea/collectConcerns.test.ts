@@ -111,6 +111,7 @@ const library = (overrides: Partial<Library> = {}): Library => ({
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 });
 
 const failedJob = (message: string | null = null): Job => ({

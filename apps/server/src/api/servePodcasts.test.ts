@@ -18,7 +18,7 @@ const somePodcasts = (): Podcasts => ({
   top: vi.fn(() => Promise.resolve({ shows: [SHOW], hasMore: false })),
   mine: vi.fn(() => Promise.resolve({ shows: [], continuing: [], newest: [] })),
   show: vi.fn((_profileId: string, key: string) =>
-    Promise.resolve(key === 'itunes:1' ? { show: SHOW, episodes: [] } : null),
+    Promise.resolve(key === 'itunes:1' ? { show: SHOW, about: null, episodes: [] } : null),
   ),
   follow: vi.fn((_profileId: string, key: string) => Promise.resolve(key === 'itunes:1')),
   unfollow: vi.fn(() => Promise.resolve()),
@@ -55,7 +55,10 @@ describe('servePodcasts', () => {
       shows: [SHOW],
       hasMore: false,
     });
-    expect(podcasts.top).toHaveBeenCalledWith('pat', 2);
+    expect(podcasts.top).toHaveBeenCalledWith('pat', 2, undefined);
+    expect((await app.request('/api/podcasts/top?genre=1303', AS_PAT)).status).toBe(200);
+    expect(podcasts.top).toHaveBeenCalledWith('pat', 0, '1303');
+    expect((await app.request('/api/podcasts/top?genre=comedy', AS_PAT)).status).toBe(400);
     expect((await app.request('/api/podcasts/mine', AS_PAT)).status).toBe(200);
   });
 

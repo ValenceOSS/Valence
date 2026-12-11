@@ -8,6 +8,16 @@ const GROUPS = [
   { name: 'Decade', options: [{ id: 'decade:1990', label: '1990s' }], isSingle: true },
 ];
 
+const SORT = {
+  name: 'Order',
+  options: [
+    { id: 'title', label: 'Title' },
+    { id: 'year', label: 'Year' },
+  ],
+  selectedId: 'title',
+  onSelect: vi.fn(),
+};
+
 /**
  * Makes every element measure as given, and watching for a change of size answer at once.
  *
@@ -81,6 +91,49 @@ describe('FilterBar', () => {
     await userEvent.click(await screen.findByRole('menuitemradio', { name: '1990s' }));
 
     expect(onChange).toHaveBeenCalledWith(new Set(['genre:Drama', 'decade:1990']));
+  });
+
+  it('sets the choices beside the filters at the end of the row where it fits', () => {
+    measuring(400, 800);
+
+    render(
+      <FilterBar
+        label="Filter films"
+        groups={GROUPS}
+        selected={new Set()}
+        onChange={vi.fn()}
+        menus={[{ label: 'Sort films', trigger: 'Title', groups: [SORT] }]}
+      />,
+    );
+
+    expect(screen.getByRole('button', { name: /Genre/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sort films' })).toBeInTheDocument();
+  });
+
+  it('folds the choices beside the filters into the same one where it does not', async () => {
+    measuring(800, 400);
+    const onSelect = vi.fn();
+
+    render(
+      <FilterBar
+        label="Filter films"
+        groups={GROUPS}
+        selected={new Set()}
+        onChange={vi.fn()}
+        menus={[{ label: 'Sort films', trigger: 'Title', groups: [{ ...SORT, onSelect }] }]}
+      />,
+    );
+
+    expect(screen.queryByRole('button', { name: 'Sort films' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Filter films' })).toHaveTextContent(
+      'Filter and sort',
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Filter films' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: /Order/ }));
+    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'Year' }));
+
+    expect(onSelect).toHaveBeenCalledWith('year');
   });
 
   it('sets a display name so devtools can identify it', () => {

@@ -70,6 +70,7 @@ const build = async () => {
           requestPath: null,
           keepsShowsTogether: true,
           higherProfileAsks: 'ask',
+          coverShape: 'square',
         },
       ],
       media: [FILM],

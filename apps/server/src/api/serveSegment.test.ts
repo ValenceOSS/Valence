@@ -96,6 +96,7 @@ const build = (isAdministrator = false) => {
             requestPath: null,
             keepsShowsTogether: true,
             higherProfileAsks: 'ask',
+            coverShape: 'square',
           },
         ],
         media: [FILM, { ...FILM, id: SHORT_ID, durationSeconds: 60 }],

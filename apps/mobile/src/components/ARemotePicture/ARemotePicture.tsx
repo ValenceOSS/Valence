@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { heldCookies } from '@ValenceMobile/platform/heldCookies';
 import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
+import { isPictureHeld } from '@ValenceMobile/platform/isPictureHeld';
 import type { ARemotePictureProps } from './ARemotePicture.types';
 
 const FADES_IN_OVER = 120;
@@ -22,7 +23,8 @@ const FADES_IN_OVER = 120;
  *
  * A picture the server finds on another site, such as the cover of an album nobody here has, is
  * asked after first, every few seconds, holding its place the same way while the server looks, so
- * no download is kept open waiting and given up on as missing before the picture is found.
+ * no download is kept open waiting and given up on as missing before the picture is found. One the
+ * phone has kept from drawing it before is drawn at once, without asking.
  *
  * @param uri - Where the picture is.
  * @param style - How big to draw it and where.
@@ -85,6 +87,7 @@ const ARemotePicture = ({
   const lookedUp = useLookedUpPicture(source === null ? null : uri, {
     ...(cookie === null || cookie === undefined ? {} : { headers: { Cookie: cookie } }),
     isPictureWanted: false,
+    isHeld: isPictureHeld,
     ...(onMissing === undefined ? {} : { onGivenUp: onMissing }),
   });
 

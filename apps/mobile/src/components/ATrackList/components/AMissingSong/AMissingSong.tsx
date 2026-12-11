@@ -3,9 +3,11 @@ import { Download, MoreHorizontal } from '@keyline-icons/react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
+import { APreviewButton } from '@ValenceMobile/components/APreviewButton/APreviewButton';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Words } from '@ValenceMobile/components/Words/Words';
+import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AMissingSongProps } from './AMissingSong.types';
 import { say } from '@ValenceI18n/say';
@@ -32,25 +34,32 @@ const styles = StyleSheet.create({
 
 /**
  * A song a playlist holds that the library does not have yet, drawn in its place among the songs it
- * does, as the web draws it: muted, with its album's cover faded under a download mark where the
- * list shows covers. Pressing it
- * finds its album to request, where that may be done, and its menu takes it out of a playlist of
- * yours.
+ * does, as the web draws it: muted, with its album's cover faded where the
+ * list shows covers. Where there is a preview of it, a play mark over its cover, or in place of the
+ * download mark where the list shows no covers, plays it. Its request button finds its album to
+ * request, where that may be done, and its menu opens its artist or album and takes it out of a
+ * playlist of yours.
  *
  * @param title - The song.
  * @param artist - Who it is by.
  * @param hasCover - Whether the list shows covers.
- * @param coverUrl - Its album's cover, where one is known.
+ * @param coverUrl - Its album's cover, where one is known, on this server or elsewhere.
+ * @param previewUrl - Where a short preview of it plays from, where Deezer has one.
  * @param onChoose - Finds its album to request, where somebody may.
  * @param onRemove - Takes it out, where this is a playlist of yours.
+ * @param onArtist - Opens its artist, where its menu may.
+ * @param onAlbum - Opens the album it is on, where its menu may.
  */
 const AMissingSong = ({
   title,
   artist,
   hasCover,
   coverUrl,
+  previewUrl = null,
   onChoose,
   onRemove,
+  onArtist,
+  onAlbum,
 }: AMissingSongProps) => {
   const colours = useTheColours();
   const [isCoverMissing, setIsCoverMissing] = useState(false);
@@ -70,17 +79,22 @@ const AMissingSong = ({
           {coverUrl === null || isCoverMissing ? null : (
             <ARemotePicture
               style={styles.faded}
-              uri={coverUrl}
+              uri={onThisServer(coverUrl)}
               onMissing={() => {
                 setIsCoverMissing(true);
               }}
             />
           )}
-          <Icon of={Download} size={18} colour={colours.textMuted} />
+          <APreviewButton src={previewUrl} title={title} over="cover" />
         </View>
       ) : (
         <View style={styles.lead}>
-          <Icon of={Download} size={16} colour={colours.textMuted} />
+          <APreviewButton
+            src={previewUrl}
+            title={title}
+            over="number"
+            otherwise={<Icon of={Download} size={16} colour={colours.textMuted} />}
+          />
         </View>
       )}
 
@@ -95,7 +109,8 @@ const AMissingSong = ({
     </View>
   );
   const choices = [
-    ...(onChoose === undefined ? [] : [{ label: say('common.requestItsAlbum'), run: onChoose }]),
+    ...(onArtist === undefined ? [] : [{ label: say('common.goToArtist'), run: onArtist }]),
+    ...(onAlbum === undefined ? [] : [{ label: say('common.goToAlbum'), run: onAlbum }]),
     ...(onRemove === undefined
       ? []
       : [{ label: say('common.removeFromThisPlaylist'), run: onRemove }]),
@@ -103,19 +118,19 @@ const AMissingSong = ({
 
   return (
     <View style={styles.row}>
-      <View style={styles.said}>
-        {onChoose === undefined ? (
-          said
-        ) : (
-          <Button
-            tone="bare"
-            label={say('common.requestTheAlbumTitleIsOn', { title })}
-            onPress={onChoose}
-          >
-            {said}
-          </Button>
-        )}
-      </View>
+      <View style={styles.said}>{said}</View>
+
+      {onChoose === undefined ? null : (
+        <Button
+          tone="bare"
+          label={say('common.requestTheAlbumTitleIsOn', { title })}
+          onPress={onChoose}
+        >
+          <View style={styles.menu}>
+            <Icon of={Download} size={20} colour={colours.text} />
+          </View>
+        </Button>
+      )}
 
       {choices.length === 0 ? null : (
         <Button

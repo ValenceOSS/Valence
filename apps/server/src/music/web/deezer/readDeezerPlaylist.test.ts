@@ -14,12 +14,17 @@ const aWeb = (answer: JsonValue | null) => {
 };
 
 describe('readDeezerPlaylist', () => {
-  it('reads the name and songs of a playlist', async () => {
+  it('reads the name and songs of a playlist, with their lengths', async () => {
     const web = aWeb({
       title: '90s Rock',
       tracks: {
         data: [
-          { title: 'Everlong', artist: { name: 'Foo Fighters' }, album: { title: 'The Colour' } },
+          {
+            title: 'Everlong',
+            artist: { name: 'Foo Fighters' },
+            album: { title: 'The Colour' },
+            duration: 250,
+          },
           { title: 'No artist' },
         ],
       },
@@ -29,7 +34,7 @@ describe('readDeezerPlaylist', () => {
       readDeezerPlaylist(web, 'https://www.deezer.com/en/playlist/1234'),
     ).resolves.toEqual({
       name: '90s Rock',
-      songs: [{ title: 'Everlong', artist: 'Foo Fighters', album: 'The Colour' }],
+      songs: [{ title: 'Everlong', artist: 'Foo Fighters', album: 'The Colour', seconds: 250 }],
       skipped: 1,
     });
     expect(web.json).toHaveBeenCalledWith('https://api.deezer.com/playlist/1234?limit=2000');

@@ -7,6 +7,7 @@ import { nameOfSource } from '@ValenceServer/sources/nameOfSource';
 import { isPublicWebAddress } from '@ValenceServer/live/isPublicWebAddress';
 import { reportStatus } from '@ValenceServer/sources/reportStatus';
 import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
+import { deezerTroubleOf } from '@ValenceServer/music/web/deezer/deezerTroubleOf';
 import type { Resolve } from '@ValenceServer/live/isPublicWebAddress';
 import type { TroubleReason } from '@ValenceServer/sources/SourceTrouble';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
@@ -103,6 +104,8 @@ const retryAfterMs = (answer: Response, now: number): number => {
 
   return Number.isFinite(asked) ? Math.min(Math.max(asked, 0), LONGEST_RETRY_WAIT_MS) : 0;
 };
+
+const DEEZER_API = 'api.deezer.com';
 
 const LIMITS_WITH_503 = new Set(['musicbrainz.org']);
 
@@ -482,7 +485,20 @@ const createMusicWeb = ({
 
     const parsed = JsonValueSchema.safeParse(await answer.json().catch(() => undefined));
 
-    return parsed.success ? parsed.data : unreadable(url);
+    if (!parsed.success) {
+      return unreadable(url);
+    }
+
+    const trouble = new URL(url).host === DEEZER_API ? deezerTroubleOf(parsed.data) : null;
+
+    if (trouble !== null) {
+      failed += 1;
+      troubleWatch.report({ source: nameOfSource(url), reason: trouble });
+
+      return null;
+    }
+
+    return parsed.data;
   };
 
   const share = (url: string, priority: Priority) => {

@@ -1,4 +1,6 @@
 import { CircleSlash, Download, Hourglass, X } from '@keyline-icons/react-native';
+import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
+import { askableReadAgainIn } from '@ValenceClient/requests/askableReadAgainIn';
 import { Plus } from '@keyline-icons/react-native/fill';
 import { useMe } from '@ValenceClient/requests/useMe';
 import { useEffect, useState } from 'react';
@@ -167,10 +169,10 @@ const AnAskable = ({
   const asking = useQuery({
     ...requestsQueries.askable(kind, id),
     refetchInterval: (query) =>
-      query.state.data?.standing.status === 'requested' ? WHILE_IT_MOVES : false,
+      askableReadAgainIn(query.state.data, query.state.dataUpdateCount, WHILE_IT_MOVES),
   });
   const requests = useQuery(requestsQueries.mediaRequests());
-  const offered = useQuery(requestsQueries.profilesOnOffer(kind));
+  const offered = useQuery(requestsQueries.profilesOnOffer(kind, !isMusicRequest(kind)));
   const me = useMe();
   const kinds = useRequestableKinds();
   const [seasons, setSeasons] = useState<number[] | null>(season === undefined ? null : [season]);
@@ -230,7 +232,8 @@ const AnAskable = ({
   const progress = useQuery(requestsQueries.requestProgress(request?.state === 'downloading'));
   const going = request === null ? null : progressOfRequest(request, progress.data ?? []);
   const saidOfGoing = going === null ? null : describeDownloadLine(going);
-  const choices = offered.data?.forcedId === null ? offered.data.choices : [];
+  const choices =
+    offered.data?.forcedId === null && !isMusicRequest(kind) ? offered.data.choices : [];
   const needsMore =
     (kind === 'artist' && releaseTypes.length === 0) ||
     (kind === 'book' && bookFormats.length === 0);

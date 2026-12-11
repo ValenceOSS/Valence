@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SettingsMenu } from './SettingsMenu';
@@ -91,6 +91,19 @@ describe('SettingsMenu', () => {
     expect(
       screen.queryByRole('button', { name: /Playback speed.*Normal/ }),
     ).not.toBeInTheDocument();
+  });
+
+  it('moves the keyboard into the list it opens', async () => {
+    const actor = userEvent.setup();
+
+    draw();
+    await open(actor);
+    await actor.click(await screen.findByRole('button', { name: /Playback speed/ }));
+
+    await waitFor(() => {
+      expect(document.activeElement?.closest('[data-menu-page]')).not.toBeNull();
+    });
+    expect(document.activeElement).not.toBe(document.body);
   });
 
   it('marks what is already chosen', async () => {

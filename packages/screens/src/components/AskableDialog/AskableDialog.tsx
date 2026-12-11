@@ -1,8 +1,9 @@
 import { useMe } from '@ValenceClient/requests/useMe';
+import { SpacedTime } from '@ValenceUI/SpacedTime';
+import { askableReadAgainIn } from '@ValenceClient/requests/askableReadAgainIn';
 import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
 import { useEffect, useState } from 'react';
-import { Play as PlayFilledIcon, Stop as StopFilledIcon } from '@keyline-icons/react/fill';
-import { useSample } from '@ValenceScreens/requests/useSample';
+import { Play as PlayFilledIcon } from '@keyline-icons/react/fill';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import {
@@ -28,7 +29,6 @@ import { Icon } from '@ValenceUI/Icon';
 import { ProgressBar } from '@ValenceUI/ProgressBar';
 import { ReadMore } from '@ValenceUI/ReadMore';
 import { Spinner } from '@ValenceUI/Spinner';
-import { cn } from '@ValenceUI/cn';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { saidByTheServer } from '@ValenceClient/query/saidByTheServer';
 import { askableWhileReading } from '@ValenceClient/requests/askableWhileReading';
@@ -57,6 +57,9 @@ import { Skeleton } from '@ValenceUI/Skeleton';
 import { ReleaseTypeChooser } from '@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser';
 import { SlidingList } from '@ValenceScreens/components/SlidingList/SlidingList';
 import { AlbumTracks } from '@ValenceScreens/components/AskableDialog/components/AlbumTracks/AlbumTracks';
+import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
+import { useLoadedImage } from '@ValenceScreens/music/useLoadedImage';
+import { catalogueArtistPictureUrl } from '@ValenceClient/music/catalogueArtistPictureUrl';
 import { Checkbox } from '@ValenceUI/Checkbox';
 import { ChooseQualityDialog } from '@ValenceScreens/components/AskableDialog/components/ChooseQualityDialog/ChooseQualityDialog';
 import { SeasonChooser } from '@ValenceScreens/components/SeasonChooser/SeasonChooser';
@@ -180,7 +183,7 @@ const AskableDialog = ({
   const found = useQuery({
     ...requestsQueries.askable(named?.kind ?? 'film', named?.id ?? null),
     refetchInterval: (query) =>
-      query.state.data?.standing.status === 'requested' ? FOLLOWED_EVERY_MS : false,
+      askableReadAgainIn(query.state.data, query.state.dataUpdateCount, FOLLOWED_EVERY_MS),
   });
   const [seasons, setSeasons] = useState<number[] | null>(
     named?.season === undefined ? null : [named.season],
@@ -198,7 +201,13 @@ const AskableDialog = ({
   const [askedAlbums, setAskedAlbums] = useState<ReadonlySet<string>>(new Set());
   const [problem, setProblem] = useState<string | null>(null);
   const [unlettered, setUnlettered] = useState<string | null>(null);
+  const openByName = useOpenByName();
   const title = found.data ?? null;
+  const artistPicture = useLoadedImage(
+    isPage && title?.kind === 'album' && title.subtitle !== null
+      ? catalogueArtistPictureUrl(title.subtitle)
+      : null,
+  );
   const arriving =
     isPage && named !== null && isMusicRequest(named.kind)
       ? askableWhileReading(cache, named.kind, named.id)
@@ -238,7 +247,6 @@ const AskableDialog = ({
       onOpen(heldKind, heldId);
     }
   }, [heldKind, heldId, onOpen]);
-  const sample = useSample();
   const requestId = title?.standing.requestId ?? null;
   const requests = useQuery({ ...requestsQueries.mediaRequests(), enabled: requestId !== null });
   const request = requests.data?.find((one) => one.id === requestId) ?? null;
@@ -269,16 +277,17 @@ const AskableDialog = ({
       onPlay(mediaId);
     },
   );
+  const isMusic = title !== null && isMusicRequest(title.kind);
   const offered = useQuery(
     requestsQueries.profilesOnOffer(
       title?.kind ?? 'film',
-      isAskable,
+      isAskable && !isMusic,
       title !== null && (title.kind === 'film' || title.kind === 'series')
         ? Number(title.id)
         : undefined,
     ),
   );
-  const choices = offered.data?.forcedId === null ? offered.data.choices : [];
+  const choices = offered.data?.forcedId === null && !isMusic ? offered.data.choices : [];
   const formatChoices =
     title?.kind === 'book'
       ? BOOK_FORMAT_CHOICES.filter((choice) =>
@@ -751,7 +760,8 @@ const AskableDialog = ({
                           : (title.albumFacts?.type ?? say('common.album'))
                       }
                       title={title.title}
-                      backdrop={title.posterUrl}
+                      backdrop={artistPicture ?? title.posterUrl}
+                      backdropLook={artistPicture === null ? 'melted' : 'behind'}
                       artwork={
                         <MusicArtwork
                           src={title.posterUrl}
@@ -762,7 +772,19 @@ const AskableDialog = ({
                       }
                       details={
                         <>
-                          {title.subtitle === null ? null : (
+                          {title.subtitle === null ? null : title.kind === 'album' ? (
+                            <Button
+                              variant="link"
+                              size="none"
+                              hasTooltip={false}
+                              className="font-semibold text-text"
+                              onClick={() => {
+                                openByName({ kind: 'artist', artist: title.subtitle ?? '' });
+                              }}
+                            >
+                              {title.subtitle}
+                            </Button>
+                          ) : (
                             <span className="font-semibold text-text">{title.subtitle}</span>
                           )}
                           {[
@@ -778,10 +800,14 @@ const AskableDialog = ({
                             albumSeconds === 0 ? null : formatDuration(albumSeconds),
                           ]
                             .filter((fact) => fact !== null)
-                            .map((fact, at) => (
+                            .map((fact, at, facts) => (
                               <span key={fact}>
                                 {at === 0 && title.subtitle === null ? '' : '· '}
-                                {fact}
+                                {albumSeconds !== 0 && at === facts.length - 1 ? (
+                                  <SpacedTime time={fact} />
+                                ) : (
+                                  fact
+                                )}
                               </span>
                             ))}
                           {standing === null ? null : (
@@ -810,6 +836,22 @@ const AskableDialog = ({
                             {note}
                           </span>
                         )}
+                      </div>
+                    )}
+                    {title.tracks.length === 0 ? null : (
+                      <div className="min-w-0 pb-4">
+                        <AlbumTracks
+                          tracks={title.tracks}
+                          label={title.label}
+                          artist={title.subtitle ?? ''}
+                          {...(title.subtitle === null
+                            ? {}
+                            : {
+                                onArtist: () => {
+                                  openByName({ kind: 'artist', artist: title.subtitle ?? '' });
+                                },
+                              })}
+                        />
                       </div>
                     )}
                   </>
@@ -952,36 +994,38 @@ const AskableDialog = ({
 
                 <DialogHeadline className="grid gap-x-12 gap-y-5 px-1 pt-2 sm:px-2 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
                   <div className="flex min-w-0 flex-col gap-4">
-                    <DialogHeadlinePart className="flex flex-col gap-2.5">
-                      <span className="text-base text-text-muted">
-                        {[
-                          title.rating === null || title.rating === undefined
-                            ? told?.rating === null || told?.rating === undefined
+                    {isPage && isMusicRequest(title.kind) ? null : (
+                      <DialogHeadlinePart className="flex flex-col gap-2.5">
+                        <span className="text-base text-text-muted">
+                          {[
+                            title.rating === null || title.rating === undefined
+                              ? told?.rating === null || told?.rating === undefined
+                                ? null
+                                : `★ ${told.rating.average.toFixed(1)}`
+                              : `★ ${title.rating.toFixed(1)}`,
+                            describeAskableFacts({ ...title, genres: [] }),
+                            told?.pages === null || told?.pages === undefined
                               ? null
-                              : `★ ${told.rating.average.toFixed(1)}`
-                            : `★ ${title.rating.toFixed(1)}`,
-                          describeAskableFacts({ ...title, genres: [] }),
-                          told?.pages === null || told?.pages === undefined
-                            ? null
-                            : sayCount('common.count.pages', told.pages),
-                        ]
-                          .filter((fact) => fact !== null && fact !== '')
-                          .join(' · ')}
-                      </span>
-
-                      {title.certification === null ||
-                      title.certification === undefined ||
-                      title.certification === '' ||
-                      title.certificationRegion === null ||
-                      title.certificationRegion === undefined ? null : (
-                        <span className="flex">
-                          <AgeRating
-                            certification={title.certification}
-                            region={title.certificationRegion}
-                          />
+                              : sayCount('common.count.pages', told.pages),
+                          ]
+                            .filter((fact) => fact !== null && fact !== '')
+                            .join(' · ')}
                         </span>
-                      )}
-                    </DialogHeadlinePart>
+
+                        {title.certification === null ||
+                        title.certification === undefined ||
+                        title.certification === '' ||
+                        title.certificationRegion === null ||
+                        title.certificationRegion === undefined ? null : (
+                          <span className="flex">
+                            <AgeRating
+                              certification={title.certification}
+                              region={title.certificationRegion}
+                            />
+                          </span>
+                        )}
+                      </DialogHeadlinePart>
+                    )}
 
                     {whoElse === null && myProfileAsk === null ? null : (
                       <DialogHeadlinePart className="flex flex-col gap-1 text-sm text-text-muted">
@@ -1058,9 +1102,13 @@ const AskableDialog = ({
                 </DialogHeadline>
 
                 <DialogSections isOpen className="flex flex-col gap-10 px-1 pb-8 pt-10 sm:px-2">
-                  {title.tracks.length === 0 ? null : (
+                  {title.tracks.length === 0 || (isPage && isMusicRequest(title.kind)) ? null : (
                     <DialogSection heading={say('common.songs2')}>
-                      <AlbumTracks tracks={title.tracks} label={title.label} />
+                      <AlbumTracks
+                        tracks={title.tracks}
+                        label={title.label}
+                        artist={title.subtitle ?? ''}
+                      />
                     </DialogSection>
                   )}
 
@@ -1112,46 +1160,11 @@ const AskableDialog = ({
                         keyOf={(album) => album.id}
                         renderItem={(album) => (
                           <span className="group flex items-center gap-3 py-2">
-                            <span className="relative size-12 shrink-0">
-                              <MusicArtwork
-                                src={album.coverUrl}
-                                label={say('common.theCoverOfTitle', { title: album.title })}
-                                className="size-12"
-                              />
-                              <span
-                                className={cn(
-                                  'absolute inset-0 flex items-center justify-center rounded-md bg-shade/40 transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-out)] focus-within:opacity-100',
-                                  sample.heard === album.id || sample.finding === album.id
-                                    ? 'opacity-100'
-                                    : 'opacity-0 group-hover:opacity-100',
-                                )}
-                              >
-                                <Button
-                                  isIconOnly
-                                  variant="overlay"
-                                  size="xs"
-                                  label={
-                                    sample.heard === album.id
-                                      ? say('screens.askableDialog.stopTheSampleOfTitle', {
-                                          title: album.title,
-                                        })
-                                      : say('screens.askableDialog.playASampleOfTitle', {
-                                          title: album.title,
-                                        })
-                                  }
-                                  isActive={sample.heard === album.id}
-                                  isLoading={sample.finding === album.id}
-                                  onClick={() => {
-                                    void sample.toggle(album.id, title.title, album.title);
-                                  }}
-                                >
-                                  <Icon
-                                    of={sample.heard === album.id ? StopFilledIcon : PlayFilledIcon}
-                                    size={14}
-                                  />
-                                </Button>
-                              </span>
-                            </span>
+                            <MusicArtwork
+                              src={album.coverUrl}
+                              label={say('common.theCoverOfTitle', { title: album.title })}
+                              className="size-12 shrink-0"
+                            />
                             <span className="flex min-w-0 flex-1 flex-col">
                               <span className="truncate text-sm text-text">{album.title}</span>
                               <span className="text-xs text-text-muted">

@@ -20,6 +20,8 @@ import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
 import { requestTheAlbumOf } from '@ValenceMobile/music/requestTheAlbumOf';
+import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
+import { namedLinks } from '@ValenceMobile/music/namedLinks';
 import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
 import type { ATrackListMissingSong } from '@ValenceMobile/components/ATrackList/ATrackList.types';
 import { AMusicHead } from '@ValenceMobile/components/AMusicHead/AMusicHead';
@@ -61,6 +63,7 @@ import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
  *   their albums were found does.
  * @param onAlbum - Told to open an album.
  * @param onArtist - Told to open an artist.
+ * @param onAskAbout - Told to open the page for asking for something, where it may.
  * @param onBack - Told somebody is done with it.
  */
 const APlaylist = ({
@@ -68,12 +71,15 @@ const APlaylist = ({
   isRequestingMissing = false,
   onAlbum,
   onArtist,
+  onAskAbout,
   onBack,
 }: APlaylistProps) => {
   const colours = useTheColours();
   const cache = useQueryClient();
   const mayRequestMusic = useMayRequestMusic();
   const read = useQuery(musicQueries.playlist(playlistId));
+
+  useStopsPreviewsOnLeaving();
   const player = thePhonesMusicPlayer();
   const ownCover = read.data === undefined ? null : playlistArtworkUrl(read.data.playlist);
   const [isEditing, setIsEditing] = useState(false);
@@ -120,6 +126,8 @@ const APlaylist = ({
             title: song.title,
             artist: song.artist,
             coverUrl: song.coverUrl === null ? null : onThisServer(song.coverUrl),
+            previewUrl: song.previewUrl ?? null,
+            ...namedLinks(song, { onArtist, onAlbum, onAskAbout }),
             ...(mayRequestMusic
               ? {
                   onChoose: () => {

@@ -18,6 +18,7 @@ const NO_DISCOVERY: Discovery = {
   describeTitle: () => Promise.resolve(null),
   describeMusic: () => Promise.resolve(null),
   describeAppleAlbum: () => Promise.resolve(null),
+  describeDeezerAlbum: () => Promise.resolve(null),
   findOnMusicBrainz: () => Promise.resolve(null),
   findAppleOnMusicBrainz: () => Promise.resolve(null),
   lookup: {

@@ -16,6 +16,8 @@ const MIX_KINDS = [
   'throwback',
   'mood',
   'blend',
+  'bestOf',
+  'unplayed',
 ] as const;
 
 const MixKindSchema = z.enum(MIX_KINDS);
@@ -46,6 +48,8 @@ const MixSuggestedSongSchema = z.object({
   artist: z.string(),
   album: z.string().nullable(),
   coverUrl: z.string().nullable(),
+  previewUrl: z.string().nullable().optional(),
+  seconds: z.number().nonnegative().nullable().optional(),
   before: z.number().int().nonnegative(),
 });
 

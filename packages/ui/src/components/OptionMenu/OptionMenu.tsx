@@ -14,6 +14,7 @@ import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
 import { POPUP_MOTION, PRESS_MOTION } from '@ValenceUI/animations/motion';
 import { usePortalContainer } from '@ValenceUI/usePortalContainer';
 import { HoverHighlight } from '@ValenceUI/HoverHighlight';
+import { MenuPages } from '@ValenceUI/MenuPages';
 import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
 import type { MenuGroup, MenuOption, OptionMenuProps } from './OptionMenu.types';
 import { say } from '@ValenceI18n/say';
@@ -135,11 +136,14 @@ const OptionMenu = ({
     }
 
     hasMoved.current = false;
-    containerRef.current?.querySelector<HTMLElement>('[role^="menuitem"]')?.focus();
+    containerRef.current
+      ?.querySelector<HTMLElement>('[data-menu-page]:not([inert]) [role^="menuitem"]')
+      ?.focus();
   }, [openGroup, containerRef]);
 
   const moveTo = (group: string | null) => {
     hasMoved.current = true;
+    clear();
     setOpenGroup(group);
   };
 
@@ -352,7 +356,7 @@ const OptionMenu = ({
         >
           <div
             ref={containerRef}
-            className="relative flex flex-col overflow-y-auto"
+            className="relative flex flex-col overflow-y-auto overflow-x-hidden"
             onPointerMove={follow}
             onPointerLeave={clear}
             onFocusCapture={follow}
@@ -360,55 +364,63 @@ const OptionMenu = ({
           >
             {!drillsIn ? (
               groups.map((group) => drawGroup(group, true))
-            ) : opened === undefined ? (
-              <RadixMenu.Group className={cn(MENU.group, 'min-w-44')}>
-                {groups.map((group) => {
-                  const chosen = chosenIn(group);
+            ) : (
+              <MenuPages
+                page={opened === undefined ? 'groups' : `group:${opened.name}`}
+                direction={opened === undefined ? -1 : 1}
+                fitsWidth
+              >
+                {opened === undefined ? (
+                  <RadixMenu.Group className={cn(MENU.group, 'min-w-44')}>
+                    {groups.map((group) => {
+                      const chosen = chosenIn(group);
 
-                  return (
+                      return (
+                        <RadixMenu.Item
+                          key={group.name}
+                          data-highlight={`open:${group.name}`}
+                          onSelect={(event) => {
+                            event.preventDefault();
+                            moveTo(group.name);
+                          }}
+                          className={OPTION_ROW}
+                        >
+                          <span className={MENU.itemLabel}>{group.name}</span>
+                          {chosen === null ? null : <span className={MENU.detail}>{chosen}</span>}
+                          <Icon
+                            of={ChevronRightIcon}
+                            size={14}
+                            tone="muted"
+                            className="shrink-0 rtl:-scale-x-100"
+                          />
+                        </RadixMenu.Item>
+                      );
+                    })}
+                  </RadixMenu.Group>
+                ) : (
+                  <>
                     <RadixMenu.Item
-                      key={group.name}
-                      data-highlight={`open:${group.name}`}
+                      aria-label={[say('common.back'), opened.name].join(' ')}
+                      data-highlight="back"
                       onSelect={(event) => {
                         event.preventDefault();
-                        moveTo(group.name);
+                        moveTo(null);
                       }}
-                      className={OPTION_ROW}
+                      className={cn(OPTION_ROW, 'gap-2 font-medium')}
                     >
-                      <span className={MENU.itemLabel}>{group.name}</span>
-                      {chosen === null ? null : <span className={MENU.detail}>{chosen}</span>}
                       <Icon
-                        of={ChevronRightIcon}
+                        of={ChevronLeftIcon}
                         size={14}
                         tone="muted"
                         className="shrink-0 rtl:-scale-x-100"
                       />
+                      <span className={MENU.itemLabel}>{opened.name}</span>
                     </RadixMenu.Item>
-                  );
-                })}
-              </RadixMenu.Group>
-            ) : (
-              <>
-                <RadixMenu.Item
-                  aria-label={[say('common.back'), opened.name].join(' ')}
-                  data-highlight="back"
-                  onSelect={(event) => {
-                    event.preventDefault();
-                    moveTo(null);
-                  }}
-                  className={cn(OPTION_ROW, 'gap-2 font-medium')}
-                >
-                  <Icon
-                    of={ChevronLeftIcon}
-                    size={14}
-                    tone="muted"
-                    className="shrink-0 rtl:-scale-x-100"
-                  />
-                  <span className={MENU.itemLabel}>{opened.name}</span>
-                </RadixMenu.Item>
 
-                {drawGroup(opened, false)}
-              </>
+                    {drawGroup(opened, false)}
+                  </>
+                )}
+              </MenuPages>
             )}
 
             <HoverHighlight rect={rect} radius="nested" />

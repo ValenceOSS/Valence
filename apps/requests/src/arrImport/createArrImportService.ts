@@ -1,3 +1,4 @@
+import { musicProfileOf } from '@ValenceContracts/functions/musicProfileOf';
 import { saying } from '@ValenceI18n/saying';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import type {
@@ -183,10 +184,17 @@ const createArrImportService = ({
       }
 
       const profileIds = new Map<string, string>();
+      let music = musicProfileOf(await profiles.list());
 
       for (const { draft, existing, report } of done.profiles) {
-        if (existing === null) {
-          profileIds.set(report.key, (await profiles.add(draft)).id);
+        if (existing === null && draft.kind === 'music' && music !== null) {
+          profileIds.set(report.key, music.id);
+          applied.profiles.kept += 1;
+        } else if (existing === null) {
+          const added = await profiles.add(draft);
+
+          music = music ?? (added.kind === 'music' ? added : null);
+          profileIds.set(report.key, added.id);
           applied.profiles.added += 1;
         } else {
           profileIds.set(report.key, existing.id);

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { BackdropLook } from '@ValenceScreens/components/MusicBackdrop/MusicBackdrop.types';
 
 type MusicHeaderFace = {
   src: string | null;
@@ -10,7 +11,7 @@ type MusicHeaderProps = {
   title: string;
   artwork?: ReactNode;
   backdrop?: string | null;
-  isBackdropSharp?: boolean;
+  backdropLook?: BackdropLook;
   details?: ReactNode;
   actions?: ReactNode;
   faces?: readonly MusicHeaderFace[];

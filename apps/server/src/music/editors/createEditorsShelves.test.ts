@@ -246,4 +246,60 @@ describe('createEditorsShelves', () => {
     expect(onRead).toHaveBeenCalledWith(1, 1);
     expect(onProgress).toHaveBeenLastCalledWith(1, 1);
   });
+
+  it('keeps each lead artist while renewing, until a new one is found', async () => {
+    let tellLead: (lead: string | null) => void = () => undefined;
+    const readLeadArtist = vi
+      .fn<() => Promise<string | null>>()
+      .mockResolvedValueOnce('Mariah Carey')
+      .mockReturnValueOnce(
+        new Promise((resolve) => {
+          tellLead = resolve;
+        }),
+      )
+      .mockResolvedValueOnce(null);
+    const shelves = createEditorsShelves({
+      readApple: () => Promise.resolve([APPLE]),
+      readDeezer: () => Promise.resolve(null),
+      readCountry: () => Promise.resolve('GB'),
+      readLeadArtist,
+    });
+
+    await shelves.renew();
+
+    const renewing = shelves.renew();
+
+    await vi.waitFor(() => {
+      expect(readLeadArtist).toHaveBeenCalledTimes(2);
+    });
+    expect((await shelves.find('https://a.b/1'))?.leadArtist).toBe('Mariah Carey');
+
+    tellLead('Wham!');
+    await renewing;
+
+    expect((await shelves.find('https://a.b/1'))?.leadArtist).toBe('Wham!');
+
+    await shelves.renew();
+
+    expect((await shelves.find('https://a.b/1'))?.leadArtist).toBe('Wham!');
+  });
+
+  it('takes a lead artist worked out from songs already read for a playlist it shows', async () => {
+    const save = vi.fn(() => Promise.resolve());
+    const shelves = createEditorsShelves({
+      readApple: () => Promise.resolve([APPLE]),
+      readDeezer: () => Promise.resolve(null),
+      readCountry: () => Promise.resolve('GB'),
+      file: { load: () => Promise.resolve(null), save },
+    });
+
+    await shelves.read();
+    await shelves.learnLead('https://a.b/1', 'Mariah Carey');
+    await shelves.learnLead('https://a.b/unknown', 'Wham!');
+
+    expect((await shelves.find('https://a.b/1'))?.leadArtist).toBe('Mariah Carey');
+    expect(save).toHaveBeenLastCalledWith(
+      expect.objectContaining({ leads: { 'apple:1': 'Mariah Carey' } }),
+    );
+  });
 });

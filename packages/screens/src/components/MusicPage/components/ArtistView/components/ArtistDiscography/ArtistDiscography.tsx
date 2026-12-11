@@ -43,7 +43,8 @@ const READ_AHEAD_AFTER_MS = 250;
  * in the library marked so and opening as ever, the rest dimmed and opening the page for asking for
  * them — with a button to ask straight away, for somebody who may. A missing one the pointer or
  * focus rests on for a moment is read ahead, one at a time, so its page is usually there by the
- * time it is opened, without reading every one swept past or holding up the one opened. It can be narrowed to what is in
+ * time it is opened, without reading every one swept past or holding up the one opened: opening
+ * another, or leaving the page, stops the one being read ahead. It can be narrowed to what is in
  * the library or missing from it and to kinds of release, and starts at the albums, since an artist
  * with years of singles and live recordings would otherwise bury them.
  *
@@ -52,7 +53,7 @@ const READ_AHEAD_AFTER_MS = 250;
 const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
   const cache = useQueryClient();
   const resting = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const isReadingAhead = useRef(false);
+  const readingAhead = useRef<string | null>(null);
   const { open } = useMusicNavigation();
   const { go } = usePlace();
   const mayRequestMusic = useMayRequestMusic();
@@ -76,7 +77,17 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
     },
   ];
 
+  const letGoOfReadingAhead = (exceptId: string | null = null) => {
+    const reading = readingAhead.current;
+
+    if (reading !== null && reading !== exceptId) {
+      readingAhead.current = null;
+      void cache.cancelQueries({ queryKey: requestsQueries.askable('album', reading).queryKey });
+    }
+  };
+
   const ask = (release: DiscographyRelease) => {
+    letGoOfReadingAhead(release.id);
     go({ asking: `album:${release.id}` });
   };
 
@@ -92,18 +103,33 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
     resting.current = setTimeout(() => {
       resting.current = null;
 
-      if (isReadingAhead.current) {
+      if (readingAhead.current !== null) {
         return;
       }
 
-      isReadingAhead.current = true;
+      readingAhead.current = release.id;
       void cache.prefetchQuery(requestsQueries.askable('album', release.id)).finally(() => {
-        isReadingAhead.current = false;
+        if (readingAhead.current === release.id) {
+          readingAhead.current = null;
+        }
       });
     }, READ_AHEAD_AFTER_MS);
   };
 
-  useEffect(() => stopResting, []);
+  useEffect(
+    () => () => {
+      if (resting.current !== null) {
+        clearTimeout(resting.current);
+      }
+
+      if (readingAhead.current !== null) {
+        void cache.cancelQueries({
+          queryKey: requestsQueries.askable('album', readingAhead.current).queryKey,
+        });
+      }
+    },
+    [cache],
+  );
 
   return (
     <MusicShelf
@@ -160,6 +186,7 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
                   ask(release);
                 } else {
                   takeOffCover(`album:${albumId}`, cover);
+                  letGoOfReadingAhead();
                   open({ kind: 'album', id: albumId });
                 }
               }}

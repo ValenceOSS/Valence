@@ -15,6 +15,12 @@
   initial-value: #315ef1;
 }
 
+@property --preview-turn {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
 @property --color-surface {
   syntax: '<color>';
   inherits: true;

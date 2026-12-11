@@ -1,5 +1,7 @@
+import { MUSIC_PLAYED_FROM_KINDS } from '@ValenceContracts/schemas/MusicPlayedFrom';
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
+import { COVER_SHAPES } from '@ValenceContracts/schemas/CoverShape';
 import { AUDIOBOOK_MATCH_STATES } from '@ValenceContracts/schemas/AudiobookMatch';
 import { sql } from 'drizzle-orm';
 import {
@@ -229,6 +231,7 @@ const library = mysqlTable('library', {
     .notNull()
     .default('listed'),
   measuresLoudness: boolean('measuresLoudness').notNull().default(true),
+  coverShape: varchar('coverShape', { length: 8, enum: COVER_SHAPES }).notNull().default('square'),
 });
 
 const viewerProfile = mysqlTable(
@@ -1691,6 +1694,22 @@ const musicPlay = mysqlTable(
   ],
 );
 
+const musicPlayedFrom = mysqlTable(
+  'music_played_from',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    kind: varchar('kind', { length: 16, enum: MUSIC_PLAYED_FROM_KINDS }).notNull(),
+    refId: varchar('refId', { length: 200 }).notNull(),
+    playedAt: momentNow('playedAt').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.kind, table.refId] }),
+    index('music_played_from_recent_idx').on(table.profileId, table.playedAt),
+  ],
+);
+
 const playlist = mysqlTable(
   'playlist',
   {
@@ -1712,6 +1731,42 @@ const playlist = mysqlTable(
   ],
 );
 
+const playlistFolder = mysqlTable(
+  'playlist_folder',
+  {
+    id: identifier('id').primaryKey(),
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    parentId: identifier('parentId').references((): AnyMySqlColumn => playlistFolder.id, {
+      onDelete: 'cascade',
+    }),
+    name: mediumtext('name').notNull(),
+    createdAt: momentNow('createdAt').notNull(),
+    updatedAt: momentNow('updatedAt').notNull(),
+  },
+  (table) => [index('playlist_folder_owner_idx').on(table.profileId)],
+);
+
+const playlistFiling = mysqlTable(
+  'playlist_filing',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    playlistId: identifier('playlistId')
+      .notNull()
+      .references(() => playlist.id, { onDelete: 'cascade' }),
+    folderId: identifier('folderId')
+      .notNull()
+      .references(() => playlistFolder.id, { onDelete: 'cascade' }),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.playlistId] }),
+    index('playlist_filing_folder_idx').on(table.folderId),
+  ],
+);
+
 const playlistEntry = mysqlTable(
   'playlist_entry',
   {
@@ -1725,6 +1780,7 @@ const playlistEntry = mysqlTable(
     missingAlbum: mediumtext('missingAlbum'),
     missingReleaseId: identifier('missingReleaseId'),
     missingAlbumType: mediumtext('missingAlbumType'),
+    missingSeconds: int('missingSeconds'),
     position: double('position').notNull(),
     addedAt: momentNow('addedAt').notNull(),
   },
@@ -2763,6 +2819,9 @@ export {
   songLink,
   radioIcon,
   musicPlay,
+  musicPlayedFrom,
+  playlistFiling,
+  playlistFolder,
   playlist,
   playlistEntry,
   collection,

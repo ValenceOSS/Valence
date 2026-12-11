@@ -170,15 +170,19 @@ class ValenceMusicModule : Module() {
 
   /**
    * Plays a channel, handing it the lock screen and starting the service first so it carries on in
-   * the background.
+   * the background. A song's preview only plays: the lock screen and its buttons stay with the music
+   * or the book it interrupts for a moment.
    */
   private fun play(channel: String) {
     val context = context ?: return
     val speaker = speaker(channel) ?: return
 
-    owner = channel
-    takeTheLockScreen(context, speaker)
-    runCatching { context.startService(Intent(context, ValenceMusicService::class.java)) }
+    if (channel != "preview") {
+      owner = channel
+      takeTheLockScreen(context, speaker)
+      runCatching { context.startService(Intent(context, ValenceMusicService::class.java)) }
+    }
+
     speaker.player.play()
   }
 

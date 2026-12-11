@@ -1,3 +1,6 @@
+import { PodcastGenreSchema } from '@ValenceContracts/schemas/PodcastGenre';
+import type { PodcastGenre } from '@ValenceContracts/schemas/PodcastGenre';
+
 type MusicView =
   | { kind: 'home' }
   | { kind: 'album'; id: string }
@@ -7,7 +10,7 @@ type MusicView =
   | { kind: 'songs' }
   | { kind: 'audiobooks' }
   | { kind: 'radio' }
-  | { kind: 'podcasts' }
+  | { kind: 'podcasts'; chart?: PodcastGenre | 'top' }
   | { kind: 'podcast'; id: string }
   | { kind: 'chart'; chart: 'album' | 'artist' }
   | { kind: 'mix'; id: string; isRequestingMissing?: boolean }
@@ -16,6 +19,7 @@ type MusicView =
   | { kind: 'compilations' }
   | { kind: 'artists' }
   | { kind: 'playlists' }
+  | { kind: 'folder'; id: string }
   | { kind: 'search'; query: string }
   | { kind: 'lyrics' };
 
@@ -23,10 +27,13 @@ const HOME: MusicView = { kind: 'home' };
 
 const REQUESTING = ':request';
 
+const TOP = 'top';
+
 /**
  * Reads which part of the music section an address is showing.
  *
- * One value in the address carries it — "album:…", "artist:…", "mix:…", "editors:…", "search:…" — so every page of the
+ * One value in the address carries it — "album:…", "artist:…", "mix:…", "editors:…", "folder:…",
+ * "search:…", "podcasts:…" for the whole chart of podcasts or of one category — so every page of the
  * section can be linked to, bookmarked and gone back to, without the router needing a path for
  * each of them. A playlist's ends ":request" where its missing songs are being requested, which is
  * where the notice that their albums were found leads.
@@ -42,6 +49,11 @@ const readMusicView = (listen: string | null): MusicView => {
   const split = listen.indexOf(':');
   const kind = split === -1 ? listen : listen.slice(0, split);
   const rest = split === -1 ? '' : listen.slice(split + 1);
+  const genre = PodcastGenreSchema.safeParse(rest);
+
+  if (kind === 'podcasts' && (genre.success || rest === TOP)) {
+    return { kind, chart: genre.success ? genre.data : TOP };
+  }
 
   if (
     kind === 'liked' ||
@@ -76,6 +88,7 @@ const readMusicView = (listen: string | null): MusicView => {
       kind === 'playlist' ||
       kind === 'mix' ||
       kind === 'editors' ||
+      kind === 'folder' ||
       kind === 'podcast') &&
     rest !== ''
   ) {
@@ -94,6 +107,10 @@ const readMusicView = (listen: string | null): MusicView => {
 const writeMusicView = (view: MusicView): string | null => {
   if (view.kind === 'home') {
     return null;
+  }
+
+  if (view.kind === 'podcasts' && view.chart !== undefined) {
+    return `podcasts:${view.chart}`;
   }
 
   if (

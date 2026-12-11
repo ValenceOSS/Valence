@@ -29,6 +29,18 @@ describe('MissingSongRow', () => {
     expect(screen.getByText('2')).toBeInTheDocument();
   });
 
+  it('opens its artist and its album when their names are pressed, where they may be', async () => {
+    const onArtist = vi.fn();
+    const onAlbum = vi.fn();
+
+    draw({ onArtist, onAlbum });
+    await userEvent.click(screen.getByRole('button', { name: 'Mara Quill' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Coastal' }));
+
+    expect(onArtist).toHaveBeenCalledOnce();
+    expect(onAlbum).toHaveBeenCalledOnce();
+  });
+
   it('finds its album to request when pressed, where somebody may', async () => {
     const onChoose = vi.fn();
 

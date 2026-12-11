@@ -9,6 +9,8 @@ import { liquidSpring, stillTransition } from '@ValenceUI/animations/reveal';
 import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
 import type { MusicArtworkProps } from './MusicArtwork.types';
 
+const CORNERS = { square: 'rounded-xl', round: 'rounded-full', row: 'rounded-sm' } as const;
+
 /**
  * An album's cover or an artist's picture, square or round, with a spinner while it is on its way
  * and a quiet note standing in wherever there is none — so a grid of albums never has a hole in it,
@@ -23,7 +25,8 @@ import type { MusicArtworkProps } from './MusicArtwork.types';
  * @param src - Where the picture is, or nothing where there is none. One the server finds on another
  *   site is drawn once the server has it, so the page never waits on it.
  * @param label - What it is a picture of, for anybody not looking at it.
- * @param shape - Square for an album, round for a person.
+ * @param shape - Square for an album, round for a person, or a song's small cover in a list of
+ *   songs, its corners only just softened.
  * @param isLifted - Whether it stands off the page on a shadow, as a cover shown large does.
  * @param travelsAs - The name the picture travels between places as, where it should.
  * @param origin - The other server it comes from, marked in a corner, where it does.
@@ -57,7 +60,7 @@ const MusicArtwork = ({
           })}
       className={cn(
         'relative flex aspect-square shrink-0 items-center justify-center overflow-hidden bg-hover text-text-muted',
-        shape === 'round' ? 'rounded-full' : 'rounded-xl',
+        CORNERS[shape],
         isLifted && 'shadow-[var(--shadow-artwork)]',
         className,
       )}

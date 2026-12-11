@@ -14,7 +14,7 @@ describe('readLookedUpPicture', () => {
     await expect(readLookedUpPicture('/a')).resolves.toBe('looking');
     expect(fetchMock).toHaveBeenCalledWith(
       '/a',
-      expect.objectContaining({ headers: { prefer: 'respond-async' } }),
+      expect.objectContaining({ method: 'GET', headers: { prefer: 'respond-async' } }),
     );
 
     fetchMock.mockResolvedValueOnce(new Response(new Uint8Array([1]), { status: 200 }));
@@ -48,7 +48,7 @@ describe('readLookedUpPicture', () => {
     await expect(readLookedUpPicture('/a')).resolves.toBe('looking');
   });
 
-  it('signs the asking where told, and asks only whether a picture is ready for an app that loads it', async () => {
+  it('signs the asking where told, and asks only whether a picture is ready, carrying none back, for an app that loads it', async () => {
     const fetchMock = vi.fn(() => Promise.resolve(new Response(null, { status: 204 })));
 
     vi.stubGlobal('fetch', fetchMock);
@@ -62,6 +62,7 @@ describe('readLookedUpPicture', () => {
     expect(fetchMock).toHaveBeenCalledWith(
       'https://valence.test/a',
       expect.objectContaining({
+        method: 'HEAD',
         headers: { authorization: 'Bearer t', prefer: 'respond-async, return=minimal' },
       }),
     );

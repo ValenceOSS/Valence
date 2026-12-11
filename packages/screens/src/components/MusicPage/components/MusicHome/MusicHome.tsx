@@ -1,4 +1,6 @@
 import { mixShelvesOf } from '@ValenceClient/music/mixShelvesOf';
+import { RecentlyPlayedShelf } from '@ValenceScreens/components/RecentlyPlayedShelf/RecentlyPlayedShelf';
+import { recentlyPlayedEntryOf } from '@ValenceScreens/music/recentlyPlayedEntryOf';
 import { useFreshMixes } from '@ValenceClient/music/useFreshMixes';
 import { useQuery } from '@tanstack/react-query';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
@@ -27,15 +29,13 @@ import { NothingHere } from '@ValenceUI/NothingHere';
 import { Skeleton } from '@ValenceUI/Skeleton';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { AlbumShelf } from '@ValenceScreens/components/AlbumShelf/AlbumShelf';
 import { MixShelf } from '@ValenceScreens/components/MixShelf/MixShelf';
+import { SeeAllButton } from '@ValenceScreens/components/SeeAllButton/SeeAllButton';
 import { PlaylistShelf } from '@ValenceScreens/components/PlaylistShelf/PlaylistShelf';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { MusicFeature } from './components/MusicFeature/MusicFeature';
 import { heroSlidesOf } from './heroSlidesOf';
-import type { MusicView } from '@ValenceClient/music/musicView';
 import { say } from '@ValenceI18n/say';
 
 const RECENT = 18;
@@ -65,10 +65,10 @@ const EYEBROWS: Record<MusicHero, () => string> = {
  * it holds, and whether it comes from the library or reaches beyond it.
  */
 const MusicHome = () => {
-  const { open } = useMusicNavigation();
   const { go } = usePlace();
   const albums = useQuery(musicQueries.albums('recent'));
   const played = useQuery(musicQueries.albums('played'));
+  const recentlyPlayed = useQuery(musicQueries.recentlyPlayed());
   const watching = useQuery(profileQueries.watching());
   const playlists = useQuery(musicQueries.playlists());
   const mixes = useQuery(musicQueries.mixes());
@@ -127,21 +127,6 @@ const MusicHome = () => {
     enabled: heroAlbumId !== null,
   });
 
-  const seeAll = (view: MusicView, what: string) => (
-    <Button
-      variant="subtle"
-      size="none"
-      label={say('screens.musicPage.musicHome.seeAllWhat', { what })}
-      hasTooltip={false}
-      className="text-sm"
-      onClick={() => {
-        open(view);
-      }}
-    >
-      {say('common.seeAll')}
-    </Button>
-  );
-
   if (albums.isPending) {
     return (
       <div className={`flex flex-col gap-6 py-8 sm:flex-row sm:items-end ${MUSIC_LANES.page}`}>
@@ -177,6 +162,21 @@ const MusicHome = () => {
             isLiked: true,
           },
         ]),
+    ...(recentlyPlayed.data ?? []).flatMap((item) => {
+      const entry = recentlyPlayedEntryOf(item);
+
+      return entry.isLiked
+        ? []
+        : [
+            {
+              key: entry.key,
+              label: entry.name,
+              kind: entry.kindName,
+              to: entry.view,
+              artworkUrl: entry.artworkUrl,
+            },
+          ];
+    }),
     ...mine.slice(0, QUICK_PLAYLISTS).map((playlist) => ({
       key: `playlist:${playlist.id}`,
       label: playlist.name,
@@ -187,17 +187,15 @@ const MusicHome = () => {
           ? null
           : albumArtworkUrl(playlist.artworkAlbumIds[0])),
     })),
-    ...[
-      ...new Map(
-        [...(played.data ?? []), ...recent].map((album) => [album.id, album] as const),
-      ).values(),
-    ].map((album) => ({
+    ...recent.map((album) => ({
       key: `album:${album.id}`,
       label: album.title,
       to: { kind: 'album', id: album.id } as const,
       artworkUrl: album.hasArtwork ? albumArtworkUrl(album.id) : null,
     })),
-  ].slice(0, QUICK_PICKS);
+  ]
+    .filter((one, at, every) => every.findIndex((other) => other.key === one.key) === at)
+    .slice(0, QUICK_PICKS);
 
   const ask = (asking: string) => {
     go({ asking });
@@ -246,9 +244,9 @@ const MusicHome = () => {
       <MixShelf heading={say('screens.musicPage.musicHome.yourTopMixes')} mixes={shelved.top} />
     ),
     recents: (
-      <AlbumShelf
+      <RecentlyPlayedShelf
         heading={say('screens.musicPage.musicHome.recents')}
-        albums={(played.data ?? []).slice(0, RECENT)}
+        items={(recentlyPlayed.data ?? []).slice(0, RECENT)}
       />
     ),
     stations: (
@@ -261,7 +259,7 @@ const MusicHome = () => {
       <StationShelf
         heading={say('screens.radio.yourFavourites')}
         stations={myRadio.data?.favourites ?? []}
-        action={seeAll({ kind: 'radio' }, say('screens.mixArtwork.station'))}
+        action={<SeeAllButton what={say('screens.mixArtwork.station')} view={{ kind: 'radio' }} />}
       />
     ),
     recentStations: (
@@ -274,7 +272,7 @@ const MusicHome = () => {
       <StationShelf
         heading={say('screens.radio.popularStations')}
         stations={popularStations.data ?? []}
-        action={seeAll({ kind: 'radio' }, say('screens.mixArtwork.station'))}
+        action={<SeeAllButton what={say('screens.mixArtwork.station')} view={{ kind: 'radio' }} />}
       />
     ),
     editorsPlaylists: <EditorsShelves />,
@@ -282,7 +280,7 @@ const MusicHome = () => {
       <PlaylistShelf
         heading={say('common.yourPlaylists')}
         playlists={mine}
-        action={seeAll({ kind: 'playlists' }, 'playlists')}
+        action={<SeeAllButton what={say('common.playlists')} view={{ kind: 'playlists' }} />}
       />
     ),
   };

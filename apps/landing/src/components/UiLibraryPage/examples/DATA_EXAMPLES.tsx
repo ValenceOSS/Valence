@@ -1,3 +1,4 @@
+import { SpacedTime } from '@ValenceUI/SpacedTime';
 import { SelectionBar } from '@ValenceUI/SelectionBar';
 import { Button } from '@ValenceUI/Button';
 import { BarList } from '@ValenceUI/BarList';
@@ -40,6 +41,16 @@ const faceOf = (initial: string) => (
 const START_MS = Date.UTC(2026, 8, 30);
 
 const DATA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
+  SpacedTime: [
+    {
+      title: 'A long total, its colons set apart',
+      render: () => (
+        <span className="text-2xl font-semibold text-text">
+          <SpacedTime time="3:54:52" />
+        </span>
+      ),
+    },
+  ],
   SpanPicker: [
     {
       title: 'A stretch of a week',

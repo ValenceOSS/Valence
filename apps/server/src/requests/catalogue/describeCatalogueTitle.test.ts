@@ -49,9 +49,21 @@ const sources = () => {
     describeAppleAlbum: vi.fn<DescriptionSources['describeAppleAlbum']>(() =>
       Promise.resolve({
         notes: 'A rock opera about isolation.',
-        genre: 'Rock',
+      }),
+    ),
+    describeDeezerAlbum: vi.fn<DescriptionSources['describeDeezerAlbum']>(() =>
+      Promise.resolve({
+        genres: ['Rock'],
         label: 'Columbia Records',
-        tracks: [{ disc: 1, number: 1, title: 'In the Flesh?', seconds: 199 }],
+        tracks: [
+          {
+            disc: 1,
+            number: 1,
+            title: 'In the Flesh?',
+            seconds: 199,
+            previewUrl: '/api/music/catalogue/deezer-previews/1',
+          },
+        ],
       }),
     ),
     findAppleOnMusicBrainz: vi.fn(() => Promise.resolve(null)),
@@ -141,7 +153,7 @@ describe('describeCatalogueTitle', () => {
     expect(asked.describeMusic).toHaveBeenCalledWith(PINK_FLOYD, 'artist');
   });
 
-  it('fills an album in with what Apple Music says of it: its notes, genre, label and songs', async () => {
+  it('fills an album in with its songs, genre and label from Deezer, and its notes from Apple Music', async () => {
     const asked = sources();
 
     expect(await describeCatalogueTitle(asked, 'album', ALBUM.id)).toMatchObject({
@@ -149,7 +161,21 @@ describe('describeCatalogueTitle', () => {
       overview: 'A rock opera about isolation.',
       genres: ['Rock'],
       label: 'Columbia Records',
-      tracks: [{ disc: 1, number: 1, title: 'In the Flesh?', seconds: 199 }],
+      tracks: [
+        {
+          disc: 1,
+          number: 1,
+          title: 'In the Flesh?',
+          seconds: 199,
+          previewUrl: '/api/music/catalogue/deezer-previews/1',
+        },
+      ],
+      isStillReading: false,
+    });
+    expect(asked.describeDeezerAlbum).toHaveBeenCalledWith({
+      title: 'Pink Floyd',
+      artistName: 'Pink Floyd',
+      releaseGroupId: ALBUM.id,
     });
     expect(asked.describeAppleAlbum).toHaveBeenCalledWith({
       title: 'Pink Floyd',
@@ -159,10 +185,30 @@ describe('describeCatalogueTitle', () => {
     });
   });
 
-  it('keeps what MusicBrainz says of an album that Apple Music does not have', async () => {
+  it('answers without Deezer’s or Apple’s details while they are still being read, and says so', async () => {
+    const asked = sources();
+
+    asked.describeDeezerAlbum.mockResolvedValue(undefined);
+
+    expect(await describeCatalogueTitle(asked, 'album', ALBUM.id)).toMatchObject({
+      overview: 'A rock opera about isolation.',
+      isStillReading: true,
+    });
+
+    asked.describeDeezerAlbum.mockResolvedValue(null);
+    asked.describeAppleAlbum.mockResolvedValue(undefined);
+
+    expect(await describeCatalogueTitle(asked, 'album', ALBUM.id)).toMatchObject({
+      overview: 'UK rock band',
+      isStillReading: true,
+    });
+  });
+
+  it('keeps what MusicBrainz says of an album neither Deezer nor Apple Music has', async () => {
     const asked = sources();
 
     asked.describeAppleAlbum.mockResolvedValue(null);
+    asked.describeDeezerAlbum.mockResolvedValue(null);
 
     expect(await describeCatalogueTitle(asked, 'album', ALBUM.id)).toMatchObject({
       overview: 'UK rock band',
@@ -170,6 +216,37 @@ describe('describeCatalogueTitle', () => {
       label: null,
       tracks: [],
     });
+  });
+
+  it('plays a preview found by name of each song on an album Deezer does not have', async () => {
+    const asked = sources();
+
+    asked.describeAppleAlbum.mockResolvedValue(null);
+    asked.describeDeezerAlbum.mockResolvedValue(null);
+    asked.describeMusic.mockResolvedValue({
+      title: 'The Wall',
+      year: 1979,
+      aliases: [],
+      overview: null,
+      posterUrl: null,
+      runtimeMinutes: null,
+      releaseDates: { theatrical: null, digital: null, physical: null },
+      episodes: [],
+      isEnded: true,
+      artist: 'Pink Floyd',
+      albums: [{ ...ALBUM, tracks: [{ title: 'Hey You', seconds: 280 }] }],
+    });
+
+    expect((await describeCatalogueTitle(asked, 'album', ALBUM.id))?.tracks).toEqual([
+      {
+        disc: 1,
+        number: 1,
+        title: 'Hey You',
+        seconds: 280,
+        previewUrl:
+          '/api/music/catalogue/named-previews?title=Hey+You&artist=Pink+Floyd&album=The+Wall',
+      },
+    ]);
   });
 
   it('adds what else MusicBrainz knows of an album: when it came out, its label and genres', async () => {
@@ -184,7 +261,7 @@ describe('describeCatalogueTitle', () => {
     };
     const asked = { ...sources(), readAlbumFacts: vi.fn(() => Promise.resolve(facts)) };
 
-    asked.describeAppleAlbum.mockResolvedValue(null);
+    asked.describeDeezerAlbum.mockResolvedValue(null);
 
     expect(await describeCatalogueTitle(asked, 'album', ALBUM.id)).toMatchObject({
       genres: ['alternative rock'],
@@ -220,7 +297,7 @@ describe('describeCatalogueTitle', () => {
     ).not.toBeNull();
   });
 
-  it('takes the label from MusicBrainz ahead of Apple Music', async () => {
+  it('takes the label from MusicBrainz ahead of Deezer', async () => {
     const asked = {
       ...sources(),
       readAlbumFacts: vi.fn(() =>

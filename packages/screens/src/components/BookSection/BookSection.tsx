@@ -58,7 +58,7 @@ const BookSection = ({ keeps, lanes, discover }: BookSectionProps) => {
         className="flex flex-col gap-5"
       >
         {keeps === 'heard' ? (
-          <div className={lanes === undefined ? undefined : '-mx-[var(--music-lane)]'}>
+          <div className={cn('empty:hidden', lanes === undefined ? '' : '-mx-[var(--music-lane)]')}>
             <ContinueListening onOpen={open} />
           </div>
         ) : (

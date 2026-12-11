@@ -7,10 +7,14 @@ type TrackListMissingSong = {
   artist: string;
   album: string | null;
   coverUrl: string | null;
+  seconds?: number | null;
+  previewUrl?: string | null;
   onChoose?: (() => void) | undefined;
   onRemove?: (() => void) | undefined;
   onFind?: (() => void) | undefined;
   onBlock?: (() => void) | undefined;
+  onArtist?: (() => void) | undefined;
+  onAlbum?: (() => void) | undefined;
 };
 
 type TrackListProps = {

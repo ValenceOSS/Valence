@@ -302,6 +302,8 @@
       "@ValenceUI/AnimatedHeight": [
         "./packages/ui/src/components/AnimatedHeight/AnimatedHeight.tsx"
       ],
+      "@ValenceUI/MenuPages": ["./packages/ui/src/components/MenuPages/MenuPages.tsx"],
+      "@ValenceUI/SpacedTime": ["./packages/ui/src/components/SpacedTime/SpacedTime.tsx"],
       "@ValenceUI/AnimatedHeight.types": [
         "./packages/ui/src/components/AnimatedHeight/AnimatedHeight.types.ts"
       ],

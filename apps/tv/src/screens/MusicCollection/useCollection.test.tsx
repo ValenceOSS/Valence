@@ -157,7 +157,7 @@ describe('useCollection', () => {
     expect(collection?.facts).toBe('25 songs, 1 hr 15 min');
   });
 
-  it('reads an artist as their most liked songs, ending with their albums and those they appear on', async () => {
+  it('reads an artist as Apple Music’s most played songs of theirs mixed with their most liked, ending with their albums and those they appear on', async () => {
     const popular = [aTrack(4), aTrack(5)];
     const own = anAlbum();
     const guest = anAlbum({ id: '00000000-0000-4000-8000-00000000a1b2', title: 'Guest Spot' });
@@ -168,6 +168,18 @@ describe('useCollection', () => {
         appearsOn: [guest],
         popular,
       });
+      cache.setQueryData(musicQueries.topSongs('Sleep Token').queryKey, {
+        songs: [
+          {
+            title: 'Caramel',
+            album: null,
+            seconds: null,
+            previewUrl: null,
+            coverUrl: null,
+            track: null,
+          },
+        ],
+      });
     });
 
     expect(collection?.item).toEqual(
@@ -175,7 +187,8 @@ describe('useCollection', () => {
     );
     expect(collection?.by).toBeNull();
     expect(collection?.facts).toBe('4 albums · 52 songs');
-    expect(collection?.tracks).toBe(popular);
+    expect(collection?.tracks).toEqual(popular);
+    expect(collection?.missing.map((one) => [one.before, one.title])).toEqual([[0, 'Caramel']]);
     expect(collection?.albums.map((album) => album.title)).toEqual([
       'Even In Arcadia',
       'Guest Spot',
@@ -229,11 +242,59 @@ describe('useCollection', () => {
       by: null,
       facts: '2 songs, 7 min',
       tracks: liked,
+      missing: [],
       albums: [],
       source: { kind: 'liked', id: null, name: 'Liked Songs' },
       isOrdered: false,
       showsAlbum: true,
     });
+  });
+
+  it('keeps the songs a playlist or a mix holds that the library lacks, each in its place', async () => {
+    const preview = '/api/music/catalogue/named-previews?title=Glue&artist=Bicep';
+    const playlist = await read({ kind: 'playlist', id: PLAYLIST_ID }, (cache) => {
+      cache.setQueryData(musicQueries.playlist(PLAYLIST_ID).queryKey, {
+        playlist: aPlaylist(),
+        entries: [
+          anEntry(1, aTrack(1)),
+          {
+            ...anEntry(2, null, true),
+            missing: {
+              title: 'Glue',
+              artist: 'Bicep',
+              album: null,
+              releaseId: null,
+              coverUrl: null,
+              previewUrl: preview,
+              seconds: 268,
+            },
+          },
+          anEntry(3, aTrack(3)),
+        ],
+      });
+    });
+    const mix = await read({ kind: 'mix', id: 'daily-1' }, (cache) => {
+      cache.setQueryData(musicQueries.mix('daily-1').queryKey, {
+        id: 'daily-1',
+        kind: 'daily',
+        suggested: [{ title: 'Vale', artist: 'Bicep', album: null, coverUrl: null, before: 0 }],
+        title: 'Daily Mix 1',
+        detail: '',
+        trackCount: 2,
+        coverAlbumIds: [],
+        coverUrls: [],
+        faces: [],
+        tracks: [aTrack(1)],
+      });
+    });
+
+    expect(playlist?.tracks).toEqual([aTrack(1), aTrack(3)]);
+    expect(playlist?.missing).toEqual([
+      { before: 1, title: 'Glue', artist: 'Bicep', seconds: 268, previewUrl: preview },
+    ]);
+    expect(mix?.missing).toEqual([
+      { before: 0, title: 'Vale', artist: 'Bicep', seconds: null, previewUrl: null },
+    ]);
   });
 
   it('reads a mix Valence made as its songs, saying what it is made of, played as a list of songs', async () => {
@@ -261,7 +322,7 @@ describe('useCollection', () => {
       facts: 'Sleep Token and more · 2 songs, 8 min',
       tracks,
       albums: [],
-      source: { kind: 'tracks', id: 'daily-1', name: 'Daily Mix 1' },
+      source: { kind: 'tracks', id: 'daily-1', name: 'Daily Mix 1', isMix: true },
       isOrdered: false,
       showsAlbum: true,
     });

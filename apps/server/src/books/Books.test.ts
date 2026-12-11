@@ -97,6 +97,7 @@ const build = (options: { refusesEveryAccount?: boolean } = {}) => {
           requestPath: null,
           keepsShowsTogether: true,
           higherProfileAsks: 'ask',
+          coverShape: 'square',
         },
       ],
       media: [],

@@ -1,5 +1,7 @@
+import { MUSIC_PLAYED_FROM_KINDS } from '@ValenceContracts/schemas/MusicPlayedFrom';
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
+import { COVER_SHAPES } from '@ValenceContracts/schemas/CoverShape';
 import { AUDIOBOOK_MATCH_STATES } from '@ValenceContracts/schemas/AudiobookMatch';
 import { sql } from 'drizzle-orm';
 import {
@@ -221,6 +223,7 @@ const library = pgTable('library', {
   looksUpArtwork: boolean('looksUpArtwork').notNull().default(true),
   splitsArtistsOn: text('splitsArtistsOn', { enum: ARTIST_SEPARATORS }).notNull().default('listed'),
   measuresLoudness: boolean('measuresLoudness').notNull().default(true),
+  coverShape: text('coverShape', { enum: COVER_SHAPES }).notNull().default('square'),
 });
 
 const viewerProfile = pgTable(
@@ -1700,6 +1703,22 @@ const musicPlay = pgTable(
   ],
 );
 
+const musicPlayedFrom = pgTable(
+  'music_played_from',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    kind: text('kind', { enum: MUSIC_PLAYED_FROM_KINDS }).notNull(),
+    refId: text('refId').notNull(),
+    playedAt: timestamp('playedAt').notNull().defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.kind, table.refId] }),
+    index('music_played_from_recent_idx').on(table.profileId, table.playedAt),
+  ],
+);
+
 const playlist = pgTable(
   'playlist',
   {
@@ -1721,6 +1740,42 @@ const playlist = pgTable(
   ],
 );
 
+const playlistFolder = pgTable(
+  'playlist_folder',
+  {
+    id: text('id').primaryKey(),
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    parentId: text('parentId').references((): AnyPgColumn => playlistFolder.id, {
+      onDelete: 'cascade',
+    }),
+    name: text('name').notNull(),
+    createdAt: timestamp('createdAt').notNull().defaultNow(),
+    updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  },
+  (table) => [index('playlist_folder_owner_idx').on(table.profileId)],
+);
+
+const playlistFiling = pgTable(
+  'playlist_filing',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    playlistId: text('playlistId')
+      .notNull()
+      .references(() => playlist.id, { onDelete: 'cascade' }),
+    folderId: text('folderId')
+      .notNull()
+      .references(() => playlistFolder.id, { onDelete: 'cascade' }),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.playlistId] }),
+    index('playlist_filing_folder_idx').on(table.folderId),
+  ],
+);
+
 const playlistEntry = pgTable(
   'playlist_entry',
   {
@@ -1734,6 +1789,7 @@ const playlistEntry = pgTable(
     missingAlbum: text('missingAlbum'),
     missingReleaseId: text('missingReleaseId'),
     missingAlbumType: text('missingAlbumType'),
+    missingSeconds: integer('missingSeconds'),
     position: doublePrecision('position').notNull(),
     addedAt: timestamp('addedAt').notNull().defaultNow(),
   },
@@ -2763,6 +2819,9 @@ export {
   songLink,
   radioIcon,
   musicPlay,
+  musicPlayedFrom,
+  playlistFiling,
+  playlistFolder,
   playlist,
   playlistEntry,
   collection,

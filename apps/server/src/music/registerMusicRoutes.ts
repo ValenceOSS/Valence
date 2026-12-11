@@ -1,7 +1,15 @@
+import { mixKindsAsked } from '@ValenceServer/music/mixes/mixKindsAsked';
+import { mixAsShown } from '@ValenceServer/music/mixes/mixAsShown';
+import { mixSummaryOf } from '@ValenceServer/music/mixes/mixSummaryOf';
+import type { MusicPlayedFromKind } from '@ValenceContracts/schemas/MusicPlayedFrom';
+import type { MusicRecentlyPlayedItem } from '@ValenceContracts/schemas/MusicRecentlyPlayed';
 import { ReleaseTypeSchema } from '@ValenceContracts/schemas/MediaRequest';
 import { prefersOnlyWhetherReady } from '@ValenceServer/music/prefersOnlyWhetherReady';
+import { isDeezerPreview } from '@ValenceServer/music/web/deezer/isDeezerPreview';
+import { createPublicOnlyFetch } from '@ValenceServer/live/createPublicOnlyFetch';
 import { prefersAnAnswerNow } from '@ValenceServer/music/prefersAnAnswerNow';
 import { registerPlaylistImportRoutes } from '@ValenceServer/music/registerPlaylistImportRoutes';
+import { registerPlaylistFolderRoutes } from '@ValenceServer/music/registerPlaylistFolderRoutes';
 import { frameFromQuery } from '@ValenceServer/pictures/frameFromQuery';
 import { tooBigToRead } from '@ValenceServer/api/tooBigToRead';
 import { bodyOf } from '@ValenceI18n/bodyOf';
@@ -28,6 +36,7 @@ import {
   listGenresRoute,
   listEditorsShelvesRoute,
   listMixesRoute,
+  listRecentlyPlayedRoute,
   listPicksRoute,
   listPlaylistsRoute,
   listTracksRoute,
@@ -51,6 +60,7 @@ import {
 import { renditionFor } from './renditionFor';
 import { deviceOwnerOf } from '@ValenceServer/devices/deviceOwnerOf';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { namedPreviewUrl } from '@ValenceServer/music/web/namedPreviewUrl';
 import type { Permission } from '@ValenceContracts/schemas/Permission';
 import type { MusicServices } from './MusicServices';
 import { refuse } from '@ValenceI18n/refuse';
@@ -68,7 +78,12 @@ type MusicRouteOptions = {
   music: MusicServices;
   requires: (headers: Headers, permission: Permission) => Promise<boolean>;
   peerOf?: (headers: Headers) => string | undefined;
+  reachPreview?: typeof fetch;
 };
+
+const PREVIEW_HEADERS_PASSED_ON = ['content-length', 'content-range', 'accept-ranges'] as const;
+
+const PREVIEW_KEPT_FOR = 'private, max-age=86400';
 
 const ONLY_WHETHER_READY = { 'cache-control': 'no-store', vary: 'prefer' };
 
@@ -96,6 +111,9 @@ const COVERS_READ_AHEAD_AGAIN_AFTER_MS = 10 * 60 * 1000;
 
 const LOOKED_UP_HELD = 50_000;
 
+const RECENTLY_PLAYED_READ = 60;
+
+const RECENTLY_PLAYED_SHOWN = 30;
 /**
  * The profile a viewer is acting as, where they are signed in and acting as one.
  *
@@ -114,12 +132,19 @@ const profileOf = (viewer: Viewer | null): string | null =>
  * from somebody is left out here the same as everywhere else.
  *
  * @param app - The application to add the routes to.
- * @param options - How to tell who is asking, the services music is read through, and which linked
- *   server a request came in from, where it did.
+ * @param options - How to tell who is asking, the services music is read through, which linked
+ *   server a request came in from, where it did, and — for a test — how an Apple Music preview is
+ *   fetched.
  */
 const registerMusicRoutes = (
   app: OpenAPIHono,
-  { viewerOf, music, requires, peerOf }: MusicRouteOptions,
+  {
+    viewerOf,
+    music,
+    requires,
+    peerOf,
+    reachPreview = createPublicOnlyFetch(fetch),
+  }: MusicRouteOptions,
 ): void => {
   const mayLookUp = createRateLimiter({ most: LOOKUPS_AT_MOST, withinMs: LOOKUPS_WITHIN_MS });
   const lookedUp = createExpiringCache<true>(LOOKUPS_WITHIN_MS * LOOKED_UP_REMEMBERED_FOR, {
@@ -153,6 +178,54 @@ const registerMusicRoutes = (
 
     return true;
   };
+  /**
+   * Passes one of Deezer's song previews on through this server, a range at a time where one is
+   * asked for, labelled as the audio it is.
+   *
+   * @param from - A fresh link to the preview at Deezer, or nothing where there is none.
+   * @param request - The request asking for it.
+   * @returns The preview, or why it could not be had.
+   */
+  const passPreviewOn = async (from: string | null, request: Request): Promise<Response> => {
+    if (from === null || !isDeezerPreview(from)) {
+      return Response.json(refuse('error.music.thatPreviewCannotBePlayed'), { status: 404 });
+    }
+
+    const range = request.headers.get('range');
+    const answer = await reachPreview(from, {
+      headers: range === null ? {} : { range },
+      signal: request.signal,
+    }).catch(() => null);
+
+    if (answer === null || answer.body === null || (!answer.ok && answer.status !== 206)) {
+      return Response.json(refuse('error.music.thatPreviewCannotBePlayed'), { status: 502 });
+    }
+
+    const headers = new Headers({
+      'content-type': answer.headers.get('content-type') ?? 'audio/mpeg',
+      'cache-control': PREVIEW_KEPT_FOR,
+    });
+
+    for (const name of PREVIEW_HEADERS_PASSED_ON) {
+      const value = answer.headers.get(name);
+
+      if (value !== null) {
+        headers.set(name, value);
+      }
+    }
+
+    return new Response(answer.body, { status: answer.status, headers });
+  };
+  /**
+   * The length of a song the library does not have, where its preview has been looked for already,
+   * for a list that did not say how long it is.
+   *
+   * @param song - The song, as its list names it.
+   * @returns Its length in seconds, or nothing where it is not known yet.
+   */
+  const lengthKnownOf = (song: { title: string; artist: string; album: string | null }) =>
+    music.previews?.lengthOf(song) ?? null;
+
   const callerOf = (viewer: Viewer, headers: Headers): string =>
     viewer.kind === 'account'
       ? viewer.accountId
@@ -189,11 +262,12 @@ const registerMusicRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    const { favourites, limit, offset } = context.req.valid('query');
+    const { order, favourites, limit, offset } = context.req.valid('query');
 
     return context.json(
       {
         artists: await music.library.listArtists(viewer, {
+          ...(order === undefined ? {} : { order }),
           ...(favourites === undefined ? {} : { onlyFavourites: favourites }),
           ...(limit === undefined ? {} : { limit }),
           ...(offset === undefined ? {} : { offset }),
@@ -426,20 +500,78 @@ const registerMusicRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    const mixes = (await music.mixes?.list(viewer)) ?? [];
-
-    return context.json(
-      {
-        mixes: mixes.map(({ trackIds, suggested = [], coverUrls = [], faces, ...mix }) => ({
-          ...mix,
-          faces: faces.map((face) => ({ ...face, pictureUrl: face.pictureUrl ?? null })),
-          coverUrls,
-          trackCount: trackIds.length + suggested.length,
-          ownedCount: trackIds.length,
-        })),
-      },
-      200,
+    const shown = mixKindsAsked(context.req.valid('query').kinds);
+    const mixes = ((await music.mixes?.list(viewer)) ?? []).flatMap(
+      (mix) => mixAsShown(mix, shown) ?? [],
     );
+
+    return context.json({ mixes: mixes.map(mixSummaryOf) }, 200);
+  });
+
+  app.openapi(listRecentlyPlayedRoute, async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+    const profileId = profileOf(viewer);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const places =
+      profileId === null || music.playedFrom === undefined
+        ? []
+        : await music.playedFrom.list(profileId, RECENTLY_PLAYED_READ);
+    const idsOf = (kind: MusicPlayedFromKind) =>
+      places.flatMap((place) => (place.kind === kind && place.id !== null ? [place.id] : []));
+    const shown = mixKindsAsked(context.req.valid('query').kinds);
+    const [albums, artists, playlists, mixes] = await Promise.all([
+      idsOf('album').length === 0
+        ? Promise.resolve([])
+        : music.library.listAlbums(viewer, { ids: idsOf('album'), limit: RECENTLY_PLAYED_READ }),
+      idsOf('artist').length === 0
+        ? Promise.resolve([])
+        : music.library.listArtists(viewer, { ids: idsOf('artist'), limit: RECENTLY_PLAYED_READ }),
+      idsOf('playlist').length === 0 ? Promise.resolve([]) : music.playlists.list(viewer),
+      idsOf('mix').length === 0 || music.mixes === undefined
+        ? Promise.resolve([])
+        : music.mixes.list(viewer),
+    ]);
+    const albumById = new Map(albums.map((album) => [album.id, album]));
+    const artistById = new Map(artists.map((artist) => [artist.id, artist]));
+    const playlistById = new Map(
+      playlists
+        .filter((playlist) => !playlist.isPreview)
+        .map((playlist) => [playlist.id, playlist]),
+    );
+    const mixById = new Map(
+      mixes.flatMap((mix) => {
+        const asShown = mixAsShown(mix, shown);
+
+        return asShown === null ? [] : [[asShown.id, mixSummaryOf(asShown)] as const];
+      }),
+    );
+    const items = places.flatMap((place): MusicRecentlyPlayedItem[] => {
+      if (place.kind === 'liked') {
+        return [{ kind: 'liked' }];
+      }
+
+      const id = place.id ?? '';
+      const album = albumById.get(id);
+      const artist = artistById.get(id);
+      const playlist = playlistById.get(id);
+      const mix = mixById.get(id);
+
+      return place.kind === 'album' && album !== undefined
+        ? [{ kind: 'album', album }]
+        : place.kind === 'artist' && artist !== undefined
+          ? [{ kind: 'artist', artist }]
+          : place.kind === 'playlist' && playlist !== undefined
+            ? [{ kind: 'playlist', playlist }]
+            : place.kind === 'mix' && mix !== undefined
+              ? [{ kind: 'mix', mix }]
+              : [];
+    });
+
+    return context.json({ items: items.slice(0, RECENTLY_PLAYED_SHOWN) }, 200);
   });
 
   app.openapi(readMixRoute, async (context) => {
@@ -449,7 +581,9 @@ const registerMusicRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    const mix = (await music.mixes?.read(viewer, context.req.valid('param').mixId)) ?? null;
+    const made = (await music.mixes?.read(viewer, context.req.valid('param').mixId)) ?? null;
+    const mix =
+      made === null ? null : mixAsShown(made, mixKindsAsked(context.req.valid('query').kinds));
 
     if (mix === null) {
       return context.json(refuse('error.music.thereIsNoSuchMixToday'), 404);
@@ -462,7 +596,11 @@ const registerMusicRoutes = (
         ...rest,
         faces: faces.map((face) => ({ ...face, pictureUrl: face.pictureUrl ?? null })),
         coverUrls,
-        suggested,
+        suggested: suggested.map((song) => ({
+          ...song,
+          previewUrl: namedPreviewUrl(song),
+          seconds: lengthKnownOf(song),
+        })),
         trackCount: trackIds.length + suggested.length,
         tracks: await music.library.listTracks(viewer, trackIds),
       },
@@ -584,6 +722,95 @@ const registerMusicRoutes = (
           });
   });
 
+  app.get('/api/music/catalogue/top-songs', async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const artist = context.req.query('artist') ?? '';
+
+    if (artist.trim() === '' || !isShortLookup(artist, artist) || music.topSongs === undefined) {
+      return context.json({ songs: [] }, 200);
+    }
+
+    if (!mayStartLookUp(callerOf(viewer, context.req.raw.headers), context.req.url)) {
+      return context.body(null, 429, { 'retry-after': '60' });
+    }
+
+    return context.json(await music.topSongs(viewer, artist.trim()), 200);
+  });
+
+  app.get('/api/music/catalogue/deezer-previews/:trackId', async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const trackId = Number(context.req.param('trackId'));
+
+    if (!Number.isSafeInteger(trackId) || trackId <= 0 || music.previews === undefined) {
+      return context.json(refuse('error.music.thatPreviewCannotBePlayed'), 404);
+    }
+
+    if (!mayStartLookUp(callerOf(viewer, context.req.raw.headers), context.req.url)) {
+      return context.body(null, 429, { 'retry-after': '60' });
+    }
+
+    return passPreviewOn(await music.previews.linkOf(trackId), context.req.raw);
+  });
+
+  app.get('/api/music/catalogue/named-previews', async (context) => {
+    const viewer = await viewerOf(context.req.raw.headers);
+
+    if (viewer === null) {
+      return context.json(NOBODY, 401);
+    }
+
+    const title = context.req.query('title') ?? '';
+    const artist = context.req.query('artist') ?? '';
+    const album = context.req.query('album') ?? '';
+    const previews = music.previews;
+
+    if (
+      previews === undefined ||
+      title.trim() === '' ||
+      artist.trim() === '' ||
+      !isShortLookup(title, artist, album)
+    ) {
+      return context.json(refuse('error.music.thatPreviewCannotBePlayed'), 404);
+    }
+
+    const song = { title, artist, album: album.trim() === '' ? null : album };
+    const isKnown = previews.knows(song);
+
+    if (!isKnown && !mayStartLookUp(callerOf(viewer, context.req.raw.headers), context.req.url)) {
+      return context.body(null, 429, { 'retry-after': '60' });
+    }
+
+    if (!isKnown && prefersAnAnswerNow(context.req.raw.headers)) {
+      void previews.find(song).catch(() => null);
+
+      return context.body(null, 202, STILL_LOOKING);
+    }
+
+    const found = await previews.find(song).catch(() => undefined);
+
+    if (found === undefined) {
+      return context.body(null, 503, STILL_LOOKING);
+    }
+
+    if (found === null) {
+      return context.json(refuse('error.music.thatPreviewCannotBePlayed'), 404);
+    }
+
+    return prefersOnlyWhetherReady(context.req.raw.headers)
+      ? context.body(null, 204, ONLY_WHETHER_READY)
+      : passPreviewOn(await previews.linkOf(found), context.req.raw);
+  });
+
   app.get('/api/music/catalogue/named-covers', async (context) => {
     const viewer = await viewerOf(context.req.raw.headers);
 
@@ -698,7 +925,8 @@ const registerMusicRoutes = (
         ? context.body(null, 204, ONLY_WHETHER_READY)
         : context.body(picture.body, 200, {
             'content-type': picture.contentType,
-            'cache-control': 'private, max-age=604800',
+            'cache-control':
+              picture.isStandIn === true ? 'private, max-age=60' : 'private, max-age=604800',
             vary: 'prefer',
           });
   });
@@ -990,6 +1218,15 @@ const registerMusicRoutes = (
     registerPlaylistImportRoutes(app, { viewerOf, imports: music.imports });
   }
 
+  if (music.folders !== undefined) {
+    registerPlaylistFolderRoutes(app, {
+      viewerOf,
+      folders: music.folders,
+      canSee: async (viewer, playlistId) =>
+        (await music.playlists.read(viewer, playlistId)) !== null,
+    });
+  }
+
   app.openapi(createPlaylistRoute, async (context) => {
     const viewer = await viewerOf(context.req.raw.headers);
 
@@ -1046,7 +1283,20 @@ const registerMusicRoutes = (
 
     return found === null
       ? context.json(refuse('error.music.noSuchPlaylist'), 404)
-      : context.json(found, 200);
+      : context.json(
+          {
+            ...found,
+            entries: found.entries.map((entry) =>
+              entry.missing === null || (entry.missing.seconds ?? null) !== null
+                ? entry
+                : {
+                    ...entry,
+                    missing: { ...entry.missing, seconds: lengthKnownOf(entry.missing) },
+                  },
+            ),
+          },
+          200,
+        );
   });
 
   app.openapi(updatePlaylistRoute, async (context) => {

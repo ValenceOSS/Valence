@@ -1,4 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { TRACK_HEADING } from '@ValenceScreens/components/TrackList/TRACK_HEADING';
+import { SONG_SEPARATOR } from '@ValenceScreens/components/TrackList/SONG_SEPARATOR';
 import type { ReactNode } from 'react';
 import { useTable } from '@tanstack/react-table';
 import type { SortingState } from '@tanstack/react-table';
@@ -102,6 +104,10 @@ const TrackList = ({
     },
   });
   const isSorted = sorting.length > 0;
+  const columns = trackRowColumns(
+    showsAlbum,
+    missing.some((song) => song.onChoose !== undefined),
+  );
   const sortedIndices = table.getRowModel().rows.map((row) => row.original.index);
 
   const tracksKey = tracks.map((track) => track.id).join(',');
@@ -129,15 +135,20 @@ const TrackList = ({
       key={song.key}
       number={song.before + missing.indexOf(song) + 1}
       coverUrl={song.coverUrl}
+      seconds={song.seconds ?? null}
+      previewUrl={song.previewUrl ?? null}
       title={song.title}
       artist={song.artist}
       album={song.album}
       showsAlbum={showsAlbum}
       showsArtwork={showsArtwork}
+      columns={columns}
       onChoose={song.onChoose}
       onRemove={song.onRemove}
       onFind={song.onFind}
       onBlock={song.onBlock}
+      onArtist={song.onArtist}
+      onAlbum={song.onAlbum}
     />
   );
 
@@ -234,6 +245,7 @@ const TrackList = ({
             <MusicArtwork
               src={track.album.hasArtwork ? albumArtworkUrl(track.album.id) : null}
               label={track.album.title}
+              shape="row"
               className="size-10"
             />
           ) : null}
@@ -310,7 +322,7 @@ const TrackList = ({
           }
           hasTooltip={false}
           className={cn(
-            'transition-opacity',
+            'justify-self-end transition-opacity',
             isLiked
               ? 'text-text'
               : 'text-text-muted opacity-0 group-hover:opacity-100 focus-visible:opacity-100',
@@ -365,12 +377,7 @@ const TrackList = ({
   return (
     <div ref={containerRef} className="relative" onPointerMove={follow} onPointerLeave={clear}>
       {hasHeading ? (
-        <div
-          className={cn(
-            'mb-2 grid items-center gap-3 border-b border-border/50 px-3 pb-2 text-xs font-medium text-text-muted',
-            trackRowColumns(showsAlbum),
-          )}
-        >
+        <div className={cn(TRACK_HEADING, columns)}>
           {sortedBy('position', '#', 'flex size-8 items-center justify-center')}
           {sortedBy('title', say('common.title'), '')}
           {showsAlbum ? sortedBy('album', say('common.album'), 'hidden md:flex') : null}
@@ -413,7 +420,8 @@ const TrackList = ({
                 data-highlight
                 className={cn(
                   'group relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2',
-                  trackRowColumns(showsAlbum),
+                  SONG_SEPARATOR,
+                  columns,
                 )}
                 onDoubleClick={() => {
                   onPlay(entry.index);
@@ -458,8 +466,9 @@ const TrackList = ({
                   }}
                   className={cn(
                     'group relative grid items-center gap-3 rounded-[0.875rem] px-3 py-2',
+                    SONG_SEPARATOR,
                     isDraggable ? 'cursor-grab active:cursor-grabbing' : '',
-                    trackRowColumns(showsAlbum),
+                    columns,
                   )}
                   onDoubleClick={() => {
                     onPlay(index);

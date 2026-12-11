@@ -1,6 +1,8 @@
+type BackdropLook = 'melted' | 'sharp' | 'behind';
+
 type MusicBackdropProps = {
   src: string | null;
-  isSharp?: boolean;
+  look?: BackdropLook;
 };
 
-export type { MusicBackdropProps };
+export type { BackdropLook, MusicBackdropProps };

@@ -177,7 +177,7 @@ describe('MusicHome', () => {
   it('leads to the whole of your playlists', async () => {
     renderInAnAddress(<MusicHome />);
 
-    expect(await screen.findByRole('button', { name: 'See all playlists' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'See all Playlists' })).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

@@ -54,6 +54,7 @@ const FILMS: Library = {
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 };
 
 const titleOf = (...files: Parameters<typeof aMediaSummary>[0][]): MediaTitle => {

@@ -30,7 +30,7 @@ type DataTableProps<Row extends RowData> = {
   isVirtual?: boolean;
   onReachEnd?: () => void;
   canOpen?: (row: Row) => boolean;
-  height?: 'compact' | 'short' | 'fill' | 'parent' | 'fills';
+  height?: 'compact' | 'short' | 'fill' | 'parent' | 'fills' | 'whole';
   sorting?: DataTableSorting | null;
   onSortingChange?: (sorting: DataTableSorting | null) => void;
   sortsHeldRows?: boolean;

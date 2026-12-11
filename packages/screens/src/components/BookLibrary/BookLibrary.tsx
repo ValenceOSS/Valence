@@ -4,8 +4,6 @@ import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowDownWideNarrow as SortIcon, Flag as StatusIcon } from '@keyline-icons/react';
 import { FilterBar } from '@ValenceUI/FilterBar';
-import { cn } from '@ValenceUI/cn';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
 import { GridSizeChooser } from '@ValenceScreens/components/GridSizeChooser/GridSizeChooser';
 import { readGridSize, saveGridSize } from '@ValenceScreens/library/gridSizePreference';
 import { isToHear } from '@ValenceClient/books/isToHear';
@@ -14,7 +12,6 @@ import { bookFilterGroups } from '@ValenceScreens/components/BookLibrary/bookFil
 import { booksPassing } from '@ValenceScreens/components/BookLibrary/booksPassing';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
 import { Rail } from '@ValenceUI/Rail';
 import { Skeleton } from '@ValenceUI/Skeleton';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
@@ -163,72 +160,62 @@ const BookLibrary = ({
           </h2>
 
           <div className="flex items-center gap-3">
-            {filterGroups.length === 0 ? (
-              <span className="flex-1" />
-            ) : (
-              <FilterBar
-                label={say('screens.bookLibrary.filterTheBooksInName', { name: title })}
-                groups={filterGroups}
-                selected={chosen}
-                onChange={setChosen}
-                className="flex-1"
-              />
-            )}
-
-            <div className={cn(JOINED_LOOKS.track, 'shrink-0')}>
-              <OptionMenu
-                label={say('screens.bookLibrary.showBooksBy')}
-                align="end"
-                triggerShape="segment"
-                trigger={
-                  <>
-                    <Icon of={StatusIcon} size={16} />
-                    {status === null ? say('screens.bookLibrary.everyStatus') : statusNames[status]}
-                  </>
-                }
-                groups={[
-                  {
-                    name: say('common.status'),
-                    options: [
-                      { id: EVERY_STATUS, label: say('screens.bookLibrary.everyStatus') },
-                      ...BOOK_STATUSES.map((one) => ({ id: one, label: statusNames[one] })),
-                    ],
-                    selectedId: status ?? EVERY_STATUS,
-                    onSelect: (id) => {
-                      setStatus(BOOK_STATUSES.find((one) => one === id) ?? null);
+            <FilterBar
+              label={say('screens.bookLibrary.filterTheBooksInName', { name: title })}
+              groups={filterGroups}
+              selected={chosen}
+              onChange={setChosen}
+              menus={[
+                {
+                  label: say('screens.bookLibrary.showBooksBy'),
+                  trigger: (
+                    <>
+                      <Icon of={StatusIcon} size={16} />
+                      {status === null
+                        ? say('screens.bookLibrary.everyStatus')
+                        : statusNames[status]}
+                    </>
+                  ),
+                  groups: [
+                    {
+                      name: say('common.status'),
+                      options: [
+                        { id: EVERY_STATUS, label: say('screens.bookLibrary.everyStatus') },
+                        ...BOOK_STATUSES.map((one) => ({ id: one, label: statusNames[one] })),
+                      ],
+                      selectedId: status ?? EVERY_STATUS,
+                      onSelect: (id) => {
+                        setStatus(BOOK_STATUSES.find((one) => one === id) ?? null);
+                      },
                     },
-                  },
-                ]}
-              />
-            </div>
+                  ],
+                },
+                {
+                  label: say('screens.bookLibrary.sortBooks'),
+                  trigger: (
+                    <>
+                      <Icon of={SortIcon} size={16} />
+                      {sortNames[sort]}
+                    </>
+                  ),
+                  groups: [
+                    {
+                      name: say('common.order'),
+                      options: SORTS.map((one) => ({ id: one, label: sortNames[one] })),
+                      selectedId: sort,
+                      onSelect: (id) => {
+                        const picked = SORTS.find((one) => one === id);
 
-            <div className={cn(JOINED_LOOKS.track, 'shrink-0')}>
-              <OptionMenu
-                label={say('screens.bookLibrary.sortBooks')}
-                align="end"
-                triggerShape="segment"
-                trigger={
-                  <>
-                    <Icon of={SortIcon} size={16} />
-                    {sortNames[sort]}
-                  </>
-                }
-                groups={[
-                  {
-                    name: say('common.order'),
-                    options: SORTS.map((one) => ({ id: one, label: sortNames[one] })),
-                    selectedId: sort,
-                    onSelect: (id) => {
-                      const picked = SORTS.find((one) => one === id);
-
-                      if (picked !== undefined) {
-                        setSort(picked);
-                      }
+                        if (picked !== undefined) {
+                          setSort(picked);
+                        }
+                      },
                     },
-                  },
-                ]}
-              />
-            </div>
+                  ],
+                },
+              ]}
+              className="flex-1"
+            />
 
             <GridSizeChooser
               look="joined"

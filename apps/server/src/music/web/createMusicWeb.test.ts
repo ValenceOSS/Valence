@@ -513,6 +513,24 @@ describe('createMusicWeb', () => {
     expect(other.trouble?.reason).toBe('faulty');
   });
 
+  it('takes Deezer saying it is over its quota as trouble, and its having no such thing as an answer', async () => {
+    const web = createMusicWeb({
+      userAgent: 'x',
+      spacingMs: {},
+      fetchImpl: answering(
+        Response.json({ error: { type: 'Exception', message: 'Quota limit exceeded', code: 4 } }),
+        Response.json({ error: { type: 'DataException', message: 'no data', code: 800 } }),
+      ),
+    });
+
+    const over = await troubleWatch.during(() => web.json('https://api.deezer.com/album/1'));
+    const none = await troubleWatch.during(() => web.json('https://api.deezer.com/album/2'));
+
+    expect(over).toMatchObject({ value: null, trouble: { reason: 'rateLimited' } });
+    expect(none.trouble).toBeNull();
+    expect(none.value).toMatchObject({ error: { code: 800 } });
+  });
+
   it('makes a queued lookup urgent once somebody is waiting on it', async () => {
     const asked: string[] = [];
     let release = () => {};

@@ -201,6 +201,7 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
       looksUpArtwork,
       splitsArtistsOn,
       measuresLoudness,
+      coverShape,
       higherProfileAsks,
       fulfilment,
     } = context.req.valid('json');
@@ -248,6 +249,7 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
       ...(looksUpArtwork === undefined ? {} : { looksUpArtwork }),
       ...(splitsArtistsOn === undefined ? {} : { splitsArtistsOn }),
       ...(measuresLoudness === undefined ? {} : { measuresLoudness }),
+      ...(coverShape === undefined ? {} : { coverShape }),
       ...(higherProfileAsks === undefined ? {} : { higherProfileAsks }),
       ...(fulfilment === undefined ? {} : { fulfilment }),
     });

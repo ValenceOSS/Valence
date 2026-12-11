@@ -1,4 +1,5 @@
 import { rowActionsColumn } from '@ValenceUI/DataTable/rowActionsColumn';
+import { musicProfileOf } from '@ValenceContracts/functions/musicProfileOf';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
@@ -68,7 +69,8 @@ const isProfileKind = (value: string): value is ProfileKind | 'all' =>
 /**
  * The Profiles page: every quality profile, highest first, what each takes and how far it upgrades,
  * the libraries it is for, and moving, changing or removing it — a profile opening as a page of its
- * own. Search can be run against any of them. Profiles of a kind no library takes requests for say
+ * own. Music has the one profile every music request uses, shown alone, to change but not move,
+ * remove or keep to some people or libraries. Search can be run against any of them. Profiles of a kind no library takes requests for say
  * they aren't used.
  */
 const ProfilesPanel = () => {
@@ -186,7 +188,7 @@ const ProfilesPanel = () => {
               {describeProfile(row.original).takes}
             </span>
 
-            {row.original.isFallback && !row.original.isDefault ? (
+            {row.original.kind === 'video' && row.original.isFallback && !row.original.isDefault ? (
               <span className="truncate text-xs font-medium text-text-muted">
                 {say('screens.adminArea.profilesPanel.usedWhenNoQualityIsChosen')}
               </span>
@@ -240,7 +242,7 @@ const ProfilesPanel = () => {
                   setEditing(item);
                 },
               },
-              ...(moveProfile(profiles.data ?? [], item.id, -1) === null
+              ...(item.kind === 'music' || moveProfile(profiles.data ?? [], item.id, -1) === null
                 ? []
                 : [
                     {
@@ -252,7 +254,7 @@ const ProfilesPanel = () => {
                       },
                     },
                   ]),
-              ...(moveProfile(profiles.data ?? [], item.id, 1) === null
+              ...(item.kind === 'music' || moveProfile(profiles.data ?? [], item.id, 1) === null
                 ? []
                 : [
                     {
@@ -275,24 +277,38 @@ const ProfilesPanel = () => {
               },
             ],
           },
-          {
-            items: [
-              {
-                id: 'remove',
-                label: say('common.forget'),
-                icon: <Icon of={BinFilledIcon} size={15} />,
-                isDestructive: true,
-                onChoose: () => {
-                  setRemoving(item);
+          ...(item.kind === 'music'
+            ? []
+            : [
+                {
+                  items: [
+                    {
+                      id: 'remove',
+                      label: say('common.forget'),
+                      icon: <Icon of={BinFilledIcon} size={15} />,
+                      isDestructive: true,
+                      onChoose: () => {
+                        setRemoving(item);
+                      },
+                    },
+                  ],
                 },
-              },
-            ],
-          },
+              ]),
         ],
       ),
     ],
     [named, profiles.data, move],
   );
+  const musicColumns = columns.filter(
+    (column) => column.id !== 'drag' && column.id !== 'askers' && column.id !== 'libraries',
+  );
+  const music = musicProfileOf(profiles.data ?? []);
+  const rowsOf = (kind: ProfileKind | 'all') =>
+    (profiles.data ?? []).filter(
+      (profile) =>
+        (kind === 'all' || profile.kind === kind) &&
+        (profile.kind === 'video' || profile.id === music?.id),
+    );
 
   return (
     <Tabs
@@ -437,12 +453,16 @@ const ProfilesPanel = () => {
                       <DataTable
                         height="compact"
                         label={group.label}
-                        columns={columns}
-                        rows={profiles.data.filter((profile) => profile.kind === group.id)}
+                        columns={group.id === 'music' ? musicColumns : columns}
+                        rows={rowsOf(group.id)}
                         getRowId={(profile) => profile.id}
-                        onReorder={(ids) => {
-                          void putInOrder(ids);
-                        }}
+                        {...(group.id === 'music'
+                          ? {}
+                          : {
+                              onReorder: (ids: readonly string[]) => {
+                                void putInOrder(ids);
+                              },
+                            })}
                       />
                     </TableSection>
                   ))}
@@ -451,14 +471,16 @@ const ProfilesPanel = () => {
                 <DataTable
                   height="fills"
                   label={kind.label}
-                  columns={columns}
-                  rows={profiles.data.filter(
-                    (profile) => kind.id === 'all' || profile.kind === kind.id,
-                  )}
+                  columns={kind.id === 'music' ? musicColumns : columns}
+                  rows={rowsOf(kind.id)}
                   getRowId={(profile) => profile.id}
-                  onReorder={(ids) => {
-                    void putInOrder(ids);
-                  }}
+                  {...(kind.id === 'music'
+                    ? {}
+                    : {
+                        onReorder: (ids: readonly string[]) => {
+                          void putInOrder(ids);
+                        },
+                      })}
                   emptyMessage={kind.empty}
                 />
               )}

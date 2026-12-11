@@ -3,11 +3,14 @@ import { z } from 'zod';
 import type { ImportedList } from '@ValenceServer/playlists/import/ImportedSong';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 import { appleShelvesIn } from './appleShelvesIn';
+import { secondsOf } from '@ValenceServer/playlists/import/secondsOf';
+import { seconds } from '@ValenceServer/playlists/import/seconds';
 
 const LINK = /music\.apple\.com\/([a-z]{2})\/playlist\/(?:[^/?#]+\/)?(pl\.[\w-]+)/i;
 
 const SongSchema = z.object({
   title: z.string().min(1),
+  duration: z.number().nullable().optional().catch(undefined),
   artistName: z.string().min(1),
   tertiaryLinks: z.array(z.object({ title: z.string() })).catch([]),
   artwork: z
@@ -38,8 +41,8 @@ const HeaderSchema = z.object({ title: z.string().min(1) });
 /**
  * Reads the songs of a public Apple Music playlist from its link, through the playlist's own web
  * page, which needs no developer account, each with the cover of the record it is on, whether
- * that record is a single or an EP, which Apple marks on its name, and the Apple ids of its
- * artists.
+ * that record is a single or an EP, which Apple marks on its name, the Apple ids of its artists,
+ * and its length.
  *
  * @param web - The way out to the web.
  * @param link - The playlist's link.
@@ -93,6 +96,7 @@ const readApplePlaylist = async (web: MusicWeb, link: string): Promise<ImportedL
         artist: song.data.artistName,
         album,
         ...(albumType === null ? {} : { albumType }),
+        ...seconds(secondsOf(song.data.duration, 1000)),
         appleArtists: song.data.subtitleLinks.flatMap((link) =>
           link.segue.destination.contentDescriptor.kind === 'artist'
             ? [

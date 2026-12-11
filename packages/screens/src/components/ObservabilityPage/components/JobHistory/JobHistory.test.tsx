@@ -599,6 +599,7 @@ describe('JobHistory', () => {
             requestPath: null,
             keepsShowsTogether: true,
             higherProfileAsks: 'ask',
+            coverShape: 'square',
           },
         ]}
         working={[]}

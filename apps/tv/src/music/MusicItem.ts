@@ -4,6 +4,7 @@ type MusicItemKind =
   | 'album'
   | 'artist'
   | 'playlist'
+  | 'folder'
   | 'liked'
   | 'mix'
   | 'song'

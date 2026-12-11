@@ -6,6 +6,7 @@ type QueueSource = {
   kind: 'album' | 'artist' | 'playlist' | 'liked' | 'search' | 'tracks' | 'radio';
   id: string | null;
   name: string;
+  isMix?: boolean;
 };
 
 type PlayQueue = {

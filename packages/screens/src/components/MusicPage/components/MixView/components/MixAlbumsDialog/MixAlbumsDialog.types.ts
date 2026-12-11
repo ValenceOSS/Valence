@@ -10,7 +10,6 @@ type MixAlbum = {
 };
 
 type MixAlbumsDialogProps = {
-  name: string;
   albums: readonly MixAlbum[];
   isOpen: boolean;
   onClose: () => void;

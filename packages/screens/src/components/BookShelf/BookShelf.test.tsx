@@ -38,6 +38,7 @@ const aShelf = (over: Partial<Library> = {}): Library => ({
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
   ...over,
 });
 

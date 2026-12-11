@@ -182,6 +182,7 @@ const LIBRARIES: Library[] = [
     requestPath: null,
     keepsShowsTogether: true,
     higherProfileAsks: 'ask',
+    coverShape: 'square',
   },
 ];
 
@@ -201,6 +202,7 @@ const CREATED_LIBRARY: Library = {
   requestPath: null,
   keepsShowsTogether: true,
   higherProfileAsks: 'ask',
+  coverShape: 'square',
 };
 
 const SHOWS_LIBRARY_ID = '22222222-2222-4222-8222-222222222222';
@@ -223,6 +225,7 @@ const TWO_LIBRARIES: Library[] = [
     requestPath: null,
     keepsShowsTogether: true,
     higherProfileAsks: 'ask',
+    coverShape: 'square',
   },
 ];
 

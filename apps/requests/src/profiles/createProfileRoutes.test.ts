@@ -63,4 +63,20 @@ describe('createProfileRoutes', () => {
     expect((await ask('/profiles/nothing', 'PATCH', { qualities: ['webdl-8k'] })).status).toBe(400);
     expect((await ask('/profiles/nothing', 'PATCH', { name: 'x' })).status).toBe(404);
   });
+
+  it('keeps music to one profile, refusing a second whether added or changed into one', async () => {
+    const ask = theRoutes();
+    const lossless = QualityProfileSchema.parse(
+      await (await ask('/profiles', 'POST', { name: 'Lossless', kind: 'music' })).json(),
+    );
+    const hd = QualityProfileSchema.parse(
+      await (await ask('/profiles', 'POST', { name: 'HD', kind: 'video' })).json(),
+    );
+
+    expect((await ask('/profiles', 'POST', { name: 'MP3', kind: 'music' })).status).toBe(409);
+    expect((await ask(`/profiles/${hd.id}`, 'PATCH', { kind: 'music' })).status).toBe(409);
+    expect(
+      (await ask(`/profiles/${lossless.id}`, 'PATCH', { kind: 'music', name: 'FLAC' })).status,
+    ).toBe(200);
+  });
 });

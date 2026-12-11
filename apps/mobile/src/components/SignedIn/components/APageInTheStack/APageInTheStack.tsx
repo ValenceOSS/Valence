@@ -201,6 +201,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           isRequestingMissing={page.isRequestingMissing === true}
           onAlbum={ways.toAlbum}
           onArtist={ways.toArtist}
+          onAskAbout={ways.askAbout}
           onBack={ways.back}
         />
       );
@@ -248,6 +249,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           mixId={page.mixId}
           onAlbum={ways.toAlbum}
           onArtist={ways.toArtist}
+          onAskAbout={ways.askAbout}
           onPlaylist={ways.toPlaylist}
           onBack={ways.back}
         />

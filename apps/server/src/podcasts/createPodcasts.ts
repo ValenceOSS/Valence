@@ -5,12 +5,18 @@ import type {
   PodcastProgress,
   PodcastShow,
 } from '@ValenceContracts/schemas/Podcast';
+import { PODCAST_GENRE_IDS } from '@ValenceContracts/schemas/PodcastGenre';
+import type { PodcastGenre } from '@ValenceContracts/schemas/PodcastGenre';
 import type { PodcastFeed } from '@ValenceServer/podcasts/readPodcastFeed';
 import type { KeptProgress, PodcastStore } from '@ValenceServer/podcasts/PodcastStore';
 
 type Podcasts = {
   search: (profileId: string, term: string) => Promise<PodcastShow[]>;
-  top: (profileId: string, page: number) => Promise<{ shows: PodcastShow[]; hasMore: boolean }>;
+  top: (
+    profileId: string,
+    page: number,
+    genre?: PodcastGenre,
+  ) => Promise<{ shows: PodcastShow[]; hasMore: boolean }>;
   mine: (profileId: string) => Promise<MyPodcasts>;
   show: (profileId: string, key: string) => Promise<PodcastDetail | null>;
   follow: (profileId: string, key: string) => Promise<boolean>;
@@ -21,7 +27,7 @@ type Podcasts = {
 type PodcastsOptions = {
   store: PodcastStore;
   search: (term: string) => Promise<PodcastShow[]>;
-  chart: (genre: string | null) => Promise<PodcastShow[]>;
+  chart: (genre: PodcastGenre | null) => Promise<PodcastShow[]>;
   lookup: (appleId: string) => Promise<PodcastShow | null>;
   feed: (feedUrl: string) => Promise<PodcastFeed | null>;
 };
@@ -38,33 +44,13 @@ const FEEDS_READ = 20;
 
 const TOP_PAGE = 30;
 
-const CHARTS: readonly (string | null)[] = [
-  null,
-  '1303',
-  '1489',
-  '1488',
-  '1324',
-  '1487',
-  '1545',
-  '1321',
-  '1512',
-  '1309',
-  '1533',
-  '1301',
-  '1304',
-  '1310',
-  '1318',
-  '1502',
-  '1483',
-  '1314',
-  '1305',
-  '1511',
-];
+const CHARTS: readonly (PodcastGenre | null)[] = [null, ...PODCAST_GENRE_IDS];
 
 /**
  * Podcasts for each profile: Apple's directory to search and its charts to browse — every kind
  * first, then genre by genre, so there is always more to scroll to, stopping at a chart that comes
- * back empty rather than asking Apple for every genre in turn while it is not answering — the shows a
+ * back empty rather than asking Apple for every genre in turn while it is not answering, or one
+ * genre's chart alone — the shows a
  * profile follows, each show's episodes read from its own feed, and how far the profile is through
  * each one — with the episodes it is partway through and the newest from the shows it follows
  * gathered for its front pages.
@@ -115,8 +101,18 @@ const createPodcasts = ({ store, search, chart, lookup, feed }: PodcastsOptions)
   return {
     search: async (profileId, term) => marked(profileId, await search(term)),
 
-    top: async (profileId, page) => {
+    top: async (profileId, page, genre) => {
       const wanted = (page + 1) * TOP_PAGE;
+
+      if (genre !== undefined) {
+        const charted = await chart(genre);
+
+        return {
+          shows: await marked(profileId, charted.slice(page * TOP_PAGE, wanted)),
+          hasMore: charted.length > wanted,
+        };
+      }
+
       const seen = new Map<string, PodcastShow>();
       let read = 0;
 
@@ -202,7 +198,11 @@ const createPodcasts = ({ store, search, chart, lookup, feed }: PodcastsOptions)
         isFollowed: followed.has(key),
       };
 
-      return { show: full, episodes: episodesOf(full, read, progress) };
+      return {
+        show: full,
+        about: read.description,
+        episodes: episodesOf(full, read, progress),
+      };
     },
 
     follow: async (profileId, key) => {
