@@ -5,26 +5,21 @@ import { DialogContent } from '@ValenceUI/DialogContent';
 import { DialogFooter } from '@ValenceUI/DialogFooter';
 import { DialogTitle } from '@ValenceUI/DialogTitle';
 import { TextField } from '@ValenceUI/TextField';
-import { NAME_MAX } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ProfileNameDialogProps } from './ProfileNameDialog.types';
+import type { NameDialogProps } from './NameDialog.types';
 import { say } from '@ValenceI18n/say';
 
 /**
- * Asks what a profile should be called, for one being renamed.
+ * Asks what something should be called — a profile being renamed, a playlist folder being made or
+ * renamed — keeping the name to what fits.
  *
  * @param title - What the dialog is for.
- * @param initialName - What it is called now.
+ * @param initialName - What it is called now, or starts as.
+ * @param longest - How many characters a name may run to.
  * @param isOpen - Whether it is shown.
  * @param onClose - Told to put it away.
  * @param onSave - Told the new name, answering whether it was kept.
  */
-const ProfileNameDialog = ({
-  title,
-  initialName,
-  isOpen,
-  onClose,
-  onSave,
-}: ProfileNameDialogProps) => {
+const NameDialog = ({ title, initialName, longest, isOpen, onClose, onSave }: NameDialogProps) => {
   const [name, setName] = useState(initialName);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -46,7 +41,7 @@ const ProfileNameDialog = ({
         onSubmit={(event) => {
           event.preventDefault();
 
-          if (wanted === '' || wanted.length > NAME_MAX) {
+          if (wanted === '' || wanted.length > longest) {
             return;
           }
 
@@ -76,7 +71,7 @@ const ProfileNameDialog = ({
             label: say('common.save'),
             isSubmit: true,
             isLoading: isSaving,
-            isDisabled: wanted === '' || wanted.length > NAME_MAX,
+            isDisabled: wanted === '' || wanted.length > longest,
           }}
         />
       </Form>
@@ -84,6 +79,6 @@ const ProfileNameDialog = ({
   );
 };
 
-ProfileNameDialog.displayName = 'ProfileNameDialog';
+NameDialog.displayName = 'NameDialog';
 
-export { ProfileNameDialog };
+export { NameDialog };

@@ -1,13 +1,14 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { ProfileNameDialog } from './ProfileNameDialog';
+import { NameDialog } from './NameDialog';
 
 const draw = (onSave = vi.fn(() => Promise.resolve(true)), onClose = vi.fn()) => {
   render(
-    <ProfileNameDialog
+    <NameDialog
       title="Rename Sam"
       initialName="Sam"
+      longest={20}
       isOpen
       onClose={onClose}
       onSave={onSave}
@@ -17,7 +18,7 @@ const draw = (onSave = vi.fn(() => Promise.resolve(true)), onClose = vi.fn()) =>
   return { onSave, onClose, actor: userEvent.setup({ delay: null }) };
 };
 
-describe('ProfileNameDialog', () => {
+describe('NameDialog', () => {
   it('starts with what the profile is called now', () => {
     draw();
 
@@ -63,7 +64,7 @@ describe('ProfileNameDialog', () => {
     expect(onSave).not.toHaveBeenCalled();
   });
 
-  it('will not save a name longer than a profile may have', async () => {
+  it('will not save a name longer than it may be', async () => {
     const { actor } = draw();
 
     await actor.type(screen.getByLabelText('Name'), 'x'.repeat(30));
@@ -82,9 +83,10 @@ describe('ProfileNameDialog', () => {
 
   it('draws nothing while it is shut', () => {
     render(
-      <ProfileNameDialog
+      <NameDialog
         title="Rename Sam"
         initialName="Sam"
+        longest={40}
         isOpen={false}
         onClose={vi.fn()}
         onSave={vi.fn()}
@@ -95,6 +97,6 @@ describe('ProfileNameDialog', () => {
   });
 
   it('sets a display name so devtools can identify it', () => {
-    expect(ProfileNameDialog.displayName).toBe('ProfileNameDialog');
+    expect(NameDialog.displayName).toBe('NameDialog');
   });
 });

@@ -1,6 +1,19 @@
 import { useEffect, useState } from 'react';
+import { PlaylistCover } from '@ValenceScreens/components/PlaylistCover/PlaylistCover';
+import { NameDialog } from '@ValenceScreens/components/NameDialog/NameDialog';
+import { usePlaylistFolderEditing } from '@ValenceScreens/music/usePlaylistFolderEditing';
+import {
+  readOpenPlaylistFolders,
+  saveOpenPlaylistFolders,
+} from '@ValenceScreens/music/openPlaylistFolders';
+import { sayCount } from '@ValenceI18n/sayCount';
+import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
+import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
+import type { PlaylistTreeFolder } from '@ValenceClient/music/PlaylistTree';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
+  ChevronRight as ChevronRightIcon,
+  FolderPlus as FolderPlusIcon,
   ListFilter as ListFilterIcon,
   Download as ImportIcon,
   Plus as PlusIcon,
@@ -18,6 +31,7 @@ import {
   Users as CompilationsIcon,
 } from '@keyline-icons/react/duotone';
 import {
+  Folder as FolderFilledIcon,
   Headphones as HeadphonesFilledIcon,
   Heart as HeartFilledIcon,
   Home as HomeFilledIcon,
@@ -51,7 +65,7 @@ import { musicMenuFor } from '@ValenceScreens/music/musicMenuFor';
 import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import type { ReactNode } from 'react';
+import type { DragEvent, ReactNode } from 'react';
 import type { MusicView } from '@ValenceClient/music/musicView';
 import { say } from '@ValenceI18n/say';
 
@@ -61,11 +75,21 @@ type Entry = {
   detail: string;
   artwork: ReactNode;
   view: MusicView;
+  depth?: number;
+  menu?: ActionMenuGroup[];
+  folderId?: string;
+  dragsPlaylist?: string;
 };
 
 const COVER = 'size-10 rounded-[0.625rem]';
 
 const PLAYED_FROM_SETTLES_MS = 1_500;
+
+const DEPTH_REM = 0.875;
+
+const PLAYLIST_DRAGGED = 'application/x-valence-playlist';
+
+const TOP = 'top';
 
 /**
  * Whether two views of the music section are the same page, so the one showing can be marked.
@@ -97,6 +121,51 @@ const MusicLibrary = () => {
   const followed = useQuery(musicQueries.artists(true));
   const recentlyPlayed = useQuery(musicQueries.recentlyPlayed());
   const playingId = state.current?.id ?? null;
+  const editing = usePlaylistFolderEditing();
+  const [openFolders, setOpenFolders] = useState(readOpenPlaylistFolders);
+  const [dropOn, setDropOn] = useState<string | null>(null);
+
+  const toggleFolder = (folderId: string) => {
+    setOpenFolders((was) => {
+      const next = new Set(was);
+
+      if (!next.delete(folderId)) {
+        next.add(folderId);
+      }
+
+      saveOpenPlaylistFolders(next);
+
+      return next;
+    });
+  };
+
+  const dropTargetFor = (folderId: string | null) => ({
+    onDragOver: (event: DragEvent) => {
+      if (event.dataTransfer.types.includes(PLAYLIST_DRAGGED)) {
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'move';
+        setDropOn(folderId ?? TOP);
+      }
+    },
+    onDragLeave: () => {
+      setDropOn(null);
+    },
+    onDrop: (event: DragEvent) => {
+      const playlistId = event.dataTransfer.getData(PLAYLIST_DRAGGED);
+
+      setDropOn(null);
+
+      if (playlistId === '') {
+        return;
+      }
+
+      event.preventDefault();
+      void editing.file(
+        playlistId,
+        folderId === null ? null : (editing.findFolder(folderId)?.folder ?? null),
+      );
+    },
+  });
 
   useEffect(() => {
     if (playingId === null) {
@@ -174,9 +243,65 @@ const MusicLibrary = () => {
   const matching = (entries: Entry[]) =>
     entries.filter((entry) => typed === '' || entry.name.toLowerCase().includes(typed));
 
-  const sections: { heading: string; action?: ReactNode; entries: Entry[] }[] = [
+  const playlistEntry = (playlist: PlaylistSummary, depth: number): Entry => {
+    const to = { kind: 'playlist', id: playlist.id } as const;
+
+    return {
+      key: `playlist-${playlist.id}`,
+      name: playlist.name,
+      detail:
+        playlist.owner === null
+          ? say('screens.musicPage.musicLibrary.playlistOfARemovedProfile')
+          : say('screens.musicPage.musicLibrary.playlistOwner', { owner: playlist.owner.name }),
+      artwork: <PlaylistArt playlist={playlist} className={COVER} />,
+      view: to,
+      depth,
+      dragsPlaylist: playlist.id,
+      menu: [
+        ...musicMenuFor(to, playlist.name, player, open, addingTo),
+        editing.moveGroupFor(playlist.id),
+      ],
+    };
+  };
+
+  const treeEntries = (
+    folders: readonly PlaylistTreeFolder[],
+    inside: readonly PlaylistSummary[],
+    depth: number,
+  ): Entry[] => [
+    ...folders.flatMap((one) => [
+      {
+        key: `folder-${one.folder.id}`,
+        name: one.folder.name,
+        detail: sayCount('common.count.playlists', one.count),
+        artwork: (
+          <PlaylistCover
+            name={one.folder.name}
+            albumIds={[]}
+            standIn={FolderFilledIcon}
+            iconSize={18}
+            className={COVER}
+          />
+        ),
+        view: { kind: 'folder', id: one.folder.id } as const,
+        depth,
+        folderId: one.folder.id,
+        menu: editing.folderGroupsFor(one.folder),
+      },
+      ...(openFolders.has(one.folder.id) ? treeEntries(one.folders, one.playlists, depth + 1) : []),
+    ]),
+    ...inside.map((playlist) => playlistEntry(playlist, depth)),
+  ];
+
+  const sections: {
+    heading: string;
+    action?: ReactNode;
+    entries: Entry[];
+    takesPlaylists?: boolean;
+  }[] = [
     {
       heading: say('common.playlists'),
+      takesPlaylists: true,
       action: (
         <ActionMenu
           label={say('common.create')}
@@ -206,6 +331,14 @@ const MusicLibrary = () => {
                     ]
                   : []),
                 {
+                  id: 'folder',
+                  label: say('common.newFolder'),
+                  icon: <Icon of={FolderPlusIcon} size={16} />,
+                  onChoose: () => {
+                    editing.startNewFolder(null);
+                  },
+                },
+                {
                   id: 'import',
                   label: say('screens.playlistImport.importAPlaylist'),
                   icon: <Icon of={ImportIcon} size={16} />,
@@ -218,20 +351,10 @@ const MusicLibrary = () => {
           ]}
         />
       ),
-      entries: matching(
-        (playlists.data ?? []).map((playlist) => ({
-          key: `playlist-${playlist.id}`,
-          name: playlist.name,
-          detail:
-            playlist.owner === null
-              ? say('screens.musicPage.musicLibrary.playlistOfARemovedProfile')
-              : say('screens.musicPage.musicLibrary.playlistOwner', {
-                  owner: playlist.owner.name,
-                }),
-          artwork: <PlaylistArt playlist={playlist} className={COVER} />,
-          view: { kind: 'playlist', id: playlist.id },
-        })),
-      ),
+      entries:
+        typed === ''
+          ? treeEntries(editing.tree.folders, editing.tree.playlists, 0)
+          : matching((playlists.data ?? []).map((playlist) => playlistEntry(playlist, 0))),
     },
     {
       heading: say('common.following'),
@@ -324,10 +447,16 @@ const MusicLibrary = () => {
           />
         </div>
 
-        {sections.map(({ heading, action, entries }) =>
+        {sections.map(({ heading, action, entries, takesPlaylists }) =>
           entries.length === 0 && action === undefined ? null : (
             <section key={heading} aria-label={heading} className="relative pt-4">
-              <div className="flex h-7 items-center justify-between ps-3 pe-1">
+              <div
+                className={cn(
+                  'flex h-7 items-center justify-between rounded-md ps-3 pe-1',
+                  takesPlaylists === true && dropOn === TOP ? 'bg-hover' : '',
+                )}
+                {...(takesPlaylists === true ? dropTargetFor(null) : {})}
+              >
                 <h2 className="text-xs font-semibold text-text-muted">{heading}</h2>
                 {action}
               </div>
@@ -340,6 +469,20 @@ const MusicLibrary = () => {
                     <li
                       key={entry.key}
                       data-highlight
+                      className="relative"
+                      style={
+                        entry.depth === undefined || entry.depth === 0
+                          ? undefined
+                          : { paddingInlineStart: `${(entry.depth * DEPTH_REM).toString()}rem` }
+                      }
+                      draggable={entry.dragsPlaylist !== undefined && typed === ''}
+                      onDragStart={(event) => {
+                        if (entry.dragsPlaylist !== undefined) {
+                          event.dataTransfer.setData(PLAYLIST_DRAGGED, entry.dragsPlaylist);
+                          event.dataTransfer.effectAllowed = 'move';
+                        }
+                      }}
+                      {...(entry.folderId === undefined ? {} : dropTargetFor(entry.folderId))}
                       onPointerEnter={() => {
                         if (entry.view.kind === 'artist') {
                           void cache.prefetchQuery(musicQueries.artist(entry.view.id));
@@ -348,7 +491,9 @@ const MusicLibrary = () => {
                     >
                       <ContextMenu
                         label={entry.name}
-                        groups={musicMenuFor(entry.view, entry.name, player, open, addingTo)}
+                        groups={
+                          entry.menu ?? musicMenuFor(entry.view, entry.name, player, open, addingTo)
+                        }
                       >
                         <Button
                           variant="bare"
@@ -357,7 +502,10 @@ const MusicLibrary = () => {
                           aria-current={isHere ? 'page' : undefined}
                           className={cn(
                             'flex w-full items-center gap-3 rounded-md p-1.5 text-start',
-                            isHere ? 'bg-hover' : '',
+                            isHere || (entry.folderId !== undefined && dropOn === entry.folderId)
+                              ? 'bg-hover'
+                              : '',
+                            entry.folderId === undefined ? '' : 'pe-9',
                           )}
                           onClick={() => {
                             open(entry.view);
@@ -384,6 +532,39 @@ const MusicLibrary = () => {
                           ) : null}
                         </Button>
                       </ContextMenu>
+
+                      {entry.folderId === undefined ? null : (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          isIconOnly
+                          label={
+                            openFolders.has(entry.folderId)
+                              ? say('screens.music.playlistFolders.hideWhatIsInName', {
+                                  name: entry.name,
+                                })
+                              : say('screens.music.playlistFolders.showWhatIsInName', {
+                                  name: entry.name,
+                                })
+                          }
+                          aria-expanded={openFolders.has(entry.folderId)}
+                          className="absolute end-1 top-1/2 -translate-y-1/2"
+                          onClick={() => {
+                            if (entry.folderId !== undefined) {
+                              toggleFolder(entry.folderId);
+                            }
+                          }}
+                        >
+                          <Icon
+                            of={ChevronRightIcon}
+                            size={14}
+                            className={cn(
+                              'transition-transform duration-[var(--duration-fast)] rtl:-scale-x-100',
+                              openFolders.has(entry.folderId) ? 'rotate-90' : '',
+                            )}
+                          />
+                        </Button>
+                      )}
                     </li>
                   );
                 })}
@@ -403,6 +584,8 @@ const MusicLibrary = () => {
           open({ kind: 'playlist', id: playlistId });
         }}
       />
+
+      <NameDialog {...editing.dialog} />
 
       <ImportPlaylistDialog
         isOpen={isImporting}

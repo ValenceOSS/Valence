@@ -49,18 +49,18 @@ describe('registerPlaylistFolderRoutes', () => {
   it('lists the folders, and makes one at the top', async () => {
     const app = aServer(someFolders({ kind: 'changed', folder: FOLDER }), VIEWER);
 
-    expect(await (await ask(app, '/api/music/playlist-folders')).json()).toEqual({
+    expect(await (await ask(app, '/api/playlist-folders')).json()).toEqual({
       folders: [FOLDER],
       filed: [],
     });
 
-    const made = await ask(app, '/api/music/playlist-folders', 'POST', { name: 'Runs' });
+    const made = await ask(app, '/api/playlist-folders', 'POST', { name: 'Runs' });
 
     expect(made.status).toBe(201);
     expect(await made.json()).toEqual({ ...FOLDER, name: 'Runs' });
     expect(
       (
-        await ask(app, '/api/music/playlist-folders', 'POST', {
+        await ask(app, '/api/playlist-folders', 'POST', {
           name: 'Runs',
           parentId: PLAYLIST_ID,
         })
@@ -71,7 +71,7 @@ describe('registerPlaylistFolderRoutes', () => {
   it('refuses to put a folder inside itself, and says where there is no such folder', async () => {
     const looping = aServer(someFolders({ kind: 'loop' }), VIEWER);
     const missing = aServer(someFolders({ kind: 'missing' }), VIEWER);
-    const path = `/api/music/playlist-folders/${FOLDER_ID}`;
+    const path = `/api/playlist-folders/${FOLDER_ID}`;
 
     expect((await ask(looping, path, 'PATCH', { parentId: PLAYLIST_ID })).status).toBe(409);
     expect((await ask(missing, path, 'PATCH', { name: 'Runs' })).status).toBe(404);
@@ -79,11 +79,10 @@ describe('registerPlaylistFolderRoutes', () => {
 
   it('removes a folder, and files a playlist only where the profile can see it', async () => {
     const folders = someFolders({ kind: 'changed', folder: FOLDER });
-    const filing = `/api/music/playlists/${PLAYLIST_ID}/folder`;
+    const filing = `/api/playlists/${PLAYLIST_ID}/folder`;
 
     expect(
-      (await ask(aServer(folders, VIEWER), `/api/music/playlist-folders/${FOLDER_ID}`, 'DELETE'))
-        .status,
+      (await ask(aServer(folders, VIEWER), `/api/playlist-folders/${FOLDER_ID}`, 'DELETE')).status,
     ).toBe(204);
     expect(
       (await ask(aServer(folders, VIEWER), filing, 'PUT', { folderId: FOLDER_ID })).status,
@@ -96,10 +95,9 @@ describe('registerPlaylistFolderRoutes', () => {
   it('keeps folders to a signed-in profile', async () => {
     const folders = someFolders({ kind: 'changed', folder: FOLDER });
 
-    expect((await ask(aServer(folders, null), '/api/music/playlist-folders')).status).toBe(401);
+    expect((await ask(aServer(folders, null), '/api/playlist-folders')).status).toBe(401);
     expect(
-      (await ask(aServer(folders, { ...VIEWER, profileId: null }), '/api/music/playlist-folders'))
-        .status,
+      (await ask(aServer(folders, { ...VIEWER, profileId: null }), '/api/playlist-folders')).status,
     ).toBe(401);
   });
 });

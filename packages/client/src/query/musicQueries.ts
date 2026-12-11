@@ -20,6 +20,7 @@ import { fetchPlaylist, fetchPlaylists } from '@ValenceClient/music/fetchPlaylis
 import { fetchMusicDevices } from '@ValenceClient/music/musicDevices';
 import { fetchMix, fetchMixes } from '@ValenceClient/music/fetchMixes';
 import { fetchRecentlyPlayed } from '@ValenceClient/music/fetchRecentlyPlayed';
+import { fetchPlaylistFolders } from '@ValenceClient/music/fetchPlaylistFolders';
 import { fetchEditorsShelves } from '@ValenceClient/music/fetchEditorsShelves';
 import { fetchMusicGenres } from '@ValenceClient/music/fetchMusicGenres';
 import type { AlbumOrder } from '@ValenceClient/music/fetchMusic';
@@ -218,6 +219,15 @@ const lyrics = (trackId: string) =>
 const playlists = () => queryOptions({ queryKey: [...PLAYLISTS, 'all'], queryFn: fetchPlaylists });
 
 /**
+ * The folders this profile keeps its playlists in, and which folder each is filed in, kept under
+ * the playlists so whatever reads the playlists again reads where they are filed too.
+ *
+ * @returns The query.
+ */
+const playlistFolders = () =>
+  queryOptions({ queryKey: [...PLAYLISTS, 'folders'], queryFn: fetchPlaylistFolders });
+
+/**
  * One playlist and its entries. What is read of the playlist itself — its cover, its name, how
  * many songs it holds — is written into the list of playlists too, so every card drawn from that
  * list shows what its page shows.
@@ -359,6 +369,7 @@ const musicQueries = {
   mixes,
   playlist,
   playlists,
+  playlistFolders,
   playlistsKey: PLAYLISTS,
   recentlyPlayed,
   search,

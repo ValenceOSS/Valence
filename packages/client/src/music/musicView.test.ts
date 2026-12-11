@@ -63,6 +63,8 @@ describe('musicView', () => {
   it('reads and writes a playlist the editors made, by the name the shelves give it', () => {
     expect(readMusicView('editors:apple:pl.1')).toEqual({ kind: 'editors', id: 'apple:pl.1' });
     expect(writeMusicView({ kind: 'editors', id: 'apple:pl.1' })).toBe('editors:apple:pl.1');
+    expect(readMusicView('folder:f1')).toEqual({ kind: 'folder', id: 'f1' });
+    expect(writeMusicView({ kind: 'folder', id: 'f1' })).toBe('folder:f1');
   });
 
   it('reads and writes the pages of the library', () => {

@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -93,6 +93,32 @@ describe('PlaylistShelf', () => {
         expect.objectContaining({ isOrdered: true }),
       );
     });
+  });
+
+  it('puts folders first, opening their page, and adds to a playlist’s menu', async () => {
+    const folder = { id: '00000000-0000-4000-8000-0000000000f1', parentId: null, name: 'Moving' };
+
+    renderInAnAddress(
+      <PlaylistShelf
+        heading="Playlists"
+        playlists={[PLAYLIST]}
+        folders={[{ folder, folders: [], playlists: [], count: 2 }]}
+        playlistMenuFor={() => [
+          { items: [{ id: 'move', label: 'Move somewhere', onChoose: vi.fn() }] },
+        ]}
+      />,
+    );
+
+    expect(screen.getByText('2 playlists')).toBeInTheDocument();
+
+    fireEvent.contextMenu(screen.getByRole('button', { name: /^Sunday morning/ }));
+
+    expect(await screen.findByRole('menuitem', { name: /Move somewhere/ })).toBeInTheDocument();
+
+    await userEvent.keyboard('{Escape}');
+    await userEvent.click(screen.getByRole('button', { name: /^Moving/ }));
+
+    expect(window.location.search).toContain('folder');
   });
 
   it('sets a display name so devtools can identify it', () => {

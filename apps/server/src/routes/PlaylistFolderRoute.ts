@@ -25,7 +25,7 @@ const FolderParams = z.object({ folderId: z.string().uuid() });
 
 const listPlaylistFoldersRoute = createRoute({
   method: 'get',
-  path: '/api/music/playlist-folders',
+  path: '/api/playlist-folders',
   tags: ['Music'],
   summary: 'The folders this profile keeps its playlists in, and which folder each is filed in',
   description:
@@ -43,7 +43,7 @@ const listPlaylistFoldersRoute = createRoute({
 
 const createPlaylistFolderRoute = createRoute({
   method: 'post',
-  path: '/api/music/playlist-folders',
+  path: '/api/playlist-folders',
   tags: ['Music'],
   summary: 'Make a folder for playlists, at the top or inside another',
   request: {
@@ -65,7 +65,7 @@ const createPlaylistFolderRoute = createRoute({
 
 const changePlaylistFolderRoute = createRoute({
   method: 'patch',
-  path: '/api/music/playlist-folders/{folderId}',
+  path: '/api/playlist-folders/{folderId}',
   tags: ['Music'],
   summary: 'Rename a folder, or move it into another or out to the top',
   request: {
@@ -89,7 +89,7 @@ const changePlaylistFolderRoute = createRoute({
 
 const removePlaylistFolderRoute = createRoute({
   method: 'delete',
-  path: '/api/music/playlist-folders/{folderId}',
+  path: '/api/playlist-folders/{folderId}',
   tags: ['Music'],
   summary: 'Remove a folder, keeping everything in it',
   description:
@@ -104,7 +104,7 @@ const removePlaylistFolderRoute = createRoute({
 
 const filePlaylistRoute = createRoute({
   method: 'put',
-  path: '/api/music/playlists/{playlistId}/folder',
+  path: '/api/playlists/{playlistId}/folder',
   tags: ['Music'],
   summary: 'File a playlist in one of this profile’s folders, or take it out to the top',
   request: {

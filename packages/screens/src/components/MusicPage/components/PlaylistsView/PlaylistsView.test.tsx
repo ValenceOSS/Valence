@@ -14,6 +14,10 @@ vi.mock('@ValenceClient/music/theMusicPlayer', () => ({
   theMusicPlayer: () => aFakeMusicPlayer().player,
 }));
 
+const FOLDER_ID = '00000000-0000-4000-8000-0000000000f1';
+
+const GYM_ID = '00000000-0000-4000-8000-00000000d0d1';
+
 const PLAYLIST = {
   id: '00000000-0000-4000-8000-00000000d0d0',
   name: 'Sunday morning',
@@ -43,6 +47,50 @@ describe('PlaylistsView', () => {
 
     expect(within(yours).getByRole('button', { name: /^Liked Songs/ })).toBeInTheDocument();
     expect(within(yours).getByRole('button', { name: /^Sunday morning/ })).toBeInTheDocument();
+  });
+
+  it('shows folders before the playlists, keeping a filed playlist in its folder', async () => {
+    const folder = { id: FOLDER_ID, parentId: null, name: 'Workouts' };
+
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/playlists': { playlists: [PLAYLIST, { ...PLAYLIST, id: GYM_ID, name: 'Gym' }] },
+        '/api/playlist-folders': {
+          folders: [folder],
+          filed: [{ playlistId: GYM_ID, folderId: FOLDER_ID }],
+        },
+      }),
+    );
+
+    renderInAnAddress(<PlaylistsView />);
+
+    const yours = await screen.findByRole('region', { name: 'Playlists' });
+
+    expect(await within(yours).findByRole('button', { name: /^Workouts/ })).toBeInTheDocument();
+    expect(within(yours).queryByRole('button', { name: /^Gym/ })).not.toBeInTheDocument();
+    expect(within(yours).getByText('1 playlist')).toBeInTheDocument();
+  });
+
+  it('makes a new folder', async () => {
+    const answers = answerMusicRequests({
+      '/api/playlist-folders': { folders: [], filed: [] },
+    });
+
+    vi.stubGlobal('fetch', answers);
+
+    renderInAnAddress(<PlaylistsView />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'New folder' }));
+    await userEvent.type(await screen.findByLabelText('Name'), 'Workouts');
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    await vi.waitFor(() => {
+      expect(answers).toHaveBeenCalledWith(
+        '/api/playlist-folders',
+        expect.objectContaining({ method: 'POST', body: '{"name":"Workouts","parentId":null}' }),
+      );
+    });
   });
 
   it('starts a new playlist', async () => {

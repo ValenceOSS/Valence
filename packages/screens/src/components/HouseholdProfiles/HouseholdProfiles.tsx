@@ -1,4 +1,5 @@
 import { PanelCard } from '@ValenceUI/PanelCard';
+import { NAME_MAX } from '@ValenceContracts/schemas/ViewerProfile';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -23,7 +24,7 @@ import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { AccountFaceCard } from './components/AccountFaceCard/AccountFaceCard';
 import { ProfileLimitsDialog } from './components/ProfileLimitsDialog/ProfileLimitsDialog';
-import { ProfileNameDialog } from './components/ProfileNameDialog/ProfileNameDialog';
+import { NameDialog } from '@ValenceScreens/components/NameDialog/NameDialog';
 import { ProfilePinDialog } from './components/ProfilePinDialog/ProfilePinDialog';
 import { ProfileRoster } from '@ValenceScreens/components/ProfileRoster/ProfileRoster';
 import type { HouseholdProfilesProps } from './HouseholdProfiles.types';
@@ -207,7 +208,8 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
           onAdd={(name, colour) => act({ path: '', method: 'POST', body: { name, colour } })}
         />
 
-        <ProfileNameDialog
+        <NameDialog
+          longest={NAME_MAX}
           title={say('common.renameName', { name: renaming?.name ?? '' })}
           initialName={renaming?.name ?? ''}
           isOpen={renaming !== null}

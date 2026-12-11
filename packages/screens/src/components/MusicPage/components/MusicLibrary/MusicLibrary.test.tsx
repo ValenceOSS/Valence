@@ -36,6 +36,10 @@ const PLAYLIST = {
   updatedAt: '',
 };
 
+const FOLDER_ID = '00000000-0000-4000-8000-0000000000f1';
+
+const GYM_ID = '00000000-0000-4000-8000-00000000d0d2';
+
 const PLAYED_PLAYLIST_ID = '00000000-0000-4000-8000-00000000d0d1';
 
 const ALBUM = {
@@ -64,6 +68,7 @@ const ARTIST = {
 };
 
 beforeEach(() => {
+  window.localStorage.clear();
   playing = aFakeMusicPlayer();
   vi.stubGlobal(
     'fetch',
@@ -151,6 +156,57 @@ describe('MusicLibrary', () => {
 
     expect(screen.queryByRole('button', { name: /Sunday morning/ })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Even In Arcadia/ })).toBeInTheDocument();
+  });
+
+  it('shows folders as a tree that opens, and files a playlist dropped on one', async () => {
+    const folder = { id: FOLDER_ID, parentId: null, name: 'Workouts' };
+    const gym = { ...PLAYLIST, id: GYM_ID, name: 'Gym' };
+    const answers = answerMusicRequests({
+      '/api/playlists': { playlists: [PLAYLIST, gym] },
+      '/api/playlist-folders': {
+        folders: [folder],
+        filed: [{ playlistId: GYM_ID, folderId: FOLDER_ID }],
+      },
+      [`/api/playlists/${PLAYLIST.id}/folder`]: {},
+    });
+
+    vi.stubGlobal('fetch', answers);
+    renderInAnAddress(<MusicLibrary />);
+
+    expect(await screen.findByRole('button', { name: /^Workouts/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Gym/ })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Show what’s in Workouts' }));
+
+    expect(await screen.findByRole('button', { name: /^Gym/ })).toBeInTheDocument();
+
+    const dragged = new Map<string, string>();
+    const dataTransfer = {
+      types: ['application/x-valence-playlist'],
+      setData: (kind: string, value: string) => {
+        dragged.set(kind, value);
+      },
+      getData: (kind: string) => dragged.get(kind) ?? '',
+      effectAllowed: 'all',
+      dropEffect: 'none',
+    };
+    const sunday = screen.getByRole('button', { name: /^Sunday morning/ }).closest('li');
+    const workouts = screen.getByRole('button', { name: /^Workouts/ }).closest('li');
+
+    if (sunday === null || workouts === null) {
+      throw new Error('The rows are not there to drag between.');
+    }
+
+    fireEvent.dragStart(sunday, { dataTransfer });
+    fireEvent.dragOver(workouts, { dataTransfer });
+    fireEvent.drop(workouts, { dataTransfer });
+
+    await vi.waitFor(() => {
+      expect(answers).toHaveBeenCalledWith(
+        `/api/playlists/${PLAYLIST.id}/folder`,
+        expect.objectContaining({ method: 'PUT', body: `{"folderId":"${FOLDER_ID}"}` }),
+      );
+    });
   });
 
   it('opens every song, the podcasts and the radio', async () => {

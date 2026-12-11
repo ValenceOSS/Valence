@@ -3546,6 +3546,16 @@
     "context": "How many permissions a role grants, in the list of roles."
   },
   {
+    "handler": "common.count.playlists.one",
+    "text": "{count} playlist",
+    "context": "How many playlists, such as beneath a playlist folder. {count} is the number."
+  },
+  {
+    "handler": "common.count.playlists.other",
+    "text": "{count} playlists",
+    "context": "How many playlists, such as beneath a playlist folder. {count} is the number."
+  },
+  {
     "handler": "common.count.removeBookmarks.one",
     "text": "Remove {count} bookmark",
     "context": "The button under the list of bookmarks in the phone’s reader that removes the bookmarks picked. {count} is how many."
@@ -34945,6 +34955,51 @@
     "handler": "screens.music.nameOfOwner.removedProfile",
     "text": "A deleted profile",
     "context": "In place of the owner's name on a shared playlist whose owner's profile has been removed."
+  },
+  {
+    "handler": "screens.music.playlistFolders.hideWhatIsInName",
+    "text": "Hide what’s in {name}",
+    "context": "The label of the arrow beside an opened playlist folder in the music sidebar, which folds it away again. {name} is the folder."
+  },
+  {
+    "handler": "screens.music.playlistFolders.inName",
+    "text": "In {name}",
+    "context": "Beneath a playlist folder's name in a menu, which folder it sits inside. {name} is that folder."
+  },
+  {
+    "handler": "screens.music.playlistFolders.movedToName",
+    "text": "Moved to {name}",
+    "context": "A brief notice after a playlist is filed in a folder. {name} is the folder."
+  },
+  {
+    "handler": "screens.music.playlistFolders.moveToFolder",
+    "text": "Move to folder",
+    "context": "The heading of the part of a playlist's menu that files it in one of the profile's playlist folders."
+  },
+  {
+    "handler": "screens.music.playlistFolders.nothingInThisFolderYet",
+    "text": "Nothing in this folder yet. Move a playlist here from its menu, or drag one onto the folder in the sidebar.",
+    "context": "Shown on a playlist folder's page while it holds nothing."
+  },
+  {
+    "handler": "screens.music.playlistFolders.removeFolder",
+    "text": "Remove folder",
+    "context": "A menu item that removes a playlist folder; the playlists and folders in it move up to where it sat."
+  },
+  {
+    "handler": "screens.music.playlistFolders.removeFromFolder",
+    "text": "Remove from folder",
+    "context": "A menu item that takes a playlist out of the folder it is filed in, back to the top of the profile's playlists."
+  },
+  {
+    "handler": "screens.music.playlistFolders.renameFolder",
+    "text": "Rename folder",
+    "context": "A menu item, and the title of the dialog, that renames a playlist folder."
+  },
+  {
+    "handler": "screens.music.playlistFolders.showWhatIsInName",
+    "text": "Show what’s in {name}",
+    "context": "The label of the arrow beside a playlist folder in the music sidebar, which opens it out to show the playlists inside. {name} is the folder."
   },
   {
     "handler": "screens.music.playlistGroupFor.addedToName",

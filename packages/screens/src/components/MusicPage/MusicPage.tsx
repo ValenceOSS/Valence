@@ -18,6 +18,7 @@ import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { useReadAheadPlayingArtists } from '@ValenceScreens/music/useReadAheadPlayingArtists';
 import { PodcastsView } from './components/PodcastsView/PodcastsView';
 import { PodcastView } from './components/PodcastView/PodcastView';
+import { PlaylistFolderView } from './components/PlaylistFolderView/PlaylistFolderView';
 import { RadioView } from './components/RadioView/RadioView';
 import { AudiobooksView } from './components/AudiobooksView/AudiobooksView';
 import { AlbumView } from './components/AlbumView/AlbumView';
@@ -102,6 +103,10 @@ const MusicViewShown = ({ view }: { view: MusicView }) => {
 
   if (view.kind === 'podcast') {
     return <PodcastView showKey={view.id} />;
+  }
+
+  if (view.kind === 'folder') {
+    return <PlaylistFolderView folderId={view.id} />;
   }
 
   if (view.kind === 'radio') {
