@@ -1,5 +1,69 @@
 # Changelog
 
+## [1.11.0](https://github.com/ValenceOSS/Valence/compare/v1.10.0...v1.11.0) (2026-12-11)
+
+
+### Added
+
+* change the addresses sign-ins are accepted from on the admin settings page ([#917](https://github.com/ValenceOSS/Valence/issues/917)) ([bd99a7e](https://github.com/ValenceOSS/Valence/commit/bd99a7e206cea29500d71cd492a305884618effd))
+* **kodi:** an add-on for kodi that signs in with a code and keeps your place in valence ([#983](https://github.com/ValenceOSS/Valence/issues/983)) ([10c30d1](https://github.com/ValenceOSS/Valence/commit/10c30d153931f8901786f9b0796c571bd3a0167e)), closes [#948](https://github.com/ValenceOSS/Valence/issues/948)
+* look music up on a musicbrainz server of your own ([#1023](https://github.com/ValenceOSS/Valence/issues/1023)) ([f4f4ecb](https://github.com/ValenceOSS/Valence/commit/f4f4ecb77a56a7b088ae34d08fe2f7cb8c032480))
+* music previews, playlist folders, recently played and a music polish ([#1024](https://github.com/ValenceOSS/Valence/issues/1024)) ([436ea96](https://github.com/ValenceOSS/Valence/commit/436ea96f510e9209a3918d87cbd0d1c4a2bafd02))
+* new palette, fonts and profile across the phone, web and sites ([#970](https://github.com/ValenceOSS/Valence/issues/970)) ([cdd82d0](https://github.com/ValenceOSS/Valence/commit/cdd82d05adee7fd36fd21694e587e96deb12e375))
+* **plugin-sdk:** soulseek download clients, and reaching a service on your network ([#906](https://github.com/ValenceOSS/Valence/issues/906)) ([81fa03e](https://github.com/ValenceOSS/Valence/commit/81fa03e6117c3cbc1cec737137d542e63e9d8e28))
+* **requests,web,tv:** request a single song on its own, not just its album ([#1027](https://github.com/ValenceOSS/Valence/issues/1027)) ([6c8bf60](https://github.com/ValenceOSS/Valence/commit/6c8bf607fa3075537f7c99ca63eb10409ea5e24f))
+* **requests,web:** give up on a slow download after as little as an hour, or a wait of your own ([#1015](https://github.com/ValenceOSS/Valence/issues/1015)) ([c31741c](https://github.com/ValenceOSS/Valence/commit/c31741c9b032323148f9649de151a7d4d71a5be5))
+* **requests:** fetch an episode from its season pack when it can't be found on its own ([#1011](https://github.com/ValenceOSS/Valence/issues/1011)) ([17b27e9](https://github.com/ValenceOSS/Valence/commit/17b27e9ff748d8d12a248ee81ef54d46ae0c1283))
+* **requests:** Prowlarr releases reach the client, arr failures say why, early releases are fetched ([#935](https://github.com/ValenceOSS/Valence/issues/935)) ([b10dc05](https://github.com/ValenceOSS/Valence/commit/b10dc05b5de43319a877e2b881fb83fccf17190d))
+* **requests:** show what each import is doing on the downloads page, and add import now ([#1001](https://github.com/ValenceOSS/Valence/issues/1001)) ([a2f00ef](https://github.com/ValenceOSS/Valence/commit/a2f00ef9c1560d225aff8c0804620020c2d39268))
+* scans say why each file couldn't be read, and the jobs and media pages show it ([#926](https://github.com/ValenceOSS/Valence/issues/926)) ([7ac6f17](https://github.com/ValenceOSS/Valence/commit/7ac6f17bba67d18e0f7a0d140afd7f5b516d8518))
+* **server,web:** a show's missing episodes say where a request for them stands ([#1017](https://github.com/ValenceOSS/Valence/issues/1017)) ([59dac54](https://github.com/ValenceOSS/Valence/commit/59dac5411caf10db2cb09324f383323948ab707c))
+* skip intros automatically, and skip markers set by hand or read from chapters ([#937](https://github.com/ValenceOSS/Valence/issues/937)) ([03b59b4](https://github.com/ValenceOSS/Valence/commit/03b59b4073832b93826786d77c22a8413ec18046))
+* the open Linear tickets, from audiobook shelves to MusicBrainz matching ([#994](https://github.com/ValenceOSS/Valence/issues/994)) ([6b95dbc](https://github.com/ValenceOSS/Valence/commit/6b95dbc341332b6229b4661cbfe118d412a23adf))
+* **transcoder,docs,repo:** pnpm xtream:fake serves a stand-in iptv provider for working on live tv ([#929](https://github.com/ValenceOSS/Valence/issues/929)) ([31eb81b](https://github.com/ValenceOSS/Valence/commit/31eb81b48c390f3446f5e280a2583b0c499f3600))
+* **tv:** Apple TV polish — pages, look, player, history, music and the phone as its remote ([#900](https://github.com/ValenceOSS/Valence/issues/900)) ([4fa2dbf](https://github.com/ValenceOSS/Valence/commit/4fa2dbfbce4a5c9439013d31cae8bb1f7119032e))
+* **web:** download clients by kind with their own rules, and a scrollbar under wide tables ([#987](https://github.com/ValenceOSS/Valence/issues/987)) ([212a0be](https://github.com/ValenceOSS/Valence/commit/212a0be4f897fb45c0c9fe307946ae27317982af)), closes [#985](https://github.com/ValenceOSS/Valence/issues/985) [#986](https://github.com/ValenceOSS/Valence/issues/986)
+* **web:** match audiobooks to a recording, and fuller book details and requests ([#980](https://github.com/ValenceOSS/Valence/issues/980)) ([e24727f](https://github.com/ValenceOSS/Valence/commit/e24727fccd09f4538451ff5cda5b3efa3aa0d476))
+* **web:** podcasts, internet radio, playlist import and a richer audio home ([#927](https://github.com/ValenceOSS/Valence/issues/927)) ([2f8f741](https://github.com/ValenceOSS/Valence/commit/2f8f7414f90d8a5ea84d0fcdbb9befb55f247495))
+* **web:** upload progress, one layout for the admin dialogs, and admin pages that read at a glance ([#977](https://github.com/ValenceOSS/Valence/issues/977)) ([5037af0](https://github.com/ValenceOSS/Valence/commit/5037af0f0cff532c09c964b5112c0cc1975e22a4)), closes [#971](https://github.com/ValenceOSS/Valence/issues/971) [#972](https://github.com/ValenceOSS/Valence/issues/972) [#973](https://github.com/ValenceOSS/Valence/issues/973) [#974](https://github.com/ValenceOSS/Valence/issues/974) [#975](https://github.com/ValenceOSS/Valence/issues/975) [#976](https://github.com/ValenceOSS/Valence/issues/976)
+* **web:** write announcements in a rich text editor that shows their formatting ([#1003](https://github.com/ValenceOSS/Valence/issues/1003)) ([e81245f](https://github.com/ValenceOSS/Valence/commit/e81245f1d4544a404ffcb065c6783fdd882a841e))
+* xtream providers as live tv sources, with categories, catch-up, adult channels, stream limits ([#933](https://github.com/ValenceOSS/Valence/issues/933)) ([57e304b](https://github.com/ValenceOSS/Valence/commit/57e304bbaecc0731714e2cf5b633e0ca64323816))
+
+
+### Fixed
+
+* an artist tagged under several names is one entry, and admins can merge or match artists ([#919](https://github.com/ValenceOSS/Valence/issues/919)) ([a00b01a](https://github.com/ValenceOSS/Valence/commit/a00b01aa827c82216ee16edc14b4e4df11f03ebd))
+* audiobook matching shows file paths, full descriptions, disc folders as one book ([#996](https://github.com/ValenceOSS/Valence/issues/996)) ([b55fa76](https://github.com/ValenceOSS/Valence/commit/b55fa761c6c0a1bf754613e0f1bbe08da3805788))
+* **desktop:** the arm64 installer refuses to run on an x64 pc instead of installing nothing ([#916](https://github.com/ValenceOSS/Valence/issues/916)) ([bcd3703](https://github.com/ValenceOSS/Valence/commit/bcd37033c1711f3f3a6b48da3526c1ec0ab08908)), closes [#914](https://github.com/ValenceOSS/Valence/issues/914)
+* **docker:** the browser decoders build in seconds, and the image installs come from cache ([#951](https://github.com/ValenceOSS/Valence/issues/951)) ([e390109](https://github.com/ValenceOSS/Valence/commit/e39010943305f5a7ada3c845213d9523cc8e90a9))
+* joining a live channel no longer fails on a stream-limited provider, and channels start sooner ([#928](https://github.com/ValenceOSS/Valence/issues/928)) ([2f20f63](https://github.com/ValenceOSS/Valence/commit/2f20f6344a914e9ec6deed3c4582fc3bd2bd9575))
+* **landing,docs:** links straight to a page load it, not a 404 or a list of files ([#915](https://github.com/ValenceOSS/Valence/issues/915)) ([63542da](https://github.com/ValenceOSS/Valence/commit/63542da64efb5aa2e35561d7bf8ce7a7382ad40c))
+* **repo:** a test worker in a vm pool is replaced at half a gigabyte, not a share of all memory ([#981](https://github.com/ValenceOSS/Valence/issues/981)) ([d990016](https://github.com/ValenceOSS/Valence/commit/d9900161b90368474367cf3099c1385474a9e256))
+* **repo:** full checks asked for by hand post a commit status a pull request can count ([#982](https://github.com/ValenceOSS/Valence/issues/982)) ([1a5b977](https://github.com/ValenceOSS/Valence/commit/1a5b9773a5ecec4f985c61c281b6794cc8638ec6))
+* **requests:** a service that keeps failing the same way is logged once, until it answers again ([#967](https://github.com/ValenceOSS/Valence/issues/967)) ([c99bfce](https://github.com/ValenceOSS/Valence/commit/c99bfce78809516bb6371917a7ed55e0e584115a))
+* **requests:** anna's archive books couldn't be saved on mysql or mariadb ([#1014](https://github.com/ValenceOSS/Valence/issues/1014)) ([8599961](https://github.com/ValenceOSS/Valence/commit/859996193bfcd37c75a9200a068ab64777c8bbb1))
+* **requests:** file downloads from windows clients, and say why one wasn't filed ([#999](https://github.com/ValenceOSS/Valence/issues/999)) ([180b271](https://github.com/ValenceOSS/Valence/commit/180b2716dff0f498e81d4ad911a39687e01c8c54))
+* **requests:** finished downloads from prowlarr's public indexers weren't removed from the queue ([#1013](https://github.com/ValenceOSS/Valence/issues/1013)) ([09ae662](https://github.com/ValenceOSS/Valence/commit/09ae6625badb2e051da7de9f7a91dbf9bf031f7f))
+* **server:** a series put back a few episodes at a time is said to be ready once ([#979](https://github.com/ValenceOSS/Valence/issues/979)) ([59fbf93](https://github.com/ValenceOSS/Valence/commit/59fbf93956c3bf27084bf8db40955fa8c9fcaf4e)), closes [#978](https://github.com/ValenceOSS/Valence/issues/978)
+* **server:** music with a broken embedded cover, or in Dolby Atmos, is read ([#934](https://github.com/ValenceOSS/Valence/issues/934)) ([010a0f0](https://github.com/ValenceOSS/Valence/commit/010a0f0f4d59fff46754148e1641793c76bf544a))
+* **server:** only shelf audiobooks by the exact author ([#1012](https://github.com/ValenceOSS/Valence/issues/1012)) ([ad38391](https://github.com/ValenceOSS/Valence/commit/ad38391ff90a86d32b9297b29bbf10c9f64cbdfb))
+* **transcoder:** a file in a codec the graphics chip cannot decode is decoded by the processor ([#920](https://github.com/ValenceOSS/Valence/issues/920)) ([0d5ec66](https://github.com/ValenceOSS/Valence/commit/0d5ec66b8538483cb1cfcde4a3e23f60c8b9cb2c))
+* two servers on one machine are both found, and servers are offered by name and logo ([#936](https://github.com/ValenceOSS/Valence/issues/936)) ([6808f43](https://github.com/ValenceOSS/Valence/commit/6808f4335943bd24360ee326545d23f79917e17b))
+* **ui:** type a menu page's ref as motion's own, so the server image builds again ([#1026](https://github.com/ValenceOSS/Valence/issues/1026)) ([5c7d53f](https://github.com/ValenceOSS/Valence/commit/5c7d53fb3680cac0fdb3acf1acce8cf2a82c71d2))
+* **web:** the front page shows radio stations only where there is a music library ([#969](https://github.com/ValenceOSS/Valence/issues/969)) ([336006b](https://github.com/ValenceOSS/Valence/commit/336006bb7dbab90b6df0c2833e54180e21090121))
+
+
+### Faster
+
+* albums, artists and playlists you don't have open in seconds, not minutes ([#1020](https://github.com/ValenceOSS/Valence/issues/1020)) ([b7edd6a](https://github.com/ValenceOSS/Valence/commit/b7edd6a39f34b7a88c872b9ad4d980f792cde668))
+* **repo:** fast checks on every push and full checks on request, each under four minutes ([#945](https://github.com/ValenceOSS/Valence/issues/945)) ([c5e0f7a](https://github.com/ValenceOSS/Valence/commit/c5e0f7a9bb32b57589319f49a4bf02d227eddb13))
+* the home page and discover load in a second, and the rest of the app sends less ([#989](https://github.com/ValenceOSS/Valence/issues/989)) ([2016101](https://github.com/ValenceOSS/Valence/commit/20161015d91d01723a44dc01d2b263485968d564)), closes [#988](https://github.com/ValenceOSS/Valence/issues/988)
+
+
+### Documentation
+
+* **landing:** the 1.10.0 changelog ([c599420](https://github.com/ValenceOSS/Valence/commit/c599420e2f84ad8ab2af80f30048b1b5d6c8f900))
+
 ## [1.10.0](https://github.com/ValenceOSS/Valence/compare/v1.9.0...v1.10.0) (2026-11-24)
 
 
