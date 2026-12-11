@@ -24,8 +24,9 @@ const UNDER_A_CARD = 72;
  * @param label - What the grid holds, read out to anybody who cannot see it.
  * @param onOpen - Told which book was chosen.
  * @param size - How large the covers are drawn, as a viewer chose.
- * @param isHeard - Whether these are audiobooks, whose covers are square, rather than books to read,
- *   whose covers are tall.
+ * @param isHeard - Whether these are audiobooks, drawn on square cards, rather than books to read,
+ *   whose covers are tall. An audiobook's cover is shown whole over a blur of itself, since most
+ *   are a printed book's tall cover rather than a square one.
  */
 const BookGrid = ({ books, label, onOpen, size = 'medium', isHeard = false }: BookGridProps) => {
   const cardOrigin = useCardOrigin();
@@ -47,6 +48,7 @@ const BookGrid = ({ books, label, onOpen, size = 'medium', isHeard = false }: Bo
             key={book.id}
             title={book.title}
             shape={isHeard ? 'square' : 'poster'}
+            {...(isHeard ? { fitsWhole: true } : {})}
             imageUrl={bookCoverUrl(book.id)}
             {...cardOrigin(book.libraryId)}
             subtitle={describeOnShelf(book)}
