@@ -9,6 +9,7 @@ const FEED = `<?xml version="1.0"?>
 <channel>
   <title>The News &amp; Views</title>
   <itunes:author>Global</itunes:author>
+  <description>Talk about &lt;i&gt;the news&lt;/i&gt;.</description>
   <itunes:image href="https://example.test/show.jpg"/>
   <item>
     <title><![CDATA[Episode <b>Two</b>]]></title>
@@ -17,7 +18,7 @@ const FEED = `<?xml version="1.0"?>
     <itunes:duration>1:02:03</itunes:duration>
     <enclosure url="https://example.test/2.mp3?a=1&amp;b=2" type="audio/mpeg"/>
     <itunes:image href='https://example.test/2.jpg'/>
-    <description>It&#39;s &#x41; summary</description>
+    <description>It&#39;s &#x41; summary&lt;p&gt;Warnings:&amp;nbsp;strong&lt;/p&gt;</description>
   </item>
   <item>
     <title>Episode One</title>
@@ -39,6 +40,7 @@ describe('readPodcastFeed', () => {
     expect(read).toMatchObject({
       title: 'The News & Views',
       author: 'Global',
+      description: 'Talk about the news.',
       artworkUrl: 'https://example.test/show.jpg',
     });
     expect(read?.episodes).toHaveLength(2);
@@ -48,7 +50,7 @@ describe('readPodcastFeed', () => {
       durationSeconds: 3723,
       audioUrl: 'https://example.test/2.mp3?a=1&b=2',
       artworkUrl: 'https://example.test/2.jpg',
-      summary: "It's A summary",
+      summary: "It's A summary Warnings: strong",
     });
     expect(read?.episodes[1]).toMatchObject({
       title: 'Episode One',
@@ -86,7 +88,13 @@ describe('readPodcastFeed', () => {
       FEED_URL,
     );
 
-    expect(bare).toEqual({ title: FEED_URL, author: null, artworkUrl: null, episodes: [] });
+    expect(bare).toEqual({
+      title: FEED_URL,
+      author: null,
+      description: null,
+      artworkUrl: null,
+      episodes: [],
+    });
     await expect(
       readPodcastFeed(aWebThatAnswers({}, { 'feed.xml': '<html></html>' }), FEED_URL),
     ).resolves.toBeNull();

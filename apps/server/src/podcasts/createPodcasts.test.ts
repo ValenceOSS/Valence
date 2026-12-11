@@ -18,6 +18,7 @@ const aShow = (n: number, overrides: Partial<PodcastShow> = {}): PodcastShow => 
 const FEED: PodcastFeed = {
   title: 'From The Feed',
   author: 'Feed Author',
+  description: 'What the show is about.',
   artworkUrl: 'https://example.test/art.jpg',
   episodes: [
     {

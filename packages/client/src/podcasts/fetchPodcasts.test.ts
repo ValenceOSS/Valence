@@ -49,7 +49,11 @@ describe('fetchPodcasts', () => {
 
     const fetchMock = aServerAnswering({ show: SHOW, episodes: [] });
 
-    await expect(fetchPodcast('itunes:1')).resolves.toEqual({ show: SHOW, episodes: [] });
+    await expect(fetchPodcast('itunes:1')).resolves.toEqual({
+      show: SHOW,
+      about: null,
+      episodes: [],
+    });
     expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/podcasts/shows/itunes%3A1');
   });
 

@@ -202,7 +202,11 @@ const createPodcasts = ({ store, search, chart, lookup, feed }: PodcastsOptions)
         isFollowed: followed.has(key),
       };
 
-      return { show: full, episodes: episodesOf(full, read, progress) };
+      return {
+        show: full,
+        about: read.description,
+        episodes: episodesOf(full, read, progress),
+      };
     },
 
     follow: async (profileId, key) => {

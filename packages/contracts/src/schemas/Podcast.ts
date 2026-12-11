@@ -31,6 +31,7 @@ const PodcastShowsSchema = z.object({
 
 const PodcastDetailSchema = z.object({
   show: PodcastShowSchema,
+  about: z.string().nullable().default(null),
   episodes: z.array(PodcastEpisodeSchema),
 });
 

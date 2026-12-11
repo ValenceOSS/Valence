@@ -14,6 +14,7 @@ type FeedEpisode = {
 type PodcastFeed = {
   title: string;
   author: string | null;
+  description: string | null;
   artworkUrl: string | null;
   episodes: FeedEpisode[];
 };
@@ -21,6 +22,8 @@ type PodcastFeed = {
 const MOST_EPISODES = 300;
 
 const SUMMARY_LENGTH = 600;
+
+const DESCRIPTION_LENGTH = 1_000;
 
 const ENTITIES: Readonly<Record<string, string>> = {
   amp: '&',
@@ -50,8 +53,13 @@ const decoded = (text: string): string =>
     return ENTITIES[name.toLowerCase()] ?? whole;
   });
 
+const MARKUP = /<[^>]*>/gu;
+
 /**
- * The text of the first element of a name in a piece of a feed, without its markup.
+ * The text of the first element of a name in a piece of a feed, without its markup. A feed often
+ * writes an episode's notes as markup escaped inside its own, so the text is unescaped twice and
+ * markup taken out each time — otherwise the notes would read "&nbsp;" and "<p>" where they meant
+ * a space and a paragraph.
  *
  * @param xml - The piece.
  * @param name - The element, with its namespace where it has one.
@@ -65,8 +73,9 @@ const textOf = (xml: string, name: string): string | null => {
   }
 
   const inner = /^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/u.exec(found)?.[1] ?? found;
-  const plain = decoded(inner.replace(/<[^>]*>/gu, ' '))
+  const plain = decoded(decoded(inner.replace(MARKUP, ' ')).replace(MARKUP, ' '))
     .replace(/\s+/gu, ' ')
+    .replace(/ ([.,;:!?])/gu, '$1')
     .trim();
 
   return plain === '' ? null : plain;
@@ -144,6 +153,11 @@ const readPodcastFeed = async (web: MusicWeb, feedUrl: string): Promise<PodcastF
   return {
     title: textOf(channel, 'title') ?? feedUrl,
     author: textOf(channel, 'itunes:author'),
+    description:
+      (textOf(channel, 'itunes:summary') ?? textOf(channel, 'description'))?.slice(
+        0,
+        DESCRIPTION_LENGTH,
+      ) ?? null,
     artworkUrl: showArtwork,
     episodes: items.flatMap((item) => {
       const audioUrl = attributeOf(item, 'enclosure', 'url');

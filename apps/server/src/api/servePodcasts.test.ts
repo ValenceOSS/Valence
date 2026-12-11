@@ -18,7 +18,7 @@ const somePodcasts = (): Podcasts => ({
   top: vi.fn(() => Promise.resolve({ shows: [SHOW], hasMore: false })),
   mine: vi.fn(() => Promise.resolve({ shows: [], continuing: [], newest: [] })),
   show: vi.fn((_profileId: string, key: string) =>
-    Promise.resolve(key === 'itunes:1' ? { show: SHOW, episodes: [] } : null),
+    Promise.resolve(key === 'itunes:1' ? { show: SHOW, about: null, episodes: [] } : null),
   ),
   follow: vi.fn((_profileId: string, key: string) => Promise.resolve(key === 'itunes:1')),
   unfollow: vi.fn(() => Promise.resolve()),
