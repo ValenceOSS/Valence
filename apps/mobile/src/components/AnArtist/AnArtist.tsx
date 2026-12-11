@@ -1,3 +1,4 @@
+import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
 import { User, UserCheck, UserPlus } from '@keyline-icons/react-native';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -15,11 +16,12 @@ import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
 import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
 import { ATrackList } from '@ValenceMobile/components/ATrackList/ATrackList';
 import { ALabelledToggle } from '@ValenceMobile/components/ALabelledToggle/ALabelledToggle';
-import { requestTheAlbumOf } from '@ValenceMobile/music/requestTheAlbumOf';
+import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
+import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
 import { firstOfTheMix } from '@ValenceClient/music/firstOfTheMix';
 import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfterSongRequest';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import type { MixedTopSongs } from '@ValenceClient/music/mixTopSongs';
 import type { ATrackListMissingSong } from '@ValenceMobile/components/ATrackList/ATrackList.types';
@@ -42,10 +44,9 @@ const POPULAR_AT_FIRST = 5;
 
 /**
  * One artist, as the web's artist page draws them: their picture, a way to follow them, their
- * most-played tracks — Deezer's mixed with the library's, those the library lacks there to
- * preview and ask for unless only the library's are wanted, a handful, and the rest on asking —
- * and their albums and the albums they
- * appear on, lit from behind in the colours of their picture. Playing them plays their popular
+ * most played songs on Deezer, those the library lacks there to preview and ask for unless only the
+ * library's are wanted, a handful at first and the rest on asking, and their albums and the albums
+ * they appear on, lit from behind in the colours of their picture. Playing them plays their popular
  * tracks. Where MusicBrainz knows them, the head says how many of their albums the library holds,
  * and a shelf shows the albums and EPs it does not, each opening the page for asking for it.
  *
@@ -60,6 +61,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
   const askAboutAnAlbum = useAskAboutAnAlbum(onPlaylist);
   const colours = useTheColours();
   const cache = useQueryClient();
+  const reread = useRereadAfterSongRequest();
   const read = useQuery(musicQueries.artist(artistId));
   const discography = useQuery(musicQueries.discography(artistId));
   const top = useQuery({
@@ -68,6 +70,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
   });
   const [isLibraryOnly, setIsLibraryOnly] = useState(false);
   const mayRequestMusic = useMayRequestMusic();
+  const maySongs = useMayRequestSongs();
 
   useStopsPreviewsOnLeaving();
   const player = thePhonesMusicPlayer();
@@ -91,9 +94,8 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
 
   const { artist, albums, appearsOn, popular } = read.data;
   const source = { kind: 'artist' as const, id: artist.id, name: artist.name };
-  const mixed: MixedTopSongs = isLibraryOnly
-    ? { tracks: [...popular], missing: [] }
-    : mixTopSongs(popular, top.data?.songs ?? []);
+  const all = mixTopSongs(popular, top.data?.songs ?? []);
+  const mixed: MixedTopSongs = isLibraryOnly ? { tracks: all.tracks, missing: [] } : all;
   const songs = mixed.tracks;
   const rowCount = mixed.tracks.length + mixed.missing.length;
   const shown = isAllOfIt ? mixed : firstOfTheMix(mixed, POPULAR_AT_FIRST);
@@ -104,14 +106,16 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
     artist: artist.name,
     coverUrl: song.coverUrl,
     previewUrl: song.previewUrl,
+    isRequested: song.isRequested === true,
     ...(mayRequestMusic
       ? {
+          asksForTheSong: maySongs,
           onChoose: () => {
-            void requestTheAlbumOf(
+            requestTheSongOf(
               { title: song.title, artist: artist.name, album: song.album, releaseId: null },
-              () => {
-                void cache.invalidateQueries({ queryKey: requestsQueries.key });
-              },
+              maySongs,
+              showActionSheet,
+              reread,
             );
           },
         }
@@ -217,7 +221,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
                 setIsAllOfIt((was) => !was);
               }}
             >
-              {isAllOfIt ? say('phone.anArtist.showFewer') : say('phone.anArtist.showAll')}
+              {isAllOfIt ? say('common.showFewer') : say('common.showAll')}
             </Button>
           ) : null}
         </>

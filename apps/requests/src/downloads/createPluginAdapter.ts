@@ -63,6 +63,10 @@ const saidOf = (refusal: RemoteRefusal, client: string): Said => {
       return saying('requests.downloads.pluginAdapter.itIsBiggerThanClientWill', { client });
     case 'unavailable':
       return saying('requests.downloads.pluginAdapter.clientCouldNotBeReachedOr', { client });
+    case 'peerAway':
+      return saying('requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares', {
+        client,
+      });
     case 'notSetUp':
       return saying('requests.downloads.pluginAdapter.clientIsNotSetUpCheck', { client });
     case 'failed':
@@ -307,6 +311,7 @@ const createPluginAdapter = ({
         ...base,
         state: status.state,
         phase: 'remote',
+        sharerQueue: status.state === 'queued' ? status.sharerQueue : null,
         problem:
           status.state === 'failed'
             ? saidOf(status.failure ?? { reason: 'failed', message: null }, client.name)
@@ -405,7 +410,11 @@ const createPluginAdapter = ({
       const { value } = await ask('add', release, AddAnswerSchema);
 
       if ('refused' in value) {
-        throw new DownloadClientFailure(saidOf(value.refused, client.name));
+        throw new DownloadClientFailure(
+          saidOf(value.refused, client.name),
+          null,
+          value.refused.reason === 'peerAway',
+        );
       }
 
       return value.id;
@@ -472,6 +481,10 @@ const createPluginAdapter = ({
     remove: async (remoteId, deleteData) => {
       const one = (await sent()).find((each) => each.remoteId === remoteId);
 
+      if (isShared && deleteData) {
+        await sharedFolderOf(remoteId);
+      }
+
       removing.add(remoteId);
       fetcher.forget(copyOf(remoteId));
       finished.delete(remoteId);
@@ -485,11 +498,23 @@ const createPluginAdapter = ({
 
       inTheSharedFolder.delete(remoteId);
 
-      if (deleteData && folder !== null) {
-        await rm(folder, { recursive: true, force: true });
+      const clear = async (): Promise<void> => {
+        if (deleteData && folder !== null) {
+          await rm(folder, { recursive: true, force: true });
+        }
+      };
+
+      try {
+        await ask('remove', { id: remoteId }, NOTHING);
+      } catch (failure) {
+        if (!isShared) {
+          await clear();
+        }
+
+        throw failure;
       }
 
-      await ask('remove', { id: remoteId }, NOTHING);
+      await clear();
       removing.delete(remoteId);
     },
 

@@ -6,6 +6,8 @@ import type { MusicQuality } from '@ValenceContracts/schemas/ParsedRelease';
 
 type NamedBook = { key: string; title: string };
 
+type HeldSongAsked = { releaseGroupId: string; title: string; albumId?: string | null };
+
 type CatalogueLookup = {
   films: (tmdbIds: readonly string[]) => Promise<ReadonlyMap<string, string>>;
   filmIn: (libraryId: string, tmdbId: string) => Promise<string | null>;
@@ -19,6 +21,9 @@ type CatalogueLookup = {
   albumQualities: (
     releaseGroupIds: readonly string[],
   ) => Promise<ReadonlyMap<string, MusicQuality>>;
+  songs: (
+    wanted: readonly HeldSongAsked[],
+  ) => Promise<ReadonlyMap<string, { albumId: string; quality: MusicQuality }>>;
   seriesNarrators: (series: string) => Promise<readonly string[]>;
   artistsNamed: (nameKeys: readonly string[]) => Promise<ReadonlyMap<string, string>>;
   albumsNamed: (titleKeys: readonly string[]) => Promise<ReadonlyMap<string, string>>;
@@ -29,4 +34,4 @@ type CatalogueLookup = {
   ) => Promise<ReadonlyMap<string, { mediaId: string; fromServer: string }>>;
 };
 
-export type { CatalogueLookup, NamedBook };
+export type { HeldSongAsked, CatalogueLookup, NamedBook };

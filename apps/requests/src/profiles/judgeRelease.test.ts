@@ -333,6 +333,20 @@ describe('judgeRelease', () => {
     ).toEqual(['At 3,072 MB it’s larger than this profile’s limit of 2,000']);
   });
 
+  it('ranks every lossless format the same, wherever it comes in the list', () => {
+    const profile = aProfile({ kind: 'music', musicQualities: ['flac24', 'flac', 'mp3-320'] });
+
+    expect(judge('Daft Punk - Discovery (2001) [FLAC 24bit]', profile)).toMatchObject({
+      quality: 3,
+      reasons: ['24-bit FLAC, the first preference'],
+    });
+    expect(judge('Daft Punk - Discovery (2001) [FLAC]', profile)).toMatchObject({
+      quality: 3,
+      reasons: ['FLAC, the first preference'],
+    });
+    expect(judge('Daft Punk - Discovery (2001) [MP3 320]', profile).quality).toBe(1);
+  });
+
   it('refuses a video for music, whatever its sound', () => {
     const profile = aProfile({ kind: 'music', musicQualities: ['flac'] });
 

@@ -6,6 +6,9 @@ import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { APreviewButton } from '@ValenceMobile/components/APreviewButton/APreviewButton';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import type { TheTracksProps } from './TheTracks.types';
+import { Download } from '@keyline-icons/react-native';
+import { Button } from '@ValenceMobile/components/Button/Button';
+import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { say } from '@ValenceI18n/say';
 
 const styles = StyleSheet.create({
@@ -25,12 +28,14 @@ const styles = StyleSheet.create({
 /**
  * An album's songs, numbered and timed, each with a short preview to play in place of its number
  * where Deezer has one, split by disc where there is more than one, with the label it came out on beneath — so
- * somebody can see and hear what they are asking for before they ask.
+ * somebody can see and hear what they are asking for before they ask. Each song can be requested on
+ * its own, where that may be done.
  *
  * @param tracks - The songs, in order.
  * @param label - The label it came out on, where it is known.
+ * @param onRequest - Requests a song on its own, where somebody may.
  */
-const TheTracks = ({ tracks, label }: TheTracksProps) => {
+const TheTracks = ({ tracks, label, onRequest }: TheTracksProps) => {
   const colours = useTheColours();
 
   useStopsPreviewsOnLeaving();
@@ -71,6 +76,17 @@ const TheTracks = ({ tracks, label }: TheTracksProps) => {
                   <Text style={[styles.seconds, { color: colours.textMuted }]}>
                     {formatDuration(track.seconds)}
                   </Text>
+                )}
+                {onRequest === undefined ? null : (
+                  <Button
+                    tone="bare"
+                    label={say('common.requestTitle', { title: track.title })}
+                    onPress={() => {
+                      onRequest(track);
+                    }}
+                  >
+                    <Icon of={Download} size={20} colour={colours.text} />
+                  </Button>
                 )}
               </View>
             ))}

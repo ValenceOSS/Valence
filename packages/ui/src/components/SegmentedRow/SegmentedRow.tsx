@@ -25,6 +25,7 @@ import type { SegmentedRowProps } from './SegmentedRow.types';
  * @param onSelect - Told which one was pressed.
  * @param fills - Whether the choices share the whole width of the track evenly, for a row that is
  *   stretched across its space rather than sized to its words.
+ * @param isDisabled - Whether the choice is held where it is for now, none of it to be pressed.
  * @param className - Extra classes for the caller's own layout.
  */
 const SegmentedRow = ({
@@ -35,6 +36,7 @@ const SegmentedRow = ({
   size = 'md',
   tone = 'inverted',
   fills = false,
+  isDisabled = false,
   className,
 }: SegmentedRowProps) => (
   <div
@@ -55,6 +57,7 @@ const SegmentedRow = ({
         size="none"
         isActive={item.id === value}
         hasTooltip={false}
+        disabled={isDisabled}
         className={cn(
           SEGMENTED.item,
           SEGMENTED.itemSizes[size],

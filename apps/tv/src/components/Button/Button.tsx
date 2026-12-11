@@ -67,6 +67,8 @@ const PLAY_ROUND = 23;
  * moving the remote shifts nothing.
  *
  * @param label - What it says.
+ * @param spokenLabel - What a screen reader reads out in place of its words, where they alone do not
+ *   say which of several alike buttons it is.
  * @param detail - A second, quieter line, such as where a server is.
  * @param icon - What is drawn before the words, as the web's buttons lead with an icon.
  * @param onPress - Told when it is pressed.
@@ -88,6 +90,7 @@ const PLAY_ROUND = 23;
  */
 const Button = ({
   label,
+  spokenLabel,
   detail,
   icon,
   onPress,
@@ -112,7 +115,7 @@ const Button = ({
   return (
     <Focusable
       ref={ref}
-      label={detail === undefined ? label : `${label}, ${detail}`}
+      label={spokenLabel ?? (detail === undefined ? label : `${label}, ${detail}`)}
       onPress={onPress}
       {...(onFocus === undefined ? {} : { onFocus })}
       {...(onBlur === undefined ? {} : { onBlur })}

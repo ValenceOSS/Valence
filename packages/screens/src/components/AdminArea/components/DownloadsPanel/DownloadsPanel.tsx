@@ -35,6 +35,7 @@ import { ChosenDownloadsBar } from './components/ChosenDownloadsBar/ChosenDownlo
 import { PAUSABLE_STATES } from './PAUSABLE_STATES';
 import { ArrQueueTable } from './components/ArrQueueTable/ArrQueueTable';
 import { GiveUpRulesList } from './components/GiveUpRulesList/GiveUpRulesList';
+import { MusicSourcesList } from './components/MusicSourcesList/MusicSourcesList';
 import { describeSpeeds } from './describeSpeeds';
 import type { DownloadClient } from '@ValenceContracts/schemas/DownloadClient';
 import type { Library } from '@ValenceContracts/schemas/Library';
@@ -541,6 +542,7 @@ const DownloadsPanel = () => {
 
         <TabPanel value="rules" travel={travel}>
           <GiveUpRulesList />
+          <MusicSourcesList />
         </TabPanel>
       </PanelCard>
     </Tabs>

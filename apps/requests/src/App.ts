@@ -95,6 +95,7 @@ const createApp = ({
       vpn: readVpn(),
       indexers: await indexers.health(),
       solver: readSolver(),
+      fetchesSongs: (await indexers.musicSourceKinds()).length > 0,
     } satisfies RequestsStatus),
   );
 

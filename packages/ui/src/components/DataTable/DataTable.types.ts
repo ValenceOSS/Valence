@@ -20,6 +20,7 @@ type DataTableProps<Row extends RowData> = {
   expandsOnChoose?: boolean;
   onReorder?: (ids: string[]) => void;
   getRowId?: (row: Row) => string;
+  getRowName?: (row: Row) => string;
   toolbar?: ReactNode;
   getSubRows?: (row: Row) => readonly Row[] | undefined;
   isOpenAtFirst?: boolean;

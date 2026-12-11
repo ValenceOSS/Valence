@@ -38,7 +38,7 @@ import { describeDownloadCost } from '@ValenceScreens/requests/describeDownloadC
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import type { RequestsListProps } from './RequestsList.types';
 import { say } from '@ValenceI18n/say';
-import { catalogueIdOfRequest } from '@ValenceClient/requests/catalogueIdOfRequest';
+import { catalogueTitleOfRequest } from '@ValenceClient/requests/catalogueTitleOfRequest';
 
 const ONE_ACROSS = 100_000;
 const ROW_HEIGHT = 128;
@@ -261,12 +261,7 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
                       return;
                     }
 
-                    onAsk(
-                      askingOf({
-                        kind: request.kind,
-                        id: catalogueIdOfRequest(request),
-                      }),
-                    );
+                    onAsk(askingOf(catalogueTitleOfRequest(request)));
                   }}
                 >
                   {request.state === 'available' && request.mediaId !== null

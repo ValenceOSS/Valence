@@ -104,4 +104,34 @@ describe('AlbumTracks', () => {
 
     forgetThePreviewPlayer();
   });
+
+  it('requests a song on its own from its row, where somebody may', async () => {
+    const onRequest = vi.fn();
+    const espresso = { disc: 1, number: 2, title: 'Espresso', seconds: 175 };
+
+    render(
+      <AlbumTracks
+        tracks={[{ disc: 1, number: 1, title: 'Taste', seconds: 157 }, espresso]}
+        label={null}
+        artist="Sabrina Carpenter"
+        onRequest={onRequest}
+      />,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Request Espresso' }));
+
+    expect(onRequest).toHaveBeenCalledWith(espresso);
+  });
+
+  it('offers no request where nobody may ask for a song', () => {
+    render(
+      <AlbumTracks
+        tracks={[{ disc: 1, number: 1, title: 'Taste', seconds: 157 }]}
+        label={null}
+        artist="Sabrina Carpenter"
+      />,
+    );
+
+    expect(screen.queryByRole('button', { name: /Request/u })).not.toBeInTheDocument();
+  });
 });

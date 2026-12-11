@@ -14,7 +14,8 @@ import type { z } from 'zod';
  * whether it follows new ones and the last season there was to tell them by, and the folders the
  * library already keeps it in; and only an artist the kinds of release, albums alone where none
  * were named. A book series keeps its Audible id, the companions ticked, whether it keeps one
- * narrator, and who reads it in the library. A film or a series
+ * narrator, and who reads it in the library. A song keeps the album it is on and its place there.
+ * A film or a series
  * the library already holds keeps the item it is there as.
  *
  * @param draft - What was asked, read.
@@ -66,6 +67,7 @@ const recordFromDraft = (
   keepsOneNarrator: draft.kind === 'bookSeries' && draft.keepsOneNarrator,
   seriesNarrators: draft.kind === 'bookSeries' ? draft.seriesNarrators : null,
   narrations: draft.kind === 'book' ? (draft.catalogue.narrations ?? null) : null,
+  song: draft.kind === 'song' ? (draft.catalogue.song ?? null) : null,
   narrationsWanted:
     draft.kind !== 'book'
       ? null

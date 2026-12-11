@@ -77,11 +77,18 @@ const lostEntry = (n: number) => ({
   item: null,
 });
 
-const missingEntry = (n: number, title: string) => ({
+const missingEntry = (n: number, title: string, isRequested = false) => ({
   id: `00000000-0000-4000-8000-0000000e${n.toString().padStart(4, '0')}`,
   position: n * 1024,
   addedAt: '2026-09-18T00:00:00.000Z',
-  missing: { title, artist: 'Mara Quill', album: 'Coastal', releaseId: null, coverUrl: null },
+  missing: {
+    title,
+    artist: 'Mara Quill',
+    album: 'Coastal',
+    releaseId: null,
+    coverUrl: null,
+    isRequested,
+  },
   item: null,
 });
 
@@ -349,6 +356,17 @@ describe('PlaylistView', () => {
     );
 
     expect(await screen.findByRole('dialog', { name: 'Request its album' })).toBeInTheDocument();
+  });
+
+  it('says a missing song somebody asked for already is requested, offering no Request', async () => {
+    held.music = true;
+    serve(summary({ missingCount: 1 }), [entry(1, aTrack(1)), missingEntry(2, 'Low Tide', true)]);
+    renderInAnAddress(<PlaylistView playlistId={PLAYLIST_ID} />);
+
+    expect(await screen.findByText('Requested')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Request the album Low Tide is on' }),
+    ).not.toBeInTheDocument();
   });
 
   it('offers to request every missing song’s album at once, only to somebody who may', async () => {

@@ -315,6 +315,39 @@ describe('syncItems', () => {
     });
   });
 
+  it('waits for the one song asked for, as there once the library holds it', () => {
+    const song = {
+      ...ARTIST,
+      kind: 'song' as const,
+      title: 'Hey You',
+      musicBrainzId: 'recording',
+      releaseTypes: null,
+    };
+    const wall = [
+      { id: '1', title: 'The Wall', type: 'album' as const, firstReleased: '1979-11-30' },
+    ];
+
+    expect(syncItems(song, { episodes: [], albums: wall }, []).add).toEqual([
+      expect.objectContaining({
+        musicBrainzId: 'recording',
+        title: 'Hey You',
+        airDate: '1979-11-30',
+        trackCount: 1,
+        state: 'waiting',
+      }),
+    ]);
+    expect(
+      syncItems(
+        song,
+        { episodes: [], albums: wall },
+        [],
+        'digital',
+        [],
+        [{ id: 'recording', quality: 'flac' }],
+      ).add.map((item) => item.state),
+    ).toEqual(['available']);
+  });
+
   it('waits for an audiobook once in each narration chosen, and once where none is', () => {
     const book = aMediaRequest({
       kind: 'book',

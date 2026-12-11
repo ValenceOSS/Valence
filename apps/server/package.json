@@ -54,7 +54,7 @@
     "hono": "4.13.18",
     "jose": "6.2.8",
     "mupdf": "1.28.1",
-    "music-metadata": "11.16.1",
+    "music-metadata": "13.2.2",
     "mysql2": "3.24.5",
     "node-unrar-js": "2.0.2",
     "nodemailer": "10.5.0",

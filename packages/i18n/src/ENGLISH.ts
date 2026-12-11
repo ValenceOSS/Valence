@@ -557,6 +557,7 @@ const ENGLISH = {
   'client.requests.describeRequestProgress.albumsHere.other':
     '{here} of {count} albums in the library',
   'client.requests.describeRequestProgress.byArtistName': 'By {artistName}',
+  'client.requests.describeRequestProgress.byArtistNameFromAlbum': 'By {artistName}, from {album}',
   'client.requests.describeRequestProgress.episodesHere.one':
     '{here} of {count} episode in the library',
   'client.requests.describeRequestProgress.episodesHere.other':
@@ -880,6 +881,8 @@ const ENGLISH = {
   'common.count.removed.other': '{count} removed',
   'common.count.requestAlbums.one': 'Request {count} album',
   'common.count.requestAlbums.other': 'Request {count} albums',
+  'common.count.requestSongs.one': 'Request {count} song',
+  'common.count.requestSongs.other': 'Request {count} songs',
   'common.count.results.one': '{count} result',
   'common.count.results.other': '{count} results',
   'common.count.returnedFiles.one': '{count} back',
@@ -896,8 +899,16 @@ const ENGLISH = {
   'common.count.shows.other': '{count} shows',
   'common.count.songs.one': '{count} song',
   'common.count.songs.other': '{count} songs',
+  'common.count.songsCouldNotBeRequested.one': '{count} song couldn’t be requested',
+  'common.count.songsCouldNotBeRequested.other': '{count} songs couldn’t be requested',
+  'common.count.songsNotFoundOnTheirOwn.one':
+    '{count} song can’t be found on its own. Request its album instead.',
+  'common.count.songsNotFoundOnTheirOwn.other':
+    '{count} songs can’t be found on their own. Request their albums instead.',
   'common.count.songsNotInYourLibrary.one': '{count} song not in your library',
   'common.count.songsNotInYourLibrary.other': '{count} songs not in your library',
+  'common.count.songsRequested.one': '{count} song requested',
+  'common.count.songsRequested.other': '{count} songs requested',
   'common.count.stars.one': '{count} star',
   'common.count.stars.other': '{count} stars',
   'common.count.stillLookingForAlbums.one':
@@ -963,7 +974,6 @@ const ENGLISH = {
   'common.downloadItAgain': 'Download it again',
   'common.downloads': 'Downloads',
   'common.downloadTitle': 'Download {title}',
-  'common.dragToChangeTheOrder': 'Drag to change the order',
   'common.dragToMovePinchToZoom': 'Drag the picture to move it. Pinch to zoom.',
   'common.duckDuckGo': 'DuckDuckGo',
   'common.duration': 'Duration',
@@ -1535,14 +1545,21 @@ const ENGLISH = {
   'common.request': 'Request',
   'common.requested': 'Requested',
   'common.requestHere': 'Request here',
+  'common.requestingSongCurrentOfTotal': 'Requesting song {current} of {total}…',
   'common.requestItsAlbum': 'Request its album',
   'common.requestMedia': 'Request media',
   'common.requestMissingSongs': 'Request missing songs',
   'common.requestMore': 'Request more…',
   'common.requests': 'Requests',
+  'common.requestsEachMissingSongOnItsOwn':
+    'Requests each song that isn’t in your library on its own, filed with its album. Untick any you don’t want.',
   'common.requestsTheAlbumsTheMissingSongsAreOn':
     'Requests the albums that the songs not in your library are on. Untick any you don’t want.',
+  'common.requestsTitleOnItsOwn': 'Requests just “{title}”, filed with its album.',
+  'common.requestsTitleOnItsOwnFiledWithAlbum':
+    'Requests just “{title}”, filed with the rest of {album}.',
   'common.requestTheAlbumTitleIsOn': 'Request the album {title} is on',
+  'common.requestThisSong': 'Request this song',
   'common.requestTitle': 'Request {title}',
   'common.resetAndRebuild': 'Reset and rebuild',
   'common.resetPosition': 'Reset position',
@@ -1606,6 +1623,8 @@ const ENGLISH = {
   'common.shareLink': 'Share link',
   'common.shareWithTheHousehold': 'Share with the household',
   'common.show': 'Show',
+  'common.showAll': 'Show all',
+  'common.showFewer': 'Show fewer',
   'common.showMore': 'Show more',
   'common.shows': 'Shows',
   'common.showsForQuery': 'Shows for “{query}”',
@@ -1645,6 +1664,7 @@ const ENGLISH = {
   'common.sonarr': 'Sonarr',
   'common.songs2': 'Songs',
   'common.songsAndMinutes': '{songs}, {minutes} min',
+  'common.songsOrWholeAlbums': 'Request songs or whole albums',
   'common.source': 'Source',
   'common.sources': 'Sources',
   'common.specials': 'Specials',
@@ -1761,6 +1781,7 @@ const ENGLISH = {
   'common.thisItem': 'This item',
   'common.thisLinkNoLongerWorks': 'This link no longer works.',
   'common.thisServer': 'This server',
+  'common.thisSong': 'This song',
   'common.thoseChangesWereNotSaved': 'Couldn’t save your changes.',
   'common.thoseCouldNotBeRead': 'Couldn’t load these.',
   'common.threeDays': 'Three days',
@@ -1770,6 +1791,7 @@ const ENGLISH = {
   'common.timeLeft': 'Time left',
   'common.timeline': 'Timeline',
   'common.title': 'Title',
+  'common.titleByArtistIsMissing': '{title} by {artist} isn’t in your library.',
   'common.titleByArtistIsNotInYourLibrary':
     '{title} by {artist} isn’t in your library. Choose the album it’s on to request it.',
   'common.titleCountEpisodes.one': '{title} — {count} episode',
@@ -1873,6 +1895,7 @@ const ENGLISH = {
   'common.whoeverRunsThisServerHasTurned':
     'Whoever runs this server has turned this app off. Valence still works in a web browser.',
   'common.whoIsWatching': 'Who’s watching?',
+  'common.wholeAlbum': 'Whole album',
   'common.wholeLibraries': 'Whole libraries',
   'common.wholeSeries': 'Whole series',
   'common.whoMayWatchThis': 'Who can watch this',
@@ -2626,6 +2649,7 @@ const ENGLISH = {
   'error.requests.theCatalogueDoesNotKnowThat':
     'The catalogue doesn’t have that series, or can’t be reached.',
   'error.requests.thisAccountMayNotRequestThat': 'This account isn’t allowed to request that.',
+  'error.requests.thoseAreNotOrdersForMusic': 'Those aren’t valid orders for searching for music.',
   'error.role.aRoleGrantingAdministratorCannotBe':
     'A role with administrator permission can’t be deleted. Change its permissions, or move its members to another role first.',
   'error.role.noSuchRole': 'No such role.',
@@ -2638,6 +2662,8 @@ const ENGLISH = {
   'error.server.noLibraryOfKind': 'There’s no {kind} library to put it in.',
   'error.server.noQualityHereIsAvailableTo':
     'None of the qualities here are available to you, so this can’t be requested.',
+  'error.server.noSourceFetchesSongs':
+    'None of the server’s download sources can fetch a song on its own. Request its album instead.',
   'error.server.somethingOfThatNameIsAlready': 'Something with that name already exists.',
   'error.server.thatDiskIsReadOnlyTo':
     'That disk is read-only to Valence. Give Valence read-write access to delete media there.',
@@ -2650,6 +2676,8 @@ const ENGLISH = {
   'error.server.thatIsALibrarysOwnFolder':
     'That’s a library’s root folder. Edit the library instead.',
   'error.server.thatQualityIsNotAvailableTo': 'That quality isn’t available to you.',
+  'error.server.thatSongCannotBeFoundOnItsOwn':
+    'MusicBrainz can’t find that song on an album, so it can’t be asked for on its own. Request its album instead.',
   'error.server.thatWouldMoveItOntoAnother':
     'Valence can’t move files between disks. Copy it to the other disk on the server instead.',
   'error.server.theFileCouldNotBeWritten': 'Couldn’t save the file.',
@@ -2776,8 +2804,6 @@ const ENGLISH = {
     'It’ll be added to your library once it’s downloaded.',
   'phone.anArtist.anArtistStory.requestTitle': 'Request {title}?',
   'phone.anArtist.notInYourLibrary': 'Not in your library',
-  'phone.anArtist.showAll': 'Show all',
-  'phone.anArtist.showFewer': 'Show fewer',
   'phone.anArtist.thatArtistCouldNotBeRead': 'Couldn’t load that artist.',
   'phone.anAskable.anythingAlreadyDownloadedForItIs':
     'Any files already downloaded for it will be deleted.',
@@ -3206,6 +3232,7 @@ const ENGLISH = {
   'requests.downloads.judgeDownload.itNeverGotItsFileList':
     'It never received its file list, so it never started',
   'requests.downloads.judgeDownload.itStalledWithNobodyToFetch': 'It stalled with no seeders',
+  'requests.downloads.judgeDownload.nobodyStartedSendingIt': 'Nobody sharing it started sending it',
   'requests.downloads.linkFetcher.aLinkWentToHostWhich':
     'A link went to {host}, which the plugin isn’t allowed to download from.',
   'requests.downloads.linkFetcher.nameCouldNotBeDownloadedStatus':
@@ -3237,6 +3264,8 @@ const ENGLISH = {
     '{client} can’t save this download inside its download folder. Check the client’s folder and categories.',
   'requests.downloads.pluginAdapter.clientCouldNotBeReachedOr':
     '{client} couldn’t be reached, or doesn’t have it.',
+  'requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares':
+    '{client} couldn’t reach whoever shares it just now.',
   'requests.downloads.pluginAdapter.clientFoundNoVideoInIt': '{client} found no video in it.',
   'requests.downloads.pluginAdapter.clientHandedBackAFolderOnly':
     '{client} named a folder rather than the files to fetch, which only a Soulseek client may do',
@@ -3446,6 +3475,7 @@ const ENGLISH = {
   'requests.mediaRequests.searchWhat.album': '“{album}”',
   'requests.mediaRequests.searchWhat.it': 'it',
   'requests.mediaRequests.searchWhat.season': 'season {season}',
+  'requests.mediaRequests.searchWhat.song': 'the song “{song}”',
   'requests.opds.opdsCatalogue.theBookCouldNotBeSized':
     'The catalogue didn’t say how big the book is (status {status}), so it can’t be downloaded safely.',
   'requests.opds.opdsCatalogue.theCatalogueOffersNoSearch':
@@ -6431,6 +6461,8 @@ const ENGLISH = {
     'A release that doesn’t give its source counts as the lowest quality allowed at its resolution.',
   'screens.adminArea.profileEditor.requiredWords': 'Required words',
   'screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut': 'Search for films once they’re out',
+  'screens.adminArea.profileEditor.selectTheAllowedFormatsBestFirst':
+    'Select the allowed formats, best first. This order ranks releases before anything else, except that the lossless formats rank the same, since they sound the same and only their sizes differ.',
   'screens.adminArea.profileEditor.sizes': 'Sizes',
   'screens.adminArea.profileEditor.smallestMBAnAlbum': 'Minimum (MB per album)',
   'screens.adminArea.profileEditor.theBestThereIs': 'Highest available',
@@ -8187,6 +8219,8 @@ const ENGLISH = {
   'screens.downloadsPanel.describeDownloadState.fromClientIntoTheDownloadFolder':
     'From {client} into the download folder',
   'screens.downloadsPanel.describeDownloadState.importQueued': 'Import queued',
+  'screens.downloadsPanel.describeDownloadState.itIsNumberPlaceInTheir':
+    'Number {place} in the sharer’s queue.',
   'screens.downloadsPanel.describeDownloadState.learningWhatFilesItHolds':
     'Fetching the file list.',
   'screens.downloadsPanel.describeDownloadState.linkingNameIntoFolder':
@@ -8197,6 +8231,8 @@ const ENGLISH = {
   'screens.downloadsPanel.describeDownloadState.nobodyIsSharingItYet': 'No seeders yet.',
   'screens.downloadsPanel.describeDownloadState.nothingIsArriving': 'No data is being received.',
   'screens.downloadsPanel.describeDownloadState.onClient': 'On {client}',
+  'screens.downloadsPanel.describeDownloadState.thePersonSharingItIsSending':
+    'Waiting in the sharer’s queue.',
   'screens.downloadsPanel.describeDownloadState.waitingItsTurnToImport':
     'Waiting its turn to import.',
   'screens.downloadsPanel.describeDownloadState.waitingToBeCopiedFromClient':
@@ -8225,7 +8261,7 @@ const ENGLISH = {
   'screens.downloadsPanel.downloadQueueTable.withoutWaitingForTheNextTry':
     'Without waiting for the next automatic try',
   'screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat':
-    'A magnet link that never fetches its file list, usually because there are no seeders.',
+    'A magnet link that never fetches its file list, usually because there are no seeders, or a Soulseek download the person sharing it never starts sending.',
   'screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes':
     'It has no files Valence can import, such as RAR archives or a disc image. When on, Valence removes it straight away and tries another release.',
   'screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged':
@@ -8234,7 +8270,7 @@ const ENGLISH = {
     'These apply to every download client, unless you change them in that client’s settings.',
   'screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending':
     'It started, but no peers are sending it any more.',
-  'screens.downloadsPanel.giveUpRulesList.missingMetadata': 'Missing metadata',
+  'screens.downloadsPanel.giveUpRulesList.missingMetadata': 'Never starts',
   'screens.downloadsPanel.giveUpRulesList.nothingToImport': 'Nothing to import',
   'screens.downloadsPanel.giveUpRulesList.readingWhenDownloadsAreGivenUp':
     'Loading download failure rules',
@@ -8244,6 +8280,17 @@ const ENGLISH = {
   'screens.downloadsPanel.giveUpRulesList.whatCouldNotBeSaved': 'Couldn’t save {what}.',
   'screens.downloadsPanel.giveUpRulesList.whenDownloadsAreGivenUpOnCouldNotBeRead':
     'Couldn’t load the download failure rules.',
+  'screens.downloadsPanel.musicSourcesList.albumOrder': 'Order for albums',
+  'screens.downloadsPanel.musicSourcesList.aSongIsSearchedForInTurn':
+    'A song asked for on its own is searched for in each kind of source in turn, from the top, until one has it. Drag to change the order.',
+  'screens.downloadsPanel.musicSourcesList.musicSources': 'Music sources',
+  'screens.downloadsPanel.musicSourcesList.offEverySourceIsSearchedAtOnce':
+    'Off, every kind of source is searched at once and the best release wins, wherever it came from.',
+  'screens.downloadsPanel.musicSourcesList.readingTheMusicSources': 'Reading the music sources…',
+  'screens.downloadsPanel.musicSourcesList.searchAlbumsInOrder': 'Search albums in order',
+  'screens.downloadsPanel.musicSourcesList.songOrder': 'Order for songs',
+  'screens.downloadsPanel.musicSourcesList.theMusicSourcesCouldNotBeRead':
+    'The music sources couldn’t be read.',
   'screens.editorsShelves.popularPlaylists': 'Popular playlists',
   'screens.encodingPanel.describeSaving.costsAboutValue': 'Costs about {value}',
   'screens.encodingPanel.describeSaving.costsAboutValueAndBuys':
@@ -11335,6 +11382,7 @@ const ENGLISH = {
   'server.webhooks.notice.requestedBookSeries': '{asker} requested this book series',
   'server.webhooks.notice.requestedFilm': '{asker} requested this film',
   'server.webhooks.notice.requestedSeries': '{asker} requested this series',
+  'server.webhooks.notice.requestedSong': '{asker} requested this song',
   'server.webhooks.notice.requestsBack': 'Requests service is back',
   'server.webhooks.notice.requestsDown': 'Couldn’t reach the requests service',
   'server.webhooks.notice.respondingAgain': 'Responding again',
@@ -11537,6 +11585,7 @@ const ENGLISH = {
   'ui.countMark.plusCount.other': '+{count}',
   'ui.dataTable.filter': 'Filter',
   'ui.dataTable.filterById': 'Filter by {id}',
+  'ui.dataTable.movedToAtOfCount': 'Moved to {at} of {count}',
   'ui.dataTable.nothingHereYet': 'Nothing here yet.',
   'ui.dataTable.rowsFromTo': '{from}–{to}',
   'ui.dataTable.rowsFromToOfCount': '{from}–{to} of {count}',

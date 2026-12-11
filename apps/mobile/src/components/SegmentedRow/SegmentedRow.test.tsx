@@ -36,6 +36,17 @@ describe('SegmentedRow', () => {
     expect(onSelect).toHaveBeenCalledWith('shows');
   });
 
+  it('says nothing was picked while it is held', async () => {
+    const onSelect = jest.fn();
+    const drawn = await render(
+      <SegmentedRow label="Library" items={TWO} value="films" onSelect={onSelect} isDisabled />,
+    );
+
+    await userEvent.press(drawn.getByLabelText('Shows'));
+
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
   it('picks nothing where nothing has been picked yet', async () => {
     const drawn = await render(
       <SegmentedRow label="Library" items={TWO} value={null} onSelect={jest.fn()} />,

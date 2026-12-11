@@ -16,6 +16,7 @@ const DOWNLOAD: QueuedDownload = {
   indexerName: null,
   state: 'downloading',
   phase: null,
+  sharerQueue: null,
   canPause: true,
   problem: null,
   problemCode: null,

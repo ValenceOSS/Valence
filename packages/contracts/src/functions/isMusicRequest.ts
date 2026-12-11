@@ -5,9 +5,9 @@ import type { MediaRequestKind, MusicRequestKind } from '@ValenceContracts/schem
  * TMDB one, fetched from the indexers' music, and filed into a music library.
  *
  * @param kind - The kind.
- * @returns Whether it is an artist or an album.
+ * @returns Whether it is an artist, an album or a song.
  */
 const isMusicRequest = (kind: MediaRequestKind): kind is MusicRequestKind =>
-  kind === 'artist' || kind === 'album';
+  kind === 'artist' || kind === 'album' || kind === 'song';
 
 export { isMusicRequest };

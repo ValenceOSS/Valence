@@ -43,6 +43,7 @@ const refusalOf = (reason: RemoteRefusalReason, source: string): StreamRefusal =
         'sourceNotSetUp',
       );
     case 'unavailable':
+    case 'peerAway':
     case 'failed':
       return new StreamRefusal(
         saying('server.streamSources.refusalOf.sourceCouldNotBeReached', { source }),

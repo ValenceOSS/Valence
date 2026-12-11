@@ -1,9 +1,12 @@
+import { aShownRequest } from '@ValenceServer/testing/aShownRequest';
 import type { MusicPreferences } from '@ValenceContracts/schemas/MusicPreferences';
 import type { MusicPreferenceStore } from '@ValenceServer/music/preferences/MusicPreferenceStore';
 import sharp from 'sharp';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { OpenAPIHono } from '@hono/zod-openapi';
+import { ArtistTopSongsSchema } from '@ValenceContracts/schemas/ArtistTopSongs';
+import { MusicMixSchema } from '@ValenceContracts/schemas/MusicMix';
 import { createApp } from '@ValenceServer/App';
 import { asTheServer } from '@ValenceServer/visibility/asTheServer';
 import { registerMusicRoutes } from './registerMusicRoutes';
@@ -981,6 +984,46 @@ describe('the music routes', () => {
       ],
     });
     expect(topSongs).toHaveBeenCalledWith(asTheServer, 'Bicep');
+  });
+
+  it('marks the songs of a mix and an artist’s top songs the library lacks that are already asked for', async () => {
+    const app = new OpenAPIHono();
+    const music = fakeMusic();
+    const lacked = { album: null, coverUrl: null, before: 0 };
+    const top = { album: 'Bicep', seconds: 268, previewUrl: null, coverUrl: null, track: null };
+
+    music.mixes.read.mockResolvedValueOnce({
+      ...MIX,
+      suggested: [
+        { ...lacked, title: 'Glue', artist: 'Bicep' },
+        { ...lacked, title: 'Apricots', artist: 'Bicep' },
+      ],
+    });
+    registerMusicRoutes(app, {
+      viewerOf: () => Promise.resolve(asTheServer),
+      music: {
+        ...music,
+        topSongs: () =>
+          Promise.resolve({
+            songs: [
+              { ...top, title: 'Glue' },
+              { ...top, title: 'Atlas' },
+            ],
+          }),
+      },
+      requires: () => Promise.resolve(true),
+      everyRequest: () =>
+        Promise.resolve([aShownRequest({ kind: 'song', title: 'Glue', artistName: 'Bicep' })]),
+    });
+
+    const mix = await app.request(`${BASE}/api/music/mixes/${MIX.id}`);
+    const songs = await app.request(`${BASE}/api/music/catalogue/top-songs?artist=Bicep`);
+
+    const { suggested } = MusicMixSchema.parse(await mix.json());
+    const artistSongs = ArtistTopSongsSchema.parse(await songs.json());
+
+    expect(suggested.map((song) => song.isRequested)).toEqual([true, undefined]);
+    expect(artistSongs.songs.map((song) => song.isRequested)).toEqual([true, undefined]);
   });
 
   it('never lets the asker choose whose photograph an artist is given', async () => {

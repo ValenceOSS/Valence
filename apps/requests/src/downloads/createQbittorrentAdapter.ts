@@ -551,6 +551,17 @@ const createQbittorrentAdapter = (
         new URLSearchParams({ hash, id: indices.join('|'), priority: '0' }),
       );
     },
+
+    want: async (hash, indices) => {
+      if (indices.length === 0) {
+        return;
+      }
+
+      await answered(
+        '/api/v2/torrents/filePrio',
+        new URLSearchParams({ hash, id: indices.join('|'), priority: '1' }),
+      );
+    },
   };
 };
 

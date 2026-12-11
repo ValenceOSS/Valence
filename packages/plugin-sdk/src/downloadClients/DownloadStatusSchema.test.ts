@@ -14,6 +14,7 @@ describe('DownloadStatusSchema', () => {
       seeds: null,
       peers: null,
       failure: null,
+      sharerQueue: null,
     });
   });
 

@@ -1,4 +1,5 @@
-import { mkdir, mkdtemp, readFile, stat } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, stat, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -151,6 +152,28 @@ describe('a download client a plugin provides', () => {
     ).toBe('requests.downloads.pluginAdapter.clientSaysTheAccountHasReached');
   });
 
+  it('fails a test the client turns down, rather than reading it as passed', async () => {
+    const { adapter } = build(() => ({ refused: { reason: 'notSetUp', message: null } }));
+
+    expect(await problemOf(adapter.version())).toBe(
+      'requests.downloads.pluginAdapter.clientIsNotSetUpCheck',
+    );
+  });
+
+  it('blames the release, not the client, when whoever shares it can’t be reached', async () => {
+    const away = build(() => ({ refused: { reason: 'peerAway' } }));
+    const limited = build(() => ({ refused: { reason: 'limitReached' } }));
+    const file = { kind: 'nzb', bytes: new Uint8Array([1]) } as const;
+
+    await expect(away.adapter.add(file, 'Film', 'films')).rejects.toMatchObject({
+      isTheRelease: true,
+      said: { code: 'requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares' },
+    });
+    await expect(limited.adapter.add(file, 'Film', 'films')).rejects.toMatchObject({
+      isTheRelease: false,
+    });
+  });
+
   it('refuses an answer that does not read as the SDK says', async () => {
     const { adapter } = build(() => ({ version: 7 }));
 
@@ -164,6 +187,16 @@ describe('a download client a plugin provides', () => {
 
     expect(await adapter.list()).toMatchObject([
       { remoteId: '7', state: 'downloading', phase: 'remote', progress: 0.25, doneBytes: 25 },
+    ]);
+  });
+
+  it('says a queued download waits on the person sharing it, and where in their queue', async () => {
+    const { adapter } = build(() => ({
+      items: [{ id: '7', state: 'queued', progress: 0, sharerQueue: { place: 3 } }],
+    }));
+
+    expect(await adapter.list()).toMatchObject([
+      { remoteId: '7', state: 'queued', sharerQueue: { place: 3 } },
     ]);
   });
 
@@ -374,6 +407,57 @@ describe('a download client a plugin provides', () => {
       },
     ]);
     expect(started.size).toBe(0);
+  });
+
+  it('deletes what came of a Soulseek download taken away part-fetched, once it is stopped', async () => {
+    const shared = join(folder, 'valence', 'b7');
+
+    await mkdir(shared, { recursive: true });
+    await writeFile(join(shared, '01 Track.flac'), 'part');
+
+    const heldWhenCancelled: boolean[] = [];
+    const { adapter, call } = build(
+      (method) => {
+        if (method === 'remove') {
+          heldWhenCancelled.push(existsSync(shared));
+        }
+
+        return method === 'files' ? { folder: 'valence/b7' } : null;
+      },
+      [SENT],
+      folder,
+      'valence-films',
+      'soulseek',
+    );
+
+    await adapter.remove('7', true);
+
+    expect(existsSync(shared)).toBe(false);
+    expect(call.mock.calls.map(([, , method]) => method)).toEqual(['files', 'remove']);
+    expect(heldWhenCancelled).toEqual([true]);
+  });
+
+  it('keeps a Soulseek download’s files while it could not be stopped, since it may still write', async () => {
+    const shared = join(folder, 'valence', 'b8');
+
+    await mkdir(shared, { recursive: true });
+
+    const { adapter } = build(
+      (method) => {
+        if (method === 'remove') {
+          throw new Error('slskd is down.');
+        }
+
+        return method === 'files' ? { folder: 'valence/b8' } : null;
+      },
+      [SENT],
+      folder,
+      'valence-films',
+      'soulseek',
+    );
+
+    await expect(adapter.remove('7', true)).rejects.toThrow();
+    expect(existsSync(shared)).toBe(true);
   });
 
   it('fails a Soulseek download it has no folder of its own to find', async () => {

@@ -31,6 +31,7 @@ const aLookup = (
     filmIn: () => Promise.resolve(null),
     artists: held('artists'),
     albums: held('albums'),
+    songs: () => Promise.resolve(new Map()),
     albumQualities: () => Promise.resolve(new Map()),
     seriesNarrators: () => Promise.resolve([]),
     artistsNamed: held('artistsNamed'),

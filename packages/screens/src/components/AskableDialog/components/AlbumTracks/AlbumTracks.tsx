@@ -17,14 +17,15 @@ import type { AlbumTracksProps } from './AlbumTracks.types';
  * song's number, its title muted, who it is by with a word that it is not in the library, and how
  * long it runs, under one highlight that slides between them, split by disc where there is more
  * than one, and the label it came out on beneath them. Where there is a preview of a song, a mark
- * over its number plays it.
+ * over its number plays it. Each song can be requested on its own, where that may be done.
  *
  * @param tracks - The songs, in order.
  * @param label - The label it came out on, where it is known.
  * @param artist - Who the album is by.
  * @param onArtist - Opens who it is by, where pressing their name may.
+ * @param onRequest - Requests a song on its own, where somebody may.
  */
-const AlbumTracks = ({ tracks, label, artist, onArtist }: AlbumTracksProps) => {
+const AlbumTracks = ({ tracks, label, artist, onArtist, onRequest }: AlbumTracksProps) => {
   const discs = [...new Set(tracks.map((track) => track.disc))];
   const columns = trackRowColumns(false);
   const { containerRef, rect, follow, clear } = useSlidingHighlight();
@@ -69,6 +70,14 @@ const AlbumTracks = ({ tracks, label, artist, onArtist }: AlbumTracksProps) => {
                   showsArtwork={false}
                   columns={columns}
                   onArtist={onArtist}
+                  asksForTheSong={onRequest !== undefined}
+                  onChoose={
+                    onRequest === undefined
+                      ? undefined
+                      : () => {
+                          onRequest(track);
+                        }
+                  }
                 />
               ))}
           </ul>

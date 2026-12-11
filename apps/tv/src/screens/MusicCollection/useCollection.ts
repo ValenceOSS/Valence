@@ -13,12 +13,17 @@ import type { ListenedView } from '@ValenceTv/music/ListenedView';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 
+const ARTIST_ROWS_AT_FIRST = 10;
+
 type MissingSong = {
   before: number;
   title: string;
   artist: string;
+  album: string | null;
+  releaseId: string | null;
   seconds: number | null;
   previewUrl: string | null;
+  isRequested: boolean;
 };
 
 type Collection = {
@@ -31,6 +36,7 @@ type Collection = {
   source: QueueSource;
   isOrdered: boolean;
   showsAlbum: boolean;
+  rowsAtFirst: number | null;
 };
 
 /**
@@ -55,7 +61,7 @@ const lengthOf = (tracks: readonly MusicTrack[]): string => {
 /**
  * Reads what a page of the music section holds — an album, an artist, a playlist, a mix Valence
  * made or somebody's liked songs — as one shape: what it is, the songs on it, and, for an artist,
- * their most played songs on Deezer mixed in; the songs a playlist, a mix or an artist's
+ * their most played songs on Deezer, ten at first; the songs a playlist, a mix or an artist's
  * most played names that the library lacks are kept apart, each in its place, to preview, and
  * their albums.
  *
@@ -99,6 +105,7 @@ const useCollection = (view: ListenedView): Collection | null => {
       source: { kind: 'album', id: view.id, name: item.title },
       isOrdered: false,
       showsAlbum: false,
+      rowsAtFirst: null,
     };
   }
 
@@ -118,13 +125,17 @@ const useCollection = (view: ListenedView): Collection | null => {
         before,
         title: song.title,
         artist: item.title,
+        album: song.album,
+        releaseId: null,
         seconds: song.seconds,
         previewUrl: song.previewUrl,
+        isRequested: song.isRequested === true,
       })),
       albums: [...artist.data.albums, ...artist.data.appearsOn].map(albumItem),
       source: { kind: 'artist', id: view.id, name: item.title },
       isOrdered: false,
       showsAlbum: true,
+      rowsAtFirst: ARTIST_ROWS_AT_FIRST,
     };
   }
 
@@ -140,8 +151,11 @@ const useCollection = (view: ListenedView): Collection | null => {
           before: tracks.length,
           title: entry.missing.title,
           artist: entry.missing.artist,
+          album: entry.missing.album,
+          releaseId: entry.missing.releaseId,
           seconds: entry.missing.seconds ?? null,
           previewUrl: entry.missing.previewUrl ?? null,
+          isRequested: entry.missing.isRequested === true,
         });
       }
     }
@@ -158,6 +172,7 @@ const useCollection = (view: ListenedView): Collection | null => {
       source: { kind: 'playlist', id: view.id, name: item.title },
       isOrdered: playlist.data.playlist.isOrdered,
       showsAlbum: true,
+      rowsAtFirst: null,
     };
   }
 
@@ -173,13 +188,17 @@ const useCollection = (view: ListenedView): Collection | null => {
         before: song.before,
         title: song.title,
         artist: song.artist,
+        album: song.album,
+        releaseId: null,
         seconds: song.seconds ?? null,
         previewUrl: song.previewUrl ?? null,
+        isRequested: song.isRequested === true,
       })),
       albums: [],
       source: { kind: 'tracks', id: view.id, name: item.title, isMix: true },
       isOrdered: false,
       showsAlbum: true,
+      rowsAtFirst: null,
     };
   }
 
@@ -194,6 +213,7 @@ const useCollection = (view: ListenedView): Collection | null => {
       source: { kind: 'liked', id: null, name: LIKED_SONGS.title },
       isOrdered: false,
       showsAlbum: true,
+      rowsAtFirst: null,
     };
   }
 

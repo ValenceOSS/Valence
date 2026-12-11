@@ -73,6 +73,16 @@ describe('answering a plugin call from the requests service', () => {
       value: { releases: [] },
       linkHosts: [],
     });
+    expect(client.search).toHaveBeenCalledWith({ ...ask, track: null });
+  });
+
+  it('asks a Soulseek client for one song, by its title', async () => {
+    const client = aClient();
+    const plugins = { downloadClient: () => client, linkHostsOf: () => Promise.resolve([]) };
+    const ask = { mode: 'music', query: '', artist: 'Björk', album: 'Homogenic', track: 'Jóga' };
+
+    await answerPluginCall(callOf('search', ask), plugins);
+
     expect(client.search).toHaveBeenCalledWith(ask);
   });
 });

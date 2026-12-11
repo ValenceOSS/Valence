@@ -1,4 +1,5 @@
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
+import { heldSongIn } from '@ValenceServer/requests/arrivals/heldSongIn';
 import type {
   HeldEpisode,
   MediaRequest,
@@ -13,14 +14,17 @@ const LOSSLESS = new Set<MusicQuality>(['flac24', 'flac', 'alac']);
 
 type MatchArrivalsOptions = {
   requests: readonly MediaRequest[];
-  lookup: Pick<CatalogueLookup, 'films' | 'series' | 'albums' | 'albumQualities' | 'booksAt'>;
+  lookup: Pick<
+    CatalogueLookup,
+    'films' | 'series' | 'albums' | 'albumQualities' | 'songs' | 'booksAt'
+  >;
   heldEpisodes: (tmdbId: string) => Promise<readonly HeldEpisode[]>;
 };
 
 /**
  * What the libraries now hold of every approved request still waiting on something: a film or a
  * series by its catalogue id, each episode by its season and number, and an album by its
- * MusicBrainz release group, and a book by the folder it was filed into — however it got there, whether Valence filed it, a connected app
+ * MusicBrainz release group, a song as a track of its title on its album, and a book by the folder it was filed into — however it got there, whether Valence filed it, a connected app
  * imported it, or somebody put it there by hand. An album counts only lossless where the request
  * upgrades lossy copies to lossless.
  *
@@ -51,6 +55,24 @@ const matchArrivals = async ({
 
       if (mediaId !== undefined) {
         matched.push({ request, arrivals: { mediaId, episodes: null, albums: null } });
+      }
+
+      continue;
+    }
+
+    if (request.kind === 'song') {
+      const song = request.song ?? null;
+      const held = await heldSongIn(lookup, request.title, song);
+
+      if (
+        song !== null &&
+        held !== undefined &&
+        (request.upgradesToLossless !== true || LOSSLESS.has(held.quality))
+      ) {
+        matched.push({
+          request,
+          arrivals: { mediaId: held.albumId, episodes: null, albums: [song.recordingId] },
+        });
       }
 
       continue;

@@ -390,7 +390,9 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                       ) : (
                         <RankedChoices
                           label={say('screens.adminArea.profileEditor.formats')}
-                          detail={say('screens.adminArea.profileEditor.tickWhatMayBeTakenBest')}
+                          detail={say(
+                            'screens.adminArea.profileEditor.selectTheAllowedFormatsBestFirst',
+                          )}
                           options={optionsOf(MUSIC_QUALITIES)}
                           chosen={values.musicQualities}
                           onChange={(musicQualities) => {

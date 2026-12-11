@@ -504,6 +504,78 @@ describe('DataTable', () => {
     expect(onChooseRow).toHaveBeenCalledWith(ROWS[1]);
   });
 
+  it('moves a row a place with the arrow keys on its handle, telling the caller and saying where it went', async () => {
+    const onReorder = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <DataTable
+        label="Libraries"
+        columns={COLUMNS}
+        rows={ROWS}
+        getRowId={(library) => library.name}
+        getRowName={(library) => library.name}
+        onReorder={onReorder}
+      />,
+    );
+
+    screen.getByRole('button', { name: 'Move Films' }).focus();
+    await user.keyboard('{ArrowDown}');
+
+    expect(onReorder).toHaveBeenLastCalledWith(['Shows', 'Films']);
+    expect(screen.getByText('Moved to 2 of 2')).toHaveAttribute('aria-live', 'polite');
+    expect(screen.getByRole('button', { name: 'Move Films' })).toHaveFocus();
+
+    await user.keyboard('{ArrowUp}');
+
+    expect(onReorder).toHaveBeenLastCalledWith(['Films', 'Shows']);
+    expect(screen.getByText('Moved to 1 of 2')).toBeInTheDocument();
+  });
+
+  it('moves no row past either end', async () => {
+    const onReorder = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <DataTable
+        label="Libraries"
+        columns={COLUMNS}
+        rows={ROWS}
+        getRowId={(library) => library.name}
+        getRowName={(library) => library.name}
+        onReorder={onReorder}
+      />,
+    );
+
+    screen.getByRole('button', { name: 'Move Films' }).focus();
+    await user.keyboard('{ArrowUp}');
+    screen.getByRole('button', { name: 'Move Shows' }).focus();
+    await user.keyboard('{ArrowDown}');
+
+    expect(onReorder).not.toHaveBeenCalled();
+    expect(screen.queryByText(/^Moved to/u)).not.toBeInTheDocument();
+  });
+
+  it('draws a handle to move each row by only where rows can be reordered', () => {
+    const { rerender } = render(
+      <DataTable label="Libraries" columns={COLUMNS} rows={ROWS} getRowId={(row) => row.name} />,
+    );
+
+    expect(screen.queryByRole('button', { name: /^Move/u })).not.toBeInTheDocument();
+
+    rerender(
+      <DataTable
+        label="Libraries"
+        columns={COLUMNS}
+        rows={ROWS}
+        getRowId={(row) => row.name}
+        onReorder={vi.fn()}
+      />,
+    );
+
+    expect(screen.getAllByRole('button', { name: 'Move' })).toHaveLength(2);
+  });
+
   it('draws a toolbar above the rows where it is given one', () => {
     render(
       <DataTable

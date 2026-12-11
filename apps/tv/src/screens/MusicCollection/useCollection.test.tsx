@@ -131,6 +131,7 @@ describe('useCollection', () => {
       source: { kind: 'album', id: ALBUM_ID, name: 'Even In Arcadia' },
       isOrdered: false,
       showsAlbum: false,
+      rowsAtFirst: null,
     });
   });
 
@@ -157,7 +158,7 @@ describe('useCollection', () => {
     expect(collection?.facts).toBe('25 songs, 1 hr 15 min');
   });
 
-  it('reads an artist as Apple Music’s most played songs of theirs mixed with their most liked, ending with their albums and those they appear on', async () => {
+  it('reads an artist as their most played songs on Deezer, ten at first, ending with their albums and those they appear on', async () => {
     const popular = [aTrack(4), aTrack(5)];
     const own = anAlbum();
     const guest = anAlbum({ id: '00000000-0000-4000-8000-00000000a1b2', title: 'Guest Spot' });
@@ -177,6 +178,7 @@ describe('useCollection', () => {
             previewUrl: null,
             coverUrl: null,
             track: null,
+            isRequested: true,
           },
         ],
       });
@@ -188,13 +190,16 @@ describe('useCollection', () => {
     expect(collection?.by).toBeNull();
     expect(collection?.facts).toBe('4 albums · 52 songs');
     expect(collection?.tracks).toEqual(popular);
-    expect(collection?.missing.map((one) => [one.before, one.title])).toEqual([[0, 'Caramel']]);
+    expect(collection?.missing.map((one) => [one.before, one.title, one.isRequested])).toEqual([
+      [0, 'Caramel', true],
+    ]);
     expect(collection?.albums.map((album) => album.title)).toEqual([
       'Even In Arcadia',
       'Guest Spot',
     ]);
     expect(collection?.source).toEqual({ kind: 'artist', id: ARTIST_ID, name: 'Sleep Token' });
     expect(collection?.showsAlbum).toBe(true);
+    expect(collection?.rowsAtFirst).toBe(10);
   });
 
   it('reads a playlist as the songs still on it, by whoever made it, in the order it keeps', async () => {
@@ -247,10 +252,11 @@ describe('useCollection', () => {
       source: { kind: 'liked', id: null, name: 'Liked Songs' },
       isOrdered: false,
       showsAlbum: true,
+      rowsAtFirst: null,
     });
   });
 
-  it('keeps the songs a playlist or a mix holds that the library lacks, each in its place', async () => {
+  it('keeps the songs a playlist or a mix holds that the library lacks, each in its place, and whether each was asked for', async () => {
     const preview = '/api/music/catalogue/named-previews?title=Glue&artist=Bicep';
     const playlist = await read({ kind: 'playlist', id: PLAYLIST_ID }, (cache) => {
       cache.setQueryData(musicQueries.playlist(PLAYLIST_ID).queryKey, {
@@ -262,14 +268,25 @@ describe('useCollection', () => {
             missing: {
               title: 'Glue',
               artist: 'Bicep',
-              album: null,
-              releaseId: null,
+              album: 'Isles',
+              releaseId: '00000000-0000-4000-8000-0000000015e5',
               coverUrl: null,
               previewUrl: preview,
               seconds: 268,
             },
           },
           anEntry(3, aTrack(3)),
+          {
+            ...anEntry(4, null, true),
+            missing: {
+              title: 'Atlas',
+              artist: 'Bicep',
+              album: 'Isles',
+              releaseId: null,
+              coverUrl: null,
+              isRequested: true,
+            },
+          },
         ],
       });
     });
@@ -277,7 +294,17 @@ describe('useCollection', () => {
       cache.setQueryData(musicQueries.mix('daily-1').queryKey, {
         id: 'daily-1',
         kind: 'daily',
-        suggested: [{ title: 'Vale', artist: 'Bicep', album: null, coverUrl: null, before: 0 }],
+        suggested: [
+          { title: 'Vale', artist: 'Bicep', album: null, coverUrl: null, before: 0 },
+          {
+            title: 'Apricots',
+            artist: 'Bicep',
+            album: null,
+            coverUrl: null,
+            before: 1,
+            isRequested: true,
+          },
+        ],
         title: 'Daily Mix 1',
         detail: '',
         trackCount: 2,
@@ -290,10 +317,48 @@ describe('useCollection', () => {
 
     expect(playlist?.tracks).toEqual([aTrack(1), aTrack(3)]);
     expect(playlist?.missing).toEqual([
-      { before: 1, title: 'Glue', artist: 'Bicep', seconds: 268, previewUrl: preview },
+      {
+        before: 1,
+        title: 'Glue',
+        artist: 'Bicep',
+        album: 'Isles',
+        releaseId: '00000000-0000-4000-8000-0000000015e5',
+        seconds: 268,
+        previewUrl: preview,
+        isRequested: false,
+      },
+      {
+        before: 2,
+        title: 'Atlas',
+        artist: 'Bicep',
+        album: 'Isles',
+        releaseId: null,
+        seconds: null,
+        previewUrl: null,
+        isRequested: true,
+      },
     ]);
     expect(mix?.missing).toEqual([
-      { before: 0, title: 'Vale', artist: 'Bicep', seconds: null, previewUrl: null },
+      {
+        before: 0,
+        title: 'Vale',
+        artist: 'Bicep',
+        album: null,
+        releaseId: null,
+        seconds: null,
+        previewUrl: null,
+        isRequested: false,
+      },
+      {
+        before: 1,
+        title: 'Apricots',
+        artist: 'Bicep',
+        album: null,
+        releaseId: null,
+        seconds: null,
+        previewUrl: null,
+        isRequested: true,
+      },
     ]);
   });
 
@@ -325,6 +390,7 @@ describe('useCollection', () => {
       source: { kind: 'tracks', id: 'daily-1', name: 'Daily Mix 1', isMix: true },
       isOrdered: false,
       showsAlbum: true,
+      rowsAtFirst: null,
     });
   });
 });

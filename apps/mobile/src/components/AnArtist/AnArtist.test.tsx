@@ -49,7 +49,42 @@ describe('AnArtist', () => {
     expect(onAlbum).toHaveBeenCalledWith(anAlbum().id);
   });
 
-  it('mixes in their most played songs on Apple Music, which can be left out', async () => {
+  it('says a top song they lack that somebody asked for already is requested', async () => {
+    jest.mocked(fetchArtist).mockResolvedValue({
+      artist: anArtist(),
+      albums: [],
+      appearsOn: [],
+      popular: [aTrack(1)],
+    });
+    jest.mocked(fetchArtistTopSongs).mockResolvedValueOnce({
+      songs: [
+        {
+          title: 'Caramel',
+          album: 'Even In Arcadia',
+          seconds: 300,
+          previewUrl: null,
+          coverUrl: null,
+          track: null,
+          isRequested: true,
+        },
+      ],
+    });
+
+    const drawn = await render(
+      <AnArtist
+        artistId={anArtist().id}
+        onAlbum={jest.fn()}
+        onArtist={jest.fn()}
+        onBack={jest.fn()}
+      />,
+      { wrapper: CacheScope },
+    );
+
+    expect(await drawn.findByText('Caramel')).toBeTruthy();
+    expect(drawn.getByText('Requested')).toBeTruthy();
+  });
+
+  it('lists only their most played songs on Deezer, those not held able to be left out', async () => {
     jest.mocked(fetchArtist).mockResolvedValue({
       artist: anArtist(),
       albums: [],
@@ -66,6 +101,14 @@ describe('AnArtist', () => {
           coverUrl: null,
           track: null,
         },
+        {
+          title: 'Track 2',
+          album: null,
+          seconds: null,
+          previewUrl: null,
+          coverUrl: null,
+          track: aTrack(2),
+        },
       ],
     });
 
@@ -80,7 +123,8 @@ describe('AnArtist', () => {
     );
 
     expect(await drawn.findByText('Caramel')).toBeTruthy();
-    expect(drawn.getByText('Track 1')).toBeTruthy();
+    expect(drawn.getByText('Track 2')).toBeTruthy();
+    expect(drawn.queryByText('Track 1')).toBeNull();
     expect(fetchArtistTopSongs).toHaveBeenCalledWith('Sleep Token', expect.anything());
 
     await fireEvent(
@@ -90,5 +134,6 @@ describe('AnArtist', () => {
     );
 
     expect(drawn.queryByText('Caramel')).toBeNull();
+    expect(drawn.getByText('Track 2')).toBeTruthy();
   });
 });

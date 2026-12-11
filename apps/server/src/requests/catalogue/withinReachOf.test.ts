@@ -23,6 +23,7 @@ const aLookup = (): CatalogueLookup => ({
   filmIn: () => Promise.resolve(null),
   artists: () => Promise.resolve(new Map()),
   albums: () => Promise.resolve(new Map()),
+  songs: () => Promise.resolve(new Map()),
   albumQualities: () => Promise.resolve(new Map()),
   seriesNarrators: () => Promise.resolve([]),
   artistsNamed: () => Promise.resolve(new Map()),

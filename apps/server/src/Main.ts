@@ -398,7 +398,7 @@ import type { Departure } from '@ValenceServer/requests/arrivals/matchDepartures
 import { matchRematches } from '@ValenceServer/requests/arrivals/matchRematches';
 import { createDatabaseLibraryHolds } from '@ValenceServer/requests/arrivals/createDatabaseLibraryHolds';
 import { createDatabaseCatalogueLookup } from '@ValenceServer/requests/catalogue/createDatabaseCatalogueLookup';
-import { heldAlbumsOf } from '@ValenceServer/requests/arrivals/heldAlbumsOf';
+import { heldMusicOf } from '@ValenceServer/requests/arrivals/heldMusicOf';
 import { heldInLibraryOf } from '@ValenceServer/requests/arrivals/heldInLibraryOf';
 import { findOnMusicBrainz } from '@ValenceServer/requests/deezer/findOnMusicBrainz';
 import type { Discovery } from '@ValenceServer/requests/catalogue/Discovery';
@@ -422,6 +422,8 @@ import { missingCoverUrl } from '@ValenceServer/music/web/missingCoverUrl';
 import { readArtistTopSongs } from '@ValenceServer/music/web/readArtistTopSongs';
 import type { ArtistTopSongs } from '@ValenceContracts/schemas/ArtistTopSongs';
 import { describeAlbumForRequest } from '@ValenceServer/requests/musicBrainz/describeAlbumForRequest';
+import { describeSongForRequest } from '@ValenceServer/requests/musicBrainz/describeSongForRequest';
+import { hasTrackPlaces } from '@ValenceServer/requests/musicBrainz/hasTrackPlaces';
 import { readAlbumBarcodes } from '@ValenceServer/requests/musicBrainz/readAlbumBarcodes';
 import { describeArtistForRequest } from '@ValenceServer/requests/musicBrainz/describeArtistForRequest';
 import { findAlbumsOfSongs } from '@ValenceServer/requests/musicBrainz/findAlbumsOfSongs';
@@ -430,7 +432,7 @@ import { searchMusicCatalogue } from '@ValenceServer/requests/musicBrainz/search
 import type {
   MediaRequest,
   MediaRequestKind,
-  MusicRequestKind,
+  MusicCatalogueKind,
   ReleaseType,
   RequestCatalogue,
   Requester,
@@ -3686,24 +3688,27 @@ const jobs = createJobQueue({
           }
 
           const catalogueId = request.musicBrainzId ?? request.tmdbId?.toString() ?? '';
-          const mediaId = isMusicRequest(request.kind)
-            ? request.musicBrainzId === null
+          const mediaId =
+            request.kind === 'song'
               ? null
-              : await tieRequestedAlbum(
-                  requestedAlbums,
-                  filed.libraryId,
-                  request.musicBrainzId,
-                  filed.folder,
-                )
-            : isBookRequest(request.kind) ||
-                request.kind === 'bookSeries' ||
-                request.tmdbId === null
-              ? null
-              : await libraryService.findByCatalogueId(
-                  filed.libraryId,
-                  request.kind,
-                  request.tmdbId.toString(),
-                );
+              : isMusicRequest(request.kind)
+                ? request.musicBrainzId === null
+                  ? null
+                  : await tieRequestedAlbum(
+                      requestedAlbums,
+                      filed.libraryId,
+                      request.musicBrainzId,
+                      filed.folder,
+                    )
+                : isBookRequest(request.kind) ||
+                    request.kind === 'bookSeries' ||
+                    request.tmdbId === null
+                  ? null
+                  : await libraryService.findByCatalogueId(
+                      filed.libraryId,
+                      request.kind,
+                      request.tmdbId.toString(),
+                    );
 
           jobs.reportProgress(
             jobId,
@@ -3713,7 +3718,11 @@ const jobs = createJobQueue({
           );
 
           if (mediaId === null) {
-            if (!isBookRequest(request.kind) && request.kind !== 'bookSeries') {
+            if (
+              !isBookRequest(request.kind) &&
+              request.kind !== 'bookSeries' &&
+              request.kind !== 'song'
+            ) {
               log.warn(
                 'requests',
                 `${filed.title} was filed, but reading ${filed.folder} did not find it as the catalogue’s ${catalogueId}`,
@@ -3937,6 +3946,7 @@ const jobs = createJobQueue({
             {
               describeForRequest,
               describeMusicForRequest,
+              describeSongForRequest: (asked) => describeSongForRequest(musicWebIdle, asked),
               describeBookForRequest: describeBook,
               describeBookSeriesForRequest: describeBookSeries,
             },
@@ -3954,9 +3964,7 @@ const jobs = createJobQueue({
                       into.id,
                       into.keepsShowsTogether,
                     )
-                  : isMusicRequest(request.kind)
-                    ? await heldAlbumsOf(arrivalLookup, catalogue.albums)
-                    : null,
+                  : await heldMusicOf(arrivalLookup, request.kind, catalogue),
             });
           }
 
@@ -5223,7 +5231,7 @@ const describeForRequest = async (
  */
 const describeMusicForRequest = (
   musicBrainzId: string,
-  kind: MusicRequestKind,
+  kind: MusicCatalogueKind,
   mostPages?: number,
   web: MusicWeb = musicWebNow,
 ): Promise<RequestCatalogue | null> =>
@@ -5491,7 +5499,7 @@ const released = createAnswerKeeper<FoundRelease[]>(RELEASES_LIVE_FOR_MS);
  * @returns The reads.
  */
 const albumPageReads = (web: MusicWeb) => ({
-  description: (musicBrainzId: string, kind: MusicRequestKind) =>
+  description: (musicBrainzId: string, kind: MusicCatalogueKind) =>
     [
       described,
       `${kind}:${musicBrainzId}`,
@@ -5524,7 +5532,7 @@ const albumPageReads = (web: MusicWeb) => ({
           barcodes: () => readAlbumBarcodes(web, album.releaseGroupId),
         }),
     ] as const,
-  appleOnMusicBrainz: (kind: MusicRequestKind, appleId: string) =>
+  appleOnMusicBrainz: (kind: MusicCatalogueKind, appleId: string) =>
     [
       foundOnMusicBrainz,
       `apple:${kind}:${appleId}`,
@@ -5963,6 +5971,7 @@ const LINKS_TO_ARRIVALS: Record<MediaRequestKind, (mediaId: string) => string> =
   series: (mediaId) => `/?show=${mediaId}`,
   artist: (mediaId) => `/audio?listen=album:${mediaId}`,
   album: (mediaId) => `/audio?listen=album:${mediaId}`,
+  song: (mediaId) => `/audio?listen=album:${mediaId}`,
   book: (mediaId) => `/?book=${mediaId}`,
   bookSeries: (mediaId) => `/?book=${mediaId}`,
 };
@@ -6050,8 +6059,8 @@ const matchArrivedRequests = async (): Promise<void> => {
 const libraryHolds = createDatabaseLibraryHolds(db);
 
 /**
- * Follows every request whose film, series or album has left the library under the id it arrived
- * as: to the item a scan found it as instead, or, where the library holds it no more, back to
+ * Follows every request whose film, series, album or song has left the library under the id it
+ * arrived as: to the item a scan found it as instead, or, where the library holds it no more, back to
  * failed, so nobody is sent to something that is not there and nothing fetches it again unasked.
  */
 const matchDepartedRequests = async (): Promise<void> => {
@@ -6975,7 +6984,8 @@ const startPlugins = (
     sealingKey: sealingKeyFrom(env.BETTER_AUTH_SECRET),
     redirectUri: `${env.BETTER_AUTH_URL}/api/plugins/oauth/callback`,
     apiVersion: PLUGIN_API_VERSION,
-    fetchFor: (pluginId, hosts) => createPluginFetch({ pluginId, hosts, devHosts }),
+    fetchFor: (pluginId, hosts, localOrigins = []) =>
+      createPluginFetch({ pluginId, hosts, localOrigins, devHosts }),
     segmentsOf: (mediaId) => segmentService.list(mediaId),
     onConnectionLapsed: async (lapse) => {
       const profile = await readProfile(lapse.profileId);
@@ -7876,6 +7886,19 @@ const app = createApp({
   controlQueue: transcoder.controlQueue,
   describeForRequest,
   describeMusicForRequest,
+  describeSongForRequest: (asked) =>
+    describeSongForRequest(musicWebNow, asked, async (musicBrainzId) => {
+      const [keeper, key, read] = readsNow.description(musicBrainzId, 'album');
+      const kept = await keeper.keep(key, read);
+
+      if (hasTrackPlaces(kept)) {
+        return kept;
+      }
+
+      await keeper.refresh(key, read);
+
+      return keeper.keep(key, read);
+    }),
   describeBookForRequest: describeBook,
   describeBookSeriesForRequest: describeBookSeries,
   searchMusicCatalogue: (query, kind) => searchMusicCatalogue(musicWebNow, query, kind),

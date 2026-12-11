@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { aShownRequest } from '@ValenceServer/testing/aShownRequest';
 import { aShownRequestItem } from '@ValenceServer/testing/aShownRequestItem';
 import type { HeldKind } from '@ValenceServer/requests/arrivals/HeldKind';
+import { songKeyOf } from '@ValenceServer/requests/catalogue/songKeyOf';
 import { matchDepartures } from './matchDepartures';
 
 const ALBUM = 'b1392450-e666-3926-a536-22c65f834433';
@@ -11,6 +12,7 @@ const LOOKUP = {
     Promise.resolve(new Map(ids.filter((id) => id === '438631').map((id) => [id, 'dune-again']))),
   series: (ids: readonly string[]) =>
     Promise.resolve(new Map(ids.filter((id) => id === '95396').map((id) => [id, 'severance']))),
+  songs: () => Promise.resolve(new Map()),
   albums: (ids: readonly string[]) =>
     Promise.resolve(new Map(ids.filter((id) => id === ALBUM).map((id) => [id, 'ok-computer']))),
 };
@@ -94,5 +96,59 @@ describe('matchDepartures', () => {
     expect(await matchDepartures({ requests: [book], held: holding(), lookup: LOOKUP })).toEqual(
       [],
     );
+  });
+
+  it('lets a song go once it is taken out of an album the library still holds, and follows one moved', async () => {
+    const asked: { releaseGroupId: string; title: string; albumId?: string | null }[][] = [];
+    const songOf = (title: string, mediaId: string) =>
+      aShownRequest({
+        kind: 'song',
+        tmdbId: null,
+        title,
+        mediaId,
+        items: ARRIVED,
+        song: {
+          recordingId: 'd1392450-e666-3926-a536-22c65f834435',
+          albumMusicBrainzId: ALBUM,
+          album: 'OK Computer',
+          place: 1,
+          disc: null,
+        },
+      });
+    const kept = songOf('Airbag', 'ok-computer');
+    const taken = songOf('Lucky', 'ok-computer');
+    const moved = songOf('Karma Police', 'ok-computer');
+
+    const departed = await matchDepartures({
+      requests: [kept, taken, moved],
+      held: holding('ok-computer'),
+      lookup: {
+        ...LOOKUP,
+        songs: (wanted) => {
+          asked.push([...wanted]);
+
+          return Promise.resolve(
+            new Map([
+              [songKeyOf(ALBUM, 'Airbag'), { albumId: 'ok-computer', quality: 'flac' as const }],
+              [
+                songKeyOf(ALBUM, 'Karma Police'),
+                { albumId: 'ok-computer-2', quality: 'flac' as const },
+              ],
+            ]),
+          );
+        },
+      },
+    });
+
+    expect(departed).toEqual([
+      { request: taken, mediaId: null },
+      { request: moved, mediaId: 'ok-computer-2' },
+    ]);
+    expect(asked).toHaveLength(1);
+    expect(asked[0]?.[0]).toEqual({
+      releaseGroupId: ALBUM,
+      title: 'Airbag',
+      albumId: 'ok-computer',
+    });
   });
 });

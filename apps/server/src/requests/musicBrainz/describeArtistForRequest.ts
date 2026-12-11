@@ -28,8 +28,9 @@ const ReleaseGroupPageSchema = z.object({
 
 /**
  * What MusicBrainz knows of an artist that a request for them needs: their name and the others they
- * go by, whether they have stopped making records, and every release group they are credited on —
- * read a page at a time — each with its kind and when it came out. The newest album's cover stands
+ * go by, whether they have stopped making records, and every release group they are credited on
+ * that was put out officially, as MusicBrainz's own pages list them, leaving out bootlegs — read a
+ * page at a time — each with its kind and when it came out. The newest album's cover stands
  * for the artist.
  *
  * @param web - The way out to the web, paced as MusicBrainz asks.
@@ -64,7 +65,7 @@ const describeArtistForRequest = async (
   for (let page = 0; page < Math.max(Math.min(mostPages, MOST_PAGES), 1); page += 1) {
     const read = ReleaseGroupPageSchema.safeParse(
       await web.json(
-        `https://musicbrainz.org/ws/2/release-group?artist=${id}&limit=${PAGE.toString()}&offset=${(page * PAGE).toString()}&fmt=json`,
+        `https://musicbrainz.org/ws/2/release-group?artist=${id}&release-group-status=website-default&limit=${PAGE.toString()}&offset=${(page * PAGE).toString()}&fmt=json`,
       ),
     );
 

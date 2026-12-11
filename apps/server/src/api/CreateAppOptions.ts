@@ -1,3 +1,4 @@
+import type { SongAsked } from '@ValenceServer/requests/musicBrainz/describeSongForRequest';
 import type { BookStandingStore } from '@ValenceServer/books/standings/BookStandingStore';
 import type { AudiobookCatalogue } from '@ValenceServer/books/matching/AudiobookCatalogue';
 import type { BookAboutFound } from '@ValenceServer/books/about/BookAboutFound';
@@ -98,7 +99,7 @@ import type { RealtimePublisher } from '@ValenceServer/realtime/RealtimePublishe
 import type { EventBus } from '@ValenceServer/events/EventBus';
 import type {
   MusicCatalogueHit,
-  MusicRequestKind,
+  MusicCatalogueKind,
   RequestCatalogue,
   VideoRequestKind,
 } from '@ValenceContracts/schemas/MediaRequest';
@@ -358,11 +359,12 @@ type CreateAppOptions = {
   importedAccounts?: () => Promise<ImportedAccount[]>;
   describeMusicForRequest?: (
     musicBrainzId: string,
-    kind: MusicRequestKind,
+    kind: MusicCatalogueKind,
   ) => Promise<RequestCatalogue | null>;
+  describeSongForRequest?: (asked: SongAsked) => Promise<RequestCatalogue | null>;
   describeBookForRequest?: (openLibraryId: number) => Promise<RequestCatalogue | null>;
   describeBookSeriesForRequest?: (seriesAsin: string) => Promise<RequestCatalogue | null>;
-  searchMusicCatalogue?: (query: string, kind: MusicRequestKind) => Promise<MusicCatalogueHit[]>;
+  searchMusicCatalogue?: (query: string, kind: MusicCatalogueKind) => Promise<MusicCatalogueHit[]>;
   missingAlbums?: MissingAlbumMatcher;
   discovery?: Discovery;
   discoveredShelves?: DiscoveredShelves;

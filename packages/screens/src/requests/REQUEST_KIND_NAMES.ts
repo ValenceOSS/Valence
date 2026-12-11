@@ -6,6 +6,7 @@ const REQUEST_KIND_NAMES: Readonly<Record<MediaRequestKind, string>> = {
   series: say('common.series'),
   artist: say('common.artist'),
   album: say('common.album'),
+  song: say('contracts.schemas.mediaKind.song'),
   book: say('common.book'),
   bookSeries: say('common.bookSeries'),
 };

@@ -3,7 +3,7 @@ import { useInView } from 'motion/react';
 import { useQuery } from '@tanstack/react-query';
 import { MediaCard } from '@ValenceUI/MediaCard';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { catalogueIdOfRequest } from '@ValenceClient/requests/catalogueIdOfRequest';
+import { catalogueTitleOfRequest } from '@ValenceClient/requests/catalogueTitleOfRequest';
 import { askingOf } from '@ValenceScreens/requests/askingOf';
 import { statusOfRequest } from '@ValenceScreens/components/RequestsPage/components/OnItsWayShelf/statusOfRequest';
 import type { OnItsWayCardProps } from './OnItsWayCard.types';
@@ -24,8 +24,9 @@ const NEAR = '0px 50% 0px 50%';
 const OnItsWayCard = ({ request, going, overlayOf, onAsk }: OnItsWayCardProps) => {
   const place = useRef<HTMLDivElement>(null);
   const isNear = useInView(place, { once: true, margin: NEAR });
+  const title = catalogueTitleOfRequest(request);
   const described = useQuery({
-    ...requestsQueries.askable(request.kind, catalogueIdOfRequest(request) || null),
+    ...requestsQueries.askable(title.kind, title.id || null),
     enabled: isNear,
   });
 
@@ -53,7 +54,7 @@ const OnItsWayCard = ({ request, going, overlayOf, onAsk }: OnItsWayCardProps) =
         status={statusOfRequest(request, going)}
         {...(overlay === null ? {} : { overlay })}
         onSelect={() => {
-          onAsk(askingOf({ kind: request.kind, id: catalogueIdOfRequest(request) }));
+          onAsk(askingOf(title));
         }}
       />
     </div>

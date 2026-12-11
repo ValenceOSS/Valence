@@ -26,6 +26,7 @@ describe('sortTorrentFiles', () => {
       program: null,
       hasWanted: true,
       videos: ['Dune (2021)/Dune.2021.1080p.mkv'],
+      tracks: [],
     });
   });
 
@@ -35,7 +36,13 @@ describe('sortTorrentFiles', () => {
         filesOf('The Wall/01 - In the Flesh.flac', 'The Wall/cover.jpg', 'The Wall/rip.log'),
         'music',
       ),
-    ).toEqual({ unwanted: [2], program: null, hasWanted: true, videos: [] });
+    ).toEqual({
+      unwanted: [2],
+      program: null,
+      hasWanted: true,
+      videos: [],
+      tracks: ['The Wall/01 - In the Flesh.flac'],
+    });
   });
 
   it('keeps a book, a PDF among them', () => {
@@ -44,6 +51,7 @@ describe('sortTorrentFiles', () => {
       program: null,
       hasWanted: true,
       videos: [],
+      tracks: [],
     });
   });
 
@@ -59,7 +67,7 @@ describe('sortTorrentFiles', () => {
         ),
         'books',
       ),
-    ).toEqual({ unwanted: [3, 4], program: null, hasWanted: true, videos: [] });
+    ).toEqual({ unwanted: [3, 4], program: null, hasWanted: true, videos: [], tracks: [] });
   });
 
   it('keeps an audiobook of one track a chapter', () => {
@@ -82,6 +90,7 @@ describe('sortTorrentFiles', () => {
       program: 'Dune.2021.1080p.mkv.exe',
       hasWanted: false,
       videos: [],
+      tracks: [],
     });
   });
 

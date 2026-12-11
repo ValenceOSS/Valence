@@ -1,7 +1,7 @@
 /* oxlint-disable valence/no-hard-coded-strings -- a MusicBrainz search query */
 import { z } from 'zod';
 import { quotedForMusicBrainz } from '@ValenceServer/music/web/quotedForMusicBrainz';
-import type { MusicRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import type { MusicCatalogueKind } from '@ValenceContracts/schemas/MediaRequest';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 
 const SURE_ENOUGH = 90;
@@ -25,7 +25,7 @@ const FoundSchema = z.object({
  */
 const findNamedOnMusicBrainz = async (
   web: MusicWeb,
-  kind: MusicRequestKind,
+  kind: MusicCatalogueKind,
   name: string,
   artist: string | null,
 ): Promise<string | null> => {

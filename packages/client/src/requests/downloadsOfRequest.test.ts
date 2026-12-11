@@ -24,6 +24,7 @@ const aQueued = (id: string, sentAt: string): QueuedDownload => ({
   indexerName: 'Indexer',
   state: 'downloading',
   phase: null,
+  sharerQueue: null,
   canPause: true,
   problem: null,
   problemCode: null,

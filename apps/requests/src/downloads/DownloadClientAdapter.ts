@@ -9,6 +9,7 @@ type ClientItem = {
   title: string;
   state: QueuedDownloadState;
   phase?: 'remote' | 'local' | null;
+  sharerQueue?: { place: number | null } | null;
   problem: Said | null;
   progress: number;
   sizeBytes: number | null;
@@ -57,6 +58,7 @@ type DownloadClientAdapter = {
   remove: (remoteId: string, deleteData: boolean) => Promise<void>;
   files?: (remoteId: string) => Promise<TorrentFile[] | null>;
   skip?: (remoteId: string, indices: readonly number[]) => Promise<void>;
+  want?: (remoteId: string, indices: readonly number[]) => Promise<void>;
   recheck?: (remoteId: string) => Promise<void>;
   layout?: (remoteId: string) => Promise<TorrentLayout | null>;
 };

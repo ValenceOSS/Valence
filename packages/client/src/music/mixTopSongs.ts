@@ -7,9 +7,9 @@ type MixedTopSongs = {
 };
 
 /**
- * Mixes an artist's most played songs on Deezer into the library's own most played of theirs:
- * Deezer's songs first, in Deezer's order, each the library's copy where it has one and a song it
- * does not have in its place where it has none, then the library's others in their own order.
+ * An artist's songs as their page lists them: their most played songs on Deezer, in Deezer's
+ * order, each the library's copy where it has one and a song it does not have in its place where it
+ * has none, or the library's own most played of theirs where the library has none of Deezer's.
  *
  * @param popular - The library's most played songs by the artist, most played first.
  * @param top - The artist's most played songs on Deezer, most played first.
@@ -33,14 +33,7 @@ const mixTopSongs = (
     }
   }
 
-  for (const track of popular) {
-    if (!taken.has(track.id)) {
-      taken.add(track.id);
-      tracks.push(track);
-    }
-  }
-
-  return { tracks, missing };
+  return tracks.length === 0 ? { tracks: [...popular], missing } : { tracks, missing };
 };
 
 export type { MixedTopSongs };

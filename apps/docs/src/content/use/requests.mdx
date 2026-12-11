@@ -17,7 +17,7 @@ Open **Requests** from the main navigation. The page has six tabs.
 | Discover    | The films and series trending this week at the top, each with its title logo, to request or read about, then shelves of what is trending, popular and coming soon, and studios you can browse. |
 | Movies      | The full list of popular films, going on as far as you scroll.                                                                                                                                 |
 | Shows       | The same for series.                                                                                                                                                                           |
-| Music       | Artists and albums to ask for.                                                                                                                                                                 |
+| Music       | Artists and albums to ask for. Single songs are asked for from a playlist, a mix, an artist's page or an album's list of songs.                                                                |
 | Books       | Books to ask for.                                                                                                                                                                              |
 | My requests | Everything you have asked for, and where each has got to.                                                                                                                                      |
 
@@ -34,7 +34,21 @@ A series someone has already asked for lists its seasons with the ones already a
 
 A title that is already in the library shows an **In the library** badge and an **Open** button instead. A title someone has already asked for shows where it stands (**Waiting for approval**, **Requested**, **Missing**, **Downloading**, **Importing**, **Declined** or **Failed**) and who asked for it. Choose **I want this too** to join their request: it shows in your own requests, you're told when it arrives, and you can add seasons to it. Joining doesn't approve it; one approval covers everyone who asked.
 
-You need `requests.ask` to request films, series and books, and `requests.askMusic` to request artists and albums. Both are part of the default Member role.
+You need `requests.ask` to request films, series and books, and `requests.askMusic` to request artists, albums and songs. Both are part of the default Member role.
+
+### A single song
+
+A song that isn't in your library can be asked for on its own, without the rest of its album. A song missing from a playlist, a mix or an artist's page has a **Request** button on its row. Its window offers **This song** first and **Whole album** beside it. **Request this song** asks for just that song. In an album's request window, each song in its list has a **Request** button too.
+
+**Request missing songs**, on a playlist or a mix, offers **Songs** first: every missing song, each with a switch, asked for one by one. **Whole albums** asks for the albums they're on instead, as it always has.
+
+A song arrives in its album's folder, under its artist, with the album's cover, as if the rest of the album were on its way. It shows in **My requests** like any other request, with who it's by and the album it's from.
+
+Valence finds the song on MusicBrainz first. When it can't find it on any album, it says so and offers the album instead.
+
+Songs are only offered where the server can fetch one: it needs a music library that takes requests and fetches them itself, and a Soulseek client, a torrent indexer or a Usenet indexer. A library that hands its requests to Lidarr can't take songs, since Lidarr only fetches albums. A song asked for anyway, by an older app or through the API, is refused with the album suggested instead.
+
+On a playlist, a mix or an artist's top songs, a missing song somebody has already asked for is marked as requested, so nobody asks for it twice.
 
 ### Searching
 
@@ -229,7 +243,7 @@ For music requests, the **Artist requests** card on the **Quality profiles** pan
 
 How music requests treat what they fetch:
 
-- **Editions.** An album counts as complete when it has as many tracks as its longest official edition on MusicBrainz. An album filed with fewer says so on the title's page ("12 of 14 tracks"), the release it came from is blocklisted for missing tracks, and a complete copy is looked for.
+- **Editions.** An album counts as complete when it has as many tracks as its standard edition on MusicBrainz, the track count most of its official releases share. A deluxe reissue or box set with extra discs is not waited for, since hardly anybody shares one. An album filed with fewer says so on the title's page ("12 of 14 tracks"), the release it came from is blocklisted for missing tracks, and a complete copy is looked for.
 - **Singles.** When an artist's request watches singles, a single whose every track is on one of their albums, EPs or mixtapes is skipped.
 - **Collaborations.** An album credited to the artist with someone else, such as "One & Another", is filed under the artist asked for. The library lists it under that artist and credits the other on its tracks, so it shows on both artists' pages.
 - **Lossless.** **Upgrade lossy albums to lossless**, in a music request's **Edit** or approval dialog, makes albums you already have as MP3 or AAC wanted again, at a better quality than your copy. The lossless copy is filed beside yours, in a folder ending in "[Lossless]", and yours is never deleted. It's off unless you turn it on.
@@ -259,14 +273,16 @@ The **Downloads** panel has three tabs. **Queue** lists every download Valence h
 
 A [plugin](/plugins/download-clients-and-sources) can add a download client of its own, which downloads on its service: it is listed with the other kinds when adding a client, and needs a download folder, where Valence copies each finished download before filing it. Its downloads show as on the service, then copying, and can't be paused.
 
+**Rules** also sets the **Music sources**: the order Valence searches Soulseek, torrents and Usenet in for music. A song asked for on its own is searched for in each kind in turn, from the top, until one has it; drag the rows to change the order. It starts as Soulseek, then torrents, then Usenet. Only the kinds you have are listed: Soulseek once a Soulseek client is added, torrents and Usenet once an indexer of that kind is turned on. With fewer than two, there's nothing to put in order and the section doesn't show. Albums are searched for in every kind at once, and the best release wins, wherever it came from. Turn on **Search albums in order** to give albums an order of their own too.
+
 **Rules** says when Valence gives up on a download. These apply to every download client, unless you change them in that client's settings. Each wait can be one of those listed, a number of your own, or **Never**, which leaves the download alone however long it takes. **Custom** turns the choice into a field for a number of minutes, hours or days, kept once you press Enter, move on or change the unit, with the menu still beside it to go back to one of the others:
 
-- **Missing metadata**: a magnet that never learns what files it holds, usually because nobody is sharing it. An hour by default.
+- **Never starts**: a magnet that never learns what files it holds, usually because nobody is sharing it, or a Soulseek download that waits in the queue of the person sharing it without starting. An hour by default. Valence tries another release, and leaves that one for half a day.
 - **Stalled**: it started, but nobody is sending it any more. Six hours by default.
 - **Too slow**: at the rate it has averaged, it would still be going after this long. A week by default.
 - **Nothing to import**: the torrent has no files Valence can import, such as RAR archives or a disc image. When on, Valence removes it straight away and tries another release. When off, it downloads anyway and you deal with it. On by default.
 
-Only torrents can be missing metadata, stall or hold nothing to import, so a Usenet client or direct downloads only ever has **Too slow**. A torrent holding a program, or one its client says has failed, is always given up on.
+Only torrents and Soulseek can fail to start, only torrents can stall or hold nothing to import, so a Usenet client or direct downloads only ever has **Too slow**. A torrent holding a program, or one its client says has failed, is always given up on.
 
 Removing a client stops Valence sending to it and following what it sent. What it is already downloading carries on in the client.
 
@@ -277,7 +293,7 @@ Removing a client stops Valence sending to it and following what it sent. What i
 | Permission             | Lets you                                                                           |
 | ---------------------- | ---------------------------------------------------------------------------------- |
 | `requests.ask`         | Ask for films, series and books.                                                   |
-| `requests.askMusic`    | Ask for artists and albums.                                                        |
+| `requests.askMusic`    | Ask for artists, albums and songs.                                                 |
 | `requests.autoApprove` | Skip approval.                                                                     |
 | `requests.viewAll`     | See everybody's requests and how their downloads are going.                        |
 | `requests.approve`     | Approve or refuse requests.                                                        |

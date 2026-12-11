@@ -1,4 +1,5 @@
 import type { MissingAlbum } from '@ValenceContracts/schemas/MissingAlbums';
+import type { MissingSongToAsk } from '@ValenceClient/requests/MissingSongToAsk';
 
 type RequestAlbumsFailure = {
   said: string;
@@ -10,6 +11,7 @@ type RequestAlbumsDialogProps = {
   title: string;
   detail: string;
   albums: readonly MissingAlbum[] | undefined;
+  songs?: readonly MissingSongToAsk[];
   isMatching: boolean;
   failure: RequestAlbumsFailure | null;
   isOpen: boolean;

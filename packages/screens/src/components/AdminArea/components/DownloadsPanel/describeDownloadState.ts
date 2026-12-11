@@ -28,7 +28,13 @@ const describeDownloadState = (download: QueuedDownload): StateBadge => {
             ? say('screens.downloadsPanel.describeDownloadState.waitingToBeCopiedFromClient', {
                 client: download.clientName,
               })
-            : null),
+            : (download.sharerQueue ?? null) === null
+              ? null
+              : download.sharerQueue?.place === null || download.sharerQueue?.place === undefined
+                ? say('screens.downloadsPanel.describeDownloadState.thePersonSharingItIsSending')
+                : say('screens.downloadsPanel.describeDownloadState.itIsNumberPlaceInTheir', {
+                    place: download.sharerQueue.place,
+                  })),
       };
     case 'metadata':
       return download.seeds === 0

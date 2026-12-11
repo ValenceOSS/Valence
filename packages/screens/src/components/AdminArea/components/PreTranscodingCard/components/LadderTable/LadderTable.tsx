@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { Bin as BinIcon, GripVertical as GripVerticalIcon } from '@keyline-icons/react';
+import { Bin as BinIcon } from '@keyline-icons/react';
 import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
 import { DataTable } from '@ValenceUI/DataTable';
@@ -19,6 +19,15 @@ const QUALITY_CHOICES = PRE_TRANSCODE_QUALITIES.map((id) => ({
   id,
   label: QUALITY_STEPS.find((step) => step.id === id)?.label ?? id,
 }));
+
+/**
+ * What a rung's quality is called, such as 1080p.
+ *
+ * @param rung - The rung.
+ * @returns The name of its quality.
+ */
+const qualityNameOf = (rung: DraftRung): string =>
+  QUALITY_CHOICES.find((one) => one.id === rung.target.quality)?.label ?? rung.target.quality;
 
 const CODEC_CHOICES = REENCODE_CODECS.map((codec) => ({
   id: codec,
@@ -92,9 +101,10 @@ const limitChoices = (current: string, quality: string) => {
 /**
  * The pre-transcoding ladder as a table, one rung to a row: the picture, codec and container a copy
  * is made at, the most bits a second it may spend, and how far the library has got at that rung.
- * Rungs are dragged into the order they are worked in, and the last one cannot be removed. The
- * columns stay the same between renders, so a field keeps its cursor while a ceiling is typed. The
- * rung that takes the original's place, where the original is not kept, says so.
+ * Rungs are dragged, or moved with the arrow keys on their handles, into the order they are worked
+ * in, and the last one cannot be removed. The columns stay the same between renders, so a field
+ * keeps its cursor while a ceiling is typed. The rung that takes the original's place, where the
+ * original is not kept, says so.
  *
  * @param rungs - The ladder as it is being edited.
  * @param onChange - Called with a rung and what changed about it.
@@ -117,20 +127,6 @@ const LadderTable = ({
 
   const columns = useMemo<DataTableColumn<DraftRung>[]>(
     () => [
-      {
-        id: 'drag',
-        header: '',
-        enableSorting: false,
-        meta: { shrinks: true },
-        cell: () => (
-          <Icon
-            of={GripVerticalIcon}
-            size={16}
-            tone="muted"
-            label={say('common.dragToChangeTheOrder')}
-          />
-        ),
-      },
       {
         id: 'quality',
         header: say('common.quality'),
@@ -255,9 +251,7 @@ const LadderTable = ({
             variant="ghost"
             size="sm"
             label={say('screens.adminArea.preTranscodingCard.removeTheQualityRung', {
-              quality:
-                QUALITY_CHOICES.find((one) => one.id === row.original.target.quality)?.label ??
-                row.original.target.quality,
+              quality: qualityNameOf(row.original),
             })}
             disabled={rungs.length <= 1}
             onClick={() => {
@@ -279,6 +273,7 @@ const LadderTable = ({
       columns={columns}
       rows={[...rungs]}
       getRowId={(rung) => rung.id}
+      getRowName={qualityNameOf}
       onReorder={onReorder}
     />
   );

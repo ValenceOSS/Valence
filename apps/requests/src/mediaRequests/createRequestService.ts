@@ -1,4 +1,5 @@
 import { isSameAsker } from '@ValenceContracts/functions/isSameAsker';
+import { isIncompleteAlbum } from '@ValenceRequests/mediaRequests/isIncompleteAlbum';
 import type { z } from 'zod';
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import { saying } from '@ValenceI18n/saying';
@@ -918,7 +919,8 @@ const createRequestService = ({
       const isStillWanting = (record: MediaRequestRecord) =>
         waiting.some(
           (item) =>
-            item.requestId === record.id && (item.state === 'waiting' || item.state === 'wanted'),
+            item.requestId === record.id &&
+            (item.state === 'waiting' || item.state === 'wanted' || isIncompleteAlbum(item)),
         );
 
       return kept
@@ -941,6 +943,7 @@ const createRequestService = ({
             seriesAsin,
             libraryId,
             courOrder,
+            song,
           }) => ({
             id,
             kind,
@@ -950,6 +953,7 @@ const createRequestService = ({
             ...(seriesAsin === undefined || seriesAsin === null ? {} : { seriesAsin }),
             libraryId,
             ...(courOrder === undefined || courOrder === null ? {} : { courOrder }),
+            ...(song === undefined || song === null ? {} : { song }),
           }),
         );
     },

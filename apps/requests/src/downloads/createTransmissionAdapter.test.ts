@@ -356,6 +356,8 @@ describe('createTransmissionAdapter', () => {
 
     await adapter.skip?.(HASH, [1]);
     await adapter.skip?.(HASH, []);
+    await adapter.want?.(HASH, [0]);
+    await adapter.want?.(HASH, []);
 
     expect(
       asked
@@ -364,6 +366,7 @@ describe('createTransmissionAdapter', () => {
     ).toEqual([
       { method: 'torrent-get', arguments: { ids: [HASH], fields: ['files'] } },
       { method: 'torrent-set', arguments: { ids: [HASH], 'files-unwanted': [1] } },
+      { method: 'torrent-set', arguments: { ids: [HASH], 'files-wanted': [0] } },
     ]);
   });
 

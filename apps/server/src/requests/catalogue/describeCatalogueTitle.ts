@@ -6,7 +6,7 @@ import type { AlbumFacts, CatalogueTitleDetail } from '@ValenceContracts/schemas
 import type {
   ReleaseType,
   MediaRequestKind,
-  MusicRequestKind,
+  MusicCatalogueKind,
   RequestCatalogue,
 } from '@ValenceContracts/schemas/MediaRequest';
 import type { OpenLibraryDescription } from '@ValenceServer/requests/openLibrary/describeOpenLibraryBook';
@@ -20,10 +20,10 @@ type DescriptionSources = {
   describeTitle: (tmdbId: string, kind: 'tv' | 'movie') => Promise<CatalogueDescription | null>;
   describeMusic: (
     musicBrainzId: string,
-    kind: MusicRequestKind,
+    kind: MusicCatalogueKind,
   ) => Promise<RequestCatalogue | null>;
-  findOnMusicBrainz: (kind: MusicRequestKind, deezerId: number) => Promise<string | null>;
-  findAppleOnMusicBrainz: (kind: MusicRequestKind, appleId: string) => Promise<string | null>;
+  findOnMusicBrainz: (kind: MusicCatalogueKind, deezerId: number) => Promise<string | null>;
+  findAppleOnMusicBrainz: (kind: MusicCatalogueKind, appleId: string) => Promise<string | null>;
   describeBook: (openLibraryId: number) => Promise<OpenLibraryDescription | null>;
   describeAppleAlbum: (album: {
     title: string;
@@ -56,7 +56,7 @@ type DescriptionSources = {
  */
 const musicBrainzIdOf = async (
   sources: DescriptionSources,
-  kind: MusicRequestKind,
+  kind: MusicCatalogueKind,
   id: string,
 ): Promise<string | null> => {
   if (id.startsWith(APPLE_ID_PREFIX)) {
@@ -170,7 +170,7 @@ const describeCatalogueTitle = async (
         };
   }
 
-  if (kind === 'bookSeries') {
+  if (kind === 'bookSeries' || kind === 'song') {
     return null;
   }
 

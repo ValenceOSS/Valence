@@ -33,6 +33,7 @@ const styles = StyleSheet.create({
  * @param fills - Whether it stretches across the width it is given, its choices spread along it.
  * @param isShown - Whether it is showing, fading in and out when that changes.
  *   filter can be put down again.
+ * @param isDisabled - Whether the choice is held where it is for now, none of it to be pressed.
  */
 const SegmentedRow = ({
   label,
@@ -41,6 +42,7 @@ const SegmentedRow = ({
   onSelect,
   fills = false,
   isShown = true,
+  isDisabled = false,
 }: SegmentedRowProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [room, setRoom] = useState(0);
@@ -76,6 +78,7 @@ const SegmentedRow = ({
             onSelect={onSelect}
             fills={fills}
             isShown={isShown}
+            isDisabled={isDisabled}
           />
         </ScrollView>
       </View>

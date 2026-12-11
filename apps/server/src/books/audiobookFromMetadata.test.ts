@@ -7,9 +7,8 @@ const metadata = (
   format: Partial<IAudioMetadata['format']> = {},
 ): IAudioMetadata => ({
   common: {
-    track: { no: null, of: null },
-    disk: { no: null, of: null },
-    movementIndex: { no: null, of: null },
+    getArtist: () => undefined,
+    getArtists: () => undefined,
     ...common,
   },
   format: {
@@ -25,6 +24,7 @@ const metadata = (
     ...format,
   },
   native: {},
+  nativeTyped: {},
   quality: { warnings: [] },
 });
 
@@ -33,7 +33,7 @@ describe('audiobookFromMetadata', () => {
     const heard = audiobookFromMetadata(
       metadata({
         album: 'Dune',
-        albumartist: 'Frank Herbert',
+        albumArtist: 'Frank Herbert',
         title: 'Dune (Unabridged)',
         description: ['A desert planet.'],
       }),
@@ -56,8 +56,8 @@ describe('audiobookFromMetadata', () => {
       audiobookFromMetadata(
         metadata({
           album: 'A Book',
-          albumartist: 'An Author',
-          composer: ['A Reader', 'An Author'],
+          albumArtist: 'An Author',
+          composers: ['A Reader', 'An Author'],
         }),
       )?.about?.narrators,
     ).toEqual(['A Reader']);
@@ -92,16 +92,28 @@ describe('audiobookFromMetadata', () => {
     ]);
   });
 
-  it('counts chapter marks without a timescale in milliseconds, and never past the end', () => {
+  it('counts chapter marks without a timescale in seconds, as an MP3’s come, and never past the end', () => {
     const heard = audiobookFromMetadata(
-      metadata({}, { duration: 100, chapters: [{ title: 'All of it', start: 0, end: 900_000 }] }),
+      metadata(
+        {},
+        {
+          duration: 100,
+          chapters: [
+            { title: 'Start', start: 0, end: 42.5 },
+            { title: 'Rest', start: 42.5, end: 900 },
+          ],
+        },
+      ),
     );
 
-    expect(heard?.marks).toEqual([{ title: 'All of it', startSeconds: 0, endSeconds: 100 }]);
+    expect(heard?.marks).toEqual([
+      { title: 'Start', startSeconds: 0, endSeconds: 42.5 },
+      { title: 'Rest', startSeconds: 42.5, endSeconds: 100 },
+    ]);
   });
 
   it('says where a track comes among the book’s tracks', () => {
-    expect(audiobookFromMetadata(metadata({ track: { no: 7, of: 40 } }))?.track).toBe(7);
+    expect(audiobookFromMetadata(metadata({ trackNumber: 7, trackTotal: 40 }))?.track).toBe(7);
   });
 
   it('hands over the front cover it carries', async () => {

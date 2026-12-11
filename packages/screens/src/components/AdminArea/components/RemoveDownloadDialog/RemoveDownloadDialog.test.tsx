@@ -14,6 +14,7 @@ const DUNE: QueuedDownload = {
   indexerName: null,
   state: 'done',
   phase: null,
+  sharerQueue: null,
   canPause: true,
   problem: null,
   problemCode: null,

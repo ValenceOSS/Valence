@@ -21,6 +21,7 @@ const A_STATUS = {
   },
   indexers: { total: 0, enabled: 0, failing: [] },
   solver: SOLVER_NOT_USED,
+  fetchesSongs: false,
 };
 
 /**
@@ -645,6 +646,7 @@ describe('createRequestsClient with download clients', () => {
     indexerName: null,
     state: 'queued' as const,
     phase: null,
+    sharerQueue: null,
     canPause: true,
     problem: null,
     problemCode: null,

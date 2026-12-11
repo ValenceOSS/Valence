@@ -34,7 +34,10 @@ const answering = () => {
     vi.fn((input: string | URL | Request, init?: RequestInit) => {
       const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
       const answer = url.startsWith('/api/requests/catalogue/search')
-        ? [ORIGIN]
+        ? [
+            { ...ORIGIN, id: '00000000-0000-4000-8000-00000000c0a6', subtitle: 'A Tribute Band' },
+            ORIGIN,
+          ]
         : url.startsWith('/api/requests/profiles?kind=album')
           ? { choices: [], forcedId: null }
           : url === '/api/requests/media'
@@ -57,7 +60,7 @@ const answering = () => {
 };
 
 describe('MixAlbumsDialog', () => {
-  it('finds each album in the catalogue, switched on, and requests those left on', async () => {
+  it('finds each album in the catalogue by its own artist, switched on, and requests those left on', async () => {
     const asked = answering();
     const onClose = vi.fn();
 

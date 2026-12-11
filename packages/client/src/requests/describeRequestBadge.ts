@@ -1,3 +1,4 @@
+import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
 import { sayAgain } from '@ValenceI18n/sayAgain';
 import { docsFor } from '@ValenceCore/functions/docsFor';
 import { describeCalendarDay } from '@ValenceClient/requests/describeCalendarDay';
@@ -89,7 +90,7 @@ const describeRequestBadge = (request: MediaRequest, today = calendarToday()): S
       }
 
       const next = nextAirDate(request);
-      const isMusic = request.kind === 'artist' || request.kind === 'album';
+      const isMusic = isMusicRequest(request.kind);
 
       if (isMusic) {
         return {

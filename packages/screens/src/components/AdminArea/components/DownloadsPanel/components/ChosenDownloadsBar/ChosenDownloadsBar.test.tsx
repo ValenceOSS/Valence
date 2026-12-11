@@ -15,6 +15,7 @@ const aDownload = (id: string, state: QueuedDownload['state']): QueuedDownload =
   indexerName: null,
   state,
   phase: null,
+  sharerQueue: null,
   canPause: true,
   problem: null,
   problemCode: null,

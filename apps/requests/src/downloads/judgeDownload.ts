@@ -36,9 +36,12 @@ const roughly = (ms: number): Said => {
 /**
  * Decides whether a download is never going to arrive, so the next best release can be tried.
  *
- * Four ways it can be doomed, each of which a person watching the client would call it dead:
+ * Five ways it can be doomed, each of which a person watching the client would call it dead:
  *
  * It failed, which the client has said outright.
+ *
+ * It never started on Soulseek: it has sat in the queue of the one person sharing it, nothing yet
+ * sent, for as long as a magnet may go without its file list, where somebody else may send it now.
  *
  * It never learned what it was. A magnet link has to find somebody willing to tell it what files it
  * holds before it can fetch any of them, and one whose tracker is gone or whose swarm is empty sits
@@ -91,6 +94,23 @@ const judgeDownload = (
   now: Date,
   rules: DownloadRules,
 ): Judged => {
+  const since = now.getTime() - Date.parse(download.sentAt);
+  const done = download.doneBytes ?? 0;
+
+  if (
+    download.protocol === 'soulseek' &&
+    download.state === 'queued' &&
+    !download.wasPaused &&
+    done === 0 &&
+    rules.metadataForMs !== null &&
+    since >= rules.metadataForMs
+  ) {
+    return {
+      isDoomed: true,
+      reason: saying('requests.downloads.judgeDownload.nobodyStartedSendingIt'),
+    };
+  }
+
   if (
     download.state === 'done' ||
     download.state === 'paused' ||
@@ -104,9 +124,6 @@ const judgeDownload = (
   if (download.state === 'failed') {
     return { isDoomed: true, reason: download.problem ?? saying('common.theDownloadFailed') };
   }
-
-  const since = now.getTime() - Date.parse(download.sentAt);
-  const done = download.doneBytes ?? 0;
 
   const isWithoutMetadata =
     download.protocol === 'torrent' &&

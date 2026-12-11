@@ -1,6 +1,11 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
-import { Play, Shuffle } from '@keyline-icons/react-native';
+import { Download, Play, Shuffle } from '@keyline-icons/react-native';
+import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
+import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
+import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfterSongRequest';
+import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
+import { chooseOnScreen } from '@ValenceTv/requests/chooseOnScreen';
 import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { Button } from '@ValenceTv/components/Button/Button';
@@ -10,6 +15,7 @@ import { MusicShelf } from '@ValenceTv/components/MusicShelf/MusicShelf';
 import { TrackRow } from '@ValenceTv/components/TrackRow/TrackRow';
 import { PreviewRow } from '@ValenceTv/components/PreviewRow/PreviewRow';
 import { rowsOf } from '@ValenceTv/screens/MusicCollection/rowsOf';
+import { firstOfTheMix } from '@ValenceClient/music/firstOfTheMix';
 import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { useCollection } from './useCollection';
@@ -30,11 +36,14 @@ const KINDS = {
 
 /**
  * An album, an artist, a playlist, a mix Valence made or somebody's liked songs, as the
- * television's music apps show one: its picture beside its name, what it is and how long it lasts, Play and Shuffle beneath, and
- * then every song on it. An artist's page plays their most liked songs, and ends with their albums.
+ * television's music apps show one: its picture beside its name, what it is and how long it lasts,
+ * Play and Shuffle beneath, and then every song on it. An artist's page lists their most played
+ * songs, ten until Show all is chosen, and ends with their albums.
  *
  * Choosing a song plays the list from there and opens what is playing; the page is lit by its own
- * picture.
+ * picture. A song the library does not have has a Request button beside it, where somebody may ask
+ * for music: it asks for the song on its own or its whole album, or only the album where the server
+ * cannot fetch a song by itself. A playlist's song somebody already asked for says so instead.
  *
  * @param view - Which page it is.
  * @param onPlayed - Told once something has started playing, to show it.
@@ -43,6 +52,10 @@ const KINDS = {
  */
 const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionProps) => {
   const collection = useCollection(view);
+  const reread = useRereadAfterSongRequest();
+  const mayRequestMusic = useMayRequestMusic();
+  const maySongs = useMayRequestSongs();
+  const [isAllOfIt, setIsAllOfIt] = useState(false);
 
   useStopsPreviewsOnLeaving();
   const { state, player } = useMusicPlayer(theMusicPlayer());
@@ -123,32 +136,80 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
       <View style={styles.page} onLayout={room.onLayout}>
         {room.height === null ? null : (
           <FlatList
+            testID="collection-rows"
             style={{ height: room.height }}
-            data={rowsOf(collection)}
+            data={rowsOf(
+              isAllOfIt || collection.rowsAtFirst === null
+                ? collection
+                : firstOfTheMix(collection, collection.rowsAtFirst),
+            )}
             keyExtractor={(row) => row.key}
             contentContainerStyle={styles.inside}
             showsVerticalScrollIndicator={false}
             ListHeaderComponent={header}
             ListFooterComponent={
-              collection.albums.length === 0 ? null : (
-                <View style={styles.footer}>
-                  <MusicShelf
-                    title={say('common.albums')}
-                    items={collection.albums}
-                    onOpen={onOpen}
-                  />
-                </View>
-              )
+              <>
+                {collection.rowsAtFirst !== null &&
+                collection.tracks.length + collection.missing.length > collection.rowsAtFirst ? (
+                  <View style={styles.more}>
+                    <Button
+                      label={isAllOfIt ? say('common.showFewer') : say('common.showAll')}
+                      variant="soft"
+                      isPill
+                      onPress={() => {
+                        setIsAllOfIt((was) => !was);
+                      }}
+                    />
+                  </View>
+                ) : null}
+                {collection.albums.length === 0 ? null : (
+                  <View style={styles.footer}>
+                    <MusicShelf
+                      title={say('common.albums')}
+                      items={collection.albums}
+                      onOpen={onOpen}
+                    />
+                  </View>
+                )}
+              </>
             }
             renderItem={({ item }) => (
               <View style={styles.track}>
                 {item.kind === 'missing' ? (
-                  <PreviewRow
-                    title={item.song.title}
-                    artist={item.song.artist}
-                    seconds={item.song.seconds}
-                    previewUrl={item.song.previewUrl}
-                  />
+                  <View style={styles.missing}>
+                    <View style={styles.preview}>
+                      <PreviewRow
+                        title={item.song.title}
+                        artist={item.song.artist}
+                        seconds={item.song.seconds}
+                        previewUrl={item.song.previewUrl}
+                      />
+                    </View>
+                    {item.song.isRequested ? (
+                      <Text style={styles.requested}>{say('common.requested')}</Text>
+                    ) : mayRequestMusic ? (
+                      <Button
+                        label={say('common.request')}
+                        spokenLabel={say('common.requestTitle', { title: item.song.title })}
+                        icon={Download}
+                        variant="soft"
+                        isPill
+                        onPress={() => {
+                          requestTheSongOf(
+                            {
+                              title: item.song.title,
+                              artist: item.song.artist,
+                              album: item.song.album,
+                              releaseId: item.song.releaseId,
+                            },
+                            maySongs,
+                            chooseOnScreen,
+                            reread,
+                          );
+                        }}
+                      />
+                    ) : null}
+                  </View>
                 ) : (
                   <TrackRow
                     track={item.track}
@@ -209,7 +270,20 @@ const styles = StyleSheet.create({
   },
   actions: { flexDirection: 'row', gap: tokens.space.md, marginTop: tokens.space.md },
   track: { paddingHorizontal: tokens.space.edge - tokens.space.md },
+  missing: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.md },
+  preview: { flex: 1 },
+  requested: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.small,
+    paddingHorizontal: tokens.space.md,
+  },
   footer: { marginTop: tokens.space.lg },
+  more: {
+    flexDirection: 'row',
+    paddingHorizontal: tokens.space.edge,
+    paddingTop: tokens.space.md,
+  },
 });
 
 export { MusicCollection };

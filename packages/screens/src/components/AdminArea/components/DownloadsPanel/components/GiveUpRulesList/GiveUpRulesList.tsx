@@ -1,5 +1,4 @@
-import { useRef } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { SettingList } from '@ValenceUI/SettingList';
 import { SettingRow } from '@ValenceUI/SettingRow';
@@ -7,8 +6,7 @@ import { Spinner } from '@ValenceUI/Spinner';
 import { Switch } from '@ValenceUI/Switch';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { changeGiveUpRules } from '@ValenceClient/requests/fetchGiveUpRules';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
+import { useSavesInTurn } from '@ValenceScreens/admin/useSavesInTurn';
 import { metadataWaitChoices } from './metadataWaitChoices';
 import { slowWaitChoices } from './slowWaitChoices';
 import { stalledWaitChoices } from './stalledWaitChoices';
@@ -21,20 +19,12 @@ import { say } from '@ValenceI18n/say';
  * When Valence gives up on a download: how long each kind of trouble is waited out before the
  * download is removed, its release blocklisted and the next best looked for, from the waits on
  * offer or one of somebody's own, or never. These are
- * the defaults: a download client can change any of them in its own settings.
- *
- * A change shows at once and is saved as it is made. Saves go one after another in the order they
- * were made, since each sends every rule and a slower earlier one landing last would undo a later
- * change. If the service refuses one, what it holds is read again once every save still waiting has
- * gone, so the page settles on the rules in force without a read landing between two saves and
- * putting back what a later one changed.
+ * the defaults: a download client can change any of them in its own settings. A change shows at
+ * once and is saved as it is made, one after another.
  */
 const GiveUpRulesList = () => {
-  const cache = useQueryClient();
   const rules = useQuery(requestsQueries.giveUpRules());
-  const saving = useRef<Promise<void>>(Promise.resolve());
-  const waiting = useRef(0);
-  const isOutOfStep = useRef(false);
+  const save = useSavesInTurn(requestsQueries.giveUpRules().queryKey, changeGiveUpRules);
 
   if (rules.isError) {
     return (
@@ -61,39 +51,7 @@ const GiveUpRulesList = () => {
   const kept = rules.data;
 
   const change = (next: Partial<GiveUpRules>, what: string) => {
-    const changed = { ...kept, ...next };
-    const { queryKey } = requestsQueries.giveUpRules();
-
-    void cache.cancelQueries({ queryKey });
-    cache.setQueryData(queryKey, changed);
-    waiting.current += 1;
-
-    saving.current = saving.current
-      .then(() => changeGiveUpRules(changed))
-      .then(
-        ({ refusal }) => {
-          tellOutcome(
-            say('screens.adminArea.giveUpRulesList.whatSaved', { what }),
-            failureOfRefusal(refusal),
-          );
-          isOutOfStep.current ||= refusal !== null;
-        },
-        () => {
-          tellOutcome(
-            '',
-            say('screens.downloadsPanel.giveUpRulesList.whatCouldNotBeSaved', { what }),
-          );
-          isOutOfStep.current = true;
-        },
-      )
-      .then(() => {
-        waiting.current -= 1;
-
-        if (waiting.current === 0 && isOutOfStep.current) {
-          isOutOfStep.current = false;
-          void cache.invalidateQueries({ queryKey });
-        }
-      });
+    save({ ...kept, ...next }, what);
   };
 
   return (

@@ -16,11 +16,11 @@ const readAudioTags = async (path: string): Promise<AudioTags> => {
     value === undefined || value.trim() === '' ? null : value.trim();
 
   return {
-    artist: text(common?.albumartist) ?? text(common?.artist),
+    artist: text(common?.albumArtist) ?? text(common?.artist),
     album: text(common?.album),
     year: common?.year ?? null,
-    disc: common?.disk.no ?? null,
-    track: common?.track.no ?? null,
+    disc: common?.discNumber ?? null,
+    track: common?.trackNumber ?? null,
     title: text(common?.title),
   };
 };

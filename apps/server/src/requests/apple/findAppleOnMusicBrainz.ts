@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { findNamedOnMusicBrainz } from '@ValenceServer/requests/musicBrainz/findNamedOnMusicBrainz';
 import { baseTitleOf } from '@ValenceServer/requests/musicBrainz/baseTitleOf';
 import { tidyAlbumTitle } from '@ValenceServer/music/web/tidyAlbumTitle';
-import type { MusicRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import type { MusicCatalogueKind } from '@ValenceContracts/schemas/MediaRequest';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 
 const ARTIST = 'artist:';
@@ -32,7 +32,7 @@ const LookupSchema = z.object({
  */
 const findAppleOnMusicBrainz = async (
   web: MusicWeb,
-  kind: MusicRequestKind,
+  kind: MusicCatalogueKind,
   appleId: string,
   told: { title: string; artist: string } | null = null,
 ): Promise<string | null> => {

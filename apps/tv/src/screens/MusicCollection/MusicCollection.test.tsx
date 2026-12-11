@@ -1,8 +1,11 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, userEvent } from '@testing-library/react-native';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
+import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { aTrack } from '@ValenceClient/testing/aTrack';
 import { MusicCollection } from '@ValenceTv/screens/MusicCollection/MusicCollection';
+import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
+import { chooseOnScreen } from '@ValenceTv/requests/chooseOnScreen';
 import { aFakeMusicPlayer } from '@ValenceTv/testing/aFakeMusicPlayer';
 import type { MusicPlayer, MusicPlayerState } from '@ValenceClient/music/createMusicPlayer';
 import type { MusicAlbum, MusicArtist } from '@ValenceContracts/schemas/Music';
@@ -10,6 +13,18 @@ import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
 import type { ListenedView } from '@ValenceTv/music/ListenedView';
 
 const mockHeld: { player: MusicPlayer | null } = { player: null };
+
+const mockMay = { music: false, songs: false };
+
+jest.mock('@ValenceClient/requests/useMayRequestMusic', () => ({
+  useMayRequestMusic: () => mockMay.music,
+}));
+
+jest.mock('@ValenceClient/requests/useMayRequestSongs', () => ({
+  useMayRequestSongs: () => mockMay.songs,
+}));
+
+jest.mock('@ValenceNative/requests/requestTheSongOf');
 
 jest.mock('@ValenceClient/music/theMusicPlayer', () => ({
   theMusicPlayer: () => {
@@ -126,6 +141,9 @@ const anAlbumPage = (cache: QueryClient) => {
 describe('MusicCollection', () => {
   beforeEach(() => {
     global.fetch = jest.fn(() => new Promise<Response>(() => undefined));
+    mockMay.music = false;
+    mockMay.songs = false;
+    jest.mocked(requestTheSongOf).mockReset();
   });
 
   it('waits while the page is read', async () => {
@@ -290,6 +308,52 @@ describe('MusicCollection', () => {
     );
 
     expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ kind: 'album', id: ALBUM_ID }));
+    expect(drawn.queryByRole('button', { name: 'Show all' })).toBeNull();
+  });
+
+  it('shows ten of an artist’s songs until Show all is chosen', async () => {
+    aPlayer();
+
+    const { drawn } = await draw({ kind: 'artist', id: ARTIST_ID }, (cache) => {
+      cache.setQueryData(musicQueries.artist(ARTIST_ID).queryKey, {
+        artist: ARTIST,
+        albums: [],
+        appearsOn: [],
+        popular: [],
+      });
+      cache.setQueryData(musicQueries.topSongs(ARTIST.name).queryKey, {
+        songs: Array.from({ length: 12 }, (_unused, at) => ({
+          title: `Lost Song ${at.toString()}`,
+          album: null,
+          seconds: 300,
+          previewUrl: null,
+          coverUrl: null,
+          track: null,
+        })),
+      });
+    });
+
+    expect(drawn.getByText('Lost Song 9')).toBeTruthy();
+    expect(drawn.queryByText('Lost Song 10')).toBeNull();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Show all' }));
+    await fireEvent(drawn.getByTestId('collection-rows'), 'layout', {
+      nativeEvent: { layout: { x: 0, y: 0, width: 1920, height: 1080 } },
+    });
+    await fireEvent(drawn.getByTestId('collection-rows'), 'contentSizeChange', 1920, 4000);
+    await fireEvent.scroll(drawn.getByTestId('collection-rows'), {
+      nativeEvent: {
+        contentOffset: { x: 0, y: 2000 },
+        contentSize: { width: 1920, height: 4000 },
+        layoutMeasurement: { width: 1920, height: 1080 },
+      },
+    });
+
+    expect(await drawn.findByText('Lost Song 11')).toBeTruthy();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Show fewer' }));
+
+    expect(drawn.queryByText('Lost Song 11')).toBeNull();
   });
 
   it('calls liked songs a playlist', async () => {
@@ -333,5 +397,103 @@ describe('MusicCollection', () => {
       }),
     );
     expect(onPlayed).toHaveBeenCalled();
+  });
+
+  describe('a song the library does not have', () => {
+    const aMixMissing = (cache: QueryClient) => {
+      cache.setQueryData(musicQueries.mix('daily-1').queryKey, {
+        id: 'daily-1',
+        kind: 'daily',
+        suggested: [
+          {
+            before: 0,
+            title: 'Low Tide',
+            artist: 'Mara Quill',
+            album: 'Coastal',
+            coverUrl: null,
+          },
+        ],
+        title: 'Daily Mix 1',
+        detail: 'Sleep Token and more',
+        trackCount: 3,
+        coverAlbumIds: [],
+        coverUrls: [],
+        faces: [],
+        tracks: TRACKS,
+      });
+    };
+
+    it('offers no request where nobody may ask for music', async () => {
+      aPlayer();
+      const { drawn } = await draw({ kind: 'mix', id: 'daily-1' }, aMixMissing);
+
+      expect(drawn.getByText('Low Tide')).toBeTruthy();
+      expect(drawn.queryByRole('button', { name: 'Request Low Tide' })).toBeNull();
+    });
+
+    it('asks for the song, or its album, from the Request button beside it, read out by name', async () => {
+      mockMay.music = true;
+      mockMay.songs = true;
+      aPlayer();
+      const { drawn } = await draw({ kind: 'mix', id: 'daily-1' }, aMixMissing);
+
+      expect(drawn.getByText('Request')).toBeTruthy();
+
+      await userEvent.press(drawn.getByRole('button', { name: 'Request Low Tide' }));
+
+      expect(requestTheSongOf).toHaveBeenCalledWith(
+        { title: 'Low Tide', artist: 'Mara Quill', album: 'Coastal', releaseId: null },
+        true,
+        chooseOnScreen,
+        expect.any(Function),
+      );
+    });
+
+    it('reads the requests and the playlists again once a song is requested', async () => {
+      mockMay.music = true;
+      aPlayer();
+      const invalidate = jest
+        .spyOn(QueryClient.prototype, 'invalidateQueries')
+        .mockResolvedValue(undefined);
+      const { drawn } = await draw({ kind: 'mix', id: 'daily-1' }, aMixMissing);
+
+      await userEvent.press(drawn.getByRole('button', { name: 'Request Low Tide' }));
+      jest.mocked(requestTheSongOf).mock.calls[0]?.[3]();
+
+      expect(invalidate).toHaveBeenCalledWith({ queryKey: requestsQueries.key });
+      expect(invalidate).toHaveBeenCalledWith({ queryKey: musicQueries.playlistsKey });
+
+      invalidate.mockRestore();
+    });
+
+    it('says a playlist song somebody already asked for is requested, in place of its button', async () => {
+      mockMay.music = true;
+      aPlayer();
+      const { drawn } = await draw({ kind: 'playlist', id: PLAYLIST_ID }, (cache) => {
+        cache.setQueryData(musicQueries.playlist(PLAYLIST_ID).queryKey, {
+          playlist: PLAYLIST,
+          entries: [
+            {
+              id: '00000000-0000-4000-8000-000000000901',
+              position: 0,
+              addedAt: '2026-01-01T00:00:00.000Z',
+              item: null,
+              missing: {
+                title: 'Low Tide',
+                artist: 'Mara Quill',
+                album: 'Coastal',
+                releaseId: null,
+                coverUrl: null,
+                isRequested: true,
+              },
+            },
+          ],
+        });
+      });
+
+      expect(drawn.getByText('Low Tide')).toBeTruthy();
+      expect(drawn.getByText('Requested')).toBeTruthy();
+      expect(drawn.queryByRole('button', { name: 'Request Low Tide' })).toBeNull();
+    });
   });
 });

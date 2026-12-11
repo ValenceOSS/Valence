@@ -7,6 +7,7 @@ type ACapsuleRowProps = {
   onSelect: (id: string) => void;
   fills?: boolean;
   isShown?: boolean;
+  isDisabled?: boolean;
 };
 
 export type { ACapsuleRowProps };

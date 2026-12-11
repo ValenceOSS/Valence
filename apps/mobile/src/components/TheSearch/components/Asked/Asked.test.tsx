@@ -18,7 +18,7 @@ const around = (children: ReactNode) => (
 const answering = (requests: MediaRequest[]) => {
   globalThis.fetch = jest.fn((input: RequestInfo | URL) =>
     Promise.resolve(
-      theAddressOf(input).endsWith('/api/requests/media')
+      theAddressOf(input).endsWith('/api/requests/media?songs=true')
         ? Response.json(requests)
         : new Response(null, { status: 401 }),
     ),

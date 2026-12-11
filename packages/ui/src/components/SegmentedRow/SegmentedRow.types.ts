@@ -20,6 +20,7 @@ type SegmentedRowProps = {
   value: string;
   onSelect: (id: string) => void;
   fills?: boolean;
+  isDisabled?: boolean;
   className?: string;
 };
 

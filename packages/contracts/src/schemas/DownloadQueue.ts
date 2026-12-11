@@ -37,6 +37,7 @@ const QueuedDownloadSchema = z.object({
   indexerName: z.string().nullable(),
   state: QueuedDownloadStateSchema,
   phase: z.enum(['remote', 'local']).nullable().default(null),
+  sharerQueue: z.object({ place: z.number().int().positive().nullable() }).nullable().default(null),
   canPause: z.boolean().default(true),
   wasPaused: z.boolean().default(false),
   problem: SaidSchema.nullable(),

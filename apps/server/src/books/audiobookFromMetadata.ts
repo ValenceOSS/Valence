@@ -6,14 +6,14 @@ import type { ListenBook } from './BookFile';
 
 /**
  * Where a chapter mark falls, in seconds: its own timescale where the file gives one, and otherwise
- * milliseconds, which is how a tagged MP3's chapter frames count.
+ * seconds already, which is how music-metadata hands over a tagged MP3's chapter frames.
  *
  * @param at - The point, in the file's units.
  * @param timeScale - How many of those units make a second, where the file says.
  * @returns The point in seconds.
  */
 const secondsOf = (at: number, timeScale: number | undefined): number =>
-  at / (timeScale !== undefined && timeScale > 0 ? timeScale : 1000);
+  at / (timeScale !== undefined && timeScale > 0 ? timeScale : 1);
 
 /**
  * The chapters an audiobook file marks inside itself, each from where it starts to where the next
@@ -61,8 +61,8 @@ const audiobookFromMetadata = (meta: IAudioMetadata): ListenBook | null => {
   }
 
   const { common } = meta;
-  const author = common.albumartist ?? common.artist ?? null;
-  const description = common.description?.[0] ?? common.comment?.[0]?.text ?? null;
+  const author = common.albumArtist ?? common.artist ?? null;
+  const description = common.description?.[0] ?? common.comments?.[0]?.text ?? null;
   const picture =
     common.picture?.find((each) => each.type?.toLowerCase().includes('front') === true) ??
     common.picture?.[0];
@@ -71,13 +71,13 @@ const audiobookFromMetadata = (meta: IAudioMetadata): ListenBook | null => {
     layout: 'audio',
     durationSeconds,
     marks: marksOf(meta.format.chapters ?? [], durationSeconds),
-    track: common.track.no,
+    track: common.trackNumber ?? null,
     about: {
       series: common.album === undefined ? null : audiobookTitleOf(common),
       title: common.title ?? null,
       authors: author === null ? [] : [author],
       description,
-      narrators: (common.composer ?? []).filter((name) => name !== author),
+      narrators: (common.composers ?? []).filter((name) => name !== author),
     },
     readCover: () =>
       Promise.resolve(

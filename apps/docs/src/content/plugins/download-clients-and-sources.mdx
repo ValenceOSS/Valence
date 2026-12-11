@@ -76,7 +76,7 @@ definePlugin({
 
 `add` is given the release as one of three kinds. A `magnet` has the link and the info hash where it holds one. A `torrent` has the file as base64 and its info hash. An `nzb` has the file as base64. A client whose `protocol` is `torrent` is only sent the first two, and a `usenet` one only the last.
 
-Each item `status` answers has the download's `id`, a `state` (`queued`, `downloading`, `stalled`, `done` or `failed`), a `progress` from 0 to 1, and where the service says them, `sizeBytes`, `doneBytes`, `bytesPerSecond`, `secondsLeft`, `seeds` and `peers`. A `failed` one can say why in `failure`. Leave out an id the service no longer knows.
+Each item `status` answers has the download's `id`, a `state` (`queued`, `downloading`, `stalled`, `done` or `failed`), a `progress` from 0 to 1, and where the service says them, `sizeBytes`, `doneBytes`, `bytesPerSecond`, `secondsLeft`, `seeds` and `peers`. A `failed` one can say why in `failure`. A `queued` one waiting on the person sharing it, as on Soulseek, gives `sharerQueue`, with its `place` in their queue where they said, and Valence tells the administrator why it waits. Leave out an id the service no longer knows.
 
 Once an item is `done`, Valence asks `files` for its links. A file's `name` is its path inside the download, such as `Extras/Trailer.mkv`, with no leading slash and no `..`. Valence fetches each one into the client's download folder on the server, picking up where it left off after an interruption, and asks for the links again once if they have expired. Only then is the download done in Valence's eyes, and it is filed the same way as one from any other client.
 
@@ -87,7 +87,7 @@ A plugin's download can't be paused, so Valence doesn't offer to. Removing it ca
 Soulseek has no indexers: a release is found by searching the network itself, through a program such as [slskd](https://github.com/slskd/slskd). A client whose `protocol` is `soulseek` gives one more handler, `search`, and Valence asks it beside the indexers whenever it looks for music or a book, or an administrator searches by hand. It needs `apiVersion` `^1.6`.
 
 ```ts
-search: async ({ valence }, { mode, query, artist, album }) => ({
+search: async ({ valence }, { mode, query, artist, album, track }) => ({
   releases: [
     {
       ref: 'someone/Music/Björk - Homogenic (1997) [FLAC]',
@@ -103,6 +103,7 @@ search: async ({ valence }, { mode, query, artist, album }) => ({
 | Field       | Rules                                                                                           |
 | ----------- | ----------------------------------------------------------------------------------------------- |
 | `mode`      | `music`, `book` or `search`. A client is never asked to find a film or an episode               |
+| `track`     | The song's title when one song is wanted on its own, without its album, otherwise `null`        |
 | `releases`  | Up to 100, or `{ refused }`                                                                     |
 | `ref`       | Your own reference for the release, up to 2000 characters, handed back to `add` if it is chosen |
 | `title`     | How the release is named, which Valence reads its quality from, so name the format in it        |
@@ -110,9 +111,11 @@ search: async ({ valence }, { mode, query, artist, album }) => ({
 | `files`     | Optional: how many files it holds                                                               |
 | `sources`   | Optional: how many people share it, shown where a torrent shows its seeds                       |
 
+When `track` is given, answer with releases that hold that song, one file each where you can, named so its format can be read. Valence takes only that song from what arrives, and files it in its album's folder. A release holding the whole album still counts, and only the song is kept.
+
 What a client finds is judged by the request's quality profile like any other release. One that is chosen goes back to the client that found it, never another, as a fourth kind of release: `found`, with its `title` and your `ref`.
 
-Its files are not fetched over the internet either. The client's program writes each download into a folder it shares with Valence: the client's download folder on the server is mounted into both. Once an item is `done`, `files` answers `{ folder }` with the download's folder inside that shared one, such as `Björk - Homogenic (1997) [FLAC]`, with no leading slash and no `..`. Valence files it from there, moving the files into the library.
+Its files are not fetched over the internet either. The client's program writes each download into a folder it shares with Valence: the client's download folder on the server is mounted into both. Once an item is `done`, `files` answers `{ folder }` with the download's folder inside that shared one, such as `Björk - Homogenic (1997) [FLAC]`, with no leading slash and no `..`. Valence files it from there, moving the files into the library. Answer `{ folder }` before it is done as well: when the administrator removes a download partway and asks for its files to go too, Valence asks for its folder first and deletes what has arrived.
 
 ### What an administrator does
 
@@ -180,10 +183,13 @@ A handler that can't do something returns a reason rather than throwing, so Vale
 | `noVideoFile`  | There is no video file in it                      | [Error 704](/use/playback-errors#error-704) |
 | `tooBig`       | It is larger than the service will send           | [Error 705](/use/playback-errors#error-705) |
 | `unavailable`  | The service couldn't be reached, or is down       | [Error 706](/use/playback-errors#error-706) |
+| `peerAway`     | Whoever shares it is offline or can't be reached  | [Error 706](/use/playback-errors#error-706) |
 | `notSetUp`     | The plugin can't sign in to the service           | [Error 707](/use/playback-errors#error-707) |
 | `failed`       | Anything else                                     | [Error 706](/use/playback-errors#error-706) |
 
 `message` is optional, up to 300 characters of the service's own words. Valence says what went wrong in its own words, so nobody is shown it.
+
+A download client returns `peerAway` when the one person sharing a release is offline or can't be reached, as on Soulseek, rather than the service itself. Valence then tries the next release it found, and leaves that one alone for half a day before trying it again.
 
 ## Trying it locally
 

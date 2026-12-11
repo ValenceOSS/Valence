@@ -151,7 +151,7 @@ describe('ArtistView', () => {
     expect(fake.player.play).toHaveBeenCalledWith(POPULAR, 0, expect.anything());
   });
 
-  it('mixes in their most played songs on Apple Music, which can be left out', async () => {
+  it('lists only their most played songs on Deezer, those not held able to be left out', async () => {
     requests = answerMusicRequests({
       [`/api/music/artists/${ARTIST_ID}`]: {
         artist: ARTIST,
@@ -191,12 +191,85 @@ describe('ArtistView', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Play' }));
 
-    expect(fake.player.play).toHaveBeenCalledWith([aTrack(2), aTrack(1)], 0, expect.anything());
+    expect(fake.player.play).toHaveBeenCalledWith([aTrack(2)], 0, expect.anything());
+    expect(screen.queryByText(aTrack(1).title)).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('switch', { name: 'Only songs in your library' }));
 
     expect(screen.queryByText('Caramel')).not.toBeInTheDocument();
     expect(screen.getByText(aTrack(2).title)).toBeInTheDocument();
+  });
+
+  it('shows ten of their songs at first, and all of them when asked', async () => {
+    requests = answerMusicRequests({
+      [`/api/music/artists/${ARTIST_ID}`]: {
+        artist: ARTIST,
+        albums: [ALBUM],
+        appearsOn: [],
+        popular: POPULAR,
+      },
+      '/api/music/catalogue/top-songs': {
+        songs: Array.from({ length: 12 }, (_unused, at) => ({
+          title: `Lost Song ${at.toString()}`,
+          album: null,
+          seconds: null,
+          previewUrl: null,
+          coverUrl: null,
+          track: null,
+        })),
+      },
+    });
+    vi.stubGlobal('fetch', requests);
+    renderInAnAddress(<ArtistView artistId={ARTIST_ID} />);
+
+    expect(await screen.findByText('Lost Song 9')).toBeInTheDocument();
+    expect(screen.queryByText('Lost Song 10')).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Show all' }));
+
+    expect(screen.getByText('Lost Song 11')).toBeInTheDocument();
+
+    const section = screen.getByRole('region', { name: 'Songs' });
+    const scrolled = vi.fn();
+
+    section.scrollIntoView = scrolled;
+    vi.spyOn(section, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, -800, 800, 4000));
+
+    await userEvent.click(screen.getByRole('button', { name: 'Show fewer' }));
+
+    expect(screen.queryByText('Lost Song 11')).not.toBeInTheDocument();
+    expect(scrolled).toHaveBeenCalledWith({ block: 'start', behavior: 'smooth' });
+  });
+
+  it('says a top song they lack that somebody asked for already is requested', async () => {
+    requests = answerMusicRequests({
+      [`/api/music/artists/${ARTIST_ID}`]: {
+        artist: ARTIST,
+        albums: [ALBUM],
+        appearsOn: [],
+        popular: POPULAR,
+      },
+      '/api/music/catalogue/top-songs': {
+        songs: [
+          {
+            title: 'Caramel',
+            album: 'Even In Arcadia',
+            seconds: 300,
+            previewUrl: null,
+            coverUrl: null,
+            track: null,
+            isRequested: true,
+          },
+        ],
+      },
+    });
+    vi.stubGlobal('fetch', requests);
+    renderInAnAddress(<ArtistView artistId={ARTIST_ID} />);
+
+    expect(await screen.findByText('Requested')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Request the album Caramel is on' }),
+    ).not.toBeInTheDocument();
   });
 
   it('follows them', async () => {

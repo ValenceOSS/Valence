@@ -1132,7 +1132,7 @@
   {
     "handler": "client.music.levellingChoices.wholeAlbums",
     "text": "Tüm albümler",
-    "context": "A music volume levelling choice: each album is evened out as a whole."
+    "context": "A music volume levelling choice: each album is evened out as a whole. Also the choice, in the windows for requesting missing songs on the web and the phone, to request the albums the songs are on rather than each song on its own."
   },
   {
     "handler": "client.music.liveRadio",
@@ -2058,6 +2058,11 @@
     "handler": "client.requests.describeRequestProgress.byArtistName",
     "text": "Sanatçı: {artistName}",
     "context": "Shown in the requests (from `describeRequestProgress`). {artistName} is filled in by the app."
+  },
+  {
+    "handler": "client.requests.describeRequestProgress.byArtistNameFromAlbum",
+    "text": "By {artistName}, from {album}",
+    "context": "Under a request for one song on its own, in the list of requests. {artistName} is who it is by and {album} the album it is from."
   },
   {
     "handler": "client.requests.describeRequestProgress.episodesHere.one",
@@ -3586,6 +3591,16 @@
     "context": "The button that requests the albums ticked in the window for requesting a playlist's missing songs, on the web and the phone. {count} is how many are ticked."
   },
   {
+    "handler": "common.count.requestSongs.one",
+    "text": "Request {count} song",
+    "context": "The button that requests the songs ticked in the window for requesting a playlist's or a mix's missing songs, each song on its own, on the web and the phone. {count} is how many are ticked."
+  },
+  {
+    "handler": "common.count.requestSongs.other",
+    "text": "Request {count} songs",
+    "context": "The button that requests the songs ticked in the window for requesting a playlist's or a mix's missing songs, each song on its own, on the web and the phone. {count} is how many are ticked."
+  },
+  {
     "handler": "common.count.results.one",
     "text": "{count} sonuç",
     "context": "How many results a search found."
@@ -3666,6 +3681,26 @@
     "context": "How many songs, such as in a notification about what arrived in the library. {count} is the number."
   },
   {
+    "handler": "common.count.songsCouldNotBeRequested.one",
+    "text": "{count} song couldn’t be requested",
+    "context": "A notice after a playlist's or a mix's missing songs were requested one by one, on the web and the phone, when the server refused some. {count} is how many."
+  },
+  {
+    "handler": "common.count.songsCouldNotBeRequested.other",
+    "text": "{count} songs couldn’t be requested",
+    "context": "A notice after a playlist's or a mix's missing songs were requested one by one, on the web and the phone, when the server refused some. {count} is how many."
+  },
+  {
+    "handler": "common.count.songsNotFoundOnTheirOwn.one",
+    "text": "{count} song can’t be found on its own. Request its album instead.",
+    "context": "Shown above the albums in the window for requesting missing songs, on the web and the phone, after some songs could not be found on their own on MusicBrainz. {count} is how many."
+  },
+  {
+    "handler": "common.count.songsNotFoundOnTheirOwn.other",
+    "text": "{count} songs can’t be found on their own. Request their albums instead.",
+    "context": "Shown above the albums in the window for requesting missing songs, on the web and the phone, after some songs could not be found on their own on MusicBrainz. {count} is how many."
+  },
+  {
     "handler": "common.count.songsNotInYourLibrary.one",
     "text": "{count} şarkı kitaplığında yok",
     "context": "Among the details at the top of a playlist, on the web and the phone: how many of its songs the library does not have yet. {count} is how many."
@@ -3674,6 +3709,16 @@
     "handler": "common.count.songsNotInYourLibrary.other",
     "text": "{count} şarkı kitaplığında yok",
     "context": "Among the details at the top of a playlist, on the web and the phone: how many of its songs the library does not have yet. {count} is how many."
+  },
+  {
+    "handler": "common.count.songsRequested.one",
+    "text": "{count} song requested",
+    "context": "A notice after a playlist's or a mix's missing songs were requested one by one, on the web and the phone. {count} is how many songs were requested."
+  },
+  {
+    "handler": "common.count.songsRequested.other",
+    "text": "{count} songs requested",
+    "context": "A notice after a playlist's or a mix's missing songs were requested one by one, on the web and the phone. {count} is how many songs were requested."
   },
   {
     "handler": "common.count.stars.one",
@@ -3989,11 +4034,6 @@
     "handler": "common.downloadTitle",
     "text": "{title} indir",
     "context": "The title, used in several places, among them the show of the phone app (from `askHowMuchToDownload`) and the downloads of the phone app (from `askToKeepAProgrammeOnThisPhone`). {title} is filled in by the app."
-  },
-  {
-    "handler": "common.dragToChangeTheOrder",
-    "text": "Sırayı değiştirmek için sürükle",
-    "context": "The label of the handle a table row is dragged by to change the order."
   },
   {
     "handler": "common.dragToMovePinchToZoom",
@@ -5149,7 +5189,7 @@
   {
     "handler": "common.move",
     "text": "Taşı",
-    "context": "The label of a dialog companion, used in the move entry dialog in the files panel and in the sketch tools in the sketch studio."
+    "context": "The label of a dialog companion, used in the move entry dialog in the files panel and in the sketch tools in the sketch studio, and of the handle a table row is moved by where the row has no name to give it."
   },
   {
     "handler": "common.moveDown",
@@ -6689,6 +6729,11 @@
     "context": "Button asking for a copy of a title on this server, though a linked server already has it."
   },
   {
+    "handler": "common.requestingSongCurrentOfTotal",
+    "text": "Requesting song {current} of {total}…",
+    "context": "A note in the window for requesting missing songs, on the web, while the songs are requested one after another. {current} is which of them is being requested now, starting at 1, whether or not the ones before it could be requested, and {total} how many there are."
+  },
+  {
     "handler": "common.requestItsAlbum",
     "text": "Albümünü iste",
     "context": "The title of what finds the album of a song the library does not have, on the web and the phone, and the menu item that opens it."
@@ -6714,9 +6759,24 @@
     "context": "The label, used in several places, among them the requests page of the television app and the admin (from `groupPermissions`)."
   },
   {
+    "handler": "common.requestsEachMissingSongOnItsOwn",
+    "text": "Requests each song that isn’t in your library on its own, filed with its album. Untick any you don’t want.",
+    "context": "The explanation in the window for requesting a playlist's or a mix's missing songs, on the web and the phone, when songs are requested one by one rather than their whole albums."
+  },
+  {
     "handler": "common.requestsTheAlbumsTheMissingSongsAreOn",
     "text": "Kitaplığında olmayan şarkıların bulunduğu albümleri ister. İstemediklerinin işaretini kaldır.",
     "context": "Under the title of the window for requesting a playlist's missing songs, on the web and the phone."
+  },
+  {
+    "handler": "common.requestsTitleOnItsOwn",
+    "text": "Requests just “{title}”, filed with its album.",
+    "context": "The explanation in the window for requesting one song on its own, on the web and the phone, when the playlist doesn't say which album it is on. {title} is the song."
+  },
+  {
+    "handler": "common.requestsTitleOnItsOwnFiledWithAlbum",
+    "text": "Requests just “{title}”, filed with the rest of {album}.",
+    "context": "The explanation in the window for requesting one song on its own, on the web and the phone. {title} is the song and {album} the album it is on."
   },
   {
     "handler": "common.requestTheAlbumTitleIsOn",
@@ -6724,9 +6784,14 @@
     "context": "The label of a song in a playlist that the library does not have yet, on the web and the phone, which opens a way to request its album. {title} is the song."
   },
   {
+    "handler": "common.requestThisSong",
+    "text": "Request this song",
+    "context": "The title of the window, and the button in it, for requesting one song that isn't in the library on its own, on the web and the phone."
+  },
+  {
     "handler": "common.requestTitle",
     "text": "{title} iste",
-    "context": "Asking for something by name, on the web: the title of the window that asks which quality to request a title at, and the label of the tick beside an album in the window for requesting a playlist's missing songs, read out by screen readers. {title} is the title or album."
+    "context": "Asking for something by name: on the web, the title of the window that asks which quality to request a title at. Read out by screen readers, on the web, the phone and the television, as the label of the switch beside an album or a song in the windows for requesting missing songs, and of the Request button beside a song not in the library, in a playlist, a mix or an album's page. {title} is the title, album or song."
   },
   {
     "handler": "common.resetAndRebuild",
@@ -7034,6 +7099,16 @@
     "context": "Shown, used in several places, among them the media panel in the admin area and the media requests panel in the admin area."
   },
   {
+    "handler": "common.showAll",
+    "text": "Tümünü göster",
+    "context": "The label of a button that shows every row of a list shown cut short at first, such as the songs on an artist's page or a row of the music page."
+  },
+  {
+    "handler": "common.showFewer",
+    "text": "Daha azını göster",
+    "context": "The label of a button that cuts a list shown in full back to its first rows, such as the songs on an artist's page."
+  },
+  {
     "handler": "common.showMore",
     "text": "Daha fazla göster",
     "context": "The label of a button, used in several places, among them the history in the account of the phone app and the history panel."
@@ -7221,12 +7296,17 @@
   {
     "handler": "common.songs2",
     "text": "Şarkılar",
-    "context": "Text shown, used in several places, among them the music results in the search of the phone app and the search of the television app."
+    "context": "Text shown, used in several places, among them the music results in the search of the phone app and the search of the television app, the heading over an album's songs on its page, and the choice, in the windows for requesting missing songs on the web and the phone, to request each song on its own rather than the albums they are on."
   },
   {
     "handler": "common.songsAndMinutes",
     "text": "{songs}, {minutes} dk",
     "context": "How long a collection of songs lasts, under an hour. {songs} is how many songs, such as 12 songs; {minutes} is a number of minutes."
+  },
+  {
+    "handler": "common.songsOrWholeAlbums",
+    "text": "Request songs or whole albums",
+    "context": "The accessible name of the choice, in the windows for requesting missing songs on the web and the phone, between requesting each song on its own and requesting the albums they are on."
   },
   {
     "handler": "common.source",
@@ -7764,6 +7844,11 @@
     "context": "Shown in the job history (from `describeRunSubject`)."
   },
   {
+    "handler": "common.thisSong",
+    "text": "This song",
+    "context": "One side of the choice, in the window for requesting a song not in the library, on the web and the phone: request just this song, filed with its album. The other side is the whole album."
+  },
+  {
     "handler": "common.thoseChangesWereNotSaved",
     "text": "Değişikliklerin kaydedilemedi.",
     "context": "Shown, used in the profile in the account of the phone app and in the account dialog."
@@ -7809,6 +7894,11 @@
     "context": "Shown, used in several places, among them the stream stats in the player of the television app and the encoding panel in the admin area."
   },
   {
+    "handler": "common.titleByArtistIsMissing",
+    "text": "{title} by {artist} isn’t in your library.",
+    "context": "The line under the title of the window for requesting a song that isn't in the library on its own, on the web and the phone. {title} is the song and {artist} who it is by."
+  },
+  {
     "handler": "common.titleByArtistIsNotInYourLibrary",
     "text": "{title} ({artist}) kitaplığında yok. İstemek için bulunduğu albümü seç.",
     "context": "The text above the albums found for a missing song, on the web and the phone. {title} is the song and {artist} who it is by."
@@ -7826,7 +7916,7 @@
   {
     "handler": "common.titleIsRequested",
     "text": "{title} istendi",
-    "context": "A message in an alert in the artist story in the artist of the phone app. {title} is filled in by the app. Also said by the phone once a missing song's album is requested from a playlist."
+    "context": "A message in an alert in the artist story in the artist of the phone app. {title} is filled in by the app. Also said by the phone once a missing song's album is requested from a playlist, and by the web and the phone once one song is requested on its own, when {title} is the song."
   },
   {
     "handler": "common.titleTheTrailer",
@@ -8302,6 +8392,11 @@
     "handler": "common.whoIsWatching",
     "text": "Kim izliyor?",
     "context": "Text shown, used in several places, among them the way in of the phone app and the who is watching of the television app."
+  },
+  {
+    "handler": "common.wholeAlbum",
+    "text": "Whole album",
+    "context": "One side of the choice, in the window for requesting a song not in the library, on the web and the phone: request the whole album the song is on. The other side is just this song."
   },
   {
     "handler": "common.wholeLibraries",
@@ -11154,6 +11249,11 @@
     "context": "Error when somebody tries to join a request for a kind of title (such as music) their role doesn't let them request."
   },
   {
+    "handler": "error.requests.thoseAreNotOrdersForMusic",
+    "text": "Those aren’t valid orders for searching for music.",
+    "context": "An error the server answers with (HTTP 400) in the requests service when the order the kinds of music source are searched in is changed to something that doesn’t name each kind once (from `createMusicSourceRoutes`)."
+  },
+  {
     "handler": "error.role.aRoleGrantingAdministratorCannotBe",
     "text": "Yönetici izni veren bir rol silinemez. Önce izinlerini değiştir veya üyelerini başka bir role taşı.",
     "context": "An error the server answers with (HTTP 400) in the app on the server (from `serveRole`)."
@@ -11199,6 +11299,11 @@
     "context": "An error the server answers with (HTTP 403) in the app on the server (from `createAppContext`), when every quality profile for the library is kept to other people."
   },
   {
+    "handler": "error.server.noSourceFetchesSongs",
+    "text": "None of the server’s download sources can fetch a song on its own. Request its album instead.",
+    "context": "An error the server answers with (HTTP 400) when somebody asks for one song but no download source the requests service has can fetch a single song, in the app on the server (from `createAppContext`). The app offers the album instead."
+  },
+  {
     "handler": "error.server.somethingOfThatNameIsAlready",
     "text": "Bu adla bir şey zaten var.",
     "context": "An error the server answers with (HTTP 409) in the app on the server (from `createAppContext`)."
@@ -11232,6 +11337,11 @@
     "handler": "error.server.thatQualityIsNotAvailableTo",
     "text": "Bu kalite sana açık değil.",
     "context": "An error the server answers with (HTTP 403) in the app on the server (from `createAppContext`)."
+  },
+  {
+    "handler": "error.server.thatSongCannotBeFoundOnItsOwn",
+    "text": "MusicBrainz can’t find that song on an album, so it can’t be asked for on its own. Ask for its album instead.",
+    "context": "An error the server answers with (HTTP 400) when somebody asks for one song and MusicBrainz cannot find it on any album, in the app on the server (from `createAppContext`). The app offers the album instead."
   },
   {
     "handler": "error.server.thatWouldMoveItOntoAnother",
@@ -11712,16 +11822,6 @@
     "handler": "phone.anArtist.notInYourLibrary",
     "text": "Not in your library",
     "context": "On an artist's page on the phone: the heading of the shelf of the artist's albums and EPs the library does not have."
-  },
-  {
-    "handler": "phone.anArtist.showAll",
-    "text": "Tümünü göster",
-    "context": "Shown in the artist of the phone app."
-  },
-  {
-    "handler": "phone.anArtist.showFewer",
-    "text": "Daha azını göster",
-    "context": "Shown in the artist of the phone app."
   },
   {
     "handler": "phone.anArtist.thatArtistCouldNotBeRead",
@@ -13339,6 +13439,11 @@
     "context": "The reason in the downloads in the requests service (from `judgeDownload`)."
   },
   {
+    "handler": "requests.downloads.judgeDownload.nobodyStartedSendingIt",
+    "text": "Nobody sharing it started sending it",
+    "context": "The reason in the downloads in the requests service (from `judgeDownload`): a Soulseek download sat in the queue of the person sharing it without starting, so another release is tried."
+  },
+  {
     "handler": "requests.downloads.linkFetcher.aLinkWentToHostWhich",
     "text": "Bir bağlantı, eklentinin indirme yapmasına izin verilmeyen {host} adresine gitti.",
     "context": "Why a download from a plugin's download client failed while copying its files (from `createLinkFetcher`). {host} is the host."
@@ -13422,6 +13527,11 @@
     "handler": "requests.downloads.pluginAdapter.clientCouldNotBeReachedOr",
     "text": "{client} servisine ulaşılamadı veya bu indirmeyi bulunduramıyor.",
     "context": "Why a download client a plugin provides refused or failed a download (from `createPluginAdapter`). {client} is the download client's name."
+  },
+  {
+    "handler": "requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares",
+    "text": "{client} couldn’t reach whoever shares it just now.",
+    "context": "Why a download client a plugin provides couldn't start a download: the one person sharing the release, such as someone on Soulseek, is offline or can't be reached, so another release is tried. {client} is the download client's name."
   },
   {
     "handler": "requests.downloads.pluginAdapter.clientFoundNoVideoInIt",
@@ -13796,7 +13906,7 @@
   {
     "handler": "requests.mediaRequests.requestWorker.filedOfTotalTracks",
     "text": "Yalnızca {total} parçadan {filed} tanesi geldi. Tam bir kopya aranıyor.",
-    "context": "Shown on an album of a music request that was filed with fewer tracks than its longest edition has. {filed} and {total} are numbers of tracks."
+    "context": "Shown on an album of a music request that was filed with fewer tracks than its standard edition has. {filed} and {total} are numbers of tracks."
   },
   {
     "handler": "requests.mediaRequests.requestWorker.filedSizeFromTitleIntoFolder",
@@ -13891,7 +14001,7 @@
   {
     "handler": "requests.mediaRequests.requestWorker.itWasMissingTracks",
     "text": "Parçaları eksikti.",
-    "context": "Why a release is on a music request's blocklist: the album it held had fewer tracks than its longest edition."
+    "context": "Why a release is on a music request's blocklist: the album it held had fewer tracks than its standard edition."
   },
   {
     "handler": "requests.mediaRequests.requestWorker.itWasNotInWhatWas",
@@ -14067,6 +14177,11 @@
     "handler": "requests.mediaRequests.searchWhat.season",
     "text": "{season}. sezon",
     "context": "What a search was for, in the middle of a sentence: one season of a series. Fills {what} in Searched for {what}. {season} is the season's number."
+  },
+  {
+    "handler": "requests.mediaRequests.searchWhat.song",
+    "text": "the song “{song}”",
+    "context": "What a search was for: one song on its own, by name, in quotation marks. Fills {what} in Searched for {what}. {song} is the song's name."
   },
   {
     "handler": "requests.opds.opdsCatalogue.theBookCouldNotBeSized",
@@ -20911,7 +21026,7 @@
   {
     "handler": "screens.adminArea.giveUpRulesList.whatSaved",
     "text": "{what} kaydedildi.",
-    "context": "A short message once a rule for giving up on downloads is saved. {what} is the rule's name."
+    "context": "A short message once a setting in the admin area's downloads rules is saved, such as a rule for giving up on downloads or the order music sources are searched in. {what} is the setting's name."
   },
   {
     "handler": "screens.adminArea.graphics",
@@ -25359,6 +25474,11 @@
     "context": "A label in the profile editor in the admin area, read together with the choice after it: \"In cinemas\", \"Digitally\" or \"On disc\"."
   },
   {
+    "handler": "screens.adminArea.profileEditor.selectTheAllowedFormatsBestFirst",
+    "text": "Select the allowed formats, best first. This order ranks releases before anything else, except that the lossless formats rank the same, since they sound the same and only their sizes differ.",
+    "context": "The detail of the music formats section in the profile editor in the admin area."
+  },
+  {
     "handler": "screens.adminArea.profileEditor.sizes",
     "text": "Boyutlar",
     "context": "The title of a section in the profile editor in the admin area."
@@ -29116,7 +29236,7 @@
   {
     "handler": "screens.adminArea.titlePage.itemList.filedOfTotalTracks",
     "text": "{total} parçadan {filed}",
-    "context": "Under an album on a music request's page, when fewer of its tracks came than its longest edition has. {filed} and {total} are numbers."
+    "context": "Under an album on a music request's page, when fewer of its tracks came than its standard edition has. {filed} and {total} are numbers."
   },
   {
     "handler": "screens.adminArea.titlePage.itemList.youHaveItAsQuality",
@@ -32299,6 +32419,11 @@
     "context": "The status of a finished download in the downloads panel (from `describeDownloadState`), lined up to be imported into the library behind another import that is copying its files. Kept apart from \"Download queued\", which is a download its client has not started."
   },
   {
+    "handler": "screens.downloadsPanel.describeDownloadState.itIsNumberPlaceInTheir",
+    "text": "The person sharing it is sending to others first. It’s number {place} in their queue.",
+    "context": "Why a Soulseek download is queued, shown beside its Download queued state in the downloads panel, where the person sharing it has said how far along their queue it is. {place} is its place, such as 3."
+  },
+  {
     "handler": "screens.downloadsPanel.describeDownloadState.learningWhatFilesItHolds",
     "text": "Dosya listesi getiriliyor.",
     "context": "Shown in the downloads panel (from `describeDownloadState`)."
@@ -32332,6 +32457,11 @@
     "handler": "screens.downloadsPanel.describeDownloadState.onClient",
     "text": "{client} üzerinde",
     "context": "The line under Downloading, for a download a plugin's download client is still fetching on its own service, in the downloads panel of the admin area. {client} is the download client's name."
+  },
+  {
+    "handler": "screens.downloadsPanel.describeDownloadState.thePersonSharingItIsSending",
+    "text": "The person sharing it is sending to others first, so it waits its turn.",
+    "context": "Why a Soulseek download is queued, shown beside its Download queued state in the downloads panel: the one person sharing it is busy uploading to other people."
   },
   {
     "handler": "screens.downloadsPanel.describeDownloadState.waitingItsTurnToImport",
@@ -32481,12 +32611,52 @@
   {
     "handler": "screens.downloadsPanel.giveUpRulesList.whatCouldNotBeSaved",
     "text": "{what} kaydedilemedi.",
-    "context": "Shown in the give up rules list in the downloads panel. {what} is filled in by the app."
+    "context": "Shown when a setting in the admin area's downloads rules, such as a rule for giving up on downloads or the order music sources are searched in, could not be saved. {what} is the setting's name."
   },
   {
     "handler": "screens.downloadsPanel.giveUpRulesList.whenDownloadsAreGivenUpOnCouldNotBeRead",
     "text": "İndirme hatası kuralları yüklenemedi.",
     "context": "Shown where when downloads are given up on could not be read from the server, followed by a sentence about why and a button to try again."
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.albumOrder",
+    "text": "Order for albums",
+    "context": "Said once the order the kinds of source are searched in for an album is saved, or its setting changed, on the rules tab of the admin area's downloads page: 'Order for albums saved.'"
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.aSongIsSearchedForInTurn",
+    "text": "A song asked for on its own is searched for in each kind of source in turn, from the top, until one has it. Drag to change the order.",
+    "context": "The explanation under the music sources heading on the rules tab of the admin area's downloads page."
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.musicSources",
+    "text": "Music sources",
+    "context": "The heading, on the rules tab of the admin area's downloads page, over the order the kinds of source (Soulseek, torrent, usenet) are searched in for music."
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.offEverySourceIsSearchedAtOnce",
+    "text": "Off, every kind of source is searched at once and the best release wins, wherever it came from.",
+    "context": "The description of the setting for searching albums in order, on the rules tab of the admin area's downloads page."
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.readingTheMusicSources",
+    "text": "Reading the music sources…",
+    "context": "Shown while the order the kinds of source are searched in for music is read, on the rules tab of the admin area's downloads page."
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.searchAlbumsInOrder",
+    "text": "Search albums in order",
+    "context": "A setting on the rules tab of the admin area's downloads page. On, albums are searched for in the kinds of source one after another in an order set beneath; off, every kind is searched at once."
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.songOrder",
+    "text": "Order for songs",
+    "context": "Said once the order the kinds of source are searched in for a song asked for on its own is saved, on the rules tab of the admin area's downloads page: 'Order for songs saved.'"
+  },
+  {
+    "handler": "screens.downloadsPanel.musicSourcesList.theMusicSourcesCouldNotBeRead",
+    "text": "The music sources couldn’t be read.",
+    "context": "Shown when the order the kinds of source are searched in for music could not be read, on the rules tab of the admin area's downloads page."
   },
   {
     "handler": "screens.editorsShelves.popularPlaylists",
@@ -32711,7 +32881,7 @@
   {
     "handler": "screens.filesPanel.moveEntryDialog.moveName",
     "text": "{name} taşı",
-    "context": "The title of the dialog for moving a file or folder in a library. {name} is the file or folder's name."
+    "context": "The title of the dialog for moving a file or folder in a library, and the label of the handle a table row is dragged by, or moved up and down with the arrow keys, to change the order, such as the order music sources are searched in. {name} is the file, folder or row's name."
   },
   {
     "handler": "screens.filesPanel.moveEntryDialog.moveThis",
@@ -44675,6 +44845,11 @@
     "context": "In a notification about a request. {asker} is who asked."
   },
   {
+    "handler": "server.webhooks.notice.requestedSong",
+    "text": "{asker} requested this song",
+    "context": "In a notification about a request for one song on its own. {asker} is who asked."
+  },
+  {
     "handler": "server.webhooks.notice.requestsBack",
     "text": "İstek hizmeti geri döndü",
     "context": "The title of a notification that Valence's requests service answers again."
@@ -45603,6 +45778,11 @@
     "handler": "ui.dataTable.filterById",
     "text": "{id} ile filtrele",
     "context": "The label of a option menu in the data table. {id} is filled in by the app."
+  },
+  {
+    "handler": "ui.dataTable.movedToAtOfCount",
+    "text": "Moved to {at} of {count}",
+    "context": "Read out by a screen reader after a row of a table, such as one of the music sources, is moved up or down with the arrow keys on its handle. {at} is the row's new place, counted from 1, and {count} how many rows there are."
   },
   {
     "handler": "ui.dataTable.nothingHereYet",

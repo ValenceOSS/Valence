@@ -3,10 +3,11 @@ import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
 import type { CourOrder } from '@ValenceContracts/schemas/Anime';
 import type {
   MediaRequestKind,
-  MusicRequestKind,
+  MusicCatalogueKind,
   RequestCatalogue,
   VideoRequestKind,
 } from '@ValenceContracts/schemas/MediaRequest';
+import type { SongAsked } from '@ValenceServer/requests/musicBrainz/describeSongForRequest';
 
 type CatalogueSources = {
   describeForRequest: (
@@ -17,15 +18,17 @@ type CatalogueSources = {
   ) => Promise<RequestCatalogue | null>;
   describeMusicForRequest: (
     musicBrainzId: string,
-    kind: MusicRequestKind,
+    kind: MusicCatalogueKind,
   ) => Promise<RequestCatalogue | null>;
+  describeSongForRequest?: (asked: SongAsked) => Promise<RequestCatalogue | null>;
   describeBookForRequest: (openLibraryId: number) => Promise<RequestCatalogue | null>;
   describeBookSeriesForRequest?: (seriesAsin: string) => Promise<RequestCatalogue | null>;
 };
 
 /**
  * What the catalogue says of something asked for: TMDB of a film or a series, by its TMDB id,
- * MusicBrainz of an artist or an album, by its MusicBrainz id, Open Library of a book, by its Open
+ * MusicBrainz of an artist or an album, by its MusicBrainz id, and of a song by its recording and
+ * album or by its name, Open Library of a book, by its Open
  * Library id, and Audible of a book series, by its Audible id. Anime's cours are worked out the way
  * the request asks, and a series is taken for anime where it is filed among the anime.
  *
@@ -42,6 +45,9 @@ const catalogueForRequest = (
     musicBrainzId?: string | null | undefined;
     openLibraryId?: number | null | undefined;
     seriesAsin?: string | null | undefined;
+    albumMusicBrainzId?: string | null | undefined;
+    named?: SongAsked['named'];
+    song?: SongAsked['song'];
     courOrder?: CourOrder | null | undefined;
     asAnime?: boolean;
   },
@@ -58,6 +64,12 @@ const catalogueForRequest = (
     return asked.openLibraryId === undefined || asked.openLibraryId === null
       ? Promise.resolve(null)
       : sources.describeBookForRequest(asked.openLibraryId);
+  }
+
+  if (asked.kind === 'song') {
+    return sources.describeSongForRequest === undefined
+      ? Promise.resolve(null)
+      : sources.describeSongForRequest(asked);
   }
 
   if (isMusicRequest(asked.kind)) {

@@ -27,6 +27,7 @@ describe('aScratchDatabase', () => {
       { name: 'requests_indexer' },
       { name: 'requests_indexer_definition' },
       { name: 'requests_media_request' },
+      { name: 'requests_music_sources' },
       { name: 'requests_quality_profile' },
       { name: 'requests_request_item' },
       { name: 'requests_request_log' },

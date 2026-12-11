@@ -51,6 +51,7 @@ const PlaylistMissingEntrySchema = PlaylistMissingSongSchema.extend({
   albumType: z.enum(['single', 'ep']).nullable().optional(),
   previewUrl: z.string().nullable().optional(),
   seconds: z.number().nonnegative().nullable().optional(),
+  isRequested: z.boolean().optional(),
 });
 
 const PlaylistEntrySchema = z.object({

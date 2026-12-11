@@ -9,4 +9,10 @@ describe('reduceTitle', () => {
     );
     expect(reduceTitle('Amélie')).toBe('amelie');
   });
+  it('reads & and + alike as and, and every kind of apostrophe and dash alike', () => {
+    expect(reduceTitle('Rock & Roll')).toBe(reduceTitle('Rock and Roll'));
+    expect(reduceTitle('Rock + Roll')).toBe(reduceTitle('Rock and Roll'));
+    expect(reduceTitle('Don‘t Stop´')).toBe(reduceTitle("Don't Stop"));
+    expect(reduceTitle('Up‐Town - Funk')).toBe(reduceTitle('Up-Town Funk'));
+  });
 });

@@ -213,6 +213,7 @@ beforeEach(() => {
       indexerName: 'Jackett',
       state: 'queued',
       phase: null,
+      sharerQueue: null,
       canPause: true,
       problem: null,
       problemCode: null,

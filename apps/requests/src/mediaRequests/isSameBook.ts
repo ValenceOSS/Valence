@@ -1,5 +1,5 @@
 import { audiobookTitleOf } from '@ValenceContracts/functions/audiobookTitleOf';
-import { reduceTitle } from '@ValenceRequests/mediaRequests/reduceTitle';
+import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
 
 /**
  * Whether a book a download holds, by the title its files or tags give it, is the book of that

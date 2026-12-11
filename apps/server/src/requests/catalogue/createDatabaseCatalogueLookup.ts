@@ -18,6 +18,7 @@ import {
   series,
 } from '#dialect/Schema';
 import { qualityOfTracks } from '@ValenceServer/requests/catalogue/qualityOfTracks';
+import { songKeyOf } from '@ValenceServer/requests/catalogue/songKeyOf';
 import { z } from 'zod';
 import { nameKey } from '@ValenceServer/music/nameKey';
 import { createDatabaseHeldTitles } from '@ValenceServer/requests/titles/createDatabaseHeldTitles';
@@ -230,6 +231,69 @@ const createDatabaseCatalogueLookup = (db: AnyValenceDatabase): CatalogueLookup 
     }
 
     return new Map([...tracks].map(([key, held]) => [key, qualityOfTracks(held)]));
+  },
+
+  songs: async (wanted) => {
+    if (wanted.length === 0) {
+      return new Map();
+    }
+
+    const keys = new Set(wanted.map((song) => songKeyOf(song.releaseGroupId, song.title)));
+    const pointedAt = new Set(
+      wanted.flatMap((song) =>
+        song.albumId === undefined || song.albumId === null
+          ? []
+          : [`${songKeyOf(song.releaseGroupId, song.title)}@${song.albumId}`],
+      ),
+    );
+    const rows = await db
+      .select({
+        releaseGroupId: musicAlbum.releaseGroupMusicbrainzId,
+        albumId: musicAlbum.id,
+        title: mediaItem.title,
+        codec: musicTrack.codec,
+        isLossless: musicTrack.isLossless,
+        bitDepth: musicTrack.bitDepth,
+      })
+      .from(musicTrack)
+      .innerJoin(musicAlbum, eq(musicAlbum.id, musicTrack.albumId))
+      .innerJoin(library, eq(library.id, musicAlbum.libraryId))
+      .innerJoin(mediaItem, eq(mediaItem.id, musicTrack.mediaItemId))
+      .where(
+        and(
+          inArray(musicAlbum.releaseGroupMusicbrainzId, [
+            ...new Set(wanted.map((song) => song.releaseGroupId)),
+          ]),
+          heldOnThisServer(),
+          isStillThere(),
+        ),
+      );
+    const found = new Map<string, (typeof rows)[number][]>();
+
+    for (const row of rows) {
+      const key = row.releaseGroupId === null ? null : songKeyOf(row.releaseGroupId, row.title);
+
+      if (key !== null && keys.has(key)) {
+        addToGroup(found, key, row);
+      }
+    }
+
+    return new Map(
+      [...found].flatMap(([key, copies]) => {
+        const [best] = copies.toSorted(
+          (left, right) =>
+            Number(pointedAt.has(`${key}@${right.albumId}`)) -
+              Number(pointedAt.has(`${key}@${left.albumId}`)) ||
+            Number(right.isLossless) - Number(left.isLossless) ||
+            (right.bitDepth ?? 0) - (left.bitDepth ?? 0) ||
+            left.albumId.localeCompare(right.albumId),
+        );
+
+        return best === undefined
+          ? []
+          : [[key, { albumId: best.albumId, quality: qualityOfTracks([best]) }] as const];
+      }),
+    );
   },
 
   seriesNarrators: async (series) => {

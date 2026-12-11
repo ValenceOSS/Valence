@@ -72,6 +72,7 @@ const styles = StyleSheet.create({
  *   along it with whatever room is left shared between them, so each sits centred in its share.
  * @param isShown - Whether it is showing: its glass eases in and out on the native side and the rest
  *   fades, since glass does not render under anything faded from outside it.
+ * @param isDisabled - Whether the choice is held where it is for now, none of it to be pressed.
  */
 const ACapsuleRow = ({
   label,
@@ -80,6 +81,7 @@ const ACapsuleRow = ({
   onSelect,
   fills = false,
   isShown = true,
+  isDisabled = false,
 }: ACapsuleRowProps) => {
   const colours = useTheColours();
   const track =
@@ -150,6 +152,7 @@ const ACapsuleRow = ({
             <Button
               tone="bare"
               isChosen={isChosen}
+              isDisabled={isDisabled}
               label={item.label}
               onPress={() => {
                 if (!isChosen) {

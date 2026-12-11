@@ -1,3 +1,4 @@
+import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
 import { AMenu } from '@ValenceMobile/components/AMenu/AMenu';
 import { ListMusic, MoreHorizontal, Plus } from '@keyline-icons/react-native';
 import { useState } from 'react';
@@ -17,9 +18,11 @@ import {
 } from '@ValenceClient/music/fetchPlaylists';
 import { whereAnEntryLands } from '@ValenceClient/music/whereAnEntryLands';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { requestTheAlbumOf } from '@ValenceMobile/music/requestTheAlbumOf';
+import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
+import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
+import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfterSongRequest';
+import { albumKeyOfMissingSong } from '@ValenceCore/functions/albumKeyOfMissingSong';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import { namedLinks } from '@ValenceMobile/music/namedLinks';
 import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
@@ -77,6 +80,8 @@ const APlaylist = ({
   const colours = useTheColours();
   const cache = useQueryClient();
   const mayRequestMusic = useMayRequestMusic();
+  const maySongs = useMayRequestSongs();
+  const reread = useRereadAfterSongRequest();
   const read = useQuery(musicQueries.playlist(playlistId));
 
   useStopsPreviewsOnLeaving();
@@ -127,13 +132,13 @@ const APlaylist = ({
             artist: song.artist,
             coverUrl: song.coverUrl === null ? null : onThisServer(song.coverUrl),
             previewUrl: song.previewUrl ?? null,
+            isRequested: song.isRequested === true,
             ...namedLinks(song, { onArtist, onAlbum, onAskAbout }),
             ...(mayRequestMusic
               ? {
+                  asksForTheSong: maySongs,
                   onChoose: () => {
-                    void requestTheAlbumOf(song, () => {
-                      void cache.invalidateQueries({ queryKey: requestsQueries.key });
-                    });
+                    requestTheSongOf(song, maySongs, showActionSheet, reread);
                   },
                 }
               : {}),
@@ -265,13 +270,33 @@ const APlaylist = ({
       {mayRequestMusic ? (
         <ARequestMissingSongs
           playlistId={playlist.id}
+          maySongs={maySongs}
+          songs={entries.flatMap((entry) => {
+            if (entry.missing === null || entry.missing.isRequested === true) {
+              return [];
+            }
+
+            const song = {
+              title: entry.missing.title,
+              artist: entry.missing.artist,
+              album: entry.missing.album,
+              releaseId: entry.missing.releaseId,
+            };
+
+            return [
+              {
+                key: entry.id,
+                song,
+                coverUrl: entry.missing.coverUrl,
+                albumKey: albumKeyOfMissingSong(song),
+              },
+            ];
+          })}
           isOpen={isAskingForMissing}
           onClose={() => {
             setIsAskingForMissing(false);
           }}
-          onRequested={() => {
-            void cache.invalidateQueries({ queryKey: requestsQueries.key });
-          }}
+          onRequested={reread}
         />
       ) : null}
       <APluginPanels on="playlist" subjectId={playlistId} />

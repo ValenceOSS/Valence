@@ -55,18 +55,14 @@ describe('CustomiseMusicHome', () => {
     expect(patched(requests)[0]).toContain('"hidden":["recents","quickPicks"]');
   });
 
-  it('lets every section shown be dragged into its place, and no hidden one', async () => {
+  it('lets every section shown be moved into its place, and no hidden one', async () => {
     opened();
 
     const shown = await screen.findByRole('table', { name: 'Sections' });
     const hidden = await screen.findByRole('table', { name: 'Hidden' });
 
-    expect(
-      within(shown).getAllByRole('img', { name: 'Drag to change the order' }).length,
-    ).toBeGreaterThan(1);
-    expect(
-      within(hidden).queryByRole('img', { name: 'Drag to change the order' }),
-    ).not.toBeInTheDocument();
+    expect(within(shown).getAllByRole('button', { name: /^Move / }).length).toBeGreaterThan(1);
+    expect(within(hidden).queryByRole('button', { name: /^Move / })).not.toBeInTheDocument();
   });
 
   it('puts everything back as it was at first', async () => {

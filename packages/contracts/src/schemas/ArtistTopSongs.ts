@@ -8,6 +8,7 @@ const ArtistTopSongSchema = z.object({
   previewUrl: z.string().nullable(),
   coverUrl: z.string().nullable(),
   track: MusicTrackSchema.nullable(),
+  isRequested: z.boolean().optional(),
 });
 
 const ArtistTopSongsSchema = z.object({ songs: z.array(ArtistTopSongSchema) });

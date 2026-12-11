@@ -28,6 +28,16 @@ describe('Button', () => {
     expect(iconOnly.getByRole('button', { name: 'Pause' })).toBeTruthy();
   });
 
+  it('reads out its spoken label in place of its words where it is given one', async () => {
+    const drawn = await render(
+      <Button label="Request" spokenLabel="Request Low Tide" onPress={jest.fn()} />,
+    );
+
+    expect(drawn.getByText('Request')).toBeTruthy();
+    expect(drawn.getByRole('button', { name: 'Request Low Tide' })).toBeTruthy();
+    expect(drawn.queryByRole('button', { name: 'Request' })).toBeNull();
+  });
+
   it('cannot be pressed while it is held off', async () => {
     const onPress = jest.fn();
     const drawn = await render(<Button label="Play" onPress={onPress} isDisabled />);

@@ -10,6 +10,7 @@ const LOOKUP = {
     Promise.resolve(new Map(ids.filter((id) => id === '438631').map((id) => [id, 'a-film']))),
   series: (ids: readonly string[]) =>
     Promise.resolve(new Map(ids.filter((id) => id === '95396').map((id) => [id, 'a-show']))),
+  songs: () => Promise.resolve(new Map()),
   albums: (ids: readonly string[]) =>
     Promise.resolve(new Map(ids.filter((id) => id === ALBUM).map((id) => [id, 'an-album']))),
 };
@@ -30,6 +31,37 @@ describe('heldNowAs', () => {
     });
 
     expect(await heldNowAs(album, LOOKUP)).toBe('an-album');
+  });
+
+  it('looks for a song on the copy of its album the request points at first', async () => {
+    const asked: { albumId?: string | null }[] = [];
+    const song = aShownRequest({
+      kind: 'song',
+      tmdbId: null,
+      title: 'Airbag',
+      mediaId: 'held-copy',
+      song: {
+        recordingId: 'd1392450-e666-3926-a536-22c65f834435',
+        albumMusicBrainzId: ALBUM,
+        album: 'OK Computer',
+        place: 1,
+        disc: null,
+      },
+    });
+
+    expect(
+      await heldNowAs(song, {
+        ...LOOKUP,
+        songs: (wanted) => {
+          asked.push(...wanted);
+
+          return Promise.resolve(
+            new Map([[`${ALBUM}/airbag`, { albumId: 'held-copy', quality: 'flac' as const }]]),
+          );
+        },
+      }),
+    ).toBe('held-copy');
+    expect(asked).toEqual([{ releaseGroupId: ALBUM, title: 'Airbag', albumId: 'held-copy' }]);
   });
 
   it('has nothing where the library does not hold it, or it has no catalogue id', async () => {

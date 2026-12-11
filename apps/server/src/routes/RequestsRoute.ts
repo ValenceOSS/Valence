@@ -36,6 +36,10 @@ import {
 } from '@ValenceContracts/schemas/DownloadClient';
 import { GiveUpRulesSchema } from '@ValenceContracts/schemas/GiveUpRules';
 import {
+  MusicSourcesAnswerSchema,
+  MusicSourcesSchema,
+} from '@ValenceContracts/schemas/MusicSources';
+import {
   ArrAppChangeSchema,
   ArrAppChoicesSchema,
   ArrAppDraftSchema,
@@ -69,7 +73,7 @@ import {
   MediaRequestFollowSchema,
   MediaRequestSchema,
   MissingSearchSchema,
-  MUSIC_REQUEST_KINDS,
+  MUSIC_CATALOGUE_KINDS,
   MusicCatalogueHitSchema,
   RequestLogEntrySchema,
 } from '@ValenceContracts/schemas/MediaRequest';
@@ -708,6 +712,38 @@ const changeGiveUpRulesRoute = createRoute({
   }),
 });
 
+const MusicSourcesAnswer = MusicSourcesAnswerSchema.openapi('MusicSources');
+
+const readMusicSourcesRoute = createRoute({
+  method: 'get',
+  path: '/api/admin/requests/music-sources',
+  tags: ['Admin'],
+  summary: 'Read the order kinds of source are searched in for a song, and for an album',
+  responses: failures({
+    ...REFUSED_BODY,
+    200: {
+      description:
+        'The orders, and the kinds of source the requests service has now. An album order that is null searches every kind at once and takes the best',
+      content: { 'application/json': { schema: MusicSourcesAnswer } },
+    },
+  }),
+});
+
+const changeMusicSourcesRoute = createRoute({
+  method: 'put',
+  path: '/api/admin/requests/music-sources',
+  tags: ['Admin'],
+  summary: 'Change the order kinds of source are searched in for a song, and for an album',
+  request: { body: { content: { 'application/json': { schema: MusicSourcesSchema } } } },
+  responses: failures({
+    ...REFUSED_BODY,
+    200: {
+      description: 'The orders as kept, and the kinds of source the requests service has now',
+      content: { 'application/json': { schema: MusicSourcesAnswer } },
+    },
+  }),
+});
+
 const readDownloadQueueRoute = createRoute({
   method: 'get',
   path: '/api/admin/requests/downloads',
@@ -917,6 +953,18 @@ const listMediaRequestsRoute = createRoute({
   tags: ['Requests'],
   summary:
     'List requests for films and series: everybody’s to those who approve, otherwise one’s own',
+  request: {
+    query: z.object({
+      songs: z
+        .enum(['true', 'false'])
+        .optional()
+        .openapi({
+          param: { name: 'songs', in: 'query' },
+          description:
+            'Whether to list requests for single songs too, which apps older than them cannot read',
+        }),
+    }),
+  },
   responses: requestFailures({
     200: {
       description: 'The requests, newest first',
@@ -1253,7 +1301,7 @@ const musicCatalogueRoute = createRoute({
   request: {
     query: z.object({
       query: z.string().trim().min(1).max(200),
-      kind: z.enum(MUSIC_REQUEST_KINDS),
+      kind: z.enum(MUSIC_CATALOGUE_KINDS),
     }),
   },
   responses: requestFailures({
@@ -1623,6 +1671,7 @@ export {
   changeArrAppRoute,
   changeDownloadClientRoute,
   changeGiveUpRulesRoute,
+  changeMusicSourcesRoute,
   changeIndexerRoute,
   changeMediaRequestRoute,
   changeQualityProfileRoute,
@@ -1663,6 +1712,7 @@ export {
   readDefinitionRoute,
   readDownloadQueueRoute,
   readGiveUpRulesRoute,
+  readMusicSourcesRoute,
   refreshDefinitionsRoute,
   refuseMediaRequestRoute,
   removeArrAppRoute,

@@ -7,6 +7,8 @@ import { aTrack } from '@ValenceClient/testing/aTrack';
 import { answerMusicRequests } from '@ValenceScreens/testing/answerMusicRequests';
 import { MixView } from './MixView';
 
+vi.mock('@ValenceClient/requests/useMayRequestMusic', () => ({ useMayRequestMusic: () => true }));
+
 vi.mock('@ValenceClient/music/theMusicPlayer', () => ({
   theMusicPlayer: () => fake.player,
 }));
@@ -57,6 +59,36 @@ describe('MixView', () => {
       MIX.tracks,
       expect.any(Number),
       expect.objectContaining({ isShuffled: true }),
+    );
+  });
+
+  it('says a missing song somebody asked for already is requested, and asks only for the rest', async () => {
+    const lacked = { coverUrl: null, before: 2 };
+
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/music/mixes/decade-2020': {
+          ...MIX,
+          suggested: [
+            { ...lacked, title: 'Low Tide', artist: 'Someones', album: 'Tides', isRequested: true },
+            { ...lacked, title: 'High Noon', artist: 'Someones', album: 'Noons' },
+          ],
+        },
+      }),
+    );
+
+    renderInAnAddress(<MixView mixId="decade-2020" />);
+
+    expect(await screen.findByText('Requested')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Request the album Low Tide is on' }),
+    ).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Request the missing songs' }));
+
+    expect(await screen.findByRole('dialog', { name: 'Request its album' })).toHaveTextContent(
+      'High Noon by Someones',
     );
   });
 

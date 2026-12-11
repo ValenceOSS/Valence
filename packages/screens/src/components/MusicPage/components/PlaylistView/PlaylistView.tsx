@@ -57,6 +57,7 @@ import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviews
 import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
 import type { TrackListMissingSong } from '@ValenceScreens/components/TrackList/TrackList.types';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
+import { albumKeyOfMissingSong } from '@ValenceCore/functions/albumKeyOfMissingSong';
 import { editorsPictureUrl } from '@ValenceClient/music/editorsPictureUrl';
 import { useEditorsPlaylistOf } from '@ValenceScreens/music/useEditorsPlaylistOf';
 import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
@@ -174,6 +175,7 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
         coverUrl: song.coverUrl,
         previewUrl: song.previewUrl ?? null,
         seconds: song.seconds ?? null,
+        isRequested: song.isRequested === true,
         onArtist: () => {
           openByName({ kind: 'artist', artist: song.artist });
         },
@@ -619,6 +621,27 @@ const PlaylistView = ({ playlistId, isRequestingMissing = false }: PlaylistViewP
       {mayRequestMusic ? (
         <RequestMissingSongsDialog
           playlistId={playlist.id}
+          songs={entries.flatMap((entry) => {
+            if (entry.missing === null || entry.missing.isRequested === true) {
+              return [];
+            }
+
+            const song = {
+              title: entry.missing.title,
+              artist: entry.missing.artist,
+              album: entry.missing.album,
+              releaseId: entry.missing.releaseId,
+            };
+
+            return [
+              {
+                key: entry.id,
+                song,
+                coverUrl: entry.missing.coverUrl,
+                albumKey: albumKeyOfMissingSong(song),
+              },
+            ];
+          })}
           isOpen={isAskingForMissing || isRequestingMissing}
           onClose={() => {
             setIsAskingForMissing(false);

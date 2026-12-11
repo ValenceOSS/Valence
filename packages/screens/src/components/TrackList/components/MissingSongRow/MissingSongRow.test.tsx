@@ -20,6 +20,19 @@ const draw = (changes: Partial<Parameters<typeof MissingSongRow>[0]> = {}) =>
   );
 
 describe('MissingSongRow', () => {
+  it('names the song itself on its Request button where that asks for the song alone', () => {
+    draw({ onChoose: vi.fn(), asksForTheSong: true });
+
+    expect(screen.getByRole('button', { name: 'Request Low Tide' })).toBeInTheDocument();
+  });
+
+  it('says a song asked for already is requested, offering no Request button', () => {
+    draw({ onChoose: vi.fn(), asksForTheSong: true, isRequested: true });
+
+    expect(screen.getByText('Requested')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Request Low Tide' })).not.toBeInTheDocument();
+  });
+
   it('names the song, who it is by and that the library does not have it', () => {
     draw();
 

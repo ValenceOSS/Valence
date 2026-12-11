@@ -72,6 +72,9 @@ import { isCatalogueId } from './isCatalogueId';
 import { isShortLookup } from './isShortLookup';
 import { createDirectTickets } from '@ValenceServer/linking/content/createDirectTickets';
 import type { AudioQuality } from '@ValenceContracts/schemas/Music';
+import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import { markRequestedSongs } from '@ValenceServer/playlists/markRequestedSongs';
+import { requestedSongsOf } from '@ValenceServer/playlists/requestedSongsOf';
 
 type MusicRouteOptions = {
   viewerOf: (headers: Headers) => Promise<Viewer | null>;
@@ -79,6 +82,7 @@ type MusicRouteOptions = {
   requires: (headers: Headers, permission: Permission) => Promise<boolean>;
   peerOf?: (headers: Headers) => string | undefined;
   reachPreview?: typeof fetch;
+  everyRequest?: () => Promise<readonly MediaRequest[]>;
 };
 
 const PREVIEW_HEADERS_PASSED_ON = ['content-length', 'content-range', 'accept-ranges'] as const;
@@ -133,8 +137,8 @@ const profileOf = (viewer: Viewer | null): string | null =>
  *
  * @param app - The application to add the routes to.
  * @param options - How to tell who is asking, the services music is read through, which linked
- *   server a request came in from, where it did, and — for a test — how an Apple Music preview is
- *   fetched.
+ *   server a request came in from, where it did, for a test how an Apple Music preview is fetched,
+ *   and every request, so a playlist's missing songs already asked for are marked so.
  */
 const registerMusicRoutes = (
   app: OpenAPIHono,
@@ -144,6 +148,7 @@ const registerMusicRoutes = (
     requires,
     peerOf,
     reachPreview = createPublicOnlyFetch(fetch),
+    everyRequest,
   }: MusicRouteOptions,
 ): void => {
   const mayLookUp = createRateLimiter({ most: LOOKUPS_AT_MOST, withinMs: LOOKUPS_WITHIN_MS });
@@ -590,6 +595,9 @@ const registerMusicRoutes = (
     }
 
     const { trackIds, suggested = [], coverUrls = [], faces, ...rest } = mix;
+    const isRequested = requestedSongsOf(
+      suggested.length > 0 && everyRequest !== undefined ? await everyRequest() : [],
+    );
 
     return context.json(
       {
@@ -600,6 +608,7 @@ const registerMusicRoutes = (
           ...song,
           previewUrl: namedPreviewUrl(song),
           seconds: lengthKnownOf(song),
+          ...(isRequested(song.artist, song.title) ? { isRequested: true } : {}),
         })),
         trackCount: trackIds.length + suggested.length,
         tracks: await music.library.listTracks(viewer, trackIds),
@@ -739,7 +748,24 @@ const registerMusicRoutes = (
       return context.body(null, 429, { 'retry-after': '60' });
     }
 
-    return context.json(await music.topSongs(viewer, artist.trim()), 200);
+    const top = await music.topSongs(viewer, artist.trim());
+    const isRequested = requestedSongsOf(
+      top.songs.some((song) => song.track === null) && everyRequest !== undefined
+        ? await everyRequest()
+        : [],
+    );
+
+    return context.json(
+      {
+        ...top,
+        songs: top.songs.map((song) =>
+          song.track === null && isRequested(artist.trim(), song.title)
+            ? { ...song, isRequested: true }
+            : song,
+        ),
+      },
+      200,
+    );
   });
 
   app.get('/api/music/catalogue/deezer-previews/:trackId', async (context) => {
@@ -1281,22 +1307,27 @@ const registerMusicRoutes = (
         );
     }
 
-    return found === null
-      ? context.json(refuse('error.music.noSuchPlaylist'), 404)
-      : context.json(
-          {
-            ...found,
-            entries: found.entries.map((entry) =>
-              entry.missing === null || (entry.missing.seconds ?? null) !== null
-                ? entry
-                : {
-                    ...entry,
-                    missing: { ...entry.missing, seconds: lengthKnownOf(entry.missing) },
-                  },
-            ),
-          },
-          200,
-        );
+    if (found === null) {
+      return context.json(refuse('error.music.noSuchPlaylist'), 404);
+    }
+
+    const isMissingAny = found.entries.some((entry) => entry.missing !== null);
+    const requests = isMissingAny && everyRequest !== undefined ? await everyRequest() : [];
+
+    return context.json(
+      {
+        ...found,
+        entries: markRequestedSongs(found.entries, requests).map((entry) =>
+          entry.missing === null || (entry.missing.seconds ?? null) !== null
+            ? entry
+            : {
+                ...entry,
+                missing: { ...entry.missing, seconds: lengthKnownOf(entry.missing) },
+              },
+        ),
+      },
+      200,
+    );
   });
 
   app.openapi(updatePlaylistRoute, async (context) => {

@@ -19,6 +19,7 @@ const aDownload = (overrides: Partial<QueuedDownload> = {}): QueuedDownload => (
   indexerName: 'Jackett',
   state: 'downloading',
   phase: null,
+  sharerQueue: null,
   canPause: true,
   problem: null,
   problemCode: null,

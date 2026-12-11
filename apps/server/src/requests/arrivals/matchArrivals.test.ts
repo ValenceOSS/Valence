@@ -14,6 +14,7 @@ const LOOKUP = {
     Promise.resolve(new Map(ids.filter((id) => id === '95396').map((id) => [id, 'severance']))),
   albums: (ids: readonly string[]) =>
     Promise.resolve(new Map(ids.filter((id) => id === ALBUM).map((id) => [id, 'ok-computer']))),
+  songs: () => Promise.resolve(new Map()),
   albumQualities: (ids: readonly string[]) =>
     Promise.resolve(
       new Map(ids.filter((id) => id === ALBUM).map((id) => [id, 'mp3-320' as const])),
@@ -97,6 +98,45 @@ describe('matchArrivals', () => {
     });
 
     expect(await matchArrivals({ requests: [artist], lookup: LOOKUP, heldEpisodes })).toEqual([]);
+  });
+
+  it('finds a song on its album by its title, lossless where the request wants it so', async () => {
+    const recording = '1c3b8e0f-5a5d-4c1e-9d6a-2b7f0e3a4c51';
+    const song = aShownRequest({
+      kind: 'song',
+      tmdbId: null,
+      title: 'Airbag',
+      musicBrainzId: recording,
+      song: {
+        recordingId: recording,
+        albumMusicBrainzId: ALBUM,
+        album: 'OK Computer',
+        place: 1,
+        disc: null,
+      },
+      items: [aShownRequestItem({ musicBrainzId: recording })],
+    });
+    const lookup = {
+      ...LOOKUP,
+      songs: () =>
+        Promise.resolve(
+          new Map([[`${ALBUM}/airbag`, { albumId: 'ok-computer', quality: 'mp3-320' as const }]]),
+        ),
+    };
+
+    expect(await matchArrivals({ requests: [song], lookup, heldEpisodes })).toEqual([
+      { request: song, arrivals: { mediaId: 'ok-computer', episodes: null, albums: [recording] } },
+    ]);
+    expect(
+      await matchArrivals({
+        requests: [{ ...song, upgradesToLossless: true }],
+        lookup,
+        heldEpisodes,
+      }),
+    ).toEqual([]);
+    expect(
+      await matchArrivals({ requests: [{ ...song, song: null }], lookup, heldEpisodes }),
+    ).toEqual([]);
   });
 
   it('finds a book by the folder it was filed into', async () => {

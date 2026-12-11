@@ -21,6 +21,7 @@ const SERVER_FEATURES = [
   'music.compilations',
   'playback.skipsIntros',
   'segments.setByHand',
+  'requests.songs',
 ] as const;
 
 export { SERVER_FEATURES };

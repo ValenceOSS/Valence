@@ -20,6 +20,7 @@ type ButtonSize = 'md' | 'lg' | 'xl' | 'play';
 
 type ButtonProps = {
   label: string;
+  spokenLabel?: string;
   detail?: string;
   icon?: KeylineIcon;
   onPress: () => void;

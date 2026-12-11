@@ -754,6 +754,26 @@ describe('createRequestService', () => {
     expect(request.items.map((item) => item.title)).toEqual(['Pulse']);
   });
 
+  it('follows an album filed short of its tracks, so a corrected count can reach it', async () => {
+    const { service, items } = aService();
+    const { request } = await service.add({
+      ...PINK_FLOYD,
+      kind: 'album',
+      musicBrainzId: 'b3c6d2f6-1f0b-3a5d-8c2e-6e0f5b1a2c3d',
+      releaseTypes: null,
+      catalogue: { ...PINK_FLOYD.catalogue, title: 'Pulse' },
+    });
+    const [album] = await items.list();
+
+    await items.update(album?.id ?? '', { state: 'filed', trackCount: 22, filedTrackCount: 10 });
+
+    expect((await service.following()).map((one) => one.id)).toEqual([request.id]);
+
+    await items.update(album?.id ?? '', { trackCount: 10 });
+
+    expect(await service.following()).toEqual([]);
+  });
+
   it('marks everything a request waits on available once somebody has met it by hand', async () => {
     const { service } = aService();
     const { request } = await service.add(PROJECT_HAIL_MARY);

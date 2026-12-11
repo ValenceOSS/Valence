@@ -1,3 +1,4 @@
+import { fetchMusicSources } from '@ValenceClient/requests/fetchMusicSources';
 import { fetchMusicReleases } from '@ValenceClient/requests/fetchMusicReleases';
 import { fetchMusicChart } from '@ValenceClient/requests/fetchMusicChart';
 import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
@@ -189,6 +190,15 @@ const giveUpRules = () =>
   queryOptions({
     queryKey: [...REQUESTS, 'give-up-rules'],
     queryFn: () => fetchGiveUpRules(),
+  });
+
+/**
+ * The order the kinds of source are tried in for a song on its own, and for an album.
+ */
+const musicSources = () =>
+  queryOptions({
+    queryKey: [...REQUESTS, 'music-sources'],
+    queryFn: () => fetchMusicSources(),
   });
 
 /**
@@ -674,6 +684,7 @@ const requestsQueries = {
   downloadClients,
   downloadQueue,
   giveUpRules,
+  musicSources,
   profiles,
   profilesOnOffer,
   mediaRequests,

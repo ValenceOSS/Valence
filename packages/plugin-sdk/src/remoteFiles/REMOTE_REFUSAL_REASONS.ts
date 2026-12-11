@@ -5,6 +5,7 @@ const REMOTE_REFUSAL_REASONS = [
   'noVideoFile',
   'tooBig',
   'unavailable',
+  'peerAway',
   'notSetUp',
   'failed',
 ] as const;

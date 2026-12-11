@@ -4,12 +4,12 @@ import type { Tracklist } from '@ValenceServer/requests/musicBrainz/readTracklis
 const HOLDING_SINGLES = new Set<CatalogueAlbum['type']>(['album', 'ep', 'mixtape']);
 
 /**
- * An artist's albums with how many tracks the longest edition of each has, and each single marked
+ * An artist's albums with how many tracks the standard edition of each has, and each single marked
  * where every one of its tracks is on one of their albums, EPs or mixtapes already, so a request
  * for the artist need not fetch it.
  *
  * @param albums - The albums.
- * @param tracklists - The longest edition of each, by its release group.
+ * @param tracklists - The tracks of each, by its release group, with its standard edition's count.
  * @returns The albums, with what their tracks say.
  */
 const withTracklists = (

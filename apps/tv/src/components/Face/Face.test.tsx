@@ -202,6 +202,20 @@ describe('Face', () => {
   it('is ringed in white while the remote is on it', async () => {
     const drawn = await render(<Face profile={PROFILE} size={80} isFocused />);
 
-    expect(drawn.toJSON()).toHaveStyle({ borderWidth: 6, borderColor: tokens.colours.text });
+    expect(drawn.getByTestId('face-ring')).toHaveStyle({
+      borderWidth: 6,
+      borderColor: tokens.colours.text,
+    });
+  });
+
+  it('keeps the same frame whether the remote is on it or not, ringing it over the picture', async () => {
+    const drawn = await render(<Face profile={PROFILE} size={80} />);
+    const before = drawn.toJSON();
+
+    await drawn.rerender(<Face profile={PROFILE} size={80} isFocused />);
+
+    expect(drawn.toJSON()).not.toHaveStyle({ borderWidth: 6 });
+    expect(drawn.getByTestId('face-ring')).toHaveStyle({ borderColor: tokens.colours.text });
+    expect(before).not.toHaveStyle({ borderWidth: 6 });
   });
 });

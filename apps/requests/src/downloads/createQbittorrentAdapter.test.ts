@@ -634,6 +634,14 @@ describe('createQbittorrentAdapter', () => {
       new URLSearchParams({ hash: HASH, id: '1|3', priority: '0' }),
     );
     expect(asked.filter((request) => request.url.pathname.endsWith('/filePrio'))).toHaveLength(1);
+
+    await adapter.want?.(HASH, [3]);
+    await adapter.want?.(HASH, []);
+
+    expect(formOf(asked.at(-1))).toEqual(
+      new URLSearchParams({ hash: HASH, id: '3', priority: '1' }),
+    );
+    expect(asked.filter((request) => request.url.pathname.endsWith('/filePrio'))).toHaveLength(2);
   });
 
   it('refuses a magnet link that carries a second address', async () => {

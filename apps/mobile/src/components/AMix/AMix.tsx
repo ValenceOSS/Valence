@@ -1,8 +1,10 @@
+import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
 import { Sparkles } from '@keyline-icons/react-native';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { useQuery } from '@tanstack/react-query';
+import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfterSongRequest';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { requestTheAlbumOf } from '@ValenceMobile/music/requestTheAlbumOf';
+import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
+import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import { namedLinks } from '@ValenceMobile/music/namedLinks';
 import type { ATrackListMissingSong } from '@ValenceMobile/components/ATrackList/ATrackList.types';
@@ -36,8 +38,9 @@ import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
  */
 const AMix = ({ mixId, onAlbum, onArtist, onAskAbout, onPlaylist, onBack }: AMixProps) => {
   const colours = useTheColours();
-  const cache = useQueryClient();
+  const reread = useRereadAfterSongRequest();
   const mayRequestMusic = useMayRequestMusic();
+  const maySongs = useMayRequestSongs();
   const read = useQuery(musicQueries.mix(mixId));
 
   useStopsPreviewsOnLeaving();
@@ -70,15 +73,17 @@ const AMix = ({ mixId, onAlbum, onArtist, onAskAbout, onPlaylist, onBack }: AMix
     artist: song.artist,
     coverUrl: song.coverUrl,
     previewUrl: song.previewUrl ?? null,
+    isRequested: song.isRequested === true,
     ...namedLinks(song, { onArtist, onAlbum, onAskAbout }),
     ...(mayRequestMusic
       ? {
+          asksForTheSong: maySongs,
           onChoose: () => {
-            void requestTheAlbumOf(
+            requestTheSongOf(
               { title: song.title, artist: song.artist, album: song.album, releaseId: null },
-              () => {
-                void cache.invalidateQueries({ queryKey: requestsQueries.key });
-              },
+              maySongs,
+              showActionSheet,
+              reread,
             );
           },
         }

@@ -1,3 +1,7 @@
+import { MissingSongDialog } from '@ValenceScreens/components/MissingSongDialog/MissingSongDialog';
+import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
+import type { CatalogueTrack } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
 import { useMe } from '@ValenceClient/requests/useMe';
 import { SpacedTime } from '@ValenceUI/SpacedTime';
 import { askableReadAgainIn } from '@ValenceClient/requests/askableReadAgainIn';
@@ -201,7 +205,9 @@ const AskableDialog = ({
   const [askedAlbums, setAskedAlbums] = useState<ReadonlySet<string>>(new Set());
   const [problem, setProblem] = useState<string | null>(null);
   const [unlettered, setUnlettered] = useState<string | null>(null);
+  const [askingSong, setAskingSong] = useState<PlaylistMissingSong | null>(null);
   const openByName = useOpenByName();
+  const maySongs = useMayRequestSongs();
   const title = found.data ?? null;
   const artistPicture = useLoadedImage(
     isPage && title?.kind === 'album' && title.subtitle !== null
@@ -241,6 +247,17 @@ const AskableDialog = ({
     (title?.standing.status === 'askable' ||
       (isMore && title?.standing.status === 'library') ||
       (isElsewhere && title.standing.requestId === null));
+  const requestsTrack =
+    maySongs && isAskable && title.kind === 'album'
+      ? (track: CatalogueTrack) => {
+          setAskingSong({
+            title: track.title,
+            artist: title.subtitle ?? '',
+            album: title.title,
+            releaseId: null,
+          });
+        }
+      : undefined;
 
   useEffect(() => {
     if (heldKind !== null && heldId !== null) {
@@ -844,6 +861,7 @@ const AskableDialog = ({
                           tracks={title.tracks}
                           label={title.label}
                           artist={title.subtitle ?? ''}
+                          onRequest={requestsTrack}
                           {...(title.subtitle === null
                             ? {}
                             : {
@@ -1108,6 +1126,7 @@ const AskableDialog = ({
                         tracks={title.tracks}
                         label={title.label}
                         artist={title.subtitle ?? ''}
+                        onRequest={requestsTrack}
                       />
                     </DialogSection>
                   )}
@@ -1246,6 +1265,13 @@ const AskableDialog = ({
 
   const beside = (
     <>
+      <MissingSongDialog
+        song={askingSong}
+        {...(title === null ? {} : { albumMusicBrainzId: title.id })}
+        onClose={() => {
+          setAskingSong(null);
+        }}
+      />
       <Dialog
         label={
           title === null

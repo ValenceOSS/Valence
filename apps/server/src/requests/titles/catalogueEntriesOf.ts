@@ -13,6 +13,7 @@ const TAB_OF: Readonly<Record<MediaRequestKind, CatalogueTab>> = {
   series: 'shows',
   artist: 'music',
   album: 'music',
+  song: 'music',
   book: 'books',
   bookSeries: 'books',
 };

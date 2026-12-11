@@ -1,4 +1,4 @@
-import { reduceTitle } from '@ValenceRequests/mediaRequests/reduceTitle';
+import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
 
 /**
  * Whether a release's title names what was asked for, spelled however the release spelled it.

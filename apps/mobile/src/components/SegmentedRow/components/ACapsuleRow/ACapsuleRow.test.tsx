@@ -45,6 +45,23 @@ describe('ACapsuleRow, as a choice changes', () => {
     configureNext.mockRestore();
   });
 
+  it('tells nobody of a press while it is held', async () => {
+    const onSelect = jest.fn();
+    const drawn = await render(
+      <ACapsuleRow
+        label="What to show"
+        items={PARTS}
+        value="films"
+        onSelect={onSelect}
+        isDisabled
+      />,
+    );
+
+    await userEvent.press(drawn.getByText('Home'));
+
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
   it('does not animate pressing the one already picked', async () => {
     const configureNext = jest.spyOn(LayoutAnimation, 'configureNext');
     const drawn = await render(

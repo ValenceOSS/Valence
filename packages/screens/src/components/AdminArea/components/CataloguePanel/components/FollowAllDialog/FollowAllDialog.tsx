@@ -19,6 +19,7 @@ const COUNTED: Readonly<Record<CatalogueEntry['kind'], CountedKey | null>> = {
   series: 'common.count.shows',
   artist: 'common.count.artists',
   album: 'common.count.albums',
+  song: null,
   book: null,
   bookSeries: null,
 };

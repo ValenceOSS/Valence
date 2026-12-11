@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useReducedMotionConfig } from 'motion/react';
 import { PluginPanels } from '@ValenceScreens/components/PluginPanels/PluginPanels';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -22,6 +23,7 @@ import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviews
 import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
 import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
 import { MergeArtistsDialog } from '@ValenceScreens/components/MusicPage/components/ArtistView/components/MergeArtistsDialog/MergeArtistsDialog';
+import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
 import { Button } from '@ValenceUI/Button';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { Icon } from '@ValenceUI/Icon';
@@ -43,6 +45,7 @@ import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
 import { MissingSongDialog } from '@ValenceScreens/components/MissingSongDialog/MissingSongDialog';
 import { Switch } from '@ValenceUI/Switch';
 import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
+import { firstOfTheMix } from '@ValenceClient/music/firstOfTheMix';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
 import type { TrackListMissingSong } from '@ValenceScreens/components/TrackList/TrackList.types';
 import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
@@ -61,11 +64,14 @@ const LEAST_TILES_WHILE_READING = 6;
 
 const MOST_TILES_WHILE_READING = 12;
 
+const SONGS_AT_FIRST = 10;
+
 /**
- * An artist's page: their picture, a button to follow them, their most played songs on Deezer
- * mixed with the ones of theirs this household likes most, those the library lacks there to preview
- * and ask for unless only the library's are wanted, every album of theirs, and the ones they turn up on as a guest — which is what
- * crediting each track's artists separately is for. Where MusicBrainz knows the artist, the head
+ * An artist's page: their picture, a button to follow them, their most played songs on Deezer, ten
+ * at first until all are asked for, the list easing open and shut and brought back into view as it
+ * shuts, those the library lacks there to preview and ask for unless only the library's are wanted,
+ * every album of theirs, and the ones they turn up on as a guest — which is what crediting each
+ * track's artists separately is for. Where MusicBrainz knows the artist, the head
  * says how many of their albums the library holds, and the albums can be widened to everything they
  * have put out, the missing ones dimmed and there to ask for.
  *
@@ -85,6 +91,9 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
     enabled: asked.data !== undefined && !asked.isPlaceholderData,
   });
   const [isLibraryOnly, setIsLibraryOnly] = useState(false);
+  const [isAllOfIt, setIsAllOfIt] = useState(false);
+  const songsSection = useRef<HTMLElement | null>(null);
+  const prefersReducedMotion = useReducedMotionConfig();
   const [askingAbout, setAskingAbout] = useState<PlaylistMissingSong | null>(null);
   const mayRequestMusic = useMayRequestMusic();
 
@@ -138,37 +147,39 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
   const source = { kind: 'artist' as const, id: artist.id, name: artist.name };
   const mixed = mixTopSongs(popular, top.data?.songs ?? []);
   const songs = mixed.tracks;
-  const missing: TrackListMissingSong[] = isLibraryOnly
-    ? []
-    : mixed.missing.map(({ before, song }) => ({
-        key: `${song.title}-${String(song.album)}`,
-        before,
-        title: song.title,
-        artist: artist.name,
-        album: song.album,
-        coverUrl: song.coverUrl,
-        seconds: song.seconds,
-        previewUrl: song.previewUrl,
-        ...(song.album === null
-          ? {}
-          : {
-              onAlbum: () => {
-                openByName({ kind: 'album', album: song.album ?? '', artist: artist.name });
-              },
-            }),
-        ...(mayRequestMusic
-          ? {
-              onChoose: () => {
-                setAskingAbout({
-                  title: song.title,
-                  artist: artist.name,
-                  album: song.album,
-                  releaseId: null,
-                });
-              },
-            }
-          : {}),
-      }));
+  const listed = isLibraryOnly ? { tracks: songs, missing: [] } : mixed;
+  const rowCount = listed.tracks.length + listed.missing.length;
+  const shown = isAllOfIt ? listed : firstOfTheMix(listed, SONGS_AT_FIRST);
+  const missing: TrackListMissingSong[] = shown.missing.map(({ before, song }) => ({
+    key: `${song.title}-${String(song.album)}`,
+    before,
+    title: song.title,
+    artist: artist.name,
+    album: song.album,
+    coverUrl: song.coverUrl,
+    seconds: song.seconds,
+    previewUrl: song.previewUrl,
+    isRequested: song.isRequested === true,
+    ...(song.album === null
+      ? {}
+      : {
+          onAlbum: () => {
+            openByName({ kind: 'album', album: song.album ?? '', artist: artist.name });
+          },
+        }),
+    ...(mayRequestMusic
+      ? {
+          onChoose: () => {
+            setAskingAbout({
+              title: song.title,
+              artist: artist.name,
+              album: song.album,
+              releaseId: null,
+            });
+          },
+        }
+      : {}),
+  }));
 
   return (
     <article className="flex flex-col">
@@ -271,6 +282,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
           />
         ) : (
           <section
+            ref={songsSection}
             aria-label={say('common.songs2')}
             className={`flex flex-col gap-3 ${MUSIC_LANES.tracks}`}
           >
@@ -281,6 +293,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
               {mixed.missing.length === 0 ? null : (
                 <Switch
                   label={say('screens.musicPage.artistView.onlySongsInYourLibrary')}
+                  className="w-auto"
                   isOn={isLibraryOnly}
                   onToggle={() => {
                     setIsLibraryOnly(!isLibraryOnly);
@@ -288,16 +301,43 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
                 />
               )}
             </div>
-            <TrackList
-              label={say('screens.musicPage.artistView.songsByName', { name: artist.name })}
-              tracks={songs}
-              missing={missing}
-              showsArtwork
-              showsAlbum={false}
-              onPlay={(index) => {
-                player.play(songs, index, { source });
-              }}
-            />
+            <AnimatedHeight>
+              <TrackList
+                label={say('screens.musicPage.artistView.songsByName', { name: artist.name })}
+                tracks={shown.tracks}
+                missing={missing}
+                showsArtwork
+                showsAlbum={false}
+                onPlay={(index) => {
+                  player.play(songs, index, { source });
+                }}
+              />
+            </AnimatedHeight>
+            {rowCount > SONGS_AT_FIRST ? (
+              <div className="flex px-3">
+                <Button
+                  variant="subtle"
+                  size="none"
+                  label={isAllOfIt ? say('common.showFewer') : say('common.showAll')}
+                  hasTooltip={false}
+                  className="text-sm"
+                  onClick={() => {
+                    const section = songsSection.current;
+
+                    if (isAllOfIt && section !== null && section.getBoundingClientRect().top < 0) {
+                      section.scrollIntoView({
+                        block: 'start',
+                        behavior: prefersReducedMotion === true ? 'auto' : 'smooth',
+                      });
+                    }
+
+                    setIsAllOfIt(!isAllOfIt);
+                  }}
+                >
+                  {isAllOfIt ? say('common.showFewer') : say('common.showAll')}
+                </Button>
+              </div>
+            ) : null}
           </section>
         )}
 

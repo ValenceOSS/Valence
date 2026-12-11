@@ -41,6 +41,29 @@ describe('AMix', () => {
     expect(drawn.getByText('Track 2')).toBeTruthy();
   });
 
+  it('says a song it lacks that somebody asked for already is requested', async () => {
+    jest.mocked(fetchMix).mockResolvedValue({
+      ...MIX,
+      suggested: [
+        {
+          title: 'Low Tide',
+          artist: 'Someones',
+          album: 'Tides',
+          coverUrl: null,
+          before: 2,
+          isRequested: true,
+        },
+      ],
+    });
+    const drawn = await render(
+      <AMix mixId="decade-2020" onAlbum={jest.fn()} onArtist={jest.fn()} onBack={jest.fn()} />,
+      { wrapper: CacheScope },
+    );
+
+    expect(await drawn.findByText('Low Tide')).toBeTruthy();
+    expect(drawn.getByText('Requested')).toBeTruthy();
+  });
+
   it('plays the mix from its first song, saying it came from the mix', async () => {
     jest.mocked(fetchMix).mockResolvedValue(MIX);
     const playing = jest.spyOn(thePhonesMusicPlayer(), 'play').mockImplementation(() => undefined);
