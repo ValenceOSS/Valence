@@ -14,7 +14,8 @@ const ROOM_TO_SPARE_PX = 48;
 
 /**
  * Filters as a row of joined choices where the row fits, and otherwise as one choice that lists the
- * kinds and opens each in turn, unfolding again only once there is room to spare.
+ * kinds and opens each in turn, unfolding again only once there is room to spare. Folded, it never
+ * gives up the room its one choice needs, so whatever sits beside it moves on rather than over it.
  *
  * @param label - What is being filtered, read out to anybody who cannot see the row.
  * @param groups - The kinds of filter, each with its choices.
@@ -54,7 +55,7 @@ const FilterBar = ({ label, groups, selected, onChange, className }: FilterBarPr
   }, []);
 
   return (
-    <div ref={room} className={cn('relative min-w-0', className)}>
+    <div ref={room} className={cn('relative min-w-0', className, fits ? '' : 'min-w-fit')}>
       <div aria-hidden inert className="pointer-events-none absolute inset-0 overflow-hidden">
         <div ref={whole} className="invisible w-max">
           <FilterSplit label={label} groups={groups} selected={selected} onChange={onChange} />
