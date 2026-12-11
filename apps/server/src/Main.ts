@@ -423,6 +423,7 @@ import { readArtistTopSongs } from '@ValenceServer/music/web/readArtistTopSongs'
 import type { ArtistTopSongs } from '@ValenceContracts/schemas/ArtistTopSongs';
 import { describeAlbumForRequest } from '@ValenceServer/requests/musicBrainz/describeAlbumForRequest';
 import { describeSongForRequest } from '@ValenceServer/requests/musicBrainz/describeSongForRequest';
+import { hasTrackPlaces } from '@ValenceServer/requests/musicBrainz/hasTrackPlaces';
 import { readAlbumBarcodes } from '@ValenceServer/requests/musicBrainz/readAlbumBarcodes';
 import { describeArtistForRequest } from '@ValenceServer/requests/musicBrainz/describeArtistForRequest';
 import { findAlbumsOfSongs } from '@ValenceServer/requests/musicBrainz/findAlbumsOfSongs';
@@ -7886,9 +7887,18 @@ const app = createApp({
   describeForRequest,
   describeMusicForRequest,
   describeSongForRequest: (asked) =>
-    describeSongForRequest(musicWebNow, asked, (musicBrainzId) =>
-      keptRead(readsNow.description(musicBrainzId, 'album')),
-    ),
+    describeSongForRequest(musicWebNow, asked, async (musicBrainzId) => {
+      const [keeper, key, read] = readsNow.description(musicBrainzId, 'album');
+      const kept = await keeper.keep(key, read);
+
+      if (hasTrackPlaces(kept)) {
+        return kept;
+      }
+
+      await keeper.refresh(key, read);
+
+      return keeper.keep(key, read);
+    }),
   describeBookForRequest: describeBook,
   describeBookSeriesForRequest: describeBookSeries,
   searchMusicCatalogue: (query, kind) => searchMusicCatalogue(musicWebNow, query, kind),
