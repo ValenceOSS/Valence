@@ -61,6 +61,17 @@ describe('fetchMusic', () => {
     expect(fetchMock).toHaveBeenCalledWith('/api/music/artists?favourites=true', expect.anything());
   });
 
+  it('asks for the artists whose music was added latest first where told to', async () => {
+    answerWith({ artists: [] });
+
+    await fetchArtists(false, 100, 0, 'recent');
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/music/artists?order=recent&limit=100&offset=0',
+      expect.anything(),
+    );
+  });
+
   it('asks nothing for no tracks', async () => {
     await expect(fetchTracks([])).resolves.toEqual([]);
     expect(fetchMock).not.toHaveBeenCalled();

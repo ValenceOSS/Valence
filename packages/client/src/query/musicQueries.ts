@@ -23,7 +23,7 @@ import { fetchRecentlyPlayed } from '@ValenceClient/music/fetchRecentlyPlayed';
 import { fetchPlaylistFolders } from '@ValenceClient/music/fetchPlaylistFolders';
 import { fetchEditorsShelves } from '@ValenceClient/music/fetchEditorsShelves';
 import { fetchMusicGenres } from '@ValenceClient/music/fetchMusicGenres';
-import type { AlbumOrder } from '@ValenceClient/music/fetchMusic';
+import type { AlbumOrder, ArtistOrder } from '@ValenceClient/music/fetchMusic';
 import { readEveryPage } from '@ValenceClient/query/readEveryPage';
 
 const MIXES_ASKED_EVERY_MS = 15_000;
@@ -69,14 +69,20 @@ const albums = (order: AlbumOrder = 'recent', onlyCompilations = false) =>
  * The artists this profile can see, or only the ones it follows.
  *
  * @param onlyFavourites - Whether to read only followed artists.
+ * @param order - Alphabetically, or those whose music was added latest first.
  * @returns The query, for every artist, however many pages that takes.
  */
-const artists = (onlyFavourites = false) =>
+const artists = (onlyFavourites = false, order: ArtistOrder = 'title') =>
   queryOptions({
-    queryKey: [...MUSIC, 'artists', onlyFavourites ? 'followed' : 'all'],
+    queryKey: [
+      ...MUSIC,
+      'artists',
+      onlyFavourites ? 'followed' : 'all',
+      ...(order === 'title' ? [] : [order]),
+    ],
     queryFn: () =>
       readEveryPage(
-        async (offset, limit) => fetchArtists(onlyFavourites, limit, offset),
+        async (offset, limit) => fetchArtists(onlyFavourites, limit, offset, order),
         MOST_ARTISTS_ON_A_PAGE,
       ),
   });

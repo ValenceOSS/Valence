@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
-import { mediaItem } from '#dialect/Schema';
+import { mediaItem, musicAlbum } from '#dialect/Schema';
 import { createDatabaseFavouriteService } from '@ValenceServer/favourites/createDatabaseFavouriteService';
 import { createDatabaseMusicPlays } from '@ValenceServer/music/mixes/createDatabaseMusicPlays';
 import { createDatabaseRatingService } from '@ValenceServer/ratings/createDatabaseRatingService';
@@ -190,6 +190,33 @@ describe('createDatabaseMusicService', { timeout: STARTING_POSTGRES_MS }, () => 
     expect(albumPages.map((album) => album.id)).toEqual(albums.map((album) => album.id));
     expect(artists).toHaveLength(2);
     expect(artistPages.map((artist) => artist.id)).toEqual(artists.map((artist) => artist.id));
+  });
+
+  it('lists artists A to Z, or those whose music was added latest first', async () => {
+    const { db, viewer, music, low, other, oldest, others } = await aShelf();
+
+    await db
+      .update(musicAlbum)
+      .set({ addedAt: new Date('2026-01-01T00:00:00.000Z') })
+      .where(eq(musicAlbum.artistId, low));
+    await db
+      .update(musicAlbum)
+      .set({ addedAt: new Date('2026-06-01T00:00:00.000Z') })
+      .where(eq(musicAlbum.id, others));
+
+    expect((await music.listArtists(viewer)).map((artist) => artist.id)).toEqual([low, other]);
+    expect(
+      (await music.listArtists(viewer, { order: 'recent' })).map((artist) => artist.id),
+    ).toEqual([other, low]);
+
+    await db
+      .update(musicAlbum)
+      .set({ addedAt: new Date('2026-09-01T00:00:00.000Z') })
+      .where(eq(musicAlbum.id, oldest));
+
+    expect(
+      (await music.listArtists(viewer, { order: 'recent' })).map((artist) => artist.id),
+    ).toEqual([low, other]);
   });
 
   it('lists only the albums and artists asked for by id, and none for no ids', async () => {

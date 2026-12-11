@@ -26,6 +26,7 @@ type GenreCount = { name: string; albums: number; songs: number };
 type ListArtistsOptions = {
   ids?: readonly string[];
   onlyFavourites?: boolean;
+  order?: 'title' | 'recent';
   limit?: number;
   offset?: number;
 };

@@ -82,6 +82,7 @@ const listArtistsRoute = createRoute({
   summary: 'List the artists with an album in a music library you can see, or the ones you follow',
   request: {
     query: z.object({
+      order: z.enum(['title', 'recent']).optional(),
       favourites: z
         .enum(['true', 'false'])
         .transform((value) => value === 'true')

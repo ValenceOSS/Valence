@@ -262,11 +262,12 @@ const registerMusicRoutes = (
       return context.json(NOBODY, 401);
     }
 
-    const { favourites, limit, offset } = context.req.valid('query');
+    const { order, favourites, limit, offset } = context.req.valid('query');
 
     return context.json(
       {
         artists: await music.library.listArtists(viewer, {
+          ...(order === undefined ? {} : { order }),
           ...(favourites === undefined ? {} : { onlyFavourites: favourites }),
           ...(limit === undefined ? {} : { limit }),
           ...(offset === undefined ? {} : { offset }),

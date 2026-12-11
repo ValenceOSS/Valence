@@ -35268,6 +35268,11 @@
     "context": "The label of a skeleton in the artists view in the music page."
   },
   {
+    "handler": "screens.musicPage.artistsView.sortArtistsBy",
+    "text": "Sort artists by",
+    "context": "The label read out for the segmented row on the Artists page of the music section that puts the artists in order: recently added or A to Z."
+  },
+  {
     "handler": "screens.musicPage.artistView.choosingOneInYourLibraryMerges",
     "text": "Choosing one already in your library merges the two.",
     "context": "Line under the title of the dialog that matches an artist to MusicBrainz."

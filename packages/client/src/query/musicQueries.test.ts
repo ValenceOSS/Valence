@@ -86,6 +86,13 @@ describe('musicQueries', () => {
     expect(musicQueries.artists(true).queryKey).not.toEqual(musicQueries.artists(false).queryKey);
   });
 
+  it('keeps each order of the artists apart, under the same key as the rest', () => {
+    expect(musicQueries.artists(false, 'recent').queryKey).toEqual([
+      ...musicQueries.artists(false).queryKey,
+      'recent',
+    ]);
+  });
+
   it('does not search for nothing', () => {
     expect(musicQueries.search('  ').enabled).toBe(false);
     expect(musicQueries.search('caramel').enabled).toBe(true);
@@ -148,7 +155,7 @@ describe('musicQueries, asked', () => {
     await cache.fetchQuery(musicQueries.devices());
 
     expect(music.fetchAlbums).toHaveBeenCalledWith('recent', 500, 0, false);
-    expect(music.fetchArtists).toHaveBeenCalledWith(true, 1000, 0);
+    expect(music.fetchArtists).toHaveBeenCalledWith(true, 1000, 0, 'title');
     expect(music.fetchAlbum).toHaveBeenCalledWith('a');
     expect(music.fetchArtist).toHaveBeenCalledWith('b');
     expect(music.fetchArtistStory).toHaveBeenCalledWith('b');
