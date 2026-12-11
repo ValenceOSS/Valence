@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useScrollHeldAsItShrinks } from '@ValenceScreens/scrolling/useScrollHeldAsItShrinks';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { revealTransition } from '@ValenceUI/animations/reveal';
 import { PlaylistCover } from '@ValenceScreens/components/PlaylistCover/PlaylistCover';
@@ -125,6 +126,10 @@ const MusicLibrary = () => {
   const [openFolders, setOpenFolders] = useState(readOpenPlaylistFolders);
   const [dropOn, setDropOn] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotionConfig();
+  const heldContent = useRef<HTMLDivElement>(null);
+  const heldRoom = useRef<HTMLDivElement>(null);
+
+  useScrollHeldAsItShrinks({ scroller: containerRef, content: heldContent, spacer: heldRoom });
 
   const toggleFolder = (folderId: string) => {
     setOpenFolders((was) => {
@@ -524,63 +529,68 @@ const MusicLibrary = () => {
       >
         <HoverHighlight rect={rect} radius="md" />
 
-        <ul className="relative flex flex-col">
-          {places.map(({ label, to, of, lit }) => {
-            const isHere = isSameView(to, view);
+        <div ref={heldContent} className="relative">
+          <ul className="relative flex flex-col">
+            {places.map(({ label, to, of, lit }) => {
+              const isHere = isSameView(to, view);
 
-            return (
-              <li key={to.kind} data-highlight>
-                <Button
-                  variant="bare"
-                  size="none"
-                  hasTooltip={false}
-                  aria-current={isHere ? 'page' : undefined}
+              return (
+                <li key={to.kind} data-highlight>
+                  <Button
+                    variant="bare"
+                    size="none"
+                    hasTooltip={false}
+                    aria-current={isHere ? 'page' : undefined}
+                    className={cn(
+                      'flex h-10 w-full items-center gap-3 rounded-md px-3 text-start text-[0.9375rem] font-medium',
+                      isHere
+                        ? 'bg-hover font-semibold text-text'
+                        : 'text-text-muted hover:text-text',
+                    )}
+                    onClick={() => {
+                      open(to);
+                    }}
+                  >
+                    <Icon of={of} whenActive={lit} isActive={isHere} size={18} />
+                    {label}
+                  </Button>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="relative pt-3 pb-1">
+            <TextField
+              label={say('screens.searchArea.everythingYouOwn')}
+              isLabelHidden
+              type="search"
+              size="sm"
+              placeholder={say('screens.searchArea.everythingYouOwn')}
+              value={filter}
+              onValueChange={setFilter}
+            />
+          </div>
+
+          {sections.map(({ heading, action, entries, takesPlaylists }) =>
+            entries.length === 0 && action === undefined ? null : (
+              <section key={heading} aria-label={heading} className="relative pt-4">
+                <div
                   className={cn(
-                    'flex h-10 w-full items-center gap-3 rounded-md px-3 text-start text-[0.9375rem] font-medium',
-                    isHere ? 'bg-hover font-semibold text-text' : 'text-text-muted hover:text-text',
+                    'flex h-7 items-center justify-between rounded-md ps-3 pe-1',
+                    takesPlaylists === true && dropOn === TOP ? 'bg-hover' : '',
                   )}
-                  onClick={() => {
-                    open(to);
-                  }}
+                  {...(takesPlaylists === true ? dropTargetFor(null) : {})}
                 >
-                  <Icon of={of} whenActive={lit} isActive={isHere} size={18} />
-                  {label}
-                </Button>
-              </li>
-            );
-          })}
-        </ul>
+                  <h2 className="text-xs font-semibold text-text-muted">{heading}</h2>
+                  {action}
+                </div>
 
-        <div className="relative pt-3 pb-1">
-          <TextField
-            label={say('screens.searchArea.everythingYouOwn')}
-            isLabelHidden
-            type="search"
-            size="sm"
-            placeholder={say('screens.searchArea.everythingYouOwn')}
-            value={filter}
-            onValueChange={setFilter}
-          />
+                <ul className="flex flex-col">{entries.map(drawEntry)}</ul>
+              </section>
+            ),
+          )}
         </div>
-
-        {sections.map(({ heading, action, entries, takesPlaylists }) =>
-          entries.length === 0 && action === undefined ? null : (
-            <section key={heading} aria-label={heading} className="relative pt-4">
-              <div
-                className={cn(
-                  'flex h-7 items-center justify-between rounded-md ps-3 pe-1',
-                  takesPlaylists === true && dropOn === TOP ? 'bg-hover' : '',
-                )}
-                {...(takesPlaylists === true ? dropTargetFor(null) : {})}
-              >
-                <h2 className="text-xs font-semibold text-text-muted">{heading}</h2>
-                {action}
-              </div>
-
-              <ul className="flex flex-col">{entries.map(drawEntry)}</ul>
-            </section>
-          ),
-        )}
+        <div ref={heldRoom} aria-hidden />
       </div>
 
       <PlaylistDialog
