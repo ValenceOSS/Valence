@@ -4,7 +4,7 @@ description: Run a copy of MusicBrainz yourself so music pages and scans look th
 order: 6
 ---
 
-Valence looks music up on MusicBrainz: every album and artist page for music that isn't in your library, every search to request music, and every music scan. musicbrainz.org answers one request a second from each server, and turns some away when it's busy for everybody. A big library, or a page that needs several lookups, waits on that.
+Valence looks music up on MusicBrainz: every album and artist page for music that isn't in your library, every search to request music, and each scan of your music while **Music details** is on. musicbrainz.org answers one request a second from each server, and turns some away when it's busy for everybody. A big library, or a page that needs several lookups, waits on that.
 
 A copy of MusicBrainz you run yourself has no such limit. Valence asks it as fast as it answers.
 
@@ -56,7 +56,7 @@ The Valence server is the one that asks, not your browser, so the address has to
 
 ## When it's down
 
-**Use musicbrainz.org when your server can't be reached** is on by default. While your server doesn't answer, Valence asks musicbrainz.org instead, at its usual pace, and tries your server again a minute later. The server log says when that happens.
+**Use musicbrainz.org when your server can't be reached** is on by default. While your server doesn't answer, Valence asks musicbrainz.org instead, at its usual pace, and tries your server again a minute later. The admin area shows an alert while your server can't be reached, and the server log says when it stops and starts answering.
 
 Turned off, Valence never asks musicbrainz.org. While your server is down, music pages can't look anything up and say the details couldn't be read.
 

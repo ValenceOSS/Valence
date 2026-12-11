@@ -2254,7 +2254,7 @@ const ENGLISH = {
   'error.admin.thatMusicBrainzServerCannotBeReached':
     "Valence couldn't reach a MusicBrainz server at that address. Check it's running and that this server can reach it.",
   'error.admin.thatMusicBrainzServerCannotSearch':
-    'That MusicBrainz server answers lookups but not searches. Set it up with its search indexes, which Valence needs.',
+    'That MusicBrainz server answers lookups but not searches. Check its search service is running and its search indexes are built.',
   'error.admin.thatRunIsNotInThe': 'That run isn’t in the history.',
   'error.admin.thatTabIsNotOpen': 'That tab isn’t open.',
   'error.admin.thatTabIsNotWatchingAnything': 'That tab isn’t playing anything.',
@@ -4055,6 +4055,8 @@ const ENGLISH = {
   'screens.adminArea.alertsPanel.lowMemory': 'Low memory',
   'screens.adminArea.alertsPanel.mediaService': 'Media service',
   'screens.adminArea.alertsPanel.mediaServiceUnreachable': 'Media service unreachable',
+  'screens.adminArea.alertsPanel.musicBrainzServerUnreachable':
+    'Your MusicBrainz server unreachable',
   'screens.adminArea.alertsPanel.noCatalogueKey': 'No catalogue key',
   'screens.adminArea.alertsPanel.noLibraries': 'No libraries',
   'screens.adminArea.alertsPanel.playbackErrors': 'Playback errors',
@@ -4100,6 +4102,8 @@ const ENGLISH = {
     'Shows when the server has no libraries yet.',
   'screens.adminArea.alertsPanel.showsWhenTheVPNConnectionDrops':
     'Shows when the requests service’s VPN connection drops.',
+  'screens.adminArea.alertsPanel.showsWhenYourMusicBrainzServerCantBeReached':
+    "Shows when the MusicBrainz server you set in Online services doesn't answer.",
   'screens.adminArea.alertsPanel.theAlertsCouldNotBeRead': 'The alerts could not be read.',
   'screens.adminArea.alertsPanel.theAlertsCouldNotBeSaved': 'The alerts could not be saved.',
   'screens.adminArea.alertsPanel.titleShowsWhenSomethingIsBroken':
@@ -4593,6 +4597,10 @@ const ENGLISH = {
   'screens.adminArea.collectConcerns.librariesNeverScanned.other':
     '{count} libraries have never been scanned',
   'screens.adminArea.collectConcerns.memoryIsNearlyFull': 'Memory is nearly full',
+  'screens.adminArea.collectConcerns.musicCantBeLookedUpUntilItAnswers':
+    "Music pages can't look anything up until it answers again, because musicbrainz.org may not be asked instead.",
+  'screens.adminArea.collectConcerns.musicIsLookedUpOnMusicBrainzOrgUntilItAnswers':
+    'Music is looked up on musicbrainz.org, at its usual pace, until it answers again.',
   'screens.adminArea.collectConcerns.nameCannotBePlayed': 'Nothing in {name} can be played',
   'screens.adminArea.collectConcerns.nameHasNeverBeenScanned': '{name} has never been scanned',
   'screens.adminArea.collectConcerns.nameIsRunningOutOfBuffer':
@@ -4666,6 +4674,8 @@ const ENGLISH = {
     'Valence is using {share}% of the CPU, so most of this load is from other processes on the server.',
   'screens.adminArea.collectConcerns.valenceIsUsingShareOfThe2':
     'Valence is using {share}% of the CPU, so this load is its own. Transcoded playback may stutter until it clears.',
+  'screens.adminArea.collectConcerns.yourMusicBrainzServerCantBeReached':
+    "Your MusicBrainz server can't be reached",
   'screens.adminArea.concernsBanner.dismissTitle': 'Dismiss “{title}”',
   'screens.adminArea.concernsBanner.goToPanel': 'Go to {panel}',
   'screens.adminArea.concernsBell.allClear': 'Nothing needs your attention.',
@@ -6023,14 +6033,14 @@ const ENGLISH = {
   'screens.adminArea.musicBrainzServerRows.musicBrainzOrg': 'musicbrainz.org',
   'screens.adminArea.musicBrainzServerRows.musicBrainzServer': 'MusicBrainz server',
   'screens.adminArea.musicBrainzServerRows.musicBrainzServerAbout':
-    "Music that isn't in your library, and every music scan, is looked up on MusicBrainz. musicbrainz.org answers one request a second, and turns some away when it's busy. A copy of MusicBrainz you run yourself answers as fast as it can.",
+    "Music that isn't in your library is looked up on MusicBrainz, and so is your own music when a scan fetches music details. musicbrainz.org answers one request a second, and turns some away when it's busy. A copy of MusicBrainz you run yourself answers as fast as it can.",
   'screens.adminArea.musicBrainzServerRows.musicBrainzServerSaved': 'MusicBrainz server saved.',
   'screens.adminArea.musicBrainzServerRows.serverAddress': 'MusicBrainz server address',
   'screens.adminArea.musicBrainzServerRows.useMusicBrainzOrg': 'Use musicbrainz.org',
   'screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDown':
     "Use musicbrainz.org when your server can't be reached",
   'screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDownAbout':
-    "When your MusicBrainz server doesn't answer, Valence asks musicbrainz.org instead, at its usual pace, and tries your server again a minute later.",
+    "While this is on and your MusicBrainz server doesn't answer, Valence asks musicbrainz.org instead, at its usual pace, and tries your server again a minute later.",
   'screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDownDetail':
     "Off, music pages can't look anything up while your server is down.",
   'screens.adminArea.musicBrainzServerRows.useYourOwn': 'Use your own',

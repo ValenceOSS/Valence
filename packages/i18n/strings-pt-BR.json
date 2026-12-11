@@ -16473,6 +16473,11 @@
     "context": "An alert's name on the alerts page in the admin area."
   },
   {
+    "handler": "screens.adminArea.alertsPanel.musicBrainzServerUnreachable",
+    "text": "Your MusicBrainz server unreachable",
+    "context": "In the admin area's Alerts panel: the name of the alert shown when the admin's own MusicBrainz server can't be reached."
+  },
+  {
     "handler": "screens.adminArea.alertsPanel.noCatalogueKey",
     "text": "Sem chave do catálogo",
     "context": "An alert's name on the alerts page in the admin area."
@@ -16601,6 +16606,11 @@
     "handler": "screens.adminArea.alertsPanel.showsWhenTheVPNConnectionDrops",
     "text": "Aparece quando a conexão VPN do serviço de pedidos cai.",
     "context": "What an alert is for, on the alerts page in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.alertsPanel.showsWhenYourMusicBrainzServerCantBeReached",
+    "text": "Shows when the MusicBrainz server you set in Online services doesn't answer.",
+    "context": "In the admin area's Alerts panel: what the alert about the admin's own MusicBrainz server shows for."
   },
   {
     "handler": "screens.adminArea.alertsPanel.theAlertsCouldNotBeRead",
@@ -18513,6 +18523,16 @@
     "context": "Shown in the admin area (from `collectConcerns`)."
   },
   {
+    "handler": "screens.adminArea.collectConcerns.musicCantBeLookedUpUntilItAnswers",
+    "text": "Music pages can't look anything up until it answers again, because musicbrainz.org may not be asked instead.",
+    "context": "The detail of the admin area's alert about an unreachable MusicBrainz server, where the admin turned off asking musicbrainz.org instead."
+  },
+  {
+    "handler": "screens.adminArea.collectConcerns.musicIsLookedUpOnMusicBrainzOrgUntilItAnswers",
+    "text": "Music is looked up on musicbrainz.org, at its usual pace, until it answers again.",
+    "context": "The detail of the admin area's alert about an unreachable MusicBrainz server, where musicbrainz.org may be asked instead."
+  },
+  {
     "handler": "screens.adminArea.collectConcerns.nameCannotBePlayed",
     "text": "Nada em {name} pode ser reproduzido",
     "context": "A concern on the admin overview when the media service isn't allowed to read a library's folder, so nothing in it plays. {name} is the library's name."
@@ -18711,6 +18731,11 @@
     "handler": "screens.adminArea.collectConcerns.valenceIsUsingShareOfThe2",
     "text": "O Valence está usando {share}% da CPU, então esta carga é dele. A reprodução transcodificada pode travar até que isso seja resolvido.",
     "context": "Shown in the admin area (from `collectConcerns`). {share} is filled in by the app."
+  },
+  {
+    "handler": "screens.adminArea.collectConcerns.yourMusicBrainzServerCantBeReached",
+    "text": "Your MusicBrainz server can't be reached",
+    "context": "The heading of the admin area's alert when the admin's own MusicBrainz server, set in Online services, stopped answering."
   },
   {
     "handler": "screens.adminArea.concernsBanner.dismissTitle",

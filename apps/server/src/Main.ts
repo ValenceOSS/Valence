@@ -123,6 +123,7 @@ import { SEERR_DEFAULTS } from '@ValenceContracts/schemas/SeerrLink';
 import { MUSICBRAINZ_SERVER_DEFAULTS } from '@ValenceContracts/schemas/MusicBrainzServer';
 import type { MusicBrainzServer } from '@ValenceContracts/schemas/MusicBrainzServer';
 import { rememberFor } from '@ValenceServer/smart/rememberFor';
+import { musicBrainzReachability } from '@ValenceServer/music/web/musicBrainzReachability';
 import { EMAIL_DEFAULTS } from '@ValenceContracts/schemas/EmailSettings';
 import {
   DEFAULT_RELEASE_TYPES,
@@ -1868,11 +1869,21 @@ const appleKeptWeb = keepCatalogueAnswers(
         'server',
         async () => (await settings.read()).musicBrainz,
       ),
-    onMirrorUnreachable: (address) => {
-      log.warn(
-        'music',
-        `your MusicBrainz server at ${address} could not be reached, so musicbrainz.org was asked instead; it is tried again in a minute`,
-      );
+    onMirrorHeard: (server, isReachable) => {
+      if (!musicBrainzReachability.heard(server.address, isReachable)) {
+        return;
+      }
+
+      if (isReachable) {
+        log.info('music', `your MusicBrainz server at ${server.address} answers again`);
+      } else {
+        log.warn(
+          'music',
+          server.fallsBack
+            ? `your MusicBrainz server at ${server.address} could not be reached, so musicbrainz.org is asked instead; it is tried again every minute`
+            : `your MusicBrainz server at ${server.address} could not be reached, and musicbrainz.org may not be asked instead`,
+        );
+      }
     },
     onLongWait: (host, waitedMs, ahead, level) => {
       log.warn(

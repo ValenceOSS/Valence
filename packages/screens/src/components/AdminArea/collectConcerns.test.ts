@@ -677,6 +677,30 @@ describe('collectConcerns', () => {
 
       expect(concerns.map((concern) => concern.id)).toContain('no-catalogue-key');
     });
+
+    it('reports a MusicBrainz server of the admin’s own that cannot be reached, saying what happens meanwhile', () => {
+      const settings = healthyOverview().settings;
+      const concernFor = (fallsBack: boolean, musicBrainzIsReachable: boolean | null) =>
+        collectConcerns({
+          ...healthy,
+          overview: healthyOverview({
+            settings: {
+              ...settings,
+              musicBrainz: { address: 'http://mb:5000', fallsBack },
+              musicBrainzIsReachable,
+            },
+          }),
+        }).find((concern) => concern.id === 'musicbrainz');
+
+      expect(concernFor(true, false)).toMatchObject({
+        title: "Your MusicBrainz server can't be reached",
+        detail: 'Music is looked up on musicbrainz.org, at its usual pace, until it answers again.',
+        panel: 'settings',
+      });
+      expect(concernFor(false, false)?.detail).toMatch(/^Music pages can't look anything up/u);
+      expect(concernFor(true, true)).toBeUndefined();
+      expect(concernFor(true, null)).toBeUndefined();
+    });
   });
 
   describe('the graphics encoder', () => {

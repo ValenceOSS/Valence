@@ -20,6 +20,7 @@ const ADMIN_ALERTS = [
   'unscanned',
   'no-libraries',
   'no-catalogue-key',
+  'musicbrainz',
 ] as const;
 
 const AdminAlertSchema = z.enum(ADMIN_ALERTS);

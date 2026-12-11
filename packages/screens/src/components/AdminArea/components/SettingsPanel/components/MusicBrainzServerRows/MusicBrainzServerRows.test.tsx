@@ -49,6 +49,38 @@ describe('MusicBrainzServerRows', () => {
     expect(onSaved).toHaveBeenCalled();
   });
 
+  it('turns the fallback off for the address just saved, before the settings are read again', async () => {
+    const user = userEvent.setup({ delay: null });
+    const server = { address: 'http://old:5000', fallsBack: true };
+
+    render(<MusicBrainzServerRows server={server} onSaved={() => undefined} />);
+
+    await user.click(screen.getByRole('button', { name: 'Change' }));
+    await user.clear(screen.getByLabelText('MusicBrainz server address'));
+    await user.type(screen.getByLabelText('MusicBrainz server address'), 'http://new:5000');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    await user.click(await screen.findByRole('switch'));
+
+    expect(saved).toHaveBeenLastCalledWith({ address: 'http://new:5000', fallsBack: false });
+  });
+
+  it('opens and closes nothing while a change is being saved', async () => {
+    const user = userEvent.setup({ delay: null });
+
+    saved.mockReturnValueOnce(new Promise(() => undefined));
+    render(
+      <MusicBrainzServerRows
+        server={{ address: 'http://old:5000', fallsBack: true }}
+        onSaved={() => undefined}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Change' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled();
+  });
+
   it('keeps the field open and says why where the server would not keep the address', async () => {
     const user = userEvent.setup({ delay: null });
 
@@ -85,7 +117,7 @@ describe('MusicBrainzServerRows', () => {
 
     await user.click(screen.getByRole('button', { name: 'Use musicbrainz.org' }));
 
-    expect(saved).toHaveBeenLastCalledWith({ address: '', fallsBack: true });
+    expect(saved).toHaveBeenLastCalledWith({ address: '', fallsBack: false });
   });
 
   it('sets a display name so devtools can identify it', () => {

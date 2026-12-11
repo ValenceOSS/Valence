@@ -78,6 +78,7 @@ const AdminSettingsSchema = z
     hasFanartKey: z.boolean().optional(),
     hasLastFmKey: z.boolean().optional(),
     musicBrainz: MusicBrainzServerSchema.optional(),
+    musicBrainzIsReachable: z.boolean().nullable().optional(),
     hasYouTubeKey: z.boolean().optional(),
     hasHardcoverKey: z.boolean().optional(),
     trustedOrigins: z.array(z.string()),

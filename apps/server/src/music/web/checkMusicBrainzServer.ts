@@ -1,4 +1,4 @@
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import { z } from 'zod';
 import { mirroredMusicBrainzAddress } from './mirroredMusicBrainzAddress';
 
 type MusicBrainzServerCheck = 'answers' | 'unreachable' | 'searchless';
@@ -7,10 +7,14 @@ const NIRVANA = '5b11f4ce-a62d-471e-81fc-a69a8278c7da';
 
 const GIVES_UP_AFTER_MS = 8000;
 
+const LookedUpSchema = z.object({ id: z.literal(NIRVANA) });
+
+const SearchedSchema = z.object({ artists: z.array(z.object({})) });
+
 /**
  * Whether a MusicBrainz server of the admin's own answers as Valence needs it to: a lookup of an
- * artist every copy of MusicBrainz holds, and a search, which a copy set up without its search
- * indexes cannot answer.
+ * artist every copy of MusicBrainz holds, answered with that artist, and a search, answered with a
+ * list of artists, which a copy whose search is not set up or not running cannot give.
  *
  * @param address - The server's base address.
  * @param userAgent - Who to say is asking.
@@ -22,7 +26,7 @@ const checkMusicBrainzServer = async (
   userAgent: string,
   reach: typeof fetch = fetch,
 ): Promise<MusicBrainzServerCheck> => {
-  const ask = async (path: string): Promise<boolean> => {
+  const ask = async (path: string, schema: z.ZodType): Promise<boolean> => {
     const url = mirroredMusicBrainzAddress(`https://musicbrainz.org${path}`, address);
 
     if (url === null) {
@@ -33,18 +37,17 @@ const checkMusicBrainzServer = async (
       headers: { accept: 'application/json', 'user-agent': userAgent },
       signal: AbortSignal.timeout(GIVES_UP_AFTER_MS),
     }).catch(() => null);
-    const read = JsonValueSchema.safeParse(
-      answer?.ok === true ? await answer.json().catch(() => null) : null,
-    );
-
-    return read.success && typeof read.data === 'object' && read.data !== null;
+    return schema.safeParse(answer?.ok === true ? await answer.json().catch(() => null) : null)
+      .success;
   };
 
-  if (!(await ask(`/ws/2/artist/${NIRVANA}?fmt=json`))) {
+  if (!(await ask(`/ws/2/artist/${NIRVANA}?fmt=json`, LookedUpSchema))) {
     return 'unreachable';
   }
 
-  return (await ask('/ws/2/artist/?query=nirvana&limit=1&fmt=json')) ? 'answers' : 'searchless';
+  return (await ask('/ws/2/artist/?query=nirvana&limit=1&fmt=json', SearchedSchema))
+    ? 'answers'
+    : 'searchless';
 };
 
 export type { MusicBrainzServerCheck };

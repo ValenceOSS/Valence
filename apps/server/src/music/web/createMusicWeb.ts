@@ -57,7 +57,7 @@ type MusicWebOptions = {
   resolve?: Resolve;
   onLongWait?: (host: string, waitedMs: number, ahead: number, level: Level) => void;
   musicBrainzServer?: () => Promise<MusicBrainzServer>;
-  onMirrorUnreachable?: (address: string) => void;
+  onMirrorHeard?: (server: MusicBrainzServer, isReachable: boolean) => void;
 };
 
 const DEFAULT_SPACING_MS = 250;
@@ -79,6 +79,10 @@ const GIVES_UP_AFTER_MS = 20_000;
 const BACKOFF_MS = 2000;
 
 const LONGEST_RETRY_WAIT_MS = 15_000;
+
+const MUSICBRAINZ_HOST = 'musicbrainz.org';
+
+const MUSICBRAINZ_SERVICE = '/ws/2/';
 
 const MIRROR_RESTS_FOR_MS = 60_000;
 
@@ -163,7 +167,7 @@ const isBusyEverywhere = (answer: Response): boolean =>
  *
  * @param options - Who to say is asking, how far apart to space each site's requests, how long to
  *   wait for an answer, who to tell when a lookup waited twenty seconds or more for its turn, which
- *   MusicBrainz server to ask and who to tell when it could not be reached, and — for a test — how
+ *   MusicBrainz server to ask and who to tell whether it answered, and — for a test — how
  *   to fetch, wait and tell the time.
  * @returns A way to ask for JSON, and one that answers nothing at all where the site couldn't be
  *   reached, apart from null where it refused; to send a query for JSON; to ask for a picture and a page; and how many asks so
@@ -180,7 +184,7 @@ const createMusicWeb = ({
   resolve,
   onLongWait,
   musicBrainzServer,
-  onMirrorUnreachable,
+  onMirrorHeard,
 }: MusicWebOptions): MusicWeb & QueryWeb => {
   const plain: WebFetch = fetchImpl ?? ((url, init) => fetch(url, init));
   const pinned: WebFetch =
@@ -322,16 +326,16 @@ const createMusicWeb = ({
     body: JsonValue | null,
     isChecked: boolean,
     priority: Priority,
-    reportedAs: string | null,
+    reported: { failures: string | null; refusals: string },
     spacedMs: number,
   ): Promise<Response | null | undefined> => {
     const host = new URL(url).host;
     let status = 0;
 
     const failing = (reason: TroubleReason) => {
-      if (reportedAs !== null) {
+      if (reported.failures !== null) {
         failed += 1;
-        troubleWatch.report({ source: nameOfSource(reportedAs), reason });
+        troubleWatch.report({ source: nameOfSource(reported.failures), reason });
       }
 
       return undefined;
@@ -370,9 +374,7 @@ const createMusicWeb = ({
           return failing('faulty');
         }
 
-        if (reportedAs !== null) {
-          reportStatus(reportedAs, status);
-        }
+        reportStatus(reported.refusals, status);
 
         return answer.ok ? answer : null;
       }
@@ -410,7 +412,11 @@ const createMusicWeb = ({
   ): Promise<Response | null | undefined> => {
     followed(priority);
 
-    const server = await musicBrainzServer?.();
+    const asked = new URL(url);
+    const server =
+      asked.host === MUSICBRAINZ_HOST && asked.pathname.startsWith(MUSICBRAINZ_SERVICE)
+        ? await musicBrainzServer?.().catch(() => undefined)
+        : undefined;
     const mirrored = server === undefined ? null : mirroredMusicBrainzAddress(url, server.address);
 
     if (
@@ -424,16 +430,19 @@ const createMusicWeb = ({
         body,
         isChecked,
         priority,
-        server.fallsBack ? null : url,
-        0,
+        { failures: server.fallsBack ? null : url, refusals: url },
+        new URL(mirrored).host === MUSICBRAINZ_HOST
+          ? (spacingMs[MUSICBRAINZ_HOST] ?? DEFAULT_SPACING_MS)
+          : 0,
       );
+
+      onMirrorHeard?.(server, answer !== undefined);
 
       if (answer !== undefined || !server.fallsBack) {
         return answer;
       }
 
       mirrorRestsUntil = now() + MIRROR_RESTS_FOR_MS;
-      onMirrorUnreachable?.(server.address);
     }
 
     return reachAt(
@@ -442,8 +451,8 @@ const createMusicWeb = ({
       body,
       isChecked,
       priority,
-      url,
-      spacingMs[new URL(url).host] ?? DEFAULT_SPACING_MS,
+      { failures: url, refusals: url },
+      spacingMs[asked.host] ?? DEFAULT_SPACING_MS,
     );
   };
 

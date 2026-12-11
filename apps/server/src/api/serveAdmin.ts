@@ -1,5 +1,6 @@
 import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { checkMusicBrainzServer } from '@ValenceServer/music/web/checkMusicBrainzServer';
+import { musicBrainzReachability } from '@ValenceServer/music/web/musicBrainzReachability';
 import { valenceUserAgent } from '@ValenceCore/network/valenceUserAgent';
 import { isShownAsASession } from '@ValenceServer/presence/isShownAsASession';
 import { stopPlayingOn } from '@ValenceServer/presence/stopPlayingOn';
@@ -303,6 +304,10 @@ const serveAdmin = (app: OpenAPIHono, context: AppContext): void => {
           hasFanartKey: current.fanartKey !== '',
           hasLastFmKey: current.lastFmKey !== '',
           musicBrainz: current.musicBrainz,
+          musicBrainzIsReachable:
+            current.musicBrainz.address === ''
+              ? null
+              : musicBrainzReachability.of(current.musicBrainz.address),
           hasYouTubeKey: current.youTubeKey !== '',
           hasHardcoverKey: current.hardcoverKey !== '',
           hardwareAccel: current.hardwareAccel,
