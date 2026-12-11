@@ -1,26 +1,12 @@
 import { MOST_RELEASE_NAME_CHARACTERS } from '@ValenceCore/releases/MOST_RELEASE_NAME_CHARACTERS';
 import { isSameTitle } from '@ValenceRequests/mediaRequests/isSameTitle';
+import { withoutEditions } from '@ValenceRequests/mediaRequests/withoutEditions';
 import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
 import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
 
 type Matchable = Pick<RequestItemRecord, 'id' | 'title'>;
 
 const DASHES = /\s*-\s*/g;
-
-const TRAILING_EDITION = /\s*[([][^()[\]]*[)\]]\s*$/;
-
-/**
- * A title without the editions, remasters and years bracketed on its end, as in
- * `The Dark Side of the Moon (50th Anniversary Edition)`.
- *
- * @param title - The title.
- * @returns It without them.
- */
-const withoutEditions = (title: string): string => {
-  const shorter = title.replace(TRAILING_EDITION, '');
-
-  return shorter === title || shorter === '' ? title : withoutEditions(shorter);
-};
 
 /**
  * Every way a release's title could split into an artist and what follows them, at each dash —

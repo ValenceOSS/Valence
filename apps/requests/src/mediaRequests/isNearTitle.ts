@@ -1,4 +1,4 @@
-import { reduceTitle } from '@ValenceRequests/mediaRequests/reduceTitle';
+import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
 
 /**
  * Whether a release's title is near enough to what was asked for to trust an indexer that found it

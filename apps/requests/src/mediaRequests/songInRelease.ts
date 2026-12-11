@@ -1,5 +1,6 @@
 import { MOST_RELEASE_NAME_CHARACTERS } from '@ValenceCore/releases/MOST_RELEASE_NAME_CHARACTERS';
 import { marksAnotherVersion } from '@ValenceCore/releases/marksAnotherVersion';
+import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
 import { albumsInRelease } from '@ValenceRequests/mediaRequests/albumsInRelease';
 import { isSameTitle } from '@ValenceRequests/mediaRequests/isSameTitle';
 import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
@@ -10,6 +11,8 @@ const DASHES = /\s+-\s+|-/g;
 const TRACK_NUMBER = /^\s*(?:\d{1,2}[-.])?\d{1,3}(?:\s*[-._)]\s*|\s+)/;
 
 const BRACKETED = /\s*[([][^()[\]]*[)\]]\s*$/;
+
+const NOTES = /[([]([^()[\]]*)[)\]]/g;
 
 /**
  * One part of a release's name, without the track number before it or the brackets after it,
@@ -52,7 +55,8 @@ const isAnotherRecordingOf = (part: string, song: string): boolean => {
  * Album` as most name them, as a scene release names it, or as Soulseek names a song in a folder,
  * `Artist - Album - 03 - Song`. Where the artist is not checked, as when a release was picked by
  * hand, the song or the album alone is. A name that gives the song as another recording, such as a
- * radio edit or a live take, never holds it.
+ * radio edit or a live take, never holds it, and nor does one whose notes make the whole release
+ * another version, as `Album (Live)` or `Song (Remixes)` do, unless the song is itself named so.
  *
  * @param request - The song asked for, the album it is on, and who by.
  * @param items - What it waits for: the song.
@@ -75,7 +79,13 @@ const songInRelease = <Item extends Pick<RequestItemRecord, 'id' | 'title'>>(
   const artists = [request.artistName ?? request.title, ...request.aliases];
   const parts = title.split(DASHES).map(bareOf);
 
-  if (parts.some((part) => isAnotherRecordingOf(part, request.title))) {
+  if (
+    parts.some((part) => isAnotherRecordingOf(part, request.title)) ||
+    [...title.matchAll(NOTES)].some(
+      ([, note = '']) =>
+        marksAnotherVersion(note) && !reduceTitle(request.title).includes(reduceTitle(note)),
+    )
+  ) {
     return [];
   }
 

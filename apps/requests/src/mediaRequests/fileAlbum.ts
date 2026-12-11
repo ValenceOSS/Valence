@@ -9,7 +9,9 @@ import { isSameTitle } from '@ValenceRequests/mediaRequests/isSameTitle';
 import { placeFile } from '@ValenceRequests/mediaRequests/placeFile';
 import { readAudioTags } from '@ValenceRequests/mediaRequests/readAudioTags';
 import { safeFileName } from '@ValenceCore/functions/safeFileName';
+import { marksAnotherVersion } from '@ValenceCore/releases/marksAnotherVersion';
 import { tagAsAsked } from '@ValenceRequests/mediaRequests/tagAsAsked';
+import { withoutEditions } from '@ValenceRequests/mediaRequests/withoutEditions';
 import type { AskedTags } from '@ValenceRequests/mediaRequests/AskedTags';
 import type { AudioTags } from '@ValenceRequests/mediaRequests/AudioTags';
 import type { DownloadedFile } from '@ValenceRequests/mediaRequests/findDownloadedFiles';
@@ -108,30 +110,51 @@ const trackNameOf = (track: Track, isOnDiscs: boolean, place: number): string =>
 
 /**
  * How surely a track is the one song asked for: by the title its tags give, then by the title its
- * file is named with, then — where its tags say it is on the album — by its place there.
+ * file is named with, then — where its tags say it is on the album — by its disc and place there.
+ * Editions and remasters noted on the end of either title, as `Song - Remastered 2011` or `Album
+ * (Deluxe)`, are no difference, but a note of another version, as `(Radio Edit)`, is.
  *
  * @param track - The track.
- * @param song - The song's title, its album and its place on it.
+ * @param song - The song's title, its album, and its disc and place on it.
  * @returns How surely, highest first; nought where it is not the song.
  */
 const likenessToSong = (
   track: Track,
-  song: { title: string; album: string | null; place: number | null },
+  song: { title: string; album: string | null; place: number | null; disc: number | null },
 ): number => {
   const stem = basename(track.file.name, extname(track.file.name)).replace(LEADING_NUMBER, '');
+  const isAlike = (one: string, other: string): boolean =>
+    isSameTitle(one, other) ||
+    (!marksAnotherVersion(one) && isSameTitle(withoutEditions(one), withoutEditions(other)));
   const isOnAlbum =
-    track.tags.album !== null && song.album !== null && isSameTitle(track.tags.album, song.album);
+    track.tags.album !== null && song.album !== null && isAlike(track.tags.album, song.album);
 
-  if (track.tags.title !== null && isSameTitle(track.tags.title, song.title)) {
+  if (track.tags.title !== null && isAlike(track.tags.title, song.title)) {
     return isOnAlbum ? 4 : 3;
   }
 
-  if (isSameTitle(stem, song.title)) {
+  if (isAlike(stem, song.title)) {
     return 2;
   }
 
-  return isOnAlbum && song.place !== null && track.tags.track === song.place ? 1 : 0;
+  return isOnAlbum &&
+    song.place !== null &&
+    track.tags.track === song.place &&
+    (song.disc === null || (track.tags.disc ?? 1) === song.disc)
+    ? 1
+    : 0;
 };
+
+/**
+ * Whether a download's one track may be taken for the song though nothing names it so: only where
+ * its tags give it no title, and its file's name marks no other version, such as a radio edit.
+ *
+ * @param track - The track.
+ * @returns Whether nothing says it is another song or another recording.
+ */
+const isUnnamed = (track: Track): boolean =>
+  track.tags.title === null &&
+  !marksAnotherVersion(basename(track.file.name, extname(track.file.name)));
 
 /**
  * Files the one song a download was fetched for, whether it holds that song alone or the whole of
@@ -139,9 +162,9 @@ const likenessToSong = (
  * album's folder under its artist, named as the album's own tracks are — so it sits with the rest of
  * the album if more of it comes later. A cover goes with it where the folder has none yet. Nothing
  * else in the folder is touched, and the song is kept as its own file, so removing it removes it
- * alone. Where the download holds one track and nothing says otherwise, that track is the song.
+ * alone. Where the download holds one track and nothing names it otherwise, that track is the song.
  * However its tags name its album, as a compilation's do, it is filed and tagged as on the album it
- * was asked from, at its place there.
+ * was asked from, at its disc and place there, and with the song's title as MusicBrainz gives it.
  *
  * @param request - The song asked for, who by, and the album it is on.
  * @param item - The song.
@@ -164,10 +187,11 @@ const fileSong = async (
     title: item.title,
     album: request.song?.album ?? null,
     place: request.song?.place ?? null,
+    disc: request.song?.disc ?? null,
   };
   const [best] = tracks
     .map((track) => ({ track, likeness: likenessToSong(track, song) }))
-    .filter((one) => one.likeness > 0 || tracks.length === 1)
+    .filter((one) => one.likeness > 0 || (tracks.length === 1 && isUnnamed(one.track)))
     .toSorted((left, right) => right.likeness - left.likeness);
 
   if (best === undefined) {
@@ -184,8 +208,17 @@ const fileSong = async (
   const destination = join(
     folder,
     trackNameOf(
-      { ...track, tags: { ...track.tags, track: song.place ?? track.tags.track } },
-      (track.tags.disc ?? 1) > 1,
+      {
+        ...track,
+        tags: {
+          ...track.tags,
+          track: song.place ?? track.tags.track,
+          disc: request.song === undefined || request.song === null ? track.tags.disc : song.disc,
+        },
+      },
+      request.song === undefined || request.song === null
+        ? (track.tags.disc ?? 1) > 1
+        : song.disc !== null,
       song.place ?? 1,
     ),
   );
@@ -194,12 +227,14 @@ const fileSong = async (
 
   if (request.song !== undefined && request.song !== null) {
     await tagTrack(destination, {
+      title: item.title,
       album: request.song.album,
       albumArtist: artist,
       date: item.airDate,
       releaseGroupId: request.song.albumMusicBrainzId,
       recordingId: request.song.recordingId,
       trackNumber: request.song.place,
+      discNumber: request.song.disc,
     });
   }
 
@@ -323,12 +358,14 @@ const fileAlbum = async (
       await placeFile(track.file.path, destination, isKeepingSource);
       if (releaseGroupId !== null) {
         await tagTrack(destination, {
+          title: null,
           album: item.title,
           albumArtist: artist,
           date: item.airDate,
           releaseGroupId,
           recordingId: null,
           trackNumber: null,
+          discNumber: null,
         });
       }
       placed.add(destination);

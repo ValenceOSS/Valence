@@ -2226,6 +2226,89 @@ describe('createRequestWorker', () => {
         });
       });
     });
+
+    describe('a song fetched in a public torrent', () => {
+      const INDEXER = '7c9e6679-7425-40de-944b-e07fc1f90ae7';
+      const aSong = (id: string, title: string, place: number) =>
+        aMediaRequest({
+          id,
+          kind: 'song',
+          title,
+          artistName: 'Daft Punk',
+          song: {
+            recordingId: '0a6e234d-0c9d-41e0-bce7-5c0ca09befbd',
+            albumMusicBrainzId: '00054665-89fa-33d5-a8f0-1728ea8c32c3',
+            album: 'Homework',
+            place,
+            disc: null,
+          },
+        });
+      const TRACKS = ['01 - Daftendirekt.flac', '03 - Revolution 909.flac', '04 - Da Funk.flac'];
+
+      it('keeps every song asked for in the same torrent, and lets back in what was left out', async () => {
+        const download = aSentDownload({ title: 'Daft Punk - Homework (1997) [FLAC]' });
+        const { worker } = aWorker({
+          requests: [aSong('909', 'Revolution 909', 3), aSong('funk', 'Da Funk', 4)],
+          items: [
+            aRequestItem({
+              id: 'a',
+              requestId: '909',
+              title: 'Revolution 909',
+              state: 'downloading',
+              downloadId: download.id,
+              indexerId: INDEXER,
+            }),
+            aRequestItem({
+              id: 'b',
+              requestId: 'funk',
+              title: 'Da Funk',
+              state: 'downloading',
+              downloadId: download.id,
+              indexerId: INDEXER,
+            }),
+          ],
+          sent: [download],
+          kept: [anIndexer({ id: INDEXER, privacy: 'public' })],
+        });
+
+        expect(await worker.judgeFiles(download, [], TRACKS)).toEqual({
+          refusal: null,
+          skipping: ['01 - Daftendirekt.flac'],
+          letting: ['03 - Revolution 909.flac', '04 - Da Funk.flac'],
+        });
+      });
+
+      it('goes by the song’s title alone in its single, not by its place on the album', async () => {
+        const download = aSentDownload({ title: 'Daft Punk - Revolution 909 [FLAC]' });
+        const { worker } = aWorker({
+          requests: [aSong('909', 'Revolution 909', 3)],
+          items: [
+            aRequestItem({
+              id: 'a',
+              requestId: '909',
+              title: 'Revolution 909',
+              state: 'downloading',
+              downloadId: download.id,
+              indexerId: INDEXER,
+            }),
+          ],
+          sent: [download],
+          kept: [anIndexer({ id: INDEXER, privacy: 'public' })],
+        });
+
+        expect(
+          await worker.judgeFiles(
+            download,
+            [],
+            [
+              '01 - Revolution 909 (Radio Edit).flac',
+              '02 - Revolution 909 (Instrumental).flac',
+              '03 - B-side.flac',
+            ],
+          ),
+        ).toMatchObject({ skipping: [] });
+      });
+    });
   });
 
   describe('music', () => {

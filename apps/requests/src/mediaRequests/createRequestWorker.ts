@@ -55,6 +55,7 @@ import { recordFromDraft } from '@ValenceRequests/mediaRequests/recordFromDraft'
 import { syncItems } from '@ValenceRequests/mediaRequests/syncItems';
 import { MediaRequestDraftSchema } from '@ValenceContracts/schemas/MediaRequest';
 import { tracksBesideSong } from '@ValenceRequests/mediaRequests/tracksBesideSong';
+import { isTheAlbum } from '@ValenceRequests/mediaRequests/isTheAlbum';
 import { libraryKindOf } from '@ValenceContracts/functions/libraryKindOf';
 import { episodesInDownload } from '@ValenceRequests/mediaRequests/episodesInDownload';
 import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
@@ -2668,8 +2669,10 @@ const createRequestWorker = ({
    * own names against the request's profile, so a release whose title said more than its files do
    * is thrown out and the next best looked for, and a series' episodes pointed at it by what its
    * videos number. A song fetched in its album from a public indexer keeps only its own track,
-   * where the tracks' names say which it is; one from a private tracker is fetched whole, so it can
-   * be seeded. A release somebody picked by hand is left as they picked it in quality. Asked
+   * where the tracks' names say which it is, and the tracks of every other song fetched in the same
+   * torrent, which are let back in where an earlier look left them out; its place on the album only
+   * counts where the torrent is that album, not the song's single. One from a private tracker is
+   * fetched whole, so it can be seeded. A release somebody picked by hand is left as they picked it in quality. Asked
    * while a release is still being sent, before its request knows which download it became, or
    * while anything else is being done to the series, it says so by failing, so the question is
    * asked again rather than answered wrongly or kept waiting.
@@ -2701,15 +2704,26 @@ const createRequestWorker = ({
       const isPublic =
         (await indexers.list()).find((indexer) => indexer.id === held?.indexerId)?.privacy ===
         'public';
+      const sharing = all.filter((item) => item.downloadId === download.id);
+      const askers = await Promise.all(
+        sharing.map(async (item) => ({ item, asker: await requests.find(item.requestId) })),
+      );
+      const skips = askers.map(({ item, asker }) =>
+        asker?.kind === 'song'
+          ? tracksBesideSong(tracks, {
+              title: item.title,
+              place: isTheAlbum(asker, download.title) ? (asker.song?.place ?? null) : null,
+            })
+          : [],
+      );
+      const skipping = isPublic
+        ? tracks.filter((track) => skips.every((skip) => skip.includes(track)))
+        : [];
 
       return {
         refusal: null,
-        skipping: isPublic
-          ? tracksBesideSong(tracks, {
-              title: held?.title ?? request.title,
-              place: request.song?.place ?? null,
-            })
-          : [],
+        skipping,
+        letting: tracks.filter((track) => !skipping.includes(track)),
       };
     }
 

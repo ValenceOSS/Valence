@@ -176,6 +176,7 @@ describe('planSearches', () => {
           albumMusicBrainzId: '8f2b9b4e-2c1a-4a4d-9f0e-1b2c3d4e5f60',
           album: 'Homogenic',
           place: 2,
+          disc: null,
         },
       },
       [joga],

@@ -58,6 +58,7 @@ type DownloadClientAdapter = {
   remove: (remoteId: string, deleteData: boolean) => Promise<void>;
   files?: (remoteId: string) => Promise<TorrentFile[] | null>;
   skip?: (remoteId: string, indices: readonly number[]) => Promise<void>;
+  want?: (remoteId: string, indices: readonly number[]) => Promise<void>;
   recheck?: (remoteId: string) => Promise<void>;
   layout?: (remoteId: string) => Promise<TorrentLayout | null>;
 };

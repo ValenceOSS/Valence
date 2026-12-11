@@ -189,6 +189,12 @@ const aSortingAdapter = (files: TorrentFile[] | null) => ({
 
     return Promise.resolve();
   }),
+  want: vi.fn((remoteId: string, indices: readonly number[]) => {
+    void remoteId;
+    void indices;
+
+    return Promise.resolve();
+  }),
 });
 
 describe('createDownloadQueue', () => {
@@ -299,6 +305,40 @@ describe('createDownloadQueue', () => {
         ['The Wall/01 - In the Flesh.flac', 'The Wall/06 - Comfortably Numb.flac'],
       );
       expect(adapter.skip).toHaveBeenCalledWith(HASH, [0]);
+    });
+
+    it('lets back in the tracks the judge says another song in the torrent needs', async () => {
+      const judgeFiles = vi.fn(() =>
+        Promise.resolve<FilesJudged>({
+          refusal: null,
+          skipping: ['The Wall/01 - In the Flesh.flac'],
+          letting: ['The Wall/06 - Comfortably Numb.flac'],
+        }),
+      );
+      const adapter = aSortingAdapter([
+        { index: 0, name: 'The Wall/01 - In the Flesh.flac' },
+        { index: 1, name: 'The Wall/06 - Comfortably Numb.flac' },
+      ]);
+      const { queue } = aQueue({
+        sent: [aSentDownload({ libraryKind: 'music' })],
+        adapter,
+        judgeFiles,
+      });
+
+      await queue.check();
+
+      expect(adapter.want).toHaveBeenCalledWith(HASH, [1]);
+      expect(adapter.skip).toHaveBeenCalledWith(HASH, [0]);
+    });
+
+    it('looks at a torrent’s files again when another request is sent the same torrent', async () => {
+      const { queue, downloads } = aQueue();
+      const first = await queue.send(SEND);
+
+      await downloads.update('id' in first ? first.id : '', { filesChecked: true });
+      await queue.send(SEND);
+
+      expect((await downloads.list())[0]?.filesChecked).toBe(false);
     });
 
     it('throws out a torrent whose videos are not what was asked for, saying why', async () => {

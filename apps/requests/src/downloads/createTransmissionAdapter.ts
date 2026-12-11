@@ -360,6 +360,14 @@ const createTransmissionAdapter = (
 
       await rpc('torrent-set', { ...each(hash), 'files-unwanted': [...indices] });
     },
+
+    want: async (hash, indices) => {
+      if (indices.length === 0) {
+        return;
+      }
+
+      await rpc('torrent-set', { ...each(hash), 'files-wanted': [...indices] });
+    },
   };
 };
 

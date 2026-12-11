@@ -1,5 +1,5 @@
 import { isSameTitle } from '@ValenceRequests/mediaRequests/isSameTitle';
-import { reduceTitle } from '@ValenceRequests/mediaRequests/reduceTitle';
+import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
 import { namesInTitle } from '@ValenceRequests/mediaRequests/namesInTitle';
 import type { AnimeFacts, AnimeNumbering } from '@ValenceContracts/schemas/Anime';
 import type { ParsedRelease } from '@ValenceContracts/schemas/ParsedRelease';

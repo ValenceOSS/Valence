@@ -114,6 +114,7 @@ const SongFactsSchema = z.object({
   albumMusicBrainzId: MusicBrainzIdSchema,
   album: z.string(),
   place: z.number().int().positive().nullable(),
+  disc: z.number().int().positive().nullable().default(null),
 });
 
 const CatalogueAlbumSchema = z.object({

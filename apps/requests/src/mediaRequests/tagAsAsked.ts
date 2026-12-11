@@ -1,3 +1,4 @@
+import { stat } from 'node:fs/promises';
 import { extname } from 'node:path';
 import { parseFile, updateFile } from 'music-metadata/node';
 import { z } from 'zod';
@@ -48,15 +49,18 @@ const keptOriginalOf = (meta: IAudioMetadata): Original => {
 
 /**
  * Tags a track filed for a request as what was asked for, the way Aurral does: the album it was
- * asked as, its artist and date, its MusicBrainz release group, and for a song its recording and
- * its place on the album. Nothing else is touched, so the file keeps its genres, lyrics, loudness,
- * cover and the rest. A release from another release group is taken off, since a media server
- * splits an album by it. What each changed field said before is kept in the file, in a
- * `VALENCE_ORIGINAL` tag, the first time only, so tagging it again never loses where it came from.
+ * asked as, its artist and the year it first came out, its MusicBrainz release group, and for a
+ * song its title, recording, and disc and place on the album. A date is only changed where its year
+ * differs, so a file already dated that year is not rewritten for the day. Nothing else is touched,
+ * so the file keeps its genres, lyrics, loudness, cover and the rest. A release from another
+ * release group is taken off, since a media server splits an album by it. What each changed field
+ * said before is kept in the file, in a `VALENCE_ORIGINAL` tag, the first time only, so tagging it
+ * again never loses where it came from.
  *
- * The file is written through a copy renamed into place, so a download that keeps seeding the file
- * it was linked from is not changed. A file in a format whose tags cannot be written, or that
- * cannot be read, is left as it is, and so is an MP3 whose tag is older than ID3v2.4, since
+ * A file still hard linked to a download that keeps seeding it is left as it is, since tagging it
+ * would mean a second copy of it beside the one seeding. Otherwise it is written through a copy
+ * renamed into place. A file in a format whose tags cannot be written, or that cannot be read, is
+ * left as it is, and so is an MP3 whose tag is older than ID3v2.4, since
  * rewriting it as one would lose what it holds beyond the common fields.
  *
  * @param path - The filed track.
@@ -71,6 +75,10 @@ const tagAsAsked = async (path: string, asked: AskedTags): Promise<boolean> => {
   }
 
   try {
+    if ((await stat(path)).nlink > 1) {
+      return false;
+    }
+
     const meta = await parseFile(path, { skipCovers: true, duration: false });
     const { common } = meta;
     const patch: TagPatch = {};
@@ -80,6 +88,11 @@ const tagAsAsked = async (path: string, asked: AskedTags): Promise<boolean> => {
         was[field] = value;
       }
     };
+
+    if (asked.title !== null && asked.title !== common.title) {
+      patch.title = asked.title;
+      note('title', common.title);
+    }
 
     if (asked.album !== common.album) {
       patch.album = asked.album;
@@ -91,7 +104,10 @@ const tagAsAsked = async (path: string, asked: AskedTags): Promise<boolean> => {
       note('albumArtist', common.albumArtist);
     }
 
-    if (asked.date !== null && asked.date !== common.date) {
+    if (
+      asked.date !== null &&
+      asked.date.slice(0, 4) !== (common.date ?? common.year?.toString() ?? '').slice(0, 4)
+    ) {
       patch.date = asked.date;
       note('date', common.date ?? common.year);
     }
@@ -100,6 +116,12 @@ const tagAsAsked = async (path: string, asked: AskedTags): Promise<boolean> => {
       patch.track = { no: asked.trackNumber, of: null };
       note('trackNumber', common.trackNumber);
       note('trackTotal', common.trackTotal);
+    }
+
+    if (asked.discNumber !== null && asked.discNumber !== common.discNumber) {
+      patch.disk = { no: asked.discNumber, of: null };
+      note('discNumber', common.discNumber);
+      note('discTotal', common.discTotal);
     }
 
     if (asked.recordingId !== null && asked.recordingId !== common.mbRecordingId) {

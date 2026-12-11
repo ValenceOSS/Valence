@@ -437,6 +437,29 @@ describe('a download client a plugin provides', () => {
     expect(heldWhenCancelled).toEqual([true]);
   });
 
+  it('keeps a Soulseek download’s files while it could not be stopped, since it may still write', async () => {
+    const shared = join(folder, 'valence', 'b8');
+
+    await mkdir(shared, { recursive: true });
+
+    const { adapter } = build(
+      (method) => {
+        if (method === 'remove') {
+          throw new Error('slskd is down.');
+        }
+
+        return method === 'files' ? { folder: 'valence/b8' } : null;
+      },
+      [SENT],
+      folder,
+      'valence-films',
+      'soulseek',
+    );
+
+    await expect(adapter.remove('7', true)).rejects.toThrow();
+    expect(existsSync(shared)).toBe(true);
+  });
+
   it('fails a Soulseek download it has no folder of its own to find', async () => {
     const { adapter } = build(
       (method) => (method === 'status' ? statusOf('done', 1) : { folder: 'Homogenic' }),

@@ -87,10 +87,10 @@ const standingOfHeld = (
 
 /**
  * Everything a request asks for, by what the catalogue says: the film, and each further version of
- * it kept at a profile of its own; the episodes of the seasons asked for; the artist's albums of the
- * kinds asked for; the album; the song, once, on the date its album came out; or the book, once in each format asked for — the ebook, the
- * audiobook or both, the audiobook once in each narration chosen — each wanted at once, since a
- * book has no release to wait for.
+ * it kept at a profile of its own; the episodes of the seasons asked for; the artist's albums of
+ * the kinds asked for; the album; the song, once, on the date its album came out; or the book, once
+ * in each format asked for — the ebook, the audiobook or both, the audiobook once in each narration
+ * chosen — each wanted at once, since a book has no release to wait for.
  *
  * A film, episode or album the library already holds is asked for as already there, so nothing
  * searches for it — unless the request upgrades lossy albums to lossless and the library's copy is

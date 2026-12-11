@@ -11,8 +11,8 @@ const reduceTitle = (title: string): string =>
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
     .replace(/\s*\((?:19|20)\d{2}\)\s*$/, '')
-    .replace(/&/g, ' and ')
-    .replace(/['’`]/g, '')
+    .replace(/[&+]/g, ' and ')
+    .replace(/['‘’`´]/g, '')
     .replace(/[^\p{Letter}\p{Number}]+/gu, ' ')
     .trim()
     .replace(/^the /, '');

@@ -10,6 +10,7 @@ const JOGA = {
     albumMusicBrainzId: '8f2b9b4e-2c1a-4a4d-9f0e-1b2c3d4e5f60',
     album: 'Homogenic',
     place: 2,
+    disc: null,
   },
 };
 
@@ -40,6 +41,21 @@ describe('songInRelease', () => {
     expect(holds('Björk - Jóga (1997) - 01 - Jóga (Radio Edit) [FLAC]')).toBe(false);
     expect(holds('Björk - Jóga [Live] [MP3 320]')).toBe(false);
     expect(holds('Björk - Jóga (2014 Remaster) [FLAC]')).toBe(true);
+  });
+
+  it('refuses a release its notes make another version, whether of the single or the album', () => {
+    expect(holds('Björk - Jóga (Remixes) [WEB FLAC]')).toBe(false);
+    expect(holds('Björk - Homogenic (Live) [FLAC]')).toBe(false);
+    expect(holds('Björk - Homogenic (Instrumentals) [MP3 320]')).toBe(false);
+    expect(holds('Björk - Homogenic (2011 Remastered Version) [FLAC]')).toBe(true);
+  });
+
+  it('takes a version note the song itself is named with', () => {
+    const live = { ...JOGA, title: 'Jóga (Live)' };
+
+    expect(
+      songInRelease(live, [{ id: 'joga', title: 'Jóga (Live)' }], 'Björk - Jóga (Live) [FLAC]'),
+    ).toHaveLength(1);
   });
 
   it('refuses another artist, or another of the artist’s songs', () => {

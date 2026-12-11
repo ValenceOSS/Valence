@@ -8,12 +8,14 @@ import { tagAsAsked } from './tagAsAsked';
 import type { AskedTags } from '@ValenceRequests/mediaRequests/AskedTags';
 
 const HOMEWORK: AskedTags = {
+  title: 'Da Funk',
   album: 'Homework',
   albumArtist: 'Daft Punk',
   date: '1997-01-17',
   releaseGroupId: '00054665-89fb-3c3d-9a1d-6e9c8a8e0b1a',
   recordingId: '1f4c3f2a-5b6c-4d7e-8f90-a1b2c3d4e5f6',
   trackNumber: 4,
+  discNumber: null,
 };
 
 /**
@@ -96,6 +98,7 @@ describe('tagAsAsked', () => {
 
   it('leaves a file that already says what was asked alone, writing nothing', async () => {
     const path = await writeFlac([
+      'TITLE=Da Funk',
       'ALBUM=Homework',
       'ALBUMARTIST=Daft Punk',
       'DATE=1997-01-17',
@@ -109,15 +112,44 @@ describe('tagAsAsked', () => {
     expect(await readFile(path)).toEqual(before);
   });
 
-  it('leaves the file a seeding download was linked from as it was', async () => {
+  it('leaves a file still linked to a seeding download as it is, rather than copy it', async () => {
     const seeding = await writeFlac(['ALBUM=Musique, Volume 1']);
     const filed = join(await mkdtemp(join(tmpdir(), 'valence-tag-')), 'track.flac');
 
     await link(seeding, filed);
-    await tagAsAsked(filed, HOMEWORK);
 
-    expect((await parseFile(seeding, { duration: false })).common.album).toBe('Musique, Volume 1');
-    expect((await stat(seeding)).ino).not.toBe((await stat(filed)).ino);
+    expect(await tagAsAsked(filed, HOMEWORK)).toBe(false);
+    expect((await parseFile(filed, { duration: false })).common.album).toBe('Musique, Volume 1');
+    expect((await stat(seeding)).ino).toBe((await stat(filed)).ino);
+  });
+
+  it('leaves a date of the same year alone, and changes one of another year', async () => {
+    const sameYear = await writeFlac([
+      'TITLE=Da Funk',
+      'ALBUM=Homework',
+      'ALBUMARTIST=Daft Punk',
+      'DATE=1997',
+      'TRACKNUMBER=4',
+      `MUSICBRAINZ_RELEASEGROUPID=${HOMEWORK.releaseGroupId ?? ''}`,
+      `MUSICBRAINZ_TRACKID=${HOMEWORK.recordingId ?? ''}`,
+    ]);
+    const otherYear = await writeFlac(['TITLE=Da Funk', 'DATE=2006-04-03']);
+
+    expect(await tagAsAsked(sameYear, HOMEWORK)).toBe(false);
+    expect(await tagAsAsked(otherYear, HOMEWORK)).toBe(true);
+    expect((await parseFile(otherYear, { duration: false })).common.date).toBe('1997-01-17');
+  });
+
+  it('tags a song’s disc, noting the disc it had', async () => {
+    const path = await writeFlac(['TITLE=Da Funk', 'DISCNUMBER=1', 'DISCTOTAL=1']);
+
+    await tagAsAsked(path, { ...HOMEWORK, discNumber: 2 });
+
+    expect((await parseFile(path, { duration: false })).common.discNumber).toBe(2);
+    expect(JSON.parse((await originalOf(path)) ?? '{}')).toMatchObject({
+      discNumber: 1,
+      discTotal: 1,
+    });
   });
 
   it('leaves alone a file it cannot write or read', async () => {

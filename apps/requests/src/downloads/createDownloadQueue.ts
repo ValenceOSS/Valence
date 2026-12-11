@@ -442,7 +442,12 @@ const createDownloadQueue = ({
 
     if (problem === null) {
       const skipping = new Set(judged.skipping);
+      const letting = new Set(judged.letting ?? []);
 
+      await adapter.want?.(
+        record.remoteId,
+        files.flatMap((file) => (letting.has(file.name) ? [file.index] : [])),
+      );
       await adapter.skip?.(record.remoteId, [
         ...sorted.unwanted,
         ...files.flatMap((file) => (skipping.has(file.name) ? [file.index] : [])),
@@ -713,9 +718,13 @@ const createDownloadQueue = ({
       }
 
       const at = now().toISOString();
-      const already = (await downloads.list()).find(
+      const found = (await downloads.list()).find(
         (record) => record.clientId === client.id && record.remoteId === remoteId,
       );
+      const already =
+        found?.protocol === 'torrent' && found.filesChecked
+          ? ((await downloads.update(found.id, { filesChecked: false, updatedAt: at })) ?? found)
+          : found;
       const refiled =
         already === undefined || read.library === null || already.filedInto !== null
           ? already
