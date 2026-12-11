@@ -287,6 +287,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
               {mixed.missing.length === 0 ? null : (
                 <Switch
                   label={say('screens.musicPage.artistView.onlySongsInYourLibrary')}
+                  className="w-auto"
                   isOn={isLibraryOnly}
                   onToggle={() => {
                     setIsLibraryOnly(!isLibraryOnly);
