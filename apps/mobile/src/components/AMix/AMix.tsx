@@ -1,8 +1,9 @@
+import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
 import { Sparkles } from '@keyline-icons/react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { requestTheSongOf } from '@ValenceMobile/music/requestTheSongOf';
+import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
 import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import { namedLinks } from '@ValenceMobile/music/namedLinks';
@@ -80,6 +81,7 @@ const AMix = ({ mixId, onAlbum, onArtist, onAskAbout, onPlaylist, onBack }: AMix
             requestTheSongOf(
               { title: song.title, artist: song.artist, album: song.album, releaseId: null },
               maySongs,
+              showActionSheet,
               () => {
                 void cache.invalidateQueries({ queryKey: requestsQueries.key });
               },

@@ -1,3 +1,4 @@
+import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
 import { User, UserCheck, UserPlus } from '@keyline-icons/react-native';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -15,7 +16,7 @@ import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
 import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
 import { ATrackList } from '@ValenceMobile/components/ATrackList/ATrackList';
 import { ALabelledToggle } from '@ValenceMobile/components/ALabelledToggle/ALabelledToggle';
-import { requestTheSongOf } from '@ValenceMobile/music/requestTheSongOf';
+import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
 import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
 import { firstOfTheMix } from '@ValenceClient/music/firstOfTheMix';
 import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
@@ -113,6 +114,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
             requestTheSongOf(
               { title: song.title, artist: artist.name, album: song.album, releaseId: null },
               maySongs,
+              showActionSheet,
               () => {
                 void cache.invalidateQueries({ queryKey: requestsQueries.key });
               },

@@ -4,6 +4,8 @@ import { rowsOf } from '@ValenceTv/screens/MusicCollection/rowsOf';
 const aSong = (title: string) => ({
   title,
   artist: 'Bicep',
+  album: null,
+  releaseId: null,
   seconds: null,
   previewUrl: null,
 });

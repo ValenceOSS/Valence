@@ -262,8 +262,8 @@ describe('useCollection', () => {
             missing: {
               title: 'Glue',
               artist: 'Bicep',
-              album: null,
-              releaseId: null,
+              album: 'Isles',
+              releaseId: '00000000-0000-4000-8000-0000000015e5',
               coverUrl: null,
               previewUrl: preview,
               seconds: 268,
@@ -290,10 +290,26 @@ describe('useCollection', () => {
 
     expect(playlist?.tracks).toEqual([aTrack(1), aTrack(3)]);
     expect(playlist?.missing).toEqual([
-      { before: 1, title: 'Glue', artist: 'Bicep', seconds: 268, previewUrl: preview },
+      {
+        before: 1,
+        title: 'Glue',
+        artist: 'Bicep',
+        album: 'Isles',
+        releaseId: '00000000-0000-4000-8000-0000000015e5',
+        seconds: 268,
+        previewUrl: preview,
+      },
     ]);
     expect(mix?.missing).toEqual([
-      { before: 0, title: 'Vale', artist: 'Bicep', seconds: null, previewUrl: null },
+      {
+        before: 0,
+        title: 'Vale',
+        artist: 'Bicep',
+        album: null,
+        releaseId: null,
+        seconds: null,
+        previewUrl: null,
+      },
     ]);
   });
 

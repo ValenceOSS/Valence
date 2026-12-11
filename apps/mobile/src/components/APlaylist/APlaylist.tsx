@@ -1,3 +1,4 @@
+import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
 import { AMenu } from '@ValenceMobile/components/AMenu/AMenu';
 import { ListMusic, MoreHorizontal, Plus } from '@keyline-icons/react-native';
 import { useState } from 'react';
@@ -19,7 +20,7 @@ import { whereAnEntryLands } from '@ValenceClient/music/whereAnEntryLands';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { requestTheSongOf } from '@ValenceMobile/music/requestTheSongOf';
+import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
 import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
 import { namedLinks } from '@ValenceMobile/music/namedLinks';
@@ -134,7 +135,7 @@ const APlaylist = ({
               ? {
                   asksForTheSong: maySongs,
                   onChoose: () => {
-                    requestTheSongOf(song, maySongs, () => {
+                    requestTheSongOf(song, maySongs, showActionSheet, () => {
                       void cache.invalidateQueries({ queryKey: requestsQueries.key });
                     });
                   },

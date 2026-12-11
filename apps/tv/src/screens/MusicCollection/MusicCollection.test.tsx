@@ -3,6 +3,8 @@ import { fireEvent, render, userEvent } from '@testing-library/react-native';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { aTrack } from '@ValenceClient/testing/aTrack';
 import { MusicCollection } from '@ValenceTv/screens/MusicCollection/MusicCollection';
+import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
+import { chooseOnScreen } from '@ValenceTv/requests/chooseOnScreen';
 import { aFakeMusicPlayer } from '@ValenceTv/testing/aFakeMusicPlayer';
 import type { MusicPlayer, MusicPlayerState } from '@ValenceClient/music/createMusicPlayer';
 import type { MusicAlbum, MusicArtist } from '@ValenceContracts/schemas/Music';
@@ -10,6 +12,18 @@ import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
 import type { ListenedView } from '@ValenceTv/music/ListenedView';
 
 const mockHeld: { player: MusicPlayer | null } = { player: null };
+
+const mockMay = { music: false, songs: false };
+
+jest.mock('@ValenceClient/requests/useMayRequestMusic', () => ({
+  useMayRequestMusic: () => mockMay.music,
+}));
+
+jest.mock('@ValenceClient/requests/useMayRequestSongs', () => ({
+  useMayRequestSongs: () => mockMay.songs,
+}));
+
+jest.mock('@ValenceNative/requests/requestTheSongOf');
 
 jest.mock('@ValenceClient/music/theMusicPlayer', () => ({
   theMusicPlayer: () => {
@@ -126,6 +140,9 @@ const anAlbumPage = (cache: QueryClient) => {
 describe('MusicCollection', () => {
   beforeEach(() => {
     global.fetch = jest.fn(() => new Promise<Response>(() => undefined));
+    mockMay.music = false;
+    mockMay.songs = false;
+    jest.mocked(requestTheSongOf).mockReset();
   });
 
   it('waits while the page is read', async () => {
@@ -333,5 +350,54 @@ describe('MusicCollection', () => {
       }),
     );
     expect(onPlayed).toHaveBeenCalled();
+  });
+
+  describe('a song the library does not have', () => {
+    const aMixMissing = (cache: QueryClient) => {
+      cache.setQueryData(musicQueries.mix('daily-1').queryKey, {
+        id: 'daily-1',
+        kind: 'daily',
+        suggested: [
+          {
+            before: 0,
+            title: 'Low Tide',
+            artist: 'Mara Quill',
+            album: 'Coastal',
+            coverUrl: null,
+          },
+        ],
+        title: 'Daily Mix 1',
+        detail: 'Sleep Token and more',
+        trackCount: 3,
+        coverAlbumIds: [],
+        coverUrls: [],
+        faces: [],
+        tracks: TRACKS,
+      });
+    };
+
+    it('offers no request where nobody may ask for music', async () => {
+      aPlayer();
+      const { drawn } = await draw({ kind: 'mix', id: 'daily-1' }, aMixMissing);
+
+      expect(drawn.getByText('Low Tide')).toBeTruthy();
+      expect(drawn.queryByRole('button', { name: 'Request' })).toBeNull();
+    });
+
+    it('asks for the song, or its album, from the Request button beside it', async () => {
+      mockMay.music = true;
+      mockMay.songs = true;
+      aPlayer();
+      const { drawn } = await draw({ kind: 'mix', id: 'daily-1' }, aMixMissing);
+
+      await userEvent.press(drawn.getByRole('button', { name: 'Request' }));
+
+      expect(requestTheSongOf).toHaveBeenCalledWith(
+        { title: 'Low Tide', artist: 'Mara Quill', album: 'Coastal', releaseId: null },
+        true,
+        chooseOnScreen,
+        expect.any(Function),
+      );
+    });
   });
 });

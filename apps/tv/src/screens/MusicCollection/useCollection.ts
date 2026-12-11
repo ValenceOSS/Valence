@@ -17,6 +17,8 @@ type MissingSong = {
   before: number;
   title: string;
   artist: string;
+  album: string | null;
+  releaseId: string | null;
   seconds: number | null;
   previewUrl: string | null;
 };
@@ -118,6 +120,8 @@ const useCollection = (view: ListenedView): Collection | null => {
         before,
         title: song.title,
         artist: item.title,
+        album: song.album,
+        releaseId: null,
         seconds: song.seconds,
         previewUrl: song.previewUrl,
       })),
@@ -140,6 +144,8 @@ const useCollection = (view: ListenedView): Collection | null => {
           before: tracks.length,
           title: entry.missing.title,
           artist: entry.missing.artist,
+          album: entry.missing.album,
+          releaseId: entry.missing.releaseId,
           seconds: entry.missing.seconds ?? null,
           previewUrl: entry.missing.previewUrl ?? null,
         });
@@ -173,6 +179,8 @@ const useCollection = (view: ListenedView): Collection | null => {
         before: song.before,
         title: song.title,
         artist: song.artist,
+        album: song.album,
+        releaseId: null,
         seconds: song.seconds ?? null,
         previewUrl: song.previewUrl ?? null,
       })),

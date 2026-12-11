@@ -1,6 +1,12 @@
 import { useCallback, useEffect } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
-import { Play, Shuffle } from '@keyline-icons/react-native';
+import { Download, Play, Shuffle } from '@keyline-icons/react-native';
+import { useQueryClient } from '@tanstack/react-query';
+import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
+import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
+import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
+import { chooseOnScreen } from '@ValenceTv/requests/chooseOnScreen';
 import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
 import { Button } from '@ValenceTv/components/Button/Button';
@@ -34,7 +40,9 @@ const KINDS = {
  * then every song on it. An artist's page plays their most liked songs, and ends with their albums.
  *
  * Choosing a song plays the list from there and opens what is playing; the page is lit by its own
- * picture.
+ * picture. A song the library does not have has a Request button beside it, where somebody may ask
+ * for music: it asks for the song on its own or its whole album, or only the album where the server
+ * cannot fetch a song by itself.
  *
  * @param view - Which page it is.
  * @param onPlayed - Told once something has started playing, to show it.
@@ -43,6 +51,9 @@ const KINDS = {
  */
 const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionProps) => {
   const collection = useCollection(view);
+  const cache = useQueryClient();
+  const mayRequestMusic = useMayRequestMusic();
+  const maySongs = useMayRequestSongs();
 
   useStopsPreviewsOnLeaving();
   const { state, player } = useMusicPlayer(theMusicPlayer());
@@ -143,12 +154,39 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
             renderItem={({ item }) => (
               <View style={styles.track}>
                 {item.kind === 'missing' ? (
-                  <PreviewRow
-                    title={item.song.title}
-                    artist={item.song.artist}
-                    seconds={item.song.seconds}
-                    previewUrl={item.song.previewUrl}
-                  />
+                  <View style={styles.missing}>
+                    <View style={styles.preview}>
+                      <PreviewRow
+                        title={item.song.title}
+                        artist={item.song.artist}
+                        seconds={item.song.seconds}
+                        previewUrl={item.song.previewUrl}
+                      />
+                    </View>
+                    {mayRequestMusic ? (
+                      <Button
+                        label={say('common.request')}
+                        icon={Download}
+                        variant="soft"
+                        isPill
+                        onPress={() => {
+                          requestTheSongOf(
+                            {
+                              title: item.song.title,
+                              artist: item.song.artist,
+                              album: item.song.album,
+                              releaseId: item.song.releaseId,
+                            },
+                            maySongs,
+                            chooseOnScreen,
+                            () => {
+                              void cache.invalidateQueries({ queryKey: requestsQueries.key });
+                            },
+                          );
+                        }}
+                      />
+                    ) : null}
+                  </View>
                 ) : (
                   <TrackRow
                     track={item.track}
@@ -209,6 +247,8 @@ const styles = StyleSheet.create({
   },
   actions: { flexDirection: 'row', gap: tokens.space.md, marginTop: tokens.space.md },
   track: { paddingHorizontal: tokens.space.edge - tokens.space.md },
+  missing: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.md },
+  preview: { flex: 1 },
   footer: { marginTop: tokens.space.lg },
 });
 
