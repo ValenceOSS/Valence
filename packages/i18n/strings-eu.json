@@ -30928,19 +30928,9 @@
     "context": "Shown in the askable dialog."
   },
   {
-    "handler": "screens.askableDialog.playASampleOfTitle",
-    "text": "Erreproduzitu {title}-ren lagin bat",
-    "context": "Shown in the askable dialog. {title} is filled in by the app."
-  },
-  {
     "handler": "screens.askableDialog.somethingToAskFor",
     "text": "Eskatu titulu bat",
     "context": "Shown in the askable dialog."
-  },
-  {
-    "handler": "screens.askableDialog.stopTheSampleOfTitle",
-    "text": "Gelditu {title}-ren lagina",
-    "context": "Shown in the askable dialog. {title} is filled in by the app."
   },
   {
     "handler": "screens.askableDialog.thisTitleCouldNotBeRead",
@@ -38761,11 +38751,6 @@
     "handler": "screens.requests.useCatalogueFilters.startS",
     "text": "{start}s",
     "context": "The label in the use catalogue filters in the requests. {start} is filled in by the app."
-  },
-  {
-    "handler": "screens.requests.useSample.thereIsNoSampleOfAlbum",
-    "text": "Ez dago {album} erreproduzitzeko laginik.",
-    "context": "Shown in the use sample in the requests. {album} is filled in by the app."
   },
   {
     "handler": "screens.requestsPage.anAdministratorCanAllowIt",

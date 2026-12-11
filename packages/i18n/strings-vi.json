@@ -30920,19 +30920,9 @@
     "context": "Shown in the askable dialog."
   },
   {
-    "handler": "screens.askableDialog.playASampleOfTitle",
-    "text": "Phát thử {title}",
-    "context": "Shown in the askable dialog. {title} is filled in by the app."
-  },
-  {
     "handler": "screens.askableDialog.somethingToAskFor",
     "text": "Yêu cầu một tựa",
     "context": "Shown in the askable dialog."
-  },
-  {
-    "handler": "screens.askableDialog.stopTheSampleOfTitle",
-    "text": "Dừng phát thử {title}",
-    "context": "Shown in the askable dialog. {title} is filled in by the app."
   },
   {
     "handler": "screens.askableDialog.thisTitleCouldNotBeRead",
@@ -38753,11 +38743,6 @@
     "handler": "screens.requests.useCatalogueFilters.startS",
     "text": "{start}s",
     "context": "The label in the use catalogue filters in the requests. {start} is filled in by the app."
-  },
-  {
-    "handler": "screens.requests.useSample.thereIsNoSampleOfAlbum",
-    "text": "Không có đoạn thử của {album} để phát.",
-    "context": "Shown in the use sample in the requests. {album} is filled in by the app."
   },
   {
     "handler": "screens.requestsPage.anAdministratorCanAllowIt",

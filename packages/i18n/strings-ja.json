@@ -30920,19 +30920,9 @@
     "context": "Shown in the askable dialog."
   },
   {
-    "handler": "screens.askableDialog.playASampleOfTitle",
-    "text": "{title} のサンプルを再生",
-    "context": "Shown in the askable dialog. {title} is filled in by the app."
-  },
-  {
     "handler": "screens.askableDialog.somethingToAskFor",
     "text": "作品をリクエスト",
     "context": "Shown in the askable dialog."
-  },
-  {
-    "handler": "screens.askableDialog.stopTheSampleOfTitle",
-    "text": "{title} のサンプルを停止",
-    "context": "Shown in the askable dialog. {title} is filled in by the app."
   },
   {
     "handler": "screens.askableDialog.thisTitleCouldNotBeRead",
@@ -38745,11 +38735,6 @@
     "handler": "screens.requests.useCatalogueFilters.startS",
     "text": "{start}s",
     "context": "The label in the use catalogue filters in the requests. {start} is filled in by the app."
-  },
-  {
-    "handler": "screens.requests.useSample.thereIsNoSampleOfAlbum",
-    "text": "{album} のサンプルはありません。",
-    "context": "Shown in the use sample in the requests. {album} is filled in by the app."
   },
   {
     "handler": "screens.requestsPage.anAdministratorCanAllowIt",

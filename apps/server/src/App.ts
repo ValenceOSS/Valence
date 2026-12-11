@@ -37,7 +37,6 @@ import { serveLinking } from '@ValenceServer/api/serveLinking';
 import { serveLinkSharing } from '@ValenceServer/api/serveLinkSharing';
 import { servePasswordReset } from '@ValenceServer/api/servePasswordReset';
 import { serveRequests } from '@ValenceServer/api/serveRequests';
-import { serveSamples } from '@ValenceServer/api/serveSamples';
 import { servePermission } from '@ValenceServer/api/servePermission';
 import { serveDevice } from '@ValenceServer/api/serveDevice';
 import { serveStreams } from '@ValenceServer/api/serveStreams';
@@ -126,7 +125,6 @@ const createApp = (options: CreateAppOptions) => {
   serveAdminProfiles(app, context);
   servePasswordReset(app, context);
   serveRequests(app, context);
-  serveSamples(app, context);
   servePermission(app, context);
   serveDevice(app, context);
   serveProgress(app, context);

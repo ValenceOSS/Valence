@@ -30944,19 +30944,9 @@
     "context": "Shown in the askable dialog."
   },
   {
-    "handler": "screens.askableDialog.playASampleOfTitle",
-    "text": "Riproduci un campione di {title}",
-    "context": "Shown in the askable dialog. {title} is filled in by the app."
-  },
-  {
     "handler": "screens.askableDialog.somethingToAskFor",
     "text": "Richiedi un titolo",
     "context": "Shown in the askable dialog."
-  },
-  {
-    "handler": "screens.askableDialog.stopTheSampleOfTitle",
-    "text": "Ferma il campione di {title}",
-    "context": "Shown in the askable dialog. {title} is filled in by the app."
   },
   {
     "handler": "screens.askableDialog.thisTitleCouldNotBeRead",
@@ -38773,11 +38763,6 @@
     "handler": "screens.requests.useCatalogueFilters.startS",
     "text": "{start}s",
     "context": "The label in the use catalogue filters in the requests. {start} is filled in by the app."
-  },
-  {
-    "handler": "screens.requests.useSample.thereIsNoSampleOfAlbum",
-    "text": "Non c’è un’anteprima di {album} da riprodurre.",
-    "context": "Shown in the use sample in the requests. {album} is filled in by the app."
   },
   {
     "handler": "screens.requestsPage.anAdministratorCanAllowIt",

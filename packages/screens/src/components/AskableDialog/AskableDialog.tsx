@@ -2,8 +2,7 @@ import { useMe } from '@ValenceClient/requests/useMe';
 import { askableReadAgainIn } from '@ValenceClient/requests/askableReadAgainIn';
 import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
 import { useEffect, useState } from 'react';
-import { Play as PlayFilledIcon, Stop as StopFilledIcon } from '@keyline-icons/react/fill';
-import { useSample } from '@ValenceScreens/requests/useSample';
+import { Play as PlayFilledIcon } from '@keyline-icons/react/fill';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import {
@@ -29,7 +28,6 @@ import { Icon } from '@ValenceUI/Icon';
 import { ProgressBar } from '@ValenceUI/ProgressBar';
 import { ReadMore } from '@ValenceUI/ReadMore';
 import { Spinner } from '@ValenceUI/Spinner';
-import { cn } from '@ValenceUI/cn';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { saidByTheServer } from '@ValenceClient/query/saidByTheServer';
 import { askableWhileReading } from '@ValenceClient/requests/askableWhileReading';
@@ -248,7 +246,6 @@ const AskableDialog = ({
       onOpen(heldKind, heldId);
     }
   }, [heldKind, heldId, onOpen]);
-  const sample = useSample();
   const requestId = title?.standing.requestId ?? null;
   const requests = useQuery({ ...requestsQueries.mediaRequests(), enabled: requestId !== null });
   const request = requests.data?.find((one) => one.id === requestId) ?? null;
@@ -1157,46 +1154,11 @@ const AskableDialog = ({
                         keyOf={(album) => album.id}
                         renderItem={(album) => (
                           <span className="group flex items-center gap-3 py-2">
-                            <span className="relative size-12 shrink-0">
-                              <MusicArtwork
-                                src={album.coverUrl}
-                                label={say('common.theCoverOfTitle', { title: album.title })}
-                                className="size-12"
-                              />
-                              <span
-                                className={cn(
-                                  'absolute inset-0 flex items-center justify-center rounded-md bg-shade/40 transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-out)] focus-within:opacity-100',
-                                  sample.heard === album.id || sample.finding === album.id
-                                    ? 'opacity-100'
-                                    : 'opacity-0 group-hover:opacity-100',
-                                )}
-                              >
-                                <Button
-                                  isIconOnly
-                                  variant="overlay"
-                                  size="xs"
-                                  label={
-                                    sample.heard === album.id
-                                      ? say('screens.askableDialog.stopTheSampleOfTitle', {
-                                          title: album.title,
-                                        })
-                                      : say('screens.askableDialog.playASampleOfTitle', {
-                                          title: album.title,
-                                        })
-                                  }
-                                  isActive={sample.heard === album.id}
-                                  isLoading={sample.finding === album.id}
-                                  onClick={() => {
-                                    void sample.toggle(album.id, title.title, album.title);
-                                  }}
-                                >
-                                  <Icon
-                                    of={sample.heard === album.id ? StopFilledIcon : PlayFilledIcon}
-                                    size={14}
-                                  />
-                                </Button>
-                              </span>
-                            </span>
+                            <MusicArtwork
+                              src={album.coverUrl}
+                              label={say('common.theCoverOfTitle', { title: album.title })}
+                              className="size-12 shrink-0"
+                            />
                             <span className="flex min-w-0 flex-1 flex-col">
                               <span className="truncate text-sm text-text">{album.title}</span>
                               <span className="text-xs text-text-muted">

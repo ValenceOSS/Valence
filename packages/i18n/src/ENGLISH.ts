@@ -7848,9 +7848,7 @@ const ENGLISH = {
   'screens.askableDialog.fetchingItsDetails': 'Fetching its details…',
   'screens.askableDialog.moreToDoWithThis': 'More to do with this',
   'screens.askableDialog.noYearGiven': 'No year given',
-  'screens.askableDialog.playASampleOfTitle': 'Play a sample of {title}',
   'screens.askableDialog.somethingToAskFor': 'Request a title',
-  'screens.askableDialog.stopTheSampleOfTitle': 'Stop the sample of {title}',
   'screens.askableDialog.thisTitleCouldNotBeRead': 'Couldn’t load this title.',
   'screens.askableDialog.watchThisArtist': 'Request this artist',
   'screens.audiobookBar.audiobookPanel.atTheEndOfThisChapter': 'At the end of this chapter',
@@ -9752,7 +9750,6 @@ const ENGLISH = {
   'screens.requests.requestsChoicesFor.whatToDiscover': 'What to discover',
   'screens.requests.titlePartLooks.notAskedFor': 'Not asked for',
   'screens.requests.useCatalogueFilters.startS': '{start}s',
-  'screens.requests.useSample.thereIsNoSampleOfAlbum': 'There’s no sample of {album} to play.',
   'screens.requestsPage.anAdministratorCanAllowIt':
     'An administrator can turn it on for your account.',
   'screens.requestsPage.backToDiscover': 'Back to Discover',
