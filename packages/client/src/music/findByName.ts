@@ -22,17 +22,25 @@ type Searches = {
 
 const NOTHING: Pick<MusicSearchResult, 'artists' | 'albums'> = { artists: [], albums: [] };
 
-const SEARCHES: Searches = { library: searchMusic, catalogue: searchAskable };
+const SEARCHES: Searches = {
+  library: (query) => searchMusic(query),
+  catalogue: (query, kind) => searchAskable(query, kind),
+};
 
 const CREDITED_WITH = /\s*(?:,|&|\bfeat\.?\s|\bft\.?\s|\bx\s|\bwith\s)\s*/iu;
 
 /**
- * The first artist a joint credit names, such as "Sam Fender" of "Sam Fender & Olivia Dean".
+ * The first artist a joint credit names, such as "Sam Fender" of "Sam Fender & Olivia Dean", or
+ * the whole name where it only starts like a joint credit, as "X Ambassadors" does.
  *
  * @param artist - The credit.
  * @returns Its first artist.
  */
-const firstCredited = (artist: string): string => artist.split(CREDITED_WITH)[0]?.trim() ?? artist;
+const firstCredited = (artist: string): string => {
+  const first = artist.split(CREDITED_WITH)[0]?.trim() ?? '';
+
+  return first === '' ? artist : first;
+};
 
 /**
  * Whether a name is the credited artist, or the first of a joint credit.

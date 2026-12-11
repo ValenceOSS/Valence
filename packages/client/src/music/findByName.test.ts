@@ -118,6 +118,14 @@ describe('findByName', () => {
     expect(missing.catalogue).toHaveBeenCalledWith('Olivia Dean The Art of Loving', 'album');
   });
 
+  it('never takes another artist whose name only starts the same way a joint credit does', async () => {
+    const owned = searches({ albums: [anAlbum('Y', 'X Other', 2)] });
+
+    await expect(
+      findByName({ kind: 'album', album: 'Y', artist: 'X Somebody' }, owned),
+    ).resolves.toBeNull();
+  });
+
   it('opens an album’s artist in its place where the album cannot be found, saying so', async () => {
     const asked = searches({ artists: [anArtist('Olivia Dean', 3)] });
 
