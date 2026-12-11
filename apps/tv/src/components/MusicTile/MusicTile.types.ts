@@ -6,6 +6,7 @@ type MusicTileProps = {
   onFocus?: (item: MusicItem) => void;
   isUrgent?: boolean;
   size?: number;
+  hasPreferredFocus?: boolean;
 };
 
 export type { MusicTileProps };

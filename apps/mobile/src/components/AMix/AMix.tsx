@@ -62,7 +62,7 @@ const AMix = ({ mixId, onAlbum, onArtist, onAskAbout, onPlaylist, onBack }: AMix
     );
   }
 
-  const source = { kind: 'tracks' as const, id: mix.id, name: mix.title };
+  const source = { kind: 'tracks' as const, id: mix.id, name: mix.title, isMix: true };
   const missing: ATrackListMissingSong[] = mix.suggested.map((song, at) => ({
     key: `suggested-${at.toString()}`,
     before: song.before,

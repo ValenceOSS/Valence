@@ -37,6 +37,7 @@ import { podcastItem } from '@ValenceTv/music/podcastItem';
 import { stationItem } from '@ValenceTv/music/stationItem';
 import { topArtistsOf } from '@ValenceTv/music/topArtistsOf';
 import { useHandOff } from '@ValenceTv/navigation/useHandOff';
+import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
@@ -167,6 +168,27 @@ const MusicPage = ({
   const playlists = useQuery(musicQueries.playlists());
   const filed = usePlaylistTree();
   const [openFolderId, setOpenFolderId] = useState<string | null>(null);
+  const [landOn, setLandOn] = useState<string | null>(null);
+  const enterFolder = useCallback((folderId: string) => {
+    setOpenFolderId(folderId);
+    setLandOn(`folder:back:${folderId}`);
+  }, []);
+  const leaveFolder = useCallback(
+    (folderId: string) => {
+      setOpenFolderId(findPlaylistFolder(filed.tree.folders, folderId)?.folder.parentId ?? null);
+      setLandOn(`folder:${folderId}`);
+    },
+    [filed.tree.folders],
+  );
+
+  useMenuButton(
+    section === 'playlists' && openFolderId !== null
+      ? () => {
+          leaveFolder(openFolderId);
+        }
+      : null,
+    true,
+  );
   const mixes = useQuery(musicQueries.mixes());
   const watching = useQuery(profileQueries.watching());
   const listening = useQuery(bookQueries.listening());
@@ -395,7 +417,7 @@ const MusicPage = ({
             opened === null
               ? [
                   LIKED_SONGS,
-                  ...filed.tree.folders.map((one) => folderItem(one, setOpenFolderId)),
+                  ...filed.tree.folders.map((one) => folderItem(one, enterFolder)),
                   ...filed.tree.playlists.map(playlistItem),
                 ]
               : [
@@ -407,10 +429,10 @@ const MusicPage = ({
                     art: null,
                     view: null,
                     act: () => {
-                      setOpenFolderId(opened.folder.parentId);
+                      leaveFolder(opened.folder.id);
                     },
                   },
-                  ...opened.folders.map((one) => folderItem(one, setOpenFolderId)),
+                  ...opened.folders.map((one) => folderItem(one, enterFolder)),
                   ...opened.playlists.map(playlistItem),
                 ],
           isWaiting: filed.isReading,
@@ -497,6 +519,8 @@ const MusicPage = ({
     filed.tree,
     filed.isReading,
     openFolderId,
+    enterFolder,
+    leaveFolder,
     podcasts.data,
     topPodcasts.data,
     topPodcasts.isPending,
@@ -691,6 +715,9 @@ const MusicPage = ({
                   key={`${item.kind}:${item.id}`}
                   item={item}
                   size={tileSize}
+                  hasPreferredFocus={
+                    section === 'playlists' && landOn === `${item.kind}:${item.id}`
+                  }
                   onPress={onOpen}
                   onFocus={restOnShelf}
                 />

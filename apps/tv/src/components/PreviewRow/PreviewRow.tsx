@@ -10,8 +10,8 @@ import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 import { say } from '@ValenceI18n/say';
 
 /**
- * A song in a list that the library does not have, drawn muted among the ones it does. Where Apple
- * Music has a preview of it, the remote lands on the row and pressing it plays the preview in place
+ * A song in a list that the library does not have, drawn muted among the ones it does. Where Deezer
+ * has a preview of it, the remote lands on the row and pressing it plays the preview in place
  * of the music, or stops it, its Preview mark filling from the left as it plays; where there is no
  * preview the row is only words, and the remote passes it by.
  *

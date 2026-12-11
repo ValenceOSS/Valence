@@ -1,3 +1,4 @@
+import { BackHandler } from 'react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, userEvent } from '@testing-library/react-native';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -210,6 +211,39 @@ describe('Music', () => {
 
     expect(await drawn.findByText('Playlist 1')).toBeTruthy();
     expect(drawn.queryByText('Playlist 2')).toBeNull();
+  });
+
+  it('goes back up out of a folder with the remote’s back button', async () => {
+    const pressed: { back: Parameters<typeof BackHandler.addEventListener>[1] | null } = {
+      back: null,
+    };
+
+    jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_type, handler) => {
+      pressed.back = handler;
+
+      return { remove: jest.fn() };
+    });
+
+    const folder = { id: anId(900), parentId: null, name: 'Moving' };
+    const { drawn, onOpen } = await draw({
+      playlists: [aPlaylist(1), aPlaylist(2)],
+      folders: { folders: [folder], filed: [{ playlistId: anId(301), folderId: folder.id }] },
+    });
+
+    await userEvent.press(drawn.getAllByText('Playlists')[0] ?? drawn.getByText('Playlists'));
+    await userEvent.press(await drawn.findByText('Moving'));
+    await act(() => {
+      onOpen.mock.calls.at(-1)?.[0]?.act?.();
+    });
+
+    expect(await drawn.findByText('Playlist 1')).toBeTruthy();
+
+    await act(() => {
+      expect(pressed.back?.({ type: 'hardwareBackPress', timeStamp: 0 })).toBe(true);
+    });
+
+    expect(await drawn.findByText('Playlist 2')).toBeTruthy();
+    jest.restoreAllMocks();
   });
 
   it('opens what is chosen', async () => {

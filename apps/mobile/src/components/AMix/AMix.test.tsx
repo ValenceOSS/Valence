@@ -52,7 +52,7 @@ describe('AMix', () => {
     await userEvent.press(await drawn.findByText('Play'));
 
     expect(playing).toHaveBeenCalledWith(MIX.tracks, 0, {
-      source: { kind: 'tracks', id: 'decade-2020', name: '2020s Mix' },
+      source: { kind: 'tracks', id: 'decade-2020', name: '2020s Mix', isMix: true },
     });
     playing.mockRestore();
   });
