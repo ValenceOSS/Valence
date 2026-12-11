@@ -29,13 +29,41 @@ beforeEach(() => {
 });
 
 describe('requestTheAlbumOf', () => {
-  it('offers the albums the library does not have, and requests the one chosen', async () => {
+  it('requests the album the song is known to be on straight away, asking nothing more', async () => {
     const onRequested = jest.fn();
 
     jest
       .mocked(searchAskable)
       .mockResolvedValue([
+        anAlbum('a0', 'Coastal Lines', 'askable'),
         anAlbum('a1', 'Coastal', 'askable'),
+        { ...anAlbum('a3', 'Coastal', 'askable'), subtitle: 'Somebody Else' },
+      ]);
+    jest.mocked(askForMedia).mockResolvedValue({ value: aMediaRequest(), refusal: null });
+
+    const sheet = jest.fn<void, Parameters<ChooseOne>>();
+
+    await requestTheAlbumOf(SONG, sheet, onRequested);
+    await Promise.resolve();
+
+    expect(searchAskable).toHaveBeenCalledWith('Mara Quill Coastal', 'album');
+    expect(sheet).not.toHaveBeenCalled();
+    expect(askForMedia).toHaveBeenCalledWith({
+      kind: 'album',
+      musicBrainzId: 'a1',
+      seasons: null,
+      isPickedByHand: false,
+    });
+    expect(onRequested).toHaveBeenCalledTimes(1);
+  });
+
+  it('offers the artist’s albums the library does not have where none is the one named, and requests the one chosen', async () => {
+    const onRequested = jest.fn();
+
+    jest
+      .mocked(searchAskable)
+      .mockResolvedValue([
+        anAlbum('a1', 'Coastal Lines', 'askable'),
         anAlbum('a2', 'Held', 'library'),
         { ...anAlbum('a3', 'Coastal Quill', 'askable'), subtitle: 'Somebody Else' },
       ]);
@@ -48,8 +76,7 @@ describe('requestTheAlbumOf', () => {
     await requestTheAlbumOf(SONG, sheet, onRequested);
     await Promise.resolve();
 
-    expect(searchAskable).toHaveBeenCalledWith('Mara Quill Coastal', 'album');
-    expect(sheet.mock.calls[0]?.[0].options).toEqual(['Coastal · Mara Quill', 'Cancel']);
+    expect(sheet.mock.calls[0]?.[0].options).toEqual(['Coastal Lines · Mara Quill', 'Cancel']);
     expect(askForMedia).toHaveBeenCalledWith({
       kind: 'album',
       musicBrainzId: 'a1',
