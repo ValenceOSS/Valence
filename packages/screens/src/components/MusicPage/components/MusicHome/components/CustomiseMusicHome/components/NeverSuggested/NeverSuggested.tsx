@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { X as XIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
+import { SettingRow } from '@ValenceUI/SettingRow';
 import { TextField } from '@ValenceUI/TextField';
 import { useSuggestionBlocks } from '@ValenceClient/music/useSuggestionBlocks';
 import { say } from '@ValenceI18n/say';
@@ -32,15 +33,17 @@ const NeverSuggested = () => {
   return (
     <section
       aria-label={say('screens.neverSuggested.neverSuggested')}
-      className="flex flex-col gap-2"
+      className="flex flex-col gap-3"
     >
-      <h3 className="text-xs font-semibold text-text-muted">
-        {say('screens.neverSuggested.neverSuggested')}
-      </h3>
+      <SettingRow
+        title={say('screens.neverSuggested.neverSuggested')}
+        {...(artists.length === 0 && genres.length === 0
+          ? { description: say('screens.neverSuggested.nothingBlocked') }
+          : {})}
+        className="py-0"
+      />
 
-      {artists.length === 0 && genres.length === 0 ? (
-        <p className="text-sm text-text-muted">{say('screens.neverSuggested.nothingBlocked')}</p>
-      ) : (
+      {artists.length === 0 && genres.length === 0 ? null : (
         <ul className="flex flex-col divide-y divide-border">
           {artists.map((name) =>
             row(name, () => {
