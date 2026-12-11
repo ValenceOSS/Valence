@@ -44,6 +44,7 @@ const aMediaRequest = (overrides: Partial<MediaRequestRecord> = {}): MediaReques
   bookFormats: null,
   seriesAsin: null,
   seriesRequestId: null,
+  song: null,
   books: null,
   companionsWanted: null,
   keepsOneNarrator: false,

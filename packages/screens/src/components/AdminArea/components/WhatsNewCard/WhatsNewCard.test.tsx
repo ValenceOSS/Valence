@@ -71,7 +71,9 @@ describe('WhatsNewCard', () => {
       vi.fn((url: string) =>
         Promise.resolve(
           new Response(
-            JSON.stringify(url.endsWith('/api/requests/media') ? requests : { isEnabled: true }),
+            JSON.stringify(
+              url.endsWith('/api/requests/media?songs=true') ? requests : { isEnabled: true },
+            ),
           ),
         ),
       ),

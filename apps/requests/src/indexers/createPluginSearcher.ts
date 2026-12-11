@@ -26,6 +26,7 @@ const askOf = (search: ReleaseSearch): SearchAsk | null =>
         query: search.query ?? '',
         artist: search.artist ?? null,
         album: search.album ?? null,
+        track: search.track ?? null,
       }
     : null;
 

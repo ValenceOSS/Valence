@@ -119,6 +119,127 @@ describe('planSearches', () => {
     ]);
   });
 
+  it('asks for an album one kind of source after another, once they are put in an order', () => {
+    const moon = {
+      id: 'moon',
+      season: null,
+      episode: null,
+      airDate: '1973-03-01',
+      title: 'The Dark Side of the Moon',
+    };
+    const search = {
+      query: 'Pink Floyd The Dark Side of the Moon',
+      mode: 'music',
+      artist: 'Pink Floyd',
+      album: 'The Dark Side of the Moon',
+    };
+
+    expect(
+      planSearches(
+        {
+          kind: 'album',
+          title: 'The Dark Side of the Moon',
+          tmdbId: null,
+          tvdbId: null,
+          imdbId: null,
+          artistName: 'Pink Floyd',
+        },
+        [moon],
+        [moon],
+        '2026-09-19',
+        { songs: ['soulseek', 'torrent', 'usenet'], albums: ['usenet', 'torrent', 'soulseek'] },
+      ),
+    ).toEqual([
+      {
+        search: { ...search, protocols: ['usenet'] },
+        itemIds: ['moon'],
+        fallback: [
+          { search: { ...search, protocols: ['torrent'] }, itemIds: ['moon'] },
+          { search: { ...search, protocols: ['soulseek'] }, itemIds: ['moon'] },
+        ],
+      },
+    ]);
+  });
+
+  it('asks for a song on Soulseek, then for its single and its album on torrents and usenet', () => {
+    const joga = { id: 'joga', season: null, episode: null, airDate: '1997-09-22', title: 'Jóga' };
+    const plans = planSearches(
+      {
+        kind: 'song',
+        title: 'Jóga',
+        tmdbId: null,
+        tvdbId: null,
+        imdbId: null,
+        artistName: 'Björk',
+        song: {
+          recordingId: '1c3b8e0f-5a5d-4c1e-9d6a-2b7f0e3a4c51',
+          albumMusicBrainzId: '8f2b9b4e-2c1a-4a4d-9f0e-1b2c3d4e5f60',
+          album: 'Homogenic',
+          place: 2,
+        },
+      },
+      [joga],
+      [joga],
+      '2026-09-19',
+    );
+
+    expect(plans).toEqual([
+      {
+        search: {
+          query: 'Björk Jóga',
+          mode: 'music',
+          artist: 'Björk',
+          album: 'Homogenic',
+          track: 'Jóga',
+          protocols: ['soulseek'],
+        },
+        itemIds: ['joga'],
+        fallback: [
+          {
+            search: {
+              query: 'Björk Jóga',
+              mode: 'music',
+              artist: 'Björk',
+              album: 'Jóga',
+              protocols: ['torrent'],
+            },
+            itemIds: ['joga'],
+          },
+          {
+            search: {
+              query: 'Björk Homogenic',
+              mode: 'music',
+              artist: 'Björk',
+              album: 'Homogenic',
+              protocols: ['torrent'],
+            },
+            itemIds: ['joga'],
+          },
+          {
+            search: {
+              query: 'Björk Jóga',
+              mode: 'music',
+              artist: 'Björk',
+              album: 'Jóga',
+              protocols: ['usenet'],
+            },
+            itemIds: ['joga'],
+          },
+          {
+            search: {
+              query: 'Björk Homogenic',
+              mode: 'music',
+              artist: 'Björk',
+              album: 'Homogenic',
+              protocols: ['usenet'],
+            },
+            itemIds: ['joga'],
+          },
+        ],
+      },
+    ]);
+  });
+
   it('asks for a season that has aired as a whole', () => {
     const items = [anEpisode(1, 1), anEpisode(1, 2)];
 

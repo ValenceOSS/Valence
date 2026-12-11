@@ -9,7 +9,7 @@ type Departure = { request: MediaRequest; mediaId: string | null };
 type MatchDeparturesOptions = {
   requests: readonly MediaRequest[];
   held: (kind: HeldKind, mediaIds: readonly string[]) => Promise<ReadonlySet<string>>;
-  lookup: Pick<CatalogueLookup, 'films' | 'series' | 'albums'>;
+  lookup: Pick<CatalogueLookup, 'films' | 'series' | 'albums' | 'songs'>;
 };
 
 /**

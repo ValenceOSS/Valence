@@ -4,8 +4,8 @@ import type { MediaRequestAsk } from '@ValenceContracts/schemas/MediaRequest';
 /**
  * What following a title nobody asked for asks for: the film, the series — every season, or the
  * ones named — the artist or the album, by the catalogue id it is known by, in the library that
- * already holds it, and as followed rather than asked for, so nobody is said to have asked. A book,
- * or a title known by no catalogue id, cannot be followed from here.
+ * already holds it, and as followed rather than asked for, so nobody is said to have asked. A song,
+ * a book, or a title known by no catalogue id, cannot be followed from here.
  *
  * @param entry - The title.
  * @param seasons - The seasons to follow, for a series; every one where none are named.
@@ -37,6 +37,7 @@ const askOfEntry = (
     case 'artist':
     case 'album':
       return { kind: entry.kind, musicBrainzId: catalogueId, ...followed };
+    case 'song':
     case 'book':
     case 'bookSeries':
       return null;

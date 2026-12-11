@@ -1,3 +1,4 @@
+import type { MusicSourceKind } from '@ValenceContracts/schemas/MusicSources';
 import type { ClientGiveUpRules } from '@ValenceContracts/schemas/GiveUpRules';
 import {
   boolean,
@@ -68,6 +69,7 @@ import type {
   BookFormat,
   Narration,
   SeriesBook,
+  SongFacts,
   ReleaseType,
   RequestCatalogue,
   ProfileAsk,
@@ -92,6 +94,13 @@ const giveUpRules = requestsSchema.table('give_up_rules', {
   stalledMinutes: integer('stalled_minutes'),
   slowMinutes: integer('slow_minutes'),
   refusesUnknownFiles: boolean('refuses_unknown_files').notNull().default(true),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+const musicSources = requestsSchema.table('music_sources', {
+  id: integer('id').primaryKey().default(1),
+  songs: jsonb('songs').$type<MusicSourceKind[]>(),
+  albums: jsonb('albums').$type<MusicSourceKind[]>(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -312,6 +321,7 @@ const mediaRequest = requestsSchema.table(
     seriesAsin: text('series_asin'),
     seriesRequestId: uuid('series_request_id'),
     books: jsonb('books').$type<SeriesBook[]>(),
+    song: jsonb('song').$type<SongFacts>(),
     companionsWanted: jsonb('companions_wanted').$type<string[]>(),
     keepsOneNarrator: boolean('keeps_one_narrator').notNull().default(false),
     seriesNarrators: jsonb('series_narrators').$type<string[]>(),
@@ -453,6 +463,7 @@ export {
   requestItem,
   downloadClient,
   giveUpRules,
+  musicSources,
   serviceEvent,
   indexer,
   indexerDefinition,

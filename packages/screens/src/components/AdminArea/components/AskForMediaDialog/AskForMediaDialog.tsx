@@ -112,6 +112,7 @@ const LATER_PICKS: Readonly<Record<MediaRequestKind, string>> = {
   series: say('screens.adminArea.askForMediaDialog.laterEpisodesWaitForAPick'),
   artist: say('screens.adminArea.askForMediaDialog.laterAlbumsWaitForAPick'),
   album: '',
+  song: '',
   book: '',
   bookSeries: '',
 };

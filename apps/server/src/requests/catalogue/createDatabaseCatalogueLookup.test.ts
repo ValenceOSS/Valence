@@ -119,6 +119,39 @@ describe('createDatabaseCatalogueLookup', { timeout: STARTING_POSTGRES_MS }, () 
     expect([...found]).toEqual([['low/hey what', album.id]]);
   });
 
+  it('finds a held song by its album’s release group and its title, however it is written', async () => {
+    const { db } = await aHousehold();
+    const store = createDatabaseMusicStore(db);
+    const artist = await store.keepArtist('music', 'Björk', null);
+    const album = await store.keepAlbum({
+      libraryId: 'music',
+      artistId: artist.id,
+      title: 'Homogenic',
+      year: null,
+      genres: [],
+      isCompilation: false,
+      musicbrainzId: null,
+      releaseGroupMusicbrainzId: 'homogenic',
+    });
+
+    await store.keepTrack(
+      aTrackRow({
+        albumId: album.id,
+        path: '/music/02 Jóga.flac',
+        title: 'Jóga',
+        artistIds: [artist.id],
+      }),
+    );
+
+    const found = await createDatabaseCatalogueLookup(db).songs([
+      { releaseGroupId: 'homogenic', title: 'joga' },
+      { releaseGroupId: 'homogenic', title: 'Bachelorette' },
+      { releaseGroupId: 'post', title: 'Jóga' },
+    ]);
+
+    expect([...found]).toEqual([['homogenic/joga', { albumId: album.id, quality: 'flac' }]]);
+  });
+
   it('names who reads the audiobooks of a series the library holds', async () => {
     const { db } = await aHousehold();
 

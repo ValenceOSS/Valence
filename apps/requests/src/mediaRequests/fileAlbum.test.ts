@@ -195,4 +195,106 @@ describe('fileAlbum', () => {
     );
     expect(outcome.trackCounts.get('together')).toBe(1);
   });
+
+  describe('a song asked for on its own', () => {
+    const SONG = {
+      kind: 'song' as const,
+      libraryPath: '',
+      title: 'Comfortably Numb',
+      artistName: 'Pink Floyd',
+      song: {
+        recordingId: '1c3b8e0f-5a5d-4c1e-9d6a-2b7f0e3a4c51',
+        albumMusicBrainzId: '8f2b9b4e-2c1a-4a4d-9f0e-1b2c3d4e5f60',
+        album: 'The Wall',
+        place: 19,
+      },
+    };
+    const ITEM = {
+      id: 'numb',
+      title: 'Comfortably Numb',
+      airDate: '1979-11-30',
+      filePath: null,
+    };
+    const TAGGED: Record<string, AudioTags> = {
+      '01.flac': {
+        ...NO_TAGS,
+        artist: 'Pink Floyd',
+        album: 'The Wall',
+        year: 1979,
+        track: 1,
+        title: 'In the Flesh?',
+      },
+      '06.flac': {
+        ...NO_TAGS,
+        artist: 'Pink Floyd',
+        album: 'The Wall',
+        year: 1979,
+        track: 6,
+        title: 'Comfortably Numb',
+      },
+    };
+
+    it('files only the song out of its whole album, as its own file', async () => {
+      const download = await aDownload(['01.flac', '06.flac', 'cover.jpg']);
+      const library = join(root, 'Music');
+      const song = join(library, 'Pink Floyd', 'The Wall (1979)', '06 - Comfortably Numb.flac');
+
+      const outcome = await fileAlbum(
+        { ...SONG, libraryPath: library },
+        [ITEM],
+        download,
+        false,
+        (path) => Promise.resolve(TAGGED[path.slice(path.lastIndexOf('/') + 1)] ?? NO_TAGS),
+      );
+
+      expect(outcome).toEqual({
+        filed: new Map([['numb', song]]),
+        missing: [],
+        trackCounts: new Map([['numb', 1]]),
+      });
+      expect(await filesUnder(library)).toEqual([
+        'Pink Floyd/The Wall (1979)/06 - Comfortably Numb.flac',
+        'Pink Floyd/The Wall (1979)/cover.jpg',
+      ]);
+    });
+
+    it('takes a lone untagged file for the song, and leaves what the folder holds', async () => {
+      const download = await aDownload(['Comfortably Numb.mp3']);
+      const library = join(root, 'Music');
+      const folder = join(library, 'Pink Floyd', 'The Wall (1979)');
+
+      await mkdir(folder, { recursive: true });
+      await writeFile(join(folder, '01 - In the Flesh.flac'), 'kept');
+      await writeFile(join(folder, 'cover.png'), 'kept');
+
+      await fileAlbum({ ...SONG, libraryPath: library }, [ITEM], download, true, () =>
+        Promise.resolve(NO_TAGS),
+      );
+
+      expect(await filesUnder(folder)).toEqual([
+        '01 - In the Flesh.flac',
+        '19 - Comfortably Numb.mp3',
+        'cover.png',
+      ]);
+    });
+
+    it('says the song is missing where the download does not hold it', async () => {
+      const download = await aDownload(['01.flac', '02.flac']);
+
+      const outcome = await fileAlbum(
+        { ...SONG, libraryPath: join(root, 'Music') },
+        [ITEM],
+        download,
+        true,
+        (path) =>
+          Promise.resolve(
+            path.endsWith('01.flac')
+              ? (TAGGED['01.flac'] ?? NO_TAGS)
+              : { ...NO_TAGS, title: 'Hey You' },
+          ),
+      );
+
+      expect(outcome.missing).toEqual(['numb']);
+    });
+  });
 });

@@ -123,8 +123,10 @@ const ReleaseSearchSchema = z.object({
   episode: z.number().int().nonnegative().optional(),
   artist: z.string().trim().max(200).optional(),
   album: z.string().trim().max(200).optional(),
+  track: z.string().trim().max(200).optional(),
   categories: z.array(z.number().int()).optional(),
   indexerIds: z.array(z.string().uuid()).optional(),
+  protocols: z.array(ReleaseProtocolSchema).max(RELEASE_PROTOCOLS.length).optional(),
   profileId: z.string().uuid().optional(),
   runtimeMinutes: z.number().int().positive().max(1000).optional(),
 });

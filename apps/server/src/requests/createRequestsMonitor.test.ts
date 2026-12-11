@@ -30,6 +30,7 @@ const answered = (isUp: boolean | null): RequestsReading => ({
     vpn: aVpn(isUp),
     indexers: { total: 0, enabled: 0, failing: [] },
     solver: SOLVER_NOT_USED,
+    fetchesSongs: false,
   } satisfies RequestsStatus,
 });
 
@@ -91,6 +92,7 @@ describe('createRequestsMonitor', () => {
         vpn: aVpn(true),
         indexers: { total: 0, enabled: 0, failing: [] },
         solver: SOLVER_NOT_USED,
+        fetchesSongs: false,
       },
     });
   });
@@ -173,6 +175,7 @@ describe('createRequestsMonitor', () => {
         vpn: { ...aVpn(false), problem: null, problemCode: null },
         indexers: { total: 0, enabled: 0, failing: [] },
         solver: SOLVER_NOT_USED,
+        fetchesSongs: false,
       },
     });
 
@@ -218,6 +221,7 @@ describe('createRequestsMonitor', () => {
         vpn: aVpn(null),
         indexers: { total: 2, enabled: 2, failing: indexers },
         solver: SOLVER_NOT_USED,
+        fetchesSongs: false,
       },
     });
 

@@ -18,6 +18,8 @@ import {
   series,
 } from '#dialect/Schema';
 import { qualityOfTracks } from '@ValenceServer/requests/catalogue/qualityOfTracks';
+import { songKeyOf } from '@ValenceServer/requests/catalogue/songKeyOf';
+import type { MusicQuality } from '@ValenceContracts/schemas/ParsedRelease';
 import { z } from 'zod';
 import { nameKey } from '@ValenceServer/music/nameKey';
 import { createDatabaseHeldTitles } from '@ValenceServer/requests/titles/createDatabaseHeldTitles';
@@ -230,6 +232,47 @@ const createDatabaseCatalogueLookup = (db: AnyValenceDatabase): CatalogueLookup 
     }
 
     return new Map([...tracks].map(([key, held]) => [key, qualityOfTracks(held)]));
+  },
+
+  songs: async (wanted) => {
+    if (wanted.length === 0) {
+      return new Map();
+    }
+
+    const keys = new Set(wanted.map((song) => songKeyOf(song.releaseGroupId, song.title)));
+    const rows = await db
+      .select({
+        releaseGroupId: musicAlbum.releaseGroupMusicbrainzId,
+        albumId: musicAlbum.id,
+        title: mediaItem.title,
+        codec: musicTrack.codec,
+        isLossless: musicTrack.isLossless,
+        bitDepth: musicTrack.bitDepth,
+      })
+      .from(musicTrack)
+      .innerJoin(musicAlbum, eq(musicAlbum.id, musicTrack.albumId))
+      .innerJoin(library, eq(library.id, musicAlbum.libraryId))
+      .innerJoin(mediaItem, eq(mediaItem.id, musicTrack.mediaItemId))
+      .where(
+        and(
+          inArray(musicAlbum.releaseGroupMusicbrainzId, [
+            ...new Set(wanted.map((song) => song.releaseGroupId)),
+          ]),
+          heldOnThisServer(),
+          isStillThere(),
+        ),
+      );
+    const held = new Map<string, { albumId: string; quality: MusicQuality }>();
+
+    for (const row of rows) {
+      const key = row.releaseGroupId === null ? null : songKeyOf(row.releaseGroupId, row.title);
+
+      if (key !== null && keys.has(key) && !held.has(key)) {
+        held.set(key, { albumId: row.albumId, quality: qualityOfTracks([row]) });
+      }
+    }
+
+    return held;
   },
 
   seriesNarrators: async (series) => {

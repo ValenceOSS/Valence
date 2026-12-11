@@ -40,6 +40,7 @@ describe('searching a client that finds its own releases', () => {
       query: '',
       artist: 'Björk',
       album: 'Homogenic',
+      track: null,
     });
     expect(found).toEqual([
       expect.objectContaining({

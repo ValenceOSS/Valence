@@ -60,6 +60,8 @@ const anIndexer = (overrides: Partial<IndexerRecord> = {}): IndexerRecord => ({
 
 const SECOND = '7c9e6679-7425-40de-944b-e07fc1f90ae7';
 
+const THIRD = '9b2e3f4a-5c6d-4e7f-8a9b-0c1d2e3f4a5b';
+
 /**
  * A release one indexer found.
  */
@@ -1024,6 +1026,66 @@ search:
       [anIndexer().name, 1],
       ['Soulseek', 1],
     ]);
+  });
+
+  it('can fetch a song through an enabled torrent or usenet indexer, or a client that searches', async () => {
+    const searcher = {
+      id: SECOND,
+      name: 'Soulseek',
+      priority: 30,
+      search: vi.fn(() => Promise.resolve([])),
+    };
+    const serviceOf = (records: IndexerRecord[], searchers: (typeof searcher)[] = []) =>
+      createIndexerService({
+        store: createMemoryRecordStore<IndexerRecord>(records),
+        client: aClient(),
+        searchers: () => Promise.resolve(searchers),
+        now: () => NOW,
+      });
+
+    expect(await serviceOf([anIndexer()]).fetchesSongs()).toBe(true);
+    expect(await serviceOf([anIndexer({ kind: 'newznab' })]).fetchesSongs()).toBe(true);
+    expect(await serviceOf([anIndexer({ isEnabled: false })]).fetchesSongs()).toBe(false);
+    expect(await serviceOf([anIndexer({ kind: 'annas' })]).fetchesSongs()).toBe(false);
+    expect(await serviceOf([], [searcher]).fetchesSongs()).toBe(true);
+    expect(await serviceOf([]).fetchesSongs()).toBe(false);
+  });
+
+  it('keeps a search to the kinds of source it names', async () => {
+    const store = createMemoryRecordStore<IndexerRecord>([
+      anIndexer(),
+      anIndexer({ id: THIRD, name: 'UsenetSite', kind: 'newznab' }),
+    ]);
+    const soulseek = {
+      id: SECOND,
+      name: 'Soulseek',
+      priority: 30,
+      search: vi.fn(() => Promise.resolve([])),
+    };
+    const client = aClient({ search: (indexer) => [aRelease(indexer, 'Homogenic 1997')] });
+    const service = createIndexerService({
+      store,
+      client,
+      searchers: () => Promise.resolve([soulseek]),
+      now: () => NOW,
+    });
+
+    const usenet = await service.search({
+      query: 'Homogenic',
+      mode: 'music',
+      protocols: ['usenet'],
+    });
+
+    expect(usenet.indexers.map((report) => report.indexerName)).toEqual(['UsenetSite']);
+    expect(soulseek.search).not.toHaveBeenCalled();
+
+    const found = await service.search({
+      query: 'Homogenic',
+      mode: 'music',
+      protocols: ['soulseek'],
+    });
+
+    expect(found.indexers.map((report) => report.indexerName)).toEqual(['Soulseek']);
   });
 
   it('says a client could not search, without resting any indexer for it', async () => {

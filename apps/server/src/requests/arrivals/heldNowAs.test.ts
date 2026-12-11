@@ -10,6 +10,7 @@ const LOOKUP = {
     Promise.resolve(new Map(ids.filter((id) => id === '438631').map((id) => [id, 'a-film']))),
   series: (ids: readonly string[]) =>
     Promise.resolve(new Map(ids.filter((id) => id === '95396').map((id) => [id, 'a-show']))),
+  songs: () => Promise.resolve(new Map()),
   albums: (ids: readonly string[]) =>
     Promise.resolve(new Map(ids.filter((id) => id === ALBUM).map((id) => [id, 'an-album']))),
 };

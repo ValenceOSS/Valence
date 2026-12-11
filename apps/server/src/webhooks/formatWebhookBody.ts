@@ -233,6 +233,7 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
       switch (payload.data.request?.kind) {
         case 'artist':
         case 'album':
+        case 'song':
           return say('server.webhooks.formatWebhookBody.titleIsReadyToListenToAsRequested', ready);
         case 'book':
         case 'bookSeries':

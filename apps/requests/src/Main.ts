@@ -48,6 +48,8 @@ import { createDownloadRoutes } from '@ValenceRequests/downloads/createDownloadR
 import { createDatabaseGiveUpRuleStore } from '@ValenceRequests/downloads/createDatabaseGiveUpRuleStore';
 import { createDatabaseProfileStore } from '@ValenceRequests/profiles/createDatabaseProfileStore';
 import { seedStarterProfiles } from '@ValenceRequests/profiles/seedStarterProfiles';
+import { createDatabaseMusicSourceStore } from '@ValenceRequests/musicSources/createDatabaseMusicSourceStore';
+import { createMusicSourceRoutes } from '@ValenceRequests/musicSources/createMusicSourceRoutes';
 import { createDatabaseSettingStore } from '@ValenceRequests/stores/createDatabaseSettingStore';
 import { createProfileRoutes } from '@ValenceRequests/profiles/createProfileRoutes';
 import { createProfileService } from '@ValenceRequests/profiles/createProfileService';
@@ -270,6 +272,7 @@ if (seeded.length > 0) {
 const events = createDatabaseEventStore(db);
 
 const giveUpRules = createDatabaseGiveUpRuleStore(db);
+const musicSources = createDatabaseMusicSourceStore(db);
 
 const filingBoard = createFilingBoard();
 
@@ -279,7 +282,8 @@ const downloadQueue = createDownloadQueue({
   events,
   indexers: { records: () => indexers.list() },
   fetchRelease: (indexerId, url) => indexers.download(indexerId, url),
-  judgeFiles: async (download, videos) => requestWorker.judgeFiles(download, videos),
+  judgeFiles: async (download, videos, tracks) =>
+    requestWorker.judgeFiles(download, videos, tracks),
   refusesUnknownFiles: async () => (await giveUpRules.read()).refusesUnknownFiles,
   board: filingBoard,
 });
@@ -331,6 +335,7 @@ const requestWorker = createRequestWorker({
   clients: downloadClients,
   queue: downloadQueue,
   giveUpRules: giveUpRules.read,
+  musicSources: musicSources.read,
   indexers,
   profiles,
   events,
@@ -407,6 +412,7 @@ const app = createApp({
       rules: giveUpRules,
     }),
     createPluginCallRoutes({ channel: pluginCalls }),
+    createMusicSourceRoutes(musicSources),
     createProfileRoutes(profiles),
     createRequestRoutes({
       service: mediaRequests,

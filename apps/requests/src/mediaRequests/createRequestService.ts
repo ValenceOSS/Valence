@@ -941,6 +941,7 @@ const createRequestService = ({
             seriesAsin,
             libraryId,
             courOrder,
+            song,
           }) => ({
             id,
             kind,
@@ -950,6 +951,7 @@ const createRequestService = ({
             ...(seriesAsin === undefined || seriesAsin === null ? {} : { seriesAsin }),
             libraryId,
             ...(courOrder === undefined || courOrder === null ? {} : { courOrder }),
+            ...(song === undefined || song === null ? {} : { song }),
           }),
         );
     },

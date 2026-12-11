@@ -6,7 +6,7 @@ import type { Departure } from '@ValenceServer/requests/arrivals/matchDepartures
 type MatchRematchesOptions = {
   requests: readonly MediaRequest[];
   heldAs: ReadonlyMap<string, string | null>;
-  lookup: Pick<CatalogueLookup, 'films' | 'series' | 'albums'>;
+  lookup: Pick<CatalogueLookup, 'films' | 'series' | 'albums' | 'songs'>;
 };
 
 /**

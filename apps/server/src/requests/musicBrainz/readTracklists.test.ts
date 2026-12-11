@@ -44,15 +44,15 @@ describe('readTracklists', () => {
       trackCount: 3,
       recordings: ['a', 'b', 'c'],
       tracks: [
-        { title: 'Track a', seconds: 61 },
-        { title: 'Track b', seconds: 61 },
-        { title: 'Track c', seconds: 61 },
+        { title: 'Track a', seconds: 61, recordingId: 'a', place: 1 },
+        { title: 'Track b', seconds: 61, recordingId: 'b', place: 2 },
+        { title: 'Track c', seconds: 61, recordingId: 'c', place: 1 },
       ],
     });
     expect(read.get('single')).toEqual({
       trackCount: 1,
       recordings: ['a'],
-      tracks: [{ title: 'Track a', seconds: 61 }],
+      tracks: [{ title: 'Track a', seconds: 61, recordingId: 'a', place: 1 }],
     });
     expect(web.json.mock.calls[0]?.[0]).toContain('release?artist=an-artist&status=official');
     expect(web.json.mock.calls[1]?.[0]).toContain('offset=100');

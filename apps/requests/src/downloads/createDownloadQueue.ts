@@ -46,7 +46,11 @@ type CreateDownloadQueueOptions = {
   events: EventStore;
   indexers?: { records: () => Promise<SeedingIndexer[]> };
   fetchRelease: (indexerId: string, url: string) => Promise<ReleaseFile | null>;
-  judgeFiles?: (record: SentDownloadRecord, videos: readonly string[]) => Promise<FilesJudged>;
+  judgeFiles?: (
+    record: SentDownloadRecord,
+    videos: readonly string[],
+    tracks: readonly string[],
+  ) => Promise<FilesJudged>;
   refusesUnknownFiles?: () => Promise<boolean>;
   now?: () => Date;
   schedule?: Schedule;
@@ -161,10 +165,10 @@ const removesNow = (
  * @param events - Where events wait for the server.
  * @param indexers - The indexers, for what each asks a torrent to give back.
  * @param fetchRelease - How to fetch a release from the indexer that found it.
- * @param judgeFiles - Asked whether the videos a torrent turns out to hold are what was asked for,
- *   once its client can list them: a reason throws it out as a failure, as a program in it does,
- *   any videos it names are left out of the download, and a question it could not answer leaves
- *   the files to be looked at again on the next pass.
+ * @param judgeFiles - Asked whether the videos or the music's tracks a torrent turns out to hold are
+ *   what was asked for, once its client can list them: a reason throws it out as a failure, as a
+ *   program in it does, any files it names are left out of the download, and a question it could
+ *   not answer leaves the files to be looked at again on the next pass.
  * @param refusesUnknownFiles - Whether a torrent holding nothing Valence can file is thrown out,
  *   for a client that does not say for itself.
  * @param now - The clock.
@@ -409,9 +413,13 @@ const createDownloadQueue = ({
       return;
     }
     const judged =
-      sorted.program !== null || !sorted.hasWanted || sorted.videos.length === 0
+      sorted.program !== null ||
+      !sorted.hasWanted ||
+      (sorted.videos.length === 0 && sorted.tracks.length === 0)
         ? { isAnswered: true, ...NOTHING_JUDGED }
-        : await (judgeFiles?.(record, sorted.videos) ?? Promise.resolve(NOTHING_JUDGED)).then(
+        : await (
+            judgeFiles?.(record, sorted.videos, sorted.tracks) ?? Promise.resolve(NOTHING_JUDGED)
+          ).then(
             (said) => ({ isAnswered: true, ...said }),
             () => ({ isAnswered: false, ...NOTHING_JUDGED }),
           );

@@ -422,6 +422,7 @@ import { missingCoverUrl } from '@ValenceServer/music/web/missingCoverUrl';
 import { readArtistTopSongs } from '@ValenceServer/music/web/readArtistTopSongs';
 import type { ArtistTopSongs } from '@ValenceContracts/schemas/ArtistTopSongs';
 import { describeAlbumForRequest } from '@ValenceServer/requests/musicBrainz/describeAlbumForRequest';
+import { describeSongForRequest } from '@ValenceServer/requests/musicBrainz/describeSongForRequest';
 import { readAlbumBarcodes } from '@ValenceServer/requests/musicBrainz/readAlbumBarcodes';
 import { describeArtistForRequest } from '@ValenceServer/requests/musicBrainz/describeArtistForRequest';
 import { findAlbumsOfSongs } from '@ValenceServer/requests/musicBrainz/findAlbumsOfSongs';
@@ -430,7 +431,7 @@ import { searchMusicCatalogue } from '@ValenceServer/requests/musicBrainz/search
 import type {
   MediaRequest,
   MediaRequestKind,
-  MusicRequestKind,
+  MusicCatalogueKind,
   ReleaseType,
   RequestCatalogue,
   Requester,
@@ -3937,6 +3938,7 @@ const jobs = createJobQueue({
             {
               describeForRequest,
               describeMusicForRequest,
+              describeSongForRequest: (asked) => describeSongForRequest(musicWebIdle, asked),
               describeBookForRequest: describeBook,
               describeBookSeriesForRequest: describeBookSeries,
             },
@@ -5223,7 +5225,7 @@ const describeForRequest = async (
  */
 const describeMusicForRequest = (
   musicBrainzId: string,
-  kind: MusicRequestKind,
+  kind: MusicCatalogueKind,
   mostPages?: number,
   web: MusicWeb = musicWebNow,
 ): Promise<RequestCatalogue | null> =>
@@ -5491,7 +5493,7 @@ const released = createAnswerKeeper<FoundRelease[]>(RELEASES_LIVE_FOR_MS);
  * @returns The reads.
  */
 const albumPageReads = (web: MusicWeb) => ({
-  description: (musicBrainzId: string, kind: MusicRequestKind) =>
+  description: (musicBrainzId: string, kind: MusicCatalogueKind) =>
     [
       described,
       `${kind}:${musicBrainzId}`,
@@ -5524,7 +5526,7 @@ const albumPageReads = (web: MusicWeb) => ({
           barcodes: () => readAlbumBarcodes(web, album.releaseGroupId),
         }),
     ] as const,
-  appleOnMusicBrainz: (kind: MusicRequestKind, appleId: string) =>
+  appleOnMusicBrainz: (kind: MusicCatalogueKind, appleId: string) =>
     [
       foundOnMusicBrainz,
       `apple:${kind}:${appleId}`,
@@ -5963,6 +5965,7 @@ const LINKS_TO_ARRIVALS: Record<MediaRequestKind, (mediaId: string) => string> =
   series: (mediaId) => `/?show=${mediaId}`,
   artist: (mediaId) => `/audio?listen=album:${mediaId}`,
   album: (mediaId) => `/audio?listen=album:${mediaId}`,
+  song: (mediaId) => `/audio?listen=album:${mediaId}`,
   book: (mediaId) => `/?book=${mediaId}`,
   bookSeries: (mediaId) => `/?book=${mediaId}`,
 };
@@ -7876,6 +7879,10 @@ const app = createApp({
   controlQueue: transcoder.controlQueue,
   describeForRequest,
   describeMusicForRequest,
+  describeSongForRequest: (asked) =>
+    describeSongForRequest(musicWebNow, asked, (musicBrainzId) =>
+      keptRead(readsNow.description(musicBrainzId, 'album')),
+    ),
   describeBookForRequest: describeBook,
   describeBookSeriesForRequest: describeBookSeries,
   searchMusicCatalogue: (query, kind) => searchMusicCatalogue(musicWebNow, query, kind),

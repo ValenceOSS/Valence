@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { createApp } from '@ValenceServer/App';
 import type { RealtimePublisher } from '@ValenceServer/realtime/RealtimePublisher';
 import { GIVE_UP_DEFAULTS } from '@ValenceContracts/schemas/GiveUpRules';
+import { MUSIC_SOURCES_DEFAULTS } from '@ValenceContracts/schemas/MusicSources';
 import { createMemoryAuth } from '@ValenceServer/auth/createMemoryAuth';
 import { signUpForTest, makeAdministrator, TEST_ORIGIN } from '@ValenceServer/auth/signUpForTest';
 import { createMemoryPermissionService } from '@ValenceServer/auth/createMemoryPermissionService';
@@ -29,9 +30,10 @@ import type { RequestsStatus } from '@ValenceContracts/schemas/Requests';
 import type { Permission } from '@ValenceContracts/schemas/Permission';
 import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
 import type { Library } from '@ValenceContracts/schemas/Library';
+import { MediaRequestSchema } from '@ValenceContracts/schemas/MediaRequest';
 import type {
   MusicCatalogueHit,
-  MusicRequestKind,
+  MusicCatalogueKind,
   RequestCatalogue,
   VideoRequestKind,
 } from '@ValenceContracts/schemas/MediaRequest';
@@ -56,6 +58,7 @@ const A_STATUS: RequestsStatus = {
   },
   indexers: { total: 0, enabled: 0, failing: [] },
   solver: SOLVER_NOT_USED,
+  fetchesSongs: false,
 };
 
 const AN_INDEXER = {
@@ -270,10 +273,10 @@ const build = async ({
   describeForRequest?: (tmdbId: number, kind: VideoRequestKind) => Promise<RequestCatalogue | null>;
   describeMusicForRequest?: (
     musicBrainzId: string,
-    kind: MusicRequestKind,
+    kind: MusicCatalogueKind,
   ) => Promise<RequestCatalogue | null>;
   describeBookForRequest?: (openLibraryId: number) => Promise<RequestCatalogue | null>;
-  searchMusicCatalogue?: (query: string, kind: MusicRequestKind) => Promise<MusicCatalogueHit[]>;
+  searchMusicCatalogue?: (query: string, kind: MusicCatalogueKind) => Promise<MusicCatalogueHit[]>;
   missingAlbums?: MissingAlbumMatcher;
   discovery?: Discovery;
   libraries?: Library[];
@@ -358,7 +361,7 @@ const build = async ({
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
 
-  return { app, ask, readStatus, accountId, roleId };
+  return { app, ask, readStatus, requests, accountId, roleId };
 };
 
 describe('GET /api/requests/availability', () => {
@@ -371,6 +374,7 @@ describe('GET /api/requests/availability', () => {
       isEnabled: true,
       kinds: ['film'],
       bookFormats: [],
+      songs: false,
     });
   });
 
@@ -385,6 +389,7 @@ describe('GET /api/requests/availability', () => {
       isEnabled: true,
       kinds: ['book', 'bookSeries'],
       bookFormats: ['audiobook'],
+      songs: false,
     });
   });
 
@@ -396,7 +401,42 @@ describe('GET /api/requests/availability', () => {
       isEnabled: false,
       kinds: [],
       bookFormats: [],
+      songs: false,
     });
+  });
+
+  it('offers songs where a music library fetches its own and the service has a source for them', async () => {
+    const songsOf = async (libraries: Library[], fetchesSongs: boolean) => {
+      const { ask, readStatus, requests } = await build({ isOn: true, libraries });
+
+      readStatus.mockResolvedValue({
+        kind: 'answered',
+        status: { ...A_STATUS, fetchesSongs },
+      });
+      await requests?.check();
+
+      return RequestsAvailabilitySchema.parse(
+        await (await ask('/api/requests/availability')).json(),
+      );
+    };
+    const handedOff = {
+      ...MUSIC,
+      fulfilment: {
+        appId: '6ba7b810-9dad-11d1-80b4-00c04fd430c8',
+        rootFolderPath: '/music',
+        qualityProfileId: 1,
+        metadataProfileId: null,
+        searchesOnAdd: true,
+      },
+    };
+
+    expect(await songsOf([MUSIC], true)).toMatchObject({
+      kinds: ['artist', 'album'],
+      songs: true,
+    });
+    expect((await songsOf([MUSIC], false)).songs).toBe(false);
+    expect((await songsOf([handedOff], true)).songs).toBe(false);
+    expect((await songsOf([FILMS], true)).songs).toBe(false);
   });
 
   it('refuses somebody who is not signed in', async () => {
@@ -937,6 +977,10 @@ describe('download clients and the queue, through the server', () => {
       return answer(200, GIVE_UP_DEFAULTS);
     }
 
+    if (url.endsWith('/api/music-sources')) {
+      return answer(200, MUSIC_SOURCES_DEFAULTS);
+    }
+
     return answer(200, CLIENT);
   };
 
@@ -950,6 +994,8 @@ describe('download clients and the queue, through the server', () => {
     ['DELETE', `/api/admin/requests/clients/${CLIENT.id}`, undefined, 204],
     ['GET', '/api/admin/requests/give-up-rules', undefined, 200],
     ['PUT', '/api/admin/requests/give-up-rules', GIVE_UP_DEFAULTS, 200],
+    ['GET', '/api/admin/requests/music-sources', undefined, 200],
+    ['PUT', '/api/admin/requests/music-sources', MUSIC_SOURCES_DEFAULTS, 200],
     ['GET', '/api/admin/requests/downloads', undefined, 200],
     ['POST', '/api/admin/requests/downloads', SEND, 201],
     ['POST', `/api/admin/requests/downloads/${DOWNLOAD.id}/pause`, undefined, 200],
@@ -2006,6 +2052,31 @@ describe('requests for films and series, through the server', () => {
 
     expect(await (await asker.ask('/api/requests/media')).json()).toEqual([]);
     expect(await (await approver.ask('/api/requests/media')).json()).toHaveLength(2);
+  });
+
+  it('lists requests for single songs only to an app that says it reads them', async () => {
+    const song = {
+      ...REQUEST,
+      id: '7d444840-9dc0-11d1-b245-5ffdce74fad2',
+      kind: 'song',
+      tmdbId: null,
+      musicBrainzId: '1c3b8e0f-5a5d-4c1e-9d6a-2b7f0e3a4c51',
+    };
+    const { ask } = await build({
+      isOn: true,
+      granted: ['requests.approve'],
+      service: (url, init) =>
+        url.endsWith('/api/requests') && (init.method ?? 'GET') === 'GET'
+          ? Response.json([REQUEST, song])
+          : aWillingKeeper(url, init),
+    });
+    const kindsOf = async (path: string) =>
+      MediaRequestSchema.array()
+        .parse(await (await ask(path)).json())
+        .map((request) => request.kind);
+
+    expect(await kindsOf('/api/requests/media')).toEqual(['film']);
+    expect(await kindsOf('/api/requests/media?songs=true')).toEqual(['film', 'song']);
   });
 
   it('approves and refuses for whoever approves, saying so', async () => {

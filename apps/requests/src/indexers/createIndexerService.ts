@@ -32,6 +32,7 @@ import { saying } from '@ValenceI18n/saying';
 import { withoutRepeats } from '@ValenceRequests/releases/withoutRepeats';
 import { restOf } from '@ValenceRequests/indexers/restOf';
 import { idsTakenBy } from '@ValenceRequests/indexers/idsTakenBy';
+import { protocolOfIndexer } from '@ValenceRequests/indexers/protocolOfIndexer';
 import { withoutIds } from '@ValenceRequests/indexers/withoutIds';
 
 type CreateIndexerServiceOptions = {
@@ -99,8 +100,9 @@ const mergeSettings = (
  * Keeps the indexers, tries them, searches every one that is on at once, and fetches what they
  * found. A search against a quality profile judges every release it found by it, and puts them in
  * the order they would be chosen. A search can be kept to some of the indexers, as one for a request
- * is kept to those its library or the request itself allows, and a search somebody is waiting on
- * goes ahead of the ones running in the background at every indexer it asks.
+ * is kept to those its library or the request itself allows, or to one kind of source, as a song's
+ * is kept to Soulseek, to torrents or to usenet in the order the administrator set; and a search
+ * somebody is waiting on goes ahead of the ones running in the background at every indexer it asks.
  *
  * An indexer that takes a catalogue id the search carries is asked by the id first, and what it
  * finds is marked as found by it; where that finds nothing it is asked by the words instead.
@@ -481,12 +483,16 @@ const createIndexerService = ({
             (among === undefined || among.includes(record.id)) &&
             (search.indexerIds === undefined
               ? !isResting(record)
-              : search.indexerIds.includes(record.id)),
+              : search.indexerIds.includes(record.id)) &&
+            (search.protocols === undefined ||
+              search.protocols.includes(protocolOfIndexer(record.kind))),
         )
         .toSorted((left, right) => left.priority - right.priority);
 
       const searching = (await searchers()).filter(
-        (searcher) => search.indexerIds === undefined || search.indexerIds.includes(searcher.id),
+        (searcher) =>
+          (search.indexerIds === undefined || search.indexerIds.includes(searcher.id)) &&
+          (search.protocols === undefined || search.protocols.includes('soulseek')),
       );
       const progress: IndexerAsking[] = [...asking, ...searching].map((record) => ({
         name: record.name,
@@ -631,6 +637,11 @@ const createIndexerService = ({
         await store.update(record.id, { session: record.session });
       }
     },
+
+    fetchesSongs: async (): Promise<boolean> =>
+      (await store.list()).some(
+        (record) => record.isEnabled && protocolOfIndexer(record.kind) !== 'direct',
+      ) || (await searchers()).length > 0,
 
     health: async (): Promise<IndexerHealth> => {
       const records = await store.list();

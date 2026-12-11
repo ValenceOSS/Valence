@@ -2,7 +2,9 @@ import { BOOK_CATEGORIES } from '@ValenceCore/releases/BOOK_CATEGORIES';
 import { queryTitleOf } from '@ValenceRequests/mediaRequests/queryTitleOf';
 import { searchTitleOf } from '@ValenceRequests/mediaRequests/searchTitleOf';
 import { planAnimeSearches } from '@ValenceRequests/mediaRequests/planAnimeSearches';
-import type { ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
+import { MUSIC_SOURCES_DEFAULTS } from '@ValenceContracts/schemas/MusicSources';
+import type { ReleaseProtocol, ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
+import type { MusicSourceOrder, MusicSources } from '@ValenceContracts/schemas/MusicSources';
 import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
 import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
 
@@ -11,6 +13,27 @@ type PlannedSearch = {
   itemIds: string[];
   queries?: string[];
   fallback?: PlannedSearch[];
+};
+
+/**
+ * Searches made one kind of source after another, in the order given, each next one searched only
+ * where those before it found nothing worth fetching.
+ *
+ * @param order - The kinds of source, first searched first.
+ * @param searchesOf - What to ask one kind of source.
+ * @param itemIds - What the searches are for.
+ * @returns The first kind's searches, the rest falling back in turn; nothing where there are none.
+ */
+const inOrder = (
+  order: MusicSourceOrder,
+  searchesOf: (protocol: ReleaseProtocol) => ReleaseSearch[],
+  itemIds: string[],
+): PlannedSearch[] => {
+  const [first, ...rest] = order.flatMap((kind) =>
+    searchesOf(kind).map((search) => ({ search: { ...search, protocols: [kind] }, itemIds })),
+  );
+
+  return first === undefined ? [] : [rest.length === 0 ? first : { ...first, fallback: rest }];
 };
 
 type Plannable = Pick<
@@ -26,7 +49,13 @@ type Plannable = Pick<
  * than one episode of it wanted, as a whole, since a season is usually released as one; and any
  * other episode on its own, the one episode wanted of a season that has finished airing falling
  * back on the whole season where it is not found alone, since a pack may be all there is of it. An
- * album is searched among the indexers' music, by its artist and title.
+ * album is searched among the indexers' music, by its artist and title — everywhere at once, or one
+ * kind of source after another where the administrator has put them in an order.
+ *
+ * A song is searched one kind of source after another, in the order the administrator set for
+ * songs: on Soulseek by its artist, its album and its own title, so a file of the song alone is
+ * found; and on torrents and usenet for its own single first, by its artist and title, and then for
+ * the album it is on, of which only the song is kept.
  *
  * Where what is wanted spans more than one season, the whole run is asked for first, without a
  * season named — which is what a `tvsearch` with no season returns, and what every pack of several
@@ -41,6 +70,7 @@ type Plannable = Pick<
  * @param items - All its films or episodes, so a season is only searched whole once all of it aired.
  * @param wanted - The ones to search for.
  * @param today - Today, as a calendar date.
+ * @param sources - The order the kinds of source are searched in for music.
  * @returns The searches, each with what it is for.
  */
 const planSearches = (
@@ -48,10 +78,11 @@ const planSearches = (
     MediaRequestRecord,
     'kind' | 'title' | 'tmdbId' | 'tvdbId' | 'imdbId' | 'artistName' | 'anime'
   > &
-    Partial<Pick<MediaRequestRecord, 'aliases' | 'year'>>,
+    Partial<Pick<MediaRequestRecord, 'aliases' | 'year' | 'song'>>,
   items: readonly Plannable[],
   wanted: readonly Plannable[],
   today: string,
+  sources: MusicSources = MUSIC_SOURCES_DEFAULTS,
 ): PlannedSearch[] => {
   if (wanted.length === 0) {
     return [];
@@ -99,16 +130,36 @@ const planSearches = (
     }));
   }
 
+  if (request.kind === 'song') {
+    const artist = queryTitleOf(request.artistName ?? request.title);
+    const track = queryTitleOf(request.title);
+    const album = queryTitleOf(request.song?.album ?? request.title);
+
+    return inOrder(
+      sources.songs,
+      (protocol): ReleaseSearch[] =>
+        protocol === 'soulseek'
+          ? [{ query: `${artist} ${track}`, mode: 'music', artist, album, track }]
+          : [
+              { query: `${artist} ${track}`, mode: 'music', artist, album: track },
+              ...(album === track
+                ? []
+                : [{ query: `${artist} ${album}`, mode: 'music' as const, artist, album }]),
+            ],
+      wanted.map((item) => item.id),
+    );
+  }
+
   if (request.kind === 'artist' || request.kind === 'album') {
     const artist = queryTitleOf(request.artistName ?? request.title);
 
-    return wanted.map((item) => {
+    return wanted.flatMap((item): PlannedSearch[] => {
       const album = queryTitleOf(item.title);
+      const search: ReleaseSearch = { query: `${artist} ${album}`, mode: 'music', artist, album };
 
-      return {
-        search: { query: `${artist} ${album}`, mode: 'music', artist, album },
-        itemIds: [item.id],
-      };
+      return sources.albums === null
+        ? [{ search, itemIds: [item.id] }]
+        : inOrder(sources.albums, () => [search], [item.id]);
     });
   }
 

@@ -1,3 +1,4 @@
+import { takesSongRequests } from '@ValenceContracts/functions/takesSongRequests';
 import { readStreamLimit } from '@ValenceServer/streams/readStreamLimit';
 import { musicProfileOf } from '@ValenceContracts/functions/musicProfileOf';
 import { endWhatSignInsHeld } from '@ValenceServer/presence/endWhatSignInsHeld';
@@ -19,6 +20,7 @@ import { createMemoryPictureStore } from '@ValenceServer/pictures/createMemoryPi
 import { brandLogoAddress } from '@ValenceServer/brand/brandLogoAddress';
 import { BRAND_LOGO_LIMITS } from '@ValenceServer/brand/BRAND_LOGO_LIMITS';
 import { heldAlbumsOf } from '@ValenceServer/requests/arrivals/heldAlbumsOf';
+import { heldSongOf } from '@ValenceServer/requests/arrivals/heldSongOf';
 import { createMemoryCalendarFeedService } from '@ValenceServer/calendarFeed/createMemoryCalendarFeedService';
 import type { Asker } from '@ValenceServer/api/Asker';
 import { createLinkService } from '@ValenceServer/linking/createLinkService';
@@ -334,6 +336,7 @@ const createAppContext = (options: CreateAppOptions) => {
     searchCatalogue = () => Promise.resolve([]),
     describeForRequest = () => Promise.resolve(null),
     describeMusicForRequest = () => Promise.resolve(null),
+    describeSongForRequest = () => Promise.resolve(null),
     describeBookForRequest = () => Promise.resolve(null),
     describeBookSeriesForRequest = () => Promise.resolve(null),
     searchMusicCatalogue = () => Promise.resolve([]),
@@ -1450,7 +1453,7 @@ const createAppContext = (options: CreateAppOptions) => {
    * takes requests of the best kind for it — anime into an anime library before the shows or films,
    * and a book into the library holding most of the formats asked for and fewest of those that were
    * not, so an audiobook goes to an audiobooks library before the books, and can go to one where no
-   * books library takes requests.
+   * books library takes requests. A song goes only to a music library that fetches its own music.
    *
    * @param kind - What is being asked for.
    * @param libraryId - The library asked for, where one was.
@@ -1467,7 +1470,11 @@ const createAppContext = (options: CreateAppOptions) => {
     const kinds = libraryKindsFor(kind, isAnime);
     const order = libraryOrderFor(kinds, bookFormats);
     const libraries = (await library.list(asTheServer))
-      .filter((entry) => kinds.includes(entry.kind) && entry.takesRequests)
+      .filter((entry) =>
+        kind === 'song'
+          ? takesSongRequests(entry)
+          : kinds.includes(entry.kind) && entry.takesRequests,
+      )
       .toSorted((left, right) => order(left.kind, right.kind));
 
     return libraryId === undefined
@@ -1763,6 +1770,7 @@ const createAppContext = (options: CreateAppOptions) => {
       {
         describeForRequest,
         describeMusicForRequest,
+        describeSongForRequest,
         describeBookForRequest,
         describeBookSeriesForRequest,
       },
@@ -1864,7 +1872,11 @@ const createAppContext = (options: CreateAppOptions) => {
       return {
         kind: 'refused',
         status: 400,
-        ...refuse('error.common.theCatalogueDoesNotKnowThat'),
+        ...refuse(
+          asked.kind === 'song'
+            ? 'error.server.thatSongCannotBeFoundOnItsOwn'
+            : 'error.common.theCatalogueDoesNotKnowThat',
+        ),
       };
     }
 
@@ -1883,7 +1895,10 @@ const createAppContext = (options: CreateAppOptions) => {
       draft: {
         kind: asked.kind,
         tmdbId: asked.tmdbId ?? null,
-        musicBrainzId: asked.musicBrainzId ?? null,
+        musicBrainzId:
+          asked.kind === 'song'
+            ? (catalogue.song?.recordingId ?? null)
+            : (asked.musicBrainzId ?? null),
         openLibraryId: asked.openLibraryId ?? null,
         seasons: asked.seasons,
         followsNewSeasons: asked.followsNewSeasons,
@@ -1907,7 +1922,10 @@ const createAppContext = (options: CreateAppOptions) => {
           (asked.origin === 'monitored' && (await asker.holds('requests.manage'))) ||
           (await asker.holds('requests.autoApprove')),
         catalogue,
-        handOff: arrKindOf(chosen.kind) === null ? null : (chosen.fulfilment ?? null),
+        handOff:
+          asked.kind === 'song' || arrKindOf(chosen.kind) === null
+            ? null
+            : (chosen.fulfilment ?? null),
         ...(asked.kind === 'book' && (catalogue.narrations ?? []).length > 0
           ? { narrationsWanted: await narrationsWantedOf(catalogue.narrations ?? []) }
           : {}),
@@ -1925,9 +1943,11 @@ const createAppContext = (options: CreateAppOptions) => {
             ? await heldFor(chosen, asked.tmdbId)
             : asked.kind === 'film' && asked.tmdbId !== undefined
               ? await heldFilmIn(chosen, asked.tmdbId)
-              : isMusicRequest(asked.kind)
-                ? await heldAlbumsOf(discovery.lookup, catalogue.albums)
-                : null,
+              : asked.kind === 'song'
+                ? await heldSongOf(discovery.lookup, catalogue)
+                : isMusicRequest(asked.kind)
+                  ? await heldAlbumsOf(discovery.lookup, catalogue.albums)
+                  : null,
       },
     };
   };
@@ -1996,19 +2016,21 @@ const createAppContext = (options: CreateAppOptions) => {
    * @returns What matched, not yet stood against the library or the requests.
    */
   const findInCatalogue = async (query: string, kind: MediaRequestKind): Promise<UnstoodTitle[]> =>
-    isBookRequest(kind)
-      ? (await discovery.searchBooks(query)).map(bookAsTitle)
-      : isMusicRequest(kind)
-        ? (await searchMusicCatalogue(query, kind)).map(titleOfMusicHit)
-        : (await searchCatalogue(query, kind === 'film' ? 'movie' : 'tv')).map((match) => ({
-            kind,
-            id: match.externalId,
-            title: match.title,
-            subtitle: null,
-            year: match.year,
-            overview: match.overview,
-            posterUrl: match.posterUrl,
-          }));
+    kind === 'song'
+      ? []
+      : isBookRequest(kind)
+        ? (await discovery.searchBooks(query)).map(bookAsTitle)
+        : isMusicRequest(kind)
+          ? (await searchMusicCatalogue(query, kind)).map(titleOfMusicHit)
+          : (await searchCatalogue(query, kind === 'film' ? 'movie' : 'tv')).map((match) => ({
+              kind,
+              id: match.externalId,
+              title: match.title,
+              subtitle: null,
+              year: match.year,
+              overview: match.overview,
+              posterUrl: match.posterUrl,
+            }));
 
   /**
    * Says that something was asked for, and that it was approved where asking was enough; nothing of

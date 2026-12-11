@@ -96,7 +96,7 @@ const answering = ({
         ? Response.json(detail)
         : theAddressOf(input).includes('/api/requests/profiles')
           ? Response.json(offered)
-          : theAddressOf(input).endsWith('/api/requests/media')
+          : theAddressOf(input).endsWith('/api/requests/media?songs=true')
             ? Response.json(requests)
             : theAddressOf(input).endsWith('/api/requests/availability')
               ? Response.json({ isEnabled: true, kinds })

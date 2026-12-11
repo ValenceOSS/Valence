@@ -8,6 +8,7 @@ import { isSeriesPack } from '@ValenceRequests/mediaRequests/isSeriesPack';
 import { isVolumePack } from '@ValenceRequests/mediaRequests/isVolumePack';
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
 import { albumsInRelease } from '@ValenceRequests/mediaRequests/albumsInRelease';
+import { songInRelease } from '@ValenceRequests/mediaRequests/songInRelease';
 import { isNearTitle } from '@ValenceRequests/mediaRequests/isNearTitle';
 import { matchRelease } from '@ValenceRequests/mediaRequests/matchRelease';
 import { matchAnimeRelease } from '@ValenceRequests/mediaRequests/matchAnimeRelease';
@@ -78,7 +79,8 @@ type JudgeForRequestOptions = {
     | 'numberingByGroup'
     | 'animeAudio'
     | 'preferredGroup'
-  >;
+  > &
+    Partial<Pick<MediaRequestRecord, 'song'>>;
   items: readonly RequestItemRecord[];
   releases: readonly Release[];
   profile: QualityProfile;
@@ -296,14 +298,16 @@ const judgeForRequest = ({
             isVolumePack(request, release.title)
             ? [...items]
             : []
-          : isMusicRequest(request.kind)
-            ? albumsInRelease(request, items, parsed.title, isTitleChecked)
-            : matchRelease(
-                isTitleChecked ? named : { ...request, title: parsed.title, aliases: [] },
-                items,
-                isTitleChecked ? parsed : { ...parsed, year: null },
-                madeAt,
-              )
+          : request.kind === 'song'
+            ? songInRelease(request, items, release.title, isTitleChecked)
+            : isMusicRequest(request.kind)
+              ? albumsInRelease(request, items, parsed.title, isTitleChecked)
+              : matchRelease(
+                  isTitleChecked ? named : { ...request, title: parsed.title, aliases: [] },
+                  items,
+                  isTitleChecked ? parsed : { ...parsed, year: null },
+                  madeAt,
+                )
     )
       .filter((item) => format === null || (item.format ?? 'ebook') === format)
       .filter(

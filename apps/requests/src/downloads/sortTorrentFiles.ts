@@ -11,6 +11,7 @@ type SortedFiles = {
   program: string | null;
   hasWanted: boolean;
   videos: string[];
+  tracks: string[];
 };
 
 const WANTED: Readonly<Record<LibraryKind, ReadonlySet<string>>> = {
@@ -90,7 +91,7 @@ const extensionOf = (name: string): string => {
  * @param files - The torrent's files.
  * @param kind - The kind of library it is for.
  * @returns Which files to leave out, the first program where there is one, whether anything
- *   is left worth fetching, and the names of the videos that are.
+ *   is left worth fetching, and the names of the videos and of the music's tracks that are.
  */
 const sortTorrentFiles = (files: readonly TorrentFile[], kind: LibraryKind): SortedFiles => {
   const isWanted = (file: TorrentFile) =>
@@ -104,6 +105,12 @@ const sortTorrentFiles = (files: readonly TorrentFile[], kind: LibraryKind): Sor
     videos: files
       .filter((file) => isWanted(file) && VIDEO_FILE_EXTENSIONS.has(extensionOf(file.name)))
       .map((file) => file.name),
+    tracks:
+      kind === 'music'
+        ? files
+            .filter((file) => isWanted(file) && AUDIO_FILE_EXTENSIONS.has(extensionOf(file.name)))
+            .map((file) => file.name)
+        : [],
   };
 };
 

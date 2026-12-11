@@ -26,7 +26,7 @@ import type {
   MediaRequestChange,
   MissingSearch,
   MusicCatalogueHit,
-  MusicRequestKind,
+  MusicCatalogueKind,
   ProfileAskDecision,
   RequestLogEntry,
   SearchScope,
@@ -46,13 +46,13 @@ const readRequest = async (response: Response): Promise<MediaRequest> =>
   MediaRequestSchema.parse(await response.json());
 
 /**
- * Reads the requests for films and series somebody may see: everybody's, for whoever approves them,
- * and otherwise their own.
+ * Reads the requests somebody may see, single songs among them: everybody's, for whoever approves
+ * them, and otherwise their own.
  *
  * @returns The requests, newest first.
  */
 const fetchMediaRequests = (): Promise<MediaRequest[]> =>
-  readFromServer(REQUESTS, z.array(MediaRequestSchema));
+  readFromServer(`${REQUESTS}?songs=true`, z.array(MediaRequestSchema));
 
 /**
  * Asks for a film, or a series or some of its seasons.
@@ -326,7 +326,7 @@ const fetchSeriesSeasons = (tmdbId: number): Promise<CatalogueSeason[]> =>
  */
 const searchMusicCatalogue = (
   query: string,
-  kind: MusicRequestKind,
+  kind: MusicCatalogueKind,
 ): Promise<MusicCatalogueHit[]> =>
   readFromServer(
     `/api/requests/catalogue/music?${new URLSearchParams({ query, kind }).toString()}`,

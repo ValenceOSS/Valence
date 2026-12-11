@@ -88,7 +88,7 @@ const standingOfHeld = (
 /**
  * Everything a request asks for, by what the catalogue says: the film, and each further version of
  * it kept at a profile of its own; the episodes of the seasons asked for; the artist's albums of the
- * kinds asked for; the album; or the book, once in each format asked for — the ebook, the
+ * kinds asked for; the album; the song, once, on the date its album came out; or the book, once in each format asked for — the ebook, the
  * audiobook or both, the audiobook once in each narration chosen — each wanted at once, since a
  * book has no release to wait for.
  *
@@ -101,7 +101,8 @@ const standingOfHeld = (
  * @param catalogue - What the catalogue knows.
  * @param waitFor - What its quality profile holds a film until.
  * @param held - The episodes the library already holds.
- * @param heldAlbums - The albums the library already holds, each at its quality.
+ * @param heldAlbums - The albums the library already holds, each at its quality, or for a song the
+ *   song itself, by its recording.
  * @returns What it asks for.
  */
 const wantedOf = (
@@ -179,6 +180,23 @@ const wantedOf = (
           state: 'waiting' as const,
         })),
       );
+    case 'song': {
+      const album = catalogue.albums[0];
+      const standing = standingOfHeld(request, heldAlbums, request.musicBrainzId);
+
+      return [
+        {
+          musicBrainzId: request.musicBrainzId,
+          season: null,
+          episode: null,
+          title: request.title,
+          airDate: album?.firstReleased ?? null,
+          trackCount: 1,
+          heldQuality: null,
+          state: standing?.isHere === true ? 'available' : 'waiting',
+        },
+      ];
+    }
     case 'artist':
     case 'album':
       return catalogue.albums

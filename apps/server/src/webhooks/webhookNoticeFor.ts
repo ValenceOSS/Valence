@@ -129,6 +129,7 @@ const REQUESTED: Record<MediaRequestKind, StringKey> = {
   series: 'server.webhooks.notice.requestedSeries',
   artist: 'server.webhooks.notice.requestedArtist',
   album: 'server.webhooks.notice.requestedAlbum',
+  song: 'server.webhooks.notice.requestedSong',
   book: 'server.webhooks.notice.requestedBook',
   bookSeries: 'server.webhooks.notice.requestedBookSeries',
 };
@@ -138,6 +139,7 @@ const READY: Record<MediaRequestKind, StringKey> = {
   series: 'server.webhooks.notice.readyToWatch',
   artist: 'server.webhooks.notice.readyToListen',
   album: 'server.webhooks.notice.readyToListen',
+  song: 'server.webhooks.notice.readyToListen',
   book: 'server.webhooks.notice.readyToRead',
   bookSeries: 'server.webhooks.notice.readyToRead',
 };

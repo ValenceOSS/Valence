@@ -2626,6 +2626,7 @@ const ENGLISH = {
   'error.requests.theCatalogueDoesNotKnowThat':
     'The catalogue doesn’t have that series, or can’t be reached.',
   'error.requests.thisAccountMayNotRequestThat': 'This account isn’t allowed to request that.',
+  'error.requests.thoseAreNotOrdersForMusic': 'Those aren’t valid orders for searching for music.',
   'error.role.aRoleGrantingAdministratorCannotBe':
     'A role with administrator permission can’t be deleted. Change its permissions, or move its members to another role first.',
   'error.role.noSuchRole': 'No such role.',
@@ -2650,6 +2651,8 @@ const ENGLISH = {
   'error.server.thatIsALibrarysOwnFolder':
     'That’s a library’s root folder. Edit the library instead.',
   'error.server.thatQualityIsNotAvailableTo': 'That quality isn’t available to you.',
+  'error.server.thatSongCannotBeFoundOnItsOwn':
+    'MusicBrainz can’t find that song on an album, so it can’t be asked for on its own. Ask for its album instead.',
   'error.server.thatWouldMoveItOntoAnother':
     'Valence can’t move files between disks. Copy it to the other disk on the server instead.',
   'error.server.theFileCouldNotBeWritten': 'Couldn’t save the file.',
@@ -3446,6 +3449,7 @@ const ENGLISH = {
   'requests.mediaRequests.searchWhat.album': '“{album}”',
   'requests.mediaRequests.searchWhat.it': 'it',
   'requests.mediaRequests.searchWhat.season': 'season {season}',
+  'requests.mediaRequests.searchWhat.song': 'the song “{song}”',
   'requests.opds.opdsCatalogue.theBookCouldNotBeSized':
     'The catalogue didn’t say how big the book is (status {status}), so it can’t be downloaded safely.',
   'requests.opds.opdsCatalogue.theCatalogueOffersNoSearch':
@@ -11335,6 +11339,7 @@ const ENGLISH = {
   'server.webhooks.notice.requestedBookSeries': '{asker} requested this book series',
   'server.webhooks.notice.requestedFilm': '{asker} requested this film',
   'server.webhooks.notice.requestedSeries': '{asker} requested this series',
+  'server.webhooks.notice.requestedSong': '{asker} requested this song',
   'server.webhooks.notice.requestsBack': 'Requests service is back',
   'server.webhooks.notice.requestsDown': 'Couldn’t reach the requests service',
   'server.webhooks.notice.respondingAgain': 'Responding again',

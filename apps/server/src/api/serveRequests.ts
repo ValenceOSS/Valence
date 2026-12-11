@@ -77,6 +77,8 @@ import {
   listDownloadClientsRoute,
   readGiveUpRulesRoute,
   changeGiveUpRulesRoute,
+  readMusicSourcesRoute,
+  changeMusicSourcesRoute,
   fileQueuedDownloadRoute,
   pauseQueuedDownloadRoute,
   readDownloadQueueRoute,
@@ -129,6 +131,7 @@ import { createTrailerParts } from '@ValenceServer/requests/trailers/createTrail
 import { rewritePlaylist } from '@ValenceServer/requests/trailers/rewritePlaylist';
 import { typedSegment } from '@ValenceServer/requests/trailers/typedSegment';
 import { requestableKindsOf } from '@ValenceContracts/functions/requestableKindsOf';
+import { takesSongRequests } from '@ValenceContracts/functions/takesSongRequests';
 import { requestableBookFormatsOf } from '@ValenceContracts/functions/requestableBookFormatsOf';
 import { bookFormatsFor } from '@ValenceContracts/functions/bookFormatsFor';
 import { withLibraryGone } from '@ValenceServer/requests/withLibraryGone';
@@ -241,12 +244,17 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
     }
 
+    const libraries = await library.list(asTheServer);
+
     return context.json(
       {
         isEnabled: requests !== null,
-        kinds: requests === null ? [] : [...(await requestableKinds())],
-        bookFormats:
-          requests === null ? [] : requestableBookFormatsOf(await library.list(asTheServer)),
+        kinds: requests === null ? [] : requestableKindsOf(libraries),
+        bookFormats: requests === null ? [] : requestableBookFormatsOf(libraries),
+        songs:
+          requests !== null &&
+          (requests.overview().status?.fetchesSongs ?? false) &&
+          libraries.some(takesSongRequests),
       },
       200,
     );
@@ -333,8 +341,9 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const seesAll = await seesEveryRequest(headers);
+    const readsSongs = context.req.valid('query').songs === 'true';
     const shown = withLibraryGone(
-      answer.value,
+      readsSongs ? answer.value : answer.value.filter((request) => request.kind !== 'song'),
       new Set((await library.list(asTheServer)).map((entry) => entry.id)),
     );
 
@@ -2008,6 +2017,26 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(changeGiveUpRulesRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
       client.changeGiveUpRules(context.req.valid('json')),
+    );
+
+    return answer.kind === 'answered'
+      ? context.json(answer.value, 200)
+      : context.json(bodyOf(answer), answer.status);
+  });
+
+  app.openapi(readMusicSourcesRoute, async (context) => {
+    const answer = await throughRequests(context.req.raw.headers, (client) =>
+      client.readMusicSources(),
+    );
+
+    return answer.kind === 'answered'
+      ? context.json(answer.value, 200)
+      : context.json(bodyOf(answer), answer.status);
+  });
+
+  app.openapi(changeMusicSourcesRoute, async (context) => {
+    const answer = await throughRequests(context.req.raw.headers, (client) =>
+      client.changeMusicSources(context.req.valid('json')),
     );
 
     return answer.kind === 'answered'

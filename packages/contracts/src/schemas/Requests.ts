@@ -43,6 +43,7 @@ const RequestsStatusSchema = z.object({
   vpn: RequestsVpnSchema,
   indexers: IndexerHealthSchema.default({ total: 0, enabled: 0, failing: [] }),
   solver: RequestsSolverSchema.nullable().default(null),
+  fetchesSongs: z.boolean().optional(),
 });
 
 const RequestsMemorySchema = z.object({
@@ -59,8 +60,11 @@ const RequestsMemorySchema = z.object({
 
 const RequestsAvailabilitySchema = z.object({
   isEnabled: z.boolean(),
-  kinds: z.array(MediaRequestKindSchema).default([...MEDIA_REQUEST_KINDS]),
+  kinds: z
+    .array(MediaRequestKindSchema)
+    .default(() => MEDIA_REQUEST_KINDS.filter((kind) => kind !== 'song')),
   bookFormats: z.array(BookFormatSchema).optional(),
+  songs: z.boolean().optional(),
 });
 
 const RequestsWorkSchema = z.object({

@@ -2,14 +2,14 @@ import { z } from 'zod';
 import { nameKey } from '@ValenceServer/music/nameKey';
 import { albumHitOf } from '@ValenceServer/requests/musicBrainz/albumHitOf';
 import { baseTitleOf } from '@ValenceServer/requests/musicBrainz/baseTitleOf';
-import { creditedArtistOf } from '@ValenceServer/requests/musicBrainz/creditedArtistOf';
+import { isCreditedTo } from '@ValenceServer/requests/musicBrainz/isCreditedTo';
+import { rankOfReleaseGroup } from '@ValenceServer/requests/musicBrainz/rankOfReleaseGroup';
 import { escapedForMusicBrainz } from '@ValenceServer/requests/musicBrainz/escapedForMusicBrainz';
 import { MusicBrainzReleaseGroupSchema } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
 import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { MusicBrainzReleaseGroup } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema';
 
 const MOST_HITS = 100;
 
@@ -66,16 +66,6 @@ type Answer = { count: number; albumOf: (song: PlaylistMissingSong) => MusicCata
 type Found = MusicCatalogueHit | null | undefined;
 
 /**
- * Whether a credit names an artist, as "Bicep & Hammer" names Bicep.
- *
- * @param group - What the credit is on.
- * @param artist - The artist.
- * @returns Whether it does.
- */
-const isCreditedTo = (group: Pick<MusicBrainzReleaseGroup, 'artist-credit'>, artist: string) =>
-  nameKey(creditedArtistOf(group) ?? '').includes(nameKey(artist));
-
-/**
  * One name of one artist, in the words MusicBrainz's query language reads, to be joined with
  * others into one search.
  *
@@ -86,22 +76,6 @@ const isCreditedTo = (group: Pick<MusicBrainzReleaseGroup, 'artist-credit'>, art
  */
 const clauseFor = (field: 'releasegroup' | 'recording', name: string, artist: string) =>
   `(${field}:"${escapedForMusicBrainz(name)}" AND artist:"${escapedForMusicBrainz(artist)}")`;
-
-/**
- * How well a kind of release stands for a song: an album first, then an EP or single, then
- * anything else, so a song on an album and a dozen compilations is asked for by its album.
- *
- * @param group - The release group.
- * @returns Its rank, lowest first.
- */
-const rankOf = (group: Pick<MusicBrainzReleaseGroup, 'primary-type' | 'secondary-types'>) =>
-  group['secondary-types'].length > 0
-    ? 3
-    : group['primary-type'] === 'Album'
-      ? 0
-      : group['primary-type'] === 'EP' || group['primary-type'] === 'Single'
-        ? 1
-        : 2;
 
 /**
  * The songs in runs of so many at a time.
@@ -166,7 +140,7 @@ const readRecordings = (answer: JsonValue): Answer => {
                   : [{ ...release['release-group'], 'artist-credit': recording['artist-credit'] }],
               ),
         )
-        .sort((one, other) => rankOf(one) - rankOf(other));
+        .sort((one, other) => rankOfReleaseGroup(one) - rankOfReleaseGroup(other));
 
       return best === undefined ? null : albumHitOf(best);
     },

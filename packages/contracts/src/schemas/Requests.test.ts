@@ -42,6 +42,7 @@ const A_STATUS = {
     problem: sayVerbatim('Timed out after 60 seconds getting past the site’s browser check'),
     startProblem: null,
   },
+  fetchesSongs: true,
 };
 
 describe('Requests', () => {
@@ -49,7 +50,7 @@ describe('Requests', () => {
     expect(RequestsStatusSchema.parse(A_STATUS)).toEqual(A_STATUS);
   });
 
-  it('reads a service with no VPN set up, and one too old to say about its indexers or solver', () => {
+  it('reads a service with no VPN set up, and one too old to say about its indexers, solver or songs', () => {
     const status = {
       version: '0.4.0',
       vpn: {
@@ -87,13 +88,16 @@ describe('Requests', () => {
   });
 
   it('reads whether requesting is on at all', () => {
-    expect(RequestsAvailabilitySchema.parse({ isEnabled: true, kinds: ['film'] })).toEqual({
+    expect(
+      RequestsAvailabilitySchema.parse({ isEnabled: true, kinds: ['film'], songs: true }),
+    ).toEqual({
       isEnabled: true,
       kinds: ['film'],
+      songs: true,
     });
   });
 
-  it('takes every kind from a server that names none, as older servers do not', () => {
+  it('takes every kind but a song from a server that names none, as older servers do not', () => {
     expect(RequestsAvailabilitySchema.parse({ isEnabled: false })).toEqual({
       isEnabled: false,
       kinds: ['film', 'series', 'artist', 'album', 'book', 'bookSeries'],

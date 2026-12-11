@@ -122,6 +122,7 @@ const standTitles = async (
         return isNamed
           ? albumsNamed.get(albumKey(title.title, title.subtitle))
           : albums.get(title.id);
+      case 'song':
       case 'bookSeries':
         return undefined;
     }

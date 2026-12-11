@@ -70,6 +70,7 @@ const showMediaRequest = (
         keepsOneNarrator: record.keepsOneNarrator ?? false,
       }
     : {}),
+  ...(record.song === undefined || record.song === null ? {} : { song: record.song }),
   isAskingNarration: isAskingNarration(record),
   bookFormats: record.bookFormats ?? null,
   versions: record.versions ?? null,
@@ -85,7 +86,7 @@ const showMediaRequest = (
       }),
   indexerIds: record.indexerIds ?? null,
   releaseDate:
-    record.kind === 'film' || record.kind === 'album'
+    record.kind === 'film' || record.kind === 'album' || record.kind === 'song'
       ? (items.find((item) => item.season === null)?.airDate ?? null)
       : null,
   releaseDates: record.releaseDates,

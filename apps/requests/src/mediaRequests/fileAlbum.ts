@@ -1,5 +1,5 @@
 /* oxlint-disable valence/no-hard-coded-strings -- file and folder names on disk, which media servers read in English */
-import { readdir, unlink } from 'node:fs/promises';
+import { access, readdir, unlink } from 'node:fs/promises';
 import { basename, dirname, extname, join } from 'node:path';
 import { AUDIO_FILE_EXTENSIONS } from '@ValenceContracts/constants/AUDIO_FILE_EXTENSIONS';
 import { albumFolderOf } from '@ValenceRequests/mediaRequests/albumFolderOf';
@@ -102,6 +102,107 @@ const trackNameOf = (track: Track, isOnDiscs: boolean, place: number): string =>
 };
 
 /**
+ * How surely a track is the one song asked for: by the title its tags give, then by the title its
+ * file is named with, then — where its tags say it is on the album — by its place there.
+ *
+ * @param track - The track.
+ * @param song - The song's title, its album and its place on it.
+ * @returns How surely, highest first; nought where it is not the song.
+ */
+const likenessToSong = (
+  track: Track,
+  song: { title: string; album: string | null; place: number | null },
+): number => {
+  const stem = basename(track.file.name, extname(track.file.name)).replace(LEADING_NUMBER, '');
+  const isOnAlbum =
+    track.tags.album !== null && song.album !== null && isSameTitle(track.tags.album, song.album);
+
+  if (track.tags.title !== null && isSameTitle(track.tags.title, song.title)) {
+    return isOnAlbum ? 4 : 3;
+  }
+
+  if (isSameTitle(stem, song.title)) {
+    return 2;
+  }
+
+  return isOnAlbum && song.place !== null && track.tags.track === song.place ? 1 : 0;
+};
+
+/**
+ * Files the one song a download was fetched for, whether it holds that song alone or the whole of
+ * its album: the track that is the song, by its tags, its name or its place, and no other, into its
+ * album's folder under its artist, named as the album's own tracks are — so it sits with the rest of
+ * the album if more of it comes later. A cover goes with it where the folder has none yet. Nothing
+ * else in the folder is touched, and the song is kept as its own file, so removing it removes it
+ * alone. Where the download holds one track and nothing says otherwise, that track is the song.
+ *
+ * @param request - The song asked for, who by, and the album it is on.
+ * @param item - The song.
+ * @param files - The download's files.
+ * @param tracks - Its tracks, with their tags.
+ * @param isKeepingSource - Whether the download must keep its files.
+ * @returns The file the song was filed as, or nothing where the download does not hold it.
+ */
+const fileSong = async (
+  request: Pick<MediaRequestRecord, 'libraryPath' | 'title' | 'artistName'> &
+    Partial<Pick<MediaRequestRecord, 'song'>>,
+  item: Fileable,
+  files: readonly DownloadedFile[],
+  tracks: readonly Track[],
+  isKeepingSource: boolean,
+): Promise<string | null> => {
+  const song = {
+    title: item.title,
+    album: request.song?.album ?? null,
+    place: request.song?.place ?? null,
+  };
+  const [best] = tracks
+    .map((track) => ({ track, likeness: likenessToSong(track, song) }))
+    .filter((one) => one.likeness > 0 || tracks.length === 1)
+    .toSorted((left, right) => right.likeness - left.likeness);
+
+  if (best === undefined) {
+    return null;
+  }
+
+  const { track } = best;
+  const folder = albumFolderOf(request.libraryPath, {
+    artist: track.tags.artist ?? request.artistName ?? request.title,
+    title: track.tags.album ?? song.album ?? item.title,
+    year: track.tags.year ?? (item.airDate === null ? null : Number(item.airDate.slice(0, 4))),
+  });
+  const destination = join(
+    folder,
+    trackNameOf(
+      { ...track, tags: { ...track.tags, track: track.tags.track ?? song.place } },
+      (track.tags.disc ?? 1) > 1,
+      song.place ?? 1,
+    ),
+  );
+
+  await placeFile(track.file.path, destination, isKeepingSource);
+
+  const cover = files.find(
+    (file) =>
+      COVER.test(file.name) && `${dirname(track.file.path)}/`.startsWith(`${dirname(file.path)}/`),
+  );
+  const hasCover = await Promise.all(
+    ['jpg', 'jpeg', 'png'].map((extension) =>
+      access(join(folder, `cover.${extension}`)).then(
+        () => true,
+        () => false,
+      ),
+    ),
+  );
+
+  if (cover !== undefined && !hasCover.includes(true)) {
+    await placeFile(cover.path, join(folder, `cover.${extensionOf(cover.name)}`), isKeepingSource);
+  }
+
+  return destination;
+};
+
+/**
  * Files the albums a finished download holds into a music library by what their tracks' tags say,
  * not by what the download's folder is called: each album into its artist's folder, named with its
  * year, and each track by its disc, place and title. A cover picture goes with them, from beside
@@ -110,7 +211,8 @@ const trackNameOf = (track: Track, isOnDiscs: boolean, place: number): string =>
  *
  * A collaboration of the artist asked for is filed under that artist, its tracks keeping the
  * credit that names the others. A lossless copy of an album the library held lossy is filed beside
- * it, in a folder of its own, since the library's own files are never touched.
+ * it, in a folder of its own, since the library's own files are never touched. A song asked for on
+ * its own is filed alone, as `fileSong` says.
  *
  * @param request - The artist or album asked for.
  * @param items - The albums the download was fetched for.
@@ -121,7 +223,8 @@ const trackNameOf = (track: Track, isOnDiscs: boolean, place: number): string =>
  *   not be found in it.
  */
 const fileAlbum = async (
-  request: Pick<MediaRequestRecord, 'kind' | 'libraryPath' | 'title' | 'artistName'>,
+  request: Pick<MediaRequestRecord, 'kind' | 'libraryPath' | 'title' | 'artistName'> &
+    Partial<Pick<MediaRequestRecord, 'song'>>,
   items: readonly Fileable[],
   contentPath: string,
   isKeepingSource: boolean,
@@ -137,6 +240,21 @@ const fileAlbum = async (
   const trackCounts = new Map<string, number>();
   const missing: string[] = [];
   const asked = request.artistName ?? request.title;
+
+  if (request.kind === 'song') {
+    for (const item of items) {
+      const path = await fileSong(request, item, files, tracks, isKeepingSource);
+
+      if (path === null) {
+        missing.push(item.id);
+      } else {
+        filed.set(item.id, path);
+        trackCounts.set(item.id, 1);
+      }
+    }
+
+    return { filed, missing, trackCounts };
+  }
 
   for (const item of items) {
     const own = tracksOf(item, tracks, items.length === 1).toSorted(

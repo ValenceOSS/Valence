@@ -15,8 +15,8 @@ const MOST_PAGES = 10;
 
 /**
  * The tracks of every official release an artist or a release group has, kept as the longest
- * edition of each release group: how many tracks it has, which recordings they are, and what each
- * track is called and how long it runs. Read a
+ * edition of each release group: how many tracks it has, which recordings they are, what each
+ * track is called, how long it runs, which recording it is and where it is on its disc. Read a
  * page at a time, since MusicBrainz answers once a second.
  *
  * @param web - The way out to the web, paced as MusicBrainz asks.
@@ -59,9 +59,11 @@ const readTracklists = async (
             ),
           ),
           tracks: release.media.flatMap((medium) =>
-            medium.tracks.map((track) => ({
+            medium.tracks.map((track, at) => ({
               title: track.title,
               seconds: track.length === null ? null : Math.round(track.length / 1000),
+              recordingId: track.recording?.id ?? null,
+              place: at + 1,
             })),
           ),
         });

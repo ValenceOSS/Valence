@@ -21,6 +21,7 @@ const A_STATUS = {
   },
   indexers: { total: 0, enabled: 0, failing: [] },
   solver: SOLVER_NOT_USED,
+  fetchesSongs: false,
 };
 
 /**

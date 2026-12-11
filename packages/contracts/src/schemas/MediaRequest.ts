@@ -14,13 +14,24 @@ import {
   AnimeQuestionSchema,
   CourOrderSchema,
 } from './Anime';
+import { PlaylistMissingSongSchema } from './Playlist';
 import { say } from '@ValenceI18n/say';
 
-const MEDIA_REQUEST_KINDS = ['film', 'series', 'artist', 'album', 'book', 'bookSeries'] as const;
+const MEDIA_REQUEST_KINDS = [
+  'film',
+  'series',
+  'artist',
+  'album',
+  'song',
+  'book',
+  'bookSeries',
+] as const;
 
 const MediaRequestKindSchema = z.enum(MEDIA_REQUEST_KINDS);
 
-const MUSIC_REQUEST_KINDS = ['artist', 'album'] as const;
+const MUSIC_REQUEST_KINDS = ['artist', 'album', 'song'] as const;
+
+const MUSIC_CATALOGUE_KINDS = ['artist', 'album'] as const;
 
 const BOOK_REQUEST_KINDS = ['book'] as const;
 
@@ -94,6 +105,15 @@ const CatalogueEpisodeSchema = z.object({
 const AlbumTrackSchema = z.object({
   title: z.string(),
   seconds: z.number().int().nonnegative().nullable(),
+  recordingId: z.string().max(100).nullish(),
+  place: z.number().int().positive().nullish(),
+});
+
+const SongFactsSchema = z.object({
+  recordingId: MusicBrainzIdSchema,
+  albumMusicBrainzId: MusicBrainzIdSchema,
+  album: z.string(),
+  place: z.number().int().positive().nullable(),
 });
 
 const CatalogueAlbumSchema = z.object({
@@ -147,6 +167,7 @@ const RequestCatalogueSchema = z.object({
   isAnime: z.boolean().optional(),
   anime: AnimeFactsSchema.nullish(),
   books: z.array(SeriesBookSchema).max(200).optional(),
+  song: SongFactsSchema.nullish(),
   tvdbId: z.number().int().positive().nullish(),
   imdbId: z
     .string()
@@ -205,7 +226,8 @@ const SeasonsSchema = z.array(z.number().int().nonnegative()).max(200).nullable(
 
 /**
  * Says where a request lacks the id its kind is found by: a TMDB id for a film or a series, a
- * MusicBrainz id for an artist or an album, an Open Library id for a book.
+ * MusicBrainz id for an artist, an album or a song — or, for a song, its name — and an Open
+ * Library id for a book.
  *
  * @param asked - The request.
  * @param context - Where to say so.
@@ -217,9 +239,14 @@ const needsItsId = (
     musicBrainzId?: string | null | undefined;
     openLibraryId?: number | null | undefined;
     seriesAsin?: string | null | undefined;
+    named?: object | null | undefined;
   },
   context: z.RefinementCtx,
 ): void => {
+  if (asked.kind === 'song' && asked.named !== undefined && asked.named !== null) {
+    return;
+  }
+
   if (asked.kind === 'bookSeries') {
     if (asked.seriesAsin === undefined || asked.seriesAsin === null) {
       context.addIssue({
@@ -256,6 +283,8 @@ const MediaRequestAskSchema = z
     musicBrainzId: MusicBrainzIdSchema.optional(),
     openLibraryId: OpenLibraryIdSchema.optional(),
     seriesAsin: AudibleAsinSchema.optional(),
+    albumMusicBrainzId: MusicBrainzIdSchema.optional(),
+    named: PlaylistMissingSongSchema.optional(),
     seasons: SeasonsSchema.default(null),
     followsNewSeasons: z.boolean().default(true),
     releaseTypes: ReleaseTypesSchema.optional(),
@@ -367,6 +396,7 @@ const MediaRequestSchema = z.object({
   bookFormats: BookFormatsSchema.nullish(),
   narrations: z.array(NarrationSchema).nullish(),
   books: z.array(SeriesBookSchema).nullish(),
+  song: SongFactsSchema.nullish(),
   companionsWanted: z.array(AudibleAsinSchema).nullish(),
   keepsOneNarrator: z.boolean().optional(),
   isAskingNarration: z.boolean().optional(),
@@ -494,6 +524,7 @@ const FollowedRequestSchema = z.object({
   seriesAsin: AudibleAsinSchema.nullish(),
   libraryId: z.string(),
   courOrder: CourOrderSchema.nullish(),
+  song: SongFactsSchema.nullish(),
 });
 
 const SEASON_STANDINGS = ['askable', 'requested', 'partly', 'library'] as const;
@@ -510,7 +541,7 @@ const CatalogueSeasonSchema = z.object({
 });
 
 const MusicCatalogueHitSchema = z.object({
-  kind: z.enum(MUSIC_REQUEST_KINDS),
+  kind: z.enum(MUSIC_CATALOGUE_KINDS),
   musicBrainzId: MusicBrainzIdSchema,
   title: z.string(),
   artist: z.string().nullable(),
@@ -539,6 +570,7 @@ const MissingSearchSchema = z.object({
 
 type MediaRequestKind = (typeof MEDIA_REQUEST_KINDS)[number];
 type MusicRequestKind = (typeof MUSIC_REQUEST_KINDS)[number];
+type MusicCatalogueKind = (typeof MUSIC_CATALOGUE_KINDS)[number];
 type BookRequestKind = (typeof BOOK_REQUEST_KINDS)[number];
 type VideoRequestKind = Exclude<
   MediaRequestKind,
@@ -547,6 +579,7 @@ type VideoRequestKind = Exclude<
 type ReleaseType = (typeof RELEASE_TYPES)[number];
 type BookFormat = (typeof BOOK_FORMATS)[number];
 type AlbumTrack = z.infer<typeof AlbumTrackSchema>;
+type SongFacts = z.infer<typeof SongFactsSchema>;
 type CatalogueAlbum = z.infer<typeof CatalogueAlbumSchema>;
 type MusicCatalogueHit = z.infer<typeof MusicCatalogueHitSchema>;
 type RequestItemState = (typeof REQUEST_ITEM_STATES)[number];
@@ -630,7 +663,9 @@ export type {
   MediaRequestState,
   MissingSearch,
   MusicCatalogueHit,
+  MusicCatalogueKind,
   MusicRequestKind,
+  SongFacts,
   ReleaseType,
   RequestCatalogue,
   ReleaseDates,
@@ -657,6 +692,7 @@ export {
   BOOK_REQUEST_KINDS,
   MEDIA_REQUEST_KINDS,
   MEDIA_REQUEST_STATES,
+  MUSIC_CATALOGUE_KINDS,
   MUSIC_REQUEST_KINDS,
   RELEASE_TYPES,
   REQUEST_APPROVALS,
@@ -714,6 +750,7 @@ export {
   RequestLogEntrySchema,
   SearchScopeSchema,
   AlbumTrackSchema,
+  SongFactsSchema,
   ProfileAskDecisionSchema,
   ProfileAskSchema,
   RequesterSchema,

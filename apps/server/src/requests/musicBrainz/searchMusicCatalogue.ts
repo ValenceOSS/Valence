@@ -4,7 +4,7 @@ import { escapedForMusicBrainz } from '@ValenceServer/requests/musicBrainz/escap
 import { MusicBrainzReleaseGroupSchema } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema';
 import { artistPictureUrl } from '@ValenceServer/requests/musicBrainz/artistPictureUrl';
 import { yearOfDate } from '@ValenceServer/requests/musicBrainz/yearOfDate';
-import type { MusicCatalogueHit, MusicRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import type { MusicCatalogueHit, MusicCatalogueKind } from '@ValenceContracts/schemas/MediaRequest';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 
 const MOST_HITS = 15;
@@ -44,7 +44,7 @@ const ReleaseGroupsSchema = z.object({
 const searchMusicCatalogue = async (
   web: MusicWeb,
   query: string,
-  kind: MusicRequestKind,
+  kind: MusicCatalogueKind,
 ): Promise<MusicCatalogueHit[]> => {
   const words = query.trim();
 

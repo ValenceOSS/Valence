@@ -1,3 +1,5 @@
+import { MusicSourcesSchema } from '@ValenceContracts/schemas/MusicSources';
+import type { MusicSources } from '@ValenceContracts/schemas/MusicSources';
 import { ServiceConsoleSchema } from '@ValenceContracts/schemas/ServiceConsole';
 import { FiledOriginsSchema } from '@ValenceContracts/schemas/MediaOrigin';
 import type { FiledOrigins } from '@ValenceContracts/schemas/MediaOrigin';
@@ -423,6 +425,15 @@ const createRequestsClient = ({
       call('/api/give-up-rules', (body) => GiveUpRulesSchema.parse(body), {
         method: 'PUT',
         body: rules,
+      }),
+
+    readMusicSources: (): Promise<RequestsAnswer<MusicSources>> =>
+      call('/api/music-sources', (body) => MusicSourcesSchema.parse(body)),
+
+    changeMusicSources: (sources: MusicSources): Promise<RequestsAnswer<MusicSources>> =>
+      call('/api/music-sources', (body) => MusicSourcesSchema.parse(body), {
+        method: 'PUT',
+        body: sources,
       }),
 
     listClients: (): Promise<RequestsAnswer<DownloadClient[]>> =>

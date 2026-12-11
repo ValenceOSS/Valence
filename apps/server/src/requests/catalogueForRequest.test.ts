@@ -45,6 +45,17 @@ describe('catalogueForRequest', () => {
     expect(asked.describeMusicForRequest).toHaveBeenCalledWith('wall', 'album');
   });
 
+  it('asks MusicBrainz of a song, by whatever it was asked with, and nothing where it cannot', async () => {
+    const asked = { ...sources(), describeSongForRequest: vi.fn(() => Promise.resolve(null)) };
+    const song = { title: 'Jóga', artist: 'Björk', album: null, releaseId: null };
+
+    await catalogueForRequest(asked, { kind: 'song', named: song });
+
+    expect(asked.describeSongForRequest).toHaveBeenCalledWith({ kind: 'song', named: song });
+    expect(asked.describeMusicForRequest).not.toHaveBeenCalled();
+    expect(await catalogueForRequest(sources(), { kind: 'song', named: song })).toBeNull();
+  });
+
   it('works out anime cours the way the request asks', async () => {
     const asked = sources();
 

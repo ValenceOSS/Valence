@@ -273,6 +273,34 @@ describe('createDownloadQueue', () => {
       expect(await events.pending()).toMatchObject([{ kind: 'failed', problem }]);
     });
 
+    it('leaves out the tracks of an album the judge says are not wanted, as for one song', async () => {
+      const judgeFiles = vi.fn(() =>
+        Promise.resolve<FilesJudged>({
+          refusal: null,
+          skipping: ['The Wall/01 - In the Flesh.flac'],
+        }),
+      );
+      const adapter = aSortingAdapter([
+        { index: 0, name: 'The Wall/01 - In the Flesh.flac' },
+        { index: 1, name: 'The Wall/06 - Comfortably Numb.flac' },
+        { index: 2, name: 'The Wall/cover.jpg' },
+      ]);
+      const { queue } = aQueue({
+        sent: [aSentDownload({ libraryKind: 'music' })],
+        adapter,
+        judgeFiles,
+      });
+
+      await queue.check();
+
+      expect(judgeFiles).toHaveBeenCalledWith(
+        expect.objectContaining({ id: aSentDownload().id }),
+        [],
+        ['The Wall/01 - In the Flesh.flac', 'The Wall/06 - Comfortably Numb.flac'],
+      );
+      expect(adapter.skip).toHaveBeenCalledWith(HASH, [0]);
+    });
+
     it('throws out a torrent whose videos are not what was asked for, saying why', async () => {
       const judgeFiles = vi.fn(() =>
         Promise.resolve<FilesJudged>({
@@ -291,9 +319,11 @@ describe('createDownloadQueue', () => {
 
       await queue.check();
 
-      expect(judgeFiles).toHaveBeenCalledWith(expect.objectContaining({ id: aSentDownload().id }), [
-        'Dune/Dune.1080p.mkv',
-      ]);
+      expect(judgeFiles).toHaveBeenCalledWith(
+        expect.objectContaining({ id: aSentDownload().id }),
+        ['Dune/Dune.1080p.mkv'],
+        [],
+      );
       expect(adapter.remove).toHaveBeenCalledWith(HASH, true);
       expect(await downloads.find(aSentDownload().id)).toMatchObject({
         state: 'failed',

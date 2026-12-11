@@ -11158,6 +11158,11 @@
     "context": "Error when somebody tries to join a request for a kind of title (such as music) their role doesn't let them request."
   },
   {
+    "handler": "error.requests.thoseAreNotOrdersForMusic",
+    "text": "Those aren’t valid orders for searching for music.",
+    "context": "An error the server answers with (HTTP 400) in the requests service when the order the kinds of music source are searched in is changed to something that doesn’t name each kind once (from `createMusicSourceRoutes`)."
+  },
+  {
     "handler": "error.role.aRoleGrantingAdministratorCannotBe",
     "text": "Administratzaile-baimena ematen duen rola ezin da ezabatu. Aldatu baimenak, edo lehenik eraman bere kideak beste rol batera.",
     "context": "An error the server answers with (HTTP 400) in the app on the server (from `serveRole`)."
@@ -11236,6 +11241,11 @@
     "handler": "error.server.thatQualityIsNotAvailableTo",
     "text": "Kalitate hori ez dago zuretzat erabilgarri.",
     "context": "An error the server answers with (HTTP 403) in the app on the server (from `createAppContext`)."
+  },
+  {
+    "handler": "error.server.thatSongCannotBeFoundOnItsOwn",
+    "text": "MusicBrainz can’t find that song on an album, so it can’t be asked for on its own. Ask for its album instead.",
+    "context": "An error the server answers with (HTTP 400) when somebody asks for one song and MusicBrainz cannot find it on any album, in the app on the server (from `createAppContext`). The app offers the album instead."
   },
   {
     "handler": "error.server.thatWouldMoveItOntoAnother",
@@ -14071,6 +14081,11 @@
     "handler": "requests.mediaRequests.searchWhat.season",
     "text": "{season}. denboraldia",
     "context": "What a search was for, in the middle of a sentence: one season of a series. Fills {what} in Searched for {what}. {season} is the season's number."
+  },
+  {
+    "handler": "requests.mediaRequests.searchWhat.song",
+    "text": "the song “{song}”",
+    "context": "What a search was for: one song on its own, by name, in quotation marks. Fills {what} in Searched for {what}. {song} is the song's name."
   },
   {
     "handler": "requests.opds.opdsCatalogue.theBookCouldNotBeSized",
@@ -44681,6 +44696,11 @@
     "handler": "server.webhooks.notice.requestedSeries",
     "text": "{asker} serie hau eskatu du",
     "context": "In a notification about a request. {asker} is who asked."
+  },
+  {
+    "handler": "server.webhooks.notice.requestedSong",
+    "text": "{asker} requested this song",
+    "context": "In a notification about a request for one song on its own. {asker} is who asked."
   },
   {
     "handler": "server.webhooks.notice.requestsBack",
