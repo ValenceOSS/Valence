@@ -1729,6 +1729,42 @@ const playlist = mysqlTable(
   ],
 );
 
+const playlistFolder = mysqlTable(
+  'playlist_folder',
+  {
+    id: identifier('id').primaryKey(),
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    parentId: identifier('parentId').references((): AnyMySqlColumn => playlistFolder.id, {
+      onDelete: 'cascade',
+    }),
+    name: mediumtext('name').notNull(),
+    createdAt: momentNow('createdAt').notNull(),
+    updatedAt: momentNow('updatedAt').notNull(),
+  },
+  (table) => [index('playlist_folder_owner_idx').on(table.profileId)],
+);
+
+const playlistFiling = mysqlTable(
+  'playlist_filing',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    playlistId: identifier('playlistId')
+      .notNull()
+      .references(() => playlist.id, { onDelete: 'cascade' }),
+    folderId: identifier('folderId')
+      .notNull()
+      .references(() => playlistFolder.id, { onDelete: 'cascade' }),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.playlistId] }),
+    index('playlist_filing_folder_idx').on(table.folderId),
+  ],
+);
+
 const playlistEntry = mysqlTable(
   'playlist_entry',
   {
@@ -2782,6 +2818,8 @@ export {
   radioIcon,
   musicPlay,
   musicPlayedFrom,
+  playlistFiling,
+  playlistFolder,
   playlist,
   playlistEntry,
   collection,

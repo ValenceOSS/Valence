@@ -10605,6 +10605,11 @@
     "context": "Refusal when the media list's spreadsheet export is asked for with a query the server can't read."
   },
   {
+    "handler": "error.music.aFolderCannotGoInsideItself",
+    "text": "A folder can’t go inside itself or a folder within it.",
+    "context": "An error the server answers with (HTTP 409) when moving a playlist folder would put it inside itself (from `registerPlaylistFolderRoutes`)."
+  },
+  {
     "handler": "error.music.aSmartPlaylistFillsItself",
     "text": "스마트 재생 목록은 규칙에 따라 스스로 채워지므로 항목을 추가, 이동, 제거할 수 없어요.",
     "context": "An error the server answers with (HTTP 409) when somebody tries to add to, reorder or take something out of a smart playlist (from `registerMusicRoutes`)."
@@ -10668,6 +10673,11 @@
     "handler": "error.music.noSuchPlaylist",
     "text": "해당 재생 목록이 없어요.",
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
+  },
+  {
+    "handler": "error.music.noSuchPlaylistFolder",
+    "text": "There’s no such folder.",
+    "context": "An error the server answers with (HTTP 404) when a playlist folder asked about is not one of this profile’s (from `registerPlaylistFolderRoutes`)."
   },
   {
     "handler": "error.music.onlyASmartPlaylistHasRules",

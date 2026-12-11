@@ -1738,6 +1738,42 @@ const playlist = pgTable(
   ],
 );
 
+const playlistFolder = pgTable(
+  'playlist_folder',
+  {
+    id: text('id').primaryKey(),
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    parentId: text('parentId').references((): AnyPgColumn => playlistFolder.id, {
+      onDelete: 'cascade',
+    }),
+    name: text('name').notNull(),
+    createdAt: timestamp('createdAt').notNull().defaultNow(),
+    updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  },
+  (table) => [index('playlist_folder_owner_idx').on(table.profileId)],
+);
+
+const playlistFiling = pgTable(
+  'playlist_filing',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    playlistId: text('playlistId')
+      .notNull()
+      .references(() => playlist.id, { onDelete: 'cascade' }),
+    folderId: text('folderId')
+      .notNull()
+      .references(() => playlistFolder.id, { onDelete: 'cascade' }),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.playlistId] }),
+    index('playlist_filing_folder_idx').on(table.folderId),
+  ],
+);
+
 const playlistEntry = pgTable(
   'playlist_entry',
   {
@@ -2782,6 +2818,8 @@ export {
   radioIcon,
   musicPlay,
   musicPlayedFrom,
+  playlistFiling,
+  playlistFolder,
   playlist,
   playlistEntry,
   collection,

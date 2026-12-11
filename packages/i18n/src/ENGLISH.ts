@@ -2494,6 +2494,8 @@ const ENGLISH = {
     'That can’t be saved. The field isn’t one this title has, or the value isn’t one it accepts.',
   'error.metadata.thoseTitlesCouldNotBeListed':
     'Those titles couldn’t be listed: the library, order or filters asked for aren’t ones Valence knows.',
+  'error.music.aFolderCannotGoInsideItself':
+    'A folder can’t go inside itself or a folder within it.',
   'error.music.aSmartPlaylistFillsItself':
     'A smart playlist fills itself from its rules, so nothing can be added to it, moved or taken out.',
   'error.music.chooseAProfileFirst': 'Choose a profile first.',
@@ -2509,6 +2511,7 @@ const ENGLISH = {
   'error.music.noSuchEntryOrTrack':
     'That entry isn’t in one of your playlists, or that track isn’t in the library.',
   'error.music.noSuchPlaylist': 'No such playlist.',
+  'error.music.noSuchPlaylistFolder': 'There’s no such folder.',
   'error.music.onlyASmartPlaylistHasRules': 'Only a smart playlist has rules.',
   'error.music.thatEntryCouldNotBeMoved': 'Couldn’t move that track.',
   'error.music.thatEntryIsNotInA': 'That track isn’t in one of your playlists.',

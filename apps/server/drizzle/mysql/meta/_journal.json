@@ -680,6 +680,13 @@
       "when": 1796955264726,
       "tag": "0096_music_played_from",
       "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "5",
+      "when": 1796957249472,
+      "tag": "0097_playlist_folders",
+      "breakpoints": true
     }
   ]
 }

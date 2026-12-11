@@ -10609,6 +10609,11 @@
     "context": "Refusal when the media list's spreadsheet export is asked for with a query the server can't read."
   },
   {
+    "handler": "error.music.aFolderCannotGoInsideItself",
+    "text": "A folder can’t go inside itself or a folder within it.",
+    "context": "An error the server answers with (HTTP 409) when moving a playlist folder would put it inside itself (from `registerPlaylistFolderRoutes`)."
+  },
+  {
     "handler": "error.music.aSmartPlaylistFillsItself",
     "text": "Akıllı bir çalma listesi kendini kurallarından doldurur; bu yüzden ona bir şey eklenemez, taşınamaz veya çıkarılamaz.",
     "context": "An error the server answers with (HTTP 409) when somebody tries to add to, reorder or take something out of a smart playlist (from `registerMusicRoutes`)."
@@ -10672,6 +10677,11 @@
     "handler": "error.music.noSuchPlaylist",
     "text": "Böyle bir çalma listesi yok.",
     "context": "An error the server answers with (HTTP 404) in the music on the server (from `registerMusicRoutes`)."
+  },
+  {
+    "handler": "error.music.noSuchPlaylistFolder",
+    "text": "There’s no such folder.",
+    "context": "An error the server answers with (HTTP 404) when a playlist folder asked about is not one of this profile’s (from `registerPlaylistFolderRoutes`)."
   },
   {
     "handler": "error.music.onlyASmartPlaylistHasRules",

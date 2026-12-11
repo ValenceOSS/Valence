@@ -9,6 +9,7 @@ import { isDeezerPreview } from '@ValenceServer/music/web/deezer/isDeezerPreview
 import { createPublicOnlyFetch } from '@ValenceServer/live/createPublicOnlyFetch';
 import { prefersAnAnswerNow } from '@ValenceServer/music/prefersAnAnswerNow';
 import { registerPlaylistImportRoutes } from '@ValenceServer/music/registerPlaylistImportRoutes';
+import { registerPlaylistFolderRoutes } from '@ValenceServer/music/registerPlaylistFolderRoutes';
 import { frameFromQuery } from '@ValenceServer/pictures/frameFromQuery';
 import { tooBigToRead } from '@ValenceServer/api/tooBigToRead';
 import { bodyOf } from '@ValenceI18n/bodyOf';
@@ -1210,6 +1211,15 @@ const registerMusicRoutes = (
 
   if (music.imports !== undefined) {
     registerPlaylistImportRoutes(app, { viewerOf, imports: music.imports });
+  }
+
+  if (music.folders !== undefined) {
+    registerPlaylistFolderRoutes(app, {
+      viewerOf,
+      folders: music.folders,
+      canSee: async (viewer, playlistId) =>
+        (await music.playlists.read(viewer, playlistId)) !== null,
+    });
   }
 
   app.openapi(createPlaylistRoute, async (context) => {

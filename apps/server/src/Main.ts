@@ -437,6 +437,7 @@ import type { Context } from 'hono';
 import { createForwardingWarning } from '@ValenceServer/web/createForwardingWarning';
 import { createDatabaseMusicPlays } from '@ValenceServer/music/mixes/createDatabaseMusicPlays';
 import { createDatabaseMusicPlayedFrom } from '@ValenceServer/music/recent/createDatabaseMusicPlayedFrom';
+import { createDatabasePlaylistFolders } from '@ValenceServer/playlists/folders/createDatabasePlaylistFolders';
 import { createMixes } from '@ValenceServer/music/mixes/createMixes';
 import { clientAddressOf } from '@ValenceServer/web/clientAddressOf';
 import { trustedProxyCheck } from '@ValenceServer/web/trustedProxyCheck';
@@ -2261,6 +2262,7 @@ const readTopSongs = async (viewer: Viewer, artist: string): Promise<ArtistTopSo
 
 const musicServices: MusicServices = {
   playedFrom: musicPlayedFrom,
+  folders: createDatabasePlaylistFolders(db),
   library: musicLibrary,
   mixes: createMixes({
     music: musicLibrary,
