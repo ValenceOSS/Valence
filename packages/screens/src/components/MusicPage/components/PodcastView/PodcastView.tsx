@@ -1,10 +1,10 @@
-import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check as CheckIcon, Plus as PlusIcon } from '@keyline-icons/react';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceUI/Button';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { Icon } from '@ValenceUI/Icon';
+import { ReadMore } from '@ValenceUI/ReadMore';
 import { Spinner } from '@ValenceUI/Spinner';
 import { cn } from '@ValenceUI/cn';
 import { notify } from '@ValenceUI/notify';
@@ -21,13 +21,11 @@ import type { PodcastViewProps } from './PodcastView.types';
 import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 
-const ABOUT_FOLDS_AT = 240;
-
 /**
  * A podcast, laid out as an album is: a banner melted from its artwork with its name and who makes
  * it, one wide button that plays the newest episode not yet finished — resuming it where it was
  * left, or pausing and resuming whichever of its episodes is playing — and a square to follow it or
- * stop; then what the show is about, folded to a few lines where it runs long; then its episodes,
+ * stop; then what the show is about, cut to three lines where it runs past them; then its episodes,
  * newest first, each a row of its own.
  *
  * @param showKey - The show.
@@ -37,7 +35,6 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
   const cache = useQueryClient();
   const play = usePlayEpisode();
   const { state, player } = useMusicPlayer();
-  const [isAboutOpen, setIsAboutOpen] = useState(false);
 
   if (asked.isPending) {
     return <Spinner isPageCentered label={say('screens.podcasts.readingThePodcast')} />;
@@ -64,7 +61,6 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
   );
   const isThisShowPlaying = playing !== null && playing.showKey === show.key;
   const next = episodes.find((episode) => !episode.isFinished) ?? episodes[0];
-  const isAboutLong = about !== null && about.length > ABOUT_FOLDS_AT;
 
   return (
     <article className="flex flex-col">
@@ -146,27 +142,9 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
           aria-label={say('common.about')}
           className={cn('flex max-w-3xl flex-col items-start gap-1 pt-2 pb-6', MUSIC_LANES.page)}
         >
-          <p
-            className={cn(
-              'text-sm leading-relaxed text-text-muted',
-              isAboutLong && !isAboutOpen ? 'line-clamp-3' : '',
-            )}
-          >
+          <ReadMore lines={3} className="text-sm leading-relaxed text-text-muted">
             {about}
-          </p>
-          {isAboutLong ? (
-            <Button
-              variant="link"
-              size="none"
-              hasTooltip={false}
-              className="text-sm font-semibold text-text"
-              onClick={() => {
-                setIsAboutOpen((was) => !was);
-              }}
-            >
-              {isAboutOpen ? say('screens.announcementNotice.showLess') : say('common.showMore')}
-            </Button>
-          ) : null}
+          </ReadMore>
         </section>
       )}
 

@@ -82,7 +82,7 @@ describe('PodcastView', () => {
     expect(screen.getByText('50 min left')).toBeInTheDocument();
   });
 
-  it('says what the show is about, folding it where it runs long', async () => {
+  it('says what the show is about, offering more only where it does not fit', async () => {
     vi.stubGlobal(
       'fetch',
       answerMusicRequests({
@@ -92,9 +92,8 @@ describe('PodcastView', () => {
 
     renderInAnAddress(<PodcastView showKey="itunes:1" />);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Show more' }));
-
-    expect(screen.getByRole('button', { name: 'Show less' })).toBeInTheDocument();
+    expect(await screen.findByText(/^Talk\. Talk\./u)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Show more' })).not.toBeInTheDocument();
   });
 
   it('follows a show', async () => {
