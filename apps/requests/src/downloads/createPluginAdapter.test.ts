@@ -151,6 +151,14 @@ describe('a download client a plugin provides', () => {
     ).toBe('requests.downloads.pluginAdapter.clientSaysTheAccountHasReached');
   });
 
+  it('fails a test the client turns down, rather than reading it as passed', async () => {
+    const { adapter } = build(() => ({ refused: { reason: 'notSetUp', message: null } }));
+
+    expect(await problemOf(adapter.version())).toBe(
+      'requests.downloads.pluginAdapter.clientIsNotSetUpCheck',
+    );
+  });
+
   it('blames the release, not the client, when whoever shares it can’t be reached', async () => {
     const away = build(() => ({ refused: { reason: 'peerAway' } }));
     const limited = build(() => ({ refused: { reason: 'limitReached' } }));
