@@ -21,4 +21,14 @@ describe('isTheTrackNamed', () => {
     expect(asked.sql).toContain('lower("music_artist"."name") like lower($2)');
     expect(asked.params).toEqual(['100\\%\\_Pure', 'The Signal Box']);
   });
+
+  it('matches a straight or curly apostrophe alike', () => {
+    const asked = db
+      .select({ id: mediaItem.id })
+      .from(mediaItem)
+      .where(isTheTrackNamed('Don’t Look Back in Anger', "Guns N' Roses"))
+      .toSQL();
+
+    expect(asked.params).toEqual(['Don_t Look Back in Anger', 'Guns N_ Roses']);
+  });
 });
