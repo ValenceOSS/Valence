@@ -577,7 +577,7 @@ const MusicLibrary = () => {
               <section key={heading} aria-label={heading} className="relative pt-4">
                 <div
                   className={cn(
-                    'flex h-7 items-center justify-between rounded-md ps-3 pe-1',
+                    'mb-1.5 flex h-7 items-center justify-between rounded-md ps-3 pe-1',
                     takesPlaylists === true && dropOn === TOP ? 'bg-hover' : '',
                   )}
                   {...(takesPlaylists === true ? dropTargetFor(null) : {})}
