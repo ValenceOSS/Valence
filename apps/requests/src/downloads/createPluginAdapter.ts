@@ -311,6 +311,7 @@ const createPluginAdapter = ({
         ...base,
         state: status.state,
         phase: 'remote',
+        sharerQueue: status.state === 'queued' ? status.sharerQueue : null,
         problem:
           status.state === 'failed'
             ? saidOf(status.failure ?? { reason: 'failed', message: null }, client.name)

@@ -33,6 +33,7 @@ const theNow = async (
     ...download,
     clientName: 'qBittorrent',
     phase: null,
+    sharerQueue: null,
     canPause: true,
     downloadBytesPerSecond: 1_000_000,
     uploadBytesPerSecond: null,

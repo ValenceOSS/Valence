@@ -33330,6 +33330,11 @@
     "context": "The status of a finished download in the downloads panel (from `describeDownloadState`), lined up to be imported into the library behind another import that is copying its files. Kept apart from \"Download queued\", which is a download its client has not started."
   },
   {
+    "handler": "screens.downloadsPanel.describeDownloadState.itIsNumberPlaceInTheir",
+    "text": "The person sharing it is sending to others first. It’s number {place} in their queue.",
+    "context": "Why a Soulseek download is queued, shown beside its Download queued state in the downloads panel, where the person sharing it has said how far along their queue it is. {place} is its place, such as 3."
+  },
+  {
     "handler": "screens.downloadsPanel.describeDownloadState.learningWhatFilesItHolds",
     "text": "Se aduce lista de fișiere.",
     "context": "Shown in the downloads panel (from `describeDownloadState`)."
@@ -33363,6 +33368,11 @@
     "handler": "screens.downloadsPanel.describeDownloadState.onClient",
     "text": "Pe {client}",
     "context": "The line under Downloading, for a download a plugin's download client is still fetching on its own service, in the downloads panel of the admin area. {client} is the download client's name."
+  },
+  {
+    "handler": "screens.downloadsPanel.describeDownloadState.thePersonSharingItIsSending",
+    "text": "The person sharing it is sending to others first, so it waits its turn.",
+    "context": "Why a Soulseek download is queued, shown beside its Download queued state in the downloads panel: the one person sharing it is busy uploading to other people."
   },
   {
     "handler": "screens.downloadsPanel.describeDownloadState.waitingItsTurnToImport",

@@ -76,7 +76,7 @@ definePlugin({
 
 `add` is given the release as one of three kinds. A `magnet` has the link and the info hash where it holds one. A `torrent` has the file as base64 and its info hash. An `nzb` has the file as base64. A client whose `protocol` is `torrent` is only sent the first two, and a `usenet` one only the last.
 
-Each item `status` answers has the download's `id`, a `state` (`queued`, `downloading`, `stalled`, `done` or `failed`), a `progress` from 0 to 1, and where the service says them, `sizeBytes`, `doneBytes`, `bytesPerSecond`, `secondsLeft`, `seeds` and `peers`. A `failed` one can say why in `failure`. Leave out an id the service no longer knows.
+Each item `status` answers has the download's `id`, a `state` (`queued`, `downloading`, `stalled`, `done` or `failed`), a `progress` from 0 to 1, and where the service says them, `sizeBytes`, `doneBytes`, `bytesPerSecond`, `secondsLeft`, `seeds` and `peers`. A `failed` one can say why in `failure`. A `queued` one waiting on the person sharing it, as on Soulseek, gives `sharerQueue`, with its `place` in their queue where they said, and Valence tells the administrator why it waits. Leave out an id the service no longer knows.
 
 Once an item is `done`, Valence asks `files` for its links. A file's `name` is its path inside the download, such as `Extras/Trailer.mkv`, with no leading slash and no `..`. Valence fetches each one into the client's download folder on the server, picking up where it left off after an interruption, and asks for the links again once if they have expired. Only then is the download done in Valence's eyes, and it is filed the same way as one from any other client.
 

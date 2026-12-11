@@ -9,6 +9,7 @@ type ClientItem = {
   title: string;
   state: QueuedDownloadState;
   phase?: 'remote' | 'local' | null;
+  sharerQueue?: { place: number | null } | null;
   problem: Said | null;
   progress: number;
   sizeBytes: number | null;

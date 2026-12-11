@@ -189,6 +189,16 @@ describe('a download client a plugin provides', () => {
     ]);
   });
 
+  it('says a queued download waits on the person sharing it, and where in their queue', async () => {
+    const { adapter } = build(() => ({
+      items: [{ id: '7', state: 'queued', progress: 0, sharerQueue: { place: 3 } }],
+    }));
+
+    expect(await adapter.list()).toMatchObject([
+      { remoteId: '7', state: 'queued', sharerQueue: { place: 3 } },
+    ]);
+  });
+
   it('waits a round once the service is done, then copies it under its category', async () => {
     const { adapter, started, states } = build((method) =>
       method === 'status'

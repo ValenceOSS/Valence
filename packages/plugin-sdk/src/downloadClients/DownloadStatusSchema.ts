@@ -15,6 +15,10 @@ const DownloadStatusSchema = z.object({
   seeds: CountSchema,
   peers: CountSchema,
   failure: RemoteRefusalSchema.nullable().default(null),
+  sharerQueue: z
+    .object({ place: z.number().int().positive().nullable().default(null) })
+    .nullable()
+    .default(null),
 });
 
 type DownloadStatus = z.infer<typeof DownloadStatusSchema>;

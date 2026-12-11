@@ -646,6 +646,7 @@ describe('createRequestsClient with download clients', () => {
     indexerName: null,
     state: 'queued' as const,
     phase: null,
+    sharerQueue: null,
     canPause: true,
     problem: null,
     problemCode: null,

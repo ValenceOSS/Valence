@@ -166,6 +166,7 @@ const aWorker = ({
       ...record,
       clientName: 'qBittorrent',
       phase: null,
+      sharerQueue: null,
       canPause: true,
       downloadBytesPerSecond: null,
       uploadBytesPerSecond: null,

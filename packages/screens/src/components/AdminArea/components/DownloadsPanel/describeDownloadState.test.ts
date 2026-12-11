@@ -13,6 +13,7 @@ const A_DOWNLOAD: QueuedDownload = {
   indexerName: null,
   state: 'queued',
   phase: null,
+  sharerQueue: null,
   canPause: true,
   problem: null,
   problemCode: null,
@@ -43,6 +44,18 @@ describe('describeDownloadState', () => {
     ['done', 'Done', 'success'],
   ] as const)('says a %s download is %s', (state, label, tone) => {
     expect(describeDownloadState({ ...A_DOWNLOAD, state })).toEqual({ label, tone, detail: null });
+  });
+
+  it('says a queued Soulseek download waits on the person sharing it, and where in their queue', () => {
+    const queued: QueuedDownload = { ...A_DOWNLOAD, state: 'queued', problem: null };
+
+    expect(describeDownloadState({ ...queued, sharerQueue: { place: null } }).detail).toBe(
+      'The person sharing it is sending to others first, so it waits its turn.',
+    );
+    expect(describeDownloadState({ ...queued, sharerQueue: { place: 3 } }).detail).toBe(
+      'The person sharing it is sending to others first. It’s number 3 in their queue.',
+    );
+    expect(describeDownloadState(queued).detail).toBeNull();
   });
 
   it('says why a download stalled, or what stalling means for its kind', () => {

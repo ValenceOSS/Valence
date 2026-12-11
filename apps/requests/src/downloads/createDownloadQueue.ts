@@ -67,6 +67,7 @@ type SeedingIndexer = Pick<
 type Live = Pick<
   ClientItem,
   | 'phase'
+  | 'sharerQueue'
   | 'progress'
   | 'doneBytes'
   | 'downloadBytesPerSecond'
@@ -228,6 +229,7 @@ const createDownloadQueue = ({
       problemCode: record.problemCode,
       ...current,
       phase: current.phase ?? null,
+      sharerQueue: current.sharerQueue ?? null,
       sizeBytes: record.sizeBytes,
       sentAt: record.sentAt,
       finishedAt: record.finishedAt,
@@ -323,6 +325,7 @@ const createDownloadQueue = ({
 
     live.set(record.id, {
       phase: item.phase ?? null,
+      sharerQueue: item.sharerQueue ?? null,
       progress: item.progress,
       doneBytes: item.doneBytes,
       downloadBytesPerSecond: item.downloadBytesPerSecond,
