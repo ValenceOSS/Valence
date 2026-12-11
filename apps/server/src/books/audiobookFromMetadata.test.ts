@@ -7,9 +7,8 @@ const metadata = (
   format: Partial<IAudioMetadata['format']> = {},
 ): IAudioMetadata => ({
   common: {
-    track: { no: null, of: null },
-    disk: { no: null, of: null },
-    movementIndex: { no: null, of: null },
+    getArtist: () => undefined,
+    getArtists: () => undefined,
     ...common,
   },
   format: {
@@ -25,6 +24,7 @@ const metadata = (
     ...format,
   },
   native: {},
+  nativeTyped: {},
   quality: { warnings: [] },
 });
 
@@ -33,7 +33,7 @@ describe('audiobookFromMetadata', () => {
     const heard = audiobookFromMetadata(
       metadata({
         album: 'Dune',
-        albumartist: 'Frank Herbert',
+        albumArtist: 'Frank Herbert',
         title: 'Dune (Unabridged)',
         description: ['A desert planet.'],
       }),
@@ -56,8 +56,8 @@ describe('audiobookFromMetadata', () => {
       audiobookFromMetadata(
         metadata({
           album: 'A Book',
-          albumartist: 'An Author',
-          composer: ['A Reader', 'An Author'],
+          albumArtist: 'An Author',
+          composers: ['A Reader', 'An Author'],
         }),
       )?.about?.narrators,
     ).toEqual(['A Reader']);
@@ -101,7 +101,7 @@ describe('audiobookFromMetadata', () => {
   });
 
   it('says where a track comes among the book’s tracks', () => {
-    expect(audiobookFromMetadata(metadata({ track: { no: 7, of: 40 } }))?.track).toBe(7);
+    expect(audiobookFromMetadata(metadata({ trackNumber: 7, trackTotal: 40 }))?.track).toBe(7);
   });
 
   it('hands over the front cover it carries', async () => {

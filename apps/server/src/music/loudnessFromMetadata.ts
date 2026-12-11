@@ -65,7 +65,7 @@ const loudnessFromMetadata = (
 ): TrackLoudness | null => {
   const { common } = meta;
   const trackGainDb = believable(
-    common.replaygain_track_gain?.dB ?? r128GainDb(meta, 'R128_TRACK_GAIN'),
+    common.replayGainTrackGain?.dB ?? r128GainDb(meta, 'R128_TRACK_GAIN'),
   );
 
   if (trackGainDb === null) {
@@ -73,14 +73,14 @@ const loudnessFromMetadata = (
   }
 
   const albumGainDb = believable(
-    common.replaygain_album_gain?.dB ?? r128GainDb(meta, 'R128_ALBUM_GAIN'),
+    common.replayGainAlbumGain?.dB ?? r128GainDb(meta, 'R128_ALBUM_GAIN'),
   );
 
   return {
     trackGainDb,
-    trackPeak: believablePeak(common.replaygain_track_peak?.ratio),
+    trackPeak: believablePeak(common.replayGainTrackPeak?.ratio),
     albumGainDb,
-    albumPeak: albumGainDb === null ? null : believablePeak(common.replaygain_album_peak?.ratio),
+    albumPeak: albumGainDb === null ? null : believablePeak(common.replayGainAlbumPeak?.ratio),
   };
 };
 

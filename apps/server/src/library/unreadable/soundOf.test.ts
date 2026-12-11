@@ -11,10 +11,10 @@ import { soundOf } from './soundOf';
 const metaOf = (format: Partial<IAudioMetadata['format']>): IAudioMetadata => ({
   format: { trackInfo: [], tagTypes: [], ...format },
   native: {},
+  nativeTyped: {},
   common: {
-    track: { no: null, of: null },
-    disk: { no: null, of: null },
-    movementIndex: { no: null, of: null },
+    getArtist: () => undefined,
+    getArtists: () => undefined,
   },
   quality: { warnings: [] },
 });

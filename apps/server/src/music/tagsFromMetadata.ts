@@ -108,7 +108,7 @@ const tagsFromMetadata = (meta: IAudioMetadata, path: string): TrackTags => {
     common.artists ?? (common.artist === undefined ? [] : [common.artist]),
   );
   const albumArtists = splitArtists(
-    common.albumartists ?? (common.albumartist === undefined ? [] : [common.albumartist]),
+    common.albumArtists ?? (common.albumArtist === undefined ? [] : [common.albumArtist]),
   );
   const title = common.title?.trim() ?? '';
 
@@ -118,9 +118,9 @@ const tagsFromMetadata = (meta: IAudioMetadata, path: string): TrackTags => {
     albumArtists,
     album: common.album?.trim() === '' ? null : (common.album?.trim() ?? null),
     year: common.year ?? null,
-    genres: genresFrom(common.genre),
-    discNumber: common.disk.no,
-    trackNumber: common.track.no,
+    genres: genresFrom(common.genres),
+    discNumber: common.discNumber ?? null,
+    trackNumber: common.trackNumber ?? null,
     isCompilation: common.compilation === true,
     durationSeconds: format.duration ?? 0,
     codec: (format.codec ?? format.container ?? extname(path).slice(1)).toLowerCase(),
@@ -132,10 +132,10 @@ const tagsFromMetadata = (meta: IAudioMetadata, path: string): TrackTags => {
     bitrateKbps: format.bitrate === undefined ? null : Math.round(format.bitrate / 1000),
     lyrics: lyricsFrom(common.lyrics),
     picture: coverFrom(common.picture),
-    albumMusicbrainzId: common.musicbrainz_albumid ?? null,
-    releaseGroupMusicbrainzId: common.musicbrainz_releasegroupid ?? null,
-    albumArtistMusicbrainzIds: common.musicbrainz_albumartistid ?? [],
-    artistMusicbrainzIds: common.musicbrainz_artistid ?? [],
+    albumMusicbrainzId: common.mbReleaseId ?? null,
+    releaseGroupMusicbrainzId: common.mbReleaseGroupId ?? null,
+    albumArtistMusicbrainzIds: common.mbAlbumArtistId ?? [],
+    artistMusicbrainzIds: common.mbArtistId ?? [],
     loudness: loudnessFromMetadata(meta),
   };
 };

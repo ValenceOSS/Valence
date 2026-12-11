@@ -20,7 +20,7 @@ const readSoundTags = async (path: string): Promise<SoundTags | null> => {
     return {
       album: common.album ?? null,
       title: common.title ?? null,
-      author: common.albumartist ?? common.artist ?? null,
+      author: common.albumArtist ?? common.artist ?? null,
       year: common.year ?? null,
     };
   } catch {

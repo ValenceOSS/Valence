@@ -7,9 +7,10 @@ const metadata = (
   format: Partial<IAudioMetadata['format']> = {},
 ): IAudioMetadata => ({
   common: {
-    track: { no: 1, of: 10 },
-    disk: { no: null, of: null },
-    movementIndex: { no: null, of: null },
+    trackNumber: 1,
+    trackTotal: 10,
+    getArtist: () => undefined,
+    getArtists: () => undefined,
     ...common,
   },
   format: {
@@ -27,13 +28,14 @@ const metadata = (
     ...format,
   },
   native: {},
+  nativeTyped: {},
   quality: { warnings: [] },
 });
 
 describe('tagsFromMetadata', () => {
   it('reads how loud the tags say the track is', () => {
     const tags = tagsFromMetadata(
-      metadata({ replaygain_track_gain: { dB: -7.5, ratio: 0.42 } }),
+      metadata({ replayGainTrackGain: { dB: -7.5, ratio: 0.42 } }),
       '/music/Even In Arcadia/01. Look To Windward.flac',
     );
 
@@ -54,10 +56,10 @@ describe('tagsFromMetadata', () => {
       metadata({
         title: 'Look To Windward',
         artists: ['Sleep Token'],
-        albumartists: ['Sleep Token'],
+        albumArtists: ['Sleep Token'],
         album: 'Even In Arcadia',
         year: 2025,
-        genre: ['Pop, Rock'],
+        genres: ['Pop, Rock'],
       }),
       '/music/Even In Arcadia/01. Look To Windward.flac',
     );
@@ -151,9 +153,9 @@ describe('tagsFromMetadata', () => {
   it('carries the MusicBrainz ids a tagger wrote', () => {
     const tags = tagsFromMetadata(
       metadata({
-        musicbrainz_albumid: 'album-1',
-        musicbrainz_albumartistid: ['artist-1'],
-        musicbrainz_artistid: ['artist-1', 'guest-1'],
+        mbReleaseId: 'album-1',
+        mbAlbumArtistId: ['artist-1'],
+        mbArtistId: ['artist-1', 'guest-1'],
       }),
       '/a.flac',
     );

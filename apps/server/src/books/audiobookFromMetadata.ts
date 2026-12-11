@@ -61,8 +61,8 @@ const audiobookFromMetadata = (meta: IAudioMetadata): ListenBook | null => {
   }
 
   const { common } = meta;
-  const author = common.albumartist ?? common.artist ?? null;
-  const description = common.description?.[0] ?? common.comment?.[0]?.text ?? null;
+  const author = common.albumArtist ?? common.artist ?? null;
+  const description = common.description?.[0] ?? common.comments?.[0]?.text ?? null;
   const picture =
     common.picture?.find((each) => each.type?.toLowerCase().includes('front') === true) ??
     common.picture?.[0];
@@ -71,13 +71,13 @@ const audiobookFromMetadata = (meta: IAudioMetadata): ListenBook | null => {
     layout: 'audio',
     durationSeconds,
     marks: marksOf(meta.format.chapters ?? [], durationSeconds),
-    track: common.track.no,
+    track: common.trackNumber ?? null,
     about: {
       series: common.album === undefined ? null : audiobookTitleOf(common),
       title: common.title ?? null,
       authors: author === null ? [] : [author],
       description,
-      narrators: (common.composer ?? []).filter((name) => name !== author),
+      narrators: (common.composers ?? []).filter((name) => name !== author),
     },
     readCover: () =>
       Promise.resolve(
