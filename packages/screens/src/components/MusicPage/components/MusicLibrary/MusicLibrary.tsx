@@ -587,6 +587,8 @@ const MusicLibrary = () => {
 
       <NameDialog {...editing.dialog} />
 
+      <PlaylistDialog {...editing.playlistDialog} />
+
       <ImportPlaylistDialog
         isOpen={isImporting}
         onClose={() => {

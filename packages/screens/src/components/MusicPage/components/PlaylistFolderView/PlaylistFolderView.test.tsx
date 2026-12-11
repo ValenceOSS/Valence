@@ -74,6 +74,10 @@ describe('PlaylistFolderView', () => {
     expect(await screen.findByText(/^Nothing in this folder yet/u)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Playlists' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Moving' })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'New playlist' }));
+
+    expect(await screen.findByRole('dialog', { name: 'New playlist' })).toBeInTheDocument();
   });
 
   it('removes the folder, keeping what it held', async () => {

@@ -4,7 +4,9 @@ import {
   Folder as FolderFilledIcon,
   FolderMinus as FolderMinusFilledIcon,
   FolderPlus as FolderPlusFilledIcon,
+  ListFilter as ListFilterFilledIcon,
   Pen as PenFilledIcon,
+  Plus as PlusFilledIcon,
 } from '@keyline-icons/react/fill';
 import { Icon } from '@ValenceUI/Icon';
 import { notify } from '@ValenceUI/notify';
@@ -21,6 +23,9 @@ import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
 import type { PlaylistFolder } from '@ValenceContracts/schemas/PlaylistFolder';
 import type { PlaylistTreeFolder } from '@ValenceClient/music/PlaylistTree';
 import type { NameDialogProps } from '@ValenceScreens/components/NameDialog/NameDialog.types';
+import type { PlaylistDialogProps } from '@ValenceScreens/components/PlaylistDialog/PlaylistDialog.types';
+import { useServerHas } from '@ValenceClient/about/useServerHas';
+import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { say } from '@ValenceI18n/say';
 
 const LONGEST_NAME = 100;
@@ -44,8 +49,9 @@ const flattened = (
 
 /**
  * Making, renaming, removing and filing into a profile's playlist folders, the same wherever
- * playlists are shown: the menu of a folder, the part of a playlist's menu that moves it into one,
- * filing a playlist dropped on a folder, and the dialog that names a folder. Each change reads the
+ * playlists are shown: the menu of a folder, which also starts a new playlist — by hand, or smart
+ * where the server can — that lands in it, the part of a playlist's menu that moves it into one,
+ * filing a playlist dropped on a folder, and the dialogs that name a folder and make a playlist. Each change reads the
  * playlists again, so every list of them shows it at once.
  *
  * @returns The playlists in their folders, what can be done to them, and the naming dialog.
@@ -54,6 +60,11 @@ const usePlaylistFolderEditing = () => {
   const cache = useQueryClient();
   const { tree, isReading } = usePlaylistTree();
   const [naming, setNaming] = useState<Naming | null>(null);
+  const [makingIn, setMakingIn] = useState<{ folder: PlaylistFolder; isSmart: boolean } | null>(
+    null,
+  );
+  const { open } = useMusicNavigation();
+  const canMakeSmart = useServerHas('library.smartLists') === true;
   const every = flattened(tree.folders, null);
   const folderOf = (playlistId: string) =>
     every.find(({ folder }) =>
@@ -128,6 +139,22 @@ const usePlaylistFolderEditing = () => {
     onSave: save,
   };
 
+  const playlistDialog: PlaylistDialogProps = {
+    isOpen: makingIn !== null,
+    isSmart: makingIn?.isSmart === true,
+    onClose: () => {
+      setMakingIn(null);
+    },
+    onSaved: (playlistId) => {
+      const folder = makingIn?.folder ?? null;
+
+      void (folder === null ? Promise.resolve(true) : filePlaylist(playlistId, folder.id)).then(
+        () => reread(),
+      );
+      open({ kind: 'playlist', id: playlistId });
+    },
+  };
+
   const moveGroupFor = (playlistId: string): ActionMenuGroup => {
     const current = folderOf(playlistId);
 
@@ -174,6 +201,26 @@ const usePlaylistFolderEditing = () => {
     {
       items: [
         {
+          id: 'new-playlist',
+          label: say('common.newPlaylist'),
+          icon: <Icon of={PlusFilledIcon} size={16} />,
+          onChoose: () => {
+            setMakingIn({ folder, isSmart: false });
+          },
+        },
+        ...(canMakeSmart
+          ? [
+              {
+                id: 'new-smart-playlist',
+                label: say('common.newSmartPlaylist'),
+                icon: <Icon of={ListFilterFilledIcon} size={16} />,
+                onChoose: () => {
+                  setMakingIn({ folder, isSmart: true });
+                },
+              },
+            ]
+          : []),
+        {
           id: 'new-inside',
           label: say('common.newFolder'),
           icon: <Icon of={FolderPlusFilledIcon} size={16} />,
@@ -213,6 +260,10 @@ const usePlaylistFolderEditing = () => {
     tree,
     isReading,
     dialog,
+    playlistDialog,
+    startNewPlaylist: (folder: PlaylistFolder) => {
+      setMakingIn({ folder, isSmart: false });
+    },
     findFolder: (folderId: string) => findPlaylistFolder(tree.folders, folderId),
     startNewFolder: (parentId: string | null) => {
       setNaming({ kind: 'new', parentId, filing: null });

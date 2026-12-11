@@ -1,7 +1,9 @@
 import {
   ChevronRight as ChevronRightIcon,
   MoreHorizontal as MoreHorizontalIcon,
+  Plus as PlusIcon,
 } from '@keyline-icons/react';
+import { PlaylistDialog } from '@ValenceScreens/components/PlaylistDialog/PlaylistDialog';
 import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
@@ -19,7 +21,8 @@ import { say } from '@ValenceI18n/say';
 
 /**
  * One of somebody's folders of playlists, as a page: the way back up through the folders it sits
- * in, its name, and what can be done to it — a folder made inside it, renaming it, removing it,
+ * in, its name, and what can be done to it — a playlist or a folder made inside it, renaming it,
+ * removing it,
  * which leaves everything it held where it sat — then the folders and playlists inside it, each
  * of which can be moved elsewhere from its menu.
  *
@@ -68,17 +71,29 @@ const PlaylistFolderView = ({ folderId }: PlaylistFolderViewProps) => {
   }
 
   const menu = (
-    <ActionMenu
-      label={say('common.moreForName', { name: here.folder.name })}
-      trigger={<Icon of={MoreHorizontalIcon} size={20} />}
-      groups={editing.folderGroupsFor(here.folder, () => {
-        open(
-          here.folder.parentId === null
-            ? { kind: 'playlists' }
-            : { kind: 'folder', id: here.folder.parentId },
-        );
-      })}
-    />
+    <div className="flex items-center gap-2">
+      <Button
+        variant="secondary"
+        size="sm"
+        onClick={() => {
+          editing.startNewPlaylist(here.folder);
+        }}
+      >
+        <Icon of={PlusIcon} size={16} />
+        {say('common.newPlaylist')}
+      </Button>
+      <ActionMenu
+        label={say('common.moreForName', { name: here.folder.name })}
+        trigger={<Icon of={MoreHorizontalIcon} size={20} />}
+        groups={editing.folderGroupsFor(here.folder, () => {
+          open(
+            here.folder.parentId === null
+              ? { kind: 'playlists' }
+              : { kind: 'folder', id: here.folder.parentId },
+          );
+        })}
+      />
+    </div>
   );
   const isEmpty = here.folders.length === 0 && here.playlists.length === 0;
 
@@ -141,6 +156,8 @@ const PlaylistFolderView = ({ folderId }: PlaylistFolderViewProps) => {
       )}
 
       <NameDialog {...editing.dialog} />
+
+      <PlaylistDialog {...editing.playlistDialog} />
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import { act, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { renderHookInACache } from '@ValenceClient/testing/renderHookInACache';
+import { renderHookInAnAddress } from '@ValenceScreens/testing/renderHookInAnAddress';
 import { answerMusicRequests } from '@ValenceScreens/testing/answerMusicRequests';
 import { usePlaylistFolderEditing } from './usePlaylistFolderEditing';
 
@@ -54,7 +54,7 @@ describe('usePlaylistFolderEditing', () => {
   it('offers every folder to move a playlist into, marking where it is, and taking it out', async () => {
     answering();
 
-    const { result } = renderHookInACache(() => usePlaylistFolderEditing());
+    const { result } = renderHookInAnAddress(() => usePlaylistFolderEditing());
 
     await waitFor(() => {
       expect(result.current.isReading).toBe(false);
@@ -74,10 +74,37 @@ describe('usePlaylistFolderEditing', () => {
     });
   });
 
+  it('starts a new playlist from a folder’s menu, and files it there once it is made', async () => {
+    const answers = answering();
+
+    const { result } = renderHookInAnAddress(() => usePlaylistFolderEditing());
+
+    await waitFor(() => {
+      expect(result.current.isReading).toBe(false);
+    });
+
+    act(() => {
+      result.current.folderGroupsFor(MOVING)[0]?.items[0]?.onChoose();
+    });
+
+    expect(result.current.playlistDialog.isOpen).toBe(true);
+
+    act(() => {
+      result.current.playlistDialog.onSaved?.('00000000-0000-4000-8000-00000000d0d9');
+    });
+
+    await waitFor(() => {
+      expect(answers).toHaveBeenCalledWith(
+        '/api/playlists/00000000-0000-4000-8000-00000000d0d9/folder',
+        expect.objectContaining({ body: `{"folderId":"${MOVING.id}"}` }),
+      );
+    });
+  });
+
   it('makes a folder and files the playlist it was made for in it', async () => {
     const answers = answering();
 
-    const { result } = renderHookInACache(() => usePlaylistFolderEditing());
+    const { result } = renderHookInAnAddress(() => usePlaylistFolderEditing());
 
     await waitFor(() => {
       expect(result.current.isReading).toBe(false);
