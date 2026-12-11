@@ -9,6 +9,7 @@ import { createIndexerService } from '@ValenceRequests/indexers/createIndexerSer
 import type { IndexerRecord } from '@ValenceRequests/indexers/IndexerRecord';
 import { createProfileService } from '@ValenceRequests/profiles/createProfileService';
 import { createMemoryRecordStore } from '@ValenceRequests/stores/createMemoryRecordStore';
+import { QualityProfileDraftSchema } from '@ValenceContracts/schemas/QualityProfile';
 import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
 import { aFakeLan } from '@ValenceRequests/arrImport/testing/aFakeLan';
 import { LIBRARIES } from '@ValenceRequests/arrImport/testing/LIBRARIES';
@@ -135,6 +136,23 @@ describe('createArrImportService', () => {
       profileId: profiles.find((one) => one.name === 'HD-1080p')?.id,
     });
     expect(lan.asked.every((one) => one.method === 'GET')).toBe(true);
+  });
+
+  it('brings in music at the one music profile, however many profiles Lidarr has', async () => {
+    const { service, profileStore } = anImport();
+    const kept = await createProfileService({ store: profileStore }).add(
+      QualityProfileDraftSchema.parse({ name: 'Kept', kind: 'music' }),
+    );
+
+    const applied = await service.apply({
+      ...ORDER,
+      choices: { [MUSIC?.id ?? '']: 'takeOver' as const },
+    });
+
+    expect(
+      (await profileStore.list()).filter((one) => one.kind === 'music').map((one) => one.id),
+    ).toEqual([kept.id]);
+    expect(applied.libraries.find((one) => one.libraryId === MUSIC?.id)?.profileId).toBe(kept.id);
   });
 
   it('adds nothing twice when run again, and fills in a secret typed in later', async () => {

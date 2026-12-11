@@ -153,7 +153,7 @@ describe('describeCatalogueTitle', () => {
     expect(asked.describeMusic).toHaveBeenCalledWith(PINK_FLOYD, 'artist');
   });
 
-  it('fills an album in with its songs from Deezer, and its notes, genre and label from Apple Music', async () => {
+  it('fills an album in with its songs, genre and label from Deezer, and its notes from Apple Music', async () => {
     const asked = sources();
 
     expect(await describeCatalogueTitle(asked, 'album', ALBUM.id)).toMatchObject({

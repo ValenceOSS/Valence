@@ -1,4 +1,6 @@
-import { mkdtemp, readdir, stat, utimes } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readdir, stat, utimes, writeFile } from 'node:fs/promises';
+import { nameKey } from '@ValenceServer/music/nameKey';
 import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -349,6 +351,24 @@ describe('createCataloguePictures', () => {
     expect(said(kept)).toBe('https://deezer/face.jpg');
     expect(kept?.isStandIn).toBe(false);
     expect(findAppleArtistPictureUrl).toHaveBeenCalledTimes(1);
+  });
+
+  it('uses a face kept before faces were kept apart by where they came from, asking nobody', async () => {
+    const { found, directory } = await pictures(['https://apple/old-face.jpg']);
+
+    await writeFile(
+      join(
+        directory,
+        createHash('sha256')
+          .update(`apple-first-face:${nameKey('Bloc Party')}`)
+          .digest('hex'),
+      ),
+      'https://apple/old-face.jpg',
+    );
+
+    expect(said(await found.artistPicture('Bloc Party', null))).toBe('https://apple/old-face.jpg');
+    expect(findAppleArtistPictureUrl).not.toHaveBeenCalled();
+    expect(findDeezerArtistPictureUrl).not.toHaveBeenCalled();
   });
 
   it('shows the cover of a record of theirs where no face is found', async () => {

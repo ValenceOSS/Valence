@@ -755,6 +755,10 @@ const registerMusicRoutes = (
       return context.json(refuse('error.music.thatPreviewCannotBePlayed'), 404);
     }
 
+    if (!mayStartLookUp(callerOf(viewer, context.req.raw.headers), context.req.url)) {
+      return context.body(null, 429, { 'retry-after': '60' });
+    }
+
     return passPreviewOn(await music.previews.linkOf(trackId), context.req.raw);
   });
 

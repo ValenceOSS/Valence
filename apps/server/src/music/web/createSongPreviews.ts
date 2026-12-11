@@ -52,6 +52,8 @@ const BRACKETED = /\s*[([][^)\]]*[)\]]/gu;
 const ANOTHER_VERSION =
   /\b(?:remix|mix|live|acoustic|instrumental|karaoke|sped up|slowed|demo|cover|version)\b/iu;
 
+const MOST_LENGTHS_HELD = 20_000;
+
 const titleKey = (title: string): string => webNameKey(title.replace(FEATURING, ''));
 
 const bareTitleKey = (title: string): string => webNameKey(title.replace(BRACKETED, ''));
@@ -103,7 +105,10 @@ const createSongPreviews = ({
     const byTheArtist = read.data.data.filter(
       (one) =>
         one.preview !== '' &&
-        (webNameKey(one.artist.name) === artist || webNameKey(one.artist.name).startsWith(first)),
+        ([artist, first].includes(webNameKey(one.artist.name)) ||
+          webNameKey(
+            splitArtists([one.artist.name], 'ampersandsAndCommas')[0] ?? one.artist.name,
+          ) === first),
     );
     const exactly = byTheArtist.filter(
       (one) => titleKey(one.title) === title || titleKey(one.title_short) === title,
@@ -130,7 +135,16 @@ const createSongPreviews = ({
     const found = await kept.keep(key, () => search(song, through));
 
     if (found?.seconds !== null && found?.seconds !== undefined) {
+      lengths.delete(key);
       lengths.set(key, found.seconds);
+
+      for (const oldest of lengths.keys()) {
+        if (lengths.size <= MOST_LENGTHS_HELD) {
+          break;
+        }
+
+        lengths.delete(oldest);
+      }
     }
 
     return found?.trackId ?? null;

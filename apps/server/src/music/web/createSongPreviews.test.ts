@@ -63,6 +63,19 @@ describe('createSongPreviews', () => {
     expect(await previews.find({ title: 'Sweet', artist: 'Orion Sun & Liv', album: null })).toBe(3);
   });
 
+  it('never takes an artist whose name only begins with the one asked for', async () => {
+    const web = aWeb(() => ({
+      data: [
+        track(1, 'Sweet', 'Orion Sundays', 'Sweet'),
+        track(2, 'Sweet', 'Orion Sun & Liv', 'Sweet'),
+      ],
+    }));
+    const previews = createSongPreviews({ web, kept: kept() });
+
+    expect(await previews.find({ title: 'Sweet', artist: 'Orion Sun', album: null })).toBe(2);
+    expect(await previews.find({ title: 'Sweet', artist: 'Orion', album: null })).toBeNull();
+  });
+
   it('takes a title that differs only by a note in brackets, but never another version of the song', async () => {
     const web = aWeb(() => ({
       data: [

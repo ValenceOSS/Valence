@@ -53,7 +53,19 @@ const decoded = (text: string): string =>
     return ENTITIES[name.toLowerCase()] ?? whole;
   });
 
-const MARKUP = /<[^>]*>/gu;
+const BLOCKS = /<\/?(?:p|br|div|li|ul|ol|h[1-6]|blockquote|tr|td|hr)\b[^<>]*>/giu;
+
+const MARKUP = /<!--[\s\S]*?-->|<\/?[a-z][a-z0-9:-]*\b[^<>]*>/giu;
+
+/**
+ * Takes the markup out of some text: what breaks a line or starts a paragraph becomes a space, and
+ * anything else, such as bold or a link, goes without leaving a gap before the words after it. Only
+ * what is written as a tag is taken, so a "<3" or a "1 < 2" in the words stays.
+ *
+ * @param text - The text.
+ * @returns It, without its markup.
+ */
+const unmarked = (text: string): string => text.replace(BLOCKS, ' ').replace(MARKUP, '');
 
 /**
  * The text of the first element of a name in a piece of a feed, without its markup. A feed often
@@ -73,9 +85,8 @@ const textOf = (xml: string, name: string): string | null => {
   }
 
   const inner = /^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/u.exec(found)?.[1] ?? found;
-  const plain = decoded(decoded(inner.replace(MARKUP, ' ')).replace(MARKUP, ' '))
+  const plain = decoded(unmarked(decoded(unmarked(inner))))
     .replace(/\s+/gu, ' ')
-    .replace(/ ([.,;:!?])/gu, '$1')
     .trim();
 
   return plain === '' ? null : plain;

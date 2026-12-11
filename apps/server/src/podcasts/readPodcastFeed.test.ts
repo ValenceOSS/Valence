@@ -61,6 +61,16 @@ describe('readPodcastFeed', () => {
     });
   });
 
+  it('keeps words that only look like markup, and the spacing a language puts before its marks', async () => {
+    const feed = FEED.replace(
+      '<description>Talk about &lt;i&gt;the news&lt;/i&gt;.</description>',
+      '<description>I &lt;3 this &amp;amp; that &gt; more. Bonjour !</description>',
+    );
+    const read = await readPodcastFeed(aWebThatAnswers({}, { 'feed.xml': feed }), FEED_URL);
+
+    expect(read?.description).toBe('I <3 this & that > more. Bonjour !');
+  });
+
   it('keys each episode by the feed and its guid, or its audio where it has none', async () => {
     const once = await readPodcastFeed(aWebThatAnswers({}, { 'feed.xml': FEED }), FEED_URL);
     const again = await readPodcastFeed(aWebThatAnswers({}, { 'feed.xml': FEED }), FEED_URL);

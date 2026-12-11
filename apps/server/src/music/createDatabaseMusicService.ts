@@ -490,7 +490,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         options.order === 'recent'
           ? [
               nullsLast(
-                sql`(select max(${musicAlbum.addedAt}) from ${musicAlbum} where ${musicAlbum.artistId} = ${musicArtist.id})`,
+                sql`(select max(${musicAlbum.addedAt}) from ${musicAlbum} where ${musicAlbum.artistId} = ${musicArtist.id} and ${albumHasSomethingStillThere(db)})`,
                 'desc',
               ),
               asc(musicArtist.sortName),

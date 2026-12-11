@@ -21,4 +21,29 @@ describe('createDatabaseMusicPlayedFrom', { timeout: STARTING_POSTGRES_MS }, () 
     ]);
     expect(await playedFrom.list('pat', 1)).toEqual([{ kind: 'album', id: 'a1' }]);
   });
+
+  it('keeps liked songs as one place whatever id a report gives them', async () => {
+    const { db } = await aHousehold();
+    const playedFrom = createDatabaseMusicPlayedFrom(db);
+
+    await playedFrom.record('pat', { kind: 'liked', id: null }, 1_000);
+    await playedFrom.record('pat', { kind: 'liked', id: 'stray' }, 2_000);
+
+    expect(await playedFrom.list('pat', 10)).toEqual([{ kind: 'liked', id: null }]);
+  });
+
+  it('keeps only the latest two hundred places', async () => {
+    const { db } = await aHousehold();
+    const playedFrom = createDatabaseMusicPlayedFrom(db);
+
+    for (let at = 1; at <= 205; at += 1) {
+      await playedFrom.record('pat', { kind: 'album', id: `a${at.toString()}` }, at * 1_000);
+    }
+
+    const kept = await playedFrom.list('pat', 500);
+
+    expect(kept).toHaveLength(200);
+    expect(kept[0]).toEqual({ kind: 'album', id: 'a205' });
+    expect(kept.at(-1)).toEqual({ kind: 'album', id: 'a6' });
+  });
 });

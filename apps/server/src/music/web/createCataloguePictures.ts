@@ -207,6 +207,20 @@ const createCataloguePictures = ({
     deezer: `deezer-face:${nameKey(name)}`,
   });
 
+  /**
+   * The face kept for an artist from Apple, or, where none is kept yet, the face kept before faces
+   * were kept apart by where they came from, so a server that has already looked its artists up does
+   * not ask for every one of them again.
+   *
+   * @param name - The artist's name.
+   * @returns The face's address, nothing where there is none, or not known where it was never asked.
+   */
+  const rememberedFace = async (name: string): Promise<string | null | undefined> => {
+    const kept = await remembered(faceKeysOf(name).apple);
+
+    return kept === undefined ? remembered(`apple-first-face:${nameKey(name)}`) : kept;
+  };
+
   const readable = async (address: string | null): Promise<string | null> =>
     address !== null && (await readImage(address)) !== null ? address : null;
 
@@ -347,7 +361,7 @@ const createCataloguePictures = ({
     },
     knowsArtistPicture: async (name, coverOf) => {
       const keys = faceKeysOf(name);
-      const [apple, deezer] = await Promise.all([remembered(keys.apple), remembered(keys.deezer)]);
+      const [apple, deezer] = await Promise.all([rememberedFace(name), remembered(keys.deezer)]);
 
       return (
         (apple !== undefined && apple !== null) ||
@@ -370,7 +384,7 @@ const createCataloguePictures = ({
     },
     artistPicture: async (name, coverOf) => {
       const keys = faceKeysOf(name);
-      const known = await remembered(keys.apple);
+      const known = await rememberedFace(name);
 
       if (known !== undefined && known !== null) {
         await forget(keys.deezer);
@@ -395,7 +409,7 @@ const createCataloguePictures = ({
       const standIn = await whereIs(keys.deezer, async () =>
         readable(await findDeezerArtistPictureUrl(web, name)),
       );
-      const arrived = await remembered(keys.apple);
+      const arrived = await rememberedFace(name);
 
       if (arrived !== undefined && arrived !== null) {
         await forget(keys.deezer);

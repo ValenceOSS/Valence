@@ -298,12 +298,23 @@ const buildMixes = ({ songs, lately, overTheYear, liked, nowMs, seed }: MixMater
     }
   }
 
+  const songsOf = new Map<string, (typeof songs)[number][]>();
+
+  for (const song of songs) {
+    for (const artistId of new Set(song.artists.map((one) => one.id))) {
+      const theirs = songsOf.get(artistId);
+
+      if (theirs !== undefined) {
+        theirs.push(song);
+      } else if (playedThisYear.has(artistId)) {
+        songsOf.set(artistId, [song]);
+      }
+    }
+  }
+
   [...playedThisYear]
     .sort((one, other) => other[1] - one[1])
-    .map(([artistId]) => ({
-      artistId,
-      theirs: songs.filter((song) => song.artists.some((one) => one.id === artistId)),
-    }))
+    .map(([artistId]) => ({ artistId, theirs: songsOf.get(artistId) ?? [] }))
     .filter(({ theirs }) => theirs.length >= ENOUGH_OF_AN_ARTIST)
     .slice(0, MOST_BEST_OF)
     .forEach(({ artistId, theirs }) => {
