@@ -7,7 +7,8 @@ import type {
 type FolderChanged =
   | { kind: 'changed'; folder: PlaylistFolder }
   | { kind: 'missing' }
-  | { kind: 'loop' };
+  | { kind: 'loop' }
+  | { kind: 'tooDeep' };
 
 type PlaylistFolderStore = {
   read: (profileId: string) => Promise<PlaylistFolders>;
@@ -15,7 +16,7 @@ type PlaylistFolderStore = {
     profileId: string,
     name: string,
     parentId: string | null,
-  ) => Promise<PlaylistFolder | null>;
+  ) => Promise<Exclude<FolderChanged, { kind: 'loop' }>>;
   change: (
     profileId: string,
     folderId: string,

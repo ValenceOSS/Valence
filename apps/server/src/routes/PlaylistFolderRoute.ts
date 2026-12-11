@@ -60,6 +60,7 @@ const createPlaylistFolderRoute = createRoute({
     },
     401: refused('Nobody is signed in, or no profile is chosen'),
     404: refused('There is no such folder to make it in'),
+    409: refused('Folders go no more than eight deep'),
   },
 });
 
@@ -83,7 +84,9 @@ const changePlaylistFolderRoute = createRoute({
     },
     401: refused('Nobody is signed in, or no profile is chosen'),
     404: refused('There is no such folder, or none to move it into'),
-    409: refused('A folder cannot go inside itself or a folder within it'),
+    409: refused(
+      'A folder cannot go inside itself or a folder within it, nor more than eight deep',
+    ),
   },
 });
 

@@ -17,7 +17,13 @@ const someFolders = (changed: Awaited<ReturnType<PlaylistFolderStore['change']>>
   ({
     read: vi.fn(() => Promise.resolve({ folders: [FOLDER], filed: [] })),
     create: vi.fn((_profileId: string, name: string, parentId: string | null) =>
-      Promise.resolve(parentId === null ? { ...FOLDER, name } : null),
+      Promise.resolve(
+        parentId === null
+          ? { kind: 'changed' as const, folder: { ...FOLDER, name } }
+          : parentId === FOLDER_ID
+            ? { kind: 'tooDeep' as const }
+            : { kind: 'missing' as const },
+      ),
     ),
     change: vi.fn(() => Promise.resolve(changed)),
     remove: vi.fn((_profileId: string, folderId: string) =>
@@ -66,6 +72,14 @@ describe('registerPlaylistFolderRoutes', () => {
         })
       ).status,
     ).toBe(404);
+    expect(
+      (
+        await ask(app, '/api/playlist-folders', 'POST', {
+          name: 'Runs',
+          parentId: FOLDER_ID,
+        })
+      ).status,
+    ).toBe(409);
   });
 
   it('refuses to put a folder inside itself, and says where there is no such folder', async () => {
@@ -75,6 +89,13 @@ describe('registerPlaylistFolderRoutes', () => {
 
     expect((await ask(looping, path, 'PATCH', { parentId: PLAYLIST_ID })).status).toBe(409);
     expect((await ask(missing, path, 'PATCH', { name: 'Runs' })).status).toBe(404);
+    expect(
+      (
+        await ask(aServer(someFolders({ kind: 'tooDeep' }), VIEWER), path, 'PATCH', {
+          parentId: PLAYLIST_ID,
+        })
+      ).status,
+    ).toBe(409);
   });
 
   it('removes a folder, and files a playlist only where the profile can see it', async () => {

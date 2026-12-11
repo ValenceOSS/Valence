@@ -10643,6 +10643,11 @@
     "context": "An error the server answers with in the music on the server (from `registerMusicRoutes`)."
   },
   {
+    "handler": "error.music.foldersGoNoDeeper",
+    "text": "Folders go no more than eight deep.",
+    "context": "Why a playlist folder couldn't be made or moved: it would sit more than eight folders deep."
+  },
+  {
     "handler": "error.music.importNeedsAKey",
     "text": "Importing from there needs a key your admin hasn’t set up yet.",
     "context": "Refusal when a playlist import from Last.fm or YouTube Music is asked for but the server has no key for that service."

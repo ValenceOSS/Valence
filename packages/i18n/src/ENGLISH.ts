@@ -2501,6 +2501,7 @@ const ENGLISH = {
   'error.music.aSmartPlaylistFillsItself':
     'A smart playlist fills itself from its rules, so nothing can be added to it, moved or taken out.',
   'error.music.chooseAProfileFirst': 'Choose a profile first.',
+  'error.music.foldersGoNoDeeper': 'Folders go no more than eight deep.',
   'error.music.importNeedsAKey': 'Importing from there needs a key your admin hasn’t set up yet.',
   'error.music.noCoverForThatAlbum': 'No cover for that album.',
   'error.music.noCoverWasFoundForThat': 'No cover was found for that album.',

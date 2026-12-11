@@ -20,6 +20,8 @@ const NOBODY = refuse('error.common.nobodyIsSignedIn');
 
 const NO_SUCH_FOLDER = refuse('error.music.noSuchPlaylistFolder');
 
+const TOO_DEEP = refuse('error.music.foldersGoNoDeeper');
+
 /**
  * The routes for the folders a profile keeps its playlists in: listing them with where each
  * playlist is filed, making, renaming, moving and removing them, and filing a playlist the profile
@@ -58,7 +60,13 @@ const registerPlaylistFolderRoutes = (
     const { name, parentId } = context.req.valid('json');
     const made = await folders.create(asking.profileId, name, parentId);
 
-    return made === null ? context.json(NO_SUCH_FOLDER, 404) : context.json(made, 201);
+    if (made.kind === 'tooDeep') {
+      return context.json(TOO_DEEP, 409);
+    }
+
+    return made.kind === 'missing'
+      ? context.json(NO_SUCH_FOLDER, 404)
+      : context.json(made.folder, 201);
   });
 
   app.openapi(changePlaylistFolderRoute, async (context) => {
@@ -76,6 +84,10 @@ const registerPlaylistFolderRoutes = (
 
     if (changed.kind === 'loop') {
       return context.json(refuse('error.music.aFolderCannotGoInsideItself'), 409);
+    }
+
+    if (changed.kind === 'tooDeep') {
+      return context.json(TOO_DEEP, 409);
     }
 
     return changed.kind === 'missing'
