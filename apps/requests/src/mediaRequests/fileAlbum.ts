@@ -9,12 +9,17 @@ import { isSameTitle } from '@ValenceRequests/mediaRequests/isSameTitle';
 import { placeFile } from '@ValenceRequests/mediaRequests/placeFile';
 import { readAudioTags } from '@ValenceRequests/mediaRequests/readAudioTags';
 import { safeFileName } from '@ValenceCore/functions/safeFileName';
+import { tagAsAsked } from '@ValenceRequests/mediaRequests/tagAsAsked';
+import type { AskedTags } from '@ValenceRequests/mediaRequests/AskedTags';
 import type { AudioTags } from '@ValenceRequests/mediaRequests/AudioTags';
 import type { DownloadedFile } from '@ValenceRequests/mediaRequests/findDownloadedFiles';
 import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
 import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
 
-type Fileable = Pick<RequestItemRecord, 'id' | 'title' | 'airDate' | 'filePath' | 'heldQuality'>;
+type Fileable = Pick<RequestItemRecord, 'id' | 'title' | 'airDate' | 'filePath' | 'heldQuality'> &
+  Partial<Pick<RequestItemRecord, 'musicBrainzId'>>;
+
+type TagTrack = (path: string, asked: AskedTags) => Promise<boolean>;
 
 type Filed = {
   filed: ReadonlyMap<string, string>;
@@ -135,12 +140,15 @@ const likenessToSong = (
  * the album if more of it comes later. A cover goes with it where the folder has none yet. Nothing
  * else in the folder is touched, and the song is kept as its own file, so removing it removes it
  * alone. Where the download holds one track and nothing says otherwise, that track is the song.
+ * However its tags name its album, as a compilation's do, it is filed and tagged as on the album it
+ * was asked from, at its place there.
  *
  * @param request - The song asked for, who by, and the album it is on.
  * @param item - The song.
  * @param files - The download's files.
  * @param tracks - Its tracks, with their tags.
  * @param isKeepingSource - Whether the download must keep its files.
+ * @param tagTrack - How a filed track is tagged as what was asked for.
  * @returns The file the song was filed as, or nothing where the download does not hold it.
  */
 const fileSong = async (
@@ -150,6 +158,7 @@ const fileSong = async (
   files: readonly DownloadedFile[],
   tracks: readonly Track[],
   isKeepingSource: boolean,
+  tagTrack: TagTrack,
 ): Promise<string | null> => {
   const song = {
     title: item.title,
@@ -166,21 +175,33 @@ const fileSong = async (
   }
 
   const { track } = best;
+  const artist = request.artistName ?? track.tags.artist ?? request.title;
   const folder = albumFolderOf(request.libraryPath, {
-    artist: track.tags.artist ?? request.artistName ?? request.title,
-    title: track.tags.album ?? song.album ?? item.title,
-    year: track.tags.year ?? (item.airDate === null ? null : Number(item.airDate.slice(0, 4))),
+    artist,
+    title: song.album ?? track.tags.album ?? item.title,
+    year: (item.airDate === null ? null : Number(item.airDate.slice(0, 4))) ?? track.tags.year,
   });
   const destination = join(
     folder,
     trackNameOf(
-      { ...track, tags: { ...track.tags, track: track.tags.track ?? song.place } },
+      { ...track, tags: { ...track.tags, track: song.place ?? track.tags.track } },
       (track.tags.disc ?? 1) > 1,
       song.place ?? 1,
     ),
   );
 
   await placeFile(track.file.path, destination, isKeepingSource);
+
+  if (request.song !== undefined && request.song !== null) {
+    await tagTrack(destination, {
+      album: request.song.album,
+      albumArtist: artist,
+      date: item.airDate,
+      releaseGroupId: request.song.albumMusicBrainzId,
+      recordingId: request.song.recordingId,
+      trackNumber: request.song.place,
+    });
+  }
 
   const cover = files.find(
     (file) =>
@@ -203,9 +224,12 @@ const fileSong = async (
 };
 
 /**
- * Files the albums a finished download holds into a music library by what their tracks' tags say,
- * not by what the download's folder is called: each album into its artist's folder, named with its
- * year, and each track by its disc, place and title. A cover picture goes with them, from beside
+ * Files the albums a finished download holds into a music library as the albums they were asked
+ * for, not by what the download's folder is called: each album into its artist's folder, named for
+ * the album asked for and the year it first came out, and each track by its disc, place and title,
+ * tagged as on that album, so a remaster or another edition joins the album it was fetched as. The
+ * artist comes from the tracks' tags, and an album sent by hand, which nothing says is any album in
+ * particular, is named and left as its tags say. A cover picture goes with them, from beside
  * the tracks or from the album's own folder above its discs. Where an album was here before, as an
  * upgrade replaces it, the tracks this did not bring are removed.
  *
@@ -219,6 +243,7 @@ const fileSong = async (
  * @param contentPath - Where the download is, as this service sees it.
  * @param isKeepingSource - Whether the download must keep its files, as a seeding torrent must.
  * @param readTags - How a track's tags are read.
+ * @param tagTrack - How a filed track is tagged as what was asked for.
  * @returns The folder each album was filed into, how many tracks went into each, and which could
  *   not be found in it.
  */
@@ -229,6 +254,7 @@ const fileAlbum = async (
   contentPath: string,
   isKeepingSource: boolean,
   readTags: (path: string) => Promise<AudioTags> = readAudioTags,
+  tagTrack: TagTrack = tagAsAsked,
 ): Promise<Filed> => {
   const files = await findDownloadedFiles(contentPath);
   const tracks = await Promise.all(
@@ -243,7 +269,7 @@ const fileAlbum = async (
 
   if (request.kind === 'song') {
     for (const item of items) {
-      const path = await fileSong(request, item, files, tracks, isKeepingSource);
+      const path = await fileSong(request, item, files, tracks, isKeepingSource, tagTrack);
 
       if (path === null) {
         missing.push(item.id);
@@ -270,16 +296,21 @@ const fileAlbum = async (
     }
 
     const credited = commonest(own.map((track) => track.tags.artist));
+    const artist =
+      credited === null ||
+      (request.kind === 'artist' && partsOfCollaboration(credited, asked) !== null)
+        ? asked
+        : credited;
+    const releaseGroupId = item.musicBrainzId ?? null;
+    const firstOut = item.airDate === null ? null : Number(item.airDate.slice(0, 4));
+    const tagged = {
+      title: commonest(own.map((track) => track.tags.album)),
+      year: commonest(own.map((track) => track.tags.year)),
+    };
     const named = albumFolderOf(request.libraryPath, {
-      artist:
-        credited === null ||
-        (request.kind === 'artist' && partsOfCollaboration(credited, asked) !== null)
-          ? asked
-          : credited,
-      title: commonest(own.map((track) => track.tags.album)) ?? item.title,
-      year:
-        commonest(own.map((track) => track.tags.year)) ??
-        (item.airDate === null ? null : Number(item.airDate.slice(0, 4))),
+      artist,
+      title: releaseGroupId === null ? (tagged.title ?? item.title) : item.title,
+      year: releaseGroupId === null ? (tagged.year ?? firstOut) : (firstOut ?? tagged.year),
     });
     const folder =
       item.filePath === null && (item.heldQuality ?? null) !== null ? `${named} [Lossless]` : named;
@@ -290,6 +321,16 @@ const fileAlbum = async (
       const destination = join(folder, trackNameOf(track, isOnDiscs, place + 1));
 
       await placeFile(track.file.path, destination, isKeepingSource);
+      if (releaseGroupId !== null) {
+        await tagTrack(destination, {
+          album: item.title,
+          albumArtist: artist,
+          date: item.airDate,
+          releaseGroupId,
+          recordingId: null,
+          trackNumber: null,
+        });
+      }
       placed.add(destination);
     }
 

@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { fileAlbum } from './fileAlbum';
+import type { AskedTags } from './AskedTags';
 import type { AudioTags } from './AudioTags';
 
 let root = '';
@@ -196,6 +197,91 @@ describe('fileAlbum', () => {
     expect(outcome.trackCounts.get('together')).toBe(1);
   });
 
+  it('files a remaster as the album asked for, tagging each track as on it', async () => {
+    const download = await aDownload(['01.flac', '02.flac']);
+    const library = join(root, 'Music');
+    const remaster: AudioTags = {
+      ...NO_TAGS,
+      artist: 'Pink Floyd',
+      album: 'The Wall (2011 Remaster)',
+      year: 2011,
+    };
+    const tagged: [string, AskedTags][] = [];
+
+    await fileAlbum(
+      { ...REQUEST, libraryPath: library },
+      [
+        {
+          id: 'wall',
+          title: 'The Wall',
+          airDate: '1979-11-30',
+          filePath: null,
+          musicBrainzId: 'b2d9c1a4-1e3f-4c5d-8a7b-9c0d1e2f3a4b',
+        },
+      ],
+      download,
+      true,
+      (path) =>
+        Promise.resolve({ ...remaster, track: path.endsWith('01.flac') ? 1 : 2, title: 'Track' }),
+      (path, asked) => {
+        tagged.push([path.slice(library.length + 1), asked]);
+
+        return Promise.resolve(true);
+      },
+    );
+
+    expect(await filesUnder(library)).toEqual([
+      'Pink Floyd/The Wall (1979)/01 - Track.flac',
+      'Pink Floyd/The Wall (1979)/02 - Track.flac',
+    ]);
+    expect(tagged).toEqual([
+      [
+        'Pink Floyd/The Wall (1979)/01 - Track.flac',
+        {
+          album: 'The Wall',
+          albumArtist: 'Pink Floyd',
+          date: '1979-11-30',
+          releaseGroupId: 'b2d9c1a4-1e3f-4c5d-8a7b-9c0d1e2f3a4b',
+          recordingId: null,
+          trackNumber: null,
+        },
+      ],
+      [expect.stringContaining('02 - Track.flac'), expect.objectContaining({ album: 'The Wall' })],
+    ]);
+  });
+
+  it('names an album sent by hand as its tags say, and tags nothing', async () => {
+    const download = await aDownload(['01.flac']);
+    const library = join(root, 'Music');
+    const tagged: string[] = [];
+
+    await fileAlbum(
+      { kind: 'album', libraryPath: library, title: 'Pink Floyd', artistName: 'Pink Floyd' },
+      [{ id: 'album', title: 'The Wall [FLAC]', airDate: null, filePath: null, heldQuality: null }],
+      download,
+      true,
+      () =>
+        Promise.resolve({
+          ...NO_TAGS,
+          artist: 'Pink Floyd',
+          album: 'The Wall',
+          year: 1979,
+          track: 1,
+          title: 'In the Flesh?',
+        }),
+      (path) => {
+        tagged.push(path);
+
+        return Promise.resolve(true);
+      },
+    );
+
+    expect(await filesUnder(library)).toEqual([
+      'Pink Floyd/The Wall (1979)/01 - In the Flesh.flac',
+    ]);
+    expect(tagged).toEqual([]);
+  });
+
   describe('a song asked for on its own', () => {
     const SONG = {
       kind: 'song' as const,
@@ -206,7 +292,7 @@ describe('fileAlbum', () => {
         recordingId: '1c3b8e0f-5a5d-4c1e-9d6a-2b7f0e3a4c51',
         albumMusicBrainzId: '8f2b9b4e-2c1a-4a4d-9f0e-1b2c3d4e5f60',
         album: 'The Wall',
-        place: 19,
+        place: 6,
       },
     };
     const ITEM = {
@@ -258,6 +344,50 @@ describe('fileAlbum', () => {
       ]);
     });
 
+    it('files a song from a compilation on the album asked from, at its place, tagged so', async () => {
+      const download = await aDownload(['02 Comfortably Numb.flac']);
+      const library = join(root, 'Music');
+      const tagged: [string, AskedTags][] = [];
+
+      await fileAlbum(
+        { ...SONG, libraryPath: library },
+        [ITEM],
+        download,
+        false,
+        () =>
+          Promise.resolve({
+            ...NO_TAGS,
+            artist: 'Pink Floyd',
+            album: 'Echoes: The Best of Pink Floyd',
+            year: 2001,
+            track: 2,
+            title: 'Comfortably Numb',
+          }),
+        (path, asked) => {
+          tagged.push([path.slice(library.length + 1), asked]);
+
+          return Promise.resolve(true);
+        },
+      );
+
+      expect(await filesUnder(library)).toEqual([
+        'Pink Floyd/The Wall (1979)/06 - Comfortably Numb.flac',
+      ]);
+      expect(tagged).toEqual([
+        [
+          'Pink Floyd/The Wall (1979)/06 - Comfortably Numb.flac',
+          {
+            album: 'The Wall',
+            albumArtist: 'Pink Floyd',
+            date: '1979-11-30',
+            releaseGroupId: SONG.song.albumMusicBrainzId,
+            recordingId: SONG.song.recordingId,
+            trackNumber: 6,
+          },
+        ],
+      ]);
+    });
+
     it('takes a lone untagged file for the song, and leaves what the folder holds', async () => {
       const download = await aDownload(['Comfortably Numb.mp3']);
       const library = join(root, 'Music');
@@ -273,7 +403,7 @@ describe('fileAlbum', () => {
 
       expect(await filesUnder(folder)).toEqual([
         '01 - In the Flesh.flac',
-        '19 - Comfortably Numb.mp3',
+        '06 - Comfortably Numb.mp3',
         'cover.png',
       ]);
     });
