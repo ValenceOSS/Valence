@@ -351,6 +351,7 @@ describe('fileAlbum', () => {
       const download = await aDownload(['02 Comfortably Numb.flac']);
       const library = join(root, 'Music');
       const tagged: [string, AskedTags][] = [];
+      const keeping: boolean[] = [];
 
       await fileAlbum(
         { ...SONG, libraryPath: library },
@@ -366,8 +367,9 @@ describe('fileAlbum', () => {
             track: 2,
             title: 'Comfortably Numb',
           }),
-        (path, asked) => {
+        (path, asked, isKeepingSource) => {
           tagged.push([path.slice(library.length + 1), asked]);
+          keeping.push(isKeepingSource);
 
           return Promise.resolve(true);
         },
@@ -391,6 +393,7 @@ describe('fileAlbum', () => {
           },
         ],
       ]);
+      expect(keeping).toEqual([false]);
     });
 
     it('never takes a lone file named as another song or version for the song', async () => {

@@ -57,17 +57,23 @@ const keptOriginalOf = (meta: IAudioMetadata): Original => {
  * said before is kept in the file, in a `VALENCE_ORIGINAL` tag, the first time only, so tagging it
  * again never loses where it came from.
  *
- * A file still hard linked to a download that keeps seeding it is left as it is, since tagging it
- * would mean a second copy of it beside the one seeding. Otherwise it is written through a copy
- * renamed into place. A file in a format whose tags cannot be written, or that cannot be read, is
+ * A file still hard linked to a download that keeps its files, to seed them, is left as it is,
+ * since tagging it would mean a second copy of it beside the one seeding. Otherwise it is written
+ * through a copy renamed into place, which leaves the download's own copy, soon cleared away, as it
+ * was. A file in a format whose tags cannot be written, or that cannot be read, is
  * left as it is, and so is an MP3 whose tag is older than ID3v2.4, since
  * rewriting it as one would lose what it holds beyond the common fields.
  *
  * @param path - The filed track.
  * @param asked - What it was asked for as.
+ * @param isKeepingSource - Whether the download it came from keeps its files.
  * @returns Whether its tags were changed.
  */
-const tagAsAsked = async (path: string, asked: AskedTags): Promise<boolean> => {
+const tagAsAsked = async (
+  path: string,
+  asked: AskedTags,
+  isKeepingSource: boolean,
+): Promise<boolean> => {
   const key = ORIGINAL_KEYS[extname(path).slice(1).toLowerCase()];
 
   if (key === undefined) {
@@ -75,7 +81,7 @@ const tagAsAsked = async (path: string, asked: AskedTags): Promise<boolean> => {
   }
 
   try {
-    if ((await stat(path)).nlink > 1) {
+    if (isKeepingSource && (await stat(path)).nlink > 1) {
       return false;
     }
 

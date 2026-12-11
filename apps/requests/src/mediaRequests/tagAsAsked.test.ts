@@ -59,7 +59,7 @@ describe('tagAsAsked', () => {
       'MUSICBRAINZ_RELEASEGROUPID=22222222-2222-4222-8222-222222222222',
     ]);
 
-    expect(await tagAsAsked(path, HOMEWORK)).toBe(true);
+    expect(await tagAsAsked(path, HOMEWORK, false)).toBe(true);
 
     const { common } = await parseFile(path, { duration: false });
 
@@ -86,8 +86,8 @@ describe('tagAsAsked', () => {
   it('keeps the first tags it noted when a file is tagged again', async () => {
     const path = await writeFlac(['TITLE=Da Funk', 'ALBUM=Musique, Volume 1', 'DATE=2006']);
 
-    await tagAsAsked(path, HOMEWORK);
-    await tagAsAsked(path, { ...HOMEWORK, album: 'Homework (Deluxe)' });
+    await tagAsAsked(path, HOMEWORK, false);
+    await tagAsAsked(path, { ...HOMEWORK, album: 'Homework (Deluxe)' }, false);
 
     expect((await parseFile(path, { duration: false })).common.album).toBe('Homework (Deluxe)');
     expect(JSON.parse((await originalOf(path)) ?? '{}')).toMatchObject({
@@ -108,19 +108,32 @@ describe('tagAsAsked', () => {
     ]);
     const before = await readFile(path);
 
-    expect(await tagAsAsked(path, HOMEWORK)).toBe(false);
+    expect(await tagAsAsked(path, HOMEWORK, false)).toBe(false);
     expect(await readFile(path)).toEqual(before);
   });
 
-  it('leaves a file still linked to a seeding download as it is, rather than copy it', async () => {
+  it('leaves a file still linked to a download that keeps seeding it as it is, rather than copy it', async () => {
     const seeding = await writeFlac(['ALBUM=Musique, Volume 1']);
     const filed = join(await mkdtemp(join(tmpdir(), 'valence-tag-')), 'track.flac');
 
     await link(seeding, filed);
 
-    expect(await tagAsAsked(filed, HOMEWORK)).toBe(false);
+    expect(await tagAsAsked(filed, HOMEWORK, true)).toBe(false);
     expect((await parseFile(filed, { duration: false })).common.album).toBe('Musique, Volume 1');
     expect((await stat(seeding)).ino).toBe((await stat(filed)).ino);
+  });
+
+  it('tags a file still linked to a download that keeps nothing, leaving the download’s copy', async () => {
+    const downloaded = await writeFlac(['ALBUM=Musique, Volume 1']);
+    const filed = join(await mkdtemp(join(tmpdir(), 'valence-tag-')), 'track.flac');
+
+    await link(downloaded, filed);
+
+    expect(await tagAsAsked(filed, HOMEWORK, false)).toBe(true);
+    expect((await parseFile(filed, { duration: false })).common.album).toBe('Homework');
+    expect((await parseFile(downloaded, { duration: false })).common.album).toBe(
+      'Musique, Volume 1',
+    );
   });
 
   it('leaves a date of the same year alone, and changes one of another year', async () => {
@@ -135,15 +148,15 @@ describe('tagAsAsked', () => {
     ]);
     const otherYear = await writeFlac(['TITLE=Da Funk', 'DATE=2006-04-03']);
 
-    expect(await tagAsAsked(sameYear, HOMEWORK)).toBe(false);
-    expect(await tagAsAsked(otherYear, HOMEWORK)).toBe(true);
+    expect(await tagAsAsked(sameYear, HOMEWORK, false)).toBe(false);
+    expect(await tagAsAsked(otherYear, HOMEWORK, false)).toBe(true);
     expect((await parseFile(otherYear, { duration: false })).common.date).toBe('1997-01-17');
   });
 
   it('tags a song’s disc, noting the disc it had', async () => {
     const path = await writeFlac(['TITLE=Da Funk', 'DISCNUMBER=1', 'DISCTOTAL=1']);
 
-    await tagAsAsked(path, { ...HOMEWORK, discNumber: 2 });
+    await tagAsAsked(path, { ...HOMEWORK, discNumber: 2 }, false);
 
     expect((await parseFile(path, { duration: false })).common.discNumber).toBe(2);
     expect(JSON.parse((await originalOf(path)) ?? '{}')).toMatchObject({
@@ -160,8 +173,8 @@ describe('tagAsAsked', () => {
     await writeFile(aiff, 'FORM');
     await writeFile(broken, 'not a flac');
 
-    expect(await tagAsAsked(aiff, HOMEWORK)).toBe(false);
-    expect(await tagAsAsked(broken, HOMEWORK)).toBe(false);
+    expect(await tagAsAsked(aiff, HOMEWORK, false)).toBe(false);
+    expect(await tagAsAsked(broken, HOMEWORK, false)).toBe(false);
   });
 
   it('leaves alone an MP3 whose tag is older than ID3v2.4', async () => {
@@ -180,14 +193,14 @@ describe('tagAsAsked', () => {
 
     const before = await readFile(path);
 
-    expect(await tagAsAsked(path, HOMEWORK)).toBe(false);
+    expect(await tagAsAsked(path, HOMEWORK, false)).toBe(false);
     expect(await readFile(path)).toEqual(before);
   });
 
   it('notes the track total it takes off with a song’s place', async () => {
     const path = await writeFlac(['TRACKNUMBER=2', 'TRACKTOTAL=20']);
 
-    await tagAsAsked(path, HOMEWORK);
+    await tagAsAsked(path, HOMEWORK, false);
 
     expect((await parseFile(path, { duration: false })).common.trackTotal).toBeUndefined();
     expect(JSON.parse((await originalOf(path)) ?? '{}')).toMatchObject({

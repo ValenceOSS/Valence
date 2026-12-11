@@ -21,7 +21,7 @@ import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestIt
 type Fileable = Pick<RequestItemRecord, 'id' | 'title' | 'airDate' | 'filePath' | 'heldQuality'> &
   Partial<Pick<RequestItemRecord, 'musicBrainzId'>>;
 
-type TagTrack = (path: string, asked: AskedTags) => Promise<boolean>;
+type TagTrack = (path: string, asked: AskedTags, isKeepingSource: boolean) => Promise<boolean>;
 
 type Filed = {
   filed: ReadonlyMap<string, string>;
@@ -226,16 +226,20 @@ const fileSong = async (
   await placeFile(track.file.path, destination, isKeepingSource);
 
   if (request.song !== undefined && request.song !== null) {
-    await tagTrack(destination, {
-      title: item.title,
-      album: request.song.album,
-      albumArtist: artist,
-      date: item.airDate,
-      releaseGroupId: request.song.albumMusicBrainzId,
-      recordingId: request.song.recordingId,
-      trackNumber: request.song.place,
-      discNumber: request.song.disc,
-    });
+    await tagTrack(
+      destination,
+      {
+        title: item.title,
+        album: request.song.album,
+        albumArtist: artist,
+        date: item.airDate,
+        releaseGroupId: request.song.albumMusicBrainzId,
+        recordingId: request.song.recordingId,
+        trackNumber: request.song.place,
+        discNumber: request.song.disc,
+      },
+      isKeepingSource,
+    );
   }
 
   const cover = files.find(
@@ -357,16 +361,20 @@ const fileAlbum = async (
 
       await placeFile(track.file.path, destination, isKeepingSource);
       if (releaseGroupId !== null) {
-        await tagTrack(destination, {
-          title: null,
-          album: item.title,
-          albumArtist: artist,
-          date: item.airDate,
-          releaseGroupId,
-          recordingId: null,
-          trackNumber: null,
-          discNumber: null,
-        });
+        await tagTrack(
+          destination,
+          {
+            title: null,
+            album: item.title,
+            albumArtist: artist,
+            date: item.airDate,
+            releaseGroupId,
+            recordingId: null,
+            trackNumber: null,
+            discNumber: null,
+          },
+          isKeepingSource,
+        );
       }
       placed.add(destination);
     }
