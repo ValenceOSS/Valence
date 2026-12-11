@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MUSIC_SOURCES_DEFAULTS } from '@ValenceContracts/schemas/MusicSources';
-import type { MusicSources } from '@ValenceContracts/schemas/MusicSources';
+import type { MusicSourceKind, MusicSources } from '@ValenceContracts/schemas/MusicSources';
 import { createMusicSourceRoutes } from './createMusicSourceRoutes';
 
 /**
@@ -21,16 +21,21 @@ const aStore = () => {
   };
 };
 
+const HAS = () => Promise.resolve<MusicSourceKind[]>(['torrent', 'usenet']);
+
 describe('createMusicSourceRoutes', () => {
-  it('reads the orders', async () => {
-    const routes = createMusicSourceRoutes(aStore());
+  it('reads the orders, and the kinds of source there are to order', async () => {
+    const routes = createMusicSourceRoutes(aStore(), HAS);
     const response = await routes.request('/music-sources');
 
-    expect(await response.json()).toEqual(MUSIC_SOURCES_DEFAULTS);
+    expect(await response.json()).toEqual({
+      ...MUSIC_SOURCES_DEFAULTS,
+      available: ['torrent', 'usenet'],
+    });
   });
 
   it('changes them', async () => {
-    const routes = createMusicSourceRoutes(aStore());
+    const routes = createMusicSourceRoutes(aStore(), HAS);
     const next = { songs: ['torrent', 'usenet', 'soulseek'], albums: null };
     const response = await routes.request('/music-sources', {
       method: 'PUT',
@@ -39,11 +44,12 @@ describe('createMusicSourceRoutes', () => {
     });
 
     expect(response.status).toBe(200);
-    expect(await (await routes.request('/music-sources')).json()).toEqual(next);
+    expect(await response.json()).toEqual({ ...next, available: ['torrent', 'usenet'] });
+    expect(await (await routes.request('/music-sources')).json()).toMatchObject(next);
   });
 
   it('refuses an order that leaves a kind out', async () => {
-    const routes = createMusicSourceRoutes(aStore());
+    const routes = createMusicSourceRoutes(aStore(), HAS);
     const response = await routes.request('/music-sources', {
       method: 'PUT',
       headers: { 'content-type': 'application/json' },

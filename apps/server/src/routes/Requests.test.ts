@@ -978,7 +978,7 @@ describe('download clients and the queue, through the server', () => {
     }
 
     if (url.endsWith('/api/music-sources')) {
-      return answer(200, MUSIC_SOURCES_DEFAULTS);
+      return answer(200, { ...MUSIC_SOURCES_DEFAULTS, available: ['torrent'] });
     }
 
     return answer(200, CLIENT);

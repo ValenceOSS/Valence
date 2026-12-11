@@ -33,6 +33,8 @@ import { withoutRepeats } from '@ValenceRequests/releases/withoutRepeats';
 import { restOf } from '@ValenceRequests/indexers/restOf';
 import { idsTakenBy } from '@ValenceRequests/indexers/idsTakenBy';
 import { protocolOfIndexer } from '@ValenceRequests/indexers/protocolOfIndexer';
+import { MUSIC_SOURCE_KINDS } from '@ValenceContracts/schemas/MusicSources';
+import type { MusicSourceKind } from '@ValenceContracts/schemas/MusicSources';
 import { withoutIds } from '@ValenceRequests/indexers/withoutIds';
 
 type CreateIndexerServiceOptions = {
@@ -638,10 +640,19 @@ const createIndexerService = ({
       }
     },
 
-    fetchesSongs: async (): Promise<boolean> =>
-      (await store.list()).some(
-        (record) => record.isEnabled && protocolOfIndexer(record.kind) !== 'direct',
-      ) || (await searchers()).length > 0,
+    musicSourceKinds: async (): Promise<MusicSourceKind[]> => {
+      const protocols = new Set<string>(
+        (await store.list())
+          .filter((record) => record.isEnabled)
+          .map((record) => protocolOfIndexer(record.kind)),
+      );
+
+      if ((await searchers()).length > 0) {
+        protocols.add('soulseek');
+      }
+
+      return MUSIC_SOURCE_KINDS.filter((kind) => protocols.has(kind));
+    },
 
     health: async (): Promise<IndexerHealth> => {
       const records = await store.list();

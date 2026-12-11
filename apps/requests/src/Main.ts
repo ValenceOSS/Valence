@@ -412,7 +412,7 @@ const app = createApp({
       rules: giveUpRules,
     }),
     createPluginCallRoutes({ channel: pluginCalls }),
-    createMusicSourceRoutes(musicSources),
+    createMusicSourceRoutes(musicSources, () => indexers.musicSourceKinds()),
     createProfileRoutes(profiles),
     createRequestRoutes({
       service: mediaRequests,

@@ -1028,7 +1028,7 @@ search:
     ]);
   });
 
-  it('can fetch a song through an enabled torrent or usenet indexer, or a client that searches', async () => {
+  it('names the kinds of source music can come from: enabled torrent or usenet indexers, and clients that search', async () => {
     const searcher = {
       id: SECOND,
       name: 'Soulseek',
@@ -1043,12 +1043,16 @@ search:
         now: () => NOW,
       });
 
-    expect(await serviceOf([anIndexer()]).fetchesSongs()).toBe(true);
-    expect(await serviceOf([anIndexer({ kind: 'newznab' })]).fetchesSongs()).toBe(true);
-    expect(await serviceOf([anIndexer({ isEnabled: false })]).fetchesSongs()).toBe(false);
-    expect(await serviceOf([anIndexer({ kind: 'annas' })]).fetchesSongs()).toBe(false);
-    expect(await serviceOf([], [searcher]).fetchesSongs()).toBe(true);
-    expect(await serviceOf([]).fetchesSongs()).toBe(false);
+    expect(await serviceOf([anIndexer()]).musicSourceKinds()).toEqual(['torrent']);
+    expect(
+      await serviceOf(
+        [anIndexer({ kind: 'newznab' }), anIndexer({ id: THIRD })],
+        [searcher],
+      ).musicSourceKinds(),
+    ).toEqual(['soulseek', 'torrent', 'usenet']);
+    expect(await serviceOf([anIndexer({ isEnabled: false })]).musicSourceKinds()).toEqual([]);
+    expect(await serviceOf([anIndexer({ kind: 'annas' })]).musicSourceKinds()).toEqual([]);
+    expect(await serviceOf([], [searcher]).musicSourceKinds()).toEqual(['soulseek']);
   });
 
   it('keeps a search to the kinds of source it names', async () => {

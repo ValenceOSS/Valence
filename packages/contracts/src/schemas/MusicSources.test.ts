@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { MUSIC_SOURCES_DEFAULTS, MusicSourcesSchema } from './MusicSources';
+import {
+  MUSIC_SOURCES_DEFAULTS,
+  MusicSourcesAnswerSchema,
+  MusicSourcesSchema,
+} from './MusicSources';
 
 describe('MusicSourcesSchema', () => {
   it('takes every kind of source once, in any order', () => {
@@ -24,5 +28,18 @@ describe('MusicSourcesSchema', () => {
       songs: ['soulseek', 'torrent', 'usenet'],
       albums: null,
     });
+  });
+});
+
+describe('MusicSourcesAnswerSchema', () => {
+  it('reads the orders with the kinds of source the server has', () => {
+    expect(
+      MusicSourcesAnswerSchema.parse({ ...MUSIC_SOURCES_DEFAULTS, available: ['torrent'] })
+        .available,
+    ).toEqual(['torrent']);
+    expect(
+      MusicSourcesAnswerSchema.safeParse({ ...MUSIC_SOURCES_DEFAULTS, available: ['direct'] })
+        .success,
+    ).toBe(false);
   });
 });

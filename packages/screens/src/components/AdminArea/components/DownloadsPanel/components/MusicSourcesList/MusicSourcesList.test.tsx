@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { MUSIC_SOURCES_DEFAULTS } from '@ValenceContracts/schemas/MusicSources';
+import { MUSIC_SOURCE_KINDS, MUSIC_SOURCES_DEFAULTS } from '@ValenceContracts/schemas/MusicSources';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { MusicSourcesList } from './MusicSourcesList';
 import type * as Sources from '@ValenceClient/requests/fetchMusicSources';
@@ -15,8 +15,10 @@ vi.mock('@ValenceClient/requests/fetchMusicSources', () => ({
     changeMusicSources(...given),
 }));
 
+const EVERY = { ...MUSIC_SOURCES_DEFAULTS, available: [...MUSIC_SOURCE_KINDS] };
+
 beforeEach(() => {
-  fetchMusicSources.mockReset().mockResolvedValue(MUSIC_SOURCES_DEFAULTS);
+  fetchMusicSources.mockReset().mockResolvedValue(EVERY);
   changeMusicSources
     .mockReset()
     .mockImplementation((sources) => Promise.resolve({ value: sources, refusal: null }));
@@ -39,12 +41,35 @@ describe('MusicSourcesList', () => {
     await userEvent.click(await screen.findByRole('switch', { name: 'Search albums in order' }));
 
     expect(changeMusicSources).toHaveBeenCalledWith({
-      songs: MUSIC_SOURCES_DEFAULTS.songs,
+      ...EVERY,
       albums: MUSIC_SOURCES_DEFAULTS.songs,
     });
     await waitFor(() => {
       expect(screen.getByRole('table', { name: 'Order for albums' })).toBeInTheDocument();
     });
+  });
+
+  it('lists only the kinds of source the server has', async () => {
+    fetchMusicSources.mockResolvedValue({ ...EVERY, available: ['torrent', 'usenet'] });
+    renderInAnAddress(<MusicSourcesList />);
+
+    const songs = await screen.findByRole('table', { name: 'Order for songs' });
+
+    expect(songs).toHaveTextContent(/Torrent.*Usenet/u);
+    expect(songs).not.toHaveTextContent('Soulseek');
+  });
+
+  it('shows nothing until there are two kinds of source to put in order', async () => {
+    fetchMusicSources.mockResolvedValue({ ...EVERY, available: ['torrent'] });
+    renderInAnAddress(<MusicSourcesList />);
+
+    await waitFor(() => {
+      expect(fetchMusicSources).toHaveBeenCalled();
+    });
+    await waitFor(() => {
+      expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    });
+    expect(screen.queryByText('Music sources')).not.toBeInTheDocument();
   });
 
   it('says when the orders could not be read', async () => {

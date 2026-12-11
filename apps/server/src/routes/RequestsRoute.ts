@@ -35,7 +35,10 @@ import {
   DownloadClientTestSchema,
 } from '@ValenceContracts/schemas/DownloadClient';
 import { GiveUpRulesSchema } from '@ValenceContracts/schemas/GiveUpRules';
-import { MusicSourcesSchema } from '@ValenceContracts/schemas/MusicSources';
+import {
+  MusicSourcesAnswerSchema,
+  MusicSourcesSchema,
+} from '@ValenceContracts/schemas/MusicSources';
 import {
   ArrAppChangeSchema,
   ArrAppChoicesSchema,
@@ -709,7 +712,7 @@ const changeGiveUpRulesRoute = createRoute({
   }),
 });
 
-const MusicSourcesAnswer = MusicSourcesSchema.openapi('MusicSources');
+const MusicSourcesAnswer = MusicSourcesAnswerSchema.openapi('MusicSources');
 
 const readMusicSourcesRoute = createRoute({
   method: 'get',
@@ -720,7 +723,7 @@ const readMusicSourcesRoute = createRoute({
     ...REFUSED_BODY,
     200: {
       description:
-        'The orders. An album order that is null searches every kind at once and takes the best',
+        'The orders, and the kinds of source the requests service has now. An album order that is null searches every kind at once and takes the best',
       content: { 'application/json': { schema: MusicSourcesAnswer } },
     },
   }),
@@ -735,7 +738,7 @@ const changeMusicSourcesRoute = createRoute({
   responses: failures({
     ...REFUSED_BODY,
     200: {
-      description: 'The orders, as kept',
+      description: 'The orders as kept, and the kinds of source the requests service has now',
       content: { 'application/json': { schema: MusicSourcesAnswer } },
     },
   }),

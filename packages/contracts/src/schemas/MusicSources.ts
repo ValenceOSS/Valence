@@ -14,23 +14,30 @@ const MusicSourcesSchema = z.object({
   albums: MusicSourceOrderSchema.nullable(),
 });
 
+const MusicSourcesAnswerSchema = MusicSourcesSchema.extend({
+  available: z.array(MusicSourceKindSchema).max(MUSIC_SOURCE_KINDS.length),
+});
+
 type MusicSourceKind = z.infer<typeof MusicSourceKindSchema>;
 
 type MusicSourceOrder = z.infer<typeof MusicSourceOrderSchema>;
 
 type MusicSources = z.infer<typeof MusicSourcesSchema>;
 
+type MusicSourcesAnswer = z.infer<typeof MusicSourcesAnswerSchema>;
+
 const MUSIC_SOURCES_DEFAULTS: MusicSources = {
   songs: ['soulseek', 'torrent', 'usenet'],
   albums: null,
 };
 
-export type { MusicSourceKind, MusicSourceOrder, MusicSources };
+export type { MusicSourceKind, MusicSourceOrder, MusicSources, MusicSourcesAnswer };
 
 export {
   MUSIC_SOURCE_KINDS,
   MUSIC_SOURCES_DEFAULTS,
   MusicSourceKindSchema,
   MusicSourceOrderSchema,
+  MusicSourcesAnswerSchema,
   MusicSourcesSchema,
 };

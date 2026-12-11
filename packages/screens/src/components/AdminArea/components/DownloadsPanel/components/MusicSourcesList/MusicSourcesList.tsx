@@ -52,8 +52,9 @@ const columnsOf = (heading: string): DataTableColumn<MusicSourceRow>[] => [
 /**
  * The order the kinds of source — Soulseek, torrent and usenet — are searched in for music: one
  * after another for a song asked for on its own, until one has it, and for an album either all at
- * once, the best release winning, or in an order of its own. Each order is changed by dragging its
- * rows, and saved as it is changed.
+ * once, the best release winning, or in an order of its own. Only the kinds of source the server
+ * has are listed, and nothing shows until there are two to put in order. Each order is changed by
+ * dragging its rows, and saved as it is changed.
  */
 const MusicSourcesList = () => {
   const sources = useQuery(requestsQueries.musicSources());
@@ -82,7 +83,14 @@ const MusicSourcesList = () => {
   }
 
   const kept = sources.data;
-  const rowsOf = (order: MusicSourceOrder) => order.map((id) => ({ id }));
+  const offered = kept.available;
+
+  if (offered.length < 2) {
+    return null;
+  }
+
+  const rowsOf = (order: MusicSourceOrder) =>
+    order.filter((kind) => offered.includes(kind)).map((id) => ({ id }));
 
   return (
     <div className="px-5 pb-2 pt-2">
@@ -100,7 +108,7 @@ const MusicSourcesList = () => {
           rows={rowsOf(kept.songs)}
           getRowId={(row) => row.id}
           onReorder={(ids) => {
-            const songs = inSourceOrder(ids);
+            const songs = inSourceOrder(ids, kept.songs, offered);
 
             if (songs !== null) {
               save({ ...kept, songs }, say('screens.downloadsPanel.musicSourcesList.songOrder'));
@@ -138,7 +146,7 @@ const MusicSourcesList = () => {
             rows={rowsOf(kept.albums)}
             getRowId={(row) => row.id}
             onReorder={(ids) => {
-              const albums = inSourceOrder(ids);
+              const albums = inSourceOrder(ids, kept.albums ?? kept.songs, offered);
 
               if (albums !== null) {
                 save(
