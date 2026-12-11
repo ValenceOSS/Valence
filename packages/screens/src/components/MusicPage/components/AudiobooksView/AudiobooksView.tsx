@@ -16,7 +16,7 @@ const AudiobooksView = () => {
       keeps="heard"
       lanes={MUSIC_LANES.page}
       discover={
-        <div className="-mx-[var(--music-lane)] flex flex-col gap-10 py-4">
+        <div className="-mx-[var(--music-lane)] flex flex-col gap-10 pb-4">
           <AudiobookDiscoverRows
             onOpen={(bookId) => {
               go({ book: bookId });
