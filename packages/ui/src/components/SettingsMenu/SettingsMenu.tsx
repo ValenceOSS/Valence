@@ -6,9 +6,9 @@ import {
 import { Lock as LockFilledIcon } from '@keyline-icons/react/fill';
 import { useState } from 'react';
 import * as RadixPopover from '@radix-ui/react-popover';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { Button } from '@ValenceUI/Button';
 import { HoverHighlight } from '@ValenceUI/HoverHighlight';
+import { MenuPages } from '@ValenceUI/MenuPages';
 import { Switch } from '@ValenceUI/Switch';
 import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
 import { cn } from '@ValenceUI/cn';
@@ -25,8 +25,6 @@ import type {
 
 const ROW =
   'relative z-10 flex min-h-9 w-full items-center gap-3 rounded-[0.625rem] px-3 py-2 text-start text-sm';
-
-const SLIDE = 28;
 
 /**
  * Reads what a row is currently set to, for the answer shown at its right — the chosen label for a
@@ -84,7 +82,6 @@ const SettingsMenu = ({
 
   const [openId, setOpenId] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
-  const prefersReducedMotion = useReducedMotionConfig();
   const { containerRef, rect, follow, clear } = useSlidingHighlight();
 
   const opened =
@@ -92,8 +89,6 @@ const SettingsMenu = ({
       (row): row is SettingsChoiceRow | SettingsPanelRow =>
         opensSomething(row) && row.id === openId,
     ) ?? null;
-
-  const travel = prefersReducedMotion === true ? 0 : SLIDE;
 
   const close = () => {
     clear();
@@ -144,22 +139,17 @@ const SettingsMenu = ({
             POPUP_MOTION,
           )}
         >
-          <AnimatePresence initial={false} mode="wait">
-            <motion.div
-              key={opened?.id ?? 'root'}
-              initial={{ opacity: 0, x: opened === null ? -travel : travel }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: opened === null ? travel : -travel }}
-              transition={{ duration: prefersReducedMotion === true ? 0 : 0.18, ease: 'easeOut' }}
-              ref={containerRef}
-              onPointerMove={follow}
-              onPointerLeave={clear}
-              onFocusCapture={follow}
-              onBlurCapture={clear}
-              className="relative flex max-h-[66vh] flex-col overflow-y-auto"
-            >
-              <HoverHighlight rect={rect} radius="nested" />
+          <div
+            ref={containerRef}
+            onPointerMove={follow}
+            onPointerLeave={clear}
+            onFocusCapture={follow}
+            onBlurCapture={clear}
+            className="relative flex max-h-[66vh] flex-col overflow-y-auto"
+          >
+            <HoverHighlight rect={rect} radius="nested" />
 
+            <MenuPages page={opened?.id ?? 'root'} direction={opened === null ? -1 : 1}>
               {opened === null
                 ? rows.map((row) => {
                     const answer = answerOf(row);
@@ -295,8 +285,8 @@ const SettingsMenu = ({
                           </Button>
                         ))),
                   ]}
-            </motion.div>
-          </AnimatePresence>
+            </MenuPages>
+          </div>
         </RadixPopover.Content>
       </RadixPopover.Portal>
     </RadixPopover.Root>
