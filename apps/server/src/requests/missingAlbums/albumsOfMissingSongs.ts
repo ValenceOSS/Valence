@@ -1,3 +1,4 @@
+import { albumKeyOfMissingSong } from '@ValenceCore/functions/albumKeyOfMissingSong';
 import type { PlaylistMissingEntry } from '@ValenceContracts/schemas/Playlist';
 import type { GroupedAlbum } from '@ValenceServer/requests/missingAlbums/GroupedAlbum';
 
@@ -13,9 +14,7 @@ const albumsOfMissingSongs = (songs: readonly PlaylistMissingEntry[]): GroupedAl
   const albums = new Map<string, GroupedAlbum>();
 
   for (const song of songs) {
-    const key =
-      song.releaseId ??
-      `${song.artist.toLowerCase()}\u0000${(song.album ?? song.title).toLowerCase()}`;
+    const key = albumKeyOfMissingSong(song);
     const kept = albums.get(key);
 
     albums.set(

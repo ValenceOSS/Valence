@@ -398,7 +398,7 @@ import type { Departure } from '@ValenceServer/requests/arrivals/matchDepartures
 import { matchRematches } from '@ValenceServer/requests/arrivals/matchRematches';
 import { createDatabaseLibraryHolds } from '@ValenceServer/requests/arrivals/createDatabaseLibraryHolds';
 import { createDatabaseCatalogueLookup } from '@ValenceServer/requests/catalogue/createDatabaseCatalogueLookup';
-import { heldAlbumsOf } from '@ValenceServer/requests/arrivals/heldAlbumsOf';
+import { heldMusicOf } from '@ValenceServer/requests/arrivals/heldMusicOf';
 import { heldInLibraryOf } from '@ValenceServer/requests/arrivals/heldInLibraryOf';
 import { findOnMusicBrainz } from '@ValenceServer/requests/deezer/findOnMusicBrainz';
 import type { Discovery } from '@ValenceServer/requests/catalogue/Discovery';
@@ -3687,24 +3687,27 @@ const jobs = createJobQueue({
           }
 
           const catalogueId = request.musicBrainzId ?? request.tmdbId?.toString() ?? '';
-          const mediaId = isMusicRequest(request.kind)
-            ? request.musicBrainzId === null
+          const mediaId =
+            request.kind === 'song'
               ? null
-              : await tieRequestedAlbum(
-                  requestedAlbums,
-                  filed.libraryId,
-                  request.musicBrainzId,
-                  filed.folder,
-                )
-            : isBookRequest(request.kind) ||
-                request.kind === 'bookSeries' ||
-                request.tmdbId === null
-              ? null
-              : await libraryService.findByCatalogueId(
-                  filed.libraryId,
-                  request.kind,
-                  request.tmdbId.toString(),
-                );
+              : isMusicRequest(request.kind)
+                ? request.musicBrainzId === null
+                  ? null
+                  : await tieRequestedAlbum(
+                      requestedAlbums,
+                      filed.libraryId,
+                      request.musicBrainzId,
+                      filed.folder,
+                    )
+                : isBookRequest(request.kind) ||
+                    request.kind === 'bookSeries' ||
+                    request.tmdbId === null
+                  ? null
+                  : await libraryService.findByCatalogueId(
+                      filed.libraryId,
+                      request.kind,
+                      request.tmdbId.toString(),
+                    );
 
           jobs.reportProgress(
             jobId,
@@ -3714,7 +3717,11 @@ const jobs = createJobQueue({
           );
 
           if (mediaId === null) {
-            if (!isBookRequest(request.kind) && request.kind !== 'bookSeries') {
+            if (
+              !isBookRequest(request.kind) &&
+              request.kind !== 'bookSeries' &&
+              request.kind !== 'song'
+            ) {
               log.warn(
                 'requests',
                 `${filed.title} was filed, but reading ${filed.folder} did not find it as the catalogue’s ${catalogueId}`,
@@ -3956,9 +3963,7 @@ const jobs = createJobQueue({
                       into.id,
                       into.keepsShowsTogether,
                     )
-                  : isMusicRequest(request.kind)
-                    ? await heldAlbumsOf(arrivalLookup, catalogue.albums)
-                    : null,
+                  : await heldMusicOf(arrivalLookup, request.kind, catalogue),
             });
           }
 

@@ -13,7 +13,17 @@ describe('heldSongIn', () => {
       albumId: 'held',
       quality: 'flac',
     });
-    expect(songs).toHaveBeenCalledWith([{ releaseGroupId: ALBUM, title: 'Jóga' }]);
+    expect(songs).toHaveBeenCalledWith([{ releaseGroupId: ALBUM, title: 'Jóga', albumId: null }]);
+  });
+
+  it('asks first for the copy of the album a request already points at', async () => {
+    const songs = vi.fn(() => Promise.resolve(new Map()));
+
+    await heldSongIn({ songs }, 'Jóga', { albumMusicBrainzId: ALBUM }, 'pointed');
+
+    expect(songs).toHaveBeenCalledWith([
+      { releaseGroupId: ALBUM, title: 'Jóga', albumId: 'pointed' },
+    ]);
   });
 
   it('finds nothing without an album to look on', async () => {

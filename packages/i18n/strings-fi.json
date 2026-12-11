@@ -1132,7 +1132,7 @@
   {
     "handler": "client.music.levellingChoices.wholeAlbums",
     "text": "Koko albumit",
-    "context": "A music volume levelling choice: each album is evened out as a whole."
+    "context": "A music volume levelling choice: each album is evened out as a whole. Also the choice, in the windows for requesting missing songs on the web and the phone, to request the albums the songs are on rather than each song on its own."
   },
   {
     "handler": "client.music.liveRadio",
@@ -2750,11 +2750,6 @@
     "context": "The label of a spinner, used in the release search panel in the admin area and in the request releases tab in the request detail dialog."
   },
   {
-    "handler": "common.askingForSongsDoneOfTotal",
-    "text": "Asking for {done} of {total}…",
-    "context": "A note in the window for requesting missing songs, on the web and the phone, while the songs are asked for one after another. {done} is how many have been asked for so far and {total} how many there are."
-  },
-  {
     "handler": "common.askingTheCatalogue",
     "text": "Haetaan katalogista",
     "context": "The label of a spinner, used in several places, among them the ask for media dialog in the admin area and the correction picker in the admin area."
@@ -4041,11 +4036,6 @@
     "context": "The title, used in several places, among them the show of the phone app (from `askHowMuchToDownload`) and the downloads of the phone app (from `askToKeepAProgrammeOnThisPhone`). {title} is filled in by the app."
   },
   {
-    "handler": "common.dragToChangeTheOrder",
-    "text": "Vedä järjestyksen muuttamiseksi",
-    "context": "The label of the handle a table row is dragged by to change the order."
-  },
-  {
     "handler": "common.dragToMovePinchToZoom",
     "text": "Vedä kuvaa siirtääksesi sitä. Zoomaa nipistämällä.",
     "context": "A hint beside a picture being framed after an upload: it can be dragged into place, or moved with two fingers on a trackpad, and pinched to draw it nearer."
@@ -5199,7 +5189,7 @@
   {
     "handler": "common.move",
     "text": "Siirrä",
-    "context": "The label of a dialog companion, used in the move entry dialog in the files panel and in the sketch tools in the sketch studio."
+    "context": "The label of a dialog companion, used in the move entry dialog in the files panel and in the sketch tools in the sketch studio, and of the handle a table row is moved by where the row has no name to give it."
   },
   {
     "handler": "common.moveDown",
@@ -6730,6 +6720,11 @@
     "context": "The label of a glass circle, used in several places, among them the library of the phone app and the search of the phone app."
   },
   {
+    "handler": "common.requestedSongsDoneOfTotal",
+    "text": "Requested {done} of {total}…",
+    "context": "A note in the window for requesting missing songs, on the web, while the songs are requested one after another. {done} is how many have been requested so far, starting at 0, and {total} how many there are."
+  },
+  {
     "handler": "common.requestHere",
     "text": "Pyydä täältä",
     "context": "Button asking for a copy of a title on this server, though a linked server already has it."
@@ -6792,7 +6787,7 @@
   {
     "handler": "common.requestTitle",
     "text": "Pyydä {title}",
-    "context": "Asking for something by name, on the web: the title of the window that asks which quality to request a title at, and the label of the tick beside an album in the window for requesting a playlist's missing songs, read out by screen readers. {title} is the title or album."
+    "context": "Asking for something by name: on the web, the title of the window that asks which quality to request a title at. Read out by screen readers, on the web, the phone and the television, as the label of the switch beside an album or a song in the windows for requesting missing songs, and of the Request button beside a song not in the library, in a playlist, a mix or an album's page. {title} is the title, album or song."
   },
   {
     "handler": "common.resetAndRebuild",
@@ -7287,7 +7282,7 @@
   {
     "handler": "common.songs2",
     "text": "Kappaleet",
-    "context": "Text shown, used in several places, among them the music results in the search of the phone app and the search of the television app."
+    "context": "Text shown, used in several places, among them the music results in the search of the phone app and the search of the television app, the heading over an album's songs on its page, and the choice, in the windows for requesting missing songs on the web and the phone, to request each song on its own rather than the albums they are on."
   },
   {
     "handler": "common.songsAndMinutes",
@@ -7907,12 +7902,7 @@
   {
     "handler": "common.titleIsRequested",
     "text": "{title} pyydetty",
-    "context": "A message in an alert in the artist story in the artist of the phone app. {title} is filled in by the app. Also said by the phone once a missing song's album is requested from a playlist."
-  },
-  {
-    "handler": "common.titleRequested",
-    "text": "“{title}” requested",
-    "context": "A notice after one song was requested on its own, on the web and the phone. {title} is the song."
+    "context": "A message in an alert in the artist story in the artist of the phone app. {title} is filled in by the app. Also said by the phone once a missing song's album is requested from a playlist, and by the web and the phone once one song is requested on its own, when {title} is the song."
   },
   {
     "handler": "common.titleTheTrailer",
@@ -11293,6 +11283,11 @@
     "handler": "error.server.noQualityHereIsAvailableTo",
     "text": "Mikään tässä olevista laaduista ei ole sinulle käytettävissä, joten tätä ei voi pyytää.",
     "context": "An error the server answers with (HTTP 403) in the app on the server (from `createAppContext`), when every quality profile for the library is kept to other people."
+  },
+  {
+    "handler": "error.server.noSourceFetchesSongs",
+    "text": "None of the server’s download sources can fetch a song on its own. Request its album instead.",
+    "context": "An error the server answers with (HTTP 400) when somebody asks for one song but no download source the requests service has can fetch a single song, in the app on the server (from `createAppContext`). The app offers the album instead."
   },
   {
     "handler": "error.server.somethingOfThatNameIsAlready",
@@ -32877,7 +32872,7 @@
   {
     "handler": "screens.filesPanel.moveEntryDialog.moveName",
     "text": "Siirrä {name}",
-    "context": "The title of the dialog for moving a file or folder in a library. {name} is the file or folder's name."
+    "context": "The title of the dialog for moving a file or folder in a library, and the label of the handle a table row is dragged by, or moved up and down with the arrow keys, to change the order, such as the order music sources are searched in. {name} is the file, folder or row's name."
   },
   {
     "handler": "screens.filesPanel.moveEntryDialog.moveThis",
@@ -45774,6 +45769,11 @@
     "handler": "ui.dataTable.filterById",
     "text": "Suodata: {id}",
     "context": "The label of a option menu in the data table. {id} is filled in by the app."
+  },
+  {
+    "handler": "ui.dataTable.movedToAtOfCount",
+    "text": "Moved to {at} of {count}",
+    "context": "Read out by a screen reader after a row of a table, such as one of the music sources, is moved up or down with the arrow keys on its handle. {at} is the row's new place, counted from 1, and {count} how many rows there are."
   },
   {
     "handler": "ui.dataTable.nothingHereYet",

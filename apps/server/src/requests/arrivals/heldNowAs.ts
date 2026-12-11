@@ -15,7 +15,9 @@ const heldNowAs = async (
   lookup: Pick<CatalogueLookup, 'films' | 'series' | 'albums' | 'songs'>,
 ): Promise<string | null> => {
   if (request.kind === 'song') {
-    return (await heldSongIn(lookup, request.title, request.song))?.albumId ?? null;
+    const held = await heldSongIn(lookup, request.title, request.song, request.mediaId);
+
+    return held?.albumId ?? null;
   }
 
   if (isMusicRequest(request.kind)) {

@@ -37,6 +37,7 @@ const serveSegment = (app: OpenAPIHono, context: AppContext): void => {
     peerRequests,
     readAccount,
     recordAudit,
+    everyRequest,
   } = context;
 
   app.openapi(listSegmentsRoute, async (context) => {
@@ -155,6 +156,7 @@ const serveSegment = (app: OpenAPIHono, context: AppContext): void => {
       music,
       requires,
       peerOf: (headers) => peerRequests.get(headers),
+      everyRequest,
     });
   }
 

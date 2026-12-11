@@ -46,6 +46,7 @@ const RECORDINGS = {
       releases: [
         {
           id: 'homogenic-cd',
+          status: 'Official',
           'release-group': {
             id: HOMOGENIC,
             title: 'Homogenic',
@@ -83,6 +84,7 @@ const SONG = {
   albumMusicBrainzId: HOMOGENIC,
   album: 'Homogenic',
   place: 2,
+  disc: null,
 };
 
 describe('describeSongForRequest', () => {
@@ -131,6 +133,43 @@ describe('describeSongForRequest', () => {
     ).toBeNull();
     expect(readAlbum).toHaveBeenCalledWith(HOMOGENIC);
     expect(web.json).not.toHaveBeenCalled();
+  });
+
+  it('gives the disc a song is on where its album has more than one', async () => {
+    const readAlbum = vi.fn(() =>
+      Promise.resolve({
+        title: 'Homogenic',
+        year: 1997,
+        aliases: [],
+        overview: null,
+        posterUrl: null,
+        runtimeMinutes: null,
+        releaseDates: { theatrical: null, digital: null, physical: null },
+        episodes: [],
+        isEnded: false,
+        artist: 'Björk',
+        albums: [
+          {
+            id: HOMOGENIC,
+            title: 'Homogenic',
+            type: 'album' as const,
+            firstReleased: null,
+            tracks: [
+              { title: 'Hunter', seconds: 255, recordingId: HUNTER, place: 1 },
+              { title: 'Jóga', seconds: 305, recordingId: JOGA, place: 1 },
+            ],
+          },
+        ],
+      }),
+    );
+
+    expect(
+      await describeSongForRequest(
+        aWeb(),
+        { musicBrainzId: JOGA, albumMusicBrainzId: HOMOGENIC },
+        readAlbum,
+      ),
+    ).toMatchObject({ song: { ...SONG, place: 1, disc: 2 } });
   });
 
   it('knows nothing of a song not on the album', async () => {

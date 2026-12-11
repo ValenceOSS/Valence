@@ -6,7 +6,7 @@ import type { MusicQuality } from '@ValenceContracts/schemas/ParsedRelease';
 
 type NamedBook = { key: string; title: string };
 
-type HeldSongAsked = { releaseGroupId: string; title: string };
+type HeldSongAsked = { releaseGroupId: string; title: string; albumId?: string | null };
 
 type CatalogueLookup = {
   films: (tmdbIds: readonly string[]) => Promise<ReadonlyMap<string, string>>;

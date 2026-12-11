@@ -6,14 +6,14 @@ import type { ListenBook } from './BookFile';
 
 /**
  * Where a chapter mark falls, in seconds: its own timescale where the file gives one, and otherwise
- * milliseconds, which is how a tagged MP3's chapter frames count.
+ * seconds already, which is how music-metadata hands over a tagged MP3's chapter frames.
  *
  * @param at - The point, in the file's units.
  * @param timeScale - How many of those units make a second, where the file says.
  * @returns The point in seconds.
  */
 const secondsOf = (at: number, timeScale: number | undefined): number =>
-  at / (timeScale !== undefined && timeScale > 0 ? timeScale : 1000);
+  at / (timeScale !== undefined && timeScale > 0 ? timeScale : 1);
 
 /**
  * The chapters an audiobook file marks inside itself, each from where it starts to where the next

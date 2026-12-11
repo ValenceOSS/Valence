@@ -99,7 +99,7 @@ describe('matchDepartures', () => {
   });
 
   it('lets a song go once it is taken out of an album the library still holds, and follows one moved', async () => {
-    const asked: { releaseGroupId: string; title: string }[][] = [];
+    const asked: { releaseGroupId: string; title: string; albumId?: string | null }[][] = [];
     const songOf = (title: string, mediaId: string) =>
       aShownRequest({
         kind: 'song',
@@ -112,6 +112,7 @@ describe('matchDepartures', () => {
           albumMusicBrainzId: ALBUM,
           album: 'OK Computer',
           place: 1,
+          disc: null,
         },
       });
     const kept = songOf('Airbag', 'ok-computer');
@@ -144,5 +145,10 @@ describe('matchDepartures', () => {
       { request: moved, mediaId: 'ok-computer-2' },
     ]);
     expect(asked).toHaveLength(1);
+    expect(asked[0]?.[0]).toEqual({
+      releaseGroupId: ALBUM,
+      title: 'Airbag',
+      albumId: 'ok-computer',
+    });
   });
 });

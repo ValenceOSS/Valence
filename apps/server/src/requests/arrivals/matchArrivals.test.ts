@@ -107,7 +107,13 @@ describe('matchArrivals', () => {
       tmdbId: null,
       title: 'Airbag',
       musicBrainzId: recording,
-      song: { recordingId: recording, albumMusicBrainzId: ALBUM, album: 'OK Computer', place: 1 },
+      song: {
+        recordingId: recording,
+        albumMusicBrainzId: ALBUM,
+        album: 'OK Computer',
+        place: 1,
+        disc: null,
+      },
       items: [aShownRequestItem({ musicBrainzId: recording })],
     });
     const lookup = {

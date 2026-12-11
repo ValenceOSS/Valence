@@ -82,7 +82,11 @@ const matchDepartures = async ({
     songs.length === 0
       ? new Map<string, { albumId: string }>()
       : await lookup.songs(
-          songs.map(({ request, album }) => ({ releaseGroupId: album, title: request.title })),
+          songs.map(({ request, mediaId, album }) => ({
+            releaseGroupId: album,
+            title: request.title,
+            albumId: mediaId,
+          })),
         );
   const departed: Departure[] = songs.flatMap(({ request, mediaId, album }) => {
     const now = songsHeld.get(songKeyOf(album, request.title))?.albumId ?? null;

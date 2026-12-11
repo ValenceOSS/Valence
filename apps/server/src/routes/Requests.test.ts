@@ -1712,6 +1712,32 @@ describe('requests for films and series, through the server', () => {
     ).toMatchObject({ error: 'There’s no music library to put it in.' });
   });
 
+  it('refuses a song where no source the service has can fetch one on its own', async () => {
+    const { ask, readStatus, requests } = await build({
+      isOn: true,
+      granted: ['requests.askMusic'],
+      service: aWillingKeeper,
+      libraries: [MUSIC],
+    });
+    const songAsked = async (fetchesSongs: boolean) => {
+      readStatus.mockResolvedValue({ kind: 'answered', status: { ...A_STATUS, fetchesSongs } });
+      await requests?.check();
+
+      return (
+        await ask('/api/requests/media', 'POST', {
+          kind: 'song',
+          musicBrainzId: '1c3b8e0f-5a5d-4c1e-9d6a-2b7f0e3a4c51',
+          albumMusicBrainzId: '6ba7b810-9dad-11d1-80b4-00c04fd430c8',
+        })
+      ).json();
+    };
+
+    expect(await songAsked(false)).toMatchObject({ code: 'error.server.noSourceFetchesSongs' });
+    expect(await songAsked(true)).toMatchObject({
+      code: 'error.server.thatSongCannotBeFoundOnItsOwn',
+    });
+  });
+
   it('searches MusicBrainz for artists and albums, for whoever may ask', async () => {
     const hit: MusicCatalogueHit = {
       kind: 'artist',

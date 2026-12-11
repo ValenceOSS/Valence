@@ -19,7 +19,6 @@ import {
 } from '#dialect/Schema';
 import { qualityOfTracks } from '@ValenceServer/requests/catalogue/qualityOfTracks';
 import { songKeyOf } from '@ValenceServer/requests/catalogue/songKeyOf';
-import type { MusicQuality } from '@ValenceContracts/schemas/ParsedRelease';
 import { z } from 'zod';
 import { nameKey } from '@ValenceServer/music/nameKey';
 import { createDatabaseHeldTitles } from '@ValenceServer/requests/titles/createDatabaseHeldTitles';
@@ -240,6 +239,13 @@ const createDatabaseCatalogueLookup = (db: AnyValenceDatabase): CatalogueLookup 
     }
 
     const keys = new Set(wanted.map((song) => songKeyOf(song.releaseGroupId, song.title)));
+    const pointedAt = new Set(
+      wanted.flatMap((song) =>
+        song.albumId === undefined || song.albumId === null
+          ? []
+          : [`${songKeyOf(song.releaseGroupId, song.title)}@${song.albumId}`],
+      ),
+    );
     const rows = await db
       .select({
         releaseGroupId: musicAlbum.releaseGroupMusicbrainzId,
@@ -262,17 +268,32 @@ const createDatabaseCatalogueLookup = (db: AnyValenceDatabase): CatalogueLookup 
           isStillThere(),
         ),
       );
-    const held = new Map<string, { albumId: string; quality: MusicQuality }>();
+    const found = new Map<string, (typeof rows)[number][]>();
 
     for (const row of rows) {
       const key = row.releaseGroupId === null ? null : songKeyOf(row.releaseGroupId, row.title);
 
-      if (key !== null && keys.has(key) && !held.has(key)) {
-        held.set(key, { albumId: row.albumId, quality: qualityOfTracks([row]) });
+      if (key !== null && keys.has(key)) {
+        addToGroup(found, key, row);
       }
     }
 
-    return held;
+    return new Map(
+      [...found].flatMap(([key, copies]) => {
+        const [best] = copies.toSorted(
+          (left, right) =>
+            Number(pointedAt.has(`${key}@${right.albumId}`)) -
+              Number(pointedAt.has(`${key}@${left.albumId}`)) ||
+            Number(right.isLossless) - Number(left.isLossless) ||
+            (right.bitDepth ?? 0) - (left.bitDepth ?? 0) ||
+            left.albumId.localeCompare(right.albumId),
+        );
+
+        return best === undefined
+          ? []
+          : [[key, { albumId: best.albumId, quality: qualityOfTracks([best]) }] as const];
+      }),
+    );
   },
 
   seriesNarrators: async (series) => {

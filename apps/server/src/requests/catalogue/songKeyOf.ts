@@ -1,13 +1,13 @@
-import { nameKey } from '@ValenceServer/music/nameKey';
+import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
 
 /**
- * The key a song is known by on an album, however its title is spelled or cased.
+ * The key a song is known by on an album, however its title is spelled, cased or punctuated.
  *
  * @param releaseGroupId - The album's release group's MusicBrainz id.
  * @param title - The song's title.
  * @returns The key.
  */
 const songKeyOf = (releaseGroupId: string, title: string): string =>
-  `${releaseGroupId}/${nameKey(title)}`;
+  `${releaseGroupId}/${reduceTitle(title)}`;
 
 export { songKeyOf };

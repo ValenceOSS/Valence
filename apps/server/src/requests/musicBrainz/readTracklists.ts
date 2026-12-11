@@ -1,5 +1,6 @@
 import { releasesAddress } from '@ValenceServer/requests/musicBrainz/releasesAddress';
 import { MusicBrainzReleasePageSchema } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleasePageSchema';
+import type { MusicBrainzRelease } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleasePageSchema';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 import type { AlbumTrack } from '@ValenceContracts/schemas/MediaRequest';
 
@@ -9,29 +10,52 @@ type Tracklist = {
   tracks: readonly AlbumTrack[];
 };
 
+type Edition = { times: number; places: ReadonlyMap<string, number> };
+
 const RELEASES_PER_PAGE = 100;
 
 const MOST_PAGES = 10;
+
+/**
+ * Where each recording of a release is on its disc, the first place it is at where it is at two.
+ *
+ * @param release - The release.
+ * @returns Each recording's place.
+ */
+const placesOf = (release: MusicBrainzRelease): ReadonlyMap<string, number> => {
+  const places = new Map<string, number>();
+
+  for (const medium of release.media) {
+    for (const [at, track] of medium.tracks.entries()) {
+      if (track.recording !== null && !places.has(track.recording.id)) {
+        places.set(track.recording.id, at + 1);
+      }
+    }
+  }
+
+  return places;
+};
 
 /**
  * The tracks of every official release an artist or a release group has, kept as the longest
  * edition of each release group: which recordings they are, what each track is called, how long it
  * runs, which recording it is and where it is on its disc. How many tracks a complete copy holds is
  * the standard edition's count, the one most of its releases share, the shorter where two tie, since
- * a deluxe reissue or a box set is pressed far less often and hardly anybody shares one. Read a page
- * at a time, since MusicBrainz answers once a second.
+ * a deluxe reissue or a box set is pressed far less often and hardly anybody shares one; a track on
+ * the standard edition is placed where that edition has it, and only a bonus track where the longest
+ * edition does. Read a page at a time, since MusicBrainz answers once a second.
  *
  * @param web - The way out to the web, paced as MusicBrainz asks.
  * @param of - The artist, or the one release group, whose releases to read.
- * @returns Each release group's longest edition, by its id, with its standard edition's count;
- *   empty where MusicBrainz cannot be asked.
+ * @returns Each release group's longest edition, by its id, with its standard edition's count and
+ *   places; empty where MusicBrainz cannot be asked.
  */
 const readTracklists = async (
   web: MusicWeb,
   of: { artist: string } | { releaseGroup: string },
 ): Promise<Map<string, Tracklist>> => {
   const longest = new Map<string, Tracklist>();
-  const pressings = new Map<string, Map<number, number>>();
+  const editions = new Map<string, Map<number, Edition>>();
 
   for (let page = 0; page < MOST_PAGES; page += 1) {
     const read = MusicBrainzReleasePageSchema.safeParse(
@@ -52,10 +76,16 @@ const readTracklists = async (
 
       const trackCount = release.media.reduce((sum, medium) => sum + medium['track-count'], 0);
       const known = longest.get(group);
-      const counted = pressings.get(group) ?? new Map<number, number>();
+      const pressed = editions.get(group) ?? new Map<number, Edition>();
+      const edition = pressed.get(trackCount);
 
-      counted.set(trackCount, (counted.get(trackCount) ?? 0) + 1);
-      pressings.set(group, counted);
+      pressed.set(
+        trackCount,
+        edition === undefined
+          ? { times: 1, places: placesOf(release) }
+          : { ...edition, times: edition.times + 1 },
+      );
+      editions.set(group, pressed);
 
       if (known === undefined || trackCount > known.tracks.length) {
         longest.set(group, {
@@ -84,11 +114,27 @@ const readTracklists = async (
 
   return new Map(
     [...longest].map(([group, tracklist]) => {
-      const [standard] = [...(pressings.get(group) ?? [])].toSorted(
-        ([count, times], [otherCount, otherTimes]) => otherTimes - times || count - otherCount,
+      const [standard] = [...(editions.get(group) ?? [])].toSorted(
+        ([count, edition], [otherCount, other]) =>
+          other.times - edition.times || count - otherCount,
       );
+      const places = standard?.[1].places;
 
-      return [group, { ...tracklist, trackCount: standard?.[0] ?? tracklist.trackCount }];
+      return [
+        group,
+        {
+          ...tracklist,
+          trackCount: standard?.[0] ?? tracklist.trackCount,
+          tracks: tracklist.tracks.map((track) => {
+            const place =
+              track.recordingId === null || track.recordingId === undefined
+                ? undefined
+                : places?.get(track.recordingId);
+
+            return place === undefined ? track : { ...track, place };
+          }),
+        },
+      ];
     }),
   );
 };

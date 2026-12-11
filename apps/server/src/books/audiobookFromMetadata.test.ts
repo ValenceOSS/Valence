@@ -92,12 +92,24 @@ describe('audiobookFromMetadata', () => {
     ]);
   });
 
-  it('counts chapter marks without a timescale in milliseconds, and never past the end', () => {
+  it('counts chapter marks without a timescale in seconds, as an MP3’s come, and never past the end', () => {
     const heard = audiobookFromMetadata(
-      metadata({}, { duration: 100, chapters: [{ title: 'All of it', start: 0, end: 900_000 }] }),
+      metadata(
+        {},
+        {
+          duration: 100,
+          chapters: [
+            { title: 'Start', start: 0, end: 42.5 },
+            { title: 'Rest', start: 42.5, end: 900 },
+          ],
+        },
+      ),
     );
 
-    expect(heard?.marks).toEqual([{ title: 'All of it', startSeconds: 0, endSeconds: 100 }]);
+    expect(heard?.marks).toEqual([
+      { title: 'Start', startSeconds: 0, endSeconds: 42.5 },
+      { title: 'Rest', startSeconds: 42.5, endSeconds: 100 },
+    ]);
   });
 
   it('says where a track comes among the book’s tracks', () => {

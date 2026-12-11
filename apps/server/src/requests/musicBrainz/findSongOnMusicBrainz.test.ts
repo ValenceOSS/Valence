@@ -18,8 +18,10 @@ const aRelease = (
   title: string,
   type: string,
   secondary: string[] = [],
+  status = 'Official',
 ) => ({
   id,
+  status,
   'release-group': { id: group, title, 'primary-type': type, 'secondary-types': secondary },
 });
 
@@ -96,6 +98,49 @@ describe('findSongOnMusicBrainz', () => {
         releaseId: null,
       }),
     ).toBeNull();
+  });
+
+  it('counts only official releases, so a bootleg album never outranks the real one', async () => {
+    const bootleg = '3c3d8f5c-0000-4000-8000-000000000004';
+    const web = aWeb([
+      {
+        ...JOGA,
+        releases: [
+          aRelease('bootleg', bootleg, 'Live Somewhere', 'Album', [], 'Bootleg'),
+          aRelease('single', SINGLE, 'Jóga', 'Single'),
+        ],
+      },
+    ]);
+
+    expect(
+      await findSongOnMusicBrainz(web, {
+        title: 'Jóga',
+        artist: 'Björk',
+        album: null,
+        releaseId: null,
+      }),
+    ).toEqual({ recordingId: 'recording-joga', albumMusicBrainzId: SINGLE });
+  });
+
+  it('takes the recording titled as asked over another version of it on the same album', async () => {
+    const web = aWeb([
+      { ...JOGA, id: 'recording-live', title: 'Jóga (Live)' },
+      {
+        ...JOGA,
+        id: 'recording-rare',
+        releases: [aRelease('homogenic', ALBUM, 'Homogenic', 'Album')],
+      },
+      JOGA,
+    ]);
+
+    expect(
+      await findSongOnMusicBrainz(web, {
+        title: 'Jóga',
+        artist: 'Björk',
+        album: 'Homogenic',
+        releaseId: null,
+      }),
+    ).toEqual({ recordingId: 'recording-joga', albumMusicBrainzId: ALBUM });
   });
 
   it('finds nothing where MusicBrainz cannot be asked', async () => {

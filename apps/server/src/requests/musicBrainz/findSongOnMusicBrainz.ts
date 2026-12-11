@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { nameKey } from '@ValenceServer/music/nameKey';
+import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
 import { baseTitleOf } from '@ValenceServer/requests/musicBrainz/baseTitleOf';
 import { escapedForMusicBrainz } from '@ValenceServer/requests/musicBrainz/escapedForMusicBrainz';
 import { isCreditedTo } from '@ValenceServer/requests/musicBrainz/isCreditedTo';
@@ -25,7 +26,11 @@ const RecordingsSchema = z.object({
           releases: z
             .array(
               z
-                .object({ id: z.string(), 'release-group': UncreditedGroupSchema })
+                .object({
+                  id: z.string(),
+                  status: z.string().nullable().catch(null),
+                  'release-group': UncreditedGroupSchema,
+                })
                 .nullable()
                 .catch(null),
             )
@@ -51,8 +56,10 @@ const isSameName = (one: string, other: string): boolean =>
  * Finds a song another service named, by its title and artist, as MusicBrainz knows it: the
  * recording, and the album to file it under — the release it was named on where the service said,
  * or else the album it named, or else the album the song is best known from, an album before a
- * single and either before a compilation. Only a recording of that title credited to that artist is
- * taken, so nothing is asked for that the person did not mean.
+ * single and either before a compilation. Only an official release counts, and only a recording of
+ * that title credited to that artist is taken, so nothing is asked for that the person did not
+ * mean; on the album, a recording titled exactly as asked comes before another version of it, and
+ * then the one on the most releases.
  *
  * @param web - The way out to the web, paced as MusicBrainz asks.
  * @param song - The song.
@@ -68,21 +75,35 @@ const findSongOnMusicBrainz = async (
       `https://musicbrainz.org/ws/2/recording/?query=${encodeURIComponent(query)}&fmt=json&limit=${HITS.toString()}`,
     ),
   );
-  const pairs = (read.success ? read.data.recordings : []).flatMap((recording) =>
-    recording === null ||
-    !isSameName(recording.title, song.title) ||
-    !isCreditedTo(recording, song.artist)
-      ? []
-      : recording.releases.flatMap((release) =>
-          release === null ? [] : [{ recordingId: recording.id, release }],
-        ),
+  const pairs = (read.success ? read.data.recordings : []).flatMap((recording) => {
+    if (
+      recording === null ||
+      !isSameName(recording.title, song.title) ||
+      !isCreditedTo(recording, song.artist)
+    ) {
+      return [];
+    }
+
+    const official = recording.releases.flatMap((release) =>
+      release === null || release.status?.toLowerCase() !== 'official' ? [] : [release],
+    );
+
+    return official.map((release) => ({
+      recordingId: recording.id,
+      isExact: reduceTitle(recording.title) === reduceTitle(song.title),
+      releases: official.length,
+      release,
+    }));
+  });
+  const bestFirst = pairs.toSorted(
+    (left, right) => Number(right.isExact) - Number(left.isExact) || right.releases - left.releases,
   );
   const named =
-    pairs.find((pair) => song.releaseId !== null && pair.release.id === song.releaseId) ??
-    pairs.find(
+    bestFirst.find((pair) => song.releaseId !== null && pair.release.id === song.releaseId) ??
+    bestFirst.find(
       (pair) => song.album !== null && isSameName(pair.release['release-group'].title, song.album),
     ) ??
-    pairs.toSorted(
+    bestFirst.toSorted(
       (left, right) =>
         rankOfReleaseGroup(left.release['release-group']) -
         rankOfReleaseGroup(right.release['release-group']),

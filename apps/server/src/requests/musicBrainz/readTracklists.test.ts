@@ -49,6 +49,30 @@ describe('readTracklists', () => {
     expect(read.get('album')?.recordings).toEqual(['a', 'b', 'c', 'live-1', 'live-2']);
   });
 
+  it('places a track where the standard edition has it, and a bonus track where the longest does', async () => {
+    const standard = ['a', 'b', 'c', 'd'];
+    const web = aWeb([
+      {
+        'release-count': 3,
+        releases: [
+          aRelease('album', standard),
+          aRelease('album', ['a', 'b'], ['c', 'd', 'bonus']),
+          aRelease('album', standard),
+        ],
+      },
+    ]);
+
+    const read = await readTracklists(web, { releaseGroup: 'album' });
+
+    expect(read.get('album')?.tracks.map((track) => [track.recordingId, track.place])).toEqual([
+      ['a', 1],
+      ['b', 2],
+      ['c', 3],
+      ['d', 4],
+      ['bonus', 3],
+    ]);
+  });
+
   it('keeps the longest edition of each release group, across pages', async () => {
     const web = aWeb([
       {

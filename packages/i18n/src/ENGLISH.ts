@@ -709,7 +709,6 @@ const ENGLISH = {
   'common.askedFromAddress': 'Asked from {address}',
   'common.askIfYouAreStillWatching': 'Ask if you’re still watching',
   'common.askingEveryIndexer': 'Searching all indexers',
-  'common.askingForSongsDoneOfTotal': 'Asking for {done} of {total}…',
   'common.askingTheCatalogue': 'Searching the catalogue',
   'common.askName': 'Ask {name}',
   'common.askTheServerAdminToAdd': 'Ask the server admin to add one.',
@@ -975,7 +974,6 @@ const ENGLISH = {
   'common.downloadItAgain': 'Download it again',
   'common.downloads': 'Downloads',
   'common.downloadTitle': 'Download {title}',
-  'common.dragToChangeTheOrder': 'Drag to change the order',
   'common.dragToMovePinchToZoom': 'Drag the picture to move it. Pinch to zoom.',
   'common.duckDuckGo': 'DuckDuckGo',
   'common.duration': 'Duration',
@@ -1546,6 +1544,7 @@ const ENGLISH = {
   'common.replace': 'Replace',
   'common.request': 'Request',
   'common.requested': 'Requested',
+  'common.requestedSongsDoneOfTotal': 'Requested {done} of {total}…',
   'common.requestHere': 'Request here',
   'common.requestItsAlbum': 'Request its album',
   'common.requestMedia': 'Request media',
@@ -1796,7 +1795,6 @@ const ENGLISH = {
   'common.titleCountEpisodes.one': '{title} — {count} episode',
   'common.titleCountEpisodes.other': '{title} — {count} episodes',
   'common.titleIsRequested': '{title} requested',
-  'common.titleRequested': '“{title}” requested',
   'common.titleTheTrailer': '{title} trailer',
   'common.titleYear': '{title} ({year})',
   'common.today': 'Today',
@@ -2662,6 +2660,8 @@ const ENGLISH = {
   'error.server.noLibraryOfKind': 'There’s no {kind} library to put it in.',
   'error.server.noQualityHereIsAvailableTo':
     'None of the qualities here are available to you, so this can’t be requested.',
+  'error.server.noSourceFetchesSongs':
+    'None of the server’s download sources can fetch a song on its own. Request its album instead.',
   'error.server.somethingOfThatNameIsAlready': 'Something with that name already exists.',
   'error.server.thatDiskIsReadOnlyTo':
     'That disk is read-only to Valence. Give Valence read-write access to delete media there.',
@@ -2675,7 +2675,7 @@ const ENGLISH = {
     'That’s a library’s root folder. Edit the library instead.',
   'error.server.thatQualityIsNotAvailableTo': 'That quality isn’t available to you.',
   'error.server.thatSongCannotBeFoundOnItsOwn':
-    'MusicBrainz can’t find that song on an album, so it can’t be asked for on its own. Ask for its album instead.',
+    'MusicBrainz can’t find that song on an album, so it can’t be asked for on its own. Request its album instead.',
   'error.server.thatWouldMoveItOntoAnother':
     'Valence can’t move files between disks. Copy it to the other disk on the server instead.',
   'error.server.theFileCouldNotBeWritten': 'Couldn’t save the file.',
@@ -11583,6 +11583,7 @@ const ENGLISH = {
   'ui.countMark.plusCount.other': '+{count}',
   'ui.dataTable.filter': 'Filter',
   'ui.dataTable.filterById': 'Filter by {id}',
+  'ui.dataTable.movedToAtOfCount': 'Moved to {at} of {count}',
   'ui.dataTable.nothingHereYet': 'Nothing here yet.',
   'ui.dataTable.rowsFromTo': '{from}–{to}',
   'ui.dataTable.rowsFromToOfCount': '{from}–{to} of {count}',

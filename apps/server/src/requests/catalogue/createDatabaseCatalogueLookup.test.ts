@@ -152,6 +152,91 @@ describe('createDatabaseCatalogueLookup', { timeout: STARTING_POSTGRES_MS }, () 
     expect([...found]).toEqual([['homogenic/joga', { albumId: album.id, quality: 'flac' }]]);
   });
 
+  it('finds a held song tagged with other punctuation than MusicBrainz gives it', async () => {
+    const { db } = await aHousehold();
+    const store = createDatabaseMusicStore(db);
+    const artist = await store.keepArtist('music', 'Someone', null);
+    const album = await store.keepAlbum({
+      libraryId: 'music',
+      artistId: artist.id,
+      title: 'An Album',
+      year: null,
+      genres: [],
+      isCompilation: false,
+      musicbrainzId: null,
+      releaseGroupMusicbrainzId: 'group',
+    });
+
+    await store.keepTrack(
+      aTrackRow({
+        albumId: album.id,
+        path: '/music/01 Rock and Roll.flac',
+        title: 'Rock and Roll',
+        artistIds: [artist.id],
+      }),
+    );
+    await store.keepTrack(
+      aTrackRow({
+        albumId: album.id,
+        path: '/music/02 Re-Offender.flac',
+        title: 'Re-Offender',
+        trackNumber: 2,
+        artistIds: [artist.id],
+      }),
+    );
+
+    const found = await createDatabaseCatalogueLookup(db).songs([
+      { releaseGroupId: 'group', title: 'Rock & Roll' },
+      { releaseGroupId: 'group', title: 'Re‐Offender' },
+    ]);
+
+    expect([...found.values()].map((held) => held.albumId)).toEqual([album.id, album.id]);
+  });
+
+  it('prefers the copy of an album held twice that the request points at, then a lossless one', async () => {
+    const { db } = await aHousehold();
+    const store = createDatabaseMusicStore(db);
+    const artist = await store.keepArtist('music', 'Björk', null);
+    const copyOf = async (title: string, path: string, isLossless: boolean) => {
+      const album = await store.keepAlbum({
+        libraryId: 'music',
+        artistId: artist.id,
+        title,
+        year: null,
+        genres: [],
+        isCompilation: false,
+        musicbrainzId: null,
+        releaseGroupMusicbrainzId: 'homogenic',
+      });
+
+      await store.keepTrack(
+        aTrackRow({
+          albumId: album.id,
+          path,
+          title: 'Jóga',
+          codec: isLossless ? 'flac' : 'mp3',
+          container: isLossless ? 'flac' : 'mp3',
+          isLossless,
+          artistIds: [artist.id],
+        }),
+      );
+
+      return album.id;
+    };
+    const lossy = await copyOf('Homogenic (MP3)', '/music/mp3/02 Jóga.mp3', false);
+    const lossless = await copyOf('Homogenic', '/music/flac/02 Jóga.flac', true);
+    const lookup = createDatabaseCatalogueLookup(db);
+
+    expect(
+      (await lookup.songs([{ releaseGroupId: 'homogenic', title: 'Jóga' }])).get('homogenic/joga'),
+    ).toEqual({ albumId: lossless, quality: 'flac' });
+    expect(
+      (await lookup.songs([{ releaseGroupId: 'homogenic', title: 'Jóga', albumId: lossy }])).get(
+        'homogenic/joga',
+      ),
+    ).toEqual({ albumId: lossy, quality: 'mp3' });
+  });
+
   it('names who reads the audiobooks of a series the library holds', async () => {
     const { db } = await aHousehold();
 

@@ -19,8 +19,7 @@ import { UNLOCKED_COOKIE } from '@ValenceServer/locks/UNLOCKED_COOKIE';
 import { createMemoryPictureStore } from '@ValenceServer/pictures/createMemoryPictureStore';
 import { brandLogoAddress } from '@ValenceServer/brand/brandLogoAddress';
 import { BRAND_LOGO_LIMITS } from '@ValenceServer/brand/BRAND_LOGO_LIMITS';
-import { heldAlbumsOf } from '@ValenceServer/requests/arrivals/heldAlbumsOf';
-import { heldSongOf } from '@ValenceServer/requests/arrivals/heldSongOf';
+import { heldMusicOf } from '@ValenceServer/requests/arrivals/heldMusicOf';
 import { createMemoryCalendarFeedService } from '@ValenceServer/calendarFeed/createMemoryCalendarFeedService';
 import type { Asker } from '@ValenceServer/api/Asker';
 import { createLinkService } from '@ValenceServer/linking/createLinkService';
@@ -1853,6 +1852,10 @@ const createAppContext = (options: CreateAppOptions) => {
     asked: MediaRequestAsk,
     profileId: string | undefined,
   ): Promise<Drafted> => {
+    if (asked.kind === 'song' && requests?.overview().status?.fetchesSongs !== true) {
+      return { kind: 'refused', status: 400, ...refuse('error.server.noSourceFetchesSongs') };
+    }
+
     const asker = asAsker(who);
     const account = await asker.account();
     const described = await catalogueFor(asked);
@@ -1943,11 +1946,7 @@ const createAppContext = (options: CreateAppOptions) => {
             ? await heldFor(chosen, asked.tmdbId)
             : asked.kind === 'film' && asked.tmdbId !== undefined
               ? await heldFilmIn(chosen, asked.tmdbId)
-              : asked.kind === 'song'
-                ? await heldSongOf(discovery.lookup, catalogue)
-                : isMusicRequest(asked.kind)
-                  ? await heldAlbumsOf(discovery.lookup, catalogue.albums)
-                  : null,
+              : await heldMusicOf(discovery.lookup, asked.kind, catalogue),
       },
     };
   };

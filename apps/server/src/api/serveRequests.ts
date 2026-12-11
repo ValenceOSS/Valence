@@ -3,7 +3,7 @@ import { isAskedByMe } from '@ValenceContracts/functions/isAskedByMe';
 import { findSayingWhy } from '@ValenceServer/sources/findSayingWhy';
 import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
 import { refuseForTrouble } from '@ValenceServer/sources/refuseForTrouble';
-import { heldAlbumsOf } from '@ValenceServer/requests/arrivals/heldAlbumsOf';
+import { heldMusicOf } from '@ValenceServer/requests/arrivals/heldMusicOf';
 import { filedInto } from '@ValenceServer/requests/filedInto';
 import { withAskerProfiles } from '@ValenceServer/requests/withAskerProfiles';
 import type { Said } from '@ValenceI18n/SaidSchema';
@@ -1265,9 +1265,9 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
           held:
             found.value.kind === 'series' && found.value.tmdbId !== null && into !== undefined
               ? await heldFor(into, found.value.tmdbId)
-              : isMusicRequest(found.value.kind) && catalogue !== null
-                ? await heldAlbumsOf(discovery.lookup, catalogue.albums)
-                : null,
+              : catalogue === null
+                ? null
+                : await heldMusicOf(discovery.lookup, found.value.kind, catalogue),
         });
       },
       APPROVERS,

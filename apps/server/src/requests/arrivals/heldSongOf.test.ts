@@ -6,6 +6,7 @@ const SONG = {
   albumMusicBrainzId: '6ba7b810-9dad-11d1-80b4-00c04fd430c8',
   album: 'Homogenic',
   place: 2,
+  disc: null,
 };
 
 const NOTHING_ELSE = { mediaId: null, episodes: [], folder: null, seasonFolders: [] };
@@ -25,7 +26,7 @@ describe('heldSongOf', () => {
       albums: [{ id: SONG.recordingId, quality: 'flac' }],
     });
     expect(songs).toHaveBeenCalledWith([
-      { releaseGroupId: SONG.albumMusicBrainzId, title: 'Jóga' },
+      { releaseGroupId: SONG.albumMusicBrainzId, title: 'Jóga', albumId: null },
     ]);
   });
 

@@ -1,5 +1,6 @@
 import { MusicBrainzIdSchema } from '@ValenceContracts/schemas/MediaRequest';
-import { nameKey } from '@ValenceServer/music/nameKey';
+import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
+import { discOfTrack } from '@ValenceServer/requests/musicBrainz/discOfTrack';
 import { describeAlbumForRequest } from '@ValenceServer/requests/musicBrainz/describeAlbumForRequest';
 import { findSongOnMusicBrainz } from '@ValenceServer/requests/musicBrainz/findSongOnMusicBrainz';
 import type { RequestCatalogue, SongFacts } from '@ValenceContracts/schemas/MediaRequest';
@@ -17,7 +18,8 @@ type SongAsked = {
  * What MusicBrainz knows of a song that a request for it needs: the song's own title, and its album
  * to search for it by and file it under. The song is found by its recording and album where those
  * are known — as they are of a song already asked for — by its title on that album where only the
- * album is, and by its title and artist where another service named it.
+ * album is, and by its title and artist where another service named it. Its place and disc are
+ * where the album's standard edition has it, and no disc is given on an album of one.
  *
  * @param web - The way out to the web, paced as MusicBrainz asks.
  * @param asked - The song, by whichever of those was asked with.
@@ -46,9 +48,16 @@ const describeSongForRequest = async (
   const album = await readAlbum(found.albumMusicBrainzId);
   const tracks = album?.albums[0]?.tracks ?? [];
   const title = asked.named?.title;
-  const track =
-    tracks.find((one) => found.recordingId !== null && one.recordingId === found.recordingId) ??
-    tracks.find((one) => title !== undefined && nameKey(one.title) === nameKey(title));
+  const byRecording = tracks.findIndex(
+    (one) => found.recordingId !== null && one.recordingId === found.recordingId,
+  );
+  const at =
+    byRecording === -1
+      ? tracks.findIndex(
+          (one) => title !== undefined && reduceTitle(one.title) === reduceTitle(title),
+        )
+      : byRecording;
+  const track = tracks[at];
   const recordingId = MusicBrainzIdSchema.safeParse(track?.recordingId ?? found.recordingId);
 
   return album === null || track === undefined || !recordingId.success
@@ -61,6 +70,7 @@ const describeSongForRequest = async (
           albumMusicBrainzId: found.albumMusicBrainzId,
           album: album.title,
           place: track.place ?? null,
+          disc: discOfTrack(tracks, at),
         },
       };
 };
