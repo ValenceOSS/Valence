@@ -29,6 +29,7 @@ import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
 import { THE_FIRST_SCREEN_IS_READY } from '@ValenceMobile/components/ASplash/THE_FIRST_SCREEN_IS_READY';
 import { TheFeatured } from '@ValenceMobile/components/TheLibrary/components/TheFeatured/TheFeatured';
 import { AHomeShelf } from '@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf';
+import { useHoldAGenre } from '@ValenceMobile/components/TheLibrary/components/TheHome/useHoldAGenre';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import type { ComingUp } from '@ValenceContracts/schemas/Show';
@@ -110,8 +111,9 @@ const TheHomePage = ({
   const viewer = who.data?.id ?? null;
   const home = useHomeRows(viewer ?? '', watchable, progress, viewer !== null, !watched.isPending);
   const askToDismiss = useAskToDismiss();
+  const holdAGenre = useHoldAGenre();
   const sample = useQuery({
-    ...libraryQueries.across(watchable, { search: '', limit: FEATURED_FROM }),
+    ...libraryQueries.across(watchable, { search: '', limit: FEATURED_FROM, forHome: true }),
     placeholderData: keepPreviousData,
   });
   const featured = useMemo(() => pickFeatured(sample.data ?? [], FEATURED), [sample.data]);
@@ -179,10 +181,11 @@ const TheHomePage = ({
           onLookAtShow={onLookAtShow}
           flagOf={flagOf}
           {...(askToDismiss === null ? {} : { onDismiss: askToDismiss })}
+          {...(holdAGenre === null ? {} : { onHoldGenre: holdAGenre })}
         />
       </AnArrival>
     ),
-    [upcoming, progress, today, onLookAt, onLookAtShow, flagOf, askToDismiss],
+    [upcoming, progress, today, onLookAt, onLookAtShow, flagOf, askToDismiss, holdAGenre],
   );
 
   const tellTabs = useContext(TABS_FOLLOW_SCROLLING);

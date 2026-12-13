@@ -14,6 +14,7 @@ type AHomeShelfProps = {
   onLookAtShow: (libraryId: string, showId: string) => void;
   flagOf: (media: MediaSummary) => string | null;
   onDismiss?: (media: MediaSummary) => void;
+  onHoldGenre?: (genre: string) => void;
 };
 
 export type { AHomeShelfProps, AShelfOf };

@@ -116,6 +116,24 @@ describe('a bare one', () => {
     expect(onDismiss).toHaveBeenCalledTimes(1);
   });
 
+  it('offers a screen reader what holding it down does', async () => {
+    const onLongPress = jest.fn();
+    const drawn = await render(
+      <Button tone="bare" label="Westerns" heldLabel="Hide Westerns" onLongPress={onLongPress}>
+        <Text>Westerns</Text>
+      </Button>,
+    );
+    const button = drawn.getByLabelText('Westerns');
+
+    expect(button.props.accessibilityActions).toEqual([
+      { name: 'longpress', label: 'Hide Westerns' },
+    ]);
+
+    await fireEvent(button, 'accessibilityAction', { nativeEvent: { actionName: 'longpress' } });
+
+    expect(onLongPress).toHaveBeenCalledTimes(1);
+  });
+
   it('draws itself without taking a press where a menu holding it takes the press', async () => {
     const drawn = await render(
       <Button tone="ghost" isOnlyDrawn>

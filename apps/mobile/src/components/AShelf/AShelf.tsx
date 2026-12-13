@@ -45,13 +45,25 @@ const styles = StyleSheet.create({
  * where cards handed already drawn are all drawn again whenever the shelf is.
  *
  * @param props - What the shelf is called, what to do where somebody wants everything it only shows
- *   the start of, and either its cards or what they are for, what tells them apart, how to draw one
- *   and, where they are all one width, how wide.
+ *   the start of, what holding its name down offers where it offers anything, and either its cards
+ *   or what they are for, what tells them apart, how to draw one and, where they are all one width,
+ *   how wide.
  */
 const AShelf = <Item,>(props: AShelfProps<Item>) => (
   <View style={styles.whole}>
     <View style={styles.head}>
-      <Words size="heading">{props.title}</Words>
+      {props.titleHold === undefined ? (
+        <Words size="heading">{props.title}</Words>
+      ) : (
+        <Button
+          tone="bare"
+          label={props.title}
+          onLongPress={props.titleHold.onHold}
+          heldLabel={props.titleHold.label}
+        >
+          <Words size="heading">{props.title}</Words>
+        </Button>
+      )}
       {props.onSeeAll === undefined ? null : (
         <Button
           tone="quiet"

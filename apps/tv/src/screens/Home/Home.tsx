@@ -93,7 +93,7 @@ const HomePage = ({
   const askToDismiss = useAskToDismiss();
 
   const sample = useQuery({
-    ...libraryQueries.across(watchable, { search: '', limit: HERO_SAMPLE }),
+    ...libraryQueries.across(watchable, { search: '', limit: HERO_SAMPLE, forHome: true }),
     enabled: watchable.length > 0,
     placeholderData: keepPreviousData,
   });

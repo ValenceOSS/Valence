@@ -15,7 +15,7 @@ import { refuse } from '@ValenceI18n/refuse';
  * @param context - What they are answered with.
  */
 const serveLikeness = (app: OpenAPIHono, context: AppContext): void => {
-  const { likeness, viewerOf } = context;
+  const { likeness, viewerOf, homeLeavesOutOf } = context;
 
   app.openapi(likeThisRoute, async (context) => {
     const viewer = await viewerOf(context.req.raw.headers);
@@ -47,7 +47,11 @@ const serveLikeness = (app: OpenAPIHono, context: AppContext): void => {
     const { rows, limit } = context.req.valid('query');
 
     return context.json(
-      { rows: (await likeness?.becauseYouWatched(viewer, rows, limit)) ?? [] },
+      {
+        rows:
+          (await likeness?.becauseYouWatched(viewer, rows, limit, await homeLeavesOutOf(viewer))) ??
+          [],
+      },
       200,
     );
   });
@@ -61,7 +65,12 @@ const serveLikeness = (app: OpenAPIHono, context: AppContext): void => {
 
     const { limit } = context.req.valid('query');
 
-    return context.json({ items: (await likeness?.pickedForYou(viewer, limit)) ?? [] }, 200);
+    return context.json(
+      {
+        items: (await likeness?.pickedForYou(viewer, limit, await homeLeavesOutOf(viewer))) ?? [],
+      },
+      200,
+    );
   });
 
   app.openapi(seasonalFilmsRoute, async (context) => {
@@ -74,7 +83,11 @@ const serveLikeness = (app: OpenAPIHono, context: AppContext): void => {
     const { season, limit } = context.req.valid('query');
 
     return context.json(
-      { items: (await likeness?.seasonalFilms(viewer, season, limit)) ?? [] },
+      {
+        items:
+          (await likeness?.seasonalFilms(viewer, season, limit, await homeLeavesOutOf(viewer))) ??
+          [],
+      },
       200,
     );
   });

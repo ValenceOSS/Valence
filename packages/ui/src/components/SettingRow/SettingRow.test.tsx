@@ -63,6 +63,18 @@ describe('SettingRow', () => {
     expect(row).toHaveClass('ring-highlight');
   });
 
+  it('centres a lone title on its icon, and sets a title with a description by its first line', () => {
+    render(
+      <>
+        <SettingRow title="Films" icon={<span>icon</span>} />
+        <SettingRow title="Shows" description="Every series" icon={<span>icon</span>} />
+      </>,
+    );
+
+    expect(rowOf('Films').firstElementChild).toHaveClass('items-center');
+    expect(rowOf('Shows').firstElementChild).toHaveClass('items-start');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(SettingRow.displayName).toBe('SettingRow');
   });

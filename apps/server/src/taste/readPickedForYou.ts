@@ -17,6 +17,8 @@ import type { TitleTraits } from './TitleTraits';
 import { vectorsOfTitles } from './vectorsOfTitles';
 import type { Viewing } from './Viewing';
 import { weightOfHistory } from './weightOfHistory';
+import { isKeptOnHome } from '@ValenceServer/home/isKeptOnHome';
+import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
 
 type ReadPickedForYouOptions = {
   db: AnyValenceDatabase;
@@ -24,6 +26,7 @@ type ReadPickedForYouOptions = {
   index: LikenessIndex;
   limit: number;
   artworkAddressOf?: ArtworkAddressOf;
+  homeLeavesOut?: HomePreferences;
 };
 
 const WATCHED_ENOUGH_SECONDS = 20 * 60;
@@ -49,6 +52,7 @@ const readPickedForYou = async ({
   index,
   limit,
   artworkAddressOf,
+  homeLeavesOut,
 }: ReadPickedForYouOptions): Promise<MediaSummary[]> => {
   if (viewer.kind !== 'account' || viewer.profileId === null) {
     return [];
@@ -64,6 +68,7 @@ const readPickedForYou = async ({
   const films = await db
     .select({
       id: mediaItem.id,
+      libraryId: mediaItem.libraryId,
       externalId: mediaItem.externalId,
       genres: mediaItem.genres,
       rating: mediaItem.rating,
@@ -81,6 +86,7 @@ const readPickedForYou = async ({
       : await db
           .select({
             seriesId: mediaItem.seriesId,
+            libraryId: mediaItem.libraryId,
             externalId: mediaItem.externalId,
             genres: mediaItem.genres,
             rating: mediaItem.rating,
@@ -96,12 +102,15 @@ const readPickedForYou = async ({
   const traits = new Map<string, TitleTraits>();
   const ratings = new Map<string, number | null>();
   const idOfKey = new Map<string, string>();
+  const offHome = new Set<string>();
 
   const learn = (
     id: string,
     kind: 'film' | 'series',
-    row: Pick<typeof mediaItem.$inferSelect, 'externalId' | 'genres' | 'rating'>,
+    row: Pick<typeof mediaItem.$inferSelect, 'libraryId' | 'externalId' | 'genres' | 'rating'>,
   ) => {
+    const genres = readGenres(JsonValueSchema.parse(row.genres ?? null)) ?? [];
+
     const key = row.externalId === null ? null : titleKey(kind, row.externalId);
     const known = key === null ? undefined : index.titles.get(key);
 
@@ -109,8 +118,12 @@ const readPickedForYou = async ({
       idOfKey.set(key, id);
     }
 
+    if (!isKeptOnHome({ libraryId: row.libraryId, genres }, homeLeavesOut)) {
+      offHome.add(id);
+    }
+
     traits.set(id, {
-      genres: readGenres(JsonValueSchema.parse(row.genres ?? null)) ?? [],
+      genres,
       keywords: [...(known?.keywords ?? [])],
       cast: [...(known?.cast ?? [])],
       crew: [...(known?.crew ?? [])],
@@ -258,7 +271,7 @@ const readPickedForYou = async ({
     profileId,
     recommended,
     ratings,
-    leaveOut: new Set([...started.map(titleOf), ...keptIds]),
+    leaveOut: new Set([...started.map(titleOf), ...keptIds, ...offHome]),
     limit,
   });
   const cards = await readSummaries(db, viewer, ranked, artworkAddressOf);

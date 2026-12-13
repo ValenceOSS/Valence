@@ -3126,6 +3126,11 @@
     "context": "The line under the title of the window that opens after a picture is chosen for an upload."
   },
   {
+    "handler": "common.chooseWhatShowsOnYourHomePage",
+    "text": "Choose what shows on your home page. Anything you turn off stays in its library and in search.",
+    "context": "The explanation at the top of the home page settings."
+  },
+  {
     "handler": "common.chrome",
     "text": "Chrome",
     "context": "The name of the Google Chrome browser, as a device is labelled with it."
@@ -3281,6 +3286,11 @@
     "context": "A short message shown once something is done, used in the correction picker in the admin area and in the match picker in the admin area."
   },
   {
+    "handler": "common.couldNotHideGenreFromHome",
+    "text": "Couldn’t hide {genre} from your home page. Try again.",
+    "context": "Shown when keeping a genre off the home page failed. {genre} is the genre's name."
+  },
+  {
     "handler": "common.couldNotReachTheServerCheck",
     "text": "Couldn’t reach the server. Check that it’s running.",
     "context": "Shown, used in several places, among them the ask for the code of the phone app and the setup wizard."
@@ -3289,6 +3299,11 @@
     "handler": "common.couldNotRemoveTitleFromContinueWatching",
     "text": "Couldn’t remove {title} from Continue watching. Try again.",
     "context": "Shown when the server would not take a title off the Continue watching row. {title} is the film or programme."
+  },
+  {
+    "handler": "common.couldNotSaveYourHomePage",
+    "text": "Couldn’t save your home page settings. Try again.",
+    "context": "Shown when a change to what shows on the home page could not be saved."
   },
   {
     "handler": "common.count.albums.one",
@@ -4456,6 +4471,11 @@
     "context": "The heading over the genres of a film, episode or programme, beside its synopsis in the web app's dialog about it."
   },
   {
+    "handler": "common.genresToLeaveOff",
+    "text": "Genres to leave off",
+    "context": "The label of the field that lists the genres kept off the home page."
+  },
+  {
     "handler": "common.georgiaTimesNewRomanSerif",
     "text": "Georgia, \"Times New Roman\", serif",
     "context": "Shown, used in the playback (from `captionStyle`) and in the playback (from `toSpanStyle`)."
@@ -4542,6 +4562,11 @@
     "context": "Text shown, used in several places, among them the show of the phone app and the title of the phone app."
   },
   {
+    "handler": "common.hideGenreFromHome",
+    "text": "Hide {genre} from home",
+    "context": "A menu item on a home page row drawn from a genre. {genre} is the genre's name, such as Drama. Choosing it keeps titles of that genre off this profile's home page."
+  },
+  {
     "handler": "common.hideIt",
     "text": "Hide it",
     "context": "The text, used in the use confirm hiding in the hooks of the phone app and in the confirm hiding."
@@ -4570,6 +4595,11 @@
     "handler": "common.home",
     "text": "Home",
     "context": "The label, used in several places, among them the signed in of the phone app and the library of the phone app."
+  },
+  {
+    "handler": "common.homePage",
+    "text": "Home page",
+    "context": "The title of the settings for what shows on the films and TV home page."
   },
   {
     "handler": "common.hoursHMinutesM",
@@ -7106,6 +7136,11 @@
     "context": "The label of a button, used in several places, among them the history in the account of the phone app and the history panel."
   },
   {
+    "handler": "common.showNameOnHome",
+    "text": "Show {name} on home",
+    "context": "The accessible label of a switch that shows or hides one library's titles on the home page. {name} is the library's name."
+  },
+  {
     "handler": "common.shows",
     "text": "Shows",
     "context": "The label, used in several places, among them the library of the phone app and the search of the phone app."
@@ -7909,6 +7944,11 @@
     "handler": "common.titleIsRequested",
     "text": "{title} requested",
     "context": "A message in an alert in the artist story in the artist of the phone app. {title} is filled in by the app. Also said by the phone once a missing song's album is requested from a playlist, and by the web and the phone once one song is requested on its own, when {title} is the song."
+  },
+  {
+    "handler": "common.titlesWithTheseGenresStayOffYourHomePage",
+    "text": "Titles with these genres stay off your home page.",
+    "context": "Helper text under the list of genres kept off the home page."
   },
   {
     "handler": "common.titleTheTrailer",
@@ -33331,6 +33371,11 @@
     "context": "A line beneath something in a person's viewing history. {when} is when it was watched, such as \"Yesterday\"; {duration} is how much of it was watched, such as \"1:12:04\"."
   },
   {
+    "handler": "screens.home.useKeepGenreOffHome.genreIsOffYourHomePage",
+    "text": "{genre} is off your home page",
+    "context": "A notice after a genre was kept off the home page, with a button to undo it. {genre} is the genre's name."
+  },
+  {
     "handler": "screens.householdOnboarding.aPasskeyIsOptional",
     "text": "Optional: a passkey lets you sign in with your face, fingerprint or screen lock instead of a password. You can add one later in your security settings.",
     "context": "Beneath the passkey step of household onboarding and the first-run setup, saying the step can be skipped."
@@ -34604,6 +34649,11 @@
     "handler": "screens.libraryBrowser.goToMusic",
     "text": "Go to Music",
     "context": "The label of a button in the library browser."
+  },
+  {
+    "handler": "screens.libraryBrowser.libraryRail.titleRowOptions",
+    "text": "{title} row options",
+    "context": "The accessible label of the menu button beside a home page row's title. {title} is the row's title, such as Drama."
   },
   {
     "handler": "screens.libraryBrowser.readingYourLibrary",

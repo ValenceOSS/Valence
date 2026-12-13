@@ -123,6 +123,29 @@ describe('LibraryRail', () => {
     expect(screen.queryByRole('button', { name: 'Drama' })).toBeNull();
   });
 
+  it('offers to keep the genre a row is drawn from off the home page', async () => {
+    const { onKeepGenreOffHome } = draw({
+      rail: { id: 'genre:Drama', title: 'Drama', items: [ARRIVAL, ALIEN], genre: 'Drama' },
+      isHome: true,
+      onKeepGenreOffHome: vi.fn(),
+    });
+
+    await userEvent.click(screen.getByRole('button', { name: 'Drama row options' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Hide Drama from home' }));
+
+    expect(onKeepGenreOffHome).toHaveBeenCalledWith('Drama');
+  });
+
+  it('offers no menu on a row that is not drawn from a genre', () => {
+    draw({
+      rail: { id: 'recent', title: 'Recently added', items: [ARRIVAL, ALIEN] },
+      isHome: true,
+      onKeepGenreOffHome: vi.fn(),
+    });
+
+    expect(screen.queryByRole('button', { name: /row options$/ })).not.toBeInTheDocument();
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(LibraryRail.displayName).toBe('LibraryRail');
   });

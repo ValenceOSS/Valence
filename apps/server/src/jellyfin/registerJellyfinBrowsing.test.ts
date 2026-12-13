@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { seasonJellyfinId } from './seasonJellyfinId';
 import { showJellyfinId } from './showJellyfinId';
 import { aJellyfinServer } from './testing/aJellyfinServer';
+import { aJellyfinShow } from './testing/aJellyfinShow';
 
 const ItemsSchema = z.object({
   Items: z.array(z.object({ Id: z.string(), Name: z.string(), Type: z.string() }).passthrough()),
@@ -102,5 +103,25 @@ describe('registerJellyfinBrowsing', () => {
     expect(latest.map((one) => one.Name).sort()).toEqual(['Sneakers', 'Twin Peaks']);
     expect(resume.Items.map((one) => one.Name)).toEqual(['Sneakers']);
     expect(nextUp.Items.map((one) => one.Name)).toEqual(['May the Giant Be with You']);
+  });
+
+  it('keeps what the profile leaves off its home page out of what is new and what is next', async () => {
+    const show = aJellyfinShow();
+    const homeLeavesOut = { leftOutLibraryIds: [show.libraryId], leftOutGenres: [] };
+    const upNext = vi.fn(() => Promise.resolve([]));
+    const { ask } = aJellyfinServer({
+      homeLeavesOut: () => Promise.resolve(homeLeavesOut),
+      upNext,
+    });
+
+    const latest = z
+      .array(z.object({ Name: z.string() }))
+      .parse(await (await ask('/Items/Latest')).json());
+
+    await ask('/Shows/NextUp');
+    await ask(`/Shows/NextUp?seriesId=${show.id.replaceAll('-', '')}`);
+
+    expect(latest.map((one) => one.Name)).toEqual(['Sneakers']);
+    expect(upNext.mock.calls.map((call) => call.at(1))).toEqual([homeLeavesOut, undefined]);
   });
 });

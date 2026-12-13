@@ -12,6 +12,8 @@ import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import type { LikenessIndex } from './indexLikeness';
 import { OCCASION_KEYWORDS } from '@ValenceServer/library/OCCASION_KEYWORDS';
+import { keptOnHome } from '@ValenceServer/home/keptOnHome';
+import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
 
 type ReadSeasonalFilmsOptions = {
   db: AnyValenceDatabase;
@@ -20,6 +22,7 @@ type ReadSeasonalFilmsOptions = {
   season: Season;
   limit: number;
   artworkAddressOf?: ArtworkAddressOf;
+  homeLeavesOut?: HomePreferences;
 };
 
 /**
@@ -59,6 +62,7 @@ const readSeasonalFilms = async ({
   season,
   limit,
   artworkAddressOf,
+  homeLeavesOut,
 }: ReadSeasonalFilmsOptions): Promise<MediaSummary[]> => {
   const keywords = new Set<number>(Object.values(OCCASION_KEYWORDS[season]));
   const filmIds = [...index.titles.values()].flatMap((title) =>
@@ -82,6 +86,7 @@ const readSeasonalFilms = async ({
         isNull(mediaItem.parentId),
         isNotATrack(db),
         visibleToViewer(db, viewer),
+        keptOnHome(homeLeavesOut),
       ),
     )
     .orderBy(nullsLast(mediaItem.rating, 'desc'), asc(mediaItem.addedAt), asc(mediaItem.id));

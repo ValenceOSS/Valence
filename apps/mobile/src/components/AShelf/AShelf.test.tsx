@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react-native';
+import { render, userEvent } from '@testing-library/react-native';
 import { Text } from 'react-native';
 import { AShelf } from './AShelf';
 
@@ -91,6 +91,32 @@ describe('AShelf', () => {
     );
 
     expect(drawn.getByRole('button', { name: 'See all recently added' })).toBeTruthy();
+  });
+
+  it('offers more when its name is held down, where it has more to offer', async () => {
+    const onHold = jest.fn();
+    const drawn = await render(
+      <AShelf
+        title="Westerns"
+        titleHold={{ label: 'Hide Westerns', onHold }}
+        items={['Dune']}
+        keyOf={nameOf}
+        drawn={aCard}
+      />,
+    );
+
+    await userEvent.longPress(drawn.getByRole('button', { name: 'Westerns' }));
+
+    expect(onHold).toHaveBeenCalled();
+  });
+
+  it('leaves its name as words alone where holding it offers nothing', async () => {
+    const drawn = await render(
+      <AShelf title="Westerns" items={['Dune']} keyOf={nameOf} drawn={aCard} />,
+    );
+
+    expect(drawn.getByText('Westerns')).toBeTruthy();
+    expect(drawn.queryByRole('button', { name: 'Westerns' })).toBeNull();
   });
 
   it('sets a display name so devtools can identify it', () => {

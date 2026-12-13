@@ -91,6 +91,7 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
     titleMetadata,
     readImage,
     serverFolders,
+    homeLeavesOutOf,
   } = context;
   const homeShelves = createHomeShelves({
     listItems: (viewer: Viewer, libraryIds, options) =>
@@ -318,19 +319,22 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
         .map((one) => one.trim())
         .filter((one) => one !== '');
 
+    const homeLeavesOut = await homeLeavesOutOf(viewer);
+
     return context.json(
       await homeShelves.read(viewer, {
         libraryIds: listOf(libraryIds),
         leaning: listOf(leaning),
         count,
         ...(cursor === undefined ? {} : { cursor }),
+        ...(homeLeavesOut === undefined ? {} : { homeLeavesOut }),
       }),
       200,
     );
   });
 
   app.openapi(listItemsAcrossRoute, async (context) => {
-    const { libraryIds, counted, ...asked } = context.req.valid('query');
+    const { libraryIds, counted, home, ...asked } = context.req.valid('query');
     const askedBy = await readProfileId(context.req.raw.headers);
     const viewer = await viewerOf(context.req.raw.headers);
 
@@ -338,10 +342,15 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
     }
 
+    const homeLeavesOut = home === 'yes' ? await homeLeavesOutOf(viewer) : undefined;
     const page = await library.listItemsAcross(
       viewer,
       libraryIds.split(',').filter((one) => one.trim() !== ''),
-      { ...itemsOptionsOf(asked, askedBy), counted: counted !== 'no' },
+      {
+        ...itemsOptionsOf(asked, askedBy),
+        counted: counted !== 'no',
+        ...(homeLeavesOut === undefined ? {} : { homeLeavesOut }),
+      },
     );
 
     return context.json(page, 200);
@@ -387,7 +396,10 @@ const serveLibrary = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
     }
 
-    return context.json({ shows: await library.comingUp(viewer) }, 200);
+    return context.json(
+      { shows: await library.comingUp(viewer, await homeLeavesOutOf(viewer)) },
+      200,
+    );
   });
 
   app.openapi(upNextRoute, async (context) => {

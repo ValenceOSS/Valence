@@ -9,6 +9,7 @@ import { SettingList } from '@ValenceUI/SettingList';
 import { TabPanel } from '@ValenceUI/TabPanel';
 import { HouseholdProfiles } from '@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles';
 import { HiddenPanel } from '@ValenceScreens/components/AccountArea/components/HiddenPanel/HiddenPanel';
+import { HomePanel } from '@ValenceScreens/components/AccountArea/components/HomePanel/HomePanel';
 import { PanelCard } from '@ValenceUI/PanelCard';
 import { staggerVariants } from '@ValenceUI/animations/reveal';
 import { ProfileSettings } from '@ValenceScreens/components/ProfileSettings/ProfileSettings';
@@ -97,6 +98,10 @@ const AccountArea = ({
         <PanelCard title={say('common.watchHistory')} isFlush>
           <HistoryPanel />
         </PanelCard>
+      </TabPanel>
+
+      <TabPanel value="home" travel={travel}>
+        <HomePanel />
       </TabPanel>
 
       <TabPanel value="hidden" travel={travel}>

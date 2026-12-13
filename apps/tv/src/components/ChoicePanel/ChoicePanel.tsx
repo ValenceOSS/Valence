@@ -26,13 +26,22 @@ const DRAWN_PAST_THE_CHOSEN = 6;
  *   whether what it says beside it has been set.
  * @param onChoose - Told which was chosen.
  * @param onClose - Told when the close button is pressed; without it, there is no close button.
+ * @param isMultiple - Whether any number may be ticked at once.
  */
-const ChoicePanel = ({ title, choices, onChoose, onClose }: ChoicePanelProps) => {
-  const chosenAt = Math.max(
-    choices.findIndex((choice) => choice.isCurrent),
-    0,
-  );
-  const hasTicks = choices.some((choice) => choice.isCurrent);
+const ChoicePanel = ({
+  title,
+  choices,
+  onChoose,
+  onClose,
+  isMultiple = false,
+}: ChoicePanelProps) => {
+  const chosenAt = isMultiple
+    ? 0
+    : Math.max(
+        choices.findIndex((choice) => choice.isCurrent),
+        0,
+      );
+  const hasTicks = isMultiple || choices.some((choice) => choice.isCurrent);
 
   return (
     <>
@@ -64,6 +73,7 @@ const ChoicePanel = ({ title, choices, onChoose, onClose }: ChoicePanelProps) =>
               <Focusable
                 label={item.detail === undefined ? item.label : `${item.label}, ${item.detail}`}
                 scale={1}
+                {...(hasTicks ? { isChosen: item.isCurrent } : {})}
                 hasPreferredFocus={index === chosenAt}
                 onPress={() => {
                   onChoose(item.id);

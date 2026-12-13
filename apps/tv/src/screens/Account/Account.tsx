@@ -23,6 +23,9 @@ import { forgetWhatWasRead } from '@ValenceClient/session/forgetWhatWasRead';
 import { YourRequests } from '@ValenceTv/screens/Account/components/YourRequests/YourRequests';
 import { ThemeChoice } from '@ValenceTv/screens/Account/components/ThemeChoice/ThemeChoice';
 import { SkipIntrosChoice } from '@ValenceTv/screens/Account/components/SkipIntrosChoice/SkipIntrosChoice';
+import { HomePageChoice } from '@ValenceTv/screens/Account/components/HomePageChoice/HomePageChoice';
+import { HomePagePanel } from '@ValenceTv/screens/Account/components/HomePagePanel/HomePagePanel';
+import type { HomePagePanelProps } from '@ValenceTv/screens/Account/components/HomePagePanel/HomePagePanel.types';
 import { LanguageChoice } from '@ValenceTv/screens/Account/components/LanguageChoice/LanguageChoice';
 import { ChoicePanel } from '@ValenceTv/components/ChoicePanel/ChoicePanel';
 import { changeLanguage } from '@ValenceClient/language/changeLanguage';
@@ -52,7 +55,8 @@ import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
  * those: signing out, moving to another server altogether, and the desktop layout. Down the right,
  * with the width of the screen to itself, is what is going on for them: their own latest requests
  * each saying where it has got to, what they have lately watched, whether intros are skipped by
- * themselves, any themes plugins offer, and
+ * themselves, which libraries and genres their home page leaves out, chosen from a list over the
+ * page, any themes plugins offer, and
  * the language Valence speaks here, chosen from a list over the page, with this build and the server's named at its foot, as the desktop app's account dialog does. On
  * a shared demo account it says so beneath the server. Where the account is signed in, like what it
  * has been told, is left to the phone and the web, which manage both properly.
@@ -101,6 +105,7 @@ const AccountPage = ({
   const [restingOn, setRestingOn] = useState<string | null>(null);
   const [language, setLanguage] = useState(() => chosenLanguageHere() ?? SAME_AS_THE_DEVICE);
   const [isChoosingLanguage, setIsChoosingLanguage] = useState(false);
+  const [homePageList, setHomePageList] = useState<HomePagePanelProps['list'] | null>(null);
   const [isTurningNextTime, setIsTurningNextTime] = useState(false);
   const mood =
     restingOn ??
@@ -229,6 +234,16 @@ const AccountPage = ({
 
               <SkipIntrosChoice onFocus={upToBar.leave} />
 
+              <HomePageChoice
+                onFocus={upToBar.leave}
+                onLibraries={() => {
+                  setHomePageList('libraries');
+                }}
+                onGenres={() => {
+                  setHomePageList('genres');
+                }}
+              />
+
               <ThemeChoice onFocus={upToBar.leave} />
 
               <LanguageChoice
@@ -262,6 +277,15 @@ const AccountPage = ({
           }}
         />
       ) : null}
+
+      {homePageList === null ? null : (
+        <HomePagePanel
+          list={homePageList}
+          onClose={() => {
+            setHomePageList(null);
+          }}
+        />
+      )}
     </View>
   );
 };

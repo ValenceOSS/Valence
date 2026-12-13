@@ -18,6 +18,7 @@ import type { CatalogueTitleRef } from '@ValenceServer/calendar/CatalogueTitleRe
 import type { ArtworkChoices, ArtworkKind } from '@ValenceContracts/schemas/ArtworkChoice';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import type { LeftOut } from '@ValenceContracts/schemas/LeftOut';
+import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
 import type {
   ExtraKind,
   Library,
@@ -71,6 +72,7 @@ type ListItemsOptions = {
   withVersions?: boolean;
   showsOnce?: boolean;
   withDetails?: boolean;
+  homeLeavesOut?: HomePreferences;
   limit: number;
   offset: number;
 };
@@ -93,8 +95,8 @@ type AgeExceptionEntry = AgeSubject & {
 
 type ShowService = {
   listShows: (viewer: Viewer, libraryId: string) => Promise<ShowSummary[] | null>;
-  comingUp: (viewer: Viewer) => Promise<ComingUp['shows']>;
-  upNext: (viewer: Viewer) => Promise<UpNext['episodes']>;
+  comingUp: (viewer: Viewer, homeLeavesOut?: HomePreferences) => Promise<ComingUp['shows']>;
+  upNext: (viewer: Viewer, homeLeavesOut?: HomePreferences) => Promise<UpNext['episodes']>;
   releaseCalendar: (viewer: Viewer, from: string, to: string) => Promise<CalendarEpisode[]>;
   airingStills: (catalogueIds: readonly string[]) => Promise<ReadonlyMap<string, string>>;
   catalogueArtwork: (

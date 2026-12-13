@@ -48,6 +48,7 @@ import type { Context } from 'hono';
 import type { RouteOutcome } from '@ValenceServer/plugins/routes/createPluginRoutes';
 import { gatherParameters } from '@ValenceServer/plugins/routes/gatherParameters';
 import { placesAsked } from '@ValenceServer/plugins/service/placesAsked';
+import { keptHomeRows } from '@ValenceServer/home/keptHomeRows';
 
 const NOT_SET_UP = refuse('error.plugins.pluginsAreNotSetUpOn');
 
@@ -96,8 +97,17 @@ const PICTURE_HEADERS = {
  * @param context - What they are answered with.
  */
 const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
-  const { plugins, auth, requires, grantsOf, readProfileId, recordAudit, music, callerOf } =
-    context;
+  const {
+    plugins,
+    auth,
+    requires,
+    grantsOf,
+    readProfileId,
+    recordAudit,
+    music,
+    callerOf,
+    homeLeavesOutOf,
+  } = context;
   const libraryViewerOf = context.viewerOf;
 
   const administrator = async (headers: Headers): Promise<'allowed' | 401 | 403> => {
@@ -675,7 +685,14 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_SIGNED_IN, 401);
     }
 
-    return context.json({ rows: (await plugins?.homeRows(viewer)) ?? [] }, 200);
+    const homeLeavesOut = await homeLeavesOutOf(viewer.reads);
+
+    return context.json(
+      {
+        rows: keptHomeRows((await plugins?.homeRows(viewer)) ?? [], homeLeavesOut),
+      },
+      200,
+    );
   });
 
   app.openapi(homeRowChoicesRoute, async (context) => {

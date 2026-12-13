@@ -12,6 +12,7 @@ type FocusableProps = {
   label: string;
   hasPreferredFocus?: boolean;
   isDisabled?: boolean;
+  isChosen?: boolean;
   scale?: number;
   isAnchoredLeft?: boolean;
   nextFocusRight?: View | null;

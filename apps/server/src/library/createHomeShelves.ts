@@ -6,6 +6,7 @@ import { roundOrder } from '@ValenceCore/functions/roundOrder';
 import type { HomeShelf, HomeShelves } from '@ValenceContracts/schemas/HomeShelves';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { ListItemsOptions } from '@ValenceServer/library/LibraryService';
+import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
 
 const READ = HOME_ROW_SIZE.most * 2;
 
@@ -144,17 +145,22 @@ const createHomeShelves = <Viewer>({ listItems, listFacets, now = Date.now }: Vi
 
   /**
    * Begins a page from the top: every genre, those leaned towards first, then every decade, newest
-   * first.
+   * first, leaving out the genres the viewer keeps off their home page.
    *
    * @param viewer - Who is looking.
    * @param leaning - The genres they lean towards, most first.
+   * @param homeLeavesOut - What the viewer keeps off their home page.
    * @returns The walk, at its start.
    */
-  const begin = async (viewer: Viewer, leaning: readonly string[]): Promise<Walk> => {
+  const begin = async (
+    viewer: Viewer,
+    leaning: readonly string[],
+    homeLeavesOut: HomePreferences | undefined,
+  ): Promise<Walk> => {
     const facets = await listFacets(viewer);
     const genres = [
       ...new Set([...leaning.filter((one) => facets.genres.includes(one)), ...facets.genres]),
-    ];
+    ].filter((genre) => !(homeLeavesOut?.leftOutGenres ?? []).includes(genre));
     const decades = [...facets.decades].sort((left, right) => right - left);
 
     return {
@@ -193,6 +199,7 @@ const createHomeShelves = <Viewer>({ listItems, listFacets, now = Date.now }: Vi
    * @param libraryIds - The libraries the page is drawn from.
    * @param walk - How far the page has got.
    * @param count - How many shelves are wanted.
+   * @param homeLeavesOut - What the viewer keeps off their home page.
    * @returns The shelves.
    */
   const fill = async (
@@ -200,6 +207,7 @@ const createHomeShelves = <Viewer>({ listItems, listFacets, now = Date.now }: Vi
     libraryIds: readonly string[],
     walk: Walk,
     count: number,
+    homeLeavesOut: HomePreferences | undefined,
   ): Promise<HomeShelf[]> => {
     const shelves: HomeShelf[] = [];
 
@@ -216,7 +224,10 @@ const createHomeShelves = <Viewer>({ listItems, listFacets, now = Date.now }: Vi
       const batch = walk.specs.slice(walk.at, walk.at + AT_ONCE);
       const read = await Promise.all(
         batch.map((spec) =>
-          listItems(viewer, libraryIds, askedFor(spec)).catch(() => ({ items: [], total: 0 })),
+          listItems(viewer, libraryIds, {
+            ...askedFor(spec),
+            ...(homeLeavesOut === undefined ? {} : { homeLeavesOut: homeLeavesOut }),
+          }).catch(() => ({ items: [], total: 0 })),
         ),
       );
 
@@ -278,18 +289,19 @@ const createHomeShelves = <Viewer>({ listItems, listFacets, now = Date.now }: Vi
         leaning: readonly string[];
         cursor?: string;
         count: number;
+        homeLeavesOut?: HomePreferences;
       },
     ): Promise<HomeShelves> => {
       forgetOld();
 
       const kept = asked.cursor === undefined ? undefined : walks.get(asked.cursor);
-      const walk = kept ?? (await begin(viewer, asked.leaning));
+      const walk = kept ?? (await begin(viewer, asked.leaning, asked.homeLeavesOut));
 
       if (asked.cursor !== undefined) {
         walks.delete(asked.cursor);
       }
 
-      const shelves = await fill(viewer, asked.libraryIds, walk, asked.count);
+      const shelves = await fill(viewer, asked.libraryIds, walk, asked.count, asked.homeLeavesOut);
       const isOver = shelves.length === 0 || walk.drawn.length === 0;
 
       if (isOver) {

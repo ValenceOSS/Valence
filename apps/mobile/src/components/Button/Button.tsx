@@ -56,6 +56,7 @@ const styles = StyleSheet.create({
  * @param children - What it says.
  * @param onPress - What it does, told where it was pressed for a press area that cares.
  * @param onLongPress - What holding it down does, where holding it offers more than a press.
+ * @param heldLabel - What holding it down does, offered among the actions a screen reader reads out.
  * @param tone - Whether it is the thing to press on a page, drawn in the page's own ink so it is
  *   white on a dark page and dark on a light one, as every client draws it; the thing to press over
  *   artwork, which is white whatever the page is; a soft pill for a thing somebody may want rather
@@ -83,6 +84,7 @@ const Button = ({
   children,
   onPress,
   onLongPress,
+  heldLabel,
   tone = 'bold',
   icon,
   fills = false,
@@ -161,6 +163,13 @@ const Button = ({
     }
   };
 
+  const actions = [
+    ...(dismissal === undefined ? [] : [{ name: 'dismiss', label: dismissal.label }]),
+    ...(onLongPress === undefined || heldLabel === undefined
+      ? []
+      : [{ name: 'longpress', label: heldLabel }]),
+  ];
+
   return (
     <AnimatedPressable
       accessibilityRole="button"
@@ -182,13 +191,17 @@ const Button = ({
       }}
       style={[...look(isPressed), { transform: [{ scale }] }]}
       {...(label === undefined ? {} : { accessibilityLabel: label })}
-      {...(dismissal === undefined
+      {...(actions.length === 0
         ? {}
         : {
-            accessibilityActions: [{ name: 'dismiss', label: dismissal.label }],
+            accessibilityActions: actions,
             onAccessibilityAction: ({ nativeEvent }: AccessibilityActionEvent) => {
               if (nativeEvent.actionName === 'dismiss') {
-                dismissal.onDismiss();
+                dismissal?.onDismiss();
+              }
+
+              if (nativeEvent.actionName === 'longpress') {
+                onLongPress?.();
               }
             },
           })}

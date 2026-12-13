@@ -22,6 +22,7 @@ const SERVER_FEATURES = [
   'playback.skipsIntros',
   'segments.setByHand',
   'requests.songs',
+  'home.leavesOut',
 ] as const;
 
 export { SERVER_FEATURES };

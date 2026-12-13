@@ -11,6 +11,7 @@ type ChoicePanelProps = {
   choices: readonly Choice[];
   onChoose: (id: string) => void;
   onClose?: () => void;
+  isMultiple?: boolean;
 };
 
 export type { Choice, ChoicePanelProps };

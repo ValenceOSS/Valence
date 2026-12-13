@@ -347,6 +347,18 @@ describe('fetchLibraryItems', () => {
     expect(String(fetchMock.mock.calls.at(-1)?.[0])).not.toContain('shows=');
   });
 
+  it('says the items are for the home page only where told to', async () => {
+    fetchMock.mockResolvedValue(ok({ items: [], total: 0 }));
+
+    await fetchItemsAcross(['films'], { forHome: true });
+
+    expect(String(fetchMock.mock.calls.at(-1)?.[0])).toContain('home=yes');
+
+    await fetchItemsAcross(['films']);
+
+    expect(String(fetchMock.mock.calls.at(-1)?.[0])).not.toContain('home=');
+  });
+
   it('omits an empty search term', async () => {
     fetchMock.mockResolvedValue(ok({ items: [], total: 0 }));
 

@@ -24,6 +24,8 @@ import { titleKey } from './titleKey';
 import { inSeasonOrder } from '@ValenceCore/functions/inSeasonOrder';
 import type { Season } from '@ValenceContracts/constants/SEASONS';
 import { readSeasonalFilms } from './readSeasonalFilms';
+import { keptOnHome } from '@ValenceServer/home/keptOnHome';
+import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
 
 type LikenessService = {
   likeThis: (viewer: Viewer, mediaId: string, limit: number) => Promise<MediaSummary[] | null>;
@@ -31,9 +33,19 @@ type LikenessService = {
     viewer: Viewer,
     rows: number,
     limit: number,
+    homeLeavesOut?: HomePreferences,
   ) => Promise<BecauseYouWatchedRow[]>;
-  pickedForYou: (viewer: Viewer, limit: number) => Promise<MediaSummary[]>;
-  seasonalFilms: (viewer: Viewer, season: Season, limit: number) => Promise<MediaSummary[]>;
+  pickedForYou: (
+    viewer: Viewer,
+    limit: number,
+    homeLeavesOut?: HomePreferences,
+  ) => Promise<MediaSummary[]>;
+  seasonalFilms: (
+    viewer: Viewer,
+    season: Season,
+    limit: number,
+    homeLeavesOut?: HomePreferences,
+  ) => Promise<MediaSummary[]>;
   forget: () => void;
 };
 
@@ -114,12 +126,14 @@ const createLikenessService = ({
    * @param viewer - Who is asking.
    * @param keys - The titles, by key.
    * @param index - What every title is like, which says what each key is.
+   * @param homeLeavesOut - What the viewer keeps off their home page, where the titles are for it.
    * @returns The summary standing for each title the viewer may see, by key.
    */
   const standingFor = async (
     viewer: Viewer,
     keys: readonly string[],
     index: LikenessIndex,
+    homeLeavesOut?: HomePreferences,
   ): Promise<Map<string, MediaSummary>> => {
     const titles = keys.flatMap((key) => index.titles.get(key) ?? []);
     const filmIds = titles.filter((one) => one.kind === 'film').map((one) => one.catalogueId);
@@ -129,6 +143,7 @@ const createLikenessService = ({
       isNull(mediaItem.parentId),
       isNotATrack(db),
       visibleToViewer(db, viewer),
+      keptOnHome(homeLeavesOut),
     );
 
     const episodes =
@@ -202,6 +217,7 @@ const createLikenessService = ({
    * @param ranked - The titles, most alike first.
    * @param limit - How many to take.
    * @param index - What every title is like.
+   * @param homeLeavesOut - What the viewer keeps off their home page, where the titles are for it.
    * @returns The summaries, most alike first.
    */
   const firstVisible = async (
@@ -209,6 +225,7 @@ const createLikenessService = ({
     ranked: readonly Ranked[],
     limit: number,
     index: LikenessIndex,
+    homeLeavesOut?: HomePreferences,
   ): Promise<{ key: string; summary: MediaSummary }[]> => {
     const taken: { key: string; summary: MediaSummary }[] = [];
 
@@ -218,7 +235,7 @@ const createLikenessService = ({
       at += limit * 2
     ) {
       const keys = ranked.slice(at, at + limit * 2).map((one) => one.key);
-      const standing = await standingFor(viewer, keys, index);
+      const standing = await standingFor(viewer, keys, index, homeLeavesOut);
 
       for (const key of keys) {
         const summary = standing.get(key);
@@ -297,7 +314,7 @@ const createLikenessService = ({
       ].slice(0, limit);
     },
 
-    becauseYouWatched: async (viewer, rows, limit) => {
+    becauseYouWatched: async (viewer, rows, limit, homeLeavesOut) => {
       if (viewer.kind !== 'account' || viewer.profileId === null) {
         return [];
       }
@@ -323,6 +340,7 @@ const createLikenessService = ({
               gte(watchHistory.secondsWatched, WATCHED_ENOUGH_SECONDS),
             ),
             visibleToViewer(db, viewer, { includesStreamed: true }),
+            keptOnHome(homeLeavesOut),
           ),
         )
         .orderBy(desc(watchHistory.lastWatchedAt))
@@ -376,7 +394,13 @@ const createLikenessService = ({
 
         asked.add(key);
 
-        const taken = await firstVisible(viewer, rankLikeness(index, key, shown), limit, index);
+        const taken = await firstVisible(
+          viewer,
+          rankLikeness(index, key, shown),
+          limit,
+          index,
+          homeLeavesOut,
+        );
 
         if (taken.length < FEWEST_IN_A_ROW) {
           continue;
@@ -399,22 +423,24 @@ const createLikenessService = ({
       return answered;
     },
 
-    pickedForYou: async (viewer, limit) =>
+    pickedForYou: async (viewer, limit, homeLeavesOut) =>
       readPickedForYou({
         db,
         viewer,
         index: await indexed(),
         limit,
+        ...(homeLeavesOut === undefined ? {} : { homeLeavesOut }),
         ...(artworkAddressOf === undefined ? {} : { artworkAddressOf }),
       }),
 
-    seasonalFilms: async (viewer, season, limit) =>
+    seasonalFilms: async (viewer, season, limit, homeLeavesOut) =>
       readSeasonalFilms({
         db,
         viewer,
         index: await indexed(),
         season,
         limit,
+        ...(homeLeavesOut === undefined ? {} : { homeLeavesOut }),
         ...(artworkAddressOf === undefined ? {} : { artworkAddressOf }),
       }),
 

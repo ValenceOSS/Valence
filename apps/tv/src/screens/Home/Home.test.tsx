@@ -81,11 +81,18 @@ const aCache = (favourites: readonly string[] = []): QueryClient => {
     defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } },
   });
 
-  cache.setQueryData(libraryQueries.across([LIBRARY], { search: '', limit: 40 }).queryKey, [DUNE]);
+  cache.setQueryData(
+    libraryQueries.across([LIBRARY], { search: '', limit: 40, forHome: true }).queryKey,
+    [DUNE],
+  );
   cache.setQueryData(viewingQueries.progress().queryKey, [HALFWAY]);
   cache.setQueryData(viewingQueries.favourites('viewer').queryKey, [...favourites]);
   cache.setQueryData(
-    libraryQueries.across([LIBRARY], { ids: [...favourites], limit: favourites.length }).queryKey,
+    libraryQueries.across([LIBRARY], {
+      ids: [...favourites],
+      limit: favourites.length,
+      forHome: true,
+    }).queryKey,
     favourites.length === 0 ? [] : [DUNE],
   );
 

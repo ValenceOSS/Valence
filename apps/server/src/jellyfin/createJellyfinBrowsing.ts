@@ -11,6 +11,7 @@ import type { JellyfinBackend, JellyfinCaller } from '@ValenceServer/jellyfin/Je
 import type { JellyfinIds } from '@ValenceServer/jellyfin/createJellyfinIds';
 import type { JellyfinViewing } from '@ValenceServer/jellyfin/JellyfinViewing';
 import type { ItemsQuery } from '@ValenceServer/jellyfin/JellyfinRequests';
+import { isKeptOnHome } from '@ValenceServer/home/isKeptOnHome';
 
 const EVERYTHING = 100_000;
 
@@ -391,9 +392,12 @@ const createJellyfinBrowsing = (backend: JellyfinBackend, ids: JellyfinIds) => {
           ? showsIn(caller, programmes)
           : Promise.resolve([]),
       ]);
+      const homeLeavesOut = await backend.homeLeavesOut(caller);
       const items = [
-        ...movies.map(ofMedia(viewing)),
-        ...series.map((show) => jellyfinItemOfShow(show, viewing)),
+        ...movies.filter((one) => isKeptOnHome(one, homeLeavesOut)).map(ofMedia(viewing)),
+        ...series
+          .filter((show) => isKeptOnHome(show, homeLeavesOut))
+          .map((show) => jellyfinItemOfShow(show, viewing)),
       ].filter((item) => item.UserData?.Played !== true);
 
       return sorted(items, { by: 'datecreated', isDescending: true }).slice(
@@ -431,8 +435,13 @@ const createJellyfinBrowsing = (backend: JellyfinBackend, ids: JellyfinIds) => {
 
     nextUp: async (caller: JellyfinCaller, query: ItemsQuery): Promise<JellyfinQueryResult> => {
       const viewing = await viewingOf(caller);
-      const items = (await backend.upNext(caller)).map(ofMedia(viewing));
       const series = query.seriesid?.replaceAll('-', '').toLowerCase();
+      const items = (
+        await backend.upNext(
+          caller,
+          series === undefined ? await backend.homeLeavesOut(caller) : undefined,
+        )
+      ).map(ofMedia(viewing));
       const kept = series === undefined ? items : items.filter((item) => item.SeriesId === series);
       const start = query.startindex ?? 0;
 

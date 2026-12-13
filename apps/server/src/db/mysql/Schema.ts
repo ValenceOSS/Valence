@@ -1674,6 +1674,15 @@ const musicPreference = mysqlTable('music_preference', {
   updatedAt: momentNow('updatedAt').notNull(),
 });
 
+const homePreference = mysqlTable('home_preference', {
+  profileId: identifier('profileId')
+    .primaryKey()
+    .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+  leftOutLibraryIds: jsonColumn('leftOutLibraryIds').$type<string[]>(),
+  leftOutGenres: jsonColumn('leftOutGenres').$type<string[]>(),
+  updatedAt: momentNow('updatedAt').notNull(),
+});
+
 const musicPlay = mysqlTable(
   'music_play',
   {
@@ -2814,6 +2823,7 @@ export {
   musicTrackArtist,
   favouriteArtist,
   musicPreference,
+  homePreference,
   bookStanding,
   liveGuideOffset,
   songLink,

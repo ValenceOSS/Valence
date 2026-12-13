@@ -17,6 +17,7 @@ import {
   Download,
   EyeOff,
   History,
+  Home,
   Inbox,
   InboxDot,
   LaptopSmartphone,
@@ -127,6 +128,7 @@ const TheAccount = ({
   });
   const held = useHeldFiles();
   const reportsFeatures = useServerHas('server.reportsFeatures');
+  const canLeaveOffHome = useServerHas('home.leavesOut') === true;
   const { isDemo } = useWhatIMayDo();
   const panels = useAccountPanels();
   const pluginPanels = panels.filter((panel) =>
@@ -391,6 +393,15 @@ const TheAccount = ({
                         onOpen('history');
                       }}
                     />
+                    {canLeaveOffHome ? (
+                      <AnAccountRow
+                        icon={Home}
+                        says={say('common.homePage')}
+                        onPress={() => {
+                          onOpen('home');
+                        }}
+                      />
+                    ) : null}
                     <AnAccountRow
                       icon={EyeOff}
                       says={say('common.hidden')}

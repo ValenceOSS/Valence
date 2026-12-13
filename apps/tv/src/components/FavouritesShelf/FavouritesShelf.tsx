@@ -27,7 +27,7 @@ const FavouritesShelfDrawn = ({ viewerId, watchable, progress, onOpen }: Favouri
   const ids = useMemo(() => (kept.data ?? []).slice(0, AT_MOST), [kept.data]);
 
   const found = useQuery({
-    ...libraryQueries.across(watchable, { ids, limit: ids.length }),
+    ...libraryQueries.across(watchable, { ids, limit: ids.length, forHome: true }),
     enabled: ids.length > 0 && watchable.length > 0,
     placeholderData: keepPreviousData,
   });

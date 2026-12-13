@@ -65,6 +65,7 @@ type ListItemsOptions = {
   minYourStars?: number;
   withVersions?: boolean;
   showsOnce?: boolean;
+  forHome?: boolean;
   limit?: number;
   offset?: number;
 };
@@ -188,6 +189,7 @@ const itemsQueryOf = ({
   minYourStars,
   withVersions = false,
   showsOnce = false,
+  forHome = false,
   limit = 60,
   offset = 0,
 }: ListItemsOptions = {}): URLSearchParams => {
@@ -259,6 +261,10 @@ const itemsQueryOf = ({
 
   if (showsOnce) {
     query.set('shows', 'once');
+  }
+
+  if (forHome) {
+    query.set('home', 'yes');
   }
 
   return query;

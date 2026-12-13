@@ -32,6 +32,7 @@ import type { FocusableProps } from './Focusable.types';
  * @param label - What it is called, for VoiceOver.
  * @param hasPreferredFocus - Whether the remote should start here when the screen appears.
  * @param isDisabled - Whether it can be landed on at all.
+ * @param isChosen - Whether it is ticked, where it is one of several that can be, said to VoiceOver.
  * @param scale - How far it lifts when focused.
  * @param isAnchoredLeft - Whether it lifts from its left edge, as a row in a list does.
  * @param nextFocusRight - Where pressing right goes, where it should not be left to the television
@@ -52,6 +53,7 @@ const Focusable = ({
   label,
   hasPreferredFocus = false,
   isDisabled = false,
+  isChosen,
   scale = tokens.FOCUS_SCALE,
   isAnchoredLeft = false,
   nextFocusRight,
@@ -81,6 +83,7 @@ const Focusable = ({
         ref={pressableRef}
         accessibilityRole="button"
         accessibilityLabel={label}
+        {...(isChosen === undefined ? {} : { accessibilityState: { selected: isChosen } })}
         disabled={isDisabled}
         focusable={!isDisabled}
         onPress={onPress}

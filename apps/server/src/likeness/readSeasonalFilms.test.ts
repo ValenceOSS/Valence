@@ -96,6 +96,26 @@ describe('readSeasonalFilms', { timeout: STARTING_POSTGRES_MS }, () => {
     expect(films.map((film) => film.id)).toStrictEqual(['pumpkin']);
   });
 
+  it('leaves out a film with a genre the profile keeps off its home page', async () => {
+    const { db, viewer } = await aFestiveHousehold();
+
+    await db
+      .update(mediaItem)
+      .set({ genres: ['Animation'] })
+      .where(eq(mediaItem.id, 'santa'));
+
+    const films = await readSeasonalFilms({
+      db,
+      viewer,
+      index: INDEX,
+      season: 'christmas',
+      limit: 10,
+      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Animation'] },
+    });
+
+    expect(films.map((film) => film.id)).toStrictEqual(['elf']);
+  });
+
   it('takes no more than asked for', async () => {
     const { db, viewer } = await aFestiveHousehold();
 

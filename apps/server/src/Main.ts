@@ -260,6 +260,7 @@ import { asTheServer } from '@ValenceServer/visibility/asTheServer';
 import { createDiscoveredShelves } from '@ValenceServer/requests/catalogue/createDiscoveredShelves';
 import { requestableKindsOf } from '@ValenceContracts/functions/requestableKindsOf';
 import { createDatabaseHiddenService } from '@ValenceServer/hiding/createDatabaseHiddenService';
+import { createDatabaseHomePreferences } from '@ValenceServer/home/createDatabaseHomePreferences';
 import { createDatabaseUploadSessions } from '@ValenceServer/uploads/createDatabaseUploadSessions';
 import { AUTH_PROVIDER } from '#dialect/AUTH_PROVIDER';
 import { createDatabase } from '#dialect/createDatabase';
@@ -7439,6 +7440,7 @@ const app = createApp({
   podcasts,
   audiobookDiscovery,
   hiding: createDatabaseHiddenService(db),
+  homePreferences: createDatabaseHomePreferences(db),
   ratings: createDatabaseRatingService(db),
   shares: shareService,
   calendarFeeds: createDatabaseCalendarFeedService(

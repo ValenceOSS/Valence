@@ -6,6 +6,7 @@ import type { RefusalBody } from '@ValenceI18n/RefusalBody';
 import type { ListItemsOptions } from '@ValenceServer/library/LibraryService';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import type { JellyfinClient } from '@ValenceServer/jellyfin/JellyfinClient';
+import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
 
 type JellyfinOrigin = {
   url: string;
@@ -73,7 +74,8 @@ type JellyfinBackend = {
     showId: string,
   ) => Promise<ShowDetail | null>;
   getMedia: (caller: JellyfinCaller, mediaId: string) => Promise<MediaDetail | null>;
-  upNext: (caller: JellyfinCaller) => Promise<MediaSummary[]>;
+  upNext: (caller: JellyfinCaller, homeLeavesOut?: HomePreferences) => Promise<MediaSummary[]>;
+  homeLeavesOut: (caller: JellyfinCaller) => Promise<HomePreferences | undefined>;
   progress: (caller: JellyfinCaller) => Promise<WatchProgress[]>;
   favourites: (caller: JellyfinCaller) => Promise<string[]>;
   recordProgress: (

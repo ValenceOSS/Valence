@@ -10,6 +10,7 @@ import { fetchProfiles } from '@ValenceClient/profiles/fetchProfiles';
 import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
 import { aProfile } from '@ValenceMobile/testing/aProfile';
 import { fetchMyPermissions } from '@ValenceClient/session/fetchMyPermissions';
+import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { TheAccount } from './TheAccount';
 
 jest.mock('@ValenceClient/session/auth', () => ({
@@ -18,6 +19,8 @@ jest.mock('@ValenceClient/session/auth', () => ({
 }));
 
 jest.mock('@ValenceClient/session/fetchMyPermissions');
+
+jest.mock('@ValenceClient/about/useServerHas');
 
 jest.mock('@ValenceClient/plugins/fetchPluginContributions', () => ({
   fetchPluginContributions: jest.fn(),
@@ -39,6 +42,7 @@ beforeEach(() => {
     .mocked(fetchProfileList)
     .mockResolvedValue({ profiles: [aProfile({ name: 'Dan' })], chosenProfileId: aProfile().id });
   jest.mocked(fetchMyPermissions).mockResolvedValue({ permissions: [], isAdministrator: false });
+  jest.mocked(useServerHas).mockReturnValue(null);
 });
 
 /**
@@ -136,6 +140,23 @@ describe('TheAccount', () => {
       expect(drawn.queryByText('Edit profile')).toBeNull();
     });
     expect(drawn.getByText('Anime tracking')).toBeTruthy();
+  });
+
+  it('offers what shows on the home page where the server can leave things off it', async () => {
+    jest.mocked(useServerHas).mockImplementation((feature) => feature === 'home.leavesOut');
+
+    const drawn = await theAccount();
+
+    expect(await drawn.findByText('Home page')).toBeTruthy();
+  });
+
+  it('leaves out what shows on the home page where the server cannot leave things off it', async () => {
+    jest.mocked(useServerHas).mockReturnValue(false);
+
+    const drawn = await theAccount();
+
+    expect(await drawn.findByText('Hidden')).toBeTruthy();
+    expect(drawn.queryByText('Home page')).toBeNull();
   });
 
   it('signs out, or moves to a different server', async () => {

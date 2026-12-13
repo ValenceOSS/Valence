@@ -47,7 +47,7 @@ const aCache = (kept: string[], found: MediaSummary[]): QueryClient => {
 
   cache.setQueryData(viewingQueries.favourites(VIEWER).queryKey, kept);
   cache.setQueryData(
-    libraryQueries.across(FILMS, { ids: kept, limit: kept.length }).queryKey,
+    libraryQueries.across(FILMS, { ids: kept, limit: kept.length, forHome: true }).queryKey,
     found,
   );
 
