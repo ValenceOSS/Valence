@@ -5,6 +5,7 @@ const RELEASE = /^(\d+\.\d+\.\d+)-release$/u;
 
 const STILL_TAKING_BUILDS: ReadonlySet<string> = new Set([
   'PREPARE_FOR_SUBMISSION',
+  'READY_FOR_REVIEW',
   'DEVELOPER_REJECTED',
   'REJECTED',
   'METADATA_REJECTED',

@@ -34,6 +34,23 @@ describe('versionToBuild', () => {
     ).toBe('1.12.0');
   });
 
+  it('builds a release into a version added to a submission that has not been sent', () => {
+    expect(
+      versionToBuild(
+        '1.12.0-release',
+        [APPROVED, { version: '1.12.0', state: 'READY_FOR_REVIEW' }],
+        '',
+      ),
+    ).toBe('1.12.0');
+    expect(() =>
+      versionToBuild(
+        '1.12.0-release',
+        [APPROVED, { version: '1.12.0', state: 'WAITING_FOR_REVIEW' }],
+        '',
+      ),
+    ).toThrow('can take no new builds');
+  });
+
   it('refuses a release Apple has already approved or holds a higher one than', () => {
     expect(() => versionToBuild('1.11.0-release', [APPROVED], '')).toThrow(
       'Apple already holds 1.11.0 (READY_FOR_SALE)',

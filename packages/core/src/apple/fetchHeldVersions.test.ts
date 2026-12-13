@@ -50,6 +50,60 @@ describe('fetchHeldVersions', () => {
     );
   });
 
+  it('reads every page Apple splits the versions across', async () => {
+    const pages: Record<string, object> = {
+      first: {
+        data: [{ attributes: { versionString: '1.199.0', appStoreState: 'READY_FOR_SALE' } }],
+        links: {
+          next: 'https://api.appstoreconnect.apple.com/v1/apps/app-1/appStoreVersions?cursor=two',
+        },
+      },
+      second: {
+        data: [{ attributes: { versionString: '1.199.1', appStoreState: 'READY_FOR_SALE' } }],
+        links: { next: null },
+      },
+    };
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((address: string) =>
+        Promise.resolve(
+          Response.json(
+            address.includes('cursor=two')
+              ? pages['second']
+              : address.includes('/appStoreVersions')
+                ? pages['first']
+                : { data: [{ id: 'app-1' }] },
+          ),
+        ),
+      ),
+    );
+
+    await expect(fetchHeldVersions('token', 'app.valence.ios', 'IOS')).resolves.toEqual([
+      { version: '1.199.0', state: 'READY_FOR_SALE' },
+      { version: '1.199.1', state: 'READY_FOR_SALE' },
+    ]);
+  });
+
+  it('never sends its token to a next page somewhere other than App Store Connect', async () => {
+    const fetchMock = vi.fn((address: string, _init?: RequestInit) =>
+      Promise.resolve(
+        Response.json(
+          address.includes('/appStoreVersions')
+            ? { data: [], links: { next: 'https://elsewhere.example/v1/apps' } }
+            : { data: [{ id: 'app-1' }] },
+        ),
+      ),
+    );
+
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(fetchHeldVersions('token', 'app.valence.ios', 'IOS')).rejects.toThrow(
+      'pointed away from itself',
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   it('says so where Apple turns the request down or holds no such app', async () => {
     vi.stubGlobal(
       'fetch',
