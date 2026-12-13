@@ -46,6 +46,10 @@ on:
           - ios
           - android
         default: all
+      version:
+        description: Empty for TestFlight builds of the code as it is, or a release for the App Store, such as 1.12.0-release
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -60,6 +64,7 @@ jobs:
     with:
       ref: ${{ inputs.tag }}
       profile: production
+      version: ${{ inputs.version }}
 
   tv-ios:
     name: Apple TV app to TestFlight
@@ -69,6 +74,7 @@ jobs:
     with:
       ref: ${{ inputs.tag }}
       profile: production
+      version: ${{ inputs.version }}
 
   # Android builds on Linux, which is a tenth of a macOS runner's price, with the SDK the runner image
   # already carries. EAS is asked only for the upload keystore it keeps and the next version code, so

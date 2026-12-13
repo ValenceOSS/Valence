@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { z } from 'zod';
 import { getDefaultConfig } from 'expo/metro-config';
 import type { MetroConfig } from 'expo/metro-config';
+import { commitBuiltFrom } from '@valence/core/src/functions/commitBuiltFrom.ts';
 
 const ONE_COPY = ['react', 'react-native', '@tanstack/react-query'] as const;
 
@@ -34,6 +35,7 @@ const releasedVersion = (): string => {
 };
 
 process.env['EXPO_PUBLIC_VALENCE_VERSION'] = releasedVersion();
+process.env['EXPO_PUBLIC_VALENCE_COMMIT'] = commitBuiltFrom();
 
 const theDefaults: MetroConfig = getDefaultConfig(import.meta.dirname);
 
