@@ -15,6 +15,7 @@ type ButtonProps = {
   children?: ReactNode;
   onPress?: (at: PressedAt) => void;
   onLongPress?: () => void;
+  heldLabel?: string;
   tone?: 'bold' | 'bright' | 'ghost' | 'quiet' | 'bare';
   icon?: AGlyph;
   fills?: boolean;

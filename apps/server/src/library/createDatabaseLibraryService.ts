@@ -192,6 +192,8 @@ import {
 } from '@ValenceServer/jobs/JobQueue';
 import type { JobQueue } from '@ValenceServer/jobs/JobQueue';
 import { filesAtOnce } from '@ValenceServer/library/filesAtOnce';
+import { keptOnHome } from '@ValenceServer/home/keptOnHome';
+import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
 import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
 
 const DECADE = 10;
@@ -1293,6 +1295,7 @@ const createDatabaseLibraryService = ({
       ...(options.minYourStars === undefined || options.profileId === undefined
         ? []
         : [gte(yourStars(options.profileId), options.minYourStars)]),
+      keptOnHome(options.homeLeavesOut),
     ];
 
     const isDetailed = options.withDetails === true;
@@ -1574,10 +1577,12 @@ const createDatabaseLibraryService = ({
    * about when its episodes air.
    *
    * @param viewer - Who is asking.
+   * @param homeLeavesOut - What the viewer keeps off its home page, where the shows are for it.
    * @returns The shows the catalogue knows.
    */
   const showsInTheCatalogue = async (
     viewer: Viewer,
+    homeLeavesOut?: HomePreferences,
   ): Promise<{ show: ShowSummary; externalId: string }[]> => {
     const held = (await service.list(viewer)).filter((entry) => isEpisodicKind(entry.kind));
 
@@ -1593,9 +1598,12 @@ const createDatabaseLibraryService = ({
       .select({ id: mediaItem.id, externalId: mediaItem.externalId })
       .from(mediaItem)
       .where(
-        inArray(
-          mediaItem.id,
-          shows.map((show) => show.coverMediaId),
+        and(
+          inArray(
+            mediaItem.id,
+            shows.map((show) => show.coverMediaId),
+          ),
+          keptOnHome(homeLeavesOut),
         ),
       );
 
@@ -3901,10 +3909,10 @@ const createDatabaseLibraryService = ({
       return episodes === null ? null : groupIntoShows(episodes, await finishedBy(viewer));
     },
 
-    comingUp: async (viewer) => {
+    comingUp: async (viewer, homeLeavesOut) => {
       const today = new Date().toISOString().slice(0, 10);
 
-      const shows = await showsInTheCatalogue(viewer);
+      const shows = await showsInTheCatalogue(viewer, homeLeavesOut);
       const borrowed = await borrowedSeasonsOf(
         shows.flatMap(({ show }) => (show.seriesId === null ? [] : [show.seriesId])),
       );
@@ -3962,7 +3970,7 @@ const createDatabaseLibraryService = ({
       }
     },
 
-    upNext: async (viewer) => {
+    upNext: async (viewer, homeLeavesOut) => {
       if (viewer.kind !== 'account' || viewer.profileId === null) {
         return [];
       }
@@ -3986,6 +3994,7 @@ const createDatabaseLibraryService = ({
             isNotNull(mediaItem.seriesId),
             isStillThere(),
             gte(watchProgress.updatedAt, new Date(Date.now() - UP_NEXT_LOOKS_BACK_MS)),
+            keptOnHome(homeLeavesOut),
           ),
         )
         .orderBy(desc(watchProgress.updatedAt));

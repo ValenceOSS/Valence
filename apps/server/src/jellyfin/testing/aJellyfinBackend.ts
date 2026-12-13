@@ -98,6 +98,7 @@ const aJellyfinBackend = (change: Partial<JellyfinBackend> = {}) => {
       return Promise.resolve(found === undefined ? null : aJellyfinDetail(found));
     },
     upNext: () => Promise.resolve(episodes.slice(1)),
+    homeLeavesOut: () => Promise.resolve(undefined),
     progress: () => Promise.resolve([...progress.values()]),
     favourites: () => Promise.resolve([]),
     recordProgress: (_caller, mediaId, report) => {

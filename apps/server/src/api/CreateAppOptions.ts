@@ -67,6 +67,7 @@ import type { DownloadService } from '@ValenceServer/downloads/DownloadService';
 import type { LiveTvOptions } from '@ValenceServer/live/LiveTvOptions';
 import type { FavouriteService } from '@ValenceServer/favourites/FavouriteService';
 import type { HiddenService } from '@ValenceServer/hiding/HiddenService';
+import type { HomePreferenceStore } from '@ValenceServer/home/HomePreferenceStore';
 import type { RatingService } from '@ValenceServer/ratings/RatingService';
 import type { ShareService } from '@ValenceServer/sharing/ShareService';
 import type { ShareSessions } from '@ValenceServer/sharing/createShareSessions';
@@ -240,6 +241,7 @@ type CreateAppOptions = {
   podcasts?: Podcasts;
   audiobookDiscovery?: AudiobookDiscoveryService;
   hiding?: HiddenService;
+  homePreferences?: HomePreferenceStore;
   ratings: RatingService;
   shares?: ShareService;
   calendarFeeds?: CalendarFeedService;

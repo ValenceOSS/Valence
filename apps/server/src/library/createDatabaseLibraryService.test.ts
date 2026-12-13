@@ -402,6 +402,29 @@ describe('what comes next in a programme', { timeout: STARTING_POSTGRES_MS }, ()
     expect(idsOf(await service.upNext(WATCHER))).toEqual(['s2e1']);
   });
 
+  it('offers nothing from a library or genre the profile keeps off its home page', async () => {
+    const { db, service } = await aProgramme();
+
+    await db.insert(watchProgress).values(seen('s1e3', '2026-10-02T00:00:00.000Z'));
+
+    const [{ libraryId } = { libraryId: '' }] = await db
+      .select({ libraryId: mediaItem.libraryId })
+      .from(mediaItem)
+      .where(eq(mediaItem.id, 's1e3'));
+
+    await db.update(mediaItem).set({ genres: ['Animation'] });
+
+    expect(
+      await service.upNext(WATCHER, { leftOutLibraryIds: [libraryId], leftOutGenres: [] }),
+    ).toEqual([]);
+    expect(
+      await service.upNext(WATCHER, { leftOutLibraryIds: [], leftOutGenres: ['Animation'] }),
+    ).toEqual([]);
+    expect(
+      idsOf(await service.upNext(WATCHER, { leftOutLibraryIds: [], leftOutGenres: ['Drama'] })),
+    ).toEqual(['s2e1']);
+  });
+
   it('passes over an episode already watched', async () => {
     const { db, service } = await aProgramme();
 
@@ -1865,6 +1888,34 @@ describe('a season read from another show', { timeout: STARTING_POSTGRES_MS }, (
       await vi.waitFor(() => {
         expect([...held.keys()].toSorted()).toEqual(['airing-season:100', 'next-episode:100']);
       });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('leaves out a show from a library or genre the profile keeps off its home page', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-10-01T00:00:00.000Z') });
+
+    try {
+      const { db, service } = await aRevivedShow({
+        describeNextEpisode: () =>
+          Promise.resolve({
+            seasonNumber: 7,
+            episodeNumber: 3,
+            title: 'Three',
+            airDate: '2026-10-12',
+          }),
+      });
+
+      await db.update(mediaItem).set({ genres: ['Animation'] });
+
+      expect(await service.comingUp(SERVER)).toHaveLength(1);
+      expect(
+        await service.comingUp(SERVER, { leftOutLibraryIds: [SHOWS_ID], leftOutGenres: [] }),
+      ).toEqual([]);
+      expect(
+        await service.comingUp(SERVER, { leftOutLibraryIds: [], leftOutGenres: ['Animation'] }),
+      ).toEqual([]);
     } finally {
       vi.useRealTimers();
     }

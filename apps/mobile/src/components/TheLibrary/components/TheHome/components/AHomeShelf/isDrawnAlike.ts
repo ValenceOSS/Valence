@@ -25,7 +25,8 @@ const isDrawnAlike = (was: AHomeShelfProps, now: AHomeShelfProps): boolean => {
     was.progress === now.progress &&
     was.flagOf === now.flagOf &&
     was.onLookAt === now.onLookAt &&
-    was.onDismiss === now.onDismiss
+    was.onDismiss === now.onDismiss &&
+    was.onHoldGenre === now.onHoldGenre
   );
 };
 

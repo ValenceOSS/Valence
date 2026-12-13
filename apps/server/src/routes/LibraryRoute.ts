@@ -237,6 +237,10 @@ const listItemsAcrossRoute = createRoute({
     query: ItemsQuery.extend({
       libraryIds: z.string(),
       counted: z.enum(['no']).optional(),
+      home: z.enum(['yes']).optional().openapi({
+        description:
+          'yes: the items are for the home page, so none from a library or with a genre the profile watching keeps off it',
+      }),
     }),
   },
   responses: {

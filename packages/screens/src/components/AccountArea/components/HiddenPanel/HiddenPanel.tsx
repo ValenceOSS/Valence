@@ -17,8 +17,7 @@ import { librariesToHide } from '@ValenceClient/library/librariesToHide';
 import { saidWhen } from '@ValenceClient/format/saidWhen';
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { Hidden } from '@ValenceContracts/schemas/Hidden';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
+import { useLibrariesByOrigin } from '@ValenceScreens/linking/useLibrariesByOrigin';
 import { OriginMark } from '@ValenceUI/OriginMark';
 import { say } from '@ValenceI18n/say';
 
@@ -47,26 +46,8 @@ const HiddenPanel = () => {
   const asked = useQuery(viewingQueries.hidden(profileId));
   const hiding = useHidden(profileId);
   const shelves = librariesToHide(useQuery(libraryQueries.all()).data ?? [], hiding.entries);
-  const originOf = useOriginOf();
-  const cardOrigin = useCardOrigin();
-  const places = [
-    ...new Map(
-      shelves.map((shelf) => {
-        const origin = originOf(shelf.id);
-        const key = origin?.id ?? 'here';
-
-        return [
-          key,
-          {
-            key,
-            name: origin?.name ?? say('common.thisServer'),
-            mark: cardOrigin(shelf.id).origin,
-            shelves: shelves.filter((one) => (originOf(one.id)?.id ?? 'here') === key),
-          },
-        ] as const;
-      }),
-    ).values(),
-  ].toSorted((one, other) => Number(one.key !== 'here') - Number(other.key !== 'here'));
+  const librariesByOrigin = useLibrariesByOrigin();
+  const places = librariesByOrigin(shelves);
 
   const columns = useMemo<DataTableColumn<Hidden>[]>(
     () => [
@@ -141,7 +122,7 @@ const HiddenPanel = () => {
                 </span>
 
                 <div className="flex flex-wrap gap-2">
-                  {place.shelves.map((shelf) => {
+                  {place.libraries.map((shelf) => {
                     const isHidden = hiding.isHidden({ kind: 'library', subjectId: shelf.id });
 
                     return (

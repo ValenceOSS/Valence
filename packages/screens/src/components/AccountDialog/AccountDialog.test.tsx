@@ -18,6 +18,10 @@ import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFon
 
 vi.mock('@ValenceClient/platform/chooseTheLayout', () => ({ chooseTheLayout: vi.fn() }));
 
+const serverHas = vi.hoisted(() => vi.fn<() => boolean | null>());
+
+vi.mock('@ValenceClient/about/useServerHas', () => ({ useServerHas: serverHas }));
+
 vi.mock('@ValenceScreens/components/AccountArea/AccountArea', () => ({
   AccountArea: ({ onDraft }: Pick<AccountAreaProps, 'onDraft'>) => (
     <>
@@ -115,6 +119,7 @@ beforeEach(() => {
   });
   vi.stubGlobal('fetch', fetchMock);
   ended.mockReset();
+  serverHas.mockReset().mockReturnValue(true);
   mayAdminister.mockReset().mockReturnValue(false);
   isDemo.mockReset().mockReturnValue(false);
   vi.mocked(notify.failed).mockReset();
@@ -270,7 +275,23 @@ describe('what can actually be saved', () => {
     expect(await screen.findByRole('tab', { name: 'Discord' })).toBeInTheDocument();
   });
 
-  it.each(['devices', 'links', 'history', 'hidden'])(
+  it('offers the home page settings where the server keeps them', async () => {
+    draw('profile');
+
+    expect(await screen.findByRole('tab', { name: 'Home' })).toBeInTheDocument();
+  });
+
+  it('offers no home page settings where the server cannot keep them', async () => {
+    serverHas.mockReturnValue(false);
+
+    draw('profile');
+
+    await screen.findByText('The panels');
+
+    expect(screen.queryByRole('tab', { name: 'Home' })).not.toBeInTheDocument();
+  });
+
+  it.each(['devices', 'links', 'history', 'home', 'hidden'])(
     'offers none on %s, where everything acts the moment it is pressed',
     async (panel) => {
       draw(panel);

@@ -121,7 +121,7 @@ describe('GET /api/because-you-watched', () => {
     expect(await response.json()).toMatchObject({
       rows: [{ watched: { title: 'One' }, items: [{ id: FILM.id }] }],
     });
-    expect(becauseYouWatched).toHaveBeenCalledWith(expect.anything(), 3, 20);
+    expect(becauseYouWatched).toHaveBeenCalledWith(expect.anything(), 3, 20, undefined);
   });
 
   it('refuses more rows than it will suggest, and rows too short to draw', async () => {
@@ -147,6 +147,7 @@ describe('GET /api/seasonal-films', () => {
       expect.objectContaining({ kind: 'account' }),
       'christmas',
       20,
+      undefined,
     );
   });
 

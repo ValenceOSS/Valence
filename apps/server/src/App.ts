@@ -50,6 +50,7 @@ import { serveRadio } from '@ValenceServer/api/serveRadio';
 import { servePodcasts } from '@ValenceServer/api/servePodcasts';
 import { serveAudiobookDiscovery } from '@ValenceServer/api/serveAudiobookDiscovery';
 import { serveHidden } from '@ValenceServer/api/serveHidden';
+import { serveHomePreferences } from '@ValenceServer/api/serveHomePreferences';
 import { serveShare } from '@ValenceServer/api/serveShare';
 import { serveRating } from '@ValenceServer/api/serveRating';
 import { serveSegment } from '@ValenceServer/api/serveSegment';
@@ -138,6 +139,7 @@ const createApp = (options: CreateAppOptions) => {
   servePodcasts(app, context);
   serveAudiobookDiscovery(app, context);
   serveHidden(app, context);
+  serveHomePreferences(app, context);
   serveShare(app, context);
   serveRating(app, context);
   serveSegment(app, context);

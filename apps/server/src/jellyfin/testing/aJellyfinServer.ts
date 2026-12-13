@@ -3,6 +3,7 @@ import { jellyfinRouteOf } from '@ValenceServer/jellyfin/jellyfinRouteOf';
 import { lowerKeysOf } from '@ValenceServer/jellyfin/lowerKeysOf';
 import { readJellyfinClient } from '@ValenceServer/jellyfin/readJellyfinClient';
 import { aJellyfinBackend } from '@ValenceServer/jellyfin/testing/aJellyfinBackend';
+import type { JellyfinBackend } from '@ValenceServer/jellyfin/JellyfinBackend';
 
 const AUTHORIZATION =
   'MediaBrowser Client="Findroid", Device="Pixel 8", DeviceId="pixel8abcdef", Version="0.15.0"';
@@ -11,10 +12,11 @@ const AUTHORIZATION =
  * The Jellyfin endpoints over the stand-in for Valence, asked as an app on a phone would ask them,
  * signed in unless a test says otherwise.
  *
+ * @param change - What the stand-in does differently.
  * @returns How to ask, and what the stand-in recorded.
  */
-const aJellyfinServer = () => {
-  const made = aJellyfinBackend();
+const aJellyfinServer = (change: Partial<JellyfinBackend> = {}) => {
+  const made = aJellyfinBackend(change);
   const jellyfin = createJellyfinApp(made.backend);
 
   const ask = (path: string, init: RequestInit & { token?: string | null } = {}) => {

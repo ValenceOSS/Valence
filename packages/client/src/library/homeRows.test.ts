@@ -462,7 +462,24 @@ describe('the rows that come round again', () => {
         items: [],
         standsForShows: true,
         opens: { section: 'search', filters: 'genre:Drama' },
+        genre: 'Drama',
       },
+    ]);
+  });
+
+  it('marks each row drawn from a genre with it, and no other row', () => {
+    const rows = homeRows(
+      input({
+        recent: many('new', 6),
+        genres: [{ genre: 'Animation', items: many('cartoon', 6) }],
+        decades: [{ decade: 1990, items: many('nineties', 6) }],
+      }),
+    );
+
+    expect(rows.map((rail) => [rail.id, rail.genre])).toEqual([
+      ['recent', undefined],
+      ['genre:Animation', 'Animation'],
+      ['decade:1990', undefined],
     ]);
   });
 });

@@ -48,6 +48,8 @@ const programmeIdOf = ({ show }: ComingUp['shows'][number]): string => show.id;
  * @param onLookAtShow - Told to open a programme.
  * @param flagOf - What is new about a title, where anything is.
  * @param onDismiss - Told to take a title off continue watching, where the server can.
+ * @param onHoldGenre - Told which genre a row is drawn from when its name is held down, where
+ *   anything can be done with it.
  */
 const AHomeShelfDrawn = ({
   shelf,
@@ -58,8 +60,10 @@ const AHomeShelfDrawn = ({
   flagOf,
   onLookAtShow,
   onDismiss,
+  onHoldGenre,
 }: AHomeShelfProps) => {
   const isResuming = shelf.kind === 'rail' && shelf.rail.id === RESUMING;
+  const genre = shelf.kind === 'rail' ? shelf.rail.genre : undefined;
 
   const drawTitle = useCallback(
     (media: MediaSummary) => {
@@ -122,6 +126,16 @@ const AHomeShelfDrawn = ({
         keyOf={idOf}
         drawn={drawTitle}
         cardWidth={STILL_WIDTH}
+        {...(genre === undefined || onHoldGenre === undefined
+          ? {}
+          : {
+              titleHold: {
+                label: say('common.hideGenreFromHome', { genre }),
+                onHold: () => {
+                  onHoldGenre(genre);
+                },
+              },
+            })}
       />
     </ACardOrigins>
   );

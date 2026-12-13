@@ -1,5 +1,7 @@
 import { memo } from 'react';
 import { Rail } from '@ValenceUI/Rail';
+import { ActionMenu } from '@ValenceUI/ActionMenu';
+import { say } from '@ValenceI18n/say';
 import { DrawnWhenNear } from '@ValenceUI/DrawnWhenNear';
 import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
 import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
@@ -30,6 +32,7 @@ const EAGER_CARDS = 8;
  * @param props.onToggleKept - Keeps a title, or lets it go.
  * @param props.onHide - Hides a title.
  * @param props.onDismiss - Takes a title off the rail, where its titles can be taken off.
+ * @param props.onKeepGenreOffHome - Keeps the genre a row is drawn from off the home page.
  */
 const LibraryRailFace = ({
   rail,
@@ -45,8 +48,9 @@ const LibraryRailFace = ({
   onToggleKept,
   onHide,
   onDismiss,
+  onKeepGenreOffHome,
 }: LibraryRailProps) => {
-  const { showOf, opens, standsForShows = false } = rail;
+  const { showOf, opens, standsForShows = false, genre } = rail;
   const hrefOf = useHrefOf();
   const leadsTo =
     showOf === undefined && opens !== undefined && onOpenRail !== undefined && hrefOf !== null
@@ -62,6 +66,27 @@ const LibraryRailFace = ({
             onOpenRail(opens);
           }
         : undefined;
+  const action =
+    genre === undefined || onKeepGenreOffHome === undefined ? undefined : (
+      <ActionMenu
+        label={say('screens.libraryBrowser.libraryRail.titleRowOptions', { title: rail.title })}
+        size="sm"
+        align="end"
+        groups={[
+          {
+            items: [
+              {
+                id: 'hide',
+                label: say('common.hideGenreFromHome', { genre }),
+                onChoose: () => {
+                  onKeepGenreOffHome(genre);
+                },
+              },
+            ],
+          },
+        ]}
+      />
+    );
 
   return (
     <DrawnWhenNear>
@@ -72,6 +97,7 @@ const LibraryRailFace = ({
           className="-mx-4 sm:-mx-6"
           {...(openTitle === undefined ? {} : { onOpenTitle: openTitle })}
           {...(leadsTo === undefined ? {} : { titleHref: leadsTo })}
+          {...(action === undefined ? {} : { action })}
         >
           {rail.items.map((media, at) => {
             const isShow = isHome && standsForShows && showIdOf(media) !== null;
@@ -124,6 +150,7 @@ const drawsTheSame = (before: LibraryRailProps, now: LibraryRailProps): boolean 
   before.rail.opens?.section === now.rail.opens?.section &&
   before.rail.opens?.filters === now.rail.opens?.filters &&
   before.rail.standsForShows === now.rail.standsForShows &&
+  before.rail.genre === now.rail.genre &&
   before.isHome === now.isHome &&
   before.progress === now.progress &&
   before.onPlayFilm === now.onPlayFilm &&
@@ -134,6 +161,7 @@ const drawsTheSame = (before: LibraryRailProps, now: LibraryRailProps): boolean 
   before.onToggleKept === now.onToggleKept &&
   before.onHide === now.onHide &&
   before.onDismiss === now.onDismiss &&
+  before.onKeepGenreOffHome === now.onKeepGenreOffHome &&
   before.rail.items.length === now.rail.items.length &&
   now.rail.items.every(
     (media, at) =>

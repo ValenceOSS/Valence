@@ -22,7 +22,13 @@ type HomeRowsInput = {
   acclaimed: MediaSummary[];
   genres: { genre: string; items: MediaSummary[] }[];
   decades: { decade: number; items: MediaSummary[] }[];
-  more: { id: string; title: string; items: MediaSummary[]; opens?: RailOpens | null }[];
+  more: {
+    id: string;
+    title: string;
+    items: MediaSummary[];
+    opens?: RailOpens | null;
+    genre?: string | null;
+  }[];
   fromPlugins?: { id: string; title: string; items: MediaSummary[] }[];
   again?: number;
   shelves?: readonly HomeShelf[];
@@ -76,6 +82,16 @@ const leadingTo = (rails: Rail[], opens: RailOpens | null): Rail[] =>
   opens === null ? rails : rails.map((rail) => ({ ...rail, opens }));
 
 /**
+ * Rows drawn from a genre, marked with it, so the page can offer to keep that genre off it.
+ *
+ * @param rails - The rows.
+ * @param genre - The genre they are drawn from, or null where none.
+ * @returns The rows, marked.
+ */
+const ofGenre = (rails: Rail[], genre: string | null): Rail[] =>
+  genre === null ? rails : rails.map((rail) => ({ ...rail, genre }));
+
+/**
  * Rows by category — genres, then decades, then the further angles on them — in which each title
  * stands once, in the first row that has it. A film that is both action and adventure is offered
  * under action and left out of adventure, rather than the same posters filling row after row. A row
@@ -91,13 +107,14 @@ const categoryRows = (
     title: string;
     items: readonly MediaSummary[];
     opens?: RailOpens | null;
+    genre?: string | null;
   }[],
 ): Rail[] => {
   const placed = new Set<string>();
 
-  return candidates.flatMap(({ id, title, items, opens = null }) => {
+  return candidates.flatMap(({ id, title, items, opens = null, genre = null }) => {
     const fresh = collapseToShows(unique(items)).filter((media) => !placed.has(titleKeyOf(media)));
-    const drawn = leadingTo(row(id, title, fresh), opens);
+    const drawn = ofGenre(leadingTo(row(id, title, fresh), opens), genre);
 
     for (const media of drawn.flatMap((one) => one.items)) {
       placed.add(titleKeyOf(media));
@@ -170,6 +187,7 @@ const homeRows = ({
       title: genre,
       items,
       opens: railOpensOf({ genre, decade: null }),
+      genre,
     })),
     ...decades.map(({ decade, items }) => ({
       id: `decade:${decade.toString()}`,
@@ -209,9 +227,12 @@ const homeRows = ({
     ...categories,
     ...comeRoundAgain(categories, again),
     ...shelves.flatMap(({ id, items, ...drawnFrom }) =>
-      leadingTo(
-        [{ id, title: shelfTitle(drawnFrom), items, standsForShows: true }],
-        railOpensOf(drawnFrom),
+      ofGenre(
+        leadingTo(
+          [{ id, title: shelfTitle(drawnFrom), items, standsForShows: true }],
+          railOpensOf(drawnFrom),
+        ),
+        drawnFrom.genre,
       ),
     ),
   ];

@@ -25,6 +25,10 @@ jest.mock('@ValenceMobile/components/TheAccount/components/TheDevices/TheDevices
   TheDevices: () => mockMarker('the devices'),
 }));
 
+jest.mock('@ValenceMobile/components/TheAccount/components/TheHomeChoices/TheHomeChoices', () => ({
+  TheHomeChoices: () => mockMarker('the home page'),
+}));
+
 jest.mock('@ValenceMobile/components/TheAccount/components/TheProfile/TheProfile', () => ({
   TheProfile: ({ part = 'who' }: { part?: string }) => mockMarker(`the profile, ${part}`),
 }));
@@ -44,6 +48,7 @@ describe('AnAccountPanel', () => {
   it('holds the part of the account asked for', async () => {
     expect((await panel('security')).getByText('the security')).toBeTruthy();
     expect((await panel('devices')).getByText('the devices')).toBeTruthy();
+    expect((await panel('home')).getByText('the home page')).toBeTruthy();
   });
 
   it('holds who the profile is, or how playback behaves for it', async () => {

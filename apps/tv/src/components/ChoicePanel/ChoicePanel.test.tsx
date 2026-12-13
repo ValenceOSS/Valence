@@ -43,6 +43,31 @@ describe('ChoicePanel', () => {
     expect(onClose).toHaveBeenCalled();
   });
 
+  it('starts the remote on the one chosen now', async () => {
+    const drawn = await render(<ChoicePanel title="Speed" choices={SPEEDS} onChoose={jest.fn()} />);
+
+    expect(drawn.getByRole('button', { name: '1.5×' })).toHaveProp('hasTVPreferredFocus', true);
+    expect(drawn.getByRole('button', { name: '1×' })).toHaveProp('hasTVPreferredFocus', false);
+  });
+
+  it('starts the remote at the top where several may be ticked, so a tick never moves it', async () => {
+    const drawn = await render(
+      <ChoicePanel title="Speed" choices={SPEEDS} onChoose={jest.fn()} isMultiple />,
+    );
+
+    expect(drawn.getByRole('button', { name: '1×' })).toHaveProp('hasTVPreferredFocus', true);
+    expect(drawn.getByRole('button', { name: '1.5×' })).toHaveProp('hasTVPreferredFocus', false);
+  });
+
+  it('says which are ticked', async () => {
+    const drawn = await render(
+      <ChoicePanel title="Speed" choices={SPEEDS} onChoose={jest.fn()} isMultiple />,
+    );
+
+    expect(drawn.getByRole('button', { name: '1.5×', selected: true })).toBeOnTheScreen();
+    expect(drawn.getByRole('button', { name: '1×', selected: false })).toBeOnTheScreen();
+  });
+
   it('hands back which was chosen', async () => {
     const onChoose = jest.fn();
     const drawn = await render(<ChoicePanel title="Speed" choices={SPEEDS} onChoose={onChoose} />);

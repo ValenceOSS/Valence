@@ -29,6 +29,7 @@ import { saveProfileDraft } from '@ValenceScreens/profiles/saveProfileDraft';
 import { areDeviceChoicesChanged } from '@ValenceScreens/profiles/areDeviceChoicesChanged';
 import { useSignOut } from '@ValenceScreens/session/useSignOut';
 import { useShell } from '@ValenceClient/shell/useShell';
+import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import type { ProfileDraft } from '@ValenceScreens/components/ProfileSettings/ProfileSettings.types';
 import type { AccountDialogProps } from './AccountDialog.types';
@@ -119,12 +120,14 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
   const contributions = useQuery({ ...pluginQueries.contributions(), enabled: panel !== null });
   const pluginPages = pluginAccountPages(contributions.data);
   const isTheOwner = profile?.isOwner ?? false;
+  const hasHome = useServerHas('home.leavesOut') === true;
   const ownPanels = ACCOUNT_PANELS.filter(
     (one) =>
       (one.id !== 'discord' || canShowOnDiscord()) &&
       (one.id !== 'devices' || !isDemo) &&
       (isTheOwner || !FOR_THE_OWNER.has(one.id)) &&
-      (one.id !== 'profiles' || !isDemo),
+      (one.id !== 'profiles' || !isDemo) &&
+      (one.id !== 'home' || hasHome),
   );
   const panels: readonly { id: string; label: string }[] = [...ownPanels, ...pluginPages];
 

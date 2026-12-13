@@ -78,6 +78,7 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
     viewerOf,
     readImage,
     artworkNames,
+    homeLeavesOutOf,
   } = context;
 
   const ask = (
@@ -353,7 +354,9 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
     getShow: (caller, libraryId, showId) => library.getShow(caller.viewer, libraryId, showId),
     getMedia: async (caller, mediaId) =>
       (await library.isOutOfReach(caller.viewer, mediaId)) ? null : library.getMedia(mediaId),
-    upNext: async (caller) => (await library.upNext(caller.viewer)).map((next) => next.episode),
+    upNext: async (caller, homeLeavesOut) =>
+      (await library.upNext(caller.viewer, homeLeavesOut)).map((next) => next.episode),
+    homeLeavesOut: (caller) => homeLeavesOutOf(caller.viewer),
     progress: (caller) => progress.list(caller.profile.id),
     favourites: async (caller) =>
       (await favourites.list(caller.profile.id)).map((favourite) => favourite.mediaId),

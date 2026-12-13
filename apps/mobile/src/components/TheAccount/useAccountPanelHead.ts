@@ -26,11 +26,13 @@ const useAccountPanelHead = (panel: string): { title: string; detail: string | n
         ? say('phone.theAccount.devicesDetail')
         : panel === 'history'
           ? say('phone.theAccount.historyDetail')
-          : panel === 'hidden'
-            ? say('phone.theAccount.hiddenDetail')
-            : panel === 'shares'
-              ? say('phone.theAccount.sharesDetail')
-              : null;
+          : panel === 'home'
+            ? say('common.chooseWhatShowsOnYourHomePage')
+            : panel === 'hidden'
+              ? say('phone.theAccount.hiddenDetail')
+              : panel === 'shares'
+                ? say('phone.theAccount.sharesDetail')
+                : null;
 
   return { title, detail };
 };

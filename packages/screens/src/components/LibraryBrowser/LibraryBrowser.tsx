@@ -39,6 +39,7 @@ import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { LibraryKind, MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { LibraryBrowserProps } from './LibraryBrowser.types';
 import { say } from '@ValenceI18n/say';
+import { useKeepGenreOffHome } from '@ValenceScreens/home/useKeepGenreOffHome';
 
 const HERO_COUNT = 5;
 
@@ -143,7 +144,7 @@ const LibraryBrowser = ({
   const items = page.data ?? [];
 
   const sample = useQuery({
-    ...libraryQueries.across(watchable, { search: '', limit: HERO_SAMPLE }),
+    ...libraryQueries.across(watchable, { search: '', limit: HERO_SAMPLE, forHome: true }),
     placeholderData: keepPreviousData,
   });
 
@@ -374,6 +375,8 @@ const LibraryBrowser = ({
     [go],
   );
 
+  const keepGenreOffHome = useKeepGenreOffHome();
+
   const toggleKept = useCallback((media: MediaSummary) => {
     told.current.onToggleKept?.(media);
   }, []);
@@ -600,6 +603,9 @@ const LibraryBrowser = ({
                           onInspect={inspect}
                           {...(onOpenShow === undefined ? {} : { onOpenShow: openShow })}
                           {...(isHome ? { onOpenRail: openRail } : {})}
+                          {...(isHome && keepGenreOffHome !== null
+                            ? { onKeepGenreOffHome: keepGenreOffHome }
+                            : {})}
                           {...(isKept === undefined ? {} : { isKept })}
                           {...(onToggleKept === undefined ? {} : { onToggleKept: toggleKept })}
                           {...(onHide === undefined ? {} : { onHide: hide })}

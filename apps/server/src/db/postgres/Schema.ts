@@ -1683,6 +1683,15 @@ const musicPreference = pgTable('music_preference', {
   updatedAt: timestamp('updatedAt').notNull().defaultNow(),
 });
 
+const homePreference = pgTable('home_preference', {
+  profileId: text('profileId')
+    .primaryKey()
+    .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+  leftOutLibraryIds: jsonb('leftOutLibraryIds').$type<string[]>(),
+  leftOutGenres: jsonb('leftOutGenres').$type<string[]>(),
+  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+});
+
 const musicPlay = pgTable(
   'music_play',
   {
@@ -2814,6 +2823,7 @@ export {
   musicTrackArtist,
   favouriteArtist,
   musicPreference,
+  homePreference,
   bookStanding,
   liveGuideOffset,
   songLink,

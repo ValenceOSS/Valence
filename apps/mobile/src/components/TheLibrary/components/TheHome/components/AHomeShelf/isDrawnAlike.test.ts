@@ -24,6 +24,7 @@ describe('isDrawnAlike', () => {
     expect(isDrawnAlike(drawnFrom, { ...drawnFrom, flagOf: () => null })).toBe(false);
     expect(isDrawnAlike(drawnFrom, { ...drawnFrom, onLookAt: jest.fn() })).toBe(false);
     expect(isDrawnAlike(drawnFrom, { ...drawnFrom, onDismiss: jest.fn() })).toBe(false);
+    expect(isDrawnAlike(drawnFrom, { ...drawnFrom, onHoldGenre: jest.fn() })).toBe(false);
     expect(isDrawnAlike(drawnFrom, { ...drawnFrom, onLookAtShow: jest.fn() })).toBe(false);
   });
 

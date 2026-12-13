@@ -44,9 +44,21 @@ const SettingRow = ({
       className,
     )}
   >
-    <div className="flex min-w-0 flex-[1_1_13rem] items-start gap-3">
+    <div
+      className={cn(
+        'flex min-w-0 flex-[1_1_13rem] gap-3',
+        description === undefined ? 'items-center' : 'items-start',
+      )}
+    >
       {icon === undefined ? null : (
-        <span className="flex shrink-0 items-center pt-0.5 text-text-muted">{icon}</span>
+        <span
+          className={cn(
+            'flex shrink-0 items-center text-text-muted',
+            description === undefined ? '' : 'pt-0.5',
+          )}
+        >
+          {icon}
+        </span>
       )}
 
       <div className="flex min-w-0 flex-col gap-1">

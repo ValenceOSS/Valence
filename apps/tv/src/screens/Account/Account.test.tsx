@@ -6,6 +6,9 @@ import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { pluginQueries } from '@ValenceClient/query/pluginQueries';
+import { homeQueries } from '@ValenceClient/query/homeQueries';
+import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { aLibrary } from '@ValenceClient/testing/aLibrary';
 import { somePluginContributions } from '@ValenceClient/testing/somePluginContributions';
 import { signOutHere } from '@ValenceTv/session/signOutHere';
 import { Account } from '@ValenceTv/screens/Account/Account';
@@ -238,6 +241,46 @@ describe('Account', () => {
     answers[1]?.onPress?.();
 
     expect(mockToTheDesktop).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens the home page’s libraries over the page where the server keeps them', async () => {
+    const cache = aCache({ mayRequest: false });
+
+    cache.setQueryData(aboutQueries.server().queryKey, {
+      commit: 'abc123',
+      features: ['home.leavesOut'],
+    });
+    cache.setQueryData(homeQueries.preferences().queryKey, {
+      leftOutLibraryIds: [],
+      leftOutGenres: [],
+    });
+    cache.setQueryData(libraryQueries.all().queryKey, [aLibrary({ name: 'Films' })]);
+    cache.setQueryData(libraryQueries.facets().queryKey, {
+      genres: ['Drama'],
+      decades: [],
+      maxRating: 0,
+      audioLanguages: [],
+      audioCodecs: [],
+      audioChannels: [],
+      occasions: [],
+    });
+    const drawn = await drawAccount(cache);
+
+    expect(drawn.queryByRole('button', { name: 'Films' })).toBeNull();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Libraries, All' }));
+
+    expect(drawn.getByRole('button', { name: 'Films' })).toBeTruthy();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Close' }));
+
+    expect(drawn.queryByRole('button', { name: 'Films' })).toBeNull();
+  });
+
+  it('offers no home page choice on a server too old to keep it', async () => {
+    const drawn = await drawAccount(aCache({ mayRequest: false }));
+
+    expect(drawn.queryByText('Home page')).toBeNull();
   });
 
   it('leaves the pages plugins add to an account to the web and the phone', async () => {

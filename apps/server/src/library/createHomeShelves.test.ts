@@ -175,6 +175,28 @@ describe('createHomeShelves', () => {
     ).resolves.toEqual({ shelves: [], cursor: null });
   });
 
+  it('draws no shelf for a genre the viewer keeps off their home page', async () => {
+    const shelves = aLibrary({ Drama: films('drama', 5), Animation: films('animation', 5) });
+
+    const page = await shelves.read('viewer', {
+      libraryIds: ['library'],
+      leaning: ['Animation'],
+      count: 1,
+      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Animation'] },
+    });
+
+    expect(page.shelves.map((one) => one.id)).toEqual(['genre:Drama']);
+  });
+
+  it('asks the libraries to leave out what the viewer keeps off their home page', async () => {
+    const shelves = aLibrary({ Drama: films('drama', 5) });
+    const homeLeavesOut = { leftOutLibraryIds: ['anime'], leftOutGenres: ['Animation'] };
+
+    await shelves.read('viewer', { libraryIds: ['library'], leaning: [], count: 1, homeLeavesOut });
+
+    expect(shelves.listItems.mock.calls[0]?.[2]).toMatchObject({ homeLeavesOut: homeLeavesOut });
+  });
+
   it('starts again from the top for a cursor it no longer remembers', async () => {
     const shelves = aLibrary({ Drama: films('drama', 5) });
 

@@ -48,6 +48,8 @@ import type { Subject } from '@ValenceServer/visibility/subjectOfRequest';
 import type { Context, MiddlewareHandler } from 'hono';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import { createMemoryHiddenService } from '@ValenceServer/hiding/createMemoryHiddenService';
+import { createMemoryHomePreferences } from '@ValenceServer/home/createMemoryHomePreferences';
+import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
 import { createPresenceService } from '@ValenceServer/presence/PresenceService';
 import type { LibraryEntryChange } from '@ValenceServer/files/LibraryEntryChange';
 import { createUploadSessions } from '@ValenceServer/uploads/createUploadSessions';
@@ -263,6 +265,7 @@ const createAppContext = (options: CreateAppOptions) => {
     podcasts,
     audiobookDiscovery,
     hiding = createMemoryHiddenService(),
+    homePreferences = createMemoryHomePreferences(),
     ratings,
     shares,
     shareSessions,
@@ -614,6 +617,20 @@ const createAppContext = (options: CreateAppOptions) => {
     peerRequests.has(headers)
       ? Promise.resolve(asTheServer)
       : readViewer({ acting: readActing, grants: grantsOf, lockedLibraries }, headers);
+
+  /**
+   * What the profile watching keeps off its home page, or nothing where no profile is watching.
+   *
+   * @param viewer - Who is asking.
+   * @returns The libraries and genres left off.
+   */
+  const homeLeavesOutOf = (viewer: Viewer): Promise<HomePreferences | undefined> => {
+    if (viewer.kind !== 'account' || viewer.profileId === null) {
+      return Promise.resolve(undefined);
+    }
+
+    return homePreferences.read(viewer.profileId);
+  };
 
   /**
    * Whether the person asking may open a book, and — where a chapter is named — whether that chapter
@@ -2195,6 +2212,8 @@ const createAppContext = (options: CreateAppOptions) => {
     podcasts,
     audiobookDiscovery,
     hiding,
+    homePreferences,
+    homeLeavesOutOf,
     ratings,
     shares,
     shareSessions,

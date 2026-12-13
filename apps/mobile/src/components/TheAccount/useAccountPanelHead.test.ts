@@ -27,6 +27,16 @@ describe('useAccountPanelHead', () => {
     });
   });
 
+  it('names what shows on the home page, with the line about it', async () => {
+    const { result } = await renderHook(() => useAccountPanelHead('home'), { wrapper: CacheScope });
+
+    expect(result.current).toEqual({
+      title: 'Home page',
+      detail:
+        'Choose what shows on your home page. Anything you turn off stays in its library and in search.',
+    });
+  });
+
   it('names the parts the profile opens in place', async () => {
     const requests = await renderHook(() => useAccountPanelHead('requests'), {
       wrapper: CacheScope,

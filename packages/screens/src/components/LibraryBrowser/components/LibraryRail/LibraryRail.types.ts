@@ -16,6 +16,7 @@ type LibraryRailProps = {
   onToggleKept?: (media: MediaSummary) => void;
   onHide?: (media: MediaSummary) => void;
   onDismiss?: (media: MediaSummary) => void;
+  onKeepGenreOffHome?: (genre: string) => void;
 };
 
 export type { LibraryRailProps };

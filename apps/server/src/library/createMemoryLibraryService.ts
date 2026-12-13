@@ -15,6 +15,7 @@ import type { Person } from '@ValenceContracts/schemas/Person';
 import type { LeftOut } from '@ValenceContracts/schemas/LeftOut';
 import { isUnderAny } from './isUnderAny';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { isKeptOnHome } from '@ValenceServer/home/isKeptOnHome';
 import { LIBRARY_PARTS_BY_KIND } from '@ValenceContracts/schemas/LibraryPart';
 
 /**
@@ -379,6 +380,12 @@ const itemsIn = (
       (item) => options.genre === undefined || (item.metadata.genres ?? []).includes(options.genre),
     )
     .filter((item) => matchesFilters(item, options))
+    .filter((item) =>
+      isKeptOnHome(
+        { libraryId: item.libraryId, genres: item.metadata.genres ?? null },
+        options.homeLeavesOut,
+      ),
+    )
     .filter((item) =>
       options.ids === undefined
         ? (item.extraKind ?? null) === null &&

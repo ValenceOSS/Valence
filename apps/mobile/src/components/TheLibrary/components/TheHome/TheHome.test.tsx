@@ -10,6 +10,7 @@ import type { useHomeRows } from '@ValenceClient/library/useHomeRows';
 import { AHomeShelf } from '@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf';
 import { TheFeatured } from '@ValenceMobile/components/TheLibrary/components/TheFeatured/TheFeatured';
 import { aTitle } from '@ValenceMobile/testing/aTitle';
+import { useHoldAGenre } from '@ValenceMobile/components/TheLibrary/components/TheHome/useHoldAGenre';
 import { TheHome } from './TheHome';
 
 const mockRows: { made: (() => ReturnType<typeof useHomeRows>) | null } = { made: null };
@@ -35,6 +36,10 @@ jest.mock('@ValenceMobile/components/TheLibrary/components/TheFeatured/TheFeatur
 
   return { TheFeatured: jest.fn(() => <Said>Featured</Said>) };
 });
+
+jest.mock('@ValenceMobile/components/TheLibrary/components/TheHome/useHoldAGenre', () => ({
+  useHoldAGenre: jest.fn(),
+}));
 
 jest.mock('@ValenceClient/library/fetchShows', () => ({
   ...jest.requireActual<object>('@ValenceClient/library/fetchShows'),
@@ -63,6 +68,7 @@ beforeEach(() => {
   jest.mocked(fetchCollections).mockResolvedValue([]);
   jest.mocked(fetchComingUp).mockResolvedValue([]);
   mockRows.made = null;
+  jest.mocked(useHoldAGenre).mockReturnValue(null);
 });
 
 describe('TheHome', () => {
@@ -150,6 +156,49 @@ describe('TheHome', () => {
     expect(flags.length).toBeGreaterThan(1);
     expect(new Set(flags).size).toBe(1);
     expect(flags[0]?.(fresh)).not.toBeNull();
+  });
+
+  it('hands the shelves what to do with a genre held, where anything can be done with it', async () => {
+    const holdAGenre = jest.fn();
+    jest.mocked(useHoldAGenre).mockReturnValue(holdAGenre);
+    mockRows.made = () => ({
+      rails: [{ id: 'genre:Westerns', title: 'Westerns', genre: 'Westerns', items: [aTitle()] }],
+      isReading: false,
+      hasMore: false,
+      isReadingMore: false,
+      showMore: jest.fn(),
+    });
+    jest.mocked(AHomeShelf).mockClear();
+
+    await render(
+      <TheHome
+        header={null}
+        watchable={[]}
+        librariesAre="there"
+        onWatch={jest.fn()}
+        onLookAt={jest.fn()}
+        onLookAtShow={jest.fn()}
+        onShowing={jest.fn()}
+      />,
+      { wrapper: CacheScope },
+    );
+
+    expect(jest.mocked(AHomeShelf).mock.lastCall?.[0].onHoldGenre).toBe(holdAGenre);
+  });
+
+  it('hands the shelves nothing to do with a genre held where nothing can be done with it', async () => {
+    mockRows.made = () => ({
+      rails: [{ id: 'genre:Westerns', title: 'Westerns', genre: 'Westerns', items: [aTitle()] }],
+      isReading: false,
+      hasMore: false,
+      isReadingMore: false,
+      showMore: jest.fn(),
+    });
+    jest.mocked(AHomeShelf).mockClear();
+
+    await render(aHome('there'), { wrapper: CacheScope });
+
+    expect(jest.mocked(AHomeShelf).mock.lastCall?.[0].onHoldGenre).toBeUndefined();
   });
 
   it('stops the hero only once it has been scrolled out of view, and starts it once it is back', async () => {

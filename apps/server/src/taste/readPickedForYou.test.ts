@@ -46,6 +46,36 @@ describe('readPickedForYou', { timeout: STARTING_POSTGRES_MS }, () => {
     expect(picked.map((one) => one.id)).toEqual(['romance']);
   });
 
+  it('picks nothing with a genre the profile keeps off its home page', async () => {
+    const { db, viewer } = await aWatchingHousehold();
+
+    const picked = await readPickedForYou({
+      db,
+      viewer,
+      index: NOTHING_KNOWN,
+      limit: 10,
+      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Romance'] },
+    });
+
+    expect(picked.map((one) => one.id)).not.toContain('romance');
+  });
+
+  it('still learns from what the profile watched among what it keeps off its home page', async () => {
+    const { db, viewer } = await aWatchingHousehold();
+
+    await db.insert(mediaItem).values({ ...aMediaItemRow('comedy', 'films'), genres: ['Comedy'] });
+
+    const picked = await readPickedForYou({
+      db,
+      viewer,
+      index: NOTHING_KNOWN,
+      limit: 10,
+      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Romance'] },
+    });
+
+    expect(picked.map((one) => one.id).at(0)).toBe('comedy');
+  });
+
   it('takes in what the rest of the household watched beside what the profile liked', async () => {
     const { db, viewer } = await aWatchingHousehold();
 

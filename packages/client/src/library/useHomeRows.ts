@@ -170,6 +170,7 @@ const isTheSameRail = (was: Rail, now: Rail): boolean =>
   was.title === now.title &&
   was.showOf === now.showOf &&
   was.standsForShows === now.standsForShows &&
+  was.genre === now.genre &&
   was.items.length === now.items.length &&
   was.items.every((media, at) => media === now.items[at]);
 
@@ -259,7 +260,7 @@ const useHomeRows = (
 
   const rowOf = useCallback(
     (asked: ListItemsOptions) => {
-      const options = { ...asked, showsOnce: true };
+      const options = { ...asked, showsOnce: true, forHome: true };
 
       return {
         ...libraryQueries.across(watchable, options),
@@ -273,7 +274,7 @@ const useHomeRows = (
 
   const countedRowOf = useCallback(
     (asked: ListItemsOptions) => {
-      const options = { ...asked, showsOnce: true };
+      const options = { ...asked, showsOnce: true, forHome: true };
 
       return {
         ...libraryQueries.acrossCounted(watchable, options),
@@ -675,6 +676,7 @@ const useHomeRows = (
         title: shelfTitle({ genre, order, decade, page }),
         items: [...(byEncore[index]?.data ?? NOTHING)],
         opens: railOpensOf({ genre, decade }),
+        genre,
       })),
       fromPlugins: (fromPlugins.data?.rows ?? []).map((one) => ({
         id: `plugin:${one.pluginId}:${one.rowId}`,

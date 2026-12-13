@@ -5,6 +5,7 @@ import { usePluginWithdrawn } from '@ValenceClient/plugins/usePluginWithdrawn';
 import { saidWhenWithdrawn } from '@ValenceClient/plugins/saidWhenWithdrawn';
 import { TheDevices } from '@ValenceMobile/components/TheAccount/components/TheDevices/TheDevices';
 import { TheHidden } from '@ValenceMobile/components/TheAccount/components/TheHidden/TheHidden';
+import { TheHomeChoices } from '@ValenceMobile/components/TheAccount/components/TheHomeChoices/TheHomeChoices';
 import { TheHistory } from '@ValenceMobile/components/TheAccount/components/TheHistory/TheHistory';
 import { TheShares } from '@ValenceMobile/components/TheAccount/components/TheShares/TheShares';
 import { TheApiKeys } from '@ValenceMobile/components/TheAccount/components/TheApiKeys/TheApiKeys';
@@ -17,9 +18,9 @@ import { say } from '@ValenceI18n/say';
 
 /**
  * What one part of the account holds, wherever it is drawn: its security and keys, the devices
- * signed in, the history, what is hidden, the share links, the profile itself, or a plugin's page.
- * A plugin's page goes back by itself, saying why, when an administrator turns the plugin off or
- * removes it while it is open.
+ * signed in, the history, what shows on the home page, what is hidden, the share links, the profile
+ * itself, or a plugin's page. A plugin's page goes back by itself, saying why, when an
+ * administrator turns the plugin off or removes it while it is open.
  *
  * @param panel - Which part, by its panel id.
  * @param onBack - Told to go back, where a plugin's page is taken away.
@@ -49,6 +50,8 @@ const AnAccountPanel = ({ panel, onBack, onWatch, onRead }: AnAccountPanelProps)
     <TheDevices />
   ) : panel === 'history' ? (
     <TheHistory onWatch={onWatch} onRead={onRead} />
+  ) : panel === 'home' ? (
+    <TheHomeChoices />
   ) : panel === 'hidden' ? (
     <TheHidden />
   ) : panel === 'shares' ? (

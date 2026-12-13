@@ -153,6 +153,48 @@ describe('AHomeShelf', () => {
     expect(onDismiss).not.toHaveBeenCalled();
   });
 
+  it('tells which genre a row is drawn from when its name is held down', async () => {
+    const onHoldGenre = jest.fn();
+    const drawn = await render(
+      <AHomeShelf
+        shelf={{
+          kind: 'rail',
+          rail: { id: 'genre:Westerns', title: 'Westerns', genre: 'Westerns', items: [aFilm] },
+        }}
+        upcoming={upcoming}
+        progress={new Map()}
+        today="2026-09-24"
+        onLookAt={jest.fn()}
+        onLookAtShow={jest.fn()}
+        flagOf={() => null}
+        onHoldGenre={onHoldGenre}
+      />,
+      { wrapper: CacheScope },
+    );
+
+    await userEvent.longPress(drawn.getByRole('button', { name: 'Westerns' }));
+
+    expect(onHoldGenre).toHaveBeenCalledWith('Westerns');
+  });
+
+  it('offers nothing when the name of a row drawn from no genre is held down', async () => {
+    const drawn = await render(
+      <AHomeShelf
+        shelf={{ kind: 'rail', rail: { id: 'recent', title: 'Recently added', items: [aFilm] } }}
+        upcoming={upcoming}
+        progress={new Map()}
+        today="2026-09-24"
+        onLookAt={jest.fn()}
+        onLookAtShow={jest.fn()}
+        flagOf={() => null}
+        onHoldGenre={jest.fn()}
+      />,
+      { wrapper: CacheScope },
+    );
+
+    expect(drawn.queryByRole('button', { name: 'Recently added' })).toBeNull();
+  });
+
   it('flags what is new about a title across its picture', async () => {
     const drawn = await render(
       <AHomeShelf
