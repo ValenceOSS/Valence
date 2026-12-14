@@ -20,6 +20,7 @@ const draw = () =>
       fields={{ twoWay: true }}
       onField={vi.fn()}
       onAct={vi.fn()}
+      onFlip={vi.fn()}
       isActing={false}
     />,
   );

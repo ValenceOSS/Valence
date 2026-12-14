@@ -13,6 +13,20 @@ describe('SurfaceSchema', () => {
     ).toHaveLength(1);
   });
 
+  it('takes a redraw within the soonest and latest a page may ask for', () => {
+    expect(SurfaceSchema.parse({ blocks: [], redrawAfterSeconds: 10 }).redrawAfterSeconds).toBe(10);
+
+    for (const seconds of [
+      SURFACE_LIMITS.soonestRedrawSeconds - 1,
+      SURFACE_LIMITS.latestRedrawSeconds + 1,
+      7.5,
+    ]) {
+      expect(SurfaceSchema.safeParse({ blocks: [], redrawAfterSeconds: seconds }).success).toBe(
+        false,
+      );
+    }
+  });
+
   it('refuses sections nested deeper than a phone can draw', () => {
     const read = SurfaceSchema.safeParse({ blocks: [nested(SURFACE_LIMITS.depth + 1)] });
 

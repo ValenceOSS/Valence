@@ -4,7 +4,14 @@ import { describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { PluginBlock } from './PluginBlock';
 
-const common = { pluginId: 'p', fields: {}, onField: vi.fn(), onAct: vi.fn(), isActing: false };
+const common = {
+  pluginId: 'p',
+  fields: {},
+  onField: vi.fn(),
+  onAct: vi.fn(),
+  onFlip: vi.fn(),
+  isActing: false,
+};
 
 describe('PluginBlock', () => {
   it('draws a text block in the tone asked for', () => {
@@ -56,5 +63,31 @@ describe('PluginBlock', () => {
     expect(screen.getByRole('img', { name: 'Cover' }).getAttribute('src')).toMatch(
       /^\/api\/plugins\/p\/image\?url=/u,
     );
+  });
+
+  it('holds off a switch that acts as it flips while the plugin answers a press, and only that kind', () => {
+    renderInAnAddress(
+      <div>
+        <PluginBlock
+          {...common}
+          isActing
+          block={{
+            type: 'toggle',
+            field: 'a',
+            label: 'Saves',
+            value: true,
+            action: { id: 'save' },
+          }}
+        />
+        <PluginBlock
+          {...common}
+          isActing
+          block={{ type: 'toggle', field: 'b', label: 'Waits', value: true }}
+        />
+      </div>,
+    );
+
+    expect(screen.getByRole('switch', { name: 'Saves' })).toBeDisabled();
+    expect(screen.getByRole('switch', { name: 'Waits' })).toBeEnabled();
   });
 });

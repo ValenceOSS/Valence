@@ -80,7 +80,7 @@ describe('PluginSurface', () => {
     );
   });
 
-  it('starts its fields again when the plugin sends a new page', async () => {
+  it('drops a field the plugin’s new page no longer has', async () => {
     const onAct = jest.fn();
     const drawn = await render(
       <PluginSurface pluginId="anilist" surface={surface} onAct={onAct} />,

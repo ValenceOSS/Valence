@@ -32,17 +32,27 @@ const TONES = { default: 'plain', muted: 'muted', danger: 'danger', success: 'ac
 /**
  * One building block of a plugin page, drawn with the phone's own parts. Every word a plugin sends
  * is shown as plain words: nothing it says is read as markup, and nothing it sends can draw a part
- * the phone does not already have.
+ * the phone does not already have. A switch the plugin gave an action acts as it flips.
  *
  * @param block - The block.
  * @param pluginId - The plugin, whose pictures it may show.
  * @param fields - The page's fields as they stand.
  * @param onField - Told a field changed.
  * @param onAct - Told something was pressed.
+ * @param onFlip - Told a switch that acts as it flips was flipped.
  * @param isActing - Whether a press is still being carried out.
  * @param onLookAt - Told to open a title's page, where the page it sits on can.
  */
-const ABlock = ({ block, pluginId, fields, onField, onAct, isActing, onLookAt }: ABlockProps) => {
+const ABlock = ({
+  block,
+  pluginId,
+  fields,
+  onField,
+  onAct,
+  onFlip,
+  isActing,
+  onLookAt,
+}: ABlockProps) => {
   const colours = useTheColours();
 
   switch (block.type) {
@@ -90,8 +100,13 @@ const ABlock = ({ block, pluginId, fields, onField, onAct, isActing, onLookAt }:
           <Toggle
             label={block.label}
             isOn={typeof value === 'boolean' ? value : block.value}
+            isDisabled={isActing && block.action !== undefined}
             onToggle={(isOn) => {
-              onField(block.field, isOn);
+              if (block.action === undefined) {
+                onField(block.field, isOn);
+              } else {
+                onFlip(block.field, isOn, block.action);
+              }
             }}
           />
         </View>
@@ -190,6 +205,7 @@ const ABlock = ({ block, pluginId, fields, onField, onAct, isActing, onLookAt }:
               fields={fields}
               onField={onField}
               onAct={onAct}
+              onFlip={onFlip}
               isActing={isActing}
               {...(onLookAt === undefined ? {} : { onLookAt })}
             />

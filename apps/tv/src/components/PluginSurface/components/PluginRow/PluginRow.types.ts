@@ -5,6 +5,7 @@ type PluginRowProps = {
   row: Extract<SurfaceBlock, { type: 'row' }>;
   pluginId: string;
   onAct: (action: SurfaceAction) => void;
+  isActing?: boolean;
 };
 
 export type { PluginRowProps };

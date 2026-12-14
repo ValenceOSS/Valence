@@ -96,7 +96,9 @@ describe('plugin changes', () => {
     );
 
     expect(next).toEqual({ kind: 'surface', surface: { blocks: [{ type: 'divider' }] } });
-    expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/plugins/anilist/pages/tracking/act');
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      '/api/plugins/anilist/pages/tracking/act?draws=toggleActions',
+    );
     expect(JSON.parse(z.string().parse(fetchMock.mock.calls[0]?.[1]?.body))).toEqual({
       action: { id: 'import', payload: { list: 'watching' } },
       fields: { name: 'x', on: true },

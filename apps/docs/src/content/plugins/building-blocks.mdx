@@ -35,10 +35,15 @@ const surface = {
 };
 ```
 
-| Field    | Rules                                     |
-| -------- | ----------------------------------------- |
-| `title`  | Optional plain text, up to 120 characters |
-| `blocks` | Up to 200 blocks at the top level         |
+| Field                | Rules                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `title`              | Optional plain text, up to 120 characters, shown above a panel. A page is named by its manifest `title`, so leave it off a page |
+| `blocks`             | Up to 200 blocks at the top level                                                                                               |
+| `redrawAfterSeconds` | Optional whole number of seconds, 5 to 300, after which the app asks for the surface again                                      |
+
+### Drawing a surface again
+
+A page showing something under way, such as an import working through a list, can set `redrawAfterSeconds`. While the page is open and the app is in front, the app asks your plugin to draw it again after that many seconds, so a progress bar moves by itself. Each new surface decides again, so leave the field off once the work is done and the app stops asking. The app waits while somebody is confirming a press or a press is being answered, and nothing they have typed or switched and not yet sent is lost when the page is drawn again. If drawing it fails, Valence shows a notice in its place, which asks for nothing more, so the page is only drawn again once somebody opens it again. It needs `apiVersion` `^1.6`.
 
 ## Text is only ever text
 
@@ -88,7 +93,22 @@ A boxed message that stands out, like Valence's own callouts.
 
 ### row
 
-One line of a list: a label, a quieter detail beneath, and optionally a badge, an icon or a picture. With an `action`, the whole row can be pressed.
+One line of a list: a label, a quieter detail beneath, and optionally a badge, an icon or a picture. With an `action`, the whole row can be pressed. Give the action an `actionLabel` as well, and the row stays still while a small button saying what it does sits at its end: use it where pressing the row would surprise somebody, such as a connected account's row that disconnects it. An app built before rows could do this leaves the button off and makes the whole row pressable again.
+
+```json
+{
+  "type": "row",
+  "label": "AniList",
+  "detail": "Connected as example",
+  "icon": "check",
+  "action": {
+    "id": "valence.accounts.disconnect",
+    "payload": { "provider": "anilist" },
+    "confirm": "Disconnect AniList?"
+  },
+  "actionLabel": "Disconnect"
+}
+```
 
 ```json
 {
@@ -101,14 +121,15 @@ One line of a list: a label, a quieter detail beneath, and optionally a badge, a
 }
 ```
 
-| Field    | Rules                                  |
-| -------- | -------------------------------------- |
-| `label`  | Label                                  |
-| `detail` | Optional label                         |
-| `badge`  | Optional label, drawn as a small badge |
-| `icon`   | Optional [icon](#icons)                |
-| `image`  | Optional [image](#images)              |
-| `action` | Optional [action](#actions)            |
+| Field         | Rules                                                                                                     |
+| ------------- | --------------------------------------------------------------------------------------------------------- |
+| `label`       | Label                                                                                                     |
+| `detail`      | Optional label                                                                                            |
+| `badge`       | Optional label, drawn as a small badge                                                                    |
+| `icon`        | Optional [icon](#icons)                                                                                   |
+| `image`       | Optional [image](#images)                                                                                 |
+| `action`      | Optional [action](#actions)                                                                               |
+| `actionLabel` | Optional label naming what the action does, drawn as a button at the row's end; needs `apiVersion` `^1.6` |
 
 ### button
 
@@ -133,6 +154,18 @@ One line of a list: a label, a quieter detail beneath, and optionally a badge, a
 
 A switch whose value is sent back with every action. See [fields](#fields).
 
+Give it an `action` and it saves itself: flipping it sends that action at once, with every field and the switch's new value, just as a button would, so the page needs no Save button. The switch is held still while the plugin answers. Where the action can't be sent, or somebody refuses its `confirm`, the switch flips back. Where your plugin fails while acting, Valence shows a notice in place of the page, as it does for a button. An app built before switches could do this is sent a Save button carrying the action after the blocks the switch sits among, so it still saves there. It needs `apiVersion` `^1.6`.
+
+```json
+{
+  "type": "toggle",
+  "field": "scrobble",
+  "label": "Scrobble songs I play",
+  "value": true,
+  "action": { "id": "save" }
+}
+```
+
 ```json
 {
   "type": "toggle",
@@ -143,12 +176,13 @@ A switch whose value is sent back with every action. See [fields](#fields).
 }
 ```
 
-| Field   | Rules                         |
-| ------- | ----------------------------- |
-| `field` | A [field id](#fields)         |
-| `label` | Label                         |
-| `value` | `true` or `false`             |
-| `help`  | Optional label, shown beneath |
+| Field    | Rules                                                         |
+| -------- | ------------------------------------------------------------- |
+| `field`  | A [field id](#fields)                                         |
+| `label`  | Label                                                         |
+| `value`  | `true` or `false`                                             |
+| `help`   | Optional label, shown beneath                                 |
+| `action` | Optional [action](#actions), sent as soon as the switch flips |
 
 ### textField
 
@@ -282,7 +316,7 @@ A titled list of rows.
 
 ## Actions
 
-Buttons and rows carry an action. Pressing one sends it to your plugin's `act` handler, with the value of every field on the surface.
+Buttons and rows carry an action, and a switch can. Pressing one, or flipping the switch, sends it to your plugin's `act` handler, with the value of every field on the surface.
 
 ```json
 {
@@ -356,6 +390,7 @@ Icons are named, and each app draws its own version of each: `alert`, `book`, `c
 | A label                                 | 120 characters   |
 | Words                                   | 2,000 characters |
 | An action's payload                     | 4 KB             |
+| Drawing a surface again                 | 5 to 300 seconds |
 | A whole surface, as JSON                | 256,000 bytes    |
 
 A surface over any of these isn't drawn. The person sees a short notice from Valence instead, and the problem is written to the server log.

@@ -37,4 +37,30 @@ describe('PluginRow', () => {
     expect(drawn.queryByLabelText('Frieren')).toBeNull();
     expect(drawn.getByText('Watching')).toBeTruthy();
   });
+
+  it('keeps a row still and gives the remote a button saying what it does, where the plugin named it', async () => {
+    const onAct = jest.fn();
+    const drawn = await render(
+      <PluginRow
+        pluginId="anilist"
+        onAct={onAct}
+        row={{
+          type: 'row',
+          label: 'AniList',
+          detail: 'Connected as ada',
+          action: { id: 'valence.accounts.disconnect', payload: { provider: 'anilist' } },
+          actionLabel: 'Disconnect',
+        }}
+      />,
+    );
+
+    expect(drawn.queryByLabelText('AniList')).toBeNull();
+
+    await userEvent.press(drawn.getByText('Disconnect'));
+
+    expect(onAct).toHaveBeenCalledWith({
+      id: 'valence.accounts.disconnect',
+      payload: { provider: 'anilist' },
+    });
+  });
 });

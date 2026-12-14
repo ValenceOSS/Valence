@@ -17,7 +17,7 @@ type PluginSurfaceState = {
   isError: boolean;
   isActing: boolean;
   problem: string | null;
-  act: (action: SurfaceAction, fields: Record<string, string | boolean>) => void;
+  act: (action: SurfaceAction, fields: Record<string, string | boolean>) => Promise<boolean>;
   retry: () => void;
 };
 
@@ -27,55 +27,80 @@ type PluginSurfaceState = {
  * press goes to the server: where it answers with a page, that page replaces this one; where it
  * answers with somewhere to go, such as the sign-in page of an account being connected, which is
  * always an address on this server, the client opens it in its own way and the page is read again
- * afterwards.
+ * afterwards. A page that asks to be drawn again after a few seconds, such as one showing an import
+ * under way, is read again then, while it is open and nothing is being confirmed or answered; a
+ * reading that fails keeps the page as it was.
  *
  * @param place - Which page or panel.
  * @param host - How this client asks somebody to confirm, and how it opens a page of the server.
- * @returns The page and the way to act on it.
+ * @returns The page and the way to act on it, whose answer says whether the plugin was told.
  */
 const usePluginSurface = (place: PluginPlace, host: PluginSurfaceHost): PluginSurfaceState => {
   const cache = useQueryClient();
   const query = pluginQueries.surface(place);
-  const read = useQuery(query);
   const [isActing, setIsActing] = useState(false);
+  const [isAsking, setIsAsking] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  const read = useQuery({
+    ...query,
+    refetchInterval: (asked) => {
+      const seconds = asked.state.data?.redrawAfterSeconds;
 
-  const act = (action: SurfaceAction, fields: Record<string, string | boolean>) => {
-    void (async () => {
-      if (action.confirm !== undefined && !(await host.askToConfirm(action.confirm))) {
-        return;
+      return seconds === undefined || isActing || isAsking ? false : seconds * 1000;
+    },
+  });
+
+  const act = async (
+    action: SurfaceAction,
+    fields: Record<string, string | boolean>,
+  ): Promise<boolean> => {
+    if (action.confirm !== undefined) {
+      setIsAsking(true);
+
+      const isConfirmed = await host.askToConfirm(action.confirm).finally(() => {
+        setIsAsking(false);
+      });
+
+      if (!isConfirmed) {
+        return false;
       }
+    }
 
-      setIsActing(true);
-      setProblem(null);
+    setIsActing(true);
+    setProblem(null);
 
-      try {
-        const answer = await actOnPluginSurface(place, { action, fields });
+    try {
+      await cache.cancelQueries({ queryKey: query.queryKey });
 
-        if (answer.kind === 'surface') {
-          cache.setQueryData(query.queryKey, answer.surface);
-        } else {
-          if (answer.kind === 'navigate') {
-            await host.openOnServer(answer.to);
-          }
+      const answer = await actOnPluginSurface(place, { action, fields });
 
-          await cache.invalidateQueries({ queryKey: query.queryKey });
+      if (answer.kind === 'surface') {
+        cache.setQueryData(query.queryKey, answer.surface);
+      } else {
+        if (answer.kind === 'navigate') {
+          await host.openOnServer(answer.to);
         }
-      } catch (failure) {
-        setProblem(
-          failure instanceof Error && failure.message !== ''
-            ? failure.message
-            : say('client.plugins.usePluginSurface.thatDidNotWorkTryAgain'),
-        );
-      } finally {
-        setIsActing(false);
+
+        await cache.invalidateQueries({ queryKey: query.queryKey });
       }
-    })();
+
+      return true;
+    } catch (failure) {
+      setProblem(
+        failure instanceof Error && failure.message !== ''
+          ? failure.message
+          : say('client.plugins.usePluginSurface.thatDidNotWorkTryAgain'),
+      );
+
+      return false;
+    } finally {
+      setIsActing(false);
+    }
   };
 
   return {
     surface: read.data,
-    isError: read.isError,
+    isError: read.isError && read.data === undefined,
     isActing,
     problem,
     act,

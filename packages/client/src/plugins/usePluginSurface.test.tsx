@@ -39,7 +39,7 @@ describe('usePluginSurface', () => {
     });
 
     act(() => {
-      result.current.act({ id: 'go' }, { name: 'dan' });
+      void result.current.act({ id: 'go' }, { name: 'dan' });
     });
 
     await waitFor(() => {
@@ -60,7 +60,7 @@ describe('usePluginSurface', () => {
     });
 
     act(() => {
-      result.current.act({ id: 'forget', confirm: 'Remove it all?' }, {});
+      void result.current.act({ id: 'forget', confirm: 'Remove it all?' }, {});
     });
 
     await waitFor(() => {
@@ -82,7 +82,10 @@ describe('usePluginSurface', () => {
     });
 
     act(() => {
-      result.current.act({ id: 'valence.accounts.connect', payload: { provider: 'anilist' } }, {});
+      void result.current.act(
+        { id: 'valence.accounts.connect', payload: { provider: 'anilist' } },
+        {},
+      );
     });
 
     await waitFor(() => {
@@ -102,7 +105,7 @@ describe('usePluginSurface', () => {
     });
 
     act(() => {
-      result.current.act({ id: 'refresh' }, {});
+      void result.current.act({ id: 'refresh' }, {});
     });
 
     await waitFor(() => {
@@ -121,7 +124,7 @@ describe('usePluginSurface', () => {
     });
 
     act(() => {
-      result.current.act({ id: 'go' }, {});
+      void result.current.act({ id: 'go' }, {});
     });
 
     await waitFor(() => {
@@ -129,13 +132,118 @@ describe('usePluginSurface', () => {
     });
 
     act(() => {
-      result.current.act({ id: 'go' }, {});
+      void result.current.act({ id: 'go' }, {});
     });
 
     await waitFor(() => {
       expect(result.current.problem).toBe('That didn’t work. Try again in a moment.');
     });
     expect(result.current.isActing).toBe(false);
+  });
+
+  it('answers whether the plugin was told', async () => {
+    vi.mocked(actOnPluginSurface)
+      .mockResolvedValueOnce({ kind: 'unchanged' })
+      .mockRejectedValueOnce(new Error('No.'));
+    const { result } = renderHookInACache(() => usePluginSurface(place, aHost()));
+
+    await waitFor(() => {
+      expect(result.current.surface).toBeDefined();
+    });
+
+    expect(await result.current.act({ id: 'save' }, { on: true })).toBe(true);
+    expect(await result.current.act({ id: 'save' }, { on: false })).toBe(false);
+  });
+
+  it('answers that nothing was told where somebody refused to confirm', async () => {
+    const { result } = renderHookInACache(() => usePluginSurface(place, aHost(false)));
+
+    await waitFor(() => {
+      expect(result.current.surface).toBeDefined();
+    });
+
+    expect(await result.current.act({ id: 'save', confirm: 'Sure?' }, {})).toBe(false);
+  });
+
+  it('reads a page again after the seconds it asked for, and not one that asked for none', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+
+    try {
+      vi.mocked(fetchPluginSurface).mockResolvedValue(
+        SurfaceSchema.parse({ blocks: [], redrawAfterSeconds: 5 }),
+      );
+      const redrawn = renderHookInACache(() => usePluginSurface(place, aHost()));
+
+      await waitFor(() => {
+        expect(fetchPluginSurface).toHaveBeenCalledTimes(1);
+      });
+      await vi.advanceTimersByTimeAsync(5_100);
+      expect(fetchPluginSurface).toHaveBeenCalledTimes(2);
+      redrawn.unmount();
+
+      vi.mocked(fetchPluginSurface).mockClear();
+      vi.mocked(fetchPluginSurface).mockResolvedValue(first);
+      renderHookInACache(() =>
+        usePluginSurface({ kind: 'page', pluginId: 'trakt', pageId: 'history' }, aHost()),
+      );
+
+      await waitFor(() => {
+        expect(fetchPluginSurface).toHaveBeenCalledTimes(1);
+      });
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(fetchPluginSurface).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('keeps the page it has where a later reading fails, and reads nothing again while a press is confirmed', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+
+    try {
+      const redrawing = SurfaceSchema.parse({ blocks: [], redrawAfterSeconds: 5 });
+      let answer: (isConfirmed: boolean) => void = () => undefined;
+      const host = {
+        askToConfirm: vi.fn(
+          () =>
+            new Promise<boolean>((resolve) => {
+              answer = resolve;
+            }),
+        ),
+        openOnServer: vi.fn(() => Promise.resolve()),
+      };
+
+      vi.mocked(fetchPluginSurface)
+        .mockResolvedValueOnce(redrawing)
+        .mockRejectedValueOnce(new Error('Away'))
+        .mockResolvedValue(redrawing);
+      const { result } = renderHookInACache(() => usePluginSurface(place, host));
+
+      await waitFor(() => {
+        expect(result.current.surface).toEqual(redrawing);
+      });
+      await vi.advanceTimersByTimeAsync(5_100);
+      expect(fetchPluginSurface).toHaveBeenCalledTimes(2);
+      expect(result.current.isError).toBe(false);
+      expect(result.current.surface).toEqual(redrawing);
+
+      let isTold: Promise<boolean> = Promise.resolve(true);
+
+      act(() => {
+        isTold = result.current.act({ id: 'stop', confirm: 'Stop?' }, {});
+      });
+      await vi.advanceTimersByTimeAsync(20_000);
+      expect(fetchPluginSurface).toHaveBeenCalledTimes(2);
+
+      await act(async () => {
+        answer(false);
+        await isTold;
+      });
+      await vi.advanceTimersByTimeAsync(5_100);
+      expect(fetchPluginSurface).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('reads the page again when asked to', async () => {
