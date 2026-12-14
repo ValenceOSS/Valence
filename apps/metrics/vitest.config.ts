@@ -14,7 +14,7 @@ export default defineConfig({
         test: {
           name: 'server',
           environment: 'node',
-          include: ['src/**/*.test.ts'],
+          include: ['src/**/*.test.ts', 'src/**/*.server.test.tsx'],
         },
       },
       {
@@ -24,6 +24,7 @@ export default defineConfig({
           environment: 'jsdom',
           setupFiles: ['./vitest.setup.ts'],
           include: ['src/**/*.test.tsx'],
+          exclude: ['src/**/*.server.test.tsx'],
         },
       },
     ],
