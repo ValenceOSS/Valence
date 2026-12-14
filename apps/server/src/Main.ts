@@ -52,6 +52,7 @@ import type { RadioOptions } from '@ValenceServer/radio/RadioOptions';
 import type { RadioBrowse, RadioStation } from '@ValenceContracts/schemas/RadioStation';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 import { createDatabaseBookStandings } from '@ValenceServer/books/standings/createDatabaseBookStandings';
+import { hasMusicLibrary } from '@ValenceServer/music/hasMusicLibrary';
 import { createDatabaseMusicPreferences } from '@ValenceServer/music/preferences/createDatabaseMusicPreferences';
 import { discographyOf } from '@ValenceServer/music/discography/discographyOf';
 import { readAheadAtOnce } from '@ValenceServer/music/web/readAheadAtOnce';
@@ -5435,7 +5436,15 @@ const readDiscography = async (
 
 musicServices.discography = readDiscography;
 
-void musicServices.editors?.warm();
+void hasMusicLibrary(db)
+  .then(async (hasMusic) => {
+    if (hasMusic) {
+      await musicServices.editors?.warm();
+    }
+  })
+  .catch((error: Error) => {
+    log.warn('music', `catalogue playlists: could not be read ahead: ${error.message}`);
+  });
 
 musicServices.preferences = createDatabaseMusicPreferences(
   db,
