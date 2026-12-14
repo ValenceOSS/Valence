@@ -9,7 +9,8 @@ import { say } from '@ValenceI18n/say';
  * it was built from, and the system and the phone it is running on, where it is running on a phone
  * rather than in a simulator, which names itself as though it were one.
  *
- * It cannot say which commit it came from, and so leaves that out rather than guessing.
+ * The commit it was built from is said where the build recorded one, and left out rather than
+ * guessed where it did not.
  *
  * @returns The build.
  */
@@ -18,7 +19,12 @@ const thePhonesBuild = (): BuildInfo => {
 
   return {
     version: z.string().catch('0.0.0').parse(process.env.EXPO_PUBLIC_VALENCE_VERSION),
-    commit: null,
+    commit: z
+      .string()
+      .regex(/^[0-9a-f]{7,40}$/u)
+      .nullable()
+      .catch(null)
+      .parse(process.env.EXPO_PUBLIC_VALENCE_COMMIT ?? null),
     runsOn:
       Platform.OS === 'ios'
         ? model === null

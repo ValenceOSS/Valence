@@ -14,6 +14,15 @@ name: Apple TV app to TestFlight
 # from anywhere else never share one. The upload goes straight to Apple with Xcode's own tool and
 # an App Store Connect API key, so it never waits for one of Expo's submitters either.
 #
+# Apple names a build by numbers only, and takes builds only under a version it has not closed. A
+# build of the code as it is takes the patch after the highest version App Store Connect holds, which
+# is always open, and carries its commit in the app's build line. A release for the App Store is run
+# with its version and -release, from the command line:
+#
+#   gh workflow run tv-testflight.yml -f ref=main -f version=1.12.0-release
+#
+# and is built as exactly 1.12.0, or refused before the build where Apple could no longer take it.
+#
 # Secrets it needs, under Settings → Secrets and variables → Actions:
 #   EXPO_TOKEN         an Expo robot access token for the valence-oss organisation
 #   ASC_KEY_ID         the App Store Connect API key's Key ID
@@ -21,7 +30,7 @@ name: Apple TV app to TestFlight
 #   ASC_API_KEY_P8     the whole contents of the key's AuthKey_<Key ID>.p8 file
 
 on:
-  # Called by apps.yml on every release, and runnable by hand.
+  # Called by apps.yml on every release, as a build of the release's code, and runnable by hand.
   workflow_call:
     inputs:
       ref:
@@ -32,6 +41,10 @@ on:
         type: string
         required: false
         default: production
+      version:
+        type: string
+        required: false
+        default: ''
   workflow_dispatch:
     inputs:
       ref:
@@ -45,6 +58,10 @@ on:
           - production
           - preview
         default: production
+      version:
+        description: Empty for a build of the code as it is, or a release for the App Store, such as 1.12.0-release
+        required: false
+        default: ''
 
 concurrency:
   group: tv-testflight
@@ -52,24 +69,11 @@ concurrency:
 
 permissions:
   contents: read
-  pull-requests: read
 
 jobs:
-  # The release main is on the way to, which a build from main is named after. Apple closes a
-  # version to new TestFlight builds once it has been sent for review, so a build from main between
-  # releases cannot carry the last release's number, as it did when 1.7.0 was turned away.
-  version:
-    name: Work out the next version
-    if: github.repository == 'ValenceOSS/Valence'
-    uses: ./.github/workflows/next-version.yml
-    permissions:
-      contents: read
-      pull-requests: read
-
   testflight:
     name: Build and send to TestFlight
     if: github.repository == 'ValenceOSS/Valence'
-    needs: version
     runs-on: macos-26
     timeout-minutes: 90
     steps:
@@ -77,20 +81,6 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
-
-      # A release is built from its tag and keeps the number release-please gave it. Anything else,
-      # main included however it was named, is named after the release it leads to, by setting that
-      # in the checkout's manifest, which is where both apps' configurations read their version; the
-      # runner is thrown away afterwards.
-      - name: Name a build that is not a release after the release it leads to
-        run: |
-          if git tag --points-at HEAD | grep -qE '^v[0-9]'; then
-            exit 0
-          fi
-
-          printf '{".":"%s"}\n' "$NEXT" > .release-please-manifest.json
-        env:
-          NEXT: ${{ needs.version.outputs.next }}
 
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
 
@@ -100,6 +90,24 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+
+      # Apple takes builds only under a version it has not closed, and closes one once it is sent for
+      # review, whatever the server's own releases are called. A release asked for as 1.12.0-release
+      # is built as exactly 1.12.0, refused here in seconds rather than by Apple after the build where
+      # Apple can no longer take it. Anything else is the patch after the highest version Apple holds,
+      # which is always open. Apple reads only numbers, so the commit goes in the app's build line.
+      - name: Choose the version Apple will take
+        run: |
+          version="$(pnpm exec tsx packages/core/src/apple/chooseAppleVersion.ts)"
+          printf '{".":"%s"}\n' "$version" > .release-please-manifest.json
+          echo "VALENCE_COMMIT=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+          echo "Building $version from $(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          APPLE_PLATFORM: TV_OS
+          ASKED_VERSION: ${{ inputs.version }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
 
       # The runner image's default Xcode moves when the image is updated, and the app's native code and
       # Expo's prebuilt modules are built against it.

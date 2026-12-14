@@ -10,6 +10,18 @@ describe('thePhonesBuild', () => {
     expect(build.version).toMatch(/^\d+\.\d+\.\d+/u);
   });
 
+  it('names the commit the build recorded, and nothing where it recorded something else', () => {
+    process.env.EXPO_PUBLIC_VALENCE_COMMIT = '37c8562';
+
+    expect(thePhonesBuild().commit).toBe('37c8562');
+
+    process.env.EXPO_PUBLIC_VALENCE_COMMIT = 'unknown';
+
+    expect(thePhonesBuild().commit).toBeNull();
+
+    delete process.env.EXPO_PUBLIC_VALENCE_COMMIT;
+  });
+
   it('says Android on an Android phone', () => {
     const was = Platform.OS;
 

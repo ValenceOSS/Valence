@@ -1,0 +1,65 @@
+import { compareVersions } from './compareVersions';
+import type { HeldVersion } from './HeldVersion';
+
+const RELEASE = /^(\d+\.\d+\.\d+)-release$/u;
+
+const STILL_TAKING_BUILDS: ReadonlySet<string> = new Set([
+  'PREPARE_FOR_SUBMISSION',
+  'READY_FOR_REVIEW',
+  'DEVELOPER_REJECTED',
+  'REJECTED',
+  'METADATA_REJECTED',
+  'INVALID_BINARY',
+]);
+
+/**
+ * Chooses the version an Apple build is given: exactly the one asked for where it is a release, such
+ * as `1.12.0-release`, and otherwise the patch after the highest version Apple already holds, which
+ * Apple always takes new builds for.
+ *
+ * @param asked - What the build was asked to be: a release, or nothing for a build of the code as it is.
+ * @param held - The versions Apple holds for the app on this platform.
+ * @param fallback - The version to use where Apple holds none yet.
+ * @returns The version.
+ * @throws Where what was asked for is not a release, or Apple can take no new builds of it.
+ */
+const versionToBuild = (asked: string, held: readonly HeldVersion[], fallback: string): string => {
+  if (asked === '') {
+    const highest = held.reduce<string | null>(
+      (top, one) => (top === null || compareVersions(one.version, top) > 0 ? one.version : top),
+      null,
+    );
+
+    if (highest === null) {
+      return fallback;
+    }
+
+    const [major = 0, minor = 0, patch = 0] = highest.split('.').map(Number);
+
+    return `${String(major)}.${String(minor)}.${String(patch + 1)}`;
+  }
+
+  const version = RELEASE.exec(asked)?.[1];
+
+  if (version === undefined) {
+    throw new Error(
+      `"${asked}" is not a release. Ask for one as its version and -release, such as 1.12.0-release, or leave it empty.`,
+    );
+  }
+
+  const closed = held.find((one) => {
+    const order = compareVersions(one.version, version);
+
+    return order > 0 || (order === 0 && !STILL_TAKING_BUILDS.has(one.state));
+  });
+
+  if (closed !== undefined) {
+    throw new Error(
+      `Apple already holds ${closed.version} (${closed.state}), so ${version} can take no new builds. Release a higher version.`,
+    );
+  }
+
+  return version;
+};
+
+export { versionToBuild };
