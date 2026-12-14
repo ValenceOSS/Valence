@@ -95,6 +95,34 @@ describe('PluginSurface', () => {
     );
   });
 
+  it('sends a switch that acts as it flips at once, with its new value', async () => {
+    const onAct = vi.fn(() => Promise.resolve(true));
+
+    renderInAnAddress(
+      <PluginSurface
+        pluginId="trakt"
+        surface={{
+          blocks: [
+            { type: 'textField', field: 'note', label: 'Note' },
+            {
+              type: 'toggle',
+              field: 'twoWay',
+              label: 'Send what I finish',
+              value: false,
+              action: { id: 'save' },
+            },
+          ],
+        }}
+        onAct={onAct}
+      />,
+    );
+
+    await userEvent.click(screen.getByRole('switch', { name: 'Send what I finish' }));
+
+    expect(onAct).toHaveBeenCalledWith({ id: 'save' }, { note: '', twoWay: true });
+    expect(screen.getByRole('switch', { name: 'Send what I finish' })).toBeChecked();
+  });
+
   it('sends a row’s own action when it is pressed', async () => {
     const onAct = vi.fn();
 

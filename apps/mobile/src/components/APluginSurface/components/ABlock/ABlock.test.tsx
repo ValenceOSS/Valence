@@ -23,6 +23,7 @@ describe('ABlock', () => {
         fields={{}}
         onField={jest.fn()}
         onAct={onAct}
+        onFlip={jest.fn()}
         isActing={false}
       />,
     );
@@ -44,6 +45,7 @@ describe('ABlock', () => {
         fields={{}}
         onField={jest.fn()}
         onAct={jest.fn()}
+        onFlip={jest.fn()}
         isActing={false}
       />,
     );
@@ -63,6 +65,7 @@ describe('ABlock', () => {
         fields={{ sync: false }}
         onField={onField}
         onAct={jest.fn()}
+        onFlip={jest.fn()}
         isActing={false}
       />,
     );
@@ -72,5 +75,54 @@ describe('ABlock', () => {
     await fireEvent(drawn.getByLabelText('Sync'), 'valueChange', true);
 
     expect(onField).toHaveBeenCalledWith('sync', true);
+  });
+
+  it('flips a toggle that acts as it flips through the plugin, not as a field', async () => {
+    const onField = jest.fn();
+    const onFlip = jest.fn();
+    const drawn = await render(
+      <ABlock
+        block={{
+          type: 'toggle',
+          field: 'scrobble',
+          label: 'Scrobble',
+          value: false,
+          action: { id: 'save' },
+        }}
+        pluginId="listenbrainz"
+        fields={{ scrobble: false }}
+        onField={onField}
+        onAct={jest.fn()}
+        onFlip={onFlip}
+        isActing={false}
+      />,
+    );
+
+    await fireEvent(drawn.getByLabelText('Scrobble'), 'valueChange', true);
+
+    expect(onFlip).toHaveBeenCalledWith('scrobble', true, { id: 'save' });
+    expect(onField).not.toHaveBeenCalled();
+  });
+
+  it('holds off a toggle that acts as it flips while the plugin answers a press', async () => {
+    const drawn = await render(
+      <ABlock
+        block={{
+          type: 'toggle',
+          field: 'scrobble',
+          label: 'Scrobble',
+          value: false,
+          action: { id: 'save' },
+        }}
+        pluginId="listenbrainz"
+        fields={{ scrobble: false }}
+        onField={jest.fn()}
+        onAct={jest.fn()}
+        onFlip={jest.fn()}
+        isActing
+      />,
+    );
+
+    expect(drawn.getByLabelText('Scrobble')).toBeDisabled();
   });
 });

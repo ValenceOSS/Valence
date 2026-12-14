@@ -7,6 +7,13 @@ const EVERY_BLOCK = [
   { type: 'notice', tone: 'warning', title: 'Unmatched', text: '3 shows were not found.' },
   { type: 'row', label: 'Frieren', detail: '12 of 28', badge: 'Watching', icon: 'tv' },
   {
+    type: 'row',
+    label: 'AniList',
+    detail: 'Connected',
+    action: { id: 'valence.accounts.disconnect', payload: { provider: 'anilist' } },
+    actionLabel: 'Disconnect',
+  },
+  {
     type: 'button',
     label: 'Import now',
     action: { id: 'import' },
@@ -14,6 +21,13 @@ const EVERY_BLOCK = [
     icon: 'download',
   },
   { type: 'toggle', field: 'twoWay', label: 'Keep AniList up to date', value: true },
+  {
+    type: 'toggle',
+    field: 'scrobble',
+    label: 'Scrobble songs I play',
+    value: false,
+    action: { id: 'save', confirm: 'Start scrobbling?' },
+  },
   { type: 'textField', field: 'username', label: 'Username', placeholder: 'name', isSecret: false },
   {
     type: 'select',
@@ -58,6 +72,29 @@ describe('SurfaceBlockSchema', () => {
       SurfaceBlockSchema.safeParse({
         type: 'section',
         children: [{ type: 'heading', text: 'safe‮eman' }],
+      }).success,
+    ).toBe(false);
+  });
+
+  it('refuses a switch whose action is not one a button could carry', () => {
+    expect(
+      SurfaceBlockSchema.safeParse({
+        type: 'toggle',
+        field: 'scrobble',
+        label: 'Scrobble',
+        value: true,
+        action: { id: 'Save Now' },
+      }).success,
+    ).toBe(false);
+  });
+
+  it('refuses a row whose action label hides a control character', () => {
+    expect(
+      SurfaceBlockSchema.safeParse({
+        type: 'row',
+        label: 'AniList',
+        action: { id: 'disconnect' },
+        actionLabel: 'Dis‮connect',
       }).success,
     ).toBe(false);
   });

@@ -8,6 +8,12 @@ const SurfaceSchema = z
   .object({
     title: PlainTextSchema(SURFACE_LIMITS.labelLength).optional(),
     blocks: z.array(SurfaceBlockSchema).max(200),
+    redrawAfterSeconds: z
+      .number()
+      .int()
+      .min(SURFACE_LIMITS.soonestRedrawSeconds)
+      .max(SURFACE_LIMITS.latestRedrawSeconds)
+      .optional(),
   })
   .superRefine((surface, context) => {
     const size = measureSurface(surface.blocks);

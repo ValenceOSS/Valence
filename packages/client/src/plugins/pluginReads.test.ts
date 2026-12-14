@@ -150,7 +150,9 @@ describe('plugin reads', () => {
     ).resolves.toEqual({
       blocks: [{ type: 'heading', text: 'Hello' }],
     });
-    expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/plugins/anilist/pages/tracking');
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      '/api/plugins/anilist/pages/tracking?draws=toggleActions',
+    );
 
     answer({ blocks: [{ type: 'script', text: 'alert(1)' }] });
 
@@ -171,7 +173,7 @@ describe('plugin reads', () => {
     });
 
     expect(fetchMock.mock.calls[0]?.[0]).toBe(
-      '/api/plugins/anilist/panels/score?kind=series&subject=s1',
+      '/api/plugins/anilist/panels/score?kind=series&subject=s1&draws=toggleActions',
     );
   });
 });

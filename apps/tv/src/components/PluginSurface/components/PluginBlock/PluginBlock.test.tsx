@@ -11,6 +11,7 @@ describe('PluginBlock', () => {
         fields={{}}
         onField={jest.fn()}
         onAct={onAct}
+        onFlip={jest.fn()}
         isActing={false}
       />,
     );
@@ -37,6 +38,7 @@ describe('PluginBlock', () => {
         fields={{ list: 'completed' }}
         onField={onField}
         onAct={jest.fn()}
+        onFlip={jest.fn()}
         isActing={false}
       />,
     );
@@ -54,10 +56,63 @@ describe('PluginBlock', () => {
         fields={{}}
         onField={jest.fn()}
         onAct={jest.fn()}
+        onFlip={jest.fn()}
         isActing={false}
       />,
     );
 
     expect(drawn.getByText('Off')).toBeTruthy();
+  });
+
+  it('flips a switch that acts as it flips through the plugin, not as a field', async () => {
+    const onField = jest.fn();
+    const onFlip = jest.fn();
+    const drawn = await render(
+      <PluginBlock
+        block={{
+          type: 'toggle',
+          field: 'twoWay',
+          label: 'Send what I finish',
+          value: false,
+          action: { id: 'save' },
+        }}
+        pluginId="trakt"
+        fields={{ twoWay: false }}
+        onField={onField}
+        onAct={jest.fn()}
+        onFlip={onFlip}
+        isActing={false}
+      />,
+    );
+
+    await userEvent.press(drawn.getByText('Send what I finish'));
+
+    expect(onFlip).toHaveBeenCalledWith('twoWay', true, { id: 'save' });
+    expect(onField).not.toHaveBeenCalled();
+  });
+
+  it('holds off a switch that acts as it flips while the plugin answers a press', async () => {
+    const onFlip = jest.fn();
+    const drawn = await render(
+      <PluginBlock
+        block={{
+          type: 'toggle',
+          field: 'twoWay',
+          label: 'Send what I finish',
+          value: false,
+          action: { id: 'save' },
+        }}
+        pluginId="trakt"
+        fields={{ twoWay: false }}
+        onField={jest.fn()}
+        onAct={jest.fn()}
+        onFlip={onFlip}
+        isActing
+      />,
+    );
+
+    await userEvent.press(drawn.getByText('Send what I finish'));
+
+    expect(onFlip).not.toHaveBeenCalled();
   });
 });

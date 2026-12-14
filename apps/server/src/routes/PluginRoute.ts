@@ -318,9 +318,17 @@ const contributionsRoute = createRoute({
   },
 });
 
+const Draws = z.string().max(200).optional().openapi({
+  description:
+    'What this app can draw beyond the first building blocks, comma separated: `toggleActions` for a switch that acts as it flips; without it, each such switch comes with a Save button instead',
+});
+
+const DrawsQuery = z.object({ draws: Draws });
+
 const SubjectQuery = z.object({
   kind: z.enum(PANEL_PLACES).optional(),
   subject: z.string().min(1).max(200).optional(),
+  draws: Draws,
 });
 
 const renderPageRoute = createRoute({
@@ -328,7 +336,7 @@ const renderPageRoute = createRoute({
   path: '/api/plugins/{id}/pages/{page}',
   tags: ['Plugins'],
   summary: 'Draw one of a plugin’s pages for whoever is asking',
-  request: { params: z.object({ id: PluginId, page: LocalId }) },
+  request: { params: z.object({ id: PluginId, page: LocalId }), query: DrawsQuery },
   responses: {
     200: { description: 'The page', content: { 'application/json': { schema: Surface } } },
     401: refusals[401],
@@ -343,6 +351,7 @@ const actPageRoute = createRoute({
   summary: 'Act on one of a plugin’s pages',
   request: {
     params: z.object({ id: PluginId, page: LocalId }),
+    query: DrawsQuery,
     body: { content: { 'application/json': { schema: ActRequest } } },
   },
   responses: {

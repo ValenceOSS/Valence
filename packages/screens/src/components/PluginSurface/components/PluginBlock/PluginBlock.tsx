@@ -40,16 +40,26 @@ const BUTTON_TONES = {
 /**
  * One building block of a plugin's page, drawn with Valence's own components. Everything a plugin
  * sends is shown as text; nothing is read as markup, a link only ever opens an HTTPS address in a
- * new tab, and a picture only ever comes from this server.
+ * new tab, and a picture only ever comes from this server. A switch the plugin gave an action acts
+ * as it flips; any other waits to be sent with a press.
  *
  * @param pluginId - The plugin that drew it.
  * @param block - The block.
  * @param fields - What somebody has filled in so far.
  * @param onField - Told a field changed.
  * @param onAct - Told something was pressed.
+ * @param onFlip - Told a switch that acts as it flips was flipped.
  * @param isActing - Whether the plugin is still answering the last press.
  */
-const PluginBlock = ({ pluginId, block, fields, onField, onAct, isActing }: PluginBlockProps) => {
+const PluginBlock = ({
+  pluginId,
+  block,
+  fields,
+  onField,
+  onAct,
+  onFlip,
+  isActing,
+}: PluginBlockProps) => {
   switch (block.type) {
     case 'heading':
       return <h3 className="text-base font-semibold tracking-tight text-text">{block.text}</h3>;
@@ -96,8 +106,15 @@ const PluginBlock = ({ pluginId, block, fields, onField, onAct, isActing }: Plug
             isLabelWrapped
             className="text-sm font-medium text-text"
             isOn={fields[block.field] === true}
+            disabled={isActing && block.action !== undefined}
             onToggle={() => {
-              onField(block.field, fields[block.field] !== true);
+              const isOn = fields[block.field] !== true;
+
+              if (block.action === undefined) {
+                onField(block.field, isOn);
+              } else {
+                onFlip(block.field, isOn, block.action);
+              }
             }}
             {...(block.help === undefined
               ? {}
@@ -207,6 +224,7 @@ const PluginBlock = ({ pluginId, block, fields, onField, onAct, isActing }: Plug
             fields={fields}
             onField={onField}
             onAct={onAct}
+            onFlip={onFlip}
             isActing={isActing}
           />
         </section>

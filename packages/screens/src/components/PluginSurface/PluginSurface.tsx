@@ -1,17 +1,15 @@
-import { useEffect, useMemo, useState } from 'react';
 import { cn } from '@ValenceUI/cn';
-import { startingFields } from '@ValenceClient/plugins/startingFields';
 import { piecesOfAPage } from '@ValenceClient/plugins/piecesOfAPage';
+import { usePluginFields } from '@ValenceClient/plugins/usePluginFields';
 import { PanelCard } from '@ValenceUI/PanelCard';
-import type { SurfaceAction } from '@ValenceSDK/surface/SurfaceActionSchema';
 import { PluginBlockList } from '@ValenceScreens/components/PluginSurface/components/PluginBlockList/PluginBlockList';
 import type { PluginSurfaceProps } from './PluginSurface.types';
 
 /**
  * A plugin's page or panel, drawn from the building blocks it described. The plugin never draws
  * anything itself: it says what should be there, and this puts Valence's own controls there. What
- * somebody fills in stays here until they press something, and then everything they filled in goes
- * with the press.
+ * somebody fills in stays here until they press something, or flip a switch that acts as it flips,
+ * and then everything they filled in goes with it.
  *
  * @param pluginId - The plugin that drew it.
  * @param surface - What it drew.
@@ -29,22 +27,14 @@ const PluginSurface = ({
   isPage = false,
   className,
 }: PluginSurfaceProps) => {
-  const starting = useMemo(() => startingFields(surface.blocks), [surface.blocks]);
-  const [fields, setFields] = useState(starting);
-
-  useEffect(() => {
-    setFields(starting);
-  }, [starting]);
+  const held = usePluginFields(surface, onAct);
 
   const shared = {
     pluginId,
-    fields,
-    onField: (field: string, value: string | boolean) => {
-      setFields((was) => ({ ...was, [field]: value }));
-    },
-    onAct: (action: SurfaceAction) => {
-      onAct(action, fields);
-    },
+    fields: held.fields,
+    onField: held.change,
+    onAct: held.act,
+    onFlip: held.flip,
     isActing,
   };
 

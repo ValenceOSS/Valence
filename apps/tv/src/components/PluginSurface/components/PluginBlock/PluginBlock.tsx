@@ -47,7 +47,8 @@ const INKS = {
 /**
  * One building block of a plugin page on the television, drawn with the television's own parts and
  * moved between with the remote. Every word a plugin sends is shown as plain words. A switch is a
- * button saying whether it is on, a choice is a button that steps through its options, and a link,
+ * button saying whether it is on, which acts as it flips where the plugin gave it an action, a
+ * choice is a button that steps through its options, and a link,
  * which a television cannot open, is named with a note to open it on another device.
  *
  * @param block - The block.
@@ -55,9 +56,18 @@ const INKS = {
  * @param fields - The page's fields as they stand.
  * @param onField - Told a field changed.
  * @param onAct - Told something was pressed.
+ * @param onFlip - Told a switch that acts as it flips was flipped.
  * @param isActing - Whether a press is still being carried out.
  */
-const PluginBlock = ({ block, pluginId, fields, onField, onAct, isActing }: PluginBlockProps) => {
+const PluginBlock = ({
+  block,
+  pluginId,
+  fields,
+  onField,
+  onAct,
+  onFlip,
+  isActing,
+}: PluginBlockProps) => {
   switch (block.type) {
     case 'heading':
       return <Text style={styles.heading}>{block.text}</Text>;
@@ -71,7 +81,7 @@ const PluginBlock = ({ block, pluginId, fields, onField, onAct, isActing }: Plug
       return <PluginNotice tone={block.tone} title={block.title} text={block.text} />;
 
     case 'row':
-      return <PluginRow row={block} pluginId={pluginId} onAct={onAct} />;
+      return <PluginRow row={block} pluginId={pluginId} onAct={onAct} isActing={isActing} />;
 
     case 'button':
       return (
@@ -102,8 +112,13 @@ const PluginBlock = ({ block, pluginId, fields, onField, onAct, isActing }: Plug
           detail={isOn ? say('common.on') : say('common.off')}
           variant="secondary"
           isWide
+          isLoading={isActing && block.action !== undefined}
           onPress={() => {
-            onField(block.field, !isOn);
+            if (block.action === undefined) {
+              onField(block.field, !isOn);
+            } else {
+              onFlip(block.field, !isOn, block.action);
+            }
           }}
         />
       );
@@ -191,6 +206,7 @@ const PluginBlock = ({ block, pluginId, fields, onField, onAct, isActing }: Plug
               fields={fields}
               onField={onField}
               onAct={onAct}
+              onFlip={onFlip}
               isActing={isActing}
             />
           ))}
@@ -202,7 +218,13 @@ const PluginBlock = ({ block, pluginId, fields, onField, onAct, isActing }: Plug
         <View style={styles.group}>
           {block.title === undefined ? null : <Text style={styles.heading}>{block.title}</Text>}
           {block.rows.map((row, index) => (
-            <PluginRow key={index} row={row} pluginId={pluginId} onAct={onAct} />
+            <PluginRow
+              key={index}
+              row={row}
+              pluginId={pluginId}
+              onAct={onAct}
+              isActing={isActing}
+            />
           ))}
         </View>
       );

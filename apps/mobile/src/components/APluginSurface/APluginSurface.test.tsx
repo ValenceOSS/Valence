@@ -102,8 +102,8 @@ describe('APluginSurface', () => {
     expect(opened).toHaveBeenCalledWith('https://anilist.co');
   });
 
-  it('starts its fields again when the plugin sends a new page', async () => {
-    const onAct = jest.fn();
+  it('starts its fields again from the page the plugin sends after a press', async () => {
+    const onAct = jest.fn(() => Promise.resolve(true));
     const drawn = await render(
       <APluginSurface pluginId="anilist" surface={surface} onAct={onAct} />,
       {
@@ -112,6 +112,7 @@ describe('APluginSurface', () => {
     );
 
     await fireEvent(drawn.getByLabelText('Send progress back'), 'valueChange', true);
+    await userEvent.press(drawn.getByText('Import now'));
 
     const next = SurfaceSchema.parse({
       blocks: [
@@ -124,5 +125,29 @@ describe('APluginSurface', () => {
     await userEvent.press(drawn.getByText('Save'));
 
     expect(onAct).toHaveBeenLastCalledWith({ id: 'save' }, { pushProgress: false });
+  });
+
+  it('keeps what somebody changed and has not sent when the page is drawn again', async () => {
+    const onAct = jest.fn(() => Promise.resolve(true));
+    const drawn = await render(
+      <APluginSurface pluginId="anilist" surface={surface} onAct={onAct} />,
+      {
+        wrapper: CacheScope,
+      },
+    );
+
+    await fireEvent(drawn.getByLabelText('Send progress back'), 'valueChange', true);
+
+    const redrawn = SurfaceSchema.parse({
+      blocks: [
+        { type: 'toggle', field: 'pushProgress', label: 'Send progress back', value: false },
+        { type: 'button', label: 'Save', action: { id: 'save' } },
+      ],
+    });
+
+    await drawn.rerender(<APluginSurface pluginId="anilist" surface={redrawn} onAct={onAct} />);
+    await userEvent.press(drawn.getByText('Save'));
+
+    expect(onAct).toHaveBeenLastCalledWith({ id: 'save' }, { pushProgress: true });
   });
 });
