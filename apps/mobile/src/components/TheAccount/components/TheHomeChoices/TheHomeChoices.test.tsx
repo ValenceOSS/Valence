@@ -55,7 +55,11 @@ beforeEach(() => {
   jest.mocked(useHomePreferences).mockReturnValue({
     isUnreadable: false,
     readAgain: jest.fn(),
-    preferences: { leftOutLibraryIds: [SERIES.id], leftOutGenres: ['Westerns'] },
+    preferences: {
+      leftOutLibraryIds: [SERIES.id],
+      leftOutGenres: ['Westerns'],
+      leftOutSections: [],
+    },
     change,
   });
   jest.mocked(fetchLibraries).mockResolvedValue([SERIES, MUSIC, FILMS]);
@@ -96,7 +100,7 @@ describe('TheHomeChoices', () => {
       true,
     );
 
-    const was = { leftOutLibraryIds: [SERIES.id], leftOutGenres: [] };
+    const was = { leftOutLibraryIds: [SERIES.id], leftOutGenres: [], leftOutSections: [] };
 
     expect(change.mock.calls[0]?.[0]).toBeInstanceOf(Function);
     expect(

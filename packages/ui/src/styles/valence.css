@@ -117,6 +117,18 @@
   initial-value: oklch(0.7 0.15 80);
 }
 
+@custom-variant opaque {
+  @media (prefers-reduced-transparency: reduce) {
+    :root:not([data-transparency='full']) & {
+      @slot;
+    }
+  }
+
+  :root[data-transparency='reduced'] & {
+    @slot;
+  }
+}
+
 @custom-variant still {
   @media (prefers-reduced-motion: reduce) {
     :root:not([data-motion='full']) & {
@@ -568,6 +580,21 @@
 
 :root {
   overscroll-behavior-y: none;
+  --preview-light-surface: #f2f2f4;
+  --preview-light-line: #d7d7d9;
+  --preview-light-text: #1e1e20;
+  --preview-light-muted: #848486;
+  --preview-light-play: #303c51;
+  --preview-light-track: #e6e6e9;
+  --preview-dark-surface: #090909;
+  --preview-dark-line: #272727;
+  --preview-dark-text: #ebebeb;
+  --preview-dark-muted: #737373;
+  --preview-dark-play: #ffffff;
+  --preview-dark-track: #161616;
+  --preview-hero: linear-gradient(115deg, #000000 45%, #1b2433 100%);
+  --preview-on-hero: #ffffff;
+  --preview-face: #f08a4b;
 }
 
 @layer base {
@@ -587,6 +614,34 @@
 
 html {
   background-color: var(--color-surface);
+}
+
+:root[data-text-size='small'] {
+  font-size: 87.5%;
+}
+
+:root[data-text-size='large'] {
+  font-size: 112.5%;
+}
+
+:root[data-transparency='reduced'] {
+  --glass-tint: var(--color-surface-raised);
+}
+
+:root[data-transparency='reduced'] .valence-glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root:not([data-transparency='full']) {
+    --glass-tint: var(--color-surface-raised);
+  }
+
+  :root:not([data-transparency='full']) .valence-glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 body {
@@ -1019,6 +1074,11 @@ body[data-scroll-locked] .valence-navbar {
 :root[data-motion='reduced'] [data-slot='menu-content'],
 :root[data-motion='reduced'] [data-slot='settings-menu'] {
   animation-name: valence-fade;
+}
+
+:root [data-slot='dialog-content'][data-arrived][data-state='open'],
+:root [data-slot='dialog-overlay'][data-arrived][data-state='open'] {
+  animation: none;
 }
 
 @keyframes valence-mark-march {

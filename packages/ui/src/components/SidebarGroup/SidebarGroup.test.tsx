@@ -23,6 +23,18 @@ const group = (extra: Partial<Parameters<typeof SidebarGroup>[0]> = {}) => (
 );
 
 describe('SidebarGroup', () => {
+  it('draws a destructive row in the colour of danger, and the rest as usual', () => {
+    render(
+      group({
+        isFoldable: false,
+        items: [...ITEMS, { id: 'leave', label: 'Sign out', icon: HomeIcon, isDestructive: true }],
+      }),
+    );
+
+    expect(screen.getByRole('button', { name: 'Sign out' })).toHaveClass('text-danger');
+    expect(screen.getByRole('button', { name: 'Links' })).not.toHaveClass('text-danger');
+  });
+
   it('shows every destination with its icon, whether or not it is current', () => {
     const { container } = render(group());
 
@@ -74,6 +86,15 @@ describe('SidebarGroup', () => {
     await user.click(fold);
 
     expect(onOpenChange).toHaveBeenCalledWith(true);
+  });
+
+  it('shows its label as a plain heading over its destinations where it does not fold', () => {
+    const { container } = render(group({ isFoldable: false }));
+
+    expect(screen.getByText('Activity').tagName).toBe('P');
+    expect(screen.queryByRole('button', { name: 'Activity' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Links' })).toBeInTheDocument();
+    expect(container.querySelector('ul')?.className).not.toContain('before:w-px');
   });
 
   it('cannot be folded where it has no label', () => {

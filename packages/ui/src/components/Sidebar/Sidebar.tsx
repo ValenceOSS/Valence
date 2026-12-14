@@ -39,6 +39,8 @@ const FADE = 48;
  * @param onCollapsedChange - Told when the close toggle is pressed.
  * @param onGroupOpenChange - Told when a group with an id is opened or folded, so the caller can
  *   remember it.
+ * @param areGroupsFoldable - Whether labelled groups fold, or are cards of rows under small
+ *   headings, as the phone groups its settings.
  * @param footer - What sits pinned below every group — sign out, a theme choice, an account face.
  * @param lead - What sits under the brand, above every group, such as a way to search.
  * @param variant - Whether it stands flush against the page's own edge, or floats a step in from
@@ -55,6 +57,7 @@ const Sidebar = ({
   collapsedVariant = 'hidden',
   onCollapsedChange,
   onGroupOpenChange,
+  areGroupsFoldable = true,
   footer,
   lead,
   variant = 'flush',
@@ -156,26 +159,28 @@ const Sidebar = ({
         className,
       )}
     >
-      <div
-        className={cn(
-          'flex h-10 shrink-0 items-center justify-between gap-2',
-          isRail ? 'w-16 px-3' : 'w-[var(--panel-width,15rem)] px-4',
-        )}
-      >
-        {brand === undefined || (isRail && onCollapsedChange !== undefined) ? null : (
-          <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">{brand}</div>
-        )}
+      {brand === undefined && onCollapsedChange === undefined ? null : (
+        <div
+          className={cn(
+            'flex h-10 shrink-0 items-center justify-between gap-2',
+            isRail ? 'w-16 px-3' : 'w-[var(--panel-width,15rem)] px-4',
+          )}
+        >
+          {brand === undefined || (isRail && onCollapsedChange !== undefined) ? null : (
+            <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">{brand}</div>
+          )}
 
-        {onCollapsedChange === undefined ? null : (
-          <SidebarToggle
-            isOpen={!isRail}
-            label={isRail ? say('common.openTheSidebar') : say('common.closeTheSidebar')}
-            onToggle={() => {
-              onCollapsedChange(!isRail);
-            }}
-          />
-        )}
-      </div>
+          {onCollapsedChange === undefined ? null : (
+            <SidebarToggle
+              isOpen={!isRail}
+              label={isRail ? say('common.openTheSidebar') : say('common.closeTheSidebar')}
+              onToggle={() => {
+                onCollapsedChange(!isRail);
+              }}
+            />
+          )}
+        </div>
+      )}
 
       {lead === undefined ? null : (
         <div
@@ -211,7 +216,7 @@ const Sidebar = ({
       >
         {groups.map((group, index) => (
           <SidebarGroup
-            key={group.label ?? `group-${index.toString()}`}
+            key={group.id ?? group.label ?? `group-${index.toString()}`}
             {...(group.label === undefined ? {} : { label: group.label })}
             {...(group.count === undefined ? {} : { count: group.count })}
             {...(group.isOpen === undefined ? {} : { isOpen: group.isOpen })}
@@ -224,6 +229,7 @@ const Sidebar = ({
                     }
                   },
                 })}
+            isFoldable={areGroupsFoldable}
             items={group.items}
             value={value}
             onSelect={(next: string) => {

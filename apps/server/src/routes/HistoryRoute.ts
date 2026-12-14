@@ -1,5 +1,9 @@
 import { createRoute, z } from '@hono/zod-openapi';
 import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
+import {
+  HistorySummaryRangeSchema,
+  HistorySummarySchema,
+} from '@ValenceContracts/schemas/HistorySummary';
 
 const HistoryError = RefusalSchema.openapi('HistoryError');
 
@@ -99,4 +103,34 @@ const forgetHistoryRoute = createRoute({
   },
 });
 
-export { listHistoryRoute, forgetViewingRoute, forgetTitleRoute, forgetHistoryRoute };
+const summariseHistoryRoute = createRoute({
+  method: 'get',
+  path: '/api/history/summary',
+  tags: ['History'],
+  summary: 'Sum up what this profile has watched, heard and read',
+  description:
+    'Adds up this profile’s history over the last week, month or year, or over all time. Films, series and anime: how long it spent watching, the films and episodes it finished, how many series it watched and the genre it watched longest. Music: how long it listened, how many plays, and the artist and album it played most. Books and audiobooks: the books it finished and is still reading, the audiobooks it finished, how long it listened and the author it read or heard most. Only what the account can still reach is counted. Viewings older than a year are kept as a tally for each title, so all time still counts them.',
+  request: {
+    query: z.object({ range: HistorySummaryRangeSchema.default('year') }),
+  },
+  responses: {
+    200: {
+      description: 'What was watched, summed up',
+      content: {
+        'application/json': { schema: HistorySummarySchema.openapi('HistorySummary') },
+      },
+    },
+    401: {
+      description: 'Nobody is signed in',
+      content: { 'application/json': { schema: HistoryError } },
+    },
+  },
+});
+
+export {
+  listHistoryRoute,
+  forgetViewingRoute,
+  forgetTitleRoute,
+  forgetHistoryRoute,
+  summariseHistoryRoute,
+};

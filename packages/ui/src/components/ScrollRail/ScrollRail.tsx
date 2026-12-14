@@ -2,11 +2,15 @@ import { useEffect, useRef } from 'react';
 import { cn } from '@ValenceUI/cn';
 import { isMouseWheel } from '@ValenceUI/isMouseWheel';
 import { ScrollTrack } from '@ValenceUI/ScrollTrack';
+import { useScrollEdges } from '@ValenceUI/useScrollEdges';
 import type { ScrollRailProps } from './ScrollRail.types';
+
+const EDGE_FADE = 32;
 
 /**
  * A row that scrolls sideways, with Valence's own scrollbar beneath it, which stays in view so it
- * can be dragged or clicked without a trackpad. A mouse wheel turned over the row scrolls it
+ * can be dragged or clicked without a trackpad. Whichever end has more beyond it fades into
+ * nothing, so a row cut off by its width says so, and one that fits shows no fade at all. A mouse wheel turned over the row scrolls it
  * sideways, and a control in it moved to with the keyboard is brought into view.
  *
  * @param children - What the row holds.
@@ -16,6 +20,7 @@ import type { ScrollRailProps } from './ScrollRail.types';
  */
 const ScrollRail = ({ children, className, isDisabled = false }: ScrollRailProps) => {
   const row = useRef<HTMLDivElement>(null);
+  const { maskImage } = useScrollEdges(row, EDGE_FADE, true);
 
   useEffect(() => {
     const element = row.current;
@@ -55,6 +60,7 @@ const ScrollRail = ({ children, className, isDisabled = false }: ScrollRailProps
           isDisabled ? 'overflow-x-hidden' : 'overflow-x-auto',
           className,
         )}
+        style={{ maskImage }}
       >
         {children}
       </div>

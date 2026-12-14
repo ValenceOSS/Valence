@@ -1,13 +1,19 @@
 import { isStillThere } from '@ValenceServer/visibility/isStillThere';
 import { randomUUID } from 'node:crypto';
-import { and, desc, eq, inArray, isNull, lt } from 'drizzle-orm';
+import { and, desc, eq, gte, inArray, isNull, lt, sql } from 'drizzle-orm';
 import { countAffected } from '@ValenceDatabase/countAffected';
-import { watchHistory, mediaItem, viewerProfile } from '#dialect/Schema';
+import { watchHistory, watchTally, mediaItem, viewerProfile } from '#dialect/Schema';
+import { upsert } from '@ValenceDatabase/upsert';
+import { incoming } from '@ValenceDatabase/incoming';
 import { decideViewing } from './decideViewing';
 import { createSittingTally } from './createSittingTally';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import type { HistoryService, Viewing } from './HistoryService';
 import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
+import { summariseViewings } from './summariseViewings';
+import { tallyViewings } from './tallyViewings';
+
+const TALLIES_AT_ONCE = 500;
 
 type Row = {
   id: string;
@@ -162,6 +168,53 @@ const createDatabaseHistoryService = (db: AnyValenceDatabase): HistoryService =>
       return rows.map(shown);
     },
 
+    summarise: async (viewer, profileId, since) => {
+      const viewings = await db
+        .select({
+          secondsWatched: watchHistory.secondsWatched,
+          isFinished: watchHistory.isFinished,
+          seriesId: mediaItem.seriesId,
+        })
+        .from(watchHistory)
+        .innerJoin(mediaItem, eq(mediaItem.id, watchHistory.mediaItemId))
+        .where(
+          and(
+            eq(watchHistory.profileId, profileId),
+            isNull(mediaItem.extraKind),
+            ...(since === null ? [] : [gte(watchHistory.lastWatchedAt, since)]),
+            visibleToViewer(db, viewer, { includesStreamed: true }),
+          ),
+        );
+
+      const tallies =
+        since === null
+          ? await db
+              .select({
+                secondsWatched: watchTally.secondsWatched,
+                timesFinished: watchTally.timesFinished,
+                seriesId: mediaItem.seriesId,
+              })
+              .from(watchTally)
+              .innerJoin(mediaItem, eq(mediaItem.id, watchTally.mediaItemId))
+              .where(
+                and(
+                  eq(watchTally.profileId, profileId),
+                  isNull(mediaItem.extraKind),
+                  visibleToViewer(db, viewer, { includesStreamed: true }),
+                ),
+              )
+          : [];
+
+      return summariseViewings([
+        ...viewings.map((row) => ({
+          secondsWatched: row.secondsWatched,
+          timesFinished: row.isFinished ? 1 : 0,
+          seriesId: row.seriesId,
+        })),
+        ...tallies,
+      ]);
+    },
+
     recent: async (options = {}) => {
       const rows = await db
         .select({
@@ -202,13 +255,38 @@ const createDatabaseHistoryService = (db: AnyValenceDatabase): HistoryService =>
       return countAffected(gone) > 0;
     },
 
-    prune: async (before) => {
-      const gone = await db
-        .delete(watchHistory)
-        .where(and(lt(watchHistory.lastWatchedAt, before), isNull(watchHistory.importedFrom)));
+    prune: (before) =>
+      db.transaction(async (tx) => {
+        const old = and(lt(watchHistory.lastWatchedAt, before), isNull(watchHistory.importedFrom));
+        const viewings = await tx
+          .select({
+            profileId: watchHistory.profileId,
+            mediaItemId: watchHistory.mediaItemId,
+            secondsWatched: watchHistory.secondsWatched,
+            isFinished: watchHistory.isFinished,
+          })
+          .from(watchHistory)
+          .where(old);
+        const tallies = tallyViewings(
+          viewings.map(({ isFinished, ...viewing }) => ({
+            ...viewing,
+            timesFinished: isFinished ? 1 : 0,
+          })),
+        );
 
-      return countAffected(gone);
-    },
+        for (let start = 0; start < tallies.length; start += TALLIES_AT_ONCE) {
+          await upsert(tx, watchTally, {
+            values: tallies.slice(start, start + TALLIES_AT_ONCE),
+            target: [watchTally.profileId, watchTally.mediaItemId],
+            set: {
+              secondsWatched: sql`${watchTally.secondsWatched} + ${incoming(watchTally.secondsWatched)}`,
+              timesFinished: sql`${watchTally.timesFinished} + ${incoming(watchTally.timesFinished)}`,
+            },
+          });
+        }
+
+        return countAffected(await tx.delete(watchHistory).where(old));
+      }),
 
     forgetTitle: async (profileId, mediaItemId) => {
       const [item] = await db
@@ -219,31 +297,43 @@ const createDatabaseHistoryService = (db: AnyValenceDatabase): HistoryService =>
         })
         .from(mediaItem)
         .where(eq(mediaItem.id, mediaItemId));
-      const sameTitle =
+      const titleItems =
         item === undefined || item.seriesTitle === null
-          ? eq(watchHistory.mediaItemId, mediaItemId)
-          : inArray(
-              watchHistory.mediaItemId,
-              db
-                .select({ id: mediaItem.id })
-                .from(mediaItem)
-                .where(
-                  item.seriesId === null
-                    ? and(
-                        eq(mediaItem.libraryId, item.libraryId),
-                        eq(mediaItem.seriesTitle, item.seriesTitle),
-                      )
-                    : eq(mediaItem.seriesId, item.seriesId),
-                ),
-            );
+          ? null
+          : db
+              .select({ id: mediaItem.id })
+              .from(mediaItem)
+              .where(
+                item.seriesId === null
+                  ? and(
+                      eq(mediaItem.libraryId, item.libraryId),
+                      eq(mediaItem.seriesTitle, item.seriesTitle),
+                    )
+                  : eq(mediaItem.seriesId, item.seriesId),
+              );
+      /**
+       * Narrows a column of items to those of the title being forgotten.
+       *
+       * @param column - The column naming an item.
+       * @returns The condition.
+       */
+      const inTitle = (column: typeof watchHistory.mediaItemId | typeof watchTally.mediaItemId) =>
+        titleItems === null ? eq(column, mediaItemId) : inArray(column, titleItems);
+
+      await db
+        .delete(watchTally)
+        .where(and(eq(watchTally.profileId, profileId), inTitle(watchTally.mediaItemId)));
+
       const gone = await db
         .delete(watchHistory)
-        .where(and(eq(watchHistory.profileId, profileId), sameTitle));
+        .where(and(eq(watchHistory.profileId, profileId), inTitle(watchHistory.mediaItemId)));
 
       return countAffected(gone);
     },
 
     forgetAll: async (profileId) => {
+      await db.delete(watchTally).where(eq(watchTally.profileId, profileId));
+
       const gone = await db.delete(watchHistory).where(eq(watchHistory.profileId, profileId));
 
       return countAffected(gone);

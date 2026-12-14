@@ -23,6 +23,7 @@ const SERVER_FEATURES = [
   'segments.setByHand',
   'requests.songs',
   'home.leavesOut',
+  'home.leavesOutSections',
 ] as const;
 
 export { SERVER_FEATURES };

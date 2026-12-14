@@ -213,11 +213,51 @@ describe('a profile’s history', () => {
     expect(HistorySchema.parse(await response.json()).viewings).toHaveLength(1);
   });
 
+  it('sums up what the profile watched', async () => {
+    const { request } = await build();
+
+    await request(`/api/media/${MEDIA_ID}/progress`, 'PUT', report(0));
+    await request(`/api/media/${MEDIA_ID}/progress`, 'PUT', report(7_200, true));
+
+    const response = await request('/api/history/summary');
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      watching: {
+        secondsWatched: MOST_PER_GAP_SECONDS,
+        filmsFinished: 1,
+        episodesFinished: 0,
+        showsWatched: 0,
+      },
+      music: { plays: 0 },
+      books: { booksFinished: 0 },
+    });
+  });
+
+  it('sums up over the range asked for, and refuses a range it does not know', async () => {
+    const { request } = await build();
+
+    expect((await request('/api/history/summary?range=week')).status).toBe(200);
+    expect((await request('/api/history/summary?range=all')).status).toBe(200);
+    expect((await request('/api/history/summary?range=decade')).status).toBe(400);
+  });
+
+  it('refuses to sum up for somebody who is not signed in', async () => {
+    const { app } = await build();
+
+    const response = await app.request(`${TEST_ORIGIN}/api/history/summary`, {
+      headers: { origin: TEST_ORIGIN },
+    });
+
+    expect(response.status).toBe(401);
+  });
+
   it('documents itself in the specification', async () => {
     const { app } = await build();
 
     const body = await (await app.request(`${TEST_ORIGIN}/api/openapi.json`)).json();
 
     expect(body).toHaveProperty(['paths', '/api/history', 'get']);
+    expect(body).toHaveProperty(['paths', '/api/history/summary', 'get']);
   });
 });

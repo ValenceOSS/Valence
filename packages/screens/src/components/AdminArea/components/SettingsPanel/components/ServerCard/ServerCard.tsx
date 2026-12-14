@@ -213,7 +213,7 @@ const ServerCard = ({ overview }: ServerCardProps) => {
         </SettingRow>
 
         <SettingRow
-          title={say('screens.adminArea.brandCard.accent')}
+          title={say('common.accentColour')}
           description={say('screens.adminArea.serverCard.accentDetail')}
         >
           {shownBrand.accent === null ? null : (
@@ -228,7 +228,7 @@ const ServerCard = ({ overview }: ServerCardProps) => {
             </Button>
           )}
           <ColourChoice
-            label={say('screens.adminArea.brandCard.accent')}
+            label={say('common.accentColour')}
             value={shownBrand.accent ?? VALENCE_ACCENT}
             isCompact
             onChange={(accent) => {

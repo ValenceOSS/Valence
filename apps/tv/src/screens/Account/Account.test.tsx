@@ -19,11 +19,23 @@ import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFon
 
 const mockFetchSession = jest.fn(() => new Promise<null>(() => undefined));
 
+jest.mock('@ValenceClient/linking/useHasLinkedServers', () => ({
+  useHasLinkedServers: jest.fn(() => true),
+}));
+
 jest.mock('@ValenceClient/session/auth', () => ({
   fetchSession: () => mockFetchSession(),
 }));
 
 const mockToTheDesktop = jest.fn();
+
+const mockFocused = jest.fn<void, [string | undefined]>();
+
+jest.mock('@ValenceTv/navigation/giveFocusTo', () => ({
+  giveFocusTo: (view: { props?: { accessibilityLabel?: string } } | null | undefined) => {
+    mockFocused(view?.props?.accessibilityLabel);
+  },
+}));
 
 jest.mock('@ValenceTv/platform/toTheDesktopLayout', () => ({
   toTheDesktopLayout: () => mockToTheDesktop,
@@ -253,6 +265,7 @@ describe('Account', () => {
     cache.setQueryData(homeQueries.preferences().queryKey, {
       leftOutLibraryIds: [],
       leftOutGenres: [],
+      leftOutSections: [],
     });
     cache.setQueryData(libraryQueries.all().queryKey, [aLibrary({ name: 'Films' })]);
     cache.setQueryData(libraryQueries.facets().queryKey, {
@@ -268,6 +281,7 @@ describe('Account', () => {
 
     expect(drawn.queryByRole('button', { name: 'Films' })).toBeNull();
 
+    await userEvent.press(drawn.getByRole('button', { name: 'Home page, Every library' }));
     await userEvent.press(drawn.getByRole('button', { name: 'Libraries, All' }));
 
     expect(drawn.getByRole('button', { name: 'Films' })).toBeTruthy();
@@ -275,6 +289,39 @@ describe('Account', () => {
     await userEvent.press(drawn.getByRole('button', { name: 'Close' }));
 
     expect(drawn.queryByRole('button', { name: 'Films' })).toBeNull();
+    expect(mockFocused).toHaveBeenLastCalledWith('Home page, Every library');
+  });
+
+  it('heads the preferences, each opening its page over the page', async () => {
+    const drawn = await drawAccount(aCache({ mayRequest: false }));
+
+    expect(drawn.getByText('Preferences')).toBeTruthy();
+
+    await userEvent.press(drawn.getByRole('button', { name: /^Playback/u }));
+
+    expect(drawn.getByRole('button', { name: /^Prefer the best version/u })).toBeTruthy();
+  });
+
+  it('puts the remote back on the button that opened a page as it closes', async () => {
+    mockFocused.mockClear();
+    const drawn = await drawAccount(aCache({ mayRequest: false }));
+
+    await userEvent.press(drawn.getByRole('button', { name: /^Appearance/u }));
+
+    expect(drawn.getByRole('button', { name: 'English' })).toBeTruthy();
+    expect(mockFocused).not.toHaveBeenCalled();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Close' }));
+
+    expect(drawn.queryByRole('button', { name: 'English' })).toBeNull();
+    expect(mockFocused).toHaveBeenLastCalledWith(expect.stringMatching(/^Appearance/u));
+  });
+
+  it('shows no setting twice', async () => {
+    const drawn = await drawAccount(aCache({ mayRequest: false }));
+
+    expect(drawn.queryByText('Skip intros automatically')).toBeNull();
+    expect(drawn.queryByText('Language')).toBeNull();
   });
 
   it('offers no home page choice on a server too old to keep it', async () => {

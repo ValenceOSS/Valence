@@ -50,6 +50,7 @@ const useHomePreferences = (isWanted: boolean) => {
       cache.setQueryData<HomePreferences>(key, {
         leftOutLibraryIds: wanted.leftOutLibraryIds ?? before.leftOutLibraryIds,
         leftOutGenres: wanted.leftOutGenres ?? before.leftOutGenres,
+        leftOutSections: wanted.leftOutSections ?? before.leftOutSections,
       });
 
       const kept = await save(wanted);

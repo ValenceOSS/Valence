@@ -6,9 +6,11 @@ import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { answerMusicRequests } from '@ValenceScreens/testing/answerMusicRequests';
 import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
 import { aFakeSocket } from '@ValenceClient/testing/aFakeSocket';
+import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { useListeningRows } from './useListeningRows';
 
 vi.mock('@ValenceClient/library/useStockedKinds', () => ({ useStockedKinds: vi.fn() }));
+vi.mock('@ValenceClient/about/useServerHas', () => ({ useServerHas: vi.fn(() => false) }));
 vi.mock('@ValenceClient/realtime/getRealtimeClient', () => ({
   getRealtimeClient: () => aFakeSocket().client,
 }));
@@ -41,6 +43,7 @@ const MIX = {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.mocked(useServerHas).mockReturnValue(false);
 });
 
 describe('useListeningRows', () => {
@@ -119,6 +122,59 @@ describe('useListeningRows', () => {
 
     await waitFor(() => {
       expect(result.current).toEqual(['audiobooks', 'nextInSeries']);
+    });
+  });
+
+  it('leaves off a section the profile keeps off its home page', async () => {
+    vi.mocked(useServerHas).mockReturnValue(true);
+    vi.mocked(useStockedKinds).mockReturnValue({
+      films: false,
+      shows: false,
+      books: false,
+      music: true,
+      audiobooks: true,
+    });
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({
+        '/api/home-preferences': {
+          leftOutLibraryIds: [],
+          leftOutGenres: [],
+          leftOutSections: ['music'],
+        },
+        '/api/listening': { listenings: [JsonValueSchema.parse(aListening())] },
+        '/api/music/mixes': { mixes: [MIX] },
+        '/api/music/albums': { albums: [ALBUM] },
+      }),
+    );
+
+    const { result } = renderHookInACache(() => useListeningRows());
+
+    expect(result.current).toEqual([]);
+
+    await waitFor(() => {
+      expect(result.current).toEqual(['audiobooks', 'nextInSeries']);
+    });
+  });
+
+  it('shows every section where what is left off cannot be read', async () => {
+    vi.mocked(useServerHas).mockReturnValue(true);
+    vi.mocked(useStockedKinds).mockReturnValue({
+      films: false,
+      shows: false,
+      books: false,
+      music: true,
+      audiobooks: false,
+    });
+    vi.stubGlobal(
+      'fetch',
+      answerMusicRequests({ '/api/home-preferences': { status: 500, body: {} } }),
+    );
+
+    const { result } = renderHookInACache(() => useListeningRows());
+
+    await waitFor(() => {
+      expect(result.current).toEqual(['radio']);
     });
   });
 });

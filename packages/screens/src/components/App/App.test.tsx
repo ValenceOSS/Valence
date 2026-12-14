@@ -377,7 +377,9 @@ describe('App routing', () => {
     await actor.click(await screen.findByRole('button', { name: 'Account' }));
     await actor.click(await screen.findByRole('menuitem', { name: 'My account' }));
 
-    expect(await screen.findByRole('heading', { name: 'Operator' })).toBeInTheDocument();
+    const dialog = await screen.findByRole('dialog', { name: 'Your account' });
+
+    expect(await within(dialog).findByText('Operator')).toBeInTheDocument();
   });
 
   it('reports an unreachable server rather than assuming setup is needed', async () => {

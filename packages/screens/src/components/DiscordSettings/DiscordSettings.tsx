@@ -12,7 +12,8 @@ import {
   DiscordPresenceSchema,
 } from '@ValenceContracts/schemas/DiscordPresence';
 import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
-import type { DiscordSettingsProps } from './DiscordSettings.types';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { useProfileSetting } from '@ValenceScreens/profiles/useProfileSetting';
 import { say } from '@ValenceI18n/say';
 
 const STATUS_CHOICES = [
@@ -69,28 +70,28 @@ const WHAT_IS_SHOWN = [
  *
  * The first switch is the one that was always there. Everything else waits behind it, because none
  * of it means anything while nothing is shown. Like the profile's other settings, every control
- * changes the draft, and the dialog's one button saves the lot.
+ * is kept the moment it is changed.
  *
  * Only film and TV libraries are listed to keep off Discord: a track carries no library to check,
  * so music is kept off by its own switch instead.
  *
- * A preview above them shows the profile card the settings would make, before they are saved.
- *
- * @param draft - The profile as it would be saved, or nothing while it is being read.
- * @param onDraft - Told what somebody changed.
+ * A preview above them shows the profile card the settings make.
  */
-const DiscordSettings = ({ draft, onDraft }: DiscordSettingsProps) => {
+const DiscordSettings = () => {
   const libraries = useQuery(libraryQueries.all());
-  const presence = draft?.discordPresence ?? DEFAULT_DISCORD_PRESENCE;
-  const isShown = draft?.showsWhatIamWatching ?? false;
+  const profile = useQuery(profileQueries.watching()).data ?? null;
+  const keep = useProfileSetting();
+  const presence = profile?.discordPresence ?? DEFAULT_DISCORD_PRESENCE;
+  const isShown = profile?.showsWhatIamWatching ?? false;
+
   const watchable = (libraries.data ?? []).filter((library) => isVideoKind(library.kind));
 
   const change = (part: Partial<DiscordPresence>) => {
-    onDraft({ discordPresence: { ...presence, ...part } });
+    keep({ discordPresence: { ...presence, ...part } });
   };
 
   const flip = (key: (typeof HOW_IT_LOOKS | typeof WHAT_IS_SHOWN)[number]['key']) => {
-    onDraft({
+    keep({
       discordPresence: DiscordPresenceSchema.parse({ ...presence, [key]: !presence[key] }),
     });
   };
@@ -109,9 +110,9 @@ const DiscordSettings = ({ draft, onDraft }: DiscordSettingsProps) => {
               label={say('screens.accountArea.profileSettings.showWhatIAmPlayingOn')}
               isLabelHidden
               isOn={isShown}
-              disabled={draft === null}
+              disabled={profile === null}
               onToggle={() => {
-                onDraft({ showsWhatIamWatching: !isShown });
+                keep({ showsWhatIamWatching: !isShown });
               }}
             />
           </SettingRow>

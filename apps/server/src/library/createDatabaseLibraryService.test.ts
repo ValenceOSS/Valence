@@ -415,13 +415,27 @@ describe('what comes next in a programme', { timeout: STARTING_POSTGRES_MS }, ()
     await db.update(mediaItem).set({ genres: ['Animation'] });
 
     expect(
-      await service.upNext(WATCHER, { leftOutLibraryIds: [libraryId], leftOutGenres: [] }),
+      await service.upNext(WATCHER, {
+        leftOutLibraryIds: [libraryId],
+        leftOutGenres: [],
+        leftOutSections: [],
+      }),
     ).toEqual([]);
     expect(
-      await service.upNext(WATCHER, { leftOutLibraryIds: [], leftOutGenres: ['Animation'] }),
+      await service.upNext(WATCHER, {
+        leftOutLibraryIds: [],
+        leftOutGenres: ['Animation'],
+        leftOutSections: [],
+      }),
     ).toEqual([]);
     expect(
-      idsOf(await service.upNext(WATCHER, { leftOutLibraryIds: [], leftOutGenres: ['Drama'] })),
+      idsOf(
+        await service.upNext(WATCHER, {
+          leftOutLibraryIds: [],
+          leftOutGenres: ['Drama'],
+          leftOutSections: [],
+        }),
+      ),
     ).toEqual(['s2e1']);
   });
 
@@ -1911,10 +1925,18 @@ describe('a season read from another show', { timeout: STARTING_POSTGRES_MS }, (
 
       expect(await service.comingUp(SERVER)).toHaveLength(1);
       expect(
-        await service.comingUp(SERVER, { leftOutLibraryIds: [SHOWS_ID], leftOutGenres: [] }),
+        await service.comingUp(SERVER, {
+          leftOutLibraryIds: [SHOWS_ID],
+          leftOutGenres: [],
+          leftOutSections: [],
+        }),
       ).toEqual([]);
       expect(
-        await service.comingUp(SERVER, { leftOutLibraryIds: [], leftOutGenres: ['Animation'] }),
+        await service.comingUp(SERVER, {
+          leftOutLibraryIds: [],
+          leftOutGenres: ['Animation'],
+          leftOutSections: [],
+        }),
       ).toEqual([]);
     } finally {
       vi.useRealTimers();

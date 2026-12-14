@@ -9,6 +9,7 @@ type SidebarItem = {
   count?: number;
   isUrgent?: boolean;
   isBusy?: boolean;
+  isDestructive?: boolean;
 };
 
 type SidebarGroupProps = {
@@ -21,6 +22,7 @@ type SidebarGroupProps = {
   pointedAt: string | null;
   onPointAt: (id: string | null) => void;
   defaultIsOpen?: boolean;
+  isFoldable?: boolean;
   isOpen?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
   isCollapsed?: boolean;

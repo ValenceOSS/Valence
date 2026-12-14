@@ -34,7 +34,7 @@ beforeEach(() => {
   jest.mocked(useHomePreferences).mockReturnValue({
     isUnreadable: false,
     readAgain: jest.fn(),
-    preferences: { leftOutLibraryIds: [], leftOutGenres: ['Horror'] },
+    preferences: { leftOutLibraryIds: [], leftOutGenres: ['Horror'], leftOutSections: [] },
     change,
   });
 });
@@ -63,7 +63,7 @@ describe('useHoldAGenre', () => {
     result.current?.('Westerns');
 
     const [asked] = change.mock.calls[0] ?? [];
-    const was = { leftOutLibraryIds: [], leftOutGenres: ['Horror'] };
+    const was = { leftOutLibraryIds: [], leftOutGenres: ['Horror'], leftOutSections: [] };
 
     expect(typeof asked === 'function' ? asked(was) : asked).toEqual({
       leftOutGenres: ['Horror', 'Westerns'],

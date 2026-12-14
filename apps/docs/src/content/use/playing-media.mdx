@@ -84,7 +84,7 @@ Every decision carries a reason (for example "Client does not support the mkv co
 
 ### Playing more in the browser
 
-A browser with WebGPU can play many files it could not play by itself, so the server does not have to convert them. Turn it on under **My account**, then **Play more films in this browser**. The setting is kept in that browser for that address, not on your account. Turn it on again in each browser you use, and again if you reach the same server at a second address.
+A browser can play many files it could not play by itself, so the server does not have to convert them. This is on unless you turn it off, under **My account**, **Playback**, then **Direct play more video codecs**. Under the setting, the browser says whether it is supported there. A browser without WebGPU is partly supported: it still repackages the containers and sounds it cannot read, but leaves video it cannot decode itself to the server. Decoding video in the browser uses more of the device's processor, graphics and battery. The setting is kept in that browser for that address, not on your account.
 
 With it on, the browser reads the file straight from the server and does the work the server would otherwise do:
 

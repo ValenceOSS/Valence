@@ -110,7 +110,7 @@ describe('readSeasonalFilms', { timeout: STARTING_POSTGRES_MS }, () => {
       index: INDEX,
       season: 'christmas',
       limit: 10,
-      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Animation'] },
+      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Animation'], leftOutSections: [] },
     });
 
     expect(films.map((film) => film.id)).toStrictEqual(['elf']);

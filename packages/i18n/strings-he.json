@@ -2445,6 +2445,11 @@
     "context": "Beside a quality or download size that can't be chosen, because it's above the quality the account is limited to."
   },
   {
+    "handler": "common.accentColour",
+    "text": "צבע הדגשה",
+    "context": "The colour of buttons, switches and marks: the server’s brand colour on the admin brand card, and on a device’s Appearance page, whether it is that or the profile’s own colour."
+  },
+  {
     "handler": "common.access",
     "text": "גישה",
     "context": "The label, used in the profile editor in the admin area and in the setup wizard."
@@ -2718,6 +2723,16 @@
     "handler": "common.aPlaylistNeedsAName",
     "text": "לפלייליסט צריך להיות שם.",
     "context": "Shown, used in the playlist details of the phone app and in the playlist dialog."
+  },
+  {
+    "handler": "common.appearance",
+    "text": "מראה",
+    "context": "A heading for how the app looks: its theme, movement and language. Used in account settings on every app."
+  },
+  {
+    "handler": "common.appearanceDetail",
+    "text": "Language, theme and movement",
+    "context": "The line under the name at the head of the account's Appearance page, on every client."
   },
   {
     "handler": "common.appearsOn",
@@ -3136,6 +3151,11 @@
     "context": "Shown, used in the download client dialog in the admin area and in the profile editor in the admin area. {name} is filled in by the app."
   },
   {
+    "handler": "common.changePicture",
+    "text": "החלף תמונה",
+    "context": "A button on a profile's picture in account settings that opens the picture editor."
+  },
+  {
     "handler": "common.changeServer",
     "text": "שינוי שרת…",
     "context": "The label of the desktop app's menu item that goes back to choosing which Valence server to use, under the Valence menu and under File."
@@ -3198,7 +3218,7 @@
   {
     "handler": "common.chooseWhatShowsOnYourHomePage",
     "text": "Choose what shows on your home page. Anything you turn off stays in its library and in search.",
-    "context": "The explanation at the top of the home page settings."
+    "context": "The line under the name at the head of the account's Home page settings, on every client."
   },
   {
     "handler": "common.chrome",
@@ -3776,6 +3796,21 @@
     "context": "How many playlists, such as beneath a playlist folder. {count} is the number."
   },
   {
+    "handler": "common.count.plays.one",
+    "text": "השמעה אחת",
+    "context": "A count of plays: of things in the busy-hours grid, and of songs on somebody’s profile page."
+  },
+  {
+    "handler": "common.count.plays.two",
+    "text": "שתי השמעות",
+    "context": "A count of plays: of things in the busy-hours grid, and of songs on somebody’s profile page."
+  },
+  {
+    "handler": "common.count.plays.other",
+    "text": "{count} השמעות",
+    "context": "A count of plays: of things in the busy-hours grid, and of songs on somebody’s profile page."
+  },
+  {
     "handler": "common.count.removeBookmarks.one",
     "text": "הסר {count} סימנייה",
     "context": "The button under the list of bookmarks in the phone’s reader that removes the bookmarks picked. {count} is how many."
@@ -4292,6 +4327,11 @@
     "context": "The label, used in several places, among them the account panels in the account of the phone app and the devices in the account of the phone app."
   },
   {
+    "handler": "common.devicesDetail",
+    "text": "מכשירים שמחוברים לחשבון שלך",
+    "context": "The line under the name at the head of the account's Devices page, on every client."
+  },
+  {
     "handler": "common.deviceThroughClient",
     "text": "{device} · {client}",
     "context": "A device and what it reaches Valence through, on one line where there is room for only one. {device} is the device, such as \"iPhone 17 Pro Max\"; {client} is what it reaches Valence through, such as \"Valence for iOS\"."
@@ -4642,6 +4682,11 @@
     "context": "The label, used in the profile editor in the admin area and in the profiles panel in the admin area."
   },
   {
+    "handler": "common.filmsAndShows",
+    "text": "סרטים וסדרות",
+    "context": "Films and series together: a search filter on the television, and the heading over somebody’s film, series and anime figures on their profile page."
+  },
+  {
     "handler": "common.filmsForQuery",
     "text": "סרטים עבור “{query}”",
     "context": "The heading of a page listing every film a search finds to request, opened from the Films heading of the search’s results. {query} is what was searched for."
@@ -4868,6 +4913,11 @@
     "context": "The label, used in several places, among them the account panels in the account of the phone app and the account area (from `accountPanels`)."
   },
   {
+    "handler": "common.hiddenDetail",
+    "text": "כותרים שהסתרת מהספרייה שלך",
+    "context": "The line under the name at the head of the account's Hidden page, on every client."
+  },
+  {
     "handler": "common.hiddenHiddenAt",
     "text": "מוסתר {hiddenAt}",
     "context": "Text shown, used in the hidden in the account of the phone app and in the hidden panel in the account area. {hiddenAt} is filled in by the app."
@@ -4901,6 +4951,11 @@
     "handler": "common.history",
     "text": "היסטוריה",
     "context": "The title, used in several places, among them the account panels in the account of the phone app and the open library on the server (from `readOpenLibraryShelves`), and one of the podcast categories on the Podcasts page (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "common.historyDetail",
+    "text": "כל מה שצפית בו וקראת",
+    "context": "The line under the name at the head of the account's History page, on every client."
   },
   {
     "handler": "common.holds",
@@ -5571,6 +5626,11 @@
     "handler": "common.music",
     "text": "מוזיקה",
     "context": "The label, used in several places, among them the library of the phone app and the search of the phone app. Also one of the podcast categories on the Podcasts page (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "common.musicAndAudiobooks",
+    "text": "מוזיקה וספרי שמע",
+    "context": "A heading over music and audiobooks together: in the list of what is kept listening, and in the Home page settings above a switch for each."
   },
   {
     "handler": "common.mute",
@@ -6613,6 +6673,11 @@
     "context": "The detail of a nothing here, used in the lyrics panel in the music page and in the lyrics view in the music page."
   },
   {
+    "handler": "common.playback",
+    "text": "ניגון",
+    "context": "Playback: the account settings page, on every client, for what happens while a profile watches something (skipping intros, asking whether they are still watching, which copy to play); a group of admin alerts; and a section of the stream stats in the player."
+  },
+  {
     "handler": "common.playedLately",
     "text": "Played lately",
     "context": "In the audio tab of the phone app: the heading of the radio stations somebody played lately."
@@ -6733,6 +6798,11 @@
     "context": "Shown, used in the stream stats in the player of the television app and in the stream stats in the video player."
   },
   {
+    "handler": "common.preferences",
+    "text": "Preferences",
+    "context": "A heading in account settings over how the apps look and behave for a profile: appearance, while watching, the home page, notifications."
+  },
+  {
     "handler": "common.preTranscoding",
     "text": "טרנסקודינג מוקדם",
     "context": "The name of the feature that makes, ahead of time, a smaller copy of each film and episode that modest devices play without the server converting it. A heading and a switch in the administration area."
@@ -6773,6 +6843,11 @@
     "context": "The label, used in several places, among them the account panels in the account of the phone app and the account area."
   },
   {
+    "handler": "common.profileDetail",
+    "text": "Your name, picture and colour",
+    "context": "The line under the name at the head of the account's Profile page, on every client."
+  },
+  {
     "handler": "common.profileFromHousehold",
     "text": "{profile} מ-{household}",
     "context": "How a webhook, and the app beside a request, names somebody: the profile that did something, then the household (account) it belongs to. For example, “Kid from The Smiths”."
@@ -6781,6 +6856,11 @@
     "handler": "common.profiles",
     "text": "פרופילים",
     "context": "The label, used in several places, among them the admin area (from `adminSections`) and the profiles panel in the admin area."
+  },
+  {
+    "handler": "common.profilesDetail",
+    "text": "Everyone who watches on this account",
+    "context": "The line under the name at the head of the account's Profiles page, on every client."
   },
   {
     "handler": "common.programmes",
@@ -7338,6 +7418,11 @@
     "context": "The label, used in several places, among them the account panels in the account of the phone app and the account area (from `accountPanels`)."
   },
   {
+    "handler": "common.securityDetail",
+    "text": "סיסמה, מפתחות גישה ואימות דו-שלבי",
+    "context": "The line under the name at the head of the account's Security page, on every client."
+  },
+  {
     "handler": "common.seeAll",
     "text": "הצג הכול",
     "context": "The label of a button, used in the shelf of the phone app and in the music home in the music page."
@@ -7443,6 +7528,11 @@
     "context": "A choice in the phone's Add to Calendar sheet: hand the calendar's link to another app, or copy it, through the phone's share sheet."
   },
   {
+    "handler": "common.sharesDetail",
+    "text": "קישורי שיתוף שיצרת",
+    "context": "The line under the name at the head of the account's Links page, on every client."
+  },
+  {
     "handler": "common.shareWithTheHousehold",
     "text": "שיתוף עם משק הבית",
     "context": "Shown, used in the playlist of the phone app and in the playlist view in the music page."
@@ -7498,9 +7588,19 @@
     "context": "Shown, used in several places, among them the webhook in the schemas and the device list in the account area."
   },
   {
+    "handler": "common.signInAndDevices",
+    "text": "כניסה ומכשירים",
+    "context": "A heading in account settings over security (passwords, passkeys) and the devices signed in."
+  },
+  {
     "handler": "common.signInATelevision",
     "text": "כניסה לטלוויזיה",
     "context": "The title of a group, used in several places, among them the sign in a television in the devices of the phone app and the library of the phone app."
+  },
+  {
+    "handler": "common.signingIn",
+    "text": "כניסה",
+    "context": "A heading: how somebody signs in. Titles a setting row in the admin area’s settings, and a card on somebody’s own profile page."
   },
   {
     "handler": "common.signInToKodi",
@@ -7738,6 +7838,11 @@
     "context": "Shown, used in several places, among them the accounts panel in the admin area and the background jobs in the admin area."
   },
   {
+    "handler": "common.statistics",
+    "text": "סטטיסטיקות",
+    "context": "A heading: figures about watching. Names the statistics section of the admin area, and the card on somebody’s profile page that sums up what they watched."
+  },
+  {
     "handler": "common.statsForNerds",
     "text": "נתונים למתקדמים",
     "context": "The label, used in several places, among them the player of the television app and the stream stats in the player of the television app."
@@ -7871,6 +7976,11 @@
     "handler": "common.textColour",
     "text": "צבע טקסט",
     "context": "A caption setting, in the web player and on the phone and the television."
+  },
+  {
+    "handler": "common.textSize",
+    "text": "גודל טקסט",
+    "context": "How big text is drawn: in the phone’s reader, and for the whole of Valence on a device’s Appearance page."
   },
   {
     "handler": "common.thatBackupCodeIsNotValid",
@@ -8258,6 +8368,11 @@
     "context": "The choice that shows the release calendar as a timeline: a row for each show or film, running across the days its releases fall on."
   },
   {
+    "handler": "common.timeWatched",
+    "text": "זמן צפייה",
+    "context": "A figure: how long was spent watching in all, on the server’s statistics and on somebody’s own profile page."
+  },
+  {
     "handler": "common.title",
     "text": "כותרת",
     "context": "Shown, used in several places, among them the stream stats in the player of the television app and the encoding panel in the admin area."
@@ -8618,9 +8733,19 @@
     "context": "The label, used in the webhook in the schemas and in the party panel."
   },
   {
+    "handler": "common.watchingAndSharing",
+    "text": "צפייה ושיתוף",
+    "context": "A heading in account settings over a profile's history, what it has hidden and the links it has shared."
+  },
+  {
     "handler": "common.watchingOnAddress",
     "text": "צופה ב-{address}",
     "context": "Text shown in the account of the phone app. {address} is filled in by the app."
+  },
+  {
+    "handler": "common.watchingSince",
+    "text": "Watching since {when}",
+    "context": "Under a profile's name at the top of account settings. {when} is the month and year the profile was made, such as \"March 2025\"."
   },
   {
     "handler": "common.watchOnName",
@@ -8746,6 +8871,11 @@
     "handler": "common.whichVersionToPlay",
     "text": "בחר גרסה",
     "context": "The label of a button, used in the title of the phone app and in the title of the phone app (from `askWhichVersion`)."
+  },
+  {
+    "handler": "common.whileWatchingDetail",
+    "text": "What happens while you watch",
+    "context": "The line under the name at the head of the account's While watching page, on every client."
   },
   {
     "handler": "common.white",
@@ -12428,11 +12558,6 @@
     "context": "The label of a segmented row in the text reader in the reader of the phone app."
   },
   {
-    "handler": "phone.aReader.aTextReader.textSize",
-    "text": "גודל טקסט",
-    "context": "The label of a segmented row in the text reader in the reader of the phone app."
-  },
-  {
     "handler": "phone.aShareSheet.howManyPeopleCanOpenIt",
     "text": "מספר האנשים שיכולים לפתוח אותו",
     "context": "The label of a segmented row in the share sheet of the phone app."
@@ -12546,11 +12671,6 @@
     "handler": "phone.aThemeChoice.lightDarkOrAsThePhoneIs",
     "text": "בהיר, כהה, או לפי ההגדרה של הטלפון. משנה רק את הטלפון הזה.",
     "context": "Under Appearance in the phone app's theme choice, explaining the light, dark and system choices beneath it."
-  },
-  {
-    "handler": "phone.aThemeChoice.lightOrDark",
-    "text": "מראה",
-    "context": "The label of a segmented row in the theme choice of the phone app."
   },
   {
     "handler": "phone.aThemeChoice.nameFromPluginName",
@@ -12708,44 +12828,14 @@
     "context": "Text shown in the still watching of the phone app. {upNext} is filled in by the app."
   },
   {
-    "handler": "phone.theAccount.devicesDetail",
-    "text": "מכשירים שמחוברים לחשבון שלך",
-    "context": "The line under Devices on the phone's account page."
-  },
-  {
     "handler": "phone.theAccount.editProfile",
     "text": "ערוך פרופיל",
     "context": "A button on the phone's account page under the profile's picture and name, opening the page that changes them."
   },
   {
-    "handler": "phone.theAccount.hiddenDetail",
-    "text": "כותרים שהסתרת מהספרייה שלך",
-    "context": "The line under Hidden on the phone's account page."
-  },
-  {
-    "handler": "phone.theAccount.historyDetail",
-    "text": "כל מה שצפית בו וקראת",
-    "context": "The line under History on the phone's account page."
-  },
-  {
     "handler": "phone.theAccount.inbox",
     "text": "תיבת הודעות",
     "context": "The name of the tile on the phone's account page that opens what the server has told this account."
-  },
-  {
-    "handler": "phone.theAccount.securityDetail",
-    "text": "סיסמה, מפתחות גישה ואימות דו-שלבי",
-    "context": "The line under Security on the phone's account page."
-  },
-  {
-    "handler": "phone.theAccount.sharesDetail",
-    "text": "קישורי שיתוף שיצרת",
-    "context": "The line under Share links on the phone's account page."
-  },
-  {
-    "handler": "phone.theAccount.signInAndDevices",
-    "text": "כניסה ומכשירים",
-    "context": "The heading of the group on the phone's account page holding security and devices."
   },
   {
     "handler": "phone.theAccount.theDevices.nameThisPhone",
@@ -12798,19 +12888,9 @@
     "context": "Text shown in the profile in the account of the phone app."
   },
   {
-    "handler": "phone.theAccount.theProfile.changePicture",
-    "text": "החלף תמונה",
-    "context": "A button under the profile picture on the phone's Edit profile page, opening the picture editor."
-  },
-  {
     "handler": "phone.theAccount.theProfile.thatProfileCouldNotBeRead",
     "text": "לא ניתן לטעון את הפרופיל הזה.",
     "context": "Text shown in the profile in the account of the phone app."
-  },
-  {
-    "handler": "phone.theAccount.theProfile.whileWatching",
-    "text": "במהלך צפייה",
-    "context": "The heading of the group of playback settings on the phone's Edit profile page."
   },
   {
     "handler": "phone.theAccount.theSecurity.addedCreatedAt",
@@ -12876,16 +12956,6 @@
     "handler": "phone.theAccount.theShares.youHaveNotSharedAnythingYet",
     "text": "עוד לא שיתפת כלום.",
     "context": "Text shown in the shares in the account of the phone app."
-  },
-  {
-    "handler": "phone.theAccount.watchingAndSharing",
-    "text": "צפייה ושיתוף",
-    "context": "The heading of the group on the phone's account page holding history, hidden titles and share links."
-  },
-  {
-    "handler": "phone.theAccount.watchingSince",
-    "text": "Watching since {when}",
-    "context": "Under a person's name on their profile on the phone. {when} is the month and year their profile was made, such as October 2026."
   },
   {
     "handler": "phone.theBadges.shortenedForAPhone.atmos",
@@ -14988,9 +15058,94 @@
     "context": "Shown in the vpn in the requests service (from `readGluetun`). {status} is filled in by the app."
   },
   {
+    "handler": "screens.accountArea.allTime",
+    "text": "All time",
+    "context": "A choice of how far back somebody’s profile page sums up their watching: everything they ever watched."
+  },
+  {
     "handler": "screens.accountArea.aPIKeys",
     "text": "מפתחות API",
     "context": "The title of a panel card in the account area."
+  },
+  {
+    "handler": "screens.accountArea.askedForBeforeAnybodyCanWatchAsYou",
+    "text": "Asked for before anybody can watch as you.",
+    "context": "Describes the profile PIN row on somebody’s profile page."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.cannotDecodeVideoItself",
+    "text": "This browser can’t decode video itself.",
+    "context": "Why direct playing more video codecs cannot work in this browser: it has no WebCodecs video decoder."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.cannotStreamIntoItsOwnPlayer",
+    "text": "This browser can’t stream video into its own player.",
+    "context": "Why direct playing more video codecs cannot work in this browser: it has no Media Source Extensions."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.checkingThisBrowser",
+    "text": "Checking this browser",
+    "context": "Under the \"Direct play more video codecs\" setting, beside a pulsing grey dot, while Valence asks the browser whether it can work there."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.decodesNoVideoFormats",
+    "text": "It can’t decode any video formats itself.",
+    "context": "Why direct playing more video codecs cannot work in this browser: it has everything else, but none of the video formats it was asked about decodes."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.needsASecureAddress",
+    "text": "Needs a secure address, one that starts with https.",
+    "context": "Why direct playing more video codecs cannot work in this browser: the page was not opened over https."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.needsWebGpu",
+    "text": "Needs WebGPU, which this browser doesn’t have or has turned off.",
+    "context": "Why direct playing more video codecs cannot work in this browser: it offers no WebGPU graphics card."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.notSupportedHere",
+    "text": "Not supported in this browser.",
+    "context": "Under the \"Direct play more video codecs\" setting, beside a grey dot, followed by why, such as \"It needs WebGPU, which is turned off or missing.\""
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.partlySupportedHere",
+    "text": "Partly supported in this browser.",
+    "context": "Under the \"Direct play more video codecs\" setting, beside an amber dot, followed by why it cannot do more, such as \"It needs WebGPU, which is turned off or missing.\" The browser can still play more files by repackaging them, but cannot decode video itself."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.supportedHere",
+    "text": "Supported in this browser",
+    "context": "Under the \"Direct play more video codecs\" setting, beside a green dot: it works in this browser."
+  },
+  {
+    "handler": "screens.accountArea.count.audiobooksHeard.one",
+    "text": "{count} audiobook finished",
+    "context": "How many audiobooks somebody listened to the end of, in the line under Books on their profile page’s figures."
+  },
+  {
+    "handler": "screens.accountArea.count.audiobooksHeard.other",
+    "text": "{count} audiobooks finished",
+    "context": "How many audiobooks somebody listened to the end of, in the line under Books on their profile page’s figures."
+  },
+  {
+    "handler": "screens.accountArea.count.booksOnTheGo.one",
+    "text": "{count} on the go",
+    "context": "How many books somebody has started and not finished, in the line under Books on their profile page’s figures."
+  },
+  {
+    "handler": "screens.accountArea.count.booksOnTheGo.other",
+    "text": "{count} on the go",
+    "context": "How many books somebody has started and not finished, in the line under Books on their profile page’s figures."
+  },
+  {
+    "handler": "screens.accountArea.count.booksRead.one",
+    "text": "{count} book read",
+    "context": "How many books somebody finished, in the line under Books on their profile page’s figures."
+  },
+  {
+    "handler": "screens.accountArea.count.booksRead.other",
+    "text": "{count} books read",
+    "context": "How many books somebody finished, in the line under Books on their profile page’s figures."
   },
   {
     "handler": "screens.accountArea.deviceList.countOtherDevicesWillBeSigned.one",
@@ -15038,6 +15193,11 @@
     "context": "The label of a data table in the device list in the account area."
   },
   {
+    "handler": "screens.accountArea.forThisProfile",
+    "text": "For this profile",
+    "context": "The heading over the settings on the Appearance page that follow the profile onto every device it watches on, such as its language."
+  },
+  {
     "handler": "screens.accountArea.hiddenPanel.bringTheNameLibraryBack",
     "text": "הצג שוב את הספרייה {name}",
     "context": "Shown in the hidden panel in the account area. {name} is filled in by the app."
@@ -15083,6 +15243,26 @@
     "context": "Shown in the hidden panel in the account area."
   },
   {
+    "handler": "screens.accountArea.homePanel.booksInProgressAndNextInSeries",
+    "text": "Books you’re partway through, and the next in each series",
+    "context": "The short line under the Audiobooks switch in the Home page settings: the home page rows it shows or hides."
+  },
+  {
+    "handler": "screens.accountArea.homePanel.mixesRecentlyPlayedNewMusicAndRadio",
+    "text": "Mixes, recently played, new music and radio",
+    "context": "The short line under the Music switch in the Home page settings: the home page rows it shows or hides."
+  },
+  {
+    "handler": "screens.accountArea.nothingInThisTime",
+    "text": "Nothing watched, played or read in this time. It all adds up here.",
+    "context": "Shown on somebody’s profile page, in place of their figures, when they watched, played and read nothing in the range chosen."
+  },
+  {
+    "handler": "screens.accountArea.onlyAnAdministratorCanChangeYourUsername",
+    "text": "Only an administrator can change your username or email.",
+    "context": "Shown by the information button on the card on somebody’s profile page that lists their username and email, which they can read but not change."
+  },
+  {
     "handler": "screens.accountArea.pluginHomeRowsPanel.homeRowsFromPlugins",
     "text": "שורות בדף הבית מתוספים",
     "context": "The title of the account area's list of rows plugins offer for the home page (from `PluginHomeRowsPanel`)."
@@ -15103,14 +15283,14 @@
     "context": "The detail in the plugin theme row in the account area."
   },
   {
-    "handler": "screens.accountArea.profileSettings.afterThisManyEpisodesPlayBy",
-    "text": "אחרי מספר הפרקים הזה של הפעלה אוטומטית ברצף, Valence שואל אם אתה עדיין צופה.",
-    "context": "The description of a setting row in the profile settings in the account area."
+    "handler": "screens.accountArea.profileColour",
+    "text": "Profile colour",
+    "context": "A choice for the accent colour on the Appearance page: the colour of the profile watching, set on its Profile page."
   },
   {
-    "handler": "screens.accountArea.profileSettings.aPhotoOrGIFAnIllustratedAvatar",
-    "text": "תמונה או GIF, אווטאר מאויר, או האות הראשונה של השם שלך.",
-    "context": "Shown in the profile settings in the account area."
+    "handler": "screens.accountArea.profilePin",
+    "text": "Profile PIN",
+    "context": "The title of a setting row on somebody’s profile page for the PIN that guards their profile."
   },
   {
     "handler": "screens.accountArea.profileSettings.appIcon",
@@ -15123,19 +15303,19 @@
     "context": "The title of the setting for how many pieces of a film this device fetches at once."
   },
   {
+    "handler": "screens.accountArea.profileSettings.convertedVideoComesInPieces",
+    "text": "When the server converts a video, it sends it in short pieces, with a list saying where each one is. HLS and DASH are two ways of writing that list, and either plays the same picture. HLS works almost everywhere; try DASH if a video stutters or won’t start. Kept on this device.",
+    "context": "The information behind the \"Streaming format\" setting on the Playback page, for somebody who does not know what it does. HLS and DASH are technical names; usually left untranslated."
+  },
+  {
     "handler": "screens.accountArea.profileSettings.dash",
     "text": "DASH",
     "context": "A choice of streaming format: MPEG-DASH. A technical name, usually left untranslated."
   },
   {
-    "handler": "screens.accountArea.profileSettings.dashIsReadFromTheSame",
-    "text": "איך הדפדפן הזה מקבל סרט שהשרת ממיר. DASH מתאר את אותם קטעים כמו HLS, כך שאחד מהם מנגן את אותה תמונה. נסה DASH אם סרט מתקתק או לא מתחיל. נשמר במכשיר הזה.",
-    "context": "The description of the streaming-format setting."
-  },
-  {
-    "handler": "screens.accountArea.profileSettings.decodesWhatThisBrowserCannotPlay",
-    "text": "מנגן סרטים שהדפדפן הזה לא יכול לנגן בעצמו, באמצעות WebGPU, כך שהשרת לא צריך להמיר אותם. נשמר בדפדפן הזה, לכתובת הזו.",
-    "context": "Description under the 'Play more films in this browser' setting."
+    "handler": "screens.accountArea.profileSettings.decodesVideoWithWebGpu",
+    "text": "Decodes video this browser can’t play by itself, using WebGPU, so the server doesn’t have to convert it. This uses more of this device’s processor, graphics and battery. Kept in this browser, for this address.",
+    "context": "The information behind the \"Direct play more video codecs\" setting on the Playback page."
   },
   {
     "handler": "screens.accountArea.profileSettings.desktopNotifications",
@@ -15143,14 +15323,14 @@
     "context": "The title of a setting row in the profile settings, shown only in the desktop app, turning the computer's own notification pop-ups on or off. Off until turned on."
   },
   {
+    "handler": "screens.accountArea.profileSettings.directPlayMoreVideoCodecs",
+    "text": "Direct play more video codecs",
+    "context": "A setting on the Playback page, on this device: Valence decodes video formats this browser can’t play by itself, so the server doesn’t have to convert them."
+  },
+  {
     "handler": "screens.accountArea.profileSettings.displayName",
     "text": "שם תצוגה",
     "context": "The label of a text field in the profile settings in the account area."
-  },
-  {
-    "handler": "screens.accountArea.profileSettings.fetchesSeveralPiecesOfAFilm",
-    "text": "מביא כמה חלקים של סרט בבת אחת, כך שחיבור שמתנדנד יטען פחות. 1 מביא חלק אחד בכל פעם. נשמר במכשיר הזה.",
-    "context": "The description of the connections-per-stream setting in somebody's profile settings."
   },
   {
     "handler": "screens.accountArea.profileSettings.followingTheMachineUsesWhateverYour",
@@ -15168,19 +15348,9 @@
     "context": "The description under the Skip intros automatically profile setting."
   },
   {
-    "handler": "screens.accountArea.profileSettings.keptOnThisDeviceRatherThan",
-    "text": "נשמר במכשיר הזה, לא בחשבון שלך, ונכנס לתוקף מיד.",
-    "context": "The description of a setting row in the profile settings in the account area."
-  },
-  {
-    "handler": "screens.accountArea.profileSettings.languageFollowsThisProfile",
-    "text": "בשימוש בכל מכשיר שבו הפרופיל הזה צופה. Valence יתחיל מחדש בשפה החדשה כשתשמור.",
-    "context": "Under the Language setting in a profile's settings, which picks the language the profile sees Valence in on every device."
-  },
-  {
-    "handler": "screens.accountArea.profileSettings.playMoreFilmsInThisBrowser",
-    "text": "נגן סרטים נוספים בדפדפן הזה",
-    "context": "Title of a setting on this device: decode films the browser can't play by itself in the page, using WebGPU, instead of having the server convert them."
+    "handler": "screens.accountArea.profileSettings.languageFollowsThisProfileAtOnce",
+    "text": "Used on every device this profile watches on. Valence starts again in the new language as soon as you choose it.",
+    "context": "Under the Language setting in a profile's settings, which picks the language the profile sees Valence in on every device. The choice is kept at once and the app reloads in the new language."
   },
   {
     "handler": "screens.accountArea.profileSettings.preferTheBestCopy",
@@ -15228,11 +15398,6 @@
     "context": "The title of the setting choosing whether this browser streams conversions as HLS or MPEG-DASH."
   },
   {
-    "handler": "screens.accountArea.profileSettings.theBackgroundBehindYourInitialAnd",
-    "text": "הרקע שמאחורי האות הראשונה שלך והגוון באווטאר המאויר שלך.",
-    "context": "The description of a setting row in the profile settings in the account area."
-  },
-  {
     "handler": "screens.accountArea.profileSettings.theIconOnTheTaskbar",
     "text": "הסמל בשורת המשימות של המחשב הזה. המערכת עוקבת אחרי מצב בהיר או כהה של Windows.",
     "context": "Under the App icon setting in the desktop app on Windows."
@@ -15243,9 +15408,9 @@
     "context": "The description of a setting row in the profile settings in the account area."
   },
   {
-    "handler": "screens.accountArea.profileSettings.whatEverybodySharingThisServerSees",
-    "text": "מוצג לכולם בשרת הזה בבוחר הפרופילים.",
-    "context": "The description of a setting row in the profile settings in the account area."
+    "handler": "screens.accountArea.profileSettings.videoStreamsInShortPieces",
+    "text": "Video streams in short pieces, a few seconds each. More connections fetch several pieces at the same time and keep further ahead, so playback is less likely to pause when your internet slows down. Fewer suit a slow connection shared with other devices, or a server that is slow to answer. 3 suits most people. Kept on this device.",
+    "context": "The information behind the \"Connections per stream\" setting on the Playback page, for somebody who does not know what it does."
   },
   {
     "handler": "screens.accountArea.profileSettings.whereALinkedServerHasABetter",
@@ -15253,9 +15418,9 @@
     "context": "Explains the profile setting to prefer the best copy of a title across linked servers."
   },
   {
-    "handler": "screens.accountArea.profileSettings.yourNewFaceIsSavedWhen",
-    "text": "תמונת הפרופיל החדשה שלך תישמר כשתבחר שמור.",
-    "context": "Shown in the profile settings in the account area."
+    "handler": "screens.accountArea.reducedMakesSeeThroughPanelsSolid",
+    "text": "Reduced makes see-through surfaces solid, which is easier to read. System follows this device’s own setting.",
+    "context": "The information about the Transparency setting on the Appearance page."
   },
   {
     "handler": "screens.accountArea.sharePanel.anybodyHoldingOneOfTheseCan",
@@ -15281,6 +15446,71 @@
     "handler": "screens.accountArea.sharePanel.yourLinks",
     "text": "קישורי השיתוף שלך",
     "context": "Shown in the share panel in the account area."
+  },
+  {
+    "handler": "screens.accountArea.short.accentColour",
+    "text": "The colour of buttons, switches and marks",
+    "context": "The short line under \"Accent colour\" on the Appearance page; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.bestVersion",
+    "text": "Play a linked server’s better copy when there is one",
+    "context": "The short line under \"Prefer the best version\" in account settings; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.browserPlayer",
+    "text": "Play films here that the server would otherwise convert",
+    "context": "The short line under \"Direct play more video codecs\" in account settings, above whether it is supported here; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.connections",
+    "text": "How many pieces of a video load at once",
+    "context": "The short line under \"Connections per stream\" in account settings; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.language",
+    "text": "The language Valence speaks to this profile",
+    "context": "The short line under \"Language\" on the Appearance page; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.movement",
+    "text": "How much Valence animates",
+    "context": "The short line under \"Movement\" on the Appearance page; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.skipIntros",
+    "text": "Jump past intros without pressing Skip",
+    "context": "The short line under \"Skip intros automatically\" in account settings; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.stillWatching",
+    "text": "How many episodes play in a row before Valence checks you’re there",
+    "context": "The short line under \"Ask if you’re still watching\" in account settings; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.streamingFormat",
+    "text": "How converted video is sent to this device",
+    "context": "The short line under \"Streaming format\" in account settings; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.textSize",
+    "text": "How big text is everywhere in Valence",
+    "context": "The short line under \"Text size\" on the Appearance page."
+  },
+  {
+    "handler": "screens.accountArea.short.transparency",
+    "text": "How see-through panels and bars are",
+    "context": "The short line under \"Transparency\" on the Appearance page; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.transparency",
+    "text": "Transparency",
+    "context": "A setting on the Appearance page: whether Valence’s glass panels let what is behind them show through."
+  },
+  {
+    "handler": "screens.accountArea.yourProfileColourIsSetOnProfile",
+    "text": "Your profile colour is the one chosen on your Profile page.",
+    "context": "The information about the Accent colour setting on the Appearance page."
   },
   {
     "handler": "screens.accountDialog.admin",
@@ -16883,11 +17113,6 @@
     "context": "The label in the admin area (from `adminSections`)."
   },
   {
-    "handler": "screens.adminArea.adminSections.statistics",
-    "text": "סטטיסטיקות",
-    "context": "An item in the admin sidebar, under Activity: what was watched and how."
-  },
-  {
     "handler": "screens.adminArea.adminSections.updates",
     "text": "עדכונים",
     "context": "An item in the admin sidebar, under System: whether a newer release of Valence is out."
@@ -18313,11 +18538,6 @@
     "context": "Explains the warning. {tool} names the dump program. On the admin area’s backups page."
   },
   {
-    "handler": "screens.adminArea.brandCard.accent",
-    "text": "צבע הדגשה",
-    "context": "The field for the server's own accent colour (from `BrandCard`)."
-  },
-  {
     "handler": "screens.adminArea.brandCard.accentDetail",
     "text": "הכפתורים בצבע, ההדגשות והכפתור באימיילים נצבעים בו.",
     "context": "Under the accent field (from `BrandCard`)."
@@ -18571,21 +18791,6 @@
     "handler": "screens.adminArea.bulkField.whatToDoWithTheWords",
     "text": "מה לעשות עם המילים",
     "context": "The hidden label of the choice, beside a list such as the genres in the dialog editing many titles at once, between adding the words, taking them away and putting them in place of the rest."
-  },
-  {
-    "handler": "screens.adminArea.busyHoursGrid.count.plays.one",
-    "text": "השמעה אחת",
-    "context": "How many plays were started in an hour."
-  },
-  {
-    "handler": "screens.adminArea.busyHoursGrid.count.plays.two",
-    "text": "שתי השמעות",
-    "context": "How many plays were started in an hour."
-  },
-  {
-    "handler": "screens.adminArea.busyHoursGrid.count.plays.other",
-    "text": "{count} השמעות",
-    "context": "How many plays were started in an hour."
   },
   {
     "handler": "screens.adminArea.busyHoursGrid.dayAtHour",
@@ -28298,11 +28503,6 @@
     "context": "The label of a switch in the settings panel in the admin area."
   },
   {
-    "handler": "screens.adminArea.settingsPanel.signingIn",
-    "text": "כניסה",
-    "context": "The title of a setting row in the settings panel in the admin area."
-  },
-  {
     "handler": "screens.adminArea.settingsPanel.signInScreenSaved",
     "text": "מסך הכניסה נשמר.",
     "context": "Shown in the settings panel in the admin area."
@@ -28906,11 +29106,6 @@
     "handler": "screens.adminArea.statisticsPanel.theStatisticsCouldNotBeRead",
     "text": "לא ניתן לטעון את הסטטיסטיקות.",
     "context": "Shown when the admin area’s statistics failed to load."
-  },
-  {
-    "handler": "screens.adminArea.statisticsPanel.timeWatched",
-    "text": "זמן צפייה",
-    "context": "A statistic: how long was watched in all."
   },
   {
     "handler": "screens.adminArea.statisticsPanel.titlesAdded",
@@ -35447,11 +35642,6 @@
     "handler": "screens.keepTheLayout.keepTheDesktopLayoutAnswer",
     "text": "שמור על פריסת שולחן העבודה",
     "context": "The button in that popup that keeps the desktop layout on this TV, where the remote starts."
-  },
-  {
-    "handler": "screens.keptListeningList.musicAndAudiobooks",
-    "text": "מוזיקה וספרי שמע",
-    "context": "The heading over the albums, playlists, liked songs and audiobooks kept on this device, in the downloads of the desktop app."
   },
   {
     "handler": "screens.keptPlayerPage.thatIsNotOnThisDevice",
@@ -46220,9 +46410,39 @@
     "context": "The label of a button in the account of the television app."
   },
   {
+    "handler": "tv.account.asksAfterEpisodes.one",
+    "text": "Asks after {count} episode",
+    "context": "Part of the short summary on the TV's While watching button: how many episodes autoplay in a row before Valence asks whether anyone is still watching. {count} is that number."
+  },
+  {
+    "handler": "tv.account.asksAfterEpisodes.other",
+    "text": "Asks after {count} episodes",
+    "context": "Part of the short summary on the TV's While watching button: how many episodes autoplay in a row before Valence asks whether anyone is still watching. {count} is that number."
+  },
+  {
+    "handler": "tv.account.librariesShownOfTotal.one",
+    "text": "{done} of {count} library",
+    "context": "The short summary on the TV's Home page button when some libraries are kept off the home page. {done} is how many show, {count} how many there are."
+  },
+  {
+    "handler": "tv.account.librariesShownOfTotal.other",
+    "text": "{done} of {count} libraries",
+    "context": "The short summary on the TV's Home page button when some libraries are kept off the home page. {done} is how many show, {count} how many there are."
+  },
+  {
     "handler": "tv.account.madeForComputersSomeTvs",
     "text": "הוא מיועד למחשבים, ולכן חלק מהטלוויזיות מציגות מסך ריק. תתבקש לשמור אותו, ואם לא תעשה זאת תוך 10 שניות, Valence תחזור לתצוגת הטלוויזיה.",
     "context": "The message of the popup on a TV asking whether to use the desktop layout, saying what can go wrong and that it undoes itself."
+  },
+  {
+    "handler": "tv.account.neverAsksIfStillWatching",
+    "text": "Never asks if you’re still watching",
+    "context": "Part of the short summary on the TV's While watching button, shown when Valence never asks whether anyone is still watching."
+  },
+  {
+    "handler": "tv.account.skipsIntros",
+    "text": "Skips intros",
+    "context": "Part of the short summary on the TV's While watching button, shown when the profile skips intros automatically."
   },
   {
     "handler": "tv.account.stayOnTheTvLayout",
@@ -46720,11 +46940,6 @@
     "context": "The name in the stream stats in the player of the television app."
   },
   {
-    "handler": "tv.player.streamStats.playback",
-    "text": "ניגון",
-    "context": "The name in the stream stats in the player of the television app."
-  },
-  {
     "handler": "tv.player.streamStats.qualityAsked",
     "text": "איכות שנבקשה",
     "context": "Shown in the stream stats in the player of the television app."
@@ -46798,11 +47013,6 @@
     "handler": "tv.scrubber.positionOfDuration",
     "text": "{position} מתוך {duration}",
     "context": "The label of a focusable in the scrubber of the television app. {position} is filled in by the app; {duration} is filled in by the app."
-  },
-  {
-    "handler": "tv.search.filmsAndShows",
-    "text": "סרטים וסדרות",
-    "context": "Shown in the search of the television app."
   },
   {
     "handler": "tv.search.filmsShowsAndMusic",

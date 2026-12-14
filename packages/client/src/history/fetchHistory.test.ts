@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fetchHistory, forgetViewing, forgetHistory } from './fetchHistory';
+import { fetchHistory, fetchHistorySummary, forgetViewing, forgetHistory } from './fetchHistory';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 
 type FetchLike = (
@@ -36,6 +36,37 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+});
+
+describe('reading a history summed up', () => {
+  it('answers with the summary the server sent', async () => {
+    const summary = {
+      watching: {
+        secondsWatched: 7_200,
+        filmsFinished: 1,
+        episodesFinished: 0,
+        showsWatched: 0,
+      },
+      music: { secondsListened: 600, plays: 3 },
+      books: {
+        booksFinished: 1,
+        booksStarted: 0,
+        audiobooksFinished: 0,
+        secondsListened: 0,
+      },
+    };
+
+    fetchMock.mockResolvedValue(ok(summary));
+
+    await expect(fetchHistorySummary('week')).resolves.toEqual(summary);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/history/summary?range=week');
+  });
+
+  it('says so when the answer is not the shape it was promised', async () => {
+    fetchMock.mockResolvedValue(ok({ nonsense: true }));
+
+    await expect(fetchHistorySummary('all')).rejects.toThrow();
+  });
 });
 
 describe('reading a history', () => {

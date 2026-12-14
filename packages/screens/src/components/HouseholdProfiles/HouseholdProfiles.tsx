@@ -25,7 +25,7 @@ import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { AccountFaceCard } from './components/AccountFaceCard/AccountFaceCard';
 import { ProfileLimitsDialog } from './components/ProfileLimitsDialog/ProfileLimitsDialog';
 import { NameDialog } from '@ValenceScreens/components/NameDialog/NameDialog';
-import { ProfilePinDialog } from './components/ProfilePinDialog/ProfilePinDialog';
+import { ProfilePinDialog } from '@ValenceScreens/components/ProfilePinDialog/ProfilePinDialog';
 import { ProfileRoster } from '@ValenceScreens/components/ProfileRoster/ProfileRoster';
 import type { HouseholdProfilesProps } from './HouseholdProfiles.types';
 import { say } from '@ValenceI18n/say';

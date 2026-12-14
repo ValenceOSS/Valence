@@ -59,6 +59,15 @@ describe('ChoicePanel', () => {
     expect(drawn.getByRole('button', { name: '1.5×' })).toHaveProp('hasTVPreferredFocus', false);
   });
 
+  it('starts the remote on the choice it is told to, such as the one a list was left from', async () => {
+    const drawn = await render(
+      <ChoicePanel title="Speed" choices={SPEEDS} onChoose={jest.fn()} startsOn="1" />,
+    );
+
+    expect(drawn.getByRole('button', { name: '1×' })).toHaveProp('hasTVPreferredFocus', true);
+    expect(drawn.getByRole('button', { name: '1.5×' })).toHaveProp('hasTVPreferredFocus', false);
+  });
+
   it('says which are ticked', async () => {
     const drawn = await render(
       <ChoicePanel title="Speed" choices={SPEEDS} onChoose={jest.fn()} isMultiple />,

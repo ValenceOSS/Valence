@@ -1,29 +1,48 @@
+import { useState } from 'react';
 import { Alert } from 'react-native';
+import { useQuery } from '@tanstack/react-query';
+import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { leavingOff } from '@ValenceClient/home/leavingOff';
+import { useHomePageChoices } from '@ValenceClient/home/useHomePageChoices';
 import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
+import { useProfileChange } from '@ValenceClient/profiles/useProfileChange';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { ChoicePanel } from '@ValenceTv/components/ChoicePanel/ChoicePanel';
 import { useMenuToClose } from '@ValenceTv/navigation/useMenuToClose';
-import { useHomePageChoices } from '@ValenceClient/home/useHomePageChoices';
 import type { HomePagePanelProps } from './HomePagePanel.types';
 import { say } from '@ValenceI18n/say';
 
+type List = 'libraries' | 'genres';
+
+const SEASONAL_ROWS = 'seasonalRows';
+
+const READ_AGAIN = 'readAgain';
+
 /**
- * The libraries ticked where they show on the home page, or the genres ticked where they are kept
- * off it, in the panel down the right, each pressed turning it over and the panel staying open
- * until Menu closes it.
+ * What the home page of the profile watching shows, in the panel down the right — its libraries and
+ * the genres it leaves off, each opening a list to tick, and its seasonal rows — each saved at once,
+ * with Menu going back a step and then closing.
  *
- * @param list - Which list to show.
  * @param onClose - Told to put the panel away.
  */
-const HomePagePanel = ({ list, onClose }: HomePagePanelProps) => {
-  const { preferences, libraries, genres, change } = useHomePageChoices();
+const HomePagePanel = ({ onClose }: HomePagePanelProps) => {
+  const { preferences, isUnreadable, readAgain, libraries, genres, change } = useHomePageChoices();
+  const hasSeasonalRows = useServerHas('library.seasonalFilms') === true;
+  const watching = useQuery(profileQueries.watching());
+  const changeProfile = useProfileChange();
   const originOf = useOriginOf();
+  const [open, setOpen] = useState<List | null>(null);
+  const [cameFrom, setCameFrom] = useState<List | null>(null);
+  const profile = watching.data ?? null;
 
-  useMenuToClose(onClose);
-
-  if (preferences === null) {
-    return null;
-  }
+  useMenuToClose(
+    open === null
+      ? onClose
+      : () => {
+          setCameFrom(open);
+          setOpen(null);
+        },
+  );
 
   const sayWhetherKept = (isKept: boolean) => {
     if (!isKept) {
@@ -31,11 +50,12 @@ const HomePagePanel = ({ list, onClose }: HomePagePanelProps) => {
     }
   };
 
-  if (list === 'libraries') {
+  if (open === 'libraries' && preferences !== null) {
     const isAnyLinked = libraries.some((library) => library.linkedServerId !== null);
 
     return (
       <ChoicePanel
+        key="libraries"
         title={say('common.libraries')}
         onClose={onClose}
         isMultiple
@@ -54,18 +74,101 @@ const HomePagePanel = ({ list, onClose }: HomePagePanelProps) => {
     );
   }
 
+  if (open === 'genres' && preferences !== null) {
+    return (
+      <ChoicePanel
+        key="genres"
+        title={say('common.genresToLeaveOff')}
+        onClose={onClose}
+        isMultiple
+        choices={genres.map((genre) => ({
+          id: genre,
+          label: genre,
+          isCurrent: preferences.leftOutGenres.includes(genre),
+        }))}
+        onChoose={(genre) => {
+          void change(leavingOff('genre', genre)).then(sayWhetherKept);
+        }}
+      />
+    );
+  }
+
+  const shown =
+    preferences === null
+      ? 0
+      : libraries.filter((library) => !preferences.leftOutLibraryIds.includes(library.id)).length;
+
   return (
     <ChoicePanel
-      title={say('common.genresToLeaveOff')}
+      key="homePage"
+      title={say('common.homePage')}
       onClose={onClose}
-      isMultiple
-      choices={genres.map((genre) => ({
-        id: genre,
-        label: genre,
-        isCurrent: preferences.leftOutGenres.includes(genre),
-      }))}
-      onChoose={(genre) => {
-        void change(leavingOff('genre', genre)).then(sayWhetherKept);
+      {...(cameFrom === null ? {} : { startsOn: cameFrom })}
+      choices={[
+        ...(isUnreadable
+          ? [
+              {
+                id: READ_AGAIN,
+                label: say('common.thatCouldNotBeRead'),
+                detail: say('common.tryAgain'),
+                isCurrent: false,
+              },
+            ]
+          : []),
+        ...(preferences === null || libraries.length === 0
+          ? []
+          : [
+              {
+                id: 'libraries',
+                label: say('common.libraries'),
+                detail:
+                  shown === libraries.length
+                    ? say('common.all')
+                    : say('common.doneOfTotal', {
+                        done: shown.toString(),
+                        total: libraries.length.toString(),
+                      }),
+                isCurrent: false,
+              },
+            ]),
+        ...(preferences === null || genres.length === 0
+          ? []
+          : [
+              {
+                id: 'genres',
+                label: say('common.genresToLeaveOff'),
+                detail:
+                  preferences.leftOutGenres.length === 0
+                    ? say('common.none')
+                    : preferences.leftOutGenres.length.toString(),
+                isSet: preferences.leftOutGenres.length > 0,
+                isCurrent: false,
+              },
+            ]),
+        ...(!hasSeasonalRows || profile === null
+          ? []
+          : [
+              {
+                id: SEASONAL_ROWS,
+                label: say('screens.accountArea.profileSettings.seasonalRows'),
+                detail: profile.showsSeasonalRows ? say('common.on') : say('common.off'),
+                isSet: profile.showsSeasonalRows,
+                isCurrent: false,
+              },
+            ]),
+      ]}
+      onChoose={(id) => {
+        if (id === READ_AGAIN) {
+          readAgain();
+        } else if (id === SEASONAL_ROWS) {
+          if (profile !== null) {
+            void changeProfile({ showsSeasonalRows: !profile.showsSeasonalRows }).then(
+              sayWhetherKept,
+            );
+          }
+        } else {
+          setOpen(id === 'libraries' ? 'libraries' : 'genres');
+        }
       }}
     />
   );

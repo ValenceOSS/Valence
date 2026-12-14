@@ -16,6 +16,17 @@ describe('PanelCard', () => {
     expect(within(card ?? document.body).getByText('Films')).toBeInTheDocument();
   });
 
+  it('draws no heading where the page above already names the block', () => {
+    render(
+      <PanelCard>
+        <p>Films</p>
+      </PanelCard>,
+    );
+
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(screen.getByText('Films').closest('section')).not.toHaveAttribute('aria-labelledby');
+  });
+
   it('says beside its name when what it shows is being checked against the server', () => {
     render(
       <PanelCard title="Media" freshness={{ isChecking: true, couldNotCheck: false }}>

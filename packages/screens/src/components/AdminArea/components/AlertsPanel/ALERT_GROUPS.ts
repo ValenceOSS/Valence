@@ -61,7 +61,7 @@ const ALERT_GROUPS: readonly AlertGroup[] = [
     ],
   },
   {
-    title: say('tv.player.streamStats.playback'),
+    title: say('common.playback'),
     alerts: [
       {
         id: 'playback-problems',

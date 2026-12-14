@@ -4,7 +4,7 @@ import { chosenPluginTheme } from '@ValenceClient/plugins/pluginThemeChoice';
 import { chosenMotion } from '@ValenceClient/shell/motion';
 import { chosenTheme } from '@ValenceClient/shell/theme';
 import { readPlaybackPreferences } from '@ValenceScreens/playback/playbackPreferences';
-import type { DeviceChoices } from '@ValenceScreens/components/ProfileSettings/ProfileSettings.types';
+import type { DeviceChoices } from '@ValenceScreens/profiles/DeviceChoices';
 
 /**
  * Reads what this device has chosen for itself — its theme, movement, plugin theme, how it plays
@@ -19,7 +19,7 @@ const readDeviceChoices = (): DeviceChoices => {
     theme: chosenTheme(),
     motion: chosenMotion(),
     pluginTheme: chosenPluginTheme(),
-    playsInTheBrowser: playback.playsInTheBrowser,
+    directPlaysMore: playback.directPlaysMore,
     connections: playback.connections,
     streamingFormat: playback.streamingFormat,
     showsDesktopNotices: areDeviceNoticesOn(),

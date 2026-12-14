@@ -3,6 +3,7 @@ import { needsIdrKeyframes } from '@ValenceClient/playback/needsIdrKeyframes';
 import type { EngineSupport } from '@ValenceClient/playback/EngineSupport';
 import { checkToneMapping } from '@ValenceScreens/playback/engine/checkToneMapping';
 import { loadBrowserDecoders } from '@ValenceScreens/playback/engine/loadBrowserDecoders';
+import { hasAGpuAdapter } from '@ValenceScreens/playback/hasAGpuAdapter';
 
 const asked: { answer: Promise<EngineSupport> | null } = { answer: null };
 
@@ -31,7 +32,7 @@ const canRunWebAssembly = (): boolean => {
 const readEngineSupport = (): Promise<EngineSupport> => {
   asked.answer ??= detectEngineSupport({
     isSecureContext: window.isSecureContext,
-    hasGpu: async () => 'gpu' in navigator && (await navigator.gpu.requestAdapter()) !== null,
+    hasGpu: hasAGpuAdapter,
     canDecodeVideo:
       typeof VideoDecoder === 'undefined'
         ? null

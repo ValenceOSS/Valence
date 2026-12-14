@@ -352,6 +352,24 @@ const watchHistory = mysqlTable(
   ],
 );
 
+const watchTally = mysqlTable(
+  'watch_tally',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    mediaItemId: identifier('mediaItemId')
+      .notNull()
+      .references(() => mediaItem.id, { onDelete: 'cascade' }),
+    secondsWatched: float('secondsWatched').notNull().default(0),
+    timesFinished: int('timesFinished').notNull().default(0),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.mediaItemId] }),
+    index('watch_tally_item_idx').on(table.mediaItemId),
+  ],
+);
+
 const watchProgress = mysqlTable(
   'watch_progress',
   {
@@ -1680,6 +1698,7 @@ const homePreference = mysqlTable('home_preference', {
     .references(() => viewerProfile.id, { onDelete: 'cascade' }),
   leftOutLibraryIds: jsonColumn('leftOutLibraryIds').$type<string[]>(),
   leftOutGenres: jsonColumn('leftOutGenres').$type<string[]>(),
+  leftOutSections: jsonColumn('leftOutSections').$type<string[]>(),
   updatedAt: momentNow('updatedAt').notNull(),
 });
 
@@ -2732,6 +2751,7 @@ export {
   pluginSecret,
   accountActivity,
   watchHistory,
+  watchTally,
   series,
   authSchema,
   valenceSchema,

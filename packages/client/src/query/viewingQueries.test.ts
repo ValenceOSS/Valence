@@ -7,13 +7,18 @@ const fetchFavourites = vi.hoisted(() => vi.fn());
 const fetchRatings = vi.hoisted(() => vi.fn());
 const fetchHouseholdRating = vi.hoisted(() => vi.fn());
 const fetchHistory = vi.hoisted(() => vi.fn());
+const fetchHistorySummary = vi.hoisted(() => vi.fn());
 const fetchUpNext = vi.hoisted(() => vi.fn());
 const fetchBecauseYouWatched = vi.hoisted(() => vi.fn());
 
 vi.mock('@ValenceClient/playback/watchProgress', () => ({ fetchWatchProgress }));
 vi.mock('@ValenceClient/library/fetchFavourites', () => ({ fetchFavourites }));
 vi.mock('@ValenceClient/library/fetchRatings', () => ({ fetchRatings, fetchHouseholdRating }));
-vi.mock('@ValenceClient/history/fetchHistory', () => ({ fetchHistory, A_PAGE: 2 }));
+vi.mock('@ValenceClient/history/fetchHistory', () => ({
+  fetchHistory,
+  fetchHistorySummary,
+  A_PAGE: 2,
+}));
 vi.mock('@ValenceClient/library/fetchUpNext', () => ({ fetchUpNext }));
 vi.mock('@ValenceClient/library/fetchBecauseYouWatched', () => ({ fetchBecauseYouWatched }));
 
@@ -91,6 +96,17 @@ describe('viewingQueries', () => {
     await expect(
       aCache().fetchQuery(viewingQueries.household({ mediaId: 'arrival' })),
     ).resolves.toEqual({ average: 4, count: 1 });
+  });
+
+  it('keeps the summary under the history, so forgetting something sums it up again', async () => {
+    const cache = aCache();
+
+    fetchHistorySummary.mockResolvedValue({ secondsWatched: 60 });
+    await cache.fetchQuery(viewingQueries.summary('all'));
+    await cache.invalidateQueries({ queryKey: viewingQueries.history().queryKey });
+
+    expect(fetchHistorySummary).toHaveBeenCalledWith('all');
+    expect(cache.getQueryState(viewingQueries.summary('all').queryKey)?.isInvalidated).toBe(true);
   });
 
   it('reads the history a page at a time, from where the last page ended', async () => {

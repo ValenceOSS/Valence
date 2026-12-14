@@ -17,7 +17,7 @@ describe('readDeviceChoices', () => {
       theme: 'system',
       motion: 'system',
       pluginTheme: null,
-      playsInTheBrowser: false,
+      directPlaysMore: true,
       connections: 3,
       streamingFormat: 'hls',
       showsDesktopNotices: false,
@@ -29,7 +29,7 @@ describe('readDeviceChoices', () => {
     chooseTheme('dark');
     chooseMotion('reduced');
     choosePluginTheme('midnight/deep-sea');
-    writePlaybackPreferences({ playsInTheBrowser: true, connections: 1, streamingFormat: 'dash' });
+    writePlaybackPreferences({ directPlaysMore: false, connections: 1, streamingFormat: 'dash' });
     chooseDeviceNotices(true);
     chooseAppIcon('dark');
 
@@ -37,7 +37,7 @@ describe('readDeviceChoices', () => {
       theme: 'dark',
       motion: 'reduced',
       pluginTheme: 'midnight/deep-sea',
-      playsInTheBrowser: true,
+      directPlaysMore: false,
       connections: 1,
       streamingFormat: 'dash',
       showsDesktopNotices: true,

@@ -2296,6 +2296,7 @@ const readTopSongs = async (viewer: Viewer, artist: string): Promise<ArtistTopSo
 
 const musicServices: MusicServices = {
   playedFrom: musicPlayedFrom,
+  plays: musicPlays,
   folders: createDatabasePlaylistFolders(db),
   library: musicLibrary,
   mixes: createMixes({

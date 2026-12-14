@@ -33,7 +33,7 @@ const GROUPS: readonly { title: SiteFooterString; links: readonly FooterLink[] }
       { site: 'landing', path: '/plugins', label: 'common.plugins' },
       { site: 'landing', path: '/ui', label: 'ui.siteFooter.uiLibrary' },
       { site: 'landing', path: '/brand', label: 'ui.siteNav.brand' },
-      { site: 'metrics', path: '/', label: 'screens.adminArea.adminSections.statistics' },
+      { site: 'metrics', path: '/', label: 'common.statistics' },
     ],
   },
   {

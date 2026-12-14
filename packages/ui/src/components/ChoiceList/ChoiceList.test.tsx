@@ -112,6 +112,24 @@ describe('ChoiceList', () => {
       expect(screen.queryByText('Converted')).toBeNull();
     });
 
+    it('leads a tile with its picture, kept out of what is read aloud', () => {
+      render(
+        <ChoiceList
+          label="Theme"
+          choices={[{ id: 'dark', title: 'Dark', picture: <span>A dark window</span> }]}
+          value="dark"
+          onChoose={vi.fn()}
+          look="tiles"
+        />,
+      );
+
+      expect(screen.getByText('A dark window').parentElement).toHaveAttribute(
+        'aria-hidden',
+        'true',
+      );
+      expect(screen.getByRole('radio', { name: 'Dark' })).toBeInTheDocument();
+    });
+
     it('says which tile was pressed', async () => {
       const onChoose = vi.fn();
 

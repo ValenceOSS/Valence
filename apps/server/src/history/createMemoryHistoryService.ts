@@ -2,6 +2,9 @@ import { randomUUID } from 'node:crypto';
 import { decideViewing } from './decideViewing';
 import { createSittingTally } from './createSittingTally';
 import type { HistoryService, Viewing } from './HistoryService';
+import { summariseViewings } from './summariseViewings';
+import { tallyViewings } from './tallyViewings';
+import type { ViewingTally } from './ViewingTally';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 
 type MemoryViewing = Viewing & { profileId: string; deviceLabel?: string | null };
@@ -12,6 +15,8 @@ type MemoryHistoryState = {
   titles?: Record<string, string>;
 
   seriesOf?: Record<string, string>;
+
+  tallies?: ViewingTally[];
 
   visibleTo?: (viewer: Viewer, mediaItemId: string) => boolean;
 };
@@ -128,6 +133,32 @@ const createMemoryHistoryService = (
           .map((one) => shown(one, true)),
       ),
 
+    summarise: (viewer, profileId, since) => {
+      const theirs = (one: { profileId: string; mediaItemId: string }) =>
+        one.profileId === profileId && (state.visibleTo?.(viewer, one.mediaItemId) ?? true);
+      const described = (mediaItemId: string) => ({
+        seriesId: state.seriesOf?.[mediaItemId] ?? null,
+      });
+
+      return Promise.resolve(
+        summariseViewings([
+          ...state.viewings
+            .filter(theirs)
+            .filter((one) => since === null || Date.parse(one.lastWatchedAt) >= since.getTime())
+            .map((one) => ({
+              secondsWatched: one.secondsWatched,
+              timesFinished: one.isFinished ? 1 : 0,
+              ...described(one.mediaItemId),
+            })),
+          ...(since === null ? (state.tallies ?? []) : []).filter(theirs).map((one) => ({
+            secondsWatched: one.secondsWatched,
+            timesFinished: one.timesFinished,
+            ...described(one.mediaItemId),
+          })),
+        ]),
+      );
+    },
+
     recent: (options = {}) =>
       Promise.resolve(
         [...state.viewings]
@@ -158,10 +189,18 @@ const createMemoryHistoryService = (
 
     prune: (before) => {
       const was = state.viewings.length;
+      const isOld = (one: MemoryViewing) => Date.parse(one.lastWatchedAt) < before.getTime();
 
-      state.viewings = state.viewings.filter(
-        (one) => Date.parse(one.lastWatchedAt) >= before.getTime(),
-      );
+      state.tallies = tallyViewings([
+        ...(state.tallies ?? []),
+        ...state.viewings.filter(isOld).map((one) => ({
+          profileId: one.profileId,
+          mediaItemId: one.mediaItemId,
+          secondsWatched: one.secondsWatched,
+          timesFinished: one.isFinished ? 1 : 0,
+        })),
+      ]);
+      state.viewings = state.viewings.filter((one) => !isOld(one));
 
       return Promise.resolve(was - state.viewings.length);
     },
@@ -169,11 +208,14 @@ const createMemoryHistoryService = (
     forgetTitle: (profileId, mediaItemId) => {
       const before = state.viewings.length;
       const series = state.seriesOf?.[mediaItemId];
-      const isOfIt = (one: MemoryViewing) =>
+      const isOfIt = (one: { mediaItemId: string }) =>
         one.mediaItemId === mediaItemId ||
         (series !== undefined && state.seriesOf?.[one.mediaItemId] === series);
 
       state.viewings = state.viewings.filter((one) => one.profileId !== profileId || !isOfIt(one));
+      state.tallies = (state.tallies ?? []).filter(
+        (one) => one.profileId !== profileId || !isOfIt(one),
+      );
 
       return Promise.resolve(before - state.viewings.length);
     },
@@ -182,6 +224,7 @@ const createMemoryHistoryService = (
       const before = state.viewings.length;
 
       state.viewings = state.viewings.filter((one) => one.profileId !== profileId);
+      state.tallies = (state.tallies ?? []).filter((one) => one.profileId !== profileId);
 
       return Promise.resolve(before - state.viewings.length);
     },

@@ -44,9 +44,7 @@ const KeptListeningList = () => {
   return (
     <section className="flex flex-col">
       <header className="px-5 pb-2 pt-5">
-        <h3 className="text-xs font-medium text-text-muted">
-          {say('screens.keptListeningList.musicAndAudiobooks')}
-        </h3>
+        <h3 className="text-xs font-medium text-text-muted">{say('common.musicAndAudiobooks')}</h3>
       </header>
 
       <SettingList>

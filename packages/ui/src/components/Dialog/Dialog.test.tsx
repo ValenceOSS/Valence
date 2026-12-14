@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent, { PointerEventsCheckLevel } from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { forgetPageCovers, isPageCovered } from '@ValenceUI/pageCover';
@@ -7,6 +7,14 @@ import { Dialog } from './Dialog';
 afterEach(() => {
   forgetPageCovers();
 });
+
+/**
+ * Ends an animation on an element the way React hears it here: jsdom has no `AnimationEvent`, so
+ * React listens for the end of one under its webkit name.
+ */
+const endAnimation = (element: Element) => {
+  fireEvent(element, new Event('webkitAnimationEnd', { bubbles: true }));
+};
 
 describe('Dialog', () => {
   it('stands over the page while it is open, and stands down on the way out', () => {
@@ -212,6 +220,48 @@ describe('Dialog', () => {
 
     expect(panel.className).toContain('data-[state=closed]:duration-[var(--duration-leaving)]');
     expect(panel.className).toContain('sm:data-[state=closed]:zoom-out-95');
+  });
+
+  it('is marked as arrived once its arrival has played, and not before', () => {
+    render(
+      <Dialog label="Arrival" isOpen onClose={vi.fn()}>
+        <p>Details</p>
+      </Dialog>,
+    );
+
+    const panel = screen.getByRole('dialog', { name: 'Arrival' });
+
+    expect(panel).not.toHaveAttribute('data-arrived');
+
+    endAnimation(screen.getByText('Details'));
+
+    expect(panel).not.toHaveAttribute('data-arrived');
+
+    endAnimation(panel);
+
+    expect(panel).toHaveAttribute('data-arrived');
+  });
+
+  it('arrives afresh each time it opens', () => {
+    const { rerender } = render(
+      <Dialog label="Arrival" isOpen onClose={vi.fn()}>
+        <p>Details</p>
+      </Dialog>,
+    );
+
+    endAnimation(screen.getByRole('dialog', { name: 'Arrival' }));
+    rerender(
+      <Dialog label="Arrival" isOpen={false} onClose={vi.fn()}>
+        <p>Details</p>
+      </Dialog>,
+    );
+    rerender(
+      <Dialog label="Arrival" isOpen onClose={vi.fn()}>
+        <p>Details</p>
+      </Dialog>,
+    );
+
+    expect(screen.getByRole('dialog', { name: 'Arrival' })).not.toHaveAttribute('data-arrived');
   });
 
   describe('in fullscreen', () => {

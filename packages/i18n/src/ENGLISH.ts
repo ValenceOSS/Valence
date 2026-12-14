@@ -633,6 +633,7 @@ const ENGLISH = {
   'common.aboutTheSameSizeAsThe': 'about the same size as the original',
   'common.aboutTitle': 'About {title}',
   'common.aboveYourLimit': 'Above your limit',
+  'common.accentColour': 'Accent colour',
   'common.access': 'Access',
   'common.account': 'Account',
   'common.accounts': 'Accounts',
@@ -690,6 +691,8 @@ const ENGLISH = {
   'common.anythingAboutThemCouldNotBeRead': 'Couldn’t load their details.',
   'common.aPIKey': 'API key',
   'common.aPlaylistNeedsAName': 'A playlist needs a name.',
+  'common.appearance': 'Appearance',
+  'common.appearanceDetail': 'Language, theme and movement',
   'common.appearsOn': 'Appears on',
   'common.appleCalendarOrOutlook': 'Apple Calendar or Outlook',
   'common.appleTV': 'Apple TV',
@@ -775,6 +778,7 @@ const ENGLISH = {
   'common.categories': 'Categories',
   'common.change': 'Change',
   'common.changeName': 'Change {name}',
+  'common.changePicture': 'Change picture',
   'common.changeServer': 'Change server…',
   'common.chapterBefore': 'Previous chapter',
   'common.chapters': 'Chapters',
@@ -879,6 +883,8 @@ const ENGLISH = {
   'common.count.permissions.other': '{count} permissions',
   'common.count.playlists.one': '{count} playlist',
   'common.count.playlists.other': '{count} playlists',
+  'common.count.plays.one': '{count} play',
+  'common.count.plays.other': '{count} plays',
   'common.count.removeBookmarks.one': 'Remove {count} bookmark',
   'common.count.removeBookmarks.other': 'Remove {count} bookmarks',
   'common.count.removed.one': '{count} removed',
@@ -963,6 +969,7 @@ const ENGLISH = {
   'common.details': 'Details',
   'common.device': 'Device',
   'common.devices': 'Devices',
+  'common.devicesDetail': 'Devices signed in to your account',
   'common.deviceThroughClient': '{device} · {client}',
   'common.direct': 'Direct',
   'common.discover': 'Discover',
@@ -1036,6 +1043,7 @@ const ENGLISH = {
   'common.film': 'Film',
   'common.films': 'Films',
   'common.filmsAndSeries': 'Films and series',
+  'common.filmsAndShows': 'Films and shows',
   'common.filmsForQuery': 'Films for “{query}”',
   'common.filmsProgrammesPeople': 'Films, programmes, people',
   'common.filters': 'Filters',
@@ -1083,6 +1091,7 @@ const ENGLISH = {
   'common.here': 'Here',
   'common.hexCode': 'Hex code',
   'common.hidden': 'Hidden',
+  'common.hiddenDetail': 'Titles you’ve hidden from your library',
   'common.hiddenHiddenAt': 'Hidden {hiddenAt}',
   'common.hide': 'Hide',
   'common.hideGenreFromHome': 'Hide {genre} from home',
@@ -1090,6 +1099,7 @@ const ENGLISH = {
   'common.hideTheControls': 'Hide the controls',
   'common.high': 'High',
   'common.history': 'History',
+  'common.historyDetail': 'Everything you’ve watched and read',
   'common.holds': 'Holds',
   'common.home': 'Home',
   'common.homePage': 'Home page',
@@ -1230,6 +1240,7 @@ const ENGLISH = {
   'common.moveUp': 'Move up',
   'common.movies': 'Movies',
   'common.music': 'Music',
+  'common.musicAndAudiobooks': 'Music and audiobooks',
   'common.mute': 'Mute',
   'common.n1Item': '1 item',
   'common.name': 'Name',
@@ -1458,6 +1469,7 @@ const ENGLISH = {
   'common.places': 'Places',
   'common.play': 'Play',
   'common.playASongToFollowIts': 'Play a song to see its lyrics here.',
+  'common.playback': 'Playback',
   'common.playedLately': 'Played lately',
   'common.playFrom': 'Play from',
   'common.playHere': 'Play here',
@@ -1482,6 +1494,7 @@ const ENGLISH = {
   'common.popular': 'Popular',
   'common.popularAudiobooks': 'Popular audiobooks',
   'common.position': 'Position',
+  'common.preferences': 'Preferences',
   'common.preTranscoding': 'Pre-transcoding',
   'common.previewClips': 'Preview clips',
   'common.previous': 'Previous',
@@ -1490,8 +1503,10 @@ const ENGLISH = {
   'common.priority': 'Priority',
   'common.priorityIsAWholeNumberFrom': 'Priority must be a whole number from 1 to 50.',
   'common.profile': 'Profile',
+  'common.profileDetail': 'Your name, picture and colour',
   'common.profileFromHousehold': '{profile} from {household}',
   'common.profiles': 'Profiles',
+  'common.profilesDetail': 'Everyone who watches on this account',
   'common.programmes': 'Programmes',
   'common.progress': 'Progress',
   'common.prowlarr': 'Prowlarr',
@@ -1607,6 +1622,7 @@ const ENGLISH = {
   'common.seasonSeasonNumber': 'Season {seasonNumber}',
   'common.sections': 'Sections',
   'common.security': 'Security',
+  'common.securityDetail': 'Password, passkeys and two-factor authentication',
   'common.seeAll': 'See all',
   'common.select': 'Select',
   'common.selectTitle': 'Select {title}',
@@ -1628,6 +1644,7 @@ const ENGLISH = {
   'common.sharedLinks': 'Share links',
   'common.sharedWithYou': 'Shared with you',
   'common.shareLink': 'Share link',
+  'common.sharesDetail': 'Share links you’ve created',
   'common.shareWithTheHousehold': 'Share with the household',
   'common.show': 'Show',
   'common.showAll': 'Show all',
@@ -1639,7 +1656,9 @@ const ENGLISH = {
   'common.showTheControls': 'Show controls',
   'common.shuffle': 'Shuffle',
   'common.signedIn': 'Signed in',
+  'common.signInAndDevices': 'Sign-in and devices',
   'common.signInATelevision': 'Sign in to a TV',
+  'common.signingIn': 'Signing in',
   'common.signInToKodi': 'Sign in to Kodi',
   'common.signInWithYourPhone': 'Sign in with your phone',
   'common.signItOut': 'Sign out device',
@@ -1686,6 +1705,7 @@ const ENGLISH = {
   'common.startsInCountSeconds.one': 'Starts in {count} second',
   'common.startsInCountSeconds.other': 'Starts in {count} seconds',
   'common.state': 'State',
+  'common.statistics': 'Statistics',
   'common.statsForNerds': 'Stats for nerds',
   'common.status': 'Status',
   'common.stepNumberOfTotal': 'Step {number} of {total}',
@@ -1713,6 +1733,7 @@ const ENGLISH = {
   'common.test': 'Test',
   'common.testingName': 'Testing {name}',
   'common.textColour': 'Text colour',
+  'common.textSize': 'Text size',
   'common.thatBackupCodeIsNotValid': 'That backup code isn’t valid.',
   'common.thatBookCouldNotBeRead': 'Couldn’t open this book.',
   'common.thatCodeHasRunOutOr': 'That code has expired, or no TV is waiting for it.',
@@ -1798,6 +1819,7 @@ const ENGLISH = {
   'common.time': 'Time',
   'common.timeLeft': 'Time left',
   'common.timeline': 'Timeline',
+  'common.timeWatched': 'Time watched',
   'common.title': 'Title',
   'common.titleByArtistIsMissing': '{title} by {artist} isn’t in your library.',
   'common.titleByArtistIsNotInYourLibrary':
@@ -1872,7 +1894,9 @@ const ENGLISH = {
   'common.watched': 'Watched',
   'common.watchHistory': 'Watch history',
   'common.watching': 'Watching',
+  'common.watchingAndSharing': 'Watching and sharing',
   'common.watchingOnAddress': 'Watching on {address}',
+  'common.watchingSince': 'Watching since {when}',
   'common.watchOnName': 'Watch on {name}',
   'common.watchTheIntro': 'Watch the intro',
   'common.watchTheTrailer': 'Watch the trailer',
@@ -1899,6 +1923,7 @@ const ENGLISH = {
   'common.whichLibrary': 'Which library',
   'common.whichValenceIsYours': 'Which Valence server do you use?',
   'common.whichVersionToPlay': 'Choose version',
+  'common.whileWatchingDetail': 'What happens while you watch',
   'common.white': 'White',
   'common.whoCanUseIt': 'Who can use it',
   'common.whoeverIsUsingItWillHaveToSignIn': 'Anyone using it will need to sign in again.',
@@ -2863,7 +2888,6 @@ const ENGLISH = {
   'phone.aReader.aTextReader.lineSpacing': 'Line spacing',
   'phone.aReader.aTextReader.onToTitle': 'Next: {title}',
   'phone.aReader.aTextReader.pageColour': 'Page colour',
-  'phone.aReader.aTextReader.textSize': 'Text size',
   'phone.aShareSheet.howManyPeopleCanOpenIt': 'Number of people who can open it',
   'phone.aShareSheet.shareNamed': 'Share {named}',
   'phone.aShareSheet.thisLinkIsShownOnlyOnce':
@@ -2890,7 +2914,6 @@ const ENGLISH = {
   'phone.aTextReader.theBookText.followTheLinkToValue': 'Open link to {value}',
   'phone.aThemeChoice.lightDarkOrAsThePhoneIs':
     'Light, dark, or matching your phone’s own setting. Only changes this phone.',
-  'phone.aThemeChoice.lightOrDark': 'Appearance',
   'phone.aThemeChoice.nameFromPluginName': '{name}, from {pluginName}',
   'phone.aTitle.allEpisodes': 'All episodes',
   'phone.aTitle.allEpisodesOfTitle': 'All episodes of {title}',
@@ -2927,14 +2950,8 @@ const ENGLISH = {
     'Couldn’t download the file from the server.',
   'phone.stillWatching.upNextIsUpNextNothingWill':
     '{upNext} is up next. Nothing will play or be marked as watched until you choose.',
-  'phone.theAccount.devicesDetail': 'Devices signed in to your account',
   'phone.theAccount.editProfile': 'Edit profile',
-  'phone.theAccount.hiddenDetail': 'Titles you’ve hidden from your library',
-  'phone.theAccount.historyDetail': 'Everything you’ve watched and read',
   'phone.theAccount.inbox': 'Inbox',
-  'phone.theAccount.securityDetail': 'Password, passkeys and two-factor authentication',
-  'phone.theAccount.sharesDetail': 'Share links you’ve created',
-  'phone.theAccount.signInAndDevices': 'Sign-in and devices',
   'phone.theAccount.theDevices.nameThisPhone': '{name} · This phone',
   'phone.theAccount.theHidden.nothingHidden': 'Nothing hidden.',
   'phone.theAccount.theHidden.showTheNameLibrary': 'Show the {name} library',
@@ -2950,9 +2967,7 @@ const ENGLISH = {
     'Your history is cleared and every book is removed from Continue reading. Your progress in each film and series is kept.',
   'phone.theAccount.theProfile.afterThisManyEpisodesPlayBy':
     'Ask if you’re still watching after this many episodes autoplay.',
-  'phone.theAccount.theProfile.changePicture': 'Change picture',
   'phone.theAccount.theProfile.thatProfileCouldNotBeRead': 'Couldn’t load that profile.',
-  'phone.theAccount.theProfile.whileWatching': 'While watching',
   'phone.theAccount.theSecurity.addedCreatedAt': 'Added {createdAt}',
   'phone.theAccount.theSecurity.addToPasswords': 'Add to Passwords',
   'phone.theAccount.theSecurity.aPasskey': 'A passkey',
@@ -2972,8 +2987,6 @@ const ENGLISH = {
   'phone.theAccount.theShares.openedShare': 'Opened {share}',
   'phone.theAccount.theShares.withdrawTheLinkToTitle': 'Revoke the share link for {title}?',
   'phone.theAccount.theShares.youHaveNotSharedAnythingYet': 'You haven’t shared anything yet.',
-  'phone.theAccount.watchingAndSharing': 'Watching and sharing',
-  'phone.theAccount.watchingSince': 'Watching since {when}',
   'phone.theBadges.shortenedForAPhone.atmos': 'Atmos',
   'phone.theBell.notificationsUnreadUnread': 'Notifications, {unread} unread',
   'phone.theDevices.signInATelevision.anotherTelevision': 'Sign in another TV',
@@ -3591,7 +3604,29 @@ const ENGLISH = {
   'requests.vpn.readGluetun.gluetunCouldNotBeReachedAt': 'Couldn’t connect to gluetun at {address}',
   'requests.vpn.readGluetun.keyRefused': 'gluetun rejected the request. Check VPN_API_KEY',
   'requests.vpn.readGluetun.theTunnelIsStatus': 'The VPN tunnel is {status}',
+  'screens.accountArea.allTime': 'All time',
   'screens.accountArea.aPIKeys': 'API keys',
+  'screens.accountArea.askedForBeforeAnybodyCanWatchAsYou':
+    'Asked for before anybody can watch as you.',
+  'screens.accountArea.browserPlayer.cannotDecodeVideoItself': 'It can’t decode video itself.',
+  'screens.accountArea.browserPlayer.cannotStreamIntoItsOwnPlayer':
+    'It can’t stream video into its own player.',
+  'screens.accountArea.browserPlayer.checkingThisBrowser': 'Checking this browser',
+  'screens.accountArea.browserPlayer.decodesNoVideoFormats':
+    'It can’t decode any video formats itself.',
+  'screens.accountArea.browserPlayer.needsASecureAddress':
+    'It needs a secure address, one that starts with https.',
+  'screens.accountArea.browserPlayer.needsWebGpu':
+    'It needs WebGPU, which is turned off or missing.',
+  'screens.accountArea.browserPlayer.notSupportedHere': 'Not supported in this browser.',
+  'screens.accountArea.browserPlayer.partlySupportedHere': 'Partly supported in this browser.',
+  'screens.accountArea.browserPlayer.supportedHere': 'Supported in this browser',
+  'screens.accountArea.count.audiobooksHeard.one': '{count} audiobook finished',
+  'screens.accountArea.count.audiobooksHeard.other': '{count} audiobooks finished',
+  'screens.accountArea.count.booksOnTheGo.one': '{count} on the go',
+  'screens.accountArea.count.booksOnTheGo.other': '{count} on the go',
+  'screens.accountArea.count.booksRead.one': '{count} book read',
+  'screens.accountArea.count.booksRead.other': '{count} books read',
   'screens.accountArea.deviceList.countOtherDevicesWillBeSigned.one':
     '{count} other device will be signed out. This device stays signed in.',
   'screens.accountArea.deviceList.countOtherDevicesWillBeSigned.other':
@@ -3603,6 +3638,7 @@ const ENGLISH = {
   'screens.accountArea.deviceList.renameThisDevice': 'Rename this device',
   'screens.accountArea.deviceList.thatDeviceCouldNotBeRenamed': 'That device couldn’t be renamed.',
   'screens.accountArea.deviceList.whereYouAreSignedIn': 'Signed-in devices',
+  'screens.accountArea.forThisProfile': 'For this profile',
   'screens.accountArea.hiddenPanel.bringTheNameLibraryBack': 'Show the {name} library again',
   'screens.accountArea.hiddenPanel.hideTheWholeNameLibrary': 'Hide the {name} library',
   'screens.accountArea.hiddenPanel.programme': 'Programme',
@@ -3615,37 +3651,38 @@ const ENGLISH = {
   'screens.accountArea.hiddenPanel.wholeLibrary': 'Whole library',
   'screens.accountArea.hiddenPanel.youHaveNotHiddenAnythingHiding':
     'You haven’t hidden anything. Items you hide from their page appear here.',
+  'screens.accountArea.homePanel.booksInProgressAndNextInSeries':
+    'Books you’re partway through, and the next in each series',
+  'screens.accountArea.homePanel.mixesRecentlyPlayedNewMusicAndRadio':
+    'Mixes, recently played, new music and radio',
+  'screens.accountArea.nothingInThisTime':
+    'Nothing watched, played or read in this time. It all adds up here.',
+  'screens.accountArea.onlyAnAdministratorCanChangeYourUsername':
+    'Only an administrator can change your username or email.',
   'screens.accountArea.pluginHomeRowsPanel.homeRowsFromPlugins': 'Home rows from plugins',
   'screens.accountArea.pluginHomeRowsPanel.showTitleOnHome': 'Show {title} on Home',
   'screens.accountArea.pluginThemeRow.aThemeFromAPluginReplaces':
     'A plugin theme replaces Valence’s colours and corner styles on this device. If it has light and dark versions, it follows your choice above.',
   'screens.accountArea.pluginThemeRow.theColoursValenceComesWith': 'Valence’s default colours',
-  'screens.accountArea.profileSettings.afterThisManyEpisodesPlayBy':
-    'After this many episodes autoplay in a row, Valence asks if you’re still watching.',
-  'screens.accountArea.profileSettings.aPhotoOrGIFAnIllustratedAvatar':
-    'A photo or GIF, an illustrated avatar, or the first letter of your name.',
+  'screens.accountArea.profileColour': 'Profile colour',
+  'screens.accountArea.profilePin': 'Profile PIN',
   'screens.accountArea.profileSettings.appIcon': 'App icon',
   'screens.accountArea.profileSettings.connectionsPerStream': 'Connections per stream',
+  'screens.accountArea.profileSettings.convertedVideoComesInPieces':
+    'When the server converts a video, it sends it in short pieces, with a list saying where each one is. HLS and DASH are two ways of writing that list, and either plays the same picture. HLS works almost everywhere; try DASH if a video stutters or won’t start. Kept on this device.',
   'screens.accountArea.profileSettings.dash': 'DASH',
-  'screens.accountArea.profileSettings.dashIsReadFromTheSame':
-    'How this browser is sent a film the server converts. DASH describes the same segments as HLS, so either plays the same picture; try DASH if a film stutters or will not start. Kept on this device.',
-  'screens.accountArea.profileSettings.decodesWhatThisBrowserCannotPlay':
-    "Plays films this browser can't play by itself, using WebGPU, so the server doesn't have to convert them. Kept in this browser, for this address.",
+  'screens.accountArea.profileSettings.decodesVideoWithWebGpu':
+    'Decodes video this browser can’t play by itself, using WebGPU, so the server doesn’t have to convert it. This uses more of this device’s processor, graphics and battery. Kept in this browser, for this address.',
   'screens.accountArea.profileSettings.desktopNotifications': 'Desktop notifications',
+  'screens.accountArea.profileSettings.directPlayMoreVideoCodecs': 'Direct play more video codecs',
   'screens.accountArea.profileSettings.displayName': 'Display name',
-  'screens.accountArea.profileSettings.fetchesSeveralPiecesOfAFilm':
-    'Fetches several pieces of a film at once, so a connection that wavers buffers less. 1 fetches one at a time. Kept on this device.',
   'screens.accountArea.profileSettings.followingTheMachineUsesWhateverYour':
     'System uses your device’s motion setting. Reduced cuts animation in Valence only.',
   'screens.accountArea.profileSettings.hls': 'HLS',
   'screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro':
     'Jumps past an episode’s intro as it starts, wherever you watch. In a watch party, the host’s choice counts for everyone.',
-  'screens.accountArea.profileSettings.keptOnThisDeviceRatherThan':
-    'Saved on this device, not your account, and applied immediately.',
-  'screens.accountArea.profileSettings.languageFollowsThisProfile':
-    'Used on every device this profile watches on. Valence starts again in the new language when you save.',
-  'screens.accountArea.profileSettings.playMoreFilmsInThisBrowser':
-    'Play more films in this browser',
+  'screens.accountArea.profileSettings.languageFollowsThisProfileAtOnce':
+    'Used on every device this profile watches on. Valence starts again in the new language as soon as you choose it.',
   'screens.accountArea.profileSettings.preferTheBestCopy': 'Prefer the best version',
   'screens.accountArea.profileSettings.sameAsTheServer': 'Same as the server ({language})',
   'screens.accountArea.profileSettings.sameAsThisDevice': 'Same as this device',
@@ -3657,18 +3694,16 @@ const ENGLISH = {
   'screens.accountArea.profileSettings.showWhatIAmPlayingOn': 'Show what I’m playing on Discord',
   'screens.accountArea.profileSettings.skipIntrosAutomatically': 'Skip intros automatically',
   'screens.accountArea.profileSettings.streamingFormat': 'Streaming format',
-  'screens.accountArea.profileSettings.theBackgroundBehindYourInitialAnd':
-    'The background behind your initial and the tint on your illustrated avatar.',
   'screens.accountArea.profileSettings.theIconOnTheTaskbar':
     "The icon on this computer's taskbar. System follows Windows' light or dark mode.",
   'screens.accountArea.profileSettings.theTitleAndTheSeriesAnd':
     'Shows the title, plus the series and episode or the artist, in your Discord status while something plays. Valence must be open on the same computer as Discord.',
-  'screens.accountArea.profileSettings.whatEverybodySharingThisServerSees':
-    'Shown to everyone on this server in the profile picker.',
+  'screens.accountArea.profileSettings.videoStreamsInShortPieces':
+    'Video streams in short pieces, a few seconds each. More connections fetch several pieces at the same time and keep further ahead, so playback is less likely to pause when your internet slows down. Fewer suit a slow connection shared with other devices, or a server that is slow to answer. 3 suits most people. Kept on this device.',
   'screens.accountArea.profileSettings.whereALinkedServerHasABetter':
     'When a linked server has a better-quality version of a title and is reachable, play that version instead.',
-  'screens.accountArea.profileSettings.yourNewFaceIsSavedWhen':
-    'Your new profile picture is saved when you select Save.',
+  'screens.accountArea.reducedMakesSeeThroughPanelsSolid':
+    'Reduced makes see-through surfaces solid, which is easier to read. System follows this device’s own setting.',
   'screens.accountArea.sharePanel.anybodyHoldingOneOfTheseCan':
     'Anyone with one of these share links can watch what it points to without an account. Revoking a link stops it immediately, including for anyone watching through it.',
   'screens.accountArea.sharePanel.readingYourLinks': 'Loading your share links',
@@ -3677,6 +3712,22 @@ const ENGLISH = {
   'screens.accountArea.sharePanel.youHaveNotHandedOutAny':
     'You haven’t created any share links. Share something from its page to create one.',
   'screens.accountArea.sharePanel.yourLinks': 'Your share links',
+  'screens.accountArea.short.accentColour': 'The colour of buttons, switches and marks',
+  'screens.accountArea.short.bestVersion': 'Play a linked server’s better copy when there is one',
+  'screens.accountArea.short.browserPlayer':
+    'Play video here that the server would otherwise convert',
+  'screens.accountArea.short.connections': 'How many pieces of a video load at once',
+  'screens.accountArea.short.language': 'The language Valence speaks to this profile',
+  'screens.accountArea.short.movement': 'How much Valence animates',
+  'screens.accountArea.short.skipIntros': 'Jump past intros without pressing Skip',
+  'screens.accountArea.short.stillWatching':
+    'How many episodes play in a row before Valence checks you’re there',
+  'screens.accountArea.short.streamingFormat': 'How converted video is sent to this device',
+  'screens.accountArea.short.textSize': 'How big text is everywhere in Valence',
+  'screens.accountArea.short.transparency': 'How see-through panels and bars are',
+  'screens.accountArea.transparency': 'Transparency',
+  'screens.accountArea.yourProfileColourIsSetOnProfile':
+    'Your profile colour is the one chosen on your Profile page.',
   'screens.accountDialog.admin': 'Admin',
   'screens.accountDialog.useTheTvLayout': 'Use the TV layout',
   'screens.accountDialog.yourAccount': 'Your account',
@@ -4060,7 +4111,6 @@ const ENGLISH = {
   'screens.adminArea.adminSections.content': 'Content',
   'screens.adminArea.adminSections.import': 'Import',
   'screens.adminArea.adminSections.overview': 'Overview',
-  'screens.adminArea.adminSections.statistics': 'Statistics',
   'screens.adminArea.adminSections.updates': 'Updates',
   'screens.adminArea.adminSetupGuide.addAMetadataKey': 'Add a metadata key',
   'screens.adminArea.adminSetupGuide.aLibraryIsAFolderOf':
@@ -4434,7 +4484,6 @@ const ENGLISH = {
   'screens.adminArea.backupsPanel.theBackupsCouldNotBeRead': 'The backups could not be read.',
   'screens.adminArea.backupsPanel.toolIsNotInstalled':
     '{tool} is not installed beside this server. It comes with the Valence Docker image; install it where Valence runs to take backups.',
-  'screens.adminArea.brandCard.accent': 'Accent colour',
   'screens.adminArea.brandCard.accentDetail':
     "The colour buttons, highlights and the emails' button are drawn in.",
   'screens.adminArea.brandCard.brandCouldNotBeSaved': 'The brand couldn’t be saved.',
@@ -4495,8 +4544,6 @@ const ENGLISH = {
   'screens.adminArea.bulkField.noneYet': 'None on any title',
   'screens.adminArea.bulkField.putBackOnEveryTitle': 'Put back to TMDB’s on every title',
   'screens.adminArea.bulkField.whatToDoWithTheWords': 'What to do with the words',
-  'screens.adminArea.busyHoursGrid.count.plays.one': '{count} play',
-  'screens.adminArea.busyHoursGrid.count.plays.other': '{count} plays',
   'screens.adminArea.busyHoursGrid.dayAtHour': '{day} at {hour}',
   'screens.adminArea.busyHoursGrid.dayAtHourStarted': '{day} at {hour} · {started}',
   'screens.adminArea.busyHoursGrid.labelBusiest': '{label}. Busiest on {day} at {hour}.',
@@ -6997,7 +7044,6 @@ const ENGLISH = {
   'screens.adminArea.settingsPanel.shortSegmentsStartAndSeekSooner':
     'Sends video in pieces of about two seconds instead of four. Playback starts and seeks sooner over a slow connection or tunnel, at the cost of more requests.',
   'screens.adminArea.settingsPanel.showWhoLivesHere': 'Show profiles on sign-in',
-  'screens.adminArea.settingsPanel.signingIn': 'Signing in',
   'screens.adminArea.settingsPanel.signInScreenSaved': 'Sign-in screen saved.',
   'screens.adminArea.settingsPanel.smallerClipsTakeLessRoomAnd':
     'Smaller clips use less space and take less time to generate; sharper ones look better in the hero banner. Changing this regenerates every preview in the background.',
@@ -7150,7 +7196,6 @@ const ENGLISH = {
   'screens.adminArea.statisticsPanel.readingTheStatistics': 'Reading the statistics…',
   'screens.adminArea.statisticsPanel.theStatisticsCouldNotBeRead':
     'The statistics could not be read.',
-  'screens.adminArea.statisticsPanel.timeWatched': 'Time watched',
   'screens.adminArea.statisticsPanel.titlesAdded': 'Titles added',
   'screens.adminArea.statisticsPanel.titlesWatched': 'Titles watched',
   'screens.adminArea.statisticsRangeChoice.howFarBackToLook': 'How far back to look',
@@ -8759,7 +8804,6 @@ const ENGLISH = {
     'Valence goes back to the TV layout in {count} seconds unless you keep this one.',
   'screens.keepTheLayout.keepTheDesktopLayout': 'Keep the desktop layout?',
   'screens.keepTheLayout.keepTheDesktopLayoutAnswer': 'Keep the desktop layout',
-  'screens.keptListeningList.musicAndAudiobooks': 'Music and audiobooks',
   'screens.keptPlayerPage.thatIsNotOnThisDevice': 'This download is no longer on this device.',
   'screens.library.letterFontLooks.bebas': 'Bebas',
   'screens.library.letterFontLooks.caveat': 'Caveat',
@@ -11433,8 +11477,14 @@ const ENGLISH = {
   'tv.about.describeThisBuild.androidApiLevel': 'Android API {level}',
   'tv.about.describeThisBuild.valenceVersionCommit': 'Valence {version} ({commit})',
   'tv.account.allRequests': 'All requests',
+  'tv.account.asksAfterEpisodes.one': 'Asks after {count} episode',
+  'tv.account.asksAfterEpisodes.other': 'Asks after {count} episodes',
+  'tv.account.librariesShownOfTotal.one': '{done} of {count} library',
+  'tv.account.librariesShownOfTotal.other': '{done} of {count} libraries',
   'tv.account.madeForComputersSomeTvs':
     'It’s made for computers, so some TVs show a blank screen. You’ll be asked to keep it, and if you don’t within 10 seconds, Valence goes back to the TV layout.',
+  'tv.account.neverAsksIfStillWatching': 'Never asks if you’re still watching',
+  'tv.account.skipsIntros': 'Skips intros',
   'tv.account.stayOnTheTvLayout': 'Stay on the TV layout',
   'tv.account.switchToTheDesktopLayout': 'Switch to the desktop layout?',
   'tv.account.themeChoice.valenceOpensInThisThemeThe':
@@ -11541,7 +11591,6 @@ const ENGLISH = {
   'tv.player.streamStats.notStarted': 'not started',
   'tv.player.streamStats.output': 'Output',
   'tv.player.streamStats.plan': 'Plan',
-  'tv.player.streamStats.playback': 'Playback',
   'tv.player.streamStats.qualityAsked': 'Requested quality',
   'tv.player.streamStats.range': 'Range',
   'tv.player.streamStats.reused': 'Reused',
@@ -11560,7 +11609,6 @@ const ENGLISH = {
   'tv.scanToConnect.scanTheCodeWithYourPhones':
     'Scan the code with your phone’s camera and sign in there. The code can be used once and expires after a few minutes.',
   'tv.scrubber.positionOfDuration': '{position} of {duration}',
-  'tv.search.filmsAndShows': 'Films and shows',
   'tv.search.filmsShowsAndMusic': 'Films, shows and music',
   'tv.search.nothingCalledAskedHere': 'No results for “{asked}”.',
   'tv.showPage.markEveryEpisodeUnwatched': 'Mark all episodes unwatched',

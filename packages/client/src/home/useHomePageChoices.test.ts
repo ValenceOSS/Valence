@@ -12,7 +12,7 @@ const fetchMock = vi.fn((path: string) =>
   Promise.resolve(
     Response.json(
       path.startsWith('/api/home-preferences')
-        ? { leftOutLibraryIds: [], leftOutGenres: ['Anime'] }
+        ? { leftOutLibraryIds: [], leftOutGenres: ['Anime'], leftOutSections: [] }
         : path.startsWith('/api/library-facets')
           ? {
               genres: ['Drama', 'Comedy'],
@@ -56,7 +56,11 @@ describe('useHomePageChoices', () => {
     await waitFor(() => {
       expect(result.current.libraries.map((library) => library.name)).toEqual(['Films', 'Shows']);
     });
-    expect(result.current.preferences).toEqual({ leftOutLibraryIds: [], leftOutGenres: ['Anime'] });
+    expect(result.current.preferences).toEqual({
+      leftOutLibraryIds: [],
+      leftOutGenres: ['Anime'],
+      leftOutSections: [],
+    });
     expect(result.current.isOffered).toBe(true);
   });
 

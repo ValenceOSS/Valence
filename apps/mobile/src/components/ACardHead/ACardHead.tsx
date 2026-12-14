@@ -14,7 +14,6 @@ import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { useFaceGlow } from '@ValenceMobile/hooks/useFaceGlow';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { ACardHeadProps } from './ACardHead.types';
 
@@ -47,9 +46,9 @@ const styles = StyleSheet.create({
 });
 
 /**
- * The top of a card page in the profile's look: lit from behind in the colour of whoever is
- * watching's face, on the profile itself their face in a ring of glass that can be pressed, and
- * the page's name large with a quieter line under it.
+ * The top of a card page in the profile's look: lit from behind in the colour whoever is watching
+ * chose for their profile, on the profile itself their face in a ring of glass that can be pressed,
+ * and the page's name large with a quieter line under it.
  *
  * @param title - What the page is.
  * @param detail - A quieter line about it.
@@ -84,7 +83,7 @@ const ACardHead = ({
   const colours = useTheColours();
   const isDark = colours.surface === theColours.dark.surface;
   const watching = useQuery(profileQueries.watching());
-  const colour = useFaceGlow(watching.data ?? null) ?? colours.accent;
+  const colour = watching.data?.colour ?? colours.accent;
   const { width } = useWindowDimensions();
   const untucked = useSharedValue(0);
   const away = tucked ?? untucked;

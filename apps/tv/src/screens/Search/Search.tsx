@@ -198,7 +198,7 @@ const Search = ({
 
   return (
     <SystemSearch
-      placeholder={hasMusic ? say('tv.search.filmsShowsAndMusic') : say('tv.search.filmsAndShows')}
+      placeholder={hasMusic ? say('tv.search.filmsShowsAndMusic') : say('common.filmsAndShows')}
       onChangeText={setTyped}
       onResultsLayout={setRoom}
       upTo={upTo}

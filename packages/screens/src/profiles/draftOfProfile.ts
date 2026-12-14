@@ -1,6 +1,6 @@
 import { readDeviceChoices } from './readDeviceChoices';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ProfileDraft } from '@ValenceScreens/components/ProfileSettings/ProfileSettings.types';
+import type { ProfileDraft } from '@ValenceScreens/profiles/ProfileDraft';
 
 /**
  * Reads a profile as a draft of itself, with what this device has chosen for itself beside it, which

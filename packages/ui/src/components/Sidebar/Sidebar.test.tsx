@@ -48,6 +48,30 @@ describe('Sidebar', () => {
     expect(screen.getByRole('button', { name: 'Jobs' })).toBeInTheDocument();
   });
 
+  it('folds its groups by their labels, unless asked to keep every group open', () => {
+    const { rerender } = render(
+      <Sidebar label="Admin" groups={GROUPS} value="sessions" onSelect={vi.fn()} />,
+    );
+
+    expect(screen.getByRole('button', { name: 'Activity' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+
+    rerender(
+      <Sidebar
+        label="Admin"
+        groups={GROUPS}
+        value="sessions"
+        onSelect={vi.fn()}
+        areGroupsFoldable={false}
+      />,
+    );
+
+    expect(screen.queryByRole('button', { name: 'Activity' })).not.toBeInTheDocument();
+    expect(screen.getByText('Activity')).toBeInTheDocument();
+  });
+
   it('marks the current destination', () => {
     render(<Sidebar label="Admin" groups={GROUPS} value="jobs" onSelect={vi.fn()} />);
 
@@ -149,6 +173,40 @@ describe('Sidebar', () => {
     expect(onCollapsedChange).toHaveBeenCalledWith(false);
   });
 
+  it('draws no empty row at the top where there is neither a brand nor a toggle', () => {
+    render(
+      <Sidebar
+        label="Account"
+        lead={<span>Whose account</span>}
+        groups={GROUPS}
+        value="sessions"
+        onSelect={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByRole('navigation', { name: 'Account' }).firstElementChild).toHaveTextContent(
+      'Whose account',
+    );
+  });
+
+  it('keeps the row at the top for a brand', () => {
+    render(
+      <Sidebar
+        label="Server"
+        brand={<span>Valence</span>}
+        lead={<span>Search the admin area</span>}
+        groups={GROUPS}
+        value="sessions"
+        onSelect={vi.fn()}
+      />,
+    );
+
+    const top = screen.getByRole('navigation', { name: 'Server' }).firstElementChild;
+
+    expect(top).toHaveTextContent('Valence');
+    expect(top).not.toHaveTextContent('Search the admin area');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(Sidebar.displayName).toBe('Sidebar');
   });
@@ -227,5 +285,27 @@ describe('Sidebar', () => {
     render(<Sidebar label="Admin" groups={GROUPS} value="jobs" onSelect={vi.fn()} />);
 
     expect(scrollBy).not.toHaveBeenCalled();
+  });
+
+  it('keeps a group by its id, so one without a label is not drawn afresh as groups arrive before it', () => {
+    const leaving = {
+      id: 'leaving',
+      items: [{ id: 'sign-out', label: 'Sign out', icon: HomeIcon }],
+    };
+    const { rerender } = render(
+      <Sidebar label="Account" groups={[leaving]} value="" onSelect={vi.fn()} />,
+    );
+    const before = screen.getByRole('button', { name: 'Sign out' });
+
+    rerender(
+      <Sidebar
+        label="Account"
+        groups={[{ items: [{ id: 'home', label: 'Home', icon: HomeIcon }] }, leaving]}
+        value=""
+        onSelect={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByRole('button', { name: 'Sign out' })).toBe(before);
   });
 });

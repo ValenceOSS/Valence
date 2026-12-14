@@ -343,6 +343,24 @@ const watchHistory = pgTable(
   ],
 );
 
+const watchTally = pgTable(
+  'watch_tally',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    mediaItemId: text('mediaItemId')
+      .notNull()
+      .references(() => mediaItem.id, { onDelete: 'cascade' }),
+    secondsWatched: real('secondsWatched').notNull().default(0),
+    timesFinished: integer('timesFinished').notNull().default(0),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.mediaItemId] }),
+    index('watch_tally_item_idx').on(table.mediaItemId),
+  ],
+);
+
 const watchProgress = pgTable(
   'watch_progress',
   {
@@ -1689,6 +1707,7 @@ const homePreference = pgTable('home_preference', {
     .references(() => viewerProfile.id, { onDelete: 'cascade' }),
   leftOutLibraryIds: jsonb('leftOutLibraryIds').$type<string[]>(),
   leftOutGenres: jsonb('leftOutGenres').$type<string[]>(),
+  leftOutSections: jsonb('leftOutSections').$type<string[]>(),
   updatedAt: timestamp('updatedAt').notNull().defaultNow(),
 });
 
@@ -2732,6 +2751,7 @@ export {
   pluginSecret,
   accountActivity,
   watchHistory,
+  watchTally,
   series,
   authSchema,
   valenceSchema,

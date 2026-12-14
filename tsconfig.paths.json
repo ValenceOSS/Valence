@@ -495,6 +495,7 @@
       "@ValenceUI/foldedActionsOf": ["./packages/ui/src/functions/foldedActionsOf.ts"],
       "@ValenceUI/scrollerAbove": ["./packages/ui/src/functions/scrollerAbove.ts"],
       "@ValenceUI/useRoomBelow": ["./packages/ui/src/functions/useRoomBelow.ts"],
+      "@ValenceUI/useScrollEdges": ["./packages/ui/src/functions/useScrollEdges.ts"],
       "@ValenceUI/useTravelDirection": ["./packages/ui/src/functions/useTravelDirection.ts"],
       "@ValenceUI/useShortcut": ["./packages/ui/src/functions/useShortcut.ts"],
       "@ValenceUI/hasFinePointer": ["./packages/ui/src/functions/hasFinePointer.ts"],

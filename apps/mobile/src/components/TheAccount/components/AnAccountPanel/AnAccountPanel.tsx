@@ -11,6 +11,10 @@ import { TheShares } from '@ValenceMobile/components/TheAccount/components/TheSh
 import { TheApiKeys } from '@ValenceMobile/components/TheAccount/components/TheApiKeys/TheApiKeys';
 import { TheSecurity } from '@ValenceMobile/components/TheAccount/components/TheSecurity/TheSecurity';
 import { TheProfile } from '@ValenceMobile/components/TheAccount/components/TheProfile/TheProfile';
+import { TheSeasonalRows } from '@ValenceMobile/components/TheAccount/components/TheSeasonalRows/TheSeasonalRows';
+import { TheWhileWatching } from '@ValenceMobile/components/TheAccount/components/TheWhileWatching/TheWhileWatching';
+import { AThemeChoice } from '@ValenceMobile/components/AThemeChoice/AThemeChoice';
+import { ALanguageChoice } from '@ValenceMobile/components/ALanguageChoice/ALanguageChoice';
 import { APluginPage } from '@ValenceMobile/components/APluginPage/APluginPage';
 import { pluginPageOf } from '@ValenceMobile/plugins/pluginPageOf';
 import type { AnAccountPanelProps } from './AnAccountPanel.types';
@@ -18,8 +22,8 @@ import { say } from '@ValenceI18n/say';
 
 /**
  * What one part of the account holds, wherever it is drawn: its security and keys, the devices
- * signed in, the history, what shows on the home page, what is hidden, the share links, the profile
- * itself, or a plugin's page. A plugin's page goes back by itself, saying why, when an
+ * signed in, the history, how the app looks on this phone, how playback behaves, what shows on the
+ * home page, what is hidden, the share links, who the profile is, or a plugin's page. A plugin's page goes back by itself, saying why, when an
  * administrator turns the plugin off or removes it while it is open.
  *
  * @param panel - Which part, by its panel id.
@@ -50,14 +54,22 @@ const AnAccountPanel = ({ panel, onBack, onWatch, onRead }: AnAccountPanelProps)
     <TheDevices />
   ) : panel === 'history' ? (
     <TheHistory onWatch={onWatch} onRead={onRead} />
+  ) : panel === 'appearance' ? (
+    <>
+      <AThemeChoice />
+      <ALanguageChoice />
+    </>
+  ) : panel === 'playback' ? (
+    <TheWhileWatching />
   ) : panel === 'home' ? (
-    <TheHomeChoices />
+    <>
+      <TheSeasonalRows />
+      <TheHomeChoices />
+    </>
   ) : panel === 'hidden' ? (
     <TheHidden />
   ) : panel === 'shares' ? (
     <TheShares />
-  ) : panel === 'playback' ? (
-    <TheProfile part="playback" />
   ) : (
     <TheProfile />
   );

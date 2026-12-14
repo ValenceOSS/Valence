@@ -4,7 +4,7 @@ import { choosePluginTheme } from '@ValenceClient/plugins/pluginThemeChoice';
 import { chooseMotion } from '@ValenceClient/shell/motion';
 import { chooseTheme } from '@ValenceClient/shell/theme';
 import { writePlaybackPreferences } from '@ValenceScreens/playback/playbackPreferences';
-import type { DeviceChoices } from '@ValenceScreens/components/ProfileSettings/ProfileSettings.types';
+import type { DeviceChoices } from '@ValenceScreens/profiles/DeviceChoices';
 
 /**
  * Keeps on this device what the profile editor changed, once the editor is saved, and leaves alone
@@ -27,9 +27,9 @@ const keepDeviceChoices = (choices: DeviceChoices, was: DeviceChoices): void => 
   }
 
   writePlaybackPreferences({
-    ...(choices.playsInTheBrowser === was.playsInTheBrowser
+    ...(choices.directPlaysMore === was.directPlaysMore
       ? {}
-      : { playsInTheBrowser: choices.playsInTheBrowser }),
+      : { directPlaysMore: choices.directPlaysMore }),
     ...(choices.connections === was.connections ? {} : { connections: choices.connections }),
     ...(choices.streamingFormat === was.streamingFormat
       ? {}

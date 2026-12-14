@@ -21,6 +21,7 @@ const createDatabaseHomePreferences = (db: AnyValenceDatabase): HomePreferenceSt
     return {
       leftOutLibraryIds: row?.leftOutLibraryIds ?? [],
       leftOutGenres: row?.leftOutGenres ?? [],
+      leftOutSections: row?.leftOutSections ?? [],
     };
   };
 
@@ -35,6 +36,9 @@ const createDatabaseHomePreferences = (db: AnyValenceDatabase): HomePreferenceSt
         ...(change.leftOutGenres === undefined
           ? {}
           : { leftOutGenres: [...new Set(change.leftOutGenres)] }),
+        ...(change.leftOutSections === undefined
+          ? {}
+          : { leftOutSections: [...new Set(change.leftOutSections)] }),
         updatedAt: new Date(),
       };
 

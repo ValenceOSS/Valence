@@ -1166,7 +1166,7 @@ const VideoPlayer = ({
         keptSource === undefined &&
         request.isCast !== true &&
         !engineRefusedRef.current &&
-        readPlaybackPreferences().playsInTheBrowser
+        readPlaybackPreferences().directPlaysMore
           ? await cache.ensureQueryData(libraryQueries.detail(request.mediaId)).catch(() => null)
           : null;
       const engine = film === null ? null : await readEngineSupport();
@@ -3178,7 +3178,7 @@ const VideoPlayer = ({
    * @param seconds - Where this episode is.
    */
   const readyTheNext = (seconds: number) => {
-    if (!followsGapless || readPlaybackPreferences().playsInTheBrowser) {
+    if (!followsGapless || readPlaybackPreferences().directPlaysMore) {
       return;
     }
 
