@@ -25,6 +25,8 @@ const ARRIVAL = {
   title: 'Arrival',
   seriesTitle: null,
   seriesId: null,
+  seasonNumber: null,
+  episodeNumber: null,
   startedAt: '2026-09-22T10:00:00.000Z',
   lastWatchedAt: '2026-09-22T12:00:00.000Z',
   secondsWatched: 3600,
@@ -77,9 +79,34 @@ describe('TheHistory', () => {
       wrapper: CacheScope,
     });
 
-    await userEvent.press(await drawn.findByText('Read'));
+    await userEvent.press(await drawn.findByText('Continue reading'));
 
     expect(onRead).toHaveBeenCalledWith(aBook().id);
+  });
+
+  it('lists a film watched twice once', async () => {
+    jest
+      .mocked(fetchHistory)
+      .mockResolvedValue([
+        ARRIVAL,
+        { ...ARRIVAL, id: 'v0', lastWatchedAt: '2026-09-20T12:00:00.000Z' },
+      ]);
+
+    const drawn = await render(<TheHistory onWatch={jest.fn()} onRead={jest.fn()} />, {
+      wrapper: CacheScope,
+    });
+
+    expect(await drawn.findAllByText('Arrival')).toHaveLength(1);
+  });
+
+  it('asks to continue a book part read', async () => {
+    jest.mocked(fetchReading).mockResolvedValue([DUNE]);
+
+    const drawn = await render(<TheHistory onWatch={jest.fn()} onRead={jest.fn()} />, {
+      wrapper: CacheScope,
+    });
+
+    expect(await drawn.findByText('Continue reading')).toBeTruthy();
   });
 
   it('forgets one book once asked', async () => {

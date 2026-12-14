@@ -40,6 +40,7 @@ const TRACK = [
  * @param isOpen - Whether the group is open, for a caller that remembers it.
  * @param onOpenChange - Told when the group is opened or folded.
  * @param className - Extra classes for the caller's own layout.
+ * @param style - Inline style for the caller's own layout, such as when it starts to animate.
  */
 const SidebarGroup = ({
   label,
@@ -56,6 +57,7 @@ const SidebarGroup = ({
   onOpenChange,
   isCollapsed = false,
   className,
+  style,
 }: SidebarGroupProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
   const [ownOpen, setOwnOpen] = useState(defaultIsOpen);
@@ -64,7 +66,7 @@ const SidebarGroup = ({
   const isCard = !isFoldable && !isCollapsed;
 
   return (
-    <div className={cn('flex flex-col', isCollapsed ? 'gap-1' : 'gap-1', className)}>
+    <div className={cn('flex flex-col', isCollapsed ? 'gap-1' : 'gap-1', className)} style={style}>
       {label === undefined || isCollapsed ? null : !isFoldable ? (
         <p className="px-3 pt-1 pb-0.5 text-[0.6875rem] font-medium tracking-wider text-text-muted uppercase">
           {label}

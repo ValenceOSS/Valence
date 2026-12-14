@@ -84,21 +84,26 @@ describe('ApiKeyList', () => {
   });
 
   it('passes on what the next key is for and asks for it to be made', async () => {
-    const { onNameChange, onCreate, user } = draw();
+    const { onNameChange, onCreate, user } = draw({ name: 'Docs' });
 
     await user.type(screen.getByLabelText('What is this key for?'), 'D');
     await user.click(screen.getByRole('button', { name: 'Create key' }));
 
-    expect(onNameChange).toHaveBeenCalledWith('D');
+    expect(onNameChange).toHaveBeenCalledWith('DocsD');
     expect(onCreate).toHaveBeenCalledTimes(1);
+  });
+
+  it('will not make a key with no name', () => {
+    draw();
+
+    expect(screen.getByRole('button', { name: 'Create key' })).toBeDisabled();
   });
 
   it('hands on the key to turn off or revoke', async () => {
     const { onToggle, onAskRevoke, user } = draw();
 
     await user.click(screen.getByRole('switch', { name: 'Disable Home Assistant' }));
-    await user.click(screen.getByRole('button', { name: 'More for Backup script' }));
-    await user.click(await screen.findByRole('menuitem', { name: 'Revoke Backup script' }));
+    await user.click(screen.getByRole('button', { name: 'Revoke Backup script' }));
 
     expect(onToggle).toHaveBeenCalledWith(HOME_ASSISTANT);
     expect(onAskRevoke).toHaveBeenCalledWith(BACKUPS);

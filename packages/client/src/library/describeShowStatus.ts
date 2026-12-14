@@ -19,7 +19,7 @@ const LOOKS: Readonly<Record<string, ShowStatusLook>> = {
   },
   planned: { kind: 'planned', label: say('screens.showStatusBadge.planned'), tone: 'accent' },
   pilot: { kind: 'planned', label: say('screens.showStatusBadge.pilot'), tone: 'accent' },
-  ended: { kind: 'ended', label: say('screens.showStatusBadge.ended'), tone: 'quiet' },
+  ended: { kind: 'ended', label: say('common.ended'), tone: 'quiet' },
   canceled: { kind: 'cancelled', label: say('screens.showStatusBadge.cancelled'), tone: 'danger' },
   cancelled: { kind: 'cancelled', label: say('screens.showStatusBadge.cancelled'), tone: 'danger' },
 };

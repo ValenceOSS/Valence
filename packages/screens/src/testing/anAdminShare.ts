@@ -13,6 +13,7 @@ const anAdminShare = (overrides: Partial<AdminShare> = {}): AdminShare => ({
   mediaId: 'media-1',
   seriesId: null,
   bookId: null,
+  artworkMediaId: null,
   title: 'The Thing',
   createdAt: '2026-08-10T09:00:00.000Z',
   expiresAt: null,

@@ -1003,6 +1003,7 @@ const ENGLISH = {
   'common.email': 'Email',
   'common.enabled': 'Enabled',
   'common.encoding': 'Encoding',
+  'common.ended': 'Ended',
   'common.endOfChapter': 'End of chapter',
   'common.enterABackupCode': 'Enter a backup code.',
   'common.enterACodeFromYourApp':
@@ -1197,6 +1198,7 @@ const ENGLISH = {
   'common.liveTv': 'Live TV',
   'common.loading': 'Loading',
   'common.loadingTitle': 'Loading {title}',
+  'common.localhost': 'Localhost',
   'common.login': 'Login',
   'common.logoOfName': '{name}’s logo',
   'common.loose': 'Loose',
@@ -3618,8 +3620,8 @@ const ENGLISH = {
     'It needs a secure address, one that starts with https.',
   'screens.accountArea.browserPlayer.needsWebGpu':
     'It needs WebGPU, which is turned off or missing.',
-  'screens.accountArea.browserPlayer.notSupportedHere': 'Not supported in this browser.',
-  'screens.accountArea.browserPlayer.partlySupportedHere': 'Partly supported in this browser.',
+  'screens.accountArea.browserPlayer.notSupportedHere': 'Not supported in this browser',
+  'screens.accountArea.browserPlayer.partlySupportedHere': 'Partly supported in this browser',
   'screens.accountArea.browserPlayer.supportedHere': 'Supported in this browser',
   'screens.accountArea.count.audiobooksHeard.one': '{count} audiobook finished',
   'screens.accountArea.count.audiobooksHeard.other': '{count} audiobooks finished',
@@ -3631,11 +3633,15 @@ const ENGLISH = {
     '{count} other device will be signed out. This device stays signed in.',
   'screens.accountArea.deviceList.countOtherDevicesWillBeSigned.other':
     '{count} other devices will be signed out. This device stays signed in.',
+  'screens.accountArea.deviceList.lastActiveWhen': 'Last active {when}',
   'screens.accountArea.deviceList.leaveItEmptyToGoBack': 'Leave it empty to go back to {name}.',
   'screens.accountArea.deviceList.nothingIsSignedInWhichCannot':
     'No signed-in devices were found, which can’t be right. Try again in a moment.',
+  'screens.accountArea.deviceList.otherDevices': 'Other devices',
   'screens.accountArea.deviceList.readingYourDevices': 'Loading your devices',
   'screens.accountArea.deviceList.renameThisDevice': 'Rename this device',
+  'screens.accountArea.deviceList.signedInNowhereElse': 'You’re not signed in on any other device.',
+  'screens.accountArea.deviceList.signedInWhen': 'Signed in {when}',
   'screens.accountArea.deviceList.thatDeviceCouldNotBeRenamed': 'That device couldn’t be renamed.',
   'screens.accountArea.deviceList.whereYouAreSignedIn': 'Signed-in devices',
   'screens.accountArea.forThisProfile': 'For this profile',
@@ -3643,18 +3649,12 @@ const ENGLISH = {
   'screens.accountArea.hiddenPanel.hideTheWholeNameLibrary': 'Hide the {name} library',
   'screens.accountArea.hiddenPanel.programme': 'Programme',
   'screens.accountArea.hiddenPanel.readingWhatYouHaveHidden': 'Loading hidden items',
-  'screens.accountArea.hiddenPanel.theQuickestOfTheThreeSomebody':
-    'The quickest option. If you never watch TV, hide that library here and it won’t appear on your home page.',
-  'screens.accountArea.hiddenPanel.thingsYouHaveHidden': 'Hidden items',
+  'screens.accountArea.hiddenPanel.unhide': 'Unhide',
   'screens.accountArea.hiddenPanel.whatYouHaveHiddenCouldNotBeRead':
     'Couldn’t load your hidden items.',
-  'screens.accountArea.hiddenPanel.wholeLibrary': 'Whole library',
   'screens.accountArea.hiddenPanel.youHaveNotHiddenAnythingHiding':
     'You haven’t hidden anything. Items you hide from their page appear here.',
-  'screens.accountArea.homePanel.booksInProgressAndNextInSeries':
-    'Books you’re partway through, and the next in each series',
-  'screens.accountArea.homePanel.mixesRecentlyPlayedNewMusicAndRadio':
-    'Mixes, recently played, new music and radio',
+  'screens.accountArea.homeSettings.rows': 'Rows',
   'screens.accountArea.nothingInThisTime':
     'Nothing watched, played or read in this time. It all adds up here.',
   'screens.accountArea.onlyAnAdministratorCanChangeYourUsername':
@@ -3704,14 +3704,14 @@ const ENGLISH = {
     'When a linked server has a better-quality version of a title and is reachable, play that version instead.',
   'screens.accountArea.reducedMakesSeeThroughPanelsSolid':
     'Reduced makes see-through surfaces solid, which is easier to read. System follows this device’s own setting.',
-  'screens.accountArea.sharePanel.anybodyHoldingOneOfTheseCan':
-    'Anyone with one of these share links can watch what it points to without an account. Revoking a link stops it immediately, including for anyone watching through it.',
+  'screens.accountArea.sharePanel.noneLive': 'None of your share links are live.',
+  'screens.accountArea.sharePanel.notOpenedYet': 'Not opened yet',
+  'screens.accountArea.sharePanel.openedTimes': 'Opened {times}',
   'screens.accountArea.sharePanel.readingYourLinks': 'Loading your share links',
   'screens.accountArea.sharePanel.theLinkToTitleStopsWorking':
     'The share link for {title} stops working immediately, including for anyone watching through it now.',
   'screens.accountArea.sharePanel.youHaveNotHandedOutAny':
     'You haven’t created any share links. Share something from its page to create one.',
-  'screens.accountArea.sharePanel.yourLinks': 'Your share links',
   'screens.accountArea.short.accentColour': 'The colour of buttons, switches and marks',
   'screens.accountArea.short.bestVersion': 'Play a linked server’s better copy when there is one',
   'screens.accountArea.short.browserPlayer':
@@ -3719,6 +3719,7 @@ const ENGLISH = {
   'screens.accountArea.short.connections': 'How many pieces of a video load at once',
   'screens.accountArea.short.language': 'The language Valence speaks to this profile',
   'screens.accountArea.short.movement': 'How much Valence animates',
+  'screens.accountArea.short.seasonalRows': 'Show seasonal rows on the home page',
   'screens.accountArea.short.skipIntros': 'Jump past intros without pressing Skip',
   'screens.accountArea.short.stillWatching':
     'How many episodes play in a row before Valence checks you’re there',
@@ -4430,7 +4431,6 @@ const ENGLISH = {
   'screens.adminArea.audiobookMatchDialog.yourFilesLast': 'Your files last {length}',
   'screens.adminArea.auditPanel.aboutTheAuditLog': 'About the audit log',
   'screens.adminArea.auditPanel.action': 'Action',
-  'screens.adminArea.auditPanel.addressSameMachine': '{address} · same machine',
   'screens.adminArea.auditPanel.apiKeyName': 'API key · {name}',
   'screens.adminArea.auditPanel.everySignInAndChange':
     'Every sign-in, and every change made to accounts, profiles, roles, settings, libraries, titles, files, requests, links, plugins, webhooks and backups, with who did it, when and where from.',
@@ -8499,10 +8499,8 @@ const ENGLISH = {
   'screens.historyPanel.nothingYetWhatYouWatchAnd':
     'Nothing yet. What you watch and read appears here, and only you can see it.',
   'screens.historyPanel.readingYourHistory': 'Loading your history',
-  'screens.historyPanel.seriesWhenDurationWatched': '{series} · {when} · {duration} watched',
   'screens.historyPanel.viewingsAreForgottenAutomaticallyAfterA':
     'Watch history is deleted automatically after one year. Reading progress is kept until you clear it.',
-  'screens.historyPanel.whenDurationWatched': '{when} · {duration} watched',
   'screens.home.useKeepGenreOffHome.genreIsOffYourHomePage': '{genre} is off your home page',
   'screens.householdOnboarding.aPasskeyIsOptional':
     'Optional: a passkey lets you sign in with your face, fingerprint or screen lock instead of a password. You can add one later in your security settings.',
@@ -8539,7 +8537,6 @@ const ENGLISH = {
     'Everybody on this account gets a profile of their own, with their own history, favourites and progress. As the account’s owner, only you can add, remove, lock or limit them.',
   'screens.householdProfiles.everythingNameWatchedGoes':
     'Everything {name} watched goes with the profile: history, progress, favourites, ratings and hidden items. This can’t be undone.',
-  'screens.householdProfiles.librariesAndAges': 'Libraries and ages',
   'screens.householdProfiles.makeNameTheOwner': 'Make {name} the owner?',
   'screens.householdProfiles.makeOwner': 'Make owner',
   'screens.householdProfiles.nameCanNoLongerAsk':
@@ -10225,7 +10222,6 @@ const ENGLISH = {
   'screens.showDialog.resumeStartSeconds': 'Resume {startSeconds}',
   'screens.showDialog.theEpisodesCouldNotBeRead': 'Couldn’t load the episodes.',
   'screens.showStatusBadge.cancelled': 'Cancelled',
-  'screens.showStatusBadge.ended': 'Ended',
   'screens.showStatusBadge.inProduction': 'In production',
   'screens.showStatusBadge.pilot': 'Pilot',
   'screens.showStatusBadge.planned': 'Planned',

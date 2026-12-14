@@ -42,7 +42,7 @@ const DevicePlaybackRows = () => {
           />
         }
         description={
-          <span className="flex flex-col gap-1.5">
+          <span className="flex flex-col items-start gap-1.5">
             {say('screens.accountArea.short.browserPlayer')}
             <BrowserPlayerStatus player={player} />
           </span>

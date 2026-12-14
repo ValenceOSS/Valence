@@ -187,8 +187,32 @@ describe('HomePanel', () => {
     renderInAShell(<HomePanel />);
 
     expect(await screen.findByRole('switch', { name: 'Show Music on home' })).toBeChecked();
-    expect(screen.getByText('Mixes, recently played, new music and radio')).toBeInTheDocument();
     expect(screen.queryByRole('switch', { name: 'Show Audiobooks on home' })).toBeNull();
+  });
+
+  it('lists music with this server’s libraries, not under a linked server', async () => {
+    renderInAShell(<HomePanel />);
+
+    const music = await screen.findByRole('switch', { name: 'Show Music on home' });
+    const films = await screen.findByRole('switch', { name: 'Show Films on home' });
+
+    expect(films.compareDocumentPosition(music) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      music.compareDocumentPosition(await screen.findByText('Friend’s server')) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it('still offers music where this server has no films or programmes of its own', async () => {
+    fetchLibraries.mockResolvedValue([
+      { id: 'music', name: 'Music', kind: 'music' },
+      { id: 'their-anime', name: 'Anime', kind: 'anime', linkedServerId: 'friend' },
+    ]);
+
+    renderInAShell(<HomePanel />);
+
+    expect(await screen.findByRole('switch', { name: 'Show Music on home' })).toBeInTheDocument();
+    expect(await screen.findByText('This server')).toBeInTheDocument();
   });
 
   it('keeps music off the home page when its switch is turned off', async () => {

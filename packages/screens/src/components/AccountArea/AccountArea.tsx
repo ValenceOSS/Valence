@@ -115,7 +115,7 @@ const AccountArea = ({
     ) : panel === 'home' ? (
       <HomeSettings />
     ) : panel === 'notifications' ? (
-      <PanelCard isFlush>
+      <PanelCard title={say('common.onThisDevice')} isFlush>
         <SettingList isInset>
           <DesktopNoticesRow />
         </SettingList>
@@ -129,7 +129,7 @@ const AccountArea = ({
     ) : panel === 'links' ? (
       <SharePanel />
     ) : panel === 'history' ? (
-      <PanelCard isFlush>
+      <PanelCard title={say('common.history')} isFlush>
         <HistoryPanel />
       </PanelCard>
     ) : panel === 'hidden' ? (
@@ -137,7 +137,7 @@ const AccountArea = ({
     ) : panel === 'security' ? (
       <>
         {isDemo ? null : (
-          <PanelCard isFlush>
+          <PanelCard title={say('common.signingIn')} isFlush>
             <SettingList isInset>
               <FirstPassword onChanged={onChanged} />
 
@@ -159,11 +159,9 @@ const AccountArea = ({
         )}
       </>
     ) : pluginPage === undefined ? null : (
-      <PanelCard title={say('common.fromPluginName', { pluginName: pluginPage.pluginName })}>
-        <PluginSurfaceView
-          place={{ kind: 'page', pluginId: pluginPage.pluginId, pageId: pluginPage.pageId }}
-        />
-      </PanelCard>
+      <PluginSurfaceView
+        place={{ kind: 'page', pluginId: pluginPage.pluginId, pageId: pluginPage.pageId }}
+      />
     );
 
   return (

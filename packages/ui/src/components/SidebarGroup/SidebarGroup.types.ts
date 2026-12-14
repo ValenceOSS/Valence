@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { IconGlyph } from '@ValenceUI/Icon.types';
 
 type SidebarItem = {
@@ -27,6 +28,7 @@ type SidebarGroupProps = {
   onOpenChange?: (isOpen: boolean) => void;
   isCollapsed?: boolean;
   className?: string;
+  style?: CSSProperties;
 };
 
 export type { SidebarGroupProps, SidebarItem };

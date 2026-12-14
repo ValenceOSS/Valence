@@ -3,6 +3,7 @@ import { Bin as BinIcon, Key as KeyIcon, PenLine as PenLineIcon } from '@keyline
 import { Check as CheckFilledIcon } from '@keyline-icons/react/fill';
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@ValenceUI/Button';
+import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
 import { ScopedField } from '@ValenceUI/ScopedField';
 import { SettingRow } from '@ValenceUI/SettingRow';
 import { TextField } from '@ValenceUI/TextField';
@@ -23,8 +24,8 @@ import { say } from '@ValenceI18n/say';
 const DEFAULT_NAME = say('common.thisDevice');
 
 /**
- * Lets somebody enrol a passkey on this device and remove ones they no longer have, so they can sign
- * in with a fingerprint or a security key instead of a password. Lists what is already enrolled with
+ * Lets somebody enrol a passkey on this device and remove ones they no longer have, once they have
+ * said they mean it, so they can sign in with a fingerprint or a security key instead of a password. Lists what is already enrolled with
  * when each was last used, since a passkey nobody recognises is one worth removing.
  *
  * A client whose passkeys are added in the browser offers to open Valence there instead. A session
@@ -40,6 +41,8 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
   const [message, setMessage] = useState<string | null>(null);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState('');
+  const [removing, setRemoving] = useState<Passkey | null>(null);
+  const [isRemoving, setIsRemoving] = useState(false);
   const [isConfirmed, setIsConfirmed] = useState(true);
 
   const unavailable = describePasskeyUnavailability();
@@ -122,8 +125,14 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
 
   const remove = async (passkey: Passkey) => {
     setMessage(null);
+    setIsRemoving(true);
 
-    if (!(await deletePasskey(passkey.id))) {
+    const isRemoved = await deletePasskey(passkey.id);
+
+    setIsRemoving(false);
+    setRemoving(null);
+
+    if (!isRemoved) {
       setMessage(say('screens.passkeySetup.thatPasskeyCouldNotBeRemoved'));
 
       return;
@@ -158,12 +167,9 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
         )}
 
         {isLoading || passkeys.length === 0 ? null : (
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-col divide-y divide-[var(--surface-line)] rounded-xl border border-[var(--surface-line)]">
             {passkeys.map((passkey) => (
-              <li
-                key={passkey.id}
-                className="flex items-center justify-between gap-3 rounded-md bg-surface-raised px-3 py-2"
-              >
+              <li key={passkey.id} className="flex min-h-12 items-center gap-3 px-3 py-2">
                 {renamingId === passkey.id ? (
                   <form
                     noValidate
@@ -197,33 +203,41 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
                   </form>
                 ) : (
                   <>
-                    <span className="flex items-center gap-2 text-sm text-text">
-                      <Icon of={KeyIcon} size={16} />
-                      {passkey.name ?? say('screens.passkeySetup.unnamedPasskey')}
+                    <span className="flex min-w-0 flex-1 items-center gap-2.5 text-sm font-medium text-text">
+                      <Icon of={KeyIcon} size={16} tone="muted" className="shrink-0" />
+                      <span className="truncate">
+                        {passkey.name ?? say('screens.passkeySetup.unnamedPasskey')}
+                      </span>
                     </span>
 
-                    <span className="flex items-center gap-1">
+                    <span className="flex shrink-0 items-center gap-0.5">
                       <Button
+                        isIconOnly
                         variant="ghost"
                         size="sm"
+                        label={say('common.renameName', {
+                          name: passkey.name ?? say('screens.passkeySetup.unnamedPasskey'),
+                        })}
                         onClick={() => {
                           setRenamingId(passkey.id);
                           setRenameValue(passkey.name ?? '');
                         }}
                       >
                         <Icon of={PenLineIcon} size={16} />
-                        {say('common.rename')}
                       </Button>
 
                       <Button
+                        isIconOnly
                         variant="ghost"
                         size="sm"
+                        label={say('common.forgetName', {
+                          name: passkey.name ?? say('screens.passkeySetup.unnamedPasskey'),
+                        })}
                         onClick={() => {
-                          void remove(passkey);
+                          setRemoving(passkey);
                         }}
                       >
-                        <Icon of={BinIcon} size={16} />
-                        {say('common.forget')}
+                        <Icon of={BinIcon} size={16} tone="danger" />
                       </Button>
                     </span>
                   </>
@@ -249,6 +263,8 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
           >
             <ScopedField
               label={say('common.passkeyName')}
+              isLabelHidden
+              placeholder={say('common.passkeyName')}
               type="text"
               value={name}
               onValueChange={setName}
@@ -270,6 +286,25 @@ const PasskeySetup = ({ onChanged }: PasskeySetupProps) => {
           </div>
         ) : null}
       </div>
+
+      <ConfirmDialog
+        title={say('common.removeName', {
+          name: removing?.name ?? say('screens.passkeySetup.unnamedPasskey'),
+        })}
+        detail={say('phone.theAccount.theSecurity.itWillNoLongerSignYou')}
+        confirmLabel={say('common.removeIt')}
+        isDestructive
+        isBusy={isRemoving}
+        isOpen={removing !== null}
+        onClose={() => {
+          setRemoving(null);
+        }}
+        onConfirm={() => {
+          if (removing !== null) {
+            void remove(removing);
+          }
+        }}
+      />
     </div>
   );
 };

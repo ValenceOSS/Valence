@@ -13,6 +13,8 @@ const Viewing = z
     mediaItemId: z.string(),
     title: z.string().nullable(),
     seriesTitle: z.string().nullable(),
+    seasonNumber: z.number().int().nullable(),
+    episodeNumber: z.number().int().nullable(),
     startedAt: z.string().datetime(),
     lastWatchedAt: z.string().datetime(),
     secondsWatched: z.number().nonnegative(),

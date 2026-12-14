@@ -146,6 +146,8 @@ describe('Account', () => {
             title: 'Half Loop',
             seriesTitle: 'Severance',
             seriesId: 'series-1',
+            seasonNumber: null,
+            episodeNumber: null,
             startedAt: new Date().toISOString(),
             lastWatchedAt: new Date().toISOString(),
             secondsWatched: 600,

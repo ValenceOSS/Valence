@@ -26,6 +26,7 @@ type SidebarProps = {
   footer?: ReactNode;
   lead?: ReactNode;
   variant?: SidebarVariant;
+  risesIn?: boolean;
   className?: string;
 };
 

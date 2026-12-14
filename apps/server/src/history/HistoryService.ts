@@ -7,6 +7,8 @@ type Viewing = {
   title: string | null;
   seriesTitle: string | null;
   seriesId: string | null;
+  seasonNumber: number | null;
+  episodeNumber: number | null;
   startedAt: string;
   lastWatchedAt: string;
   secondsWatched: number;

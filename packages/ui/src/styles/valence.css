@@ -199,6 +199,9 @@
   font-weight: 300 900;
   font-style: normal;
   font-display: swap;
+  ascent-override: 100%;
+  descent-override: 25%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -1091,6 +1094,27 @@ body[data-scroll-locked] .valence-navbar {
   from {
     opacity: 0;
   }
+}
+
+@keyframes valence-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+.valence-rise {
+  animation: valence-rise 480ms var(--ease-drawer) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .valence-rise {
+    animation-name: valence-fade;
+  }
+}
+
+:root[data-motion='reduced'] .valence-rise {
+  animation-name: valence-fade;
 }
 
 .valence-gloss {

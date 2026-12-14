@@ -7,6 +7,9 @@ const hidden = (overrides: Partial<Hidden> = {}): Hidden => ({
   subjectId: 'library-2',
   title: 'Shows',
   hiddenAt: '2026-09-23T00:00:00.000Z',
+  artworkMediaId: null,
+  libraryKind: null,
+  libraryFlavour: null,
   ...overrides,
 });
 

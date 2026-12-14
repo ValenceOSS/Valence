@@ -11,6 +11,8 @@ const REVEAL_MARGIN = 56;
 
 const FADE = 48;
 
+const RISE_STEP = 70;
+
 /**
  * The one column of destinations standing against the left edge of a full page — an admin area, an
  * account — grouped and foldable rather than a flat list, and reducible to icons for a page that
@@ -45,6 +47,8 @@ const FADE = 48;
  * @param lead - What sits under the brand, above every group, such as a way to search.
  * @param variant - Whether it stands flush against the page's own edge, or floats a step in from
  *   every edge with a border and a shadow of its own.
+ * @param risesIn - Whether its parts rise into place one after another as the dialog holding it
+ *   opens, from the head down to the footer.
  * @param className - Extra classes for the caller's own layout.
  */
 const Sidebar = ({
@@ -61,6 +65,7 @@ const Sidebar = ({
   footer,
   lead,
   variant = 'flush',
+  risesIn = false,
   className,
 }: SidebarProps) => {
   const [pointedAt, setPointedAt] = useState<string | null>(null);
@@ -71,6 +76,8 @@ const Sidebar = ({
   const isFloating = variant === 'floating';
   const isRail = isCollapsed && collapsedVariant === 'rail';
   const [hidden, setHidden] = useState({ isAbove: false, isBelow: false });
+  const risingAt = (step: number) =>
+    risesIn ? { style: { animationDelay: `${(step * RISE_STEP).toString()}ms` } } : {};
 
   const measure = () => {
     const list = scroller.current;
@@ -184,9 +191,11 @@ const Sidebar = ({
 
       {lead === undefined ? null : (
         <div
+          {...risingAt(0)}
           className={cn(
             'shrink-0 pt-4',
             isRail ? 'flex w-16 justify-center' : 'w-[var(--panel-width,15rem)] px-3',
+            risesIn && 'valence-rise',
           )}
         >
           {lead}
@@ -216,6 +225,8 @@ const Sidebar = ({
       >
         {groups.map((group, index) => (
           <SidebarGroup
+            {...risingAt(index + 1)}
+            {...(risesIn ? { className: 'valence-rise' } : {})}
             key={group.id ?? group.label ?? `group-${index.toString()}`}
             {...(group.label === undefined ? {} : { label: group.label })}
             {...(group.count === undefined ? {} : { count: group.count })}
@@ -246,8 +257,10 @@ const Sidebar = ({
 
       {footer === undefined ? null : (
         <div
+          {...risingAt(groups.length + 1)}
           className={cn(
             'flex shrink-0 flex-col gap-2 pt-3',
+            risesIn && 'valence-rise',
             isRail ? 'w-16 items-center px-3' : 'w-[var(--panel-width,15rem)] px-3',
           )}
         >

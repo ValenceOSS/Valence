@@ -48,8 +48,9 @@ const SIGN_OUT = 'sign-out';
  *
  * It is laid out as a settings window: whose account it is and every page of it down the left, and
  * the page chosen beside them. Where the window is too narrow for both, the list comes first and a
- * page slides in over it, with a way back. Every setting is kept the moment it is changed, so there
- * is no button to save and nothing outstanding when the dialog is shut.
+ * page slides in over it, with a way back. The list rises into place as the dialog opens, and not
+ * again on coming back to it. Every setting is kept the moment it is changed, so there is no button
+ * to save and nothing outstanding when the dialog is shut.
  *
  * Which page is open is in the address, so a particular one can be linked to and the back button
  * moves between them.
@@ -66,13 +67,19 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
   const isOpen = panel !== null;
   const [wasOpen, setWasOpen] = useState(false);
   const [isListShown, setIsListShown] = useState(true);
+  const [hasLeftTheList, setHasLeftTheList] = useState(false);
 
   if (isOpen !== wasOpen) {
     setWasOpen(isOpen);
 
     if (isOpen) {
       setIsListShown(panel === ACCOUNT_OPENS_ON);
+      setHasLeftTheList(false);
     }
+  }
+
+  if (isOpen && !hasRoomForTwo && !isListShown && !hasLeftTheList) {
+    setHasLeftTheList(true);
   }
 
   const asked = useQuery({ ...profileQueries.watching(), enabled: isOpen });
@@ -195,6 +202,7 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
                 },
               ]}
               areGroupsFoldable={false}
+              risesIn={!hasLeftTheList}
               value={hasRoomForTwo ? showing : ''}
               onSelect={(next) => {
                 if (next === SIGN_OUT) {
@@ -230,8 +238,6 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
 
         {isShowingThePage ? (
           <div className="relative isolate flex min-w-0 flex-1 flex-col overflow-hidden">
-            <AccountGlow shift={hasRoomForTwo ? '18rem' : '0px'} />
-
             <AnimatePresence mode="popLayout" custom={direction} initial={false}>
               <motion.div
                 key={showing}
@@ -245,7 +251,11 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
               >
                 <AccountPageHead
                   title={chosen?.label ?? say('common.profile')}
-                  detail={accountPageDetail(showing)}
+                  detail={
+                    showingPlugin === null
+                      ? accountPageDetail(showing)
+                      : say('common.fromPluginName', { pluginName: showingPlugin.pluginName })
+                  }
                   {...(hasRoomForTwo
                     ? {}
                     : {

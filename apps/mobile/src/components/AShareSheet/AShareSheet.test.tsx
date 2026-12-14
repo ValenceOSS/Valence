@@ -18,6 +18,7 @@ const MADE = {
   mediaId: null,
   seriesId: null,
   bookId: aBook().id,
+  artworkMediaId: null,
   title: 'Dune',
   createdAt: '2026-09-23T10:00:00.000Z',
   expiresAt: null,

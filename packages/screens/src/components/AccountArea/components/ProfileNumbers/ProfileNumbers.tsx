@@ -62,12 +62,12 @@ const timeOf = (seconds: number) =>
  * all time: a row for each kind of library the server has, films, series and anime together, then
  * music, then books with audiobooks, each with its counts beneath its name and the time spent on
  * it at its end. A kind with nothing in the range is left out, and the card says so where every
- * one is. Starts on the last year, keeps the figures it has while another range is read so the
+ * one is. Starts on all time, keeps the figures it has while another range is read so the
  * card does not empty and refill, and shows nothing at all where the figures could not be read,
  * since the rest of the page stands without them.
  */
 const ProfileNumbers = () => {
-  const [range, setRange] = useState<HistorySummaryRange>('year');
+  const [range, setRange] = useState<HistorySummaryRange>('all');
   const libraries = useQuery(libraryQueries.all()).data ?? [];
   const summary = useQuery({
     ...viewingQueries.summary(range),

@@ -48,13 +48,15 @@ const ProfileRoster = ({ profiles, menuFor, onAdd }: ProfileRosterProps) => {
           <li
             key={profile.id}
             className={cn(
-              'flex items-center gap-3 border-b border-[var(--surface-line)] py-2 ps-3 last:border-b-0 in-[.valence-card-face]:border-[var(--surface-card-line)] in-[.valence-card-face]:ps-4 in-[.valence-card-face]:last:border-b',
+              'flex flex-wrap items-center gap-x-3.5 gap-y-2 border-b border-[var(--surface-line)] py-3 ps-3 last:border-b-0 in-[.valence-card-face]:border-[var(--surface-card-line)] in-[.valence-card-face]:ps-4 in-[.valence-card-face]:last:border-b',
               menuFor === undefined ? 'pe-3' : 'pe-1.5',
             )}
           >
-            <ProfileFace profile={profile} className="size-8 shrink-0 text-xs" />
+            <ProfileFace profile={profile} className="size-12 shrink-0 text-base" />
 
-            <span className="min-w-0 flex-1 truncate text-sm text-text">{profile.name}</span>
+            <span className="min-w-0 flex-1 truncate text-[0.9375rem] font-medium text-text">
+              {profile.name}
+            </span>
 
             <span className="flex shrink-0 flex-wrap items-center gap-1.5">
               {profile.isOwner ? (

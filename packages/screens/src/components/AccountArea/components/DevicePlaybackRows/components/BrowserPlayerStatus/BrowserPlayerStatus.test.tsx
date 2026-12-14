@@ -9,33 +9,28 @@ describe('BrowserPlayerStatus', () => {
     expect(screen.getByText('Checking this browser')).toBeInTheDocument();
   });
 
-  it('says it is supported here, beside a green dot', () => {
+  it('says it is supported here, and nothing more', () => {
     const { container } = render(<BrowserPlayerStatus player={{ state: 'ready' }} />);
 
-    expect(screen.getByText('Supported in this browser')).toBeInTheDocument();
-    expect(container.querySelector('.bg-success')).not.toBeNull();
+    expect(container).toHaveTextContent(/^Supported in this browser$/u);
   });
 
-  it('says it is partly supported here, and why not more, beside an amber dot', () => {
-    const { container } = render(<BrowserPlayerStatus player={{ state: 'partial', gap: 'gpu' }} />);
+  it('says it is partly supported here, and why not more', () => {
+    render(<BrowserPlayerStatus player={{ state: 'partial', gap: 'gpu' }} />);
 
+    expect(screen.getByText('Partly supported in this browser')).toBeInTheDocument();
     expect(
-      screen.getByText(
-        'Partly supported in this browser. It needs WebGPU, which is turned off or missing.',
-      ),
+      screen.getByText('It needs WebGPU, which is turned off or missing.'),
     ).toBeInTheDocument();
-    expect(container.querySelector('.bg-warning')).not.toBeNull();
   });
 
   it('says it is not supported here, and why', () => {
-    const { container } = render(<BrowserPlayerStatus player={{ state: 'missing', gap: 'gpu' }} />);
+    render(<BrowserPlayerStatus player={{ state: 'missing', gap: 'address' }} />);
 
+    expect(screen.getByText('Not supported in this browser')).toBeInTheDocument();
     expect(
-      screen.getByText(
-        'Not supported in this browser. It needs WebGPU, which is turned off or missing.',
-      ),
+      screen.getByText('It needs a secure address, one that starts with https.'),
     ).toBeInTheDocument();
-    expect(container.querySelector('.bg-success')).toBeNull();
   });
 
   it('names itself for React DevTools', () => {

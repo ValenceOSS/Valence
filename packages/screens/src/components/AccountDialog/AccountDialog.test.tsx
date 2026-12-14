@@ -314,6 +314,12 @@ describe('what each client and server offers', () => {
     expect(within(theList()).getByText('Plugins')).toBeInTheDocument();
   });
 
+  it('says under a plugin’s page heading which plugin it is from', async () => {
+    draw('plugin.anilist.tracking');
+
+    expect(await screen.findByText('From AniList')).toBeInTheDocument();
+  });
+
   it('goes back to the profile, and says why, when the plugin page open is turned off', async () => {
     const told = draw('plugin.anilist.tracking');
 

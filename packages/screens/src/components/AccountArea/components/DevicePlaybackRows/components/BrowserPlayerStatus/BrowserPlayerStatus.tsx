@@ -1,4 +1,4 @@
-import { cn } from '@ValenceUI/cn';
+import { Badge } from '@ValenceUI/Badge';
 import { say } from '@ValenceI18n/say';
 import type { BrowserPlayerGap } from '@ValenceClient/playback/BrowserPlayerGap';
 import type { BrowserPlayerStatusProps } from './BrowserPlayerStatus.types';
@@ -12,40 +12,42 @@ const GAPS: Record<BrowserPlayerGap, string> = {
 };
 
 /**
- * Whether Valence's own player works in this browser, as a dot and a line: a pulsing grey dot while
- * the browser is asked, a green one where it works, an amber one where it works only in part, with
- * what keeps it from the rest, and a grey one where it does not, with what stands in its way.
+ * Whether Valence's own player works in this browser, as a badge: checking while the browser is
+ * asked, supported where it works, partly supported where it works only in part, and not supported
+ * where it does not, those two followed by what stands in its way.
  *
  * @param player - What the browser answered.
  */
-const BrowserPlayerStatus = ({ player }: BrowserPlayerStatusProps) => (
-  <span className="flex items-baseline gap-2">
-    <span
-      aria-hidden
-      className={cn(
-        'relative top-[-0.1em] size-1.5 shrink-0 rounded-full',
-        player.state === 'ready'
-          ? 'bg-success'
-          : player.state === 'partial'
-            ? 'bg-warning'
-            : 'bg-text-muted',
-        player.state === 'checking' && 'animate-pulse',
-      )}
-    />
-
-    <span>
-      {player.state === 'checking'
-        ? say('screens.accountArea.browserPlayer.checkingThisBrowser')
-        : player.state === 'ready'
-          ? say('screens.accountArea.browserPlayer.supportedHere')
-          : `${say(
+const BrowserPlayerStatus = ({ player }: BrowserPlayerStatusProps) => {
+  switch (player.state) {
+    case 'checking':
+      return (
+        <Badge size="sm" tone="busy">
+          {say('screens.accountArea.browserPlayer.checkingThisBrowser')}
+        </Badge>
+      );
+    case 'ready':
+      return (
+        <Badge size="sm" tone="success">
+          {say('screens.accountArea.browserPlayer.supportedHere')}
+        </Badge>
+      );
+    case 'partial':
+    case 'missing':
+      return (
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <Badge size="sm" tone={player.state === 'partial' ? 'warning' : 'ended'}>
+            {say(
               player.state === 'partial'
                 ? 'screens.accountArea.browserPlayer.partlySupportedHere'
                 : 'screens.accountArea.browserPlayer.notSupportedHere',
-            )} ${GAPS[player.gap]}`}
-    </span>
-  </span>
-);
+            )}
+          </Badge>
+          <span>{GAPS[player.gap]}</span>
+        </span>
+      );
+  }
+};
 
 BrowserPlayerStatus.displayName = 'BrowserPlayerStatus';
 

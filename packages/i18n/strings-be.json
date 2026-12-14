@@ -4826,6 +4826,11 @@
     "context": "Shown, used in several places, among them the admin (from `describeReencodeState`) and the admin area (from `adminSections`)."
   },
   {
+    "handler": "common.ended",
+    "text": "Завершаны",
+    "context": "Says something has ended: a programme no longer making episodes, or a share link that no longer works."
+  },
+  {
     "handler": "common.endOfChapter",
     "text": "Канец раздзела",
     "context": "Shown, used in the listening of the television app and in the audiobook panel in the audiobook bar."
@@ -5745,6 +5750,11 @@
     "handler": "common.loadingTitle",
     "text": "Загрузка: {title}",
     "context": "The label of a splash screen, used in the signed in and in the watch page. {title} is filled in by the app."
+  },
+  {
+    "handler": "common.localhost",
+    "text": "Localhost",
+    "context": "Said in place of an address that is the server's own machine, such as ::1 or 127.0.0.1, wherever an address something connected from is shown."
   },
   {
     "handler": "common.login",
@@ -15521,7 +15531,7 @@
   {
     "handler": "screens.accountArea.browserPlayer.checkingThisBrowser",
     "text": "Checking this browser",
-    "context": "Under the \"Direct play more video codecs\" setting, beside a pulsing grey dot, while Valence asks the browser whether it can work there."
+    "context": "A badge under the \"Direct play more video codecs\" setting while Valence asks the browser whether it can work there."
   },
   {
     "handler": "screens.accountArea.browserPlayer.decodesNoVideoFormats",
@@ -15541,17 +15551,17 @@
   {
     "handler": "screens.accountArea.browserPlayer.notSupportedHere",
     "text": "Not supported in this browser.",
-    "context": "Under the \"Direct play more video codecs\" setting, beside a grey dot, followed by why, such as \"It needs WebGPU, which is turned off or missing.\""
+    "context": "A badge under the \"Direct play more video codecs\" setting, followed by why, such as \"It needs WebGPU, which is turned off or missing.\""
   },
   {
     "handler": "screens.accountArea.browserPlayer.partlySupportedHere",
     "text": "Partly supported in this browser.",
-    "context": "Under the \"Direct play more video codecs\" setting, beside an amber dot, followed by why it cannot do more, such as \"It needs WebGPU, which is turned off or missing.\" The browser can still play more files by repackaging them, but cannot decode video itself."
+    "context": "A badge under the \"Direct play more video codecs\" setting, followed by why it cannot do more, such as \"It needs WebGPU, which is turned off or missing.\" The browser can still play more files by repackaging them, but cannot decode video itself."
   },
   {
     "handler": "screens.accountArea.browserPlayer.supportedHere",
     "text": "Supported in this browser",
-    "context": "Under the \"Direct play more video codecs\" setting, beside a green dot: it works in this browser."
+    "context": "A badge under the \"Direct play more video codecs\" setting: it works in this browser."
   },
   {
     "handler": "screens.accountArea.count.audiobooksHeard.one",
@@ -15604,6 +15614,11 @@
     "context": "The detail of a confirm dialog in the device list in the account area. {count} is a number."
   },
   {
+    "handler": "screens.accountArea.deviceList.lastActiveWhen",
+    "text": "Last active {when}",
+    "context": "Beside a device in the account settings: when it was last used. {when} is a date and time."
+  },
+  {
     "handler": "screens.accountArea.deviceList.leaveItEmptyToGoBack",
     "text": "Пакінь пустым, каб вярнуцца да {name}.",
     "context": "A note under the name field when renaming a device. {name} is the name Valence gives the device itself, such as \"iPhone 17 Pro Max\"."
@@ -15614,6 +15629,11 @@
     "context": "Shown in the device list in the account area."
   },
   {
+    "handler": "screens.accountArea.deviceList.otherDevices",
+    "text": "Other devices",
+    "context": "Title of the card listing every device this account is signed in on apart from the one being used, in the account settings."
+  },
+  {
     "handler": "screens.accountArea.deviceList.readingYourDevices",
     "text": "Загрузка тваіх прылад",
     "context": "The label of a spinner in the device list in the account area."
@@ -15622,6 +15642,16 @@
     "handler": "screens.accountArea.deviceList.renameThisDevice",
     "text": "Перайменаваць гэтую прыладу",
     "context": "The title of the dialog for giving one of your signed-in devices a name of your own, opened from the devices list on your account."
+  },
+  {
+    "handler": "screens.accountArea.deviceList.signedInNowhereElse",
+    "text": "You’re not signed in on any other device.",
+    "context": "Shown in the Other devices card of the account settings when this is the only device signed in."
+  },
+  {
+    "handler": "screens.accountArea.deviceList.signedInWhen",
+    "text": "Signed in {when}",
+    "context": "Under when a device was last used, in the account settings. {when} is a date and time."
   },
   {
     "handler": "screens.accountArea.deviceList.thatDeviceCouldNotBeRenamed",
@@ -15659,14 +15689,9 @@
     "context": "The label of a spinner in the hidden panel in the account area."
   },
   {
-    "handler": "screens.accountArea.hiddenPanel.theQuickestOfTheThreeSomebody",
-    "text": "Самы хуткі варыянт. Калі ты ніколі не глядзіш тэлевізар, схавай тут гэтую бібліятэку, і яна не з’явіцца на тваёй галоўнай старонцы.",
-    "context": "Text shown in the hidden panel in the account area."
-  },
-  {
-    "handler": "screens.accountArea.hiddenPanel.thingsYouHaveHidden",
-    "text": "Схаваныя элементы",
-    "context": "The label of a data table in the hidden panel in the account area."
+    "handler": "screens.accountArea.hiddenPanel.unhide",
+    "text": "Unhide",
+    "context": "A button beside a hidden film or programme in the account settings that brings it back into browsing."
   },
   {
     "handler": "screens.accountArea.hiddenPanel.whatYouHaveHiddenCouldNotBeRead",
@@ -15674,24 +15699,14 @@
     "context": "Shown where what you have hidden could not be read from the server, followed by a sentence about why and a button to try again."
   },
   {
-    "handler": "screens.accountArea.hiddenPanel.wholeLibrary",
-    "text": "Уся бібліятэка",
-    "context": "Shown in the hidden panel in the account area."
-  },
-  {
     "handler": "screens.accountArea.hiddenPanel.youHaveNotHiddenAnythingHiding",
     "text": "Ты нічога не схаваў. Элементы, схаваныя са сваёй старонкі, з’явяцца тут.",
     "context": "Shown in the hidden panel in the account area."
   },
   {
-    "handler": "screens.accountArea.homePanel.booksInProgressAndNextInSeries",
-    "text": "Books you’re partway through, and the next in each series",
-    "context": "The short line under the Audiobooks switch in the Home page settings: the home page rows it shows or hides."
-  },
-  {
-    "handler": "screens.accountArea.homePanel.mixesRecentlyPlayedNewMusicAndRadio",
-    "text": "Mixes, recently played, new music and radio",
-    "context": "The short line under the Music switch in the Home page settings: the home page rows it shows or hides."
+    "handler": "screens.accountArea.homeSettings.rows",
+    "text": "Rows",
+    "context": "A heading in the Home page settings, over the card with the seasonal rows switch."
   },
   {
     "handler": "screens.accountArea.nothingInThisTime",
@@ -15864,9 +15879,19 @@
     "context": "The information about the Transparency setting on the Appearance page."
   },
   {
-    "handler": "screens.accountArea.sharePanel.anybodyHoldingOneOfTheseCan",
-    "text": "Той, хто мае адну з гэтых спасылак доступу, можа глядзець тое, на што яна вядзе, без уліковага запісу. Адклік спасылкі спыняе яе адразу, у тым ліку для тых, хто глядзіць праз яе.",
-    "context": "Text shown in the share panel in the account area."
+    "handler": "screens.accountArea.sharePanel.noneLive",
+    "text": "None of your share links are live.",
+    "context": "Shown in the card of live share links in the account settings when every link has ended."
+  },
+  {
+    "handler": "screens.accountArea.sharePanel.notOpenedYet",
+    "text": "Not opened yet",
+    "context": "Under a share link in the account settings: nobody has opened it."
+  },
+  {
+    "handler": "screens.accountArea.sharePanel.openedTimes",
+    "text": "Opened {times}",
+    "context": "Under a share link in the account settings. {times} says how often, such as \"1 time\" or \"2 of 5 times\"."
   },
   {
     "handler": "screens.accountArea.sharePanel.readingYourLinks",
@@ -15881,11 +15906,6 @@
   {
     "handler": "screens.accountArea.sharePanel.youHaveNotHandedOutAny",
     "text": "Ты пакуль не стварыў ніводнай спасылкі доступу. Падзяліся чым-небудзь са старонкі, каб стварыць.",
-    "context": "Shown in the share panel in the account area."
-  },
-  {
-    "handler": "screens.accountArea.sharePanel.yourLinks",
-    "text": "Твае спасылкі доступу",
     "context": "Shown in the share panel in the account area."
   },
   {
@@ -15917,6 +15937,11 @@
     "handler": "screens.accountArea.short.movement",
     "text": "How much Valence animates",
     "context": "The short line under \"Movement\" on the Appearance page; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.seasonalRows",
+    "text": "Show seasonal rows on the home page",
+    "context": "The short line under the \"Seasonal rows\" switch in the Home page settings; the information button beside the title says which seasons and when."
   },
   {
     "handler": "screens.accountArea.short.skipIntros",
@@ -18762,11 +18787,6 @@
     "handler": "screens.adminArea.auditPanel.action",
     "text": "Дзеянне",
     "context": "Column heading in the audit log: what was done."
-  },
-  {
-    "handler": "screens.adminArea.auditPanel.addressSameMachine",
-    "text": "{address} · той жа сервер",
-    "context": "In the audit log, an address that is the server's own machine. {address} is the address."
   },
   {
     "handler": "screens.adminArea.auditPanel.apiKeyName",
@@ -35389,19 +35409,9 @@
     "context": "The label of a spinner in the history panel."
   },
   {
-    "handler": "screens.historyPanel.seriesWhenDurationWatched",
-    "text": "{series} · {when} · прагледжана {duration}",
-    "context": "A line beneath an episode in a person's viewing history. {series} is the programme's name; {when} is when it was watched, such as \"Yesterday\"; {duration} is how much of it was watched, such as \"12:04\"."
-  },
-  {
     "handler": "screens.historyPanel.viewingsAreForgottenAutomaticallyAfterA",
     "text": "Гісторыя прагляду выдаляецца аўтаматычна праз год. Прагрэс чытання захоўваецца, пакуль ты яго не ачысціш.",
     "context": "Text shown in the history panel."
-  },
-  {
-    "handler": "screens.historyPanel.whenDurationWatched",
-    "text": "{when} · прагледжана {duration}",
-    "context": "A line beneath something in a person's viewing history. {when} is when it was watched, such as \"Yesterday\"; {duration} is how much of it was watched, such as \"1:12:04\"."
   },
   {
     "handler": "screens.home.useKeepGenreOffHome.genreIsOffYourHomePage",
@@ -35517,11 +35527,6 @@
     "handler": "screens.householdProfiles.everythingNameWatchedGoes",
     "text": "Усё, што глядзеў {name}, выдаляецца разам з профілем: гісторыя, прагрэс, абранае, ацэнкі і схаваныя элементы. Гэта нельга адмяніць.",
     "context": "The text of the dialog confirming a profile's removal. {name} is the profile."
-  },
-  {
-    "handler": "screens.householdProfiles.librariesAndAges",
-    "text": "Бібліятэкі і ўзросты",
-    "context": "An action on a profile: choose which libraries it sees and up to what age."
   },
   {
     "handler": "screens.householdProfiles.makeNameTheOwner",
@@ -42707,11 +42712,6 @@
   {
     "handler": "screens.showStatusBadge.cancelled",
     "text": "Скасаваны",
-    "context": "Where a show stands, on the badge beside its episode count."
-  },
-  {
-    "handler": "screens.showStatusBadge.ended",
-    "text": "Завершаны",
     "context": "Where a show stands, on the badge beside its episode count."
   },
   {

@@ -6,6 +6,7 @@ type PluginSurfaceProps = {
   surface: Surface;
   onAct: (action: SurfaceAction, fields: Record<string, string | boolean>) => void;
   isActing?: boolean;
+  isPage?: boolean;
   className?: string;
 };
 

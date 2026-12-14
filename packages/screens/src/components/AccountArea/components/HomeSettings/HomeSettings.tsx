@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { PanelCard } from '@ValenceUI/PanelCard';
 import { SettingList } from '@ValenceUI/SettingList';
 import { SettingRow } from '@ValenceUI/SettingRow';
+import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
 import { Switch } from '@ValenceUI/Switch';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
@@ -22,13 +23,17 @@ const HomeSettings = () => {
 
   return (
     <>
-      <PanelCard isFlush>
+      <PanelCard title={say('screens.accountArea.homeSettings.rows')} isFlush>
         <SettingList isInset>
           <SettingRow
             title={say('screens.accountArea.profileSettings.seasonalRows')}
-            description={say(
-              'screens.accountArea.profileSettings.showsChristmasFilmsOnTheHomePage',
-            )}
+            description={say('screens.accountArea.short.seasonalRows')}
+            info={
+              <SettingInfo
+                name={say('screens.accountArea.profileSettings.seasonalRows')}
+                detail={say('screens.accountArea.profileSettings.showsChristmasFilmsOnTheHomePage')}
+              />
+            }
           >
             <Switch
               label={say('screens.accountArea.profileSettings.seasonalRows')}

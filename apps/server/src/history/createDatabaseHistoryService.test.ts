@@ -30,6 +30,8 @@ describe('createDatabaseHistoryService', { timeout: STARTING_POSTGRES_MS }, () =
       title: null,
       seriesTitle: null,
       seriesId: null,
+      seasonNumber: null,
+      episodeNumber: null,
       startedAt: EVENING.toISOString(),
       lastWatchedAt: EVENING.toISOString(),
       secondsWatched: 600,
@@ -54,6 +56,8 @@ describe('createDatabaseHistoryService', { timeout: STARTING_POSTGRES_MS }, () =
       title: null,
       seriesTitle: null,
       seriesId: null,
+      seasonNumber: null,
+      episodeNumber: null,
       startedAt: EVENING.toISOString(),
       lastWatchedAt: LATER.toISOString(),
       secondsWatched: 900,
@@ -88,6 +92,24 @@ describe('createDatabaseHistoryService', { timeout: STARTING_POSTGRES_MS }, () =
     await expect(history.prune(LATER)).resolves.toBe(1);
     await expect(history.forgetAll('sam')).resolves.toBe(1);
     await expect(history.forgetAll('pat')).resolves.toBe(1);
+  });
+
+  it('lists an episode with its season and episode', async () => {
+    const { db, viewer } = await aHousehold();
+    const history = createDatabaseHistoryService(db);
+
+    await db.insert(library).values({ id: 'telly', name: 'Telly', kind: 'shows', path: '/telly' });
+    await db.insert(mediaItem).values({
+      ...aMediaItemRow('one', 'telly'),
+      seriesTitle: 'Severance',
+      seasonNumber: 2,
+      episodeNumber: 4,
+    });
+    await history.record('pat', 'one', { secondsWatched: 600, isFinished: false, at: EVENING });
+
+    const [listed] = await history.list(viewer, 'pat');
+
+    expect(listed).toMatchObject({ seriesTitle: 'Severance', seasonNumber: 2, episodeNumber: 4 });
   });
 
   it('forgets every episode of a series by one of them, and a film by itself, for one profile', async () => {

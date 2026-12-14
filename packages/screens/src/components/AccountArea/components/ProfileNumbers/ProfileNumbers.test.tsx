@@ -90,14 +90,14 @@ const rowOf = async (name: string) => {
 };
 
 describe('ProfileNumbers', () => {
-  it('shows films, series and anime together, then music, then books, over the last year', async () => {
+  it('shows films, series and anime together, then music, then books, over all time', async () => {
     renderInAnAddress(<ProfileNumbers />);
 
     const watching = await rowOf('Films and shows');
 
-    expect(fetchHistorySummary).toHaveBeenCalledWith('year');
+    expect(fetchHistorySummary).toHaveBeenCalledWith('all');
     expect(screen.getByRole('button', { name: 'How far back to look' })).toHaveTextContent(
-      'Last year',
+      'All time',
     );
     expect(watching).toHaveTextContent('12 films · 48 episodes · 3 shows');
     expect(watching).toHaveTextContent('12 h 30 min');
@@ -154,10 +154,10 @@ describe('ProfileNumbers', () => {
     });
 
     await user.click(await screen.findByRole('button', { name: 'How far back to look' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'All time' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: 'Last year' }));
 
     expect(await screen.findByText(/90 films/u)).toBeInTheDocument();
-    expect(fetchHistorySummary).toHaveBeenLastCalledWith('all');
+    expect(fetchHistorySummary).toHaveBeenLastCalledWith('year');
   });
 
   it('says nothing was watched, played or read rather than showing rows of noughts', async () => {

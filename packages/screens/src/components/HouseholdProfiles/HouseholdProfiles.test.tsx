@@ -171,9 +171,16 @@ describe('HouseholdProfiles', () => {
     it('can be renamed and given a PIN, but neither limited, removed nor handed on', async () => {
       const actor = draw();
 
+      const row = within((await screen.findByText('Dan')).closest('li') ?? document.body);
+
+      expect(row.getByRole('button', { name: 'Rename Dan' })).toBeEnabled();
+      expect(row.getByRole('button', { name: /^PIN for / })).toBeEnabled();
+      expect(row.getByRole('button', { name: /^What .* can watch$/ })).toBeDisabled();
+      expect(row.getByRole('button', { name: /^Remove / })).toBeDisabled();
+
       await openTheMenuOf(actor, 'Dan');
 
-      expect(offered()).toEqual(['Rename', 'Change the PIN', 'Remove the PIN']);
+      expect(offered()).toEqual(['Remove the PIN']);
     });
   });
 
@@ -183,14 +190,7 @@ describe('HouseholdProfiles', () => {
 
       await openTheMenuOf(actor, 'Sam');
 
-      expect(offered()).toEqual([
-        'Rename',
-        'Set a PIN',
-        'Stop requests',
-        'Libraries and ages',
-        'Make owner',
-        'Remove',
-      ]);
+      expect(offered()).toEqual(['Stop requests', 'Make owner']);
     });
 
     it('offers to allow requests again where they were stopped', async () => {
@@ -260,11 +260,26 @@ describe('HouseholdProfiles', () => {
     });
   });
 
+  it('puts renaming, the PIN and what somebody may watch a press away on their row', async () => {
+    const actor = draw();
+    const row = within((await screen.findByText('Sam')).closest('li') ?? document.body);
+
+    await actor.click(row.getByRole('button', { name: 'Rename Sam' }));
+    expect(await screen.findByRole('dialog', { name: 'Rename Sam' })).toBeInTheDocument();
+    await actor.keyboard('{Escape}');
+
+    await actor.click(row.getByRole('button', { name: 'PIN for Sam' }));
+    expect(await screen.findByRole('dialog', { name: 'PIN for Sam' })).toBeInTheDocument();
+    await actor.keyboard('{Escape}');
+
+    await actor.click(row.getByRole('button', { name: 'What Sam can watch' }));
+    expect(await screen.findByRole('dialog', { name: 'What Sam can watch' })).toBeInTheDocument();
+  });
+
   it('renames a profile, keeping its colour', async () => {
     const actor = draw();
 
-    await openTheMenuOf(actor, 'Sam');
-    await actor.click(screen.getByRole('menuitem', { name: 'Rename' }));
+    await actor.click(await screen.findByRole('button', { name: 'Rename Sam' }));
 
     const dialog = await screen.findByRole('dialog', { name: 'Rename Sam' });
     const field = within(dialog).getByLabelText('Name');
@@ -285,8 +300,7 @@ describe('HouseholdProfiles', () => {
   it('gives a profile a PIN', async () => {
     const actor = draw();
 
-    await openTheMenuOf(actor, 'Sam');
-    await actor.click(screen.getByRole('menuitem', { name: 'Set a PIN' }));
+    await actor.click(await screen.findByRole('button', { name: 'PIN for Sam' }));
 
     const dialog = await screen.findByRole('dialog', { name: 'PIN for Sam' });
 
@@ -306,8 +320,11 @@ describe('HouseholdProfiles', () => {
   it('opens what a profile can watch', async () => {
     const actor = draw();
 
-    await openTheMenuOf(actor, 'Sam');
-    await actor.click(screen.getByRole('menuitem', { name: 'Libraries and ages' }));
+    await actor.click(
+      within((await screen.findByText('Sam')).closest('li') ?? document.body).getByRole('button', {
+        name: 'What Sam can watch',
+      }),
+    );
 
     expect(await screen.findByRole('dialog', { name: 'What Sam can watch' })).toBeInTheDocument();
     expect(fetchProfileLibraries).toHaveBeenCalledWith(SAM.id, undefined);
@@ -316,8 +333,11 @@ describe('HouseholdProfiles', () => {
   it('removes a profile only once it is confirmed', async () => {
     const actor = draw();
 
-    await openTheMenuOf(actor, 'Sam');
-    await actor.click(screen.getByRole('menuitem', { name: 'Remove' }));
+    await actor.click(
+      within((await screen.findByText('Sam')).closest('li') ?? document.body).getByRole('button', {
+        name: 'Remove Sam',
+      }),
+    );
 
     const dialog = await screen.findByRole('dialog', { name: 'Remove Sam?' });
 
@@ -435,8 +455,14 @@ describe('HouseholdProfiles', () => {
     it('opens what one of them can watch on that account', async () => {
       const actor = draw(ACCOUNT);
 
-      await openTheMenuOf(actor, 'Sam');
-      await actor.click(screen.getByRole('menuitem', { name: 'Libraries and ages' }));
+      await actor.click(
+        within((await screen.findByText('Sam')).closest('li') ?? document.body).getByRole(
+          'button',
+          {
+            name: 'What Sam can watch',
+          },
+        ),
+      );
 
       await screen.findByRole('dialog', { name: 'What Sam can watch' });
 

@@ -269,11 +269,10 @@ describe('AccountArea', () => {
     expect(screen.getByRole('heading', { name: 'App passwords', level: 3 })).toBeInTheDocument();
   });
 
-  it('draws a page a plugin adds, saying which plugin it is from', () => {
+  it('draws a page a plugin adds', () => {
     drawOn('plugin.anilist.tracking', { pluginPages: [TRACKING] });
 
     expect(screen.getByText('The tracking page of anilist')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'From AniList', level: 3 })).toBeInTheDocument();
   });
 
   it('draws nothing for a page it does not know', () => {

@@ -308,4 +308,43 @@ describe('Sidebar', () => {
 
     expect(screen.getByRole('button', { name: 'Sign out' })).toBe(before);
   });
+
+  it('raises its head, each group and its footer in turn where asked, and nothing otherwise', () => {
+    const { rerender } = render(
+      <Sidebar
+        label="Account"
+        lead={<span>Head</span>}
+        groups={[
+          ...GROUPS,
+          { label: 'More', items: [{ id: 'links', label: 'Links', icon: HomeIcon }] },
+        ]}
+        footer={<span>Foot</span>}
+        value="sessions"
+        onSelect={vi.fn()}
+        risesIn
+      />,
+    );
+
+    const rising = [...document.querySelectorAll<HTMLElement>('.valence-rise')];
+
+    expect(rising.map((one) => one.style.animationDelay)).toEqual([
+      '0ms',
+      '70ms',
+      '140ms',
+      '210ms',
+    ]);
+
+    rerender(
+      <Sidebar
+        label="Account"
+        lead={<span>Head</span>}
+        groups={GROUPS}
+        footer={<span>Foot</span>}
+        value="sessions"
+        onSelect={vi.fn()}
+      />,
+    );
+
+    expect(document.querySelector('.valence-rise')).toBeNull();
+  });
 });

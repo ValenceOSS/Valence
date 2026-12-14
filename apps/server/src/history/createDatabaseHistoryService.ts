@@ -21,6 +21,8 @@ type Row = {
   title: string | null;
   seriesTitle: string | null;
   seriesId: string | null;
+  seasonNumber: number | null;
+  episodeNumber: number | null;
   startedAt: Date;
   lastWatchedAt: Date;
   secondsWatched: number;
@@ -40,6 +42,8 @@ const shown = (row: Row): Viewing => ({
   title: row.title,
   seriesTitle: row.seriesTitle,
   seriesId: row.seriesId,
+  seasonNumber: row.seasonNumber,
+  episodeNumber: row.episodeNumber,
   startedAt: row.startedAt.toISOString(),
   lastWatchedAt: row.lastWatchedAt.toISOString(),
   secondsWatched: row.secondsWatched,
@@ -66,7 +70,14 @@ const createDatabaseHistoryService = (db: AnyValenceDatabase): HistoryService =>
 
     return row === undefined
       ? null
-      : shown({ ...row, title: null, seriesTitle: null, seriesId: null });
+      : shown({
+          ...row,
+          title: null,
+          seriesTitle: null,
+          seriesId: null,
+          seasonNumber: null,
+          episodeNumber: null,
+        });
   };
 
   const tally = createSittingTally();
@@ -148,6 +159,8 @@ const createDatabaseHistoryService = (db: AnyValenceDatabase): HistoryService =>
           title: mediaItem.title,
           seriesTitle: mediaItem.seriesTitle,
           seriesId: mediaItem.seriesId,
+          seasonNumber: mediaItem.seasonNumber,
+          episodeNumber: mediaItem.episodeNumber,
           startedAt: watchHistory.startedAt,
           lastWatchedAt: watchHistory.lastWatchedAt,
           secondsWatched: watchHistory.secondsWatched,
@@ -223,6 +236,8 @@ const createDatabaseHistoryService = (db: AnyValenceDatabase): HistoryService =>
           title: mediaItem.title,
           seriesTitle: mediaItem.seriesTitle,
           seriesId: mediaItem.seriesId,
+          seasonNumber: mediaItem.seasonNumber,
+          episodeNumber: mediaItem.episodeNumber,
           startedAt: watchHistory.startedAt,
           lastWatchedAt: watchHistory.lastWatchedAt,
           secondsWatched: watchHistory.secondsWatched,

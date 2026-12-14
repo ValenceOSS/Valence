@@ -18,6 +18,7 @@ const aShare = (overrides: object = {}) => ({
   mediaId: '00000000-0000-4000-8000-00000000005b',
   seriesId: null,
   bookId: null,
+  artworkMediaId: null,
   title: 'Arrival',
   createdAt: '2026-09-23T10:00:00.000Z',
   expiresAt: null,

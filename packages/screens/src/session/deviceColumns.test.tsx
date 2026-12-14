@@ -41,12 +41,11 @@ describe('deviceColumns', () => {
     ]);
   });
 
-  it('names the device and what it reaches Valence through on separate lines', () => {
+  it('names the device, and under it what it reaches Valence through and from where', () => {
     render(<DataTable label="Devices" columns={deviceColumns({ onEnd: null })} rows={[DEVICE]} />);
 
     expect(screen.getByText('Mac')).toBeInTheDocument();
-    expect(screen.getByText('Chrome on macOS')).toBeInTheDocument();
-    expect(screen.getByText('192.168.1.4')).toBeInTheDocument();
+    expect(screen.getByText('Chrome on macOS · 192.168.1.4')).toBeInTheDocument();
   });
 
   it('shows the user agent the device sent when its name is hovered', () => {

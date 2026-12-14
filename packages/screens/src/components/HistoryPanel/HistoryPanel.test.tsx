@@ -1,5 +1,5 @@
 import { screen, waitFor } from '@testing-library/react';
-import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
+import { renderInAShell } from '@ValenceScreens/testing/renderInAShell';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { HistoryPanel } from './HistoryPanel';
@@ -24,6 +24,7 @@ vi.mock('@ValenceUI/notify', async (importOriginal) => {
 });
 
 vi.mock('@ValenceClient/books/fetchBooks', () => ({
+  bookCoverUrl: (bookId: string) => `/api/books/${bookId}/cover`,
   fetchReading: readingMock,
   forgetReading: forgetReadingMock,
 }));
@@ -43,6 +44,8 @@ const viewing = (overrides: Partial<Viewing> = {}): Viewing => ({
   title: 'Arrival',
   seriesTitle: null,
   seriesId: null,
+  seasonNumber: null,
+  episodeNumber: null,
   startedAt: '2026-08-14T09:00:00.000Z',
   lastWatchedAt: '2026-08-14T11:00:00.000Z',
   secondsWatched: 7_200,
@@ -91,19 +94,19 @@ beforeEach(() => {
 
 describe('a viewer’s history', () => {
   it('lists what was watched', async () => {
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     expect(await screen.findByText('Arrival')).toBeInTheDocument();
   });
 
   it('says when it was watched in words', async () => {
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     expect(await screen.findByText(/An hour ago/)).toBeInTheDocument();
   });
 
   it('says how long was actually spent, not how long the thing is', async () => {
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     expect(await screen.findByText(/watched/)).toBeInTheDocument();
   });
@@ -111,7 +114,7 @@ describe('a viewer’s history', () => {
   it('names the series an episode belongs to', async () => {
     fetchMock.mockResolvedValue([viewing({ title: 'Episode 1', seriesTitle: 'Yamada-kun' })]);
 
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     expect(await screen.findByText(/Yamada-kun/)).toBeInTheDocument();
   });
@@ -119,7 +122,7 @@ describe('a viewer’s history', () => {
   it('marks something finished, since that is the question being asked of it', async () => {
     fetchMock.mockResolvedValue([viewing({ isFinished: true })]);
 
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     expect(await screen.findByText('Finished')).toBeInTheDocument();
   });
@@ -127,7 +130,7 @@ describe('a viewer’s history', () => {
   it('still shows a viewing whose item has left the library', async () => {
     fetchMock.mockResolvedValue([viewing({ title: null })]);
 
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     expect(await screen.findByText('No longer in the library')).toBeInTheDocument();
   });
@@ -135,13 +138,13 @@ describe('a viewer’s history', () => {
   it('says so plainly when nothing has been watched', async () => {
     fetchMock.mockResolvedValue([]);
 
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     expect(await screen.findByText(/Nothing yet/)).toBeInTheDocument();
   });
 
   it('lets a viewer forget one thing', async () => {
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     await userEvent.click(await screen.findByRole('button', { name: 'Remove Arrival' }));
 
@@ -152,10 +155,28 @@ describe('a viewer’s history', () => {
     });
   });
 
+  it('lists a film watched twice once, and forgets both viewings of it', async () => {
+    fetchMock.mockResolvedValue([
+      viewing({ id: 'viewing-2', lastWatchedAt: '2026-08-14T11:00:00.000Z' }),
+      viewing({ id: 'viewing-1', lastWatchedAt: '2026-08-10T11:00:00.000Z' }),
+    ]);
+
+    renderInAShell(<HistoryPanel now={NOW} />);
+
+    expect(await screen.findAllByText('Arrival')).toHaveLength(1);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Remove Arrival' }));
+
+    await waitFor(() => {
+      expect(forgetOneMock).toHaveBeenCalledWith('viewing-1');
+    });
+    expect(forgetOneMock).toHaveBeenCalledWith('viewing-2');
+  });
+
   it('puts a row back when the server would not forget it', async () => {
     forgetOneMock.mockResolvedValue(false);
 
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     await userEvent.click(await screen.findByRole('button', { name: 'Remove Arrival' }));
 
@@ -169,7 +190,7 @@ describe('a viewer’s history', () => {
       return Promise.resolve(true);
     });
 
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     await screen.findByText('Arrival');
 
@@ -182,7 +203,7 @@ describe('a viewer’s history', () => {
   it('says so when the reading history could not be cleared with it', async () => {
     forgetReadingMock.mockResolvedValue(false);
 
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     await userEvent.click(await screen.findByRole('button', { name: /Clear all history/ }));
 
@@ -192,7 +213,7 @@ describe('a viewer’s history', () => {
   });
 
   it('offers more only when a full page came back', async () => {
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     await screen.findByText('Arrival');
 
@@ -202,7 +223,7 @@ describe('a viewer’s history', () => {
   it('asks for the next page from where the last one ended', async () => {
     fetchMock.mockResolvedValueOnce(aFullPage).mockResolvedValueOnce([viewing({ id: 'later' })]);
 
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     await userEvent.click(await screen.findByRole('button', { name: 'Show more' }));
 
@@ -212,7 +233,7 @@ describe('a viewer’s history', () => {
   it('stops offering more once a short page comes back', async () => {
     fetchMock.mockResolvedValueOnce(aFullPage).mockResolvedValueOnce([viewing({ id: 'later' })]);
 
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     await userEvent.click(await screen.findByRole('button', { name: 'Show more' }));
 
@@ -222,7 +243,7 @@ describe('a viewer’s history', () => {
   });
 
   it('says viewings are forgotten eventually, where somebody will read it', async () => {
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     expect(await screen.findByText(/deleted automatically after one year/)).toBeInTheDocument();
   });
@@ -230,7 +251,7 @@ describe('a viewer’s history', () => {
   it('lists what was read beside what was watched, most recent first', async () => {
     readingMock.mockResolvedValue([aBook()]);
 
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     const book = await screen.findByText('Pride and Prejudice');
     const film = screen.getByText('Arrival');
@@ -241,9 +262,46 @@ describe('a viewer’s history', () => {
   it('says how far into an ebook somebody got', async () => {
     readingMock.mockResolvedValue([aBook()]);
 
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     expect(await screen.findByText(/34% read/)).toBeInTheDocument();
+  });
+
+  it('shows how far into a comic somebody got on its Read button', async () => {
+    readingMock.mockResolvedValue([
+      aBook({ fraction: null, pageNumber: 21, pageCount: 28, chapterTitle: 'Chapter 12' }),
+    ]);
+
+    renderInAShell(<HistoryPanel now={NOW} />);
+
+    await screen.findByRole('button', { name: /^Continue reading/u });
+
+    expect(screen.getByRole('img', { name: '79% watched' })).toBeInTheDocument();
+  });
+
+  it('offers to start a book part read again, but not one finished', async () => {
+    readingMock.mockResolvedValue([
+      aBook(),
+      aBook({ book: { ...aBook().book, id: 'book-2', title: 'Emma' }, isFinished: true }),
+    ]);
+
+    renderInAShell(<HistoryPanel now={NOW} />);
+
+    expect(await screen.findByRole('button', { name: /^Continue reading/u })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Read$/u })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Start again' })).toHaveLength(1);
+  });
+
+  it('says so, rather than opening where it was left, when a book cannot be started again', async () => {
+    readingMock.mockResolvedValue([aBook()]);
+
+    renderInAShell(<HistoryPanel now={NOW} />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Start again' }));
+
+    await waitFor(() => {
+      expect(failedMock).toHaveBeenCalledWith('Couldn’t open this book.');
+    });
   });
 
   it('says which page of which chapter somebody got to in a comic', async () => {
@@ -251,7 +309,7 @@ describe('a viewer’s history', () => {
       aBook({ fraction: null, pageNumber: 11, pageCount: 40, chapterTitle: 'Chapter 12' }),
     ]);
 
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     expect(await screen.findByText(/Chapter 12 · page 12 of 40/)).toBeInTheDocument();
   });
@@ -259,7 +317,7 @@ describe('a viewer’s history', () => {
   it('forgets a book somebody no longer wants in their history', async () => {
     readingMock.mockResolvedValue([aBook()]);
 
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     await userEvent.click(
       await screen.findByRole('button', { name: 'Remove Pride and Prejudice' }),
@@ -274,12 +332,57 @@ describe('a viewer’s history', () => {
   it('forgets what was read along with everything else', async () => {
     readingMock.mockResolvedValue([aBook()]);
 
-    renderInAnAddress(<HistoryPanel now={NOW} />);
+    renderInAShell(<HistoryPanel now={NOW} />);
 
     await userEvent.click(await screen.findByRole('button', { name: /Clear all history/ }));
 
     await waitFor(() => {
       expect(forgetReadingMock).toHaveBeenCalledWith();
     });
+  });
+
+  it('puts the season and episode before an episode’s name', async () => {
+    fetchMock.mockResolvedValue([
+      viewing({ title: 'Pilot', seriesTitle: 'Severance', seasonNumber: 1, episodeNumber: 3 }),
+    ]);
+
+    renderInAShell(<HistoryPanel now={NOW} />);
+
+    expect(await screen.findByText('S1 E3 · Pilot')).toBeInTheDocument();
+  });
+
+  it('names the programme with the episode under it, and carries on where it was left', async () => {
+    const setStartOverride = vi.fn();
+
+    fetchMock.mockResolvedValue([
+      viewing({ title: 'Pilot', seriesTitle: 'Severance', mediaItemId: 'episode-1' }),
+    ]);
+
+    renderInAShell(<HistoryPanel now={NOW} />, {
+      progress: new Map([
+        [
+          'episode-1',
+          {
+            mediaId: 'episode-1',
+            positionSeconds: 600,
+            durationSeconds: 3000,
+            isFinished: false,
+            updatedAt: '2026-08-14T11:00:00.000Z',
+          },
+        ],
+      ]),
+      setStartOverride,
+    });
+
+    expect(await screen.findByText('Severance')).toBeInTheDocument();
+    expect(screen.getByText('Pilot')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: /Resume from 10:00/u }));
+
+    expect(setStartOverride).toHaveBeenCalledWith({ mediaId: 'episode-1', seconds: 600 });
+
+    await userEvent.click(screen.getByRole('button', { name: 'Start again' }));
+
+    expect(setStartOverride).toHaveBeenLastCalledWith({ mediaId: 'episode-1', seconds: 0 });
   });
 });

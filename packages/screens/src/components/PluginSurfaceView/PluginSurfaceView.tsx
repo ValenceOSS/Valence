@@ -72,6 +72,7 @@ const PluginSurfaceView = ({ place, className }: PluginSurfaceViewProps) => {
         pluginId={place.pluginId}
         surface={view.surface}
         isActing={view.isActing}
+        isPage={place.kind === 'page'}
         onAct={view.act}
         {...(className === undefined ? {} : { className })}
       />
