@@ -5,7 +5,9 @@ const API = 'https://api.appstoreconnect.apple.com/v1/';
 
 const AppsSchema = z.object({ data: z.array(z.object({ id: z.string() })) });
 
-const VersionsSchema = z.object({
+const NextSchema = z.object({ next: z.string().nullish() }).optional();
+
+const StoreVersionsSchema = z.object({
   data: z.array(
     z.object({
       attributes: z.object({
@@ -15,17 +17,22 @@ const VersionsSchema = z.object({
       }),
     }),
   ),
-  links: z.object({ next: z.string().nullish() }).optional(),
+  links: NextSchema,
+});
+
+const TrainsSchema = z.object({
+  data: z.array(z.object({ attributes: z.object({ version: z.string() }) })),
+  links: NextSchema,
 });
 
 /**
- * Reads every App Store version Apple holds for an app on one platform, with where each stands,
- * page by page.
+ * Reads every version Apple holds for an app on one platform: its App Store versions, with where
+ * each stands, and its TestFlight trains, page by page.
  *
  * @param token - A token from appStoreConnectToken.
  * @param bundleId - The app's bundle identifier.
  * @param platform - Which of the app's platforms: IOS or TV_OS.
- * @returns The versions, in no particular order.
+ * @returns The versions, in no particular order, a TestFlight train standing as TESTFLIGHT_TRAIN.
  */
 const fetchHeldVersions = async (
   token: string,
@@ -49,6 +56,26 @@ const fetchHeldVersions = async (
     return schema.parse(await response.json());
   };
 
+  const everyPage = async <
+    Page extends { links?: { next?: string | null | undefined } | undefined },
+  >(
+    first: string,
+    schema: z.ZodType<Page>,
+    read: (page: Page) => HeldVersion[],
+  ): Promise<HeldVersion[]> => {
+    const held: HeldVersion[] = [];
+    let address: string | null | undefined = first;
+
+    while (address !== null && address !== undefined) {
+      const page: Page = await ask(address, schema);
+
+      held.push(...read(page));
+      address = page.links?.next;
+    }
+
+    return held;
+  };
+
   const apps = await ask(
     `${API}apps?filter[bundleId]=${encodeURIComponent(bundleId)}&fields[apps]=bundleId`,
     AppsSchema,
@@ -59,23 +86,26 @@ const fetchHeldVersions = async (
     throw new Error(`App Store Connect holds no app called ${bundleId}`);
   }
 
-  const held: HeldVersion[] = [];
-  let address: string | null | undefined =
-    `${API}apps/${app.id}/appStoreVersions?filter[platform]=${platform}&limit=200&fields[appStoreVersions]=versionString,appVersionState,appStoreState`;
-
-  while (address !== null && address !== undefined) {
-    const page: z.infer<typeof VersionsSchema> = await ask(address, VersionsSchema);
-
-    held.push(
-      ...page.data.map(({ attributes }) => ({
+  const store = await everyPage(
+    `${API}apps/${app.id}/appStoreVersions?filter[platform]=${platform}&limit=200&fields[appStoreVersions]=versionString,appVersionState,appStoreState`,
+    StoreVersionsSchema,
+    (page) =>
+      page.data.map(({ attributes }) => ({
         version: attributes.versionString,
         state: attributes.appVersionState ?? attributes.appStoreState ?? 'UNKNOWN',
       })),
-    );
-    address = page.links?.next;
-  }
+  );
+  const trains = await everyPage(
+    `${API}preReleaseVersions?filter[app]=${app.id}&filter[platform]=${platform}&limit=200&fields[preReleaseVersions]=version`,
+    TrainsSchema,
+    (page) =>
+      page.data.map(({ attributes }) => ({
+        version: attributes.version,
+        state: 'TESTFLIGHT_TRAIN',
+      })),
+  );
 
-  return held;
+  return [...store, ...trains];
 };
 
 export { fetchHeldVersions };

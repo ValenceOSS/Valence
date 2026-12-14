@@ -2,8 +2,13 @@ name: Phone app to TestFlight
 
 # Builds the phone app on one of GitHub's macOS runners and uploads it to TestFlight.
 #
-# Started by hand only, for now: a macOS runner bills at roughly ten times a Linux one, and a
-# TestFlight build is something somebody decides to send rather than something every push wants.
+# Started by hand only, for now: a TestFlight build is something somebody decides to send rather
+# than something every push wants.
+#
+# It runs on the Macs the repository variable APPLE_RUNNER names by their label, such as
+# valence-apple for the maintainers' own, and on GitHub's macOS image where that is not set. A Mac
+# of our own needs Xcode 26.6 at /Applications/Xcode_26.6.app, and fastlane and CocoaPods from
+# Homebrew, which the job checks for before it builds.
 #
 # The build runs here rather than on Expo's cloud, so it never waits in their queue. EAS is still
 # asked for two things, both in a few seconds: the signing certificate and provisioning profile it
@@ -71,13 +76,28 @@ jobs:
   testflight:
     name: Build and send to TestFlight
     if: github.repository == 'ValenceOSS/Valence'
-    runs-on: macos-26
+    runs-on: ${{ vars.APPLE_RUNNER || 'macos-26' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
+
+      # The app's native code and Expo's prebuilt modules are built against this Xcode, chosen for the
+      # job alone rather than for the whole machine, so a Mac of our own needs no sudo. A Mac of our
+      # own may lack a tool GitHub's image has, which is said here before anything is built.
+      - name: Use Xcode 26.6, and check the tools are there
+        run: |
+          echo "DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer" >> "$GITHUB_ENV"
+          missing=""
+          [ -d /Applications/Xcode_26.6.app ] || missing="$missing Xcode 26.6 at /Applications/Xcode_26.6.app,"
+          command -v fastlane > /dev/null || missing="$missing fastlane,"
+          command -v pod > /dev/null || missing="$missing CocoaPods,"
+          if [ -n "$missing" ]; then
+            echo "::error::$RUNNER_NAME is missing${missing%,}"
+            exit 1
+          fi
 
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
 
@@ -88,10 +108,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # Apple takes builds only under a version it has not closed, and closes one once it is sent for
-      # review, whatever the server's own releases are called. A release asked for as 1.12.0-release
-      # is built as exactly 1.12.0, refused here in seconds rather than by Apple after the build where
-      # Apple can no longer take it. Anything else is the patch after the highest version Apple holds,
+      # Apple takes builds only under a version it has not closed, and closes versions it holds for
+      # reasons App Store Connect does not always show, whatever the server's own releases are
+      # called. A release asked for as 1.12.0-release is built as exactly 1.12.0, refused here in
+      # seconds rather than by Apple after the build where Apple can no longer take it. Anything else
+      # is the patch after the highest version Apple holds, in the App Store or as a TestFlight train,
       # which is always open. Apple reads only numbers, so the commit goes in the app's build line.
       - name: Choose the version Apple will take
         run: |
@@ -106,17 +127,14 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
 
-      # The runner image's default Xcode moves when the image is updated, and the app's native code and
-      # Expo's prebuilt modules are built against it.
-      - name: Use Xcode 26.6
-        run: sudo xcode-select -s /Applications/Xcode_26.6.app
-
-      # Where Xcode's upload tool looks for an API key by its id. The runner is thrown away with
-      # the job, and the key with it.
+      # Xcode's upload tool finds an API key by its id in the folder API_PRIVATE_KEYS_DIR names. It is
+      # kept in the job's own temporary folder, which a Mac of our own empties after every job, and
+      # removed at the end however the job went.
       - name: Put the App Store Connect key where Xcode looks for it
         run: |
-          mkdir -p ~/.appstoreconnect/private_keys
-          printf '%s' "$ASC_API_KEY_P8" > ~/.appstoreconnect/private_keys/AuthKey_"$ASC_KEY_ID".p8
+          mkdir -p "$RUNNER_TEMP/private_keys"
+          printf '%s' "$ASC_API_KEY_P8" > "$RUNNER_TEMP/private_keys/AuthKey_$ASC_KEY_ID.p8"
+          echo "API_PRIVATE_KEYS_DIR=$RUNNER_TEMP/private_keys" >> "$GITHUB_ENV"
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
@@ -150,3 +168,7 @@ jobs:
           path: ${{ runner.temp }}/valence.ipa
           if-no-files-found: error
           retention-days: 7
+
+      - name: Forget the App Store Connect key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/private_keys"

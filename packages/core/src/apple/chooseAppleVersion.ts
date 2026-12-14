@@ -19,6 +19,12 @@ const held = await fetchHeldVersions(
   platform,
 );
 
+process.stderr.write(
+  `Apple holds for ${platform}: ${
+    held.map((one) => `${one.version} (${one.state})`).join(', ') || 'nothing'
+  }\n`,
+);
+
 try {
   process.stdout.write(
     `${versionToBuild(process.env['ASKED_VERSION'] ?? '', held, releaseVersion())}\n`,

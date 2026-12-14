@@ -3,7 +3,10 @@ import type { HeldVersion } from './HeldVersion';
 
 const RELEASE = /^(\d+\.\d+\.\d+)-release$/u;
 
+const PLAIN_VERSION = /^\d+(\.\d+){0,2}$/u;
+
 const STILL_TAKING_BUILDS: ReadonlySet<string> = new Set([
+  'TESTFLIGHT_TRAIN',
   'PREPARE_FOR_SUBMISSION',
   'READY_FOR_REVIEW',
   'DEVELOPER_REJECTED',
@@ -14,16 +17,23 @@ const STILL_TAKING_BUILDS: ReadonlySet<string> = new Set([
 
 /**
  * Chooses the version an Apple build is given: exactly the one asked for where it is a release, such
- * as `1.12.0-release`, and otherwise the patch after the highest version Apple already holds, which
- * Apple always takes new builds for.
+ * as `1.12.0-release`, and otherwise the patch after the highest version Apple already holds, in the
+ * App Store or as a TestFlight train, which Apple always takes new builds for. A version Apple holds
+ * under a name that is not plain numbers, which no build can carry, is left out.
  *
  * @param asked - What the build was asked to be: a release, or nothing for a build of the code as it is.
- * @param held - The versions Apple holds for the app on this platform.
+ * @param everyHeld - The versions Apple holds for the app on this platform.
  * @param fallback - The version to use where Apple holds none yet.
  * @returns The version.
  * @throws Where what was asked for is not a release, or Apple can take no new builds of it.
  */
-const versionToBuild = (asked: string, held: readonly HeldVersion[], fallback: string): string => {
+const versionToBuild = (
+  asked: string,
+  everyHeld: readonly HeldVersion[],
+  fallback: string,
+): string => {
+  const held = everyHeld.filter((one) => PLAIN_VERSION.test(one.version));
+
   if (asked === '') {
     const highest = held.reduce<string | null>(
       (top, one) => (top === null || compareVersions(one.version, top) > 0 ? one.version : top),
