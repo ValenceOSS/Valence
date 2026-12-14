@@ -14,13 +14,15 @@ const BOOK_CATEGORY = 7000;
 
 /**
  * What a plugin's client is asked to look for, or nothing for a search it has no way to answer,
- * such as one for a film or an episode.
+ * such as one for a film or an episode, or a reading of the newest releases, which asks for nothing.
  *
  * @param search - The search.
  * @returns The ask, or null.
  */
 const askOf = (search: ReleaseSearch): SearchAsk | null =>
-  search.mode === 'music' || search.mode === 'book' || search.mode === 'search'
+  search.mode === 'music' ||
+  search.mode === 'book' ||
+  (search.mode === 'search' && (search.query ?? '') !== '')
     ? {
         mode: search.mode,
         query: search.query ?? '',

@@ -13,6 +13,8 @@ type AnswerOf<Source extends keyof ShelfSources> = Awaited<ReturnType<ShelfSourc
 
 const KEPT_FOR_MS = 30 * 60 * 1000;
 
+const VIDEO: readonly MediaRequestKind[] = ['film', 'series'];
+
 const MUSIC: readonly MediaRequestKind[] = ['album', 'artist'];
 
 const BOOKS: readonly MediaRequestKind[] = ['book', 'bookSeries'];
@@ -21,9 +23,10 @@ const BOOKS: readonly MediaRequestKind[] = ['book', 'bookSeries'];
  * The shelves the Discover page opens on, kept for half an hour and refreshed before they run out,
  * so the page answers from what is kept rather than waiting on the catalogues it is drawn from.
  *
- * Only the shelves somebody could ask from are read: music charts where the server takes requests
- * for music, and books where it takes them for books, since every title on a shelf nobody can ask
- * for would be left out anyway, and the catalogue of books is the slowest of them to answer.
+ * Only the shelves somebody could ask from are read: films and series where the server takes
+ * requests for them, music charts where it takes them for music, and books where it takes them for
+ * books, since every title on a shelf nobody can ask for would be left out anyway, and the
+ * catalogue of books is the slowest of them to answer.
  *
  * Each catalogue's last good answer is kept apart from the others, so a refresh while one of them is
  * failing still brings in what every other one says now, and only the failing one's shelves stay as
@@ -53,7 +56,7 @@ const createDiscoveredShelves = (sources: ShelfSources) => {
     may: { video: boolean; music: boolean },
     kinds: ReadonlySet<MediaRequestKind>,
   ): ShelvesAsked => ({
-    video: may.video,
+    video: may.video && VIDEO.some((kind) => kinds.has(kind)),
     music: may.music && MUSIC.some((kind) => kinds.has(kind)),
     books: may.video && BOOKS.some((kind) => kinds.has(kind)),
   });
@@ -76,7 +79,7 @@ const createDiscoveredShelves = (sources: ShelfSources) => {
       ].map((may) => narrowed(may, kinds));
       const distinct = [...new Map(everyWay.map((asked) => [keyOf(asked), asked])).values()];
 
-      for (const asked of distinct.filter((one) => one.video || one.music)) {
+      for (const asked of distinct.filter((one) => one.video || one.music || one.books)) {
         await kept.refresh(
           keyOf(asked),
           async () => (await troubleWatch.contain(() => discoverShelves(steady, asked))).value,

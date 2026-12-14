@@ -62,6 +62,18 @@ describe('createDiscoveredShelves', () => {
     expect(bookShelves).toHaveBeenCalled();
   });
 
+  it('never asks for films or series a server takes no requests for', async () => {
+    const { sources, browse, bookShelves } = sourcesReading(() => 'Arrival');
+    const books: ReadonlySet<MediaRequestKind> = new Set(['book', 'bookSeries']);
+    const shelves = createDiscoveredShelves(sources);
+
+    await shelves.read({ video: true, music: true }, books);
+    await shelves.refresh(books);
+
+    expect(browse).not.toHaveBeenCalled();
+    expect(bookShelves).toHaveBeenCalled();
+  });
+
   it('refreshes what it holds, so the next read has the new shelves without waiting', async () => {
     let title = 'Arrival';
     const { sources } = sourcesReading(() => title);

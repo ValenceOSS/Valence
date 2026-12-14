@@ -2585,6 +2585,21 @@ describe('createRequestWorker', () => {
       expect(await theItem(items)).toMatchObject({ state: 'downloading' });
     });
 
+    it('reads them only from the indexers that serve what is wanted', async () => {
+      const kept = [
+        anIndexer({ id: '00000000-0000-4000-8000-000000000001', libraryIds: ['music'] }),
+        anIndexer({ id: '00000000-0000-4000-8000-000000000002' }),
+      ];
+      const { worker, searchedAmong } = aWorker({
+        kept,
+        items: [aRequestItem({ lastSearchedAt: AT.toISOString() })],
+      });
+
+      await worker.pollFeeds();
+
+      expect(searchedAmong).toEqual([['00000000-0000-4000-8000-000000000002']]);
+    });
+
     it('leaves a film that is not out yet for the day its profile waits for', async () => {
       const { worker, searched, send } = aWorker({
         items: [aRequestItem({ airDate: '2099-01-01', state: 'waiting' })],
