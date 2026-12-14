@@ -410,14 +410,10 @@ describe('App routing', () => {
     await arrive();
     await actor.click(await screen.findByRole('button', { name: 'Account' }));
     await actor.click(await screen.findByRole('menuitem', { name: 'My account' }));
-    await screen.findByText('admin@valence.test');
+    const account = await screen.findByRole('dialog', { name: 'Your account' });
 
     serverState({ setup: setupComplete, session: null });
-    await actor.click(
-      within(screen.getByRole('dialog', { name: 'Your account' })).getByRole('button', {
-        name: /Sign out/,
-      }),
-    );
+    await actor.click(await within(account).findByRole('button', { name: /Sign out/ }));
     await arrive();
 
     expect(await screen.findByText('Who’s watching?')).toBeInTheDocument();
