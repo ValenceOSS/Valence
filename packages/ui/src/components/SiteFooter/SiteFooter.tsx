@@ -13,7 +13,6 @@ import { DitheredWord } from './components/DitheredWord/DitheredWord';
 import type { FooterLink, SiteFooterProps } from './SiteFooter.types';
 import { FOOTER_GROUPS } from './FOOTER_GROUPS';
 import { say } from '@ValenceI18n/say';
-import { thePageScroller } from '@ValenceUI/thePageScroller';
 
 const YEAR = new Date().getFullYear();
 
@@ -148,7 +147,7 @@ const SiteFooter = ({ here, InSiteLink, logoSrc }: SiteFooterProps) => {
               size="sm"
               className="font-mono text-xs"
               onClick={() => {
-                (thePageScroller() ?? window).scrollTo({ top: 0, behavior: isStill ? 'auto' : 'smooth' });
+                window.scrollTo({ top: 0, behavior: isStill ? 'auto' : 'smooth' });
               }}
             >
               {say('ui.backToTop.backToTop')}

@@ -312,7 +312,6 @@ const buildRouter = (title = say('common.valence')) => {
     defaultNotFoundComponent: PageNotFound,
     scrollRestoration: restoresScrollBetweenPages(scrollKeyOfVisit),
     getScrollRestorationKey: scrollKeyOfVisit,
-    scrollToTopSelectors: ['body'],
   });
 };
 

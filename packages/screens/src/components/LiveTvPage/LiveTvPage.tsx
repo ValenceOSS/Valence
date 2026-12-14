@@ -23,7 +23,6 @@ import { readLiveView, saveLiveView } from '@ValenceScreens/live/liveViewPrefere
 import { PanelCard } from '@ValenceUI/PanelCard';
 import { say } from '@ValenceI18n/say';
 import type { LiveRecording } from '@ValenceContracts/schemas/LiveTv';
-import { thePageScroller } from '@ValenceUI/thePageScroller';
 
 const { all: ALL, favourites: FAVOURITES, onAir: ON_AIR } = LIVE_SHOWING;
 
@@ -79,7 +78,7 @@ const LiveTvPage = () => {
     setChosenId(channelId);
     saveLastChannel(channelId);
     setIsStarted(true);
-    (thePageScroller() ?? window).scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   const catchUpFromTheList = (channelId: string) => {
     setChosenId(channelId);
@@ -145,7 +144,7 @@ const LiveTvPage = () => {
               onPlay={(next) => {
                 setCaughtUp({ channelId: chosen.id, recording: next });
                 setIsStarted(true);
-                (thePageScroller() ?? window).scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               onBackToLive={() => {
                 setCaughtUp(null);

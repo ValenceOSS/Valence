@@ -40,7 +40,6 @@ import type { LibraryKind, MediaSummary } from '@ValenceContracts/schemas/Librar
 import type { LibraryBrowserProps } from './LibraryBrowser.types';
 import { say } from '@ValenceI18n/say';
 import { useKeepGenreOffHome } from '@ValenceScreens/home/useKeepGenreOffHome';
-import { thePageScroller } from '@ValenceUI/thePageScroller';
 
 const HERO_COUNT = 5;
 
@@ -226,7 +225,7 @@ const LibraryBrowser = ({
 
     const measure = () => {
       const { top } = end.getBoundingClientRect();
-      const at = Math.round(top + (thePageScroller()?.scrollTop ?? window.scrollY));
+      const at = Math.round(top + window.scrollY);
       const newest = at - (askedAt.current ?? 0);
 
       frame = 0;
@@ -240,13 +239,12 @@ const LibraryBrowser = ({
     };
 
     measure();
-    const page = thePageScroller() ?? window;
-    page.addEventListener('scroll', measureSoon, { passive: true });
+    window.addEventListener('scroll', measureSoon, { passive: true });
     window.addEventListener('resize', measureSoon);
 
     return () => {
       cancelAnimationFrame(frame);
-      page.removeEventListener('scroll', measureSoon);
+      window.removeEventListener('scroll', measureSoon);
       window.removeEventListener('resize', measureSoon);
     };
   }, [end, rails.length]);

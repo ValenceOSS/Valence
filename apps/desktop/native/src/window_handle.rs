@@ -1,12 +1,12 @@
-/// Reads the address Electron's `getNativeWindowHandle` hands over, the window's `HWND` or `NSView`, as the bytes
+/// Reads the address Electron's `getNativeWindowHandle` hands over, the window's `HWND`, as the bytes
 /// of a pointer in this machine's own order.
 ///
 /// Returns nothing for anything that is not exactly a pointer's width.
 #[cfg_attr(
-    not(any(windows, target_os = "macos")),
+    not(windows),
     allow(
         dead_code,
-        reason = "only Windows and macOS reach into the window"
+        reason = "only Windows draws a system prompt over the window"
     )
 )]
 pub fn window_handle(bytes: &[u8]) -> Option<usize> {

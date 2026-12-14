@@ -31,14 +31,9 @@ type AskForAPasskey = (window: Buffer, ask: PasskeyAsk) => Promise<object>;
 
 type MakeAPasskey = (window: Buffer, making: PasskeyMaking) => Promise<object>;
 
-type HideTheTitleBarLine = (window: Buffer) => boolean;
-
 const NativeSchema = z.object({
   askForAPasskey: z.custom<AskForAPasskey>((value) => typeof value === 'function').optional(),
   makeAPasskey: z.custom<MakeAPasskey>((value) => typeof value === 'function').optional(),
-  hideTheTitleBarLine: z
-    .custom<HideTheTitleBarLine>((value) => typeof value === 'function')
-    .optional(),
 });
 
 type NativeModule = z.infer<typeof NativeSchema>;
@@ -60,12 +55,11 @@ const whereTheNativeModuleIs = (appPath: string, arch: string): string =>
   join(appPath.replace(/app\.asar$/u, 'app.asar.unpacked'), 'dist-native', `valence-${arch}.node`);
 
 /**
- * The part of this client written in Rust, which asks the system for what Electron cannot: on
- * Windows a passkey, from Windows Hello and whatever passkey managers have joined it, and on a Mac
- * no line under the window's title bar.
+ * The part of this client written in Rust, which asks Windows for what Electron cannot: a passkey,
+ * from Windows Hello and whatever passkey managers have joined it.
  *
  * Loaded the first time it is wanted rather than on the way up, so that a machine it was not built
- * for — Linux, which needs none of it — never goes looking. What it offers is checked on the way in,
+ * for — a Mac or Linux, which need none of it — never goes looking. What it offers is checked on the way in,
  * and a function this operating system's build does not have is simply absent. A module that is not
  * there at all, as in a checkout nobody has built it in, offers nothing, and whoever asked says so.
  *

@@ -1,5 +1,3 @@
-import { markTheScroller } from '@ValenceDesktop/preload/markTheScroller';
-
 const MARK = 'valenceDesktop';
 
 const PLATFORM = 'valencePlatform';
@@ -27,7 +25,6 @@ const markTheDocument = (within: Document, platform: string): void => {
   if (root !== null) {
     root.dataset[MARK] = 'true';
     root.dataset[PLATFORM] = platform;
-    markTheScroller(root, platform);
 
     return;
   }
@@ -41,7 +38,6 @@ const markTheDocument = (within: Document, platform: string): void => {
 
     arrived.dataset[MARK] = 'true';
     arrived.dataset[PLATFORM] = platform;
-    markTheScroller(arrived, platform);
     waiting.disconnect();
   });
 

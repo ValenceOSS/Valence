@@ -10,7 +10,6 @@ import { Link } from '@ValenceUI/Link';
 import { DitheredWord } from '@ValenceUI/SiteFooter/DitheredWord';
 import { FOOTER_GROUPS } from '@ValenceUI/SiteFooter/FOOTER_GROUPS';
 import { NavLink } from '@ValenceUI/SiteNav/NavLink';
-import { thePageScroller } from '@ValenceUI/thePageScroller';
 import { DotField } from '@ValenceLanding/components/HomePage/components/DotField/DotField';
 import { LandingLink } from '@ValenceLanding/components/LandingLink/LandingLink';
 
@@ -112,7 +111,7 @@ const HomeFooter = () => {
             size="sm"
             className="w-fit font-mono text-xs"
             onClick={() => {
-              (thePageScroller() ?? window).scrollTo({
+              window.scrollTo({
                 top: 0,
                 behavior: isStill ? 'auto' : 'smooth',
               });

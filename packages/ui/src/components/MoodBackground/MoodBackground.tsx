@@ -6,7 +6,6 @@ import { HOUSE_LIGHTS } from '@ValenceCore/tokens/houseLights';
 import { moodOrbShader } from './moodOrbShader';
 import { tintOf } from './tintOf';
 import type { MoodBackgroundProps, MoodLight } from './MoodBackground.types';
-import { thePageScroller } from '@ValenceUI/thePageScroller';
 
 const ACROSS = 6;
 
@@ -191,7 +190,7 @@ const MoodBackground = ({
     let shifted = -1;
 
     const follow = () => {
-      const shift = Math.round((thePageScroller()?.scrollTop ?? window.scrollY) * PARALLAX);
+      const shift = Math.round(window.scrollY * PARALLAX);
       const drifting = driftingRef.current;
 
       if (drifting !== null && shift !== shifted) {
@@ -201,11 +200,10 @@ const MoodBackground = ({
     };
 
     follow();
-    const page = thePageScroller() ?? window;
-    page.addEventListener('scroll', follow, { passive: true });
+    window.addEventListener('scroll', follow, { passive: true });
 
     return () => {
-      page.removeEventListener('scroll', follow);
+      window.removeEventListener('scroll', follow);
     };
   }, []);
 
