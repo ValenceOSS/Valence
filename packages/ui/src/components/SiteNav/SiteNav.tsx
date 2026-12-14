@@ -1,12 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { FocusEvent } from 'react';
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useReducedMotionConfig,
-  useScroll,
-} from 'motion/react';
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotionConfig } from 'motion/react';
 import {
   ChevronDown as ChevronDownIcon,
   Home as HomeIcon,
@@ -33,6 +27,7 @@ import { NavPanel } from './components/NavPanel/NavPanel';
 import { ThemeToggle } from './components/ThemeToggle/ThemeToggle';
 import { useSiteTheme } from './components/ThemeToggle/useSiteTheme';
 import type { NavGroup, NavTarget, SiteNavProps } from './SiteNav.types';
+import { usePageScroll } from '@ValenceUI/usePageScroll';
 
 const HOME = { site: 'landing', path: '/' } as const satisfies NavTarget;
 
@@ -109,7 +104,7 @@ const SiteNav = ({
   isOverHero = false,
 }: SiteNavProps) => {
   const isStill = useReducedMotionConfig() === true;
-  const { scrollY } = useScroll();
+  const { scrollY } = usePageScroll();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isReleaseOpen, setIsReleaseOpen] = useState(true);
   const [isPanelShut, setIsPanelShut] = useState(true);

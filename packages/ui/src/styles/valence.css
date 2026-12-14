@@ -686,6 +686,81 @@ body {
   --valence-window-bar: 0px;
 }
 
+:root[data-valence-desktop='true'][data-valence-platform='darwin'] {
+  background: linear-gradient(
+    color-mix(in oklab, var(--color-surface) 30%, transparent),
+    color-mix(in oklab, var(--color-surface) 30%, transparent)
+  );
+}
+
+[data-valence-desktop='true'][data-valence-platform='darwin'] [data-slot='window-bar'] {
+  background: transparent;
+  border-color: transparent;
+}
+
+:root[data-valence-scroller='body'] {
+  --valence-page-frame: 0.5rem;
+  --valence-page-round: 0.75rem;
+  height: 100%;
+  overflow: hidden;
+}
+
+:root[data-valence-scroller='body'][data-valence-watching] {
+  --valence-page-frame: 0px;
+  --valence-page-round: 0px;
+}
+
+:root[data-valence-scroller='body'] body {
+  position: fixed;
+  inset: var(--valence-window-bar) var(--valence-page-frame) var(--valence-page-frame);
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: var(--valence-page-round);
+  background-color: var(--color-surface);
+}
+
+:root[data-valence-scroller='body']::after {
+  content: '';
+  position: fixed;
+  inset: var(--valence-window-bar) var(--valence-page-frame) var(--valence-page-frame);
+  z-index: 35;
+  border: 2px solid color-mix(in oklab, var(--color-text) 10%, transparent);
+  border-radius: var(--valence-page-round);
+  pointer-events: none;
+}
+
+:root[data-valence-scroller='body'][data-valence-watching]::after {
+  content: none;
+}
+
+:root[data-valence-scroller='body'] body[data-scroll-locked] {
+  position: fixed !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:root[data-valence-scroller='body'] .valence-navbar {
+  top: var(--valence-window-bar);
+  inset-inline: var(--valence-page-frame);
+  padding-top: 0;
+  border-start-start-radius: var(--valence-page-round);
+  border-start-end-radius: var(--valence-page-round);
+}
+
+:root[data-valence-scroller='body'] .valence-navbar [data-slot='nav-bar-fill'] {
+  border-radius: inherit;
+}
+
+:root[data-valence-scroller='body'] .valence-below-the-bar {
+  inset: var(--valence-window-bar) var(--valence-page-frame) var(--valence-page-frame);
+  border-radius: var(--valence-page-round);
+  overflow: hidden;
+}
+
+:root[data-valence-scroller='body'] .valence-shell {
+  --nav-clearance: 4rem;
+}
+
 [data-valence-desktop='true'][data-valence-way-in] [data-slot='window-bar'] {
   background: transparent;
   border-color: transparent;

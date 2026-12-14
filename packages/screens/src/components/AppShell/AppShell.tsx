@@ -43,7 +43,7 @@ import {
   Tv as TvFilledIcon,
 } from '@keyline-icons/react/fill';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useMotionValue, useMotionValueEvent, useScroll } from 'motion/react';
+import { useMotionValue, useMotionValueEvent } from 'motion/react';
 import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { Button } from '@ValenceUI/Button';
 import { cn } from '@ValenceUI/cn';
@@ -66,6 +66,8 @@ import type { AppShellProps, ShellSection } from './AppShell.types';
 import { say } from '@ValenceI18n/say';
 import { DESKTOP_APP_ADDRESS } from '@ValenceScreens/desktop/DESKTOP_APP_ADDRESS';
 import { desktopAppOffer } from '@ValenceScreens/desktop/desktopAppOffer';
+import { usePageScroll } from '@ValenceUI/usePageScroll';
+import { thePageScroller } from '@ValenceUI/thePageScroller';
 
 const HELP_ADDRESS = 'https://docs.getvalence.app/start/faq';
 
@@ -273,7 +275,7 @@ const AppShell = ({
   notifications,
   history,
 }: AppShellProps) => {
-  const { scrollY } = useScroll();
+  const { scrollY } = usePageScroll();
   const solidity = useMotionValue(0);
   const { theme, choose } = useTheme();
   const { motion: movement, choose: chooseMovement } = useMotion();
@@ -294,7 +296,7 @@ const AppShell = ({
   useMotionValueEvent(scrollY, 'change', reach);
 
   useEffect(() => {
-    reach(window.scrollY);
+    reach(thePageScroller()?.scrollTop ?? window.scrollY);
   }, [reach, section]);
 
   const [desktopApp] = useState(desktopAppOffer);

@@ -39,6 +39,7 @@ import type {
   SetupStepId,
   SetupWizardProps,
 } from './SetupWizard.types';
+import { thePageScroller } from '@ValenceUI/thePageScroller';
 
 const WRONG_SETUP_CODE = 'error.setup.thatSetupCodeIsNotRight';
 
@@ -145,7 +146,7 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
   const go = useCallback((to: SetupStepId) => {
     setProblem(null);
     setStep(to);
-    window.scrollTo({ top: 0 });
+    (thePageScroller() ?? window).scrollTo({ top: 0 });
   }, []);
 
   const create = async () => {

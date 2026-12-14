@@ -13,6 +13,7 @@ import { SectionCard } from '@ValenceUI/SectionCard';
 import { DitheredWord } from './components/DitheredWord/DitheredWord';
 import type { SiteFooterProps } from './SiteFooter.types';
 import { say } from '@ValenceI18n/say';
+import { thePageScroller } from '@ValenceUI/thePageScroller';
 
 const YEAR = new Date().getFullYear();
 
@@ -204,7 +205,10 @@ const SiteFooter = ({ here, InSiteLink, logoSrc }: SiteFooterProps) => {
               size="sm"
               className="font-mono text-xs"
               onClick={() => {
-                window.scrollTo({ top: 0, behavior: isStill ? 'auto' : 'smooth' });
+                (thePageScroller() ?? window).scrollTo({
+                  top: 0,
+                  behavior: isStill ? 'auto' : 'smooth',
+                });
               }}
             >
               {say('ui.backToTop.backToTop')}

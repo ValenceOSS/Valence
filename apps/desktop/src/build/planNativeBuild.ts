@@ -5,6 +5,11 @@ const WINDOWS_TARGETS: Record<string, string> = {
   arm64: 'aarch64-pc-windows-msvc',
 };
 
+const MAC_TARGETS: Record<string, string> = {
+  x64: 'x86_64-apple-darwin',
+  arm64: 'aarch64-apple-darwin',
+};
+
 type NativeBuild =
   | { kind: 'none' }
   | { kind: 'build'; args: string[]; library: string; module: string };
@@ -13,17 +18,42 @@ type NativeBuild =
  * Chooses how to build the desktop app's native module for one processor, or says there is nothing
  * to build.
  *
- * Only Windows has one: a Mac and Linux sign in with a passkey in the browser, which needs no system
- * call of ours, while Windows is asked for one directly. It is built for a named target rather than
+ * Windows and macOS have one: Windows is asked for a passkey directly, and a Mac takes away the
+ * line under the window's title bar, while Linux needs no system call of ours. A Mac's is left
+ * unstripped, since the system refuses to load the library stripping leaves behind. It is built for a named target rather than
  * the machine's own, so an x64 runner builds the ARM64 module too, and the file it ends up as is
  * named for its processor, so the one app holds both and loads its own.
  *
  * @param platform - Which operating system this is.
  * @param arch - Which processor to build for, as Node names it.
  * @returns What to run, where the library it builds ends up, and the name to give it.
- * @throws If Windows is asked for a processor it has no target for.
+ * @throws If Windows or macOS is asked for a processor it has no target for.
  */
 const planNativeBuild = (platform: string, arch: string): NativeBuild => {
+  if (platform === 'darwin') {
+    const macTarget = MAC_TARGETS[arch];
+
+    if (macTarget === undefined) {
+      throw new Error(`The desktop app's native module is not built for macOS on ${arch}.`);
+    }
+
+    return {
+      kind: 'build',
+      args: [
+        'build',
+        '--release',
+        '-p',
+        CRATE,
+        '--target',
+        macTarget,
+        '--config',
+        'profile.release.strip=false',
+      ],
+      library: `target/${macTarget}/release/libvalence_desktop_native.dylib`,
+      module: `valence-${arch}.node`,
+    };
+  }
+
   if (platform !== 'win32') {
     return { kind: 'none' };
   }
