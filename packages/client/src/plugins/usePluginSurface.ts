@@ -43,6 +43,7 @@ const usePluginSurface = (place: PluginPlace, host: PluginSurfaceHost): PluginSu
   const [problem, setProblem] = useState<string | null>(null);
   const read = useQuery({
     ...query,
+    structuralSharing: false,
     refetchInterval: (asked) => {
       const seconds = asked.state.data?.redrawAfterSeconds;
 
@@ -56,7 +57,11 @@ const usePluginSurface = (place: PluginPlace, host: PluginSurfaceHost): PluginSu
   ): Promise<boolean> => {
     if (action.confirm !== undefined) {
       setIsAsking(true);
+    }
 
+    await cache.cancelQueries({ queryKey: query.queryKey });
+
+    if (action.confirm !== undefined) {
       const isConfirmed = await host.askToConfirm(action.confirm).finally(() => {
         setIsAsking(false);
       });
@@ -70,8 +75,6 @@ const usePluginSurface = (place: PluginPlace, host: PluginSurfaceHost): PluginSu
     setProblem(null);
 
     try {
-      await cache.cancelQueries({ queryKey: query.queryKey });
-
       const answer = await actOnPluginSurface(place, { action, fields });
 
       if (answer.kind === 'surface') {

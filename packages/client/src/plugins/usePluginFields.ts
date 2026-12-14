@@ -68,7 +68,9 @@ const usePluginFields = (
   const keepingUnsent =
     (sent: Held) =>
     (was: Held): Held => {
-      const back = sent.changed.filter((field) => Object.hasOwn(was.fields, field));
+      const back = sent.changed.filter(
+        (field) => Object.hasOwn(was.fields, field) && !was.changed.includes(field),
+      );
 
       return {
         fields: {

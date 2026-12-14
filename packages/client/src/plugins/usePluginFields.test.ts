@@ -137,4 +137,31 @@ describe('usePluginFields', () => {
       });
     });
   });
+
+  it('keeps what somebody typed while a press that then failed was being answered', async () => {
+    let answer: (isTold: boolean) => void = () => undefined;
+    const onAct = vi.fn(
+      () =>
+        new Promise<boolean>((resolve) => {
+          answer = resolve;
+        }),
+    );
+    const { result } = renderHook(() => usePluginFields(PAGE, onAct));
+
+    act(() => {
+      result.current.change('link', 'https://example.com/a');
+    });
+    act(() => {
+      result.current.act({ id: 'import' });
+    });
+    act(() => {
+      result.current.change('link', 'https://example.com/ab');
+    });
+    await act(async () => {
+      answer(false);
+      await Promise.resolve();
+    });
+
+    expect(result.current.fields['link']).toBe('https://example.com/ab');
+  });
 });

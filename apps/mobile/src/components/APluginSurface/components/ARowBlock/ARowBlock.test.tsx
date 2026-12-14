@@ -68,6 +68,7 @@ describe('ARowBlock', () => {
     );
 
     expect(drawn.queryByLabelText('AniList')).toBeNull();
+    expect(drawn.getByLabelText('Disconnect, AniList')).toBeTruthy();
 
     await userEvent.press(drawn.getByText('Disconnect'));
 

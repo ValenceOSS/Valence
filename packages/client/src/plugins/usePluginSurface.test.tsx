@@ -30,6 +30,27 @@ beforeEach(() => {
 });
 
 describe('usePluginSurface', () => {
+  it('hands on the plugin’s answer as a new page even where it draws the same as before', async () => {
+    vi.mocked(actOnPluginSurface).mockResolvedValue({
+      kind: 'surface',
+      surface: SurfaceSchema.parse({ blocks: [{ type: 'text', text: 'First' }] }),
+    });
+    const { result } = renderHookInACache(() => usePluginSurface(place, aHost()));
+
+    await waitFor(() => {
+      expect(result.current.surface).toEqual(first);
+    });
+
+    const before = result.current.surface;
+
+    await act(async () => {
+      await result.current.act({ id: 'save' }, {});
+    });
+
+    expect(result.current.surface).toEqual(first);
+    expect(result.current.surface).not.toBe(before);
+  });
+
   it('reads the page and replaces it with what the plugin draws next', async () => {
     vi.mocked(actOnPluginSurface).mockResolvedValue({ kind: 'surface', surface: next });
     const { result } = renderHookInACache(() => usePluginSurface(place, aHost()));

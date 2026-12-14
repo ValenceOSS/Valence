@@ -114,6 +114,27 @@ describe('withSaveButtons', () => {
     ]);
   });
 
+  it('adds no Save to a section where a button elsewhere on the surface already sends its action', () => {
+    const settled = withSaveButtons({
+      blocks: [
+        {
+          type: 'section',
+          title: 'Scrobbling',
+          children: [
+            { type: 'toggle', field: 'a', label: 'A', value: true, action: { id: 'save' } },
+          ],
+        },
+        { type: 'button', label: 'Save everything', action: { id: 'save' } },
+      ],
+    });
+
+    expect(settled.blocks[0]).toEqual({
+      type: 'section',
+      title: 'Scrobbling',
+      children: [{ type: 'toggle', field: 'a', label: 'A', value: true }],
+    });
+  });
+
   it('only takes the actions off where Save buttons would take the surface past its limits', () => {
     const settled = withSaveButtons({
       blocks: [

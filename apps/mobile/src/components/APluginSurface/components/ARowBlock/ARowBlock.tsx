@@ -67,6 +67,7 @@ const ARowBlock = ({ row, pluginId, onAct, isActing }: ARowBlockProps) => {
       ) : (
         <Button
           tone="quiet"
+          label={`${row.actionLabel}, ${row.label}`}
           isDisabled={isActing}
           onPress={() => {
             onAct(action);

@@ -43,7 +43,7 @@ const surface = {
 
 ### Drawing a surface again
 
-A page showing something under way, such as an import working through a list, can set `redrawAfterSeconds`. While the page is open and the app is in front, the app asks your plugin to draw it again after that many seconds, so a progress bar moves by itself. Each new surface decides again, so leave the field off once the work is done and the app stops asking. The app waits while somebody is confirming a press or a press is being answered, and nothing they have typed or switched and not yet sent is lost when the page is drawn again. If drawing it fails, Valence shows a notice in its place, which asks for nothing more, so the page is only drawn again once somebody opens it again. It needs `apiVersion` `^1.6`.
+A page showing something under way, such as an import working through a list, can set `redrawAfterSeconds`. While the page is open and the app is in front, the app asks your plugin to draw it again after that many seconds, so a progress bar moves by itself. Each new surface decides again, so leave the field off once the work is done and the app stops asking. The app waits while somebody is confirming a press or a press is being answered, and nothing they have typed or switched and not yet sent is lost when the page is drawn again. If the app can't reach Valence to ask, it keeps the page it has and asks again next time. If your plugin fails to draw it, Valence shows a notice in its place, which asks for nothing more, so the page is only drawn again once somebody opens it again. It needs `apiVersion` `^1.6`.
 
 ## Text is only ever text
 
@@ -154,7 +154,7 @@ One line of a list: a label, a quieter detail beneath, and optionally a badge, a
 
 A switch whose value is sent back with every action. See [fields](#fields).
 
-Give it an `action` and it saves itself: flipping it sends that action at once, with every field and the switch's new value, just as a button would, so the page needs no Save button. The switch is held still while the plugin answers. Where the action can't be sent, or somebody refuses its `confirm`, the switch flips back. Where your plugin fails while acting, Valence shows a notice in place of the page, as it does for a button. An app built before switches could do this is sent a Save button carrying the action after the blocks the switch sits among, so it still saves there. It needs `apiVersion` `^1.6`.
+Give it an `action` and it saves itself: flipping it sends that action at once, with every field and the switch's new value, just as a button would, so the page needs no Save button. The switch is held still while the plugin answers. Where the action can't be sent, or somebody refuses its `confirm`, the switch flips back. Where your plugin fails while acting, Valence shows a notice in place of the page, as it does for a button. An app built before switches could do this is sent a Save button carrying the action after the blocks the switch sits among, so it still saves there, unless a button of yours already sends that action. A Save button is only added where the surface has room for it within its [limits](#limits); where it hasn't, an older app's switch saves nothing, so leave room, or give the page a Save button of its own. It needs `apiVersion` `^1.6`.
 
 ```json
 {

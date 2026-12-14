@@ -89,6 +89,7 @@ const PluginRow = ({ row, pluginId, onAct, isActing = false }: PluginRowProps) =
         <View style={styles.actedRow}>{draw(false)}</View>
         <Button
           label={row.actionLabel}
+          spokenLabel={`${row.actionLabel}, ${row.label}`}
           variant="secondary"
           isLoading={isActing}
           onPress={() => {

@@ -18,20 +18,33 @@ const askingOf = (action: SurfaceAction): string =>
   ]);
 
 /**
- * One list of blocks with its switches' actions moved onto Save buttons at its end, one for each
- * different action no button among them already sends, and the same done inside each section.
+ * What every button on a surface sends, in its sections too.
  *
  * @param blocks - The blocks.
+ * @returns Each button's action, as `askingOf` gives it.
+ */
+const buttonsIn = (blocks: readonly SurfaceBlock[]): string[] =>
+  blocks.flatMap((block) =>
+    block.type === 'section'
+      ? buttonsIn(block.children)
+      : block.type === 'button'
+        ? [askingOf(block.action)]
+        : [],
+  );
+
+/**
+ * One list of blocks with its switches' actions moved onto Save buttons at its end, one for each
+ * different action no button on the surface already sends, and the same done inside each section.
+ *
+ * @param blocks - The blocks.
+ * @param pressed - What the surface's own buttons already send.
  * @returns The blocks with a Save button for each action their switches lost.
  */
-const settle = (blocks: readonly SurfaceBlock[]): SurfaceBlock[] => {
-  const pressed = new Set(
-    blocks.flatMap((block) => (block.type === 'button' ? [askingOf(block.action)] : [])),
-  );
+const settle = (blocks: readonly SurfaceBlock[], pressed: ReadonlySet<string>): SurfaceBlock[] => {
   const actions: SurfaceAction[] = [];
   const settled = blocks.map((block): SurfaceBlock => {
     if (block.type === 'section') {
-      return { ...block, children: settle(block.children) };
+      return { ...block, children: settle(block.children, pressed) };
     }
 
     if (block.type !== 'toggle' || block.action === undefined) {
@@ -92,7 +105,7 @@ const withoutActions = (blocks: readonly SurfaceBlock[]): SurfaceBlock[] =>
  * @returns The surface with its switches' actions on Save buttons.
  */
 const withSaveButtons = (surface: Surface): Surface => {
-  const saving = { ...surface, blocks: settle(surface.blocks) };
+  const saving = { ...surface, blocks: settle(surface.blocks, new Set(buttonsIn(surface.blocks))) };
 
   return SurfaceSchema.safeParse(saving).success
     ? saving
