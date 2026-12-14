@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { planNativeBuild } from './planNativeBuild';
 
@@ -57,6 +57,7 @@ for (const arch of archs) {
 
     const out = join(OUT, plan.module);
 
+    rmSync(out, { force: true });
     copyFileSync(join(ROOT, plan.library), out);
     say(`Built ${out}.`);
   }
