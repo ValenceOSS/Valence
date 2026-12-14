@@ -31,14 +31,14 @@ const AUDIO_QUALITY_DETAILS: Record<AudioQuality, string> = {
 const MusicArtistRefSchema = z.object({
   id: z.string().uuid(),
   name: z.string().min(1),
-  pictureUrl: z.string().nullable().default(null).catch(null),
+  pictureUrl: z.string().nullable().default(null),
 });
 
 const MusicAlbumRefSchema = z.object({
   id: z.string().uuid(),
   title: z.string().min(1),
   hasArtwork: z.boolean(),
-  releaseGroupId: z.string().nullable().default(null).catch(null),
+  releaseGroupId: z.string().nullable().default(null),
 });
 
 const MusicArtistSchema = z.object({
