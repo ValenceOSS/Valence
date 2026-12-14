@@ -33,6 +33,7 @@ const aProfile = (change: Partial<ViewerProfile> = {}): ViewerProfile => ({
   discordPresence: {
     statusShows: 'valence',
     logo: 'light',
+    showsDevLogo: true,
     showsArtwork: true,
     showsWhilePaused: true,
     showsBrowsing: true,
@@ -41,6 +42,7 @@ const aProfile = (change: Partial<ViewerProfile> = {}): ViewerProfile => ({
     showsPartySize: true,
     sharesFilms: true,
     sharesShows: true,
+    sharesAnime: null,
     sharesMusic: true,
     hiddenLibraryIds: [],
   },

@@ -1,3 +1,4 @@
+import type { IconName } from '@ValenceSDK/surface/IconNameSchema';
 import type { PluginContributions } from '@ValenceContracts/schemas/Plugin';
 import type { SessionUser } from '@ValenceContracts/schemas/Session';
 
@@ -7,6 +8,7 @@ type PluginAccountPage = {
   pluginId: string;
   pluginName: string;
   pageId: string;
+  icon: IconName | null;
 };
 
 type AccountAreaProps = {

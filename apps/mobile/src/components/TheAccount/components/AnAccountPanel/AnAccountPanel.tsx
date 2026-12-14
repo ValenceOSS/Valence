@@ -9,6 +9,7 @@ import { TheHomeChoices } from '@ValenceMobile/components/TheAccount/components/
 import { TheHistory } from '@ValenceMobile/components/TheAccount/components/TheHistory/TheHistory';
 import { TheShares } from '@ValenceMobile/components/TheAccount/components/TheShares/TheShares';
 import { TheApiKeys } from '@ValenceMobile/components/TheAccount/components/TheApiKeys/TheApiKeys';
+import { TheAppPasswords } from '@ValenceMobile/components/TheAccount/components/TheAppPasswords/TheAppPasswords';
 import { TheSecurity } from '@ValenceMobile/components/TheAccount/components/TheSecurity/TheSecurity';
 import { TheProfile } from '@ValenceMobile/components/TheAccount/components/TheProfile/TheProfile';
 import { TheSeasonalRows } from '@ValenceMobile/components/TheAccount/components/TheSeasonalRows/TheSeasonalRows';
@@ -49,6 +50,7 @@ const AnAccountPanel = ({ panel, onBack, onWatch, onRead }: AnAccountPanelProps)
     <>
       <TheSecurity />
       <TheApiKeys />
+      <TheAppPasswords />
     </>
   ) : panel === 'devices' ? (
     <TheDevices />

@@ -9,7 +9,7 @@ import type { AccountHeadProps } from './AccountHead.types';
 
 /**
  * Whose account is open, at the top of its list as the phone shows it: the profile's face large in
- * the middle, ringed in its own colour, its name with any marks such as being an admin beside it,
+ * the middle in a ring of glass, its name with any marks such as being an admin beside it,
  * and since when it has been watching. Pressing the face opens the picture editor, kept the moment
  * it is used.
  *
@@ -31,7 +31,7 @@ const AccountHead = ({ marks, onKept }: AccountHeadProps) => {
   return (
     <div className="flex flex-col items-center gap-2 px-1 pb-1 text-center">
       {profile === null ? (
-        <span className="size-20 shrink-0 rounded-full bg-subtle" />
+        <span className="size-23 shrink-0 rounded-full bg-subtle" />
       ) : (
         <Button
           variant="ghost"
@@ -44,12 +44,7 @@ const AccountHead = ({ marks, onKept }: AccountHeadProps) => {
             setIsEditing(true);
           }}
         >
-          <span
-            className="flex size-20 rounded-full p-1"
-            style={{
-              boxShadow: `0 0 0 1.5px color-mix(in oklab, ${profile.colour} 70%, transparent)`,
-            }}
-          >
+          <span className="flex size-23 rounded-full bg-on-scrim/15 p-1.5">
             <ProfileFace profile={profile} pending={sending} className="size-full text-2xl" />
           </span>
         </Button>

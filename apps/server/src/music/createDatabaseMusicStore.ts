@@ -508,7 +508,7 @@ const createDatabaseMusicStore = (
     if (lostArtists.size > 0) {
       await db
         .update(musicArtist)
-        .set({ imagePath: null, lookedUpAt: null })
+        .set({ imagePath: null, pictureUrl: null, lookedUpAt: null })
         .where(inArray(musicArtist.id, [...lostArtists]));
     }
 
@@ -671,8 +671,15 @@ const createDatabaseMusicStore = (
     await db.update(musicAlbum).set({ artworkPath: path }).where(eq(musicAlbum.id, albumId));
   },
 
-  setArtistImage: async (artistId, path) => {
-    await db.update(musicArtist).set({ imagePath: path }).where(eq(musicArtist.id, artistId));
+  setArtistImage: async (artistId, path, pictureUrl: string | null = null) => {
+    await db
+      .update(musicArtist)
+      .set({ imagePath: path, pictureUrl })
+      .where(eq(musicArtist.id, artistId));
+  },
+
+  setArtistPictureUrl: async (artistId, pictureUrl) => {
+    await db.update(musicArtist).set({ pictureUrl }).where(eq(musicArtist.id, artistId));
   },
 
   setArtistBanner: async (artistId, path) => {
@@ -711,7 +718,7 @@ const createDatabaseMusicStore = (
 
     await db
       .update(musicArtist)
-      .set({ imagePath: null, lookedUpAt: null })
+      .set({ imagePath: null, pictureUrl: null, lookedUpAt: null })
       .where(eq(musicArtist.id, id));
   },
 
@@ -799,6 +806,7 @@ const createDatabaseMusicStore = (
         id: musicArtist.id,
         name: musicArtist.name,
         hasImage: truth(sql`${musicArtist.imagePath} is not null`),
+        hasPictureUrl: truth(sql`${musicArtist.pictureUrl} is not null`),
         hasBanner: truth(sql`${musicArtist.bannerPath} is not null`),
       })
       .from(musicArtist)

@@ -322,7 +322,8 @@ describe('Music', () => {
 
   it('shelves what was played lately, the artists played most and albums it might like', async () => {
     const played = aMusicArtist(5);
-    const byPlayed = (n: number) => anAlbum(n, { artist: { id: played.id, name: played.name } });
+    const byPlayed = (n: number) =>
+      anAlbum(n, { artist: { id: played.id, name: played.name, pictureUrl: null } });
     const { drawn } = await draw({
       albums: [anAlbum(1), byPlayed(2), byPlayed(3)],
       played: [byPlayed(3)],

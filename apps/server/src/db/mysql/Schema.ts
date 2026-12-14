@@ -21,6 +21,7 @@ import {
 } from 'drizzle-orm/mysql-core';
 import type { AnyMySqlColumn } from 'drizzle-orm/mysql-core';
 import type { Said } from '@ValenceI18n/SaidSchema';
+import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
 import type { XtreamSettings } from '@ValenceServer/live/XtreamSettings';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
 import type { SongRules, TitleRules } from '@ValenceContracts/schemas/SmartRules';
@@ -1501,6 +1502,7 @@ const musicArtist = mysqlTable(
     sortName: varchar('sortName', { length: 512 }).notNull(),
     musicbrainzId: mediumtext('musicbrainzId'),
     imagePath: mediumtext('imagePath'),
+    pictureUrl: mediumtext('pictureUrl'),
     lookedUpAt: moment('lookedUpAt'),
     bannerPath: mediumtext('bannerPath'),
     bannerLookedUpAt: moment('bannerLookedUpAt'),
@@ -2090,6 +2092,7 @@ const notification = mysqlTable(
     title: jsonColumn('title').$type<Said>().notNull(),
     body: jsonColumn('body').$type<Said>().notNull(),
     link: mediumtext('link'),
+    picture: jsonColumn('picture').$type<NotificationPicture>(),
     createdAt: momentNow('createdAt').notNull(),
     readAt: moment('readAt'),
   },

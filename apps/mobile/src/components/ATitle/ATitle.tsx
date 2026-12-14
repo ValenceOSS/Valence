@@ -52,7 +52,7 @@ import { TheCast } from '@ValenceMobile/components/TheCast/TheCast';
 import { TheStars } from '@ValenceMobile/components/TheStars/TheStars';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { AShareSheet } from '@ValenceMobile/components/AShareSheet/AShareSheet';
-import { howLongItRuns } from '@ValenceMobile/components/ATitle/howLongItRuns';
+import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
 import { useConfirmHiding } from '@ValenceNative/library/useConfirmHiding';
 import { askToKeepOnThisPhone } from '@ValenceMobile/downloads/askToKeepOnThisPhone';
 import { useTheProgrammeOfEpisode } from '@ValenceClient/library/useTheProgrammeOfEpisode';

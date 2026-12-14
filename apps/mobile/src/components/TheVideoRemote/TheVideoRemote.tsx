@@ -18,7 +18,7 @@ import { useVideoRemote } from '@ValenceClient/video/useVideoRemote';
 import { AGlass } from '@ValenceMobile/components/AGlass/AGlass';
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
 import { ATitleLogo } from '@ValenceMobile/components/ATitleLogo/ATitleLogo';
-import { howLongItRuns } from '@ValenceMobile/components/ATitle/howLongItRuns';
+import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';

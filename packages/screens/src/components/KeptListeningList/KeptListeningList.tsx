@@ -47,7 +47,7 @@ const KeptListeningList = () => {
         <h3 className="text-xs font-medium text-text-muted">{say('common.musicAndAudiobooks')}</h3>
       </header>
 
-      <SettingList>
+      <SettingList isInset>
         {shelf.here.map((kept) => {
           const standing = standingOfKeptListening(
             shelf,

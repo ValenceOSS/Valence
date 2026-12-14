@@ -1,3 +1,4 @@
+import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
 import { say } from '@ValenceI18n/say';
 
 /**
@@ -18,6 +19,14 @@ const accountPageDetail = (page: string): string | null => {
       return say('common.whileWatchingDetail');
     case 'home':
       return say('common.chooseWhatShowsOnYourHomePage');
+    case 'downloads':
+      return canKeepFiles()
+        ? say('screens.downloadsDialog.onceOneIsOnThisDevice')
+        : say('screens.downloadsDialog.whatYouHaveAskedForOn');
+    case 'requests':
+      return say('common.requestsDetail');
+    case 'inbox':
+      return say('common.inboxDetail');
     case 'history':
       return say('common.historyDetail');
     case 'hidden':

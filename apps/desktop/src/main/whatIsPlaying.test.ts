@@ -98,6 +98,7 @@ describe('whatIsPlaying', () => {
       endsAt: 1_755_000_331_000,
       isPaused: false,
       artwork: null,
+      artistPicture: null,
       party: null,
       look: LOOK,
     };

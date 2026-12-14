@@ -3,7 +3,6 @@ import { useHomePageChoices } from '@ValenceClient/home/useHomePageChoices';
 import { leavingOff } from '@ValenceClient/home/leavingOff';
 import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { AManyChoices } from '@ValenceMobile/components/AManyChoices/AManyChoices';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
 import { Words } from '@ValenceMobile/components/Words/Words';
@@ -11,7 +10,7 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { say } from '@ValenceI18n/say';
 
 const styles = StyleSheet.create({
-  genres: { gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
+  unread: { paddingHorizontal: 16, paddingVertical: 14 },
   row: {
     alignItems: 'center',
     flexDirection: 'row',
@@ -26,8 +25,8 @@ const styles = StyleSheet.create({
 /**
  * What this profile keeps off its films and programmes home page: a switch for each library its
  * titles come from, saying which server each is on where some are on servers linked to this one,
- * and the genres whose titles stay off, any of which can be turned back on even once no library
- * holds it any more.
+ * and a switch for each genre, any of which can be turned back on even once no library holds it any
+ * more.
  */
 const TheHomeChoices = () => {
   const colours = useTheColours();
@@ -54,7 +53,7 @@ const TheHomeChoices = () => {
 
   if (isUnreadable) {
     return (
-      <View style={styles.genres}>
+      <View style={styles.unread}>
         <Words tone="muted">{say('common.thatCouldNotBeRead')}</Words>
       </View>
     );
@@ -97,20 +96,21 @@ const TheHomeChoices = () => {
 
       {genres.length === 0 ? null : (
         <AGroup title={say('common.genres')}>
-          <View style={styles.genres}>
-            <Words size="small" tone="muted">
-              {say('common.titlesWithTheseGenresStayOffYourHomePage')}
-            </Words>
+          {genres.map((genre) => (
+            <View key={genre} style={styles.row}>
+              <View style={styles.words}>
+                <Words>{genre}</Words>
+              </View>
 
-            <AManyChoices
-              label={say('common.genresToLeaveOff')}
-              choices={genres.map((genre) => ({ id: genre, label: genre }))}
-              chosen={preferences.leftOutGenres}
-              onChange={(chosen) => {
-                keep({ leftOutGenres: chosen });
-              }}
-            />
-          </View>
+              <Toggle
+                label={say('common.showNameOnHome', { name: genre })}
+                isOn={!preferences.leftOutGenres.includes(genre)}
+                onToggle={(isTurnedOn) => {
+                  keep(leavingOff('genre', genre, !isTurnedOn));
+                }}
+              />
+            </View>
+          ))}
         </AGroup>
       )}
     </>

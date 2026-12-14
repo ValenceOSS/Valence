@@ -27,6 +27,7 @@ describe('ANotificationsList', () => {
           title: sayVerbatim('Dune is here'),
           body: sayVerbatim('Added to Books.'),
           link: '/?book=dune',
+          picture: null,
           createdAt: '2026-09-23T10:00:00.000Z',
           readAt: null,
         },

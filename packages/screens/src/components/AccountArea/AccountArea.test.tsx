@@ -125,6 +125,7 @@ const TRACKING: PluginAccountPage = {
   pluginId: 'anilist',
   pluginName: 'AniList',
   pageId: 'tracking',
+  icon: 'tv',
 };
 
 const fetchMock = vi.fn();

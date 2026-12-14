@@ -2,14 +2,11 @@ import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 import type { DiscordLook } from '@ValenceContracts/schemas/DiscordPresence';
 import type { BuildInfo } from '@ValenceClient/platform/Platform.types';
+import { theDiscordLogo } from '@ValenceClient/discord/theDiscordLogo';
 
 const WATCHING = 3;
 
 const LISTENING = 2;
-
-const LOGOS = { light: 'valence-desktop', dark: 'valence-desktop-dark' } as const;
-
-const DEV_LOGOS = { light: 'valence-desktop-dev', dark: 'valence-desktop-dev-dark' } as const;
 
 const SHOWS_THE_DETAILS = 2;
 
@@ -49,6 +46,7 @@ type WhatIsPlaying =
       endsAt: number | null;
       isPaused: boolean;
       artwork: string | null;
+      artistPicture: string | null;
       party: { id: string; size: number } | null;
       look: DiscordLook;
     }
@@ -183,9 +181,8 @@ const theArtworkFor = (artwork: string | null): string | undefined => {
  * one restriction that does not apply to it.
  *
  * A film's poster comes from TMDB, a public host anybody could already be pointed at — an album's
- * cover comes from the server playing it, which this profile chose to publish the address of the
- * moment it asked to show what it is playing at all. There is no host left worth naming here, only
- * the one already named by every other line on the card.
+ * cover from the Cover Art Archive and an artist's picture from wherever it was found, just as
+ * public. The server's own address is never among them, so there is no host here worth refusing.
  *
  * @param artwork - The address the page offered, where it offered one.
  * @returns The picture to draw, or nothing to fall back to the logo.
@@ -237,9 +234,10 @@ const theTracksArtworkFor = (artwork: string | null): string | undefined => {
  * figure, because it is what the card leads with. The field is still sent: it is true, it costs
  * nothing, and wherever Discord does draw it, it will be right.
  *
- * Listening is named after who made the track rather than after Valence, the way the badge over an
- * artist's own picture would be — Discord draws the header from the activity's own name where one is
- * given, and the honest header for a song is who is singing it, not which application is playing it.
+ * Listening is named after who made the track rather than after Valence, and badged with their
+ * picture where there is a public one, the logo where there is not — Discord draws the header from
+ * the activity's own name where one is given, and the honest header for a song is who is singing it,
+ * not which application is playing it.
  *
  * How it looks is the profile's choice, sent with every status. The logo can be the light or the
  * dark one, the poster can be left off for the logo, the clock can count up from the start rather
@@ -267,7 +265,7 @@ const aDiscordActivity = (
   }
 
   const { look } = playing;
-  const logo = (build?.isADevBuild === true ? DEV_LOGOS : LOGOS)[look.logo];
+  const logo = theDiscordLogo(look, build?.isADevBuild === true);
   const named =
     build === null ? VALENCE : say('screens.adminPage.valenceVersion', { version: build.version });
 
@@ -308,7 +306,8 @@ const aDiscordActivity = (
       assets: {
         large_image: (look.showsArtwork ? theTracksArtworkFor(playing.artwork) : undefined) ?? logo,
         large_text: named,
-        small_image: logo,
+        small_image:
+          (look.showsArtwork ? theTracksArtworkFor(playing.artistPicture) : undefined) ?? logo,
         small_text: theBadgeTextFor(playing.isPaused),
       },
       ...party,

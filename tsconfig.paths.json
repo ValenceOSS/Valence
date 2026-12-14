@@ -180,6 +180,12 @@
       "@ValenceUI/Logo.types": ["./packages/ui/src/components/Logo/Logo.types.ts"],
       "@ValenceUI/MaskFrames.types": ["./packages/ui/src/functions/MaskFrames.types.ts"],
       "@ValenceUI/AgeRating": ["./packages/ui/src/components/AgeRating/AgeRating.tsx"],
+      "@ValenceUI/DiscordLogoPreview": [
+        "./packages/ui/src/components/DiscordLogoPreview/DiscordLogoPreview.tsx"
+      ],
+      "@ValenceUI/DiscordLogoPreview.types": [
+        "./packages/ui/src/components/DiscordLogoPreview/DiscordLogoPreview.types.ts"
+      ],
       "@ValenceUI/DiscordStatusCard": [
         "./packages/ui/src/components/DiscordStatusCard/DiscordStatusCard.tsx"
       ],
@@ -418,6 +424,7 @@
       "@ValenceUI/tokens/tableLooks": ["./packages/ui/src/tokens/tableLooks.ts"],
       "@ValenceUI/tokens/segmented": ["./packages/ui/src/tokens/segmented.ts"],
       "@ValenceUI/tokens/BRAND_OPTICS": ["./packages/ui/src/tokens/BRAND_OPTICS.ts"],
+      "@ValenceUI/tokens/DISCORD_PICTURES": ["./packages/ui/src/tokens/DISCORD_PICTURES.ts"],
       "@ValenceUI/tokens/AURORA": ["./packages/ui/src/tokens/AURORA.ts"],
       "@ValenceUI/tokens/LIT_TEXT": ["./packages/ui/src/tokens/LIT_TEXT.ts"],
       "@ValenceUI/tokens/PLAY_FACE": ["./packages/ui/src/tokens/PLAY_FACE.ts"],

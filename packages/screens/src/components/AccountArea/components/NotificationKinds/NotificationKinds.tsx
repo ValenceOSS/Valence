@@ -1,0 +1,156 @@
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+import { notify } from '@ValenceUI/notify';
+import { PanelCard } from '@ValenceUI/PanelCard';
+import { SettingList } from '@ValenceUI/SettingList';
+import { SettingRow } from '@ValenceUI/SettingRow';
+import { Spinner } from '@ValenceUI/Spinner';
+import { Switch } from '@ValenceUI/Switch';
+import { chooseNotificationPreference } from '@ValenceClient/notifications/chooseNotificationPreference';
+import { notificationQueries } from '@ValenceClient/query/notificationQueries';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { useMayRequest } from '@ValenceClient/requests/useMayRequest';
+import type { NotificationEvent } from '@ValenceContracts/schemas/Notification';
+import type { NotificationKindsProps } from './NotificationKinds.types';
+import { say } from '@ValenceI18n/say';
+
+const KINDS: readonly {
+  event: NotificationEvent;
+  title: string;
+  detail: string;
+  isForAsking?: true;
+  isForTheOwner?: true;
+}[] = [
+  {
+    event: 'media.added',
+    title: say('screens.accountArea.notificationKinds.newInTheLibrary'),
+    detail: say('screens.accountArea.notificationKinds.newInTheLibraryDetail'),
+  },
+  {
+    event: 'requests.available',
+    title: say('screens.accountArea.notificationKinds.requestsReady'),
+    detail: say('screens.accountArea.notificationKinds.requestsReadyDetail'),
+    isForAsking: true,
+  },
+  {
+    event: 'requests.albumsFound',
+    title: say('screens.accountArea.notificationKinds.albumsFound'),
+    detail: say('screens.accountArea.notificationKinds.albumsFoundDetail'),
+    isForAsking: true,
+  },
+  {
+    event: 'downloads.ready',
+    title: say('screens.accountArea.notificationKinds.downloadsReady'),
+    detail: say('screens.accountArea.notificationKinds.downloadsReadyDetail'),
+  },
+  {
+    event: 'party.invited',
+    title: say('screens.accountArea.notificationKinds.watchPartyInvites'),
+    detail: say('screens.accountArea.notificationKinds.watchPartyInvitesDetail'),
+  },
+  {
+    event: 'sharing.withdrawn',
+    title: say('screens.accountArea.notificationKinds.shareLinksRevoked'),
+    detail: say('screens.accountArea.notificationKinds.shareLinksRevokedDetail'),
+  },
+  {
+    event: 'plugins.message',
+    title: say('screens.accountArea.notificationKinds.fromPlugins'),
+    detail: say('screens.accountArea.notificationKinds.fromPluginsDetail'),
+  },
+  {
+    event: 'profiles.pinLocked',
+    title: say('screens.accountArea.notificationKinds.wrongPins'),
+    detail: say('screens.accountArea.notificationKinds.wrongPinsDetail'),
+    isForTheOwner: true,
+  },
+];
+
+/**
+ * The kinds of notification somebody can be told about, each with a switch, kept on the server for
+ * their whole account: turning one off stops it reaching their inbox, this computer's notices and
+ * every phone and browser it would have woken. Kinds about requesting are left out for whoever may
+ * not request, and wrong PINs for anybody but the account's owner, the only one told of them. A
+ * switch moves at once and goes back, with a word, where the server would not keep it. Dimmed, the
+ * switches are shown but cannot be moved.
+ *
+ * @param isDimmed - Whether to dim them, as where what they would choose among is turned off.
+ */
+const NotificationKinds = ({ isDimmed = false }: NotificationKindsProps) => {
+  const cache = useQueryClient();
+  const settings = useQuery(notificationQueries.settings());
+  const watching = useQuery(profileQueries.watching());
+  const mayRequest = useMayRequest();
+  const isOwner = watching.data?.isOwner ?? false;
+  const shown = KINDS.filter(
+    (kind) => (kind.isForAsking !== true || mayRequest) && (kind.isForTheOwner !== true || isOwner),
+  );
+
+  const choose = (event: NotificationEvent, isOn: boolean) => {
+    const key = notificationQueries.settings().queryKey;
+    const before = cache.getQueryData(key);
+
+    if (before === undefined) {
+      return;
+    }
+
+    cache.setQueryData(key, {
+      ...before,
+      preferences: before.preferences.map((one) =>
+        one.event === event ? { ...one, inApp: isOn, push: isOn } : one,
+      ),
+    });
+
+    void chooseNotificationPreference({ event, inApp: isOn, push: isOn }).then((isKept) => {
+      if (!isKept) {
+        cache.setQueryData(key, before);
+        notify.failed(say('screens.accountArea.notificationKinds.couldNotSave'));
+      }
+    });
+  };
+
+  return (
+    <PanelCard title={say('screens.accountArea.notificationKinds.whatYouAreToldAbout')} isFlush>
+      {settings.isError ? (
+        <CouldNotRead
+          className="p-4"
+          said={say('common.thatCouldNotBeRead')}
+          onTryAgain={() => {
+            void settings.refetch();
+          }}
+        />
+      ) : settings.data === undefined ? (
+        <Spinner
+          isCentered
+          label={say('screens.accountArea.notificationKinds.whatYouAreToldAbout')}
+          size="sm"
+        />
+      ) : (
+        <SettingList isInset className={isDimmed ? 'opacity-50' : ''}>
+          {shown.map((kind) => {
+            const chosen = settings.data.preferences.find((one) => one.event === kind.event);
+            const isOn = chosen === undefined || chosen.inApp;
+
+            return (
+              <SettingRow key={kind.event} title={kind.title} description={kind.detail}>
+                <Switch
+                  label={kind.title}
+                  isLabelHidden
+                  isOn={isOn}
+                  disabled={isDimmed}
+                  onToggle={() => {
+                    choose(kind.event, !isOn);
+                  }}
+                />
+              </SettingRow>
+            );
+          })}
+        </SettingList>
+      )}
+    </PanelCard>
+  );
+};
+
+NotificationKinds.displayName = 'NotificationKinds';
+
+export { NotificationKinds };

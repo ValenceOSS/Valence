@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { Shuffle as ShuffleIcon } from '@keyline-icons/react';
 import { SegmentedRow } from '@ValenceUI/SegmentedRow';
 import { DiscordStatusCard } from '@ValenceUI/DiscordStatusCard';
@@ -33,16 +35,31 @@ const STATES = [
  */
 const DiscordPreview = ({ settings }: DiscordPreviewProps) => {
   const [state, setState] = useState<PreviewState>('film');
+  const [direction, setDirection] = useState<1 | -1>(1);
   const [now] = useState(Date.now);
   const samples = useDiscordSamples();
-  const activity = theDiscordPreview(state, samples, settings, now, theBuildInfo());
+  const libraries = useQuery(libraryQueries.all());
+  const activity = theDiscordPreview(
+    state,
+    samples,
+    settings,
+    now,
+    theBuildInfo(),
+    (libraryId) => libraries.data?.find((library) => library.id === libraryId)?.kind ?? null,
+  );
 
   return (
     <PanelCard
       title={say('screens.adminArea.mediaTitlePage.showInTheApp')}
       isFlush
       actions={
-        <PanelCardAction icon={ShuffleIcon} onClick={samples.pickAgain}>
+        <PanelCardAction
+          icon={ShuffleIcon}
+          onClick={() => {
+            setDirection(1);
+            samples.pickAgain();
+          }}
+        >
           {say('screens.discordPreview.randomisePreviewMedia')}
         </PanelCardAction>
       }
@@ -55,7 +72,11 @@ const DiscordPreview = ({ settings }: DiscordPreviewProps) => {
           items={STATES}
           value={state}
           onSelect={(chosen) => {
-            setState(STATES.find((one) => one.id === chosen)?.id ?? 'film');
+            const from = STATES.findIndex((one) => one.id === state);
+            const to = STATES.findIndex((one) => one.id === chosen);
+
+            setDirection(to < from ? -1 : 1);
+            setState(STATES[to]?.id ?? 'film');
           }}
         />
 
@@ -64,7 +85,11 @@ const DiscordPreview = ({ settings }: DiscordPreviewProps) => {
             {say('screens.discordPreview.nothingShowsOnDiscord')}
           </p>
         ) : (
-          <DiscordStatusCard {...theCardOf(activity, now)} className="w-full max-w-[432px]" />
+          <DiscordStatusCard
+            {...theCardOf(activity, now)}
+            direction={direction}
+            className="w-full max-w-[432px]"
+          />
         )}
       </div>
     </PanelCard>

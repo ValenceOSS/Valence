@@ -95,6 +95,14 @@ const enrichMusicLibrary = async ({
 
     return address === null ? null : web.bytes(address);
   };
+  const aPictureFrom = async (
+    finding: Promise<string | null>,
+  ): Promise<{ bytes: Uint8Array; address: string } | null> => {
+    const address = await finding;
+    const bytes = address === null ? null : await web.bytes(address);
+
+    return address === null || bytes === null ? null : { bytes, address };
+  };
   for (const kept of await store.picturesKept(libraryId)) {
     if (!(await artwork.isKept(kept.path))) {
       await store.forgetPicture(kept.kind, kept.id);
@@ -143,19 +151,34 @@ const enrichMusicLibrary = async ({
 
     const failedBefore = failures();
     const looks = await findArtistLooks(web, audioDbKey, artist.name);
+    const fromLooks =
+      looks.picture === null || looks.pictureUrl === null
+        ? null
+        : { bytes: looks.picture, address: looks.pictureUrl };
     const picture =
       artist.hasImage || !looksUpArtwork
         ? null
-        : ((await fromTheWeb(findAppleArtistPictureUrl(web, artist.name))) ??
-          (await fromTheWeb(findDeezerArtistPictureUrl(web, artist.name))) ??
-          looks.picture);
+        : ((await aPictureFrom(findAppleArtistPictureUrl(web, artist.name))) ??
+          (await aPictureFrom(findDeezerArtistPictureUrl(web, artist.name))) ??
+          fromLooks);
 
     if (picture !== null) {
-      const kept = await artwork.keep('artist', artist.id, { bytes: picture });
+      const kept = await artwork.keep('artist', artist.id, { bytes: picture.bytes });
 
       if (kept !== null) {
-        await store.setArtistImage(artist.id, kept);
+        await store.setArtistImage(artist.id, kept, picture.address);
         found.pictures += 1;
+      }
+    }
+
+    if (artist.hasImage && !artist.hasPictureUrl && looksUpArtwork) {
+      const address =
+        (await findAppleArtistPictureUrl(web, artist.name)) ??
+        (await findDeezerArtistPictureUrl(web, artist.name)) ??
+        looks.pictureUrl;
+
+      if (address !== null) {
+        await store.setArtistPictureUrl(artist.id, address);
       }
     }
 

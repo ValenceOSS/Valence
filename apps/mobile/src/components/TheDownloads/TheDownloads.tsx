@@ -27,8 +27,7 @@ import { ASplitButton } from '@ValenceMobile/components/ASplitButton/ASplitButto
 import { ADownloadCard } from './components/ADownloadCard/ADownloadCard';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { howLongItRuns } from '@ValenceMobile/components/ATitle/howLongItRuns';
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
+import { factsOfADownload } from '@ValenceClient/downloads/factsOfADownload';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { ACardHead } from '@ValenceMobile/components/ACardHead/ACardHead';
@@ -168,19 +167,8 @@ const TheDownloads = ({
                       say('phone.theDownloads.couldNotBePrepared'))
                     : say('common.waiting');
 
-    const quality = file?.quality ?? download?.quality ?? null;
-    const size = file?.ofBytes ?? download?.sizeBytes ?? null;
-    const runs = file?.durationSeconds ?? null;
     const mediaId = file?.mediaId ?? download?.mediaId ?? null;
-    const facts = [
-      quality === null
-        ? null
-        : quality === 'original'
-          ? say('common.original')
-          : (QUALITY_STEPS.find((step) => step.id === quality)?.label ?? quality),
-      size === null || size === 0 ? null : formatBytes(size),
-      runs === null ? null : howLongItRuns(runs),
-    ].filter((fact) => fact !== null);
+    const facts = factsOfADownload(download, file);
     const artwork =
       file?.hasPoster === true
         ? posterForAFile(file.downloadId)

@@ -49,6 +49,7 @@ const newEpisode = (item: AddedItem): NewMediaSummary => ({
           title: item.title,
         }),
   link: `/?item=${item.id}`,
+  picture: { kind: 'title', mediaId: item.id },
 });
 
 /**
@@ -116,6 +117,7 @@ const noticesOfNewMedia = (items: readonly AddedItem[], now: Date): NewMediaSumm
                 ),
                 body: fromSeasons(episodes),
                 link: `/?show=${seriesId}`,
+                picture: { kind: 'title', mediaId: first.id },
               },
             ];
       })

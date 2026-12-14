@@ -12,6 +12,7 @@ type DiscordStatusCardProps = {
   smallImageLabel?: string;
   time?: DiscordStatusTime;
   buttons?: readonly string[];
+  direction?: 1 | -1;
   className?: string;
 };
 

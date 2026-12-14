@@ -8,10 +8,10 @@ const TRACK: MusicTrack = {
   libraryId: '00000000-0000-4000-8000-000000000003',
   title: 'The Summoning',
   artists: [
-    { id: '00000000-0000-4000-8000-000000000004', name: 'Sleep Token' },
-    { id: '00000000-0000-4000-8000-000000000005', name: 'Vessel' },
+    { id: '00000000-0000-4000-8000-000000000004', name: 'Sleep Token', pictureUrl: null },
+    { id: '00000000-0000-4000-8000-000000000005', name: 'Vessel', pictureUrl: null },
   ],
-  album: { id: ALBUM_ID, title: 'Take Me Back To Eden', hasArtwork: true },
+  album: { id: ALBUM_ID, title: 'Take Me Back To Eden', hasArtwork: true, releaseGroupId: null },
   discNumber: 1,
   trackNumber: 3,
   durationSeconds: 395,

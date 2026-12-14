@@ -5,35 +5,16 @@ import { Button } from '@ValenceUI/Button';
 import { FramedPicture } from '@ValenceUI/FramedPicture';
 import { Icon } from '@ValenceUI/Icon';
 import { cn } from '@ValenceUI/cn';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
+import { posterOfShare } from '@ValenceClient/sharing/posterOfShare';
 import { nameTheNextEpisode } from '@ValenceClient/playback/nameTheNextEpisode';
 import { saidOpened } from '@ValenceClient/sharing/saidOpened';
 import { saidWhen } from '@ValenceClient/format/saidWhen';
 import { shareStanding } from '@ValenceClient/sharing/shareStanding';
 import { untilWhen } from '@ValenceClient/sharing/untilWhen';
 import { say } from '@ValenceI18n/say';
-import type { Share } from '@ValenceContracts/schemas/Share';
 import type { ShareRowProps } from './ShareRow.types';
 
 const POSTER_ASPECT = 2 / 3;
-
-/**
- * Where a link's poster or cover is: a book's cover, or the poster a film or programme is shown
- * by, the programme's own for an episode.
- *
- * @param share - The link.
- * @returns The picture's address, or nothing where there is none.
- */
-const posterOf = (share: Share): string | null =>
-  share.kind === 'book' && share.bookId !== null
-    ? bookCoverUrl(share.bookId)
-    : share.artworkMediaId === null
-      ? null
-      : artworkUrl(share.artworkMediaId, 'poster', {
-          isOfTitle: share.kind === 'series' || share.episode !== null,
-          size: 'small',
-        });
 
 /**
  * One link somebody has handed out, as a history row is drawn: the poster of what it opens, its
@@ -48,7 +29,7 @@ const posterOf = (share: Share): string | null =>
 const ShareRow = ({ share, now, onWithdraw }: ShareRowProps) => {
   const [isMissing, setIsMissing] = useState(false);
   const standing = shareStanding(share, now);
-  const poster = posterOf(share);
+  const poster = posterOfShare(share);
   const made = saidWhen(share.createdAt);
   const opened =
     share.views === 0

@@ -31,6 +31,12 @@ import { ACCOUNT_OPENS_ON } from '@ValenceClient/navigation/readLocation';
 import { useSignOut } from '@ValenceScreens/session/useSignOut';
 import { useShell } from '@ValenceClient/shell/useShell';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { useMayRequest } from '@ValenceClient/requests/useMayRequest';
+import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
+import { notificationQueries } from '@ValenceClient/query/notificationQueries';
+import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { requestsOfMine } from '@ValenceClient/requests/requestsOfMine';
+import { useMe } from '@ValenceClient/requests/useMe';
 import type { AccountDialogProps } from './AccountDialog.types';
 import { say } from '@ValenceI18n/say';
 import { tvBrowserOf } from '@ValenceCore/functions/tvBrowserOf';
@@ -51,6 +57,10 @@ const SIGN_OUT = 'sign-out';
  * page slides in over it, with a way back. The list rises into place as the dialog opens, and not
  * again on coming back to it. Every setting is kept the moment it is changed, so there is no button
  * to save and nothing outstanding when the dialog is shut.
+ *
+ * Downloads are listed among the pages, as on the phone, on the desktop where files are kept; a
+ * browser lists them only while the navigation bar's button has them open, to show what other
+ * devices have asked for.
  *
  * Which page is open is in the address, so a particular one can be linked to and the back button
  * moves between them.
@@ -86,11 +96,24 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
   const profile = asked.data ?? null;
   const contributions = useQuery({ ...pluginQueries.contributions(), enabled: isOpen });
   const pluginPages = pluginAccountPages(contributions.data);
+  const mayRequest = useMayRequest();
+  const inbox = useQuery({ ...notificationQueries.inbox(), enabled: isOpen });
+  const requests = useQuery({ ...requestsQueries.mediaRequests(), enabled: isOpen && mayRequest });
+  const held = useHeldFiles();
+  const isOnTheDesktop = platformInUse().thisClientKind() === 'desktop';
+  const me = useMe();
   const where = {
     isDemo,
     showsDiscord: canShowOnDiscord(),
-    isOnTheDesktop: platformInUse().thisClientKind() === 'desktop',
+    isOnTheDesktop,
+    listsDownloads: isOnTheDesktop || panel === 'downloads',
+    mayRequest,
     pluginPages,
+    counts: {
+      downloads: held.length,
+      requests: requestsOfMine(requests.data ?? [], me).coming.length,
+      unread: inbox.data?.unread ?? 0,
+    },
   };
   const groups = accountGroups({ ...where, isOwner: profile?.isOwner ?? false });
   const pages = groups.flatMap((group) => group.items);

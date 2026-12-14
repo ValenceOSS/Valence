@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { BrandMarkName } from '@ValenceUI/BrandGlyph.types';
 
 type SidebarItem = {
   id: string;
@@ -7,6 +8,7 @@ type SidebarItem = {
   href?: string;
   icon: IconGlyph;
   activeIcon?: IconGlyph;
+  brand?: BrandMarkName;
   count?: number;
   isUrgent?: boolean;
   isBusy?: boolean;

@@ -24,6 +24,12 @@ vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({ fetchProfileList })
 
 vi.mock('@ValenceClient/profiles/changeWatchingProfile', () => ({ changeWatchingProfile }));
 
+const buildInfo = vi.hoisted(() =>
+  vi.fn<() => { version: string; isADevBuild: boolean } | null>(() => null),
+);
+
+vi.mock('@ValenceClient/about/theBuildInfo', () => ({ theBuildInfo: buildInfo }));
+
 vi.mock('@ValenceUI/notify', async (importOriginal) => {
   const original = await importOriginal<typeof Notify>();
 
@@ -39,6 +45,8 @@ vi.mock(
 
 const FILMS = '00000000-0000-4000-8000-0000000000b1';
 
+const ANIME = '00000000-0000-4000-8000-0000000000b5';
+
 const SHOWN = aViewerProfile({ name: 'Dan', showsWhatIamWatching: true });
 
 /**
@@ -53,7 +61,10 @@ const watching = (profile: ViewerProfile) => {
 beforeEach(() => {
   fetchLibraries.mockReset().mockResolvedValue([
     { id: FILMS, name: 'Feature films', kind: 'movies' },
-    { id: '00000000-0000-4000-8000-0000000000b2', name: 'Music', kind: 'music' },
+    { id: '00000000-0000-4000-8000-0000000000b3', name: 'Short films', kind: 'movies' },
+    { id: '00000000-0000-4000-8000-0000000000b4', name: 'Television', kind: 'shows' },
+    { id: ANIME, name: 'Cartoons', kind: 'anime' },
+    { id: '00000000-0000-4000-8000-0000000000b2', name: 'Songs', kind: 'music' },
   ]);
   fetchProfileList.mockReset();
   watching(SHOWN);
@@ -117,13 +128,38 @@ describe('DiscordSettings', () => {
   it('keeps each choice of how it looks the moment it is made', async () => {
     renderInAnAddress(<DiscordSettings />);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Dark' }));
+    await userEvent.click(await screen.findByRole('radio', { name: 'Dark' }));
 
     await waitFor(() => {
       expect(changeWatchingProfile).toHaveBeenCalledWith(expect.anything(), {
         discordPresence: { ...DEFAULT_DISCORD_PRESENCE, logo: 'dark' },
       });
     });
+  });
+
+  it('offers only the release logos outside a dev build', async () => {
+    renderInAnAddress(<DiscordSettings />);
+
+    expect(await screen.findByRole('radio', { name: 'Dark' })).toBeInTheDocument();
+    expect(screen.queryByRole('radio', { name: 'Dev dark' })).not.toBeInTheDocument();
+  });
+
+  it('offers the dev logos besides in a dev build, and keeps the choice of a release one', async () => {
+    buildInfo.mockReturnValue({ version: '1.0.0-dev', isADevBuild: true });
+
+    renderInAnAddress(<DiscordSettings />);
+
+    expect(await screen.findByRole('radio', { name: 'Dev light' })).toBeChecked();
+
+    await userEvent.click(screen.getByRole('radio', { name: 'Dark' }));
+
+    await waitFor(() => {
+      expect(changeWatchingProfile).toHaveBeenCalledWith(expect.anything(), {
+        discordPresence: { ...DEFAULT_DISCORD_PRESENCE, logo: 'dark', showsDevLogo: false },
+      });
+    });
+
+    buildInfo.mockReturnValue(null);
   });
 
   it('keeps a switch of how it looks the moment it is pressed', async () => {
@@ -138,18 +174,61 @@ describe('DiscordSettings', () => {
     });
   });
 
-  it('lists only film and TV libraries to keep off Discord, and keeps one off when asked', async () => {
+  it('has a switch for each kind of library there is, and no library of its own', async () => {
     renderInAnAddress(<DiscordSettings />);
 
-    const films = await screen.findByRole('switch', { name: 'Feature films' });
+    for (const kind of ['Films', 'Shows', 'Anime', 'Music']) {
+      expect(await screen.findByRole('switch', { name: kind })).toBeChecked();
+    }
 
-    expect(screen.queryAllByRole('switch', { name: 'Music' })).toHaveLength(1);
+    expect(screen.queryByRole('switch', { name: 'Feature films' })).not.toBeInTheDocument();
+  });
 
-    await userEvent.click(films);
+  it('leaves out a kind there is no library of', async () => {
+    fetchLibraries.mockResolvedValue([{ id: FILMS, name: 'Feature films', kind: 'movies' }]);
+
+    renderInAnAddress(<DiscordSettings />);
+
+    expect(await screen.findByRole('switch', { name: 'Films' })).toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'Shows' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'Anime' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'Music' })).not.toBeInTheDocument();
+  });
+
+  it('keeps anime with shows until it is set, then sets it on its own', async () => {
+    watching({
+      ...SHOWN,
+      discordPresence: { ...DEFAULT_DISCORD_PRESENCE, sharesShows: false },
+    });
+
+    renderInAnAddress(<DiscordSettings />);
+
+    const anime = await screen.findByRole('switch', { name: 'Anime' });
+
+    expect(anime).not.toBeChecked();
+
+    await userEvent.click(anime);
 
     await waitFor(() => {
       expect(changeWatchingProfile).toHaveBeenCalledWith(expect.anything(), {
-        discordPresence: { ...DEFAULT_DISCORD_PRESENCE, hiddenLibraryIds: [FILMS] },
+        discordPresence: { ...DEFAULT_DISCORD_PRESENCE, sharesShows: false, sharesAnime: true },
+      });
+    });
+  });
+
+  it('lists a library kept private before, so it can be let back on', async () => {
+    watching({
+      ...SHOWN,
+      discordPresence: { ...DEFAULT_DISCORD_PRESENCE, hiddenLibraryIds: [FILMS] },
+    });
+
+    renderInAnAddress(<DiscordSettings />);
+
+    await userEvent.click(await screen.findByRole('switch', { name: 'Feature films' }));
+
+    await waitFor(() => {
+      expect(changeWatchingProfile).toHaveBeenCalledWith(expect.anything(), {
+        discordPresence: DEFAULT_DISCORD_PRESENCE,
       });
     });
   });

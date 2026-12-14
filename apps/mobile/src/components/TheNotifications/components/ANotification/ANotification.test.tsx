@@ -10,6 +10,7 @@ const NOTIFICATION = {
   title: sayVerbatim('New episode of MobLand'),
   body: sayVerbatim('Season 2, episode 7'),
   link: null,
+  picture: null,
   createdAt: '2026-10-30T00:00:00.000Z',
   readAt: null,
 } as const;

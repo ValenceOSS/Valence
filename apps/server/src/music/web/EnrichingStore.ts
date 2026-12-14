@@ -11,6 +11,7 @@ type ArtistToLookUp = {
   id: string;
   name: string;
   hasImage: boolean;
+  hasPictureUrl: boolean;
   hasBanner: boolean;
 };
 
@@ -32,7 +33,8 @@ type EnrichingStore = {
   songsWithoutLyrics: (libraryId: string, isAgain: boolean) => Promise<SongWithoutLyrics[]>;
   keepFoundLyrics: (trackId: string, lyrics: string | null) => Promise<void>;
   setAlbumArtwork: (albumId: string, path: string) => Promise<void>;
-  setArtistImage: (artistId: string, path: string) => Promise<void>;
+  setArtistImage: (artistId: string, path: string, pictureUrl: string | null) => Promise<void>;
+  setArtistPictureUrl: (artistId: string, pictureUrl: string) => Promise<void>;
   setArtistBanner: (artistId: string, path: string) => Promise<void>;
   picturesKept: (libraryId: string) => Promise<KeptPicture[]>;
   forgetPicture: (kind: 'album' | 'artist', id: string) => Promise<void>;

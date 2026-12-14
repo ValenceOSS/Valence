@@ -1,41 +1,23 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
-import {
-  areDeviceNoticesOn,
-  chooseDeviceNotices,
-} from '@ValenceClient/notifications/deviceNotices';
+import { describe, expect, it, vi } from 'vitest';
 import { DesktopNoticesRow } from './DesktopNoticesRow';
 
 describe('DesktopNoticesRow', () => {
-  it('turns this computer’s notices on the moment its switch is pressed', async () => {
-    const user = userEvent.setup();
+  it('shows whether this computer puts notices up', () => {
+    render(<DesktopNoticesRow isOn onToggle={vi.fn()} />);
 
-    render(<DesktopNoticesRow />);
-
-    const notices = screen.getByRole('switch', { name: 'Desktop notifications' });
-
-    expect(notices).not.toBeChecked();
-
-    await user.click(notices);
-
-    expect(areDeviceNoticesOn()).toBe(true);
-    expect(notices).toBeChecked();
+    expect(screen.getByRole('switch', { name: 'Desktop notifications' })).toBeChecked();
   });
 
-  it('turns them off again where they were on', async () => {
-    const user = userEvent.setup();
+  it('says when its switch is pressed', async () => {
+    const onToggle = vi.fn();
 
-    chooseDeviceNotices(true);
-    render(<DesktopNoticesRow />);
+    render(<DesktopNoticesRow isOn={false} onToggle={onToggle} />);
 
-    const notices = screen.getByRole('switch', { name: 'Desktop notifications' });
+    await userEvent.click(screen.getByRole('switch', { name: 'Desktop notifications' }));
 
-    expect(notices).toBeChecked();
-
-    await user.click(notices);
-
-    expect(areDeviceNoticesOn()).toBe(false);
+    expect(onToggle).toHaveBeenCalledOnce();
   });
 
   it('sets a display name so devtools can identify it', () => {

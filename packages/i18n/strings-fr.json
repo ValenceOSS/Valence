@@ -3021,6 +3021,11 @@
     "context": "The label of a button, used in several places, among them the askable of the phone app and the ask page of the television app."
   },
   {
+    "handler": "common.cancelTheRequestForTitle",
+    "text": "Cancel the request for {title}",
+    "context": "The name, said to a screen reader, of a bin button on a row of somebody's own requests in their account settings, which cancels that request after asking. {title} is what was requested, such as a film or an album."
+  },
+  {
     "handler": "common.cancelThisRequest",
     "text": "Annuler cette demande ?",
     "context": "A message in an alert in the askable of the phone app."
@@ -4690,6 +4695,11 @@
     "handler": "common.hue",
     "text": "Teinte",
     "context": "The strip of every colour of the rainbow in a colour picker, which picks which colour; read out by screen readers."
+  },
+  {
+    "handler": "common.inboxDetail",
+    "text": "Your notifications",
+    "context": "The line under the Notifications heading in somebody's account settings, on a page listing the notifications sent to them, such as something they requested having arrived."
   },
   {
     "handler": "common.inCinemas",
@@ -6879,6 +6889,11 @@
     "context": "The label, used in several places, among them the requests page of the television app and the admin (from `groupPermissions`)."
   },
   {
+    "handler": "common.requestsDetail",
+    "text": "What you’ve requested",
+    "context": "The line under the Requests heading in somebody's account settings, on a page listing only what they themselves have requested."
+  },
+  {
     "handler": "common.requestsEachMissingSongOnItsOwn",
     "text": "Requests each song that isn’t in your library on its own, filed with its album. Untick any you don’t want.",
     "context": "The explanation in the window for requesting a playlist's or a mix's missing songs, on the web and the phone, when songs are requested one by one rather than their whole albums."
@@ -7246,7 +7261,7 @@
   {
     "handler": "common.showNameOnHome",
     "text": "Show {name} on home",
-    "context": "The accessible label of a switch that shows or hides one library's titles on the home page. {name} is the library's name."
+    "context": "The accessible label of a switch that shows or hides one library's or one genre's titles on the home page. {name} is the library's or the genre's name."
   },
   {
     "handler": "common.shows",
@@ -12599,11 +12614,6 @@
     "context": "Text shown in the shares in the account of the phone app."
   },
   {
-    "handler": "phone.theAccount.theShares.openedShare",
-    "text": "Ouvert {share}",
-    "context": "Shown in the shares in the account of the phone app. {share} is filled in by the app."
-  },
-  {
     "handler": "phone.theAccount.theShares.withdrawTheLinkToTitle",
     "text": "Révoquer le lien de partage de {title} ?",
     "context": "A message in an alert in the shares in the account of the phone app. {title} is filled in by the app."
@@ -14867,6 +14877,96 @@
     "handler": "screens.accountArea.nothingInThisTime",
     "text": "Nothing watched, played or read in this time. It all adds up here.",
     "context": "Shown on somebody’s profile page, in place of their figures, when they watched, played and read nothing in the range chosen."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.albumsFound",
+    "text": "Albums to request",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row for notices that the albums of songs on a playlist they imported were found and can be requested."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.albumsFoundDetail",
+    "text": "When albums for a playlist you imported can be requested",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under Albums to request."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.couldNotSave",
+    "text": "Couldn’t save that notification setting",
+    "context": "A message shown when the server would not keep somebody’s choice of whether to be told about one kind of notification."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.downloadsReady",
+    "text": "Downloads ready",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row for notices that the server has prepared something they chose to download."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.downloadsReadyDetail",
+    "text": "When the server has prepared something you downloaded",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under Downloads ready."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.fromPlugins",
+    "text": "From plugins",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row for messages the server’s plugins send them."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.fromPluginsDetail",
+    "text": "When a plugin has something to tell you",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under From plugins."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.newInTheLibrary",
+    "text": "New in the library",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row for notices that films, episodes, music or books arrived in the library."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.newInTheLibraryDetail",
+    "text": "When films, episodes, music or books arrive",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under New in the library."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.requestsReady",
+    "text": "Requests ready",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row for notices that something they requested is now in the library."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.requestsReadyDetail",
+    "text": "When something you requested is in the library",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under Requests ready."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.shareLinksRevoked",
+    "text": "Share links revoked",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row for notices that an administrator revoked a share link they created."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.shareLinksRevokedDetail",
+    "text": "When somebody revokes a share link you created",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under Share links revoked."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.watchPartyInvites",
+    "text": "Watch party invites",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row for notices that somebody invited them to watch together."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.watchPartyInvitesDetail",
+    "text": "When somebody asks you to watch together",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under Watch party invites."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.whatYouAreToldAbout",
+    "text": "What you’re told about",
+    "context": "The heading over the list of kinds of notification somebody can turn off in their account settings. The switches apply to every device on their account."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.wrongPins",
+    "text": "Wrong PINs",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row, shown only to the account’s owner, for notices that somebody guessed a profile’s PIN wrong too many times."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.wrongPinsDetail",
+    "text": "When a profile locks after its PIN is guessed wrong",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under Wrong PINs."
   },
   {
     "handler": "screens.accountArea.onlyAnAdministratorCanChangeYourUsername",
@@ -31261,7 +31361,7 @@
   {
     "handler": "screens.appPasswordsPanel.copyName",
     "text": "Copier {name}",
-    "context": "The label of a button that copies one detail of an app password (from `AppPasswordSection`). {name} is which detail, such as the address."
+    "context": "The label of a button that copies one detail of an app password (from `AppPasswordSection`), or on the phone a box that copies what it holds, such as an address, a password or a new API key. {name} is which detail, such as the address, or the API key's name."
   },
   {
     "handler": "screens.appPasswordsPanel.copyThePasswordNow",
@@ -32319,6 +32419,16 @@
     "context": "The description of the time setting in the desktop app's Discord settings."
   },
   {
+    "handler": "screens.discordSettings.devDark",
+    "text": "Dev dark",
+    "context": "The choice of the dark dev logo for a Discord status, offered only in a build of the desktop app still being worked on."
+  },
+  {
+    "handler": "screens.discordSettings.devLight",
+    "text": "Dev light",
+    "context": "The choice of the light dev logo for a Discord status, offered only in a build of the desktop app still being worked on."
+  },
+  {
     "handler": "screens.discordSettings.keepsShowingWhatYouRePlaying",
     "text": "Continue d’afficher ce que vous lisez pendant la pause.",
     "context": "The description of the \"While paused\" setting in the desktop app's Discord settings."
@@ -32502,6 +32612,11 @@
     "handler": "screens.downloadList.itIsRemovedFromThisDevice",
     "text": "Il est retiré de cet appareil et du serveur. Votre progression de lecture est conservée.",
     "context": "Shown in the download list."
+  },
+  {
+    "handler": "screens.downloadList.itIsRemovedFromThisDeviceOnly",
+    "text": "It’s removed from this device. Your watch progress is kept.",
+    "context": "The detail of a dialog confirming the deletion of a film or episode downloaded to this computer, where the server no longer keeps its own copy, so only this device's file goes."
   },
   {
     "handler": "screens.downloadList.keepingControls.fetchingTitleToThisDevice",
@@ -43631,7 +43746,7 @@
   },
   {
     "handler": "server.notifications.digestBody",
-    "text": "{counts} — {names}",
+    "text": "{counts} · {names}",
     "context": "The body of a notification about what arrived in the library. {counts} says how many of each kind, such as 3 episodes and 1 film; {names} names them, such as The Wire and Alien."
   },
   {

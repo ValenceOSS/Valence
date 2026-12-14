@@ -766,6 +766,7 @@ const ENGLISH = {
   'common.calendarViews': 'Calendar views',
   'common.cancel': 'Cancel',
   'common.cancelRequest': 'Cancel request',
+  'common.cancelTheRequestForTitle': 'Cancel the request for {title}',
   'common.cancelThisRequest': 'Cancel this request?',
   'common.cancelTitle': 'Cancel {title}?',
   'common.cantReachAddress': 'Can’t reach {address}',
@@ -1110,6 +1111,7 @@ const ENGLISH = {
   'common.howFarTitleHasDownloaded': 'Download progress for {title}',
   'common.howToFixThis': 'How to fix this',
   'common.hue': 'Hue',
+  'common.inboxDetail': 'Your notifications',
   'common.inCinemas': 'In cinemas',
   'common.indexers': 'Indexers',
   'common.indigo': 'Indigo',
@@ -1575,6 +1577,7 @@ const ENGLISH = {
   'common.requestMissingSongs': 'Request missing songs',
   'common.requestMore': 'Request more…',
   'common.requests': 'Requests',
+  'common.requestsDetail': 'What you’ve requested',
   'common.requestsEachMissingSongOnItsOwn':
     'Requests each song that isn’t in your library on its own, filed with its album. Untick any you don’t want.',
   'common.requestsTheAlbumsTheMissingSongsAreOn':
@@ -2986,7 +2989,6 @@ const ENGLISH = {
     'Anyone with this link won’t be able to open it any more. This can’t be undone.',
   'phone.theAccount.theShares.linksYouHaveHandedOutShare':
     'Share links you’ve created. Share something from its page and the link will appear here.',
-  'phone.theAccount.theShares.openedShare': 'Opened {share}',
   'phone.theAccount.theShares.withdrawTheLinkToTitle': 'Revoke the share link for {title}?',
   'phone.theAccount.theShares.youHaveNotSharedAnythingYet': 'You haven’t shared anything yet.',
   'phone.theBadges.shortenedForAPhone.atmos': 'Atmos',
@@ -3657,6 +3659,32 @@ const ENGLISH = {
   'screens.accountArea.homeSettings.rows': 'Rows',
   'screens.accountArea.nothingInThisTime':
     'Nothing watched, played or read in this time. It all adds up here.',
+  'screens.accountArea.notificationKinds.albumsFound': 'Albums to request',
+  'screens.accountArea.notificationKinds.albumsFoundDetail':
+    'When albums for a playlist you imported can be requested',
+  'screens.accountArea.notificationKinds.couldNotSave': 'Couldn’t save that notification setting',
+  'screens.accountArea.notificationKinds.downloadsReady': 'Downloads ready',
+  'screens.accountArea.notificationKinds.downloadsReadyDetail':
+    'When the server has prepared something you downloaded',
+  'screens.accountArea.notificationKinds.fromPlugins': 'From plugins',
+  'screens.accountArea.notificationKinds.fromPluginsDetail':
+    'When a plugin has something to tell you',
+  'screens.accountArea.notificationKinds.newInTheLibrary': 'New in the library',
+  'screens.accountArea.notificationKinds.newInTheLibraryDetail':
+    'When films, episodes, music or books arrive',
+  'screens.accountArea.notificationKinds.requestsReady': 'Requests ready',
+  'screens.accountArea.notificationKinds.requestsReadyDetail':
+    'When something you requested is in the library',
+  'screens.accountArea.notificationKinds.shareLinksRevoked': 'Share links revoked',
+  'screens.accountArea.notificationKinds.shareLinksRevokedDetail':
+    'When somebody revokes a share link you created',
+  'screens.accountArea.notificationKinds.watchPartyInvites': 'Watch party invites',
+  'screens.accountArea.notificationKinds.watchPartyInvitesDetail':
+    'When somebody asks you to watch together',
+  'screens.accountArea.notificationKinds.whatYouAreToldAbout': 'What you’re told about',
+  'screens.accountArea.notificationKinds.wrongPins': 'Wrong PINs',
+  'screens.accountArea.notificationKinds.wrongPinsDetail':
+    'When a profile locks after its PIN is guessed wrong',
   'screens.accountArea.onlyAnAdministratorCanChangeYourUsername':
     'Only an administrator can change your username or email.',
   'screens.accountArea.pluginHomeRowsPanel.homeRowsFromPlugins': 'Home rows from plugins',
@@ -8171,6 +8199,8 @@ const ENGLISH = {
     'Choose what can appear in your Discord status. Titles from a library that’s turned off never appear.',
   'screens.discordSettings.countsDownTheTimeLeftOr':
     'Counts down the time left, or up from the start.',
+  'screens.discordSettings.devDark': 'Dev dark',
+  'screens.discordSettings.devLight': 'Dev light',
   'screens.discordSettings.keepsShowingWhatYouRePlaying':
     'Keeps showing what you’re playing while it’s paused.',
   'screens.discordSettings.showsHowManyPeopleAreWatching':
@@ -8222,6 +8252,8 @@ const ENGLISH = {
     'Delete {title} from this device and the server',
   'screens.downloadList.itIsRemovedFromThisDevice':
     'It’s removed from this device and from the server. Your watch progress is kept.',
+  'screens.downloadList.itIsRemovedFromThisDeviceOnly':
+    'It’s removed from this device. Your watch progress is kept.',
   'screens.downloadList.keepingControls.fetchingTitleToThisDevice':
     'Downloading {title} to this device',
   'screens.downloadList.keepingControls.keepOnThisDevice': 'Download to this device',
@@ -11016,7 +11048,7 @@ const ENGLISH = {
   'server.music.mixes.workout': 'Workout',
   'server.music.mixes.workoutDetail': 'High energy to keep you moving',
   'server.music.musicDevices.anAdministrator': 'An administrator',
-  'server.notifications.digestBody': '{counts} — {names}',
+  'server.notifications.digestBody': '{counts} · {names}',
   'server.notifications.noticesOfNewMedia.episodesOfShowAdded.one':
     'An episode of {show} was added',
   'server.notifications.noticesOfNewMedia.episodesOfShowAdded.other':

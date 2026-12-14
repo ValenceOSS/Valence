@@ -34,6 +34,7 @@ const WhatIsPlayingSchema = z.discriminatedUnion('kind', [
     endsAt: z.number().int().nonnegative().nullable(),
     isPaused: z.boolean().catch(false),
     artwork: z.string().url().nullable().catch(null),
+    artistPicture: z.string().url().nullable().catch(null),
     party: z
       .object({ id: z.string().min(1).max(100), size: z.number().int().min(1).max(100) })
       .nullable()
@@ -51,8 +52,8 @@ const WhatIsPlayingSchema = z.discriminatedUnion('kind', [
  * far longer than a title, or a number where a name should be, stops here rather than being
  * published under their name.
  *
- * The artwork is read on its own terms rather than with the rest: a picture that cannot be used is a
- * reason to draw the logo instead, not a reason to say nothing about what somebody is watching.
+ * The artwork and the artist's picture are read on their own terms rather than with the rest: a
+ * picture that cannot be used is a reason to draw the logo instead, not a reason to say nothing about what somebody is watching.
  *
  * @param said - Whatever came across the bridge.
  * @returns What is playing, or nothing.

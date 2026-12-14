@@ -5,7 +5,7 @@ const ALBUM: MusicAlbum = {
   id: '00000000-0000-4000-8000-000000000001',
   libraryId: '00000000-0000-4000-8000-000000000002',
   title: 'Take Me Back To Eden',
-  artist: { id: '00000000-0000-4000-8000-000000000003', name: 'Sleep Token' },
+  artist: { id: '00000000-0000-4000-8000-000000000003', name: 'Sleep Token', pictureUrl: null },
   year: 2023,
   genres: [],
   hasArtwork: true,

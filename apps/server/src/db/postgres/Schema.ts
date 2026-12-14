@@ -20,6 +20,7 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
 import type { Said } from '@ValenceI18n/SaidSchema';
+import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
 import type { XtreamSettings } from '@ValenceServer/live/XtreamSettings';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
 import type { SongRules, TitleRules } from '@ValenceContracts/schemas/SmartRules';
@@ -1510,6 +1511,7 @@ const musicArtist = pgTable(
     sortName: text('sortName').notNull(),
     musicbrainzId: text('musicbrainzId'),
     imagePath: text('imagePath'),
+    pictureUrl: text('pictureUrl'),
     lookedUpAt: timestamp('lookedUpAt'),
     bannerPath: text('bannerPath'),
     bannerLookedUpAt: timestamp('bannerLookedUpAt'),
@@ -2095,6 +2097,7 @@ const notification = pgTable(
     title: jsonb('title').$type<Said>().notNull(),
     body: jsonb('body').$type<Said>().notNull(),
     link: text('link'),
+    picture: jsonb('picture').$type<NotificationPicture>(),
     createdAt: timestamp('createdAt').notNull().defaultNow(),
     readAt: timestamp('readAt'),
   },

@@ -90,7 +90,9 @@ const answerWith = (profile = PROFILE) => {
         Promise.resolve(
           url.includes('/api/plugins/contributions')
             ? somePluginContributions()
-            : { profiles: [profile], chosenProfileId: profile.id },
+            : url.includes('/api/notifications')
+              ? { notifications: [], unread: 3 }
+              : { profiles: [profile], chosenProfileId: profile.id },
         ),
     }),
   );
@@ -162,7 +164,7 @@ describe('AccountDialog', () => {
       'Home page',
       'History',
       'Hidden',
-      'Links',
+      'Share links',
     ]) {
       expect(within(list).getByRole('button', { name: page })).toBeInTheDocument();
     }
@@ -304,7 +306,39 @@ describe('what each client and server offers', () => {
     draw();
 
     expect(await screen.findByRole('button', { name: 'Discord' })).toBeInTheDocument();
-    expect(within(theList()).getByRole('button', { name: 'Notifications' })).toBeInTheDocument();
+    expect(
+      within(theList()).getByRole('button', { name: 'Desktop notifications' }),
+    ).toBeInTheDocument();
+  });
+
+  it('lists downloads in the desktop app', async () => {
+    installATestClient({ thisClientKind: () => 'desktop' });
+
+    draw();
+
+    expect(await within(theList()).findByRole('button', { name: 'Downloads' })).toBeInTheDocument();
+  });
+
+  it('lists downloads in a browser only while the navigation bar has them open', async () => {
+    draw('downloads');
+
+    expect(await within(theList()).findByRole('button', { name: 'Downloads' })).toBeInTheDocument();
+  });
+
+  it('keeps downloads from a browser otherwise', async () => {
+    draw();
+
+    await screen.findByText('The profile page');
+
+    expect(within(theList()).queryByRole('button', { name: 'Downloads' })).not.toBeInTheDocument();
+  });
+
+  it('lists notifications straight after the profile, with how many are unread', async () => {
+    draw();
+
+    expect(
+      await within(theList()).findByRole('button', { name: /^Notifications.*3/u }),
+    ).toBeInTheDocument();
   });
 
   it('lists the pages plugins add under their own group', async () => {

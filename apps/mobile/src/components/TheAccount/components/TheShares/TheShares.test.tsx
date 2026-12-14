@@ -42,7 +42,9 @@ describe('TheShares', () => {
     const drawn = await render(<TheShares />, { wrapper: CacheScope });
 
     expect(await drawn.findByText('Arrival')).toBeTruthy();
-    expect(drawn.getByText('Live · Opened 2 times · Until revoked')).toBeTruthy();
+    expect(drawn.getAllByText('Live')).toHaveLength(2);
+    expect(drawn.getByText(/Opened 2 times/u)).toBeTruthy();
+    expect(drawn.getByText('Until revoked')).toBeTruthy();
 
     await userEvent.press(drawn.getByText('Revoke'));
     await act(() => {
@@ -59,7 +61,32 @@ describe('TheShares', () => {
     jest.mocked(fetchShares).mockResolvedValue([aShare({ isRevoked: true })]);
     const drawn = await render(<TheShares />, { wrapper: CacheScope });
 
-    expect(await drawn.findByText(/Revoked/u)).toBeTruthy();
-    expect(drawn.queryByText('Withdraw')).toBeNull();
+    expect(await drawn.findByText('Revoked')).toBeTruthy();
+    expect(drawn.queryByText('Revoke')).toBeNull();
+  });
+
+  it('puts the links that have ended in a group of their own, beneath the live ones', async () => {
+    jest
+      .mocked(fetchShares)
+      .mockResolvedValue([
+        aShare({ id: '00000000-0000-4000-8000-00000000006a', title: 'Gone', isRevoked: true }),
+        aShare(),
+      ]);
+    const drawn = await render(<TheShares />, { wrapper: CacheScope });
+
+    await drawn.findByText('Arrival');
+    const words = drawn
+      .getAllByText(/^(Live|Ended|Arrival|Gone)$/u)
+      .map((found) => String(found.props.children));
+
+    expect(words.indexOf('Ended')).toBeGreaterThan(words.indexOf('Arrival'));
+    expect(words.indexOf('Gone')).toBeGreaterThan(words.indexOf('Ended'));
+  });
+
+  it('says none are live when every link has ended', async () => {
+    jest.mocked(fetchShares).mockResolvedValue([aShare({ isRevoked: true })]);
+    const drawn = await render(<TheShares />, { wrapper: CacheScope });
+
+    expect(await drawn.findByText('None of your share links are live.')).toBeTruthy();
   });
 });

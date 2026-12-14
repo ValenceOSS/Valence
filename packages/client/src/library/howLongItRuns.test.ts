@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { howLongItRuns } from './howLongItRuns';
 
 describe('howLongItRuns', () => {

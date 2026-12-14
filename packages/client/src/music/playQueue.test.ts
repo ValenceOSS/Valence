@@ -23,7 +23,12 @@ const track = (n: number): MusicTrack => ({
   libraryId: '00000000-0000-4000-8000-00000000f1f1',
   title: `Track ${n.toString()}`,
   artists: [],
-  album: { id: '00000000-0000-4000-8000-00000000a1b1', title: 'Album', hasArtwork: false },
+  album: {
+    id: '00000000-0000-4000-8000-00000000a1b1',
+    title: 'Album',
+    hasArtwork: false,
+    releaseGroupId: null,
+  },
   discNumber: null,
   trackNumber: n,
   durationSeconds: 200,

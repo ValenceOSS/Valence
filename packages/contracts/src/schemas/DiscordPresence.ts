@@ -3,6 +3,7 @@ import { z } from 'zod';
 const DiscordPresenceSchema = z.object({
   statusShows: z.enum(['valence', 'title']).default('valence'),
   logo: z.enum(['light', 'dark']).default('light'),
+  showsDevLogo: z.boolean().default(true),
   showsArtwork: z.boolean().default(true),
   showsWhilePaused: z.boolean().default(true),
   showsBrowsing: z.boolean().default(true),
@@ -11,6 +12,7 @@ const DiscordPresenceSchema = z.object({
   showsPartySize: z.boolean().default(true),
   sharesFilms: z.boolean().default(true),
   sharesShows: z.boolean().default(true),
+  sharesAnime: z.boolean().nullable().default(null),
   sharesMusic: z.boolean().default(true),
   hiddenLibraryIds: z.array(z.string().uuid()).max(200).default([]),
 });
@@ -18,6 +20,7 @@ const DiscordPresenceSchema = z.object({
 const DiscordLookSchema = DiscordPresenceSchema.pick({
   statusShows: true,
   logo: true,
+  showsDevLogo: true,
   showsArtwork: true,
   time: true,
   showsTmdbLink: true,

@@ -13,6 +13,7 @@ describe('discordLookOf', () => {
     expect(look).toEqual({
       statusShows: 'valence',
       logo: 'dark',
+      showsDevLogo: true,
       showsArtwork: true,
       time: 'remaining',
       showsTmdbLink: true,

@@ -1,5 +1,5 @@
 import { Alert } from 'react-native';
-import { fireEvent, render, userEvent, waitFor } from '@testing-library/react-native';
+import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
@@ -108,13 +108,25 @@ describe('TheHomeChoices', () => {
     ).toEqual([{ leftOutLibraryIds: [SERIES.id, FILMS.id] }, { leftOutLibraryIds: [] }]);
   });
 
-  it('offers every genre the libraries hold and any already left off, keeping what is chosen off', async () => {
+  it('offers a switch for every genre the libraries hold and any already left off, off where it is', async () => {
     const drawn = await render(<TheHomeChoices />, { wrapper: CacheScope });
 
-    await userEvent.press(await drawn.findByRole('button', { name: 'Comedy' }));
+    await fireEvent(
+      await drawn.findByRole('switch', { name: 'Show Comedy on home', checked: true }),
+      'valueChange',
+      false,
+    );
 
-    expect(drawn.getByText('Westerns')).toBeTruthy();
-    expect(change).toHaveBeenCalledWith({ leftOutGenres: ['Comedy', 'Westerns'] });
+    expect(
+      drawn.getByRole('switch', { name: 'Show Westerns on home', checked: false }),
+    ).toBeTruthy();
+    expect(
+      change.mock.calls.map(([asked]) =>
+        typeof asked === 'function'
+          ? asked({ leftOutLibraryIds: [], leftOutGenres: ['Westerns'], leftOutSections: [] })
+          : asked,
+      ),
+    ).toEqual([{ leftOutGenres: ['Westerns', 'Comedy'] }]);
   });
 
   it('says so where a change could not be kept', async () => {
@@ -124,7 +136,11 @@ describe('TheHomeChoices', () => {
 
     const drawn = await render(<TheHomeChoices />, { wrapper: CacheScope });
 
-    await userEvent.press(await drawn.findByRole('button', { name: 'Drama' }));
+    await fireEvent(
+      await drawn.findByRole('switch', { name: 'Show Drama on home' }),
+      'valueChange',
+      false,
+    );
 
     await waitFor(() => {
       expect(alert).toHaveBeenCalledWith('Couldn’t save your home page settings. Try again.');

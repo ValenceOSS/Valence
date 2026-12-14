@@ -3,11 +3,9 @@ import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, StyleSheet, View } from 'react-native';
 import { revokeShare } from '@ValenceClient/sharing/fetchShares';
-import { saidOpened } from '@ValenceClient/sharing/saidOpened';
 import { shareStanding } from '@ValenceClient/sharing/shareStanding';
-import { untilWhen } from '@ValenceClient/sharing/untilWhen';
 import { shareQueries } from '@ValenceClient/query/shareQueries';
-import { Button } from '@ValenceMobile/components/Button/Button';
+import { AShareRow } from '@ValenceMobile/components/TheAccount/components/TheShares/components/AShareRow/AShareRow';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { Share } from '@ValenceContracts/schemas/Share';
@@ -15,20 +13,13 @@ import { say } from '@ValenceI18n/say';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const styles = StyleSheet.create({
-  row: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-  },
-  words: { flex: 1, gap: 2 },
+  none: { paddingHorizontal: 16, paddingVertical: 20 },
 });
 
 /**
- * The links this account has handed out, as the web's share panel lists them: what each shares,
- * whether it still works, how many times it has been opened and until when it lasts, and a way to
- * withdraw one that still works — asked about first, since a link withdrawn cannot be brought back.
+ * The links this account has handed out, as the web's share panel lists them: those still live in
+ * one group and those ended beneath, newest first, each with the poster of what it opens, and a way
+ * to withdraw one that can be — asked about first, since a link withdrawn cannot be brought back.
  */
 const TheShares = () => {
   const colours = useTheColours();
@@ -38,6 +29,8 @@ const TheShares = () => {
   const shares = [...(read.data ?? [])].sort(
     (one, other) => Date.parse(other.createdAt) - Date.parse(one.createdAt),
   );
+  const live = shares.filter((share) => shareStanding(share, now).isLive);
+  const ended = shares.filter((share) => !shareStanding(share, now).isLive);
 
   /**
    * Asks whether to withdraw a link, and withdraws it if so.
@@ -77,41 +70,29 @@ const TheShares = () => {
 
       {read.isError ? <Words tone="danger">{say('common.yourLinksCouldNotBeRead')}</Words> : null}
 
-      {!read.isPending && shares.length === 0 ? (
-        <Words tone="muted">{say('phone.theAccount.theShares.youHaveNotSharedAnythingYet')}</Words>
+      {read.isSuccess ? (
+        <AGroup title={say('common.live')}>
+          {live.length === 0 ? (
+            <View style={styles.none}>
+              <Words tone="muted">
+                {shares.length === 0
+                  ? say('phone.theAccount.theShares.youHaveNotSharedAnythingYet')
+                  : say('screens.accountArea.sharePanel.noneLive')}
+              </Words>
+            </View>
+          ) : (
+            live.map((share) => (
+              <AShareRow key={share.id} share={share} now={now} onWithdraw={withdraw} />
+            ))
+          )}
+        </AGroup>
       ) : null}
 
-      {shares.length === 0 ? null : (
-        <AGroup title={say('common.sharedLinks')}>
-          {shares.map((share) => {
-            const standing = shareStanding(share, now);
-
-            return (
-              <View key={share.id} style={styles.row}>
-                <View style={styles.words}>
-                  <Words lines={1}>{share.title}</Words>
-                  <Words size="small" tone="muted">
-                    {[
-                      standing.label,
-                      say('phone.theAccount.theShares.openedShare', { share: saidOpened(share) }),
-                      untilWhen(share),
-                    ].join(' · ')}
-                  </Words>
-                </View>
-                {standing.isLive ? (
-                  <Button
-                    tone="quiet"
-                    label={say('common.withdrawTheLinkToTitle', { title: share.title })}
-                    onPress={() => {
-                      withdraw(share);
-                    }}
-                  >
-                    {say('common.withdraw')}
-                  </Button>
-                ) : null}
-              </View>
-            );
-          })}
+      {ended.length === 0 ? null : (
+        <AGroup title={say('common.ended')}>
+          {ended.map((share) => (
+            <AShareRow key={share.id} share={share} now={now} onWithdraw={withdraw} />
+          ))}
         </AGroup>
       )}
     </>

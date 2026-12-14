@@ -15,7 +15,6 @@ import { MediaDetailDialog } from '@ValenceScreens/components/MediaDetailDialog/
 import { PersonDialog } from '@ValenceScreens/components/PersonDialog/PersonDialog';
 import { CollectionDialog } from '@ValenceScreens/components/CollectionDialog/CollectionDialog';
 import { AccountDialog } from '@ValenceScreens/components/AccountDialog/AccountDialog';
-import { DownloadsDialog } from '@ValenceScreens/components/DownloadsDialog/DownloadsDialog';
 import { ShareDialog } from '@ValenceScreens/components/ShareDialog/ShareDialog';
 import { useMayRequest } from '@ValenceClient/requests/useMayRequest';
 import { useSeasonMates } from '@ValenceScreens/library/useSeasonMates';
@@ -341,9 +340,9 @@ const ValenceShell = () => {
         onOpenAdmin={() => {
           void navigate({ to: '/admin' });
         }}
-        isDownloadsOpen={place.downloads}
+        isDownloadsOpen={place.account === 'downloads'}
         onOpenDownloads={() => {
-          go({ downloads: true });
+          go({ account: 'downloads' });
         }}
         isSearchOpen={place.section === 'search'}
         onOpenSearch={() => {
@@ -675,13 +674,6 @@ const ValenceShell = () => {
           }}
           onOpenShow={(showId) => {
             go({ show: showId });
-          }}
-        />
-
-        <DownloadsDialog
-          isOpen={place.downloads}
-          onClose={() => {
-            go({ downloads: false });
           }}
         />
 

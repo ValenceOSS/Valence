@@ -18,6 +18,7 @@ const pluginAccountPages = (contributions: PluginContributions | undefined): Plu
       pluginId: page.pluginId,
       pluginName: page.pluginName,
       pageId: page.pageId,
+      icon: page.icon,
     }));
 
 export { pluginAccountPages };

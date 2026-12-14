@@ -28,6 +28,7 @@ const ARRIVAL: Notification = {
   title: sayVerbatim('Arrival is ready to watch'),
   body: sayVerbatim('The film you asked for has arrived.'),
   link: '/media/00000000-0000-4000-8000-000000000002',
+  picture: null,
   createdAt: '2026-09-23T00:00:00.000Z',
   readAt: null,
 };

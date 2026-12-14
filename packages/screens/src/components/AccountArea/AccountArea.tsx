@@ -10,7 +10,10 @@ import { HiddenPanel } from '@ValenceScreens/components/AccountArea/components/H
 import { HomeSettings } from '@ValenceScreens/components/AccountArea/components/HomeSettings/HomeSettings';
 import { WhileWatchingRows } from '@ValenceScreens/components/AccountArea/components/WhileWatchingRows/WhileWatchingRows';
 import { DevicePlaybackRows } from '@ValenceScreens/components/AccountArea/components/DevicePlaybackRows/DevicePlaybackRows';
-import { DesktopNoticesRow } from '@ValenceScreens/components/AccountArea/components/DesktopNoticesRow/DesktopNoticesRow';
+import { DownloadsPanel } from '@ValenceScreens/components/AccountArea/components/DownloadsPanel/DownloadsPanel';
+import { DesktopNotificationsPanel } from '@ValenceScreens/components/AccountArea/components/DesktopNotificationsPanel/DesktopNotificationsPanel';
+import { RequestsPanel } from '@ValenceScreens/components/AccountArea/components/RequestsPanel/RequestsPanel';
+import { InboxPanel } from '@ValenceScreens/components/AccountArea/components/InboxPanel/InboxPanel';
 import { IdentityRows } from '@ValenceScreens/components/IdentityRows/IdentityRows';
 import { ProfileNumbers } from '@ValenceScreens/components/AccountArea/components/ProfileNumbers/ProfileNumbers';
 import { ProfileLockRow } from '@ValenceScreens/components/AccountArea/components/ProfileLockRow/ProfileLockRow';
@@ -114,12 +117,14 @@ const AccountArea = ({
       </>
     ) : panel === 'home' ? (
       <HomeSettings />
+    ) : panel === 'downloads' ? (
+      <DownloadsPanel />
+    ) : panel === 'requests' ? (
+      <RequestsPanel />
+    ) : panel === 'inbox' ? (
+      <InboxPanel />
     ) : panel === 'notifications' ? (
-      <PanelCard title={say('common.onThisDevice')} isFlush>
-        <SettingList isInset>
-          <DesktopNoticesRow />
-        </SettingList>
-      </PanelCard>
+      <DesktopNotificationsPanel />
     ) : panel === 'discord' ? (
       <DiscordSettings />
     ) : panel === 'profiles' ? (

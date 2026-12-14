@@ -416,6 +416,7 @@ const VideoPlayer = ({
   });
   const [isPlaying, setIsPlaying] = useState(false);
   const whoIsWatching = useQuery(profileQueries.watching());
+  const libraries = useQuery(libraryQueries.all());
   const [position, setPosition] = useState(0);
   const [isArriving, setIsArriving] = useState(false);
   const [arrivedAt, setArrivedAt] = useState<number | null>(null);
@@ -2395,6 +2396,7 @@ const VideoPlayer = ({
 
   useDiscordPresence({
     media: { ...media, durationSeconds: duration },
+    libraryKind: libraries.data?.find((library) => library.id === media.libraryId)?.kind ?? null,
     isPlaying,
     positionSeconds: position,
     isAllowed: whoIsWatching.data?.showsWhatIamWatching ?? false,

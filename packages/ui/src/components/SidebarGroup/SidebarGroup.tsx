@@ -2,6 +2,7 @@ import { Spinner } from '@ValenceUI/Spinner';
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
+import { BrandGlyph } from '@ValenceUI/BrandGlyph';
 import { Icon } from '@ValenceUI/Icon';
 import { Button } from '@ValenceUI/Button';
 import { Link } from '@ValenceUI/Link';
@@ -19,9 +20,9 @@ const TRACK = [
 ].join(' ');
 
 /**
- * One labelled cluster of a sidebar's destinations, each drawn in its filled icon: foldable, so a
- * long rail can hold many groups without holding all of them open at once, or else a card of rows
- * under a small heading, as the phone groups its settings. Ungrouped items — no `label` — are never
+ * One labelled cluster of a sidebar's destinations, each drawn in its filled icon, or the mark of the
+ * service it is for: foldable, so a long rail can hold many groups without holding all of them open
+ * at once, or else a card of rows under a small heading, as the phone groups its settings. Ungrouped items — no `label` — are never
  * foldable, since there is nothing to name the fold after.
  *
  * @param label - What the group is, shown above its items.
@@ -158,7 +159,11 @@ const SidebarGroup = ({
                           : 'text-text-muted',
                     )}
                   >
-                    <Icon of={item.activeIcon ?? item.icon} size={16} />
+                    {item.brand === undefined ? (
+                      <Icon of={item.activeIcon ?? item.icon} size={16} />
+                    ) : (
+                      <BrandGlyph of={item.brand} size={16} />
+                    )}
                   </span>
 
                   {isCollapsed ? null : (

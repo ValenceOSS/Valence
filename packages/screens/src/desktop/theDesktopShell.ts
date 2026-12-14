@@ -31,6 +31,7 @@ type WhatIsBeingListened = {
   endsAt: number | null;
   isPaused: boolean;
   artwork: string | null;
+  artistPicture: string | null;
   party: { id: string; size: number } | null;
   look: DiscordLook;
 };

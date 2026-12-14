@@ -1,0 +1,2 @@
+ALTER TABLE `notification` ADD `picture` json;--> statement-breakpoint
+UPDATE `notification` JOIN (SELECT `seriesId`, MIN(`id`) AS `id` FROM `media_item` WHERE `seriesId` IS NOT NULL GROUP BY `seriesId`) AS `cover` ON `notification`.`link` = CONCAT('/?show=', `cover`.`seriesId`) SET `notification`.`picture` = JSON_OBJECT('kind', 'title', 'mediaId', `cover`.`id`) WHERE `notification`.`picture` IS NULL;

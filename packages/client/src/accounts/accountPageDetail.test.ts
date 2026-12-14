@@ -6,6 +6,9 @@ describe('accountPageDetail', () => {
     expect(accountPageDetail('security')).toBe('Password, passkeys and two-factor authentication');
     expect(accountPageDetail('appearance')).toBe('Language, theme and movement');
     expect(accountPageDetail('profiles')).toBe('Everyone who watches on this account');
+    expect(accountPageDetail('requests')).toBe('What you’ve requested');
+    expect(accountPageDetail('inbox')).toBe('Your notifications');
+    expect(accountPageDetail('downloads')).toMatch(/stays until you delete it/u);
   });
 
   it('knows the pages the phone and the web name differently', () => {

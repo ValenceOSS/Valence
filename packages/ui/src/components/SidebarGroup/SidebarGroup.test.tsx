@@ -42,6 +42,15 @@ describe('SidebarGroup', () => {
     expect(container.querySelectorAll('li svg')).toHaveLength(ITEMS.length);
   });
 
+  it('draws the mark of the service a destination is for in place of its icon', () => {
+    const { container } = render(
+      group({ items: [{ id: 'discord', label: 'Discord', icon: HomeIcon, brand: 'discord' }] }),
+    );
+
+    expect(container.querySelector('li svg')).toBeNull();
+    expect(container.querySelector('li [style*="mask-image"]')).not.toBeNull();
+  });
+
   it('hangs the destinations of a labelled group from one line', () => {
     const { container } = render(group());
 

@@ -2,9 +2,14 @@ import { describe, expect, it } from 'vitest';
 import type { MusicTrack } from '@ValenceContracts/schemas/Music';
 import { summariseMusic } from './summariseMusic';
 
-const ARTIST = { id: '00000000-0000-4000-8000-0000000000a1', name: 'An Artist' };
+const ARTIST = { id: '00000000-0000-4000-8000-0000000000a1', name: 'An Artist', pictureUrl: null };
 
-const ALBUM = { id: '00000000-0000-4000-8000-0000000000b1', title: 'An Album', hasArtwork: false };
+const ALBUM = {
+  id: '00000000-0000-4000-8000-0000000000b1',
+  title: 'An Album',
+  hasArtwork: false,
+  releaseGroupId: null,
+};
 
 const aSong = (n: number, overrides: Partial<MusicTrack> = {}): MusicTrack => ({
   id: `00000000-0000-4000-8000-${n.toString().padStart(12, '0')}`,

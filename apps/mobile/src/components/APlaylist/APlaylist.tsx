@@ -35,7 +35,7 @@ import { ATrackList } from '@ValenceMobile/components/ATrackList/ATrackList';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { APluginPanels } from '@ValenceMobile/components/APluginPanels/APluginPanels';
 import { Words } from '@ValenceMobile/components/Words/Words';
-import { howLongItRuns } from '@ValenceMobile/components/ATitle/howLongItRuns';
+import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
 import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';

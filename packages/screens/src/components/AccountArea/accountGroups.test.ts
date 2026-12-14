@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { accountGroups } from './accountGroups';
+import { PLUGIN_PAGE_ICONS } from './PLUGIN_PAGE_ICONS';
+import { PLUGIN_PAGE_ACTIVE_ICONS } from './PLUGIN_PAGE_ACTIVE_ICONS';
 import type { PluginAccountPage } from './AccountArea.types';
 
 const TRACKING: PluginAccountPage = {
@@ -8,7 +10,10 @@ const TRACKING: PluginAccountPage = {
   pluginId: 'anilist',
   pluginName: 'AniList',
   pageId: 'tracking',
+  icon: 'tv',
 };
+
+const NONE_WAITING = { downloads: 0, requests: 0, unread: 0 };
 
 /**
  * The groups for an owner in a browser with no plugin pages, unless the test says otherwise.
@@ -22,17 +27,20 @@ const groupsFor = (asked: Partial<Parameters<typeof accountGroups>[0]> = {}) =>
     isDemo: false,
     showsDiscord: false,
     isOnTheDesktop: false,
+    listsDownloads: false,
+    mayRequest: false,
     pluginPages: [],
+    counts: NONE_WAITING,
     ...asked,
   }).map((group) => ({ label: group.label, ids: group.items.map((item) => item.id) }));
 
 describe('accountGroups', () => {
-  it('lists the profile on its own, then preferences, watching and sharing, and the account', () => {
+  it('lists the profile on its own, then preferences, the account, and watching and sharing', () => {
     expect(groupsFor()).toEqual([
-      { label: undefined, ids: ['profile'] },
+      { label: undefined, ids: ['profile', 'inbox'] },
       { label: 'Preferences', ids: ['appearance', 'watching', 'home'] },
-      { label: 'Watching and sharing', ids: ['history', 'hidden', 'links'] },
       { label: 'Sign-in and devices', ids: ['profiles', 'security', 'devices'] },
+      { label: 'Watching and sharing', ids: ['history', 'hidden', 'links'] },
     ]);
   });
 
@@ -42,7 +50,10 @@ describe('accountGroups', () => {
       isDemo: false,
       showsDiscord: false,
       isOnTheDesktop: false,
+      listsDownloads: false,
+      mayRequest: false,
       pluginPages: [],
+      counts: NONE_WAITING,
     }).flatMap((group) => group.items);
 
     expect(profile?.label).toBe('Profile');
@@ -57,7 +68,7 @@ describe('accountGroups', () => {
   });
 
   it('keeps only the sign-in for the owner of a shared demo account', () => {
-    expect(groupsFor({ isDemo: true }).at(-1)).toEqual({
+    expect(groupsFor({ isDemo: true }).at(2)).toEqual({
       label: 'Sign-in and devices',
       ids: ['security'],
     });
@@ -87,13 +98,59 @@ describe('accountGroups', () => {
       isDemo: false,
       showsDiscord: false,
       isOnTheDesktop: false,
+      listsDownloads: false,
+      mayRequest: false,
       pluginPages: [TRACKING],
+      counts: NONE_WAITING,
     }).at(-1);
 
     expect(plugins?.label).toBe('Plugins');
     expect(plugins?.items).toEqual([
       expect.objectContaining({ id: 'plugin.anilist.tracking', label: 'Anime tracking' }),
     ]);
+  });
+
+  it('draws a plugin page with the icon it asked for, and a gear where it asked for none', () => {
+    const [named, plain] =
+      accountGroups({
+        isOwner: true,
+        isDemo: false,
+        showsDiscord: false,
+        isOnTheDesktop: false,
+        listsDownloads: false,
+        mayRequest: false,
+        pluginPages: [TRACKING, { ...TRACKING, id: 'plugin.anilist.plain', icon: null }],
+        counts: NONE_WAITING,
+      }).at(-1)?.items ?? [];
+
+    expect(named?.icon).toBe(PLUGIN_PAGE_ICONS.Monitor);
+    expect(named?.activeIcon).toBe(PLUGIN_PAGE_ACTIVE_ICONS.Monitor);
+    expect(plain?.icon).toBe(PLUGIN_PAGE_ICONS.Settings);
+    expect(plain?.activeIcon).toBe(PLUGIN_PAGE_ACTIVE_ICONS.Settings);
+  });
+
+  it('lists downloads where asked to and requests where they may be made, after the profile', () => {
+    expect(groupsFor({ listsDownloads: true, mayRequest: true }).at(0)?.ids).toEqual([
+      'profile',
+      'downloads',
+      'requests',
+      'inbox',
+    ]);
+  });
+
+  it('counts what is waiting beside each', () => {
+    const [first] = accountGroups({
+      isOwner: true,
+      isDemo: false,
+      showsDiscord: false,
+      isOnTheDesktop: true,
+      listsDownloads: true,
+      mayRequest: true,
+      pluginPages: [],
+      counts: { downloads: 2, requests: 11, unread: 38 },
+    });
+
+    expect(first?.items.map((item) => item.count)).toEqual([undefined, 2, 11, 38]);
   });
 
   it('drops a group with no page in it', () => {
