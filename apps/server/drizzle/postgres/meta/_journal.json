@@ -1359,6 +1359,34 @@
       "when": 1797194466932,
       "tag": "0193_home_preferences_per_profile",
       "breakpoints": true
+    },
+    {
+      "idx": 194,
+      "version": "7",
+      "when": 1797256885561,
+      "tag": "0194_old_viewings_kept_as_tallies",
+      "breakpoints": true
+    },
+    {
+      "idx": 195,
+      "version": "7",
+      "when": 1797266849771,
+      "tag": "0195_home_sections_left_off",
+      "breakpoints": true
+    },
+    {
+      "idx": 196,
+      "version": "7",
+      "when": 1797276409159,
+      "tag": "0196_notifications_carry_a_picture",
+      "breakpoints": true
+    },
+    {
+      "idx": 197,
+      "version": "7",
+      "when": 1797278953285,
+      "tag": "0197_artists_keep_where_their_picture_came_from",
+      "breakpoints": true
     }
   ]
 }

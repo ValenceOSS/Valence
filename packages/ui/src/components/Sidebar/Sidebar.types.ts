@@ -22,9 +22,11 @@ type SidebarProps = {
   collapsedVariant?: SidebarCollapsedVariant;
   onCollapsedChange?: (isCollapsed: boolean) => void;
   onGroupOpenChange?: (id: string, isOpen: boolean) => void;
+  areGroupsFoldable?: boolean;
   footer?: ReactNode;
   lead?: ReactNode;
   variant?: SidebarVariant;
+  risesIn?: boolean;
   className?: string;
 };
 

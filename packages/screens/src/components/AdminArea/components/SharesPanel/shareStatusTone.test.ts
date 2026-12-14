@@ -10,6 +10,7 @@ const LINK: AdminShare = {
   mediaId: '3f2504e0-4f89-41d3-9a0c-0305e82c3302',
   seriesId: null,
   bookId: null,
+  artworkMediaId: null,
   title: 'A film',
   episode: null,
   createdAt: '2026-12-01T12:00:00.000Z',

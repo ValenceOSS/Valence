@@ -21,7 +21,7 @@ const anAlbum = (title: string, artist: string, n: number): MusicAlbum => ({
   id: ID(n),
   libraryId: ID(99),
   title,
-  artist: { id: ID(50), name: artist },
+  artist: { id: ID(50), name: artist, pictureUrl: null },
   year: null,
   genres: [],
   hasArtwork: false,

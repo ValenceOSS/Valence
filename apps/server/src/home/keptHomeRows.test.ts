@@ -22,10 +22,11 @@ describe('keptHomeRows', () => {
     const rows = [aRow('aaaa', [['Drama'], ['Animation']]), aRow('bbbb', [['Animation']])];
 
     expect(
-      keptHomeRows(rows, { leftOutLibraryIds: [], leftOutGenres: ['Animation'] }).map((row) => [
-        row.rowId,
-        row.items.map((item) => item.genres),
-      ]),
+      keptHomeRows(rows, {
+        leftOutLibraryIds: [],
+        leftOutGenres: ['Animation'],
+        leftOutSections: [],
+      }).map((row) => [row.rowId, row.items.map((item) => item.genres)]),
     ).toEqual([['aaaa', [['Drama']]]]);
   });
 
@@ -33,6 +34,8 @@ describe('keptHomeRows', () => {
     const rows = [aRow('bbbb', [['Animation']])];
 
     expect(keptHomeRows(rows, undefined)).toEqual(rows);
-    expect(keptHomeRows(rows, { leftOutLibraryIds: [ANIME], leftOutGenres: [] })).toEqual(rows);
+    expect(
+      keptHomeRows(rows, { leftOutLibraryIds: [ANIME], leftOutGenres: [], leftOutSections: [] }),
+    ).toEqual(rows);
   });
 });

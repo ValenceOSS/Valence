@@ -107,7 +107,11 @@ describe('registerJellyfinBrowsing', () => {
 
   it('keeps what the profile leaves off its home page out of what is new and what is next', async () => {
     const show = aJellyfinShow();
-    const homeLeavesOut = { leftOutLibraryIds: [show.libraryId], leftOutGenres: [] };
+    const homeLeavesOut = {
+      leftOutLibraryIds: [show.libraryId],
+      leftOutGenres: [],
+      leftOutSections: [],
+    };
     const upNext = vi.fn(() => Promise.resolve([]));
     const { ask } = aJellyfinServer({
       homeLeavesOut: () => Promise.resolve(homeLeavesOut),

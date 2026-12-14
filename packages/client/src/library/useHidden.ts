@@ -8,14 +8,20 @@ import type { HiddenSubject } from '@ValenceClient/library/fetchHidden';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import { hidingSubjectOf } from '@ValenceClient/library/hidingSubjectOf';
 
-type Asked = HiddenSubject & { title: string };
+type Asked = HiddenSubject &
+  Pick<Hidden, 'title'> &
+  Partial<Pick<Hidden, 'artworkMediaId' | 'libraryKind' | 'libraryFlavour'>>;
 
 type Hiding = {
   entries: Hidden[];
   isHidden: (subject: HiddenSubject) => boolean;
   asking: Asked | null;
   ask: (media: Pick<MediaSummary, 'id' | 'title' | 'seriesId' | 'seriesTitle'>) => void;
-  askLibrary: (libraryId: string, name: string) => void;
+  askLibrary: (
+    libraryId: string,
+    name: string,
+    look?: { kind: string; flavour: string | null },
+  ) => void;
   dismiss: () => void;
   confirm: () => void;
   show: (subject: HiddenSubject) => void;
@@ -100,13 +106,25 @@ const useHidden = (watcherId: string | null): Hiding => {
     isHidden: (subject) => keys.has(keyOf(subject)),
     asking,
     ask: (media) => {
-      const asked = hidingSubjectOf(media);
+      const asked: Asked = {
+        ...hidingSubjectOf(media),
+        artworkMediaId: media.id,
+        libraryKind: null,
+        libraryFlavour: null,
+      };
 
       pending.current = asked;
       setAsking(asked);
     },
-    askLibrary: (libraryId, name) => {
-      const asked: Asked = { kind: 'library', subjectId: libraryId, title: name };
+    askLibrary: (libraryId, name, look) => {
+      const asked: Asked = {
+        kind: 'library',
+        subjectId: libraryId,
+        title: name,
+        artworkMediaId: null,
+        libraryKind: look?.kind ?? null,
+        libraryFlavour: look?.flavour ?? null,
+      };
 
       pending.current = asked;
       setAsking(asked);
@@ -123,7 +141,14 @@ const useHidden = (watcherId: string | null): Hiding => {
       }
 
       const subject: HiddenSubject = { kind: asked.kind, subjectId: asked.subjectId };
-      const entry: Hidden = { ...subject, title: asked.title, hiddenAt: new Date().toISOString() };
+      const entry: Hidden = {
+        ...subject,
+        title: asked.title,
+        hiddenAt: new Date().toISOString(),
+        artworkMediaId: asked.artworkMediaId ?? null,
+        libraryKind: asked.libraryKind ?? null,
+        libraryFlavour: asked.libraryFlavour ?? null,
+      };
 
       pending.current = null;
       setAsking(null);

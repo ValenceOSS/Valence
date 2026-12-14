@@ -80,6 +80,7 @@ const whatItFills = (
  * @param isSecret - Whether what is typed should be hidden.
  * @param keyboard - Which keyboard suits what is being typed.
  * @param onSubmit - Told they pressed the key that means done.
+ * @param onLeave - Told they left the field, by moving on or putting the keyboard away.
  * @param action - Another way to fill it, offered at its end past a divider — a camera for a code
  *   that is on a screen across the room.
  * @param isBare - Whether it is drawn without its own box, inside something that already is one.
@@ -103,6 +104,7 @@ const TextField = ({
   isSecret = false,
   keyboard = 'default',
   onSubmit,
+  onLeave,
   action,
   isLabelHidden = false,
   isBare = false,
@@ -156,6 +158,7 @@ const TextField = ({
         ? {}
         : { placeholder })}
       {...(onSubmit === undefined ? {} : { onSubmitEditing: onSubmit })}
+      {...(onLeave === undefined ? {} : { onBlur: onLeave })}
     />
   );
 

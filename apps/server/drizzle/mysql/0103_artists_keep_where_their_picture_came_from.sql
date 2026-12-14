@@ -1,0 +1,1 @@
+ALTER TABLE `music_artist` ADD `pictureUrl` mediumtext;

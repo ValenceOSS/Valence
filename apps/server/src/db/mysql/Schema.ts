@@ -21,6 +21,7 @@ import {
 } from 'drizzle-orm/mysql-core';
 import type { AnyMySqlColumn } from 'drizzle-orm/mysql-core';
 import type { Said } from '@ValenceI18n/SaidSchema';
+import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
 import type { XtreamSettings } from '@ValenceServer/live/XtreamSettings';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
 import type { SongRules, TitleRules } from '@ValenceContracts/schemas/SmartRules';
@@ -349,6 +350,24 @@ const watchHistory = mysqlTable(
   (table) => [
     index('watch_history_recent_idx').on(table.profileId, table.lastWatchedAt),
     index('watch_history_item_idx').on(table.mediaItemId),
+  ],
+);
+
+const watchTally = mysqlTable(
+  'watch_tally',
+  {
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    mediaItemId: identifier('mediaItemId')
+      .notNull()
+      .references(() => mediaItem.id, { onDelete: 'cascade' }),
+    secondsWatched: float('secondsWatched').notNull().default(0),
+    timesFinished: int('timesFinished').notNull().default(0),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.mediaItemId] }),
+    index('watch_tally_item_idx').on(table.mediaItemId),
   ],
 );
 
@@ -1483,6 +1502,7 @@ const musicArtist = mysqlTable(
     sortName: varchar('sortName', { length: 512 }).notNull(),
     musicbrainzId: mediumtext('musicbrainzId'),
     imagePath: mediumtext('imagePath'),
+    pictureUrl: mediumtext('pictureUrl'),
     lookedUpAt: moment('lookedUpAt'),
     bannerPath: mediumtext('bannerPath'),
     bannerLookedUpAt: moment('bannerLookedUpAt'),
@@ -1680,6 +1700,7 @@ const homePreference = mysqlTable('home_preference', {
     .references(() => viewerProfile.id, { onDelete: 'cascade' }),
   leftOutLibraryIds: jsonColumn('leftOutLibraryIds').$type<string[]>(),
   leftOutGenres: jsonColumn('leftOutGenres').$type<string[]>(),
+  leftOutSections: jsonColumn('leftOutSections').$type<string[]>(),
   updatedAt: momentNow('updatedAt').notNull(),
 });
 
@@ -2071,6 +2092,7 @@ const notification = mysqlTable(
     title: jsonColumn('title').$type<Said>().notNull(),
     body: jsonColumn('body').$type<Said>().notNull(),
     link: mediumtext('link'),
+    picture: jsonColumn('picture').$type<NotificationPicture>(),
     createdAt: momentNow('createdAt').notNull(),
     readAt: moment('readAt'),
   },
@@ -2732,6 +2754,7 @@ export {
   pluginSecret,
   accountActivity,
   watchHistory,
+  watchTally,
   series,
   authSchema,
   valenceSchema,

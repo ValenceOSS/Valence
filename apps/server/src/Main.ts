@@ -430,6 +430,7 @@ import { describeArtistForRequest } from '@ValenceServer/requests/musicBrainz/de
 import { findAlbumsOfSongs } from '@ValenceServer/requests/musicBrainz/findAlbumsOfSongs';
 import { createMissingAlbumMatcher } from '@ValenceServer/requests/missingAlbums/createMissingAlbumMatcher';
 import { searchMusicCatalogue } from '@ValenceServer/requests/musicBrainz/searchMusicCatalogue';
+import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
 import type {
   MediaRequest,
   MediaRequestKind,
@@ -2296,6 +2297,7 @@ const readTopSongs = async (viewer: Viewer, artist: string): Promise<ArtistTopSo
 
 const musicServices: MusicServices = {
   playedFrom: musicPlayedFrom,
+  plays: musicPlays,
   folders: createDatabasePlaylistFolders(db),
   library: musicLibrary,
   mixes: createMixes({
@@ -4710,6 +4712,7 @@ const jobs = createJobQueue({
               title: notice.title,
               body: notice.body,
               link: notice.link,
+              picture: notice.picture,
               vapid,
               phones,
               ...(part.only === undefined ? {} : { only: part.only }),
@@ -5978,6 +5981,40 @@ const LINKS_TO_ARRIVALS: Record<MediaRequestKind, (mediaId: string) => string> =
 };
 
 /**
+ * What a request that has arrived is shown with among the notifications: the film's poster, the
+ * programme's by way of one of its episodes, the album's cover, the book's.
+ *
+ * @param kind - What was asked for.
+ * @param mediaId - The film, the series, the album or the book the library found.
+ * @returns The picture, or nothing where a programme has no episode to show it by.
+ */
+const pictureOfArrival = async (
+  kind: MediaRequestKind,
+  mediaId: string,
+): Promise<NotificationPicture | null> => {
+  switch (kind) {
+    case 'film':
+      return { kind: 'title', mediaId };
+    case 'series': {
+      const [episode] = await libraryService.itemsForShare({
+        kind: 'series',
+        mediaId: null,
+        seriesId: mediaId,
+      });
+
+      return episode === undefined ? null : { kind: 'title', mediaId: episode.id };
+    }
+    case 'artist':
+    case 'album':
+    case 'song':
+      return { kind: 'album', albumId: mediaId };
+    case 'book':
+    case 'bookSeries':
+      return { kind: 'book', bookId: mediaId };
+  }
+};
+
+/**
  * Ties a request to the item the library found it as, and tells whoever asked that it is ready —
  * in the app, and by push where they chose — and anything subscribed, where this is what made it
  * ready rather than a scan of the library that got there first.
@@ -6265,6 +6302,7 @@ const tellOfArrival = async (
   const keptBelow = askersKeptBelow(filed, profiles?.kind === 'answered' ? profiles.value : []);
   const told = new Set(keptBelow.map((asker) => asker.id));
   const vapid = await readPushKeys();
+  const picture = await pictureOfArrival(filed.kind, mediaId);
   const tell = (only: string[], body: Said, askers: readonly Requester[]) =>
     notifyHousehold({
       store: notifications,
@@ -6272,6 +6310,7 @@ const tellOfArrival = async (
       title: saying('server.main.titleIsReady', { title: filed.title }),
       body,
       link: LINKS_TO_ARRIVALS[filed.kind](mediaId),
+      picture,
       vapid,
       phones,
       only,

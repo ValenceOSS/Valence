@@ -9,6 +9,9 @@ const HiddenSchema = z.object({
   subjectId: z.string().uuid(),
   title: z.string(),
   hiddenAt: z.string().datetime(),
+  artworkMediaId: z.string().nullable().default(null),
+  libraryKind: z.string().nullable().default(null),
+  libraryFlavour: z.string().nullable().default(null),
 });
 
 const HiddenListSchema = z.object({ hidden: z.array(HiddenSchema) });

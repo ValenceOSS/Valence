@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Bin as BinIcon } from '@keyline-icons/react';
+import { Bin as BinIcon, Plus as PlusIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import { Icon } from '@ValenceUI/Icon';
 import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
+import { ScopedField } from '@ValenceUI/ScopedField';
 import { CopyableAddress } from '@ValenceScreens/components/CopyableAddress/CopyableAddress';
 import { SecretShownOnce } from '@ValenceScreens/components/SecretShownOnce/SecretShownOnce';
 import { pluginQueries } from '@ValenceClient/query/pluginQueries';
@@ -99,7 +99,7 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
       )}
 
       <form
-        className="flex flex-wrap items-end gap-2"
+        noValidate
         onSubmit={(event) => {
           event.preventDefault();
 
@@ -123,19 +123,22 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
             });
         }}
       >
-        <TextField
+        <ScopedField
           label={say('screens.appPasswordsPanel.whatIsItFor')}
+          type="text"
+          isLabelHidden
           value={label}
           placeholder={say('screens.appPasswordsPanel.myPhone')}
           onValueChange={(value) => {
             setLabel(value.slice(0, MOST_LABEL_CHARACTERS));
           }}
-          className="min-w-56 flex-1"
+          submit={{
+            label: say('screens.appPasswordsPanel.makeAppPassword'),
+            icon: PlusIcon,
+            isBusy: isMaking,
+            isDisabled: label.trim() === '',
+          }}
         />
-
-        <Button type="submit" variant="glossy" size="md" isLoading={isMaking}>
-          {say('screens.appPasswordsPanel.makeAppPassword')}
-        </Button>
       </form>
 
       {problem === null ? null : (
@@ -149,12 +152,9 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
           {say('screens.appPasswordsPanel.noAppPasswordsYet')}
         </p>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <ul className="-mx-5 -mb-4 flex flex-col divide-y divide-[var(--surface-line)] border-t border-[var(--surface-line)]">
           {read.data.passwords.map((password) => (
-            <li
-              key={password.id}
-              className="flex flex-wrap items-center gap-3 rounded-lg border border-[var(--surface-line)] p-3"
-            >
+            <li key={password.id} className="flex items-center gap-3 px-5 py-3">
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-sm font-medium text-text">{password.label}</span>
 
@@ -174,7 +174,7 @@ const AppPasswordSection = ({ pluginId, pluginName }: AppPasswordSectionProps) =
                   setRemoving(password);
                 }}
               >
-                <Icon of={BinIcon} size={16} />
+                <Icon of={BinIcon} size={16} tone="danger" />
               </Button>
             </li>
           ))}

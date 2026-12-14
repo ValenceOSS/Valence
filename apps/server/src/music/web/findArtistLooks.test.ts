@@ -41,6 +41,7 @@ describe('findArtistLooks', () => {
 
     expect(await findArtistLooks(web, '123', 'Sleep Token')).toEqual({
       picture: FACE,
+      pictureUrl: 'https://img/1.jpg',
       banner: FACE,
       musicbrainzId: 'mbid-sleep-token',
       videos: [{ title: 'Caramel', youtubeId: 'abcdefghijk' }],
@@ -58,6 +59,7 @@ describe('findArtistLooks', () => {
 
     expect(await findArtistLooks(web, '123', 'Sleep Token')).toEqual({
       picture: null,
+      pictureUrl: null,
       banner: null,
       musicbrainzId: null,
       videos: [],
@@ -67,6 +69,7 @@ describe('findArtistLooks', () => {
   it('finds nothing for an artist the site has never heard of', async () => {
     expect(await findArtistLooks(aWeb({ 'search.php': { artists: null } }), '123', 'x')).toEqual({
       picture: null,
+      pictureUrl: null,
       banner: null,
       musicbrainzId: null,
       videos: [],

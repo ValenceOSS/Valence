@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { aServerAnswering } from '@ValenceClient/testing/aServerAnswering';
 import { fetchHomePreferences } from './fetchHomePreferences';
 
-const CHOSEN = { leftOutLibraryIds: [], leftOutGenres: ['Animation'] };
+const CHOSEN = { leftOutLibraryIds: [], leftOutGenres: ['Animation'], leftOutSections: [] };
 
 afterEach(() => {
   vi.unstubAllGlobals();

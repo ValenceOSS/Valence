@@ -5,6 +5,8 @@ import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { stillListening } from '@ValenceClient/books/stillListening';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
+import { useServerHas } from '@ValenceClient/about/useServerHas';
+import { homeQueries } from '@ValenceClient/query/homeQueries';
 import type { ListeningRow } from '@ValenceScreens/library/LISTENING_ROWS';
 
 const MADE_FOR_THEM: ReadonlySet<string> = new Set(['daily', 'onRepeat', 'rediscover']);
@@ -14,14 +16,20 @@ const MADE_FOR_THEM: ReadonlySet<string> = new Set(['daily', 'onRepeat', 'redisc
  * audiobooks somebody is partway through, the mixes made for them, the records they played lately,
  * the newest records, and radio stations. A server with no music asks nothing about music and shows
  * no radio, which is heard from the music section, and one with no audiobooks asks nothing about
- * books.
+ * books. A section the profile left off its home page is treated as one the server does not have,
+ * and neither shows until the server has said what is left off, unless it cannot say.
  *
  * @returns The rows, once what each holds is known.
  */
 const useListeningRows = (): ListeningRow[] => {
   const stock = useStockedKinds();
-  const hasMusic = stock?.music === true;
-  const hasAudiobooks = stock?.audiobooks === true;
+  const canLeaveOut = useServerHas('home.leavesOutSections');
+  const preferences = useQuery(homeQueries.preferences(canLeaveOut === true));
+  const leftOut =
+    canLeaveOut === false || preferences.isError ? [] : (preferences.data?.leftOutSections ?? null);
+  const hasMusic = stock?.music === true && leftOut !== null && !leftOut.includes('music');
+  const hasAudiobooks =
+    stock?.audiobooks === true && leftOut !== null && !leftOut.includes('audiobooks');
   const listening = useQuery({ ...bookQueries.listening(), enabled: hasAudiobooks });
   const mixes = useQuery({ ...musicQueries.mixes(), enabled: hasMusic });
 

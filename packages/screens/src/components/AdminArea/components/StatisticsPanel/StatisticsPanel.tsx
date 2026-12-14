@@ -126,7 +126,7 @@ const StatisticsPanel = ({ onOpenPanel }: StatisticsPanelProps) => {
                 value: <FormattedNumber value={statistics.totals.plays} />,
               },
               {
-                label: say('screens.adminArea.statisticsPanel.timeWatched'),
+                label: say('common.timeWatched'),
                 value: hoursInWords(statistics.totals.hours),
               },
               {

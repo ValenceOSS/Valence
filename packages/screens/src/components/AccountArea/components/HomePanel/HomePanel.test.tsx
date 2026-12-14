@@ -10,7 +10,11 @@ import { HomePanel } from './HomePanel';
 
 type Asked = HomePreferencesChange | ((was: HomePreferences) => HomePreferencesChange);
 
-const serverHas = vi.hoisted(() => vi.fn<() => boolean | null>());
+const serverHas = vi.hoisted(() => vi.fn<(feature: string) => boolean | null>());
+
+const stocked = vi.hoisted(() =>
+  vi.fn(() => ({ films: true, shows: false, books: false, music: true, audiobooks: false })),
+);
 
 const home = vi.hoisted(() => {
   const state: {
@@ -39,6 +43,7 @@ const fetchProfiles = vi.hoisted(() => vi.fn(() => Promise.resolve([])));
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
 vi.mock('@ValenceClient/about/useServerHas', () => ({ useServerHas: serverHas }));
+vi.mock('@ValenceClient/library/useStockedKinds', () => ({ useStockedKinds: stocked }));
 vi.mock('@ValenceUI/notify', () => ({ notify }));
 vi.mock('@ValenceClient/home/useHomePreferences', () => ({ useHomePreferences: () => home }));
 vi.mock('@ValenceClient/library/fetchLibrary', () => ({ fetchLibraries }));
@@ -52,7 +57,11 @@ vi.mock('@ValenceScreens/linking/useCardOrigin', () => ({
   useCardOrigin: () => () => ({}),
 }));
 
-const KEPT_OFF: HomePreferences = { leftOutLibraryIds: ['anime'], leftOutGenres: [] };
+const KEPT_OFF: HomePreferences = {
+  leftOutLibraryIds: ['anime'],
+  leftOutGenres: [],
+  leftOutSections: [],
+};
 
 /**
  * What the change last asked for would make of what is kept off now.
@@ -101,7 +110,7 @@ describe('HomePanel', () => {
 
     expect(await screen.findByRole('switch', { name: 'Show Films on home' })).toBeChecked();
     expect(screen.getAllByRole('switch', { name: 'Show Anime on home' })[0]).not.toBeChecked();
-    expect(screen.queryByRole('switch', { name: 'Show Music on home' })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('switch', { name: 'Show Music on home' })).toHaveLength(1);
   });
 
   it('puts a linked server’s libraries under its name', async () => {
@@ -146,7 +155,7 @@ describe('HomePanel', () => {
   });
 
   it('writes out the genres left off, and none where there are none', async () => {
-    home.preferences = { leftOutLibraryIds: [], leftOutGenres: ['Animation'] };
+    home.preferences = { leftOutLibraryIds: [], leftOutGenres: ['Animation'], leftOutSections: [] };
 
     const { unmount } = renderInAShell(<HomePanel />);
 
@@ -155,7 +164,7 @@ describe('HomePanel', () => {
     );
 
     unmount();
-    home.preferences = { leftOutLibraryIds: [], leftOutGenres: [] };
+    home.preferences = { leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] };
     renderInAShell(<HomePanel />);
 
     expect(await screen.findByRole('button', { name: 'Genres to leave off' })).toHaveTextContent(
@@ -164,7 +173,7 @@ describe('HomePanel', () => {
   });
 
   it('keeps a genre off the home page when it is ticked', async () => {
-    home.preferences = { leftOutLibraryIds: [], leftOutGenres: [] };
+    home.preferences = { leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] };
 
     renderInAShell(<HomePanel />);
 
@@ -172,6 +181,56 @@ describe('HomePanel', () => {
     await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Drama' }));
 
     expect(lastChange()).toEqual({ leftOutGenres: ['Drama'] });
+  });
+
+  it('offers music and audiobooks only where the server has them', async () => {
+    renderInAShell(<HomePanel />);
+
+    expect(await screen.findByRole('switch', { name: 'Show Music on home' })).toBeChecked();
+    expect(screen.queryByRole('switch', { name: 'Show Audiobooks on home' })).toBeNull();
+  });
+
+  it('lists music with this server’s libraries, not under a linked server', async () => {
+    renderInAShell(<HomePanel />);
+
+    const music = await screen.findByRole('switch', { name: 'Show Music on home' });
+    const films = await screen.findByRole('switch', { name: 'Show Films on home' });
+
+    expect(films.compareDocumentPosition(music) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      music.compareDocumentPosition(await screen.findByText('Friend’s server')) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it('still offers music where this server has no films or programmes of its own', async () => {
+    fetchLibraries.mockResolvedValue([
+      { id: 'music', name: 'Music', kind: 'music' },
+      { id: 'their-anime', name: 'Anime', kind: 'anime', linkedServerId: 'friend' },
+    ]);
+
+    renderInAShell(<HomePanel />);
+
+    expect(await screen.findByRole('switch', { name: 'Show Music on home' })).toBeInTheDocument();
+    expect(await screen.findByText('This server')).toBeInTheDocument();
+  });
+
+  it('keeps music off the home page when its switch is turned off', async () => {
+    renderInAShell(<HomePanel />);
+
+    await userEvent.click(await screen.findByRole('switch', { name: 'Show Music on home' }));
+
+    expect(lastChange()).toEqual({ leftOutSections: ['music'] });
+  });
+
+  it('offers no music or audiobooks on a server that cannot keep them off', async () => {
+    serverHas.mockImplementation((feature) => feature === 'home.leavesOut');
+
+    renderInAShell(<HomePanel />);
+
+    await screen.findByRole('button', { name: 'Genres to leave off' });
+
+    expect(screen.queryByRole('switch', { name: 'Show Music on home' })).toBeNull();
   });
 
   it('says so where what is kept off could not be read, rather than waiting on it', async () => {

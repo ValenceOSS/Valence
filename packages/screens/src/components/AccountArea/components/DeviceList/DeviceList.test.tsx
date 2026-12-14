@@ -50,11 +50,10 @@ beforeEach(() => {
 });
 
 /**
- * Renames a device the way a person does: the menu, then the dialog.
+ * Renames a device the way a person does: the button on its row, then the dialog.
  */
 const rename = async (user: ReturnType<typeof userEvent.setup>, name: string, to: string) => {
-  await user.click(await screen.findByRole('button', { name: `Actions for ${name}` }));
-  await user.click(await screen.findByRole('menuitem', { name: /Rename/ }));
+  await user.click(await screen.findByRole('button', { name: `Rename ${name}` }));
   await user.clear(await screen.findByLabelText('Name'));
 
   if (to !== '') {
@@ -65,11 +64,10 @@ const rename = async (user: ReturnType<typeof userEvent.setup>, name: string, to
 };
 
 /**
- * Signs a device out the way a person does: the menu, then the confirmation.
+ * Signs a device out the way a person does: the button on its row, then the confirmation.
  */
 const signOut = async (user: ReturnType<typeof userEvent.setup>, name: string) => {
-  await user.click(await screen.findByRole('button', { name: `Actions for ${name}` }));
-  await user.click(await screen.findByRole('menuitem', { name: /Sign out this device/ }));
+  await user.click(await screen.findByRole('button', { name: `Sign out ${name}` }));
   await user.click(await screen.findByRole('button', { name: 'Sign out device' }));
 };
 
@@ -123,11 +121,12 @@ describe('DeviceList', () => {
     fetchDevices.mockResolvedValue([device({ isCurrent: true })]);
 
     render(<DeviceList />);
-    await user.click(await screen.findByRole('button', { name: 'Actions for Chrome on macOS' }));
 
-    expect(await screen.findByRole('menuitem', { name: /Rename/ })).toBeInTheDocument();
+    await user.click(await screen.findByRole('button', { name: 'Rename Chrome on macOS' }));
+
+    expect(await screen.findByLabelText('Name')).toBeInTheDocument();
     expect(
-      screen.queryByRole('menuitem', { name: /Sign out this device/ }),
+      screen.queryByRole('button', { name: 'Sign out Chrome on macOS' }),
     ).not.toBeInTheDocument();
   });
 
@@ -139,7 +138,7 @@ describe('DeviceList', () => {
     render(<DeviceList />);
 
     expect(await screen.findByText('Dan’s MacBook Pro')).toBeInTheDocument();
-    expect(screen.getByText('Chrome on macOS')).toBeInTheDocument();
+    expect(screen.getByText('Chrome on macOS · 10.0.0.2')).toBeInTheDocument();
   });
 
   it('renames a device on request, and asks again afterwards', async () => {
@@ -174,8 +173,7 @@ describe('DeviceList', () => {
     ]);
 
     render(<DeviceList />);
-    await user.click(await screen.findByRole('button', { name: 'Actions for Work laptop' }));
-    await user.click(await screen.findByRole('menuitem', { name: /Rename/ }));
+    await user.click(await screen.findByRole('button', { name: 'Rename Work laptop' }));
 
     expect(await screen.findByLabelText('Name')).toHaveValue('Work laptop');
     expect(screen.getByText('Leave it empty to go back to Mac.')).toBeInTheDocument();
@@ -252,7 +250,7 @@ describe('DeviceList', () => {
 
     render(<DeviceList />);
 
-    const strip = (await screen.findByRole('heading', { name: 'Devices' })).closest('header');
+    const strip = (await screen.findByRole('heading', { name: 'Other devices' })).closest('header');
 
     expect(strip).not.toBeNull();
     expect(
@@ -260,6 +258,44 @@ describe('DeviceList', () => {
         name: /Sign out everywhere else/,
       }),
     ).toBeInTheDocument();
+  });
+
+  it('holds this device in a card of its own, apart from the others', async () => {
+    fetchDevices.mockResolvedValue([device({ isCurrent: true }), device({ id: 'session-2' })]);
+
+    render(<DeviceList />);
+
+    expect(await screen.findByRole('heading', { name: 'This device' })).toBeInTheDocument();
+    expect(screen.getAllByText('Chrome on macOS')).toHaveLength(2);
+  });
+
+  it('says so where this is the only device signed in', async () => {
+    fetchDevices.mockResolvedValue([device({ isCurrent: true })]);
+
+    render(<DeviceList />);
+
+    expect(
+      await screen.findByText('You’re not signed in on any other device.'),
+    ).toBeInTheDocument();
+  });
+
+  it('shows the others a page at a time', async () => {
+    const user = userEvent.setup({ delay: null });
+
+    fetchDevices.mockResolvedValue(
+      Array.from({ length: 12 }, (_, at) =>
+        device({ id: `session-${at.toString()}`, name: sayVerbatim(`Phone ${at.toString()}`) }),
+      ),
+    );
+
+    render(<DeviceList />);
+
+    expect(await screen.findByText('Phone 9')).toBeInTheDocument();
+    expect(screen.queryByText('Phone 10')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Show more' }));
+
+    expect(screen.getByText('Phone 11')).toBeInTheDocument();
   });
 
   it('says so plainly when it has nothing to show', async () => {

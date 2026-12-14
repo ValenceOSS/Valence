@@ -1,14 +1,114 @@
 import { screen } from '@testing-library/react';
-import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
+import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Tabs } from '@ValenceUI/Tabs';
-import { installATestClient } from '@ValenceScreens/testing/installATestClient';
+import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
+import { Button } from '@ValenceUI/Button';
 import { AccountArea } from './AccountArea';
 import type { SessionUser } from '@ValenceContracts/schemas/Session';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import type { PluginAccountPage } from './AccountArea.types';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import type { IdentityRowsProps } from '@ValenceScreens/components/IdentityRows/IdentityRows.types';
+import type { LanguageRowProps } from '@ValenceScreens/components/LanguageRow/LanguageRow.types';
+import type { PluginSurfaceViewProps } from '@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView.types';
+
+vi.mock('@ValenceScreens/components/IdentityRows/IdentityRows', () => ({
+  IdentityRows: ({ onKept }: IdentityRowsProps) => (
+    <Button
+      onClick={() => {
+        onKept?.();
+      }}
+    >
+      The name and the face
+    </Button>
+  ),
+}));
+
+vi.mock('@ValenceScreens/components/AccountArea/components/ProfileNumbers/ProfileNumbers', () => ({
+  ProfileNumbers: () => <p>The last year in figures</p>,
+}));
+
+vi.mock('@ValenceScreens/components/AccountArea/components/ProfileLockRow/ProfileLockRow', () => ({
+  ProfileLockRow: () => <p>The profile’s PIN</p>,
+}));
+
+vi.mock('@ValenceScreens/components/AccountArea/components/SignInRows/SignInRows', () => ({
+  SignInRows: () => <p>The username and email</p>,
+}));
+
+vi.mock('@ValenceScreens/components/LanguageRow/LanguageRow', () => ({
+  LanguageRow: ({ onKept }: LanguageRowProps) => (
+    <Button
+      onClick={() => {
+        onKept?.();
+      }}
+    >
+      The language
+    </Button>
+  ),
+}));
+
+vi.mock('@ValenceScreens/components/DeviceLookRows/DeviceLookRows', () => ({
+  DeviceLookRows: () => <p>How this device looks</p>,
+}));
+
+vi.mock(
+  '@ValenceScreens/components/AccountArea/components/WhileWatchingRows/WhileWatchingRows',
+  () => ({ WhileWatchingRows: () => <p>What happens while watching</p> }),
+);
+
+vi.mock(
+  '@ValenceScreens/components/AccountArea/components/DevicePlaybackRows/DevicePlaybackRows',
+  () => ({ DevicePlaybackRows: () => <p>How this device plays</p> }),
+);
+
+vi.mock(
+  '@ValenceScreens/components/AccountArea/components/DesktopNoticesRow/DesktopNoticesRow',
+  () => ({ DesktopNoticesRow: () => <p>This computer’s notices</p> }),
+);
+
+vi.mock('@ValenceScreens/components/AccountArea/components/HomeSettings/HomeSettings', () => ({
+  HomeSettings: () => <p>The home page’s rows</p>,
+}));
+
+vi.mock('@ValenceScreens/components/DiscordSettings/DiscordSettings', () => ({
+  DiscordSettings: () => <p>How Discord shows it</p>,
+}));
+
+vi.mock('@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles', () => ({
+  HouseholdProfiles: () => <p>The account’s profiles</p>,
+}));
+
+vi.mock('@ValenceScreens/components/AccountArea/components/DeviceList/DeviceList', () => ({
+  DeviceList: () => <p>The signed-in devices</p>,
+}));
+
+vi.mock('@ValenceScreens/components/AccountArea/components/SharePanel/SharePanel', () => ({
+  SharePanel: () => <p>The links shared</p>,
+}));
+
+vi.mock('@ValenceScreens/components/HistoryPanel/HistoryPanel', () => ({
+  HistoryPanel: () => <p>What was watched</p>,
+}));
+
+vi.mock('@ValenceScreens/components/AccountArea/components/HiddenPanel/HiddenPanel', () => ({
+  HiddenPanel: () => <p>What was hidden</p>,
+}));
+
+vi.mock('@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView', () => ({
+  PluginSurfaceView: ({ place }: PluginSurfaceViewProps) => (
+    <p>{place.kind === 'page' ? `The ${place.pageId} page of ${place.pluginId}` : null}</p>
+  ),
+}));
+
+const isDemo = vi.hoisted(() => vi.fn<() => boolean>());
+
+vi.mock('@ValenceClient/session/useWhatIMayDo', () => ({
+  useWhatIMayDo: () => ({
+    may: () => false,
+    mayAdminister: false,
+    isDemo: isDemo(),
+    isLoading: false,
+  }),
+}));
 
 const USER: SessionUser = {
   id: '00000000-0000-4000-8000-000000000001',
@@ -19,96 +119,47 @@ const USER: SessionUser = {
   twoFactorEnabled: false,
 };
 
-const PROFILE: ViewerProfile = {
-  id: '00000000-0000-4000-8000-000000000002',
-  name: 'Marques',
-  colour: '#3a8ee8',
-  avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
-  askStillWatchingAfter: 4,
-  showsWhatIamWatching: false,
-  discordPresence: DEFAULT_DISCORD_PRESENCE,
-  prefersBestCopy: false,
-  showsSeasonalRows: true,
-  skipsIntros: false,
-  language: null,
-  isOwner: true,
-  hasPin: false,
-  mayRequest: true,
-  createdAt: '2026-01-01T00:00:00.000Z',
-  updatedAt: '2026-01-01T00:00:00.000Z',
+const TRACKING: PluginAccountPage = {
+  id: 'plugin.anilist.tracking',
+  label: 'Anime tracking',
+  pluginId: 'anilist',
+  pluginName: 'AniList',
+  pageId: 'tracking',
+  icon: 'tv',
 };
 
 const fetchMock = vi.fn();
 
 /**
- * Draws the panels on the tab the caller names, standing in for the dialog that normally holds
- * which one is open.
+ * Draws one page of the account, standing in for the dialog that chooses which.
  *
- * @param panel - The panel to show.
- * @param handlers - What to tell about a change.
+ * @param panel - The page to show.
+ * @param more - What else the dialog would pass.
  * @returns What was rendered.
  */
 const drawOn = (
   panel: string,
-  handlers: { onChanged?: () => void } = {},
-  pluginPages: PluginAccountPage[] = [],
-  appPlugins: { pluginId: string; pluginName: string }[] = [],
+  more: {
+    onChanged?: () => void;
+    pluginPages?: PluginAccountPage[];
+    appPlugins?: { pluginId: string; pluginName: string }[];
+  } = {},
 ) =>
   renderInAnAddress(
-    <Tabs value={panel} onValueChange={() => {}}>
-      <AccountArea
-        user={USER}
-        appPlugins={appPlugins}
-        panel={panel}
-        profile={PROFILE}
-        draft={{
-          name: PROFILE.name,
-          colour: PROFILE.colour,
-          avatar: PROFILE.avatar,
-          askStillWatchingAfter: PROFILE.askStillWatchingAfter,
-          showsWhatIamWatching: PROFILE.showsWhatIamWatching,
-          discordPresence: DEFAULT_DISCORD_PRESENCE,
-          prefersBestCopy: false,
-          showsSeasonalRows: true,
-          skipsIntros: false,
-          language: null,
-          theme: 'system',
-          motion: 'system',
-          pluginTheme: null,
-          playsInTheBrowser: false,
-          connections: 3,
-          streamingFormat: 'hls',
-          showsDesktopNotices: false,
-          appIcon: 'system',
-          deviceWas: {
-            theme: 'system',
-            motion: 'system',
-            pluginTheme: null,
-            playsInTheBrowser: false,
-            connections: 3,
-            streamingFormat: 'hls',
-            showsDesktopNotices: false,
-            appIcon: 'system',
-          },
-          photo: null,
-        }}
-        onDraft={vi.fn()}
-        onChanged={handlers.onChanged ?? vi.fn()}
-        pluginPages={pluginPages}
-      />
-    </Tabs>,
+    <AccountArea
+      user={USER}
+      panel={panel}
+      onChanged={more.onChanged ?? vi.fn()}
+      pluginPages={more.pluginPages ?? []}
+      appPlugins={more.appPlugins ?? []}
+    />,
   );
 
 beforeEach(() => {
   fetchMock.mockReset();
-  fetchMock.mockResolvedValue({
-    ok: true,
-    json: () => Promise.resolve({ profiles: [PROFILE] }),
-  });
-
+  fetchMock.mockResolvedValue({ ok: true, json: () => Promise.resolve({}) });
   vi.stubGlobal('fetch', fetchMock);
-  Object.defineProperty(URL, 'createObjectURL', { configurable: true, value: vi.fn() });
-  Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: vi.fn() });
+  isDemo.mockReset().mockReturnValue(false);
 });
 
 afterEach(() => {
@@ -116,57 +167,93 @@ afterEach(() => {
 });
 
 describe('AccountArea', () => {
-  it('shows how somebody appears on the panel about appearing', () => {
+  it('draws the name and the face on the profile page', () => {
     drawOn('profile');
 
-    expect(screen.getByText('Profile picture')).toBeInTheDocument();
-    expect(screen.getByText('Colour')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'The name and the face' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'The language' })).not.toBeInTheDocument();
   });
 
-  it('keeps how somebody appears apart from how they get in', () => {
-    const { unmount } = drawOn('profile');
+  it('draws the last year, the PIN and the sign-in details on the profile page', () => {
+    drawOn('profile');
 
-    expect(screen.getByText('Profile picture')).toBeInTheDocument();
-    expect(screen.queryByText('Two-factor authentication')).not.toBeInTheDocument();
+    expect(screen.getByText('The last year in figures')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Signing in', level: 3 })).toBeInTheDocument();
+    expect(screen.getByText('The profile’s PIN')).toBeInTheDocument();
+    expect(screen.getByText('The username and email')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'About Signing in' })).toBeInTheDocument();
+  });
 
-    unmount();
+  it('leaves the PIN off the profile page of the shared demo', () => {
+    isDemo.mockReturnValue(true);
 
+    drawOn('profile');
+
+    expect(screen.queryByText('The profile’s PIN')).not.toBeInTheDocument();
+    expect(screen.getByText('The username and email')).toBeInTheDocument();
+  });
+
+  it('tells the dialog when the profile was changed', async () => {
+    const onChanged = vi.fn();
+
+    drawOn('profile', { onChanged });
+
+    await userEvent.click(screen.getByRole('button', { name: 'The name and the face' }));
+
+    expect(onChanged).toHaveBeenCalledOnce();
+  });
+
+  it('draws the language and how this device looks on the appearance page', async () => {
+    const onChanged = vi.fn();
+
+    drawOn('appearance', { onChanged });
+
+    expect(screen.getByText('How this device looks')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'On this device', level: 3 })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'The language' }));
+
+    expect(onChanged).toHaveBeenCalledOnce();
+  });
+
+  it('draws what happens while watching and how this device plays on the watching page', () => {
+    drawOn('watching');
+
+    expect(screen.getByText('What happens while watching')).toBeInTheDocument();
+    expect(screen.getByText('How this device plays')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'On this device', level: 3 })).toBeInTheDocument();
+  });
+
+  it.each([
+    ['home', 'The home page’s rows'],
+    ['notifications', 'This computer’s notices'],
+    ['discord', 'How Discord shows it'],
+    ['history', 'What was watched'],
+    ['hidden', 'What was hidden'],
+    ['links', 'The links shared'],
+    ['profiles', 'The account’s profiles'],
+    ['devices', 'The signed-in devices'],
+  ])('draws the %s page', (panel, says) => {
+    drawOn(panel);
+
+    expect(screen.getByText(says)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'The name and the face' })).not.toBeInTheDocument();
+  });
+
+  it('draws the sign-in and the API keys on the security page', () => {
     drawOn('security');
 
     expect(screen.getByText('Two-factor authentication')).toBeInTheDocument();
-    expect(screen.queryByText('Profile picture')).not.toBeInTheDocument();
-  });
-
-  it('changes how somebody appears where they stand, rather than in a dialog of its own', () => {
-    drawOn('profile');
-
-    expect(screen.getByLabelText('Display name')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Change/ })).not.toBeInTheDocument();
-  });
-
-  it('says nothing about saving, since the dialog around it holds the one button that does', () => {
-    drawOn('profile');
-
-    expect(screen.queryByRole('button', { name: 'Save' })).not.toBeInTheDocument();
-  });
-
-  it('holds each panel in a card that says what it is', () => {
-    const first = drawOn('profile');
-
-    expect(screen.getByRole('heading', { name: 'Profile', level: 3 })).toBeInTheDocument();
-
-    first.unmount();
-
-    const second = drawOn('security');
-
-    expect(screen.getByRole('heading', { name: 'Sign-in', level: 3 })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'API keys', level: 3 })).toBeInTheDocument();
+  });
 
-    second.unmount();
+  it('leaves the sign-in off the security page of a shared demo account', () => {
+    isDemo.mockReturnValue(true);
 
-    drawOn('history');
+    drawOn('security');
 
-    expect(screen.getByRole('heading', { name: 'Watch history', level: 3 })).toBeInTheDocument();
+    expect(screen.queryByText('Two-factor authentication')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'API keys', level: 3 })).toBeInTheDocument();
   });
 
   it('gives app passwords a card of their own only where a plugin takes them', () => {
@@ -178,62 +265,25 @@ describe('AccountArea', () => {
 
     without.unmount();
 
-    drawOn('security', {}, [], [{ pluginId: 'music', pluginName: 'Music apps' }]);
+    drawOn('security', { appPlugins: [{ pluginId: 'music', pluginName: 'Music apps' }] });
 
     expect(screen.getByRole('heading', { name: 'App passwords', level: 3 })).toBeInTheDocument();
   });
 
-  it('lists the account’s profiles, for its owner to change, on the panel about profiles', async () => {
-    fetchMock.mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({ profiles: [PROFILE], chosenProfileId: PROFILE.id }),
-    });
+  it('draws a page a plugin adds', () => {
+    drawOn('plugin.anilist.tracking', { pluginPages: [TRACKING] });
 
-    drawOn('profiles');
-
-    expect(
-      await screen.findByRole('button', { name: `Change ${PROFILE.name}` }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'Add a profile' })).toBeInTheDocument();
+    expect(screen.getByText('The tracking page of anilist')).toBeInTheDocument();
   });
 
-  it('draws the Discord settings on their own panel in the desktop app', () => {
-    installATestClient({ thisClientKind: () => 'desktop' });
+  it('draws nothing for a page it does not know', () => {
+    drawOn('plugin.gone.away', { pluginPages: [TRACKING] });
 
-    drawOn('discord');
-
-    expect(screen.getByText('Show what I’m playing on Discord')).toBeInTheDocument();
-  });
-
-  it('draws no Discord panel in a browser, which cannot reach Discord', () => {
-    drawOn('discord');
-
-    expect(screen.queryByText('Show what I’m playing on Discord')).not.toBeInTheDocument();
+    expect(screen.queryByText('The tracking page of anilist')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {
     expect(AccountArea.displayName).toBe('AccountArea');
-  });
-
-  it('draws a page a plugin adds, from the plugin’s own building blocks', async () => {
-    fetchMock.mockResolvedValue(
-      new Response(
-        JSON.stringify({ blocks: [{ type: 'text', text: 'Connect AniList to begin' }] }),
-        { status: 200 },
-      ),
-    );
-
-    drawOn('plugin.anilist.tracking', {}, [
-      {
-        id: 'plugin.anilist.tracking',
-        label: 'Anime tracking',
-        pluginId: 'anilist',
-        pluginName: 'AniList',
-        pageId: 'tracking',
-      },
-    ]);
-
-    expect(await screen.findByText('Connect AniList to begin')).toBeInTheDocument();
-    expect(screen.getByText('From AniList')).toBeInTheDocument();
   });
 });

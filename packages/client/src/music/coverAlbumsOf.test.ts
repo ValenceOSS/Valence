@@ -7,6 +7,7 @@ const albumOf = (n: number, hasArtwork = true) => ({
     id: `00000000-0000-4000-8000-0000000a${n.toString().padStart(4, '0')}`,
     title: `Album ${n.toString()}`,
     hasArtwork,
+    releaseGroupId: null,
   },
 });
 

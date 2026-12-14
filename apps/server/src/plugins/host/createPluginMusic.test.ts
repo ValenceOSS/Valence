@@ -47,7 +47,7 @@ const built = () => {
           id,
           libraryId: 'music',
           title: 'Harbour',
-          artist: { id: 'ar1', name: 'Mara Quill' },
+          artist: { id: 'ar1', name: 'Mara Quill', pictureUrl: null },
           year: 2020,
           genres: [],
           hasArtwork: false,

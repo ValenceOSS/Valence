@@ -48,7 +48,18 @@ describe('useAccountPanelHead', () => {
 
     expect(requests.result.current.title).toBe('Requests');
     expect(inbox.result.current.title).toBe('Notifications');
-    expect(playback.result.current.title).toBe('While watching');
+    expect(playback.result.current.title).toBe('Playback');
+  });
+
+  it('names how the app looks, with the line about it', async () => {
+    const { result } = await renderHook(() => useAccountPanelHead('appearance'), {
+      wrapper: CacheScope,
+    });
+
+    expect(result.current).toEqual({
+      title: 'Appearance',
+      detail: 'Language, theme and movement',
+    });
   });
 
   it("names a plugin's page by the name the plugin gave it", async () => {

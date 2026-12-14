@@ -1,0 +1,1 @@
+ALTER TABLE "home_preference" ADD COLUMN "leftOutSections" jsonb;

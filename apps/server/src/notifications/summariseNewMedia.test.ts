@@ -132,8 +132,9 @@ describe('summariseNewMedia', () => {
 
     expect(summary).toEqual({
       title: 'New music',
-      body: '15 songs — Even In Arcadia',
+      body: '15 songs · Even In Arcadia',
       link: '/audio?listen=album:a1',
+      picture: { kind: 'album', albumId: 'a1' },
     });
   });
 
@@ -141,7 +142,18 @@ describe('summariseNewMedia', () => {
     const summary = summariseNewMedia([film('f1', 'Arrival'), song('s1', 'a1', 'Even In Arcadia')]);
 
     expect(summary?.title).toEqual('New in your library');
-    expect(summary?.body).toEqual('1 film and 1 song — Even In Arcadia and Arrival');
+    expect(summary?.body).toEqual('1 film and 1 song · Even In Arcadia and Arrival');
     expect(summary?.link).toBeNull();
+  });
+
+  it('is shown with the first thing it names: a programme by an episode, then an album, then a film', () => {
+    expect(summariseNewMedia([film('f1', 'Arrival'), song('s1', 'a1', 'Even')])?.picture).toEqual({
+      kind: 'album',
+      albumId: 'a1',
+    });
+    expect(summariseNewMedia([film('f1', 'Arrival')])?.picture).toEqual({
+      kind: 'title',
+      mediaId: 'f1',
+    });
   });
 });

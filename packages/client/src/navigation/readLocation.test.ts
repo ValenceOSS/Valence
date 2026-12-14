@@ -126,7 +126,6 @@ describe('writeLocation', () => {
       filters: null,
       library: null,
       account: null,
-      downloads: false,
       listen: null,
       asking: null,
       requestsView: null,
@@ -332,22 +331,16 @@ describe('the account, which is a dialog rather than a section', () => {
   });
 });
 
-describe('downloads, which are a dialog rather than a page', () => {
-  it('opens over whichever section it was opened from', () => {
-    expect(writeLocation({ ...HOME, section: 'films', downloads: true })).toBe(
-      '/films?downloads=open',
+describe('downloads, which are a page of the account', () => {
+  it('opens the account on its Downloads page, over whichever section it was opened from', () => {
+    expect(writeLocation({ ...HOME, section: 'films', account: 'downloads' })).toBe(
+      '/films?account=downloads',
     );
   });
 
-  it('is shut when nothing in the address says otherwise', () => {
-    expect(placeIn('/films', {}).downloads).toBe(false);
-  });
-
-  it('still answers the address it was briefly a page at', () => {
-    const place = placeIn('/downloads', {});
-
-    expect(place.section).toBe('home');
-    expect(place.downloads).toBe(true);
+  it('still answers the addresses downloads were once a dialog and a page at', () => {
+    expect(placeIn('/films', { downloads: 'open' }).account).toBe('downloads');
+    expect(placeIn('/downloads', {})).toMatchObject({ section: 'home', account: 'downloads' });
   });
 });
 

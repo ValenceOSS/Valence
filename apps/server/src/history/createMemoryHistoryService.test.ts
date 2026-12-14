@@ -244,3 +244,81 @@ describe('what a viewer may be told they watched', () => {
     expect((await history.list(WATCHER, 'profile-1')).map((one) => one.title)).toEqual(['Arrival']);
   });
 });
+
+describe('what a profile watched, summed up', () => {
+  it('sums up one profile’s viewings, telling films from episodes by their series', async () => {
+    const history = createMemoryHistoryService({
+      viewings: [],
+      seriesOf: { 'episode-1': 'series-1' },
+    });
+
+    await history.record('profile-1', 'film', watched(600, true));
+    await history.record('profile-1', 'episode-1', watched(300, true));
+    await history.record('profile-2', 'film', watched(900, true));
+
+    expect(await history.summarise(asTheServer, 'profile-1', null)).toEqual({
+      secondsWatched: 900,
+      filmsFinished: 1,
+      episodesFinished: 1,
+      showsWatched: 1,
+    });
+  });
+
+  it('leaves out what the account may no longer reach', async () => {
+    const history = createMemoryHistoryService({
+      viewings: [],
+      visibleTo: (_viewer, mediaItemId) => mediaItemId !== 'media-2',
+    });
+
+    await history.record('profile-1', 'media-1', watched(60));
+    await history.record('profile-1', 'media-2', watched(60));
+
+    expect((await history.summarise(asTheServer, 'profile-1', null)).secondsWatched).toBe(60);
+  });
+
+  it('counts only what was watched since the start of the range', async () => {
+    const history = createMemoryHistoryService();
+
+    await history.record('profile-1', 'media-1', watched(60, false, 0));
+    await history.record('profile-1', 'media-2', watched(120, false, 86_400_000));
+
+    expect((await history.summarise(asTheServer, 'profile-1', at(1))).secondsWatched).toBe(120);
+  });
+
+  it('still counts pruned viewings over all time, but not over a range', async () => {
+    const history = createMemoryHistoryService();
+
+    await history.record('profile-1', 'media-1', watched(600, true, 0));
+    await history.prune(at(86_400_000));
+    await history.record('profile-1', 'media-1', watched(300, true, 2 * 86_400_000));
+    await history.prune(at(3 * 86_400_000));
+
+    expect(await history.list(asTheServer, 'profile-1')).toEqual([]);
+    expect(await history.summarise(asTheServer, 'profile-1', null)).toMatchObject({
+      secondsWatched: 900,
+      filmsFinished: 2,
+    });
+    expect((await history.summarise(asTheServer, 'profile-1', at(1))).secondsWatched).toBe(0);
+  });
+
+  it('forgets the pruned tally along with the history', async () => {
+    const history = createMemoryHistoryService();
+
+    await history.record('profile-1', 'media-1', watched(600, true, 0));
+    await history.prune(at(86_400_000));
+    await history.forgetAll('profile-1');
+
+    expect((await history.summarise(asTheServer, 'profile-1', null)).secondsWatched).toBe(0);
+  });
+
+  it('forgets one title’s pruned tally when that title is forgotten', async () => {
+    const history = createMemoryHistoryService();
+
+    await history.record('profile-1', 'media-1', watched(600, true, 0));
+    await history.record('profile-1', 'media-2', watched(300, true, 0));
+    await history.prune(at(86_400_000));
+    await history.forgetTitle('profile-1', 'media-1');
+
+    expect((await history.summarise(asTheServer, 'profile-1', null)).secondsWatched).toBe(300);
+  });
+});

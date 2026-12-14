@@ -1,6 +1,7 @@
 import { Bin } from '@keyline-icons/react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
+import { ACopyable } from '@ValenceMobile/components/ACopyable/ACopyable';
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
@@ -33,7 +34,7 @@ const styles = StyleSheet.create({
 /**
  * The API keys on this account, as the web's security panel lists them: what each may do, when it
  * was last used, a switch to turn it off and on and a way to revoke it, and the making of a new one,
- * which is shown once — held down to copy — and never again, since the server keeps only a hash of
+ * which is shown once — pressed to copy — and never again, since the server keeps only a hash of
  * it. Revoking asks first, since whatever uses the key stops working at once.
  */
 const TheApiKeys = () => {
@@ -105,7 +106,7 @@ const TheApiKeys = () => {
                 <Words size="small" tone="accent">
                   {say('screens.apiKeyPanel.copyNameNowItWillNotBeShownAgain', { name: made.name })}
                 </Words>
-                <Words isSelectable>{made.key}</Words>
+                <ACopyable value={made.key} name={made.name} />
               </View>
             )}
 

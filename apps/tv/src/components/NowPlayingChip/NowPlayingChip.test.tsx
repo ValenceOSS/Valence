@@ -58,8 +58,8 @@ describe('NowPlayingChip', () => {
       current: aTrack(1, {
         title: 'Look To Windward',
         artists: [
-          { id: '00000000-0000-4000-8000-00000000a7a7', name: 'Sleep Token' },
-          { id: '00000000-0000-4000-8000-00000000a7a8', name: 'Vessel' },
+          { id: '00000000-0000-4000-8000-00000000a7a7', name: 'Sleep Token', pictureUrl: null },
+          { id: '00000000-0000-4000-8000-00000000a7a8', name: 'Vessel', pictureUrl: null },
         ],
       }),
       isPlaying: true,

@@ -16,6 +16,7 @@ type TextFieldProps = {
   isSecret?: boolean;
   keyboard?: 'default' | 'url' | 'search' | 'code';
   onSubmit?: () => void;
+  onLeave?: () => void;
   action?: TextFieldAction;
   isBare?: boolean;
   isLabelHidden?: boolean;

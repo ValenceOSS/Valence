@@ -4,6 +4,7 @@ import { upsert } from '@ValenceDatabase/upsert';
 import {
   DEFAULT_NOTIFICATION_PREFERENCE,
   NotificationEventSchema,
+  NotificationPictureSchema,
   PhonePushSchema,
 } from '@ValenceContracts/schemas/Notification';
 import {
@@ -39,6 +40,7 @@ const createDatabaseNotificationStore = (db: AnyValenceDatabase): NotificationSt
             title: row.title,
             body: row.body,
             link: row.link,
+            picture: NotificationPictureSchema.nullable().catch(null).parse(row.picture),
             createdAt: row.createdAt.toISOString(),
             readAt: toIso(row.readAt),
           },
@@ -121,7 +123,7 @@ const createDatabaseNotificationStore = (db: AnyValenceDatabase): NotificationSt
         .map((row) => row.userId);
     },
 
-    notify: async (recipients, { event, title, body, link }) => {
+    notify: async (recipients, { event, title, body, link, picture = null }) => {
       if (recipients.length === 0) {
         return [];
       }
@@ -135,6 +137,7 @@ const createDatabaseNotificationStore = (db: AnyValenceDatabase): NotificationSt
         title,
         body,
         link,
+        picture,
         createdAt,
       }));
 
@@ -146,6 +149,7 @@ const createDatabaseNotificationStore = (db: AnyValenceDatabase): NotificationSt
         title,
         body,
         link,
+        picture,
         createdAt: createdAt.toISOString(),
         readAt: null,
       }));

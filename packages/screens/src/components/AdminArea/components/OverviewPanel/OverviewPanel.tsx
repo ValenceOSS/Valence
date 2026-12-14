@@ -377,7 +377,7 @@ const OverviewPanel = ({
 
         <DashboardRegion
           title={say('screens.adminArea.statisticsPanel.howThingsPlayed')}
-          action={say('screens.adminArea.adminSections.statistics')}
+          action={say('common.statistics')}
           onAction={() => {
             onOpenPanel('statistics');
           }}
@@ -400,7 +400,7 @@ const OverviewPanel = ({
 
         <DashboardRegion
           title={say('screens.adminArea.mostWatchedList.mostWatched')}
-          action={say('screens.adminArea.adminSections.statistics')}
+          action={say('common.statistics')}
           onAction={() => {
             onOpenPanel('statistics');
           }}

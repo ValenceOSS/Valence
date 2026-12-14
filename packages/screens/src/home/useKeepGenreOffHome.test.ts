@@ -26,7 +26,11 @@ vi.mock('@ValenceClient/home/useHomePreferences', () => ({
 }));
 vi.mock('@ValenceUI/notify', () => ({ notify }));
 
-const KEPT_OFF: HomePreferences = { leftOutLibraryIds: [], leftOutGenres: ['Drama'] };
+const KEPT_OFF: HomePreferences = {
+  leftOutLibraryIds: [],
+  leftOutGenres: ['Drama'],
+  leftOutSections: [],
+};
 
 /**
  * What the change last asked for would make of what is kept off now.

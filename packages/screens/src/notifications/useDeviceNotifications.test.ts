@@ -16,6 +16,7 @@ const aNotice = (overrides: Partial<Notification> = {}): Notification => ({
   title: sayVerbatim('Arrival'),
   body: sayVerbatim('Added to Films'),
   link: null,
+  picture: null,
   createdAt: '2026-08-10T00:00:00.000Z',
   readAt: null,
   ...overrides,

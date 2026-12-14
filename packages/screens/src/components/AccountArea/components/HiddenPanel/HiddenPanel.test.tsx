@@ -51,6 +51,9 @@ const entry = (overrides: Partial<Hidden> = {}): Hidden => ({
   subjectId: 'media-1',
   title: 'Arrival',
   hiddenAt: '2026-09-01T00:00:00.000Z',
+  artworkMediaId: null,
+  libraryKind: null,
+  libraryFlavour: null,
   ...overrides,
 });
 
@@ -66,16 +69,11 @@ beforeEach(() => {
 });
 
 describe('HiddenPanel', () => {
-  it('holds the list in a card that says what it is', async () => {
+  it('holds libraries and titles in cards of their own', async () => {
     draw();
 
-    expect(await screen.findByRole('heading', { name: 'Hidden' })).toBeInTheDocument();
-  });
-
-  it('says anything here can be brought back', async () => {
-    draw();
-
-    expect(await screen.findByText(/You can unhide anything here/i)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Libraries' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Films and series' })).toBeInTheDocument();
   });
 
   it('names each thing that has been hidden', async () => {
@@ -87,7 +85,7 @@ describe('HiddenPanel', () => {
     expect(await screen.findByText('Heat')).toBeInTheDocument();
   });
 
-  it('says which of them is a whole programme or a whole library', async () => {
+  it('marks a whole programme, and leaves a hidden library to its tile', async () => {
     fetchHidden.mockResolvedValue([
       entry({ kind: 'series', subjectId: 'series-1', title: 'Curb' }),
       entry({ kind: 'library', subjectId: 'library-1', title: 'Shows' }),
@@ -96,7 +94,26 @@ describe('HiddenPanel', () => {
     draw();
 
     expect(await screen.findByText('Programme')).toBeInTheDocument();
-    expect(await screen.findByText('Whole library')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Unhide Shows' })).not.toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: 'Show the Shows library again' }),
+    ).toBeInTheDocument();
+  });
+
+  it('draws a poster for each, a programme’s from one of its episodes', async () => {
+    fetchHidden.mockResolvedValue([
+      entry({ artworkMediaId: 'media-1' }),
+      entry({ kind: 'series', subjectId: 'series-1', title: 'Curb', artworkMediaId: 'episode-1' }),
+    ]);
+
+    const { container } = draw();
+
+    await screen.findByText('Curb');
+
+    const sources = [...container.querySelectorAll('img')].map((one) => one.getAttribute('src'));
+
+    expect(sources.some((src) => src?.includes('media-1') === true)).toBe(true);
+    expect(sources.some((src) => src?.includes('episode-1') === true)).toBe(true);
   });
 
   it('offers a way back for each of them', async () => {
@@ -160,17 +177,7 @@ describe('hiding a whole library', () => {
     expect(
       await screen.findByRole('button', { name: 'Hide the Shows library' }),
     ).toBeInTheDocument();
-    expect(
-      await screen.findByRole('button', { name: 'Hide the Films library' }),
-    ).toBeInTheDocument();
-  });
-
-  it('says why it is the quickest of the three', async () => {
-    draw();
-
-    expect(
-      await screen.findByText(/If you never watch TV, hide that library here/i),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Hide the Films library' })).toBeInTheDocument();
   });
 
   it('asks before hiding one, naming what goes with it', async () => {
@@ -218,6 +225,7 @@ describe('hiding a whole library', () => {
 
     draw();
 
-    expect(await screen.findByText(/There are no libraries yet/i)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Films and series' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Libraries' })).not.toBeInTheDocument();
   });
 });

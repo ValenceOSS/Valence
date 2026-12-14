@@ -151,6 +151,9 @@ const SIZE_CLASSES: Record<DialogSize, string> = {
  * Chrome marked as staying over dialogs, such as the desktop's window bar, stays usable while one is
  * open: a press there reaches what was pressed rather than closing the dialog.
  *
+ * Once it has finished arriving it is marked as arrived, so changing how much this device moves
+ * while it is open does not play its arrival again.
+ *
  * @param label - What the dialog is, read out on opening.
  * @param isOpen - Whether it is showing.
  * @param onClose - Told when it was dismissed, by the overlay, the escape key or a close button.
@@ -190,6 +193,13 @@ const Dialog = ({
   const [claimed, setClaimed] = useState<string[]>([]);
   const [column, setColumn] = useState<HTMLElement | null>(null);
   const [departures, setDepartures] = useState(0);
+  const [hasArrived, setHasArrived] = useState(false);
+  const [wasOpen, setWasOpen] = useState(isOpen);
+
+  if (wasOpen !== isOpen) {
+    setWasOpen(isOpen);
+    setHasArrived(false);
+  }
 
   useEffect(() => {
     if (!isOpen) {
@@ -240,8 +250,9 @@ const Dialog = ({
       >
         <RadixDialog.Overlay
           data-slot="dialog-overlay"
+          data-arrived={hasArrived ? '' : undefined}
           className={cn(
-            'fixed inset-0 z-50 bg-shade/55 backdrop-blur-md',
+            'fixed inset-0 z-50 bg-shade/55 backdrop-blur-md opaque:bg-shade/90',
             isInstant ? '' : OVERLAY_MOTION,
           )}
         />
@@ -265,6 +276,12 @@ const Dialog = ({
             }
           }}
           data-slot="dialog-content"
+          data-arrived={hasArrived ? '' : undefined}
+          onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget && isOpen) {
+              setHasArrived(true);
+            }
+          }}
           className={cn(
             STANDING[size],
             'sm:w-[min(48rem,92vw)]',

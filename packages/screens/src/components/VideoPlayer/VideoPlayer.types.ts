@@ -16,6 +16,7 @@ type VideoPlayerProps = {
         | 'year'
         | 'releaseDate'
         | 'extraKind'
+        | 'libraryId'
       >
     >;
   isImmersive?: boolean;

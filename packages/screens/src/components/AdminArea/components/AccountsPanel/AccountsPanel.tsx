@@ -1157,7 +1157,7 @@ const AccountsPanel = () => {
                       items: [
                         { id: 'profile', label: say('common.profile') },
                         { id: 'profiles', label: say('common.profiles') },
-                        { id: 'signIn', label: say('screens.adminArea.settingsPanel.signingIn') },
+                        { id: 'signIn', label: say('common.signingIn') },
                         ...(mayManageAccounts
                           ? [{ id: 'devices', label: say('common.devices') }]
                           : []),

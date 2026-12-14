@@ -150,6 +150,40 @@ describe('TheAccount', () => {
     expect(await drawn.findByText('Home page')).toBeTruthy();
   });
 
+  it('offers the home page where the server has seasonal rows to switch, even with nothing to leave off', async () => {
+    jest.mocked(useServerHas).mockImplementation((feature) => feature === 'library.seasonalFilms');
+
+    const drawn = await theAccount();
+
+    expect(await drawn.findByText('Home page')).toBeTruthy();
+  });
+
+  it('gathers how the app looks and behaves under Preferences, each said once', async () => {
+    jest.mocked(useServerHas).mockImplementation((feature) => feature === 'home.leavesOut');
+
+    const drawn = await theAccount();
+
+    expect(await drawn.findByText('Preferences')).toBeTruthy();
+    expect(drawn.getAllByText('Appearance')).toHaveLength(1);
+    expect(drawn.getAllByText('Playback')).toHaveLength(1);
+    expect(drawn.getAllByText('Home page')).toHaveLength(1);
+    expect(drawn.queryByText('Theme')).toBeNull();
+    expect(drawn.queryByText('Language')).toBeNull();
+  });
+
+  it('opens the theme and the language under Appearance, named at its head', async () => {
+    const drawn = await theAccount();
+
+    await userEvent.press(await drawn.findByText('Appearance'));
+
+    expect(await drawn.findByText('Theme')).toBeTruthy();
+    expect(drawn.getAllByText('Language').length).toBeGreaterThan(0);
+    await waitFor(() => {
+      expect(drawn.queryByText('Edit profile')).toBeNull();
+    });
+    expect(drawn.getAllByText('Appearance').length).toBeGreaterThan(0);
+  });
+
   it('leaves out what shows on the home page where the server cannot leave things off it', async () => {
     jest.mocked(useServerHas).mockReturnValue(false);
 

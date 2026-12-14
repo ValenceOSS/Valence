@@ -68,6 +68,16 @@ describe('whereToOpen', () => {
     });
   });
 
+  it('opens a picked chapter at its start even where it is the one being read', () => {
+    const progress = [read(ONE, '2026-09-01T10:00:00.000Z', { fraction: 0.42 })];
+
+    expect(whereToOpen([chapter(ONE, 1)], progress, ONE)).toEqual({
+      chapterId: ONE,
+      startAtPage: 0,
+      startAtFraction: 0,
+    });
+  });
+
   it('opens nothing in a book with no chapters', () => {
     expect(whereToOpen([], [], null).chapterId).toBe('');
   });

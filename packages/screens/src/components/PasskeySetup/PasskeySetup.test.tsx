@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { installPlatform, platformInUse } from '@ValenceClient/platform/installPlatform';
@@ -172,7 +172,13 @@ describe('PasskeySetup when available', () => {
     render(<PasskeySetup />);
 
     await screen.findByText('Laptop');
-    await actor.click(screen.getByRole('button', { name: /Remove/ }));
+    await actor.click(screen.getByRole('button', { name: 'Remove Laptop' }));
+
+    const dialog = await screen.findByRole('dialog', { name: 'Remove Laptop?' });
+
+    expect(deletePasskeyMock).not.toHaveBeenCalled();
+
+    await actor.click(within(dialog).getByRole('button', { name: 'Remove it' }));
 
     await waitFor(() => {
       expect(deletePasskeyMock).toHaveBeenCalledWith('pk_1');
@@ -186,7 +192,8 @@ describe('PasskeySetup when available', () => {
     render(<PasskeySetup />);
 
     await screen.findByText('Laptop');
-    await actor.click(screen.getByRole('button', { name: /Remove/ }));
+    await actor.click(screen.getByRole('button', { name: 'Remove Laptop' }));
+    await actor.click(await screen.findByRole('button', { name: 'Remove it' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Couldn’t remove that passkey');
   });

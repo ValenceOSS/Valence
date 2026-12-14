@@ -10,6 +10,7 @@ import type { DiscordLook, DiscordPresence } from '@ValenceContracts/schemas/Dis
 const discordLookOf = ({
   statusShows,
   logo,
+  showsDevLogo,
   showsArtwork,
   time,
   showsTmdbLink,
@@ -17,6 +18,7 @@ const discordLookOf = ({
 }: DiscordPresence): DiscordLook => ({
   statusShows,
   logo,
+  showsDevLogo,
   showsArtwork,
   time,
   showsTmdbLink,

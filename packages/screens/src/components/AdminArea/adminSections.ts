@@ -87,7 +87,7 @@ const ADMIN_SECTIONS = [
       { id: 'shares', label: say('common.links'), icon: LinkIcon, activeIcon: LinkFilledIcon },
       {
         id: 'statistics',
-        label: say('screens.adminArea.adminSections.statistics'),
+        label: say('common.statistics'),
         icon: ChartColumnIcon,
         activeIcon: ChartColumnFilledIcon,
       },

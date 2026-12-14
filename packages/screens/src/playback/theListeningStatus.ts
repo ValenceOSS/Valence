@@ -11,6 +11,7 @@ type ListeningStatusOf = {
   positionSeconds: number;
   isPlaying: boolean;
   artwork: string | null;
+  artistPicture: string | null;
   party: { id: string; size: number } | null;
   settings: DiscordPresence;
   now: number;
@@ -31,6 +32,7 @@ const theListeningStatus = ({
   positionSeconds,
   isPlaying,
   artwork,
+  artistPicture,
   party,
   settings,
   now,
@@ -46,6 +48,7 @@ const theListeningStatus = ({
     endsAt: runs === null ? null : startedAt + runs * A_SECOND,
     isPaused: !isPlaying,
     artwork,
+    artistPicture,
     party,
     look: discordLookOf(settings),
   };

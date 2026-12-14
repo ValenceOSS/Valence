@@ -316,6 +316,7 @@ const startedSession: {
 };
 
 beforeEach(() => {
+  writePlaybackPreferences({ directPlaysMore: false });
   theRefusedOrigins().forget();
   startMock.mockReset();
   serverUpMock.mockReset();
@@ -5077,12 +5078,12 @@ describe('VideoPlayer, playing in the browser with a sound language remembered',
   });
 
   afterEach(() => {
-    writePlaybackPreferences({ playsInTheBrowser: false, audioLanguage: null });
+    writePlaybackPreferences({ directPlaysMore: false, audioLanguage: null });
     detectMock.mockReturnValue({ name: 'Browser' });
   });
 
   it('starts one session, letting the server choose between the whole file and the track', async () => {
-    writePlaybackPreferences({ playsInTheBrowser: true, audioLanguage: 'eng' });
+    writePlaybackPreferences({ directPlaysMore: true, audioLanguage: 'eng' });
     detectMock.mockReturnValue({
       name: 'Browser',
       directPlayProfiles: [{ container: 'mp4', videoCodecs: ['h264'], audioCodecs: ['aac'] }],
@@ -5100,7 +5101,7 @@ describe('VideoPlayer, playing in the browser with a sound language remembered',
   });
 
   it('offers to pick the sound itself where the server chooses the language', async () => {
-    writePlaybackPreferences({ playsInTheBrowser: true, audioLanguage: null });
+    writePlaybackPreferences({ directPlaysMore: true, audioLanguage: null });
     detectMock.mockReturnValue({
       name: 'Browser',
       directPlayProfiles: [{ container: 'mp4', videoCodecs: ['h264'], audioCodecs: ['aac'] }],
@@ -5124,7 +5125,7 @@ describe('VideoPlayer, playing in the browser with a sound language remembered',
       tenBitVideoCodecs: ['hevc'],
     };
 
-    writePlaybackPreferences({ playsInTheBrowser: true, audioLanguage: null });
+    writePlaybackPreferences({ directPlaysMore: true, audioLanguage: null });
     detectMock.mockReturnValue(plain);
     detailMock.mockResolvedValue(detailWithTwoAudioTracks);
     startMock.mockResolvedValueOnce({
@@ -5158,7 +5159,7 @@ describe('VideoPlayer, playing in the browser with a sound language remembered',
       tenBitVideoCodecs: ['hevc'],
     };
 
-    writePlaybackPreferences({ playsInTheBrowser: true, audioLanguage: null });
+    writePlaybackPreferences({ directPlaysMore: true, audioLanguage: null });
     detectMock.mockReturnValue(plain);
     detailMock.mockResolvedValue(detailWithTwoAudioTracks);
     startMock.mockResolvedValueOnce({

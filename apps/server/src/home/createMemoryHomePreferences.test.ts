@@ -8,6 +8,7 @@ describe('createMemoryHomePreferences', () => {
     await expect(createMemoryHomePreferences().read('pat')).resolves.toEqual({
       leftOutLibraryIds: [],
       leftOutGenres: [],
+      leftOutSections: [],
     });
   });
 
@@ -19,6 +20,14 @@ describe('createMemoryHomePreferences', () => {
     await expect(preferences.change('pat', { leftOutGenres: ['Animation'] })).resolves.toEqual({
       leftOutLibraryIds: [ANIME],
       leftOutGenres: ['Animation'],
+      leftOutSections: [],
+    });
+    await expect(
+      preferences.change('pat', { leftOutSections: ['music', 'music'] }),
+    ).resolves.toEqual({
+      leftOutLibraryIds: [ANIME],
+      leftOutGenres: ['Animation'],
+      leftOutSections: ['music'],
     });
   });
 });

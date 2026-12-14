@@ -16,6 +16,8 @@ type WhatIsPlaying = {
   albumId: string;
   albumTitle: string | null;
   hasArtwork: boolean;
+  releaseGroupId?: string | null;
+  artistPictureUrl?: string | null;
   positionSeconds: number;
   durationSeconds: number;
   isPlaying: boolean;
@@ -129,6 +131,8 @@ const useWhatIsPlaying = (
             albumId: current.album.id,
             albumTitle: current.album.title,
             hasArtwork: current.album.hasArtwork,
+            releaseGroupId: current.album.releaseGroupId,
+            artistPictureUrl: current.artists[0]?.pictureUrl ?? null,
             positionSeconds: 0,
             durationSeconds: current.durationSeconds,
             isPlaying: false,
@@ -170,6 +174,8 @@ const useWhatIsPlaying = (
         albumId: current.album.id,
         albumTitle: current.album.title,
         hasArtwork: current.album.hasArtwork,
+        releaseGroupId: current.album.releaseGroupId,
+        artistPictureUrl: current.artists[0]?.pictureUrl ?? null,
         positionSeconds: state.positionSeconds,
         durationSeconds: state.durationSeconds || current.durationSeconds,
         isPlaying: state.isPlaying,

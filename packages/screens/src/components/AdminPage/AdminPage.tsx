@@ -526,12 +526,7 @@ const AdminPage = () => {
                     }}
                     className="shrink-0"
                   >
-                    <Icon
-                      of={first.icon}
-                      whenActive={first.activeIcon}
-                      isActive={isHere}
-                      size={16}
-                    />
+                    <Icon of={first.activeIcon} size={16} />
                     {name}
                     {count === 0 ? null : (
                       <Badge size="count" tone={isUrgent ? 'danger' : 'quiet'}>
@@ -563,14 +558,7 @@ const AdminPage = () => {
                         options: section.items.map((item) => ({
                           id: item.id,
                           label: nameOf(item),
-                          icon: (
-                            <Icon
-                              of={item.icon}
-                              whenActive={item.activeIcon}
-                              isActive={item.id === showing}
-                              size={16}
-                            />
-                          ),
+                          icon: <Icon of={item.activeIcon} size={16} />,
                           ...((counts[item.id]?.count ?? 0) === 0 && !busy.has(item.id)
                             ? {}
                             : {

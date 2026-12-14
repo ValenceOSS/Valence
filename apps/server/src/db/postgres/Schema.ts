@@ -20,6 +20,7 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
 import type { Said } from '@ValenceI18n/SaidSchema';
+import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
 import type { XtreamSettings } from '@ValenceServer/live/XtreamSettings';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
 import type { SongRules, TitleRules } from '@ValenceContracts/schemas/SmartRules';
@@ -340,6 +341,24 @@ const watchHistory = pgTable(
   (table) => [
     index('watch_history_recent_idx').on(table.profileId, table.lastWatchedAt),
     index('watch_history_item_idx').on(table.mediaItemId),
+  ],
+);
+
+const watchTally = pgTable(
+  'watch_tally',
+  {
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    mediaItemId: text('mediaItemId')
+      .notNull()
+      .references(() => mediaItem.id, { onDelete: 'cascade' }),
+    secondsWatched: real('secondsWatched').notNull().default(0),
+    timesFinished: integer('timesFinished').notNull().default(0),
+  },
+  (table) => [
+    primaryKey({ columns: [table.profileId, table.mediaItemId] }),
+    index('watch_tally_item_idx').on(table.mediaItemId),
   ],
 );
 
@@ -1492,6 +1511,7 @@ const musicArtist = pgTable(
     sortName: text('sortName').notNull(),
     musicbrainzId: text('musicbrainzId'),
     imagePath: text('imagePath'),
+    pictureUrl: text('pictureUrl'),
     lookedUpAt: timestamp('lookedUpAt'),
     bannerPath: text('bannerPath'),
     bannerLookedUpAt: timestamp('bannerLookedUpAt'),
@@ -1689,6 +1709,7 @@ const homePreference = pgTable('home_preference', {
     .references(() => viewerProfile.id, { onDelete: 'cascade' }),
   leftOutLibraryIds: jsonb('leftOutLibraryIds').$type<string[]>(),
   leftOutGenres: jsonb('leftOutGenres').$type<string[]>(),
+  leftOutSections: jsonb('leftOutSections').$type<string[]>(),
   updatedAt: timestamp('updatedAt').notNull().defaultNow(),
 });
 
@@ -2076,6 +2097,7 @@ const notification = pgTable(
     title: jsonb('title').$type<Said>().notNull(),
     body: jsonb('body').$type<Said>().notNull(),
     link: text('link'),
+    picture: jsonb('picture').$type<NotificationPicture>(),
     createdAt: timestamp('createdAt').notNull().defaultNow(),
     readAt: timestamp('readAt'),
   },
@@ -2732,6 +2754,7 @@ export {
   pluginSecret,
   accountActivity,
   watchHistory,
+  watchTally,
   series,
   authSchema,
   valenceSchema,

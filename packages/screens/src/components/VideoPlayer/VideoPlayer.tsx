@@ -416,6 +416,7 @@ const VideoPlayer = ({
   });
   const [isPlaying, setIsPlaying] = useState(false);
   const whoIsWatching = useQuery(profileQueries.watching());
+  const libraries = useQuery(libraryQueries.all());
   const [position, setPosition] = useState(0);
   const [isArriving, setIsArriving] = useState(false);
   const [arrivedAt, setArrivedAt] = useState<number | null>(null);
@@ -1166,7 +1167,7 @@ const VideoPlayer = ({
         keptSource === undefined &&
         request.isCast !== true &&
         !engineRefusedRef.current &&
-        readPlaybackPreferences().playsInTheBrowser
+        readPlaybackPreferences().directPlaysMore
           ? await cache.ensureQueryData(libraryQueries.detail(request.mediaId)).catch(() => null)
           : null;
       const engine = film === null ? null : await readEngineSupport();
@@ -2395,6 +2396,7 @@ const VideoPlayer = ({
 
   useDiscordPresence({
     media: { ...media, durationSeconds: duration },
+    libraryKind: libraries.data?.find((library) => library.id === media.libraryId)?.kind ?? null,
     isPlaying,
     positionSeconds: position,
     isAllowed: whoIsWatching.data?.showsWhatIamWatching ?? false,
@@ -3178,7 +3180,7 @@ const VideoPlayer = ({
    * @param seconds - Where this episode is.
    */
   const readyTheNext = (seconds: number) => {
-    if (!followsGapless || readPlaybackPreferences().playsInTheBrowser) {
+    if (!followsGapless || readPlaybackPreferences().directPlaysMore) {
       return;
     }
 

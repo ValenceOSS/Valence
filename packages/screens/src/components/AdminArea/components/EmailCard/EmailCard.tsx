@@ -256,7 +256,7 @@ const EmailCard = () => {
                 </SettingGroup>
 
                 <SettingGroup
-                  title={say('screens.adminArea.settingsPanel.signingIn')}
+                  title={say('common.signingIn')}
                   description={
                     setup.hasPassword
                       ? say('screens.adminArea.emailCard.aPasswordIsSavedLeaveIt')

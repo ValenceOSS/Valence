@@ -32,6 +32,7 @@ type ArtistVideo = {
 
 type ArtistLooks = {
   picture: Uint8Array | null;
+  pictureUrl: string | null;
   banner: Uint8Array | null;
   musicbrainzId: string | null;
   videos: ArtistVideo[];
@@ -61,7 +62,8 @@ const youtubeIdIn = (link: string): string | null => {
  * @param web - The way out to the web.
  * @param key - The TheAudioDB key to ask with.
  * @param name - The artist.
- * @returns Their photograph, banner and videos, where any were found.
+ * @returns Their photograph and the public address it was fetched from, banner and videos, where any
+ *   were found.
  */
 const findArtistLooks = async (web: MusicWeb, key: string, name: string): Promise<ArtistLooks> => {
   const base = `https://www.theaudiodb.com/api/v1/json/${encodeURIComponent(key)}`;
@@ -76,7 +78,7 @@ const findArtistLooks = async (web: MusicWeb, key: string, name: string): Promis
     : undefined;
 
   if (artist === undefined) {
-    return { picture: null, banner: null, musicbrainzId: null, videos: [] };
+    return { picture: null, pictureUrl: null, banner: null, musicbrainzId: null, videos: [] };
   }
 
   const picture =
@@ -106,7 +108,13 @@ const findArtistLooks = async (web: MusicWeb, key: string, name: string): Promis
       ? null
       : artist.strMusicBrainzID;
 
-  return { picture, banner, musicbrainzId, videos };
+  return {
+    picture,
+    pictureUrl: picture === null ? null : artist.strArtistThumb,
+    banner,
+    musicbrainzId,
+    videos,
+  };
 };
 
 export type { ArtistLooks, ArtistVideo };

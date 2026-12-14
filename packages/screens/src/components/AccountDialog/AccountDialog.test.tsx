@@ -1,4 +1,5 @@
-import { screen, waitFor } from '@testing-library/react';
+import { useState } from 'react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAShell } from '@ValenceScreens/testing/renderInAShell';
@@ -7,41 +8,37 @@ import { notify } from '@ValenceUI/notify';
 import { somePluginContributions } from '@ValenceClient/testing/somePluginContributions';
 import { installATestClient } from '@ValenceScreens/testing/installATestClient';
 import { chooseTheLayout } from '@ValenceClient/platform/chooseTheLayout';
-import { Button } from '@ValenceUI/Button';
+import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import { AccountDialog } from './AccountDialog';
 import type { AccountAreaProps } from '@ValenceScreens/components/AccountArea/AccountArea.types';
+import type { AccountHeadProps } from '@ValenceScreens/components/AccountDialog/components/AccountHead/AccountHead.types';
 import type * as Auth from '@ValenceClient/session/auth';
 import type * as Notify from '@ValenceUI/notify';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
 vi.mock('@ValenceClient/platform/chooseTheLayout', () => ({ chooseTheLayout: vi.fn() }));
 
-const serverHas = vi.hoisted(() => vi.fn<() => boolean | null>());
+const hasRoomForTwo = vi.hoisted(() => vi.fn<(query: string) => boolean>());
 
-vi.mock('@ValenceClient/about/useServerHas', () => ({ useServerHas: serverHas }));
+vi.mock('@ValenceUI/useMatchesMedia', () => ({ useMatchesMedia: hasRoomForTwo }));
 
 vi.mock('@ValenceScreens/components/AccountArea/AccountArea', () => ({
-  AccountArea: ({ onDraft }: Pick<AccountAreaProps, 'onDraft'>) => (
-    <>
-      <p>The panels</p>
-      <Button
-        onClick={() => {
-          onDraft({ showsDesktopNotices: true });
-        }}
-      >
-        Turn on desktop notifications
-      </Button>
-    </>
-  ),
+  AccountArea: ({ panel }: Pick<AccountAreaProps, 'panel'>) => <p>{`The ${panel} page`}</p>,
+}));
+
+vi.mock('@ValenceScreens/components/AccountDialog/components/AccountHead/AccountHead', () => ({
+  AccountHead: ({ marks }: Pick<AccountHeadProps, 'marks'>) => <div>{marks}</div>,
 }));
 
 const mayAdminister = vi.hoisted(() => vi.fn<() => boolean>());
 const isDemo = vi.hoisted(() => vi.fn<() => boolean>());
 
 vi.mock('@ValenceClient/session/useWhatIMayDo', () => ({
-  useWhatIMayDo: () => ({ may: () => false, mayAdminister: mayAdminister(), isDemo: isDemo() }),
+  useWhatIMayDo: () => ({
+    may: () => false,
+    mayAdminister: mayAdminister(),
+    isDemo: isDemo(),
+    isLoading: false,
+  }),
 }));
 
 vi.mock('@ValenceClient/session/auth', async (importOriginal) => ({
@@ -76,31 +73,35 @@ vi.mock('@ValenceClient/plugins/usePluginWithdrawn', () => ({
 
 const ended = vi.mocked(signOut);
 
-const PROFILE: ViewerProfile = {
-  id: '00000000-0000-4000-8000-000000000002',
-  name: 'Marques',
-  colour: '#3a8ee8',
-  avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
-  askStillWatchingAfter: 4,
-  showsWhatIamWatching: false,
-  discordPresence: DEFAULT_DISCORD_PRESENCE,
-  prefersBestCopy: false,
-  showsSeasonalRows: true,
-  skipsIntros: false,
-  language: null,
-  isOwner: true,
-  hasPin: false,
-  mayRequest: true,
-  createdAt: '2026-01-01T00:00:00.000Z',
-  updatedAt: '2026-01-01T00:00:00.000Z',
-};
+const PROFILE = aViewerProfile({ id: '00000000-0000-4000-8000-000000000002', name: 'Marques' });
 
 const fetchMock = vi.fn();
 
 /**
- * Draws the dialog open on a panel, or shut.
+ * Answers every request with the account's one profile, or with what plugins add where they are asked.
  *
- * @param panel - Which panel the address names.
+ * @param profile - The profile watching.
+ */
+const answerWith = (profile = PROFILE) => {
+  fetchMock.mockImplementation((url: string) =>
+    Promise.resolve({
+      ok: true,
+      json: () =>
+        Promise.resolve(
+          url.includes('/api/plugins/contributions')
+            ? somePluginContributions()
+            : url.includes('/api/notifications')
+              ? { notifications: [], unread: 3 }
+              : { profiles: [profile], chosenProfileId: profile.id },
+        ),
+    }),
+  );
+};
+
+/**
+ * Draws the dialog open on a page, or shut.
+ *
+ * @param panel - Which page the address names.
  * @returns What the dialog was told.
  */
 const draw = (panel: string | null = 'profile') => {
@@ -111,18 +112,32 @@ const draw = (panel: string | null = 'profile') => {
   return told;
 };
 
+/**
+ * The dialog with the address it moves between kept, as the shell keeps it.
+ */
+const Kept = ({ opensOn }: { opensOn: string }) => {
+  const [panel, setPanel] = useState<string | null>(opensOn);
+
+  return <AccountDialog panel={panel} onPanel={setPanel} onClose={() => undefined} />;
+};
+
+/**
+ * The list of pages down the side of the dialog.
+ *
+ * @returns The list.
+ */
+const theList = () => screen.getByRole('navigation', { name: 'What to change' });
+
 beforeEach(() => {
   fetchMock.mockReset();
-  fetchMock.mockResolvedValue({
-    ok: true,
-    json: () => Promise.resolve({ profiles: [PROFILE], chosenProfileId: PROFILE.id }),
-  });
+  answerWith();
   vi.stubGlobal('fetch', fetchMock);
   ended.mockReset();
-  serverHas.mockReset().mockReturnValue(true);
+  hasRoomForTwo.mockReset().mockReturnValue(true);
   mayAdminister.mockReset().mockReturnValue(false);
   isDemo.mockReset().mockReturnValue(false);
   vi.mocked(notify.failed).mockReset();
+  vi.mocked(notify.say).mockReset();
 });
 
 afterEach(() => {
@@ -131,25 +146,68 @@ afterEach(() => {
 });
 
 describe('AccountDialog', () => {
-  it('is shut when the address names no panel', () => {
+  it('is shut when the address names no page', () => {
     draw(null);
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('says whose account it is once, at the head', async () => {
+  it('lists every page of the account in its groups', async () => {
     draw();
 
-    const heading = await screen.findByRole('heading', { name: 'Marques' });
+    const list = await screen.findByRole('navigation', { name: 'What to change' });
 
-    expect(heading).toHaveClass('text-base');
-    expect(screen.getByText('operator@valence.test')).toBeInTheDocument();
+    for (const page of [
+      'Profile',
+      'Appearance',
+      'Playback',
+      'Home page',
+      'History',
+      'Hidden',
+      'Share links',
+    ]) {
+      expect(within(list).getByRole('button', { name: page })).toBeInTheDocument();
+    }
+
+    expect(within(list).getByText('Preferences')).toBeInTheDocument();
+    expect(within(list).getByText('Watching and sharing')).toBeInTheDocument();
   });
 
-  it('draws the panels beneath its head', async () => {
-    draw();
+  it('moves to a page when its row is chosen', async () => {
+    const actor = userEvent.setup();
+    const told = draw();
 
-    expect(await screen.findByText('The panels')).toBeInTheDocument();
+    await actor.click(await screen.findByRole('button', { name: 'Appearance' }));
+
+    expect(told.onPanel).toHaveBeenCalledWith('appearance');
+  });
+
+  it('heads the page beside the list with its name and marks its row', async () => {
+    draw('appearance');
+
+    expect(
+      await screen.findByRole('heading', { name: 'Appearance', level: 2 }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('The appearance page')).toBeInTheDocument();
+    expect(within(theList()).getByRole('button', { name: 'Appearance' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  it('shows the profile where the address names a page this account is not offered', async () => {
+    draw('discord');
+
+    expect(await screen.findByRole('heading', { name: 'Profile', level: 2 })).toBeInTheDocument();
+    expect(screen.getByText('The profile page')).toBeInTheDocument();
+  });
+
+  it('offers no button to save, since every setting is kept the moment it is changed', async () => {
+    draw('profile');
+
+    await screen.findByText('The profile page');
+
+    expect(screen.queryByRole('button', { name: 'Save' })).not.toBeInTheDocument();
   });
 
   it('signs out when asked', async () => {
@@ -158,7 +216,7 @@ describe('AccountDialog', () => {
     ended.mockResolvedValue(true);
     draw();
 
-    await actor.click(await screen.findByRole('button', { name: 'Sign out' }));
+    await actor.click(await screen.findByRole('button', { name: /Sign out/ }));
 
     await waitFor(() => {
       expect(ended).toHaveBeenCalledOnce();
@@ -172,7 +230,7 @@ describe('AccountDialog', () => {
     ended.mockResolvedValue(false);
     draw();
 
-    await actor.click(await screen.findByRole('button', { name: 'Sign out' }));
+    await actor.click(await screen.findByRole('button', { name: /Sign out/ }));
 
     await waitFor(() => {
       expect(notify.failed).toHaveBeenCalledOnce();
@@ -196,10 +254,11 @@ describe('AccountDialog', () => {
     expect(await screen.findByText('Admin')).toBeInTheDocument();
   });
 
-  it('does not mark a viewer as one, nor before the server has said', async () => {
+  it('does not mark a viewer as one', async () => {
     draw();
 
-    expect(await screen.findByRole('heading', { name: 'Marques' })).toBeInTheDocument();
+    await screen.findByText('The profile page');
+
     expect(screen.queryByText('Admin')).not.toBeInTheDocument();
   });
 
@@ -219,7 +278,8 @@ describe('AccountDialog', () => {
   it('says nothing of a demo to any other account', async () => {
     draw();
 
-    expect(await screen.findByRole('heading', { name: 'Marques' })).toBeInTheDocument();
+    await screen.findByText('The profile page');
+
     expect(screen.queryByText('Shared demo')).not.toBeInTheDocument();
   });
 
@@ -228,93 +288,73 @@ describe('AccountDialog', () => {
   });
 });
 
-describe('what can actually be saved', () => {
-  it('offers Save on the profile, which is the one panel holding a draft', async () => {
-    draw('profile');
+describe('what each client and server offers', () => {
+  it('lists Discord and this computer’s notifications only in the desktop app', async () => {
+    draw();
 
-    expect(await screen.findByRole('button', { name: 'Save' })).toBeInTheDocument();
+    await screen.findByText('The profile page');
+
+    expect(within(theList()).queryByRole('button', { name: 'Discord' })).not.toBeInTheDocument();
+    expect(
+      within(theList()).queryByRole('button', { name: 'Notifications' }),
+    ).not.toBeInTheDocument();
   });
 
-  it('lets turning on this computer’s notices be saved, though they are kept on the computer', async () => {
-    draw('profile');
-
-    const save = await screen.findByRole('button', { name: 'Save' });
-
-    await waitFor(() => {
-      expect(fetchMock).toHaveBeenCalledWith('/api/profiles', expect.anything());
-    });
-
-    expect(save).toBeDisabled();
-
-    await userEvent.click(screen.getByRole('button', { name: 'Turn on desktop notifications' }));
-
-    expect(save).toBeEnabled();
-  });
-
-  it('offers Save on Discord too, whose settings are part of the same draft', async () => {
+  it('lists them in the desktop app', async () => {
     installATestClient({ thisClientKind: () => 'desktop' });
 
-    draw('discord');
+    draw();
 
-    expect(await screen.findByRole('button', { name: 'Save' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Discord' })).toBeInTheDocument();
+    expect(
+      within(theList()).getByRole('button', { name: 'Desktop notifications' }),
+    ).toBeInTheDocument();
   });
 
-  it('offers the Discord panel only in the desktop app, which is all that can reach Discord', async () => {
-    draw('profile');
-
-    await screen.findByText('The panels');
-
-    expect(screen.queryByRole('tab', { name: 'Discord' })).not.toBeInTheDocument();
-  });
-
-  it('offers it in the desktop app', async () => {
+  it('lists downloads in the desktop app', async () => {
     installATestClient({ thisClientKind: () => 'desktop' });
 
-    draw('profile');
+    draw();
 
-    expect(await screen.findByRole('tab', { name: 'Discord' })).toBeInTheDocument();
+    expect(await within(theList()).findByRole('button', { name: 'Downloads' })).toBeInTheDocument();
   });
 
-  it('offers the home page settings where the server keeps them', async () => {
-    draw('profile');
+  it('lists downloads in a browser only while the navigation bar has them open', async () => {
+    draw('downloads');
 
-    expect(await screen.findByRole('tab', { name: 'Home' })).toBeInTheDocument();
+    expect(await within(theList()).findByRole('button', { name: 'Downloads' })).toBeInTheDocument();
   });
 
-  it('offers no home page settings where the server cannot keep them', async () => {
-    serverHas.mockReturnValue(false);
+  it('keeps downloads from a browser otherwise', async () => {
+    draw();
 
-    draw('profile');
+    await screen.findByText('The profile page');
 
-    await screen.findByText('The panels');
-
-    expect(screen.queryByRole('tab', { name: 'Home' })).not.toBeInTheDocument();
+    expect(within(theList()).queryByRole('button', { name: 'Downloads' })).not.toBeInTheDocument();
   });
 
-  it.each(['devices', 'links', 'history', 'home', 'hidden'])(
-    'offers none on %s, where everything acts the moment it is pressed',
-    async (panel) => {
-      draw(panel);
+  it('lists notifications straight after the profile, with how many are unread', async () => {
+    draw();
 
-      await screen.findByRole('heading', { name: 'Marques' });
+    expect(
+      await within(theList()).findByRole('button', { name: /^Notifications.*3/u }),
+    ).toBeInTheDocument();
+  });
 
-      expect(screen.queryByRole('button', { name: 'Save' })).not.toBeInTheDocument();
-    },
-  );
+  it('lists the pages plugins add under their own group', async () => {
+    draw();
+
+    expect(await screen.findByRole('button', { name: 'Anime tracking' })).toBeInTheDocument();
+    expect(within(theList()).getByText('Plugins')).toBeInTheDocument();
+  });
+
+  it('says under a plugin’s page heading which plugin it is from', async () => {
+    draw('plugin.anilist.tracking');
+
+    expect(await screen.findByText('From AniList')).toBeInTheDocument();
+  });
 
   it('goes back to the profile, and says why, when the plugin page open is turned off', async () => {
-    fetchMock.mockImplementation((url: string) =>
-      Promise.resolve({
-        ok: true,
-        json: () =>
-          Promise.resolve(
-            url.includes('/api/plugins/contributions')
-              ? somePluginContributions()
-              : { profiles: [PROFILE], chosenProfileId: PROFILE.id },
-          ),
-      }),
-    );
-
     const told = draw('plugin.anilist.tracking');
 
     await waitFor(() => {
@@ -327,7 +367,7 @@ describe('what can actually be saved', () => {
     expect(notify.say).toHaveBeenCalledWith('AniList was turned off by an administrator.');
   });
 
-  it('listens for no plugin while one of Valence’s own panels is open', () => {
+  it('listens for no plugin while one of Valence’s own pages is open', () => {
     draw('security');
 
     expect(withdrawn.pluginId).toBeNull();
@@ -351,54 +391,110 @@ describe('the way back to the TV layout', () => {
   it('is not offered in any other browser', async () => {
     draw();
 
-    await screen.findByRole('button', { name: 'Sign out' });
+    await screen.findByRole('button', { name: /Sign out/ });
 
     expect(screen.queryByRole('button', { name: 'Use the TV layout' })).not.toBeInTheDocument();
   });
 });
 
 describe('what only the owner may change', () => {
-  it('offers the owner the profiles, the sign-in and the devices', async () => {
-    draw('profile');
+  it('lists the profiles, the sign-in and the devices for the owner', async () => {
+    draw();
 
-    expect(await screen.findByRole('tab', { name: 'Profiles' })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Security' })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Devices' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Profiles' })).toBeInTheDocument();
+    expect(within(theList()).getByRole('button', { name: 'Security' })).toBeInTheDocument();
+    expect(within(theList()).getByRole('button', { name: 'Devices' })).toBeInTheDocument();
+    expect(within(theList()).getByText('Sign-in and devices')).toBeInTheDocument();
   });
 
-  it('keeps them from anybody else on the account, who still has their own profile', async () => {
-    fetchMock.mockResolvedValue({
-      ok: true,
-      json: () =>
-        Promise.resolve({
-          profiles: [{ ...PROFILE, isOwner: false }],
-          chosenProfileId: PROFILE.id,
-        }),
-    });
+  it('keeps them, and their group, from anybody else on the account', async () => {
+    answerWith({ ...PROFILE, isOwner: false });
 
-    draw('profile');
+    draw('security');
 
-    expect(await screen.findByRole('tab', { name: 'Profile' })).toBeInTheDocument();
-    expect(screen.queryByRole('tab', { name: 'Profiles' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('tab', { name: 'Security' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('tab', { name: 'Devices' })).not.toBeInTheDocument();
+    expect(await screen.findByText('The profile page')).toBeInTheDocument();
+
+    expect(within(theList()).getByRole('button', { name: 'Profile' })).toBeInTheDocument();
+    expect(within(theList()).queryByRole('button', { name: 'Profiles' })).not.toBeInTheDocument();
+    expect(within(theList()).queryByRole('button', { name: 'Security' })).not.toBeInTheDocument();
+    expect(within(theList()).queryByRole('button', { name: 'Devices' })).not.toBeInTheDocument();
+    expect(within(theList()).queryByText('Sign-in and devices')).not.toBeInTheDocument();
   });
 
-  it('shows nothing in their place, rather than the profile, until it knows who is watching', () => {
+  it('shows nothing in their place, rather than the profile, until it knows who is watching', async () => {
     fetchMock.mockReturnValue(new Promise(() => {}));
 
     draw('security');
 
-    expect(screen.queryByRole('button', { name: 'Save' })).not.toBeInTheDocument();
-    expect(screen.queryByLabelText('Name')).not.toBeInTheDocument();
+    await screen.findByRole('heading', { level: 2 });
+
+    expect(screen.queryByText('The profile page')).not.toBeInTheDocument();
+    expect(screen.queryByText('The security page')).not.toBeInTheDocument();
   });
 
-  it('keeps the profiles of a shared demo account from whoever is using it', async () => {
+  it('keeps the profiles and devices of a shared demo account from whoever is using it', async () => {
     isDemo.mockReturnValue(true);
 
-    draw('profile');
+    draw();
 
-    expect(await screen.findByRole('tab', { name: 'Security' })).toBeInTheDocument();
-    expect(screen.queryByRole('tab', { name: 'Profiles' })).not.toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Security' })).toBeInTheDocument();
+    expect(within(theList()).queryByRole('button', { name: 'Profiles' })).not.toBeInTheDocument();
+    expect(within(theList()).queryByRole('button', { name: 'Devices' })).not.toBeInTheDocument();
+  });
+});
+
+describe('in a window too narrow for the list and a page together', () => {
+  beforeEach(() => {
+    hasRoomForTwo.mockReturnValue(false);
+  });
+
+  it('shows the list first when opened on the profile', async () => {
+    renderInAShell(<Kept opensOn="profile" />);
+
+    expect(await screen.findByRole('button', { name: 'Appearance' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
+    expect(screen.queryByText('The profile page')).not.toBeInTheDocument();
+  });
+
+  it('shows a chosen page in place of the list, and goes back to the list from it', async () => {
+    const actor = userEvent.setup();
+
+    renderInAShell(<Kept opensOn="profile" />);
+
+    await actor.click(await screen.findByRole('button', { name: 'Appearance' }));
+
+    expect(
+      await screen.findByRole('heading', { name: 'Appearance', level: 2 }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('The appearance page')).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'What to change' })).not.toBeInTheDocument();
+
+    await actor.click(screen.getByRole('button', { name: 'Back' }));
+
+    expect(theList()).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
+  });
+
+  it('opens straight onto any other page the address names, with a way back to the list', async () => {
+    const actor = userEvent.setup();
+
+    renderInAShell(<Kept opensOn="history" />);
+
+    expect(await screen.findByRole('heading', { name: 'History', level: 2 })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'What to change' })).not.toBeInTheDocument();
+
+    await actor.click(screen.getByRole('button', { name: 'Back' }));
+
+    expect(within(theList()).getByRole('button', { name: 'History' })).toBeInTheDocument();
+  });
+
+  it('offers no way back where the list and the page sit side by side', async () => {
+    hasRoomForTwo.mockReturnValue(true);
+
+    draw('history');
+
+    await screen.findByRole('heading', { name: 'History', level: 2 });
+
+    expect(screen.queryByRole('button', { name: 'Back' })).not.toBeInTheDocument();
   });
 });

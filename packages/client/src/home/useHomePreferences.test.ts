@@ -5,7 +5,7 @@ import { renderHookInACache } from '@ValenceClient/testing/renderHookInACache';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { useHomePreferences } from './useHomePreferences';
 
-const CHOSEN = { leftOutLibraryIds: [], leftOutGenres: [] };
+const CHOSEN = { leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] };
 
 afterEach(() => {
   vi.unstubAllGlobals();

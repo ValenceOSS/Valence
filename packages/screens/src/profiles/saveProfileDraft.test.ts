@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ProfileDraft } from '@ValenceScreens/components/ProfileSettings/ProfileSettings.types';
+import type { ProfileDraft } from '@ValenceScreens/profiles/ProfileDraft';
 import { areDeviceNoticesOn } from '@ValenceClient/notifications/deviceNotices';
 import { chosenTheme } from '@ValenceClient/shell/theme';
 import { readPlaybackPreferences } from '@ValenceScreens/playback/playbackPreferences';
@@ -50,7 +50,7 @@ const DRAFT: ProfileDraft = {
   theme: 'system',
   motion: 'system',
   pluginTheme: null,
-  playsInTheBrowser: false,
+  directPlaysMore: true,
   connections: 3,
   streamingFormat: 'hls',
   showsDesktopNotices: false,
@@ -59,7 +59,7 @@ const DRAFT: ProfileDraft = {
     theme: 'system',
     motion: 'system',
     pluginTheme: null,
-    playsInTheBrowser: false,
+    directPlaysMore: true,
     connections: 3,
     streamingFormat: 'hls',
     showsDesktopNotices: false,
@@ -178,7 +178,7 @@ describe('saveProfileDraft', () => {
     const changed = {
       ...DRAFT,
       theme: 'dark',
-      playsInTheBrowser: true,
+      directPlaysMore: false,
       connections: 2,
     } satisfies typeof DRAFT;
 
@@ -186,13 +186,13 @@ describe('saveProfileDraft', () => {
     await saveProfileDraft(PROFILE, changed);
 
     expect(chosenTheme()).toBe('system');
-    expect(readPlaybackPreferences().playsInTheBrowser).toBe(false);
+    expect(readPlaybackPreferences().directPlaysMore).toBe(true);
 
     saveProfile.mockResolvedValue(true);
     await saveProfileDraft(PROFILE, changed);
 
     expect(chosenTheme()).toBe('dark');
-    expect(readPlaybackPreferences()).toMatchObject({ playsInTheBrowser: true, connections: 2 });
+    expect(readPlaybackPreferences()).toMatchObject({ directPlaysMore: false, connections: 2 });
   });
 
   it('turns this computer’s notices on once the rest is saved', async () => {

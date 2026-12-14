@@ -72,6 +72,22 @@ describe('noticesOfNewMedia', () => {
     ]);
   });
 
+  it('shows each with the programme’s poster, by way of one of its episodes', () => {
+    expect(
+      noticesOfNewMedia(
+        [
+          episode('a', 'show', 'A Show', '2026-10-14', 2, 5),
+          episode('b', 'other', 'Another Show', '2021-03-01'),
+          episode('c', 'other', 'Another Show', '2021-03-08', 1, 2),
+        ],
+        NOW,
+      ).map((notice) => notice.picture),
+    ).toEqual([
+      { kind: 'title', mediaId: 'a' },
+      { kind: 'title', mediaId: 'b' },
+    ]);
+  });
+
   it('takes an episode that does not say when it aired as an older one', () => {
     expect(told([episode('a', 'show', 'A Show', null)])).toEqual([
       {

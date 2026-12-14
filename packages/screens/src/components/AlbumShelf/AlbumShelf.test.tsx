@@ -17,7 +17,7 @@ const ALBUM = {
   id: '00000000-0000-4000-8000-00000000a1b1',
   libraryId: '00000000-0000-4000-8000-00000000f1f1',
   title: 'Even In Arcadia',
-  artist: { id: '00000000-0000-4000-8000-00000000a7a7', name: 'Sleep Token' },
+  artist: { id: '00000000-0000-4000-8000-00000000a7a7', name: 'Sleep Token', pictureUrl: null },
   year: 2025,
   genres: [],
   hasArtwork: false,

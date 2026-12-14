@@ -1,7 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import type { Said } from '@ValenceI18n/SaidSchema';
 import { sendWebPush } from './sendWebPush';
-import type { NotificationEvent } from '@ValenceContracts/schemas/Notification';
+import type {
+  NotificationEvent,
+  NotificationPicture,
+} from '@ValenceContracts/schemas/Notification';
 import type { NotificationRecipient, NotificationStore } from './NotificationStore';
 import type { VapidKeys, WebPushSender } from './sendWebPush';
 import type { PushDeliveries } from './createPushDeliveries';
@@ -16,6 +19,7 @@ type NotifyHouseholdOptions = {
   title: Said;
   body: Said;
   link: string | null;
+  picture?: NotificationPicture | null;
   vapid: VapidKeys | null;
   phones?: { relay: PushRelay; deliveries: PushDeliveries };
   send?: WebPushSender;
@@ -41,6 +45,7 @@ type NotifyHouseholdOptions = {
  * @param title What the notification is called.
  * @param body The sentence the digest wrote.
  * @param link Where pressing it goes, where there is somewhere honest.
+ * @param picture What it is shown with in the app: the title, album or book it is about.
  * @param vapid The push identity, or null where the server has none.
  * @param phones How to wake phones through the push relay, and where what each push says is kept for the phone to read; without it, phones are not woken.
  * @param send How to reach a push service, so a test need not.
@@ -57,6 +62,7 @@ const notifyHousehold = async ({
   title,
   body,
   link,
+  picture = null,
   vapid,
   phones,
   send,
@@ -83,7 +89,7 @@ const notifyHousehold = async ({
           ? [{ userId, profileId: null }]
           : profiles.map((profileId) => ({ userId, profileId }));
       }),
-      { event, title, body, link },
+      { event, title, body, link, picture },
     );
 
     if (wantInApp.length > 0) {

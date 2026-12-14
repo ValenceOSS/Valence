@@ -3,6 +3,7 @@ import { ArtCard } from '@ValenceUI/ArtCard';
 import { createRef } from 'react';
 import { BackdropScrim } from '@ValenceUI/BackdropScrim';
 import { BrandGlyph } from '@ValenceUI/BrandGlyph';
+import { DiscordLogoPreview } from '@ValenceUI/DiscordLogoPreview';
 import { DiscordStatusCard } from '@ValenceUI/DiscordStatusCard';
 import { OriginMark } from '@ValenceUI/OriginMark';
 import { CountMark } from '@ValenceUI/CountMark';
@@ -362,6 +363,12 @@ const MEDIA_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
           <PictureCanvas canvasRef={createRef<HTMLCanvasElement>()} isShown aspectRatio={16 / 9} />
         </div>
       ),
+    },
+  ],
+  DiscordLogoPreview: [
+    {
+      title: 'One choice of the logo Discord shows',
+      render: () => <DiscordLogoPreview logo="/valence-icon.png" />,
     },
   ],
   DiscordStatusCard: [

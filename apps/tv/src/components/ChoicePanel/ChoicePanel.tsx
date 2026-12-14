@@ -27,6 +27,7 @@ const DRAWN_PAST_THE_CHOSEN = 6;
  * @param onChoose - Told which was chosen.
  * @param onClose - Told when the close button is pressed; without it, there is no close button.
  * @param isMultiple - Whether any number may be ticked at once.
+ * @param startsOn - The choice the remote starts on, in place of the one chosen now or the top.
  */
 const ChoicePanel = ({
   title,
@@ -34,13 +35,18 @@ const ChoicePanel = ({
   onChoose,
   onClose,
   isMultiple = false,
+  startsOn,
 }: ChoicePanelProps) => {
-  const chosenAt = isMultiple
-    ? 0
-    : Math.max(
-        choices.findIndex((choice) => choice.isCurrent),
-        0,
-      );
+  const startsAt = choices.findIndex((choice) => choice.id === startsOn);
+  const chosenAt =
+    startsAt >= 0
+      ? startsAt
+      : isMultiple
+        ? 0
+        : Math.max(
+            choices.findIndex((choice) => choice.isCurrent),
+            0,
+          );
   const hasTicks = isMultiple || choices.some((choice) => choice.isCurrent);
 
   return (

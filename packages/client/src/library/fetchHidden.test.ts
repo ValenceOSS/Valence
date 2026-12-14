@@ -37,7 +37,15 @@ describe('reading what somebody has hidden', () => {
     );
 
     await expect(fetchHidden()).resolves.toEqual([
-      { kind: 'library', subjectId: ID, title: 'Shows', hiddenAt: '2026-09-16T00:00:00.000Z' },
+      {
+        kind: 'library',
+        subjectId: ID,
+        title: 'Shows',
+        hiddenAt: '2026-09-16T00:00:00.000Z',
+        artworkMediaId: null,
+        libraryKind: null,
+        libraryFlavour: null,
+      },
     ]);
   });
 

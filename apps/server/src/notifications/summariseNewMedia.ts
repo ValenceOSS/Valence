@@ -1,5 +1,6 @@
 import type { CountedKey } from '@ValenceI18n/CountedKey';
 import type { Said } from '@ValenceI18n/SaidSchema';
+import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
 import { saying } from '@ValenceI18n/saying';
 import { sayingAll } from '@ValenceI18n/sayingAll';
 import { sayingCount } from '@ValenceI18n/sayingCount';
@@ -20,6 +21,7 @@ type NewMediaSummary = {
   title: Said;
   body: Said;
   link: string | null;
+  picture: NotificationPicture | null;
 };
 
 const NAMED_AT_MOST = 3;
@@ -63,6 +65,20 @@ const gather = (
 
   return gathered;
 };
+
+/**
+ * What a notice about new things is shown with: the programme of an episode, the album of a song, or
+ * the film itself.
+ *
+ * @param item - The first thing the notice names, where there is one.
+ * @returns The picture, or nothing.
+ */
+const pictureOf = (item: AddedItem | undefined): NotificationPicture | null =>
+  item === undefined
+    ? null
+    : item.albumId === null
+      ? { kind: 'title', mediaId: item.id }
+      : { kind: 'album', albumId: item.albumId };
 
 /**
  * Says how many of something there were, or nothing where there were none.
@@ -147,6 +163,7 @@ const summariseNewMedia = (items: AddedItem[]): NewMediaSummary | null => {
           : onlyAlbum === undefined
             ? null
             : `/audio?listen=album:${onlyAlbum}`,
+    picture: pictureOf(episodes[0] ?? songs[0] ?? films[0]),
   };
 };
 

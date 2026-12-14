@@ -1,3 +1,4 @@
+import type { LibraryKind, MediaSummary } from '@ValenceContracts/schemas/Library';
 import { aDiscordActivity } from '@ValenceClient/discord/aDiscordActivity';
 import { mayShowOnDiscord } from '@ValenceScreens/playback/mayShowOnDiscord';
 import { discordLookOf } from '@ValenceScreens/playback/discordLookOf';
@@ -7,7 +8,6 @@ import { theTracksArtworkUrl } from '@ValenceScreens/music/theTracksArtworkUrl';
 import type { DiscordActivity } from '@ValenceClient/discord/aDiscordActivity';
 import type { BuildInfo } from '@ValenceClient/platform/Platform.types';
 import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { DiscordSamples } from './useDiscordSamples';
 import { say } from '@ValenceI18n/say';
 
@@ -48,6 +48,7 @@ const aThirdThrough = (durationSeconds: number | undefined): number =>
  * @param now - The time now in milliseconds.
  * @param build - Which Valence is showing it, whose version the status names and whose dev builds
  *   wear the dev logo, where it is known.
+ * @param kindOf - The kind of a library, where it is known, which decides whether anime is shown.
  * @returns The activity Discord would be sent, or nothing where the status would be cleared.
  */
 const theDiscordPreview = (
@@ -56,6 +57,7 @@ const theDiscordPreview = (
   settings: DiscordPresence,
   now: number,
   build: Pick<BuildInfo, 'version' | 'isADevBuild'> | null = null,
+  kindOf: (libraryId: string) => LibraryKind | null = () => null,
 ): DiscordActivity | null => {
   const idle = settings.showsBrowsing
     ? aDiscordActivity(
@@ -81,8 +83,8 @@ const theDiscordPreview = (
         durationSeconds: track?.durationSeconds ?? 210,
         positionSeconds: aThirdThrough(track?.durationSeconds),
         isPlaying: true,
-        artwork:
-          track === null ? null : theTracksArtworkUrl(track.album.id, track.album.hasArtwork),
+        artwork: theTracksArtworkUrl(track?.album.releaseGroupId ?? null),
+        artistPicture: track?.artists[0]?.pictureUrl ?? null,
         party: null,
         settings,
         now,
@@ -102,6 +104,7 @@ const theDiscordPreview = (
       {
         kind,
         isPlaying,
+        libraryKind: media.libraryId === undefined ? null : kindOf(media.libraryId),
         ...(media.libraryId === undefined ? {} : { libraryId: media.libraryId }),
       },
       settings,

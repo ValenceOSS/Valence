@@ -34,11 +34,11 @@ describe('saying when something was watched', () => {
     expect(describeWhen(ago(30 * 86_400_000), NOW)).toMatch(/Jul/);
   });
 
-  it('leaves the year off when it is this one', () => {
-    expect(describeWhen(ago(30 * 86_400_000), NOW)).not.toMatch(/2026/);
+  it('gives the year with the date, even this one', () => {
+    expect(describeWhen(ago(30 * 86_400_000), NOW)).toMatch(/2026/);
   });
 
-  it('gives the year once it is a different one', () => {
+  it('gives the year with a date in another', () => {
     expect(describeWhen(new Date('2024-03-12T09:00:00.000Z'), NOW)).toMatch(/2024/);
   });
 

@@ -1,23 +1,17 @@
-import { serverAddress } from '@ValenceClient/session/serverAddress';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-
 /**
- * The one address an album's cover can be fetched from outside this page, for handing to something
- * that has to fetch it for itself rather than being shown the one already on screen.
+ * The public address of an album's cover, for handing to something that fetches it for itself, such
+ * as Discord.
  *
- * `albumArtworkUrl` answers with a path this page's own origin resolves — right for an `<img>`, and
- * meaningless to anything else, since a desktop client's own origin is a scheme of its own that
- * nothing outside the window can reach. Discord fetches art itself, so this is the one place that
- * path is turned into the full address of the server actually holding it.
+ * Only an album matched to MusicBrainz has one, at the Cover Art Archive. The server's own copy is
+ * never handed out: its address would say where the server is and what it holds, and it answers
+ * nobody who is not signed in anyway.
  *
- * @param albumId - Which album.
- * @param hasArtwork - Whether the catalogue has a cover for it at all.
- * @returns The full address, or nothing where there is no cover or no server to fetch it from.
+ * @param releaseGroupId - The MusicBrainz release group the album was matched to, where it was.
+ * @returns The address, or nothing where the album was never matched.
  */
-const theTracksArtworkUrl = (albumId: string, hasArtwork: boolean): string | null => {
-  const server = serverAddress();
-
-  return hasArtwork && server !== null ? `${server}${albumArtworkUrl(albumId)}` : null;
-};
+const theTracksArtworkUrl = (releaseGroupId: string | null): string | null =>
+  releaseGroupId === null
+    ? null
+    : `https://coverartarchive.org/release-group/${encodeURIComponent(releaseGroupId)}/front-500`;
 
 export { theTracksArtworkUrl };

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { nameTheAddress } from '@ValenceClient/format/nameTheAddress';
 import {
   Archive as ArchiveIcon,
   ClipboardList as ClipboardListIcon,
@@ -84,14 +85,11 @@ const whoDid = (entry: AuditEntry): string => {
  * @returns What to show, or nothing where neither was kept.
  */
 const whereFrom = (entry: AuditEntry): { device: string | null; address: string | null } => {
-  if (entry.userAgent === null) {
-    return { device: null, address: entry.address };
-  }
+  const address = entry.address === null ? null : nameTheAddress(entry.address);
 
-  const address =
-    entry.address === '::1' || entry.address === '127.0.0.1' || entry.address === '::ffff:127.0.0.1'
-      ? say('screens.adminArea.auditPanel.addressSameMachine', { address: entry.address })
-      : entry.address;
+  if (entry.userAgent === null) {
+    return { device: null, address };
+  }
   const identity = identifyDevice({ userAgent: entry.userAgent });
 
   if (

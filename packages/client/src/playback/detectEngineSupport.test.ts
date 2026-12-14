@@ -156,14 +156,39 @@ describe('detectEngineSupport', () => {
     expect(support.audioCodecs).toEqual(['aac', 'opus']);
   });
 
-  it('claims nothing on a page that is not secure, since WebGPU is not there', async () => {
+  it('claims nothing on a page that is not secure', async () => {
     const support = await detectEngineSupport(aBrowser({ isSecureContext: false }));
 
     expect(support.videoCodecs).toEqual([]);
   });
 
-  it('claims nothing without a GPU to draw with', async () => {
-    const support = await detectEngineSupport(aBrowser({ hasGpu: () => Promise.resolve(false) }));
+  it('still repackages what the element decodes without a GPU to draw with', async () => {
+    const support = await detectEngineSupport(
+      aBrowser({
+        hasGpu: () => Promise.resolve(false),
+        canStream: (mimeType) => /mp4a|opus|avc1/.test(mimeType),
+        hasDecoders: () => Promise.resolve(true),
+      }),
+    );
+
+    expect(support.videoCodecs).toEqual([]);
+    expect(support.tenBitVideoCodecs).toEqual([]);
+    expect(support.toneMappedCodecs).toEqual([]);
+    expect(support.remuxVideoCodecs).toEqual(['h264']);
+    expect(support.audioCodecs).toContain('aac');
+  });
+
+  it('still repackages what the element decodes without WebCodecs to decode with', async () => {
+    const support = await detectEngineSupport(
+      aBrowser({ canDecodeVideo: null, canStream: (mimeType) => /mp4a|opus|avc1/.test(mimeType) }),
+    );
+
+    expect(support.videoCodecs).toEqual([]);
+    expect(support.remuxVideoCodecs).toEqual(['h264']);
+  });
+
+  it('claims nothing without Media Source Extensions to hand anything to', async () => {
+    const support = await detectEngineSupport(aBrowser({ canStream: null }));
 
     expect(support.videoCodecs).toEqual([]);
     expect(support.remuxVideoCodecs).toEqual([]);

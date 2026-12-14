@@ -122,8 +122,11 @@ const toneMappingCheckOf = async (
  * E-AC-3 and DTS too wherever the page may compile WebAssembly — a policy from a proxy in front of
  * the server can forbid it — which is how Dolby and DTS play in a browser that has neither of its own, and TrueHD
  * where Valence's own WebAssembly decoders were built and the element takes FLAC to hand it on in;
- * those decoders also bring MPEG-2 pictures, drawn by the browser's own player. Nothing is claimed without a GPU,
- * a secure page and somewhere to put the sound, since the player needs all three.
+ * those decoders also bring MPEG-2 pictures, drawn by the browser's own player. Nothing is claimed
+ * without a secure page, Media Source Extensions and somewhere to put the sound. Pictures decoded
+ * here, MPEG-2 and the tone-mapping checks also need WebCodecs and a GPU to draw with; a browser
+ * without them still repackages what its element decodes, so one missing piece costs only the
+ * pictures that need it.
  *
  * HEVC is not repackaged for a browser that starts it only from an IDR keyframe: Firefox throws away
  * every segment after a seek that opens on a CRA, without an error to fall back on, so such a film
@@ -137,23 +140,23 @@ const toneMappingCheckOf = async (
 const detectEngineSupport = async (browser: EnginesBrowser): Promise<EngineSupport> => {
   const { canDecodeVideo, canDecodeAudio, canEncodeAudio, canStream } = browser;
 
-  if (
-    !browser.isSecureContext ||
-    canDecodeVideo === null ||
-    canStream === null ||
-    !(await answerOf(browser.hasGpu))
-  ) {
+  if (!browser.isSecureContext || canStream === null) {
     return NOTHING;
   }
 
+  const drawsWith =
+    canDecodeVideo !== null && (await answerOf(browser.hasGpu)) ? canDecodeVideo : null;
+
   const decodes = async (probes: readonly { codec: string; config: string }[]) =>
-    (
-      await Promise.all(
-        probes.map(async ({ codec, config }) =>
-          (await answerOf(() => canDecodeVideo({ codec: config, ...UHD }))) ? [codec] : [],
-        ),
-      )
-    ).flat();
+    drawsWith === null
+      ? []
+      : (
+          await Promise.all(
+            probes.map(async ({ codec, config }) =>
+              (await answerOf(() => drawsWith({ codec: config, ...UHD }))) ? [codec] : [],
+            ),
+          )
+        ).flat();
 
   const carried = CARRIED_AUDIO.filter(({ mimeType }) => canStream(mimeType)).map(
     ({ codec }) => codec,
@@ -198,7 +201,7 @@ const detectEngineSupport = async (browser: EnginesBrowser): Promise<EngineSuppo
   ];
   const videoCodecs = [
     ...(await decodes(VIDEO_PROBES)),
-    ...(hasDecoders ? PICTURES_DECODED_BY_VALENCE : []),
+    ...(hasDecoders && drawsWith !== null ? PICTURES_DECODED_BY_VALENCE : []),
   ];
 
   const remuxes = ({ codec, mimeType }: { codec: string; mimeType: string }) =>
@@ -207,7 +210,7 @@ const detectEngineSupport = async (browser: EnginesBrowser): Promise<EngineSuppo
   const tenBitVideoCodecs = await decodes(TEN_BIT_VIDEO_PROBES);
   const { checkToneMapping } = browser;
   const toneMappingChecks: Partial<Record<string, ToneMappingCheck>> =
-    checkToneMapping === null
+    checkToneMapping === null || drawsWith === null
       ? {}
       : Object.fromEntries(
           await Promise.all(

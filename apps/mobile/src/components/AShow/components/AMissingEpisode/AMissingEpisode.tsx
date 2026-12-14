@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ABadge } from '@ValenceMobile/components/ABadge/ABadge';
 import { ATonedPicture } from '@ValenceMobile/components/ATonedPicture/ATonedPicture';
+import { GREY_TONE } from '@ValenceMobile/pictures/GREY_TONE';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { EPISODE_STILL } from '@ValenceMobile/components/AShow/components/EPISODE_STILL';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
@@ -10,9 +11,6 @@ import { describeMissingEpisode } from '@ValenceClient/library/describeMissingEp
 import { nameEpisodeOnTheWay } from '@ValenceClient/requests/nameEpisodeOnTheWay';
 import { say } from '@ValenceI18n/say';
 import { numberedEpisodeTitle } from '@ValenceCore/functions/numberedEpisodeTitle';
-import type { PictureTone } from '@ValenceCore/pictures/PictureTone';
-
-const GREY: PictureTone = { saturate: 0, hueRotate: 0, contrast: 1, brightness: 1, layer: null };
 
 const styles = StyleSheet.create({
   facts: { flex: 1, gap: 4 },
@@ -53,7 +51,7 @@ const AMissingEpisode = ({ at, title, stillUrl, airs, onTheWay = null }: AMissin
             <ATonedPicture
               style={styles.whole}
               uri={stillUrl}
-              tone={GREY}
+              tone={GREY_TONE}
               onMissing={() => {
                 setIsMissing(true);
               }}

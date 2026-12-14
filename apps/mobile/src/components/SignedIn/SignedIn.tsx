@@ -77,7 +77,7 @@ import { TheFloatingPlayer } from '@ValenceMobile/components/TheFloatingPlayer/T
 import { useLinksIntoTheApp } from '@ValenceMobile/hooks/useLinksIntoTheApp';
 import { useNotificationTaps } from '@ValenceMobile/push/useNotificationTaps';
 import { readPartyInvitation } from '@ValenceClient/party/readPartyInvitation';
-import { whereANotificationLeads } from '@ValenceMobile/components/TheNotifications/whereANotificationLeads';
+import { whereANotificationLeads } from '@ValenceClient/notifications/whereANotificationLeads';
 import { APageInTheStack } from '@ValenceMobile/components/SignedIn/components/APageInTheStack/APageInTheStack';
 import { MUSIC_PAGES } from '@ValenceMobile/components/SignedIn/MUSIC_PAGES';
 import type { TheWaysOut } from '@ValenceMobile/components/SignedIn/components/APageInTheStack/APageInTheStack.types';

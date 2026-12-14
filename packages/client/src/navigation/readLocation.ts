@@ -37,7 +37,6 @@ type Place = {
   filters: string | null;
   library: string | null;
   account: string | null;
-  downloads: boolean;
   listen: string | null;
   asking: string | null;
   requestsView: string | null;
@@ -60,7 +59,6 @@ const HOME: Place = {
   filters: null,
   library: null,
   account: null,
-  downloads: false,
   listen: null,
   asking: null,
   requestsView: null,
@@ -105,8 +103,13 @@ const placeIn = (pathname: string, query: Record<string, string>): Place => {
     genre: said.genre ?? null,
     filters: said.filters ?? null,
     library: said.library ?? null,
-    account: said.account ?? (first === 'account' ? ACCOUNT_OPENS_ON : null),
-    downloads: said.downloads === 'open' || first === 'downloads',
+    account:
+      said.account ??
+      (first === 'account'
+        ? ACCOUNT_OPENS_ON
+        : said.downloads === 'open' || first === 'downloads'
+          ? 'downloads'
+          : null),
     listen: first === 'music' || first === PATH_OF_MUSIC ? (said.listen ?? null) : null,
     asking: said.ask ?? null,
     requestsView: first === 'requests' ? (said.view ?? null) : null,
@@ -194,10 +197,6 @@ const writeLocation = (place: Place): string => {
 
   if (place.account !== null) {
     query.set('account', place.account);
-  }
-
-  if (place.downloads) {
-    query.set('downloads', 'open');
   }
 
   if (place.listen !== null && place.section === 'music') {

@@ -45,6 +45,7 @@ const createMemoryShareService = (
     mediaId: held.mediaId,
     seriesId: held.seriesId,
     bookId: held.bookId,
+    artworkMediaId: held.mediaId,
     title: held.title,
     createdAt: held.createdAt.toISOString(),
     expiresAt: held.expiresAt === null ? null : held.expiresAt.toISOString(),

@@ -3,6 +3,7 @@ import { upsert } from '@ValenceDatabase/upsert';
 import { randomUUID } from 'node:crypto';
 import { and, count, desc, eq, isNull } from 'drizzle-orm';
 import { book, mediaItem, series, share, shareVisit, user, viewerProfile } from '#dialect/Schema';
+import { coverEpisodesOf } from '@ValenceServer/library/coverEpisodesOf';
 import { isShareLive } from '@ValenceContracts/schemas/Share';
 import { hashShareToken, makeShareToken } from './shareToken';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
@@ -188,6 +189,27 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
     return row === undefined ? null : (row.seriesTitle ?? row.title);
   };
 
+  /**
+   * Gives each shared programme the episode its poster is served through, read in one go.
+   *
+   * @param shares - The links, as described.
+   * @returns The same links, each programme with its poster's episode.
+   */
+  const withCovers = async <One extends Share>(shares: One[]): Promise<One[]> => {
+    const covers = await coverEpisodesOf(
+      db,
+      shares.flatMap((one) =>
+        one.kind === 'series' && one.seriesId !== null ? [one.seriesId] : [],
+      ),
+    );
+
+    return shares.map((one) =>
+      one.kind === 'series' && one.seriesId !== null
+        ? { ...one, artworkMediaId: covers.get(one.seriesId) ?? null }
+        : one,
+    );
+  };
+
   const describe = (row: ShareRow, now: Date): Share | null => {
     const kind = readKind(row.kind);
     const subjectId = row.mediaItemId ?? row.seriesId ?? row.bookId;
@@ -209,6 +231,7 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
       mediaId: row.mediaItemId,
       seriesId: row.seriesId,
       bookId: row.bookId,
+      artworkMediaId: kind === 'item' && row.itemTitle !== null ? row.mediaItemId : null,
       title: title ?? GONE,
       episode:
         kind === 'item' && row.itemSeriesTitle !== null
@@ -284,6 +307,12 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
         mediaId: asked.kind === 'item' ? subjectId : null,
         seriesId: asked.kind === 'series' ? subjectId : null,
         bookId: asked.kind === 'book' ? subjectId : null,
+        artworkMediaId:
+          asked.kind === 'item'
+            ? subjectId
+            : asked.kind === 'series'
+              ? ((await coverEpisodesOf(db, [subjectId])).get(subjectId) ?? null)
+              : null,
         title,
         episode: asked.kind === 'item' ? await episodeOf(subjectId) : null,
         createdAt: createdAt.toISOString(),
@@ -313,7 +342,7 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
 
       const now = new Date();
 
-      return rows.map((row) => describe(row, now)).filter((one) => one !== null);
+      return withCovers(rows.map((row) => describe(row, now)).filter((one) => one !== null));
     },
 
     listEverybody: async () => {
@@ -335,20 +364,22 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
 
       const now = new Date();
 
-      return rows
-        .map((row) => {
-          const one = describe(row, now);
+      return withCovers(
+        rows
+          .map((row) => {
+            const one = describe(row, now);
 
-          return one === null
-            ? null
-            : ({
-                ...one,
-                createdBy: row.createdBy,
-                createdByName: row.createdByName,
-                createdByProfileName: row.createdByProfileName,
-              } satisfies AdminShare);
-        })
-        .filter((one) => one !== null);
+            return one === null
+              ? null
+              : ({
+                  ...one,
+                  createdBy: row.createdBy,
+                  createdByName: row.createdByName,
+                  createdByProfileName: row.createdByProfileName,
+                } satisfies AdminShare);
+          })
+          .filter((one) => one !== null),
+      );
     },
 
     revoke: async (createdBy, shareId, onlyProfileId) => {

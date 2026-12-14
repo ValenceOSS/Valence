@@ -12,7 +12,9 @@ const createMemoryHomePreferences = (
   saved: Map<string, HomePreferences> = new Map(),
 ): HomePreferenceStore => {
   const read: HomePreferenceStore['read'] = (profileId) =>
-    Promise.resolve(saved.get(profileId) ?? { leftOutLibraryIds: [], leftOutGenres: [] });
+    Promise.resolve(
+      saved.get(profileId) ?? { leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] },
+    );
 
   return {
     read,
@@ -29,6 +31,10 @@ const createMemoryHomePreferences = (
           change.leftOutGenres === undefined
             ? was.leftOutGenres
             : [...new Set(change.leftOutGenres)],
+        leftOutSections:
+          change.leftOutSections === undefined
+            ? was.leftOutSections
+            : [...new Set(change.leftOutSections)],
       });
 
       return read(profileId);
