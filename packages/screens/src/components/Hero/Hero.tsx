@@ -11,7 +11,6 @@ import {
   useAnimationFrame,
   useMotionValue,
   useReducedMotionConfig,
-  useScroll,
   useTransform,
 } from 'motion/react';
 import { Button } from '@ValenceUI/Button';
@@ -32,6 +31,7 @@ import { PlayWithRestart } from '@ValenceScreens/components/PlayWithRestart/Play
 import { glassOnArtwork } from '@ValenceScreens/components/PlayWithRestart/glassOnArtwork';
 import { PLAY_FACE } from '@ValenceUI/tokens/PLAY_FACE';
 import { WatchedBar } from '@ValenceUI/WatchedBar';
+import { usePageScroll } from '@ValenceUI/usePageScroll';
 
 const ROTATE_AFTER_MILLISECONDS = 28_000;
 
@@ -129,7 +129,7 @@ const Hero = ({
 
   const cardRef = useRef<HTMLElement>(null);
   const depthRef = useRef(UNMEASURED_DEPTH);
-  const { scrollY } = useScroll();
+  const { scrollY } = usePageScroll();
 
   const covered = useTransform(scrollY, (travelled) =>
     Math.min(Math.max(travelled / depthRef.current, 0), 1),

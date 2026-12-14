@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useInView } from 'motion/react';
 import type { RefObject } from 'react';
+import { thePageScroller } from '@ValenceUI/thePageScroller';
 
 type Reach = {
   amount?: number;
@@ -39,10 +40,11 @@ const useReached = (ref: RefObject<Element | null>, { amount, margin }: Reach = 
     };
 
     putBackIfBelow();
-    window.addEventListener('scroll', putBackIfBelow, { passive: true });
+    const page = thePageScroller() ?? window;
+    page.addEventListener('scroll', putBackIfBelow, { passive: true });
 
     return () => {
-      window.removeEventListener('scroll', putBackIfBelow);
+      page.removeEventListener('scroll', putBackIfBelow);
     };
   }, [isInView, ref]);
 

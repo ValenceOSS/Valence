@@ -8,6 +8,7 @@ import { useHasScrolledPast } from '@ValenceUI/useHasScrolledPast';
 import { usePortalContainer } from '@ValenceUI/usePortalContainer';
 import type { BackToTopProps } from './BackToTop.types';
 import { say } from '@ValenceI18n/say';
+import { thePageScroller } from '@ValenceUI/thePageScroller';
 
 /**
  * The way back to the top of a page long enough to have lost it, which a page that goes on for as
@@ -57,7 +58,7 @@ const BackToTop = ({ label = say('ui.backToTop.backToTop'), className }: BackToT
             label={label}
             hasTooltip={false}
             onClick={() => {
-              window.scrollTo({
+              (thePageScroller() ?? window).scrollTo({
                 top: 0,
                 behavior: prefersReducedMotion === true ? 'auto' : 'smooth',
               });
