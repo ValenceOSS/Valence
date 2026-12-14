@@ -205,7 +205,10 @@ const SiteFooter = ({ here, InSiteLink, logoSrc }: SiteFooterProps) => {
               size="sm"
               className="font-mono text-xs"
               onClick={() => {
-                (thePageScroller() ?? window).scrollTo({ top: 0, behavior: isStill ? 'auto' : 'smooth' });
+                (thePageScroller() ?? window).scrollTo({
+                  top: 0,
+                  behavior: isStill ? 'auto' : 'smooth',
+                });
               }}
             >
               {say('ui.backToTop.backToTop')}

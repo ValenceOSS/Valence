@@ -1,11 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { FocusEvent } from 'react';
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useReducedMotionConfig,
-} from 'motion/react';
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotionConfig } from 'motion/react';
 import {
   ChevronDown as ChevronDownIcon,
   Home as HomeIcon,
