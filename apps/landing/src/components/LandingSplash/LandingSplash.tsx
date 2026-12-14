@@ -36,8 +36,9 @@ const notePlayed = () => {
 /**
  * The first thing getvalence.app shows a visitor, once a tab: the mark stacking itself layer by
  * layer with the name wiping in beside it as the top layer lands, then the whole thing fading off
- * the page beneath. It never takes a click from the page under it, and whoever asked for stillness
- * never sees it at all.
+ * the page beneath, which marks the page as opened for whatever waits on it. It never takes a click
+ * from the page under it, and whoever asked for stillness never sees it at all, the page opening at
+ * once.
  */
 const LandingSplash = () => {
   const isStill = useReducedMotionConfig() === true;
@@ -45,6 +46,7 @@ const LandingSplash = () => {
 
   useEffect(() => {
     if (!isShown) {
+      document.documentElement.dataset.opened = '';
       return undefined;
     }
 
@@ -59,7 +61,11 @@ const LandingSplash = () => {
   }, [isShown]);
 
   return (
-    <AnimatePresence>
+    <AnimatePresence
+      onExitComplete={() => {
+        document.documentElement.dataset.opened = '';
+      }}
+    >
       {isShown ? (
         <motion.div
           key="splash"

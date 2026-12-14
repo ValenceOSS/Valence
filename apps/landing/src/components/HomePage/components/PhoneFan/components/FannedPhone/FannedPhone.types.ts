@@ -12,6 +12,7 @@ type FannedPhoneProps = {
     lightSrc?: string;
   };
   opened: MotionValue<number>;
+  isSmall?: boolean;
 };
 
 export type { FannedPhoneProps };

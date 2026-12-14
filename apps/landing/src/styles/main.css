@@ -189,6 +189,23 @@ h3 {
   }
 }
 
+:root {
+  --home-back: var(--color-surface);
+  --home-card: var(--frame-back);
+}
+
+:root[data-theme='dark'] {
+  --home-back: color-mix(in oklab, var(--frame-back) 97.5%, white);
+  --home-card: var(--frame-back);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --home-back: color-mix(in oklab, var(--frame-back) 97.5%, white);
+    --home-card: var(--frame-back);
+  }
+}
+
 :root[data-framed] {
   --page-frame: 0.5rem;
 }

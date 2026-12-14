@@ -5,7 +5,6 @@ import {
   motion,
   useMotionValueEvent,
   useReducedMotionConfig,
-  useScroll,
 } from 'motion/react';
 import {
   ChevronDown as ChevronDownIcon,
@@ -33,6 +32,7 @@ import { NavPanel } from './components/NavPanel/NavPanel';
 import { ThemeToggle } from './components/ThemeToggle/ThemeToggle';
 import { useSiteTheme } from './components/ThemeToggle/useSiteTheme';
 import type { NavGroup, NavTarget, SiteNavProps } from './SiteNav.types';
+import { usePageScroll } from '@ValenceUI/usePageScroll';
 
 const HOME = { site: 'landing', path: '/' } as const satisfies NavTarget;
 
@@ -109,7 +109,7 @@ const SiteNav = ({
   isOverHero = false,
 }: SiteNavProps) => {
   const isStill = useReducedMotionConfig() === true;
-  const { scrollY } = useScroll();
+  const { scrollY } = usePageScroll();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isReleaseOpen, setIsReleaseOpen] = useState(true);
   const [isPanelShut, setIsPanelShut] = useState(true);
@@ -341,7 +341,7 @@ const SiteNav = ({
       <div aria-hidden className="h-[var(--site-nav,6.5rem)] shrink-0" />
       <header
         ref={headerMeasureRef}
-        className="fixed end-[var(--page-frame,0px)] start-[var(--page-frame,0px)] top-[var(--page-frame,0px)] z-40 flex flex-col motion-safe:transition-[top,inset-inline-start,inset-inline-end] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]"
+        className="fixed end-[var(--page-frame,0px)] start-[var(--page-frame,0px)] top-[var(--page-frame,0px)] z-40 flex flex-col motion-safe:transition-[top,inset-inline-start,inset-inline-end] motion-safe:duration-[500ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]"
       >
         <AnimatePresence>
           {isExpanded ? (

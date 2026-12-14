@@ -443,7 +443,13 @@
       ],
       "@ValenceUI/SectionCard": ["./packages/ui/src/components/SectionCard/SectionCard.tsx"],
       "@ValenceUI/SiteFooter": ["./packages/ui/src/components/SiteFooter/SiteFooter.tsx"],
-      "@ValenceUI/SiteFooter.types": [
+      "@ValenceUI/SiteFooter/DitheredWord": [
+      "./packages/ui/src/components/SiteFooter/components/DitheredWord/DitheredWord.tsx"
+    ],
+    "@ValenceUI/SiteFooter/FOOTER_GROUPS": [
+      "./packages/ui/src/components/SiteFooter/FOOTER_GROUPS.ts"
+    ],
+    "@ValenceUI/SiteFooter.types": [
         "./packages/ui/src/components/SiteFooter/SiteFooter.types.ts"
       ],
       "@ValenceUI/SiteNav": ["./packages/ui/src/components/SiteNav/SiteNav.tsx"],
@@ -485,6 +491,8 @@
       "@ValenceUI/DrawnWhenNear": ["./packages/ui/src/components/DrawnWhenNear/DrawnWhenNear.tsx"],
       "@ValenceUI/columnsIn": ["./packages/ui/src/components/VirtualGrid/columnsIn.ts"],
       "@ValenceUI/isMouseWheel": ["./packages/ui/src/functions/isMouseWheel.ts"],
+      "@ValenceUI/thePageScroller": ["./packages/ui/src/functions/thePageScroller.ts"],
+      "@ValenceUI/usePageScroll": ["./packages/ui/src/functions/usePageScroll.ts"],
       "@ValenceUI/cn": ["./packages/ui/src/functions/cn.ts"],
       "@ValenceUI/useHasScrolledPast": ["./packages/ui/src/functions/useHasScrolledPast.ts"],
       "@ValenceUI/useMatchesMedia": ["./packages/ui/src/functions/useMatchesMedia.ts"],

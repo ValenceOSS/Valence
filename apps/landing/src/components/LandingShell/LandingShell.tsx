@@ -14,8 +14,8 @@ import { pageVariants } from './pageVariants';
 
 /**
  * What every page on getvalence.app sits inside: the nav, with the line about the newest release
- * across its top, the footer, a frame drawn round the window once it has loaded, and one page
- * blurring away as the next rises into focus.
+ * across its top, and the footer, both left off the home page, which stands alone; a frame drawn
+ * round the window once it has loaded; and one page blurring away as the next rises into focus.
  *
  * The page shown is looked up here and rendered directly rather than through `Outlet`. `Outlet`
  * stays subscribed to the router's current match even while `AnimatePresence` is still playing its
@@ -36,11 +36,12 @@ const LandingShell = () => {
     keepCanonical(pathname);
   }, [pathname]);
   const isUiLibrary = pathname.startsWith('/ui/');
+  const isHome = pathname === '/';
   const Page = pageFor(pathname);
 
   return (
-    <div className="relative z-0 flex min-h-dvh flex-col bg-[var(--frame-back)] px-[var(--page-frame,0px)] pb-[var(--page-frame,0px)] text-text motion-safe:transition-[padding] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]">
-      <LandingNav />
+    <div className="relative z-0 flex min-h-dvh flex-col bg-[var(--frame-back)] px-[var(--page-frame,0px)] pb-[var(--page-frame,0px)] text-text motion-safe:transition-[padding] motion-safe:duration-[500ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]">
+      {isHome ? null : <LandingNav />}
 
       <AnimatePresence mode="wait">
         <Suspense key={isUiLibrary ? '/ui' : pathname} fallback={<div className="min-h-dvh" />}>
@@ -59,7 +60,7 @@ const LandingShell = () => {
         </Suspense>
       </AnimatePresence>
 
-      <SiteFooter here="landing" InSiteLink={LandingLink} />
+      {isHome ? null : <SiteFooter here="landing" InSiteLink={LandingLink} />}
 
       <PageFrame />
 

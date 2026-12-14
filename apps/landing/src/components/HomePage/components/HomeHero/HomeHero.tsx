@@ -15,8 +15,9 @@ import { useSiteTheme } from '@ValenceUI/SiteNav/useSiteTheme';
 import { Doodle } from '@ValenceUI/Doodle';
 import { Icon } from '@ValenceUI/Icon';
 import { SplitButton } from '@ValenceUI/SplitButton';
-import { DEMO_URL } from '@ValenceLanding/content/DEMO_URL';
-import { DOCS_URL } from '@ValenceLanding/content/DOCS_URL';
+import { HOME_HEADLINE } from '@ValenceLanding/components/HomePage/HOME_HEADLINE';
+import { HOME_KINDS } from '@ValenceLanding/components/HomePage/HOME_KINDS';
+import { HOME_STARTS } from '@ValenceLanding/components/HomePage/HOME_STARTS';
 import { detectPlatform } from '@ValenceLanding/content/downloads/detectPlatform';
 import { useIsArm } from '@ValenceLanding/content/downloads/useIsArm';
 import { latestRelease } from '@ValenceLanding/content/downloads/latestRelease';
@@ -31,10 +32,6 @@ import { CyclingWord } from './components/CyclingWord/CyclingWord';
 import { HERO_STEPS } from './HERO_STEPS';
 import { useStepCycle } from '@ValenceLanding/components/HomePage/useStepCycle';
 
-const HEADLINE = 'Your films, shows, music and books, on your own server.';
-
-const KINDS = ['films', 'shows', 'music', 'books'] as const;
-
 const KIND_STAYS_MS = 2200;
 
 const STEP_STAYS_MS = 6000;
@@ -42,32 +39,6 @@ const STEP_STAYS_MS = 6000;
 const NOTE_LEAD = 0.9;
 
 const LATEST = latestRelease(rawReleases);
-
-const STARTS = [
-  {
-    id: 'install',
-    label: 'Get started',
-    go: (isStill: boolean) => {
-      document
-        .getElementById('download')
-        ?.scrollIntoView({ behavior: isStill ? 'auto' : 'smooth' });
-    },
-  },
-  {
-    id: 'docs',
-    label: 'Read the docs',
-    go: () => {
-      window.location.assign(`${DOCS_URL}/start/quick-start`);
-    },
-  },
-  {
-    id: 'demo',
-    label: 'Try the demo',
-    go: () => {
-      window.location.assign(DEMO_URL);
-    },
-  },
-] as const;
 
 /**
  * The top of the home page, on grainy blue light that runs up behind the bar: a short greeting,
@@ -84,11 +55,11 @@ const HomeHero = () => {
   const lit = useSiteTheme() === 'dark' ? cn('box-decoration-clone', LIT_TEXT) : undefined;
   const rise = revealVariants(prefersReducedMotion);
   const settle = revealTransition(prefersReducedMotion, 'heavy');
-  const [startId, setStartId] = useState<string>(STARTS[0].id);
+  const [startId, setStartId] = useState<string>(HOME_STARTS[0].id);
   const [platform] = useState(() => detectPlatform(navigator));
   const isArm = useIsArm();
   const navigate = useNavigate();
-  const start = STARTS.find((one) => one.id === startId) ?? STARTS[0];
+  const start = HOME_STARTS.find((one) => one.id === startId) ?? HOME_STARTS[0];
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const { active, progress, select } = useStepCycle(
@@ -143,10 +114,10 @@ const HomeHero = () => {
                 transition={settle}
                 className="text-balance font-sans text-[clamp(2.5rem,4.4vw,4.25rem)] font-[800] leading-[1.04] tracking-[-0.015em] text-text"
               >
-                <span className="sr-only">{HEADLINE}</span>
+                <span className="sr-only">{HOME_HEADLINE}</span>
                 <span aria-hidden className="sm:whitespace-nowrap">
                   <span className={lit}>Your</span>{' '}
-                  <CyclingWord words={KINDS} staysMs={KIND_STAYS_MS} isStill={isStill} />
+                  <CyclingWord words={HOME_KINDS} staysMs={KIND_STAYS_MS} isStill={isStill} />
                   <br />
                   <span className={lit}>on your own server.</span>
                 </span>
@@ -169,7 +140,7 @@ const HomeHero = () => {
                     size="lg"
                     choiceLabel="Other ways to start"
                     choiceName="Start by"
-                    options={STARTS.map(({ id, label }) => ({ id, label }))}
+                    options={HOME_STARTS.map(({ id, label }) => ({ id, label }))}
                     selectedId={start.id}
                     onSelect={(id) => {
                       setStartId(id);

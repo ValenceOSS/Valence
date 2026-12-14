@@ -15,8 +15,9 @@ const SPREAD_PERCENT = 78;
  *
  * @param phone - Which part of the app it shows, and where it sits once the fan is open.
  * @param opened - How far the fan has opened, from stacked to spread.
+ * @param isSmall - Whether it is drawn small, for a fan inside a card.
  */
-const FannedPhone = ({ phone, opened }: FannedPhoneProps) => {
+const FannedPhone = ({ phone, opened, isSmall = false }: FannedPhoneProps) => {
   const x = useTransform(opened, [0, 1], ['0%', `${(phone.spread * SPREAD_PERCENT).toString()}%`]);
   const rotate = useTransform(opened, [0, 1], [0, phone.turn]);
   const y = useTransform(opened, [0, 1], [0, phone.lift]);
@@ -27,7 +28,10 @@ const FannedPhone = ({ phone, opened }: FannedPhoneProps) => {
     <motion.div
       style={{ x, rotate, y }}
       className={cn(
-        'absolute top-0 w-[10rem] origin-bottom sm:w-[12.5rem] lg:w-[15.5rem] xl:w-[18rem]',
+        'absolute top-0 origin-bottom',
+        isSmall
+          ? 'w-[7rem] sm:w-[8.5rem] xl:w-[10rem]'
+          : 'w-[10rem] sm:w-[12.5rem] lg:w-[15.5rem] xl:w-[18rem]',
         isMiddle ? 'z-20 scale-110' : Math.abs(phone.spread) === 1 ? 'z-10' : 'z-0',
       )}
     >
