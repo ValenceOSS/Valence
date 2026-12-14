@@ -14,10 +14,18 @@ vi.mock('electron', () => ({
 
     isDestroyed = () => false;
 
+    setBackgroundColor = vi.fn();
+
+    getNativeWindowHandle = () => Buffer.alloc(8);
+
     once(_event: 'ready-to-show', listener: () => void) {
       drawn = listener;
     }
   },
+}));
+
+vi.mock('@ValenceDesktop/main/theNativeModule', () => ({
+  theNativeModule: () => ({ hideTheTitleBarLine: vi.fn() }),
 }));
 
 vi.mock('@ValenceDesktop/main/serveTheApplication', () => ({ ORIGIN: 'valence://app' }));
