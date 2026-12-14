@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@keyline-icons/react": "1.8.0",
+    "@keyline-icons/react": "3.7.0",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
     "@remotion/player": "4.0.533",

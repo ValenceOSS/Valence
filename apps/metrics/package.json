@@ -14,7 +14,7 @@
     "db:seed": "tsx --env-file-if-exists=.env src/seed/runSeed.ts"
   },
   "dependencies": {
-    "@keyline-icons/react": "1.8.0",
+    "@keyline-icons/react": "3.7.0",
     "@valence/contracts": "workspace:*",
     "@valence/core": "workspace:*",
     "@valence/i18n": "workspace:*",

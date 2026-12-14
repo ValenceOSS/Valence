@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@better-auth/passkey": "1.7.23",
-    "@keyline-icons/react": "1.8.0",
+    "@keyline-icons/react": "3.7.0",
     "@mediabunny/ac3": "1.62.0",
     "@mediabunny/dts": "1.62.0",
     "@mediabunny/flac-encoder": "1.62.0",
