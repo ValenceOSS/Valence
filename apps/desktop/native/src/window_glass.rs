@@ -1,3 +1,15 @@
+#![allow(
+    unsafe_code,
+    reason = "AppKit is reached through a Swift function with a C interface, and calling it is unsafe"
+)]
+#![cfg_attr(
+    test,
+    allow(
+        dead_code,
+        reason = "napi registers these for Electron, which a test does not load"
+    )
+)]
+
 use napi::bindgen_prelude::Buffer;
 use napi_derive::napi;
 
@@ -12,12 +24,15 @@ unsafe extern "C" {
 ///
 /// Returns whether the glass is in place, which it is not for a handle that is not a pointer.
 #[napi]
+#[allow(
+    clippy::needless_pass_by_value,
+    reason = "napi hands arguments over by value"
+)]
 pub fn hide_the_title_bar_line(window: Buffer) -> bool {
     let Some(handle) = window_handle(&window) else {
         return false;
     };
 
-    // SAFETY: `handle` is the `NSView` Electron's `getNativeWindowHandle` hands over for a window
-    // that is still open, and Electron calls this on the main thread, where AppKit must be used.
+    // SAFETY: `handle` is an open window's `NSView`, and Electron calls this on the main thread.
     unsafe { valence_hide_the_title_bar_line(handle as *mut core::ffi::c_void) }
 }

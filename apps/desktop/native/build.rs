@@ -1,24 +1,21 @@
 use std::env;
+use std::error::Error;
 use std::path::PathBuf;
 use std::process::Command;
 
 /// Runs `xcrun` with the given arguments and returns what it printed, trimmed.
-fn xcrun(args: &[&str]) -> String {
-    let output = Command::new("xcrun")
-        .args(args)
-        .output()
-        .expect("xcrun is needed to build the desktop app's Swift on a Mac");
-    assert!(output.status.success(), "xcrun {} failed", args.join(" "));
-    String::from_utf8(output.stdout)
-        .expect("xcrun printed something other than text")
-        .trim()
-        .to_owned()
+fn xcrun(args: &[&str]) -> Result<String, Box<dyn Error>> {
+    let output = Command::new("xcrun").args(args).output()?;
+    if !output.status.success() {
+        return Err(format!("xcrun {} failed", args.join(" ")).into());
+    }
+    Ok(String::from_utf8(output.stdout)?.trim().to_owned())
 }
 
 /// Compiles the window's glass, written in Swift, into a static library and links it in, with the
 /// Swift runtime the system already carries.
-fn build_the_glass() {
-    let out = PathBuf::from(env::var("OUT_DIR").expect("cargo sets OUT_DIR"));
+fn build_the_glass() -> Result<(), Box<dyn Error>> {
+    let out = PathBuf::from(env::var("OUT_DIR")?);
     let arch = match env::var("CARGO_CFG_TARGET_ARCH").as_deref() {
         Ok("aarch64") => "arm64",
         _ => "x86_64",
@@ -42,16 +39,17 @@ fn build_the_glass() {
             "-o",
         ])
         .arg(&library)
-        .status()
-        .expect("swiftc is needed to build the desktop app's Swift on a Mac");
-    assert!(status.success(), "swiftc could not build {source}");
+        .status()?;
+    if !status.success() {
+        return Err(format!("swiftc could not build {source}").into());
+    }
 
-    let sdk = xcrun(&["--sdk", "macosx", "--show-sdk-path"]);
-    let swiftc = PathBuf::from(xcrun(&["--find", "swiftc"]));
+    let sdk = xcrun(&["--sdk", "macosx", "--show-sdk-path"])?;
+    let swiftc = PathBuf::from(xcrun(&["--find", "swiftc"])?);
     let toolchain = swiftc
         .parent()
         .and_then(|bin| bin.parent())
-        .expect("swiftc lives in a toolchain's bin folder");
+        .ok_or("swiftc is not inside a toolchain's bin folder")?;
 
     println!("cargo:rustc-link-search=native={}", out.display());
     println!("cargo:rustc-link-lib=static=valence_window_glass");
@@ -62,12 +60,14 @@ fn build_the_glass() {
     );
     println!("cargo:rustc-link-lib=framework=AppKit");
     println!("cargo:rustc-link-arg=-Wl,-rpath,/usr/lib/swift");
+    Ok(())
 }
 
-fn main() {
+fn main() -> Result<(), Box<dyn Error>> {
     napi_build::setup();
 
     if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos") {
-        build_the_glass();
+        build_the_glass()?;
     }
+    Ok(())
 }
