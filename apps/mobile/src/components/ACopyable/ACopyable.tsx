@@ -55,9 +55,13 @@ const ACopyable = ({ value, name }: ACopyableProps) => {
       tone="bare"
       label={say('screens.appPasswordsPanel.copyName', { name })}
       onPress={() => {
-        void setStringAsync(value).then((isSet) => {
-          setIsCopied(isSet);
-        });
+        void setStringAsync(value)
+          .then((isSet) => {
+            setIsCopied(isSet);
+          })
+          .catch(() => {
+            setIsCopied(false);
+          });
       }}
     >
       <View style={[styles.box, { borderColor: isCopied ? colours.text : colours.border }]}>

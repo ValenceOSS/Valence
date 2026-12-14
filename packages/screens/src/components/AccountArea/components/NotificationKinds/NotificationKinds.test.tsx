@@ -96,6 +96,29 @@ describe('NotificationKinds', () => {
     });
   });
 
+  it('puts back only the switch whose save failed, keeping one changed after it', async () => {
+    let refuse: (isKept: boolean) => void = () => undefined;
+
+    chooseMock
+      .mockReturnValueOnce(
+        new Promise<boolean>((resolve) => {
+          refuse = resolve;
+        }),
+      )
+      .mockResolvedValueOnce(true);
+
+    renderInAShell(<NotificationKinds />);
+
+    await userEvent.click(await screen.findByRole('switch', { name: 'Downloads ready' }));
+    await userEvent.click(screen.getByRole('switch', { name: 'New in the library' }));
+    refuse(false);
+
+    await waitFor(() => {
+      expect(screen.getByRole('switch', { name: 'Downloads ready' })).toBeChecked();
+    });
+    expect(screen.getByRole('switch', { name: 'New in the library' })).not.toBeChecked();
+  });
+
   it('shows the switches dimmed and fixed where what they choose among is off', async () => {
     renderInAShell(<NotificationKinds isDimmed />);
 

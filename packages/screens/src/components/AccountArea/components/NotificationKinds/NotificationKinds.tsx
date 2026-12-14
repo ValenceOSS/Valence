@@ -89,8 +89,9 @@ const NotificationKinds = ({ isDimmed = false }: NotificationKindsProps) => {
   const choose = (event: NotificationEvent, isOn: boolean) => {
     const key = notificationQueries.settings().queryKey;
     const before = cache.getQueryData(key);
+    const was = before?.preferences.find((one) => one.event === event);
 
-    if (before === undefined) {
+    if (before === undefined || was === undefined) {
       return;
     }
 
@@ -102,10 +103,20 @@ const NotificationKinds = ({ isDimmed = false }: NotificationKindsProps) => {
     });
 
     void chooseNotificationPreference({ event, inApp: isOn, push: isOn }).then((isKept) => {
-      if (!isKept) {
-        cache.setQueryData(key, before);
-        notify.failed(say('screens.accountArea.notificationKinds.couldNotSave'));
+      if (isKept) {
+        return;
       }
+
+      const now = cache.getQueryData(key);
+
+      if (now !== undefined) {
+        cache.setQueryData(key, {
+          ...now,
+          preferences: now.preferences.map((one) => (one.event === event ? was : one)),
+        });
+      }
+
+      notify.failed(say('screens.accountArea.notificationKinds.couldNotSave'));
     });
   };
 

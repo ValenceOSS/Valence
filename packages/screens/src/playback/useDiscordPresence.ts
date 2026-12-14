@@ -61,7 +61,7 @@ type DiscordPresence = {
  *
  * What may be shown is the profile's to say: films, shows or anime can be left off, a library kept
  * private, and a pause left off the status. Whatever is left off falls back to the idle status, the
- * same as leaving the player. *
+ * same as leaving the player.
  *
  * @param presence - What is playing and the kind of library it is in, whether it is playing, whether
  *   this profile wants it published, and how they want it shown.
