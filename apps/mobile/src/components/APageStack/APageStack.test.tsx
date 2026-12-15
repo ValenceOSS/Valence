@@ -297,6 +297,12 @@ describe('APageStack', () => {
     expect(theActivities().slice(0, 4)).toEqual([0, 1, 1, 2]);
   });
 
+  it('draws black around the page a card shrinks, whatever the phone draws behind the app', async () => {
+    await render(<APageStack pages={[aPage('Home'), aCard('Arrival')]} onBack={jest.fn()} />);
+
+    expect(screen.root).toHaveStyle({ backgroundColor: '#000000' });
+  });
+
   it('stops drawing a covered page again while it is frozen beneath the others', async () => {
     const drawn = await render(
       <APageStack pages={[aPage('Home'), aPage('Middle'), aPage('Arrival')]} onBack={jest.fn()} />,
