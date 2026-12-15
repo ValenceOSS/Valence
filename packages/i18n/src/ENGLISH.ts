@@ -1029,6 +1029,7 @@ const ENGLISH = {
   'common.everySongYouHaveLiked': 'All your liked songs',
   'common.everything': 'Everything',
   'common.everywhere': 'Everywhere',
+  'common.explore': 'Explore',
   'common.extras': 'Extras',
   'common.failed': 'Failed',
   'common.favourites': 'Favourites',
@@ -2000,7 +2001,7 @@ const ENGLISH = {
   'contracts.schemas.libraryAccess.upToMaximumAge': 'Up to {maximumAge}',
   'contracts.schemas.mediaKind.song': 'Song',
   'contracts.schemas.mediaRequest.aBookIsAskedForBy':
-    'Books are requested by their Open Library ID.',
+    'Books are requested by their Open Library ID or their Audible ID.',
   'contracts.schemas.mediaRequest.aBookSeriesIsAskedForBy':
     'A book series is asked for by its Audible series id.',
   'contracts.schemas.mediaRequest.aFilmOrSeriesIsAsked':
@@ -4401,7 +4402,7 @@ const ENGLISH = {
   'screens.adminArea.askedLabelToStop': 'Stopping {label}.',
   'screens.adminArea.askForMediaDialog.askedForIt': 'Requested.',
   'screens.adminArea.askForMediaDialog.findAFilmASeriesAn':
-    'Search for a film, series, artist or album. Once the request is approved, it’s searched for, downloaded and added to its library.',
+    'Search for a film, series, artist, album or audiobook. Once the request is approved, it’s searched for, downloaded and added to its library.',
   'screens.adminArea.askForMediaDialog.findReleases': 'Find releases',
   'screens.adminArea.askForMediaDialog.findSomethingToRequest': 'Find something to request',
   'screens.adminArea.askForMediaDialog.iWillPickIt': 'Choose manually',
@@ -4414,6 +4415,8 @@ const ENGLISH = {
   'screens.adminArea.askForMediaDialog.nothingTheIndexersHaveIsFor':
     'Your indexers have no releases for this. Go back and choose Best quality to download one when it becomes available.',
   'screens.adminArea.askForMediaDialog.searchForAnArtist': 'Search for an artist',
+  'screens.adminArea.askForMediaDialog.searchForAnAudiobook':
+    'Search for an audiobook by title, author or narrator',
   'screens.adminArea.askForMediaDialog.searchTheCatalogueAboveOr':
     'Search the catalogue above for a film, series, artist or album. For something no catalogue knows, search the indexers directly.',
   'screens.adminArea.askForMediaDialog.searchTheIndexers': 'Search the indexers',
@@ -6778,7 +6781,7 @@ const ENGLISH = {
   'screens.adminArea.requestPageCard.backgroundTrailersDetail':
     'Plays a muted trailer behind a title on its request page.',
   'screens.adminArea.requestPageCard.calendarDetail':
-    'Shows upcoming releases beside Discover, for anybody who may request.',
+    'Shows upcoming releases beside Explore, for anybody who may request.',
   'screens.adminArea.requestPageCard.calendarSettingSaved': 'Calendar setting saved',
   'screens.adminArea.requestPageCard.needsTrailersTurnedOn':
     'Needs Trailers turned on in Settings › Online services.',
@@ -8013,6 +8016,7 @@ const ENGLISH = {
   'screens.askableDialog.fetchingItsDetails': 'Fetching its details…',
   'screens.askableDialog.moreToDoWithThis': 'More to do with this',
   'screens.askableDialog.noYearGiven': 'No year given',
+  'screens.askableDialog.readBy': 'Read by',
   'screens.askableDialog.somethingToAskFor': 'Request a title',
   'screens.askableDialog.thisTitleCouldNotBeRead': 'Couldn’t load this title.',
   'screens.askableDialog.watchThisArtist': 'Request this artist',
@@ -8033,7 +8037,6 @@ const ENGLISH = {
   'screens.audiobookDiscover.notInterested': 'Not interested',
   'screens.audiobookDiscover.nowFollowingName': 'Following {name}.',
   'screens.audiobookDiscover.stopFollowingName': 'Stop following {name}',
-  'screens.audiobookDiscover.thatCannotBeAskedFor': 'That audiobook can’t be requested yet.',
   'screens.audiobookDiscover.willSuggestNameAgain': '{name} can be suggested again.',
   'screens.audiobookDiscover.wontSuggestName': '{name} won’t be suggested.',
   'screens.audiobooksForYou.audiobooksForYou': 'Audiobooks for you',
@@ -9984,7 +9987,7 @@ const ENGLISH = {
   'screens.requests.useCatalogueFilters.startS': '{start}s',
   'screens.requestsPage.anAdministratorCanAllowIt':
     'An administrator can turn it on for your account.',
-  'screens.requestsPage.backToDiscover': 'Back to Discover',
+  'screens.requestsPage.backToExplore': 'Back to Explore',
   'screens.requestsPage.backToResults': 'Back to results',
   'screens.requestsPage.booksDiscover.booksFound': 'Books found',
   'screens.requestsPage.booksDiscover.noBooksFound': 'No books found',
@@ -10021,13 +10024,12 @@ const ENGLISH = {
   'screens.requestsPage.requestingIsOff': 'Requesting is off',
   'screens.requestsPage.requestsList.clearAFilterOrSearchFor':
     'Clear a filter, or search for something else.',
-  'screens.requestsPage.requestsList.findSomethingOnDiscoverOrSearch':
-    'Find something on Discover, or search for it, and request it from its page.',
+  'screens.requestsPage.requestsList.findSomethingOnExploreOrSearch':
+    'Find something on Explore, or search for it, and request it from its page.',
   'screens.requestsPage.requestsList.nothingHasBeenRequestedYet': 'Nothing has been requested yet',
   'screens.requestsPage.requestsList.nothingMatchesThat': 'Nothing matches that',
   'screens.requestsPage.requestsList.refusedRefusedBecause': 'Declined: {refusedBecause}',
   'screens.requestsPage.resultsForQuery': 'Results for “{query}”',
-  'screens.requestsPage.searchDiscover': 'Search Discover',
   'screens.requestsPage.shelfMoreCard.seeMore': 'See more',
   'screens.requestsPage.studiosRail.studios': 'Studios',
   'screens.requestsPage.theOwnerCanAllowIt':
@@ -10085,6 +10087,8 @@ const ENGLISH = {
   'screens.searchArea.everythingYouOwn': 'Search your library',
   'screens.searchArea.filterTheLibrary': 'Filter the library',
   'screens.searchArea.nothingHere': 'Nothing here',
+  'screens.searchArea.nothingInYourLibraryMatchesQuery':
+    'Nothing in your library matches “{query}”.',
   'screens.searchArea.nothingMatchesAllOfThatTaking':
     'Nothing matches all of those filters. Try removing one.',
   'screens.searchArea.results': 'Results',

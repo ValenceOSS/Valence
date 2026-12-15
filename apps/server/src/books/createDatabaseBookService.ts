@@ -29,7 +29,6 @@ import {
   max,
   notExists,
   notInArray,
-  or,
   sql,
 } from 'drizzle-orm';
 import {
@@ -44,10 +43,8 @@ import {
   share,
 } from '#dialect/Schema';
 import { z } from 'zod';
-import { containsInsensitively } from '@ValenceDatabase/containsInsensitively';
 import { countAffected } from '@ValenceDatabase/countAffected';
 import { countWhere } from '@ValenceDatabase/countWhere';
-import { jsonAsText } from '@ValenceDatabase/jsonAsText';
 import { upsert } from '@ValenceDatabase/upsert';
 import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
 import { chapterHeardAt } from '@ValenceServer/books/chapterHeardAt';
@@ -88,6 +85,7 @@ import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLi
 import type { BookStore } from './scanBookLibrary';
 import { booksVisibleToViewer } from '@ValenceServer/visibility/booksVisibleToViewer';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { booksAnsweringSearch } from '@ValenceServer/books/booksAnsweringSearch';
 
 const FIND_LIMIT = 500;
 
@@ -851,26 +849,53 @@ const createDatabaseBookService = (
         return [];
       }
 
-      const like = search === undefined || search.trim() === '' ? null : `%${search.trim()}%`;
-      const rows = await db
+      const wanted = search?.trim() ?? '';
+      const inScope = and(
+        libraryId === undefined ? undefined : eq(book.libraryId, libraryId),
+        ids === undefined ? undefined : inArray(book.id, [...ids]),
+        booksVisibleToViewer(db, viewer),
+      );
+      const answering =
+        wanted === ''
+          ? null
+          : booksAnsweringSearch(
+              (
+                await db
+                  .select({
+                    id: book.id,
+                    title: book.title,
+                    subtitle: book.subtitle,
+                    seriesName: book.seriesName,
+                    authors: book.authors,
+                    narrators: book.narrators,
+                    overview: book.overview,
+                  })
+                  .from(book)
+                  .where(inScope)
+                  .orderBy(asc(book.title))
+              ).map((row) => ({
+                ...row,
+                authors: namesIn(JsonValueSchema.catch(null).parse(row.authors ?? null)),
+                narrators: namesIn(JsonValueSchema.catch(null).parse(row.narrators ?? null)),
+              })),
+              wanted,
+              limit,
+            );
+
+      if (answering?.length === 0) {
+        return [];
+      }
+
+      const found = await db
         .select()
         .from(book)
-        .where(
-          and(
-            libraryId === undefined ? undefined : eq(book.libraryId, libraryId),
-            ids === undefined ? undefined : inArray(book.id, [...ids]),
-            like === null
-              ? undefined
-              : or(
-                  containsInsensitively(book.title, like),
-                  containsInsensitively(book.overview, like),
-                  containsInsensitively(jsonAsText(book.authors), like),
-                ),
-            booksVisibleToViewer(db, viewer),
-          ),
-        )
+        .where(and(inScope, answering === null ? undefined : inArray(book.id, answering)))
         .orderBy(asc(book.title))
         .limit(limit);
+      const rows =
+        answering === null
+          ? found
+          : found.toSorted((one, other) => answering.indexOf(one.id) - answering.indexOf(other.id));
 
       const counted =
         rows.length === 0

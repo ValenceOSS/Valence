@@ -4286,6 +4286,11 @@
     "context": "In the Where filter: titles from this server and every linked server."
   },
   {
+    "handler": "common.explore",
+    "text": "Explore",
+    "context": "The name of the page in the app shell's navigation for finding things that are not in the library yet and asking for them."
+  },
+  {
     "handler": "common.extras",
     "text": "Extramaterial",
     "context": "The title of a shelf, used in the title of the phone app and in the media detail dialog."
@@ -17824,6 +17829,11 @@
     "handler": "screens.adminArea.askForMediaDialog.searchForAnArtist",
     "text": "Sök efter en artist",
     "context": "The label of the search box in the admin area's dialog for asking for media, when asking for an artist."
+  },
+  {
+    "handler": "screens.adminArea.askForMediaDialog.searchForAnAudiobook",
+    "text": "Search for an audiobook by title, author or narrator",
+    "context": "The label of the search box in the admin area's dialog for asking for media, when asking for an audiobook."
   },
   {
     "handler": "screens.adminArea.askForMediaDialog.searchTheCatalogueAboveOr",
@@ -31556,6 +31566,11 @@
     "context": "Shown in the askable dialog."
   },
   {
+    "handler": "screens.askableDialog.readBy",
+    "text": "Read by",
+    "context": "On the page for requesting a book: before the names of who reads its audiobook, such as \"Read by: Ray Porter\"."
+  },
+  {
     "handler": "screens.askableDialog.somethingToAskFor",
     "text": "Begär en titel",
     "context": "Shown in the askable dialog."
@@ -31654,11 +31669,6 @@
     "handler": "screens.audiobookDiscover.stopFollowingName",
     "text": "Stop following {name}",
     "context": "In the menu on a suggested audiobook: stop following the book's series or author. {name} is the series or author."
-  },
-  {
-    "handler": "screens.audiobookDiscover.thatCannotBeAskedFor",
-    "text": "That audiobook can’t be requested yet.",
-    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: shown when a book not on the server could not be found to request."
   },
   {
     "handler": "screens.audiobookDiscover.willSuggestNameAgain",
@@ -39682,9 +39692,9 @@
     "context": "Shown under the heading saying requesting is off, where the account's role does not allow asking for things."
   },
   {
-    "handler": "screens.requestsPage.backToDiscover",
-    "text": "Tillbaka till Upptäck",
-    "context": "The button above Discover's search results that goes back to Discover's shelves."
+    "handler": "screens.requestsPage.backToExplore",
+    "text": "Back to Explore",
+    "context": "Button above what a catalogue search found, returning to the shelves of the Explore page."
   },
   {
     "handler": "screens.requestsPage.backToResults",
@@ -39827,9 +39837,9 @@
     "context": "The detail of a nothing here in the requests list in the requests page."
   },
   {
-    "handler": "screens.requestsPage.requestsList.findSomethingOnDiscoverOrSearch",
-    "text": "Hitta något i Upptäck, eller sök efter det, och begär det från dess sida.",
-    "context": "The detail of a nothing here in the requests list in the requests page."
+    "handler": "screens.requestsPage.requestsList.findSomethingOnExploreOrSearch",
+    "text": "Find something on Explore, or search for it, and request it from its page.",
+    "context": "Shown under an empty list of requests, saying how to make one."
   },
   {
     "handler": "screens.requestsPage.requestsList.nothingHasBeenRequestedYet",
@@ -39850,11 +39860,6 @@
     "handler": "screens.requestsPage.resultsForQuery",
     "text": "Resultat för “{query}”",
     "context": "The heading over what Discover's search found in the catalogues. {query} is what was searched for."
-  },
-  {
-    "handler": "screens.requestsPage.searchDiscover",
-    "text": "Sök i Upptäck",
-    "context": "The label of the search field at the top of Discover on the Requests page, which searches the catalogues for something to request."
   },
   {
     "handler": "screens.requestsPage.shelfMoreCard.seeMore",
@@ -40060,6 +40065,11 @@
     "handler": "screens.searchArea.nothingHere",
     "text": "Inget här",
     "context": "Shown in the search area."
+  },
+  {
+    "handler": "screens.searchArea.nothingInYourLibraryMatchesQuery",
+    "text": "Nothing in your library matches “{query}”.",
+    "context": "Shown in the search sheet where the library has nothing for the words typed and no filters are chosen, above anything that can be requested instead."
   },
   {
     "handler": "screens.searchArea.nothingMatchesAllOfThatTaking",

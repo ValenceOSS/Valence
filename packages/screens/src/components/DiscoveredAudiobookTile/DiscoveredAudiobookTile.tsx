@@ -6,8 +6,7 @@ import {
 import { ContextMenu } from '@ValenceUI/ContextMenu';
 import { Icon } from '@ValenceUI/Icon';
 import { MediaCard } from '@ValenceUI/MediaCard';
-import { notify } from '@ValenceUI/notify';
-import { fetchAudiobookRequestKey } from '@ValenceClient/books/fetchAudiobookDiscovery';
+import { audibleBookIdOf } from '@ValenceContracts/functions/audibleBookIdOf';
 import { useAudiobookWishes } from '@ValenceScreens/books/useAudiobookWishes';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { DiscoveredAudiobookTileProps } from './DiscoveredAudiobookTile.types';
@@ -16,7 +15,8 @@ import { say } from '@ValenceI18n/say';
 /**
  * One audiobook found for somebody to listen to next, as a square cover with who wrote it and its
  * place in its series. One already in the library says so and opens there; one still to come out
- * says when; any other opens the page for asking for it. Its menu follows its series or author, or
+ * says when; any other opens the page for asking for it, by its Audible id, so the recording asked
+ * for is the one shown. Its menu follows its series or author, or
  * stops it, its author, narrator or genre being suggested.
  *
  * @param book - The audiobook.
@@ -33,16 +33,6 @@ const DiscoveredAudiobookTile = ({ book, today, onOpen }: DiscoveredAudiobookTil
       : say('screens.bookRow.bookPosition', { position: book.series.position });
   const narrator = book.narrators[0] ?? null;
   const genre = book.genres[0] ?? null;
-
-  const ask = (openLibraryId: number | null) => {
-    if (openLibraryId === null) {
-      notify.say(say('screens.audiobookDiscover.thatCannotBeAskedFor'));
-
-      return;
-    }
-
-    go({ asking: `book:${openLibraryId.toString()}` });
-  };
 
   return (
     <ContextMenu
@@ -181,15 +171,7 @@ const DiscoveredAudiobookTile = ({ book, today, onOpen }: DiscoveredAudiobookTil
             return;
           }
 
-          if (book.openLibraryId !== null) {
-            ask(book.openLibraryId);
-
-            return;
-          }
-
-          void fetchAudiobookRequestKey(book.title, book.author)
-            .catch(() => null)
-            .then(ask);
+          go({ asking: `book:${audibleBookIdOf(book.key)}` });
         }}
         className="w-full"
       />

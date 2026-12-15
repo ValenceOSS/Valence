@@ -21,7 +21,8 @@
     "REQUESTS_SECRET",
     "VPN_URL",
     "VPN_API_KEY",
-    "VALENCE_DEV_HOSTS"
+    "VALENCE_DEV_HOSTS",
+    "VALENCE_DEV_SERVER"
   ],
   "tasks": {
     "build": {

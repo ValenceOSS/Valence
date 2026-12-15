@@ -29,6 +29,7 @@ const showMediaRequest = (
   tmdbId: record.tmdbId,
   musicBrainzId: record.musicBrainzId,
   openLibraryId: record.openLibraryId,
+  ...(record.asin === undefined || record.asin === null ? {} : { asin: record.asin }),
   ...(record.seriesAsin === undefined || record.seriesAsin === null
     ? {}
     : { seriesAsin: record.seriesAsin }),

@@ -5,6 +5,7 @@ import type { CatalogueStanding, CatalogueTitle } from '@ValenceContracts/schema
 import type { UnstoodTitle } from '@ValenceServer/requests/catalogue/UnstoodTitle';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import type { CatalogueLookup } from '@ValenceServer/requests/catalogue/CatalogueLookup';
+import { audibleBookIdOf } from '@ValenceContracts/functions/audibleBookIdOf';
 
 const ASKABLE: CatalogueStanding = {
   status: 'askable',
@@ -36,9 +37,9 @@ const bookKey = (title: string, author: string | null): string =>
   `${nameKey(author ?? '')}/${nameKey(title)}`;
 
 /**
- * Whether a request is for a title: a film or series by its TMDB id, a book by its Open Library id,
- * an artist or album by its MusicBrainz id — or, for one known only from a chart, by its
- * name.
+ * Whether a request is for a title: a film or series by its TMDB id, a book by its Open Library id
+ * or its Audible id, an artist or album by its MusicBrainz id — or, for one known only from a
+ * chart, by its name.
  *
  * @param request - The request.
  * @param title - The title.
@@ -54,7 +55,10 @@ const isFor = (request: MediaRequest, title: UnstoodTitle): boolean => {
   }
 
   if (title.kind === 'book') {
-    return request.openLibraryId?.toString() === title.id;
+    return (
+      request.openLibraryId?.toString() === title.id ||
+      ((request.asin ?? null) !== null && audibleBookIdOf(request.asin ?? '') === title.id)
+    );
   }
 
   if (!isNamedTitleId(title.id)) {

@@ -4,11 +4,18 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 
 const PAGE_SIZE = 200;
 
-const AT_ONCE = 16;
+const AT_ONCE = 6;
+
+const TRIES = 3;
+
+const PAUSE_MS = 300;
 
 /**
  * Reads everything in some libraries that matches a question, handing over the first page as soon
  * as it arrives and then each group of pages read together after it, in the order the server gave.
+ * A few pages are asked at a time rather than all at once, and a page the server fails on is asked
+ * again, after a pause that lengthens each time, before the whole read is given up — a busy server
+ * dropping one page of thousands should not empty the page.
  *
  * @param libraryIds - The libraries to read.
  * @param options - What is being asked, without a limit or an offset, which are this function's.
@@ -35,16 +42,30 @@ async function* readEveryItemAsItComes(
     offsets.push(offset);
   }
 
+  const readPage = async (offset: number): Promise<readonly MediaSummary[]> => {
+    for (let tried = 1; ; tried += 1) {
+      try {
+        const page = await fetchItemsAcross(
+          libraryIds,
+          { ...options, limit: PAGE_SIZE, offset },
+          false,
+        );
+
+        return page.items;
+      } catch (error) {
+        if (tried >= TRIES || isGivenUp()) {
+          throw error;
+        }
+
+        await new Promise((settle) => {
+          setTimeout(settle, PAUSE_MS * tried);
+        });
+      }
+    }
+  };
+
   for (let start = 0; start < offsets.length && !isGivenUp(); start += AT_ONCE) {
-    const pages = await Promise.all(
-      offsets
-        .slice(start, start + AT_ONCE)
-        .map(async (offset) =>
-          fetchItemsAcross(libraryIds, { ...options, limit: PAGE_SIZE, offset }, false).then(
-            (page) => page.items,
-          ),
-        ),
-    );
+    const pages = await Promise.all(offsets.slice(start, start + AT_ONCE).map(readPage));
 
     if (isGivenUp()) {
       return;

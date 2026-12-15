@@ -1,7 +1,10 @@
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { cn } from '@ValenceUI/cn';
-import { TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react';
+import {
+  RefreshCw as RefreshCwIcon,
+  TriangleAlert as TriangleAlertIcon,
+} from '@keyline-icons/react';
 import type { CouldNotReadProps } from './CouldNotRead.types';
 import { say } from '@ValenceI18n/say';
 
@@ -34,15 +37,44 @@ const CouldNotRead = ({
 }: CouldNotReadProps) => (
   <div
     role="alert"
-    className={cn('flex flex-col items-center gap-3 px-6 py-10 text-center', className)}
+    className={cn(
+      'flex flex-col items-center gap-5 px-6 py-20 text-center',
+      'in-[.valence-card-face]:h-full in-[.valence-card-face]:min-h-0 in-[.valence-card-face]:justify-center in-[.valence-card-face]:gap-3 in-[.valence-card-face]:py-8',
+      className,
+    )}
   >
-    <Icon of={TriangleAlertIcon} size={24} tone="danger" />
+    <span
+      className={cn(
+        'flex size-20 items-center justify-center rounded-[1.375rem] border border-[var(--surface-line)] bg-[var(--card-face)]',
+        'shadow-[inset_0_1px_0_color-mix(in_oklab,var(--color-text)_7%,transparent),var(--shadow-raised)]',
+        'in-[.valence-card-face]:size-12 in-[.valence-card-face]:rounded-[0.875rem]',
+      )}
+    >
+      <Icon
+        of={TriangleAlertIcon}
+        size={40}
+        tone="danger"
+        className="in-[.valence-card-face]:size-6"
+      />
+    </span>
 
-    <p className="text-sm text-text-muted">
-      {said} {why ?? say('ui.couldNotRead.theServerMayBeUnreachable')}
-    </p>
+    <div className="flex max-w-md flex-col gap-2">
+      <h2 className="font-display text-2xl font-medium tracking-tight text-text in-[.valence-card-face]:font-sans in-[.valence-card-face]:text-sm in-[.valence-card-face]:font-medium in-[.valence-card-face]:tracking-normal">
+        {said}
+      </h2>
 
-    <Button variant="secondary" size="sm" isLoading={isTryingAgain} onClick={onTryAgain}>
+      <p className="text-text-muted in-[.valence-card-face]:text-[0.8125rem]">
+        {why ?? say('ui.couldNotRead.theServerMayBeUnreachable')}
+      </p>
+    </div>
+
+    <Button
+      variant="secondary"
+      isLoading={isTryingAgain}
+      onClick={onTryAgain}
+      className="mt-1 in-[.valence-card-face]:mt-0"
+    >
+      <Icon of={RefreshCwIcon} size={16} />
       {say('common.tryAgain')}
     </Button>
   </div>

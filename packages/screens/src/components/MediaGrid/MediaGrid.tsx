@@ -1,15 +1,12 @@
+import { leastCardWidth } from '@ValenceScreens/library/leastCardWidth';
 import { cardArtworkOf } from '@ValenceClient/library/cardArtworkOf';
 import { useArtworkWarming } from '@ValenceScreens/library/useArtworkWarming';
 import { VirtualGrid } from '@ValenceUI/VirtualGrid';
 import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
 import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
 import { groupCopies } from '@ValenceScreens/library/groupCopies';
-import type { MediaGridProps, MediaGridSize } from './MediaGrid.types';
+import type { MediaGridProps } from './MediaGrid.types';
 import { say } from '@ValenceI18n/say';
-
-const POSTER_WIDTHS: Record<MediaGridSize, number> = { small: 130, medium: 170, large: 220 };
-
-const WIDE_WIDTHS: Record<MediaGridSize, number> = { small: 220, medium: 300, large: 420 };
 
 const POSTER_TO_WIDTH = 1.5;
 
@@ -74,11 +71,11 @@ const MediaGrid = ({
     <VirtualGrid
       count={titles.length}
       label={say('screens.mediaGrid.whatIsHere')}
-      leastCardWidth={(shape === 'poster' ? POSTER_WIDTHS : WIDE_WIDTHS)[size]}
+      leastCardWidth={leastCardWidth(shape === 'poster' ? 'poster' : 'wide', size)}
       rowHeight={
         (shape === 'poster'
-          ? POSTER_WIDTHS[size] * POSTER_TO_WIDTH
-          : WIDE_WIDTHS[size] * WIDE_TO_WIDTH) + UNDER_A_CARD
+          ? leastCardWidth('poster', size) * POSTER_TO_WIDTH
+          : leastCardWidth('wide', size) * WIDE_TO_WIDTH) + UNDER_A_CARD
       }
     >
       {(at) => {

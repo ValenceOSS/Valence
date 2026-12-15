@@ -67,7 +67,7 @@ describe('RequestsPage', () => {
     expect(screen.queryByRole('tab')).not.toBeInTheDocument();
   });
 
-  it('shows Discover in place of a view of a kind no library takes requests for', async () => {
+  it('shows Explore in place of a view of a kind no library takes requests for', async () => {
     requestable.kinds = ['film'];
     window.history.replaceState(null, '', '/requests?view=music');
 
@@ -76,15 +76,14 @@ describe('RequestsPage', () => {
     expect(await screen.findByRole('button', { name: 'Walt Disney Pictures' })).toBeInTheDocument();
   });
 
-  it('searches Discover for the words the address names, and goes back to the shelves', async () => {
+  it('shows what the catalogues found for the words the address names, and goes back to the shelves', async () => {
     window.history.replaceState(null, '', '/requests?view=find%3Adune');
 
     renderInAShell(<RequestsPage />);
 
     expect(await screen.findByRole('heading', { name: 'Results for “dune”' })).toBeInTheDocument();
-    expect(screen.getByRole('searchbox', { name: 'Search Discover' })).toHaveValue('dune');
 
-    await userEvent.click(screen.getByRole('button', { name: 'Back to Discover' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Back to Explore' }));
 
     expect(await screen.findByRole('button', { name: 'Walt Disney Pictures' })).toBeInTheDocument();
   });
@@ -95,7 +94,6 @@ describe('RequestsPage', () => {
     renderInAShell(<RequestsPage />);
 
     expect(await screen.findByRole('heading', { name: 'Shows for “dune”' })).toBeInTheDocument();
-    expect(screen.getByRole('searchbox', { name: 'Search Discover' })).toHaveValue('dune');
     expect(drawn.browsing).toEqual({ kind: 'series', query: 'dune' });
 
     await userEvent.click(screen.getByRole('button', { name: 'Back to results' }));

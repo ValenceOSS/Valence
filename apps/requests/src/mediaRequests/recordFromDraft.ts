@@ -33,6 +33,7 @@ const recordFromDraft = (
   tmdbId: draft.tmdbId,
   musicBrainzId: draft.musicBrainzId,
   openLibraryId: draft.openLibraryId,
+  asin: draft.kind === 'book' ? draft.asin : null,
   seriesAsin: draft.kind === 'bookSeries' ? draft.seriesAsin : null,
   seriesRequestId: null,
   ...requestFactsOf(draft.catalogue),

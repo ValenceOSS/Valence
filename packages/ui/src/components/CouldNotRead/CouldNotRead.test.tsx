@@ -19,9 +19,11 @@ describe('CouldNotRead', () => {
       />,
     );
 
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'The books couldn’t be read. Couldn’t reach Open Library.',
-    );
+    expect(
+      screen.getByRole('heading', { name: 'The books couldn’t be read.' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Couldn’t reach Open Library.')).toBeInTheDocument();
+    expect(screen.queryByText(/may be unreachable/)).not.toBeInTheDocument();
   });
 
   it('announces itself, so somebody who cannot see it is told too', () => {

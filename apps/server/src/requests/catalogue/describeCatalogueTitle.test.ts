@@ -365,6 +365,55 @@ describe('describeCatalogueTitle', () => {
     expect(await describeCatalogueTitle(asked, 'book', 'asin:B9')).toBeNull();
   });
 
+  it('describes a book listed from Audible as Audible sells it, with who reads it', async () => {
+    const describeAudiobook = vi.fn(() =>
+      Promise.resolve({
+        source: 'audible' as const,
+        id: 'B08G9PRS1K',
+        asin: 'B08G9PRS1K',
+        title: 'Project Hail Mary',
+        subtitle: null,
+        authors: ['Andy Weir'],
+        narrators: ['Ray Porter'],
+        series: null,
+        year: 2021,
+        runtimeSeconds: 58_200,
+        language: 'English',
+        publisher: null,
+        coverUrl: 'https://m.media-amazon.com/hail-mary.jpg',
+        isAbridged: false,
+        overview: 'A lone astronaut wakes up.',
+        genres: ['Science Fiction'],
+      }),
+    );
+    const resolveBook = vi.fn(() => Promise.resolve(21_277_329));
+    const asked = { ...sources(), describeAudiobook, resolveBook };
+
+    expect(await describeCatalogueTitle(asked, 'book', 'asin:B08G9PRS1K')).toMatchObject({
+      kind: 'book',
+      id: 'asin:B08G9PRS1K',
+      title: 'Project Hail Mary',
+      subtitle: 'Andy Weir',
+      narrators: ['Ray Porter'],
+      runtimeMinutes: 970,
+      posterUrl: 'https://m.media-amazon.com/hail-mary.jpg',
+    });
+    expect(describeAudiobook).toHaveBeenCalledWith('B08G9PRS1K');
+    expect(resolveBook).not.toHaveBeenCalled();
+  });
+
+  it('falls back to Open Library for a book Audible does not answer for', async () => {
+    const asked = {
+      ...sources(),
+      describeAudiobook: vi.fn(() => Promise.resolve(null)),
+      resolveBook: vi.fn(() => Promise.resolve(21_277_329)),
+    };
+
+    expect(await describeCatalogueTitle(asked, 'book', 'asin:B08G9PRS1K')).toMatchObject({
+      id: '21277329',
+    });
+  });
+
   it('finds nothing of a book Open Library does not know, or an id that is not a number', async () => {
     const asked = sources();
 

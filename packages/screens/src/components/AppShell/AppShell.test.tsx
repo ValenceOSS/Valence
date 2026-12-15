@@ -538,11 +538,11 @@ describe('the places the bar offers', () => {
     expect(offered()).toEqual(['Home']);
   });
 
-  it('offers Discover and the calendar only to somebody who may ask for things', async () => {
+  it('offers Explore and the calendar only to somebody who may ask for things', async () => {
     showsTheCalendar();
 
     const asking = (): string[] =>
-      ['Discover', 'Calendar'].filter(
+      ['Explore', 'Calendar'].filter(
         (name) =>
           within(screen.getByRole('navigation', { name: 'Sections' })).queryByRole('button', {
             name,
@@ -555,7 +555,7 @@ describe('the places the bar offers', () => {
     view.rerender(<AppShell {...props} mayRequest />);
 
     await waitFor(() => {
-      expect(asking()).toEqual(['Discover', 'Calendar']);
+      expect(asking()).toEqual(['Explore', 'Calendar']);
     });
   });
 
@@ -569,7 +569,7 @@ describe('the places the bar offers', () => {
 
     expect(
       await within(screen.getByRole('navigation', { name: 'Sections' })).findByRole('button', {
-        name: 'Discover',
+        name: 'Explore',
       }),
     ).toBeInTheDocument();
     expect(

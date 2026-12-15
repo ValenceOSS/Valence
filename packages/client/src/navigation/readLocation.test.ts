@@ -17,11 +17,11 @@ describe('readLocation', () => {
   });
 
   it('reads what was searched for', () => {
-    expect(at('/search?q=blade').search).toBe('blade');
+    expect(at('/films?search=open&q=blade').finding).toBe('blade');
   });
 
   it('reads an item opened over a section', () => {
-    expect(at('/search?q=blade&item=abc').inspecting).toBe('abc');
+    expect(at('/films?item=abc').inspecting).toBe('abc');
   });
 
   it('reads a book opened over a section', () => {
@@ -59,8 +59,8 @@ describe('writeLocation', () => {
   });
 
   it('writes what was searched for', () => {
-    expect(writeLocation({ ...HOME, section: 'search', search: 'blade runner' })).toBe(
-      '/search?q=blade+runner',
+    expect(writeLocation({ ...HOME, section: 'films', finding: 'blade runner' })).toBe(
+      '/films?search=open&q=blade+runner',
     );
   });
 
@@ -85,9 +85,7 @@ describe('writeLocation', () => {
   });
 
   it('writes an open item as a query, so closing it returns where it opened from', () => {
-    expect(writeLocation({ ...HOME, section: 'search', inspecting: 'abc' })).toBe(
-      '/search?item=abc',
-    );
+    expect(writeLocation({ ...HOME, section: 'films', inspecting: 'abc' })).toBe('/films?item=abc');
   });
 
   it('gives watching the path, since it is the thing worth sending somebody', () => {
@@ -112,8 +110,8 @@ describe('writeLocation', () => {
 
   it('writes what it can read back', () => {
     const place = {
-      section: 'search',
-      search: 'blade',
+      section: 'films',
+      search: '',
       inspecting: 'abc',
       book: 'def',
       show: null,
@@ -126,6 +124,7 @@ describe('writeLocation', () => {
       filters: null,
       library: null,
       account: null,
+      finding: 'blade',
       listen: null,
       asking: null,
       requestsView: null,
@@ -195,8 +194,8 @@ describe('writeLocation', () => {
 
 describe('a genre kept in the address', () => {
   it('writes the genre a search is narrowed to', () => {
-    expect(writeLocation({ ...HOME, section: 'search', genre: 'Science fiction' })).toBe(
-      '/search?genre=Science+fiction',
+    expect(writeLocation({ ...HOME, section: 'films', genre: 'Science fiction' })).toBe(
+      '/films?genre=Science+fiction',
     );
   });
 
@@ -344,24 +343,31 @@ describe('downloads, which are a page of the account', () => {
   });
 });
 
-describe('search, which is a page of its own', () => {
-  it('is written as its own address, carrying what was typed', () => {
-    expect(writeLocation({ ...HOME, section: 'search', search: 'blade' })).toBe('/search?q=blade');
+describe('search, which is a sheet over whatever section it was opened from', () => {
+  it('is written over the section beneath it, carrying what was typed', () => {
+    expect(writeLocation({ ...HOME, section: 'films', finding: 'blade' })).toBe(
+      '/films?search=open&q=blade',
+    );
   });
 
-  it('leaves what was typed behind when somewhere else is written, so no page filters by it', () => {
+  it('is written raised before anything is typed', () => {
+    expect(writeLocation({ ...HOME, finding: '' })).toBe('/?search=open');
+  });
+
+  it('leaves what was typed behind once lowered, so no page filters by it', () => {
     expect(writeLocation({ ...HOME, section: 'films', search: 'blade' })).toBe('/films');
   });
 
-  it('reads the page and what was typed back out of the address', () => {
-    const place = placeIn('/search', { q: 'blade' });
+  it('reads the section beneath and what was typed back out of the address', () => {
+    const place = placeIn('/films', { search: 'open', q: 'blade' });
 
-    expect(place.section).toBe('search');
-    expect(place.search).toBe('blade');
+    expect(place.section).toBe('films');
+    expect(place.finding).toBe('blade');
+    expect(place.search).toBe('');
   });
 
-  it('still answers the addresses held from when it was a sheet', () => {
-    expect(placeIn('/films', { search: 'open' }).section).toBe('search');
-    expect(placeIn('/films', {}).section).toBe('films');
+  it('still answers the address it was once a page at, raised over the home page', () => {
+    expect(placeIn('/search', { q: 'blade' })).toMatchObject({ section: 'home', finding: 'blade' });
+    expect(placeIn('/films', {}).finding).toBeNull();
   });
 });

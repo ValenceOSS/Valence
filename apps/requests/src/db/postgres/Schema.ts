@@ -288,6 +288,7 @@ const mediaRequest = requestsSchema.table(
     imdbId: text('imdb_id'),
     musicBrainzId: text('music_brainz_id'),
     openLibraryId: integer('open_library_id'),
+    asin: text('asin'),
     title: text('title').notNull(),
     artistName: text('artist_name'),
     year: integer('year'),
@@ -356,6 +357,7 @@ const mediaRequest = requestsSchema.table(
     unique('media_request_music').on(table.kind, table.musicBrainzId),
     unique('media_request_book').on(table.kind, table.openLibraryId),
     unique('media_request_book_series').on(table.kind, table.seriesAsin),
+    unique('media_request_audiobook').on(table.kind, table.asin),
   ],
 );
 

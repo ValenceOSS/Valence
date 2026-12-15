@@ -55,6 +55,20 @@ describe('DiscoverResults', () => {
     expect(onAsk).toHaveBeenCalledWith('film:438631');
   });
 
+  it('shows only the kinds it is told to', () => {
+    found.now = {
+      ...NOTHING,
+      films: [aCatalogueTitle({ title: 'Dune', id: '438631' })],
+      books: [aCatalogueTitle({ kind: 'book', title: 'Dune Messiah', id: '27448' })],
+      count: 2,
+    };
+
+    renderInAnAddress(<DiscoverResults query="dune" kinds={new Set(['books'])} onAsk={vi.fn()} />);
+
+    expect(screen.getByRole('heading', { name: 'Books' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Movies' })).not.toBeInTheDocument();
+  });
+
   it('opens everything found of films or of shows, where the server reads past a rail', async () => {
     const onSeeAll = vi.fn();
 

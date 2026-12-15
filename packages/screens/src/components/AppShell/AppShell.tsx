@@ -174,7 +174,7 @@ const SECTION_LABELS: Record<ShellSection, string> = {
   favourites: say('common.favourites'),
   read: say('common.books'),
   music: say('common.audio'),
-  requests: say('common.discover'),
+  requests: say('common.explore'),
   calendar: say('common.calendar'),
   search: say('common.search'),
   account: say('common.account'),

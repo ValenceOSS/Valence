@@ -1,0 +1,2 @@
+ALTER TABLE "valence_requests"."media_request" ADD COLUMN "asin" text;--> statement-breakpoint
+ALTER TABLE "valence_requests"."media_request" ADD CONSTRAINT "media_request_audiobook" UNIQUE("kind","asin");

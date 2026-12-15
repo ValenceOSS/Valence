@@ -7,7 +7,6 @@ import type { AudiobookShelf } from '@ValenceContracts/schemas/AudiobookDiscover
 
 vi.mock('@ValenceClient/books/fetchAudiobookDiscovery', () => ({
   fetchAudiobookDiscovery: vi.fn(),
-  fetchAudiobookRequestKey: vi.fn(),
 }));
 vi.mock('@ValenceScreens/books/useAudiobookWishes', () => ({
   useAudiobookWishes: () => ({ isFollowing: () => false, follow: vi.fn(), hide: vi.fn() }),
