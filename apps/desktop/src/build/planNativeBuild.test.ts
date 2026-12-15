@@ -38,8 +38,29 @@ describe('planNativeBuild', () => {
     expect(() => planNativeBuild('win32', 'ia32')).toThrow(/Windows on ia32/u);
   });
 
-  it('builds nothing on a Mac or Linux, which sign in with a passkey in the browser', () => {
-    expect(planNativeBuild('darwin', 'arm64')).toEqual({ kind: 'none' });
+  it('builds a Mac module for a named target, left unstripped so the system will load it', () => {
+    expect(planNativeBuild('darwin', 'arm64')).toEqual({
+      kind: 'build',
+      args: [
+        'build',
+        '--release',
+        '-p',
+        'valence-desktop-native',
+        '--target',
+        'aarch64-apple-darwin',
+        '--config',
+        'profile.release.strip=false',
+      ],
+      library: 'target/aarch64-apple-darwin/release/libvalence_desktop_native.dylib',
+      module: 'valence-arm64.node',
+    });
+  });
+
+  it('refuses a Mac processor it has no target for', () => {
+    expect(() => planNativeBuild('darwin', 'ia32')).toThrow();
+  });
+
+  it('builds nothing on Linux, which signs in with a passkey in the browser', () => {
     expect(planNativeBuild('linux', 'x64')).toEqual({ kind: 'none' });
     expect(planNativeBuild('linux', 'arm64')).toEqual({ kind: 'none' });
   });

@@ -23,7 +23,7 @@ describe('TitleProgress', () => {
     );
 
     expect(screen.getByRole('img', { name: 'Where everything stands' })).toBeInTheDocument();
-    expect(screen.getByText('In the library').parentElement).toHaveTextContent('2In the library');
+    expect(screen.getByText('Available').parentElement).toHaveTextContent('2Available');
     expect(screen.getByText('Failed').parentElement).toHaveTextContent('1Failed');
     expect(screen.queryByText('Missing')).not.toBeInTheDocument();
   });

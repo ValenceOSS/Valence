@@ -63,7 +63,7 @@ const createMemoryNotificationStore = ({
       });
     },
 
-    notify: (recipients, { event, title, body, link }) => {
+    notify: (recipients, { event, title, body, link, picture = null }) => {
       const written = recipients.map(({ userId, profileId }) => {
         const notification: Notification = {
           id: randomUUID(),
@@ -71,6 +71,7 @@ const createMemoryNotificationStore = ({
           title,
           body,
           link,
+          picture,
           createdAt: new Date().toISOString(),
           readAt: null,
         };

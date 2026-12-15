@@ -22,7 +22,7 @@ import type { ChoiceListProps } from './ChoiceList.types';
  * @param value - The one picked, or nothing yet.
  * @param onChoose - Told which one was pressed.
  * @param look - Rows down the page, or tiles side by side for a few weighty options, the one
- *   picked marked by a frame that slides to it.
+ *   picked marked by a frame that slides to it, each led by its picture where it has one.
  * @param className - Extra classes for the caller's own layout.
  */
 const ChoiceList = ({
@@ -159,6 +159,12 @@ const ChoiceTiles = ({
                 transition={revealTransition(prefersReducedMotion)}
               />
             ) : null}
+
+            {choice.picture === undefined ? null : (
+              <span aria-hidden className="relative mb-1.5 flex w-full">
+                {choice.picture}
+              </span>
+            )}
 
             <span className="relative flex w-full items-center justify-between gap-2 text-sm font-semibold text-text">
               {choice.title}

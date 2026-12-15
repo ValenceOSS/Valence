@@ -43,6 +43,9 @@ const createMemoryHiddenService = (
             subjectId: row.subjectId,
             title: state.titles?.[row.subjectId] ?? row.subjectId,
             hiddenAt: row.hiddenAt.toISOString(),
+            artworkMediaId: row.kind === 'item' ? row.subjectId : null,
+            libraryKind: null,
+            libraryFlavour: null,
           })),
       ),
 

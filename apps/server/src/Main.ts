@@ -52,6 +52,7 @@ import type { RadioOptions } from '@ValenceServer/radio/RadioOptions';
 import type { RadioBrowse, RadioStation } from '@ValenceContracts/schemas/RadioStation';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
 import { createDatabaseBookStandings } from '@ValenceServer/books/standings/createDatabaseBookStandings';
+import { hasMusicLibrary } from '@ValenceServer/music/hasMusicLibrary';
 import { createDatabaseMusicPreferences } from '@ValenceServer/music/preferences/createDatabaseMusicPreferences';
 import { discographyOf } from '@ValenceServer/music/discography/discographyOf';
 import { readAheadAtOnce } from '@ValenceServer/music/web/readAheadAtOnce';
@@ -430,6 +431,7 @@ import { describeArtistForRequest } from '@ValenceServer/requests/musicBrainz/de
 import { findAlbumsOfSongs } from '@ValenceServer/requests/musicBrainz/findAlbumsOfSongs';
 import { createMissingAlbumMatcher } from '@ValenceServer/requests/missingAlbums/createMissingAlbumMatcher';
 import { searchMusicCatalogue } from '@ValenceServer/requests/musicBrainz/searchMusicCatalogue';
+import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
 import type {
   MediaRequest,
   MediaRequestKind,
@@ -744,6 +746,9 @@ import { isASocketFromHere } from '@ValenceServer/realtime/isASocketFromHere';
 import { isStillSignedIn } from '@ValenceServer/auth/isStillSignedIn';
 import { createBetterAuthApiKeyService } from '@ValenceServer/auth/createBetterAuthApiKeyService';
 import { valenceUserAgent } from '@ValenceCore/network/valenceUserAgent';
+import { requestCatalogueOfAudiobook } from '@ValenceServer/requests/audible/requestCatalogueOfAudiobook';
+import type { AudiobookFound } from '@ValenceServer/books/matching/AudiobookFound';
+
 const READS_THE_REQUESTS_CONSOLE_EVERY_MS = 10_000;
 
 const MEASURES_THIS_PROCESS_EVERY_MS = 5_000;
@@ -2296,6 +2301,7 @@ const readTopSongs = async (viewer: Viewer, artist: string): Promise<ArtistTopSo
 
 const musicServices: MusicServices = {
   playedFrom: musicPlayedFrom,
+  plays: musicPlays,
   folders: createDatabasePlaylistFolders(db),
   library: musicLibrary,
   mixes: createMixes({
@@ -3949,6 +3955,7 @@ const jobs = createJobQueue({
               describeMusicForRequest,
               describeSongForRequest: (asked) => describeSongForRequest(musicWebIdle, asked),
               describeBookForRequest: describeBook,
+              describeAudiobookForRequest: describeAudiobook,
               describeBookSeriesForRequest: describeBookSeries,
             },
             { ...request, asAnime: into?.kind === 'anime' },
@@ -4710,6 +4717,7 @@ const jobs = createJobQueue({
               title: notice.title,
               body: notice.body,
               link: notice.link,
+              picture: notice.picture,
               vapid,
               phones,
               ...(part.only === undefined ? {} : { only: part.only }),
@@ -5354,6 +5362,35 @@ const seriesDescribed = createAnswerKeeper<RequestCatalogue | null>(SERIES_KEPT_
 const describeBookSeries = (seriesAsin: string): Promise<RequestCatalogue | null> =>
   seriesDescribed.keep(seriesAsin, () => describeBookSeriesForRequest(musicWeb, seriesAsin));
 
+const audiobooksRead = createAnswerKeeper<AudiobookFound | null>(SERIES_KEPT_FOR_MS, {
+  holds: 500,
+});
+
+/**
+ * One recording Audible sells, from this server's store, by its Audible id, kept a day.
+ *
+ * @param asin - Its Audible id.
+ * @returns The recording, or null where Audible does not know it.
+ */
+const readAudiobook = (asin: string): Promise<AudiobookFound | null> =>
+  audiobooksRead.keep(asin, async () => {
+    const [found] = await readAudibleMatches(musicWeb, await audibleMarket(), { asin });
+
+    return found ?? null;
+  });
+
+/**
+ * What Audible says of a book asked for by its Audible id, for a request.
+ *
+ * @param asin - Its Audible id.
+ * @returns What a request keeps of it, or null where Audible does not know it.
+ */
+const describeAudiobook = async (asin: string): Promise<RequestCatalogue | null> => {
+  const found = await readAudiobook(asin);
+
+  return found === null ? null : requestCatalogueOfAudiobook(found);
+};
+
 const studioed = createAnswerKeeper<CatalogueStudio[]>(CHARTS_LIVE_FOR_MS);
 
 const ALBUM_PAGES_SHOWN = 1;
@@ -5432,7 +5469,15 @@ const readDiscography = async (
 
 musicServices.discography = readDiscography;
 
-void musicServices.editors?.warm();
+void hasMusicLibrary(db)
+  .then(async (hasMusic) => {
+    if (hasMusic) {
+      await musicServices.editors?.warm();
+    }
+  })
+  .catch((error: Error) => {
+    log.warn('music', `catalogue playlists: could not be read ahead: ${error.message}`);
+  });
 
 musicServices.preferences = createDatabaseMusicPreferences(
   db,
@@ -5641,6 +5686,14 @@ const discovery: Discovery = {
   describeMusic: (musicBrainzId, kind) => keptRead(readsNow.description(musicBrainzId, kind)),
   bookShelves: () => shelved.keep('books', () => readOpenLibraryShelves(musicWeb)),
   searchBooks: async (query) => mangaTitles.retitled(await searchOpenLibrary(askedWeb, query)),
+  searchAudiobooks: async (query) => {
+    const market = await audibleMarket();
+
+    return (await readAudibleMatches(askedWeb, market, { keywords: query })).filter(
+      (found) => found.language === null || found.language.toLowerCase() === market.language,
+    );
+  },
+  describeAudiobook: readAudiobook,
   aboutBook: (title, author) =>
     booksAbout.keep(`${author ?? ''}\n${title}`, () =>
       readOpenLibraryAbout(askedWeb, title, author),
@@ -5978,6 +6031,40 @@ const LINKS_TO_ARRIVALS: Record<MediaRequestKind, (mediaId: string) => string> =
 };
 
 /**
+ * What a request that has arrived is shown with among the notifications: the film's poster, the
+ * programme's by way of one of its episodes, the album's cover, the book's.
+ *
+ * @param kind - What was asked for.
+ * @param mediaId - The film, the series, the album or the book the library found.
+ * @returns The picture, or nothing where a programme has no episode to show it by.
+ */
+const pictureOfArrival = async (
+  kind: MediaRequestKind,
+  mediaId: string,
+): Promise<NotificationPicture | null> => {
+  switch (kind) {
+    case 'film':
+      return { kind: 'title', mediaId };
+    case 'series': {
+      const [episode] = await libraryService.itemsForShare({
+        kind: 'series',
+        mediaId: null,
+        seriesId: mediaId,
+      });
+
+      return episode === undefined ? null : { kind: 'title', mediaId: episode.id };
+    }
+    case 'artist':
+    case 'album':
+    case 'song':
+      return { kind: 'album', albumId: mediaId };
+    case 'book':
+    case 'bookSeries':
+      return { kind: 'book', bookId: mediaId };
+  }
+};
+
+/**
  * Ties a request to the item the library found it as, and tells whoever asked that it is ready —
  * in the app, and by push where they chose — and anything subscribed, where this is what made it
  * ready rather than a scan of the library that got there first.
@@ -6265,6 +6352,7 @@ const tellOfArrival = async (
   const keptBelow = askersKeptBelow(filed, profiles?.kind === 'answered' ? profiles.value : []);
   const told = new Set(keptBelow.map((asker) => asker.id));
   const vapid = await readPushKeys();
+  const picture = await pictureOfArrival(filed.kind, mediaId);
   const tell = (only: string[], body: Said, askers: readonly Requester[]) =>
     notifyHousehold({
       store: notifications,
@@ -6272,6 +6360,7 @@ const tellOfArrival = async (
       title: saying('server.main.titleIsReady', { title: filed.title }),
       body,
       link: LINKS_TO_ARRIVALS[filed.kind](mediaId),
+      picture,
       vapid,
       phones,
       only,
@@ -7902,6 +7991,7 @@ const app = createApp({
       return keeper.keep(key, read);
     }),
   describeBookForRequest: describeBook,
+  describeAudiobookForRequest: describeAudiobook,
   describeBookSeriesForRequest: describeBookSeries,
   searchMusicCatalogue: (query, kind) => searchMusicCatalogue(musicWebNow, query, kind),
   missingAlbums: createMissingAlbumMatcher({

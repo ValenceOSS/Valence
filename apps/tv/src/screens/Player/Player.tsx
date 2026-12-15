@@ -11,6 +11,7 @@ import { playbackQueries } from '@ValenceClient/query/playbackQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
+import { useShuffledNext } from '@ValenceClient/playback/useShuffledNext';
 import { useTheProgrammeOfEpisode } from '@ValenceClient/library/useTheProgrammeOfEpisode';
 import { summariseDetail } from '@ValenceClient/library/summariseDetail';
 import { decideWhatFollows } from '@ValenceClient/playback/decideWhatFollows';
@@ -108,6 +109,8 @@ const HIDES_AFTER_MS = 5000;
 
 const SKIPS_BY = 10;
 
+const NOTHING_SHUFFLED: readonly string[] = [];
+
 const SCRUBS_BY = 10;
 
 const HELD_STEPS_EVERY_MS = 100;
@@ -195,13 +198,17 @@ const qualityLabelOf = (quality: QualityPreference): string =>
  * @param carriedOn - How many episodes have followed on their own before this one.
  * @param startedFrom - The device that started it here, such as a phone, said on a card in the top
  *   right as it starts so the room knows where it came from.
+ * @param shuffled - The episodes already played in the shuffle this one carries on, where the
+ *   programme is being shuffled; the controls turn shuffling on and off, and while it is on what
+ *   follows is an episode not yet played in it, picked at random.
  * @param onLeave - Told when the title ends with nothing after it, or somebody gives up on it. In a
  *   watch party a title ending is not leaving it: the player stays on its last frame for the party
  *   to move on, or for them to leave.
  * @param onNext - Told to play the next episode, how many will then have followed on untouched, and
  *   the soundtrack language this one was heard in where it was sent one or a track was chosen, for
- *   the next to be heard in too. Without it nothing is offered to follow on, for a guest in a watch
- *   party, who waits for the party to move on.
+ *   the next to be heard in too, and the episodes played in the shuffle where it is shuffling.
+ *   Without it nothing is offered to follow on, for a guest in a watch party, who waits for the
+ *   party to move on.
  * @param watchParty - The watch party this television holds. Where it is watching this, the film is
  * kept in step with the room — Play/Pause, skipping and scrubbing go to the room rather than
  * straight to the player, and what the others did is said over the picture — and the party is
@@ -216,6 +223,7 @@ const Player = ({
   subtitleLanguage,
   audioLanguage,
   startedFrom,
+  shuffled,
   onLeave,
   onNext,
   watchParty,
@@ -258,9 +266,24 @@ const Player = ({
     [show.data, onNext],
   );
 
+  const [isShuffling, setIsShuffling] = useState(shuffled !== undefined);
+  const shuffle = useShuffledNext({
+    isOn: isShuffling,
+    playingId: mediaId,
+    episodes,
+    playedBefore: shuffled ?? NOTHING_SHUFFLED,
+  });
+  const shuffledNext = shuffle.next;
+  const shuffledSoFar = isShuffling ? shuffle.played : undefined;
+
   const following = useMemo(
-    () => (summary === null || episodes.length === 0 ? null : nextEpisode(episodes, summary)),
-    [summary, episodes],
+    () =>
+      isShuffling
+        ? shuffledNext
+        : summary === null || episodes.length === 0
+          ? null
+          : nextEpisode(episodes, summary),
+    [isShuffling, shuffledNext, summary, episodes],
   );
 
   const decided = decideWhatFollows({
@@ -967,10 +990,10 @@ const Player = ({
     (followedOn: boolean) => {
       if (following !== null) {
         isFollowingOn.current = followedOn;
-        onNext?.(following, followedOn ? carriedOn + 1 : 0, heardIn);
+        onNext?.(following, followedOn ? carriedOn + 1 : 0, heardIn, shuffledSoFar);
       }
     },
-    [following, onNext, carriedOn, heardIn],
+    [following, onNext, carriedOn, heardIn, shuffledSoFar],
   );
 
   const subtitleChoices = [
@@ -1102,7 +1125,7 @@ const Player = ({
 
     if (stepsBy === 'episode') {
       if (before !== undefined) {
-        onNext?.(before, 0, heardIn);
+        onNext?.(before, 0, heardIn, shuffledSoFar);
       }
 
       return;
@@ -1349,6 +1372,16 @@ const Player = ({
               ? null
               : () => {
                   goNext(false);
+                }
+          }
+          shuffle={
+            episodes.length < 2
+              ? null
+              : {
+                  isOn: isShuffling,
+                  onToggle: () => {
+                    setIsShuffling((was) => !was);
+                  },
                 }
           }
         />
@@ -1599,7 +1632,7 @@ const Player = ({
               return;
             }
 
-            onNext?.(chosen, 0, heardIn);
+            onNext?.(chosen, 0, heardIn, shuffledSoFar);
           }}
         />
       ) : null}

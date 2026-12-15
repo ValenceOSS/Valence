@@ -13,6 +13,8 @@ const aViewing = (change: Partial<Viewing> = {}): Viewing => ({
   title: 'Arrival',
   seriesTitle: null,
   seriesId: null,
+  seasonNumber: null,
+  episodeNumber: null,
   startedAt: '2026-09-01T20:00:00.000Z',
   lastWatchedAt: '2026-09-01T22:00:00.000Z',
   secondsWatched: 7_200,

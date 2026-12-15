@@ -1,4 +1,5 @@
 import { useAccountPanels } from '@ValenceMobile/components/TheAccount/useAccountPanels';
+import { accountPageDetail } from '@ValenceClient/accounts/accountPageDetail';
 import { say } from '@ValenceI18n/say';
 
 /**
@@ -14,25 +15,10 @@ const useAccountPanelHead = (panel: string): { title: string; detail: string | n
       ? say('common.downloads')
       : panel === 'requests'
         ? say('common.requests')
-        : panel === 'playback'
-          ? say('phone.theAccount.theProfile.whileWatching')
-          : panel === 'inbox'
-            ? say('common.notifications')
-            : (panels.find((one) => one.id === panel)?.label ?? say('common.account'));
-  const detail =
-    panel === 'security'
-      ? say('phone.theAccount.securityDetail')
-      : panel === 'devices'
-        ? say('phone.theAccount.devicesDetail')
-        : panel === 'history'
-          ? say('phone.theAccount.historyDetail')
-          : panel === 'home'
-            ? say('common.chooseWhatShowsOnYourHomePage')
-            : panel === 'hidden'
-              ? say('phone.theAccount.hiddenDetail')
-              : panel === 'shares'
-                ? say('phone.theAccount.sharesDetail')
-                : null;
+        : panel === 'inbox'
+          ? say('common.notifications')
+          : (panels.find((one) => one.id === panel)?.label ?? say('common.account'));
+  const detail = accountPageDetail(panel);
 
   return { title, detail };
 };

@@ -1,4 +1,4 @@
-import { ChevronDown, RotateCcw } from '@keyline-icons/react-native';
+import { ChevronDown, RotateCcw, Shuffle } from '@keyline-icons/react-native';
 import { Play } from '@keyline-icons/react-native/fill';
 import { StyleSheet, Text, View } from 'react-native';
 import { Button } from '@ValenceMobile/components/Button/Button';
@@ -58,7 +58,8 @@ const styles = StyleSheet.create({
  * rounded as the phone's own are: a play mark and what pressing it does, and, where somebody has
  * started it, a short bar of how far they got. Where it carries on from part way, a second short
  * segment joined to its end, lit faintly as the round buttons beneath are, starts it again from the
- * beginning, as a split button does.
+ * beginning, as a split button does, and for a programme a further segment after it shuffles its
+ * episodes, only the last segment rounded at the end.
  *
  * The same button does a card's main thing where that is not watching, such as asking for a film,
  * with its own mark in place of the play mark; while what it started is going it holds a spinner
@@ -76,6 +77,7 @@ const styles = StyleSheet.create({
  * @param watched - How much of it has been watched, or of whatever it says is going, from nothing
  *   to all of it, where any has.
  * @param onStartAgain - Told to play it from the beginning, where it would otherwise carry on.
+ * @param onShuffle - Told to play the programme's episodes in a random order, where it is one.
  * @param aside - What the segment joined to its end does, where it is not starting again.
  * @param isOnArtwork - Whether it sits over a picture rather than the page, where it is drawn white
  *   whatever the page's own ink, with its segment in a faint glass of white.
@@ -89,6 +91,7 @@ const APlayButton = ({
   dropsAMenu = false,
   watched = null,
   onStartAgain,
+  onShuffle,
   aside: given,
   isOnArtwork = false,
 }: APlayButtonProps) => {
@@ -101,6 +104,12 @@ const APlayButton = ({
     (onStartAgain === undefined
       ? undefined
       : { icon: RotateCcw, label: say('common.startAgain'), onPress: onStartAgain });
+  const asides = [
+    ...(aside === undefined ? [] : [aside]),
+    ...(onShuffle === undefined
+      ? []
+      : [{ icon: Shuffle, label: say('common.shuffleEpisodes'), onPress: onShuffle }]),
+  ];
   const play = (
     <Button
       tone="bare"
@@ -108,9 +117,7 @@ const APlayButton = ({
       isDisabled={isDisabled || isBusy}
       {...(onPress === undefined ? { isOnlyDrawn: true } : { onPress })}
     >
-      <View
-        style={[styles.button, aside !== undefined && styles.joined, { backgroundColor: fill }]}
-      >
+      <View style={[styles.button, asides.length > 0 && styles.joined, { backgroundColor: fill }]}>
         {isBusy ? (
           <ASpinner colour={ink} />
         ) : (
@@ -139,21 +146,24 @@ const APlayButton = ({
     </Button>
   );
 
-  return aside === undefined ? (
+  return asides.length === 0 ? (
     play
   ) : (
     <View style={styles.split}>
       <View style={styles.main}>{play}</View>
-      <Button tone="bare" label={aside.label} onPress={aside.onPress}>
-        <View
-          style={[
-            styles.again,
-            { backgroundColor: withAlpha(asideInk, isOnArtwork ? 0.22 : 0.12) },
-          ]}
-        >
-          <Icon of={aside.icon} size={20} colour={asideInk} />
-        </View>
-      </Button>
+      {asides.map((each, at) => (
+        <Button key={each.label} tone="bare" label={each.label} onPress={each.onPress}>
+          <View
+            style={[
+              styles.again,
+              at < asides.length - 1 && styles.joined,
+              { backgroundColor: withAlpha(asideInk, isOnArtwork ? 0.22 : 0.12) },
+            ]}
+          >
+            <Icon of={each.icon} size={20} colour={asideInk} />
+          </View>
+        </Button>
+      ))}
     </View>
   );
 };

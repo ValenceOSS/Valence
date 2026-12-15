@@ -25,6 +25,7 @@ const aNotice = (id: string, overrides: Partial<Notification> = {}): Notificatio
   title: sayVerbatim('Dune is here'),
   body: sayVerbatim('Ready to watch'),
   link: '/?item=dune',
+  picture: null,
   createdAt: '2026-09-23T00:00:00.000Z',
   readAt: null,
   ...overrides,

@@ -7,6 +7,7 @@ import { useAppliedBrand } from '@ValenceScreens/brand/useAppliedBrand';
 import { useAppliedRoundness } from '@ValenceScreens/roundness/useAppliedRoundness';
 import { useAppliedPluginTheme } from '@ValenceScreens/theme/useAppliedPluginTheme';
 import { useAppliedMotion } from '@ValenceScreens/motion/useAppliedMotion';
+import { useAppliedLook } from '@ValenceScreens/look/useAppliedLook';
 import { useLanguageFollowsTheProfile } from '@ValenceScreens/language/useLanguageFollowsTheProfile';
 import { sendWatchedOffline } from '@ValenceClient/offline/watchedOffline';
 import { sendListenedOffline } from '@ValenceClient/offline/listenedOffline';
@@ -49,6 +50,7 @@ const ValenceRoot = ({ initialTitle }: ValenceRootProps) => {
   useAppliedRoundness();
   useAppliedBrand();
   useAppliedPluginTheme();
+  useAppliedLook();
   useLanguageFollowsTheProfile();
 
   const howMuchMovement = useAppliedMotion();

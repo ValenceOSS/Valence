@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { DiscordStatusCard } from './DiscordStatusCard';
 
@@ -19,7 +19,7 @@ describe('DiscordStatusCard', () => {
     expect(screen.getByText('Series 4, Episode 9')).toBeInTheDocument();
   });
 
-  it('draws a Rich Presence key from its own copy of the asset, and an address as it is', () => {
+  it('draws a Rich Presence key from its own copy of the asset, and an address as it is', async () => {
     const { rerender } = render(
       <DiscordStatusCard
         heading="Watching Valence"
@@ -43,10 +43,12 @@ describe('DiscordStatusCard', () => {
       />,
     );
 
-    expect(screen.getByRole('img', { name: 'Valence' })).toHaveAttribute(
-      'src',
-      'https://image.tmdb.org/t/p/w500/a.jpg',
-    );
+    await waitFor(() => {
+      expect(screen.getByRole('img', { name: 'Valence' })).toHaveAttribute(
+        'src',
+        'https://image.tmdb.org/t/p/w500/a.jpg',
+      );
+    });
   });
 
   it('draws the badge over the corner where there is one', () => {

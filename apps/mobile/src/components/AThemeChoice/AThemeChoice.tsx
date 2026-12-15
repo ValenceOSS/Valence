@@ -19,7 +19,6 @@ const SCHEMES = [
 ] as const;
 
 const styles = StyleSheet.create({
-  asks: { gap: 4 },
   row: { gap: 12, padding: 16 },
   themes: { gap: 8, paddingBottom: 16, paddingHorizontal: 16 },
 });
@@ -39,15 +38,12 @@ const AThemeChoice = () => {
   return (
     <AGroup title={say('common.theme')}>
       <View style={styles.row}>
-        <View style={styles.asks}>
-          <Words>{say('phone.aThemeChoice.lightOrDark')}</Words>
-          <Words size="small" tone="muted">
-            {say('phone.aThemeChoice.lightDarkOrAsThePhoneIs')}
-          </Words>
-        </View>
+        <Words size="small" tone="muted">
+          {say('phone.aThemeChoice.lightDarkOrAsThePhoneIs')}
+        </Words>
 
         <SegmentedRow
-          label={say('phone.aThemeChoice.lightOrDark')}
+          label={say('common.theme')}
           items={SCHEMES}
           value={theme}
           onSelect={(said) => {

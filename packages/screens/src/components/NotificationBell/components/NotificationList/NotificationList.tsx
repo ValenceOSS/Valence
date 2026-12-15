@@ -7,14 +7,6 @@ import { ChevronRight as ChevronRightIcon } from '@keyline-icons/react';
 import {
   Bin as BinFilledIcon,
   CircleCheck as CircleCheckFilledIcon,
-  CircleCheck as CircleCheckIcon,
-  Download as DownloadIcon,
-  Film as FilmIcon,
-  Lock as LockIcon,
-  MusicNote as MusicNoteIcon,
-  Sparkles as SparklesIcon,
-  Unlink as UnlinkIcon,
-  Users as UsersIcon,
 } from '@keyline-icons/react/fill';
 import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
@@ -25,24 +17,12 @@ import { TabRow } from '@ValenceUI/TabRow';
 import { Tabs } from '@ValenceUI/Tabs';
 import { groupByDay } from '@ValenceScreens/components/NotificationBell/groupByDay';
 import type { NotificationDay } from '@ValenceScreens/components/NotificationBell/groupByDay';
-import type { NotificationEvent } from '@ValenceContracts/schemas/Notification';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import { NotificationPicture } from '@ValenceScreens/components/NotificationBell/components/NotificationList/components/NotificationPicture/NotificationPicture';
 import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
 import { useTicking } from '@ValenceScreens/clock/useTicking';
 import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY';
 import type { NotificationListProps } from './NotificationList.types';
 import { say } from '@ValenceI18n/say';
-
-const EVENT_ICONS: Record<NotificationEvent, IconGlyph> = {
-  'media.added': FilmIcon,
-  'party.invited': UsersIcon,
-  'sharing.withdrawn': UnlinkIcon,
-  'requests.available': CircleCheckIcon,
-  'downloads.ready': DownloadIcon,
-  'requests.albumsFound': MusicNoteIcon,
-  'plugins.message': SparklesIcon,
-  'profiles.pinLocked': LockIcon,
-};
 
 const DAY_NAMES: Record<NotificationDay, string> = {
   today: say('common.today'),
@@ -52,7 +32,7 @@ const DAY_NAMES: Record<NotificationDay, string> = {
 
 /**
  * The list behind the bell, on one card: what has happened, sorted under the day it arrived, with
- * only what has not been read a tab away, each with a mark for what kind of thing happened, and the
+ * only what has not been read a tab away, each with the poster or cover of what it is about or a mark for it, and the
  * switch for having them pushed to this device even when the application is closed.
  *
  * @param notifications - What to show, newest first.
@@ -62,6 +42,8 @@ const DAY_NAMES: Record<NotificationDay, string> = {
  * @param onReadAll - Told to mark everything read.
  * @param onClearAll - Told to take everything off the bell, which is different from having read it.
  * @param onFollow - Told where a notification leads, when one is pressed.
+ * @param isPage - Whether it fills a page of its own, which names it and gives it the room, rather
+ *   than hanging under the bell.
  */
 const NotificationList = ({
   notifications,
@@ -71,6 +53,7 @@ const NotificationList = ({
   onReadAll,
   onClearAll,
   onFollow,
+  isPage = false,
 }: NotificationListProps) => {
   const now = useTicking(A_CAPTION_AGES_EVERY);
   const [showing, setShowing] = useState('all');
@@ -79,9 +62,9 @@ const NotificationList = ({
 
   return (
     <PanelCard
-      title={say('common.notifications')}
+      {...(isPage ? {} : { title: say('common.notifications') })}
       isFlush
-      className="w-[26rem] max-w-[calc(100vw-2rem)]"
+      className={isPage ? '' : 'w-[26rem] max-w-[calc(100vw-2rem)]'}
       actions={
         <>
           {unread === 0 ? null : (
@@ -123,7 +106,7 @@ const NotificationList = ({
             : say('screens.notificationBell.nothingYetNewFilmsAndEpisodes')}
         </p>
       ) : (
-        <div className="flex max-h-96 flex-col overflow-y-auto pb-1">
+        <div className={cn('flex flex-col pb-1', isPage ? '' : 'max-h-96 overflow-y-auto')}>
           {groupByDay(shown, now).map((group) => (
             <section key={group.day} className="flex flex-col">
               <h4 className={cn('px-4 pb-1 pt-3', GROUP_LABEL)}>{DAY_NAMES[group.day]}</h4>
@@ -149,15 +132,7 @@ const NotificationList = ({
                           }
                         }}
                       >
-                        <span
-                          className={
-                            isUnread
-                              ? 'flex size-9 shrink-0 items-center justify-center rounded-[0.625rem] border border-[var(--surface-line)] bg-[var(--surface-active)] text-text'
-                              : 'flex size-9 shrink-0 items-center justify-center rounded-[0.625rem] border border-[var(--surface-line)] bg-[var(--surface-hover)] text-text-muted'
-                          }
-                        >
-                          <Icon of={EVENT_ICONS[notification.event]} size={16} />
-                        </span>
+                        <NotificationPicture notification={notification} isUnread={isUnread} />
 
                         <span className="flex min-w-0 flex-1 flex-col gap-1">
                           <span

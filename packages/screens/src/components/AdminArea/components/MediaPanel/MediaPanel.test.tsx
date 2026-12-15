@@ -1085,7 +1085,11 @@ describe('MediaPanel', () => {
       id: '0f8fad5b-d9cb-469f-a165-70867728950e',
       libraryId: MUSIC.id,
       title: 'Blue',
-      artist: { id: '7c9e6679-7425-40de-944b-e07fc1f90ae7', name: 'Joni Mitchell' },
+      artist: {
+        id: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+        name: 'Joni Mitchell',
+        pictureUrl: null,
+      },
       year: 1971,
       genres: [],
       hasArtwork: false,

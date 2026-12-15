@@ -96,7 +96,9 @@ import type {
   ReleaseType,
 } from '@ValenceContracts/schemas/MediaRequest';
 import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
-import { bookAsTitle } from '@ValenceServer/requests/catalogue/discoverShelves';
+import { booksToAsk } from '@ValenceServer/requests/catalogue/booksToAsk';
+import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
+import type { AudiobookFound } from '@ValenceServer/books/matching/AudiobookFound';
 import { standTitles } from '@ValenceServer/requests/catalogue/standTitles';
 import { titleOfMusicHit } from '@ValenceServer/requests/catalogue/titleOfMusicHit';
 import { missingAlbumsForPlugins } from '@ValenceServer/requests/missingAlbums/missingAlbumsForPlugins';
@@ -340,6 +342,7 @@ const createAppContext = (options: CreateAppOptions) => {
     describeMusicForRequest = () => Promise.resolve(null),
     describeSongForRequest = () => Promise.resolve(null),
     describeBookForRequest = () => Promise.resolve(null),
+    describeAudiobookForRequest = () => Promise.resolve(null),
     describeBookSeriesForRequest = () => Promise.resolve(null),
     searchMusicCatalogue = () => Promise.resolve([]),
     missingAlbums = null,
@@ -1788,6 +1791,7 @@ const createAppContext = (options: CreateAppOptions) => {
         describeMusicForRequest,
         describeSongForRequest,
         describeBookForRequest,
+        describeAudiobookForRequest,
         describeBookSeriesForRequest,
       },
       asked,
@@ -1877,11 +1881,14 @@ const createAppContext = (options: CreateAppOptions) => {
     const account = await asker.account();
     const described = await catalogueFor(asked);
     const libraryKind = libraryKindOf(asked.kind);
+    const formatsAsked: readonly BookFormat[] | undefined =
+      asked.bookFormats ??
+      (asked.kind === 'book' && asked.asin !== undefined ? ['audiobook'] : undefined);
     const chosen = await libraryForRequest(
       asked.kind,
       asked.libraryId,
       described?.isAnime === true,
-      asked.bookFormats,
+      formatsAsked,
     );
     const catalogue =
       chosen?.kind === 'anime' && asked.kind === 'series' && (described?.anime ?? null) === null
@@ -1920,12 +1927,15 @@ const createAppContext = (options: CreateAppOptions) => {
             ? (catalogue.song?.recordingId ?? null)
             : (asked.musicBrainzId ?? null),
         openLibraryId: asked.openLibraryId ?? null,
+        asin: asked.kind === 'book' ? (asked.asin ?? null) : null,
         seasons: asked.seasons,
         followsNewSeasons: asked.followsNewSeasons,
         releaseTypes:
           asked.releaseTypes ?? (isMusicRequest(asked.kind) ? await defaultReleaseTypes() : null),
         ...(asked.kind === 'book' || asked.kind === 'bookSeries'
-          ? { bookFormats: bookFormatsFor(asked.bookFormats ?? ['ebook'], chosen.kind) }
+          ? {
+              bookFormats: bookFormatsFor(formatsAsked ?? ['ebook'], chosen.kind),
+            }
           : {}),
         profileId: profileId ?? chosen.requestProfileId,
         isPickedByHand: asked.isPickedByHand,
@@ -2025,17 +2035,41 @@ const createAppContext = (options: CreateAppOptions) => {
 
   /**
    * What the catalogues know by a name: films and series from the film catalogue, music from the
-   * music one and books from Open Library, each in the one shape a search answers with.
+   * music one, and books from Audible and Open Library together, ranked by how well each answers,
+   * each in the one shape a search answers with.
    *
    * @param query - What was typed.
    * @param kind - What kind of thing is being looked for.
    * @returns What matched, not yet stood against the library or the requests.
    */
+  /**
+   * The books a search finds on Audible and Open Library together, one of each, best answers
+   * first. Audible failing leaves what Open Library found; Open Library failing leaves what Audible
+   * found, and is only the search's failure where Audible found nothing either.
+   *
+   * @param query - What was typed.
+   * @returns The books.
+   */
+  const findBooksToAsk = async (query: string): Promise<UnstoodTitle[]> => {
+    const audible = discovery.searchAudiobooks(query).catch((): AudiobookFound[] => []);
+    const openLibrary = await discovery
+      .searchBooks(query)
+      .catch(async (error: Error): Promise<OpenLibraryBook[]> => {
+        if ((await audible).length === 0) {
+          throw error;
+        }
+
+        return [];
+      });
+
+    return booksToAsk(query, openLibrary, await audible);
+  };
+
   const findInCatalogue = async (query: string, kind: MediaRequestKind): Promise<UnstoodTitle[]> =>
     kind === 'song'
       ? []
       : isBookRequest(kind)
-        ? (await discovery.searchBooks(query)).map(bookAsTitle)
+        ? await findBooksToAsk(query)
         : isMusicRequest(kind)
           ? (await searchMusicCatalogue(query, kind)).map(titleOfMusicHit)
           : (await searchCatalogue(query, kind === 'film' ? 'movie' : 'tv')).map((match) => ({

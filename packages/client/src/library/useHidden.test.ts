@@ -58,6 +58,9 @@ const anEntry = (): Hidden => ({
   subjectId: 'media-1',
   title: 'Arrival',
   hiddenAt: '2026-09-16T00:00:00.000Z',
+  artworkMediaId: null,
+  libraryKind: null,
+  libraryFlavour: null,
 });
 
 beforeEach(() => {

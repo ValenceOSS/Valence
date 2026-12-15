@@ -13,6 +13,9 @@ import type { OpenLibraryDescription } from '@ValenceServer/requests/openLibrary
 import type { AppleAlbumDetail } from '@ValenceServer/music/web/AppleAlbumDetailSchema';
 import type { DeezerAlbumDetail } from '@ValenceServer/music/web/deezer/describeDeezerAlbum';
 import type { CatalogueDescription } from '@ValenceServer/library/MetadataProvider';
+import type { AudiobookFound } from '@ValenceServer/books/matching/AudiobookFound';
+import { asinOfBookId } from '@ValenceContracts/functions/asinOfBookId';
+import { audibleBookIdOf } from '@ValenceContracts/functions/audibleBookIdOf';
 
 type UnstoodDetail = Omit<CatalogueTitleDetail, 'standing' | 'episodesOnTheWay'>;
 
@@ -43,6 +46,7 @@ type DescriptionSources = {
     author: string | null,
   ) => Promise<{ asin: string; name: string; position: string | null } | null>;
   resolveBook?: (id: string) => Promise<number | null>;
+  describeAudiobook?: (asin: string) => Promise<AudiobookFound | null>;
 };
 
 /**
@@ -77,8 +81,9 @@ const musicBrainzIdOf = async (
 /**
  * Everything a title's page shows of something not asked for yet: a film or series with its
  * backdrop, genres, running time, cast and trailer from the catalogue, a book with its authors and
- * subjects from Open Library — one named by Audible or Hardcover first found there, as the work a
- * request for it is made by — or an artist with their albums and an album with its artist from
+ * subjects from Open Library — one listed from Audible as Audible sells it, with who reads it, since
+ * it is asked for by its Audible id, and one named by Hardcover first found on Open Library, as the
+ * work a request for it is made by — or an artist with their albums and an album with its artist from
  * MusicBrainz. A title from Deezer's charts is found in MusicBrainz
  * first, so it can be asked for by the id a request needs. An album's songs, with their previews,
  * genres and label come from Deezer, or its songs from MusicBrainz with previews found by name
@@ -132,6 +137,41 @@ const describeCatalogueTitle = async (
           certification: found.certifications?.[region] ?? null,
           certificationRegion: region,
         };
+  }
+
+  const asin = kind === 'book' ? asinOfBookId(id) : null;
+  const audiobook =
+    asin === null ? null : ((await sources.describeAudiobook?.(asin).catch(() => null)) ?? null);
+
+  if (audiobook !== null) {
+    return {
+      kind: 'book',
+      id: audibleBookIdOf(audiobook.asin ?? asin ?? ''),
+      musicBrainzId: null,
+      title: audiobook.title,
+      subtitle: audiobook.authors[0] ?? null,
+      year: audiobook.year,
+      overview: audiobook.overview,
+      posterUrl: audiobook.coverUrl,
+      backdropUrl: null,
+      logoUrl: null,
+      genres: audiobook.genres,
+      runtimeMinutes:
+        audiobook.runtimeSeconds === null || audiobook.runtimeSeconds <= 0
+          ? null
+          : Math.max(1, Math.round(audiobook.runtimeSeconds / 60)),
+      cast: [],
+      albums: [],
+      authors: audiobook.authors,
+      narrators: audiobook.narrators,
+      series:
+        (await sources.findBookSeries?.(audiobook.title, audiobook.authors[0] ?? null)) ?? null,
+      tracks: [],
+      albumFacts: null,
+      label: null,
+      trailerKey: null,
+      isStillReading: false,
+    };
   }
 
   if (kind === 'book') {

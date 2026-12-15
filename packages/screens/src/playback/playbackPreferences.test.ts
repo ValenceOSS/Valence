@@ -87,12 +87,12 @@ describe('writePlaybackPreferences', () => {
     expect(DEFAULTS.audioLanguage).toBeNull();
   });
 
-  it('leaves the browser’s own player off until somebody turns it on, and remembers it', () => {
-    expect(DEFAULTS.playsInTheBrowser).toBe(false);
+  it('direct plays more until somebody turns it off, and remembers it', () => {
+    expect(DEFAULTS.directPlaysMore).toBe(true);
 
-    writePlaybackPreferences({ playsInTheBrowser: true });
+    writePlaybackPreferences({ directPlaysMore: false });
 
-    expect(readPlaybackPreferences().playsInTheBrowser).toBe(true);
+    expect(readPlaybackPreferences().directPlaysMore).toBe(false);
   });
 
   it('fetches over three connections until told otherwise, and remembers what it was told', () => {

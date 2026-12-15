@@ -5,7 +5,6 @@ const AN_HOUR = 60 * A_MINUTE;
 const A_DAY = 24 * AN_HOUR;
 const A_WEEK = 7 * A_DAY;
 
-const dayAndMonth = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short' });
 const withYear = new Intl.DateTimeFormat(undefined, {
   day: 'numeric',
   month: 'short',
@@ -14,7 +13,8 @@ const withYear = new Intl.DateTimeFormat(undefined, {
 
 /**
  * Says when something was watched the way a person would — today, yesterday, a weekday name within
- * the week, and a date beyond that. A history full of timestamps is a history nobody reads.
+ * the week, and a date with its year beyond that. A history full of timestamps is a history nobody
+ * reads.
  *
  * @param at - When it was watched.
  * @param now - What to treat as now, so the phrasing can be tested.
@@ -51,7 +51,7 @@ const describeWhen = (at: Date, now: Date): string => {
     return say('common.daysDaysAgo', { days: days.toString() });
   }
 
-  return at.getFullYear() === now.getFullYear() ? dayAndMonth.format(at) : withYear.format(at);
+  return withYear.format(at);
 };
 
 export { describeWhen };

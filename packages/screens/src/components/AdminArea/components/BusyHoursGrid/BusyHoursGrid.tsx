@@ -164,7 +164,7 @@ const BusyHoursGrid = ({ hours, detail = [], label, className }: BusyHoursGridPr
           : say('screens.adminArea.busyHoursGrid.dayAtHourStarted', {
               day: dayName(shown.day, 'long'),
               hour: hourName(shown.hour),
-              started: sayCount('screens.adminArea.busyHoursGrid.count.plays', shownCount),
+              started: sayCount('common.count.plays', shownCount),
             })}
       </p>
     </div>

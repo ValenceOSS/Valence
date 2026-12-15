@@ -158,7 +158,7 @@ describe('AuditPanel', () => {
     ];
     drawn();
 
-    expect(await screen.findByText('127.0.0.1 · same machine')).toBeInTheDocument();
+    expect(await screen.findByText('Localhost')).toBeInTheDocument();
   });
 
   it('names the API key a change was made with', async () => {

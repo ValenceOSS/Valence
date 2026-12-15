@@ -13,6 +13,7 @@ describe('createDatabaseHomePreferences', { timeout: STARTING_POSTGRES_MS }, () 
     await expect(createDatabaseHomePreferences(db).read('pat')).resolves.toEqual({
       leftOutLibraryIds: [],
       leftOutGenres: [],
+      leftOutSections: [],
     });
   });
 
@@ -24,7 +25,18 @@ describe('createDatabaseHomePreferences', { timeout: STARTING_POSTGRES_MS }, () 
 
     await expect(
       preferences.change('pat', { leftOutGenres: ['Animation', 'Animation'] }),
-    ).resolves.toEqual({ leftOutLibraryIds: [ANIME], leftOutGenres: ['Animation'] });
+    ).resolves.toEqual({
+      leftOutLibraryIds: [ANIME],
+      leftOutGenres: ['Animation'],
+      leftOutSections: [],
+    });
+    await expect(
+      preferences.change('pat', { leftOutSections: ['audiobooks', 'audiobooks'] }),
+    ).resolves.toEqual({
+      leftOutLibraryIds: [ANIME],
+      leftOutGenres: ['Animation'],
+      leftOutSections: ['audiobooks'],
+    });
   });
 
   it('keeps each profile’s choices to itself', async () => {
@@ -36,6 +48,7 @@ describe('createDatabaseHomePreferences', { timeout: STARTING_POSTGRES_MS }, () 
     await expect(preferences.read('sam')).resolves.toEqual({
       leftOutLibraryIds: [],
       leftOutGenres: [],
+      leftOutSections: [],
     });
   });
 });

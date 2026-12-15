@@ -409,7 +409,7 @@ describe('ValenceShell', () => {
     });
   });
 
-  it('leaves for the search page rather than raising a sheet over the page somebody was on', async () => {
+  it('raises search as a sheet over the page somebody was on rather than leaving it', async () => {
     const actor = userEvent.setup();
 
     renderTheApp();
@@ -419,9 +419,10 @@ describe('ValenceShell', () => {
     await actor.click(within(dock).getByRole('button', { name: 'Search' }));
 
     await waitFor(() => {
-      expect(window.location.pathname).toBe('/search');
+      expect(window.location.search).toContain('search=open');
     });
-    expect(screen.queryByRole('dialog', { name: 'Search' })).not.toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
+    expect(await screen.findByRole('dialog', { name: 'Search' })).toBeInTheDocument();
   });
 });
 

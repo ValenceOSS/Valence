@@ -119,6 +119,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
     albumId: musicAlbum.id,
     albumTitle: musicAlbum.title,
     albumHasArtwork: truth(sql`${musicAlbum.artworkPath} is not null`),
+    albumReleaseGroupId: musicAlbum.releaseGroupMusicbrainzId,
   };
 
   type TrackRow = LoudnessColumns & {
@@ -139,6 +140,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
     albumId: string;
     albumTitle: string;
     albumHasArtwork: boolean;
+    albumReleaseGroupId: string | null;
   };
 
   const dressTracks = async (viewer: Viewer, rows: TrackRow[]): Promise<MusicTrack[]> => {
@@ -154,6 +156,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         mediaItemId: musicTrackArtist.mediaItemId,
         id: musicArtist.id,
         name: musicArtist.name,
+        pictureUrl: musicArtist.pictureUrl,
       })
       .from(musicTrackArtist)
       .innerJoin(musicArtist, eq(musicArtist.id, musicTrackArtist.artistId))
@@ -169,10 +172,14 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
             .where(and(eq(favourite.profileId, profileId), inArray(favourite.mediaItemId, ids)));
 
     const liked = new Set(kept.map((row) => row.mediaItemId));
-    const creditedTo = new Map<string, { id: string; name: string }[]>();
+    const creditedTo = new Map<string, { id: string; name: string; pictureUrl: string | null }[]>();
 
     for (const credit of credits) {
-      addToGroup(creditedTo, credit.mediaItemId, { id: credit.id, name: credit.name });
+      addToGroup(creditedTo, credit.mediaItemId, {
+        id: credit.id,
+        name: credit.name,
+        pictureUrl: credit.pictureUrl,
+      });
     }
 
     return rows.map((row) => ({
@@ -180,7 +187,12 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
       libraryId: row.libraryId,
       title: row.title,
       artists: creditedTo.get(row.id) ?? [],
-      album: { id: row.albumId, title: row.albumTitle, hasArtwork: row.albumHasArtwork },
+      album: {
+        id: row.albumId,
+        title: row.albumTitle,
+        hasArtwork: row.albumHasArtwork,
+        releaseGroupId: row.albumReleaseGroupId,
+      },
       discNumber: row.discNumber,
       trackNumber: row.trackNumber,
       durationSeconds: row.durationSeconds,
@@ -231,6 +243,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
     addedAt: musicAlbum.addedAt,
     artistId: musicArtist.id,
     artistName: musicArtist.name,
+    artistPictureUrl: musicArtist.pictureUrl,
     trackCount:
       sql<number>`(select count(*) from ${musicTrack} join ${mediaItem} on ${mediaItem.id} = ${musicTrack.mediaItemId} where ${musicTrack.albumId} = ${musicAlbum.id} and ${mediaItem.missingSince} is null)`.mapWith(
         Number,
@@ -276,7 +289,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
       id: row.id,
       libraryId: row.libraryId,
       title: row.title,
-      artist: { id: row.artistId, name: row.artistName },
+      artist: { id: row.artistId, name: row.artistName, pictureUrl: row.artistPictureUrl },
       year: row.year,
       genres: NamesSchema.parse(row.genres),
       hasArtwork: row.hasArtwork,

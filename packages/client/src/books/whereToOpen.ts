@@ -25,7 +25,8 @@ const whereToOpen = (
   return {
     chapterId,
     startAtPage: chosen === null && furthest !== null ? (furthest.pageNumber ?? 0) : 0,
-    startAtFraction: furthest?.chapterId === chapterId ? (furthest.fraction ?? 0) : 0,
+    startAtFraction:
+      chosen === null && furthest?.chapterId === chapterId ? (furthest.fraction ?? 0) : 0,
   };
 };
 

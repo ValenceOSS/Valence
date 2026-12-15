@@ -439,6 +439,35 @@ describe('AskableDialog', () => {
     });
   });
 
+  it('asks for an audiobook listed from Audible by its Audible id, naming who reads it', async () => {
+    fetchAskable.mockResolvedValue(
+      aTitle({
+        kind: 'book',
+        id: 'asin:B08G9PRS1K',
+        title: 'Project Hail Mary',
+        authors: ['Andy Weir'],
+        narrators: ['Ray Porter'],
+      }),
+    );
+
+    open('book:asin:B08G9PRS1K');
+
+    expect(await screen.findByText('Ray Porter')).toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Request' })).not.toHaveAttribute('aria-haspopup');
+    });
+    await userEvent.click(screen.getByRole('button', { name: 'Request' }));
+
+    await waitFor(() => {
+      expect(askForMedia).toHaveBeenCalledWith({
+        kind: 'book',
+        asin: 'B08G9PRS1K',
+        bookFormats: ['audiobook'],
+      });
+    });
+  });
+
   it('shows what a film is and who is in it, and asks for it', async () => {
     open();
 

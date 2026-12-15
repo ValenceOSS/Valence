@@ -24,6 +24,7 @@ import {
   Link,
   LogOut,
   MessageSquarePlus,
+  Palette,
   Play as PlayIcon,
   Server,
   Settings,
@@ -45,8 +46,6 @@ import { AFace } from '@ValenceMobile/components/AFace/AFace';
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
 import { ARising } from '@ValenceMobile/components/ARising/ARising';
 import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
-import { AThemeChoice } from '@ValenceMobile/components/AThemeChoice/AThemeChoice';
-import { ALanguageChoice } from '@ValenceMobile/components/ALanguageChoice/ALanguageChoice';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useAccountPanels } from '@ValenceMobile/components/TheAccount/useAccountPanels';
@@ -79,7 +78,6 @@ const TUCKS = { damping: 16, mass: 0.7, stiffness: 260 };
 const styles = StyleSheet.create({
   about: { alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingTop: 4 },
   away: { opacity: 0 },
-  choices: { gap: 24 },
   content: { gap: 24 },
 });
 
@@ -87,8 +85,8 @@ const styles = StyleSheet.create({
  * The account, opened as a card from its tab: who is watching at the top, lit from behind in their
  * own colour, their picture in a ring of glass that opens the quick face chooser, their name large
  * and how long they have been watching; then the account in see-through grouped lists, one line a
- * row — their own things first, saying how each stands, then the rest, the look, and the server in
- * use with the ways out. Each part rises into place a moment after the one above it, and the light
+ * row — their own things first, saying how each stands, then their preferences, then the rest, and
+ * the server in use with the ways out. Each part rises into place a moment after the one above it, and the light
  * behind comes up as it opens and again as a new face lands.
  *
  * A part of the account opens in the same card rather than a new one: the face springs up into the
@@ -129,6 +127,8 @@ const TheAccount = ({
   const held = useHeldFiles();
   const reportsFeatures = useServerHas('server.reportsFeatures');
   const canLeaveOffHome = useServerHas('home.leavesOut') === true;
+  const hasSeasons = useServerHas('library.seasonalFilms') === true;
+  const hasHomeChoices = canLeaveOffHome || hasSeasons;
   const { isDemo } = useWhatIMayDo();
   const panels = useAccountPanels();
   const pluginPanels = panels.filter((panel) =>
@@ -257,9 +257,7 @@ const TheAccount = ({
           ) : (
             <ACardHead
               title={profile.name}
-              {...(since === null
-                ? {}
-                : { detail: say('phone.theAccount.watchingSince', { when: since }) })}
+              {...(since === null ? {} : { detail: say('common.watchingSince', { when: since }) })}
               inRing={
                 <View style={isFaceAway ? styles.away : null}>
                   <AFace profile={profile} side={FACE} />
@@ -348,10 +346,38 @@ const TheAccount = ({
                   </AGroup>
                 </ARising>
 
+                <ARising turn={2}>
+                  <AGroup title={say('common.preferences')} isSeeThrough lineFrom={LINES_FROM}>
+                    <AnAccountRow
+                      icon={Palette}
+                      says={say('common.appearance')}
+                      onPress={() => {
+                        onOpen('appearance');
+                      }}
+                    />
+                    <AnAccountRow
+                      icon={PlayIcon}
+                      says={say('common.playback')}
+                      onPress={() => {
+                        onOpen('playback');
+                      }}
+                    />
+                    {hasHomeChoices ? (
+                      <AnAccountRow
+                        icon={Home}
+                        says={say('common.homePage')}
+                        onPress={() => {
+                          onOpen('home');
+                        }}
+                      />
+                    ) : null}
+                  </AGroup>
+                </ARising>
+
                 {isDemo || profile?.isOwner === false ? null : (
-                  <ARising turn={2}>
+                  <ARising turn={3}>
                     <AGroup
-                      title={say('phone.theAccount.signInAndDevices')}
+                      title={say('common.signInAndDevices')}
                       isSeeThrough
                       lineFrom={LINES_FROM}
                     >
@@ -373,19 +399,12 @@ const TheAccount = ({
                   </ARising>
                 )}
 
-                <ARising turn={3}>
+                <ARising turn={4}>
                   <AGroup
-                    title={say('phone.theAccount.watchingAndSharing')}
+                    title={say('common.watchingAndSharing')}
                     isSeeThrough
                     lineFrom={LINES_FROM}
                   >
-                    <AnAccountRow
-                      icon={PlayIcon}
-                      says={say('phone.theAccount.theProfile.whileWatching')}
-                      onPress={() => {
-                        onOpen('playback');
-                      }}
-                    />
                     <AnAccountRow
                       icon={History}
                       says={say('common.history')}
@@ -393,15 +412,6 @@ const TheAccount = ({
                         onOpen('history');
                       }}
                     />
-                    {canLeaveOffHome ? (
-                      <AnAccountRow
-                        icon={Home}
-                        says={say('common.homePage')}
-                        onPress={() => {
-                          onOpen('home');
-                        }}
-                      />
-                    ) : null}
                     <AnAccountRow
                       icon={EyeOff}
                       says={say('common.hidden')}
@@ -420,7 +430,7 @@ const TheAccount = ({
                 </ARising>
 
                 {pluginPanels.length === 0 ? null : (
-                  <ARising turn={4}>
+                  <ARising turn={5}>
                     <AGroup title={say('common.plugins')} isSeeThrough lineFrom={LINES_FROM}>
                       {pluginPanels.map((panel) => (
                         <AnAccountRow
@@ -435,13 +445,6 @@ const TheAccount = ({
                     </AGroup>
                   </ARising>
                 )}
-
-                <ARising turn={5}>
-                  <View style={styles.choices}>
-                    <AThemeChoice />
-                    <ALanguageChoice />
-                  </View>
-                </ARising>
 
                 <ARising turn={6}>
                   <AGroup title={say('common.server')} isSeeThrough lineFrom={LINES_FROM}>

@@ -14,6 +14,7 @@ const styles = StyleSheet.create({
     height: 40,
     paddingHorizontal: 16,
   },
+  rowChosen: { backgroundColor: PLAYER_LOOK.colours.chipChosen },
 });
 
 /**
@@ -23,12 +24,28 @@ const styles = StyleSheet.create({
  * @param icon - What it looks like.
  * @param label - What it is called.
  * @param onPress - Told it was pressed.
+ * @param isChosen - Whether what it switches is on now, drawn lit and said to be chosen.
  */
-const APlayerAction = ({ icon, label, onPress }: APlayerActionProps) => (
-  <Button tone="bare" label={label} onPress={onPress}>
-    <View style={styles.row}>
-      <Icon of={icon} size={20} colour={PLAYER_LOOK.colours.text} />
-      <Text style={PLAYER_LOOK.styles.action} numberOfLines={1}>
+const APlayerAction = ({ icon, label, onPress, isChosen }: APlayerActionProps) => (
+  <Button
+    tone="bare"
+    label={label}
+    onPress={onPress}
+    {...(isChosen === undefined ? {} : { isChosen })}
+  >
+    <View style={[styles.row, isChosen === true && styles.rowChosen]}>
+      <Icon
+        of={icon}
+        size={20}
+        colour={isChosen === true ? PLAYER_LOOK.colours.panel : PLAYER_LOOK.colours.text}
+      />
+      <Text
+        style={[
+          PLAYER_LOOK.styles.action,
+          isChosen === true && { color: PLAYER_LOOK.colours.panel },
+        ]}
+        numberOfLines={1}
+      >
         {label}
       </Text>
     </View>

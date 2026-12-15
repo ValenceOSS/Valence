@@ -1,6 +1,7 @@
 import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
 import type { CatalogueTitleDetail } from '@ValenceContracts/schemas/CatalogueTitle';
+import { askedBookIdOf } from '@ValenceClient/requests/askedBookIdOf';
 import type {
   BookFormat,
   MediaRequestAsk,
@@ -10,7 +11,8 @@ import type {
 /**
  * What to ask for a title as it stands: a film as it is, a series with the seasons chosen and
  * whether new ones are followed, an artist with the kinds of release chosen, an album as it is, a
- * book by its Open Library number in the formats chosen, or every book of its series.
+ * book by its Open Library number — or by its Audible id, where it was listed from Audible — in the
+ * formats chosen, or every book of its series.
  *
  * @param title - The title.
  * @param seasons - The seasons chosen, for a series.
@@ -35,7 +37,11 @@ const askingFor = (
         bookFormats: [...bookFormats],
       }
     : isBookRequest(title.kind)
-      ? { kind: title.kind, openLibraryId: Number(title.id), bookFormats: [...bookFormats] }
+      ? {
+          kind: title.kind,
+          ...askedBookIdOf(title.id),
+          bookFormats: [...bookFormats],
+        }
       : isMusicRequest(title.kind)
         ? {
             kind: title.kind,

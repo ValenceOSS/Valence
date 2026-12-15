@@ -22,7 +22,7 @@ const BuildInfoFooter = () => {
     return null;
   }
 
-  return <p className="shrink-0 whitespace-nowrap text-xs text-text-muted">{line}</p>;
+  return <p className="shrink-0 text-pretty text-xs text-text-muted">{line}</p>;
 };
 
 BuildInfoFooter.displayName = 'BuildInfoFooter';

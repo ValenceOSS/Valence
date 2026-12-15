@@ -10,9 +10,10 @@ import type { LifetimeChoiceProps } from './LifetimeChoice.types';
  *
  * @param value - The lifetime chosen.
  * @param onChoose - Told when another is chosen.
+ * @param isLabelHidden - Whether it goes without its label, where a row already names it.
  */
-const LifetimeChoice = ({ value, onChoose }: LifetimeChoiceProps) => (
-  <FormField label={say('common.linkWorksFor')}>
+const LifetimeChoice = ({ value, onChoose, isLabelHidden = false }: LifetimeChoiceProps) => {
+  const choice = (
     <SegmentedRow
       label={say('common.linkWorksFor')}
       size="sm"
@@ -29,8 +30,14 @@ const LifetimeChoice = ({ value, onChoose }: LifetimeChoiceProps) => (
         }
       }}
     />
-  </FormField>
-);
+  );
+
+  return isLabelHidden ? (
+    choice
+  ) : (
+    <FormField label={say('common.linkWorksFor')}>{choice}</FormField>
+  );
+};
 
 LifetimeChoice.displayName = 'LifetimeChoice';
 

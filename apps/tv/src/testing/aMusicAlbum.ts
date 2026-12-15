@@ -11,7 +11,7 @@ const aMusicAlbum = (n: number, change: Partial<MusicAlbum> = {}): MusicAlbum =>
   id: `00000000-0000-4000-8000-${(100 + n).toString().padStart(12, '0')}`,
   libraryId: '00000000-0000-4000-8000-000000000001',
   title: `Album ${n.toString()}`,
-  artist: { id: '00000000-0000-4000-8000-000000000002', name: 'Sleep Token' },
+  artist: { id: '00000000-0000-4000-8000-000000000002', name: 'Sleep Token', pictureUrl: null },
   year: 2025,
   genres: [],
   hasArtwork: true,

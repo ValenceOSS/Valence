@@ -1,31 +1,18 @@
 import { Rail } from '@ValenceUI/Rail';
+import { seriesAuthors } from '@ValenceClient/books/seriesAuthors';
 import { MediaCard } from '@ValenceUI/MediaCard';
 import { RevealItem } from '@ValenceUI/RevealItem';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { describeOnShelf } from '@ValenceScreens/components/BookRow/describeOnShelf';
 import { gatherSeries } from '@ValenceClient/books/gatherSeries';
+import { placeInSeries } from '@ValenceClient/books/placeInSeries';
 import { useAudiobookCoverShape } from '@ValenceScreens/books/useAudiobookCoverShape';
 import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
-import type { Book } from '@ValenceContracts/schemas/Book';
 import type { BookRowProps } from './BookRow.types';
-import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 
 const SQUARE_LANES =
   '[--rail-lane:var(--music-lane,1rem)] sm:[--rail-lane:var(--music-lane,1.5rem)]';
-
-/**
- * What goes above a book on a shelf: its place in its series, on a shelf of one series, and
- * otherwise the year it came out.
- *
- * @param book - The book.
- * @param isNumbered - Whether the shelf is one series in order.
- * @returns The words, or nothing.
- */
-const eyebrowOf = (book: Book, isNumbered: boolean): string | null =>
-  isNumbered && typeof book.series?.position === 'number'
-    ? say('screens.bookRow.bookPosition', { position: book.series.position.toString() })
-    : (book.year?.toString() ?? null);
 
 /**
  * A row of books drawn the way the rest of the library is drawn.
@@ -38,16 +25,15 @@ const eyebrowOf = (book: Book, isNumbered: boolean): string | null =>
  * under an ebook goes who wrote it, since an ebook is a single file and "1 chapter" says nothing.
  * Where somebody is partway through a book, the card says how far and draws the bar a film's does.
  *
- * Given somewhere to open a series, the books that are one series are gathered into a single card,
- * wearing its first book's cover and saying how many books it holds, where its first book would
- * have been. A row of one series in order says each book's place in it above its cover.
+ * A book in a series wears its place in it on its cover. Given somewhere to open a series, the books
+ * that are one series are gathered into a single card, wearing its first book's cover and saying how
+ * many books it holds, where its first book would have been.
  *
  * @param title - What to call the row.
  * @param books - The books in it.
  * @param progress - How far through each book somebody is, where they have started it.
  * @param onOpen - Told which book was chosen.
  * @param onOpenSeries - Told which series was chosen, which gathers each series into one card.
- * @param isNumbered - Whether the row is one series in order, which puts each book's place on it.
  * @param isHeard - Whether these are audiobooks, drawn in the shape their libraries choose, square
  *   or a book's, each cover shown whole over a blur of itself where it is not that shape.
  */
@@ -57,7 +43,6 @@ const BookRow = ({
   progress,
   onOpen,
   onOpenSeries,
-  isNumbered = false,
   isHeard = false,
 }: BookRowProps) => {
   const cardOrigin = useCardOrigin();
@@ -82,7 +67,7 @@ const BookRow = ({
         if (shown.kind === 'series') {
           const { series } = shown;
           const [first] = series.books;
-          const authors = [...new Set(series.books.flatMap((book) => book.authors ?? []))];
+          const authors = seriesAuthors(series);
 
           return (
             <RevealItem key={`series-${series.name}`} index={at} className="shrink-0">
@@ -105,7 +90,7 @@ const BookRow = ({
 
         const { book } = shown;
         const where = progress?.get(book.id);
-        const eyebrow = eyebrowOf(book, isNumbered);
+        const place = placeInSeries(book);
 
         return (
           <RevealItem key={book.id} index={at} className="shrink-0">
@@ -117,7 +102,8 @@ const BookRow = ({
               {...cardOrigin(book.libraryId)}
               subtitle={where?.detail ?? describeOnShelf(book)}
               {...(where === undefined ? {} : { watchedFraction: where.fraction })}
-              {...(eyebrow === null ? {} : { eyebrow })}
+              {...(book.year === null ? {} : { eyebrow: book.year.toString() })}
+              {...(place === null ? {} : { badges: [{ label: place.word, hint: place.label }] })}
               onSelect={() => {
                 onOpen(book);
               }}

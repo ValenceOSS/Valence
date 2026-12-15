@@ -8,6 +8,7 @@ type NotificationListProps = {
   onReadAll: () => void;
   onClearAll: () => void;
   onFollow: (link: string) => void;
+  isPage?: boolean;
 };
 
 export type { NotificationListProps };

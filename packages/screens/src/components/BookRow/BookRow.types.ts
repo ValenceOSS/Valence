@@ -7,7 +7,6 @@ type BookRowProps = {
   progress?: ReadonlyMap<string, { fraction: number; detail: string }>;
   onOpen: (book: Book) => void;
   onOpenSeries?: (series: BookSeries) => void;
-  isNumbered?: boolean;
   isHeard?: boolean;
 };
 

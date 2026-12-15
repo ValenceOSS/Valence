@@ -23,6 +23,7 @@ describe('sectionsForAnArtist', () => {
             id: '00000000-0000-4000-8000-00000000b2b2',
             title: 'Sundowning',
             hasArtwork: false,
+            releaseGroupId: null,
           },
         }),
         ...popular.slice(1),

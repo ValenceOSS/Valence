@@ -5,6 +5,7 @@ import { createDatabase } from '#dialect/createDatabase';
 import { NOWHERE } from '#dialect/NOWHERE';
 import { sqlAsPostgresQuotes } from '@ValenceServer/testing/sqlAsPostgresQuotes';
 import { book, library, mediaItem, series, share, shareVisit, user } from '#dialect/Schema';
+import { aMediaItemRow } from '@ValenceServer/testing/aMediaItemRow';
 import { columnsFor, createDatabaseShareService } from './createDatabaseShareService';
 
 const STARTING_POSTGRES_MS = 60_000;
@@ -122,6 +123,37 @@ describe('reading what a link points at', () => {
     expect(everybody).toContain('left join "media_item"');
     expect(everybody).toContain('left join "series"');
   });
+});
+
+describe('the poster a link is shown with', () => {
+  it(
+    'is a film’s own, and a programme’s from one of its episodes, when made and when listed',
+    async () => {
+      const { db, service } = await aSharedFilm();
+
+      await db
+        .insert(library)
+        .values({ id: 'telly', name: 'Telly', kind: 'shows', path: '/telly' });
+      await db
+        .insert(series)
+        .values({ id: 'show', libraryId: 'telly', key: 'show', title: 'Show' });
+      await db.insert(mediaItem).values([
+        { ...aMediaItemRow('e2', 'telly'), seriesId: 'show', seasonNumber: 1, episodeNumber: 2 },
+        { ...aMediaItemRow('e1', 'telly'), seriesId: 'show', seasonNumber: 1, episodeNumber: 1 },
+      ]);
+
+      const made = await service.create('ada', { kind: 'series', seriesId: 'show' }, null);
+
+      expect(made?.artworkMediaId).toBe('e1');
+
+      const mine = await service.list('ada', null);
+      const everybody = await service.listEverybody();
+
+      expect(mine.map((one) => one.artworkMediaId).sort()).toEqual(['e1', 'film']);
+      expect(everybody.map((one) => one.artworkMediaId).sort()).toEqual(['e1', 'film']);
+    },
+    STARTING_POSTGRES_MS,
+  );
 });
 
 describe('ending a link', () => {

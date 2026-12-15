@@ -1,68 +1,65 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
+import { useRef, useState } from 'react';
+import { notify } from '@ValenceUI/notify';
 import { StreamLimitCard } from '@ValenceScreens/components/AdminArea/components/StreamLimitCard/StreamLimitCard';
 import { readTypedStreamLimit } from '@ValenceScreens/admin/readTypedStreamLimit';
 import { typedStreamLimitOf } from '@ValenceScreens/admin/typedStreamLimitOf';
 import type { TypedStreamLimit } from '@ValenceScreens/components/AdminArea/components/StreamLimitCard/StreamLimitCard.types';
 import type { StreamLimitEditorProps } from './StreamLimitEditor.types';
+import type { StreamLimit } from '@ValenceContracts/schemas/StreamLimit';
 import { say } from '@ValenceI18n/say';
 
 /**
- * How much something may stream — its highest quality, bitrate and streams at once — with whatever
- * the caller has to say about it above, such as an account's streams now or what its roles hold it
- * to, and a button saving them.
+ * How much something may stream — its highest quality, bitrate and streams at once. Each change is kept the
+ * moment it is made, showing while it is sent and going back where it could not be kept. Changes go
+ * one at a time, a change made while one is on its way waiting for it, so the last made is the last
+ * kept.
  *
  * @param own - The limit as it is saved.
  * @param onSave - Told the limit to save, answering whether it was.
- * @param children - What to say above the card.
  */
-const StreamLimitEditor = ({ own, onSave, children }: StreamLimitEditorProps) => {
+const StreamLimitEditor = ({ own, onSave }: StreamLimitEditorProps) => {
   const [typed, setTyped] = useState<TypedStreamLimit | null>(null);
-  const [said, setSaid] = useState<string | null>(null);
+  const isSending = useRef(false);
+  const waiting = useRef<StreamLimit | null>(null);
   const shown = typed ?? typedStreamLimitOf(own);
-  const { maxBitrateKbps, maxStreams, maxQuality, limitsDownloads } = readTypedStreamLimit(shown);
+
+  const keep = async (next: TypedStreamLimit) => {
+    const { maxBitrateKbps, maxStreams, maxQuality, limitsDownloads } = readTypedStreamLimit(next);
+
+    if (maxBitrateKbps === undefined || maxStreams === undefined) {
+      return;
+    }
+
+    setTyped(next);
+    waiting.current = { maxBitrateKbps, maxStreams, maxQuality, limitsDownloads };
+
+    if (isSending.current) {
+      return;
+    }
+
+    isSending.current = true;
+
+    while (waiting.current !== null) {
+      const sending = waiting.current;
+
+      waiting.current = null;
+
+      if (!(await onSave(sending))) {
+        notify.failed(say('screens.adminArea.accountStreamLimits.couldNotSave'));
+      }
+    }
+
+    isSending.current = false;
+    setTyped(null);
+  };
 
   return (
-    <div className="flex flex-col gap-4">
-      <StreamLimitCard typed={shown} onChange={setTyped}>
-        {children}
-      </StreamLimitCard>
-
-      <div className="flex items-center gap-3">
-        <Button
-          variant="secondary"
-          size="sm"
-          disabled={typed === null || maxBitrateKbps === undefined || maxStreams === undefined}
-          onClick={() => {
-            if (maxBitrateKbps === undefined || maxStreams === undefined) {
-              return;
-            }
-
-            void onSave({ maxBitrateKbps, maxStreams, maxQuality, limitsDownloads }).then(
-              (saved) => {
-                setSaid(
-                  saved
-                    ? say('screens.adminArea.accountStreamLimits.saved')
-                    : say('screens.adminArea.accountStreamLimits.couldNotSave'),
-                );
-
-                if (saved) {
-                  setTyped(null);
-                }
-              },
-            );
-          }}
-        >
-          {say('common.save')}
-        </Button>
-
-        {said === null ? null : (
-          <p role="status" className="text-sm text-text-muted">
-            {said}
-          </p>
-        )}
-      </div>
-    </div>
+    <StreamLimitCard
+      typed={shown}
+      onChange={(next) => {
+        void keep(next);
+      }}
+    />
   );
 };
 

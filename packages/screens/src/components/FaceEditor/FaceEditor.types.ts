@@ -5,7 +5,9 @@ type FaceChoice = { avatar: Avatar; photo: File | null; colour: ProfileColour };
 type FaceEditorProps = {
   isOpen: boolean;
   onClose: () => void;
-  profile: ViewerProfile;
+  profile: Pick<ViewerProfile, 'id' | 'name' | 'avatar' | 'updatedAt'> & {
+    pictureUrl?: string | undefined;
+  };
   start: FaceChoice;
   onUse: (choice: FaceChoice) => void;
 };

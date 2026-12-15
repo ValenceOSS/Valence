@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { signInAsProfile } from '@ValenceClient/profiles/fetchEveryone';
 import { askForPasswordReset } from '@ValenceClient/session/askForPasswordReset';
+import { useCanResetPassword } from '@ValenceClient/about/useCanResetPassword';
 import { ACarriedMark } from '@ValenceMobile/components/ACarriedMark/ACarriedMark';
 import { AFace } from '@ValenceMobile/components/AFace/AFace';
 import { ARising } from '@ValenceMobile/components/ARising/ARising';
@@ -63,6 +64,7 @@ const AskForThePassword = ({
   isLeaving = false,
 }: AskForThePasswordProps) => {
   const [isHiding, setIsHiding] = useState(false);
+  const canReset = useCanResetPassword();
   const room = useSafeAreaInsets();
   const { placed, onPlaced, flying } = useArrivingFrom(() => from, from !== null, true);
   const [password, setPassword] = useState('');
@@ -226,7 +228,9 @@ const AskForThePassword = ({
                   profileId={profile.id}
                 />
 
-                {reset === 'sent' ? (
+                {!canReset ? (
+                  <Words tone="muted">{say('common.askYourServerAdminForANewPassword')}</Words>
+                ) : reset === 'sent' ? (
                   <Words tone="muted">
                     {say('phone.askForThePassword.aLinkIsOnItsWay', { name: profile.name })}
                   </Words>

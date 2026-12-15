@@ -12,7 +12,7 @@ const keys = { publicKey: 'public', privateKey: 'private' };
 const news = {
   event: 'media.added' as const,
   title: sayVerbatim('Something new to watch'),
-  body: sayVerbatim('12 episodes — The Office'),
+  body: sayVerbatim('12 episodes · The Office'),
   link: '/?show=s1',
   resolve: () => Promise.resolve(['93.184.216.34']),
 };

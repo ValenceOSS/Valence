@@ -108,7 +108,7 @@ const ASetUpTheHousehold = ({ household, onDone }: ASetUpTheHouseholdProps) => {
                 setIsEditing(true);
               }}
             >
-              {say('phone.theAccount.theProfile.changePicture')}
+              {say('common.changePicture')}
             </Button>
           </View>
 

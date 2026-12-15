@@ -110,7 +110,7 @@ const ProfileLimitsDialog = ({ profile, accountId, onClose }: ProfileLimitsDialo
             shelves={shelves.data}
             whose={name}
             agesFor={agesFor}
-            changing={isChanging}
+            changing={new Set(isChanging === null ? [] : [isChanging])}
             onChange={(shelf, changes) => {
               void keep(shelf, changes);
             }}

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { playedFromOf } from './playedFromOf';
 
-const SONG = { album: { id: 'album-1', title: 'Pure Heroine', hasArtwork: true } };
+const SONG = {
+  album: { id: 'album-1', title: 'Pure Heroine', hasArtwork: true, releaseGroupId: null },
+};
 
 describe('playedFromOf', () => {
   it('names the album, artist or playlist something was started from', () => {

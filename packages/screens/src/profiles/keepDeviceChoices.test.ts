@@ -14,7 +14,7 @@ describe('keepDeviceChoices', () => {
       theme: 'light',
       motion: 'full',
       pluginTheme: 'midnight/deep-sea',
-      playsInTheBrowser: true,
+      directPlaysMore: true,
       connections: 4,
       streamingFormat: 'dash',
       showsDesktopNotices: true,

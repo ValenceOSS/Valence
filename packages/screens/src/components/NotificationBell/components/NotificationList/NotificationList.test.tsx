@@ -12,6 +12,7 @@ const aNotification = (overrides: Partial<Notification> = {}): Notification => (
   title: sayVerbatim('Something new to watch'),
   body: sayVerbatim('12 episodes — The Office'),
   link: '/?show=s1',
+  picture: null,
   createdAt: new Date().toISOString(),
   readAt: null,
   ...overrides,
@@ -21,6 +22,7 @@ const READ = aNotification({
   id: '3f2504e0-4f89-41d3-9a0c-0305e82c3302',
   title: sayVerbatim('Scan finished'),
   link: null,
+  picture: null,
   readAt: new Date().toISOString(),
 });
 
@@ -49,6 +51,13 @@ describe('NotificationList', () => {
     expect(screen.getByText('Something new to watch')).toBeInTheDocument();
     expect(screen.getByText('Scan finished')).toBeInTheDocument();
     expect(screen.getByText('New')).toBeInTheDocument();
+  });
+
+  it('leaves its heading to a page it fills', () => {
+    draw({ isPage: true });
+
+    expect(screen.queryByRole('heading', { name: 'Notifications' })).not.toBeInTheDocument();
+    expect(screen.getByText('Something new to watch')).toBeInTheDocument();
   });
 
   it('shows only what has not been read a tab away', async () => {

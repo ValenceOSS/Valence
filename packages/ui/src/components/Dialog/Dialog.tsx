@@ -1,3 +1,4 @@
+import { FRAME } from '@ValenceUI/tokens/FRAME';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as RadixDialog from '@radix-ui/react-dialog';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
@@ -10,6 +11,9 @@ import { companionContext } from './companionContext';
 import type { CompanionSlot } from './companionContext';
 import { DialogFootBlur } from './components/DialogFootBlur/DialogFootBlur';
 import { useHeldWhileClosing } from './useHeldWhileClosing';
+import { useSheetDrag } from './useSheetDrag';
+import { Button } from '@ValenceUI/Button';
+import { say } from '@ValenceI18n/say';
 import type { DialogProps, DialogSize } from './Dialog.types';
 
 const OVERLAY_MOTION = [
@@ -30,9 +34,19 @@ const CENTERED_MOTION = [
   'motion-reduce:duration-[var(--duration-instant)]',
 ].join(' ');
 
+const RISING_MOTION = [
+  'data-[state=open]:animate-in data-[state=closed]:animate-out',
+  'data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0',
+  'data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom',
+  'data-[state=open]:duration-[var(--duration-slow)] ease-[var(--ease-drawer)]',
+  'data-[state=closed]:duration-[var(--duration-base)] data-[state=closed]:ease-[var(--ease-drawer)]',
+  'still:slide-in-from-bottom-0 still:slide-out-to-bottom-0',
+].join(' ');
+
 const PANEL_MOTION: Record<DialogSize, string> = {
   default: CENTERED_MOTION,
   stage: CENTERED_MOTION,
+  sheet: RISING_MOTION,
   drawer: [
     'data-[state=open]:animate-in data-[state=closed]:animate-out',
     'data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0',
@@ -56,13 +70,16 @@ const STANDING: Record<DialogSize, string> = {
   drawer: ['fixed inset-x-0 bottom-0 top-0 z-50 text-text', 'sm:top-auto', 'outline-none'].join(
     ' ',
   ),
+  sheet: [
+    'fixed inset-x-2 top-3 bottom-0 z-50 text-text',
+    'sm:inset-x-6 sm:top-[clamp(2.5rem,7vh,5rem)]',
+    'outline-none',
+  ].join(' '),
 };
 
-const SHELL =
-  'border border-[var(--card-line)] bg-[var(--frame-card)] p-1 shadow-[var(--shadow-overlay)]';
+const SHELL = FRAME.shell;
 
-const FACE =
-  'relative isolate flex min-h-0 flex-1 flex-col overflow-hidden rounded-none bg-[var(--card-face)] shadow-[inset_0_0_0_1px_var(--surface-card-line)] [--card-shell:var(--frame-card)] sm:rounded-xl';
+const FACE = FRAME.face;
 
 const PANEL = [
   'flex flex-col overflow-hidden rounded-none',
@@ -102,6 +119,7 @@ const SIZE_CLASSES: Record<DialogSize, string> = {
     'h-full w-full max-w-none rounded-none p-0',
     'sm:h-auto sm:w-full sm:min-h-[28rem] sm:max-h-[85vh]',
   ),
+  sheet: 'w-auto max-w-none p-0 sm:w-auto',
 };
 
 /**
@@ -156,6 +174,9 @@ const SIZE_CLASSES: Record<DialogSize, string> = {
  * Chrome marked as staying over dialogs, such as the desktop's window bar, stays usable while one is
  * open: a press there reaches what was pressed rather than closing the dialog.
  *
+ * Once it has finished arriving it is marked as arrived, so changing how much this device moves
+ * while it is open does not play its arrival again.
+ *
  * @param label - What the dialog is, read out on opening.
  * @param isOpen - Whether it is showing.
  * @param onClose - Told when it was dismissed, by the overlay, the escape key or a close button.
@@ -164,7 +185,8 @@ const SIZE_CLASSES: Record<DialogSize, string> = {
  *   panel on anything larger. Its height is fixed rather than bounded, because a floor and a ceiling
  *   only agree when the content reaches one of them. A drawer fills the screen on a phone too, but
  *   stands at the foot of it rather than the centre on anything larger, and slides up rather than
- *   fading in — see `Drawer`, the component that composes this size.
+ *   fading in — see `Drawer`, the component that composes this size. A sheet is one framed card
+ *   the width of the screen risen from its foot, with a grabber that pulls it away.
  * @param isInstant - Whether it appears and goes at once rather than fading and growing, for a
  *   dialog opened from the keyboard many times a day, where any animation is only a delay.
  * @param edge - The colour its border runs through, for a dialog that takes on what it shows. Any
@@ -197,6 +219,14 @@ const Dialog = ({
   const [claimed, setClaimed] = useState<string[]>([]);
   const [column, setColumn] = useState<HTMLElement | null>(null);
   const [departures, setDepartures] = useState(0);
+  const [hasArrived, setHasArrived] = useState(false);
+  const [wasOpen, setWasOpen] = useState(isOpen);
+  const pull = useSheetDrag(panelRef, onClose, prefersReducedMotion === true);
+
+  if (wasOpen !== isOpen) {
+    setWasOpen(isOpen);
+    setHasArrived(false);
+  }
 
   useEffect(() => {
     if (!isOpen) {
@@ -247,8 +277,9 @@ const Dialog = ({
       >
         <RadixDialog.Overlay
           data-slot="dialog-overlay"
+          data-arrived={hasArrived ? '' : undefined}
           className={cn(
-            'fixed inset-0 z-50 bg-shade/55 backdrop-blur-md',
+            'fixed inset-0 z-50 bg-shade/55 backdrop-blur-md opaque:bg-shade/90',
             isInstant ? '' : OVERLAY_MOTION,
           )}
         />
@@ -272,6 +303,12 @@ const Dialog = ({
             }
           }}
           data-slot="dialog-content"
+          data-arrived={hasArrived ? '' : undefined}
+          onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget && isOpen) {
+              setHasArrived(true);
+            }
+          }}
           className={cn(
             STANDING[size],
             'sm:w-[min(48rem,92vw)]',
@@ -287,6 +324,7 @@ const Dialog = ({
                 isPlain ? PLAIN_PANEL : PANEL,
                 'min-h-0 min-w-0 flex-1 sm:w-auto',
                 size === 'drawer' ? 'sm:rounded-b-none sm:rounded-t-2xl' : '',
+                size === 'sheet' ? FRAME.risingShell : '',
                 edge === undefined ? '' : EDGED,
               )}
               {...(edge === undefined || edge === null
@@ -302,8 +340,26 @@ const Dialog = ({
                 className={cn(
                   isPlain ? PLAIN_FACE : FACE,
                   size === 'drawer' ? 'sm:rounded-b-none sm:rounded-t-xl' : '',
+                  size === 'sheet' ? FRAME.risingFace : '',
                 )}
               >
+                {size === 'sheet' ? (
+                  <div className="absolute inset-x-0 top-0 z-20 flex justify-center pt-1.5">
+                    <Button
+                      variant="bare"
+                      size="none"
+                      label={say('common.close')}
+                      hasTooltip={false}
+                      {...pull}
+                      className="group/grabber flex h-5 w-24 cursor-grab touch-none items-center justify-center active:cursor-grabbing"
+                    >
+                      <span
+                        aria-hidden
+                        className="h-1.5 w-12 rounded-full bg-text/25 transition-[background-color] duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover/grabber:bg-text/50"
+                      />
+                    </Button>
+                  </div>
+                ) : null}
                 {shown}
                 {edge === undefined ? null : <DialogFootBlur colour={edge} />}
               </div>

@@ -1,11 +1,10 @@
 import { Icon } from '@ValenceUI/Icon';
-import { Bin as BinIcon, MoreHorizontal as MoreHorizontalIcon } from '@keyline-icons/react';
+import { Bin as BinIcon, Plus as PlusIcon } from '@keyline-icons/react';
 import { Key as KeyIcon } from '@keyline-icons/react/duotone';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { cn } from '@ValenceUI/cn';
 import { SecretShownOnce } from '@ValenceScreens/components/SecretShownOnce/SecretShownOnce';
 import { Button } from '@ValenceUI/Button';
-import { TextField } from '@ValenceUI/TextField';
+import { ScopedField } from '@ValenceUI/ScopedField';
 import { Switch } from '@ValenceUI/Switch';
 import { Badge } from '@ValenceUI/Badge';
 import { describeKeyLastUsed } from '@ValenceClient/account/describeKeyLastUsed';
@@ -57,34 +56,34 @@ const ApiKeyList = ({
     )}
 
     <form
-      className="flex flex-wrap items-end gap-2"
+      noValidate
       onSubmit={(event) => {
         event.preventDefault();
         onCreate();
       }}
     >
-      <TextField
+      <ScopedField
         label={say('screens.apiKeyPanel.whatIsThisKeyFor')}
+        type="text"
+        isLabelHidden
         value={name}
         placeholder={say('screens.apiKeyPanel.homeAssistant')}
         onValueChange={onNameChange}
-        className="min-w-56 flex-1"
+        submit={{
+          label: say('screens.apiKeyPanel.createKey'),
+          icon: PlusIcon,
+          isBusy: isMaking,
+          isDisabled: name.trim() === '',
+        }}
       />
-
-      <Button type="submit" variant="glossy" size="md" isLoading={isMaking}>
-        {say('screens.apiKeyPanel.createKey')}
-      </Button>
     </form>
 
     {keys.length === 0 ? (
       <p className="text-sm text-text-muted">{say('screens.apiKeyPanel.noKeysYet')}</p>
     ) : (
-      <ul className="flex flex-col divide-y divide-[var(--surface-line)] overflow-hidden rounded-xl border border-[var(--surface-line)]">
+      <ul className="-mx-5 -mb-4 flex flex-col divide-y divide-[var(--surface-line)] border-t border-[var(--surface-line)]">
         {keys.map((key) => (
-          <li
-            key={key.id}
-            className="flex items-center gap-3 px-3.5 py-3 transition-colors duration-150 hover:bg-hover"
-          >
+          <li key={key.id} className="flex items-center gap-3 px-5 py-3">
             <span
               className={cn(
                 'flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-raised transition-opacity duration-150',
@@ -149,27 +148,17 @@ const ApiKeyList = ({
               }}
             />
 
-            <ActionMenu
-              label={say('common.moreForName', { name: key.name })}
-              trigger={<Icon of={MoreHorizontalIcon} size={18} />}
-              align="end"
+            <Button
+              isIconOnly
+              variant="ghost"
               size="sm"
-              groups={[
-                {
-                  items: [
-                    {
-                      id: 'revoke',
-                      label: say('screens.apiKeyPanel.revokeName', { name: key.name }),
-                      icon: <Icon of={BinIcon} size={16} />,
-                      isDestructive: true,
-                      onChoose: () => {
-                        onAskRevoke(key);
-                      },
-                    },
-                  ],
-                },
-              ]}
-            />
+              label={say('screens.apiKeyPanel.revokeName', { name: key.name })}
+              onClick={() => {
+                onAskRevoke(key);
+              }}
+            >
+              <Icon of={BinIcon} size={16} tone="danger" />
+            </Button>
           </li>
         ))}
       </ul>

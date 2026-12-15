@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { library, mediaItem, watchHistory } from '#dialect/Schema';
+import { library, mediaItem, series, watchHistory, watchTally } from '#dialect/Schema';
 import { aMediaItemRow } from '@ValenceServer/testing/aMediaItemRow';
 import { aHousehold } from '@ValenceServer/testing/aHousehold';
 import { createDatabaseHistoryService } from './createDatabaseHistoryService';
@@ -30,6 +30,8 @@ describe('createDatabaseHistoryService', { timeout: STARTING_POSTGRES_MS }, () =
       title: null,
       seriesTitle: null,
       seriesId: null,
+      seasonNumber: null,
+      episodeNumber: null,
       startedAt: EVENING.toISOString(),
       lastWatchedAt: EVENING.toISOString(),
       secondsWatched: 600,
@@ -54,6 +56,8 @@ describe('createDatabaseHistoryService', { timeout: STARTING_POSTGRES_MS }, () =
       title: null,
       seriesTitle: null,
       seriesId: null,
+      seasonNumber: null,
+      episodeNumber: null,
       startedAt: EVENING.toISOString(),
       lastWatchedAt: LATER.toISOString(),
       secondsWatched: 900,
@@ -88,6 +92,24 @@ describe('createDatabaseHistoryService', { timeout: STARTING_POSTGRES_MS }, () =
     await expect(history.prune(LATER)).resolves.toBe(1);
     await expect(history.forgetAll('sam')).resolves.toBe(1);
     await expect(history.forgetAll('pat')).resolves.toBe(1);
+  });
+
+  it('lists an episode with its season and episode', async () => {
+    const { db, viewer } = await aHousehold();
+    const history = createDatabaseHistoryService(db);
+
+    await db.insert(library).values({ id: 'telly', name: 'Telly', kind: 'shows', path: '/telly' });
+    await db.insert(mediaItem).values({
+      ...aMediaItemRow('one', 'telly'),
+      seriesTitle: 'Severance',
+      seasonNumber: 2,
+      episodeNumber: 4,
+    });
+    await history.record('pat', 'one', { secondsWatched: 600, isFinished: false, at: EVENING });
+
+    const [listed] = await history.list(viewer, 'pat');
+
+    expect(listed).toMatchObject({ seriesTitle: 'Severance', seasonNumber: 2, episodeNumber: 4 });
   });
 
   it('forgets every episode of a series by one of them, and a film by itself, for one profile', async () => {
@@ -135,5 +157,73 @@ describe('createDatabaseHistoryService', { timeout: STARTING_POSTGRES_MS }, () =
     expect((await history.list({ kind: 'server' }, 'sam')).map((one) => one.id)).toEqual([
       'imported',
     ]);
+  });
+
+  it('sums up one profile’s viewings, leaving out extras', async () => {
+    const { db, viewer } = await aHousehold();
+    const history = createDatabaseHistoryService(db);
+    const seen = { secondsWatched: 600, isFinished: true, at: EVENING };
+
+    await db.insert(library).values({ id: 'telly', name: 'Telly', kind: 'shows', path: '/telly' });
+    await db
+      .insert(series)
+      .values({ id: 'show', libraryId: 'telly', key: 'show', title: 'A Show' });
+    await db.insert(mediaItem).values([
+      { ...aMediaItemRow('one', 'telly'), seriesId: 'show', genres: ['Comedy'] },
+      { ...aMediaItemRow('two', 'telly'), seriesId: 'show', genres: ['Comedy'] },
+      { ...aMediaItemRow('trailer', 'films'), parentId: 'film', extraKind: 'trailer' },
+    ]);
+
+    for (const mediaItemId of ['one', 'two', 'film', 'trailer']) {
+      await history.record('pat', mediaItemId, seen);
+    }
+
+    await history.record('sam', 'one', seen);
+
+    await expect(history.summarise(viewer, 'pat', null)).resolves.toEqual({
+      secondsWatched: 1800,
+      filmsFinished: 1,
+      episodesFinished: 2,
+      showsWatched: 1,
+    });
+  });
+
+  it('keeps pruned viewings as a tally, which all time still counts and a range does not', async () => {
+    const { db, viewer } = await aHousehold();
+    const history = createDatabaseHistoryService(db);
+
+    await history.record('pat', 'film', { at: EVENING, secondsWatched: 600, isFinished: true });
+    await history.prune(NEXT_DAY);
+    await history.record('pat', 'film', { at: NEXT_DAY, secondsWatched: 300, isFinished: true });
+    await history.prune(new Date(NEXT_DAY.getTime() + 60_000));
+
+    expect(await history.list(viewer, 'pat')).toEqual([]);
+    expect(await db.select().from(watchTally)).toEqual([
+      { profileId: 'pat', mediaItemId: 'film', secondsWatched: 900, timesFinished: 2 },
+    ]);
+    await expect(history.summarise(viewer, 'pat', null)).resolves.toMatchObject({
+      secondsWatched: 900,
+      filmsFinished: 2,
+    });
+    await expect(history.summarise(viewer, 'pat', EVENING)).resolves.toMatchObject({
+      secondsWatched: 0,
+    });
+  });
+
+  it('forgets the tally along with the history, for one title or for everything', async () => {
+    const { db } = await aHousehold();
+    const history = createDatabaseHistoryService(db);
+
+    await history.record('pat', 'film', { at: EVENING, secondsWatched: 600, isFinished: true });
+    await history.record('sam', 'film', { at: EVENING, secondsWatched: 600, isFinished: true });
+    await history.prune(NEXT_DAY);
+
+    await history.forgetTitle('pat', 'film');
+
+    expect((await db.select().from(watchTally)).map((one) => one.profileId)).toEqual(['sam']);
+
+    await history.forgetAll('sam');
+
+    expect(await db.select().from(watchTally)).toEqual([]);
   });
 });

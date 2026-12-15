@@ -34,7 +34,7 @@ const MOVES = 'transition-colors duration-[var(--duration-fast)] ease-[var(--eas
 
 const GLASS = [
   'backdrop-blur-2xl backdrop-saturate-150',
-  'bg-[color-mix(in_oklab,var(--color-text)_9%,transparent)]',
+  'bg-[color-mix(in_oklab,var(--color-text)_9%,transparent)] opaque:bg-surface-raised',
   'shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-text)_14%,transparent),var(--shadow-capsule)]',
 ].join(' ');
 
@@ -160,7 +160,7 @@ const NavBar = ({
         aria-hidden
         data-slot="nav-bar-fill"
         style={{ opacity: solidity }}
-        className="pointer-events-none absolute inset-0 -z-10 bg-surface/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl"
+        className="pointer-events-none absolute inset-0 -z-10 bg-surface/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl opaque:bg-surface"
       />
 
       <nav

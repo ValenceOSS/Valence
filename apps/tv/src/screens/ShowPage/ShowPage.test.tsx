@@ -185,6 +185,61 @@ describe('ShowPage', () => {
     expect(onPlay).toHaveBeenCalledWith(PILOT, 0);
   });
 
+  it('shuffles from an episode of the programme picked at random', async () => {
+    const onShuffle = jest.fn<undefined, [MediaSummary]>();
+    const drawn = await render(
+      <QueryClientProvider client={aCacheHolding(SEVERANCE)}>
+        <ShowPage
+          libraryId={LIBRARY}
+          showId={SHOW}
+          viewerId={VIEWER}
+          onPlay={jest.fn()}
+          onShuffle={onShuffle}
+          onOpenPerson={jest.fn()}
+          onOpen={jest.fn()}
+        />
+      </QueryClientProvider>,
+    );
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Shuffle episodes' }));
+
+    expect([PILOT, HALF_LOOP, HELLO]).toContainEqual(onShuffle.mock.calls[0]?.[0]);
+  });
+
+  it('offers no shuffle for a programme of specials alone, since a shuffle skips them', async () => {
+    const drawn = await render(
+      <QueryClientProvider
+        client={aCacheHolding({
+          ...SEVERANCE,
+          seasons: [
+            {
+              seasonNumber: 0,
+              episodes: [anEpisode(0, 1, 'Behind the Scenes'), anEpisode(0, 2, 'Bloopers')],
+            },
+          ],
+        })}
+      >
+        <ShowPage
+          libraryId={LIBRARY}
+          showId={SHOW}
+          viewerId={VIEWER}
+          onPlay={jest.fn()}
+          onShuffle={jest.fn()}
+          onOpenPerson={jest.fn()}
+          onOpen={jest.fn()}
+        />
+      </QueryClientProvider>,
+    );
+
+    expect(drawn.queryByRole('button', { name: 'Shuffle episodes' })).toBeNull();
+  });
+
+  it('offers no shuffle where nothing asked for it', async () => {
+    const drawn = await drawShow(aCacheHolding(SEVERANCE));
+
+    expect(drawn.queryByRole('button', { name: 'Shuffle episodes' })).toBeNull();
+  });
+
   it('carries on from where this viewer left off, or goes back to the first episode', async () => {
     const onPlay = jest.fn();
     const drawn = await drawShow(aCacheHolding(SEVERANCE, [watching(HALF_LOOP, 600)]), onPlay);

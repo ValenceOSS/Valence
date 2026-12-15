@@ -54,7 +54,7 @@ describe('readPickedForYou', { timeout: STARTING_POSTGRES_MS }, () => {
       viewer,
       index: NOTHING_KNOWN,
       limit: 10,
-      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Romance'] },
+      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Romance'], leftOutSections: [] },
     });
 
     expect(picked.map((one) => one.id)).not.toContain('romance');
@@ -70,7 +70,7 @@ describe('readPickedForYou', { timeout: STARTING_POSTGRES_MS }, () => {
       viewer,
       index: NOTHING_KNOWN,
       limit: 10,
-      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Romance'] },
+      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Romance'], leftOutSections: [] },
     });
 
     expect(picked.map((one) => one.id).at(0)).toBe('comedy');

@@ -3,7 +3,7 @@ import { say } from '@ValenceI18n/say';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { chooseLanguageHere } from '@ValenceClient/language/chooseLanguageHere';
 import { keepDeviceChoices } from './keepDeviceChoices';
-import type { ProfileDraft } from '@ValenceScreens/components/ProfileSettings/ProfileSettings.types';
+import type { ProfileDraft } from '@ValenceScreens/profiles/ProfileDraft';
 
 /**
  * Writes a profile editor's draft: any new photograph first, then the name, colour, face and the

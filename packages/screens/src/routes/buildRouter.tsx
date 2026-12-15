@@ -61,11 +61,6 @@ const MusicPage = lazyRouteComponent(
   'MusicPage',
 );
 
-const SearchPage = lazyRouteComponent(
-  async () => import('@ValenceScreens/components/SearchPage/SearchPage'),
-  'SearchPage',
-);
-
 const RequestsPage = lazyRouteComponent(
   async () => import('@ValenceScreens/components/RequestsPage/RequestsPage'),
   'RequestsPage',
@@ -281,8 +276,12 @@ const buildRouter = (title = say('common.valence')) => {
     createRoute({
       getParentRoute: () => shell,
       path: '/search',
-      component: SearchPage,
-      ...carries,
+      beforeLoad: ({ location }) => {
+        const query = new URLSearchParams(location.searchStr);
+
+        query.set('search', 'open');
+        redirect({ href: `/?${query.toString()}`, replace: true, throw: true });
+      },
     }),
     ...BROWSABLE.map((path) =>
       createRoute({ getParentRoute: () => shell, path, component: BrowsePage, ...carries }),
@@ -312,6 +311,7 @@ const buildRouter = (title = say('common.valence')) => {
     defaultNotFoundComponent: PageNotFound,
     scrollRestoration: restoresScrollBetweenPages(scrollKeyOfVisit),
     getScrollRestorationKey: scrollKeyOfVisit,
+    scrollToTopSelectors: ['body'],
   });
 };
 

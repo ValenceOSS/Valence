@@ -14,7 +14,7 @@ import { GROUND } from '@ValenceMobile/theme/GROUND';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { APlayButton } from '@ValenceMobile/components/APlayButton/APlayButton';
 import { Words } from '@ValenceMobile/components/Words/Words';
-import { howLongItRuns } from '@ValenceMobile/components/ATitle/howLongItRuns';
+import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
 import { useSoundPreference } from '@ValenceMobile/hooks/useSoundPreference';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';

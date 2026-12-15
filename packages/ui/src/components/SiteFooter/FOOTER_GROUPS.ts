@@ -12,7 +12,7 @@ const FOOTER_GROUPS: readonly FooterGroup[] = [
       { site: 'landing', path: '/plugins', label: 'common.plugins' },
       { site: 'landing', path: '/ui', label: 'ui.siteFooter.uiLibrary' },
       { site: 'landing', path: '/brand', label: 'ui.siteNav.brand' },
-      { site: 'metrics', path: '/', label: 'screens.adminArea.adminSections.statistics' },
+      { site: 'metrics', path: '/', label: 'common.statistics' },
     ],
   },
   {

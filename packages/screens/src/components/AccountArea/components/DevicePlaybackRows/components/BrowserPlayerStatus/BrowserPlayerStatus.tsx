@@ -1,0 +1,54 @@
+import { Badge } from '@ValenceUI/Badge';
+import { say } from '@ValenceI18n/say';
+import type { BrowserPlayerGap } from '@ValenceClient/playback/BrowserPlayerGap';
+import type { BrowserPlayerStatusProps } from './BrowserPlayerStatus.types';
+
+const GAPS: Record<BrowserPlayerGap, string> = {
+  address: say('screens.accountArea.browserPlayer.needsASecureAddress'),
+  decoder: say('screens.accountArea.browserPlayer.cannotDecodeVideoItself'),
+  streaming: say('screens.accountArea.browserPlayer.cannotStreamIntoItsOwnPlayer'),
+  gpu: say('screens.accountArea.browserPlayer.needsWebGpu'),
+  codecs: say('screens.accountArea.browserPlayer.decodesNoVideoFormats'),
+};
+
+/**
+ * Whether Valence's own player works in this browser, as a badge: checking while the browser is
+ * asked, supported where it works, partly supported where it works only in part, and not supported
+ * where it does not, those two followed by what stands in its way.
+ *
+ * @param player - What the browser answered.
+ */
+const BrowserPlayerStatus = ({ player }: BrowserPlayerStatusProps) => {
+  switch (player.state) {
+    case 'checking':
+      return (
+        <Badge size="sm" tone="busy">
+          {say('screens.accountArea.browserPlayer.checkingThisBrowser')}
+        </Badge>
+      );
+    case 'ready':
+      return (
+        <Badge size="sm" tone="success">
+          {say('screens.accountArea.browserPlayer.supportedHere')}
+        </Badge>
+      );
+    case 'partial':
+    case 'missing':
+      return (
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <Badge size="sm" tone={player.state === 'partial' ? 'warning' : 'ended'}>
+            {say(
+              player.state === 'partial'
+                ? 'screens.accountArea.browserPlayer.partlySupportedHere'
+                : 'screens.accountArea.browserPlayer.notSupportedHere',
+            )}
+          </Badge>
+          <span>{GAPS[player.gap]}</span>
+        </span>
+      );
+  }
+};
+
+BrowserPlayerStatus.displayName = 'BrowserPlayerStatus';
+
+export { BrowserPlayerStatus };

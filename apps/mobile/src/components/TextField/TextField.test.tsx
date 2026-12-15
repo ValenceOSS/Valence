@@ -101,4 +101,15 @@ describe('TextField', () => {
 
     emit.mockRestore();
   });
+
+  it('says when somebody leaves it', async () => {
+    const onLeave = jest.fn();
+    const drawn = await render(
+      <TextField label="Name" value="" onValueChange={jest.fn()} onLeave={onLeave} />,
+    );
+
+    await fireEvent(drawn.getByLabelText('Name'), 'blur');
+
+    expect(onLeave).toHaveBeenCalled();
+  });
 });

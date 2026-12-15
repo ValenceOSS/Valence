@@ -2,100 +2,82 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
+import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import { ProfileStep } from './ProfileStep';
-import type * as FetchProfiles from '@ValenceClient/profiles/fetchProfiles';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ProfileDraft } from '@ValenceScreens/components/ProfileSettings/ProfileSettings.types';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
-const PROFILE: ViewerProfile = {
-  id: '00000000-0000-4000-8000-000000000001',
-  name: 'Marques',
-  colour: '#3a8ee8',
-  avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
-  askStillWatchingAfter: 4,
-  showsWhatIamWatching: false,
-  discordPresence: DEFAULT_DISCORD_PRESENCE,
-  prefersBestCopy: false,
-  showsSeasonalRows: true,
-  skipsIntros: false,
-  language: null,
-  isOwner: true,
-  hasPin: false,
-  mayRequest: true,
-  createdAt: '2026-01-01T00:00:00.000Z',
-  updatedAt: '2026-01-01T00:00:00.000Z',
-};
+type ProfileList = { profiles: ViewerProfile[]; chosenProfileId: string | null };
 
-const fetchProfiles = vi.hoisted(() => vi.fn<() => Promise<ViewerProfile[]>>());
-const saveProfileDraft = vi.hoisted(() =>
-  vi.fn<(profile: ViewerProfile, draft: ProfileDraft) => Promise<string | null>>(),
-);
+const PROFILE = aViewerProfile({ id: '00000000-0000-4000-8000-000000000001', name: 'Marques' });
 
-vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({
-  fetchProfileList: async () => ({ profiles: await fetchProfiles(), chosenProfileId: PROFILE.id }),
+const fetchProfileList = vi.hoisted(() => vi.fn<() => Promise<ProfileList>>());
+
+vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({ fetchProfileList }));
+
+vi.mock('@ValenceScreens/components/IdentityRows/IdentityRows', () => ({
+  IdentityRows: () => <p>The name and the face</p>,
 }));
 
-vi.mock('@ValenceClient/profiles/fetchProfiles', async (importOriginal) => ({
-  ...(await importOriginal<typeof FetchProfiles>()),
-  fetchProfiles,
+vi.mock('@ValenceScreens/components/LanguageRow/LanguageRow', () => ({
+  LanguageRow: () => <p>The language</p>,
 }));
 
-vi.mock('@ValenceScreens/profiles/saveProfileDraft', () => ({ saveProfileDraft }));
+vi.mock('@ValenceScreens/components/DeviceLookRows/DeviceLookRows', () => ({
+  DeviceLookRows: () => <p>How this device looks</p>,
+}));
 
+const fetchMock = vi.fn();
+
+/**
+ * Draws the step in a cache of its own.
+ *
+ * @param onContinue - Told to go on.
+ * @returns What was rendered.
+ */
 const renderStep = (onContinue = vi.fn()) =>
   render(<ProfileStep onContinue={onContinue} />, { wrapper: CacheScope });
 
 beforeEach(() => {
-  fetchProfiles.mockReset().mockResolvedValue([PROFILE]);
-  saveProfileDraft.mockReset().mockResolvedValue(null);
+  fetchProfileList
+    .mockReset()
+    .mockResolvedValue({ profiles: [PROFILE], chosenProfileId: PROFILE.id });
+  fetchMock.mockReset();
+  vi.stubGlobal('fetch', fetchMock);
 });
 
 describe('ProfileStep', () => {
-  it('reads the profile before offering to edit it', async () => {
+  it('reads the profile before offering to change it', async () => {
     renderStep();
 
     expect(screen.getByRole('status', { name: 'Loading your profile' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
 
-    expect(await screen.findByRole('textbox', { name: 'Display name' })).toBeInTheDocument();
+    expect(await screen.findByText('The name and the face')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeEnabled();
   });
 
-  it('saves what was changed to the profile, then goes on', async () => {
+  it('draws the same rows the account offers: name and face, language, and how this device looks', async () => {
+    renderStep();
+
+    expect(await screen.findByText('The name and the face')).toBeInTheDocument();
+    expect(screen.getByText('The language')).toBeInTheDocument();
+    expect(screen.getByText('How this device looks')).toBeInTheDocument();
+  });
+
+  it('goes on without saving anything, since every row keeps its own change', async () => {
     const onContinue = vi.fn();
 
     renderStep(onContinue);
 
-    await userEvent.type(await screen.findByRole('textbox', { name: 'Display name' }), 'Dan', {
-      delay: null,
-    });
+    await screen.findByText('The name and the face');
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
-    await waitFor(() => {
-      expect(onContinue).toHaveBeenCalledOnce();
-    });
-    expect(saveProfileDraft).toHaveBeenCalledWith(
-      PROFILE,
-      expect.objectContaining({ name: 'MarquesDan', colour: '#3a8ee8', photo: null }),
-    );
+    expect(onContinue).toHaveBeenCalledOnce();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('stays and says why when the profile was not saved', async () => {
-    saveProfileDraft.mockResolvedValue('Couldn’t save your changes.');
-    const onContinue = vi.fn();
-
-    renderStep(onContinue);
-
-    await screen.findByRole('textbox', { name: 'Display name' });
-    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
-
-    expect(await screen.findByRole('alert')).toHaveTextContent('Couldn’t save your changes.');
-    expect(onContinue).not.toHaveBeenCalled();
-  });
-
-  it('goes on without saving where the account has no profile to save', async () => {
-    fetchProfiles.mockResolvedValue([]);
+  it('goes on where the account has no profile yet', async () => {
+    fetchProfileList.mockResolvedValue({ profiles: [], chosenProfileId: null });
     const onContinue = vi.fn();
 
     renderStep(onContinue);
@@ -106,6 +88,9 @@ describe('ProfileStep', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(onContinue).toHaveBeenCalledOnce();
-    expect(saveProfileDraft).not.toHaveBeenCalled();
+  });
+
+  it('sets a display name so devtools can identify it', () => {
+    expect(ProfileStep.displayName).toBe('ProfileStep');
   });
 });

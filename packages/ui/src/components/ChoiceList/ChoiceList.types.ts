@@ -6,6 +6,7 @@ type Choice = {
   detail?: ReactNode;
   note?: string;
   aside?: ReactNode;
+  picture?: ReactNode;
   isDisabled?: boolean;
 };
 

@@ -112,8 +112,8 @@ describe('BookRail', () => {
     const dialog = await screen.findByRole('dialog');
     const text = dialog.textContent;
 
-    expect(within(dialog).getByText('Book 1')).toBeInTheDocument();
-    expect(within(dialog).getByText('Book 2')).toBeInTheDocument();
+    expect(within(dialog).getByRole('img', { name: 'Red Rising, book 1' })).toHaveTextContent('#1');
+    expect(within(dialog).getByRole('img', { name: 'Red Rising, book 2' })).toHaveTextContent('#2');
     expect(text.lastIndexOf('Red Rising')).toBeLessThan(text.indexOf('Golden Son'));
 
     await userEvent.click(within(dialog).getByText('Golden Son'));

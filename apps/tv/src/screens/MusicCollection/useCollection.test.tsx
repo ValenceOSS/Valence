@@ -19,7 +19,7 @@ const anAlbum = (change: Partial<MusicAlbum> = {}): MusicAlbum => ({
   id: ALBUM_ID,
   libraryId: '00000000-0000-4000-8000-00000000f1f1',
   title: 'Even In Arcadia',
-  artist: { id: ARTIST_ID, name: 'Sleep Token' },
+  artist: { id: ARTIST_ID, name: 'Sleep Token', pictureUrl: null },
   year: 2025,
   genres: [],
   hasArtwork: true,

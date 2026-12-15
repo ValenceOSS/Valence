@@ -3,6 +3,8 @@ import { changeOnServer } from '@ValenceClient/query/changeOnServer';
 import { say } from '@ValenceI18n/say';
 import { ViewingListSchema, ForgottenSchema } from '@ValenceContracts/schemas/Viewing';
 import type { Viewing } from '@ValenceContracts/schemas/Viewing';
+import { HistorySummarySchema } from '@ValenceContracts/schemas/HistorySummary';
+import type { HistorySummary, HistorySummaryRange } from '@ValenceContracts/schemas/HistorySummary';
 
 const A_PAGE = 30;
 
@@ -21,6 +23,16 @@ const fetchHistory = async (offset = 0): Promise<Viewing[]> => {
     )
   ).viewings;
 };
+
+/**
+ * Reads what this profile has watched, heard and read over a range, summed up for its profile
+ * page.
+ *
+ * @param range - How far back to sum up: the last week, month or year, or all time.
+ * @returns The summary.
+ */
+const fetchHistorySummary = (range: HistorySummaryRange): Promise<HistorySummary> =>
+  readFromServer(`/api/history/summary?range=${range}`, HistorySummarySchema);
 
 /**
  * Forgets one viewing, for somebody removing something from their own history.
@@ -47,4 +59,4 @@ const forgetHistory = async (): Promise<number> => {
   return ForgottenSchema.parse(answer).forgotten;
 };
 
-export { fetchHistory, forgetViewing, forgetHistory, A_PAGE };
+export { fetchHistory, fetchHistorySummary, forgetViewing, forgetHistory, A_PAGE };

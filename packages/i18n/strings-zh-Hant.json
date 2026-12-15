@@ -585,6 +585,11 @@
     "context": "Shown in the books (from `listenLabel`)."
   },
   {
+    "handler": "client.books.placeInSeries.position",
+    "text": "#{position}",
+    "context": "A book's place in its series, as a small badge on the corner of its cover. {position} is the number, such as 2 or 1.5. Keep it as short as it can be."
+  },
+  {
     "handler": "client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber",
     "text": "S{seasonNumber} E{episodeNumber}",
     "context": "Which episode something is, by season and number alone, on the release calendar, where the catalogue has no real title for it yet. {seasonNumber} and {episodeNumber} are numbers."
@@ -2160,16 +2165,6 @@
     "context": "A status of a title in the admin Catalogue: it's in the library but nothing new is fetched for it."
   },
   {
-    "handler": "client.requests.titleStatusNames.nothingFound",
-    "text": "找不到",
-    "context": "A status in the admin catalogue: every search for this title's missing parts has finished and none found a release it could take."
-  },
-  {
-    "handler": "client.requests.titleStatusNames.queued",
-    "text": "等待搜尋",
-    "context": "A status in the admin catalogue: this title has been asked for, and is waiting its turn to be searched for or to come out."
-  },
-  {
     "handler": "client.requests.titleStatusNames.toApprove",
     "text": "待核准",
     "context": "A status of a title in the admin Catalogue: someone asked for it and it's waiting for an admin to approve it."
@@ -2378,6 +2373,11 @@
     "handler": "common.aboveYourLimit",
     "text": "Above your limit",
     "context": "Beside a quality or download size that can't be chosen, because it's above the quality the account is limited to."
+  },
+  {
+    "handler": "common.accentColour",
+    "text": "強調色",
+    "context": "The colour of buttons, switches and marks: the server’s brand colour on the admin brand card, and on a device’s Appearance page, whether it is that or the profile’s own colour."
   },
   {
     "handler": "common.access",
@@ -2655,6 +2655,16 @@
     "context": "Shown, used in the playlist details of the phone app and in the playlist dialog."
   },
   {
+    "handler": "common.appearance",
+    "text": "外觀",
+    "context": "A heading for how the app looks: its theme, movement and language. Used in account settings on every app."
+  },
+  {
+    "handler": "common.appearanceDetail",
+    "text": "Language, theme and movement",
+    "context": "The line under the name at the head of the account's Appearance page, on every client."
+  },
+  {
     "handler": "common.appearsOn",
     "text": "出現於",
     "context": "Shown, used in the artist of the phone app and in the artist view in the music page."
@@ -2770,6 +2780,11 @@
     "context": "Shown, used in several places, among them the library (from `howToFillIt`) and the book shelf."
   },
   {
+    "handler": "common.askYourServerAdminForANewPassword",
+    "text": "Forgot your password? Ask your server admin for a new one.",
+    "context": "On the sign-in screen, on the web and on the phone, in place of the Forgot your password? button where the server can't email a link to reset it."
+  },
+  {
     "handler": "common.aTelevisionIsAskingToSign",
     "text": "電視正要求以你的身分登入。只有在你面前的電視才可核准。",
     "context": "Text shown, used in the sign in a television in the devices of the phone app and in the device approval."
@@ -2827,7 +2842,7 @@
   {
     "handler": "common.available",
     "text": "可用",
-    "context": "Shown, used in several places, among them the server card in the choose server of the television app and the requests (from `describeItemBadge`)."
+    "context": "Shown, used in several places, among them the server card in the choose server of the television app and the requests (from `describeItemBadge`). Also where a title stands in the admin catalogue and on its page: it is in the library."
   },
   {
     "handler": "common.aWeek",
@@ -2923,7 +2938,7 @@
   {
     "handler": "common.bookSeries",
     "text": "書籍系列",
-    "context": "A kind of thing that can be requested: every book of a series, followed as new ones are published."
+    "context": "A series of books, as against a television series: a kind of thing that can be requested, every book of a series followed as new ones are published; the choice that shows a library of books series by series; and the shelf of series on the television's books page."
   },
   {
     "handler": "common.bornBornOn",
@@ -3006,6 +3021,11 @@
     "context": "The label of a button, used in several places, among them the askable of the phone app and the ask page of the television app."
   },
   {
+    "handler": "common.cancelTheRequestForTitle",
+    "text": "Cancel the request for {title}",
+    "context": "The name, said to a screen reader, of a bin button on a row of somebody's own requests in their account settings, which cancels that request after asking. {title} is what was requested, such as a film or an album."
+  },
+  {
     "handler": "common.cancelThisRequest",
     "text": "要取消此請求嗎？",
     "context": "A message in an alert in the askable of the phone app."
@@ -3064,6 +3084,11 @@
     "handler": "common.changeName",
     "text": "變更 {name}",
     "context": "Shown, used in the download client dialog in the admin area and in the profile editor in the admin area. {name} is filled in by the app."
+  },
+  {
+    "handler": "common.changePicture",
+    "text": "更換照片",
+    "context": "A button on a profile's picture in account settings that opens the picture editor."
   },
   {
     "handler": "common.changeServer",
@@ -3128,7 +3153,7 @@
   {
     "handler": "common.chooseWhatShowsOnYourHomePage",
     "text": "Choose what shows on your home page. Anything you turn off stays in its library and in search.",
-    "context": "The explanation at the top of the home page settings."
+    "context": "The line under the name at the head of the account's Home page settings, on every client."
   },
   {
     "handler": "common.chrome",
@@ -3576,6 +3601,16 @@
     "context": "How many playlists, such as beneath a playlist folder. {count} is the number."
   },
   {
+    "handler": "common.count.plays.one",
+    "text": "{count} 次播放",
+    "context": "A count of plays: of things in the busy-hours grid, and of songs on somebody’s profile page."
+  },
+  {
+    "handler": "common.count.plays.other",
+    "text": "{count} 次播放",
+    "context": "A count of plays: of things in the busy-hours grid, and of songs on somebody’s profile page."
+  },
+  {
     "handler": "common.count.removeBookmarks.one",
     "text": "移除 {count} 個書籤",
     "context": "The button under the list of bookmarks in the phone’s reader that removes the bookmarks picked. {count} is how many."
@@ -3976,6 +4011,11 @@
     "context": "The label, used in several places, among them the account panels in the account of the phone app and the devices in the account of the phone app."
   },
   {
+    "handler": "common.devicesDetail",
+    "text": "登入你帳戶的裝置",
+    "context": "The line under the name at the head of the account's Devices page, on every client."
+  },
+  {
     "handler": "common.deviceThroughClient",
     "text": "{device} · {client}",
     "context": "A device and what it reaches Valence through, on one line where there is room for only one. {device} is the device, such as \"iPhone 17 Pro Max\"; {client} is what it reaches Valence through, such as \"Valence for iOS\"."
@@ -4141,6 +4181,11 @@
     "context": "Shown, used in several places, among them the admin (from `describeReencodeState`) and the admin area (from `adminSections`)."
   },
   {
+    "handler": "common.ended",
+    "text": "已完結",
+    "context": "Says something has ended: a programme no longer making episodes, or a share link that no longer works."
+  },
+  {
     "handler": "common.endOfChapter",
     "text": "章節結束",
     "context": "Shown, used in the listening of the television app and in the audiobook panel in the audiobook bar."
@@ -4159,6 +4204,11 @@
     "handler": "common.enterAName",
     "text": "請輸入名稱。",
     "context": "Shown under a name field in a form that was sent with the name left empty."
+  },
+  {
+    "handler": "common.enterAUsername",
+    "text": "Enter a username.",
+    "context": "Under a username field left empty, where an account must have one to sign in with."
   },
   {
     "handler": "common.enterOneOfTheBackupCodes",
@@ -4229,6 +4279,11 @@
     "handler": "common.everywhere",
     "text": "所有地方",
     "context": "In the Where filter: titles from this server and every linked server."
+  },
+  {
+    "handler": "common.explore",
+    "text": "Explore",
+    "context": "The name of the page in the app shell's navigation for finding things that are not in the library yet and asking for them."
   },
   {
     "handler": "common.extras",
@@ -4324,6 +4379,11 @@
     "handler": "common.filmsAndSeries",
     "text": "電影與影集",
     "context": "The label, used in the profile editor in the admin area and in the profiles panel in the admin area."
+  },
+  {
+    "handler": "common.filmsAndShows",
+    "text": "電影與影集",
+    "context": "Films and series together: a search filter on the television, and the heading over somebody’s film, series and anime figures on their profile page."
   },
   {
     "handler": "common.filmsForQuery",
@@ -4552,6 +4612,11 @@
     "context": "The label, used in several places, among them the account panels in the account of the phone app and the account area (from `accountPanels`)."
   },
   {
+    "handler": "common.hiddenDetail",
+    "text": "你在媒體庫中隱藏的作品",
+    "context": "The line under the name at the head of the account's Hidden page, on every client."
+  },
+  {
     "handler": "common.hiddenHiddenAt",
     "text": "隱藏於 {hiddenAt}",
     "context": "Text shown, used in the hidden in the account of the phone app and in the hidden panel in the account area. {hiddenAt} is filled in by the app."
@@ -4585,6 +4650,11 @@
     "handler": "common.history",
     "text": "紀錄",
     "context": "The title, used in several places, among them the account panels in the account of the phone app and the open library on the server (from `readOpenLibraryShelves`), and one of the podcast categories on the Podcasts page (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "common.historyDetail",
+    "text": "你觀看與閱讀過的所有內容",
+    "context": "The line under the name at the head of the account's History page, on every client."
   },
   {
     "handler": "common.holds",
@@ -4630,6 +4700,11 @@
     "handler": "common.hue",
     "text": "色相",
     "context": "The strip of every colour of the rainbow in a colour picker, which picks which colour; read out by screen readers."
+  },
+  {
+    "handler": "common.inboxDetail",
+    "text": "Your notifications",
+    "context": "The line under the Notifications heading in somebody's account settings, on a page listing the notifications sent to them, such as something they requested having arrived."
   },
   {
     "handler": "common.inCinemas",
@@ -4805,11 +4880,6 @@
     "handler": "common.larger",
     "text": "更大",
     "context": "Shown, used in the text reader in the reader of the phone app and in the text reader."
-  },
-  {
-    "handler": "common.lastActive",
-    "text": "最後活動",
-    "context": "A column heading in the lists of devices signed in to an account: when each device was last used."
   },
   {
     "handler": "common.lastActiveWhen",
@@ -5037,6 +5107,11 @@
     "context": "The label of a splash screen, used in the signed in and in the watch page. {title} is filled in by the app."
   },
   {
+    "handler": "common.localhost",
+    "text": "Localhost",
+    "context": "Said in place of an address that is the server's own machine, such as ::1 or 127.0.0.1, wherever an address something connected from is shown."
+  },
+  {
     "handler": "common.login",
     "text": "登入",
     "context": "The label of a form field, used in the download client dialog in the admin area and in the profile gate."
@@ -5250,6 +5325,11 @@
     "handler": "common.music",
     "text": "音樂",
     "context": "The label, used in several places, among them the library of the phone app and the search of the phone app. Also one of the podcast categories on the Podcasts page (from `PODCAST_GENRES`)."
+  },
+  {
+    "handler": "common.musicAndAudiobooks",
+    "text": "音樂與有聲書",
+    "context": "A heading over music and audiobooks together: in the list of what is kept listening, and in the Home page settings above a switch for each."
   },
   {
     "handler": "common.mute",
@@ -5579,7 +5659,7 @@
   {
     "handler": "common.notFound",
     "text": "找不到",
-    "context": "Beside an album in the window for requesting a playlist's missing songs, on the web and the phone, when the catalogue has no album matching the song."
+    "context": "Beside an album in the window for requesting a playlist's missing songs, on the web and the phone, when the catalogue has no album matching the song. Also where a title stands in the admin catalogue and on its page: every search for its missing parts has finished and none found a release it could take."
   },
   {
     "handler": "common.nothingAbove",
@@ -6281,6 +6361,11 @@
     "context": "The detail of a nothing here, used in the lyrics panel in the music page and in the lyrics view in the music page."
   },
   {
+    "handler": "common.playback",
+    "text": "播放",
+    "context": "Playback: the account settings page, on every client, for what happens while a profile watches something (skipping intros, asking whether they are still watching, which copy to play); a group of admin alerts; and a section of the stream stats in the player."
+  },
+  {
     "handler": "common.playedLately",
     "text": "Played lately",
     "context": "In the audio tab of the phone app: the heading of the radio stations somebody played lately."
@@ -6401,6 +6486,11 @@
     "context": "Shown, used in the stream stats in the player of the television app and in the stream stats in the video player."
   },
   {
+    "handler": "common.preferences",
+    "text": "Preferences",
+    "context": "A heading in account settings over how the apps look and behave for a profile: appearance, while watching, the home page, notifications."
+  },
+  {
     "handler": "common.preTranscoding",
     "text": "預先轉碼",
     "context": "The name of the feature that makes, ahead of time, a smaller copy of each film and episode that modest devices play without the server converting it. A heading and a switch in the administration area."
@@ -6441,6 +6531,11 @@
     "context": "The label, used in several places, among them the account panels in the account of the phone app and the account area."
   },
   {
+    "handler": "common.profileDetail",
+    "text": "Your name, picture and colour",
+    "context": "The line under the name at the head of the account's Profile page, on every client."
+  },
+  {
     "handler": "common.profileFromHousehold",
     "text": "{household} 的 {profile}",
     "context": "How a webhook, and the app beside a request, names somebody: the profile that did something, then the household (account) it belongs to. For example, “Kid from The Smiths”."
@@ -6449,6 +6544,11 @@
     "handler": "common.profiles",
     "text": "個人檔案",
     "context": "The label, used in several places, among them the admin area (from `adminSections`) and the profiles panel in the admin area."
+  },
+  {
+    "handler": "common.profilesDetail",
+    "text": "Everyone who watches on this account",
+    "context": "The line under the name at the head of the account's Profiles page, on every client."
   },
   {
     "handler": "common.programmes",
@@ -6781,6 +6881,11 @@
     "context": "The label, used in several places, among them the requests page of the television app and the admin (from `groupPermissions`)."
   },
   {
+    "handler": "common.requestsDetail",
+    "text": "What you’ve requested",
+    "context": "The line under the Requests heading in somebody's account settings, on a page listing only what they themselves have requested."
+  },
+  {
     "handler": "common.requestsEachMissingSongOnItsOwn",
     "text": "Requests each song that isn’t in your library on its own, filed with its album. Untick any you don’t want.",
     "context": "The explanation in the window for requesting a playlist's or a mix's missing songs, on the web and the phone, when songs are requested one by one rather than their whole albums."
@@ -7006,6 +7111,11 @@
     "context": "The label, used in several places, among them the account panels in the account of the phone app and the account area (from `accountPanels`)."
   },
   {
+    "handler": "common.securityDetail",
+    "text": "密碼、通行密鑰與雙重驗證",
+    "context": "The line under the name at the head of the account's Security page, on every client."
+  },
+  {
     "handler": "common.seeAll",
     "text": "查看全部",
     "context": "The label of a button, used in the shelf of the phone app and in the music home in the music page."
@@ -7111,6 +7221,11 @@
     "context": "A choice in the phone's Add to Calendar sheet: hand the calendar's link to another app, or copy it, through the phone's share sheet."
   },
   {
+    "handler": "common.sharesDetail",
+    "text": "你建立的分享連結",
+    "context": "The line under the name at the head of the account's Links page, on every client."
+  },
+  {
     "handler": "common.shareWithTheHousehold",
     "text": "與家人分享",
     "context": "Shown, used in the playlist of the phone app and in the playlist view in the music page."
@@ -7138,7 +7253,7 @@
   {
     "handler": "common.showNameOnHome",
     "text": "Show {name} on home",
-    "context": "The accessible label of a switch that shows or hides one library's titles on the home page. {name} is the library's name."
+    "context": "The accessible label of a switch that shows or hides one library's or one genre's titles on the home page. {name} is the library's or the genre's name."
   },
   {
     "handler": "common.shows",
@@ -7161,14 +7276,29 @@
     "context": "The label of a button, used in several places, among them the music head of the phone app and the music player of the phone app."
   },
   {
+    "handler": "common.shuffleEpisodes",
+    "text": "Shuffle episodes",
+    "context": "The label of a button on a programme's page that starts a random episode, and of a switch in the player's episode list that keeps picking the next episode at random rather than in order."
+  },
+  {
     "handler": "common.signedIn",
     "text": "已登入",
     "context": "Shown, used in several places, among them the webhook in the schemas and the device list in the account area."
   },
   {
+    "handler": "common.signInAndDevices",
+    "text": "登入與裝置",
+    "context": "A heading in account settings over security (passwords, passkeys) and the devices signed in."
+  },
+  {
     "handler": "common.signInATelevision",
     "text": "登入電視",
     "context": "The title of a group, used in several places, among them the sign in a television in the devices of the phone app and the library of the phone app."
+  },
+  {
+    "handler": "common.signingIn",
+    "text": "登入",
+    "context": "A heading: how somebody signs in. Titles a setting row in the admin area’s settings, and a card on somebody’s own profile page."
   },
   {
     "handler": "common.signInToKodi",
@@ -7401,6 +7531,11 @@
     "context": "Shown, used in several places, among them the accounts panel in the admin area and the background jobs in the admin area."
   },
   {
+    "handler": "common.statistics",
+    "text": "統計",
+    "context": "A heading: figures about watching. Names the statistics section of the admin area, and the card on somebody’s profile page that sums up what they watched."
+  },
+  {
     "handler": "common.statsForNerds",
     "text": "給工程師的統計",
     "context": "The label, used in several places, among them the player of the television app and the stream stats in the player of the television app."
@@ -7529,6 +7664,11 @@
     "handler": "common.textColour",
     "text": "文字顏色",
     "context": "A caption setting, in the web player and on the phone and the television."
+  },
+  {
+    "handler": "common.textSize",
+    "text": "文字大小",
+    "context": "How big text is drawn: in the phone’s reader, and for the whole of Valence on a device’s Appearance page."
   },
   {
     "handler": "common.thatBackupCodeIsNotValid",
@@ -7916,6 +8056,11 @@
     "context": "The choice that shows the release calendar as a timeline: a row for each show or film, running across the days its releases fall on."
   },
   {
+    "handler": "common.timeWatched",
+    "text": "觀看時間",
+    "context": "A figure: how long was spent watching in all, on the server’s statistics and on somebody’s own profile page."
+  },
+  {
     "handler": "common.title",
     "text": "標題",
     "context": "Shown, used in several places, among them the stream stats in the player of the television app and the encoding panel in the admin area."
@@ -8233,7 +8378,7 @@
   {
     "handler": "common.waiting",
     "text": "等待中",
-    "context": "Shown, used in several places, among them the downloads of the phone app and the running work dialog in the admin area."
+    "context": "Shown, used in several places, among them the downloads of the phone app and the running work dialog in the admin area. Also where a title stands in the admin catalogue and on its page: it has been asked for, and is waiting its turn to be searched for or to come out."
   },
   {
     "handler": "common.waitingForYou",
@@ -8271,9 +8416,19 @@
     "context": "The label, used in the webhook in the schemas and in the party panel."
   },
   {
+    "handler": "common.watchingAndSharing",
+    "text": "觀看與分享",
+    "context": "A heading in account settings over a profile's history, what it has hidden and the links it has shared."
+  },
+  {
     "handler": "common.watchingOnAddress",
     "text": "正在 {address} 上觀看",
     "context": "Text shown in the account of the phone app. {address} is filled in by the app."
+  },
+  {
+    "handler": "common.watchingSince",
+    "text": "Watching since {when}",
+    "context": "Under a profile's name at the top of account settings. {when} is the month and year the profile was made, such as \"March 2025\"."
   },
   {
     "handler": "common.watchOnName",
@@ -8399,6 +8554,11 @@
     "handler": "common.whichVersionToPlay",
     "text": "選擇版本",
     "context": "The label of a button, used in the title of the phone app and in the title of the phone app (from `askWhichVersion`)."
+  },
+  {
+    "handler": "common.whileWatchingDetail",
+    "text": "What happens while you watch",
+    "context": "The line under the name at the head of the account's While watching page, on every client."
   },
   {
     "handler": "common.white",
@@ -12071,11 +12231,6 @@
     "context": "The label of a segmented row in the text reader in the reader of the phone app."
   },
   {
-    "handler": "phone.aReader.aTextReader.textSize",
-    "text": "文字大小",
-    "context": "The label of a segmented row in the text reader in the reader of the phone app."
-  },
-  {
     "handler": "phone.aShareSheet.howManyPeopleCanOpenIt",
     "text": "可開啟的人數",
     "context": "The label of a segmented row in the share sheet of the phone app."
@@ -12184,11 +12339,6 @@
     "handler": "phone.aThemeChoice.lightDarkOrAsThePhoneIs",
     "text": "淺色、深色，或與手機的系統設定相同。僅變更此手機的設定。",
     "context": "Under Appearance in the phone app's theme choice, explaining the light, dark and system choices beneath it."
-  },
-  {
-    "handler": "phone.aThemeChoice.lightOrDark",
-    "text": "外觀",
-    "context": "The label of a segmented row in the theme choice of the phone app."
   },
   {
     "handler": "phone.aThemeChoice.nameFromPluginName",
@@ -12346,44 +12496,14 @@
     "context": "Text shown in the still watching of the phone app. {upNext} is filled in by the app."
   },
   {
-    "handler": "phone.theAccount.devicesDetail",
-    "text": "登入你帳戶的裝置",
-    "context": "The line under Devices on the phone's account page."
-  },
-  {
     "handler": "phone.theAccount.editProfile",
     "text": "編輯個人檔案",
     "context": "A button on the phone's account page under the profile's picture and name, opening the page that changes them."
   },
   {
-    "handler": "phone.theAccount.hiddenDetail",
-    "text": "你在媒體庫中隱藏的作品",
-    "context": "The line under Hidden on the phone's account page."
-  },
-  {
-    "handler": "phone.theAccount.historyDetail",
-    "text": "你觀看與閱讀過的所有內容",
-    "context": "The line under History on the phone's account page."
-  },
-  {
     "handler": "phone.theAccount.inbox",
     "text": "收件匣",
     "context": "The name of the tile on the phone's account page that opens what the server has told this account."
-  },
-  {
-    "handler": "phone.theAccount.securityDetail",
-    "text": "密碼、通行密鑰與雙重驗證",
-    "context": "The line under Security on the phone's account page."
-  },
-  {
-    "handler": "phone.theAccount.sharesDetail",
-    "text": "你建立的分享連結",
-    "context": "The line under Share links on the phone's account page."
-  },
-  {
-    "handler": "phone.theAccount.signInAndDevices",
-    "text": "登入與裝置",
-    "context": "The heading of the group on the phone's account page holding security and devices."
   },
   {
     "handler": "phone.theAccount.theDevices.nameThisPhone",
@@ -12436,19 +12556,9 @@
     "context": "Text shown in the profile in the account of the phone app."
   },
   {
-    "handler": "phone.theAccount.theProfile.changePicture",
-    "text": "更換照片",
-    "context": "A button under the profile picture on the phone's Edit profile page, opening the picture editor."
-  },
-  {
     "handler": "phone.theAccount.theProfile.thatProfileCouldNotBeRead",
     "text": "無法載入此個人檔案。",
     "context": "Text shown in the profile in the account of the phone app."
-  },
-  {
-    "handler": "phone.theAccount.theProfile.whileWatching",
-    "text": "觀看時",
-    "context": "The heading of the group of playback settings on the phone's Edit profile page."
   },
   {
     "handler": "phone.theAccount.theSecurity.addedCreatedAt",
@@ -12501,11 +12611,6 @@
     "context": "Text shown in the shares in the account of the phone app."
   },
   {
-    "handler": "phone.theAccount.theShares.openedShare",
-    "text": "已開啟 {share}",
-    "context": "Shown in the shares in the account of the phone app. {share} is filled in by the app."
-  },
-  {
     "handler": "phone.theAccount.theShares.withdrawTheLinkToTitle",
     "text": "要撤銷 {title} 的分享連結嗎？",
     "context": "A message in an alert in the shares in the account of the phone app. {title} is filled in by the app."
@@ -12514,16 +12619,6 @@
     "handler": "phone.theAccount.theShares.youHaveNotSharedAnythingYet",
     "text": "你尚未分享任何內容。",
     "context": "Text shown in the shares in the account of the phone app."
-  },
-  {
-    "handler": "phone.theAccount.watchingAndSharing",
-    "text": "觀看與分享",
-    "context": "The heading of the group on the phone's account page holding history, hidden titles and share links."
-  },
-  {
-    "handler": "phone.theAccount.watchingSince",
-    "text": "Watching since {when}",
-    "context": "Under a person's name on their profile on the phone. {when} is the month and year their profile was made, such as October 2026."
   },
   {
     "handler": "phone.theBadges.shortenedForAPhone.atmos",
@@ -14581,9 +14676,94 @@
     "context": "Shown in the vpn in the requests service (from `readGluetun`). {status} is filled in by the app."
   },
   {
+    "handler": "screens.accountArea.allTime",
+    "text": "All time",
+    "context": "A choice of how far back somebody’s profile page sums up their watching: everything they ever watched."
+  },
+  {
     "handler": "screens.accountArea.aPIKeys",
     "text": "API 金鑰",
     "context": "The title of a panel card in the account area."
+  },
+  {
+    "handler": "screens.accountArea.askedForBeforeAnybodyCanWatchAsYou",
+    "text": "Asked for before anybody can watch as you.",
+    "context": "Describes the profile PIN row on somebody’s profile page."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.cannotDecodeVideoItself",
+    "text": "This browser can’t decode video itself.",
+    "context": "Why direct playing more video codecs cannot work in this browser: it has no WebCodecs video decoder."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.cannotStreamIntoItsOwnPlayer",
+    "text": "This browser can’t stream video into its own player.",
+    "context": "Why direct playing more video codecs cannot work in this browser: it has no Media Source Extensions."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.checkingThisBrowser",
+    "text": "Checking this browser",
+    "context": "A badge under the \"Direct play more video codecs\" setting while Valence asks the browser whether it can work there."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.decodesNoVideoFormats",
+    "text": "It can’t decode any video formats itself.",
+    "context": "Why direct playing more video codecs cannot work in this browser: it has everything else, but none of the video formats it was asked about decodes."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.needsASecureAddress",
+    "text": "Needs a secure address, one that starts with https.",
+    "context": "Why direct playing more video codecs cannot work in this browser: the page was not opened over https."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.needsWebGpu",
+    "text": "Needs WebGPU, which this browser doesn’t have or has turned off.",
+    "context": "Why direct playing more video codecs cannot work in this browser: it offers no WebGPU graphics card."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.notSupportedHere",
+    "text": "Not supported in this browser.",
+    "context": "A badge under the \"Direct play more video codecs\" setting, followed by why, such as \"It needs WebGPU, which is turned off or missing.\""
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.partlySupportedHere",
+    "text": "Partly supported in this browser.",
+    "context": "A badge under the \"Direct play more video codecs\" setting, followed by why it cannot do more, such as \"It needs WebGPU, which is turned off or missing.\" The browser can still play more files by repackaging them, but cannot decode video itself."
+  },
+  {
+    "handler": "screens.accountArea.browserPlayer.supportedHere",
+    "text": "Supported in this browser",
+    "context": "A badge under the \"Direct play more video codecs\" setting: it works in this browser."
+  },
+  {
+    "handler": "screens.accountArea.count.audiobooksHeard.one",
+    "text": "{count} audiobook finished",
+    "context": "How many audiobooks somebody listened to the end of, in the line under Books on their profile page’s figures."
+  },
+  {
+    "handler": "screens.accountArea.count.audiobooksHeard.other",
+    "text": "{count} audiobooks finished",
+    "context": "How many audiobooks somebody listened to the end of, in the line under Books on their profile page’s figures."
+  },
+  {
+    "handler": "screens.accountArea.count.booksOnTheGo.one",
+    "text": "{count} on the go",
+    "context": "How many books somebody has started and not finished, in the line under Books on their profile page’s figures."
+  },
+  {
+    "handler": "screens.accountArea.count.booksOnTheGo.other",
+    "text": "{count} on the go",
+    "context": "How many books somebody has started and not finished, in the line under Books on their profile page’s figures."
+  },
+  {
+    "handler": "screens.accountArea.count.booksRead.one",
+    "text": "{count} book read",
+    "context": "How many books somebody finished, in the line under Books on their profile page’s figures."
+  },
+  {
+    "handler": "screens.accountArea.count.booksRead.other",
+    "text": "{count} books read",
+    "context": "How many books somebody finished, in the line under Books on their profile page’s figures."
   },
   {
     "handler": "screens.accountArea.deviceList.countOtherDevicesWillBeSigned.one",
@@ -14596,6 +14776,11 @@
     "context": "The detail of a confirm dialog in the device list in the account area. {count} is a number."
   },
   {
+    "handler": "screens.accountArea.deviceList.lastActiveWhen",
+    "text": "Last active {when}",
+    "context": "Beside a device in the account settings: when it was last used. {when} is a date and time."
+  },
+  {
     "handler": "screens.accountArea.deviceList.leaveItEmptyToGoBack",
     "text": "留空即可還原為 {name}。",
     "context": "A note under the name field when renaming a device. {name} is the name Valence gives the device itself, such as \"iPhone 17 Pro Max\"."
@@ -14604,6 +14789,11 @@
     "handler": "screens.accountArea.deviceList.nothingIsSignedInWhichCannot",
     "text": "找不到已登入的裝置，這不正常。請稍後再試。",
     "context": "Shown in the device list in the account area."
+  },
+  {
+    "handler": "screens.accountArea.deviceList.otherDevices",
+    "text": "Other devices",
+    "context": "Title of the card listing every device this account is signed in on apart from the one being used, in the account settings."
   },
   {
     "handler": "screens.accountArea.deviceList.readingYourDevices",
@@ -14616,6 +14806,16 @@
     "context": "The title of the dialog for giving one of your signed-in devices a name of your own, opened from the devices list on your account."
   },
   {
+    "handler": "screens.accountArea.deviceList.signedInNowhereElse",
+    "text": "You’re not signed in on any other device.",
+    "context": "Shown in the Other devices card of the account settings when this is the only device signed in."
+  },
+  {
+    "handler": "screens.accountArea.deviceList.signedInWhen",
+    "text": "Signed in {when}",
+    "context": "Under when a device was last used, in the account settings. {when} is a date and time."
+  },
+  {
     "handler": "screens.accountArea.deviceList.thatDeviceCouldNotBeRenamed",
     "text": "無法重新命名此裝置。",
     "context": "Shown when renaming one of your signed-in devices fails."
@@ -14624,6 +14824,16 @@
     "handler": "screens.accountArea.deviceList.whereYouAreSignedIn",
     "text": "已登入的裝置",
     "context": "The label of a data table in the device list in the account area."
+  },
+  {
+    "handler": "screens.accountArea.deviceList.yourDevicesCouldNotBeRead",
+    "text": "Couldn’t load your signed-in devices.",
+    "context": "Shown on your own Devices page where the devices you are signed in on could not be read from the server, with a button to try again."
+  },
+  {
+    "handler": "screens.accountArea.forThisProfile",
+    "text": "For this profile",
+    "context": "The heading over the settings on the Appearance page that follow the profile onto every device it watches on, such as its language."
   },
   {
     "handler": "screens.accountArea.hiddenPanel.bringTheNameLibraryBack",
@@ -14646,14 +14856,9 @@
     "context": "The label of a spinner in the hidden panel in the account area."
   },
   {
-    "handler": "screens.accountArea.hiddenPanel.theQuickestOfTheThreeSomebody",
-    "text": "最快的做法。如果你從不看電視，可以在這裡隱藏該媒體庫，它就不會出現在你的首頁上。",
-    "context": "Text shown in the hidden panel in the account area."
-  },
-  {
-    "handler": "screens.accountArea.hiddenPanel.thingsYouHaveHidden",
-    "text": "隱藏項目",
-    "context": "The label of a data table in the hidden panel in the account area."
+    "handler": "screens.accountArea.hiddenPanel.unhide",
+    "text": "Unhide",
+    "context": "A button beside a hidden film or programme in the account settings that brings it back into browsing."
   },
   {
     "handler": "screens.accountArea.hiddenPanel.whatYouHaveHiddenCouldNotBeRead",
@@ -14661,14 +14866,114 @@
     "context": "Shown where what you have hidden could not be read from the server, followed by a sentence about why and a button to try again."
   },
   {
-    "handler": "screens.accountArea.hiddenPanel.wholeLibrary",
-    "text": "整個媒體庫",
-    "context": "Shown in the hidden panel in the account area."
-  },
-  {
     "handler": "screens.accountArea.hiddenPanel.youHaveNotHiddenAnythingHiding",
     "text": "你尚未隱藏任何內容。你在作品頁面隱藏的項目會顯示在這裡。",
     "context": "Shown in the hidden panel in the account area."
+  },
+  {
+    "handler": "screens.accountArea.homeSettings.rows",
+    "text": "Rows",
+    "context": "A heading in the Home page settings, over the card with the seasonal rows switch."
+  },
+  {
+    "handler": "screens.accountArea.nothingInThisTime",
+    "text": "Nothing watched, played or read in this time. It all adds up here.",
+    "context": "Shown on somebody’s profile page, in place of their figures, when they watched, played and read nothing in the range chosen."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.albumsFound",
+    "text": "Albums to request",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row for notices that the albums of songs on a playlist they imported were found and can be requested."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.albumsFoundDetail",
+    "text": "When albums for a playlist you imported can be requested",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under Albums to request."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.couldNotSave",
+    "text": "Couldn’t save that notification setting",
+    "context": "A message shown when the server would not keep somebody’s choice of whether to be told about one kind of notification."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.downloadsReady",
+    "text": "Downloads ready",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row for notices that the server has prepared something they chose to download."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.downloadsReadyDetail",
+    "text": "When the server has prepared something you downloaded",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under Downloads ready."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.fromPlugins",
+    "text": "From plugins",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row for messages the server’s plugins send them."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.fromPluginsDetail",
+    "text": "When a plugin has something to tell you",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under From plugins."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.newInTheLibrary",
+    "text": "New in the library",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row for notices that films, episodes, music or books arrived in the library."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.newInTheLibraryDetail",
+    "text": "When films, episodes, music or books arrive",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under New in the library."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.requestsReady",
+    "text": "Requests ready",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row for notices that something they requested is now in the library."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.requestsReadyDetail",
+    "text": "When something you requested is in the library",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under Requests ready."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.shareLinksRevoked",
+    "text": "Share links revoked",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row for notices that an administrator revoked a share link they created."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.shareLinksRevokedDetail",
+    "text": "When somebody revokes a share link you created",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under Share links revoked."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.watchPartyInvites",
+    "text": "Watch party invites",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row for notices that somebody invited them to watch together."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.watchPartyInvitesDetail",
+    "text": "When somebody asks you to watch together",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under Watch party invites."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.whatYouAreToldAbout",
+    "text": "What you’re told about",
+    "context": "The heading over the list of kinds of notification somebody can turn off in their account settings. The switches apply to every device on their account."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.wrongPins",
+    "text": "Wrong PINs",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the title of the row, shown only to the account’s owner, for notices that somebody guessed a profile’s PIN wrong too many times."
+  },
+  {
+    "handler": "screens.accountArea.notificationKinds.wrongPinsDetail",
+    "text": "When a profile locks after its PIN is guessed wrong",
+    "context": "In somebody's account settings, on the page of notification settings, a row with a switch for one kind of notification; turning it off stops that kind reaching them anywhere: their inbox, desktop notices and push. This is the line under Wrong PINs."
+  },
+  {
+    "handler": "screens.accountArea.onlyAnAdministratorCanChangeYourUsername",
+    "text": "Only an administrator can change your username or email.",
+    "context": "Shown by the information button on the card on somebody’s profile page that lists their username and email, which they can read but not change."
   },
   {
     "handler": "screens.accountArea.pluginHomeRowsPanel.homeRowsFromPlugins",
@@ -14691,14 +14996,14 @@
     "context": "The detail in the plugin theme row in the account area."
   },
   {
-    "handler": "screens.accountArea.profileSettings.afterThisManyEpisodesPlayBy",
-    "text": "連續自動播放達到此集數後，Valence 會詢問你是否仍在觀看。",
-    "context": "The description of a setting row in the profile settings in the account area."
+    "handler": "screens.accountArea.profileColour",
+    "text": "Profile colour",
+    "context": "A choice for the accent colour on the Appearance page: the colour of the profile watching, set on its Profile page."
   },
   {
-    "handler": "screens.accountArea.profileSettings.aPhotoOrGIFAnIllustratedAvatar",
-    "text": "照片或 GIF、插圖頭像，或你名字的第一個字母。",
-    "context": "Shown in the profile settings in the account area."
+    "handler": "screens.accountArea.profilePin",
+    "text": "Profile PIN",
+    "context": "The title of a setting row on somebody’s profile page for the PIN that guards their profile."
   },
   {
     "handler": "screens.accountArea.profileSettings.appIcon",
@@ -14711,19 +15016,19 @@
     "context": "The title of the setting for how many pieces of a film this device fetches at once."
   },
   {
+    "handler": "screens.accountArea.profileSettings.convertedVideoComesInPieces",
+    "text": "When the server converts a video, it sends it in short pieces, with a list saying where each one is. HLS and DASH are two ways of writing that list, and either plays the same picture. HLS works almost everywhere; try DASH if a video stutters or won’t start. Kept on this device.",
+    "context": "The information behind the \"Streaming format\" setting on the Playback page, for somebody who does not know what it does. HLS and DASH are technical names; usually left untranslated."
+  },
+  {
     "handler": "screens.accountArea.profileSettings.dash",
     "text": "DASH",
     "context": "A choice of streaming format: MPEG-DASH. A technical name, usually left untranslated."
   },
   {
-    "handler": "screens.accountArea.profileSettings.dashIsReadFromTheSame",
-    "text": "此瀏覽器接收伺服器轉碼影片的方式。DASH 與 HLS 使用相同的片段，因此播放的畫面相同；如果影片卡頓或無法開始播放，請試試 DASH。僅保存在此裝置上。",
-    "context": "The description of the streaming-format setting."
-  },
-  {
-    "handler": "screens.accountArea.profileSettings.decodesWhatThisBrowserCannotPlay",
-    "text": "使用 WebGPU 在瀏覽器中播放此瀏覽器本身無法播放的影片，因此伺服器不必轉碼。僅保存在此瀏覽器中，且只適用於此位址。",
-    "context": "Description under the 'Play more films in this browser' setting."
+    "handler": "screens.accountArea.profileSettings.decodesVideoWithWebGpu",
+    "text": "Decodes video this browser can’t play by itself, using WebGPU, so the server doesn’t have to convert it. This uses more of this device’s processor, graphics and battery. Kept in this browser, for this address.",
+    "context": "The information behind the \"Direct play more video codecs\" setting on the Playback page."
   },
   {
     "handler": "screens.accountArea.profileSettings.desktopNotifications",
@@ -14731,14 +15036,14 @@
     "context": "The title of a setting row in the profile settings, shown only in the desktop app, turning the computer's own notification pop-ups on or off. Off until turned on."
   },
   {
+    "handler": "screens.accountArea.profileSettings.directPlayMoreVideoCodecs",
+    "text": "Direct play more video codecs",
+    "context": "A setting on the Playback page, on this device: Valence decodes video formats this browser can’t play by itself, so the server doesn’t have to convert them."
+  },
+  {
     "handler": "screens.accountArea.profileSettings.displayName",
     "text": "顯示名稱",
     "context": "The label of a text field in the profile settings in the account area."
-  },
-  {
-    "handler": "screens.accountArea.profileSettings.fetchesSeveralPiecesOfAFilm",
-    "text": "同時抓取影片的多個片段，因此連線不穩時緩衝較少。1 表示一次只抓取一個。僅保存在此裝置上。",
-    "context": "The description of the connections-per-stream setting in somebody's profile settings."
   },
   {
     "handler": "screens.accountArea.profileSettings.followingTheMachineUsesWhateverYour",
@@ -14756,19 +15061,9 @@
     "context": "The description under the Skip intros automatically profile setting."
   },
   {
-    "handler": "screens.accountArea.profileSettings.keptOnThisDeviceRatherThan",
-    "text": "僅儲存在此裝置上，不屬於你的帳戶，並會立即套用。",
-    "context": "The description of a setting row in the profile settings in the account area."
-  },
-  {
-    "handler": "screens.accountArea.profileSettings.languageFollowsThisProfile",
-    "text": "在此個人檔案觀看的每部裝置上使用。儲存後，Valence 會以新語言重新啟動。",
-    "context": "Under the Language setting in a profile's settings, which picks the language the profile sees Valence in on every device."
-  },
-  {
-    "handler": "screens.accountArea.profileSettings.playMoreFilmsInThisBrowser",
-    "text": "在此瀏覽器中播放更多影片",
-    "context": "Title of a setting on this device: decode films the browser can't play by itself in the page, using WebGPU, instead of having the server convert them."
+    "handler": "screens.accountArea.profileSettings.languageFollowsThisProfileAtOnce",
+    "text": "Used on every device this profile watches on. Valence starts again in the new language as soon as you choose it.",
+    "context": "Under the Language setting in a profile's settings, which picks the language the profile sees Valence in on every device. The choice is kept at once and the app reloads in the new language."
   },
   {
     "handler": "screens.accountArea.profileSettings.preferTheBestCopy",
@@ -14816,11 +15111,6 @@
     "context": "The title of the setting choosing whether this browser streams conversions as HLS or MPEG-DASH."
   },
   {
-    "handler": "screens.accountArea.profileSettings.theBackgroundBehindYourInitialAnd",
-    "text": "姓名首字後方的背景，以及插圖頭像的色調。",
-    "context": "The description of a setting row in the profile settings in the account area."
-  },
-  {
     "handler": "screens.accountArea.profileSettings.theIconOnTheTaskbar",
     "text": "這台電腦工作列上的圖示。「系統」會跟隨 Windows 的淺色或深色模式。",
     "context": "Under the App icon setting in the desktop app on Windows."
@@ -14831,9 +15121,9 @@
     "context": "The description of a setting row in the profile settings in the account area."
   },
   {
-    "handler": "screens.accountArea.profileSettings.whatEverybodySharingThisServerSees",
-    "text": "在個人檔案選擇器中向伺服器上的所有人顯示。",
-    "context": "The description of a setting row in the profile settings in the account area."
+    "handler": "screens.accountArea.profileSettings.videoStreamsInShortPieces",
+    "text": "Video streams in short pieces, a few seconds each. More connections fetch several pieces at the same time and keep further ahead, so playback is less likely to pause when your internet slows down. Fewer suit a slow connection shared with other devices, or a server that is slow to answer. 3 suits most people. Kept on this device.",
+    "context": "The information behind the \"Connections per stream\" setting on the Playback page, for somebody who does not know what it does."
   },
   {
     "handler": "screens.accountArea.profileSettings.whereALinkedServerHasABetter",
@@ -14841,14 +15131,24 @@
     "context": "Explains the profile setting to prefer the best copy of a title across linked servers."
   },
   {
-    "handler": "screens.accountArea.profileSettings.yourNewFaceIsSavedWhen",
-    "text": "選擇「儲存」後，你的新大頭照就會儲存。",
-    "context": "Shown in the profile settings in the account area."
+    "handler": "screens.accountArea.reducedMakesSeeThroughPanelsSolid",
+    "text": "Reduced makes see-through surfaces solid, which is easier to read. System follows this device’s own setting.",
+    "context": "The information about the Transparency setting on the Appearance page."
   },
   {
-    "handler": "screens.accountArea.sharePanel.anybodyHoldingOneOfTheseCan",
-    "text": "持有任一分享連結的人無需帳戶即可觀看其所指向的內容。撤銷連結會立即生效，包括正透過它觀看的人。",
-    "context": "Text shown in the share panel in the account area."
+    "handler": "screens.accountArea.sharePanel.noneLive",
+    "text": "None of your share links are live.",
+    "context": "Shown in the card of live share links in the account settings when every link has ended."
+  },
+  {
+    "handler": "screens.accountArea.sharePanel.notOpenedYet",
+    "text": "Not opened yet",
+    "context": "Under a share link in the account settings: nobody has opened it."
+  },
+  {
+    "handler": "screens.accountArea.sharePanel.openedTimes",
+    "text": "Opened {times}",
+    "context": "Under a share link in the account settings. {times} says how often, such as \"1 time\" or \"2 of 5 times\"."
   },
   {
     "handler": "screens.accountArea.sharePanel.readingYourLinks",
@@ -14866,9 +15166,74 @@
     "context": "Shown in the share panel in the account area."
   },
   {
-    "handler": "screens.accountArea.sharePanel.yourLinks",
-    "text": "你的分享連結",
-    "context": "Shown in the share panel in the account area."
+    "handler": "screens.accountArea.short.accentColour",
+    "text": "The colour of buttons, switches and marks",
+    "context": "The short line under \"Accent colour\" on the Appearance page; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.bestVersion",
+    "text": "Play a linked server’s better copy when there is one",
+    "context": "The short line under \"Prefer the best version\" in account settings; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.browserPlayer",
+    "text": "Play films here that the server would otherwise convert",
+    "context": "The short line under \"Direct play more video codecs\" in account settings, above whether it is supported here; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.connections",
+    "text": "How many pieces of a video load at once",
+    "context": "The short line under \"Connections per stream\" in account settings; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.language",
+    "text": "The language Valence speaks to this profile",
+    "context": "The short line under \"Language\" on the Appearance page; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.movement",
+    "text": "How much Valence animates",
+    "context": "The short line under \"Movement\" on the Appearance page; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.seasonalRows",
+    "text": "Show seasonal rows on the home page",
+    "context": "The short line under the \"Seasonal rows\" switch in the Home page settings; the information button beside the title says which seasons and when."
+  },
+  {
+    "handler": "screens.accountArea.short.skipIntros",
+    "text": "Jump past intros without pressing Skip",
+    "context": "The short line under \"Skip intros automatically\" in account settings; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.stillWatching",
+    "text": "How many episodes play in a row before Valence checks you’re there",
+    "context": "The short line under \"Ask if you’re still watching\" in account settings; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.streamingFormat",
+    "text": "How converted video is sent to this device",
+    "context": "The short line under \"Streaming format\" in account settings; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.short.textSize",
+    "text": "How big text is everywhere in Valence",
+    "context": "The short line under \"Text size\" on the Appearance page."
+  },
+  {
+    "handler": "screens.accountArea.short.transparency",
+    "text": "How see-through panels and bars are",
+    "context": "The short line under \"Transparency\" on the Appearance page; the information button holds the longer explanation."
+  },
+  {
+    "handler": "screens.accountArea.transparency",
+    "text": "Transparency",
+    "context": "A setting on the Appearance page: whether Valence’s glass panels let what is behind them show through."
+  },
+  {
+    "handler": "screens.accountArea.yourProfileColourIsSetOnProfile",
+    "text": "Your profile colour is the one chosen on your Profile page.",
+    "context": "The information about the Accent colour setting on the Appearance page."
   },
   {
     "handler": "screens.accountDialog.admin",
@@ -14971,13 +15336,18 @@
     "context": "Said once an admin has signed one of an account's devices out. {name} is the device's name."
   },
   {
+    "handler": "screens.accountsPanel.accountDevices.readingThisAccountsDevices",
+    "text": "Loading this account’s devices",
+    "context": "The label of a spinner on the Devices page of an account an administrator is editing in the admin area."
+  },
+  {
     "handler": "screens.accountsPanel.accountDevices.thisAccountIsNotSignedIn",
     "text": "此帳戶未在任何裝置上登入。",
     "context": "Shown in the account devices in the accounts panel."
   },
   {
     "handler": "screens.accountsPanel.accountDevices.whereThisAccountIsSignedInCouldNotBeRead",
-    "text": "無法載入此帳戶已登入的裝置。",
+    "text": "Couldn’t load this account’s signed-in devices.",
     "context": "Shown where where this account is signed in could not be read from the server, followed by a sentence about why and a button to try again."
   },
   {
@@ -15886,6 +16256,41 @@
     "context": "The label in the admin area (from `accelerationOptions`)."
   },
   {
+    "handler": "screens.adminArea.accountEditor.devicesDetail",
+    "text": "Devices signed in to their account",
+    "context": "Under the Devices heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.librariesDetail",
+    "text": "Which libraries they can see, and up to what age rating",
+    "context": "Under the Libraries heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.profileDetail",
+    "text": "Their name, picture and the details they sign in with",
+    "context": "Under the Profile heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.profilesDetail",
+    "text": "Everyone who watches on their account",
+    "context": "Under the Profiles heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.rolesDetail",
+    "text": "What they’re allowed to do on this server",
+    "context": "Under the Roles heading of the account editor in the admin area: the roles somebody holds decide what they may do."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.securityDetail",
+    "text": "Their setup link, password and sessions",
+    "context": "Under the Security heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.streamingDetail",
+    "text": "How fast and how many streams they may play",
+    "context": "Under the Streaming heading of the account editor in the admin area: the highest bitrate somebody may stream at and how many streams they may have at once."
+  },
+  {
     "handler": "screens.adminArea.accountsPanel.aBanSignsThemOutAndKeepsThemOut",
     "text": "停權會將其從所有裝置登出，並在你解除停權之前禁止登入。",
     "context": "Beneath the Ban button on the signing-in tab of the account editor."
@@ -15924,11 +16329,6 @@
     "handler": "screens.adminArea.accountsPanel.banned",
     "text": "已停權",
     "context": "Text shown in the accounts panel in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.accountsPanel.bannedBanReason",
-    "text": "已停權 — {banReason}",
-    "context": "Shown in the accounts panel in the admin area. {banReason} is filled in by the app."
   },
   {
     "handler": "screens.adminArea.accountsPanel.bannedCount",
@@ -16024,11 +16424,6 @@
     "handler": "screens.adminArea.accountsPanel.handleAndEmail",
     "text": "{handle} · {email}",
     "context": "The line under an account's name in the accounts list. {handle} is its username, such as @ada, and {email} its email address."
-  },
-  {
-    "handler": "screens.adminArea.accountsPanel.keepNameFromName2",
-    "text": "在 {name2} 中隱藏 {name}",
-    "context": "Shown in the accounts panel in the admin area. {name} is filled in by the app; {name2} is filled in by the app."
   },
   {
     "handler": "screens.adminArea.accountsPanel.lastSignedIn",
@@ -16224,16 +16619,6 @@
     "handler": "screens.adminArea.accountStreamLimits.rolesHoldTheStreams",
     "text": "其角色將同時串流數限制為 {count}。",
     "context": "Shown when a role allows fewer streams than the account's own limit. {count} is a number (from `AccountStreamLimits`)."
-  },
-  {
-    "handler": "screens.adminArea.accountStreamLimits.saved",
-    "text": "已儲存串流限制。",
-    "context": "After saving (from `AccountStreamLimits`)."
-  },
-  {
-    "handler": "screens.adminArea.accountStreamLimits.streamingNow",
-    "text": "目前串流中：{count}",
-    "context": "How many streams the account has running. {count} is a number (from `AccountStreamLimits`)."
   },
   {
     "handler": "screens.adminArea.accountStreamLimits.streamsAtOnce",
@@ -16459,11 +16844,6 @@
     "handler": "screens.adminArea.adminSections.overview",
     "text": "總覽",
     "context": "The label in the admin area (from `adminSections`)."
-  },
-  {
-    "handler": "screens.adminArea.adminSections.statistics",
-    "text": "統計",
-    "context": "An item in the admin sidebar, under Activity: what was watched and how."
   },
   {
     "handler": "screens.adminArea.adminSections.updates",
@@ -17451,6 +17831,11 @@
     "context": "The label of the search box in the admin area's dialog for asking for media, when asking for an artist."
   },
   {
+    "handler": "screens.adminArea.askForMediaDialog.searchForAnAudiobook",
+    "text": "Search for an audiobook by title, author or narrator",
+    "context": "The label of the search box in the admin area's dialog for asking for media, when asking for an audiobook."
+  },
+  {
     "handler": "screens.adminArea.askForMediaDialog.searchTheCatalogueAboveOr",
     "text": "請在上方的目錄中搜尋電影、影集、藝人或專輯。若目錄中沒有的內容，請直接搜尋索引站。",
     "context": "Shown in the request media dialog in the admin area, before anything has been searched for."
@@ -17664,11 +18049,6 @@
     "handler": "screens.adminArea.auditPanel.action",
     "text": "動作",
     "context": "Column heading in the audit log: what was done."
-  },
-  {
-    "handler": "screens.adminArea.auditPanel.addressSameMachine",
-    "text": "{address}·同一台機器",
-    "context": "In the audit log, an address that is the server's own machine. {address} is the address."
   },
   {
     "handler": "screens.adminArea.auditPanel.apiKeyName",
@@ -17889,11 +18269,6 @@
     "handler": "screens.adminArea.backupsPanel.toolIsNotInstalled",
     "text": "此伺服器旁沒有安裝 {tool}。它隨 Valence 的 Docker 映像檔附帶；請在 Valence 執行的地方安裝它，才能建立備份。",
     "context": "Explains the warning. {tool} names the dump program. On the admin area’s backups page."
-  },
-  {
-    "handler": "screens.adminArea.brandCard.accent",
-    "text": "強調色",
-    "context": "The field for the server's own accent colour (from `BrandCard`)."
   },
   {
     "handler": "screens.adminArea.brandCard.accentDetail",
@@ -18139,16 +18514,6 @@
     "handler": "screens.adminArea.bulkField.whatToDoWithTheWords",
     "text": "對這些字詞要做什麼",
     "context": "The hidden label of the choice, beside a list such as the genres in the dialog editing many titles at once, between adding the words, taking them away and putting them in place of the rest."
-  },
-  {
-    "handler": "screens.adminArea.busyHoursGrid.count.plays.one",
-    "text": "{count} 次播放",
-    "context": "How many plays were started in an hour."
-  },
-  {
-    "handler": "screens.adminArea.busyHoursGrid.count.plays.other",
-    "text": "{count} 次播放",
-    "context": "How many plays were started in an hour."
   },
   {
     "handler": "screens.adminArea.busyHoursGrid.dayAtHour",
@@ -20793,7 +21158,7 @@
   {
     "handler": "screens.adminArea.fileStreams.seriesAndPosition",
     "text": "{series}, book {position}",
-    "context": "Which series a book belongs to and where it falls in it, in the details of a file in the admin area’s file manager. {series} is the series’ name; {position} is a number such as 3 or 2.5."
+    "context": "Which series a book belongs to and where it falls in it, in the details of a file in the admin area’s file manager, and on hovering over the place a book wears on its cover. {series} is the series’ name; {position} is a number such as 3 or 2.5."
   },
   {
     "handler": "screens.adminArea.fileStreams.widthByHeight",
@@ -27526,11 +27891,6 @@
     "context": "The label of a switch in the settings panel in the admin area."
   },
   {
-    "handler": "screens.adminArea.settingsPanel.signingIn",
-    "text": "登入",
-    "context": "The title of a setting row in the settings panel in the admin area."
-  },
-  {
     "handler": "screens.adminArea.settingsPanel.signInScreenSaved",
     "text": "已儲存登入畫面。",
     "context": "Shown in the settings panel in the admin area."
@@ -28131,11 +28491,6 @@
     "context": "Shown when the admin area’s statistics failed to load."
   },
   {
-    "handler": "screens.adminArea.statisticsPanel.timeWatched",
-    "text": "觀看時間",
-    "context": "A statistic: how long was watched in all."
-  },
-  {
     "handler": "screens.adminArea.statisticsPanel.titlesAdded",
     "text": "新增的作品",
     "context": "The series in the chart of titles that arrived each week, the admin area's statistics."
@@ -28289,6 +28644,11 @@
     "handler": "screens.adminArea.streamLimitCard.limitDownloadsToo",
     "text": "Limit downloads too",
     "context": "In the card of streaming limits, for a role or an account, in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.streamLimitCard.limits",
+    "text": "Limits",
+    "context": "Title of the card holding how much an account or role may stream: highest quality, bitrate and streams at once (from `StreamLimitCard`)."
   },
   {
     "handler": "screens.adminArea.streamLimitCard.lowerLimitsMeanMoreOfWhat",
@@ -29458,7 +29818,7 @@
   {
     "handler": "screens.adminArea.titlePage.seasonList.heldOfTotal",
     "text": "{held} / {total}",
-    "context": "How many of a season’s episodes are in the library, beside its bar. {held} is how many are; {total} is how many there are."
+    "context": "How many of a season’s episodes are in the library, beside its bar. {held} is how many are; {total} is how many there are. Also beside the mark on a poster in the admin Catalogue, for a title in the library with only some of its episodes or tracks here."
   },
   {
     "handler": "screens.adminArea.titlePage.seriesBookList.alsoInThisWorld",
@@ -31018,7 +31378,7 @@
   {
     "handler": "screens.appPasswordsPanel.copyName",
     "text": "複製 {name}",
-    "context": "The label of a button that copies one detail of an app password (from `AppPasswordSection`). {name} is which detail, such as the address."
+    "context": "The label of a button that copies one detail of an app password (from `AppPasswordSection`), or on the phone a box that copies what it holds, such as an address, a password or a new API key. {name} is which detail, such as the address, or the API key's name."
   },
   {
     "handler": "screens.appPasswordsPanel.copyThePasswordNow",
@@ -31206,6 +31566,11 @@
     "context": "Shown in the askable dialog."
   },
   {
+    "handler": "screens.askableDialog.readBy",
+    "text": "Read by",
+    "context": "On the page for requesting a book: before the names of who reads its audiobook, such as \"Read by: Ray Porter\"."
+  },
+  {
     "handler": "screens.askableDialog.somethingToAskFor",
     "text": "請求作品",
     "context": "Shown in the askable dialog."
@@ -31304,11 +31669,6 @@
     "handler": "screens.audiobookDiscover.stopFollowingName",
     "text": "Stop following {name}",
     "context": "In the menu on a suggested audiobook: stop following the book's series or author. {name} is the series or author."
-  },
-  {
-    "handler": "screens.audiobookDiscover.thatCannotBeAskedFor",
-    "text": "That audiobook can’t be requested yet.",
-    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: shown when a book not on the server could not be found to request."
   },
   {
     "handler": "screens.audiobookDiscover.willSuggestNameAgain",
@@ -31562,6 +31922,11 @@
     "context": "The choice in the genre menu that shows books of every genre. On the Books page (from `BookLibrary`)."
   },
   {
+    "handler": "screens.bookLibrary.everySeries",
+    "text": "Every series",
+    "context": "The grid of every series in a library of books or audiobooks, read out to anybody who cannot see it. On the Books page (from `BookLibrary`)."
+  },
+  {
     "handler": "screens.bookLibrary.everyStatus",
     "text": "Any status",
     "context": "In a book or audiobook library: the status filter's choice that shows every book, and its label when chosen."
@@ -31577,6 +31942,11 @@
     "context": "The choice in the series filter for books that are part of a series. On the Books page (from `BookLibrary`)."
   },
   {
+    "handler": "screens.bookLibrary.noSeriesMatchThoseFilters",
+    "text": "No series match those filters.",
+    "context": "Shown in place of the grid of series when none has a book that passes the filters and status chosen. On the Books page (from `BookLibrary`)."
+  },
+  {
     "handler": "screens.bookLibrary.nothingInThatGenre",
     "text": "此類型尚無書籍。",
     "context": "Shown in place of the grid when the genre chosen has no books. On the Books page (from `BookLibrary`)."
@@ -31585,6 +31955,11 @@
     "handler": "screens.bookLibrary.showBooksBy",
     "text": "Show books by status",
     "context": "In a book or audiobook library: the label of the menu filtering the books by where this profile stands with them."
+  },
+  {
+    "handler": "screens.bookLibrary.showBooksOrSeries",
+    "text": "Show books or series",
+    "context": "The switch over a library of books or audiobooks between a card for each book and a card for each series, read out to anybody who cannot see it. On the Books page (from `BookLibrary`)."
   },
   {
     "handler": "screens.bookLibrary.sortBooks",
@@ -32072,6 +32447,16 @@
     "context": "The description of the time setting in the desktop app's Discord settings."
   },
   {
+    "handler": "screens.discordSettings.devDark",
+    "text": "Dev dark",
+    "context": "The choice of the dark dev logo for a Discord status, offered only in a build of the desktop app still being worked on."
+  },
+  {
+    "handler": "screens.discordSettings.devLight",
+    "text": "Dev light",
+    "context": "The choice of the light dev logo for a Discord status, offered only in a build of the desktop app still being worked on."
+  },
+  {
     "handler": "screens.discordSettings.keepsShowingWhatYouRePlaying",
     "text": "暫停時仍顯示你正在播放的內容。",
     "context": "The description of the \"While paused\" setting in the desktop app's Discord settings."
@@ -32255,6 +32640,11 @@
     "handler": "screens.downloadList.itIsRemovedFromThisDevice",
     "text": "會從此裝置與伺服器移除。你的觀看進度會保留。",
     "context": "Shown in the download list."
+  },
+  {
+    "handler": "screens.downloadList.itIsRemovedFromThisDeviceOnly",
+    "text": "It’s removed from this device. Your watch progress is kept.",
+    "context": "The detail of a dialog confirming the deletion of a film or episode downloaded to this computer, where the server no longer keeps its own copy, so only this device's file goes."
   },
   {
     "handler": "screens.downloadList.keepingControls.fetchingTitleToThisDevice",
@@ -33102,9 +33492,14 @@
     "context": "The label of a button in the folder link. {folder} is filled in by the app."
   },
   {
-    "handler": "screens.forgotPassword.ifAnAccountAnswersToThat",
-    "text": "若帳戶相符，我們已傳送重設密碼的連結。連結只能使用一次，且一小時後過期。沒有收到電子郵件？伺服器管理員可以在伺服器記錄中找到此連結。",
-    "context": "Shown after asking for a password reset link."
+    "handler": "screens.forgotPassword.checkYourEmail",
+    "text": "Check your email",
+    "context": "The title of the forgotten password dialog once a reset link has been asked for."
+  },
+  {
+    "handler": "screens.forgotPassword.ifAnAccountMatches",
+    "text": "If an account matches, a link to set a new password is on its way. It works once and expires after an hour.",
+    "context": "In the forgotten password dialog, once a reset link has been asked for. The same is said whether or not the account exists."
   },
   {
     "handler": "screens.forgotPassword.resetYourPassword",
@@ -33117,14 +33512,14 @@
     "context": "A button in the forgotten password dialog."
   },
   {
-    "handler": "screens.forgotPassword.typeYourUsernameOrTheEmail",
-    "text": "輸入你的使用者名稱或帳戶上的電子郵件地址，Valence 會傳送連結讓你設定新密碼。",
-    "context": "In the forgotten password dialog."
-  },
-  {
     "handler": "screens.forgotPassword.usernameOrEmail",
     "text": "使用者名稱或電子郵件",
     "context": "The field in the forgotten password dialog."
+  },
+  {
+    "handler": "screens.forgotPassword.valenceWillEmailYouALink",
+    "text": "Valence will email you a link to set a new one.",
+    "context": "In the forgotten password dialog, above the field, before a link has been asked for."
   },
   {
     "handler": "screens.getStarted.addAProfilePicture",
@@ -33352,19 +33747,9 @@
     "context": "The label of a spinner in the history panel."
   },
   {
-    "handler": "screens.historyPanel.seriesWhenDurationWatched",
-    "text": "{series} · {when} · 已觀看 {duration}",
-    "context": "A line beneath an episode in a person's viewing history. {series} is the programme's name; {when} is when it was watched, such as \"Yesterday\"; {duration} is how much of it was watched, such as \"12:04\"."
-  },
-  {
     "handler": "screens.historyPanel.viewingsAreForgottenAutomaticallyAfterA",
     "text": "觀看紀錄會在一年後自動刪除。閱讀進度會保留，直到你清除為止。",
     "context": "Text shown in the history panel."
-  },
-  {
-    "handler": "screens.historyPanel.whenDurationWatched",
-    "text": "{when} · 已觀看 {duration}",
-    "context": "A line beneath something in a person's viewing history. {when} is when it was watched, such as \"Yesterday\"; {duration} is how much of it was watched, such as \"1:12:04\"."
   },
   {
     "handler": "screens.home.useKeepGenreOffHome.genreIsOffYourHomePage",
@@ -33480,11 +33865,6 @@
     "handler": "screens.householdProfiles.everythingNameWatchedGoes",
     "text": "{name} 觀看過的所有內容都會隨個人檔案一併刪除：紀錄、進度、收藏、評分與隱藏項目。此操作無法復原。",
     "context": "The text of the dialog confirming a profile's removal. {name} is the profile."
-  },
-  {
-    "handler": "screens.householdProfiles.librariesAndAges",
-    "text": "媒體庫與年齡",
-    "context": "An action on a profile: choose which libraries it sees and up to what age."
   },
   {
     "handler": "screens.householdProfiles.makeNameTheOwner",
@@ -34495,11 +34875,6 @@
     "handler": "screens.keepTheLayout.keepTheDesktopLayoutAnswer",
     "text": "保留桌面版面",
     "context": "The button in that popup that keeps the desktop layout on this TV, where the remote starts."
-  },
-  {
-    "handler": "screens.keptListeningList.musicAndAudiobooks",
-    "text": "音樂與有聲書",
-    "context": "The heading over the albums, playlists, liked songs and audiobooks kept on this device, in the downloads of the desktop app."
   },
   {
     "handler": "screens.keptPlayerPage.thatIsNotOnThisDevice",
@@ -39328,9 +39703,9 @@
     "context": "Shown under the heading saying requesting is off, where the account's role does not allow asking for things."
   },
   {
-    "handler": "screens.requestsPage.backToDiscover",
-    "text": "返回探索",
-    "context": "The button above Discover's search results that goes back to Discover's shelves."
+    "handler": "screens.requestsPage.backToExplore",
+    "text": "Back to Explore",
+    "context": "Button above what a catalogue search found, returning to the shelves of the Explore page."
   },
   {
     "handler": "screens.requestsPage.backToResults",
@@ -39473,9 +39848,9 @@
     "context": "The detail of a nothing here in the requests list in the requests page."
   },
   {
-    "handler": "screens.requestsPage.requestsList.findSomethingOnDiscoverOrSearch",
-    "text": "在探索中找到內容或搜尋它，然後從其頁面請求。",
-    "context": "The detail of a nothing here in the requests list in the requests page."
+    "handler": "screens.requestsPage.requestsList.findSomethingOnExploreOrSearch",
+    "text": "Find something on Explore, or search for it, and request it from its page.",
+    "context": "Shown under an empty list of requests, saying how to make one."
   },
   {
     "handler": "screens.requestsPage.requestsList.nothingHasBeenRequestedYet",
@@ -39496,11 +39871,6 @@
     "handler": "screens.requestsPage.resultsForQuery",
     "text": "「{query}」的結果",
     "context": "The heading over what Discover's search found in the catalogues. {query} is what was searched for."
-  },
-  {
-    "handler": "screens.requestsPage.searchDiscover",
-    "text": "搜尋探索",
-    "context": "The label of the search field at the top of Discover on the Requests page, which searches the catalogues for something to request."
   },
   {
     "handler": "screens.requestsPage.shelfMoreCard.seeMore",
@@ -39706,6 +40076,11 @@
     "handler": "screens.searchArea.nothingHere",
     "text": "這裡沒有內容",
     "context": "Shown in the search area."
+  },
+  {
+    "handler": "screens.searchArea.nothingInYourLibraryMatchesQuery",
+    "text": "Nothing in your library matches “{query}”.",
+    "context": "Shown in the search sheet where the library has nothing for the words typed and no filters are chosen, above anything that can be requested instead."
   },
   {
     "handler": "screens.searchArea.nothingMatchesAllOfThatTaking",
@@ -40375,11 +40750,6 @@
   {
     "handler": "screens.showStatusBadge.cancelled",
     "text": "已取消",
-    "context": "Where a show stands, on the badge beside its episode count."
-  },
-  {
-    "handler": "screens.showStatusBadge.ended",
-    "text": "已完結",
     "context": "Where a show stands, on the badge beside its episode count."
   },
   {
@@ -43409,7 +43779,7 @@
   },
   {
     "handler": "server.notifications.digestBody",
-    "text": "{counts} — {names}",
+    "text": "{counts} · {names}",
     "context": "The body of a notification about what arrived in the library. {counts} says how many of each kind, such as 3 episodes and 1 film; {names} names them, such as The Wire and Alien."
   },
   {
@@ -45078,9 +45448,39 @@
     "context": "The label of a button in the account of the television app."
   },
   {
+    "handler": "tv.account.asksAfterEpisodes.one",
+    "text": "Asks after {count} episode",
+    "context": "Part of the short summary on the TV's While watching button: how many episodes autoplay in a row before Valence asks whether anyone is still watching. {count} is that number."
+  },
+  {
+    "handler": "tv.account.asksAfterEpisodes.other",
+    "text": "Asks after {count} episodes",
+    "context": "Part of the short summary on the TV's While watching button: how many episodes autoplay in a row before Valence asks whether anyone is still watching. {count} is that number."
+  },
+  {
+    "handler": "tv.account.librariesShownOfTotal.one",
+    "text": "{done} of {count} library",
+    "context": "The short summary on the TV's Home page button when some libraries are kept off the home page. {done} is how many show, {count} how many there are."
+  },
+  {
+    "handler": "tv.account.librariesShownOfTotal.other",
+    "text": "{done} of {count} libraries",
+    "context": "The short summary on the TV's Home page button when some libraries are kept off the home page. {done} is how many show, {count} how many there are."
+  },
+  {
     "handler": "tv.account.madeForComputersSomeTvs",
     "text": "此版本是為電腦設計的，因此部分電視會顯示空白畫面。系統會詢問你是否保留此版面；若你在 10 秒內未確認，Valence 會返回電視版面。",
     "context": "The message of the popup on a TV asking whether to use the desktop layout, saying what can go wrong and that it undoes itself."
+  },
+  {
+    "handler": "tv.account.neverAsksIfStillWatching",
+    "text": "Never asks if you’re still watching",
+    "context": "Part of the short summary on the TV's While watching button, shown when Valence never asks whether anyone is still watching."
+  },
+  {
+    "handler": "tv.account.skipsIntros",
+    "text": "Skips intros",
+    "context": "Part of the short summary on the TV's While watching button, shown when the profile skips intros automatically."
   },
   {
     "handler": "tv.account.stayOnTheTvLayout",
@@ -45181,6 +45581,11 @@
     "handler": "tv.books.thereAreNoAudiobooksHereYet",
     "text": "尚無有聲書。",
     "context": "Text shown in the books of the television app."
+  },
+  {
+    "handler": "tv.bookSeriesPage.thisSeriesCouldNotBeFound",
+    "text": "Couldn’t find this series.",
+    "context": "Shown on the television's page for a series of books, in place of its books, where the series is no longer in any books library, such as when its library was removed while the page was open."
   },
   {
     "handler": "tv.chooseServer.chooseTheServerThisAndroidTV",
@@ -45568,11 +45973,6 @@
     "context": "The name in the stream stats in the player of the television app."
   },
   {
-    "handler": "tv.player.streamStats.playback",
-    "text": "播放",
-    "context": "The name in the stream stats in the player of the television app."
-  },
-  {
     "handler": "tv.player.streamStats.qualityAsked",
     "text": "要求的畫質",
     "context": "Shown in the stream stats in the player of the television app."
@@ -45646,11 +46046,6 @@
     "handler": "tv.scrubber.positionOfDuration",
     "text": "{position}／{duration}",
     "context": "The label of a focusable in the scrubber of the television app. {position} is filled in by the app; {duration} is filled in by the app."
-  },
-  {
-    "handler": "tv.search.filmsAndShows",
-    "text": "電影與影集",
-    "context": "Shown in the search of the television app."
   },
   {
     "handler": "tv.search.filmsShowsAndMusic",

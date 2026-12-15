@@ -4,6 +4,7 @@ import { forgetPlatform, installPlatform } from '@ValenceClient/platform/install
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { signInAsProfile } from '@ValenceClient/profiles/fetchEveryone';
 import { askForPasswordReset } from '@ValenceClient/session/askForPasswordReset';
+import { fetchServerBuildInfo } from '@ValenceClient/about/fetchServerBuildInfo';
 import { AskForThePassword } from './AskForThePassword';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
@@ -11,6 +12,9 @@ import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFon
 
 jest.mock('@ValenceClient/profiles/fetchEveryone', () => ({ signInAsProfile: jest.fn() }));
 jest.mock('@ValenceClient/session/askForPasswordReset', () => ({ askForPasswordReset: jest.fn() }));
+jest.mock('@ValenceClient/about/fetchServerBuildInfo', () => ({
+  fetchServerBuildInfo: jest.fn(),
+}));
 
 const A_FACE: ViewerProfile = {
   id: '176acd29-9b53-4193-831d-291bc7a9d4eb',
@@ -35,6 +39,7 @@ beforeEach(() => {
   installPlatform(aFakePlatform({ serverAddress: () => 'http://one.local:8420' }));
   jest.mocked(signInAsProfile).mockReset();
   jest.mocked(askForPasswordReset).mockReset();
+  jest.mocked(fetchServerBuildInfo).mockReset().mockResolvedValue({ features: [] });
 });
 
 afterEach(() => {
@@ -174,5 +179,19 @@ describe('AskForThePassword', () => {
 
     expect(await drawn.findByText('Something went wrong. Try again.')).toBeTruthy();
     expect(drawn.getByText('Forgot your password?')).toBeTruthy();
+  });
+
+  it('says to ask the server admin where the server cannot email a reset link', async () => {
+    jest.mocked(fetchServerBuildInfo).mockResolvedValue({ features: [], canResetPassword: false });
+
+    const drawn = await render(
+      <AskForThePassword profile={A_FACE} onIn={jest.fn()} onBack={jest.fn()} />,
+      { wrapper: CacheScope },
+    );
+
+    expect(
+      await drawn.findByText('Forgot your password? Ask your server admin for a new one.'),
+    ).toBeTruthy();
+    expect(drawn.queryByText('Forgot your password?')).toBeNull();
   });
 });

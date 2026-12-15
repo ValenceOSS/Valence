@@ -11,6 +11,8 @@ import { pluginImageUrl } from '@ValenceClient/plugins/pluginImageUrl';
 import { glyphFor } from '@ValenceSDK/surface/glyphFor';
 import { PLUGIN_ICONS } from '@ValenceScreens/components/PluginSurface/PLUGIN_ICONS';
 import { PluginMedia } from '@ValenceScreens/components/PluginSurface/components/PluginMedia/PluginMedia';
+import { PluginBlockList } from '@ValenceScreens/components/PluginSurface/components/PluginBlockList/PluginBlockList';
+import { PLUGIN_FRAME } from '@ValenceScreens/components/PluginSurface/PLUGIN_FRAME';
 import { PluginRow } from '@ValenceScreens/components/PluginSurface/components/PluginRow/PluginRow';
 import type { PluginBlockProps } from './PluginBlock.types';
 import { say } from '@ValenceI18n/say';
@@ -38,16 +40,26 @@ const BUTTON_TONES = {
 /**
  * One building block of a plugin's page, drawn with Valence's own components. Everything a plugin
  * sends is shown as text; nothing is read as markup, a link only ever opens an HTTPS address in a
- * new tab, and a picture only ever comes from this server.
+ * new tab, and a picture only ever comes from this server. A switch the plugin gave an action acts
+ * as it flips; any other waits to be sent with a press.
  *
  * @param pluginId - The plugin that drew it.
  * @param block - The block.
  * @param fields - What somebody has filled in so far.
  * @param onField - Told a field changed.
  * @param onAct - Told something was pressed.
+ * @param onFlip - Told a switch that acts as it flips was flipped.
  * @param isActing - Whether the plugin is still answering the last press.
  */
-const PluginBlock = ({ pluginId, block, fields, onField, onAct, isActing }: PluginBlockProps) => {
+const PluginBlock = ({
+  pluginId,
+  block,
+  fields,
+  onField,
+  onAct,
+  onFlip,
+  isActing,
+}: PluginBlockProps) => {
   switch (block.type) {
     case 'heading':
       return <h3 className="text-base font-semibold tracking-tight text-text">{block.text}</h3>;
@@ -88,18 +100,34 @@ const PluginBlock = ({ pluginId, block, fields, onField, onAct, isActing }: Plug
       );
     case 'toggle':
       return (
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 px-4 py-3">
           <Switch
             label={block.label}
             isLabelWrapped
+            className="text-sm font-medium text-text"
             isOn={fields[block.field] === true}
+            disabled={isActing && block.action !== undefined}
             onToggle={() => {
-              onField(block.field, fields[block.field] !== true);
+              const isOn = fields[block.field] !== true;
+
+              if (block.action === undefined) {
+                onField(block.field, isOn);
+              } else {
+                onFlip(block.field, isOn, block.action);
+              }
             }}
+            {...(block.help === undefined
+              ? {}
+              : { describedBy: `${pluginId}-${block.field}-help` })}
           />
 
           {block.help === undefined ? null : (
-            <span className="text-xs text-text-muted">{block.help}</span>
+            <span
+              id={`${pluginId}-${block.field}-help`}
+              className="pe-[4.25rem] text-xs text-text-muted"
+            >
+              {block.help}
+            </span>
           )}
         </div>
       );
@@ -150,12 +178,19 @@ const PluginBlock = ({ pluginId, block, fields, onField, onAct, isActing }: Plug
     }
     case 'progress':
       return (
-        <ProgressBar
-          label={block.label ?? say('common.progress')}
-          value={Math.round(block.value * 100)}
-          max={100}
-          readout={`${Math.round(block.value * 100).toString()}%`}
-        />
+        <div className="flex flex-col gap-1.5">
+          {block.label === undefined ? null : (
+            <span className="text-sm text-text">{block.label}</span>
+          )}
+
+          <ProgressBar
+            label={block.label ?? say('common.progress')}
+            value={Math.round(block.value * 100)}
+            max={100}
+            isFull
+            readout={`${Math.round(block.value * 100).toString()}%`}
+          />
+        </div>
       );
     case 'image':
       return (
@@ -183,17 +218,15 @@ const PluginBlock = ({ pluginId, block, fields, onField, onAct, isActing }: Plug
             <h4 className="text-xs font-semibold text-text-muted">{block.title}</h4>
           )}
 
-          {block.children.map((child, at) => (
-            <PluginBlock
-              key={`${child.type}-${at.toString()}`}
-              pluginId={pluginId}
-              block={child}
-              fields={fields}
-              onField={onField}
-              onAct={onAct}
-              isActing={isActing}
-            />
-          ))}
+          <PluginBlockList
+            pluginId={pluginId}
+            blocks={block.children}
+            fields={fields}
+            onField={onField}
+            onAct={onAct}
+            onFlip={onFlip}
+            isActing={isActing}
+          />
         </section>
       );
     case 'list':
@@ -203,7 +236,7 @@ const PluginBlock = ({ pluginId, block, fields, onField, onAct, isActing }: Plug
             <h4 className="text-xs font-semibold text-text-muted">{block.title}</h4>
           )}
 
-          <div className="flex flex-col divide-y divide-border/50 rounded-xl border border-border/60">
+          <div className={PLUGIN_FRAME}>
             {block.rows.map((row, at) => (
               <PluginRow
                 key={`${row.label}-${at.toString()}`}

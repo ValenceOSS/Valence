@@ -1,6 +1,7 @@
 import { isStillThere } from '@ValenceServer/visibility/isStillThere';
 import { randomUUID } from 'node:crypto';
 import { and, desc, eq, isNotNull } from 'drizzle-orm';
+import { coverEpisodesOf } from '@ValenceServer/library/coverEpisodesOf';
 import { countAffected } from '@ValenceDatabase/countAffected';
 import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
 import { hidden, library, mediaItem, series } from '#dialect/Schema';
@@ -70,6 +71,8 @@ const createDatabaseHiddenService = (db: AnyValenceDatabase): HiddenService => {
           itemTitle: mediaItem.title,
           seriesTitle: series.title,
           libraryName: library.name,
+          libraryKind: library.kind,
+          libraryFlavour: library.flavour,
         })
         .from(hidden)
         .leftJoin(mediaItem, and(eq(mediaItem.id, hidden.mediaItemId), isStillThere()))
@@ -78,6 +81,11 @@ const createDatabaseHiddenService = (db: AnyValenceDatabase): HiddenService => {
         .where(eq(hidden.profileId, profileId))
         .orderBy(desc(hidden.hiddenAt))
         .limit(LIMIT);
+
+      const covers = await coverEpisodesOf(
+        db,
+        rows.flatMap((row) => (row.seriesId === null ? [] : [row.seriesId])),
+      );
 
       return rows.flatMap((row): Hidden[] => {
         const found =
@@ -99,6 +107,14 @@ const createDatabaseHiddenService = (db: AnyValenceDatabase): HiddenService => {
             subjectId: found.subjectId,
             title: found.title,
             hiddenAt: row.hiddenAt.toISOString(),
+            artworkMediaId:
+              found.kind === 'item'
+                ? found.subjectId
+                : found.kind === 'series'
+                  ? (covers.get(found.subjectId) ?? null)
+                  : null,
+            libraryKind: found.kind === 'library' ? row.libraryKind : null,
+            libraryFlavour: found.kind === 'library' ? row.libraryFlavour : null,
           },
         ];
       });

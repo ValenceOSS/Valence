@@ -53,6 +53,7 @@ import { useArrivals } from '@ValenceTv/notifications/useArrivals';
 import { Account } from '@ValenceTv/screens/Account/Account';
 import { WatchHistory } from '@ValenceTv/screens/WatchHistory/WatchHistory';
 import { BookPage } from '@ValenceTv/screens/BookPage/BookPage';
+import { BookSeriesPage } from '@ValenceTv/screens/BookSeriesPage/BookSeriesPage';
 import { Books } from '@ValenceTv/screens/Books/Books';
 import { Catalogue } from '@ValenceTv/screens/Catalogue/Catalogue';
 import { AskPage } from '@ValenceTv/screens/AskPage/AskPage';
@@ -72,6 +73,7 @@ import { ShowPage } from '@ValenceTv/screens/ShowPage/ShowPage';
 import { PersonPage } from '@ValenceTv/screens/PersonPage/PersonPage';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { Book } from '@ValenceContracts/schemas/Book';
+import type { BookSeries } from '@ValenceClient/books/gatherSeries';
 import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
@@ -377,18 +379,27 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
     [],
   );
 
-  const playNext = useCallback((media: MediaSummary, carriedOn: number, audioLanguage?: string) => {
-    setOpened((was) => [
-      ...was.slice(0, -1),
-      {
-        kind: 'play',
-        mediaId: media.id,
-        startSeconds: 0,
-        carriedOn,
-        ...(audioLanguage === undefined ? {} : { audioLanguage }),
-      },
-    ]);
-  }, []);
+  const playNext = useCallback(
+    (
+      media: MediaSummary,
+      carriedOn: number,
+      audioLanguage?: string,
+      shuffled?: readonly string[],
+    ) => {
+      setOpened((was) => [
+        ...was.slice(0, -1),
+        {
+          kind: 'play',
+          mediaId: media.id,
+          startSeconds: 0,
+          carriedOn,
+          ...(audioLanguage === undefined ? {} : { audioLanguage }),
+          ...(shuffled === undefined ? {} : { shuffled }),
+        },
+      ]);
+    },
+    [],
+  );
 
   const followTheParty = useCallback((mediaId: string) => {
     setOpened((was) => {
@@ -576,6 +587,13 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
     [open],
   );
 
+  const shuffleFrom = useCallback(
+    (episode: MediaSummary) => {
+      open({ kind: 'play', mediaId: episode.id, startSeconds: 0, carriedOn: 0, shuffled: [] });
+    },
+    [open],
+  );
+
   const feature = useCallback((media: MediaSummary) => {
     setMoods((was) => ({ ...was, home: moodOf(media) }));
   }, []);
@@ -680,6 +698,19 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
   const openBook = useCallback(
     (book: Book) => {
       open({ kind: 'book', bookId: book.id, mood: bookMoodOf(book) });
+    },
+    [open],
+  );
+
+  const openBookSeries = useCallback(
+    (series: BookSeries) => {
+      const [first] = series.books;
+
+      open({
+        kind: 'bookSeries',
+        name: series.name,
+        mood: first === undefined ? null : bookMoodOf(first),
+      });
     },
     [open],
   );
@@ -841,6 +872,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
                       <Books
                         libraryIds={bookLibraries}
                         onOpen={openBook}
+                        onOpenSeries={openBookSeries}
                         onFeature={featureBooks}
                         upTo={items.get('books') ?? null}
                       />
@@ -942,6 +974,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
             showId={top.showId}
             viewerId={user.id}
             onPlay={play}
+            onShuffle={shuffleFrom}
             onOpenPerson={openPerson}
             onOpen={openTitle}
             onRequestMore={(tmdbId) => {
@@ -999,6 +1032,17 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
         </View>
       ) : null}
 
+      {top?.kind === 'bookSeries' ? (
+        <View style={styles.over}>
+          <BookSeriesPage
+            key={top.name}
+            libraryIds={bookLibraries}
+            name={top.name}
+            onOpen={openBook}
+          />
+        </View>
+      ) : null}
+
       {top?.kind === 'podcast' ? (
         <View style={styles.over}>
           <PodcastPage
@@ -1042,6 +1086,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
               : { subtitleLanguage: top.subtitleLanguage })}
             {...(top.audioLanguage === undefined ? {} : { audioLanguage: top.audioLanguage })}
             {...(top.startedFrom === undefined ? {} : { startedFrom: top.startedFrom })}
+            {...(top.shuffled === undefined ? {} : { shuffled: top.shuffled })}
             onLeave={back}
             onNext={playNext}
             onPartyMovesTo={followTheParty}

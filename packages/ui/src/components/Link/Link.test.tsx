@@ -158,4 +158,22 @@ describe('Link', () => {
     expect(markup).toContain('href="https://docs.getvalence.app/use/telemetry" target="_blank"');
     expect(markup).not.toContain('href="/about" target');
   });
+
+  it('is told when it takes focus and when it loses it', () => {
+    const onFocus = vi.fn();
+    const onBlur = vi.fn();
+    render(
+      <Link href="/about" onFocus={onFocus} onBlur={onBlur}>
+        About
+      </Link>,
+    );
+
+    const link = screen.getByRole('link', { name: 'About' });
+
+    fireEvent.focus(link);
+    fireEvent.blur(link);
+
+    expect(onFocus).toHaveBeenCalledOnce();
+    expect(onBlur).toHaveBeenCalledOnce();
+  });
 });

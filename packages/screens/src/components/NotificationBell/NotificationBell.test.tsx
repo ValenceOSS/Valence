@@ -11,6 +11,7 @@ const aNotification = (overrides: Partial<Notification> = {}): Notification => (
   title: sayVerbatim('Something new to watch'),
   body: sayVerbatim('12 episodes — The Office'),
   link: '/?show=s1',
+  picture: null,
   createdAt: new Date().toISOString(),
   readAt: null,
   ...overrides,

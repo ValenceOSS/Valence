@@ -32,6 +32,35 @@ describe('mayShowOnDiscord', () => {
     ).toBe(false);
   });
 
+  it('goes by the anime switch for anything in an anime library, film or episode alike', () => {
+    const noAnime = { ...DEFAULT_DISCORD_PRESENCE, sharesAnime: false };
+
+    expect(mayShowOnDiscord({ kind: 'film', libraryKind: 'anime', isPlaying: true }, noAnime)).toBe(
+      false,
+    );
+    expect(
+      mayShowOnDiscord({ kind: 'episode', libraryKind: 'anime', isPlaying: true }, noAnime),
+    ).toBe(false);
+    expect(
+      mayShowOnDiscord({ kind: 'episode', libraryKind: 'shows', isPlaying: true }, noAnime),
+    ).toBe(true);
+  });
+
+  it('keeps anime with shows until the anime switch is set, since it was once among them', () => {
+    expect(
+      mayShowOnDiscord(
+        { kind: 'episode', libraryKind: 'anime', isPlaying: true },
+        { ...DEFAULT_DISCORD_PRESENCE, sharesShows: false },
+      ),
+    ).toBe(false);
+    expect(
+      mayShowOnDiscord(
+        { kind: 'episode', libraryKind: 'anime', isPlaying: true },
+        { ...DEFAULT_DISCORD_PRESENCE, sharesShows: false, sharesAnime: true },
+      ),
+    ).toBe(true);
+  });
+
   it('never shows a library kept private', () => {
     const settings = { ...DEFAULT_DISCORD_PRESENCE, hiddenLibraryIds: [PRIVATE] };
 

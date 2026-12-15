@@ -8,7 +8,7 @@ const THREE = aMusicArtist(3, { isFavourite: true });
 const FOUR = aMusicArtist(4);
 
 const by = (n: number, artist: typeof ONE) =>
-  aMusicAlbum(n, { artist: { id: artist.id, name: artist.name } });
+  aMusicAlbum(n, { artist: { id: artist.id, name: artist.name, pictureUrl: null } });
 
 describe('topArtistsOf', () => {
   it('names first whoever has the most albums among what was played', () => {

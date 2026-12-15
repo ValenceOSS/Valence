@@ -49,4 +49,32 @@ describe('ARowBlock', () => {
     expect(drawn.queryByRole('button')).toBeNull();
     expect(drawn.getByText('Frieren')).toBeTruthy();
   });
+
+  it('keeps a row still and puts a button saying what it does at its end, where the plugin named it', async () => {
+    const onAct = jest.fn();
+    const drawn = await render(
+      <ARowBlock
+        pluginId="anilist"
+        isActing={false}
+        onAct={onAct}
+        row={{
+          type: 'row',
+          label: 'AniList',
+          detail: 'Connected as ada',
+          action: { id: 'valence.accounts.disconnect', payload: { provider: 'anilist' } },
+          actionLabel: 'Disconnect',
+        }}
+      />,
+    );
+
+    expect(drawn.queryByLabelText('AniList')).toBeNull();
+    expect(drawn.getByLabelText('Disconnect, AniList')).toBeTruthy();
+
+    await userEvent.press(drawn.getByText('Disconnect'));
+
+    expect(onAct).toHaveBeenCalledWith({
+      id: 'valence.accounts.disconnect',
+      payload: { provider: 'anilist' },
+    });
+  });
 });

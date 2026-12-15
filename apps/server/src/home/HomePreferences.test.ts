@@ -152,6 +152,7 @@ describe('what a profile keeps off its home page', () => {
     expect(HomePreferencesSchema.parse(await answer.json())).toEqual({
       leftOutLibraryIds: [],
       leftOutGenres: [],
+      leftOutSections: [],
     });
   });
 
@@ -164,7 +165,19 @@ describe('what a profile keeps off its home page', () => {
     expect(HomePreferencesSchema.parse(await answer.json())).toEqual({
       leftOutLibraryIds: [ANIME],
       leftOutGenres: ['Animation'],
+      leftOutSections: [],
     });
+  });
+
+  it('keeps music or audiobooks off, and refuses a section it does not know', async () => {
+    const me = await watching(context);
+    const answer = await me.change({ leftOutSections: ['music'] });
+
+    expect(HomePreferencesSchema.parse(await answer.json()).leftOutSections).toEqual(['music']);
+
+    const refused = await me.change({ leftOutSections: ['podcasts'] });
+
+    expect(refused.status).toBe(400);
   });
 
   it('refuses somebody who is not signed in', async () => {

@@ -12,6 +12,7 @@ type ChoicePanelProps = {
   onChoose: (id: string) => void;
   onClose?: () => void;
   isMultiple?: boolean;
+  startsOn?: string;
 };
 
 export type { Choice, ChoicePanelProps };

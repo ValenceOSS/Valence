@@ -1,3 +1,5 @@
+import { foldForSearch } from '@ValenceCore/functions/foldForSearch';
+
 const EXACT = 0;
 
 const STARTS = 1;
@@ -7,22 +9,6 @@ const WORD_STARTS = 2;
 const CONTAINS = 3;
 
 const ELSEWHERE = 4;
-
-/**
- * Folds what was typed and what it is compared with to the same shape: lower case, accents
- * dropped, and runs of spaces made one, so "Amélie" is found by "amelie" and "the  office" by
- * "the office".
- *
- * @param said - The words to fold.
- * @returns The folded words.
- */
-const fold = (said: string): string =>
-  said
-    .normalize('NFKD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .replace(/\s+/gu, ' ')
-    .trim();
 
 /**
  * How well a title answers a search, as a rank where lower is better: the title is exactly what was
@@ -35,7 +21,7 @@ const fold = (said: string): string =>
  * @returns The rank, from 0 for an exact title to 4 for no match in any name.
  */
 const searchRankOf = (names: readonly (string | null | undefined)[], search: string): number => {
-  const wanted = fold(search);
+  const wanted = foldForSearch(search);
 
   if (wanted === '') {
     return ELSEWHERE;
@@ -46,7 +32,7 @@ const searchRankOf = (names: readonly (string | null | undefined)[], search: str
       return best;
     }
 
-    const folded = fold(name);
+    const folded = foldForSearch(name);
     const rank =
       folded === wanted
         ? EXACT

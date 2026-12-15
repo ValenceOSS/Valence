@@ -1,8 +1,16 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { StreamLimit } from '@ValenceContracts/schemas/StreamLimit';
 import { StreamLimitEditor } from './StreamLimitEditor';
+
+const notify = vi.hoisted(() => ({ failed: vi.fn() }));
+
+vi.mock('@ValenceUI/notify', () => ({ notify }));
+
+beforeEach(() => {
+  notify.failed.mockReset();
+});
 
 const FREE: StreamLimit = {
   maxBitrateKbps: null,
@@ -12,17 +20,14 @@ const FREE: StreamLimit = {
 };
 
 describe('StreamLimitEditor', () => {
-  it('shows the limit as it is saved, with what the caller has to say above it', () => {
+  it('shows the limit as it is saved', () => {
     render(
       <StreamLimitEditor
         own={{ maxBitrateKbps: 4000, maxStreams: 3, maxQuality: '1080p', limitsDownloads: true }}
         onSave={vi.fn()}
-      >
-        <p>Streaming now: 1</p>
-      </StreamLimitEditor>,
+      />,
     );
 
-    expect(screen.getByText('Streaming now: 1')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Highest quality' })).toHaveTextContent('1080p');
     expect(screen.getByRole('button', { name: 'Highest bitrate' })).toHaveTextContent('4 Mbps');
     expect(screen.getByRole('button', { name: 'Streams at once' })).toHaveTextContent('3');
@@ -35,13 +40,16 @@ describe('StreamLimitEditor', () => {
     expect(screen.getByRole('button', { name: 'Highest bitrate' })).toHaveTextContent('No limit');
   });
 
-  it('will not save until something has changed', () => {
-    render(<StreamLimitEditor own={FREE} onSave={vi.fn()} />);
+  it('keeps nothing until something is changed', () => {
+    const onSave = vi.fn<(limit: StreamLimit) => Promise<boolean>>();
 
-    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    render(<StreamLimitEditor own={FREE} onSave={onSave} />);
+
+    expect(onSave).not.toHaveBeenCalled();
+    expect(screen.queryByRole('button', { name: 'Save' })).not.toBeInTheDocument();
   });
 
-  it('saves every side of the limit together, and says so', async () => {
+  it('keeps each change the moment it is made, with the rest of the limit as it stands', async () => {
     const onSave = vi.fn<(limit: StreamLimit) => Promise<boolean>>().mockResolvedValue(true);
     const user = userEvent.setup();
 
@@ -49,24 +57,17 @@ describe('StreamLimitEditor', () => {
 
     await user.click(screen.getByRole('button', { name: 'Highest quality' }));
     await user.click(await screen.findByRole('menuitemradio', { name: '720p' }));
-    await user.click(screen.getByRole('switch', { name: 'Limit downloads too' }));
-    await user.click(screen.getByRole('button', { name: 'Highest bitrate' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: '10 Mbps' }));
+
+    expect(onSave).toHaveBeenLastCalledWith({ ...FREE, maxQuality: '720p' });
+
     await user.click(screen.getByRole('button', { name: 'Streams at once' }));
     await user.click(await screen.findByRole('menuitemradio', { name: '2' }));
-    await user.click(screen.getByRole('button', { name: 'Save' }));
 
-    expect(onSave).toHaveBeenCalledWith({
-      maxBitrateKbps: 10_000,
-      maxStreams: 2,
-      maxQuality: '720p',
-      limitsDownloads: true,
-    });
-    expect(await screen.findByRole('status')).toHaveTextContent('Streaming limits saved.');
-    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    expect(onSave).toHaveBeenLastCalledWith({ ...FREE, maxStreams: 2 });
+    expect(notify.failed).not.toHaveBeenCalled();
   });
 
-  it('says when the limit could not be saved, and keeps what was chosen', async () => {
+  it('says when a change could not be kept, and goes back to the limit as it stands', async () => {
     const onSave = vi.fn<(limit: StreamLimit) => Promise<boolean>>().mockResolvedValue(false);
     const user = userEvent.setup();
 
@@ -74,13 +75,41 @@ describe('StreamLimitEditor', () => {
 
     await user.click(screen.getByRole('button', { name: 'Streams at once' }));
     await user.click(await screen.findByRole('menuitemradio', { name: '1' }));
-    await user.click(screen.getByRole('button', { name: 'Save' }));
 
-    expect(await screen.findByRole('status')).toHaveTextContent(
-      'Streaming limits couldn’t be saved.',
-    );
-    expect(screen.getByRole('button', { name: 'Streams at once' })).toHaveTextContent('1');
-    expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled();
+    await waitFor(() => {
+      expect(notify.failed).toHaveBeenCalledWith('Streaming limits couldn’t be saved.');
+    });
+    expect(screen.getByRole('button', { name: 'Streams at once' })).toHaveTextContent('No limit');
+  });
+
+  it('sends a change made while one is on its way after it, so the last made is kept last', async () => {
+    let answer: (saved: boolean) => void = () => undefined;
+    const onSave = vi
+      .fn<(limit: StreamLimit) => Promise<boolean>>()
+      .mockReturnValueOnce(
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+      )
+      .mockResolvedValue(true);
+    const user = userEvent.setup();
+
+    render(<StreamLimitEditor own={FREE} onSave={onSave} />);
+
+    await user.click(screen.getByRole('button', { name: 'Highest quality' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: '720p' }));
+    await user.click(screen.getByRole('button', { name: 'Streams at once' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: '2' }));
+
+    expect(onSave).toHaveBeenCalledOnce();
+    expect(screen.getByRole('button', { name: 'Streams at once' })).toHaveTextContent('2');
+
+    answer(true);
+
+    await waitFor(() => {
+      expect(onSave).toHaveBeenCalledTimes(2);
+    });
+    expect(onSave).toHaveBeenLastCalledWith({ ...FREE, maxQuality: '720p', maxStreams: 2 });
   });
 
   it('sets a display name so devtools can identify it', () => {

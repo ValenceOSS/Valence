@@ -20,6 +20,7 @@ const RowSchema = z.object({
   icon: IconNameSchema.optional(),
   image: ImageRefSchema.optional(),
   action: SurfaceActionSchema.optional(),
+  actionLabel: Label.optional(),
 });
 
 type SurfaceBlock =
@@ -39,7 +40,14 @@ type SurfaceBlock =
       tone?: 'primary' | 'secondary' | 'danger' | undefined;
       icon?: z.infer<typeof IconNameSchema> | undefined;
     }
-  | { type: 'toggle'; field: string; label: string; value: boolean; help?: string | undefined }
+  | {
+      type: 'toggle';
+      field: string;
+      label: string;
+      value: boolean;
+      help?: string | undefined;
+      action?: z.infer<typeof SurfaceActionSchema> | undefined;
+    }
   | {
       type: 'textField';
       field: string;
@@ -92,6 +100,7 @@ const SurfaceBlockSchema: z.ZodType<SurfaceBlock> = z
         label: Label,
         value: z.boolean(),
         help: Label.optional(),
+        action: SurfaceActionSchema.optional(),
       }),
       z.object({
         type: z.literal('textField'),

@@ -7,6 +7,7 @@ type PluginBlockProps = {
   fields: Record<string, string | boolean>;
   onField: (field: string, value: string | boolean) => void;
   onAct: (action: SurfaceAction) => void;
+  onFlip: (field: string, isOn: boolean, action: SurfaceAction) => void;
   isActing: boolean;
 };
 

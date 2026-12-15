@@ -7,7 +7,7 @@ const FOLLOWED = aMusicArtist(2, { isFavourite: true });
 const STRANGER = aMusicArtist(3);
 
 const by = (n: number, artist: typeof PLAYED_ARTIST, genres: string[] = []) =>
-  aMusicAlbum(n, { artist: { id: artist.id, name: artist.name }, genres });
+  aMusicAlbum(n, { artist: { id: artist.id, name: artist.name, pictureUrl: null }, genres });
 
 const ARTISTS = [PLAYED_ARTIST, FOLLOWED, STRANGER];
 

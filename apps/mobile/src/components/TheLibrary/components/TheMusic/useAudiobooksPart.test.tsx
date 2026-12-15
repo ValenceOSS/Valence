@@ -103,4 +103,19 @@ describe('useAudiobooksPart', () => {
 
     expect(onAsk).toHaveBeenCalledTimes(1);
   });
+
+  it('wears an audiobook’s place in its series on its tile', async () => {
+    const { book } = anAudiobook({ series: { name: 'Red Rising Saga', position: 1 } });
+
+    jest.mocked(fetchListening).mockResolvedValue([]);
+    jest.mocked(fetchAudiobookDiscovery).mockResolvedValue({ shelves: [] });
+    jest.mocked(useEveryBook).mockReturnValue({ books: [book], isPending: false });
+
+    const drawn = await render(<Probe onBook={jest.fn()} onAsk={jest.fn()} />, {
+      wrapper: CacheScope,
+    });
+
+    expect(await drawn.findByLabelText('Red Rising Saga, book 1')).toBeTruthy();
+    expect(drawn.getByText('#1')).toBeTruthy();
+  });
 });

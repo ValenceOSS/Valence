@@ -8,13 +8,14 @@ import {
   Lock as LockFilledIcon,
   Pen as PenFilledIcon,
   Bin as BinFilledIcon,
-  Film as FilmFilledIcon,
+  FolderLock as FolderLockFilledIcon,
   Unlock as UnlockFilledIcon,
   Inbox as InboxFilledIcon,
 } from '@keyline-icons/react/fill';
 import { ActionMenu } from '@ValenceUI/ActionMenu';
 import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { Spinner } from '@ValenceUI/Spinner';
 import { notify } from '@ValenceUI/notify';
@@ -25,13 +26,18 @@ import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { AccountFaceCard } from './components/AccountFaceCard/AccountFaceCard';
 import { ProfileLimitsDialog } from './components/ProfileLimitsDialog/ProfileLimitsDialog';
 import { NameDialog } from '@ValenceScreens/components/NameDialog/NameDialog';
-import { ProfilePinDialog } from './components/ProfilePinDialog/ProfilePinDialog';
+import { ProfilePinDialog } from '@ValenceScreens/components/ProfilePinDialog/ProfilePinDialog';
 import { ProfileRoster } from '@ValenceScreens/components/ProfileRoster/ProfileRoster';
 import type { HouseholdProfilesProps } from './HouseholdProfiles.types';
 import { say } from '@ValenceI18n/say';
 
 /**
- * The profiles on an account, and everything its owner — or an administrator — may do to them:
+ * The profiles on an account, each with what is done to it most — rename, PIN, what they may watch
+ * and removing them — a press away at the end of its row, and the rest in a menu beside them, left
+ * out where there is nothing else to do. The owner's row keeps the remove button, dimmed, so every
+ * row lines up and it is plain the owner’s profile cannot be removed, and keeps room for a menu
+ * where another row has one to line up with.
+ * Everything its owner — or an administrator — may do to them:
  * add, rename and remove them, give each a PIN, stop one asking for things, narrow what one may
  * watch, and hand the account to another. The owner's own profile can be neither removed nor
  * limited, only handed on. Once more than one person watches, the owner may also give the account a
@@ -88,6 +94,8 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
   const { profiles } = list.data;
   const owner = profiles.find((profile) => profile.isOwner);
 
+  const hasAMenu = profiles.some((profile) => !profile.isOwner || profile.hasPin);
+
   return (
     <div className="flex flex-col gap-4">
       <PanelCard
@@ -107,103 +115,118 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
         <ProfileRoster
           profiles={profiles}
           menuFor={(profile) => (
-            <ActionMenu
-              label={say('common.changeName', { name: profile.name })}
-              align="end"
-              groups={[
-                {
-                  items: [
-                    {
-                      id: 'rename',
-                      label: say('common.rename'),
-                      icon: <Icon of={PenFilledIcon} size={16} />,
-                      onChoose: () => {
-                        setRenaming(profile);
-                      },
-                    },
-                    {
-                      id: 'pin',
-                      label: profile.hasPin
-                        ? say('screens.householdProfiles.changeThePin')
-                        : say('screens.householdProfiles.setAPin'),
-                      icon: <Icon of={LockFilledIcon} size={16} />,
-                      onChoose: () => {
-                        setLocking(profile);
-                      },
-                    },
+            <span className="ms-auto flex shrink-0 items-center gap-0.5">
+              <Button
+                isIconOnly
+                variant="ghost"
+                size="sm"
+                label={say('common.renameName', { name: profile.name })}
+                onClick={() => {
+                  setRenaming(profile);
+                }}
+              >
+                <Icon of={PenFilledIcon} size={16} />
+              </Button>
+              <Button
+                isIconOnly
+                variant="ghost"
+                size="sm"
+                label={say('screens.householdProfiles.pinForName', { name: profile.name })}
+                onClick={() => {
+                  setLocking(profile);
+                }}
+              >
+                <Icon of={LockFilledIcon} size={16} />
+              </Button>
+              <Button
+                isIconOnly
+                variant="ghost"
+                size="sm"
+                label={say('screens.householdProfiles.whatNameCanWatch', { name: profile.name })}
+                disabled={profile.isOwner}
+                onClick={() => {
+                  setLimiting(profile);
+                }}
+              >
+                <Icon of={FolderLockFilledIcon} size={16} />
+              </Button>
+              <Button
+                isIconOnly
+                variant="ghost"
+                size="sm"
+                label={say('common.forgetName', { name: profile.name })}
+                disabled={profile.isOwner}
+                onClick={() => {
+                  setRemoving(profile);
+                }}
+              >
+                <Icon of={BinFilledIcon} size={16} tone="danger" />
+              </Button>
+              {profile.isOwner && !profile.hasPin ? (
+                hasAMenu ? (
+                  <span aria-hidden className="size-8 shrink-0" />
+                ) : null
+              ) : (
+                <ActionMenu
+                  label={say('common.changeName', { name: profile.name })}
+                  align="end"
+                  groups={[
                     ...(profile.hasPin
                       ? [
                           {
-                            id: 'unpin',
-                            label: say('screens.householdProfiles.removeThePin'),
-                            icon: <Icon of={UnlockFilledIcon} size={16} />,
-                            onChoose: () => {
-                              setUnpinning(profile);
-                            },
+                            items: [
+                              {
+                                id: 'unpin',
+                                label: say('screens.householdProfiles.removeThePin'),
+                                icon: <Icon of={UnlockFilledIcon} size={16} />,
+                                onChoose: () => {
+                                  setUnpinning(profile);
+                                },
+                              },
+                            ],
                           },
                         ]
                       : []),
-                  ],
-                },
-                ...(profile.isOwner
-                  ? []
-                  : [
-                      {
-                        items: [
+                    ...(profile.isOwner
+                      ? []
+                      : [
                           {
-                            id: 'requests',
-                            label: profile.mayRequest
-                              ? say('screens.householdProfiles.stopRequests')
-                              : say('screens.householdProfiles.allowRequests'),
-                            icon: <Icon of={InboxFilledIcon} size={16} />,
-                            onChoose: () => {
-                              if (profile.mayRequest) {
-                                setStopping(profile);
+                            items: [
+                              {
+                                id: 'requests',
+                                label: profile.mayRequest
+                                  ? say('screens.householdProfiles.stopRequests')
+                                  : say('screens.householdProfiles.allowRequests'),
+                                icon: <Icon of={InboxFilledIcon} size={16} />,
+                                onChoose: () => {
+                                  if (profile.mayRequest) {
+                                    setStopping(profile);
 
-                                return;
-                              }
+                                    return;
+                                  }
 
-                              void act({
-                                path: `/${profile.id}/may-request`,
-                                method: 'PUT',
-                                body: { mayRequest: true },
-                              });
-                            },
+                                  void act({
+                                    path: `/${profile.id}/may-request`,
+                                    method: 'PUT',
+                                    body: { mayRequest: true },
+                                  });
+                                },
+                              },
+                              {
+                                id: 'owner',
+                                label: say('screens.householdProfiles.makeOwner'),
+                                icon: <Icon of={CrownFilledIcon} size={16} />,
+                                onChoose: () => {
+                                  setHanding(profile);
+                                },
+                              },
+                            ],
                           },
-                          {
-                            id: 'limits',
-                            label: say('screens.householdProfiles.librariesAndAges'),
-                            icon: <Icon of={FilmFilledIcon} size={16} />,
-                            onChoose: () => {
-                              setLimiting(profile);
-                            },
-                          },
-                          {
-                            id: 'owner',
-                            label: say('screens.householdProfiles.makeOwner'),
-                            icon: <Icon of={CrownFilledIcon} size={16} />,
-                            onChoose: () => {
-                              setHanding(profile);
-                            },
-                          },
-                        ],
-                      },
-                      {
-                        items: [
-                          {
-                            id: 'remove',
-                            label: say('common.forget'),
-                            icon: <Icon of={BinFilledIcon} size={16} />,
-                            isDestructive: true,
-                            onChoose: () => {
-                              setRemoving(profile);
-                            },
-                          },
-                        ],
-                      },
-                    ]),
-              ]}
-            />
+                        ]),
+                  ]}
+                />
+              )}
+            </span>
           )}
           onAdd={(name, colour) => act({ path: '', method: 'POST', body: { name, colour } })}
         />

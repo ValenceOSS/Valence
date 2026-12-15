@@ -4,7 +4,7 @@ import { theWatchingStatus } from '@ValenceScreens/playback/theWatchingStatus';
 import { theIdleStatus } from '@ValenceScreens/playback/theIdleStatus';
 import { mayShowOnDiscord } from '@ValenceScreens/playback/mayShowOnDiscord';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { LibraryKind, MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { DiscordPresence as DiscordSettings } from '@ValenceContracts/schemas/DiscordPresence';
 
 const REFRESHED_EVERY = 15;
@@ -19,6 +19,7 @@ type DiscordPresence = {
     > & {
       durationSeconds?: number;
     };
+  libraryKind?: LibraryKind | null;
   isPlaying: boolean;
   positionSeconds: number;
   isAllowed: boolean;
@@ -58,15 +59,16 @@ type DiscordPresence = {
  * Every fifteen seconds it is said again anyway, which is what keeps a seek from leaving Discord
  * counting to a time that has stopped being true.
  *
- * What may be shown is the profile's to say: films or TV can be left off, a library kept private,
- * and a pause left off the status. Whatever is left off falls back to the idle status, the same as
- * leaving the player.
+ * What may be shown is the profile's to say: films, shows or anime can be left off, a library kept
+ * private, and a pause left off the status. Whatever is left off falls back to the idle status, the
+ * same as leaving the player.
  *
- * @param presence - What is playing, whether it is, whether this profile wants it published, and
- *   how they want it shown.
+ * @param presence - What is playing and the kind of library it is in, whether it is playing, whether
+ *   this profile wants it published, and how they want it shown.
  */
 const useDiscordPresence = ({
   media,
+  libraryKind = null,
   isPlaying,
   positionSeconds,
   isAllowed,
@@ -92,6 +94,7 @@ const useDiscordPresence = ({
       {
         kind: isSeries ? 'episode' : 'film',
         isPlaying,
+        libraryKind,
         ...(libraryId === undefined ? {} : { libraryId }),
       },
       settings,

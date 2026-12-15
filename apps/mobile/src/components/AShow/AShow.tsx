@@ -47,6 +47,8 @@ import { askHowMuchToDownload } from '@ValenceMobile/components/AShow/askHowMuch
 import { askToKeepAProgrammeOnThisPhone } from '@ValenceMobile/downloads/askToKeepAProgrammeOnThisPhone';
 import { AnEpisodeList } from '@ValenceMobile/components/AShow/components/AnEpisodeList/AnEpisodeList';
 import { ATitleHead } from '@ValenceMobile/components/ATitleHead/ATitleHead';
+import { canShuffle } from '@ValenceCore/functions/canShuffle';
+import { randomEpisode } from '@ValenceCore/functions/randomEpisode';
 import { APlayButton } from '@ValenceMobile/components/APlayButton/APlayButton';
 import { APlayOnATelevision } from '@ValenceMobile/components/APlayOnATelevision/APlayOnATelevision';
 import { AWideButton } from '@ValenceMobile/components/AWideButton/AWideButton';
@@ -135,6 +137,8 @@ const styles = StyleSheet.create({
  * @param libraryId - The library it is in.
  * @param showId - Which programme.
  * @param onWatch - Told to play an episode, and from where.
+ * @param onShuffle - Told to start an episode picked at random and shuffle on through the rest,
+ *   joined onto the play button where the programme has more than one episode.
  * @param onLookAt - Told to open an episode's own page, or a film like this programme.
  * @param onLookAtShow - Told to open a programme like this one.
  * @param onBack - Told somebody is done with it.
@@ -146,6 +150,7 @@ const AShow = ({
   libraryId,
   showId,
   onWatch,
+  onShuffle,
   onLookAt,
   onLookAtShow,
   onBack,
@@ -466,6 +471,17 @@ const AShow = ({
                       },
                     }
                   : {})}
+                {...(onShuffle === undefined || !canShuffle(held)
+                  ? {}
+                  : {
+                      onShuffle: () => {
+                        const first = randomEpisode(held, new Set());
+
+                        if (first !== null) {
+                          onShuffle(first.id);
+                        }
+                      },
+                    })}
               />
 
               {onToTheRemote === undefined ? null : (

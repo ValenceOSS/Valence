@@ -16,12 +16,21 @@ const NotificationEventSchema = z.enum(NOTIFICATION_EVENTS);
 
 type NotificationEvent = (typeof NOTIFICATION_EVENTS)[number];
 
+const NotificationPictureSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('title'), mediaId: z.string() }),
+  z.object({ kind: z.literal('album'), albumId: z.string() }),
+  z.object({ kind: z.literal('book'), bookId: z.string() }),
+]);
+
+type NotificationPicture = z.infer<typeof NotificationPictureSchema>;
+
 const NotificationSchema = z.object({
   id: z.string().uuid(),
   event: NotificationEventSchema,
   title: SaidSchema,
   body: SaidSchema,
   link: z.string().nullable(),
+  picture: NotificationPictureSchema.nullable().default(null).catch(null),
   createdAt: z.string().datetime(),
   readAt: z.string().datetime().nullable(),
 });
@@ -67,6 +76,14 @@ export {
   NotificationSchema,
   PhonePushSchema,
   PushDeliverySchema,
+  NotificationPictureSchema,
 };
 
-export type { Notification, NotificationEvent, NotificationPreference, PhonePush, PushDelivery };
+export type {
+  Notification,
+  NotificationEvent,
+  NotificationPicture,
+  NotificationPreference,
+  PhonePush,
+  PushDelivery,
+};

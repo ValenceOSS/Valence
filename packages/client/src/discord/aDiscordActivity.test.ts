@@ -51,6 +51,7 @@ const A_TRACK: WhatIsPlaying = {
   endsAt: STARTED + 331_000,
   isPaused: false,
   artwork: null,
+  artistPicture: null,
   party: null,
   look: LOOK,
 };
@@ -286,6 +287,18 @@ describe('aDiscordActivity', () => {
       small_image: 'valence-desktop',
       small_text: 'Playing',
     });
+  });
+
+  it('wears the picture of who made it as the badge, where there is one to show', () => {
+    const track = { ...A_TRACK, artistPicture: 'https://cdn.example.com/chvrches.jpg' };
+
+    expect(aDiscordActivity(track, OPENED)?.assets).toMatchObject({
+      small_image: 'https://cdn.example.com/chvrches.jpg',
+      small_text: 'Playing',
+    });
+    expect(
+      aDiscordActivity({ ...track, look: { ...LOOK, showsArtwork: false } }, OPENED)?.assets,
+    ).toMatchObject({ small_image: 'valence-desktop' });
   });
 
   it('badges a pause, so a still status is not mistaken for a stuck one', () => {

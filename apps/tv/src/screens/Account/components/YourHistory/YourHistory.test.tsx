@@ -15,6 +15,8 @@ const aViewing = (
   title,
   seriesTitle,
   seriesId: seriesTitle === null ? null : `series-${id}`,
+  seasonNumber: null,
+  episodeNumber: null,
   startedAt: new Date().toISOString(),
   lastWatchedAt: new Date().toISOString(),
   secondsWatched: 600,

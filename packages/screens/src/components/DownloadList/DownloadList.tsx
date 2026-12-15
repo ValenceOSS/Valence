@@ -4,7 +4,6 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Icon } from '@ValenceUI/Icon';
 import { Bin as BinIcon, Download as DownloadIcon, Inbox as InboxIcon } from '@keyline-icons/react';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
 import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
@@ -19,6 +18,8 @@ import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
 import { dropAFile } from '@ValenceClient/downloads/keepingFiles';
 import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
 import { describeKeeping } from '@ValenceCore/functions/describeKeeping';
+import { factsOfADownload } from '@ValenceClient/downloads/factsOfADownload';
+import { DownloadPoster } from '@ValenceScreens/components/DownloadList/components/DownloadPoster/DownloadPoster';
 import { KeepingControls } from '@ValenceScreens/components/DownloadList/components/KeepingControls/KeepingControls';
 import type { Download } from '@ValenceContracts/schemas/Download';
 import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
@@ -62,10 +63,18 @@ const describeState = (download: Download, isKeepable: boolean): string => {
     ? say('screens.downloadList.readyToKeepOnThisDevice')
     : say('screens.downloadList.readyOnTheDeviceThatAsked');
 
-  return download.sizeBytes === null
-    ? `${ready}.`
-    : `${ready} — ${formatBytes(download.sizeBytes)}.`;
+  return ready;
 };
+
+/**
+ * Where a file on this device has got to, saying only that it is here once it is, since its size is
+ * already written beside it.
+ *
+ * @param held - The file.
+ * @returns What to write.
+ */
+const describeHeld = (held: HeldFile): string =>
+  held.state === 'here' ? say('common.onThisDevice') : describeKeeping(held);
 
 /**
  * What to say beneath a title, given that two different things may be happening to it.
@@ -80,7 +89,7 @@ const describeState = (download: Download, isKeepable: boolean): string => {
  * @returns The line beneath the title.
  */
 const describeRow = (download: Download, held: HeldFile | null, isKeepable: boolean): string =>
-  held === null ? describeState(download, isKeepable) : describeKeeping(held);
+  held === null ? describeState(download, isKeepable) : describeHeld(held);
 
 /**
  * Gathers downloads under the programme they belong to, in the order they were asked for.
@@ -111,9 +120,11 @@ const groupBySeries = (downloads: Download[]): { title: string | null; items: Do
 };
 
 /**
- * Everything this viewer has asked the server to prepare, and what became of each.
+ * Everything this viewer has asked the server to prepare, each with its poster, and what became of
+ * each, then any file this device keeps that the server no longer lists, which can only be taken off
+ * the device.
  *
- * This is the server's side of a download and never the device's. Forgetting one here reclaims the
+ * The server's rows are its side of a download and never the device's. Forgetting one here reclaims the
  * disk the server was holding in case somebody asked again; anything already on a phone stays there
  * until whoever owns the phone deletes it. Valence is not a subscription and has no business taking
  * things back.
@@ -121,13 +132,15 @@ const groupBySeries = (downloads: Download[]): { title: string | null; items: Do
 const DownloadList = () => {
   const cache = useQueryClient();
   const asked = useQuery(downloadQueries.all());
-  const [deleting, setDeleting] = useState<Download | null>(null);
+  const [deleting, setDeleting] = useState<{ id: string; title: string } | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const held = useHeldFiles();
 
   const downloads = asked.data ?? [];
   const onThisDevice = new Map(held.map((file) => [file.downloadId, file]));
   const isKeepable = canKeepFiles();
+  const listed = new Set(downloads.map((download) => download.id));
+  const keptOnly = isKeepable ? held.filter((file) => !listed.has(file.downloadId)) : [];
 
   if (asked.isError) {
     return (
@@ -143,7 +156,7 @@ const DownloadList = () => {
     );
   }
 
-  if (downloads.length === 0) {
+  if (downloads.length === 0 && keptOnly.length === 0) {
     return (
       <p className="flex items-center gap-2 px-5 py-6 font-body text-sm text-text-muted">
         <Icon of={DownloadIcon} size={18} />
@@ -154,11 +167,11 @@ const DownloadList = () => {
 
   const deletingHere = deleting !== null && onThisDevice.has(deleting.id);
 
-  const deleteIt = (download: Download) => {
+  const deleteIt = (id: string) => {
     setIsDeleting(true);
 
-    void (onThisDevice.has(download.id) ? dropAFile(download.id) : Promise.resolve())
-      .then(async () => forgetDownload(download.id))
+    void (onThisDevice.has(id) ? dropAFile(id) : Promise.resolve())
+      .then(async () => (listed.has(id) ? forgetDownload(id) : true))
       .then(async () => cache.invalidateQueries({ queryKey: downloadQueries.key }))
       .finally(() => {
         setIsDeleting(false);
@@ -196,21 +209,24 @@ const DownloadList = () => {
             </header>
           )}
 
-          <SettingList>
+          <SettingList isInset>
             {group.items.map((download) => (
               <SettingRow
                 key={download.id}
                 title={download.title}
-                description={describeRow(
-                  download,
-                  onThisDevice.get(download.id) ?? null,
-                  isKeepable,
-                )}
+                icon={
+                  <DownloadPoster
+                    downloadId={download.id}
+                    mediaId={download.mediaId}
+                    isEpisode={download.seriesId !== null}
+                    hasKeptPoster={onThisDevice.get(download.id)?.hasPoster === true}
+                  />
+                }
+                description={[
+                  ...factsOfADownload(download, onThisDevice.get(download.id) ?? null),
+                  describeRow(download, onThisDevice.get(download.id) ?? null, isKeepable),
+                ].join(' · ')}
               >
-                <Badge size="sm" tone={download.state === 'failed' ? 'danger' : 'quiet'}>
-                  {download.quality}
-                </Badge>
-
                 {download.state !== 'preparing' ? null : (
                   <ProgressBar
                     value={download.progress}
@@ -269,7 +285,7 @@ const DownloadList = () => {
                         })
                   }
                   onClick={() => {
-                    setDeleting(download);
+                    setDeleting({ id: download.id, title: download.title });
                   }}
                 >
                   <Icon of={BinIcon} size={16} />
@@ -280,6 +296,42 @@ const DownloadList = () => {
         </section>
       ))}
 
+      {keptOnly.length === 0 ? null : (
+        <SettingList isInset>
+          {keptOnly.map((file) => (
+            <SettingRow
+              key={file.downloadId}
+              title={file.title}
+              icon={
+                <DownloadPoster
+                  downloadId={file.downloadId}
+                  mediaId={file.mediaId}
+                  isEpisode={file.seriesId !== null}
+                  hasKeptPoster={file.hasPoster}
+                />
+              }
+              description={[
+                ...(file.seriesTitle === null ? [] : [file.seriesTitle]),
+                ...factsOfADownload(null, file),
+                describeHeld(file),
+              ].join(' · ')}
+            >
+              <Button
+                variant="ghost"
+                size="sm"
+                isIconOnly
+                label={say('common.removeTitleFromThisDevice', { title: file.title })}
+                onClick={() => {
+                  setDeleting({ id: file.downloadId, title: file.title });
+                }}
+              >
+                <Icon of={BinIcon} size={16} />
+              </Button>
+            </SettingRow>
+          ))}
+        </SettingList>
+      )}
+
       <ConfirmDialog
         title={
           deleting === null
@@ -287,9 +339,11 @@ const DownloadList = () => {
             : say('common.deleteTitle', { title: deleting.title })
         }
         detail={
-          deletingHere
-            ? say('screens.downloadList.itIsRemovedFromThisDevice')
-            : say('screens.downloadList.theServerStopsKeepingItsCopy')
+          deleting !== null && !listed.has(deleting.id)
+            ? say('screens.downloadList.itIsRemovedFromThisDeviceOnly')
+            : deletingHere
+              ? say('screens.downloadList.itIsRemovedFromThisDevice')
+              : say('screens.downloadList.theServerStopsKeepingItsCopy')
         }
         confirmLabel={say('common.delete')}
         isDestructive
@@ -300,7 +354,7 @@ const DownloadList = () => {
         }}
         onConfirm={() => {
           if (deleting !== null) {
-            deleteIt(deleting);
+            deleteIt(deleting.id);
           }
         }}
       />

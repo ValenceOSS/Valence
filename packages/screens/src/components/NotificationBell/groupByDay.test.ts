@@ -10,6 +10,7 @@ const arrived = (id: string, at: Date): Notification => ({
   title: { code: 'common.media', message: 'Media', values: {} },
   body: { code: 'common.media', message: 'Media', values: {} },
   link: null,
+  picture: null,
   createdAt: at.toISOString(),
   readAt: null,
 });

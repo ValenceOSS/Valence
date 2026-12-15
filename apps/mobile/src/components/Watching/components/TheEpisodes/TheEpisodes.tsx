@@ -8,7 +8,7 @@ import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
 import { APlayerPanel } from '@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel';
 import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { howLongItRuns } from '@ValenceMobile/components/ATitle/howLongItRuns';
+import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { nameSeason } from '@ValenceClient/library/nameSeason';
 import { numberedEpisodeTitle } from '@ValenceCore/functions/numberedEpisodeTitle';

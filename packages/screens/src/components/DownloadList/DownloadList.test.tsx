@@ -106,6 +106,7 @@ describe('DownloadList', () => {
     expect(
       await screen.findByText(
         `Preparing — 40% done · ${formatBytes(2_000_000)}/s · about 12 min left.`,
+        { exact: false },
       ),
     ).toBeInTheDocument();
   });
@@ -293,6 +294,49 @@ describe('DownloadList', () => {
         ),
       ).toBe(true);
     });
+  });
+
+  it('lists a file this device keeps that the server no longer does, and only takes it off the device', async () => {
+    const kept: HeldFile = {
+      downloadId: '00000000-0000-4000-8000-000000000009',
+      mediaId: READY.mediaId,
+      seriesId: null,
+      seriesTitle: null,
+      title: 'Kept here',
+      quality: 'original',
+      durationSeconds: 6960,
+      ofBytes: 4_000_000_000,
+      state: 'here',
+      bytes: 4_000_000_000,
+      bytesPerSecond: null,
+      failure: null,
+      keptAt: '2026-01-01T00:20:00.000Z',
+      hasPoster: false,
+      hasTrickplay: false,
+    };
+    const files = aFakeHeldFiles([kept]);
+
+    installATestClient({ held: files.held });
+    drawWith([]);
+
+    const actor = userEvent.setup();
+    const remove = await screen.findByRole('button', { name: 'Remove Kept here from this device' });
+
+    expect(screen.queryByText(/No downloads yet/u)).not.toBeInTheDocument();
+
+    await actor.click(remove);
+
+    expect(screen.getByText(/Your watch progress is kept/u)).toBeInTheDocument();
+
+    await actor.click(screen.getByRole('button', { name: 'Delete' }));
+
+    await waitFor(() => {
+      expect(files.dropped).toEqual([kept.downloadId]);
+    });
+
+    expect(
+      fetchMock.mock.calls.some(([, init]) => RequestSchema.parse(init ?? {}).method === 'DELETE'),
+    ).toBe(false);
   });
 
   it('gathers a queued programme under its own name, with how much of it is ready', async () => {

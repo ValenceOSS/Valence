@@ -21,7 +21,8 @@ const styles = StyleSheet.create({
 
 /**
  * One row of a plugin page: a picture or an icon, a line and a quieter line beneath it, a badge at
- * the end, and, where the row does something, the whole row to press.
+ * the end, and, where the row does something, the whole row to press, or, where the plugin named
+ * what it does, a small button saying so at its end.
  *
  * @param row - The row the plugin sent.
  * @param pluginId - The plugin, whose pictures it may show.
@@ -30,6 +31,7 @@ const styles = StyleSheet.create({
  */
 const ARowBlock = ({ row, pluginId, onAct, isActing }: ARowBlockProps) => {
   const colours = useTheColours();
+  const action = row.action;
   const inner = (
     <View style={styles.row}>
       {row.image === undefined ? (
@@ -60,14 +62,24 @@ const ARowBlock = ({ row, pluginId, onAct, isActing }: ARowBlockProps) => {
         </View>
       )}
 
-      {row.action === undefined ? null : (
+      {action === undefined ? null : row.actionLabel === undefined ? (
         <Icon of={ChevronRight} size={18} colour={colours.textMuted} />
+      ) : (
+        <Button
+          tone="quiet"
+          label={`${row.actionLabel}, ${row.label}`}
+          isDisabled={isActing}
+          onPress={() => {
+            onAct(action);
+          }}
+        >
+          {row.actionLabel}
+        </Button>
       )}
     </View>
   );
-  const action = row.action;
 
-  return action === undefined ? (
+  return action === undefined || row.actionLabel !== undefined ? (
     inner
   ) : (
     <Button

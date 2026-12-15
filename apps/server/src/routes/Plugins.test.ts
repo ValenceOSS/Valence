@@ -59,13 +59,22 @@ const MANIFEST = PluginManifestSchema.parse({
   ],
   settings: [{ id: 'clientId', label: 'Client id', kind: 'text' }],
   contributes: {
-    pages: [{ id: 'home', title: 'Home', placement: 'account' }],
+    pages: [
+      { id: 'home', title: 'Home', placement: 'account' },
+      { id: 'prefs', title: 'Preferences', placement: 'account' },
+    ],
     webhooks: [{ id: 'ping', title: 'Pings' }],
   },
 });
 
 const CODE = `globalThis.valencePlugin = {
-  pages: { home: { render: async ({ viewer }) => ({ blocks: [{ type: 'text', text: 'Hello ' + viewer.profileId }] }) } },
+  pages: {
+    home: { render: async ({ viewer }) => ({ blocks: [{ type: 'text', text: 'Hello ' + viewer.profileId }] }) },
+    prefs: {
+      render: async () => ({ blocks: [{ type: 'toggle', field: 'on', label: 'On', value: true, action: { id: 'save' } }] }),
+      act: async () => ({ blocks: [{ type: 'toggle', field: 'on', label: 'On', value: false, action: { id: 'save' } }] }),
+    },
+  },
   webhooks: { ping: async () => {} },
 };`;
 
@@ -295,7 +304,7 @@ describe('the plugin routes', () => {
       await (await request('/api/plugins/contributions')).json(),
     );
 
-    expect(contributions.pages.map((page) => page.pageId)).toEqual(['home']);
+    expect(contributions.pages.map((page) => page.pageId)).toEqual(['home', 'prefs']);
     expect(await (await request('/api/plugins/route-test/pages/home')).json()).toEqual({
       blocks: [{ type: 'text', text: `Hello ${accountId}` }],
     });
@@ -319,6 +328,48 @@ describe('the plugin routes', () => {
     expect(connect.surface).toEqual({ blocks: [{ type: 'text', text: `Hello ${accountId}` }] });
     expect((await request('/api/plugins/route-test/pages/home', {}, false)).status).toBe(401);
     expect((await request('/api/plugins/nothing-here/pages/home')).status).toBe(404);
+
+    service.stop();
+  }, 30_000);
+
+  it('sends a switch that acts as it flips whole to an app that draws one, and with a Save button to one that does not', async () => {
+    const { request, install, service } = await signedInWith(['server.plugins']);
+    const flip = {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ action: { id: 'save' }, fields: { on: false } }),
+    };
+
+    await install();
+
+    expect(
+      await (await request('/api/plugins/route-test/pages/prefs?draws=toggleActions')).json(),
+    ).toEqual({
+      blocks: [{ type: 'toggle', field: 'on', label: 'On', value: true, action: { id: 'save' } }],
+    });
+    expect(await (await request('/api/plugins/route-test/pages/prefs')).json()).toEqual({
+      blocks: [
+        { type: 'toggle', field: 'on', label: 'On', value: true },
+        { type: 'button', label: 'Save', action: { id: 'save' }, tone: 'secondary' },
+      ],
+    });
+    expect(
+      PluginActAnswerSchema.parse(
+        await (
+          await request('/api/plugins/route-test/pages/prefs/act?draws=toggleActions', flip)
+        ).json(),
+      ).surface,
+    ).toEqual({
+      blocks: [{ type: 'toggle', field: 'on', label: 'On', value: false, action: { id: 'save' } }],
+    });
+    expect(
+      PluginActAnswerSchema.parse(
+        await (await request('/api/plugins/route-test/pages/prefs/act', flip)).json(),
+      ).surface?.blocks,
+    ).toEqual([
+      { type: 'toggle', field: 'on', label: 'On', value: false },
+      { type: 'button', label: 'Save', action: { id: 'save' }, tone: 'secondary' },
+    ]);
 
     service.stop();
   }, 30_000);

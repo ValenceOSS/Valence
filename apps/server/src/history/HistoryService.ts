@@ -1,4 +1,5 @@
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import type { WatchingSummary } from '@ValenceContracts/schemas/HistorySummary';
 
 type Viewing = {
   id: string;
@@ -6,6 +7,8 @@ type Viewing = {
   title: string | null;
   seriesTitle: string | null;
   seriesId: string | null;
+  seasonNumber: number | null;
+  episodeNumber: number | null;
   startedAt: string;
   lastWatchedAt: string;
   secondsWatched: number;
@@ -33,6 +36,8 @@ type HistoryService = {
     profileId: string,
     options?: { limit?: number; offset?: number },
   ) => Promise<Viewing[]>;
+
+  summarise: (viewer: Viewer, profileId: string, since: Date | null) => Promise<WatchingSummary>;
 
   forget: (profileId: string, viewingId: string) => Promise<boolean>;
 

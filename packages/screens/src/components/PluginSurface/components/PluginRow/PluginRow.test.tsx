@@ -41,4 +41,35 @@ describe('PluginRow', () => {
     expect(onAct).toHaveBeenCalledWith({ id: 'open' });
     expect(document.querySelector('img')?.getAttribute('src')).toBe('/api/plugins/p/assets/f.png');
   });
+
+  it('stays still and puts a button saying what it does at its end, where the plugin named it', async () => {
+    const onAct = vi.fn();
+
+    renderInAnAddress(
+      <PluginRow
+        pluginId="p"
+        row={{
+          type: 'row',
+          label: 'AniList',
+          detail: 'Connected as ada',
+          action: { id: 'valence.accounts.disconnect', payload: { provider: 'anilist' } },
+          actionLabel: 'Disconnect',
+        }}
+        onAct={onAct}
+        isActing={false}
+      />,
+    );
+
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Disconnect' })).toHaveAccessibleDescription(
+      'AniList',
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Disconnect' }));
+
+    expect(onAct).toHaveBeenCalledWith({
+      id: 'valence.accounts.disconnect',
+      payload: { provider: 'anilist' },
+    });
+  });
 });

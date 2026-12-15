@@ -6,6 +6,7 @@ import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
 import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { ProgressLine } from '@ValenceTv/components/ProgressLine/ProgressLine';
 import { tokens } from '@ValenceTv/theme/tokens';
+import { CornerPill } from '@ValenceTv/components/CornerPill/CornerPill';
 import { cardSizes } from './cardSizes';
 import { inkFor } from '@ValenceClient/library/inkFor';
 import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
@@ -135,15 +136,10 @@ const MediaCard = ({
         )}
 
         {unwatchedCount === undefined || unwatchedCount <= 0 ? null : (
-          <View
-            style={styles.count}
-            accessible
-            accessibilityLabel={sayCount('common.countEpisodesLeft', unwatchedCount)}
-          >
-            <Text style={styles.countWords}>
-              {unwatchedCount > 99 ? '99+' : unwatchedCount.toString()}
-            </Text>
-          </View>
+          <CornerPill
+            word={unwatchedCount > 99 ? '99+' : unwatchedCount.toString()}
+            label={sayCount('common.countEpisodesLeft', unwatchedCount)}
+          />
         )}
       </View>
     ),
@@ -204,25 +200,6 @@ const MediaCard = ({
 MediaCard.displayName = 'MediaCard';
 
 const styles = StyleSheet.create({
-  count: {
-    position: 'absolute',
-    top: tokens.space.sm,
-    right: tokens.space.sm,
-    minWidth: 36,
-    height: 36,
-    paddingHorizontal: tokens.space.sm,
-    borderRadius: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: tokens.colours.text,
-  },
-  countWords: {
-    fontFamily: FONT_FAMILIES.sans,
-    color: tokens.colours.onWhite,
-    fontSize: tokens.type.small,
-    fontWeight: '700',
-    fontVariant: ['tabular-nums'],
-  },
   picture: {
     borderRadius: tokens.radii.xl,
     overflow: 'hidden',

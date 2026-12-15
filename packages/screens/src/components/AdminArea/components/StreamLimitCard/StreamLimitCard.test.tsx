@@ -16,7 +16,7 @@ describe('StreamLimitCard', () => {
     expect(screen.queryByRole('switch', { name: 'Limit downloads too' })).not.toBeInTheDocument();
   });
 
-  it('says what each limit does, what limits cost, and what the caller has to say', () => {
+  it('says what each limit does under its heading, with what the caller has to say', () => {
     render(
       <StreamLimitCard typed={FREE} onChange={vi.fn()}>
         <p>Whose limits these are.</p>
@@ -27,7 +27,23 @@ describe('StreamLimitCard', () => {
     expect(
       screen.getByText('Anything above this is sent at this quality instead.'),
     ).toBeInTheDocument();
-    expect(screen.getByText(/more of what’s played has to be transcoded/)).toBeInTheDocument();
+    expect(screen.getByText('Limits')).toBeInTheDocument();
+  });
+
+  it('keeps what limits cost behind the heading’s “i”', async () => {
+    const user = userEvent.setup();
+
+    render(<StreamLimitCard typed={FREE} onChange={vi.fn()} />);
+
+    expect(
+      screen.queryByText(/more of what’s played has to be transcoded/),
+    ).not.toBeInTheDocument();
+
+    await user.hover(screen.getByRole('button', { name: 'About Limits' }));
+
+    expect(
+      await screen.findByText(/more of what’s played has to be transcoded/),
+    ).toBeInTheDocument();
   });
 
   it('offers the qualities down to 360p, leaving out the smallest', async () => {

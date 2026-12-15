@@ -3,9 +3,14 @@ import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-quer
 import { Alert, StyleSheet, View } from 'react-native';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { describeReadingPlace } from '@ValenceClient/books/describeReadingPlace';
+import { readingFractionOf } from '@ValenceClient/books/readingFractionOf';
+import { nameTheNextEpisode } from '@ValenceClient/playback/nameTheNextEpisode';
 import { bookCoverUrl, forgetReading } from '@ValenceClient/books/fetchBooks';
 import { describeWhen } from '@ValenceClient/history/describeWhen';
-import { forgetHistory, forgetViewing } from '@ValenceClient/history/fetchHistory';
+import { forgetHistory } from '@ValenceClient/history/fetchHistory';
+import { forgetTitleInPlace } from '@ValenceClient/history/forgetTitleInPlace';
+import { groupHistory } from '@ValenceClient/history/groupHistory';
+import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { interleaveHistory } from '@ValenceClient/history/interleaveHistory';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
@@ -28,7 +33,9 @@ const styles = StyleSheet.create({ cards: { gap: 10 } });
  * of viewings at a time, with the books read in the same span among them — each on a card as a
  * request is, with its poster, how far through it is, and a button to carry on where it was left
  * or start it again; and a way to forget any one of it or all of it, the last asked first, since it
- * cannot be undone. Forgetting a book takes it off the shelf of what is being read, too.
+ * cannot be undone. A film stands once however often it was watched, and a programme once at the
+ * episode watched last, and forgetting one forgets every viewing of it. Forgetting a book takes it
+ * off the shelf of what is being read, too.
  *
  * @param onWatch - Told to play something, and from where.
  * @param onRead - Told to open a book to carry on reading it.
@@ -40,11 +47,18 @@ const TheHistory = ({ onWatch, onRead }: TheHistoryProps) => {
   const reading = useQuery(bookQueries.reading());
   const watched = useQuery(viewingQueries.progress());
   const progress = useMemo(() => byMediaId(watched.data ?? []), [watched.data]);
+  const titles = useMemo(() => groupHistory(history.data?.pages.flat() ?? []), [history.data]);
+  const titleOf = useMemo(() => new Map(titles.map((title) => [title.latest.id, title])), [titles]);
   const entries = useMemo(
     () =>
-      interleaveHistory(history.data?.pages.flat() ?? [], reading.data ?? [], history.hasNextPage),
-    [history.data, reading.data, history.hasNextPage],
+      interleaveHistory(
+        titles.map((title) => title.latest),
+        reading.data ?? [],
+        history.hasNextPage,
+      ),
+    [titles, reading.data, history.hasNextPage],
   );
+  const canForgetTitle = useServerHas('history.forgetTitle') === true;
   const now = new Date();
 
   const reread = async () => {
@@ -143,8 +157,10 @@ const TheHistory = ({ onWatch, onRead }: TheHistoryProps) => {
                     : describeReadingPlace(entry.reading),
                 ].join(' · ')}
                 artwork={book.hasCover ? onThisServer(bookCoverUrl(book.id)) : null}
-                fraction={entry.reading.isFinished ? null : entry.reading.fraction}
-                action={say('common.read')}
+                fraction={entry.reading.isFinished ? null : readingFractionOf(entry.reading)}
+                action={
+                  entry.reading.isFinished ? say('common.read') : say('common.continueReading')
+                }
                 onAction={() => {
                   onRead(book.id);
                 }}
@@ -166,7 +182,15 @@ const TheHistory = ({ onWatch, onRead }: TheHistoryProps) => {
             <AHistoryCard
               key={viewing.id}
               name={name}
-              under={viewing.seriesTitle === null ? null : viewing.title}
+              under={
+                viewing.seriesTitle === null || viewing.title === null
+                  ? null
+                  : nameTheNextEpisode({
+                      title: viewing.title,
+                      seasonNumber: viewing.seasonNumber,
+                      episodeNumber: viewing.episodeNumber,
+                    })
+              }
               said={[
                 describeWhen(entry.at, now),
                 say('common.durationWatched', {
@@ -188,7 +212,11 @@ const TheHistory = ({ onWatch, onRead }: TheHistoryProps) => {
               }}
               onForget={() => {
                 askToForget(name, () => {
-                  void forgetViewing(viewing.id).then(reread);
+                  const title = titleOf.get(viewing.id);
+
+                  if (title !== undefined) {
+                    void forgetTitleInPlace(cache, title, canForgetTitle);
+                  }
                 });
               }}
             />

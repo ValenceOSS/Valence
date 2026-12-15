@@ -1,21 +1,10 @@
 import type { Brand } from '@ValenceContracts/schemas/Brand';
 import { say } from '@ValenceI18n/say';
+import { accentStyleOf } from '@ValenceScreens/theme/accentStyleOf';
 
 const STYLE_ID = 'valence-brand';
 
 const VALENCE_ICON = '/icon.png?v=layers';
-
-/**
- * Whether a colour is light enough that words on it should be dark.
- *
- * @param hex - The colour, as `#rrggbb`.
- * @returns Whether it is light.
- */
-const isLight = (hex: string): boolean => {
-  const [red = 0, green = 0, blue = 0] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
-
-  return (red * 299 + green * 587 + blue * 114) / 1000 > 150;
-};
 
 /**
  * Finds the element in the document's head that something is said in, making it where it is not
@@ -92,7 +81,7 @@ const applyBrand = (brand: Brand, doc: Document = document): void => {
     });
 
   // oxlint-disable-next-line valence/no-hard-coded-strings -- a stylesheet, not words anybody reads
-  sheet.textContent = `:root{--color-accent:${brand.accent};--color-accent-hover:color-mix(in oklab, ${brand.accent} 85%, black);--color-accent-contrast:${isLight(brand.accent) ? '#0e0e0e' : '#ffffff'}}`;
+  sheet.textContent = `:root{${accentStyleOf(brand.accent)}}`;
 };
 
 export { applyBrand };

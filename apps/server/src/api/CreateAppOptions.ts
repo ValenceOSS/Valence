@@ -365,6 +365,7 @@ type CreateAppOptions = {
   ) => Promise<RequestCatalogue | null>;
   describeSongForRequest?: (asked: SongAsked) => Promise<RequestCatalogue | null>;
   describeBookForRequest?: (openLibraryId: number) => Promise<RequestCatalogue | null>;
+  describeAudiobookForRequest?: (asin: string) => Promise<RequestCatalogue | null>;
   describeBookSeriesForRequest?: (seriesAsin: string) => Promise<RequestCatalogue | null>;
   searchMusicCatalogue?: (query: string, kind: MusicCatalogueKind) => Promise<MusicCatalogueHit[]>;
   missingAlbums?: MissingAlbumMatcher;

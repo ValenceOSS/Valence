@@ -58,8 +58,8 @@ const TRACKS = [
   aTrack(1),
   aTrack(2, {
     artists: [
-      { id: '00000000-0000-4000-8000-00000000a7a7', name: 'Sleep Token' },
-      { id: '00000000-0000-4000-8000-00000000b8b8', name: 'Guest' },
+      { id: '00000000-0000-4000-8000-00000000a7a7', name: 'Sleep Token', pictureUrl: null },
+      { id: '00000000-0000-4000-8000-00000000b8b8', name: 'Guest', pictureUrl: null },
     ],
   }),
   aTrack(3, { isLossless: false }),

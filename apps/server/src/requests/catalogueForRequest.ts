@@ -22,6 +22,7 @@ type CatalogueSources = {
   ) => Promise<RequestCatalogue | null>;
   describeSongForRequest?: (asked: SongAsked) => Promise<RequestCatalogue | null>;
   describeBookForRequest: (openLibraryId: number) => Promise<RequestCatalogue | null>;
+  describeAudiobookForRequest?: (asin: string) => Promise<RequestCatalogue | null>;
   describeBookSeriesForRequest?: (seriesAsin: string) => Promise<RequestCatalogue | null>;
 };
 
@@ -29,7 +30,8 @@ type CatalogueSources = {
  * What the catalogue says of something asked for: TMDB of a film or a series, by its TMDB id,
  * MusicBrainz of an artist or an album, by its MusicBrainz id, and of a song by its recording and
  * album or by its name, Open Library of a book, by its Open
- * Library id, and Audible of a book series, by its Audible id. Anime's cours are worked out the way
+ * Library id — or Audible, of one asked for by its Audible id — and Audible of a book series, by its
+ * Audible id. Anime's cours are worked out the way
  * the request asks, and a series is taken for anime where it is filed among the anime.
  *
  * @param sources - How each catalogue is asked.
@@ -44,6 +46,7 @@ const catalogueForRequest = (
     tmdbId?: number | null | undefined;
     musicBrainzId?: string | null | undefined;
     openLibraryId?: number | null | undefined;
+    asin?: string | null | undefined;
     seriesAsin?: string | null | undefined;
     albumMusicBrainzId?: string | null | undefined;
     named?: SongAsked['named'];
@@ -61,9 +64,15 @@ const catalogueForRequest = (
   }
 
   if (isBookRequest(asked.kind)) {
-    return asked.openLibraryId === undefined || asked.openLibraryId === null
+    if (asked.openLibraryId !== undefined && asked.openLibraryId !== null) {
+      return sources.describeBookForRequest(asked.openLibraryId);
+    }
+
+    return asked.asin === undefined ||
+      asked.asin === null ||
+      sources.describeAudiobookForRequest === undefined
       ? Promise.resolve(null)
-      : sources.describeBookForRequest(asked.openLibraryId);
+      : sources.describeAudiobookForRequest(asked.asin);
   }
 
   if (asked.kind === 'song') {

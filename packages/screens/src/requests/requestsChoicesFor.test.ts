@@ -8,7 +8,7 @@ describe('requestsChoicesFor', () => {
   it('offers every view, Discover first and your own requests last', () => {
     expect(
       requestsChoicesFor(null, vi.fn(), EVERY_KIND).options.map((option) => option.label),
-    ).toEqual(['Discover', 'Movies', 'Shows', 'Books', 'Requests']);
+    ).toEqual(['Explore', 'Movies', 'Shows', 'Books', 'Requests']);
   });
 
   it('marks the view the address is showing', () => {
@@ -30,7 +30,7 @@ describe('requestsChoicesFor', () => {
       requestsChoicesFor(null, vi.fn(), new Set(['film'] as const)).options.map(
         (option) => option.label,
       ),
-    ).toEqual(['Discover', 'Movies', 'Requests']);
+    ).toEqual(['Explore', 'Movies', 'Requests']);
   });
 
   it('passes any other view on as it is', () => {

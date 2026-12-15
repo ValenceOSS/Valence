@@ -85,6 +85,25 @@ describe('BookGrid', () => {
     expect(container.querySelector('img.object-cover')).not.toBeNull();
   });
 
+  it('puts a book’s place in its series on its cover, naming the series in full', () => {
+    renderInAnAddress(
+      <BookGrid
+        books={[{ ...BOOK, series: { name: 'Homeward', position: 2 } }]}
+        label="Books"
+        onOpen={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText('#2')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Homeward, book 2' })).toBeInTheDocument();
+  });
+
+  it('puts no place on a book in no series', () => {
+    renderInAnAddress(<BookGrid books={[BOOK]} label="Books" onOpen={vi.fn()} />);
+
+    expect(screen.queryByText(/^#/)).not.toBeInTheDocument();
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(BookGrid.displayName).toBe('BookGrid');
   });

@@ -95,6 +95,34 @@ describe('PluginSurface', () => {
     );
   });
 
+  it('sends a switch that acts as it flips at once, with its new value', async () => {
+    const onAct = vi.fn(() => Promise.resolve(true));
+
+    renderInAnAddress(
+      <PluginSurface
+        pluginId="trakt"
+        surface={{
+          blocks: [
+            { type: 'textField', field: 'note', label: 'Note' },
+            {
+              type: 'toggle',
+              field: 'twoWay',
+              label: 'Send what I finish',
+              value: false,
+              action: { id: 'save' },
+            },
+          ],
+        }}
+        onAct={onAct}
+      />,
+    );
+
+    await userEvent.click(screen.getByRole('switch', { name: 'Send what I finish' }));
+
+    expect(onAct).toHaveBeenCalledWith({ id: 'save' }, { note: '', twoWay: true });
+    expect(screen.getByRole('switch', { name: 'Send what I finish' })).toBeChecked();
+  });
+
   it('sends a row’s own action when it is pressed', async () => {
     const onAct = vi.fn();
 
@@ -111,5 +139,36 @@ describe('PluginSurface', () => {
     );
 
     expect(screen.getByRole('button', { name: /Import now/u })).toBeDisabled();
+  });
+
+  it('on a page of its own, leaves the plugin’s title to the page and makes each section a card', () => {
+    renderInAnAddress(
+      <PluginSurface
+        pluginId="anilist"
+        surface={{
+          title: 'Anime tracking',
+          blocks: [
+            { type: 'text', text: 'Connect your lists.' },
+            {
+              type: 'section',
+              title: 'Your lists',
+              children: [{ type: 'row', label: 'AniList', detail: 'Connected' }],
+            },
+          ],
+        }}
+        onAct={vi.fn()}
+        isPage
+      />,
+    );
+
+    expect(screen.queryByRole('heading', { name: 'Anime tracking' })).not.toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Your lists' })).toHaveTextContent('AniList');
+    expect(screen.getByText('Connect your lists.').closest('section')).toBeNull();
+  });
+
+  it('shows what a progress bar is counting, not only how far it is', () => {
+    renderInAnAddress(<PluginSurface pluginId="anilist" surface={EVERY_BLOCK} onAct={vi.fn()} />);
+
+    expect(screen.getByText('Imported')).toBeInTheDocument();
   });
 });

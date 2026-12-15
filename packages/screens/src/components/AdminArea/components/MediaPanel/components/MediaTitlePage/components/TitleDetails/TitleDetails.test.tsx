@@ -60,9 +60,8 @@ describe('TitleDetails', () => {
       </QueryClientProvider>,
     );
 
-    expect(
-      await screen.findByText(/Couldn’t read this title’s details\. down/u),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('Couldn’t read this title’s details.')).toBeInTheDocument();
+    expect(screen.getByText('down')).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

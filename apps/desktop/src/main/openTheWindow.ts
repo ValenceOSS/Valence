@@ -4,6 +4,7 @@ import { aServerPageFor } from '@ValenceDesktop/main/aServerPageFor';
 import { opensOutside } from '@ValenceDesktop/main/opensOutside';
 import { staysInTheApplication } from '@ValenceDesktop/main/staysInTheApplication';
 import { theServerAddress } from '@ValenceDesktop/main/theServerAddress';
+import { theNativeModule } from '@ValenceDesktop/main/theNativeModule';
 
 const WIDTH = 1280;
 
@@ -27,7 +28,10 @@ const IS_MAC = process.platform === 'darwin';
  * The frame is hidden so the window reads as an application rather than as a browser. On macOS the
  * traffic lights are inset to clear the bar the application draws along its top. Elsewhere there is
  * no menu bar, and minimise, maximise and close are drawn by the page in that bar rather than laid
- * over it by the system, so they look like the rest of it and keep their place at any size.
+ * over it by the system, so they look like the rest of it and keep their place at any size. On a Mac
+ * the window is frosted glass, turning solid while it is in the background as the system's own
+ * windows do, showing through the bar and the border the page leaves round itself, with the line macOS draws under a title bar taken
+ * away.
  *
  * The developer tools are shut in an installed build, shortcut and menu alike. Leaving only the menu
  * item out would leave `F12` and `Ctrl+Shift+I` opening them, so the window refuses them itself.
@@ -65,6 +69,7 @@ const openTheWindow = (showAfter: Promise<void> = Promise.resolve()): BrowserWin
     minHeight: MINIMUM_HEIGHT,
     show: false,
     titleBarStyle: IS_MAC ? 'hiddenInset' : 'hidden',
+    ...(IS_MAC ? { vibrancy: 'hud' as const } : {}),
     backgroundColor: '#000000',
     webPreferences: {
       nodeIntegration: false,
@@ -74,6 +79,11 @@ const openTheWindow = (showAfter: Promise<void> = Promise.resolve()): BrowserWin
       preload: join(app.getAppPath(), 'dist-preload/Preload.cjs'),
     },
   });
+
+  if (IS_MAC) {
+    window.setBackgroundColor('#00000000');
+    theNativeModule().hideTheTitleBarLine?.(window.getNativeWindowHandle());
+  }
 
   window.webContents.setWindowOpenHandler(({ url }) => {
     if (opensOutside(url)) {

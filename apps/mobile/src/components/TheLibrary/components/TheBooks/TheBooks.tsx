@@ -1,4 +1,5 @@
 import { BookOpen } from '@keyline-icons/react-native';
+import { seriesAuthors } from '@ValenceClient/books/seriesAuthors';
 import { useState } from 'react';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { StyleSheet, View } from 'react-native';
@@ -8,6 +9,8 @@ import { readingFractionOf } from '@ValenceClient/books/readingFractionOf';
 import { stillListening } from '@ValenceClient/books/stillListening';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { gatherSeries } from '@ValenceClient/books/gatherSeries';
+import { placeInSeries } from '@ValenceClient/books/placeInSeries';
+import { spokenWithPlace } from '@ValenceClient/books/spokenWithPlace';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
 import { APoster } from '@ValenceMobile/components/APoster/APoster';
@@ -89,9 +92,12 @@ const TheBooks = ({
                   <Button
                     key={one.book.id}
                     tone="bare"
-                    label={say('phone.theLibrary.theBooks.carryOnReadingTitle', {
-                      title: one.book.title,
-                    })}
+                    label={spokenWithPlace(
+                      say('phone.theLibrary.theBooks.carryOnReadingTitle', {
+                        title: one.book.title,
+                      }),
+                      one.book,
+                    )}
                     onPress={() => {
                       onRead(one.book.id);
                     }}
@@ -99,6 +105,7 @@ const TheBooks = ({
                     <APoster
                       title={one.book.title}
                       artwork={coverOf(one.book)}
+                      corner={placeInSeries(one.book)}
                       watched={readingFractionOf(one)}
                       note={describeReadingPlace(one)}
                     />
@@ -113,9 +120,12 @@ const TheBooks = ({
                   <Button
                     key={one.book.id}
                     tone="bare"
-                    label={say('phone.theLibrary.theBooks.carryOnListeningToTitle', {
-                      title: one.book.title,
-                    })}
+                    label={spokenWithPlace(
+                      say('phone.theLibrary.theBooks.carryOnListeningToTitle', {
+                        title: one.book.title,
+                      }),
+                      one.book,
+                    )}
                     onPress={() => {
                       onListen(one.book.id);
                     }}
@@ -123,6 +133,7 @@ const TheBooks = ({
                     <APoster
                       title={one.book.title}
                       artwork={coverOf(one.book)}
+                      corner={placeInSeries(one.book)}
                       watched={one.fraction}
                       note={one.detail}
                     />
@@ -152,7 +163,7 @@ const TheBooks = ({
           one.kind === 'book' ? (
             <Button
               tone="bare"
-              label={one.book.title}
+              label={spokenWithPlace(one.book.title, one.book)}
               onPress={() => {
                 onBook(one.book.id);
               }}
@@ -161,6 +172,7 @@ const TheBooks = ({
                 title={one.book.title}
                 year={one.book.year}
                 artwork={coverOf(one.book)}
+                corner={placeInSeries(one.book)}
                 note={one.book.authors?.[0] ?? null}
                 wide={width}
               />
@@ -168,7 +180,10 @@ const TheBooks = ({
           ) : (
             <Button
               tone="bare"
-              label={one.series.name}
+              label={[
+                one.series.name,
+                sayCount('common.count.books', one.series.books.length),
+              ].join(', ')}
               onPress={() => {
                 setOpenSeries(one.series);
               }}
@@ -176,7 +191,9 @@ const TheBooks = ({
               <APoster
                 title={one.series.name}
                 artwork={one.series.books[0] === undefined ? null : coverOf(one.series.books[0])}
-                note={sayCount('common.count.books', one.series.books.length)}
+                count={one.series.books.length}
+                countLabel={sayCount('common.count.books', one.series.books.length)}
+                note={seriesAuthors(one.series)[0] ?? null}
                 wide={width}
               />
             </Button>
@@ -201,7 +218,7 @@ const TheBooks = ({
             <Button
               key={book.id}
               tone="bare"
-              label={book.title}
+              label={spokenWithPlace(book.title, book)}
               onPress={() => {
                 setOpenSeries(null);
                 onBook(book.id);

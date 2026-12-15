@@ -19,6 +19,7 @@ const share = (overrides: Partial<Share> = {}): Share => ({
   mediaId: 'media-1',
   seriesId: null,
   bookId: null,
+  artworkMediaId: null,
   title: 'The Thing',
   createdAt: '2026-08-10T09:00:00.000Z',
   expiresAt: null,
@@ -46,10 +47,42 @@ const withdraw = async (user: ReturnType<typeof userEvent.setup>, title: string)
 };
 
 describe('SharePanel', () => {
-  it('holds the links in a card that says whose they are', async () => {
+  it('holds live links and ended ones in cards of their own', async () => {
+    fetchShares.mockResolvedValue([
+      share(),
+      share({ id: 'share-2', title: 'Old Thing', isRevoked: true, isSpent: true }),
+    ]);
+
     renderInAnAddress(<SharePanel />);
 
-    expect(await screen.findByRole('heading', { name: 'Your share links' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Ended' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Live' })).toBeInTheDocument();
+  });
+
+  it('says none are live where every link has ended', async () => {
+    fetchShares.mockResolvedValue([share({ isRevoked: true, isSpent: true })]);
+
+    renderInAnAddress(<SharePanel />);
+
+    expect(await screen.findByText('None of your share links are live.')).toBeInTheDocument();
+  });
+
+  it('draws the poster of what a link opens', async () => {
+    fetchShares.mockResolvedValue([share({ artworkMediaId: 'media-1' })]);
+
+    const { container } = renderInAnAddress(<SharePanel />);
+
+    await screen.findByText('The Thing');
+
+    expect(container.querySelector('img')?.getAttribute('src')).toContain('media-1');
+  });
+
+  it('says so where a link has not been opened yet', async () => {
+    fetchShares.mockResolvedValue([share()]);
+
+    renderInAnAddress(<SharePanel />);
+
+    expect(await screen.findByText(/Not opened yet/)).toBeInTheDocument();
   });
 
   it('lists the links this account has handed out', async () => {
@@ -74,8 +107,8 @@ describe('SharePanel', () => {
 
     renderInAnAddress(<SharePanel />);
 
-    expect(await screen.findByText('Live')).toBeInTheDocument();
-    expect(screen.getByText('Until revoked')).toBeInTheDocument();
+    expect(await screen.findByText('Until revoked')).toBeInTheDocument();
+    expect(screen.getAllByText('Live')).toHaveLength(2);
   });
 
   it('says what will end a link, whether that is a date or an allowance', async () => {
@@ -88,23 +121,6 @@ describe('SharePanel', () => {
 
     expect(await screen.findByText(/Expires/)).toBeInTheDocument();
     expect(screen.getByText('Until the open limit is reached')).toBeInTheDocument();
-  });
-
-  it('can be sorted by what a link points at', async () => {
-    fetchShares.mockResolvedValue([
-      share({ title: 'Zodiac' }),
-      share({ id: 'share-2', title: 'Alien' }),
-    ]);
-
-    const user = userEvent.setup();
-
-    renderInAnAddress(<SharePanel />);
-
-    await user.click(await screen.findByRole('button', { name: /Title/ }));
-
-    const [, first] = screen.getAllByRole('row');
-
-    expect(first?.textContent).toContain('Alien');
   });
 
   it('tells a withdrawn link apart from one that ran out and one that was used up', async () => {
@@ -131,7 +147,7 @@ describe('SharePanel', () => {
 
     renderInAnAddress(<SharePanel />);
 
-    expect(await screen.findByText('2 of 5 times')).toBeInTheDocument();
+    expect(await screen.findByText(/Opened 2 of 5 times/)).toBeInTheDocument();
   });
 
   it('counts the openings of a link with no limit without inventing one', async () => {
@@ -139,7 +155,7 @@ describe('SharePanel', () => {
 
     renderInAnAddress(<SharePanel />);
 
-    expect(await screen.findByText('3 times')).toBeInTheDocument();
+    expect(await screen.findByText(/Opened 3 times/)).toBeInTheDocument();
   });
 
   it('says a link opened once was opened one time rather than one times', async () => {
@@ -147,7 +163,7 @@ describe('SharePanel', () => {
 
     renderInAnAddress(<SharePanel />);
 
-    expect(await screen.findByText('1 time')).toBeInTheDocument();
+    expect(await screen.findByText(/Opened 1 time/)).toBeInTheDocument();
   });
 
   it('says first that withdrawing takes anybody watching with it, then withdraws', async () => {
@@ -219,40 +235,6 @@ describe('SharePanel', () => {
     });
 
     expect(revokeShare).not.toHaveBeenCalled();
-  });
-
-  it('can be sorted by standing, so the ones still working can be read together', async () => {
-    fetchShares.mockResolvedValue([
-      share({ isRevoked: true, isSpent: true }),
-      share({ id: 'share-2', title: 'Working Thing' }),
-    ]);
-
-    const user = userEvent.setup();
-
-    renderInAnAddress(<SharePanel />);
-
-    await user.click(await screen.findByRole('button', { name: /Status/ }));
-
-    const [, first] = screen.getAllByRole('row');
-
-    expect(first?.textContent).toContain('Working Thing');
-  });
-
-  it('can be sorted by how often a link has been opened, the busiest first', async () => {
-    fetchShares.mockResolvedValue([
-      share({ title: 'Quiet Thing', views: 1 }),
-      share({ id: 'share-2', title: 'Busy Thing', views: 9 }),
-    ]);
-
-    const user = userEvent.setup();
-
-    renderInAnAddress(<SharePanel />);
-
-    await user.click(await screen.findByRole('button', { name: /Opened/ }));
-
-    const [, first] = screen.getAllByRole('row');
-
-    expect(first?.textContent).toContain('Busy Thing');
   });
 
   it('offers no way to withdraw a link that has already ended', async () => {

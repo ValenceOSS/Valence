@@ -17,7 +17,7 @@ import type { SettingRowProps } from './SettingRow.types';
  * @param title - What the setting is.
  * @param info - A way to read more about it, set beside the title.
  * @param description - What changing it does, in one line, which may carry a link or a warning.
- * @param icon - Something to draw before the title.
+ * @param icon - Something to draw before the title, centred on the title and its description.
  * @param children - The control that answers it.
  * @param isMarked - Whether this is the row being pointed at, which outlines it.
  * @param className - Extra classes for the caller's own layout.
@@ -44,21 +44,9 @@ const SettingRow = ({
       className,
     )}
   >
-    <div
-      className={cn(
-        'flex min-w-0 flex-[1_1_13rem] gap-3',
-        description === undefined ? 'items-center' : 'items-start',
-      )}
-    >
+    <div className="flex min-w-0 flex-[1_1_13rem] items-center gap-3">
       {icon === undefined ? null : (
-        <span
-          className={cn(
-            'flex shrink-0 items-center text-text-muted',
-            description === undefined ? '' : 'pt-0.5',
-          )}
-        >
-          {icon}
-        </span>
+        <span className="flex shrink-0 items-center text-text-muted">{icon}</span>
       )}
 
       <div className="flex min-w-0 flex-col gap-1">

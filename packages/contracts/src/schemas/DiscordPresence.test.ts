@@ -6,6 +6,7 @@ describe('DiscordPresenceSchema', () => {
     expect(DEFAULT_DISCORD_PRESENCE).toEqual({
       statusShows: 'valence',
       logo: 'light',
+      showsDevLogo: true,
       showsArtwork: true,
       showsWhilePaused: true,
       showsBrowsing: true,
@@ -14,6 +15,7 @@ describe('DiscordPresenceSchema', () => {
       showsPartySize: true,
       sharesFilms: true,
       sharesShows: true,
+      sharesAnime: null,
       sharesMusic: true,
       hiddenLibraryIds: [],
     });

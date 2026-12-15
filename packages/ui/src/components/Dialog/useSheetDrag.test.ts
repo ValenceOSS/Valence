@@ -1,0 +1,75 @@
+import { renderHook } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { useSheetDrag } from './useSheetDrag';
+
+const pointer = (clientY: number, timeStamp: number) => ({
+  clientY,
+  timeStamp,
+  pointerId: 1,
+  currentTarget: { setPointerCapture: vi.fn() },
+});
+
+const settles = vi.fn();
+
+const sheet = () => {
+  const panel = document.createElement('div');
+
+  panel.animate = settles;
+
+  return { current: panel };
+};
+
+beforeEach(() => {
+  settles.mockClear();
+});
+
+describe('useSheetDrag', () => {
+  it('lowers the sheet on a press that never moved', () => {
+    const onLower = vi.fn();
+    const { result } = renderHook(() => useSheetDrag(sheet(), onLower, false));
+
+    result.current.onPointerDown(pointer(10, 0));
+    result.current.onPointerUp(pointer(10, 50));
+
+    expect(onLower).toHaveBeenCalledOnce();
+  });
+
+  it('follows the pointer down and lowers the sheet once pulled far enough', () => {
+    const panel = sheet();
+    const onLower = vi.fn();
+    const { result } = renderHook(() => useSheetDrag(panel, onLower, false));
+
+    result.current.onPointerDown(pointer(0, 0));
+    result.current.onPointerMove(pointer(200, 400));
+
+    expect(panel.current.style.translate).toBe('0 200px');
+
+    result.current.onPointerUp(pointer(200, 400));
+
+    expect(onLower).toHaveBeenCalledOnce();
+  });
+
+  it('settles the sheet back when let go after a short, slow pull', () => {
+    const panel = sheet();
+    const onLower = vi.fn();
+    const { result } = renderHook(() => useSheetDrag(panel, onLower, false));
+
+    result.current.onPointerDown(pointer(0, 0));
+    result.current.onPointerMove(pointer(60, 1000));
+    result.current.onPointerUp(pointer(60, 1000));
+
+    expect(onLower).not.toHaveBeenCalled();
+    expect(panel.current.style.translate).toBe('');
+    expect(settles).toHaveBeenCalledOnce();
+  });
+
+  it('never pulls the sheet upward', () => {
+    const panel = sheet();
+    const { result } = renderHook(() => useSheetDrag(panel, vi.fn(), false));
+
+    result.current.onPointerDown(pointer(100, 0));
+    result.current.onPointerMove(pointer(20, 100));
+
+    expect(panel.current.style.translate).toBe('');
+  });
+});

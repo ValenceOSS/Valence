@@ -340,6 +340,8 @@ const EMPTY_HEALTH: PlaybackHealth = {
  *   asks whether anybody is still watching in place of playing it. Its own shortcuts are off while
  *   it asks, so a key can only answer the question.
  * @param watchedFractionFor - How to ask how far through a given episode the viewer already is.
+ * @param shuffle - Whether the episodes that follow are picked at random, and who to tell when the
+ *   shuffle button is pressed, where the viewer may choose.
  * @param party - The watch party this viewing is part of, where it is part of one.
  * @param partyNotice - Something the party has to say, which may outlive the party itself.
  * @param renderPartyMenu - How to draw the watch party control in the bar, told when the bar has gone
@@ -360,6 +362,7 @@ const VideoPlayer = ({
   willCarryOn = false,
   stillWatching,
   watchedFractionFor,
+  shuffle,
   party,
   partyNotice = null,
   renderPartyMenu,
@@ -416,6 +419,7 @@ const VideoPlayer = ({
   });
   const [isPlaying, setIsPlaying] = useState(false);
   const whoIsWatching = useQuery(profileQueries.watching());
+  const libraries = useQuery(libraryQueries.all());
   const [position, setPosition] = useState(0);
   const [isArriving, setIsArriving] = useState(false);
   const [arrivedAt, setArrivedAt] = useState<number | null>(null);
@@ -1166,7 +1170,7 @@ const VideoPlayer = ({
         keptSource === undefined &&
         request.isCast !== true &&
         !engineRefusedRef.current &&
-        readPlaybackPreferences().playsInTheBrowser
+        readPlaybackPreferences().directPlaysMore
           ? await cache.ensureQueryData(libraryQueries.detail(request.mediaId)).catch(() => null)
           : null;
       const engine = film === null ? null : await readEngineSupport();
@@ -2395,6 +2399,7 @@ const VideoPlayer = ({
 
   useDiscordPresence({
     media: { ...media, durationSeconds: duration },
+    libraryKind: libraries.data?.find((library) => library.id === media.libraryId)?.kind ?? null,
     isPlaying,
     positionSeconds: position,
     isAllowed: whoIsWatching.data?.showsWhatIamWatching ?? false,
@@ -3178,7 +3183,7 @@ const VideoPlayer = ({
    * @param seconds - Where this episode is.
    */
   const readyTheNext = (seconds: number) => {
-    if (!followsGapless || readPlaybackPreferences().playsInTheBrowser) {
+    if (!followsGapless || readPlaybackPreferences().directPlaysMore) {
       return;
     }
 
@@ -3671,6 +3676,7 @@ const VideoPlayer = ({
             following={following}
             {...(onSelectEpisode === undefined ? {} : { onSelectEpisode })}
             {...(watchedFractionFor === undefined ? {} : { watchedFractionFor })}
+            {...(shuffle === undefined ? {} : { shuffle })}
             isPlaying={isPlaying}
             position={position}
             duration={duration}

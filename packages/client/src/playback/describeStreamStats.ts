@@ -169,7 +169,7 @@ const describeStreamStats = ({
       ],
     },
     {
-      name: say('tv.player.streamStats.playback'),
+      name: say('common.playback'),
       rows: [
         [say('common.position'), formatDuration(reading.positionSeconds)],
         [

@@ -1,21 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { gatherSeries, inSeriesOrder } from '@ValenceClient/books/gatherSeries';
-import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
-import type { Book } from '@ValenceContracts/schemas/Book';
-
-/**
- * A book on the shelf, in a series where it says so.
- *
- * @param title - What it is called.
- * @param series - The series it is in, and its place.
- * @param year - When it came out.
- * @returns The book.
- */
-const aBook = (
-  title: string,
-  series: { name: string; position: number | null } | null = null,
-  year: number | null = null,
-): Book => ({ ...anAudiobook().book, id: title, title, series, year });
+import { gatherSeries } from '@ValenceClient/books/gatherSeries';
+import { aBookInSeries as aBook } from '@ValenceClient/testing/aBookInSeries';
 
 describe('gatherSeries', () => {
   it('gathers a series into one place on the shelf, where its first book was', () => {
@@ -38,19 +23,5 @@ describe('gatherSeries', () => {
 
   it('leaves a series of one as the book', () => {
     expect(gatherSeries([aBook('Dune', { name: 'Dune', position: 1 })])[0]?.kind).toBe('book');
-  });
-});
-
-describe('inSeriesOrder', () => {
-  it('orders by place, then year, then title, with no place last', () => {
-    expect(
-      inSeriesOrder([
-        aBook('Loose', { name: 'S', position: null }),
-        aBook('Third', { name: 'S', position: 3 }),
-        aBook('Later', { name: 'S', position: null }, 2020),
-        aBook('First', { name: 'S', position: 1 }),
-        aBook('Earlier', { name: 'S', position: null }, 2010),
-      ]).map((book) => book.title),
-    ).toEqual(['First', 'Third', 'Loose', 'Earlier', 'Later']);
   });
 });

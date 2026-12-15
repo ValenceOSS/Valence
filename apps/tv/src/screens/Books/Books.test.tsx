@@ -16,6 +16,10 @@ const GOLDEN_SON: Book = {
 
 const LIBRARY = 'books';
 
+const SAGA_FIRST: Book = { ...book, series: { name: 'Red Rising Saga', position: 1 } };
+
+const SAGA_SECOND: Book = { ...GOLDEN_SON, series: { name: 'Red Rising Saga', position: 2 } };
+
 type Seed = { books?: Book[] | null; listening?: BookListening[] };
 
 const draw = async (seed: Seed = {}) => {
@@ -23,6 +27,7 @@ const draw = async (seed: Seed = {}) => {
     defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } },
   });
   const onOpen = jest.fn();
+  const onOpenSeries = jest.fn();
   const onFeature = jest.fn();
 
   if (seed.books !== null) {
@@ -33,7 +38,13 @@ const draw = async (seed: Seed = {}) => {
 
   const drawn = await render(
     <QueryClientProvider client={cache}>
-      <Books libraryIds={[LIBRARY]} onOpen={onOpen} onFeature={onFeature} upTo={null} />
+      <Books
+        libraryIds={[LIBRARY]}
+        onOpen={onOpen}
+        onOpenSeries={onOpenSeries}
+        onFeature={onFeature}
+        upTo={null}
+      />
     </QueryClientProvider>,
   );
 
@@ -47,7 +58,7 @@ const draw = async (seed: Seed = {}) => {
     });
   }
 
-  return { drawn, onOpen, onFeature };
+  return { drawn, onOpen, onOpenSeries, onFeature };
 };
 
 describe('Books', () => {
@@ -79,6 +90,7 @@ describe('Books', () => {
     expect(drawn.getAllByText('Golden Son')).toHaveLength(2);
     expect(onFeature).toHaveBeenLastCalledWith(`/api/books/${GOLDEN_SON.id}/cover`);
     expect(drawn.queryByText('Continue listening')).toBeNull();
+    expect(drawn.queryByText('Book series')).toBeNull();
   });
 
   it('puts the books somebody is partway through first, saying where they are', async () => {
@@ -87,6 +99,28 @@ describe('Books', () => {
     expect(drawn.getByText('Continue listening')).toBeTruthy();
     expect(drawn.getByText('Part 2 · 9 min left')).toBeTruthy();
     expect(drawn.getAllByText('Red Rising')).toHaveLength(3);
+  });
+
+  it('shelves every series after what is partway through, and opens the one chosen', async () => {
+    jest.useRealTimers();
+
+    const { drawn, onOpenSeries } = await draw({
+      books: [SAGA_FIRST, SAGA_SECOND],
+      listening: [aListening()],
+    });
+
+    expect(drawn.getAllByText(/^(Continue listening|Book series|All audiobooks)$/u)).toEqual([
+      drawn.getByText('Continue listening'),
+      drawn.getByText('Book series'),
+      drawn.getByText('All audiobooks'),
+    ]);
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Red Rising Saga, 2 books' }));
+
+    expect(onOpenSeries).toHaveBeenCalledWith({
+      name: 'Red Rising Saga',
+      books: [SAGA_FIRST, SAGA_SECOND],
+    });
   });
 
   it('lights the page with the book the remote rests on', async () => {

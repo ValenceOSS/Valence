@@ -1,6 +1,5 @@
-import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { startingFields } from '@ValenceClient/plugins/startingFields';
+import { usePluginFields } from '@ValenceClient/plugins/usePluginFields';
 import { PluginBlock } from '@ValenceTv/components/PluginSurface/components/PluginBlock/PluginBlock';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PluginSurfaceProps } from './PluginSurface.types';
@@ -19,7 +18,8 @@ const styles = StyleSheet.create({
 /**
  * A page or panel a plugin drew, laid out on the television from its building blocks. The page's
  * fields are held here, starting from what the plugin sent and starting again whenever it sends a
- * new page, and every press sends all of them back with it.
+ * new page, and every press, or flip of a switch that acts as it flips, sends all of them back with
+ * it.
  *
  * @param pluginId - The plugin that drew it.
  * @param surface - What it drew.
@@ -27,13 +27,7 @@ const styles = StyleSheet.create({
  * @param isActing - Whether a press is still being carried out.
  */
 const PluginSurface = ({ pluginId, surface, onAct, isActing = false }: PluginSurfaceProps) => {
-  const [drawn, setDrawn] = useState(surface);
-  const [fields, setFields] = useState(() => startingFields(surface.blocks));
-
-  if (drawn !== surface) {
-    setDrawn(surface);
-    setFields(startingFields(surface.blocks));
-  }
+  const held = usePluginFields(surface, onAct);
 
   return (
     <View style={styles.surface}>
@@ -44,13 +38,10 @@ const PluginSurface = ({ pluginId, surface, onAct, isActing = false }: PluginSur
           key={index}
           block={block}
           pluginId={pluginId}
-          fields={fields}
-          onField={(field, value) => {
-            setFields((held) => ({ ...held, [field]: value }));
-          }}
-          onAct={(action) => {
-            onAct(action, fields);
-          }}
+          fields={held.fields}
+          onField={held.change}
+          onAct={held.act}
+          onFlip={held.flip}
           isActing={isActing}
         />
       ))}

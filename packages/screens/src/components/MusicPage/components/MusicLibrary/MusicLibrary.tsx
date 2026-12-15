@@ -533,7 +533,7 @@ const MusicLibrary = () => {
     <nav aria-label={say('common.yourLibrary')} className="flex h-full min-h-0 flex-col">
       <div
         ref={containerRef}
-        className="valence-rail relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-2 pb-6"
+        className="valence-scrollbar relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-2 pb-6"
         onPointerMove={follow}
         onPointerLeave={clear}
       >

@@ -2,6 +2,7 @@ import type { Said } from '@ValenceI18n/SaidSchema';
 import type {
   Notification,
   NotificationEvent,
+  NotificationPicture,
   NotificationPreference,
   PhonePush,
 } from '@ValenceContracts/schemas/Notification';
@@ -11,6 +12,7 @@ type NewNotification = {
   title: Said;
   body: Said;
   link: string | null;
+  picture?: NotificationPicture | null;
 };
 
 type NotificationRecipient = { userId: string; profileId: string | null };

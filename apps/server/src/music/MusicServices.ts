@@ -19,6 +19,7 @@ import type { ArtistMerges } from './createArtistMerges';
 import type { EditorsShelves } from '@ValenceServer/music/editors/createEditorsShelves';
 import type { FlagCovers } from '@ValenceServer/music/editors/createFlagCovers';
 import type { CityPictures } from '@ValenceServer/music/editors/createCityPictures';
+import type { MusicPlays } from '@ValenceServer/music/mixes/MusicPlays';
 
 type MusicServices = {
   library: MusicService;
@@ -45,6 +46,7 @@ type MusicServices = {
   preferences?: MusicPreferenceStore;
   playedFrom?: MusicPlayedFromStore;
   folders?: PlaylistFolderStore;
+  plays?: MusicPlays;
 };
 
 export type { MusicServices };

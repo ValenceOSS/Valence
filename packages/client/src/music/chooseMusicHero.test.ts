@@ -8,7 +8,7 @@ const anAlbum = (id: string): MusicAlbum => ({
   id,
   libraryId: 'library',
   title: `Album ${id}`,
-  artist: { id: 'artist', name: 'Artist' },
+  artist: { id: 'artist', name: 'Artist', pictureUrl: null },
   year: 2026,
   genres: [],
   hasArtwork: false,

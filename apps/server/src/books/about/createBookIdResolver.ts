@@ -1,5 +1,6 @@
 import { titleWordsOf } from '@ValenceServer/books/matching/titleWordsOf';
 import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
+import { AUDIBLE_BOOK_ID_PREFIX } from '@ValenceContracts/constants/AUDIBLE_BOOK_ID_PREFIX';
 
 type NamedBook = { title: string; author: string | null };
 
@@ -8,8 +9,6 @@ type BookIdSources = {
   nameOnHardcover: (id: number) => Promise<NamedBook | null>;
   searchOpenLibrary: (query: string) => Promise<OpenLibraryBook[]>;
 };
-
-const AUDIBLE = 'asin:';
 
 const HARDCOVER = 'hardcover:';
 
@@ -31,8 +30,8 @@ const createBookIdResolver =
     }
 
     const hardcoverId = id.startsWith(HARDCOVER) ? Number(id.slice(HARDCOVER.length)) : Number.NaN;
-    const named = id.startsWith(AUDIBLE)
-      ? await sources.nameOnAudible(id.slice(AUDIBLE.length))
+    const named = id.startsWith(AUDIBLE_BOOK_ID_PREFIX)
+      ? await sources.nameOnAudible(id.slice(AUDIBLE_BOOK_ID_PREFIX.length))
       : Number.isInteger(hardcoverId) && hardcoverId > 0
         ? await sources.nameOnHardcover(hardcoverId)
         : null;

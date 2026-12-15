@@ -3,114 +3,146 @@ import { motion } from 'motion/react';
 import { ApiKeyPanel } from '@ValenceScreens/components/ApiKeyPanel/ApiKeyPanel';
 import { AppPasswordsPanel } from '@ValenceScreens/components/AppPasswordsPanel/AppPasswordsPanel';
 import { HistoryPanel } from '@ValenceScreens/components/HistoryPanel/HistoryPanel';
-import { useTravelDirection } from '@ValenceUI/useTravelDirection';
-import { ACCOUNT_PANELS } from '@ValenceScreens/components/AccountArea/accountPanels';
 import { SettingList } from '@ValenceUI/SettingList';
-import { TabPanel } from '@ValenceUI/TabPanel';
+import { PanelCard } from '@ValenceUI/PanelCard';
 import { HouseholdProfiles } from '@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles';
 import { HiddenPanel } from '@ValenceScreens/components/AccountArea/components/HiddenPanel/HiddenPanel';
-import { HomePanel } from '@ValenceScreens/components/AccountArea/components/HomePanel/HomePanel';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { staggerVariants } from '@ValenceUI/animations/reveal';
-import { ProfileSettings } from '@ValenceScreens/components/ProfileSettings/ProfileSettings';
+import { HomeSettings } from '@ValenceScreens/components/AccountArea/components/HomeSettings/HomeSettings';
+import { WhileWatchingRows } from '@ValenceScreens/components/AccountArea/components/WhileWatchingRows/WhileWatchingRows';
+import { DevicePlaybackRows } from '@ValenceScreens/components/AccountArea/components/DevicePlaybackRows/DevicePlaybackRows';
+import { DownloadsPanel } from '@ValenceScreens/components/AccountArea/components/DownloadsPanel/DownloadsPanel';
+import { DesktopNotificationsPanel } from '@ValenceScreens/components/AccountArea/components/DesktopNotificationsPanel/DesktopNotificationsPanel';
+import { RequestsPanel } from '@ValenceScreens/components/AccountArea/components/RequestsPanel/RequestsPanel';
+import { InboxPanel } from '@ValenceScreens/components/AccountArea/components/InboxPanel/InboxPanel';
+import { IdentityRows } from '@ValenceScreens/components/IdentityRows/IdentityRows';
+import { ProfileNumbers } from '@ValenceScreens/components/AccountArea/components/ProfileNumbers/ProfileNumbers';
+import { ProfileLockRow } from '@ValenceScreens/components/AccountArea/components/ProfileLockRow/ProfileLockRow';
+import { SignInRows } from '@ValenceScreens/components/AccountArea/components/SignInRows/SignInRows';
+import { LanguageRow } from '@ValenceScreens/components/LanguageRow/LanguageRow';
+import { DeviceLookRows } from '@ValenceScreens/components/DeviceLookRows/DeviceLookRows';
 import { DiscordSettings } from '@ValenceScreens/components/DiscordSettings/DiscordSettings';
-import { canShowOnDiscord } from '@ValenceClient/discord/canShowOnDiscord';
 import { TwoFactorSetup } from '@ValenceScreens/components/TwoFactorSetup/TwoFactorSetup';
 import { PasskeySetup } from '@ValenceScreens/components/PasskeySetup/PasskeySetup';
 import { FirstPassword } from '@ValenceScreens/components/FirstPassword/FirstPassword';
-import { DeviceList } from '@ValenceScreens/components/AccountArea/components/DeviceList/DeviceList';
+import { DeviceList } from '@ValenceScreens/components/DeviceList/DeviceList';
 import { SharePanel } from '@ValenceScreens/components/AccountArea/components/SharePanel/SharePanel';
 import { PluginSurfaceView } from '@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView';
 import type { AccountAreaProps, PluginAccountPage } from './AccountArea.types';
+import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { say } from '@ValenceI18n/say';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { PluginHomeRowsPanel } from '@ValenceScreens/components/AccountArea/components/PluginHomeRowsPanel/PluginHomeRowsPanel';
-
-const PANEL_ORDER: readonly string[] = ACCOUNT_PANELS.map((one) => one.id);
 
 const NO_PAGES: readonly PluginAccountPage[] = [];
 
 const NO_APP_PLUGINS: PluginContributions['apps'] = [];
 
 /**
- * Somebody's own account: their name and password, the devices they are signed in on, their passkeys
- * and second factor, their API keys, the links they have handed out, and their viewing history.
+ * One page of somebody's own account: who the profile is, what it watched over the last year, its
+ * PIN and the details the account signs in with, how Valence looks and plays for it, its home
+ * page, what it has watched, hidden and shared, how the account is signed in to and where, and the
+ * pages plugins add. Every setting here is kept the moment it is changed.
  *
  * @param user - Whose account it is.
- * @param panel - Which panel is showing, which decides the side a panel arrives from.
- * @param profile - The profile as the server holds it.
- * @param draft - The profile as it would be saved.
- * @param onDraft - Told what somebody changed about it.
+ * @param panel - Which page is showing.
  * @param onChanged - Told when something changed, so the shell can read the account again.
  * @param pluginPages - The account pages plugins add, each drawn from the plugin's own building
- *   blocks after Valence's own panels.
+ *   blocks.
  * @param appPlugins - The plugins that answer apps outside Valence, which take app passwords.
  */
 const AccountArea = ({
   user,
   panel,
-  profile,
-  draft,
-  onDraft,
   onChanged,
   pluginPages = NO_PAGES,
   appPlugins = NO_APP_PLUGINS,
 }: AccountAreaProps) => {
   const { isDemo } = useWhatIMayDo();
-  const travel = useTravelDirection([...PANEL_ORDER, ...pluginPages.map((page) => page.id)], panel);
+  const pluginPage = pluginPages.find((page) => page.id === panel);
 
-  return (
-    <motion.div
-      variants={staggerVariants}
-      initial="hidden"
-      animate="shown"
-      exit="gone"
-      className="flex w-full flex-col"
-    >
-      <TabPanel value="profile" className="flex flex-col gap-4" travel={travel}>
-        <PanelCard title={say('common.profile')} isFlush>
+  const page =
+    panel === 'profile' ? (
+      <>
+        <PanelCard isFlush>
           <SettingList isInset>
-            <ProfileSettings profile={profile} draft={draft} onDraft={onDraft} />
+            <IdentityRows onKept={onChanged} />
+
+            {isDemo ? null : <ProfileLockRow />}
           </SettingList>
         </PanelCard>
 
-        <PluginHomeRowsPanel />
-      </TabPanel>
+        <ProfileNumbers />
 
-      {canShowOnDiscord() ? (
-        <TabPanel value="discord" className="flex flex-col gap-4" travel={travel}>
-          <DiscordSettings draft={draft} onDraft={onDraft} />
-        </TabPanel>
-      ) : null}
-      <TabPanel value="profiles" travel={travel}>
-        <HouseholdProfiles />
-      </TabPanel>
-
-      <TabPanel value="devices" travel={travel}>
-        <DeviceList />
-      </TabPanel>
-
-      <TabPanel value="links" travel={travel}>
-        <SharePanel />
-      </TabPanel>
-
-      <TabPanel value="history" className="flex flex-col gap-4" travel={travel}>
-        <PanelCard title={say('common.watchHistory')} isFlush>
-          <HistoryPanel />
+        <PanelCard
+          title={say('common.signingIn')}
+          isFlush
+          actions={
+            <PanelCardInfo
+              label={say('common.aboutName', { name: say('common.signingIn') })}
+              detail={say('screens.accountArea.onlyAnAdministratorCanChangeYourUsername')}
+            />
+          }
+        >
+          <SettingList isInset>
+            <SignInRows user={user} />
+          </SettingList>
         </PanelCard>
-      </TabPanel>
+      </>
+    ) : panel === 'appearance' ? (
+      <>
+        <PanelCard title={say('screens.accountArea.forThisProfile')} isFlush>
+          <SettingList isInset>
+            <LanguageRow onKept={onChanged} />
+          </SettingList>
+        </PanelCard>
 
-      <TabPanel value="home" travel={travel}>
-        <HomePanel />
-      </TabPanel>
+        <PanelCard title={say('common.onThisDevice')} isFlush>
+          <SettingList isInset>
+            <DeviceLookRows />
+          </SettingList>
+        </PanelCard>
+      </>
+    ) : panel === 'watching' ? (
+      <>
+        <PanelCard title={say('screens.accountArea.forThisProfile')} isFlush>
+          <SettingList isInset>
+            <WhileWatchingRows />
+          </SettingList>
+        </PanelCard>
 
-      <TabPanel value="hidden" travel={travel}>
-        <HiddenPanel />
-      </TabPanel>
-
-      <TabPanel value="security" className="flex flex-col gap-4" travel={travel}>
+        <PanelCard title={say('common.onThisDevice')} isFlush>
+          <SettingList isInset>
+            <DevicePlaybackRows />
+          </SettingList>
+        </PanelCard>
+      </>
+    ) : panel === 'home' ? (
+      <HomeSettings />
+    ) : panel === 'downloads' ? (
+      <DownloadsPanel />
+    ) : panel === 'requests' ? (
+      <RequestsPanel />
+    ) : panel === 'inbox' ? (
+      <InboxPanel />
+    ) : panel === 'notifications' ? (
+      <DesktopNotificationsPanel />
+    ) : panel === 'discord' ? (
+      <DiscordSettings />
+    ) : panel === 'profiles' ? (
+      <HouseholdProfiles />
+    ) : panel === 'devices' ? (
+      <DeviceList />
+    ) : panel === 'links' ? (
+      <SharePanel />
+    ) : panel === 'history' ? (
+      <PanelCard title={say('common.history')} isFlush>
+        <HistoryPanel />
+      </PanelCard>
+    ) : panel === 'hidden' ? (
+      <HiddenPanel />
+    ) : panel === 'security' ? (
+      <>
         {isDemo ? null : (
-          <PanelCard title="Sign-in" isFlush>
+          <PanelCard title={say('common.signingIn')} isFlush>
             <SettingList isInset>
               <FirstPassword onChanged={onChanged} />
 
@@ -130,17 +162,22 @@ const AccountArea = ({
             <AppPasswordsPanel plugins={appPlugins} />
           </PanelCard>
         )}
-      </TabPanel>
+      </>
+    ) : pluginPage === undefined ? null : (
+      <PluginSurfaceView
+        place={{ kind: 'page', pluginId: pluginPage.pluginId, pageId: pluginPage.pageId }}
+      />
+    );
 
-      {pluginPages.map((page) => (
-        <TabPanel key={page.id} value={page.id} travel={travel}>
-          <PanelCard title={say('common.fromPluginName', { pluginName: page.pluginName })}>
-            <PluginSurfaceView
-              place={{ kind: 'page', pluginId: page.pluginId, pageId: page.pageId }}
-            />
-          </PanelCard>
-        </TabPanel>
-      ))}
+  return (
+    <motion.div
+      key={panel}
+      initial={{ opacity: 0, transform: 'translateY(4px)' }}
+      animate={{ opacity: 1, transform: 'translateY(0px)' }}
+      transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+      className="flex min-h-0 w-full flex-1 flex-col gap-4"
+    >
+      {page}
     </motion.div>
   );
 };

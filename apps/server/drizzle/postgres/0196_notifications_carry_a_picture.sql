@@ -1,0 +1,2 @@
+ALTER TABLE "notification" ADD COLUMN IF NOT EXISTS "picture" jsonb;--> statement-breakpoint
+UPDATE "notification" SET "picture" = jsonb_build_object('kind', 'title', 'mediaId', "cover"."id") FROM (SELECT DISTINCT ON ("seriesId") "seriesId", "id" FROM "media_item" WHERE "seriesId" IS NOT NULL ORDER BY "seriesId", "id") AS "cover" WHERE "notification"."picture" IS NULL AND "notification"."link" = '/?show=' || "cover"."seriesId";

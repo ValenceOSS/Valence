@@ -7,7 +7,6 @@ import {
   useMotionValueEvent,
   useTransform,
   useReducedMotionConfig,
-  useScroll,
 } from 'motion/react';
 import { ChevronDown as ChevronDownIcon, Menu as MenuIcon } from '@keyline-icons/react/fill';
 import { DISCORD_URL } from '@ValenceCore/project/DISCORD_URL';
@@ -27,6 +26,7 @@ import { NavLink } from '@ValenceUI/SiteNav/NavLink';
 import { useFitHeight } from '@ValenceUI/SiteNav/useFitHeight';
 import { whereTo } from '@ValenceUI/SiteNav/whereTo';
 import { StackingMark } from '@ValenceUI/StackingMark';
+import { usePageScroll } from '@ValenceUI/usePageScroll';
 import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
 import type { NavTarget, SiteNavProps } from './SiteNav.types';
 
@@ -131,7 +131,7 @@ const SiteNav = ({
   const isHoverOpened = useRef(false);
   const { clear, containerRef, follow, moveTo, rect } = useSlidingHighlight();
   const group = NAV_GROUPS.find((candidate) => candidate.id === openId) ?? null;
-  const { scrollY } = useScroll();
+  const { scrollY } = usePageScroll();
   const [isScrolled, setIsScrolled] = useState(false);
   const fill = useTransform(scrollY, [0, FILLED_AT_PX], [0, 1]);
 

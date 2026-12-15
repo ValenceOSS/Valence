@@ -8,6 +8,7 @@ import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { Link } from '@ValenceUI/Link';
 import { StackingMark } from '@ValenceUI/StackingMark';
+import { thePageScroller } from '@ValenceUI/thePageScroller';
 import { FOOTER_GROUPS } from '@ValenceUI/SiteFooter/FOOTER_GROUPS';
 import { NavLink } from '@ValenceUI/SiteNav/NavLink';
 import type { FooterLink, SiteFooterProps } from './SiteFooter.types';
@@ -129,7 +130,10 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
             size="lg"
             className="w-fit opacity-60 transition-opacity hover:opacity-100"
             onClick={() => {
-              window.scrollTo({ top: 0, behavior: isStill ? 'auto' : 'smooth' });
+              (thePageScroller() ?? window).scrollTo({
+                top: 0,
+                behavior: isStill ? 'auto' : 'smooth',
+              });
             }}
           >
             {say('ui.backToTop.backToTop')}

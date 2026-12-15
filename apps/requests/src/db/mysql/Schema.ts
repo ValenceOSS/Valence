@@ -324,6 +324,7 @@ const mediaRequest = requestsSchema(
     imdbId: varchar('imdb_id', { length: 16 }),
     musicBrainzId: varchar('music_brainz_id', { length: 64 }),
     openLibraryId: int('open_library_id'),
+    asin: varchar('asin', { length: 20 }),
     title: mediumtext('title').notNull(),
     artistName: mediumtext('artist_name'),
     year: int('year'),
@@ -398,6 +399,7 @@ const mediaRequest = requestsSchema(
     unique('media_request_music').on(table.kind, table.musicBrainzId),
     unique('media_request_book').on(table.kind, table.openLibraryId),
     unique('media_request_book_series').on(table.kind, table.seriesAsin),
+    unique('media_request_audiobook').on(table.kind, table.asin),
   ],
 );
 

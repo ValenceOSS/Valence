@@ -43,12 +43,18 @@ const aShelfOfTitles = async () => {
 describe('keptOnHome', () => {
   it('narrows nothing for a profile that keeps nothing off its home page', () => {
     expect(keptOnHome(undefined)).toBeUndefined();
-    expect(keptOnHome({ leftOutLibraryIds: [], leftOutGenres: [] })).toBeUndefined();
+    expect(
+      keptOnHome({ leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] }),
+    ).toBeUndefined();
   });
 
   it('leaves out a title with any genre left off, by asking after each one', () => {
     const sql = narrowedForTest(() =>
-      keptOnHome({ leftOutLibraryIds: [], leftOutGenres: ['Animation', 'Anime'] }),
+      keptOnHome({
+        leftOutLibraryIds: [],
+        leftOutGenres: ['Animation', 'Anime'],
+        leftOutSections: [],
+      }),
     );
 
     expect(sql.match(/"media_item"\."genres" @>/gu)).toHaveLength(2);
@@ -59,12 +65,9 @@ describe('keptOnHome', () => {
     async () => {
       const keptFor = await aShelfOfTitles();
 
-      expect(await keptFor({ leftOutLibraryIds: ['anime'], leftOutGenres: [] })).toEqual([
-        'cartoon',
-        'drama',
-        'no-genres',
-        'unsorted',
-      ]);
+      expect(
+        await keptFor({ leftOutLibraryIds: ['anime'], leftOutGenres: [], leftOutSections: [] }),
+      ).toEqual(['cartoon', 'drama', 'no-genres', 'unsorted']);
     },
     STARTING_POSTGRES_MS,
   );
@@ -74,12 +77,9 @@ describe('keptOnHome', () => {
     async () => {
       const keptFor = await aShelfOfTitles();
 
-      expect(await keptFor({ leftOutLibraryIds: [], leftOutGenres: ['Animation'] })).toEqual([
-        'drama',
-        'no-genres',
-        'series',
-        'unsorted',
-      ]);
+      expect(
+        await keptFor({ leftOutLibraryIds: [], leftOutGenres: ['Animation'], leftOutSections: [] }),
+      ).toEqual(['drama', 'no-genres', 'series', 'unsorted']);
     },
     STARTING_POSTGRES_MS,
   );
@@ -90,7 +90,11 @@ describe('keptOnHome', () => {
       const keptFor = await aShelfOfTitles();
 
       expect(
-        await keptFor({ leftOutLibraryIds: ['anime'], leftOutGenres: ['Animation', 'Drama'] }),
+        await keptFor({
+          leftOutLibraryIds: ['anime'],
+          leftOutGenres: ['Animation', 'Drama'],
+          leftOutSections: [],
+        }),
       ).toEqual(['no-genres', 'unsorted']);
     },
     STARTING_POSTGRES_MS,

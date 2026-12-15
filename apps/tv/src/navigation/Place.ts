@@ -11,6 +11,7 @@ type Place =
   | { kind: 'music'; view: ListenedView; mood: string | null }
   | { kind: 'nowPlaying'; mood: string | null }
   | { kind: 'book'; bookId: string; mood: string | null }
+  | { kind: 'bookSeries'; name: string; mood: string | null }
   | { kind: 'podcast'; showKey: string; mood: string | null }
   | { kind: 'listening'; mood: string | null }
   | { kind: 'live'; channelId: string; startsOn?: LiveRecording }
@@ -23,6 +24,7 @@ type Place =
       subtitleLanguage?: string;
       audioLanguage?: string;
       startedFrom?: string;
+      shuffled?: readonly string[];
     };
 
 export type { Place };

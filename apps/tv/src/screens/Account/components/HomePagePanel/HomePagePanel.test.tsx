@@ -1,12 +1,16 @@
-import { render, userEvent, waitFor } from '@testing-library/react-native';
+import { act, render, userEvent, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Alert } from 'react-native';
+import { Alert, BackHandler, TVEventControl } from 'react-native';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { useHomePreferences } from '@ValenceClient/home/useHomePreferences';
+import { useProfileChange } from '@ValenceClient/profiles/useProfileChange';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { aLibrary } from '@ValenceClient/testing/aLibrary';
+import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
 import { HomePagePanel } from '@ValenceTv/screens/Account/components/HomePagePanel/HomePagePanel';
 import type { Library } from '@ValenceContracts/schemas/Library';
+import type { ProfileChange } from '@ValenceClient/profiles/ProfileChange';
 import type {
   HomePreferences,
   HomePreferencesChange,
@@ -15,6 +19,8 @@ import type {
 jest.mock('@ValenceClient/about/useServerHas');
 
 jest.mock('@ValenceClient/home/useHomePreferences');
+
+jest.mock('@ValenceClient/profiles/useProfileChange', () => ({ useProfileChange: jest.fn() }));
 
 jest.mock('@ValenceClient/linking/useOriginOf', () => ({
   useOriginOf: () => (libraryId: string) =>
@@ -39,18 +45,34 @@ const THEIRS = '00000000-0000-4000-8000-0000000000f3';
 
 const mockAsked = jest.fn<undefined, [HomePreferencesChange]>();
 
+const mockChangeProfile = jest.fn<Promise<boolean>, [ProfileChange]>();
+
+const mockReadAgain = jest.fn();
+
+const pressed: { back: Parameters<typeof BackHandler.addEventListener>[1] | null } = {
+  back: null,
+};
+
 /**
- * Draws one list of the panel in a cache that already holds the libraries and two genres, with the
- * profile keeping off what is given and the server keeping a change or not.
+ * Presses the remote's Menu button.
+ */
+const pressMenu = async () => {
+  await act(async () => {
+    pressed.back?.({ type: 'hardwareBackPress', timeStamp: 0 });
+    await Promise.resolve();
+  });
+};
+
+/**
+ * Draws the panel in a cache that already holds the libraries, two genres and the profile watching,
+ * with the profile keeping off what is given and the server keeping a change or not.
  *
- * @param list - Which list.
- * @param kept - What the profile keeps off its home page.
+ * @param kept - What the profile keeps off its home page, or nothing where it could not be read.
  * @param options - The libraries, whether the server keeps a change, and what closing tells.
  * @returns What was drawn.
  */
 const drawFor = (
-  list: 'libraries' | 'genres',
-  kept: HomePreferences,
+  kept: HomePreferences | null,
   {
     libraries = [
       aLibrary({ id: FILMS, name: 'Films' }),
@@ -74,30 +96,48 @@ const drawFor = (
     audioChannels: [],
     occasions: [],
   });
+  cache.setQueryData(
+    profileQueries.watching().queryKey,
+    aViewerProfile({ showsSeasonalRows: true }),
+  );
   jest.mocked(useHomePreferences).mockReturnValue({
     preferences: kept,
-    isUnreadable: false,
-    readAgain: jest.fn(),
+    isUnreadable: kept === null,
+    readAgain: mockReadAgain,
     change: jest.fn(
       (asked: HomePreferencesChange | ((was: HomePreferences) => HomePreferencesChange)) => {
-        mockAsked(typeof asked === 'function' ? asked(kept) : asked);
+        if (kept !== null) {
+          mockAsked(typeof asked === 'function' ? asked(kept) : asked);
+        }
 
         return Promise.resolve(isKept);
       },
     ),
   });
+  mockChangeProfile.mockResolvedValue(isKept);
 
   return render(
     <QueryClientProvider client={cache}>
-      <HomePagePanel list={list} onClose={onClose} />
+      <HomePagePanel onClose={onClose} />
     </QueryClientProvider>,
   );
 };
 
 beforeEach(() => {
   jest.mocked(useServerHas).mockReturnValue(true);
+  jest.mocked(useProfileChange).mockReturnValue(mockChangeProfile);
   mockAsked.mockReset();
+  mockChangeProfile.mockReset();
+  mockReadAgain.mockReset();
   jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+  pressed.back = null;
+  jest.spyOn(TVEventControl, 'enableTVMenuKey').mockImplementation(() => undefined);
+  jest.spyOn(TVEventControl, 'disableTVMenuKey').mockImplementation(() => undefined);
+  jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_type, handler) => {
+    pressed.back = handler;
+
+    return { remove: () => undefined };
+  });
 });
 
 afterEach(() => {
@@ -105,16 +145,39 @@ afterEach(() => {
 });
 
 describe('HomePagePanel', () => {
-  it('lists the home libraries, starting the remote at the top', async () => {
-    const drawn = await drawFor('libraries', { leftOutLibraryIds: [SHOWS], leftOutGenres: [] });
+  it('says how many libraries show, how many genres are kept off and whether seasonal rows show', async () => {
+    const drawn = await drawFor({
+      leftOutLibraryIds: [SHOWS],
+      leftOutGenres: ['Drama', 'Anime'],
+      leftOutSections: [],
+    });
 
-    expect(drawn.getByText('Libraries')).toBeTruthy();
-    expect(drawn.getByRole('button', { name: 'Films' })).toHaveProp('hasTVPreferredFocus', true);
-    expect(drawn.getByRole('button', { name: 'Shows' })).toBeTruthy();
+    expect(drawn.getByText('Home page')).toBeOnTheScreen();
+    expect(drawn.getByRole('button', { name: 'Libraries, 1 of 2' })).toHaveProp(
+      'hasTVPreferredFocus',
+      true,
+    );
+    expect(drawn.getByRole('button', { name: 'Genres to leave off, 2' })).toBeOnTheScreen();
+    expect(drawn.getByRole('button', { name: 'Seasonal rows, On' })).toBeOnTheScreen();
   });
 
-  it('takes a library off the home page and puts one back', async () => {
-    const drawn = await drawFor('libraries', { leftOutLibraryIds: [SHOWS], leftOutGenres: [] });
+  it('says every library shows and no genre is kept off until the profile chooses', async () => {
+    const drawn = await drawFor({ leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] });
+
+    expect(drawn.getByRole('button', { name: 'Libraries, All' })).toBeOnTheScreen();
+    expect(drawn.getByRole('button', { name: 'Genres to leave off, None' })).toBeOnTheScreen();
+  });
+
+  it('takes a library off the home page and puts one back, then goes back with the remote on it', async () => {
+    const drawn = await drawFor({
+      leftOutLibraryIds: [SHOWS],
+      leftOutGenres: [],
+      leftOutSections: [],
+    });
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Libraries, 1 of 2' }));
+
+    expect(drawn.getByRole('button', { name: 'Films' })).toHaveProp('hasTVPreferredFocus', true);
 
     await userEvent.press(drawn.getByRole('button', { name: 'Films' }));
 
@@ -123,12 +186,18 @@ describe('HomePagePanel', () => {
     await userEvent.press(drawn.getByRole('button', { name: 'Shows' }));
 
     expect(mockAsked).toHaveBeenLastCalledWith({ leftOutLibraryIds: [] });
+
+    await pressMenu();
+
+    expect(drawn.getByRole('button', { name: 'Libraries, 1 of 2' })).toHaveProp(
+      'hasTVPreferredFocus',
+      true,
+    );
   });
 
   it('says which server each library comes from where any comes from another', async () => {
     const drawn = await drawFor(
-      'libraries',
-      { leftOutLibraryIds: [], leftOutGenres: [] },
+      { leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] },
       {
         libraries: [
           aLibrary({ id: FILMS, name: 'Films' }),
@@ -141,15 +210,22 @@ describe('HomePagePanel', () => {
       },
     );
 
-    expect(drawn.getByRole('button', { name: 'Films, This server' })).toBeTruthy();
-    expect(drawn.getByRole('button', { name: 'Their films, Cabin' })).toBeTruthy();
+    await userEvent.press(drawn.getByRole('button', { name: 'Libraries, All' }));
+
+    expect(drawn.getByRole('button', { name: 'Films, This server' })).toBeOnTheScreen();
+    expect(drawn.getByRole('button', { name: 'Their films, Cabin' })).toBeOnTheScreen();
   });
 
   it('lists every genre, those kept off as well, and keeps one off or puts it back', async () => {
-    const drawn = await drawFor('genres', { leftOutLibraryIds: [], leftOutGenres: ['Anime'] });
+    const drawn = await drawFor({
+      leftOutLibraryIds: [],
+      leftOutGenres: ['Anime'],
+      leftOutSections: [],
+    });
 
-    expect(drawn.getByText('Genres to leave off')).toBeTruthy();
-    expect(drawn.getByRole('button', { name: 'Anime' })).toBeTruthy();
+    await userEvent.press(drawn.getByRole('button', { name: 'Genres to leave off, 1' }));
+
+    expect(drawn.getByRole('button', { name: 'Anime' })).toBeOnTheScreen();
 
     await userEvent.press(drawn.getByRole('button', { name: 'Drama' }));
 
@@ -160,13 +236,21 @@ describe('HomePagePanel', () => {
     expect(mockAsked).toHaveBeenLastCalledWith({ leftOutGenres: [] });
   });
 
+  it('turns seasonal rows off at once', async () => {
+    const drawn = await drawFor({ leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] });
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Seasonal rows, On' }));
+
+    expect(mockChangeProfile).toHaveBeenCalledWith({ showsSeasonalRows: false });
+  });
+
   it('says so where the server would not keep a change', async () => {
     const drawn = await drawFor(
-      'genres',
-      { leftOutLibraryIds: [], leftOutGenres: [] },
+      { leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] },
       { isKept: false },
     );
 
+    await userEvent.press(drawn.getByRole('button', { name: 'Genres to leave off, None' }));
     await userEvent.press(drawn.getByRole('button', { name: 'Comedy' }));
 
     await waitFor(() => {
@@ -177,17 +261,42 @@ describe('HomePagePanel', () => {
     });
   });
 
-  it('closes with its close button', async () => {
+  it('offers to read again where what is kept off could not be read', async () => {
+    const drawn = await drawFor(null);
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Couldn’t load that., Try again' }));
+
+    expect(mockReadAgain).toHaveBeenCalled();
+    expect(drawn.queryByRole('button', { name: /Libraries/u })).toBeNull();
+  });
+
+  it('offers only seasonal rows on a server too old to keep libraries and genres', async () => {
+    jest.mocked(useServerHas).mockImplementation((feature) => feature === 'library.seasonalFilms');
+    const drawn = await drawFor({ leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] });
+
+    expect(drawn.queryByRole('button', { name: /Libraries/u })).toBeNull();
+    expect(drawn.getByRole('button', { name: 'Seasonal rows, On' })).toBeOnTheScreen();
+  });
+
+  it('goes back a step with Menu, then closes, as its close button does', async () => {
     const onClose = jest.fn();
     const drawn = await drawFor(
-      'genres',
-      { leftOutLibraryIds: [], leftOutGenres: [] },
+      { leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] },
       { onClose },
     );
 
+    await userEvent.press(drawn.getByRole('button', { name: 'Genres to leave off, None' }));
+    await pressMenu();
+
+    expect(onClose).not.toHaveBeenCalled();
+
+    await pressMenu();
+
+    expect(onClose).toHaveBeenCalledTimes(1);
+
     await userEvent.press(drawn.getByRole('button', { name: 'Close' }));
 
-    expect(onClose).toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalledTimes(2);
   });
 
   it('sets a display name so devtools can identify it', () => {

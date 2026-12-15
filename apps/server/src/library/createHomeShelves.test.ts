@@ -182,7 +182,7 @@ describe('createHomeShelves', () => {
       libraryIds: ['library'],
       leaning: ['Animation'],
       count: 1,
-      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Animation'] },
+      homeLeavesOut: { leftOutLibraryIds: [], leftOutGenres: ['Animation'], leftOutSections: [] },
     });
 
     expect(page.shelves.map((one) => one.id)).toEqual(['genre:Drama']);
@@ -190,7 +190,11 @@ describe('createHomeShelves', () => {
 
   it('asks the libraries to leave out what the viewer keeps off their home page', async () => {
     const shelves = aLibrary({ Drama: films('drama', 5) });
-    const homeLeavesOut = { leftOutLibraryIds: ['anime'], leftOutGenres: ['Animation'] };
+    const homeLeavesOut = {
+      leftOutLibraryIds: ['anime'],
+      leftOutGenres: ['Animation'],
+      leftOutSections: [],
+    };
 
     await shelves.read('viewer', { libraryIds: ['library'], leaning: [], count: 1, homeLeavesOut });
 

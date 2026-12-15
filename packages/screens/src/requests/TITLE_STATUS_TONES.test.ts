@@ -6,8 +6,12 @@ describe('TITLE_STATUS_TONES', () => {
     expect(TITLE_STATUS_TONES.failed).toEqual({
       badge: 'danger',
       meter: 'danger',
-      swatch: 'bg-danger',
     });
+  });
+
+  it('gives a status whose tone carries no mark one of its own', () => {
+    expect(TITLE_STATUS_TONES.toApprove.icon).toBeDefined();
+    expect(TITLE_STATUS_TONES.notFollowed.icon).toBeDefined();
   });
 
   it('draws what is missing as the gap left in what is held', () => {

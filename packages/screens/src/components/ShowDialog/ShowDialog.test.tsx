@@ -11,6 +11,8 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { ShowDetail, ShowSummary } from '@ValenceContracts/schemas/Show';
 import type * as MotionReact from 'motion/react';
 import type { ReactNode } from 'react';
+import type { ShowCopy } from '@ValenceScreens/library/useShowCopies';
+import type * as UseShowCopies from '@ValenceScreens/library/useShowCopies';
 
 const motion = vi.hoisted(() => ({ isReduced: false }));
 
@@ -81,6 +83,18 @@ vi.mock('@ValenceScreens/components/LikeThisShelf/LikeThisShelf', () => ({
   ),
 }));
 
+const copies = vi.hoisted((): { value: ShowCopy[] | null } => ({ value: null }));
+
+vi.mock('@ValenceScreens/library/useShowCopies', async () => {
+  const actual = await vi.importActual<typeof UseShowCopies>(
+    '@ValenceScreens/library/useShowCopies',
+  );
+
+  return {
+    useShowCopies: (show: ShowSummary | null) => copies.value ?? actual.useShowCopies(show),
+  };
+});
+
 const LIBRARY = '11111111-1111-4111-8111-111111111111';
 
 const episode = (seasonNumber: number, episodeNumber: number): MediaSummary => ({
@@ -134,6 +148,7 @@ beforeEach(() => {
 afterEach(() => {
   motion.isReduced = false;
   permissions.mayEditLibraries = false;
+  copies.value = null;
 });
 
 describe('ShowDialog', () => {
@@ -855,6 +870,54 @@ describe('ShowDialog', () => {
     await user.click(await screen.findByRole('button', { name: /Play Episode 2/ }));
 
     expect(onPlay).toHaveBeenCalledWith(expect.objectContaining({ title: 'Episode 2' }), 0);
+  });
+
+  it('shuffles from the play button, starting on an episode of the programme', async () => {
+    const onShuffle = vi.fn<(episode: { title: string }) => void>();
+    const user = userEvent.setup();
+    fetchShowMock.mockResolvedValue(detail([{ seasonNumber: 1, episodes: [1, 2, 3] }]));
+    renderInAnAddress(
+      <ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} onShuffle={onShuffle} />,
+    );
+
+    await user.click(await screen.findByRole('button', { name: 'Shuffle episodes' }));
+
+    expect(onShuffle.mock.calls[0]?.[0].title).toMatch(/^Episode [123]$/u);
+  });
+
+  it('offers no shuffle for a programme of specials alone, since a shuffle skips them', async () => {
+    fetchShowMock.mockResolvedValue(detail([{ seasonNumber: 0, episodes: [1, 2] }]));
+    renderInAnAddress(
+      <ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} onShuffle={vi.fn()} />,
+    );
+
+    await screen.findAllByRole('button', { name: /Play/ });
+
+    expect(screen.queryByRole('button', { name: 'Shuffle episodes' })).not.toBeInTheDocument();
+  });
+
+  it('shuffles from the menu of copies where the programme is in more than one library', async () => {
+    const onShuffle = vi.fn<(episode: { title: string }) => void>();
+    const user = userEvent.setup();
+    copies.value = [
+      { show: summary, server: null, isReachable: true },
+      { show: { ...summary, id: 'elsewhere' }, server: 'Upstairs', isReachable: true },
+    ];
+    fetchShowMock.mockResolvedValue(detail([{ seasonNumber: 1, episodes: [1, 2, 3] }]));
+    renderInAnAddress(
+      <ShowDialog
+        show={summary}
+        onClose={vi.fn()}
+        onPlay={vi.fn()}
+        onShuffle={onShuffle}
+        onSwitchCopy={vi.fn()}
+      />,
+    );
+
+    await user.click(await screen.findByRole('button', { name: 'Play from' }));
+    await user.click(await screen.findByRole('menuitem', { name: /Shuffle episodes/ }));
+
+    expect(onShuffle.mock.calls[0]?.[0].title).toMatch(/^Episode [123]$/u);
   });
 
   it('closes when asked', async () => {

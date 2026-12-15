@@ -47,8 +47,8 @@ const useDiscordMusicPresence = ({
   const durationSeconds = playing?.durationSeconds ?? 0;
   const isPlaying = playing?.isPlaying ?? false;
   const positionSeconds = playing?.positionSeconds ?? 0;
-  const artwork =
-    playing === null ? null : theTracksArtworkUrl(playing.albumId, playing.hasArtwork);
+  const artwork = theTracksArtworkUrl(playing?.releaseGroupId ?? null);
+  const artistPicture = playing?.artistPictureUrl ?? null;
   const shouldSay =
     isAllowed &&
     isTheDesktopClient() &&
@@ -88,6 +88,7 @@ const useDiscordMusicPresence = ({
         positionSeconds: position.current,
         isPlaying,
         artwork,
+        artistPicture,
         party,
         settings,
         now: Date.now(),
@@ -104,6 +105,7 @@ const useDiscordMusicPresence = ({
     isAllowed,
     durationSeconds,
     artwork,
+    artistPicture,
     party,
   ]);
 };

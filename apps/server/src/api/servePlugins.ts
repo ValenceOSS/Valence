@@ -48,6 +48,7 @@ import type { Context } from 'hono';
 import type { RouteOutcome } from '@ValenceServer/plugins/routes/createPluginRoutes';
 import { gatherParameters } from '@ValenceServer/plugins/routes/gatherParameters';
 import { placesAsked } from '@ValenceServer/plugins/service/placesAsked';
+import { surfaceForApp } from '@ValenceServer/plugins/surfaces/surfaceForApp';
 import { keptHomeRows } from '@ValenceServer/home/keptHomeRows';
 
 const NOT_SET_UP = refuse('error.plugins.pluginsAreNotSetUpOn');
@@ -463,11 +464,12 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const { id, page } = context.req.valid('param');
+    const { draws } = context.req.valid('query');
     const drawn = await plugins?.render(id, { kind: 'page', id: page, subject: null }, viewer);
 
     return drawn === undefined || drawn === null
       ? context.json(NO_SUCH, 404)
-      : context.json(drawn.surface, 200);
+      : context.json(surfaceForApp(drawn.surface, draws), 200);
   });
 
   app.openapi(actPageRoute, async (context) => {
@@ -478,6 +480,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const { id, page } = context.req.valid('param');
+    const { draws } = context.req.valid('query');
     const answered = await plugins?.act(
       id,
       { kind: 'page', id: page, subject: null },
@@ -487,7 +490,13 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     return answered === undefined || answered === null
       ? context.json(NO_SUCH, 404)
-      : context.json(answered, 200);
+      : context.json(
+          {
+            ...answered,
+            surface: answered.surface === null ? null : surfaceForApp(answered.surface, draws),
+          },
+          200,
+        );
   });
 
   app.openapi(renderPanelRoute, async (context) => {
@@ -498,7 +507,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const { id, panel } = context.req.valid('param');
-    const { kind, subject } = context.req.valid('query');
+    const { kind, subject, draws } = context.req.valid('query');
     const drawn = await plugins?.render(
       id,
       {
@@ -511,7 +520,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     return drawn === undefined || drawn === null
       ? context.json(NO_SUCH, 404)
-      : context.json(drawn.surface, 200);
+      : context.json(surfaceForApp(drawn.surface, draws), 200);
   });
 
   app.openapi(actPanelRoute, async (context) => {
@@ -522,7 +531,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const { id, panel } = context.req.valid('param');
-    const { kind, subject } = context.req.valid('query');
+    const { kind, subject, draws } = context.req.valid('query');
     const answered = await plugins?.act(
       id,
       {
@@ -536,7 +545,13 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     return answered === undefined || answered === null
       ? context.json(NO_SUCH, 404)
-      : context.json(answered, 200);
+      : context.json(
+          {
+            ...answered,
+            surface: answered.surface === null ? null : surfaceForApp(answered.surface, draws),
+          },
+          200,
+        );
   });
 
   app.openapi(pluginAssetRoute, async (context) => {

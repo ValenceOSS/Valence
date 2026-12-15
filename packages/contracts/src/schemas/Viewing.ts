@@ -6,6 +6,8 @@ const ViewingSchema = z.object({
   title: z.string().nullable(),
   seriesTitle: z.string().nullable(),
   seriesId: z.string().nullable().default(null),
+  seasonNumber: z.number().int().nullable().default(null),
+  episodeNumber: z.number().int().nullable().default(null),
   startedAt: z.string(),
   lastWatchedAt: z.string(),
   secondsWatched: z.number(),

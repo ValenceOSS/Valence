@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { saveHomePreferences } from './saveHomePreferences';
 
-const CHOSEN = { leftOutLibraryIds: [], leftOutGenres: ['Animation'] };
+const CHOSEN = { leftOutLibraryIds: [], leftOutGenres: ['Animation'], leftOutSections: [] };
 
 afterEach(() => {
   vi.unstubAllGlobals();

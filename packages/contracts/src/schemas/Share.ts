@@ -11,6 +11,7 @@ const ShareSchema = z.object({
   mediaId: z.string().uuid().nullable(),
   seriesId: z.string().uuid().nullable(),
   bookId: z.string().uuid().nullable().default(null),
+  artworkMediaId: z.string().nullable().default(null),
   title: z.string(),
   episode: z
     .object({

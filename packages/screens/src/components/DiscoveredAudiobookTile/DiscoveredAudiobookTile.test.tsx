@@ -2,26 +2,19 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { fetchAudiobookRequestKey } from '@ValenceClient/books/fetchAudiobookDiscovery';
 import { DiscoveredAudiobookTile } from './DiscoveredAudiobookTile';
 import type { DiscoveredAudiobook } from '@ValenceContracts/schemas/AudiobookDiscovery';
 
-const notify = vi.hoisted(() => ({ say: vi.fn() }));
 const wishes = vi.hoisted(() => ({
   isFollowing: vi.fn((kind: string) => kind === 'author'),
   follow: vi.fn<(wanted: { kind: string }, isFollowed: boolean) => void>(),
   hide: vi.fn<(unwanted: { kind: string }, isHidden: boolean) => void>(),
 }));
 
-vi.mock('@ValenceUI/notify', () => ({ notify }));
 vi.mock('@ValenceScreens/books/useAudiobookWishes', () => ({ useAudiobookWishes: () => wishes }));
-vi.mock('@ValenceClient/books/fetchAudiobookDiscovery', () => ({
-  fetchAudiobookDiscovery: vi.fn(),
-  fetchAudiobookRequestKey: vi.fn(),
-}));
 
 const BOOK: DiscoveredAudiobook = {
-  key: 'B1',
+  key: 'B000000001',
   title: 'Mistborn',
   author: 'Brandon Sanderson',
   narrators: ['Michael Kramer'],
@@ -37,7 +30,6 @@ const BOOK: DiscoveredAudiobook = {
 const TODAY = '2026-12-04';
 
 beforeEach(() => {
-  notify.say.mockReset();
   wishes.follow.mockReset();
   wishes.hide.mockReset();
 });
@@ -57,7 +49,7 @@ describe('DiscoveredAudiobookTile', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /Mistborn/ }));
 
-    expect(window.location.search).toContain('book%3A42');
+    expect(window.location.search).toContain('book%3Aasin%3AB000000001');
   });
 
   it('opens a book already in the library', async () => {
@@ -74,9 +66,7 @@ describe('DiscoveredAudiobookTile', () => {
     expect(onOpen).toHaveBeenCalledWith('mine');
   });
 
-  it('finds the key to ask by where it is not known, and says so where there is none', async () => {
-    vi.mocked(fetchAudiobookRequestKey).mockResolvedValue(null);
-
+  it('asks for a book Open Library does not know by its Audible id all the same', async () => {
     renderInAnAddress(
       <DiscoveredAudiobookTile
         book={{
@@ -95,10 +85,7 @@ describe('DiscoveredAudiobookTile', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /Mistborn/ }));
 
-    await vi.waitFor(() => {
-      expect(notify.say).toHaveBeenCalledWith('That audiobook can’t be requested yet.');
-    });
-    expect(fetchAudiobookRequestKey).toHaveBeenCalledWith('Mistborn', null);
+    expect(window.location.search).toContain('book%3Aasin%3AB000000001');
   });
 
   it('follows the series and stops following the author from its menu', async () => {

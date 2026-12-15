@@ -1,18 +1,18 @@
 import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
 import { cn } from '@ValenceUI/cn';
+import { ToneMark } from '@ValenceUI/ToneMark';
 import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
 import { TITLE_STATUSES } from '@ValenceContracts/schemas/AdminCatalogue';
 import { TITLE_STATUS_TONES } from '@ValenceScreens/requests/TITLE_STATUS_TONES';
-import type { BadgeTone } from '@ValenceUI/Badge.types';
 import type { TitleStatus } from '@ValenceContracts/schemas/AdminCatalogue';
 import type { CatalogueTilesProps } from './CatalogueTiles.types';
 import { say } from '@ValenceI18n/say';
 
 /**
- * The Catalogue's statuses as a row of pills to filter by, each with its colour, its name and how
- * many titles stand there, the same colour the badge on each poster wears. A status nothing stands
- * at is left out, unless it is the one chosen.
+ * The Catalogue's statuses as a row of pills to filter by, each with its mark, its name and how
+ * many titles stand there, the same mark each poster wears. A status nothing stands at is left out,
+ * unless it is the one chosen.
  *
  * @param counts - How many titles stand at each status.
  * @param total - How many titles there are in all.
@@ -24,16 +24,12 @@ const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps)
     id: TitleStatus | 'all';
     label: string;
     count: number;
-    swatch: string | null;
-    tone: BadgeTone;
   }[] = [
-    { id: 'all', label: say('common.everything'), count: total, swatch: null, tone: 'quiet' },
+    { id: 'all', label: say('common.everything'), count: total },
     ...TITLE_STATUSES.filter((status) => counts[status] > 0 || status === value).map((status) => ({
       id: status,
       label: TITLE_STATUS_NAMES[status],
       count: counts[status],
-      swatch: TITLE_STATUS_TONES[status].swatch,
-      tone: status === 'failed' ? ('danger' as const) : ('quiet' as const),
     })),
   ];
 
@@ -60,11 +56,17 @@ const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps)
               : 'border-transparent text-text-muted hover:bg-[var(--surface-hover)] hover:text-text',
           )}
         >
-          {pill.swatch === null ? null : (
-            <span aria-hidden className={cn('size-2 rounded-full', pill.swatch)} />
+          {pill.id === 'all' ? null : (
+            <ToneMark
+              tone={TITLE_STATUS_TONES[pill.id].badge}
+              icon={TITLE_STATUS_TONES[pill.id].icon}
+            />
           )}
           {pill.label}
-          <Badge size="count" tone={pill.tone} className="min-w-6">
+          <Badge
+            size="count"
+            className={cn('min-w-6', pill.id === value && 'bg-text/15 text-text')}
+          >
             {pill.count.toLocaleString()}
           </Badge>
         </Button>

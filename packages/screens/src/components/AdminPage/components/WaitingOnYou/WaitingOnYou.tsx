@@ -26,8 +26,10 @@ type Waiting = {
 /**
  * What is waiting on an administrator, kept in the top bar of every admin page: requests to
  * approve, requests that failed and titles that need fixing, each a small button with its count
- * that opens the page it is dealt with on, each a segment of the bar's split button. Only what has something waiting is shown, so a bar with
- * nothing in it says everything is in hand; a newer release is left to the version beside it.
+ * that opens the page it is dealt with on, each a segment of the bar's split button. Counts are bright
+ * like the bell's beside them, and red where something failed. Only what has something waiting is
+ * shown, so a bar with nothing in it says everything is in hand; a newer release is left to the
+ * version beside it.
  *
  * @param onOpenPanel - Called with the page to open.
  */
@@ -88,7 +90,7 @@ const WaitingOnYou = ({ onOpenPanel }: WaitingOnYouProps) => {
             className="gap-1.5 px-2"
           >
             <Icon of={one.icon} size={14} />
-            <Badge size="count" tone={one.isUrgent ? 'danger' : 'quiet'}>
+            <Badge size="count" tone={one.isUrgent ? 'danger' : 'bright'}>
               <FormattedNumber value={one.count} />
             </Badge>
           </Button>

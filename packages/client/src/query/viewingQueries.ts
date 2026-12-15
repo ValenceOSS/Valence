@@ -6,8 +6,9 @@ import { fetchFavourites, fetchKeptBooks } from '@ValenceClient/library/fetchFav
 import { fetchHidden } from '@ValenceClient/library/fetchHidden';
 import { fetchRatings, fetchHouseholdRating } from '@ValenceClient/library/fetchRatings';
 import type { RatingSubject } from '@ValenceClient/library/fetchRatings';
-import { fetchHistory, A_PAGE } from '@ValenceClient/history/fetchHistory';
+import { fetchHistory, fetchHistorySummary, A_PAGE } from '@ValenceClient/history/fetchHistory';
 import type { Viewing } from '@ValenceContracts/schemas/Viewing';
+import type { HistorySummaryRange } from '@ValenceContracts/schemas/HistorySummary';
 
 const VIEWING = ['viewing'] as const;
 
@@ -118,6 +119,19 @@ const history = () =>
   });
 
 /**
+ * What this viewer has watched, heard and read over a range, summed up. Kept under the history, so forgetting
+ * something there sums it up again.
+ *
+ * @param range - How far back to sum up.
+ * @returns The query.
+ */
+const summary = (range: HistorySummaryRange) =>
+  queryOptions({
+    queryKey: [...VIEWING, 'history', 'summary', range],
+    queryFn: () => fetchHistorySummary(range),
+  });
+
+/**
  * What this viewer has hidden from themselves, which the profile page lists so they can bring it
  * back.
  *
@@ -158,6 +172,7 @@ const viewingQueries = {
   ratings,
   household,
   history,
+  summary,
   hidden,
   key: VIEWING,
 };

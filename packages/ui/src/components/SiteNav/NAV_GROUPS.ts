@@ -93,7 +93,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
       {
         site: 'metrics',
         path: '/',
-        label: 'screens.adminArea.adminSections.statistics',
+        label: 'common.statistics',
         detail: 'ui.siteNav.statisticsDetail',
         icon: ChartBarIcon,
       },

@@ -42,7 +42,12 @@ describe('Music', () => {
   });
 
   it('reads a track', () => {
-    expect(MusicTrackSchema.parse(TRACK)).toEqual({ ...TRACK, isExplicit: false });
+    expect(MusicTrackSchema.parse(TRACK)).toEqual({
+      ...TRACK,
+      artists: [{ ...TRACK.artists[0], pictureUrl: null }],
+      album: { ...TRACK.album, releaseGroupId: null },
+      isExplicit: false,
+    });
   });
 
   it('refuses a track with no title', () => {
@@ -53,6 +58,13 @@ describe('Music', () => {
     expect(
       LyricsSchema.safeParse({ isSynced: false, lines: [{ atMs: null, text: 'x' }] }).success,
     ).toBe(true);
+  });
+
+  it('reads an older server, which names no picture or release group, as having neither', () => {
+    const track = MusicTrackSchema.parse(TRACK);
+
+    expect(track.album.releaseGroupId).toBeNull();
+    expect(track.artists[0]?.pictureUrl).toBeNull();
   });
 
   it('reads a song from a server that does not say whether it is explicit as clean', () => {

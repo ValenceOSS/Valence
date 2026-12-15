@@ -72,4 +72,24 @@ describe('APlayButton', () => {
     expect(onStartAgain).toHaveBeenCalled();
     expect(onPress).not.toHaveBeenCalled();
   });
+
+  it('shuffles from a segment of its own, after starting again', async () => {
+    const onShuffle = jest.fn();
+    const onStartAgain = jest.fn();
+    const drawn = await render(
+      <APlayButton
+        says="Resume from 34m"
+        onPress={jest.fn()}
+        onStartAgain={onStartAgain}
+        onShuffle={onShuffle}
+      />,
+    );
+
+    expect(drawn.getByLabelText('Start again')).toBeTruthy();
+
+    await userEvent.press(drawn.getByLabelText('Shuffle episodes'));
+
+    expect(onShuffle).toHaveBeenCalled();
+    expect(onStartAgain).not.toHaveBeenCalled();
+  });
 });

@@ -64,6 +64,7 @@ const isPlainClick = (event: MouseEvent<HTMLAnchorElement>): boolean =>
  * @param isCurrent - Whether it is the page already open, as a place in a bar of places is.
  * @param onPointerEnter - Told when the pointer comes over it.
  * @param onFocus - Told when it takes focus.
+ * @param onBlur - Told when it loses focus.
  * @param onClick - Told whenever it is clicked, before the browser or the page goes anywhere.
  * @param opensHere - Whether an address on another site replaces this page rather than opening in
  *   a new tab, as a bar leading between sister sites does.
@@ -80,6 +81,7 @@ const Link = ({
   isCurrent = false,
   onPointerEnter,
   onFocus,
+  onBlur,
   onClick,
   opensHere = false,
   downloadAs,
@@ -95,6 +97,7 @@ const Link = ({
       className={shown}
       onPointerEnter={onPointerEnter}
       onFocus={onFocus}
+      onBlur={onBlur}
       onClick={onClick}
     >
       {children}
@@ -108,6 +111,7 @@ const Link = ({
       className={shown}
       onPointerEnter={onPointerEnter}
       onFocus={onFocus}
+      onBlur={onBlur}
       onClick={(event) => {
         onClick?.();
 

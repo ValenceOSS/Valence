@@ -33,11 +33,12 @@ type Place = {
   shareToken: string | null;
   playing: string | null;
   party: string | null;
+  isShuffling: boolean;
   genre: string | null;
   filters: string | null;
   library: string | null;
   account: string | null;
-  downloads: boolean;
+  finding: string | null;
   listen: string | null;
   asking: string | null;
   requestsView: string | null;
@@ -56,11 +57,12 @@ const HOME: Place = {
   shareToken: null,
   playing: null,
   party: null,
+  isShuffling: false,
   genre: null,
   filters: null,
   library: null,
   account: null,
-  downloads: false,
+  finding: null,
   listen: null,
   asking: null,
   requestsView: null,
@@ -77,8 +79,9 @@ const HOME: Place = {
  * The music section lives at `/audio`; `/music`, where it used to be, still arrives there.
  *
  * An account is a dialog rather than a section, so `/account` arrives at the home page with the
- * dialog open. Search is a page of its own, and `?search=open` links arrive there. `/admin` is a
- * real page of its own, handled by the router before this is ever asked.
+ * dialog open. Search is a sheet over whatever section it was opened from rather than a section, so
+ * `?search=open` raises it with the words in `q`, and `/search` arrives at the home page with it
+ * raised. `/admin` is a real page of its own, handled by the router before this is ever asked.
  *
  * @param pathname - The path, which decides the section and what is playing.
  * @param query - What sat after the question mark, however the router handed it over.
@@ -89,11 +92,15 @@ const placeIn = (pathname: string, query: Record<string, string>): Place => {
   const section = SectionSchema.safeParse(first === PATH_OF_MUSIC ? 'music' : first);
   const said = readSearch(query);
 
-  const named = section.success && section.data !== 'account' ? section.data : 'home';
+  const named =
+    section.success && section.data !== 'account' && section.data !== 'search'
+      ? section.data
+      : 'home';
+  const isFinding = said.search === 'open' || first === 'search';
 
   return {
-    section: said.search === 'open' ? 'search' : named,
-    search: said.q ?? '',
+    section: named,
+    search: '',
     inspecting: first === 'media' && second !== '' ? second : (said.item ?? null),
     book: said.book ?? null,
     show: said.show ?? null,
@@ -102,11 +109,18 @@ const placeIn = (pathname: string, query: Record<string, string>): Place => {
     shareToken: first === 'share' && second !== '' ? decodeURIComponent(second) : null,
     playing: first === 'watch' && second !== '' ? second : null,
     party: said.party ?? null,
+    isShuffling: first === 'watch' && second !== '' && said.shuffle === 'on',
     genre: said.genre ?? null,
     filters: said.filters ?? null,
     library: said.library ?? null,
-    account: said.account ?? (first === 'account' ? ACCOUNT_OPENS_ON : null),
-    downloads: said.downloads === 'open' || first === 'downloads',
+    account:
+      said.account ??
+      (first === 'account'
+        ? ACCOUNT_OPENS_ON
+        : said.downloads === 'open' || first === 'downloads'
+          ? 'downloads'
+          : null),
+    finding: isFinding ? (said.q ?? '') : null,
     listen: first === 'music' || first === PATH_OF_MUSIC ? (said.listen ?? null) : null,
     asking: said.ask ?? null,
     requestsView: first === 'requests' ? (said.view ?? null) : null,
@@ -136,7 +150,8 @@ const readLocation = (url: string): Place => {
  * Writes where the application is back as an address. Watching owns the path, since it is the thing
  * worth sending somebody — and a watch party rides beside it, because the party is the thing worth
  * sending when there is one; everything else is a query, since it sits over whatever section it was
- * opened from and should return there when it closes. No second is written beside what is playing —
+ * opened from and should return there when it closes. Shuffling rides beside it too, so a reload
+ * keeps picking episodes at random. No second is written beside what is playing —
  * where something resumes from is a fact the server holds, and a copy in the address would be free
  * to disagree with it.
  *
@@ -149,15 +164,24 @@ const writeLocation = (place: Place): string => {
   }
 
   if (place.playing !== null) {
-    return place.party === null
+    const watching = [
+      ...(place.party === null ? [] : [`party=${encodeURIComponent(place.party)}`]),
+      ...(place.isShuffling ? ['shuffle=on'] : []),
+    ];
+
+    return watching.length === 0
       ? `/watch/${place.playing}`
-      : `/watch/${place.playing}?party=${encodeURIComponent(place.party)}`;
+      : `/watch/${place.playing}?${watching.join('&')}`;
   }
 
   const query = new URLSearchParams();
 
-  if (place.search !== '' && place.section === 'search') {
-    query.set('q', place.search);
+  if (place.finding !== null) {
+    query.set('search', 'open');
+
+    if (place.finding !== '') {
+      query.set('q', place.finding);
+    }
   }
 
   if (place.show !== null) {
@@ -194,10 +218,6 @@ const writeLocation = (place: Place): string => {
 
   if (place.account !== null) {
     query.set('account', place.account);
-  }
-
-  if (place.downloads) {
-    query.set('downloads', 'open');
   }
 
   if (place.listen !== null && place.section === 'music') {

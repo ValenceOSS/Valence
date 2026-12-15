@@ -12,7 +12,7 @@ describe('pluginAccountPages', () => {
             pageId: 'tracking',
             title: 'Anime tracking',
             placement: 'account',
-            icon: null,
+            icon: 'tv',
           },
           {
             pluginId: 'anilist',
@@ -37,6 +37,7 @@ describe('pluginAccountPages', () => {
         pluginId: 'anilist',
         pluginName: 'AniList',
         pageId: 'tracking',
+        icon: 'tv',
       },
     ]);
   });
