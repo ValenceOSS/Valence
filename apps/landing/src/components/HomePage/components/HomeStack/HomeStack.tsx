@@ -8,19 +8,24 @@ import { STACK } from '@ValenceLanding/components/HomePage/components/HomeStack/
  */
 const HomeStack = () => (
   <section aria-label="Built with" className="overflow-hidden bg-[var(--home-paper)] py-6 sm:py-8">
-    <div className="[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-      <ul className="flex w-max animate-[stack-drift_60s_linear_infinite] motion-reduce:animate-none">
-        {[...STACK, ...STACK].map((tool, index) => (
-          <li
-            key={`${tool.mark}-${index.toString()}`}
-            aria-hidden={index >= STACK.length}
-            className="flex shrink-0 items-center gap-2.5 px-6 text-[var(--home-features)]"
-          >
-            <BrandGlyph of={tool.mark} size={22} />
-            <span className="whitespace-nowrap text-[0.9375rem] font-medium">{tool.name}</span>
-          </li>
-        ))}
-      </ul>
+    <div className="flex [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+      {[false, true].map((isCopy) => (
+        <ul
+          key={isCopy ? 'copy' : 'stack'}
+          aria-hidden={isCopy}
+          className="flex min-w-full shrink-0 animate-[stack-drift_60s_linear_infinite] justify-around motion-reduce:animate-none"
+        >
+          {STACK.map((tool) => (
+            <li
+              key={tool.mark}
+              className="flex shrink-0 items-center gap-2.5 px-6 text-[var(--home-features)]"
+            >
+              <BrandGlyph of={tool.mark} size={22} />
+              <span className="whitespace-nowrap text-[0.9375rem] font-medium">{tool.name}</span>
+            </li>
+          ))}
+        </ul>
+      ))}
     </div>
   </section>
 );
