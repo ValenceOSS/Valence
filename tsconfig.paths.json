@@ -538,6 +538,7 @@
       "@ValenceUI/hasFinePointer": ["./packages/ui/src/functions/hasFinePointer.ts"],
       "@ValenceUI/askForWebGlRenderer": ["./packages/ui/src/functions/askForWebGlRenderer.ts"],
       "@ValenceUI/hasHardwareGraphics": ["./packages/ui/src/functions/hasHardwareGraphics.ts"],
+      "@ValenceUI/readRootScale": ["./packages/ui/src/functions/readRootScale.ts"],
       "@ValenceUI/canDrawShaders": ["./packages/ui/src/functions/canDrawShaders.ts"],
       "@ValenceUI/reloadOnceForNewCode": ["./packages/ui/src/functions/reloadOnceForNewCode.ts"],
       "@ValenceUI/reloadWhenCodeIsGone": ["./packages/ui/src/functions/reloadWhenCodeIsGone.ts"],

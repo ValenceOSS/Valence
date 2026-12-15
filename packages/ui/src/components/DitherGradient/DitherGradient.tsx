@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { readRootScale } from '@ValenceUI/readRootScale';
 import { useReducedMotionConfig } from 'motion/react';
 import { cn } from '@ValenceUI/cn';
 import { DITHER_STOPS } from '@ValenceUI/DitherGradient/DITHER_STOPS';
@@ -111,8 +112,9 @@ const DitherGradient = ({
     };
 
     const size = () => {
-      const across = Math.max(1, Math.ceil(canvas.clientWidth / SQUARE_PX));
-      const down = Math.max(1, Math.ceil(canvas.clientHeight / SQUARE_PX));
+      const square = SQUARE_PX * readRootScale();
+      const across = Math.max(1, Math.ceil(canvas.clientWidth / square));
+      const down = Math.max(1, Math.ceil(canvas.clientHeight / square));
 
       if (squares === null) {
         if (image?.width === across && image.height === down) {

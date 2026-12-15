@@ -7,6 +7,7 @@ import { aboutQueries } from '@ValenceClient/query/aboutQueries';
 import { ShowcaseScope } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope';
 import { APP_WIDTH } from '@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/APP_WIDTH';
 import { LARGEST_SCALE } from '@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/LARGEST_SCALE';
+import { readRootScale } from '@ValenceUI/readRootScale';
 import { WIDEST_APP } from '@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/WIDEST_APP';
 import type { QueryClient } from '@tanstack/react-query';
 import type { AppWindowProps } from './AppWindow.types';
@@ -34,6 +35,7 @@ const ignore = (): void => {};
 const AppWindow = ({ here, children }: AppWindowProps) => {
   const frame = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.5);
+  const [laidOut, setLaidOut] = useState(APP_WIDTH);
 
   useLayoutEffect(() => {
     const element = frame.current;
@@ -43,12 +45,14 @@ const AppWindow = ({ here, children }: AppWindowProps) => {
     }
 
     const fit = () => {
+      const grown = readRootScale();
       const fitted = Math.max(
-        Math.min(element.clientWidth / APP_WIDTH, LARGEST_SCALE),
-        element.clientWidth / WIDEST_APP,
+        Math.min(element.clientWidth / (APP_WIDTH * grown), LARGEST_SCALE),
+        element.clientWidth / (WIDEST_APP * grown),
       );
 
       setScale(fitted);
+      setLaidOut(APP_WIDTH * grown);
       element.style.setProperty('--app-svh', `${String(element.clientHeight / fitted / 100)}px`);
     };
     const watcher = new ResizeObserver(fit);
@@ -66,7 +70,7 @@ const AppWindow = ({ here, children }: AppWindowProps) => {
           className="absolute start-0 top-0 origin-top-left"
           style={{
             width: `${String(100 / scale)}%`,
-            minWidth: APP_WIDTH,
+            minWidth: laidOut,
             height: `${String(100 / scale)}%`,
             transform: `scale(${String(scale)})`,
           }}
