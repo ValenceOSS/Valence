@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Badge } from '@ValenceUI/Badge';
 import { ToneMark } from '@ValenceUI/ToneMark';
 import { Tooltip } from '@ValenceUI/Tooltip';
@@ -14,9 +15,16 @@ import type { CardStatusProps } from './CardStatus.types';
  * @param isOpen - Whether its words are shown without a hover, as they are while the card it is on
  *   has keyboard focus, where only its mark is drawn.
  */
-const CardStatus = ({ status, isOpen = false }: CardStatusProps) =>
-  status.isIconOnly === true ? (
-    <Tooltip label={status.label} delayMilliseconds={150} {...(isOpen ? { isOpen: true } : {})}>
+const CardStatus = ({ status, isOpen = false }: CardStatusProps) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return status.isIconOnly === true ? (
+    <Tooltip
+      label={status.label}
+      delayMilliseconds={150}
+      isOpen={isOpen || isHovered}
+      onOpenChange={setIsHovered}
+    >
       <span className="inline-flex rounded-full bg-overlay backdrop-blur-md">
         {status.count === undefined ? (
           <ToneMark
@@ -52,6 +60,7 @@ const CardStatus = ({ status, isOpen = false }: CardStatusProps) =>
       </Badge>
     </span>
   );
+};
 
 CardStatus.displayName = 'CardStatus';
 

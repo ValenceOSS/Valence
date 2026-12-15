@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Tooltip } from './Tooltip';
 
 describe('Tooltip', () => {
@@ -93,5 +93,24 @@ describe('Tooltip', () => {
 
   it('sets a display name so devtools can identify it', () => {
     expect(Tooltip.displayName).toBe('Tooltip');
+  });
+
+  it('tells a caller that decides whether it shows when the pointer comes, and leaves it to them', async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+
+    render(
+      <Tooltip label="Pop out" isOpen={false} onOpenChange={onOpenChange}>
+        <button type="button" aria-label="Pop out" />
+      </Tooltip>,
+    );
+
+    await user.hover(screen.getByRole('button', { name: 'Pop out' }));
+
+    await waitFor(() => {
+      expect(onOpenChange).toHaveBeenCalledWith(true);
+    });
+
+    expect(document.querySelector('[data-slot="tooltip-content"]')).toBeNull();
   });
 });
