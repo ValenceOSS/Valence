@@ -16,6 +16,7 @@ import { profileInitial } from '@ValenceContracts/schemas/ViewerProfile';
 import { thePictureFor } from '@ValenceMobile/components/AFace/thePictureFor';
 import { decideWhatFollows } from '@ValenceClient/playback/decideWhatFollows';
 import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
+import { useShuffledNext } from '@ValenceClient/playback/useShuffledNext';
 import {
   STILL_WATCHING_ANSWER_SECONDS,
   STILL_WATCHING_OFF,
@@ -289,7 +290,16 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
   const watcher = useQuery(profileQueries.watching());
   const watchingId = watcher.data?.id ?? null;
   const watched = useQuery(viewingQueries.progress());
-  const episodes = series.data?.seasons.flatMap((season) => season.episodes) ?? [];
+  const episodes = useMemo(
+    () => series.data?.seasons.flatMap((season) => season.episodes) ?? [],
+    [series.data],
+  );
+  const [isShuffling, setIsShuffling] = useState(false);
+  const shuffled = useShuffledNext({
+    isOn: isShuffling,
+    playingId: watching?.mediaId ?? null,
+    episodes,
+  });
   const mayRequest = useMayRequest();
   const tabs = [
     { id: 'home', label: say('common.home'), icon: Home, symbol: 'house' },
@@ -441,7 +451,8 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     });
   };
 
-  const stopWatchingIt = () => {
+  const stopWatchingIt = ({ isStillShuffling = false } = {}) => {
+    setIsShuffling(isStillShuffling);
     setWatching(null);
     void cache.invalidateQueries({ queryKey: viewingQueries.progress().queryKey });
   };
@@ -478,7 +489,8 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     const playing = episodes.find((episode) => episode.id === watching?.mediaId) ?? null;
 
     return decideWhatFollows({
-      following: playing === null ? null : nextEpisode(episodes, playing),
+      following:
+        playing === null ? null : isShuffling ? shuffled.next : nextEpisode(episodes, playing),
       carriedOn,
       askAfter: watcher.data?.askStillWatchingAfter ?? STILL_WATCHING_OFF,
     });
@@ -509,7 +521,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     }
 
     if (decided.kind === 'ask') {
-      stopWatchingIt();
+      stopWatchingIt({ isStillShuffling: isShuffling });
       setAskingAbout(decided.episode);
 
       return;
@@ -580,6 +592,10 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
         watchParty.open(mediaId);
         choose(mediaId, startSeconds);
       },
+      shuffle: (mediaId) => {
+        setIsShuffling(true);
+        choose(mediaId, 0);
+      },
       watchHeld: (file) => {
         setWatchingHeld(file);
       },
@@ -612,6 +628,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
       watchFromWhereLeft: (mediaId) => latest.current?.watchFromWhereLeft(mediaId),
       watchTogether: (mediaId, startSeconds) =>
         latest.current?.watchTogether(mediaId, startSeconds),
+      shuffle: (mediaId) => latest.current?.shuffle(mediaId),
       watchHeld: (file) => latest.current?.watchHeld(file),
       join: (invitation) => latest.current?.join(invitation),
       lookAt: (mediaId) => latest.current?.lookAt(mediaId),
@@ -839,6 +856,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
         }}
         onStop={() => {
           setAskingAbout(null);
+          setIsShuffling(false);
 
           if (filmParty !== null) {
             watchParty.leave();
@@ -861,13 +879,26 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
         invitedTo={watching.invitedTo ?? null}
         mediaId={watching.mediaId}
         startSeconds={watching.startSeconds}
-        onDone={stopWatchingIt}
+        onDone={() => {
+          stopWatchingIt();
+        }}
         onEnded={whenItEnds}
         onPartyMovesTo={(mediaId) => {
           setWatching({ mediaId, startSeconds: 0 });
         }}
         willCarryOn={whatFollows().kind === 'play' && mayChooseWhatPlays}
         seasons={series.data?.seasons ?? []}
+        {...(isShuffling ? { following: shuffled.next } : {})}
+        {...(mayChooseWhatPlays && episodes.length > 1
+          ? {
+              shuffle: {
+                isOn: isShuffling,
+                onToggle: () => {
+                  setIsShuffling((was) => !was);
+                },
+              },
+            }
+          : {})}
         {...(mayChooseWhatPlays
           ? {
               onChooseEpisode: (chosen: string) => {

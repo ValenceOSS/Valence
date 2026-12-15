@@ -27,6 +27,7 @@ type TheControlsProps = {
   onStats: () => void;
   onEpisodes?: (() => void) | undefined;
   onNext?: (() => void) | undefined;
+  shuffle?: { isOn: boolean; onToggle: () => void } | undefined;
   onParty?: (() => void) | undefined;
   onCast?: (() => void) | undefined;
   castingTo?: string | null;

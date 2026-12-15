@@ -10,6 +10,8 @@ type WatchingProps = {
   onEnded?: () => void;
   seasons?: readonly { seasonNumber: number | null; episodes: readonly MediaSummary[] }[];
   onChooseEpisode?: (mediaId: string) => void;
+  following?: MediaSummary | null;
+  shuffle?: { isOn: boolean; onToggle: () => void };
   willCarryOn?: boolean;
   kept?: HeldFile;
   watchParty?: WatchPartyState;

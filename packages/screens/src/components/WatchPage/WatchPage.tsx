@@ -13,7 +13,7 @@ import { mayMoveTheParty } from '@ValenceClient/party/mayMoveTheParty';
 import { countCarriedOn } from '@ValenceClient/playback/countCarriedOn';
 import { decideWhatFollows } from '@ValenceClient/playback/decideWhatFollows';
 import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
-import { randomEpisode } from '@ValenceCore/functions/randomEpisode';
+import { useShuffledNext } from '@ValenceClient/playback/useShuffledNext';
 import { useShowEpisodes } from '@ValenceScreens/library/useShowEpisodes';
 import { watchedFraction, hasWatchedToTheEnd } from '@ValenceContracts/schemas/WatchProgress';
 import { STILL_WATCHING_OFF } from '@ValenceContracts/schemas/StillWatching';
@@ -24,10 +24,6 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import { say } from '@ValenceI18n/say';
 
 const PROGRESS_EVERY_SECONDS = 5;
-
-type Shuffled = { played: ReadonlySet<string>; after: string | null; next: MediaSummary | null };
-
-const NOT_SHUFFLED: Shuffled = { played: new Set(), after: null, next: null };
 
 /**
  * The player, filling the screen, and the watch party that may be watching along with it. Moving
@@ -97,35 +93,17 @@ const WatchPage = () => {
     );
   }, [place.playing]);
 
-  const [shuffled, setShuffled] = useState<Shuffled>(NOT_SHUFFLED);
-
-  useEffect(() => {
-    if (!place.isShuffling || playing === null) {
-      return;
-    }
-
-    setShuffled((was) => {
-      const played = was.played.has(playing.id) ? was.played : new Set([...was.played, playing.id]);
-
-      if (was.after === playing.id && played === was.played && was.next !== null) {
-        return was;
-      }
-
-      const next = randomEpisode(showEpisodes, played);
-
-      return was.after === playing.id && played === was.played && next === null
-        ? was
-        : { played, after: playing.id, next };
-    });
-  }, [place.isShuffling, playing, showEpisodes]);
+  const shuffled = useShuffledNext({
+    isOn: place.isShuffling,
+    playingId: playing?.id ?? null,
+    episodes: showEpisodes,
+  });
 
   const following =
     playing === null
       ? null
       : place.isShuffling
-        ? shuffled.after === playing.id
-          ? shuffled.next
-          : null
+        ? shuffled.next
         : nextEpisode(showEpisodes, playing);
   const decided = decideWhatFollows({
     following,
@@ -296,7 +274,6 @@ const WatchPage = () => {
               shuffle: {
                 isOn: place.isShuffling,
                 onToggle: () => {
-                  setShuffled(NOT_SHUFFLED);
                   replace({ isShuffling: !place.isShuffling });
                 },
               },

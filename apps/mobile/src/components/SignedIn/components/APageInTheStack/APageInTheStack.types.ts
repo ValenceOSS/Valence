@@ -11,6 +11,7 @@ type TheWaysOut = {
   back: () => void;
   watch: (mediaId: string, startSeconds: number) => void;
   watchFromWhereLeft: (mediaId: string) => void;
+  shuffle: (mediaId: string) => void;
   watchTogether: (mediaId: string, startSeconds: number) => void;
   watchHeld: (file: HeldFile) => void;
   join: (invitation: PartyInvitation) => void;

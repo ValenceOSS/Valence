@@ -89,6 +89,29 @@ describe('PlayerControls', () => {
     expect(props.onNext).toHaveBeenCalledTimes(1);
   });
 
+  it('offers no shuffle where the programme has nothing to shuffle', async () => {
+    const drawn = await draw().drawn;
+
+    expect(drawn.queryByRole('button', { name: 'Shuffle episodes' })).toBeNull();
+  });
+
+  it('turns shuffle on, keeping the controls up', async () => {
+    const onToggle = jest.fn();
+    const { props, drawn: drawing } = draw({ shuffle: { isOn: false, onToggle } });
+    const drawn = await drawing;
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Shuffle episodes' }));
+
+    expect(onToggle).toHaveBeenCalledTimes(1);
+    expect(props.onTouched).toHaveBeenCalled();
+  });
+
+  it('offers to stop shuffling while it is on', async () => {
+    const drawn = await draw({ shuffle: { isOn: true, onToggle: jest.fn() } }).drawn;
+
+    expect(drawn.getByRole('button', { name: 'Stop shuffling' })).toBeTruthy();
+  });
+
   it('offers no next episode where there is none', async () => {
     const drawn = await draw({ onNext: null }).drawn;
 

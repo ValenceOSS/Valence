@@ -23,6 +23,7 @@ type Place =
       subtitleLanguage?: string;
       audioLanguage?: string;
       startedFrom?: string;
+      shuffled?: readonly string[];
     };
 
 export type { Place };

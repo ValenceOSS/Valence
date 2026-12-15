@@ -9,8 +9,14 @@ type PlayerProps = {
   subtitleLanguage?: string;
   audioLanguage?: string;
   startedFrom?: string;
+  shuffled?: readonly string[];
   onLeave: () => void;
-  onNext?: (episode: MediaSummary, carriedOn: number, audioLanguage?: string) => void;
+  onNext?: (
+    episode: MediaSummary,
+    carriedOn: number,
+    audioLanguage?: string,
+    shuffled?: readonly string[],
+  ) => void;
   watchParty?: WatchPartyState;
 };
 

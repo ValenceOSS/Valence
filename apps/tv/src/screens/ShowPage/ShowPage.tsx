@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
-import { CircleCheck, EyeOff, Plus, RotateCcw, Star } from '@keyline-icons/react-native';
+import { CircleCheck, EyeOff, Plus, RotateCcw, Shuffle, Star } from '@keyline-icons/react-native';
 import { Play } from '@keyline-icons/react-native/fill';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { artworkUrl } from '@ValenceClient/library/artworkUrl';
@@ -17,6 +17,7 @@ import { useRate } from '@ValenceClient/library/useRate';
 import { useStars } from '@ValenceClient/library/useStars';
 import { resumeFor } from '@ValenceClient/playback/resumeFor';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
+import { randomEpisode } from '@ValenceCore/functions/randomEpisode';
 import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
 import { ActionRow } from '@ValenceTv/components/ActionRow/ActionRow';
 import { EpisodeCard } from '@ValenceTv/components/EpisodeCard/EpisodeCard';
@@ -70,8 +71,9 @@ const overviewOf = (show: ShowDetail, episode: MediaSummary): string | null =>
 
 /**
  * A programme's own page: everything about it beside its picture, the episode this viewer would
- * carry on with and what happens in it, the ways to watch — carry on, or start from the first — and
- * beneath, its seasons, landing on one showing its episodes. Each season's row starts from its
+ * carry on with and what happens in it, the ways to watch — carry on, start from the first, or
+ * shuffle from an episode picked at random, listed together — and beneath, its seasons, landing on
+ * one showing its episodes. Each season's row starts from its
  * first episode, rather than wherever the last season's was left. The programme can be given stars
  * from the panel down the right, which Menu closes, or hidden, once asked. Where the catalogue
  * lists aired episodes the library does not hold, somebody who may ask for shows can ask for more
@@ -84,6 +86,7 @@ const overviewOf = (show: ShowDetail, episode: MediaSummary): string | null =>
  * @param onOpenPerson - Told whose page to open, from the cast.
  * @param onOpen - Told to open the page of a title like this one.
  * @param onPlay - Told to play an episode, and from where.
+ * @param onShuffle - Told to start shuffling the programme from an episode picked at random.
  * @param onRequestMore - Told to open the show's catalogue page, to ask for more of it.
  */
 const ShowPage = ({
@@ -93,6 +96,7 @@ const ShowPage = ({
   onOpenPerson,
   onOpen,
   onPlay,
+  onShuffle,
   onRequestMore,
 }: ShowPageProps) => {
   const { progress } = useProgress();
@@ -146,6 +150,7 @@ const ShowPage = ({
   }));
 
   const first = seasons[0]?.episodes[0] ?? null;
+  const everyEpisode = show.seasons.flatMap((season) => season.episodes);
 
   const current =
     chosen ??
@@ -257,6 +262,30 @@ const ShowPage = ({
         />
       )}
 
+      {first === null || carryingOn === null || carryingOn.episode.id === first.id ? null : (
+        <ActionRow
+          label={say('tv.showPage.playFromTheFirstEpisode')}
+          icon={RotateCcw}
+          onPress={() => {
+            onPlay(first, 0);
+          }}
+        />
+      )}
+
+      {onShuffle === undefined || everyEpisode.length < 2 ? null : (
+        <ActionRow
+          label={say('common.shuffleEpisodes')}
+          icon={Shuffle}
+          onPress={() => {
+            const picked = randomEpisode(everyEpisode, new Set());
+
+            if (picked !== null) {
+              onShuffle(picked);
+            }
+          }}
+        />
+      )}
+
       {episodes.length === 0 ? null : (
         <ActionRow
           label={
@@ -271,16 +300,6 @@ const ShowPage = ({
           icon={CircleCheck}
           onPress={() => {
             mark(episodes, !isSeasonWatched);
-          }}
-        />
-      )}
-
-      {first === null || carryingOn === null || carryingOn.episode.id === first.id ? null : (
-        <ActionRow
-          label={say('tv.showPage.playFromTheFirstEpisode')}
-          icon={RotateCcw}
-          onPress={() => {
-            onPlay(first, 0);
           }}
         />
       )}

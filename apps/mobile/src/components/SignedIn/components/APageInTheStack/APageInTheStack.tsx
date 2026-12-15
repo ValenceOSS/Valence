@@ -62,6 +62,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
           libraryId={page.libraryId}
           showId={page.showId}
           onWatch={ways.watch}
+          onShuffle={ways.shuffle}
           onLookAt={ways.lookAt}
           onLookAtShow={ways.lookAtShow}
           onBack={ways.back}
@@ -74,6 +75,7 @@ const whatItShows = ({ page, ways, mayRequest, watchParty }: APageInTheStackProp
         <AProgrammeBySeries
           seriesId={page.seriesId}
           onWatch={ways.watch}
+          onShuffle={ways.shuffle}
           onLookAt={ways.lookAt}
           onLookAtShow={ways.lookAtShow}
           onBack={ways.back}

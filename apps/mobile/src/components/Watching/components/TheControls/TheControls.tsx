@@ -1,3 +1,4 @@
+import { Shuffle } from '@keyline-icons/react-native';
 import {
   Info,
   ListVideo,
@@ -173,6 +174,8 @@ const styles = StyleSheet.create({
  * @param onStats - Told they want the stats for nerds.
  * @param onEpisodes - Told they want another episode, where this is one.
  * @param onNext - Told they want the next episode now, where there is one.
+ * @param shuffle - Whether the episodes that follow are picked at random, and who to tell when it is
+ *   pressed, where they may choose.
  * @param onParty - Told they want the watch party, where one can be had.
  * @param onCast - Told they want to choose a Chromecast to play it on, where one can be.
  * @param castingTo - The device it is playing on, while it is cast, said beneath the title.
@@ -201,6 +204,7 @@ const TheControls = ({
   onStats,
   onEpisodes,
   onNext,
+  shuffle,
   onParty,
   onCast,
   castingTo = null,
@@ -427,6 +431,15 @@ const TheControls = ({
         <View style={styles.actions} pointerEvents="box-none">
           {onEpisodes === undefined ? null : (
             <APlayerAction icon={ListVideo} label={say('common.episodes')} onPress={onEpisodes} />
+          )}
+
+          {shuffle === undefined ? null : (
+            <APlayerAction
+              icon={Shuffle}
+              label={shuffle.isOn ? say('common.stopShuffling') : say('common.shuffleEpisodes')}
+              isChosen={shuffle.isOn}
+              onPress={shuffle.onToggle}
+            />
           )}
 
           {onNext === undefined ? null : (

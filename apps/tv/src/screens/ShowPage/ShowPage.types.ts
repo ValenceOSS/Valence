@@ -7,6 +7,7 @@ type ShowPageProps = {
   onOpenPerson: (personId: number) => void;
   onOpen: (media: MediaSummary) => void;
   onPlay: (episode: MediaSummary, startSeconds: number) => void;
+  onShuffle?: (episode: MediaSummary) => void;
   onRequestMore?: (tmdbId: number) => void;
 };
 

@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { RotateCcw, RotateCw, Settings, SkipForward } from '@keyline-icons/react-native';
+import { RotateCcw, RotateCw, Settings, Shuffle, SkipForward } from '@keyline-icons/react-native';
 import { Pause, Play } from '@keyline-icons/react-native/fill';
 import { Badges } from '@ValenceTv/components/Badges/Badges';
 import { Button } from '@ValenceTv/components/Button/Button';
@@ -41,6 +41,8 @@ const SKIPS_BY = 10;
  * @param onScrubPress - Told when the bar is pressed, to jump to the cursor.
  * @param onSettings - Told to open the settings: quality, sound, subtitles and speed.
  * @param onNext - Told to move on to the next episode, where there is one.
+ * @param shuffle - Whether the episodes that follow are picked at random, and who to tell when it is
+ *   pressed, for a programme with more than one episode; lit while it is on.
  * @param onTouched - Told whenever something is pressed, so the controls stay up.
  */
 const PlayerControls = ({
@@ -62,6 +64,7 @@ const PlayerControls = ({
   onScrubPress,
   onSettings,
   onNext,
+  shuffle = null,
   onTouched,
 }: PlayerControlsProps) => (
   <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
@@ -143,6 +146,18 @@ const PlayerControls = ({
           size="md"
           onPress={onSettings}
         />
+        {shuffle === null ? null : (
+          <Button
+            label={shuffle.isOn ? say('common.stopShuffling') : say('common.shuffleEpisodes')}
+            icon={Shuffle}
+            variant={shuffle.isOn ? 'soft' : 'overlay'}
+            size="md"
+            onPress={() => {
+              onTouched();
+              shuffle.onToggle();
+            }}
+          />
+        )}
         {onNext === null ? null : (
           <Button
             label={say('tv.player.playerControls.nextEpisode')}
