@@ -10,6 +10,7 @@ import { stillListening } from '@ValenceClient/books/stillListening';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { gatherSeries } from '@ValenceClient/books/gatherSeries';
 import { placeInSeries } from '@ValenceClient/books/placeInSeries';
+import { spokenWithPlace } from '@ValenceClient/books/spokenWithPlace';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
 import { APoster } from '@ValenceMobile/components/APoster/APoster';
@@ -91,9 +92,12 @@ const TheBooks = ({
                   <Button
                     key={one.book.id}
                     tone="bare"
-                    label={say('phone.theLibrary.theBooks.carryOnReadingTitle', {
-                      title: one.book.title,
-                    })}
+                    label={spokenWithPlace(
+                      say('phone.theLibrary.theBooks.carryOnReadingTitle', {
+                        title: one.book.title,
+                      }),
+                      one.book,
+                    )}
                     onPress={() => {
                       onRead(one.book.id);
                     }}
@@ -116,9 +120,12 @@ const TheBooks = ({
                   <Button
                     key={one.book.id}
                     tone="bare"
-                    label={say('phone.theLibrary.theBooks.carryOnListeningToTitle', {
-                      title: one.book.title,
-                    })}
+                    label={spokenWithPlace(
+                      say('phone.theLibrary.theBooks.carryOnListeningToTitle', {
+                        title: one.book.title,
+                      }),
+                      one.book,
+                    )}
                     onPress={() => {
                       onListen(one.book.id);
                     }}
@@ -156,7 +163,7 @@ const TheBooks = ({
           one.kind === 'book' ? (
             <Button
               tone="bare"
-              label={one.book.title}
+              label={spokenWithPlace(one.book.title, one.book)}
               onPress={() => {
                 onBook(one.book.id);
               }}
@@ -173,7 +180,10 @@ const TheBooks = ({
           ) : (
             <Button
               tone="bare"
-              label={one.series.name}
+              label={[
+                one.series.name,
+                sayCount('common.count.books', one.series.books.length),
+              ].join(', ')}
               onPress={() => {
                 setOpenSeries(one.series);
               }}
@@ -208,7 +218,7 @@ const TheBooks = ({
             <Button
               key={book.id}
               tone="bare"
-              label={book.title}
+              label={spokenWithPlace(book.title, book)}
               onPress={() => {
                 setOpenSeries(null);
                 onBook(book.id);

@@ -18,7 +18,8 @@ const TALL = 1.5;
  * An audiobook on a shelf or in a grid: its cover, lifting as the remote lands on it, with its title
  * and who wrote it beneath — or, for one somebody is partway through, a line for how far and the
  * chapter they are on. A book with no cover shows its title where the cover would be, and a book in
- * a series wears its place in it in the cover's corner.
+ * a series wears its place in it in the cover's corner. The remote's reader hears the tile's place
+ * and count with its name, since a tile is read as one.
  *
  * Given a name, it stands for something the book leads, such as a series: it shows that name in
  * place of the book's title, and how many books it holds in the other corner.
@@ -53,7 +54,9 @@ const BookTileCard = ({
 
   return (
     <Focusable
-      label={name ?? book.title}
+      label={[name ?? book.title, place?.label ?? null, countLabel ?? null]
+        .filter((part) => part !== null)
+        .join(', ')}
       shadow={{ height, cornerRadius: tokens.radii.md }}
       scale={1.1}
       hasPreferredFocus={hasPreferredFocus}

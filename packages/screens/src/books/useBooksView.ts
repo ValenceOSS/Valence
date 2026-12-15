@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { z } from 'zod';
+import { platformInUse } from '@ValenceClient/platform/installPlatform';
 
 const BooksViewSchema = z.enum(['books', 'series']);
 
@@ -15,21 +16,14 @@ const STORAGE_KEY = 'valence.booksView';
  */
 const useBooksView = (): [BooksView, (view: BooksView) => void] => {
   const [view, setView] = useState<BooksView>(() => {
-    try {
-      const kept = BooksViewSchema.safeParse(window.localStorage.getItem(STORAGE_KEY));
+    const kept = BooksViewSchema.safeParse(platformInUse().store.read(STORAGE_KEY));
 
-      return kept.success ? kept.data : 'books';
-    } catch {
-      return 'books';
-    }
+    return kept.success ? kept.data : 'books';
   });
 
   const choose = useCallback((next: BooksView) => {
     setView(next);
-
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {}
+    platformInUse().store.write(STORAGE_KEY, next);
   }, []);
 
   return [view, choose];

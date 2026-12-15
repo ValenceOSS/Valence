@@ -90,7 +90,7 @@ describe('Books', () => {
     expect(drawn.getAllByText('Golden Son')).toHaveLength(2);
     expect(onFeature).toHaveBeenLastCalledWith(`/api/books/${GOLDEN_SON.id}/cover`);
     expect(drawn.queryByText('Continue listening')).toBeNull();
-    expect(drawn.queryByText('Series')).toBeNull();
+    expect(drawn.queryByText('Book series')).toBeNull();
   });
 
   it('puts the books somebody is partway through first, saying where they are', async () => {
@@ -109,13 +109,13 @@ describe('Books', () => {
       listening: [aListening()],
     });
 
-    expect(drawn.getAllByText(/^(Continue listening|Series|All audiobooks)$/u)).toEqual([
+    expect(drawn.getAllByText(/^(Continue listening|Book series|All audiobooks)$/u)).toEqual([
       drawn.getByText('Continue listening'),
-      drawn.getByText('Series'),
+      drawn.getByText('Book series'),
       drawn.getByText('All audiobooks'),
     ]);
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Red Rising Saga' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Red Rising Saga, 2 books' }));
 
     expect(onOpenSeries).toHaveBeenCalledWith({
       name: 'Red Rising Saga',

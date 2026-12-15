@@ -51,7 +51,7 @@ const AMusicTile = ({
   return (
     <Button
       tone="bare"
-      label={title}
+      label={corner === null || isRound ? title : [title, corner.label].join(', ')}
       onPress={onPress}
       {...(onLongPress === undefined ? {} : { onLongPress })}
     >

@@ -2948,7 +2948,7 @@
   {
     "handler": "common.bookSeries",
     "text": "Série de livres",
-    "context": "A kind of thing that can be requested: every book of a series, followed as new ones are published."
+    "context": "A series of books, as against a television series: a kind of thing that can be requested, every book of a series followed as new ones are published; the choice that shows a library of books series by series; and the shelf of series on the television's books page."
   },
   {
     "handler": "common.bornBornOn",
@@ -31969,9 +31969,9 @@
     "context": "The choice in the series filter for books that are part of a series. On the Books page (from `BookLibrary`)."
   },
   {
-    "handler": "screens.bookLibrary.noSeriesInThatGenre",
-    "text": "No series in that genre yet.",
-    "context": "Shown in place of the grid of series when none has a book that passes the filters chosen. On the Books page (from `BookLibrary`)."
+    "handler": "screens.bookLibrary.noSeriesMatchThoseFilters",
+    "text": "No series match those filters.",
+    "context": "Shown in place of the grid of series when none has a book that passes the filters and status chosen. On the Books page (from `BookLibrary`)."
   },
   {
     "handler": "screens.bookLibrary.nothingInThatGenre",
@@ -45608,6 +45608,11 @@
     "handler": "tv.books.thereAreNoAudiobooksHereYet",
     "text": "Aucun livre audio pour le moment.",
     "context": "Text shown in the books of the television app."
+  },
+  {
+    "handler": "tv.bookSeriesPage.thisSeriesCouldNotBeFound",
+    "text": "Couldn’t find this series.",
+    "context": "Shown on the television's page for a series of books, in place of its books, where the series is no longer in any books library, such as when its library was removed while the page was open."
   },
   {
     "handler": "tv.chooseServer.chooseTheServerThisAndroidTV",

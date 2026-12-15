@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { answerMusicRequests } from '@ValenceScreens/testing/answerMusicRequests';
@@ -65,7 +66,6 @@ const draw = (onOpen = vi.fn()) =>
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  window.localStorage.clear();
 });
 
 describe('BookLibrary', () => {
@@ -85,7 +85,7 @@ describe('BookLibrary', () => {
     await userEvent.click(
       within(await screen.findByRole('group', { name: 'Show books or series' })).getByRole(
         'button',
-        { name: 'Series' },
+        { name: 'Book series' },
       ),
     );
 
@@ -95,7 +95,7 @@ describe('BookLibrary', () => {
     expect(within(grid).getByText('Red Rising')).toBeInTheDocument();
     expect(within(grid).getByRole('img', { name: '2 books' })).toBeInTheDocument();
     expect(within(grid).queryByText('Emma')).not.toBeInTheDocument();
-    expect(window.localStorage.getItem('valence.booksView')).toBe('series');
+    expect(platformInUse().store.read('valence.booksView')).toBe('series');
   });
 
   it('opens a series onto its books in order', async () => {
@@ -105,7 +105,7 @@ describe('BookLibrary', () => {
     await userEvent.click(
       within(await screen.findByRole('group', { name: 'Show books or series' })).getByRole(
         'button',
-        { name: 'Series' },
+        { name: 'Book series' },
       ),
     );
     await userEvent.click(
@@ -118,6 +118,46 @@ describe('BookLibrary', () => {
       .map((badge) => badge.getAttribute('aria-label'));
 
     expect(titles).toEqual(['Red Rising, book 1', 'Red Rising, book 2']);
+  });
+
+  it('shows a series whole where any one of its books passes the filters', async () => {
+    serve([
+      { ...aBook(1, 'Golden Son', { name: 'Red Rising', position: 2 }), genres: ['Fantasy'] },
+      { ...aBook(2, 'Red Rising', { name: 'Red Rising', position: 1 }), genres: ['Science'] },
+      { ...aBook(3, 'Dune', { name: 'Dune', position: 1 }), genres: ['Science'] },
+    ]);
+    draw();
+
+    await userEvent.click(
+      within(await screen.findByRole('group', { name: 'Show books or series' })).getByRole(
+        'button',
+        { name: 'Book series' },
+      ),
+    );
+    await userEvent.click(screen.getByRole('button', { name: /Genre/ }));
+    await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Fantasy' }));
+    await userEvent.keyboard('{Escape}');
+
+    const grid = screen.getByLabelText('Every series');
+
+    expect(within(grid).getByRole('img', { name: '2 books' })).toBeInTheDocument();
+    expect(within(grid).queryByText('Dune')).not.toBeInTheDocument();
+  });
+
+  it('lets go of a filter the series view does not offer on switching to it', async () => {
+    serve([...BOOKS.slice(0, 3), { ...aBook(4, 'Emma'), authors: ['Jane Austen'] }]);
+    draw();
+
+    await userEvent.click(await screen.findByRole('button', { name: /Author/ }));
+    await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Jane Austen' }));
+    await userEvent.keyboard('{Escape}');
+    await userEvent.click(
+      within(screen.getByRole('group', { name: 'Show books or series' })).getByRole('button', {
+        name: 'Book series',
+      }),
+    );
+
+    expect(within(screen.getByLabelText('Every series')).getByText('Dune')).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

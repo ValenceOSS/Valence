@@ -12,6 +12,7 @@ import { joinFacts } from '@ValenceTv/library/joinFacts';
 import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { BookSeriesPageProps } from './BookSeriesPage.types';
+import { say } from '@ValenceI18n/say';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
@@ -20,7 +21,8 @@ const ACROSS = 6;
 /**
  * A series of audiobooks, opened from its place on the books page: its name, large, who wrote it
  * and how many of its books there are to hear, and beneath them every one of them in the order they
- * are heard, each wearing its place in the series and opening as any book does.
+ * are heard, each wearing its place in the series and opening as any book does. Where the series is
+ * no longer in any books library, it says it could not be found.
  *
  * @param libraryIds - The books libraries.
  * @param name - The series.
@@ -41,7 +43,11 @@ const BookSeriesPage = ({ libraryIds, name, onOpen }: BookSeriesPageProps) => {
   if (series === null) {
     return (
       <View style={styles.waiting}>
-        {isPending ? <ActivityIndicator size="large" color={tokens.colours.text} /> : null}
+        {isPending ? (
+          <ActivityIndicator size="large" color={tokens.colours.text} />
+        ) : (
+          <Text style={styles.problem}>{say('tv.bookSeriesPage.thisSeriesCouldNotBeFound')}</Text>
+        )}
       </View>
     );
   }
@@ -91,6 +97,11 @@ BookSeriesPage.displayName = 'BookSeriesPage';
 const styles = StyleSheet.create({
   page: { flex: 1 },
   waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  problem: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+  },
   inside: { paddingTop: tokens.space.xl, paddingBottom: tokens.space.xl, gap: tokens.space.md },
   hero: { paddingHorizontal: tokens.space.edge, gap: tokens.space.xs },
   name: {

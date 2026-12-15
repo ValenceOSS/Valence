@@ -51,6 +51,9 @@ describe('BookTile', () => {
 
     expect(drawn.getByText('#2')).toBeOnTheScreen();
     expect(drawn.getByLabelText('Red Rising Saga, book 2')).toBeOnTheScreen();
+    expect(
+      drawn.getByRole('button', { name: 'Red Rising, Red Rising Saga, book 2' }),
+    ).toBeOnTheScreen();
   });
 
   it('shows a name in place of its title, with how many it holds, and no place', async () => {
@@ -71,7 +74,7 @@ describe('BookTile', () => {
     expect(drawn.getByLabelText('3 books')).toBeOnTheScreen();
     expect(drawn.queryByText('#2')).toBeNull();
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Red Rising Saga' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Red Rising Saga, 3 books' }));
 
     expect(onPress).toHaveBeenCalledWith({ ...book, series: IN_A_SERIES });
   });

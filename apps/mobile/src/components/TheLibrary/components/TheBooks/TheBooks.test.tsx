@@ -82,6 +82,7 @@ describe('TheBooks', () => {
 
     expect(await drawn.findByLabelText('Dune Chronicles, book 1')).toBeTruthy();
     expect(drawn.getByText('#1')).toBeTruthy();
+    expect(drawn.getByRole('button', { name: 'Dune, Dune Chronicles, book 1' })).toBeTruthy();
   });
 
   it('counts a series’ books on its cover, and names who wrote it', async () => {
@@ -107,6 +108,7 @@ describe('TheBooks', () => {
 
     expect(await drawn.findByLabelText('2 books')).toBeTruthy();
     expect(drawn.queryByText('2 books')).toBeNull();
+    expect(drawn.getByRole('button', { name: 'Dune Chronicles, 2 books' })).toBeTruthy();
     expect(drawn.getByText('Frank Herbert')).toBeTruthy();
   });
 

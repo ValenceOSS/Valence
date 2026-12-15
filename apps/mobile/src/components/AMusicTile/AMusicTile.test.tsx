@@ -23,11 +23,15 @@ describe('AMusicTile', () => {
 
     expect(square.getByText('#1')).toBeTruthy();
     expect(square.getByLabelText('Red Rising Saga, book 1')).toBeTruthy();
+    expect(
+      square.getByRole('button', { name: 'Red Rising, Red Rising Saga, book 1' }),
+    ).toBeTruthy();
 
     const round = await render(
       <AMusicTile title="Red Rising" artwork={null} corner={corner} isRound onPress={jest.fn()} />,
     );
 
     expect(round.queryByText('#1')).toBeNull();
+    expect(round.getByRole('button', { name: 'Red Rising' })).toBeTruthy();
   });
 });

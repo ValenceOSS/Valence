@@ -74,6 +74,13 @@ describe('BookSeriesPage', () => {
     expect(drawn.container.queryAll((node) => node.type === 'ActivityIndicator')).toHaveLength(1);
   });
 
+  it('says it could not find the series where none of the books are in it any more', async () => {
+    const { drawn } = await draw({ books: [DUNE] });
+
+    expect(drawn.getByText('Couldn’t find this series.')).toBeTruthy();
+    expect(drawn.container.queryAll((node) => node.type === 'ActivityIndicator')).toHaveLength(0);
+  });
+
   it('names the series, who wrote it and how many books it has, then its books in order', async () => {
     const { drawn } = await draw();
 
@@ -90,13 +97,15 @@ describe('BookSeriesPage', () => {
     const { drawn } = await draw({ name: ' red rising saga' });
 
     expect(drawn.getByText('Red Rising Saga')).toBeTruthy();
-    expect(drawn.getByRole('button', { name: 'Golden Son' })).toBeTruthy();
+    expect(drawn.getByRole('button', { name: 'Golden Son, Red Rising Saga, book 2' })).toBeTruthy();
   });
 
   it('hands back the book chosen', async () => {
     const { drawn, onOpen } = await draw();
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Golden Son' }));
+    await userEvent.press(
+      drawn.getByRole('button', { name: 'Golden Son, Red Rising Saga, book 2' }),
+    );
 
     expect(onOpen).toHaveBeenCalledWith(GOLDEN_SON);
   });

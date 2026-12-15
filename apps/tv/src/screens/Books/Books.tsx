@@ -199,7 +199,7 @@ const BooksPage = ({ libraryIds, onOpen, onOpenSeries, onFeature, upTo }: BooksP
 
           {series.length === 0 ? null : (
             <BookShelf
-              title={say('common.series')}
+              title={say('common.bookSeries')}
               books={series}
               onOpen={onOpen}
               onOpenSeries={onOpenSeries}

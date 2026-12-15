@@ -118,8 +118,9 @@ const BOOK_STATUSES: readonly BookStatus[] = [
  * same bar of filters the films have, and drawn at the size chosen.
  *
  * Where any of its books are in a series, it can be looked at series by series instead: a card for
- * each series its books are in, sorted and narrowed by the same choices, a series showing where any
- * of its books pass them. A series opens onto its books in the order they are read. It stands aside
+ * each series its books are in, sorted and narrowed by the same choices, a series showing whole
+ * where any of its books pass them. Switching to it lets go of any filter it does not offer, which
+ * would otherwise narrow the series with no way to see or clear it. A series opens onto its books in the order they are read. It stands aside
  * while one of them is open and comes back once that book is closed, so going from one book of a
  * series to the next is a step back rather than a search.
  *
@@ -179,10 +180,19 @@ const BookLibrary = ({
     [books, inASeries, view, chosen, status, statusOf],
   );
   const shown = useMemo(() => sortedBy(passing, sort, bookFacts), [passing, sort]);
-  const series = useMemo(
-    () => (view === 'series' ? sortedBy(seriesIn(passing), sort, seriesFacts) : []),
-    [view, passing, sort],
-  );
+  const series = useMemo(() => {
+    if (view !== 'series') {
+      return [];
+    }
+
+    const passes = new Set(passing.map((book) => book.id));
+
+    return sortedBy(
+      everySeries.filter((one) => one.books.some((book) => passes.has(book.id))),
+      sort,
+      seriesFacts,
+    );
+  }, [view, passing, everySeries, sort]);
   const statusNames: Record<BookStatus, string> = {
     notStarted: say('screens.smartRules.notStarted'),
     inProgress: say('common.inProgress'),
@@ -244,14 +254,18 @@ const BookLibrary = ({
                 className="shrink-0"
                 items={[
                   { id: 'books', label: say('common.books') },
-                  { id: 'series', label: say('common.series') },
+                  { id: 'series', label: say('common.bookSeries') },
                 ]}
                 value={view}
                 onSelect={(id) => {
                   if (id === 'series') {
-                    setChosen(
-                      (was) => new Set([...was].filter((one) => !one.startsWith('series:'))),
+                    const offered = new Set(
+                      bookFilterGroups(inASeries).flatMap((group) =>
+                        group.options.map((option) => option.id),
+                      ),
                     );
+
+                    setChosen((was) => new Set([...was].filter((one) => offered.has(one))));
                   }
 
                   setView(id === 'series' ? 'series' : 'books');
@@ -331,7 +345,7 @@ const BookLibrary = ({
         {view === 'series' ? (
           series.length === 0 ? (
             <p className="font-body text-sm text-text-muted">
-              {say('screens.bookLibrary.noSeriesInThatGenre')}
+              {say('screens.bookLibrary.noSeriesMatchThoseFilters')}
             </p>
           ) : (
             <SeriesGrid

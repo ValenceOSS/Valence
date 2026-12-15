@@ -48,7 +48,7 @@ describe('BookShelf', () => {
       <BookShelf title="Series" books={[{ series: SAGA }]} onOpen={jest.fn()} />,
     );
 
-    expect(drawn.getByRole('button', { name: 'Red Rising Saga' })).toBeOnTheScreen();
+    expect(drawn.getByRole('button', { name: 'Red Rising Saga, 2 books' })).toBeOnTheScreen();
     expect(drawn.getByText('Pierce Brown, Ada Palmer')).toBeOnTheScreen();
     expect(drawn.getByLabelText('2 books')).toBeOnTheScreen();
     expect(drawn.queryByText('Golden Son')).toBeNull();
@@ -66,7 +66,7 @@ describe('BookShelf', () => {
       />,
     );
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Red Rising Saga' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Red Rising Saga, 2 books' }));
 
     expect(onOpenSeries).toHaveBeenCalledWith(SAGA);
     expect(onOpen).not.toHaveBeenCalled();
