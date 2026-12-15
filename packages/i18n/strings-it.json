@@ -2820,11 +2820,6 @@
     "context": "Text shown, used in several places, among them the book page of the television app and the book dialog."
   },
   {
-    "handler": "common.audiobooks",
-    "text": "Audiobooks",
-    "context": "A kind of thing to search for, and the heading over the audiobooks a search found."
-  },
-  {
     "handler": "common.audioOnly",
     "text": "Solo audio",
     "context": "Shown, used in the encoding panel in the admin area and in the reencode dialog."
@@ -17772,11 +17767,6 @@
     "handler": "screens.adminArea.askForMediaDialog.askedForIt",
     "text": "Richiesto.",
     "context": "A short message shown once something is done in the ask for media dialog in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.askForMediaDialog.audiobooks",
-    "text": "Audiobooks",
-    "context": "In the admin area's dialog for asking for media: the kind of thing to search for, when asking for an audiobook."
   },
   {
     "handler": "screens.adminArea.askForMediaDialog.findAFilmASeriesAn",
@@ -40013,11 +40003,6 @@
     "handler": "screens.scrollingPages.theEnd",
     "text": "La fine",
     "context": "Text shown in the scrolling pages."
-  },
-  {
-    "handler": "screens.searchArea.availableToRequest",
-    "text": "Available to request",
-    "context": "Heading over what the catalogues found for a search that is not in the library yet, in the search sheet, beneath what the library found."
   },
   {
     "handler": "screens.searchArea.discoverPointer.cantFindIt",

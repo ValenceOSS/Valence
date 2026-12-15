@@ -73,7 +73,7 @@ const KINDS: readonly { id: MediaRequestKind; label: string; searchFor: string }
   },
   {
     id: 'book',
-    label: say('screens.adminArea.askForMediaDialog.audiobooks'),
+    label: say('screens.adminArea.cataloguePanel.audiobooks'),
     searchFor: say('screens.adminArea.askForMediaDialog.searchForAnAudiobook'),
   },
 ];

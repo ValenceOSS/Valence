@@ -12,7 +12,11 @@ const LOOKS: Record<
   films: { title: say('common.films'), cards: 'library', cover: 'aspect-[2/3] w-full' },
   shows: { title: say('common.shows'), cards: 'library', cover: 'aspect-[2/3] w-full' },
   books: { title: say('common.books'), cards: 'library', cover: 'aspect-[2/3] w-full' },
-  audiobooks: { title: say('common.audiobooks'), cards: 'large', cover: 'aspect-square w-full' },
+  audiobooks: {
+    title: say('screens.adminArea.cataloguePanel.audiobooks'),
+    cards: 'large',
+    cover: 'aspect-square w-full',
+  },
   artists: {
     title: say('common.artists'),
     cards: 'library',

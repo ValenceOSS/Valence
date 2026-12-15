@@ -44,12 +44,12 @@ const RequestableResults = ({
 
   return (
     <section
-      aria-label={say('screens.searchArea.availableToRequest')}
+      aria-label={say('common.whatThereIsToAskFor')}
       className={cn('flex flex-col gap-6 border-t border-[var(--card-face-line)] pt-8', className)}
       style={style}
     >
       <h2 className="font-display text-2xl font-medium tracking-tight text-text">
-        {say('screens.searchArea.availableToRequest')}
+        {say('common.whatThereIsToAskFor')}
       </h2>
 
       {isEmpty ? null : (

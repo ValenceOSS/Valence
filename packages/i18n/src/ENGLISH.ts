@@ -724,7 +724,6 @@ const ENGLISH = {
   'common.atUsername': '@{username}',
   'common.audio': 'Audio',
   'common.audiobook': 'Audiobook',
-  'common.audiobooks': 'Audiobooks',
   'common.audioOnly': 'Audio only',
   'common.authenticatorCode': 'Authenticator code',
   'common.auto': 'Auto',
@@ -4391,7 +4390,6 @@ const ENGLISH = {
   'screens.adminArea.artworkPicker.whichPicture': 'Artwork type',
   'screens.adminArea.askedLabelToStop': 'Stopping {label}.',
   'screens.adminArea.askForMediaDialog.askedForIt': 'Requested.',
-  'screens.adminArea.askForMediaDialog.audiobooks': 'Audiobooks',
   'screens.adminArea.askForMediaDialog.findAFilmASeriesAn':
     'Search for a film, series, artist, album or audiobook. Once the request is approved, it’s searched for, downloaded and added to its library.',
   'screens.adminArea.askForMediaDialog.findReleases': 'Find releases',
@@ -10063,7 +10061,6 @@ const ENGLISH = {
   'screens.rolesPanel.roleMembers.everyoneElse': 'Everyone else',
   'screens.rolesPanel.roleMembers.whetherNameHoldsThisRole': '{name} has this role',
   'screens.scrollingPages.theEnd': 'The end',
-  'screens.searchArea.availableToRequest': 'Available to request',
   'screens.searchArea.discoverPointer.cantFindIt': 'Can’t find what you’re looking for?',
   'screens.searchArea.discoverPointer.discoverHasCount.one':
     'Discover has {count} result for “{query}” that you can request.',
