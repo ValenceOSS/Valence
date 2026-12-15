@@ -65,6 +65,15 @@ describe('searching a client that finds its own releases', () => {
     expect(channel.call).not.toHaveBeenCalled();
   });
 
+  it('never asks it for the newest releases, which it has no list of', async () => {
+    const channel = aChannel({ releases: [] });
+
+    expect(
+      await createPluginSearcher(CLIENT, channel).search({ query: '', mode: 'search' }),
+    ).toEqual([]);
+    expect(channel.call).not.toHaveBeenCalled();
+  });
+
   it('fails as an indexer would where the plugin refuses or answers nonsense', async () => {
     await expect(
       createPluginSearcher(

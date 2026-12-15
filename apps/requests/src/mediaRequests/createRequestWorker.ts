@@ -2168,8 +2168,13 @@ const createRequestWorker = ({
         return;
       }
 
-      const outcome = await indexers.search({ query: '', mode: 'search' });
       const kept = await indexers.list();
+      const amongEach = wanting.map((one) => indexersFor(one.request, kept));
+      const outcome = await indexers.search({ query: '', mode: 'search' }, null, {
+        among: amongEach.some((ids) => ids === undefined)
+          ? undefined
+          : [...new Set(amongEach.flatMap((ids) => ids ?? []))],
+      });
 
       for (const one of wanting) {
         await holding(one.request.id, async () => {
