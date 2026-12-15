@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { FocusEvent } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { cn } from '@ValenceUI/cn';
 import { hasFinePointer } from '@ValenceUI/hasFinePointer';
@@ -60,8 +61,8 @@ const MOST_MARKS = 3;
  *   how many more.
  * @param status - Where the thing stands, such as a request downloading, as a badge in its tone in
  *   the bottom left corner of the artwork, beside where it comes from; or, where the page explains
- *   its colours elsewhere, as only its mark in its colour, said in full on hover, with a count beside
- *   it where one is worth seeing at a glance.
+ *   its colours elsewhere, as only its mark in its colour, said in full on hover and while the card has
+ *   keyboard focus, with a count beside it where one is worth seeing at a glance.
  * @param count - A number to show in the top right corner of the artwork, such as how many episodes
  *   are left to watch; nothing is drawn for none.
  * @param countLabel - What the number means, read out and shown on hover.
@@ -119,6 +120,15 @@ const MediaCard = ({
   const [canHover] = useState(hasFinePointer);
   const [isLogoMissing, setIsLogoMissing] = useState(false);
   const [missingImageUrl, setMissingImageUrl] = useState<string | null>(null);
+  const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
+  const focusProps = {
+    onFocus: (event: FocusEvent<HTMLElement>) => {
+      setIsKeyboardFocused(event.currentTarget.matches(':focus-visible'));
+    },
+    onBlur: () => {
+      setIsKeyboardFocused(false);
+    },
+  };
   const showsImage = imageUrl !== undefined && missingImageUrl !== imageUrl;
 
   const motionProps = {
@@ -276,7 +286,9 @@ const MediaCard = ({
                   </span>
                 )}
 
-                {status === undefined ? null : <CardStatus status={status} />}
+                {status === undefined ? null : (
+                  <CardStatus status={status} isOpen={isKeyboardFocused} />
+                )}
               </span>
             )}
 
@@ -355,7 +367,13 @@ const MediaCard = ({
 
   if (href !== undefined) {
     return (
-      <Link href={href} look="bare" onNavigate={onSelect} className="block w-full rounded-md">
+      <Link
+        href={href}
+        look="bare"
+        onNavigate={onSelect}
+        {...focusProps}
+        className="block w-full rounded-md"
+      >
         <motion.span {...motionProps} className={cn(face, 'focus-visible:outline-none')}>
           {body}
         </motion.span>
@@ -364,7 +382,13 @@ const MediaCard = ({
   }
 
   return (
-    <motion.button type="button" onClick={onSelect} {...motionProps} className={face}>
+    <motion.button
+      type="button"
+      onClick={onSelect}
+      {...focusProps}
+      {...motionProps}
+      className={face}
+    >
       {body}
     </motion.button>
   );

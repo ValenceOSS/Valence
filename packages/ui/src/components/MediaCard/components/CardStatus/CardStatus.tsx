@@ -11,10 +11,12 @@ import type { CardStatusProps } from './CardStatus.types';
  *
  * @param status - What the status says, its tone, any mark of its own, whether it is only that
  *   mark, and any count to show beside it.
+ * @param isOpen - Whether its words are shown without a hover, as they are while the card it is on
+ *   has keyboard focus, where only its mark is drawn.
  */
-const CardStatus = ({ status }: CardStatusProps) =>
+const CardStatus = ({ status, isOpen = false }: CardStatusProps) =>
   status.isIconOnly === true ? (
-    <Tooltip label={status.label} delayMilliseconds={150}>
+    <Tooltip label={status.label} delayMilliseconds={150} {...(isOpen ? { isOpen: true } : {})}>
       <span className="inline-flex rounded-full bg-overlay backdrop-blur-md">
         {status.count === undefined ? (
           <ToneMark
