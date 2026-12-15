@@ -1,4 +1,4 @@
-import type { HTMLInputAutoCompleteAttribute } from 'react';
+import type { HTMLInputAutoCompleteAttribute, KeyboardEvent } from 'react';
 
 type UsernameFieldProps = {
   value: string;
@@ -9,6 +9,9 @@ type UsernameFieldProps = {
   checksAvailability?: boolean;
   autoComplete?: HTMLInputAutoCompleteAttribute;
   problem?: string;
+  isLabelHidden?: boolean;
+  onBlur?: () => void;
+  onKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void;
   descriptionPlacement?: 'above' | 'below';
   className?: string;
 };

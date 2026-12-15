@@ -1,33 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { PenSparkles as EditIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
-import { ScrollRail } from '@ValenceUI/ScrollRail';
 import { TextField } from '@ValenceUI/TextField';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { useProfileSetting } from '@ValenceScreens/profiles/useProfileSetting';
 import { NAME_MAX, PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
 import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
 import { KeptFaceEditor } from '@ValenceScreens/components/KeptFaceEditor/KeptFaceEditor';
-import { ColourChoice } from '@ValenceScreens/components/ColourChoice/ColourChoice';
+import { ColourRail } from '@ValenceScreens/components/ColourRail/ColourRail';
+import { useSettlingColour } from '@ValenceScreens/profiles/useSettlingColour';
 import { say } from '@ValenceI18n/say';
 import type { IdentityRowsProps } from './IdentityRows.types';
-
-const COLOUR_SETTLES_AFTER = 500;
-
-const OFFERED_COLOURS = [
-  PROFILE_COLOURS[0],
-  PROFILE_COLOURS[1],
-  PROFILE_COLOURS[6],
-  PROFILE_COLOURS[2],
-  PROFILE_COLOURS[8],
-  PROFILE_COLOURS[3],
-  PROFILE_COLOURS[4],
-  PROFILE_COLOURS[11],
-  PROFILE_COLOURS[5],
-];
 
 /**
  * Who the profile watching is to everybody else: its face, its name and the colour behind it, side
@@ -42,41 +27,11 @@ const IdentityRows = ({ onKept }: IdentityRowsProps) => {
   const profile = useQuery(profileQueries.watching()).data ?? null;
   const keep = useProfileSetting(onKept);
   const [typed, setTyped] = useState<string | null>(null);
-  const [colour, setColour] = useState<ProfileColour | null>(null);
   const [sending, setSending] = useState<File | null>(null);
   const [isEditing, setIsEditing] = useState(false);
-  const settling = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const unsent = useRef<ProfileColour | null>(null);
-
-  const sendColour = () => {
-    const chosen = unsent.current;
-
-    unsent.current = null;
-    settling.current = null;
-
-    if (chosen === null) {
-      return;
-    }
-
+  const { moving: colour, choose: chooseColour } = useSettlingColour((chosen) => {
     keep({ colour: chosen });
-    setColour(null);
-  };
-
-  const sendColourOnLeaving = useRef(sendColour);
-
-  useEffect(() => {
-    sendColourOnLeaving.current = sendColour;
   });
-
-  useEffect(
-    () => () => {
-      if (settling.current !== null) {
-        clearTimeout(settling.current);
-        sendColourOnLeaving.current();
-      }
-    },
-    [],
-  );
 
   const keepName = () => {
     if (typed === null || profile === null) {
@@ -154,34 +109,14 @@ const IdentityRows = ({ onKept }: IdentityRowsProps) => {
         />
       </div>
 
-      <div className="flex min-w-0 flex-[1_1_12rem] flex-col gap-1.5">
-        <span className="text-[0.9375rem] font-semibold leading-tight text-text">
-          {say('common.colour')}
-        </span>
-
-        <ScrollRail className="-m-1.5">
-          <ColourChoice
-            className="min-h-9 w-max flex-nowrap p-1.5 [&>*]:shrink-0"
-            label={say('common.colour')}
-            value={colour ?? profile?.colour ?? PROFILE_COLOURS[3]}
-            presets={OFFERED_COLOURS}
-            onChange={(next) => {
-              if (profile === null) {
-                return;
-              }
-
-              setColour(next);
-              unsent.current = next;
-
-              if (settling.current !== null) {
-                clearTimeout(settling.current);
-              }
-
-              settling.current = setTimeout(sendColour, COLOUR_SETTLES_AFTER);
-            }}
-          />
-        </ScrollRail>
-      </div>
+      <ColourRail
+        value={colour ?? profile?.colour ?? PROFILE_COLOURS[3]}
+        onChange={(next) => {
+          if (profile !== null) {
+            chooseColour(next);
+          }
+        }}
+      />
 
       {profile === null ? null : (
         <KeptFaceEditor

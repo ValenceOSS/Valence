@@ -68,7 +68,8 @@ describe('SetupLinkSection', () => {
 
     expect(screen.getByText(/Waiting for Ada to set up/)).toBeInTheDocument();
     expect(screen.getByText(/doesn’t keep a copy/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /New link/ })).toBeInTheDocument();
+    expect(screen.getByText('New link')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Create/ })).toBeInTheDocument();
   });
 
   it('makes a new link for as long as chosen, and holds it to show', async () => {
@@ -77,7 +78,7 @@ describe('SetupLinkSection', () => {
     const told = draw({ account: account() });
 
     await userEvent.click(screen.getByRole('button', { name: '1 day' }));
-    await userEvent.click(screen.getByRole('button', { name: /New link/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Create/ }));
 
     expect(issueSetupLink).toHaveBeenCalledWith('usr-1', 1);
     expect(told.onHeld).toHaveBeenCalledWith(LINK);
@@ -94,8 +95,8 @@ describe('SetupLinkSection', () => {
     draw({ account: account({ canSignIn: true, setup: { state: 'none', expiresAt: null } }) });
 
     expect(screen.getByText(/choose a new password or passkey/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Create setup link/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Revoke link' })).not.toBeInTheDocument();
+    expect(screen.getByText('Create setup link')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Revoke' })).not.toBeInTheDocument();
   });
 
   it('emails a new link where there is none on screen', async () => {
@@ -119,7 +120,7 @@ describe('SetupLinkSection', () => {
 
     const told = draw({ account: account(), held: LINK });
 
-    await userEvent.click(screen.getByRole('button', { name: 'Revoke link' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Revoke' }));
 
     const confirming = await screen.findByRole('dialog');
 

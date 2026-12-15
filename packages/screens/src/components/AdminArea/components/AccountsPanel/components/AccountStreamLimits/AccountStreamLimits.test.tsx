@@ -12,13 +12,6 @@ vi.mock('@ValenceClient/admin/saveAccountStreamLimit', () => ({ saveAccountStrea
 
 const FREE = { maxBitrateKbps: null, maxStreams: null, maxQuality: null, limitsDownloads: false };
 
-const HELD: StreamLimit = {
-  maxBitrateKbps: 8000,
-  maxStreams: 2,
-  maxQuality: '1080p',
-  limitsDownloads: true,
-};
-
 const UNUSUAL: StreamLimit = {
   maxBitrateKbps: 15_000,
   maxStreams: 7,
@@ -32,35 +25,29 @@ beforeEach(() => {
 });
 
 describe('AccountStreamLimits', () => {
-  it('saves the quality, downloads, bitrate in megabits and streams as chosen', async () => {
+  it('keeps a limit the moment it is chosen', async () => {
+    const kept: StreamLimit = { ...FREE, maxBitrateKbps: 8000 };
+
     vi.mocked(saveAccountStreamLimit).mockResolvedValue({
-      own: HELD,
-      effective: HELD,
+      own: kept,
+      effective: kept,
       streamsNow: 1,
     });
     const user = userEvent.setup();
 
     renderInAnAddress(<AccountStreamLimits accountId="ada" />);
 
-    expect(await screen.findByText('Streaming now: 1')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Highest bitrate' })).toBeInTheDocument();
     expect(screen.queryByRole('switch', { name: 'Limit downloads too' })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Highest quality' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: '1080p' }));
-    await user.click(screen.getByRole('switch', { name: 'Limit downloads too' }));
     await user.click(screen.getByRole('button', { name: 'Highest bitrate' }));
     await user.click(await screen.findByRole('menuitemradio', { name: '8 Mbps' }));
-    await user.click(screen.getByRole('button', { name: 'Streams at once' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: '2' }));
-    await user.click(screen.getByRole('button', { name: 'Save' }));
 
-    expect(saveAccountStreamLimit).toHaveBeenCalledWith('ada', {
-      maxBitrateKbps: 8000,
-      maxStreams: 2,
-      maxQuality: '1080p',
-      limitsDownloads: true,
+    expect(saveAccountStreamLimit).toHaveBeenCalledWith('ada', kept);
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Highest bitrate' })).toHaveTextContent('8 Mbps');
     });
-    expect(await screen.findByText('Streaming limits saved.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Save' })).not.toBeInTheDocument();
   });
 
   it('says where its roles hold it to less than its own limit', async () => {
@@ -90,7 +77,7 @@ describe('AccountStreamLimits', () => {
       expect(screen.getByRole('button', { name: 'Highest bitrate' })).toHaveTextContent('15 Mbps');
     });
     expect(screen.getByRole('button', { name: 'Streams at once' })).toHaveTextContent('7');
-    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    expect(saveAccountStreamLimit).not.toHaveBeenCalled();
 
     await user.click(screen.getByRole('button', { name: 'Highest bitrate' }));
 

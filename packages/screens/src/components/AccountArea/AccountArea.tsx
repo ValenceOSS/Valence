@@ -24,7 +24,7 @@ import { DiscordSettings } from '@ValenceScreens/components/DiscordSettings/Disc
 import { TwoFactorSetup } from '@ValenceScreens/components/TwoFactorSetup/TwoFactorSetup';
 import { PasskeySetup } from '@ValenceScreens/components/PasskeySetup/PasskeySetup';
 import { FirstPassword } from '@ValenceScreens/components/FirstPassword/FirstPassword';
-import { DeviceList } from '@ValenceScreens/components/AccountArea/components/DeviceList/DeviceList';
+import { DeviceList } from '@ValenceScreens/components/DeviceList/DeviceList';
 import { SharePanel } from '@ValenceScreens/components/AccountArea/components/SharePanel/SharePanel';
 import { PluginSurfaceView } from '@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView';
 import type { AccountAreaProps, PluginAccountPage } from './AccountArea.types';
@@ -175,7 +175,7 @@ const AccountArea = ({
       initial={{ opacity: 0, transform: 'translateY(4px)' }}
       animate={{ opacity: 1, transform: 'translateY(0px)' }}
       transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-      className="flex w-full flex-col gap-4"
+      className="flex min-h-0 w-full flex-1 flex-col gap-4"
     >
       {page}
     </motion.div>

@@ -1012,6 +1012,7 @@ const ENGLISH = {
   'common.enterACodeFromYourApp':
     'Enter a code from your authenticator app to finish. Two-factor authentication isn’t turned on until you do.',
   'common.enterAName': 'Enter a name.',
+  'common.enterAUsername': 'Enter a username.',
   'common.enterOneOfTheBackupCodes':
     'Enter one of the backup codes you saved. Each code can only be used once.',
   'common.enterTheCodeFromYourAuthenticator': 'Enter the code from your authenticator app.',
@@ -1152,7 +1153,6 @@ const ENGLISH = {
   'common.language': 'Language',
   'common.large': 'Large',
   'common.larger': 'Larger',
-  'common.lastActive': 'Last active',
   'common.lastActiveWhen': 'Last active {lastActiveAt}',
   'common.lastFm': 'Last.fm',
   'common.lastReadLastReadAt': 'Last synced {lastReadAt}',
@@ -3791,8 +3791,6 @@ const ENGLISH = {
   'screens.accountsPanel.accountDevices.nameIsSignedOut': '{name} is signed out.',
   'screens.accountsPanel.accountDevices.thisAccountIsNotSignedIn':
     'This account isn’t signed in on any device.',
-  'screens.accountsPanel.accountDevices.whereThisAccountIsSignedInCouldNotBeRead':
-    'Couldn’t load this account’s signed-in devices.',
   'screens.accountStanding.active': 'Active',
   'screens.accountStanding.cannotSignInYet': 'Can’t sign in yet',
   'screens.accountStanding.linkExpired': 'Link expired',
@@ -3994,6 +3992,15 @@ const ENGLISH = {
   'screens.adminArea.accelerationOptions.useWhicheverTheMachineProvesIt':
     'Use whichever the server supports',
   'screens.adminArea.accelerationOptions.vAAPI': 'VAAPI',
+  'screens.adminArea.accountEditor.devicesDetail': 'Devices signed in to their account',
+  'screens.adminArea.accountEditor.librariesDetail':
+    'Which libraries they can see, and up to what age rating',
+  'screens.adminArea.accountEditor.profileDetail':
+    'Their name, picture and the details they sign in with',
+  'screens.adminArea.accountEditor.profilesDetail': 'Everyone who watches on their account',
+  'screens.adminArea.accountEditor.rolesDetail': 'What they’re allowed to do on this server',
+  'screens.adminArea.accountEditor.securityDetail': 'Their setup link, password and sessions',
+  'screens.adminArea.accountEditor.streamingDetail': 'How fast and how many streams they may play',
   'screens.adminArea.accountsPanel.aBanSignsThemOutAndKeepsThemOut':
     'Banning signs them out on every device and blocks sign-in until you unban them.',
   'screens.adminArea.accountsPanel.accountUnbanned': 'Account unbanned.',
@@ -4084,8 +4091,6 @@ const ENGLISH = {
   'screens.adminArea.accountStreamLimits.rolesHoldTheBitrate': 'Its roles hold it to {mbps} Mbps.',
   'screens.adminArea.accountStreamLimits.rolesHoldTheStreams':
     'Its roles hold it to {count} at once.',
-  'screens.adminArea.accountStreamLimits.saved': 'Streaming limits saved.',
-  'screens.adminArea.accountStreamLimits.streamingNow': 'Streaming now: {count}',
   'screens.adminArea.accountStreamLimits.streamsAtOnce': 'Streams at once',
   'screens.adminArea.accountStreamLimits.streamsAtOnceDetail':
     'How many things this account may play at the same time, across every device. Leave it empty for no limit.',
@@ -7266,6 +7271,7 @@ const ENGLISH = {
   'screens.adminArea.streamLimitCard.howManyThingsCanPlayAt':
     'How many things can play at once, across every device and profile.',
   'screens.adminArea.streamLimitCard.limitDownloadsToo': 'Limit downloads too',
+  'screens.adminArea.streamLimitCard.limits': 'Limits',
   'screens.adminArea.streamLimitCard.lowerLimitsMeanMoreOfWhat':
     'Lower limits mean more of what’s played has to be transcoded, which puts more load on the server’s CPU or GPU.',
   'screens.adminArea.subtitlesCard.aLargerModelHearsBetter':

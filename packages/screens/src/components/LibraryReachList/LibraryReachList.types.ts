@@ -6,7 +6,8 @@ type LibraryReachListProps<Shelf extends LibraryReach> = {
   whose: string;
   onChange: (shelf: Shelf, changes: Partial<LibraryReach>) => void;
   agesFor?: (shelf: Shelf) => MenuOption[];
-  changing?: string | null;
+  changing?: ReadonlySet<string>;
+  isInset?: boolean;
 };
 
 export type { LibraryReachListProps };

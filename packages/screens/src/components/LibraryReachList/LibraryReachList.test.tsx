@@ -26,7 +26,7 @@ describe('LibraryReachList', () => {
 
     render(<LibraryReachList shelves={[SHELF]} whose="Kit" onChange={onChange} />);
 
-    await userEvent.click(screen.getByRole('button', { name: /give kit access/iu }));
+    await userEvent.click(screen.getByRole('switch', { name: /give kit access/iu }));
 
     expect(onChange).toHaveBeenCalledWith(SHELF, { mayView: true });
   });
@@ -41,6 +41,14 @@ describe('LibraryReachList', () => {
     );
 
     expect(onChange).toHaveBeenCalledWith(LIMITED, { allowsUnrated: true, maximumAge: 12 });
+  });
+
+  it('offers no age limit for a library they cannot see', () => {
+    render(<LibraryReachList shelves={[SHELF]} whose="Kit" onChange={vi.fn()} />);
+
+    expect(
+      screen.queryByRole('button', { name: /age rating limit in films for kit/iu }),
+    ).not.toBeInTheDocument();
   });
 
   it('offers only the ages it is given', async () => {
@@ -60,14 +68,16 @@ describe('LibraryReachList', () => {
     expect(screen.getAllByRole('menuitemradio')).toHaveLength(1);
   });
 
-  it('shows the library whose change is being kept as busy', () => {
+  it('holds the library whose change is being kept still until it is kept', () => {
     render(
-      <LibraryReachList shelves={[SHELF]} whose="Kit" onChange={vi.fn()} changing={SHELF.id} />,
+      <LibraryReachList
+        shelves={[SHELF]}
+        whose="Kit"
+        onChange={vi.fn()}
+        changing={new Set([SHELF.id])}
+      />,
     );
 
-    expect(screen.getByRole('button', { name: /give kit access/iu })).toHaveAttribute(
-      'aria-busy',
-      'true',
-    );
+    expect(screen.getByRole('switch', { name: /give kit access/iu })).toBeDisabled();
   });
 });

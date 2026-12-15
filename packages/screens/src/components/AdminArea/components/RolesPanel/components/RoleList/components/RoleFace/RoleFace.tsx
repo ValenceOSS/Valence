@@ -1,10 +1,6 @@
 import { Button } from '@ValenceUI/Button';
 import { cn } from '@ValenceUI/cn';
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import {
-  ShieldUser as ShieldUserFilledIcon,
-  Users as UsersFilledIcon,
-} from '@keyline-icons/react/fill';
+import { RoleTile } from '@ValenceScreens/components/RoleTile/RoleTile';
 import type { RoleFaceProps } from './RoleFace.types';
 import { sayCount } from '@ValenceI18n/sayCount';
 
@@ -45,7 +41,7 @@ const RoleFace = ({
     >
       <span className="flex w-4 shrink-0 justify-center">{lead}</span>
 
-      <IconTile of={grantsEverything ? ShieldUserFilledIcon : UsersFilledIcon} colour={color} />
+      <RoleTile color={color} grantsEverything={grantsEverything} />
 
       <span className="flex min-w-0 flex-col">
         <span className="truncate text-sm font-medium text-text">{name}</span>

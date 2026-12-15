@@ -77,7 +77,7 @@ vi.mock('@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles', () => 
   HouseholdProfiles: () => <p>The account’s profiles</p>,
 }));
 
-vi.mock('@ValenceScreens/components/AccountArea/components/DeviceList/DeviceList', () => ({
+vi.mock('@ValenceScreens/components/DeviceList/DeviceList', () => ({
   DeviceList: () => <p>The signed-in devices</p>,
 }));
 

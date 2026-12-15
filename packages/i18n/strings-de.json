@@ -4211,6 +4211,11 @@
     "context": "Shown under a name field in a form that was sent with the name left empty."
   },
   {
+    "handler": "common.enterAUsername",
+    "text": "Enter a username.",
+    "context": "Under a username field left empty, where an account must have one to sign in with."
+  },
+  {
     "handler": "common.enterOneOfTheBackupCodes",
     "text": "Gib einen der Backup-Codes ein, die du gespeichert hast. Jeder Code kann nur einmal verwendet werden.",
     "context": "Shown, used in the ask for the code of the phone app and in the two factor challenge."
@@ -4875,11 +4880,6 @@
     "handler": "common.larger",
     "text": "Größer",
     "context": "Shown, used in the text reader in the reader of the phone app and in the text reader."
-  },
-  {
-    "handler": "common.lastActive",
-    "text": "Zuletzt aktiv",
-    "context": "A column heading in the lists of devices signed in to an account: when each device was last used."
   },
   {
     "handler": "common.lastActiveWhen",
@@ -15339,11 +15339,6 @@
     "context": "Shown in the account devices in the accounts panel."
   },
   {
-    "handler": "screens.accountsPanel.accountDevices.whereThisAccountIsSignedInCouldNotBeRead",
-    "text": "Die angemeldeten Geräte dieses Kontos konnten nicht geladen werden.",
-    "context": "Shown where where this account is signed in could not be read from the server, followed by a sentence about why and a button to try again."
-  },
-  {
     "handler": "screens.accountStanding.active",
     "text": "Aktiv",
     "context": "The standing of an account in the admin accounts list: it can be signed in to and is not banned."
@@ -16249,6 +16244,41 @@
     "context": "The label in the admin area (from `accelerationOptions`)."
   },
   {
+    "handler": "screens.adminArea.accountEditor.devicesDetail",
+    "text": "Devices signed in to their account",
+    "context": "Under the Devices heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.librariesDetail",
+    "text": "Which libraries they can see, and up to what age rating",
+    "context": "Under the Libraries heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.profileDetail",
+    "text": "Their name, picture and the details they sign in with",
+    "context": "Under the Profile heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.profilesDetail",
+    "text": "Everyone who watches on their account",
+    "context": "Under the Profiles heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.rolesDetail",
+    "text": "What they’re allowed to do on this server",
+    "context": "Under the Roles heading of the account editor in the admin area: the roles somebody holds decide what they may do."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.securityDetail",
+    "text": "Their setup link, password and sessions",
+    "context": "Under the Security heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.streamingDetail",
+    "text": "How fast and how many streams they may play",
+    "context": "Under the Streaming heading of the account editor in the admin area: the highest bitrate somebody may stream at and how many streams they may have at once."
+  },
+  {
     "handler": "screens.adminArea.accountsPanel.aBanSignsThemOutAndKeepsThemOut",
     "text": "Eine Sperre meldet sie auf allen Geräten ab und blockiert die Anmeldung, bis du die Sperre aufhebst.",
     "context": "Beneath the Ban button on the signing-in tab of the account editor."
@@ -16587,16 +16617,6 @@
     "handler": "screens.adminArea.accountStreamLimits.rolesHoldTheStreams",
     "text": "Seine Rollen begrenzen sie auf {count} gleichzeitig.",
     "context": "Shown when a role allows fewer streams than the account's own limit. {count} is a number (from `AccountStreamLimits`)."
-  },
-  {
-    "handler": "screens.adminArea.accountStreamLimits.saved",
-    "text": "Streaming-Limits gespeichert.",
-    "context": "After saving (from `AccountStreamLimits`)."
-  },
-  {
-    "handler": "screens.adminArea.accountStreamLimits.streamingNow",
-    "text": "Streamt gerade: {count}",
-    "context": "How many streams the account has running. {count} is a number (from `AccountStreamLimits`)."
   },
   {
     "handler": "screens.adminArea.accountStreamLimits.streamsAtOnce",
@@ -28617,6 +28637,11 @@
     "handler": "screens.adminArea.streamLimitCard.limitDownloadsToo",
     "text": "Limit downloads too",
     "context": "In the card of streaming limits, for a role or an account, in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.streamLimitCard.limits",
+    "text": "Limits",
+    "context": "Title of the card holding how much an account or role may stream: highest quality, bitrate and streams at once (from `StreamLimitCard`)."
   },
   {
     "handler": "screens.adminArea.streamLimitCard.lowerLimitsMeanMoreOfWhat",

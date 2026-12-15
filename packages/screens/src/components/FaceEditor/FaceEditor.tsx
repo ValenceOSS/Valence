@@ -47,7 +47,8 @@ const SETTLES_AFTER = 250;
  *
  * @param isOpen - Whether the editor is showing.
  * @param onClose - Told it was put away without using anything.
- * @param profile - Whose face this is.
+ * @param profile - Whose face this is: a profile, or an account an administrator is changing, with
+ *   where its photograph is read from.
  * @param start - The face as the profile's draft has it now.
  * @param onUse - Told the face to use.
  */

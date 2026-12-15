@@ -6,7 +6,9 @@ import {
 } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceUI/Button';
 import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { FormField } from '@ValenceUI/FormField';
+import { PanelCard } from '@ValenceUI/PanelCard';
+import { SettingList } from '@ValenceUI/SettingList';
+import { SettingRow } from '@ValenceUI/SettingRow';
 import { Icon } from '@ValenceUI/Icon';
 import { issueSetupLink } from '@ValenceClient/admin/issueSetupLink';
 import { emailSetupLink } from '@ValenceClient/admin/emailSetupLink';
@@ -46,8 +48,9 @@ const standingOf = (account: Account): string => {
 };
 
 /**
- * The setup link part of the account editor's sign-in tab: where the account stands, the link just
- * made to hand over, and making a new one, emailing it, or stopping it working. For an account
+ * The setup link card of the account editor's Security page, as setting rows: where the account
+ * stands and making a new link, how long it works for, emailing it, and stopping it working, with the
+ * link just made to hand over above them. For an account
  * already in use a link is the friendlier password reset.
  *
  * @param account - The account.
@@ -121,77 +124,96 @@ const SetupLinkSection = ({
     await onChanged();
   };
 
+  const isOut = account.setup.state === 'waiting' || held !== null;
+
   return (
-    <FormField
-      label={say('screens.adminArea.emailCard.recentEmails.setupLink')}
-      description={standingOf(account)}
-    >
-      <div className="flex flex-col gap-4">
+    <div className="flex w-full flex-col gap-3">
+      <PanelCard title={say('screens.adminArea.emailCard.recentEmails.setupLink')} isFlush>
         {held === null ? null : (
-          <SetupLinkHandover
-            link={held}
-            name={account.name}
-            onEmail={
-              mayEmail
-                ? () => {
-                    void email();
-                  }
-                : undefined
-            }
-            isEmailing={isEmailing}
-          />
+          <div className="border-b border-[var(--surface-line)] p-4">
+            <SetupLinkHandover
+              link={held}
+              name={account.name}
+              onEmail={
+                mayEmail
+                  ? () => {
+                      void email();
+                    }
+                  : undefined
+              }
+              isEmailing={isEmailing}
+            />
+          </div>
         )}
 
-        <div className="flex flex-wrap items-end gap-3">
-          <LifetimeChoice value={lifetime} onChoose={setLifetime} />
-
-          <Button
-            variant="secondary"
-            size="sm"
-            isLoading={isMaking}
-            onClick={() => {
-              void make();
-            }}
+        <SettingList isInset>
+          <SettingRow
+            title={
+              isOut
+                ? say('screens.setupLinkSection.newLink')
+                : say('screens.setupLinkSection.makeASetupLink')
+            }
+            description={standingOf(account)}
           >
-            <Icon of={account.setup.state === 'none' ? LinkIcon : RefreshCwIcon} size={15} />
-            {account.setup.state === 'waiting' || held !== null
-              ? say('screens.setupLinkSection.newLink')
-              : say('screens.setupLinkSection.makeASetupLink')}
-          </Button>
-
-          {!mayEmail || held !== null ? null : (
             <Button
-              variant="ghost"
+              variant="secondary"
               size="sm"
-              isLoading={isEmailing}
+              isLoading={isMaking}
               onClick={() => {
-                void email();
+                void make();
               }}
             >
-              <Icon of={MailIcon} size={15} />
-              {say('screens.setupLinkHandover.sendByEmail')}
+              {say('common.create')}
+              <Icon of={isOut ? RefreshCwIcon : LinkIcon} size={15} />
             </Button>
+          </SettingRow>
+
+          <SettingRow title={say('common.linkWorksFor')}>
+            <LifetimeChoice value={lifetime} onChoose={setLifetime} isLabelHidden />
+          </SettingRow>
+
+          {!mayEmail || held !== null ? null : (
+            <SettingRow title={say('common.email')} description={account.email ?? ''}>
+              <Button
+                variant="secondary"
+                size="sm"
+                isLoading={isEmailing}
+                onClick={() => {
+                  void email();
+                }}
+              >
+                {say('screens.setupLinkHandover.sendByEmail')}
+                <Icon of={MailIcon} size={15} />
+              </Button>
+            </SettingRow>
           )}
 
           {account.setup.state !== 'waiting' ? null : (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setIsConfirmingRevoke(true);
-              }}
+            <SettingRow
+              title={say('common.withdrawIt')}
+              description={say('screens.setupLinkSection.theLinkStopsWorkingAtOnce', {
+                name: account.name,
+              })}
             >
-              {say('common.withdrawIt')}
-            </Button>
+              <Button
+                variant="danger"
+                size="sm"
+                onClick={() => {
+                  setIsConfirmingRevoke(true);
+                }}
+              >
+                {say('common.withdraw')}
+              </Button>
+            </SettingRow>
           )}
-        </div>
+        </SettingList>
+      </PanelCard>
 
-        {held !== null || account.setup.state !== 'waiting' ? null : (
-          <p className="text-xs text-text-muted">
-            {say('screens.setupLinkSection.valenceKeepsNoCopyMakeANewOne')}
-          </p>
-        )}
-      </div>
+      {held !== null || account.setup.state !== 'waiting' ? null : (
+        <p className="px-1 text-xs text-text-muted">
+          {say('screens.setupLinkSection.valenceKeepsNoCopyMakeANewOne')}
+        </p>
+      )}
 
       <ConfirmDialog
         title={say('screens.setupLinkSection.revokeThisLink')}
@@ -206,7 +228,7 @@ const SetupLinkSection = ({
           void revoke();
         }}
       />
-    </FormField>
+    </div>
   );
 };
 
