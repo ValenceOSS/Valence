@@ -92,7 +92,7 @@ describe('ProfileLimitsDialog', () => {
 
     draw();
 
-    expect(await screen.findByRole('switch', { name: 'Hide Films from Kid' })).toBeChecked();
+    expect(await screen.findByRole('switch', { name: 'Give Kid access to Films' })).toBeChecked();
     expect(screen.getByRole('switch', { name: 'Give Kid access to Shows' })).not.toBeChecked();
   });
 
@@ -107,7 +107,7 @@ describe('ProfileLimitsDialog', () => {
   it('hides a library from the profile', async () => {
     const { actor } = draw();
 
-    await actor.click(await screen.findByRole('switch', { name: 'Hide Films from Kid' }));
+    await actor.click(await screen.findByRole('switch', { name: 'Give Kid access to Films' }));
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith({
@@ -223,7 +223,7 @@ describe('ProfileLimitsDialog', () => {
 
     const { actor } = draw();
 
-    await actor.click(await screen.findByRole('switch', { name: 'Hide Films from Kid' }));
+    await actor.click(await screen.findByRole('switch', { name: 'Give Kid access to Films' }));
 
     await waitFor(() => {
       expect(notify.failed).toHaveBeenCalledWith('That library is not on this account.');
@@ -233,7 +233,7 @@ describe('ProfileLimitsDialog', () => {
   it('changes another account’s profile for an administrator', async () => {
     const { actor } = draw(KID, 'account-7');
 
-    await actor.click(await screen.findByRole('switch', { name: 'Hide Films from Kid' }));
+    await actor.click(await screen.findByRole('switch', { name: 'Give Kid access to Films' }));
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith({

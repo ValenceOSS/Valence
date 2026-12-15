@@ -86,7 +86,7 @@ describe('AccountEditorHead', () => {
     expect(screen.queryByText('Admin')).not.toBeInTheDocument();
   });
 
-  it('says a banned account is banned, leaving why to the page about it', () => {
+  it('says a banned account is banned, and why', () => {
     render(
       <AccountEditorHead
         account={anAccount({ isBanned: true, banReason: 'Shared their password.' })}
@@ -97,7 +97,7 @@ describe('AccountEditorHead', () => {
     );
 
     expect(screen.getByText('banned')).toBeInTheDocument();
-    expect(screen.queryByText('Shared their password.')).not.toBeInTheDocument();
+    expect(screen.getByText('Shared their password.')).toBeInTheDocument();
   });
 
   it('says an account is waiting to be set up, without how long its link has left', () => {

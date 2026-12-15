@@ -3,12 +3,12 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import type { Account } from '@ValenceContracts/schemas/Account';
 import type { IssuedSetupLink } from '@ValenceContracts/schemas/SetupLink';
-import type { SetupLinkSectionProps } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/SetupLinkSection/SetupLinkSection.types';
+import type { SetupLinkSectionProps } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/SetupLinkSection/SetupLinkSection.types';
 import type { AccountPasswordDialogProps } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountPasswordDialog/AccountPasswordDialog.types';
 import { AccountSecurityPage } from './AccountSecurityPage';
 
 vi.mock(
-  '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/SetupLinkSection/SetupLinkSection',
+  '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/SetupLinkSection/SetupLinkSection',
   () => ({
     SetupLinkSection: ({ account, held, canEmail, onHeld, onChanged }: SetupLinkSectionProps) => (
       <section aria-label={`Setup link for ${account.name}`}>

@@ -90,22 +90,16 @@ const LibraryReachList = <Shelf extends LibraryReach>({
               }
               triggerShape="field"
               align="end"
+              isDisabled={changing.has(shelf.id)}
               className="w-40 max-w-full"
             />
           )}
 
           <Switch
-            label={
-              shelf.mayView
-                ? say('screens.adminArea.accountsPanel.keepNameFromName2', {
-                    name: shelf.name,
-                    name2: whose,
-                  })
-                : say('screens.adminArea.accountsPanel.letNameSeeName2', {
-                    name: whose,
-                    name2: shelf.name,
-                  })
-            }
+            label={say('screens.adminArea.accountsPanel.letNameSeeName2', {
+              name: whose,
+              name2: shelf.name,
+            })}
             isLabelHidden
             isOn={shelf.mayView}
             disabled={changing.has(shelf.id)}

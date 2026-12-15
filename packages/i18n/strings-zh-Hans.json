@@ -14821,6 +14821,11 @@
     "context": "The label of a data table in the device list in the account area."
   },
   {
+    "handler": "screens.accountArea.deviceList.yourDevicesCouldNotBeRead",
+    "text": "Couldn’t load your signed-in devices.",
+    "context": "Shown on your own Devices page where the devices you are signed in on could not be read from the server, with a button to try again."
+  },
+  {
     "handler": "screens.accountArea.forThisProfile",
     "text": "For this profile",
     "context": "The heading over the settings on the Appearance page that follow the profile onto every device it watches on, such as its language."
@@ -15326,9 +15331,19 @@
     "context": "Said once an admin has signed one of an account's devices out. {name} is the device's name."
   },
   {
+    "handler": "screens.accountsPanel.accountDevices.readingThisAccountsDevices",
+    "text": "Loading this account’s devices",
+    "context": "The label of a spinner on the Devices page of an account an administrator is editing in the admin area."
+  },
+  {
     "handler": "screens.accountsPanel.accountDevices.thisAccountIsNotSignedIn",
     "text": "此账户未在任何设备上登录。",
     "context": "Shown in the account devices in the accounts panel."
+  },
+  {
+    "handler": "screens.accountsPanel.accountDevices.whereThisAccountIsSignedInCouldNotBeRead",
+    "text": "Couldn’t load this account’s signed-in devices.",
+    "context": "Shown where where this account is signed in could not be read from the server, followed by a sentence about why and a button to try again."
   },
   {
     "handler": "screens.accountStanding.active",
@@ -16311,11 +16326,6 @@
     "context": "Text shown in the accounts panel in the admin area."
   },
   {
-    "handler": "screens.adminArea.accountsPanel.bannedBanReason",
-    "text": "已封禁 — {banReason}",
-    "context": "Shown in the accounts panel in the admin area. {banReason} is filled in by the app."
-  },
-  {
     "handler": "screens.adminArea.accountsPanel.bannedCount",
     "text": "已封禁（{count}）",
     "context": "A choice in the filter above the accounts list, showing only banned accounts. {count} is how many there are."
@@ -16409,11 +16419,6 @@
     "handler": "screens.adminArea.accountsPanel.handleAndEmail",
     "text": "{handle} · {email}",
     "context": "The line under an account's name in the accounts list. {handle} is its username, such as @ada, and {email} its email address."
-  },
-  {
-    "handler": "screens.adminArea.accountsPanel.keepNameFromName2",
-    "text": "对 {name2} 隐藏 {name}",
-    "context": "Shown in the accounts panel in the admin area. {name} is filled in by the app; {name2} is filled in by the app."
   },
   {
     "handler": "screens.adminArea.accountsPanel.lastSignedIn",

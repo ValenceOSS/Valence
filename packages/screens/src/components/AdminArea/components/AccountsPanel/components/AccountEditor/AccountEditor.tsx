@@ -4,7 +4,7 @@ import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { AccountWindow } from '@ValenceScreens/components/AccountWindow/AccountWindow';
 import { HouseholdProfiles } from '@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles';
 import { DeviceList } from '@ValenceScreens/components/DeviceList/DeviceList';
-import { AccountStreamLimits } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountStreamLimits/AccountStreamLimits';
+import { AccountStreamLimits } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountStreamLimits/AccountStreamLimits';
 import { say } from '@ValenceI18n/say';
 import { accountEditorGroups } from './accountEditorGroups';
 import { accountEditorPageDetail } from './accountEditorPageDetail';
@@ -72,7 +72,8 @@ const AccountEditor = ({
   const { may } = useWhatIMayDo();
   const mayManageAccounts = may('account.manage');
   const mayGiveRoles = may('account.roles');
-  const [isChangingFace, setIsChangingFace] = useState(false);
+  const [changingFaceOf, setChangingFaceOf] = useState<string | null>(null);
+  const isChangingFace = account !== null && changingFaceOf === account.id;
   const [isSendingFace, setIsSendingFace] = useState(false);
   const groups = accountEditorGroups({
     manageAccounts: mayManageAccounts,
@@ -84,112 +85,115 @@ const AccountEditor = ({
   const readAgain = () => {
     void onChanged();
   };
-  const changeFace = mayManageAccounts
-    ? () => {
-        setIsChangingFace(true);
-      }
-    : null;
+  const changeFace =
+    mayManageAccounts && account !== null
+      ? () => {
+          setChangingFaceOf(account.id);
+        }
+      : null;
 
   return (
-    <AccountWindow
-      label={
-        account === null ? say('common.account') : say('common.editName', { name: account.name })
-      }
-      isOpen={account !== null}
-      onClose={onClose}
-      colour={account?.face?.colour ?? account?.profile?.colour ?? null}
-      lead={
-        account === null ? null : (
-          <AccountEditorHead
+    <>
+      <AccountWindow
+        label={
+          account === null ? say('common.account') : say('common.editName', { name: account.name })
+        }
+        isOpen={account !== null}
+        onClose={onClose}
+        colour={account?.face?.colour ?? account?.profile?.colour ?? null}
+        lead={
+          account === null ? null : (
+            <AccountEditorHead
+              account={account}
+              now={now}
+              isSendingFace={isSendingFace}
+              onChangeFace={changeFace}
+            />
+          )
+        }
+        groups={groups}
+        actions={
+          account === null || !mayManageAccounts
+            ? []
+            : [
+                account.isBanned
+                  ? {
+                      id: 'letBackIn',
+                      label: say('common.letBackIn'),
+                      icon: UserCheckIcon,
+                      onChoose: () => {
+                        onLetBackIn(account);
+                      },
+                    }
+                  : {
+                      id: 'ban',
+                      label: say('screens.adminArea.accountsPanel.ban'),
+                      icon: BanIcon,
+                      isDestructive: true,
+                      onChoose: () => {
+                        onBan(account);
+                      },
+                    },
+              ]
+        }
+        showing={showing}
+        startsOnTheList={page === 'profile'}
+        onShow={(next) => {
+          if (isPage(next)) {
+            onPage(next);
+          }
+        }}
+        title={chosen?.label ?? say('common.profile')}
+        fills={showing === 'devices'}
+        detail={accountEditorPageDetail(showing)}
+      >
+        {account === null ? null : showing === 'profile' ? (
+          <AccountProfilePage
+            key={account.id}
             account={account}
-            now={now}
             isSendingFace={isSendingFace}
             onChangeFace={changeFace}
+            onKept={readAgain}
           />
-        )
-      }
-      groups={groups}
-      actions={
-        account === null || !mayManageAccounts
-          ? []
-          : [
-              account.isBanned
-                ? {
-                    id: 'letBackIn',
-                    label: say('common.letBackIn'),
-                    icon: UserCheckIcon,
-                    onChoose: () => {
-                      onLetBackIn(account);
-                    },
-                  }
-                : {
-                    id: 'ban',
-                    label: say('screens.adminArea.accountsPanel.ban'),
-                    icon: BanIcon,
-                    isDestructive: true,
-                    onChoose: () => {
-                      onBan(account);
-                    },
-                  },
-            ]
-      }
-      showing={showing}
-      startsOnTheList={page === 'profile'}
-      onShow={(next) => {
-        if (isPage(next)) {
-          onPage(next);
-        }
-      }}
-      title={chosen?.label ?? say('common.profile')}
-      fills={showing === 'devices'}
-      detail={accountEditorPageDetail(showing)}
-    >
-      {account === null ? null : showing === 'profile' ? (
-        <AccountProfilePage
-          key={account.id}
-          account={account}
-          isSendingFace={isSendingFace}
-          onChangeFace={changeFace}
-          onKept={readAgain}
-        />
-      ) : showing === 'profiles' ? (
-        <HouseholdProfiles accountId={account.id} />
-      ) : showing === 'signIn' ? (
-        <AccountSecurityPage
-          account={account}
-          held={held}
-          canEmail={canEmailSetupLinks}
-          mayManage={mayManageAccounts}
-          onHeld={onHeld}
-          onChanged={onChanged}
-        />
-      ) : showing === 'devices' ? (
-        <DeviceList key={account.id} accountId={account.id} />
-      ) : showing === 'streaming' ? (
-        <AccountStreamLimits accountId={account.id} />
-      ) : showing === 'roles' ? (
-        <AccountRolesPage
-          accountId={account.id}
-          name={account.name}
-          roles={roles}
-          onChanged={onChanged}
-        />
-      ) : (
-        <AccountLibrariesPage accountId={account.id} name={account.name} onChanged={onChanged} />
-      )}
+        ) : showing === 'profiles' ? (
+          <HouseholdProfiles accountId={account.id} />
+        ) : showing === 'signIn' ? (
+          <AccountSecurityPage
+            account={account}
+            held={held}
+            canEmail={canEmailSetupLinks}
+            mayManage={mayManageAccounts}
+            onHeld={onHeld}
+            onChanged={onChanged}
+          />
+        ) : showing === 'devices' ? (
+          <DeviceList key={account.id} accountId={account.id} />
+        ) : showing === 'streaming' ? (
+          <AccountStreamLimits accountId={account.id} />
+        ) : showing === 'roles' ? (
+          <AccountRolesPage
+            accountId={account.id}
+            name={account.name}
+            roles={roles}
+            onChanged={onChanged}
+          />
+        ) : (
+          <AccountLibrariesPage accountId={account.id} name={account.name} onChanged={onChanged} />
+        )}
+      </AccountWindow>
 
       {account === null ? null : (
         <KeptAccountFaceEditor
           account={account}
           isOpen={isChangingFace}
           onClose={() => {
-            setIsChangingFace(false);
+            setChangingFaceOf(null);
           }}
           onSending={setIsSendingFace}
           onKept={readAgain}
         />
       )}
-    </AccountWindow>
+    </>
   );
 };
 

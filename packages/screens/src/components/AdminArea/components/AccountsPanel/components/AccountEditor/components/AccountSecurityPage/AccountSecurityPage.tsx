@@ -3,7 +3,7 @@ import { Button } from '@ValenceUI/Button';
 import { PanelCard } from '@ValenceUI/PanelCard';
 import { SettingList } from '@ValenceUI/SettingList';
 import { SettingRow } from '@ValenceUI/SettingRow';
-import { SetupLinkSection } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/SetupLinkSection/SetupLinkSection';
+import { SetupLinkSection } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/SetupLinkSection/SetupLinkSection';
 import { AccountPasswordDialog } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountPasswordDialog/AccountPasswordDialog';
 import { say } from '@ValenceI18n/say';
 import type { AccountSecurityPageProps } from './AccountSecurityPage.types';

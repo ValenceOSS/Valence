@@ -80,4 +80,31 @@ describe('LibraryReachList', () => {
 
     expect(screen.getByRole('switch', { name: /give kit access/iu })).toBeDisabled();
   });
+
+  it('holds the age limit of that library still too', () => {
+    render(
+      <LibraryReachList
+        shelves={[{ ...SHELF, mayView: true }]}
+        whose="Kit"
+        onChange={vi.fn()}
+        changing={new Set([SHELF.id])}
+      />,
+    );
+
+    expect(screen.getByRole('button', { name: /age rating limit/iu })).toBeDisabled();
+  });
+
+  it('calls the switch the same whether the library is seen or not', () => {
+    const { rerender } = render(
+      <LibraryReachList shelves={[{ ...SHELF, mayView: true }]} whose="Kit" onChange={vi.fn()} />,
+    );
+
+    expect(screen.getByRole('switch', { name: /give kit access/iu })).toBeChecked();
+
+    rerender(
+      <LibraryReachList shelves={[{ ...SHELF, mayView: false }]} whose="Kit" onChange={vi.fn()} />,
+    );
+
+    expect(screen.getByRole('switch', { name: /give kit access/iu })).not.toBeChecked();
+  });
 });

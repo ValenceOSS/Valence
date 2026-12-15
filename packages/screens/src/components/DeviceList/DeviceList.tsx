@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
 import { DeviceRow } from './components/DeviceRow/DeviceRow';
 import { Spinner } from '@ValenceUI/Spinner';
+import { CouldNotRead } from '@ValenceUI/CouldNotRead';
 import {
   endDevice,
   endOtherDevices,
@@ -30,22 +31,28 @@ import { sayCount } from '@ValenceI18n/sayCount';
 
 type DeviceSource = {
   read: () => Promise<Device[]>;
-  end: (deviceId: string) => Promise<boolean>;
-  endTheRest: () => Promise<boolean>;
+  end: (deviceId: string) => Promise<string | null>;
+  endTheRest: () => Promise<string | null>;
 };
 
-const OWN: DeviceSource = { read: fetchDevices, end: endDevice, endTheRest: endOtherDevices };
+const OWN: DeviceSource = {
+  read: fetchDevices,
+  end: async (deviceId) =>
+    (await endDevice(deviceId)) ? null : say('error.common.thatCouldNotBeDone'),
+  endTheRest: async () =>
+    (await endOtherDevices()) ? null : say('error.common.thatCouldNotBeDone'),
+};
 
 /**
  * Where an administrator reads another account's devices and signs them out.
  *
  * @param accountId - The account.
- * @returns Its devices, ending one, and ending every one.
+ * @returns Its devices, ending one, and ending every one, each answering why it could not be done.
  */
 const devicesOf = (accountId: string): DeviceSource => ({
   read: () => fetchAccountSessions(accountId),
-  end: async (deviceId) => (await endAccountSession(accountId, deviceId)) === null,
-  endTheRest: async () => (await endAccountSessions(accountId)) === null,
+  end: async (deviceId) => (await endAccountSession(accountId, deviceId))?.message ?? null,
+  endTheRest: async () => (await endAccountSessions(accountId))?.message ?? null,
 });
 
 /**
@@ -56,7 +63,8 @@ const devicesOf = (accountId: string): DeviceSource => ({
  * the devices it would end are other visitors'.
  *
  * An administrator looking at somebody else's account sees every device in one card, since none of
- * them is theirs, and may end one or all of them but rename none.
+ * them is theirs, and may end one or all of them but rename none, told why where the server would
+ * not. Where the devices could not be read it says so, with a way to try again.
  *
  * @param accountId - Whose account, where an administrator is looking at somebody else's.
  */
@@ -64,6 +72,8 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
   const isAnother = accountId !== undefined;
   const source = useMemo(() => (accountId === undefined ? OWN : devicesOf(accountId)), [accountId]);
   const [devices, setDevices] = useState<Device[] | null>(null);
+  const [hasFailed, setHasFailed] = useState(false);
+  const [isReading, setIsReading] = useState(false);
   const [isWorking, setIsWorking] = useState(false);
   const [ending, setEnding] = useState<Device | null>(null);
   const [renaming, setRenaming] = useState<Device | null>(null);
@@ -72,7 +82,18 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
 
   const { read: readDevices } = source;
   const read = useCallback(() => {
-    void readDevices().then(setDevices);
+    setIsReading(true);
+    void readDevices().then(
+      (read) => {
+        setDevices(read);
+        setHasFailed(false);
+        setIsReading(false);
+      },
+      () => {
+        setHasFailed(true);
+        setIsReading(false);
+      },
+    );
   }, [readDevices]);
 
   useEffect(read, [read]);
@@ -144,21 +165,21 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
             setEnding(null);
 
             if (device !== null) {
-              void source.end(device.id).then((isEnded) => {
+              void source.end(device.id).then((why) => {
                 if (!isAnother) {
                   read();
 
                   return;
                 }
 
-                if (isEnded) {
+                if (why === null) {
                   notify.worked(
                     say('screens.accountsPanel.accountDevices.nameIsSignedOut', {
                       name: namesOfSignedInDevice(device).device,
                     }),
                   );
                 } else {
-                  notify.failed(say('error.common.thatCouldNotBeDone'));
+                  notify.failed(why);
                 }
 
                 read();
@@ -211,15 +232,15 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
           onConfirm={() => {
             setIsWorking(true);
 
-            void source.endTheRest().then((isEnded) => {
+            void source.endTheRest().then((why) => {
               setIsWorking(false);
               setIsEndingRest(false);
 
               if (isAnother) {
-                if (isEnded) {
+                if (why === null) {
                   notify.worked(say('screens.adminArea.accountsPanel.signedThemOutEverywhere'));
                 } else {
-                  notify.failed(say('error.common.thatCouldNotBeDone'));
+                  notify.failed(why);
                 }
               }
 
@@ -228,10 +249,26 @@ const DeviceList = ({ accountId }: DeviceListProps) => {
           }}
         />
 
-        {devices === null ? (
+        {devices === null && hasFailed ? (
+          <CouldNotRead
+            said={
+              isAnother
+                ? say(
+                    'screens.accountsPanel.accountDevices.whereThisAccountIsSignedInCouldNotBeRead',
+                  )
+                : say('screens.accountArea.deviceList.yourDevicesCouldNotBeRead')
+            }
+            isTryingAgain={isReading}
+            onTryAgain={read}
+          />
+        ) : devices === null ? (
           <Spinner
             isCentered
-            label={say('screens.accountArea.deviceList.readingYourDevices')}
+            label={
+              isAnother
+                ? say('screens.accountsPanel.accountDevices.readingThisAccountsDevices')
+                : say('screens.accountArea.deviceList.readingYourDevices')
+            }
             size="sm"
           />
         ) : elsewhere.length === 0 ? (

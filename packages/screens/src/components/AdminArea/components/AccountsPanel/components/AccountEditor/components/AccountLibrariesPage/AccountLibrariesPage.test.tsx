@@ -60,7 +60,7 @@ describe('AccountLibrariesPage', () => {
   it('shows each library, and whether the account may see it', async () => {
     draw();
 
-    expect(await screen.findByRole('switch', { name: 'Hide Films from Dan' })).toBeChecked();
+    expect(await screen.findByRole('switch', { name: 'Give Dan access to Films' })).toBeChecked();
     expect(screen.getByRole('switch', { name: 'Give Dan access to Shows' })).not.toBeChecked();
   });
 
@@ -68,7 +68,7 @@ describe('AccountLibrariesPage', () => {
     const user = userEvent.setup();
     const { onChanged } = draw();
 
-    await user.click(await screen.findByRole('switch', { name: 'Hide Films from Dan' }));
+    await user.click(await screen.findByRole('switch', { name: 'Give Dan access to Films' }));
 
     expect(setLibraryAccess).toHaveBeenCalledWith('usr-1', FILMS.id, false);
     expect(setCeiling).not.toHaveBeenCalled();
@@ -99,7 +99,7 @@ describe('AccountLibrariesPage', () => {
     const user = userEvent.setup();
     const { onChanged } = draw();
 
-    await user.click(await screen.findByRole('switch', { name: 'Hide Films from Dan' }));
+    await user.click(await screen.findByRole('switch', { name: 'Give Dan access to Films' }));
 
     const moved = screen.getByRole('switch', { name: 'Give Dan access to Films' });
 
@@ -121,7 +121,7 @@ describe('AccountLibrariesPage', () => {
 
     draw();
 
-    await user.click(await screen.findByRole('switch', { name: 'Hide Films from Dan' }));
+    await user.click(await screen.findByRole('switch', { name: 'Give Dan access to Films' }));
 
     const shows = screen.getByRole('switch', { name: 'Give Dan access to Shows' });
 
@@ -141,7 +141,7 @@ describe('AccountLibrariesPage', () => {
 
     draw();
 
-    await user.click(await screen.findByRole('switch', { name: 'Hide Films from Dan' }));
+    await user.click(await screen.findByRole('switch', { name: 'Give Dan access to Films' }));
 
     await waitFor(() => {
       expect(notify.failed).toHaveBeenCalledWith(
@@ -149,9 +149,9 @@ describe('AccountLibrariesPage', () => {
       );
     });
     await waitFor(() => {
-      expect(screen.getByRole('switch', { name: 'Hide Films from Dan' })).toBeEnabled();
+      expect(screen.getByRole('switch', { name: 'Give Dan access to Films' })).toBeEnabled();
     });
-    expect(screen.getByRole('switch', { name: 'Hide Films from Dan' })).toBeChecked();
+    expect(screen.getByRole('switch', { name: 'Give Dan access to Films' })).toBeChecked();
   });
 
   it('limits the age in that library alone', async () => {
@@ -214,7 +214,7 @@ describe('AccountLibrariesPage', () => {
   it('says nothing of the sort while the account can still reach one', async () => {
     draw();
 
-    await screen.findByRole('switch', { name: 'Hide Films from Dan' });
+    await screen.findByRole('switch', { name: 'Give Dan access to Films' });
 
     expect(screen.queryByText(/can’t access any library/)).not.toBeInTheDocument();
   });
@@ -230,7 +230,7 @@ describe('AccountLibrariesPage', () => {
   it('says nothing of a limit while none is set', async () => {
     draw();
 
-    await screen.findByRole('switch', { name: 'Hide Films from Dan' });
+    await screen.findByRole('switch', { name: 'Give Dan access to Films' });
 
     expect(screen.queryByText(/including every profile on it/)).not.toBeInTheDocument();
   });

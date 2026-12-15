@@ -251,6 +251,12 @@ describe('AccountProfilePage', () => {
     expect(screen.getByText('Enter a username.')).toBeInTheDocument();
   });
 
+  it('asks for no username on an account that never had one', () => {
+    draw(account({ username: null }));
+
+    expect(screen.queryByText('Enter a username.')).not.toBeInTheDocument();
+  });
+
   it('keeps a new address when its field is left', async () => {
     const user = userEvent.setup();
 
@@ -352,6 +358,28 @@ describe('AccountProfilePage', () => {
       expect(setAccountAvatar).toHaveBeenCalledTimes(1);
       expect(setAccountAvatar).toHaveBeenCalledWith('usr-1', { colour: PURPLE });
       expect(editAccount).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('goes on showing a colour kept until the account is read again', async () => {
+    draw();
+    vi.useFakeTimers();
+
+    try {
+      fireEvent.click(screen.getByRole('button', { name: colourName(GREEN) }));
+
+      await act(async () => {
+        vi.advanceTimersByTime(500);
+        await Promise.resolve();
+      });
+
+      expect(setAccountAvatar).toHaveBeenCalledWith('usr-1', { colour: GREEN });
+      expect(screen.getByRole('button', { name: colourName(GREEN) })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
     } finally {
       vi.useRealTimers();
     }

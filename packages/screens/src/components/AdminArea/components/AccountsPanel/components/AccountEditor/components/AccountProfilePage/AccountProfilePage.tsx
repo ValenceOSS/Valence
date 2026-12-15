@@ -1,4 +1,6 @@
 import { PenSparkles as EditIcon } from '@keyline-icons/react';
+import { useState } from 'react';
+import type { ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { PanelCard } from '@ValenceUI/PanelCard';
@@ -31,7 +33,7 @@ const isDiscordId = (value: string): boolean =>
  * Who somebody else's account is, as their own Profile page shows them: its face, name and colour
  * side by side, then the username and address it signs in with, then the Discord ID it is mentioned by. Each
  * is kept the moment it is settled, when its field is left or Enter is pressed, and put back with
- * Escape.
+ * Escape. A colour chosen goes on showing until the account is read again with it.
  *
  * @param account - The account.
  * @param isSendingFace - Whether a new face is on its way, which the face shows it is busy with.
@@ -45,15 +47,25 @@ const AccountProfilePage = ({
   onKept,
 }: AccountProfilePageProps) => {
   const keep = useAccountEdit(account.id, onKept);
-  const { moving: colour, choose: chooseColour } = useSettlingColour((chosen) => {
+  const faceColour = account.face?.colour ?? account.profile?.colour ?? null;
+  const [sent, setSent] = useState<{ colour: ProfileColour; over: string | null } | null>(null);
+
+  if (sent !== null && sent.over !== faceColour) {
+    setSent(null);
+  }
+
+  const { moving, choose: chooseColour } = useSettlingColour((chosen) => {
+    setSent({ colour: chosen, over: faceColour });
     void setAccountAvatar(account.id, { colour: chosen }).then((refused) => {
       if (refused === null) {
         onKept();
       } else {
+        setSent(null);
         notify.failed(refused.message);
       }
     });
   });
+  const colour = moving ?? sent?.colour ?? null;
   const shown =
     colour === null || account.face === null
       ? account
@@ -124,9 +136,7 @@ const AccountProfilePage = ({
 
             {onChangeFace === null ? null : (
               <ColourRail
-                value={
-                  colour ?? account.face?.colour ?? account.profile?.colour ?? PROFILE_COLOURS[0]
-                }
+                value={colour ?? faceColour ?? PROFILE_COLOURS[0]}
                 onChange={chooseColour}
               />
             )}
@@ -144,7 +154,9 @@ const AccountProfilePage = ({
               onKeyDown={username.onKeyDown}
               userId={account.id}
               current={account.username}
-              {...(username.value.trim() === '' ? { problem: say('common.enterAUsername') } : {})}
+              {...(account.username !== null && username.value.trim() === ''
+                ? { problem: say('common.enterAUsername') }
+                : {})}
               isLabelHidden
               className="w-64"
             />

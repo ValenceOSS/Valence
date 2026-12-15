@@ -6,6 +6,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DeviceList } from './DeviceList';
 import type { Device } from '@ValenceClient/account/fetchDevices';
+import type { Refusal } from '@ValenceClient/admin/readRefusal';
 
 const isDemo = vi.hoisted(() => vi.fn<() => boolean>());
 
@@ -25,9 +26,21 @@ vi.mock('@ValenceClient/account/fetchDevices', () => ({
   renameDevice: (deviceId: string, name: string | null) => renameDevice(deviceId, name),
 }));
 
-const failed = vi.hoisted(() => vi.fn<(message: string) => void>());
+const fetchAccountSessions = vi.fn<(accountId: string) => Promise<Device[]>>();
+const endAccountSession = vi.fn<(accountId: string, deviceId: string) => Promise<Refusal>>();
+const endAccountSessions = vi.fn<(accountId: string) => Promise<Refusal>>();
 
-vi.mock('@ValenceUI/notify', () => ({ notify: { failed } }));
+vi.mock('@ValenceClient/admin/fetchAccountSessions', () => ({
+  fetchAccountSessions: (accountId: string) => fetchAccountSessions(accountId),
+  endAccountSession: (accountId: string, deviceId: string) =>
+    endAccountSession(accountId, deviceId),
+  endAccountSessions: (accountId: string) => endAccountSessions(accountId),
+}));
+
+const failed = vi.hoisted(() => vi.fn<(message: string) => void>());
+const worked = vi.hoisted(() => vi.fn<(message: string) => void>());
+
+vi.mock('@ValenceUI/notify', () => ({ notify: { failed, worked } }));
 
 const device = (overrides: Partial<Device> = {}): Device =>
   ReadDeviceSchema.parse({
@@ -46,7 +59,11 @@ beforeEach(() => {
   endDevice.mockReset().mockResolvedValue(true);
   endOtherDevices.mockReset().mockResolvedValue(true);
   renameDevice.mockReset().mockResolvedValue(true);
+  fetchAccountSessions.mockReset().mockResolvedValue([]);
+  endAccountSession.mockReset().mockResolvedValue(null);
+  endAccountSessions.mockReset().mockResolvedValue(null);
   failed.mockReset();
+  worked.mockReset();
 });
 
 /**
@@ -297,6 +314,98 @@ describe('DeviceList', () => {
     render(<DeviceList />);
 
     expect(await screen.findByText(/No signed-in devices were found/)).toBeInTheDocument();
+  });
+
+  it('says so where the devices could not be read, and reads them again when asked', async () => {
+    const user = userEvent.setup({ delay: null });
+
+    fetchDevices.mockRejectedValueOnce(new Error('offline')).mockResolvedValue([device()]);
+
+    render(<DeviceList />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Couldn’t load your signed-in devices.',
+    );
+
+    await user.click(screen.getByRole('button', { name: /try again/iu }));
+
+    expect(await screen.findByText('Chrome on macOS')).toBeInTheDocument();
+  });
+
+  describe('somebody else’s account', () => {
+    it('lists every device it is signed in on in one card, renaming none', async () => {
+      fetchAccountSessions.mockResolvedValue([device(), device({ id: 'session-2' })]);
+
+      render(<DeviceList accountId="usr_2" />);
+
+      expect(await screen.findAllByText('Chrome on macOS')).toHaveLength(2);
+      expect(fetchAccountSessions).toHaveBeenCalledWith('usr_2');
+      expect(screen.getByText('Signed in')).toBeInTheDocument();
+      expect(screen.queryByText('This device')).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /Rename/u })).not.toBeInTheDocument();
+    });
+
+    it('signs one out, and says so', async () => {
+      const user = userEvent.setup({ delay: null });
+
+      fetchAccountSessions.mockResolvedValue([device()]);
+
+      render(<DeviceList accountId="usr_2" />);
+      await signOut(user, 'Chrome on macOS');
+
+      expect(endAccountSession).toHaveBeenCalledWith('usr_2', 'session-1');
+      await waitFor(() => {
+        expect(worked).toHaveBeenCalledOnce();
+      });
+    });
+
+    it('says why the server would not sign a device out', async () => {
+      const user = userEvent.setup({ delay: null });
+
+      fetchAccountSessions.mockResolvedValue([device()]);
+      endAccountSession.mockResolvedValue({ message: 'That account ranks above yours.' });
+
+      render(<DeviceList accountId="usr_2" />);
+      await signOut(user, 'Chrome on macOS');
+
+      await waitFor(() => {
+        expect(failed).toHaveBeenCalledWith('That account ranks above yours.');
+      });
+    });
+
+    it('signs it out everywhere, and says why where the server would not', async () => {
+      const user = userEvent.setup({ delay: null });
+
+      fetchAccountSessions.mockResolvedValue([device()]);
+      endAccountSessions.mockResolvedValue({ message: 'That account ranks above yours.' });
+
+      render(<DeviceList accountId="usr_2" />);
+      await user.click(await screen.findByRole('button', { name: /Sign out everywhere/u }));
+      await user.click(await screen.findByRole('button', { name: 'Sign out all' }));
+
+      expect(endAccountSessions).toHaveBeenCalledWith('usr_2');
+      await waitFor(() => {
+        expect(failed).toHaveBeenCalledWith('That account ranks above yours.');
+      });
+    });
+
+    it('says so where its devices could not be read', async () => {
+      fetchAccountSessions.mockRejectedValue(new Error('forbidden'));
+
+      render(<DeviceList accountId="usr_2" />);
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(
+        'Couldn’t load this account’s signed-in devices.',
+      );
+    });
+
+    it('says so where it is signed in nowhere', async () => {
+      render(<DeviceList accountId="usr_2" />);
+
+      expect(
+        await screen.findByText('This account isn’t signed in on any device.'),
+      ).toBeInTheDocument();
+    });
   });
 
   it('sets a display name so devtools can identify it', () => {

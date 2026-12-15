@@ -1,6 +1,7 @@
 import { KBPS_IN_A_MBPS } from '@ValenceCore/tokens/KBPS_IN_A_MBPS';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+import { Spinner } from '@ValenceUI/Spinner';
 import { accountStreamLimit } from '@ValenceClient/admin/accountStreamLimit';
 import { saveAccountStreamLimit } from '@ValenceClient/admin/saveAccountStreamLimit';
 import { StreamLimitEditor } from '@ValenceScreens/components/AdminArea/components/StreamLimitEditor/StreamLimitEditor';
@@ -9,7 +10,7 @@ import { say } from '@ValenceI18n/say';
 
 /**
  * The highest bitrate an account may stream at and how many streams it may have at once, as setting
- * rows kept the moment they change, with where its roles hold it to less than its own limit, and by
+ * rows kept the moment they change once it has been read, with where its roles hold it to less than its own limit, and by
  * how much, beneath them.
  *
  * @param accountId - The account.
@@ -31,20 +32,19 @@ const AccountStreamLimits = ({ accountId }: AccountStreamLimitsProps) => {
     );
   }
 
-  const own = held.data?.own;
-  const effective = held.data?.effective;
+  if (held.data === undefined) {
+    return <Spinner isCentered label={say('common.loading')} size="sm" />;
+  }
+
+  const { own, effective } = held.data;
 
   const heldTo = [
-    effective === undefined ||
-    effective.maxBitrateKbps === null ||
-    effective.maxBitrateKbps === own?.maxBitrateKbps
+    effective.maxBitrateKbps === null || effective.maxBitrateKbps === own.maxBitrateKbps
       ? null
       : say('screens.adminArea.accountStreamLimits.rolesHoldTheBitrate', {
           mbps: (effective.maxBitrateKbps / KBPS_IN_A_MBPS).toString(),
         }),
-    effective === undefined ||
-    effective.maxStreams === null ||
-    effective.maxStreams === own?.maxStreams
+    effective.maxStreams === null || effective.maxStreams === own.maxStreams
       ? null
       : say('screens.adminArea.accountStreamLimits.rolesHoldTheStreams', {
           count: effective.maxStreams.toString(),

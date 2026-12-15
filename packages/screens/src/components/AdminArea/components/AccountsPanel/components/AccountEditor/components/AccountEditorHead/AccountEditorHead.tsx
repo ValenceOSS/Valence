@@ -8,7 +8,8 @@ import type { AccountEditorHeadProps } from './AccountEditorHead.types';
 /**
  * Whose account an administrator has open, at the top of its list as somebody's own account heads
  * theirs: its face large in the middle in a ring of glass, its name with where it stands and whether
- * it administers the server beside it, and since when it has been watching. Pressing the face
+ * it administers the server beside it, why it was banned where it was, and since when it has been
+ * watching. Pressing the face
  * changes it, where the administrator may.
  *
  * @param account - The account.
@@ -62,6 +63,12 @@ const AccountEditorHead = ({
             </Badge>
           ) : null}
         </span>
+
+        {account.isBanned && account.banReason !== null ? (
+          <span className="max-w-full text-xs text-text-muted [overflow-wrap:anywhere]">
+            {account.banReason}
+          </span>
+        ) : null}
 
         <span className="truncate text-xs font-medium text-text/80">
           {say('common.watchingSince', { when: since })}

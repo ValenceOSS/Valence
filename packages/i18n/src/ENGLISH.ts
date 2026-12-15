@@ -3648,6 +3648,8 @@ const ENGLISH = {
   'screens.accountArea.deviceList.signedInWhen': 'Signed in {when}',
   'screens.accountArea.deviceList.thatDeviceCouldNotBeRenamed': 'That device couldn’t be renamed.',
   'screens.accountArea.deviceList.whereYouAreSignedIn': 'Signed-in devices',
+  'screens.accountArea.deviceList.yourDevicesCouldNotBeRead':
+    'Couldn’t load your signed-in devices.',
   'screens.accountArea.forThisProfile': 'For this profile',
   'screens.accountArea.hiddenPanel.bringTheNameLibraryBack': 'Show the {name} library again',
   'screens.accountArea.hiddenPanel.hideTheWholeNameLibrary': 'Hide the {name} library',
@@ -3789,8 +3791,12 @@ const ENGLISH = {
   'screens.accountsPanel.accountAvatarPicker.whereAPhotographIsNotWanted':
     'If you don’t want a photo, choose one of these.',
   'screens.accountsPanel.accountDevices.nameIsSignedOut': '{name} is signed out.',
+  'screens.accountsPanel.accountDevices.readingThisAccountsDevices':
+    'Loading this account’s devices',
   'screens.accountsPanel.accountDevices.thisAccountIsNotSignedIn':
     'This account isn’t signed in on any device.',
+  'screens.accountsPanel.accountDevices.whereThisAccountIsSignedInCouldNotBeRead':
+    'Couldn’t load this account’s signed-in devices.',
   'screens.accountStanding.active': 'Active',
   'screens.accountStanding.cannotSignInYet': 'Can’t sign in yet',
   'screens.accountStanding.linkExpired': 'Link expired',
@@ -4013,7 +4019,6 @@ const ENGLISH = {
     'Allow unrated titles in {name} for {name2}',
   'screens.adminArea.accountsPanel.ban': 'Ban',
   'screens.adminArea.accountsPanel.banned': 'banned',
-  'screens.adminArea.accountsPanel.bannedBanReason': 'Banned — {banReason}',
   'screens.adminArea.accountsPanel.bannedCount': 'Banned ({count})',
   'screens.adminArea.accountsPanel.bannedFromTheAdminArea': 'Banned from the admin area',
   'screens.adminArea.accountsPanel.bannedName': 'Banned {name}.',
@@ -4040,7 +4045,6 @@ const ENGLISH = {
   'screens.adminArea.accountsPanel.findSomebodyByNameOrUsername':
     'Search by name, username or email',
   'screens.adminArea.accountsPanel.handleAndEmail': '{handle} · {email}',
-  'screens.adminArea.accountsPanel.keepNameFromName2': 'Hide {name} from {name2}',
   'screens.adminArea.accountsPanel.lastSignedIn': 'Last signed in',
   'screens.adminArea.accountsPanel.leaveItEmptyForNoAddress':
     'Leave empty for an account without an email address.',

@@ -82,6 +82,36 @@ describe('StreamLimitEditor', () => {
     expect(screen.getByRole('button', { name: 'Streams at once' })).toHaveTextContent('No limit');
   });
 
+  it('sends a change made while one is on its way after it, so the last made is kept last', async () => {
+    let answer: (saved: boolean) => void = () => undefined;
+    const onSave = vi
+      .fn<(limit: StreamLimit) => Promise<boolean>>()
+      .mockReturnValueOnce(
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+      )
+      .mockResolvedValue(true);
+    const user = userEvent.setup();
+
+    render(<StreamLimitEditor own={FREE} onSave={onSave} />);
+
+    await user.click(screen.getByRole('button', { name: 'Highest quality' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: '720p' }));
+    await user.click(screen.getByRole('button', { name: 'Streams at once' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: '2' }));
+
+    expect(onSave).toHaveBeenCalledOnce();
+    expect(screen.getByRole('button', { name: 'Streams at once' })).toHaveTextContent('2');
+
+    answer(true);
+
+    await waitFor(() => {
+      expect(onSave).toHaveBeenCalledTimes(2);
+    });
+    expect(onSave).toHaveBeenLastCalledWith({ ...FREE, maxQuality: '720p', maxStreams: 2 });
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(StreamLimitEditor.displayName).toBe('StreamLimitEditor');
   });

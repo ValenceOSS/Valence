@@ -4,12 +4,13 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { Button } from '@ValenceUI/Button';
+import { Dialog } from '@ValenceUI/Dialog';
 import { AccountEditor } from './AccountEditor';
 import type { Account } from '@ValenceContracts/schemas/Account';
 import type { AccountEditorPage, AccountEditorProps } from './AccountEditor.types';
 import type { HouseholdProfilesProps } from '@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles.types';
 import type { DeviceListProps } from '@ValenceScreens/components/DeviceList/DeviceList.types';
-import type { AccountStreamLimitsProps } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountStreamLimits/AccountStreamLimits.types';
+import type { AccountStreamLimitsProps } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountStreamLimits/AccountStreamLimits.types';
 import type { AccountEditorHeadProps } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountEditorHead/AccountEditorHead.types';
 import type { KeptAccountFaceEditorProps } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/KeptAccountFaceEditor/KeptAccountFaceEditor.types';
 import type { AccountProfilePageProps } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountProfilePage/AccountProfilePage.types';
@@ -43,7 +44,7 @@ vi.mock('@ValenceScreens/components/DeviceList/DeviceList', () => ({
 }));
 
 vi.mock(
-  '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountStreamLimits/AccountStreamLimits',
+  '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountStreamLimits/AccountStreamLimits',
   () => ({
     AccountStreamLimits: ({ accountId }: AccountStreamLimitsProps) => (
       <p>{`The stream limits of ${accountId}`}</p>
@@ -66,14 +67,13 @@ vi.mock(
 vi.mock(
   '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/KeptAccountFaceEditor/KeptAccountFaceEditor',
   () => ({
-    KeptAccountFaceEditor: ({ isOpen, onClose, onKept }: KeptAccountFaceEditorProps) =>
-      isOpen ? (
-        <div>
-          <p>The face editor</p>
-          <Button onClick={onKept}>Keep the face</Button>
-          <Button onClick={onClose}>Put the face editor away</Button>
-        </div>
-      ) : null,
+    KeptAccountFaceEditor: ({ isOpen, onClose, onKept }: KeptAccountFaceEditorProps) => (
+      <Dialog label="Face editor" isOpen={isOpen} onClose={onClose}>
+        <p>The face editor</p>
+        <Button onClick={onKept}>Keep the face</Button>
+        <Button onClick={onClose}>Put the face editor away</Button>
+      </Dialog>
+    ),
   }),
 );
 
@@ -405,6 +405,51 @@ describe('AccountEditor', () => {
 
     await user.click(screen.getByRole('button', { name: 'Change the face' }));
     await user.click(await screen.findByRole('button', { name: 'Put the face editor away' }));
+
+    await waitFor(() => {
+      expect(screen.queryByText('The face editor')).not.toBeInTheDocument();
+    });
+  });
+
+  it('opens on the next account without the face editor left open from the last', async () => {
+    const user = userEvent.setup();
+    const { rerender } = renderInAnAddress(
+      <AccountEditor
+        account={DAN}
+        page="profile"
+        now={0}
+        held={null}
+        canEmailSetupLinks={false}
+        roles={[]}
+        onPage={vi.fn()}
+        onClose={vi.fn()}
+        onHeld={vi.fn()}
+        onChanged={vi.fn<() => Promise<void>>().mockResolvedValue(undefined)}
+        onBan={vi.fn()}
+        onLetBackIn={vi.fn()}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Change the face' }));
+
+    expect(await screen.findByText('The face editor')).toBeInTheDocument();
+
+    rerender(
+      <AccountEditor
+        account={{ ...DAN, id: 'usr_2', name: 'Kit' }}
+        page="profile"
+        now={0}
+        held={null}
+        canEmailSetupLinks={false}
+        roles={[]}
+        onPage={vi.fn()}
+        onClose={vi.fn()}
+        onHeld={vi.fn()}
+        onChanged={vi.fn<() => Promise<void>>().mockResolvedValue(undefined)}
+        onBan={vi.fn()}
+        onLetBackIn={vi.fn()}
+      />,
+    );
 
     await waitFor(() => {
       expect(screen.queryByText('The face editor')).not.toBeInTheDocument();
