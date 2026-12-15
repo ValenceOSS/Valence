@@ -51,6 +51,7 @@ import { PasskeyFirst } from './components/PasskeyFirst/PasskeyFirst';
 import type { ProfileGateProps } from './ProfileGate.types';
 import { Badge } from '@ValenceUI/Badge';
 import { useIsDemoServer } from '@ValenceClient/about/useIsDemoServer';
+import { useCanResetPassword } from '@ValenceClient/about/useCanResetPassword';
 import { say } from '@ValenceI18n/say';
 
 const TITLE_MILLISECONDS = 1100;
@@ -137,6 +138,7 @@ const ProfileGate = ({
   const everyone = asking.data?.profiles ?? null;
   const splashscreen = asking.data?.splashscreen ?? null;
   const message = asking.data?.message ?? null;
+  const canResetPassword = useCanResetPassword();
   const [chosen, setChosen] = useState<ViewerProfile | null>(null);
   const chosenFace = useRef<HTMLSpanElement>(null);
 
@@ -533,7 +535,9 @@ const ProfileGate = ({
             </motion.form>
           )}
 
-          {needsCode ? null : <ForgotPassword initialIdentifier={identifier} />}
+          {needsCode ? null : (
+            <ForgotPassword initialIdentifier={identifier} canReset={canResetPassword} />
+          )}
         </div>
       ) : everyone === null ? (
         <Spinner label={say('screens.profileGate.readingWhoIsHere')} size="lg" />
@@ -819,7 +823,7 @@ const ProfileGate = ({
                 </motion.form>
               )}
 
-              {needsCode ? null : <ForgotPassword />}
+              {needsCode ? null : <ForgotPassword canReset={canResetPassword} />}
             </div>
           )}
         </div>

@@ -716,6 +716,8 @@ const ENGLISH = {
   'common.askName': 'Ask {name}',
   'common.askTheServerAdminToAdd': 'Ask the server admin to add one.',
   'common.askTheServerAdminToScan': 'Ask the server admin to scan it.',
+  'common.askYourServerAdminForANewPassword':
+    'Forgot your password? Ask your server admin for a new one.',
   'common.aTelevisionIsAskingToSign':
     'A TV is asking to sign in as you. Only approve it if it’s the TV in front of you.',
   'common.aTitleOrWhoAsked': 'Search by title or requester',
@@ -8470,13 +8472,14 @@ const ENGLISH = {
   'screens.firstPassword.yourAccountHasNoPasswordYet':
     'Your account doesn’t have a password yet. Set one so you can sign in without a passkey.',
   'screens.folderLink.openFolderInFiles': 'Show {folder} in Folders',
-  'screens.forgotPassword.ifAnAccountAnswersToThat':
-    'If an account matches, a link to set a new password has been sent. It works once and expires after an hour. No email? Your server admin can find the link in the server log.',
+  'screens.forgotPassword.checkYourEmail': 'Check your email',
+  'screens.forgotPassword.ifAnAccountMatches':
+    'If an account matches, a link to set a new password is on its way. It works once and expires after an hour.',
   'screens.forgotPassword.resetYourPassword': 'Reset your password',
   'screens.forgotPassword.sendMeALink': 'Send reset link',
-  'screens.forgotPassword.typeYourUsernameOrTheEmail':
-    'Enter your username or the email address on your account, and Valence will send you a link to set a new password.',
   'screens.forgotPassword.usernameOrEmail': 'Username or email',
+  'screens.forgotPassword.valenceWillEmailYouALink':
+    'Valence will email you a link to set a new one.',
   'screens.getStarted.addAProfilePicture': 'Add a profile picture',
   'screens.getStarted.addProfiles': 'Add profiles',
   'screens.getStarted.addWhoWatchesWithYou': 'Add who watches with you',

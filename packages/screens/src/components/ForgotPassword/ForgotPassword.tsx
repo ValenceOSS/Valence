@@ -1,46 +1,82 @@
 import { useState } from 'react';
+import { z } from 'zod';
+import {
+  MailCheck as MailCheckIcon,
+  TriangleAlert as TriangleAlertIcon,
+  X as XIcon,
+} from '@keyline-icons/react/fill';
+import { useZodForm } from '@ValenceClient/forms/useZodForm';
+import { askForPasswordReset } from '@ValenceClient/session/askForPasswordReset';
 import { Button } from '@ValenceUI/Button';
+import { Callout } from '@ValenceUI/Callout';
 import { Dialog } from '@ValenceUI/Dialog';
 import { DialogContent } from '@ValenceUI/DialogContent';
 import { DialogFooter } from '@ValenceUI/DialogFooter';
 import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { Form } from '@ValenceUI/Form';
+import { Icon } from '@ValenceUI/Icon';
 import { TextField } from '@ValenceUI/TextField';
-import { askForPasswordReset } from '@ValenceClient/session/askForPasswordReset';
 import type { ForgotPasswordProps } from './ForgotPassword.types';
 import { say } from '@ValenceI18n/say';
 
 const RESET_PAGE = '/reset-password';
 
+const ForgotPasswordSchema = z.object({
+  identifier: z
+    .string()
+    .trim()
+    .min(1, { error: say('screens.profileGate.enterYourUsernameOrEmail') }),
+});
+
 /**
  * The way back in for somebody who forgot their password: asks which account by its username or
- * its address, and asks the server for a reset link. The answer is the same whether or not the
- * account exists, and says where the link goes — their inbox where the server sends email, and the
- * server's log for whoever runs it otherwise.
+ * its address, asks the server to email a reset link, and then says to look for it. The answer is
+ * the same whether or not the account exists. Where the server can't email the link, it says to ask
+ * the server's admin instead.
  *
  * @param initialIdentifier - What to start the field with, such as an address already typed.
+ * @param canReset - Whether the server emails reset links.
  */
-const ForgotPassword = ({ initialIdentifier = '' }: ForgotPasswordProps) => {
+const ForgotPassword = ({ initialIdentifier = '', canReset = true }: ForgotPasswordProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [identifier, setIdentifier] = useState(initialIdentifier);
-  const [isAsking, setIsAsking] = useState(false);
-  const [answer, setAnswer] = useState<'asked' | 'failed' | null>(null);
+  const [isAsked, setIsAsked] = useState(false);
+  const form = useZodForm(
+    ForgotPasswordSchema,
+    { identifier: initialIdentifier },
+    async ({ identifier }) => {
+      const isTaken = await askForPasswordReset(
+        { identifier },
+        new URL(RESET_PAGE, window.location.origin).toString(),
+      );
+
+      if (!isTaken) {
+        return say('error.common.thatCouldNotBeDone');
+      }
+
+      setIsAsked(true);
+
+      return null;
+    },
+  );
 
   const close = () => {
     setIsOpen(false);
-    setAnswer(null);
+    setIsAsked(false);
   };
 
-  const ask = async () => {
-    setIsAsking(true);
+  const closeButton = (
+    <Button isIconOnly variant="ghost" label={say('common.close')} size="sm" onClick={close}>
+      <Icon of={XIcon} size={16} />
+    </Button>
+  );
 
-    const isTaken = await askForPasswordReset(
-      { identifier: identifier.trim() },
-      new URL(RESET_PAGE, window.location.origin).toString(),
+  if (!canReset) {
+    return (
+      <p className="text-center text-sm text-text-muted">
+        {say('common.askYourServerAdminForANewPassword')}
+      </p>
     );
-
-    setIsAsking(false);
-    setAnswer(isTaken ? 'asked' : 'failed');
-  };
+  }
 
   return (
     <>
@@ -48,7 +84,9 @@ const ForgotPassword = ({ initialIdentifier = '' }: ForgotPasswordProps) => {
         variant="ghost"
         size="sm"
         onClick={() => {
-          setIdentifier((before) => (before === '' ? initialIdentifier : before));
+          form.reset({
+            identifier: form.values.identifier === '' ? initialIdentifier : form.values.identifier,
+          });
           setIsOpen(true);
         }}
       >
@@ -60,45 +98,63 @@ const ForgotPassword = ({ initialIdentifier = '' }: ForgotPasswordProps) => {
         isOpen={isOpen}
         onClose={close}
       >
-        <DialogContent>
-          <DialogTitle title={say('screens.forgotPassword.resetYourPassword')} />
+        {isAsked ? (
+          <>
+            <DialogTitle
+              title={say('screens.forgotPassword.checkYourEmail')}
+              icon={<Icon of={MailCheckIcon} size={24} tone="muted" />}
+            >
+              {closeButton}
+            </DialogTitle>
 
-          {answer === 'asked' ? (
-            <p role="status" className="pt-2 text-sm leading-relaxed text-text-muted">
-              {say('screens.forgotPassword.ifAnAccountAnswersToThat')}
-            </p>
-          ) : (
-            <div className="flex flex-col gap-4 pt-2">
-              <p className="text-sm leading-relaxed text-text-muted">
-                {say('screens.forgotPassword.typeYourUsernameOrTheEmail')}
+            <DialogContent>
+              <p role="status" className="text-sm leading-relaxed text-text-muted">
+                {say('screens.forgotPassword.ifAnAccountMatches')}
               </p>
+            </DialogContent>
 
-              <TextField
-                label={say('screens.forgotPassword.usernameOrEmail')}
-                value={identifier}
-                hasFocusOnMount
-                autoComplete="username"
-                onValueChange={setIdentifier}
-                {...(answer === 'failed' ? { error: say('error.common.thatCouldNotBeDone') } : {})}
-              />
-            </div>
-          )}
-        </DialogContent>
-
-        {answer === 'asked' ? (
-          <DialogFooter confirm={{ label: say('common.done'), onChoose: close }} />
+            <DialogFooter confirm={{ label: say('common.done'), onChoose: close }} />
+          </>
         ) : (
-          <DialogFooter
-            dismiss={{ label: say('common.notNow'), onChoose: close }}
-            confirm={{
-              label: say('screens.forgotPassword.sendMeALink'),
-              onChoose: () => {
-                void ask();
-              },
-              isLoading: isAsking,
-              isDisabled: identifier.trim() === '',
-            }}
-          />
+          <>
+            <DialogTitle title={say('screens.forgotPassword.resetYourPassword')}>
+              {closeButton}
+            </DialogTitle>
+
+            <Form
+              label={say('screens.forgotPassword.resetYourPassword')}
+              onSubmit={form.submit}
+              isDialog
+            >
+              <DialogContent>
+                <div className="flex flex-col gap-4">
+                  <p className="text-sm leading-relaxed text-text-muted">
+                    {say('screens.forgotPassword.valenceWillEmailYouALink')}
+                  </p>
+
+                  <TextField
+                    label={say('screens.forgotPassword.usernameOrEmail')}
+                    {...form.text('identifier')}
+                    hasFocusOnMount
+                    autoComplete="username"
+                  />
+
+                  {form.problem === null ? null : (
+                    <Callout tone="danger" icon={TriangleAlertIcon} title={form.problem} />
+                  )}
+                </div>
+              </DialogContent>
+
+              <DialogFooter
+                dismiss={{ onChoose: close }}
+                confirm={{
+                  label: say('screens.forgotPassword.sendMeALink'),
+                  isSubmit: true,
+                  isLoading: form.isSubmitting,
+                }}
+              />
+            </Form>
+          </>
         )}
       </Dialog>
     </>

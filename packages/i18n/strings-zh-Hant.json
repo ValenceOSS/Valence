@@ -2785,6 +2785,11 @@
     "context": "Shown, used in several places, among them the library (from `howToFillIt`) and the book shelf."
   },
   {
+    "handler": "common.askYourServerAdminForANewPassword",
+    "text": "Forgot your password? Ask your server admin for a new one.",
+    "context": "On the sign-in screen, on the web and on the phone, in place of the Forgot your password? button where the server can't email a link to reset it."
+  },
+  {
     "handler": "common.aTelevisionIsAskingToSign",
     "text": "電視正要求以你的身分登入。只有在你面前的電視才可核准。",
     "context": "Text shown, used in the sign in a television in the devices of the phone app and in the device approval."
@@ -33432,9 +33437,14 @@
     "context": "The label of a button in the folder link. {folder} is filled in by the app."
   },
   {
-    "handler": "screens.forgotPassword.ifAnAccountAnswersToThat",
-    "text": "若帳戶相符，我們已傳送重設密碼的連結。連結只能使用一次，且一小時後過期。沒有收到電子郵件？伺服器管理員可以在伺服器記錄中找到此連結。",
-    "context": "Shown after asking for a password reset link."
+    "handler": "screens.forgotPassword.checkYourEmail",
+    "text": "Check your email",
+    "context": "The title of the forgotten password dialog once a reset link has been asked for."
+  },
+  {
+    "handler": "screens.forgotPassword.ifAnAccountMatches",
+    "text": "If an account matches, a link to set a new password is on its way. It works once and expires after an hour.",
+    "context": "In the forgotten password dialog, once a reset link has been asked for. The same is said whether or not the account exists."
   },
   {
     "handler": "screens.forgotPassword.resetYourPassword",
@@ -33447,14 +33457,14 @@
     "context": "A button in the forgotten password dialog."
   },
   {
-    "handler": "screens.forgotPassword.typeYourUsernameOrTheEmail",
-    "text": "輸入你的使用者名稱或帳戶上的電子郵件地址，Valence 會傳送連結讓你設定新密碼。",
-    "context": "In the forgotten password dialog."
-  },
-  {
     "handler": "screens.forgotPassword.usernameOrEmail",
     "text": "使用者名稱或電子郵件",
     "context": "The field in the forgotten password dialog."
+  },
+  {
+    "handler": "screens.forgotPassword.valenceWillEmailYouALink",
+    "text": "Valence will email you a link to set a new one.",
+    "context": "In the forgotten password dialog, above the field, before a link has been asked for."
   },
   {
     "handler": "screens.getStarted.addAProfilePicture",

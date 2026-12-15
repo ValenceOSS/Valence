@@ -11,6 +11,8 @@ import { createMemoryRatingService } from '@ValenceServer/ratings/createMemoryRa
 import { createMemorySegmentService } from '@ValenceServer/segments/createMemorySegmentService';
 import { createMemorySubtitleService } from '@ValenceServer/subtitles/createMemorySubtitleService';
 import { AboutSchema } from '@ValenceContracts/schemas/About';
+import { NO_EMAIL } from '@ValenceServer/email/NO_EMAIL';
+import type { EmailService } from '@ValenceServer/email/EmailService';
 import { SERVER_FEATURES } from '@ValenceContracts/constants/SERVER_FEATURES';
 
 /**
@@ -18,9 +20,10 @@ import { SERVER_FEATURES } from '@ValenceContracts/constants/SERVER_FEATURES';
  *
  * @param commit - The commit it was built from, where it was told one.
  * @param isSignedIn - Whether whoever asks is signed in.
+ * @param email - How it sends email, where it was given a way to.
  * @returns What it says about itself.
  */
-const askAbout = async (commit?: string, isSignedIn = true) => {
+const askAbout = async (commit?: string, isSignedIn = true, email?: EmailService) => {
   const { auth, settings } = createMemoryAuth();
   const app = createApp({
     auth,
@@ -37,6 +40,7 @@ const askAbout = async (commit?: string, isSignedIn = true) => {
     progress: createMemoryWatchProgressService(),
     favourites: createMemoryFavouriteService(),
     ratings: createMemoryRatingService(),
+    ...(email === undefined ? {} : { email }),
   });
 
   const cookie = await signUpForTest(app, auth);
@@ -54,6 +58,7 @@ describe('GET /api/about', () => {
       version: '1.2.0',
       commit: 'e68dd35',
       features: [...SERVER_FEATURES],
+      canResetPassword: false,
     });
   });
 
@@ -76,5 +81,16 @@ describe('GET /api/about', () => {
     expect(about.version).toBeUndefined();
     expect(about.commit).toBeUndefined();
     expect(about.features).toContain('server.reportsFeatures');
+  });
+
+  it('tells anybody whether a forgotten password can be reset by email', async () => {
+    const off = await askAbout(undefined, false);
+    const on = await askAbout(undefined, false, {
+      ...NO_EMAIL,
+      isOn: (purpose) => Promise.resolve(purpose === 'passwordResets'),
+    });
+
+    expect(off.canResetPassword).toBe(false);
+    expect(on.canResetPassword).toBe(true);
   });
 });

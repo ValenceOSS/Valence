@@ -2785,6 +2785,11 @@
     "context": "Shown, used in several places, among them the library (from `howToFillIt`) and the book shelf."
   },
   {
+    "handler": "common.askYourServerAdminForANewPassword",
+    "text": "Forgot your password? Ask your server admin for a new one.",
+    "context": "On the sign-in screen, on the web and on the phone, in place of the Forgot your password? button where the server can't email a link to reset it."
+  },
+  {
     "handler": "common.aTelevisionIsAskingToSign",
     "text": "Uma TV está pedindo para entrar como você. Aprove apenas se for a TV na sua frente.",
     "context": "Text shown, used in the sign in a television in the devices of the phone app and in the device approval."
@@ -33468,9 +33473,14 @@
     "context": "The label of a button in the folder link. {folder} is filled in by the app."
   },
   {
-    "handler": "screens.forgotPassword.ifAnAccountAnswersToThat",
-    "text": "Se uma conta corresponder, um link para definir uma nova senha foi enviado. Ele funciona uma vez e expira em uma hora. Sem e-mail? O administrador do servidor pode encontrar o link no log do servidor.",
-    "context": "Shown after asking for a password reset link."
+    "handler": "screens.forgotPassword.checkYourEmail",
+    "text": "Check your email",
+    "context": "The title of the forgotten password dialog once a reset link has been asked for."
+  },
+  {
+    "handler": "screens.forgotPassword.ifAnAccountMatches",
+    "text": "If an account matches, a link to set a new password is on its way. It works once and expires after an hour.",
+    "context": "In the forgotten password dialog, once a reset link has been asked for. The same is said whether or not the account exists."
   },
   {
     "handler": "screens.forgotPassword.resetYourPassword",
@@ -33483,14 +33493,14 @@
     "context": "A button in the forgotten password dialog."
   },
   {
-    "handler": "screens.forgotPassword.typeYourUsernameOrTheEmail",
-    "text": "Digite seu nome de usuário ou o e-mail da sua conta, e o Valence enviará um link para definir uma nova senha.",
-    "context": "In the forgotten password dialog."
-  },
-  {
     "handler": "screens.forgotPassword.usernameOrEmail",
     "text": "Nome de usuário ou e-mail",
     "context": "The field in the forgotten password dialog."
+  },
+  {
+    "handler": "screens.forgotPassword.valenceWillEmailYouALink",
+    "text": "Valence will email you a link to set a new one.",
+    "context": "In the forgotten password dialog, above the field, before a link has been asked for."
   },
   {
     "handler": "screens.getStarted.addAProfilePicture",
