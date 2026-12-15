@@ -57,8 +57,6 @@ const POPUP_MOTION = [
  *   of reading its name. A caller that says so keeps it up for as long as it is true. Say it for the
  *   life of the tooltip or not at all — beginning uncontrolled and becoming controlled is a warning
  *   and a jump.
- * @param onOpenChange - Told when the pointer or focus on it would show or hide it, for a caller
- *   that decides whether it is showing.
  * @param delayMilliseconds - How long the pointer rests before the name appears.
  */
 const Tooltip = ({
@@ -69,7 +67,6 @@ const Tooltip = ({
   side = 'top',
   isDisabled = false,
   isOpen,
-  onOpenChange,
   delayMilliseconds = DELAY_MILLISECONDS,
 }: TooltipProps) => {
   const portalContainer = usePortalContainer();
@@ -83,7 +80,6 @@ const Tooltip = ({
     <RadixTooltip.Root
       delayDuration={delayMilliseconds}
       {...(isOpen === undefined ? {} : { open: isOpen })}
-      {...(onOpenChange === undefined ? {} : { onOpenChange })}
     >
       <RadixTooltip.Trigger asChild>{children}</RadixTooltip.Trigger>
 

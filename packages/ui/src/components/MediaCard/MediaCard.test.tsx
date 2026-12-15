@@ -425,4 +425,37 @@ describe('MediaCard', () => {
       expect(tip()).toBeNull();
     });
   });
+
+  it('keeps the words of a status drawn as only its mark up while the pointer stays on it after focus leaves', async () => {
+    const actor = userEvent.setup();
+    render(
+      <MediaCard
+        title="Arrival"
+        subtitle="2016"
+        status={{ label: 'Available · 6 of 10', tone: 'success', isIconOnly: true }}
+        onSelect={vi.fn()}
+      />,
+    );
+
+    const tip = () => document.querySelector('[data-slot="tooltip-content"]');
+    const card = screen.getByRole('button');
+    const mark = screen.getByRole('img', { name: 'Available · 6 of 10' });
+    const matches = card.matches.bind(card);
+
+    vi.spyOn(card, 'matches').mockImplementation(
+      (selector) => selector === ':focus-visible' || matches(selector),
+    );
+
+    await actor.tab();
+    await actor.hover(mark);
+    await actor.tab();
+
+    expect(tip()).toHaveTextContent('Available · 6 of 10');
+
+    await actor.unhover(mark);
+
+    await waitFor(() => {
+      expect(tip()).toBeNull();
+    });
+  });
 });

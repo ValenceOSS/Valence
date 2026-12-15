@@ -10,7 +10,6 @@ type TooltipProps = {
   side?: 'top' | 'bottom' | 'left' | 'right';
   isDisabled?: boolean;
   isOpen?: boolean;
-  onOpenChange?: (isOpen: boolean) => void;
   delayMilliseconds?: number;
 };
 
