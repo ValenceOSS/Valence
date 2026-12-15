@@ -1,0 +1,29 @@
+:root {
+  --home-back: var(--color-surface);
+  --home-card: var(--color-surface-raised);
+  --home-light: #d7d7d9;
+  --home-ink: #090909;
+  --home-features: #1e1e20;
+  --home-paper: #f2f2f4;
+  --mac-close: #ff5f57;
+  --mac-minimise: #febc2e;
+  --mac-maximise: #28c840;
+}
+
+:root[data-theme='dark'] header {
+  --color-surface-raised: #121212;
+  --color-border: #272727;
+  --color-text-muted: #a3a3a3;
+  --surface-hover: color-mix(in oklab, white 8%, transparent);
+  --surface-active: color-mix(in oklab, white 14%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) header {
+    --color-surface-raised: #121212;
+    --color-border: #272727;
+    --color-text-muted: #a3a3a3;
+    --surface-hover: color-mix(in oklab, white 8%, transparent);
+    --surface-active: color-mix(in oklab, white 14%, transparent);
+  }
+}

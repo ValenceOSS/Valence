@@ -14,6 +14,10 @@ import { SectionIndex } from '@ValenceUI/SectionIndex';
 import { SettingGroup } from '@ValenceUI/SettingGroup';
 import { SiteFooter } from '@ValenceUI/SiteFooter';
 import { SiteNav } from '@ValenceUI/SiteNav';
+import { SiteStart } from '@ValenceUI/SiteStart';
+import { DitherGradient } from '@ValenceUI/DitherGradient';
+import { DocsGlyph } from '@ValenceUI/DocsGlyph';
+import { DownloadGlyph } from '@ValenceUI/DownloadGlyph';
 import { GlassPanel } from '@ValenceUI/GlassPanel';
 import { HeadedSection } from '@ValenceUI/HeadedSection';
 import { Icon } from '@ValenceUI/Icon';
@@ -422,8 +426,50 @@ const LAYOUT_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
       title: 'The site’s footer',
       render: () => (
         <div className="w-full overflow-hidden rounded-xl border border-[var(--surface-line)]">
-          <SiteFooter here="landing" InSiteLink={ExampleSiteLink} logoSrc="/valence-icon.png" />
+          <SiteFooter here="landing" InSiteLink={ExampleSiteLink} />
         </div>
+      ),
+    },
+  ],
+  SiteStart: [
+    {
+      title: 'The call to get started above the footer',
+      render: () => (
+        <div className="w-full overflow-hidden rounded-xl border border-[var(--surface-line)]">
+          <SiteStart here="landing" InSiteLink={ExampleSiteLink} />
+        </div>
+      ),
+    },
+  ],
+  DitherGradient: [
+    {
+      title: 'Valence’s blues, dithered and drifting',
+      render: () => (
+        <div className="h-40 w-full overflow-hidden rounded-xl">
+          <DitherGradient isShown />
+        </div>
+      ),
+    },
+  ],
+  DocsGlyph: [
+    {
+      title: 'The book that turns its page when pointed at',
+      render: () => (
+        <Button variant="secondary" className="group">
+          <DocsGlyph />
+          Docs
+        </Button>
+      ),
+    },
+  ],
+  DownloadGlyph: [
+    {
+      title: 'The arrow that sinks into its tray when pointed at',
+      render: () => (
+        <Button variant="confirm" className="group">
+          <DownloadGlyph />
+          Download
+        </Button>
       ),
     },
   ],

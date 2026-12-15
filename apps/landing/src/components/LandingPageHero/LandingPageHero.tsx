@@ -1,12 +1,16 @@
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { revealTransition, revealVariants, staggerVariants } from '@ValenceUI/animations/reveal';
 import { cn } from '@ValenceUI/cn';
-import { HeroBackdrop } from '@ValenceLanding/components/HeroBackdrop/HeroBackdrop';
+import { DitherGradient } from '@ValenceUI/DitherGradient';
+import { DITHER_STOPS } from '@ValenceUI/DitherGradient/DITHER_STOPS';
+import { useHasOpened } from '@ValenceLanding/components/LandingSplash/useHasOpened';
 import type { LandingPageHeroProps } from './LandingPageHero.types';
 
+const HERO_STOPS = DITHER_STOPS.toReversed();
+
 /**
- * The top a page of getvalence.app opens on, set like the home page's: the same soft blue light
- * running up behind the bar, a small line above the page's name, the name itself with the words
+ * The top a page of getvalence.app opens on, set like the home page's: the same card of slowly
+ * drifting dithered blues behind the bar, a small line above the page's name, the name itself, centred like the home page's when there is no picture beside it, with the words
  * that matter most in the accent blue, a line or two about the page, what to do next, and a picture
  * beside it all on a wide screen. Its parts arrive one after another.
  *
@@ -28,25 +32,36 @@ const LandingPageHero = ({
   aside,
 }: LandingPageHeroProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
+  const isShown = useHasOpened();
   const arrives = {
     variants: revealVariants(prefersReducedMotion),
     transition: revealTransition(prefersReducedMotion, 'heavy'),
   };
 
   return (
-    <section className="relative isolate">
-      <HeroBackdrop className="h-[calc(var(--site-nav,6.5rem)+34rem)]" />
+    <section className="relative isolate overflow-hidden bg-[var(--home-card)] [--color-text:var(--color-on-scrim)]">
+      <DitherGradient
+        isShown={isShown}
+        isFromTop
+        stops={HERO_STOPS}
+        className="absolute inset-0 -z-10"
+      />
 
       <motion.div
         variants={staggerVariants}
         initial="hidden"
         animate="shown"
         className={cn(
-          'mx-auto grid w-full max-w-[87rem] items-center gap-12 px-5 pb-16 pt-[max(3rem,8svh)] sm:px-10 sm:pb-20',
+          'grid w-full items-center gap-12 px-6 pb-14 pt-[clamp(9.5rem,11vw,11rem)] sm:px-8 sm:pb-20',
           aside === undefined ? '' : 'lg:grid-cols-[1.1fr_1fr]',
         )}
       >
-        <div className="flex flex-col items-start gap-5">
+        <div
+          className={cn(
+            'flex flex-col gap-5',
+            aside === undefined ? 'items-center text-center' : 'items-start',
+          )}
+        >
           {eyebrow === undefined ? null : (
             <motion.p
               {...arrives}
@@ -64,7 +79,7 @@ const LandingPageHero = ({
             {accent === undefined ? null : (
               <>
                 {' '}
-                <span className="text-accent">{accent}</span>
+                <span className="text-text/60">{accent}</span>
               </>
             )}
             {trail === undefined ? null : <> {trail}</>}
@@ -80,7 +95,13 @@ const LandingPageHero = ({
           )}
 
           {actions === undefined ? null : (
-            <motion.div {...arrives} className="flex flex-wrap gap-3 pt-3">
+            <motion.div
+              {...arrives}
+              className={cn(
+                'flex flex-wrap gap-3 pt-3',
+                aside === undefined ? 'justify-center' : '',
+              )}
+            >
               {actions}
             </motion.div>
           )}

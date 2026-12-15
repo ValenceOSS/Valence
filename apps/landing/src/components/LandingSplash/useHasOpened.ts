@@ -9,7 +9,10 @@ const useHasOpened = (): boolean =>
   useSyncExternalStore(
     (onChange) => {
       const watcher = new MutationObserver(onChange);
-      watcher.observe(document.documentElement, { attributes: true, attributeFilter: ['data-opened'] });
+      watcher.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-opened'],
+      });
 
       return () => {
         watcher.disconnect();

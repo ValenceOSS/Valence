@@ -21,18 +21,16 @@ const OnThisPage = ({ headings }: OnThisPageProps) => {
   return headings.length < 2 ? null : (
     <nav
       aria-label="On this page"
-      className="sticky top-24 hidden max-h-[calc(100dvh-8rem)] w-56 shrink-0 self-start overflow-y-auto xl:block"
+      className="sticky top-24 hidden max-h-[calc(100dvh-8rem)] self-start overflow-y-auto xl:block"
     >
-      <p className="pb-3 text-xs font-semibold uppercase tracking-wider text-text-muted">
-        On this page
-      </p>
+      <p className="pb-3 text-xs font-medium text-text-muted">On this page</p>
 
       <motion.ul
         key={headings.map((heading) => heading.id).join()}
         initial="hidden"
         animate="shown"
         variants={groupVariants}
-        className="flex flex-col gap-1.5 border-l border-border"
+        className="flex flex-col gap-1 border-l border-border/50"
       >
         {headings.map((heading, index) => (
           <RevealItem key={heading.id} index={index} className="relative list-none">
@@ -42,9 +40,7 @@ const OnThisPage = ({ headings }: OnThisPageProps) => {
               className={cn(
                 'block py-0.5 text-sm transition-colors duration-200',
                 heading.level === 2 ? 'pl-3' : 'pl-6',
-                heading.id === active
-                  ? 'font-semibold text-[var(--color-docs-text-accent)]'
-                  : 'text-text-muted hover:text-text',
+                heading.id === active ? 'font-medium text-text' : 'text-text-muted hover:text-text',
               )}
             >
               {heading.text}

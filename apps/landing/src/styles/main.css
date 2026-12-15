@@ -1,8 +1,20 @@
 @import '@valence/ui/src/styles/valence.css';
 @import '@valence/ui/src/styles/showcase.css';
+@import '@valence/ui/src/styles/site.css';
 @source '../../../../packages/screens/src';
 
+@font-face {
+  font-family: 'Outfit';
+  src: url('../fonts/Outfit-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
   --color-phone-edge: #0b0b0d;
   --color-phone-glass: #16233f;
   --color-phone-floor: #0a0d16;
@@ -157,6 +169,35 @@ h3 {
   font-family: var(--font-display);
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
+:root[data-theme='dark'] {
+  --card-face: #1a1a1a;
+  --card-face-line: #272727;
+  --card-title: #ebebeb;
+  --frame-back: #1a1a1a;
+  --frame-panel: #1a1a1a;
+  --frame-card: #090909;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --card-face: #1a1a1a;
+    --card-face-line: #272727;
+    --card-title: #ebebeb;
+    --frame-back: #1a1a1a;
+    --frame-panel: #1a1a1a;
+    --frame-card: #090909;
+  }
+}
+
+h3 {
+  font-family: var(--font-display);
+}
+
 :root[data-theme='dark'] header {
   --color-surface-raised: #121212;
   --color-border: #272727;
@@ -176,47 +217,21 @@ h3 {
 }
 
 :root {
-  --page-frame-colour: #ffffff;
-}
-
-:root[data-theme='dark'] {
-  --page-frame-colour: #000000;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --page-frame-colour: #000000;
-  }
-}
-
-:root {
   --home-back: var(--color-surface);
-  --home-card: var(--frame-back);
-}
-
-:root[data-theme='dark'] {
-  --home-back: color-mix(in oklab, var(--frame-back) 97.5%, white);
-  --home-card: var(--frame-back);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --home-back: color-mix(in oklab, var(--frame-back) 97.5%, white);
-    --home-card: var(--frame-back);
-  }
-}
-
-:root[data-framed] {
-  --page-frame: 0.5rem;
-}
-
-@media (min-width: 640px) {
-  :root[data-framed] {
-    --page-frame: 0.75rem;
-  }
+  --home-card: var(--color-surface-raised);
+  --home-light: #d7d7d9;
+  --home-ink: #090909;
+  --home-features: #1e1e20;
+  --home-paper: #f2f2f4;
 }
 
 html,
 body {
   overflow-x: clip;
+}
+
+@keyframes stack-drift {
+  to {
+    transform: translateX(-50%);
+  }
 }

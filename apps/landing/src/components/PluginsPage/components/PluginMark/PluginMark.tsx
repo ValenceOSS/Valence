@@ -47,7 +47,7 @@ const PluginMark = ({ plugin, size = 'md' }: PluginMarkProps) => {
     hosts.some((host) => host === site || host.endsWith(`.${site}`)),
   );
   const tile = cn(
-    'flex shrink-0 items-center justify-center overflow-hidden border border-[var(--surface-line)] bg-[var(--surface-hover)] text-text',
+    'flex shrink-0 items-center justify-center overflow-hidden bg-[var(--surface-hover)] text-text',
     TILE_SIZES[size],
   );
 

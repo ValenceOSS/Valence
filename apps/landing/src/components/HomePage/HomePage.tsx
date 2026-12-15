@@ -1,105 +1,57 @@
-import { useEffect, useState } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
 import { DesktopShot } from '@ValenceLanding/components/HomePage/components/DesktopShot/DesktopShot';
-import { HomeFooter } from '@ValenceLanding/components/HomePage/components/HomeFooter/HomeFooter';
+import { HomeChangelog } from '@ValenceLanding/components/HomePage/components/HomeChangelog/HomeChangelog';
+import { HomeCompare } from '@ValenceLanding/components/HomePage/components/HomeCompare/HomeCompare';
+import { HomeDownloads } from '@ValenceLanding/components/HomePage/components/HomeDownloads/HomeDownloads';
+import { HomeFeatures } from '@ValenceLanding/components/HomePage/components/HomeFeatures/HomeFeatures';
+import { HomeStack } from '@ValenceLanding/components/HomePage/components/HomeStack/HomeStack';
+import { SiteStart } from '@ValenceUI/SiteStart';
+import { SiteFooter } from '@ValenceUI/SiteFooter';
+import { LandingLink } from '@ValenceLanding/components/LandingLink/LandingLink';
 import { HomeNav } from '@ValenceLanding/components/HomePage/components/HomeNav/HomeNav';
-import { HomeGetStarted } from '@ValenceLanding/components/HomePage/components/HomeGetStarted/HomeGetStarted';
-import { HomePhones } from '@ValenceLanding/components/HomePage/components/HomePhones/HomePhones';
-import { HomeHighlights } from '@ValenceLanding/components/HomePage/components/HomeHighlights/HomeHighlights';
 import { HomeIntro } from '@ValenceLanding/components/HomePage/components/HomeIntro/HomeIntro';
-import { DotField } from '@ValenceLanding/components/HomePage/components/DotField/DotField';
-import { DitherGradient } from '@ValenceLanding/components/HomePage/components/DitherGradient/DitherGradient';
-import { shapeOf } from '@ValenceLanding/components/HomePage/shapeOf';
+import { DitherGradient } from '@ValenceUI/DitherGradient';
 import { useHasOpened } from '@ValenceLanding/components/LandingSplash/useHasOpened';
+import { DITHER_STOPS } from '@ValenceUI/DitherGradient/DITHER_STOPS';
 
-const CARD = 'border-solid border-border bg-[var(--home-card)]';
-
-const WIDE = '(min-width: 1024px)';
-
-const GAP = '12px';
-
-const SPLIT = { type: 'spring', duration: 0.7, bounce: 0, delay: 0.45 } as const;
-
-const SETTLED = { duration: 0 } as const;
+const HERO_STOPS = DITHER_STOPS.toReversed();
 
 /**
- * getvalence.app itself: a bar cut as a card across the top, then two cards filling the rest of the
- * window: the narrower on the left saying what
- * Valence is and how to start under a field of fine dots, the wider a slowly drifting dithered gradient of Valence's blues that
- * fades in as the two part, with the Mac app rising into place over it and running off the card's
- * right edge, or one above the other on a narrow screen. They open as one solid card, and once the
- * splash has gone and the frame round the window has nearly eased in, a seam opens between them and
- * its corners round off, so the one card becomes two. The same gap then sits between them and round
- * them, inside the frame, and the space at the top grows with the frame as it eases in, so that gap
- * never changes. Whoever asked for stillness sees the two cards from the start. Three cards cut
- * the same way follow, each one thing Valence does, the first exactly as wide as the narrower card
- * above so the seams line up, the phone app on two cards, one card asking whether the reader is ready, and
- * the footer cut the same way closes it.
+ * getvalence.app itself: one card across the top, filled with slowly drifting dithered blues
+ * running light at its top centre to dark at its edges and foot, with what Valence is centred near
+ * its top and the Mac app beneath it, running off the card's foot. It all rises in once the splash
+ * has gone. A slowly drifting row of what it is built with follows, then what it does, one kind at a time beside its picture, then a way to download the
+ * app or start a server, then the latest releases in a row, then how it compares with the other
+ * servers, then a short call to get started, and the footer closes the page.
  */
 const HomePage = () => {
-  const isStill = useReducedMotionConfig() === true;
-  const hasOpened = useHasOpened();
-  const isSplit = isStill || hasOpened;
-  const [isWide, setIsWide] = useState(() => window.matchMedia(WIDE).matches);
-  const [hasSplit, setHasSplit] = useState(isStill);
-  const transition = hasSplit ? SETTLED : SPLIT;
-
-  useEffect(() => {
-    const query = window.matchMedia(WIDE);
-    const follow = () => {
-      setIsWide(query.matches);
-    };
-
-    query.addEventListener('change', follow);
-
-    return () => {
-      query.removeEventListener('change', follow);
-    };
-  }, []);
+  const isShown = useHasOpened();
 
   return (
     <>
-      <div className="flex flex-col gap-3 bg-[var(--home-back)] px-3 pb-3 pt-[calc(var(--page-frame,0px)+0.75rem)] motion-safe:transition-[padding,height] motion-safe:duration-[500ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)] lg:h-[calc(100dvh-var(--page-frame,0px))]">
-        <HomeNav isShown={isSplit} />
-        <motion.div
-          initial={isStill ? false : { gap: '0px' }}
-          animate={{ gap: isSplit ? GAP : '0px' }}
-          transition={transition}
-          onAnimationComplete={() => {
-            if (isSplit) {
-              setHasSplit(true);
-            }
-          }}
-          className="grid min-h-0 flex-1 lg:grid-cols-3"
-        >
-          <motion.div
-            initial={isStill ? false : shapeOf(true, isWide, false)}
-            animate={shapeOf(true, isWide, isSplit)}
-            transition={transition}
-            className={`${CARD} relative min-h-[28rem] overflow-hidden`}
-          >
-            <DotField isShown={isSplit} className="absolute inset-0" />
-            <div className="relative h-full">
-              <HomeIntro isShown={isSplit} />
-            </div>
-          </motion.div>
-          <motion.div
-            initial={isStill ? false : shapeOf(false, isWide, false)}
-            animate={shapeOf(false, isWide, isSplit)}
-            transition={transition}
-            className={`${CARD} relative min-h-[22rem] overflow-hidden lg:col-span-2`}
-          >
-            <DitherGradient isShown={isSplit} className="absolute inset-0" />
-            <div className="relative flex h-full items-center py-10 pl-[16%]">
-              <DesktopShot isShown={isSplit} className="w-[118%] max-w-none shrink-0" />
-            </div>
-          </motion.div>
-        </motion.div>
+      <HomeNav isShown={isShown} />
+      <div className="flex flex-col bg-[var(--home-back)]">
+        <div className="relative flex flex-col items-center overflow-hidden bg-[var(--home-card)] pt-[clamp(9.5rem,11vw,11rem)]">
+          <DitherGradient
+            isShown={isShown}
+            isFromTop
+            stops={HERO_STOPS}
+            className="absolute inset-0"
+          />
+          <div className="relative">
+            <HomeIntro isShown={isShown} />
+          </div>
+          <div className="relative mt-[clamp(2.5rem,4.5vw,3.5rem)] h-[clamp(10rem,20vw,18rem)] w-[min(76rem,88%)] overflow-hidden">
+            <DesktopShot isShown={isShown} className="w-full" />
+          </div>
+        </div>
       </div>
-      <HomeHighlights />
-      <HomePhones />
-      <HomeGetStarted />
-      <HomeFooter />
+      <HomeStack />
+      <HomeFeatures />
+      <HomeDownloads />
+      <HomeChangelog />
+      <HomeCompare />
+      <SiteStart here="landing" InSiteLink={LandingLink} />
+      <SiteFooter here="landing" InSiteLink={LandingLink} />
     </>
   );
 };

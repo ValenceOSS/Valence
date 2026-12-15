@@ -10,8 +10,7 @@ describe('DownloadsPage', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Valence for every screen' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Download' })).toBeInTheDocument();
-    expect(screen.getByText('One compose file')).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Download Valence' })).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

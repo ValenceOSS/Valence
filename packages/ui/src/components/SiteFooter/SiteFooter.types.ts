@@ -14,12 +14,14 @@ type InSiteLinkProps = {
 type SiteFooterProps = {
   here: ValenceSite;
   InSiteLink: ComponentType<InSiteLinkProps>;
-  logoSrc?: string;
 };
 
 type FooterString = Parameters<typeof say>[0];
 
-type FooterLink = { label: FooterString } & ({ site: ValenceSite; path: string } | { href: string });
+type FooterLink = { label: FooterString } & (
+  | { site: ValenceSite; path: string }
+  | { href: string }
+);
 
 type FooterGroup = { title: FooterString; links: readonly FooterLink[] };
 

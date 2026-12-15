@@ -1,0 +1,245 @@
+import { useState } from 'react';
+import {
+  Check as CheckIcon,
+  Info as InfoIcon,
+  ChevronDown as ChevronDownIcon,
+  CircleHalf as CircleHalfIcon,
+  CircleQuestion as CircleQuestionIcon,
+  X as XIcon,
+} from '@keyline-icons/react';
+import { Button } from '@ValenceUI/Button';
+import { Icon } from '@ValenceUI/Icon';
+import { cn } from '@ValenceUI/cn';
+import { latestRelease } from '@ValenceLanding/content/downloads/latestRelease';
+import { COMPARE_GROUPS } from '@ValenceLanding/components/HomePage/components/HomeCompare/COMPARE_GROUPS';
+import rawReleases from 'virtual:changelog';
+
+const LATEST = latestRelease(rawReleases);
+
+const FOLD =
+  'grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none';
+
+const OPEN = 'grid-rows-[1fr] opacity-100';
+
+const SHUT = 'grid-rows-[0fr] opacity-0';
+
+const SERVERS = [
+  { name: 'Valence', version: LATEST?.version.replace(/^v/u, '') ?? '' },
+  { name: 'Plex', version: '1.43.6' },
+  { name: 'Jellyfin', version: '12.4' },
+  { name: 'Emby', version: '4.10.2' },
+  { name: 'Silo', version: '1.0 beta' },
+] as const;
+
+const MARKS = {
+  y: { icon: CheckIcon, said: 'Built in', tone: 'text-text', ours: 'text-accent' },
+  p: {
+    icon: CircleHalfIcon,
+    said: 'Partly, paid or through a plugin',
+    tone: 'text-text-muted',
+    ours: 'text-accent/70',
+  },
+  n: { icon: XIcon, said: 'No', tone: 'text-text-muted/40', ours: 'text-text-muted/40' },
+  u: {
+    icon: CircleQuestionIcon,
+    said: 'Not documented',
+    tone: 'text-text-muted/40',
+    ours: 'text-text-muted/40',
+  },
+} as const;
+
+/**
+ * How Valence compares with Plex, Jellyfin, Emby and Silo, feature by feature, in a compact table
+ * with Valence's column tinted in its blue and the features gathered under headings that open and
+ * close, the first open to begin with. Each mark says whether a server has the feature built in,
+ * partly, paid for or through a plugin, not at all, or does not say, with the version of each server
+ * compared under its name and a key beneath.
+ */
+const HomeCompare = () => {
+  const [openIds, setOpenIds] = useState<ReadonlySet<string>>(() => new Set(['cost']));
+
+  const toggle = (id: string) => {
+    setOpenIds((previous) => {
+      const next = new Set(previous);
+
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+
+      return next;
+    });
+  };
+
+  return (
+    <section aria-labelledby="home-compare" className="bg-[var(--home-back)]">
+      <div className="flex flex-col gap-8 p-6 sm:p-8">
+        <div className="flex flex-col gap-2">
+          <h2
+            id="home-compare"
+            className="text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl"
+          >
+            How Valence compares
+          </h2>
+          <p className="max-w-2xl text-pretty text-[0.9375rem] text-text-muted">
+            Against the other servers you might run at home, feature by feature.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[44rem] border-collapse text-base">
+            <thead>
+              <tr>
+                <th scope="col" className="py-2 pe-4 text-start">
+                  <span className="sr-only">Feature</span>
+                </th>
+                {SERVERS.map((server, index) => (
+                  <th
+                    key={server.name}
+                    scope="col"
+                    className={cn(
+                      'w-[12%] px-2 py-4 text-center font-semibold',
+                      index === 0 ? 'rounded-t-lg bg-accent/15 text-accent' : 'text-text-muted',
+                    )}
+                  >
+                    <span className="block text-lg">{server.name}</span>
+                    <span className="block font-mono text-xs font-normal opacity-70">
+                      {server.version}
+                    </span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            {COMPARE_GROUPS.map((group, groupIndex) => {
+              const isOpen = openIds.has(group.id);
+              const isLastGroup = groupIndex === COMPARE_GROUPS.length - 1;
+
+              return (
+                <tbody key={group.id}>
+                  <tr className="border-t border-border">
+                    <th scope="rowgroup" className="py-2 pe-4 text-start font-normal">
+                      <Button
+                        variant="subtle"
+                        size="lg"
+                        hasTooltip={false}
+                        aria-expanded={isOpen}
+                        className="-mx-3.5 gap-2 text-base font-medium"
+                        onClick={() => {
+                          toggle(group.id);
+                        }}
+                      >
+                        <Icon
+                          of={ChevronDownIcon}
+                          size={14}
+                          className={cn(
+                            'transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
+                            isOpen ? '' : '-rotate-90',
+                          )}
+                        />
+                        {group.title}
+                      </Button>
+                    </th>
+                    <td className="bg-accent/15" />
+                    <td colSpan={SERVERS.length - 1} />
+                  </tr>
+                  {group.rows.map((row, rowIndex) => {
+                    const isLast = isLastGroup && rowIndex === group.rows.length - 1;
+
+                    return (
+                      <tr
+                        key={row.feature}
+                        inert={!isOpen}
+                        aria-hidden={!isOpen}
+                        className={cn(
+                          'border-t transition-colors duration-300 motion-reduce:transition-none',
+                          isOpen ? 'border-border/50' : 'border-transparent',
+                        )}
+                      >
+                        <th scope="row" className="p-0 text-start font-normal text-text-muted">
+                          <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
+                            <div className="min-h-0 overflow-hidden">
+                              <div className="py-3.5 pe-4 ps-6">
+                                {row.feature}
+                                {'note' in row ? (
+                                  <Button
+                                    variant="subtle"
+                                    size="xs"
+                                    isIconOnly
+                                    label={row.note}
+                                    className="ms-1 align-middle"
+                                  >
+                                    <Icon of={InfoIcon} size={14} />
+                                  </Button>
+                                ) : null}
+                              </div>
+                            </div>
+                          </div>
+                        </th>
+                        {[...row.marks].map((mark, index) => {
+                          const shown =
+                            MARKS[mark === 'y' || mark === 'p' || mark === 'n' ? mark : 'u'];
+                          const server = SERVERS[index]?.name ?? '';
+
+                          return (
+                            <td
+                              key={server}
+                              className={cn(
+                                'p-0 text-center',
+                                index === 0 ? 'bg-accent/15' : '',
+                                index === 0 && isLast ? 'rounded-b-lg' : '',
+                              )}
+                            >
+                              <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
+                                <div className="min-h-0 overflow-hidden">
+                                  <div className="relative flex items-center justify-center px-2 py-3.5">
+                                    <span
+                                      className={cn(
+                                        'inline-flex',
+                                        index === 0 ? shown.ours : shown.tone,
+                                      )}
+                                    >
+                                      <Icon
+                                        of={shown.icon}
+                                        size={20}
+                                        label={`${server}: ${shown.said}`}
+                                      />
+                                    </span>
+                                    {'asides' in row && row.asides[index] ? (
+                                      <span className="absolute bottom-[calc(50%-0.4rem)] start-[calc(50%+0.875rem)] font-mono text-[0.625rem] leading-none text-text">
+                                        {row.asides[index]}
+                                      </span>
+                                    ) : null}
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              );
+            })}
+          </table>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1 text-sm text-text-muted">
+          {Object.values(MARKS).map((mark) => (
+            <Button key={mark.said} variant="subtle" size="sm" isIconOnly label={mark.said}>
+              <span className={cn('inline-flex', mark.tone)}>
+                <Icon of={mark.icon} size={14} />
+              </span>
+            </Button>
+          ))}
+          <span className="ms-3">From each server’s own docs, December 2026.</span>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+HomeCompare.displayName = 'HomeCompare';
+
+export { HomeCompare };

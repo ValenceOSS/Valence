@@ -4,9 +4,8 @@ import { ListTodo, ShieldLock, Signature } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { groupVariants, revealItemVariants } from '@ValenceUI/animations/reveal';
 import { useReached } from '@ValenceUI/useReached';
-import { GetStarted } from '@ValenceLanding/components/HomePage/components/GetStarted/GetStarted';
 import { LandingPageHero } from '@ValenceLanding/components/LandingPageHero/LandingPageHero';
-import { SectionCard } from '@ValenceUI/SectionCard';
+import { PageBody } from '@ValenceLanding/components/PageBody/PageBody';
 import { FeatureVisual } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/FeatureVisual';
 import { PluginCard } from '@ValenceLanding/components/PluginsPage/components/PluginCard/PluginCard';
 import { PromiseCard } from '@ValenceLanding/components/PluginsPage/components/PromiseCard/PromiseCard';
@@ -35,13 +34,14 @@ const PROMISES = [
   },
 ] as const;
 
-const SECTION_TITLE = 'text-2xl font-semibold tracking-tight text-text';
+const SECTION_TITLE =
+  'text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl';
 
 /**
  * The official plugins, as the signed catalogue lists them: an opening card with a short word on
- * what plugins are, a way to start writing one and one asking for what it may reach, then on a card
- * beneath it the three promises that keep one safe and a card for each plugin saying what it does
- * and, in a few words, what it may reach, and last the way to get started.
+ * what plugins are and a way to start writing one, then a grey band with the three promises that
+ * keep one safe, and a dark band with a card for each plugin saying what it does and, in a few
+ * words, what it may reach.
  *
  * @param plugins - The plugins to list, the official catalogue unless a test says otherwise.
  */
@@ -88,63 +88,66 @@ const PluginsPage = ({ plugins = OFFICIAL }: PluginsPageProps) => {
         }
       />
 
-      <SectionCard>
-        <div className="mx-auto flex max-w-6xl flex-col gap-16 px-5 py-16 sm:px-10 sm:py-20 xl:max-w-7xl">
-          <section aria-labelledby="plugin-promises" className="flex flex-col gap-5">
-            <h2 id="plugin-promises" className="sr-only">
-              What keeps a plugin safe
-            </h2>
+      <section
+        aria-labelledby="plugin-promises"
+        className="flex flex-col gap-8 bg-[var(--home-features)] p-6 sm:p-8"
+      >
+        <div className="flex flex-col gap-2">
+          <h2 id="plugin-promises" className={SECTION_TITLE}>
+            What keeps a plugin safe
+          </h2>
+          <p className="text-[0.9375rem] text-text-muted">
+            Three promises every plugin is held to before it reaches your library.
+          </p>
+        </div>
 
-            <motion.ul
-              ref={promisesRef}
-              initial="hidden"
-              animate={arePromisesReached ? 'shown' : 'hidden'}
-              variants={groupVariants}
-              className="grid gap-4 sm:grid-cols-3"
+        <motion.ul
+          ref={promisesRef}
+          initial="hidden"
+          animate={arePromisesReached ? 'shown' : 'hidden'}
+          variants={groupVariants}
+          className="grid gap-8 sm:grid-cols-3 sm:gap-6"
+        >
+          {PROMISES.map((promise, index) => (
+            <motion.li
+              key={promise.title}
+              custom={index}
+              variants={revealItemVariants(prefersReducedMotion)}
+              className="list-none"
             >
-              {PROMISES.map((promise, index) => (
-                <motion.li
-                  key={promise.title}
-                  custom={index}
-                  variants={revealItemVariants(prefersReducedMotion)}
-                  className="list-none"
-                >
-                  <PromiseCard title={promise.title} text={promise.text} glyph={promise.glyph} />
-                </motion.li>
-              ))}
-            </motion.ul>
-          </section>
+              <PromiseCard title={promise.title} text={promise.text} glyph={promise.glyph} />
+            </motion.li>
+          ))}
+        </motion.ul>
+      </section>
 
-          <section aria-labelledby="official-plugins" className="flex flex-col gap-6">
+      <PageBody>
+        <section aria-labelledby="official-plugins" className="flex flex-col gap-8">
+          <div className="flex flex-col gap-2">
             <h2 id="official-plugins" className={SECTION_TITLE}>
               Official plugins
-              {plugins.length === 0 ? null : (
-                <span className="ml-2 text-base font-normal text-text-muted">
-                  {plugins.length.toString()}
-                </span>
-              )}
             </h2>
+            <p className="text-[0.9375rem] text-text-muted">
+              {plugins.length === 0
+                ? 'Signed and checked by the Valence team.'
+                : `${plugins.length.toString()} signed and checked by the Valence team. Install any of them from Admin › Plugins.`}
+            </p>
+          </div>
 
-            {plugins.length === 0 ? (
-              <p className="max-w-xl text-text-muted">
-                The official catalogue could not be read just now. The documentation shows how to
-                write a plugin of your own in the meantime.
-              </p>
-            ) : (
-              <ul
-                aria-label="Official plugins"
-                className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-              >
-                {plugins.map((plugin, index) => (
-                  <PluginCard key={plugin.id} plugin={plugin} index={index} />
-                ))}
-              </ul>
-            )}
-          </section>
-        </div>
-      </SectionCard>
-
-      <GetStarted />
+          {plugins.length === 0 ? (
+            <p className="max-w-2xl text-[0.9375rem] text-text-muted">
+              The official catalogue could not be read just now. The documentation shows how to
+              write a plugin of your own in the meantime.
+            </p>
+          ) : (
+            <ul aria-label="Official plugins" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {plugins.map((plugin, index) => (
+                <PluginCard key={plugin.id} plugin={plugin} index={index} />
+              ))}
+            </ul>
+          )}
+        </section>
+      </PageBody>
     </>
   );
 };

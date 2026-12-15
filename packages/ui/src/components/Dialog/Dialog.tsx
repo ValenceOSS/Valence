@@ -70,6 +70,11 @@ const PANEL = [
   'sm:w-[min(48rem,92vw)] sm:rounded-2xl',
 ].join(' ');
 
+const PLAIN_PANEL =
+  'flex flex-col overflow-hidden rounded-none bg-[var(--color-surface-raised)] shadow-[var(--shadow-overlay)] sm:w-[min(48rem,92vw)] sm:rounded-2xl';
+
+const PLAIN_FACE = 'relative isolate flex min-h-0 flex-1 flex-col overflow-hidden';
+
 const EDGED = 'sm:p-2 sm:rounded-[calc(var(--radius-xl)+0.5625rem)]';
 
 const ROW = [
@@ -169,6 +174,7 @@ const SIZE_CLASSES: Record<DialogSize, string> = {
  *   until there is nothing further to scroll to.
  * @param holdsOutsideClicks - Whether a click outside it, or Escape, leaves it open, for a dialog
  *   holding choices not yet saved, which a stray click or key would otherwise throw away.
+ * @param isPlain - Whether it is one borderless surface rather than a face set in a frame.
  * @param className - Extra classes for the caller's own layout.
  */
 const Dialog = ({
@@ -178,6 +184,7 @@ const Dialog = ({
   children,
   size = 'default',
   isInstant = false,
+  isPlain = false,
   edge,
   holdsOutsideClicks = false,
   className,
@@ -277,7 +284,7 @@ const Dialog = ({
           <companionContext.Provider value={slot}>
             <div
               className={cn(
-                PANEL,
+                isPlain ? PLAIN_PANEL : PANEL,
                 'min-h-0 min-w-0 flex-1 sm:w-auto',
                 size === 'drawer' ? 'sm:rounded-b-none sm:rounded-t-2xl' : '',
                 edge === undefined ? '' : EDGED,
@@ -292,7 +299,10 @@ const Dialog = ({
                   })}
             >
               <div
-                className={cn(FACE, size === 'drawer' ? 'sm:rounded-b-none sm:rounded-t-xl' : '')}
+                className={cn(
+                  isPlain ? PLAIN_FACE : FACE,
+                  size === 'drawer' ? 'sm:rounded-b-none sm:rounded-t-xl' : '',
+                )}
               >
                 {shown}
                 {edge === undefined ? null : <DialogFootBlur colour={edge} />}

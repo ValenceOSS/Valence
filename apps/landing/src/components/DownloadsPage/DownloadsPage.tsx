@@ -1,30 +1,11 @@
 import { DownloadSection } from '@ValenceLanding/components/DownloadsPage/components/DownloadSection/DownloadSection';
-import { GetStarted } from '@ValenceLanding/components/HomePage/components/GetStarted/GetStarted';
-import { LandingPageHero } from '@ValenceLanding/components/LandingPageHero/LandingPageHero';
-import { SectionCard } from '@ValenceUI/SectionCard';
 
 /**
- * Everything there is to download in one place: the desktop app for every computer, the commands
- * that start a server, and the phone apps, beneath the page's opening card and above the way to get
- * started.
+ * Everything there is to download in one place: the home page's picker for the server, the desktop
+ * app, the phone app and the television app, opening the page under its own heading, then the add-on
+ * for Kodi.
  */
-const DownloadsPage = () => (
-  <>
-    <LandingPageHero
-      eyebrow="Download"
-      lead="Valence for"
-      accent="every"
-      trail="screen"
-      description="A server you run, and an app for every screen that watches from it."
-    />
-
-    <SectionCard>
-      <DownloadSection />
-    </SectionCard>
-
-    <GetStarted />
-  </>
-);
+const DownloadsPage = () => <DownloadSection />;
 
 DownloadsPage.displayName = 'DownloadsPage';
 

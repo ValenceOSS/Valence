@@ -17,8 +17,7 @@ type DocPageViewProps = {
 };
 
 /**
- * One page of the documentation, on its card beside the list of pages: its title, its content, the
- * list of its sections and the pages either side of it.
+ * One page of the documentation as a reading column with the list of its sections in a narrow column of its own beside it, both tops level: its section, title and description, its content, and the pages either side of it.
  *
  * @param page - The page to show.
  */
@@ -41,16 +40,18 @@ const DocPageView = ({ page }: DocPageViewProps) => {
 
   return (
     <DocsPageFrame>
-      <div className="mx-auto flex max-w-6xl gap-12 px-2 py-6 sm:px-6 sm:py-8 lg:px-10">
-        <article className="min-w-0 max-w-3xl flex-1">
+      <div className="grid gap-12 xl:grid-cols-[minmax(0,46rem)_13rem] xl:justify-between">
+        <article className="min-w-0 max-w-[46rem] text-base">
           <Reveal key={`${page.path}-header`}>
-            <Badge>{page.sectionTitle}</Badge>
+            <Badge tone="quiet">{page.sectionTitle}</Badge>
 
-            <h1 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.03em] text-text sm:text-5xl">
+            <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-text sm:text-5xl">
               {page.title}
             </h1>
 
-            <p className="mt-3 text-lg leading-8 text-text-muted">{page.description}</p>
+            <p className="mt-4 max-w-2xl text-pretty text-base leading-7 text-text-muted sm:text-lg">
+              {page.description}
+            </p>
           </Reveal>
 
           <Reveal key={`${page.path}-body`} delay={0.1}>

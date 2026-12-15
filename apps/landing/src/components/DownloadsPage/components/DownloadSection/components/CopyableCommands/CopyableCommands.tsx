@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { IconCheckFilled, IconCopyFilled } from '@tabler/icons-react';
+import { Check as CheckIcon, Copy as CopyIcon } from '@keyline-icons/react';
+import { Icon } from '@ValenceUI/Icon';
 import { Button } from '@ValenceUI/Button';
 import type { CopyableCommandsProps } from './CopyableCommands.types';
 
@@ -46,7 +47,7 @@ const CopyableCommands = ({ commands, label }: CopyableCommandsProps) => {
           label={isCopied ? 'Copied' : 'Copy the commands'}
           onClick={copy}
         >
-          {isCopied ? <IconCheckFilled size={14} /> : <IconCopyFilled size={14} />}
+          {isCopied ? <Icon of={CheckIcon} size={14} /> : <Icon of={CopyIcon} size={14} />}
           <span>{isCopied ? 'Copied' : 'Copy'}</span>
         </Button>
       </figcaption>

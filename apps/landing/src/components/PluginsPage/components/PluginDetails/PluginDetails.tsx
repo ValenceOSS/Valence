@@ -66,10 +66,13 @@ const PluginDetails = ({ plugin }: PluginDetailsProps) => {
               ) : (
                 <ul
                   aria-label={`Everything ${plugin.name} may do`}
-                  className="flex flex-col gap-2 rounded-2xl border border-[var(--surface-line)] bg-[var(--surface-hover)] p-4"
+                  className="flex flex-col divide-y divide-border/50"
                 >
                   {plugin.permissions.map((permission) => (
-                    <li key={permission.kind} className="text-sm leading-relaxed text-text-muted">
+                    <li
+                      key={permission.kind}
+                      className="py-2.5 text-sm leading-relaxed text-text-muted first:pt-0"
+                    >
                       {describePermission(permission)}
                     </li>
                   ))}

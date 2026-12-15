@@ -2,7 +2,7 @@ import type { Installer } from '@ValenceLanding/content/downloads/latestRelease'
 
 type KodiCardProps = {
   repository: Installer;
-  index: number;
+  tone?: 'back' | 'grey' | 'light';
 };
 
 export type { KodiCardProps };

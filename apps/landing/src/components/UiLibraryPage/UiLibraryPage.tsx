@@ -7,7 +7,7 @@ import { Drawer } from '@ValenceUI/Drawer';
 import { revealTransition, revealVariants } from '@ValenceUI/animations/reveal';
 import { UiComponentView } from '@ValenceLanding/components/UiLibraryPage/components/UiComponentView/UiComponentView';
 import { LandingPageHero } from '@ValenceLanding/components/LandingPageHero/LandingPageHero';
-import { SectionCard } from '@ValenceUI/SectionCard';
+import { PageBody } from '@ValenceLanding/components/PageBody/PageBody';
 import { VALENCE_REPOSITORY_URL } from '@ValenceCore/project/VALENCE_REPOSITORY_URL';
 import { UiLibrarySidebar } from '@ValenceLanding/components/UiLibraryPage/components/UiLibrarySidebar/UiLibrarySidebar';
 import { UI_EXAMPLE_GROUPS } from '@ValenceLanding/components/UiLibraryPage/examples/UI_EXAMPLE_GROUPS';
@@ -18,11 +18,11 @@ const UI_PATH = /^\/ui\/?(?<slug>[^/]*)/u;
 
 /**
  * The UI library: an opening card saying what @ValenceUI is — the component package the web and
- * desktop apps and this site are built from, written for Valence itself — then on a card beneath it every component listed
- * down the side by group in a panel of its own with a search field, and for the one chosen its
+ * desktop apps and this site are built from, written for Valence itself — then on the home page's dark ground every
+ * component listed down the side by group behind a hairline with a search field, and for the one chosen its
  * examples drawn live with the props it takes read straight from its source. On a phone the list
- * moves into a drawer behind a button. Without a component chosen, the groups are laid out as cards
- * to start from instead.
+ * moves into a drawer behind a button. Without a component chosen, the groups are laid out as borderless
+ * cards to start from instead.
  */
 const UiLibraryPage = () => {
   const pathname = usePagePathname();
@@ -79,9 +79,9 @@ const UiLibraryPage = () => {
         }
       />
 
-      <SectionCard>
-        <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-[17rem_minmax(0,1fr)]">
-          <aside className="sticky top-24 hidden max-h-[calc(100svh-7rem)] self-start overflow-y-auto rounded-2xl border border-border/60 bg-surface-raised p-3 lg:block">
+      <PageBody>
+        <div className="grid w-full gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
+          <aside className="sticky top-24 hidden max-h-[calc(100svh-7rem)] self-start overflow-y-auto border-r border-border/50 pr-4 lg:block">
             {sidebar()}
           </aside>
 
@@ -121,17 +121,17 @@ const UiLibraryPage = () => {
                 transition={revealTransition(prefersReducedMotion, 'bouncy')}
               >
                 {doc === null ? (
-                  <section aria-labelledby="ui-library-title" className="flex flex-col gap-6">
+                  <section aria-labelledby="ui-library-title" className="flex flex-col gap-8">
                     <div className="flex flex-col gap-2">
                       <h2
                         id="ui-library-title"
-                        className="text-3xl font-semibold tracking-tight text-text"
+                        className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl"
                       >
                         {slug === ''
                           ? 'Start from a group'
                           : `There is no component called ${slug}`}
                       </h2>
-                      <p className="text-text-muted">
+                      <p className="text-[0.9375rem] text-text-muted">
                         {shownCount.toString()} components in {everything.length.toString()} groups.
                       </p>
                     </div>
@@ -142,7 +142,7 @@ const UiLibraryPage = () => {
                             to="/ui/$component"
                             resetScroll={false}
                             params={{ component: (each.components[0]?.name ?? '').toLowerCase() }}
-                            className="flex h-full flex-col gap-3 rounded-2xl border border-border/60 bg-surface-raised p-5 transition-colors hover:border-accent/50"
+                            className="flex h-full flex-col gap-3 rounded-xl bg-surface-raised p-5 transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[var(--surface-hover)]"
                           >
                             <span className="flex items-baseline justify-between gap-3">
                               <span className="text-lg font-semibold text-text">{each.name}</span>
@@ -169,7 +169,7 @@ const UiLibraryPage = () => {
             </AnimatePresence>
           </div>
         </div>
-      </SectionCard>
+      </PageBody>
     </>
   );
 };

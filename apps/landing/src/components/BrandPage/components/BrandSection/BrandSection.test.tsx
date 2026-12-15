@@ -32,6 +32,16 @@ describe('BrandSection', () => {
     expect(screen.getByText('Save the kit')).toBeInTheDocument();
   });
 
+  it('sits on the light ground when asked', () => {
+    render(
+      <BrandSection title="Type" text="The typefaces." tone="light">
+        <p>Faces</p>
+      </BrandSection>,
+    );
+
+    expect(screen.getByRole('region', { name: 'Type' }).className).toContain('--home-light');
+  });
+
   it('sets a display name so devtools can identify it', () => {
     expect(BrandSection.displayName).toBe('BrandSection');
   });

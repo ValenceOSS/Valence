@@ -1,23 +1,22 @@
 import { cn } from '@ValenceUI/cn';
+import { AppWindow } from '@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/AppWindow';
 import { webpSourcesOf } from '@ValenceLanding/webpSourcesOf';
 import type { DesktopShotProps } from './DesktopShot.types';
 
 const SRC = '/desktop/home.png';
 
-/**
- * The Mac app's home page, its window drawn with clear glass round the page and a faint light
- * edge, and the page behind the window blurred where that glass is, so whatever it sits on shows
- * through frosted. It rises into place when asked to show, the blur and the picture fading in apart
- * so the blur still reaches the page behind while they fade, and whoever asked for stillness sees
- * it there already.
- *
- * @param isShown - Whether it has risen into place.
- * @param className - Where the caller places it.
- */
 const EASE =
   'motion-safe:delay-[500ms] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]';
 
-const DesktopShot = ({ isShown, className }: DesktopShotProps) => {
+/**
+ * The Mac app on frosted glass, rising into place: the picture of its home page, or the real app drawn round a page passed in.
+ *
+ * @param isShown - Whether it has risen into place.
+ * @param className - Where the caller places it.
+ * @param here - Which place in the app's top bar is lit, where a page is drawn inside.
+ * @param children - A page to draw inside the real app, in place of the picture of its home page.
+ */
+const DesktopShot = ({ isShown, className, here = 'home', children }: DesktopShotProps) => {
   const fade = cn(
     'motion-safe:transition-opacity',
     EASE,
@@ -40,23 +39,29 @@ const DesktopShot = ({ isShown, className }: DesktopShotProps) => {
           fade,
         )}
       />
-      <img
-        src={SRC}
-        srcSet={webpSourcesOf(SRC, [800, 1600, 2560])}
-        sizes="(min-width: 1024px) 58vw, 92vw"
-        width={2560}
-        height={1600}
-        alt="The Valence app on a Mac, open on its home page"
-        draggable={false}
-        className={cn(
-          'relative block size-full select-none drop-shadow-[0_24px_48px_rgb(0_0_0/0.45)]',
-          fade,
-        )}
-      />
+      {children === undefined ? (
+        <img
+          src={SRC}
+          srcSet={webpSourcesOf(SRC, [800, 1600, 2560])}
+          sizes="(min-width: 1024px) 58vw, 92vw"
+          width={2560}
+          height={1600}
+          alt="The Valence app on a Mac, open on its home page"
+          draggable={false}
+          className={cn(
+            'relative block size-full select-none drop-shadow-[0_24px_48px_color-mix(in_oklab,black_45%,transparent)]',
+            fade,
+          )}
+        />
+      ) : (
+        <div className={cn('relative size-full', fade)}>
+          <AppWindow here={here}>{children}</AppWindow>
+        </div>
+      )}
       <div
         aria-hidden
         className={cn(
-          'pointer-events-none absolute inset-0 rounded-[1.1%/1.75%] border border-white/6',
+          'pointer-events-none absolute inset-0 rounded-[1.1%/1.75%] border border-[color-mix(in_oklab,var(--color-on-scrim)_6%,transparent)]',
           fade,
         )}
       />

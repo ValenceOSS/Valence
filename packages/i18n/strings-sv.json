@@ -46028,6 +46028,11 @@
     "context": "The heading over the links to the main pages, in the footer of the website and the documentation."
   },
   {
+    "handler": "ui.siteFooter.privacyPolicy",
+    "text": "Privacy policy",
+    "context": "A link at the foot of the website, beside the copyright line, to the privacy policy."
+  },
+  {
     "handler": "ui.siteFooter.quickStart",
     "text": "Snabbstart",
     "context": "A footer link to the quick start guide in the documentation."
@@ -46056,6 +46061,11 @@
     "handler": "ui.siteFooter.terms",
     "text": "Villkor",
     "context": "A footer link to the terms of use."
+  },
+  {
+    "handler": "ui.siteFooter.termsOfService",
+    "text": "Terms of service",
+    "context": "A link at the foot of the website, beside the copyright line, to the terms of service."
   },
   {
     "handler": "ui.siteFooter.typeScript",
@@ -46241,6 +46251,26 @@
     "handler": "ui.siteNav.whatValenceDoes",
     "text": "Vad Valence gör",
     "context": "In the bar across the top of Valence's websites (from `SiteNav`): the small heading over the Product section."
+  },
+  {
+    "handler": "ui.siteStart.docs",
+    "text": "Docs",
+    "context": "The button in the closing call above the website footer that opens the documentation."
+  },
+  {
+    "handler": "ui.siteStart.download",
+    "text": "Download",
+    "context": "The button in the closing call above the website footer that leads to the downloads page."
+  },
+  {
+    "handler": "ui.siteStart.freeToRunYourself",
+    "text": "Valence is free and open source. Run it on your own server in a few minutes.",
+    "context": "The line beside the closing call above the website footer."
+  },
+  {
+    "handler": "ui.siteStart.readyToGetStarted",
+    "text": "Ready to get started?",
+    "context": "The large closing question above the website footer."
   },
   {
     "handler": "ui.stepTrail.showEarlierSteps.one",

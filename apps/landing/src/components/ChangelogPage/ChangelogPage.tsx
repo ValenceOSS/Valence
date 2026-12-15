@@ -1,14 +1,13 @@
 import { motion } from 'motion/react';
 import { groupVariants } from '@ValenceUI/animations/reveal';
 import { ChangelogSummary } from '@ValenceLanding/components/ChangelogPage/components/ChangelogSummary/ChangelogSummary';
-import { GetStarted } from '@ValenceLanding/components/HomePage/components/GetStarted/GetStarted';
 import { LandingPageHero } from '@ValenceLanding/components/LandingPageHero/LandingPageHero';
-import { SectionCard } from '@ValenceUI/SectionCard';
+import { PageBody } from '@ValenceLanding/components/PageBody/PageBody';
 import { CHANGELOG } from '@ValenceLanding/content/changelog/CHANGELOG';
 
 /**
  * Every release Valence has shipped, newest first, each written up by hand and leading to a page of
- * its own, on a card beneath the page's opening one and above the way to get started.
+ * its own, in borderless rows across the full width beneath the page's opening card and above the way to get started.
  */
 const ChangelogPage = () => (
   <>
@@ -20,17 +19,18 @@ const ChangelogPage = () => (
       description="New things in Valence, and what got better, written up as they ship."
     />
 
-    <SectionCard>
-      <div className="mx-auto max-w-5xl px-5 py-12 sm:px-10 sm:py-16">
-        <motion.ul initial="hidden" animate="shown" variants={groupVariants}>
-          {CHANGELOG.map((entry, index) => (
-            <ChangelogSummary key={entry.slug} entry={entry} index={index} />
-          ))}
-        </motion.ul>
-      </div>
-    </SectionCard>
-
-    <GetStarted />
+    <PageBody>
+      <motion.ul
+        initial="hidden"
+        animate="shown"
+        variants={groupVariants}
+        className="mx-auto flex max-w-5xl flex-col"
+      >
+        {CHANGELOG.map((entry, index) => (
+          <ChangelogSummary key={entry.slug} entry={entry} index={index} />
+        ))}
+      </motion.ul>
+    </PageBody>
   </>
 );
 
