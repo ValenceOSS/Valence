@@ -1,15 +1,21 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { useScroll } from 'motion/react';
 import { thePageScroller } from '@ValenceUI/thePageScroller';
+import { pageScrollerContext } from '@ValenceUI/pageScrollerContext';
 
 /**
- * How far the page has scrolled, as motion values, followed in whatever scrolls it: the window, or
- * the body where the page scrolls there.
+ * How far the page has scrolled, as motion values, followed in whatever scrolls it: the element a
+ * surrounding scope names, the body where the page scrolls there, or the window.
  *
  * @returns Motion's scroll values for the page.
  */
 const usePageScroll = (): ReturnType<typeof useScroll> => {
+  const scoped = useContext(pageScrollerContext);
   const [options] = useState(() => {
+    if (scoped !== null) {
+      return { container: scoped };
+    }
+
     const page = thePageScroller();
 
     return page === null ? undefined : { container: { current: page } };

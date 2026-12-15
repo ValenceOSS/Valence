@@ -37,11 +37,9 @@ const DocCode = ({ children }: HTMLAttributes<HTMLPreElement>) => {
   };
 
   return (
-    <div className="my-6 overflow-hidden rounded-xl border border-border bg-surface-raised">
-      <div className="flex items-center justify-between border-b border-border px-4 py-1.5">
-        <span className="font-mono text-xs uppercase tracking-wide text-text-muted">
-          {language ?? 'text'}
-        </span>
+    <div className="my-6 overflow-hidden rounded-xl bg-[var(--home-card)]">
+      <div className="flex items-center justify-between bg-[var(--surface-hover)] px-4 py-1.5">
+        <span className="font-mono text-xs text-text-muted">{language ?? 'text'}</span>
 
         <Button variant="ghost" size="xs" label={isCopied ? 'Copied' : 'Copy code'} onClick={copy}>
           <Icon of={isCopied ? CheckIcon : CopyIcon} size={14} />

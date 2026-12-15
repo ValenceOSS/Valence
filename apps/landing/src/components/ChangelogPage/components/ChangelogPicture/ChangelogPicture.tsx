@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ChangelogPictureProps } from './ChangelogPicture.types';
 
 /**
- * A picture of what changed, framed on the page's own dark ground with a hairline edge, and left
+ * A picture of what changed, on a soft rounded surface without a frame, and left
  * out altogether where it cannot be read rather than leaving a broken frame behind.
  *
  * @param picture - Where it is and what it shows.
@@ -16,7 +16,7 @@ const ChangelogPicture = ({ picture, isEager = false }: ChangelogPictureProps) =
   }
 
   return (
-    <figure className="overflow-hidden rounded-2xl border border-border/60 bg-surface-raised shadow-[var(--shadow-cast)]">
+    <figure className="overflow-hidden rounded-xl bg-surface-raised">
       <img
         src={picture.src}
         alt={picture.alt}

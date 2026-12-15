@@ -223,7 +223,7 @@ const MusicPage = () => {
     <main>
       <h1 className="sr-only">{say('common.music')}</h1>
 
-      <div className="flex h-[calc(100svh-var(--nav-clearance)-var(--music-bar-room,0px))] min-h-[28rem] flex-col transition-[height] duration-300 ease-out motion-reduce:transition-none lg:flex-row lg:px-2 lg:pb-2">
+      <div className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance)-var(--music-bar-room,0px))] min-h-[28rem] flex-col transition-[height] duration-300 ease-out motion-reduce:transition-none lg:flex-row lg:px-2 lg:pb-2">
         {isWide ? (
           <aside
             className={cn(

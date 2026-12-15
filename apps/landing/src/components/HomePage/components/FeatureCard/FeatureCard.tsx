@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { RevealItem } from '@ValenceUI/RevealItem';
 import { cn } from '@ValenceUI/cn';
-import { FeatureVisual } from './components/FeatureVisual/FeatureVisual';
+import { FeatureVisual } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/FeatureVisual';
 import type { FeatureCardProps } from './FeatureCard.types';
 
 /**

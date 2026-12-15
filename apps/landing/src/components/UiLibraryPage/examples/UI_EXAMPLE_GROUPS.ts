@@ -1,11 +1,11 @@
-import { BUTTON_EXAMPLES } from './BUTTON_EXAMPLES';
-import { DATA_EXAMPLES } from './DATA_EXAMPLES';
-import { FEEDBACK_EXAMPLES } from './FEEDBACK_EXAMPLES';
-import { INPUT_EXAMPLES } from './INPUT_EXAMPLES';
-import { LAYOUT_EXAMPLES } from './LAYOUT_EXAMPLES';
-import { MEDIA_EXAMPLES } from './MEDIA_EXAMPLES';
-import { MENU_EXAMPLES } from './MENU_EXAMPLES';
-import { MOTION_EXAMPLES } from './MOTION_EXAMPLES';
+import { BUTTON_EXAMPLES } from '@ValenceLanding/components/UiLibraryPage/examples/BUTTON_EXAMPLES';
+import { DATA_EXAMPLES } from '@ValenceLanding/components/UiLibraryPage/examples/DATA_EXAMPLES';
+import { FEEDBACK_EXAMPLES } from '@ValenceLanding/components/UiLibraryPage/examples/FEEDBACK_EXAMPLES';
+import { INPUT_EXAMPLES } from '@ValenceLanding/components/UiLibraryPage/examples/INPUT_EXAMPLES';
+import { LAYOUT_EXAMPLES } from '@ValenceLanding/components/UiLibraryPage/examples/LAYOUT_EXAMPLES';
+import { MEDIA_EXAMPLES } from '@ValenceLanding/components/UiLibraryPage/examples/MEDIA_EXAMPLES';
+import { MENU_EXAMPLES } from '@ValenceLanding/components/UiLibraryPage/examples/MENU_EXAMPLES';
+import { MOTION_EXAMPLES } from '@ValenceLanding/components/UiLibraryPage/examples/MOTION_EXAMPLES';
 import type { UiExampleGroup } from './UiExample.types';
 
 const UI_EXAMPLE_GROUPS: readonly UiExampleGroup[] = [

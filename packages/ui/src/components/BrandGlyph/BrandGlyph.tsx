@@ -18,6 +18,24 @@ import transmission from '@ValenceBrands/transmission.svg';
 import valence from '@ValenceBrands/valence.svg';
 import vivaldi from '@ValenceBrands/vivaldi.svg';
 import windows from '@ValenceBrands/windows.svg';
+import typescript from '@ValenceBrands/typescript.svg';
+import rust from '@ValenceBrands/rust.svg';
+import react from '@ValenceBrands/react.svg';
+import vite from '@ValenceBrands/vite.svg';
+import hono from '@ValenceBrands/hono.svg';
+import betterauth from '@ValenceBrands/betterauth.svg';
+import drizzle from '@ValenceBrands/drizzle.svg';
+import postgres from '@ValenceBrands/postgresql.svg';
+import tailwind from '@ValenceBrands/tailwindcss.svg';
+import radix from '@ValenceBrands/radixui.svg';
+import electron from '@ValenceBrands/electron.svg';
+import expo from '@ValenceBrands/expo.svg';
+import ffmpeg from '@ValenceBrands/ffmpeg.svg';
+import vitest from '@ValenceBrands/vitest.svg';
+import plex from '@ValenceBrands/plex.svg';
+import jellyfin from '@ValenceBrands/jellyfin.svg';
+import emby from '@ValenceBrands/emby.svg';
+import silo from '@ValenceBrands/silo.svg';
 import { cn } from '@ValenceUI/cn';
 import { BRAND_OPTICS } from '@ValenceUI/tokens/BRAND_OPTICS';
 import type { BrandGlyphProps, BrandMarkName } from './BrandGlyph.types';
@@ -43,12 +61,30 @@ const MARKS: Readonly<Record<BrandMarkName, string>> = {
   valence,
   vivaldi,
   windows,
+  typescript,
+  rust,
+  react,
+  vite,
+  hono,
+  betterauth,
+  drizzle,
+  postgres,
+  tailwind,
+  radix,
+  electron,
+  expo,
+  ffmpeg,
+  vitest,
+  plex,
+  jellyfin,
+  emby,
+  silo,
 };
 
 const BASE_TEXT_PX = 16;
 
 /**
- * The mark of a browser, a system, a television's maker or a download client, for saying at a glance what something
+ * The mark of a browser, a system, a television's maker, a download client or a tool Valence is built with, for saying at a glance what something
  * runs in, where the icon set has only generic shapes. The mark is a file referenced by its address
  * and painted through as a mask, so it takes the colour of the text around it the way an icon does
  * and no SVG is inlined. A mark whose weight sits high or low in its square is moved to centre its

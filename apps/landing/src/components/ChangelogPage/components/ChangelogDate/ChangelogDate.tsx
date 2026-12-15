@@ -2,19 +2,17 @@ import { describeReleaseDate } from '@ValenceLanding/content/changelog/describeR
 import type { ChangelogDateProps } from './ChangelogDate.types';
 
 /**
- * When a release shipped and which version it was, set small and quiet above or beside its title.
+ * When a release shipped and which version it was, set small and quiet without a frame, stacked beside its title on wide screens.
  *
  * @param date - The day it shipped.
  * @param version - Its version, such as v1.1.0.
  */
 const ChangelogDate = ({ date, version }: ChangelogDateProps) => (
-  <span className="flex items-center gap-3 text-sm text-text-muted">
+  <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.9375rem] text-text-muted md:flex-col">
     <time dateTime={date} className="whitespace-nowrap">
       {describeReleaseDate(date)}
     </time>
-    <span className="rounded-md border border-border/70 px-1.5 py-0.5 font-mono text-xs text-text-muted">
-      {version}
-    </span>
+    <span className="font-mono text-xs text-text-muted/80">{version}</span>
   </span>
 );
 

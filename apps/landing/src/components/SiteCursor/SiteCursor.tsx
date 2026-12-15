@@ -5,7 +5,7 @@ import { Cursor as CursorIcon, CursorClick as CursorClickIcon } from '@keyline-i
 import { Icon } from '@ValenceUI/Icon';
 import { cn } from '@ValenceUI/cn';
 import { hasFinePointer } from '@ValenceUI/hasFinePointer';
-import { POINTER_LOOK } from './POINTER_LOOK';
+import { POINTER_LOOK } from '@ValenceLanding/components/SiteCursor/POINTER_LOOK';
 
 const HIDES_THE_SYSTEM_POINTER = 'valence-cursor-none';
 

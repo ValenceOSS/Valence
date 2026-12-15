@@ -1,8 +1,7 @@
-import { Badge } from '@ValenceUI/Badge';
 import type { HTMLAttributes } from 'react';
 
 /**
- * Draws a piece of code inside a sentence as a badge, and leaves the code inside a block to the
+ * Draws a piece of code inside a sentence as a soft chip, and leaves the code inside a block to the
  * block.
  *
  * @param className - The class the build gave code it highlighted, which marks it as a block's.
@@ -10,9 +9,9 @@ import type { HTMLAttributes } from 'react';
  */
 const DocInlineCode = ({ className, children }: HTMLAttributes<HTMLElement>) =>
   className === undefined ? (
-    <Badge tone="quiet" className="mx-0.5 align-baseline">
-      <code className="font-mono text-[0.95em]">{children}</code>
-    </Badge>
+    <code className="mx-0.5 rounded-md bg-[var(--surface-hover)] px-1.5 py-0.5 font-mono text-[0.875em] text-text">
+      {children}
+    </code>
   ) : (
     <code className={className}>{children}</code>
   );

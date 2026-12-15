@@ -22,12 +22,13 @@ type NavGroup = {
 
 type SiteNavProps = {
   here: ValenceSite;
-  pathname: string;
+  pathname?: string;
   InSiteLink: ComponentType<InSiteLinkProps>;
   starCount: number | null;
   banner?: ReactNode;
-  dock?: ReactNode;
-  isOverHero?: boolean;
+  tools?: ReactNode;
+  isShown?: boolean;
+  hasSpacer?: boolean;
 };
 
 export type { NavGroup, NavItem, NavTarget, SiteNavProps };

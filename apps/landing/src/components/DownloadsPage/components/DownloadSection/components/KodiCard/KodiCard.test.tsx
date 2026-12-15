@@ -20,7 +20,6 @@ describe('KodiCard', () => {
           url: 'https://example.test/repository.valence-1.11.0.zip',
           sizeBytes: 300 * 1024,
         }}
-        index={3}
       />,
     );
 

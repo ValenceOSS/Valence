@@ -1,5 +1,6 @@
 @import '@valence/ui/src/styles/valence.css';
 @import '@valence/ui/src/styles/showcase.css';
+@import '@valence/ui/src/styles/site.css';
 
 :root {
   --color-docs-text-accent: var(--color-accent);

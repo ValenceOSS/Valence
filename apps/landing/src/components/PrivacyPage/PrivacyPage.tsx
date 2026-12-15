@@ -1,3 +1,4 @@
+import { Link } from '@ValenceUI/Link';
 import { VALENCE_REPOSITORY_URL } from '@ValenceCore/project/VALENCE_REPOSITORY_URL';
 import { ProsePage } from '@ValenceLanding/components/ProsePage/ProsePage';
 
@@ -10,7 +11,7 @@ const SECTION = 'flex flex-col gap-3';
 const PrivacyPage = () => (
   <ProsePage eyebrow="Last updated October 2026" title="Privacy">
     <section className={SECTION}>
-      <h2 className="text-lg font-semibold text-text">What this site is</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">What this site is</h2>
       <p>
         getvalence.app is a static marketing site, hosted on Vercel: it has no accounts, no sign-in
         and nothing of yours to lose. Valence, the software, runs on infrastructure you or your host
@@ -22,7 +23,7 @@ const PrivacyPage = () => (
     </section>
 
     <section className={SECTION}>
-      <h2 className="text-lg font-semibold text-text">What we collect here</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">What we collect here</h2>
       <p>
         Standard web server logs (the kind any host keeps: IP address, page requested, browser user
         agent) for as long as it takes to notice and fix an outage or an abuse pattern. No cookies
@@ -33,7 +34,9 @@ const PrivacyPage = () => (
     </section>
 
     <section className={SECTION}>
-      <h2 className="text-lg font-semibold text-text">What loads from other sites</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">
+        What loads from other sites
+      </h2>
       <p>
         Three things, and only where they apply. The UI library's video example shows a YouTube
         video through youtube-nocookie.com, so opening it loads that video from YouTube. The plugins
@@ -44,7 +47,7 @@ const PrivacyPage = () => (
     </section>
 
     <section className={SECTION}>
-      <h2 className="text-lg font-semibold text-text">The software itself</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">The software itself</h2>
       <p>
         Valence is self-hosted. Once it's running, its data (your library, your profiles, your watch
         history) lives on your own server, under your own control. We never see it and never receive
@@ -53,7 +56,7 @@ const PrivacyPage = () => (
     </section>
 
     <section className={SECTION}>
-      <h2 className="text-lg font-semibold text-text">
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">
         The anonymous statistics the software sends
       </h2>
       <p>
@@ -77,16 +80,9 @@ const PrivacyPage = () => (
       <p>
         We use the reports only to see how Valence is used, so we know what to test and what to work
         on, and we publish only the totals, never one install's reports, at{' '}
-        <a
-          href="https://metrics.getvalence.app"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-text underline underline-offset-4"
-        >
-          metrics.getvalence.app
-        </a>
-        . An install's reports are kept for as long as it keeps reporting. An install we have not
-        heard from for twelve months is deleted, with everything it sent.
+        <Link href="https://metrics.getvalence.app">metrics.getvalence.app</Link>. An install's
+        reports are kept for as long as it keeps reporting. An install we have not heard from for
+        twelve months is deleted, with everything it sent.
       </p>
       <p>
         It is off unless you turn it on, with Share anonymous usage statistics in setup or in
@@ -94,31 +90,14 @@ const PrivacyPage = () => (
         in the server's environment keeps it off whatever the setting says. See what is sent, in
         Settings, shows the exact report before it goes, and Make a new install ID replaces the ID
         it carries. Every field is listed in{' '}
-        <a
-          href="https://docs.getvalence.app/use/telemetry"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-text underline underline-offset-4"
-        >
-          the documentation
-        </a>
-        .
+        <Link href="https://docs.getvalence.app/use/telemetry">the documentation</Link>.
       </p>
     </section>
 
     <section className={SECTION}>
-      <h2 className="text-lg font-semibold text-text">Questions</h2>
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">Questions</h2>
       <p>
-        Open an issue on{' '}
-        <a
-          href={VALENCE_REPOSITORY_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-text underline underline-offset-4"
-        >
-          the GitHub repository
-        </a>
-        .
+        Open an issue on <Link href={VALENCE_REPOSITORY_URL}>the GitHub repository</Link>.
       </p>
     </section>
   </ProsePage>

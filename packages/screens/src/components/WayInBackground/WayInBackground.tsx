@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { cn } from '@ValenceUI/cn';
+import { DotField } from '@ValenceUI/DotField';
 import { useSiteTheme } from '@ValenceUI/SiteNav/useSiteTheme';
 import { glowOfLights } from '@ValenceCore/functions/glowOfLights';
 import { useUnderTheWindowBar } from '@ValenceScreens/desktop/useUnderTheWindowBar';
@@ -81,13 +82,8 @@ const WayInBackground = ({ splashscreen = null, lights = [] }: WayInBackgroundPr
         style={ground}
       />
 
-      <div
-        className={cn(
-          'absolute inset-x-0 top-0 h-[70%] bg-[length:6px_6px]',
-          '[mask-image:linear-gradient(to_bottom,black_0%,black_25%,transparent_100%)]',
-          'bg-[radial-gradient(circle,var(--color-text)_0.8px,transparent_1.3px)]',
-          isLight ? 'opacity-[0.12]' : 'opacity-20',
-        )}
+      <DotField
+        className={cn('inset-x-0 top-0 h-[70%]', isLight ? 'opacity-[0.12]' : 'opacity-20')}
       />
 
       <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_45%,color-mix(in_oklab,var(--color-surface)_70%,transparent)_80%,var(--color-surface)_100%)]" />

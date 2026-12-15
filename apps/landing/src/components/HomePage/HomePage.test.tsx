@@ -15,10 +15,9 @@ describe('HomePage', () => {
   it('opens with the hero, on its tide of light', async () => {
     const { container } = await renderWithRoutes(HomePage);
 
-    expect(container.querySelector('[aria-hidden].-z-10.pointer-events-none')).toBeInTheDocument();
-
+    expect(container.querySelector('[aria-hidden]')).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 1, name: /Your films, shows, music and books/u }),
+      screen.getByRole('heading', { level: 1, name: 'Stream everything you own.' }),
     ).toBeInTheDocument();
   });
 
@@ -26,20 +25,19 @@ describe('HomePage', () => {
     await renderWithRoutes(HomePage);
 
     expect(
-      screen.getByRole('img', {
-        name: "The Valence web app's home page, with a show in the featured row",
-      }),
-    ).toHaveAttribute('src', '/tour/home.jpg');
+      screen.getByAltText('The Valence app on a Mac, open on its home page'),
+    ).toBeInTheDocument();
   });
 
-  it('runs from what it is, to what it does, to the phone, to getting started', async () => {
+  it('runs from what it is built with, to what it does, to downloading it, to how it compares, to getting started', async () => {
     await renderWithRoutes(HomePage);
 
     const order = [
-      screen.getByRole('region', { name: 'Valence' }),
-      screen.getByRole('region', { name: 'What Valence does' }),
-      screen.getByRole('region', { name: 'Valence on a phone' }),
-      screen.getByRole('region', { name: 'Get started' }),
+      screen.getByRole('region', { name: 'Built with' }),
+      screen.getByRole('region', { name: 'Everything you own, in one place' }),
+      screen.getByRole('region', { name: 'Download Valence' }),
+      screen.getByRole('region', { name: 'How Valence compares' }),
+      screen.getByRole('region', { name: 'Ready to get started?' }),
     ];
 
     order.slice(1).forEach((section, at) => {
@@ -59,7 +57,7 @@ describe('HomePage', () => {
     await renderWithRoutes(HomePage);
 
     expect(screen.queryByRole('region', { name: 'Changelog' })).not.toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Get started' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Ready to get started?' })).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

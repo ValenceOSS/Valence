@@ -1,7 +1,8 @@
-import { IconArrowRight, IconDeviceTvFilled } from '@tabler/icons-react';
-import { Button } from '@ValenceUI/Button';
-import { Link as TextLink } from '@ValenceUI/Link';
+import { ArrowRight as ArrowRightIcon, Monitor as MonitorIcon } from '@keyline-icons/react';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
+import { Button } from '@ValenceUI/Button';
+import { Icon } from '@ValenceUI/Icon';
+import { Link as TextLink } from '@ValenceUI/Link';
 import { DOCS_URL } from '@ValenceLanding/content/DOCS_URL';
 import { KODI_SOURCE } from '@ValenceLanding/content/downloads/KODI_SOURCE';
 import { DOC_LINK } from '@ValenceLanding/components/DownloadsPage/components/DownloadSection/DOC_LINK';
@@ -9,33 +10,35 @@ import { DownloadCard } from '@ValenceLanding/components/DownloadsPage/component
 import type { KodiCardProps } from './KodiCard.types';
 
 /**
- * Valence's add-on for Kodi on the downloads page: what it does, the address Kodi installs it from,
- * the repository's zip for a Kodi that cannot reach the internet, and how to install it.
+ * Valence's add-on for Kodi as a band of the downloads page: the address Kodi installs it from,
+ * set large to select and copy, beside the repository's zip for a Kodi that cannot reach the
+ * internet, and how to install it.
+ *
+ * @param repository - The repository zip from the latest release.
+ * @param tone - Which of the home page's grounds the band sits on.
  */
-const KodiCard = ({ repository, index }: KodiCardProps) => (
+const KodiCard = ({ repository, tone = 'back' }: KodiCardProps) => (
   <DownloadCard
-    eyebrow="Kodi"
     title="Valence’s add-on for Kodi"
-    glyph={IconDeviceTvFilled}
-    index={index}
-    className="lg:col-span-2"
+    description="Signs in with a code from your phone, plays in Kodi’s own player, and keeps your place in Valence. Kodi keeps it up to date by itself."
+    mark={<Icon of={MonitorIcon} size={28} />}
+    tone={tone}
   >
-    <p className="max-w-xl text-sm leading-relaxed text-text-muted">
-      Signs in with a code from your phone, plays your films, programmes and music in Kodi’s own
-      player, and keeps your place in Valence. Kodi keeps the add-on up to date by itself.
-    </p>
+    <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
+      <div className="flex flex-col gap-3">
+        <p className="text-[0.9375rem] text-text-muted">
+          In Kodi, add this as a source, then install from zip:
+        </p>
+        <p className="w-fit select-all rounded-xl bg-[var(--surface-track)] px-4 py-3 font-mono text-lg text-text">
+          {KODI_SOURCE}
+        </p>
+        <TextLink href={`${DOCS_URL}/use/kodi`} className={DOC_LINK}>
+          How to install it
+          <Icon of={ArrowRightIcon} size={14} />
+        </TextLink>
+      </div>
 
-    <div className="flex flex-col gap-2">
-      <p className="text-sm text-text-muted">
-        In Kodi, add this as a source, then install from zip:
-      </p>
-      <p className="select-all self-start rounded-lg border border-[var(--surface-line)] px-3 py-2 font-mono text-base text-text">
-        {KODI_SOURCE}
-      </p>
-    </div>
-
-    <div className="flex flex-col gap-3">
-      <span className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-col items-start gap-3">
         <Button
           variant="secondary"
           size="lg"
@@ -45,17 +48,11 @@ const KodiCard = ({ repository, index }: KodiCardProps) => (
         >
           Download the zip
         </Button>
-      </span>
-
-      <p className="font-mono text-xs text-text-muted/80">
-        {`For a Kodi with no internet · ${formatBytes(repository.sizeBytes)} · ${repository.name}`}
-      </p>
+        <p className="font-mono text-xs text-text-muted">
+          {`For a Kodi with no internet · ${formatBytes(repository.sizeBytes)} · ${repository.name}`}
+        </p>
+      </div>
     </div>
-
-    <TextLink href={`${DOCS_URL}/use/kodi`} className={DOC_LINK}>
-      How to install it
-      <IconArrowRight size={14} />
-    </TextLink>
   </DownloadCard>
 );
 

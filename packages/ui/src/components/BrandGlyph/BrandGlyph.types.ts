@@ -18,7 +18,25 @@ type BrandMarkName =
   | 'transmission'
   | 'valence'
   | 'vivaldi'
-  | 'windows';
+  | 'windows'
+  | 'typescript'
+  | 'rust'
+  | 'react'
+  | 'vite'
+  | 'hono'
+  | 'betterauth'
+  | 'drizzle'
+  | 'postgres'
+  | 'tailwind'
+  | 'radix'
+  | 'electron'
+  | 'expo'
+  | 'ffmpeg'
+  | 'vitest'
+  | 'plex'
+  | 'jellyfin'
+  | 'emby'
+  | 'silo';
 
 type BrandGlyphProps = {
   of: BrandMarkName;

@@ -48,7 +48,7 @@ const PluginCard = ({ plugin, index }: PluginCardProps) => {
       initial="hidden"
       animate={isCardReached ? 'shown' : 'hidden'}
       variants={revealItemVariants(prefersReducedMotion)}
-      className="valence-surface valence-surface--flat flex h-full list-none flex-col gap-5 rounded-3xl p-6 sm:p-7"
+      className="flex h-full list-none flex-col gap-5 rounded-xl bg-[var(--home-card)] p-6"
     >
       <div className="flex items-start gap-4">
         <PluginMark plugin={plugin} size="lg" />
@@ -61,9 +61,8 @@ const PluginCard = ({ plugin, index }: PluginCardProps) => {
                 {KIND_LABELS[kind]}
               </Badge>
             ))}
-            <span>
-              {plugin.author} · v{plugin.version}
-            </span>
+            <span>{plugin.author}</span>
+            <span className="font-mono text-xs">v{plugin.version}</span>
           </p>
         </div>
       </div>
@@ -80,7 +79,7 @@ const PluginCard = ({ plugin, index }: PluginCardProps) => {
             return (
               <li
                 key={summary.id}
-                className="flex items-center gap-1.5 rounded-full border border-[var(--surface-line)] bg-[var(--surface-hover)] px-3 py-1 text-xs font-medium text-text"
+                className="flex items-center gap-1.5 rounded-full bg-[var(--surface-hover)] px-3 py-1 text-xs font-medium text-text"
               >
                 <Glyph size={14} aria-hidden className="shrink-0 text-text-muted" />
                 {summary.label}
@@ -90,7 +89,7 @@ const PluginCard = ({ plugin, index }: PluginCardProps) => {
         </ul>
       )}
 
-      <div className="mt-auto flex flex-col gap-3 border-t border-[var(--surface-line)] pt-4">
+      <div className="mt-auto flex flex-col gap-3 border-t border-border/50 pt-4">
         <p className="flex items-center gap-2 text-sm text-text-muted">
           <IconDownloadFilled size={16} aria-hidden className="shrink-0" />
           Install from Admin › Plugins

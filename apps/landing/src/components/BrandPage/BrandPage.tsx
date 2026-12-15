@@ -18,10 +18,9 @@ import { BRAND_COLOURS } from '@ValenceLanding/tokens/BRAND_COLOURS';
 
 const SAVE = cn(buttonStyles({ variant: 'confirm', size: 'lg' }), 'gap-2 no-underline');
 
-const TILE = 'rounded-[1.15rem] bg-[var(--frame-card)]';
+const TILE = 'rounded-xl bg-[var(--brand-tile)]';
 
-const TRAY =
-  'grid gap-1.5 rounded-[1.6rem] border border-[var(--surface-line)] bg-[var(--frame-panel)] p-1.5';
+const TRAY = 'grid gap-4';
 
 const { blue, ink, black, paper, white } = BRAND_COLOURS;
 
@@ -151,7 +150,8 @@ const COLOURS = Object.values(BRAND_COLOURS);
 /**
  * Valence's brand on one page: what the layered mark means and what each layer stands for, the
  * lockups and the rule that holds them together, the mark in motion, the app icon in every
- * colourway, what not to do, the typefaces and the colours, with the brand kit ready to save.
+ * colourway, what not to do, the typefaces and the colours, with the brand kit ready to save, in
+ * full-width bands that alternate the home page's dark, grey and light grounds.
  */
 const BrandPage = () => (
   <>
@@ -189,13 +189,11 @@ const BrandPage = () => (
       <ul className={cn(TRAY, 'md:grid-cols-3')}>
         {LAYERS.map((layer, at) => (
           <li key={layer.lit} className={cn(TILE, 'flex flex-col overflow-hidden')}>
-            <div className="flex aspect-[16/10] items-center justify-center bg-surface text-text">
+            <div className="flex aspect-[16/10] items-center justify-center text-text">
               <MarkLayers lit={layer.lit} className="h-24" />
             </div>
             <div className="flex flex-col gap-1.5 p-5">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-text-muted">
-                {`0${(at + 1).toString()} · ${layer.lit}`}
-              </p>
+              <p className="font-mono text-xs text-text-muted">{`0${(at + 1).toString()}`}</p>
               <h3 className="text-lg font-semibold text-text">{layer.name}</h3>
               <p className="text-sm leading-relaxed text-text-muted">{layer.text}</p>
             </div>
@@ -205,6 +203,7 @@ const BrandPage = () => (
     </BrandSection>
 
     <BrandSection
+      tone="grey"
       title="Logo"
       text="The mark beside the name in Plus Jakarta Sans ExtraBold, in one of four pairings. The mark is never taller than the V it stands beside."
     >
@@ -231,7 +230,7 @@ const BrandPage = () => (
 
       <ul className={cn(TRAY, 'md:grid-cols-3')}>
         {RULES.map((rule) => (
-          <li key={rule.name} className={cn(TILE, 'flex flex-col gap-2 p-6')}>
+          <li key={rule.name} className="flex flex-col gap-2 border-t border-border/50 pt-4">
             <h3 className="text-base font-semibold text-text">{rule.name}</h3>
             <p className="text-sm leading-relaxed text-text-muted">{rule.rule}</p>
           </li>
@@ -268,6 +267,7 @@ const BrandPage = () => (
     </BrandSection>
 
     <BrandSection
+      tone="light"
       title="App icon"
       text="The mark alone, centred on a rounded square, in five colourways. Blue is the default; black with a blue mark is for dark home screens."
     >
@@ -293,13 +293,17 @@ const BrandPage = () => (
       <Wallpapers />
     </BrandSection>
 
-    <BrandSection title="Placement" text="Where the mark can go, and what not to do with it.">
+    <BrandSection
+      tone="grey"
+      title="Placement"
+      text="Where the mark can go, and what not to do with it."
+    >
       <div className={cn(TRAY, 'md:grid-cols-2')}>
         {[
           { heading: 'Do', items: DO, mark: CircleCheckIcon, tone: 'success' as const },
           { heading: 'Don’t', items: DO_NOT, mark: CircleXIcon, tone: 'danger' as const },
         ].map((list) => (
-          <div key={list.heading} className={cn(TILE, 'flex flex-col gap-4 p-6')}>
+          <div key={list.heading} className={cn(TILE, 'flex flex-col gap-4 p-6 sm:p-7')}>
             <h3 className="text-lg font-semibold text-text">{list.heading}</h3>
             <ul className="flex flex-col gap-3">
               {list.items.map((item) => (
@@ -314,15 +318,16 @@ const BrandPage = () => (
       </div>
     </BrandSection>
 
-    <BrandSection title="Typography" text="The typefaces Valence uses, and what each one is for.">
-      <ul className={TRAY}>
+    <BrandSection
+      tone="light"
+      title="Typography"
+      text="The typefaces Valence uses, and what each one is for."
+    >
+      <ul className="flex flex-col">
         {TYPEFACES.map((typeface) => (
           <li
             key={typeface.name}
-            className={cn(
-              TILE,
-              'grid gap-4 p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-center',
-            )}
+            className="grid gap-4 border-t border-border/50 py-6 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-center"
           >
             <div className="flex flex-col gap-1">
               <h3 className="text-base font-semibold text-text">{typeface.name}</h3>
@@ -341,11 +346,11 @@ const BrandPage = () => (
       title="Colour"
       text="Blue leads and the neutrals carry it. Orange marks a development server, so one can never be mistaken for the real thing, and it never appears in the brand."
     >
-      <ul className={cn(TRAY, 'grid-cols-2 md:grid-cols-6')}>
+      <ul className="grid grid-cols-2 gap-4 md:grid-cols-6">
         {COLOURS.map((colour) => (
-          <li key={colour.name} className={cn(TILE, 'group flex flex-col overflow-hidden')}>
+          <li key={colour.name} className={'group flex flex-col gap-3'}>
             <div
-              className="flex aspect-[4/3] items-center justify-center border-b border-[var(--surface-line)]"
+              className="flex aspect-[4/3] items-center justify-center rounded-xl shadow-[inset_0_0_0_1px_var(--surface-line)]"
               style={{ background: colour.hex, color: colour.mark }}
             >
               <Logo
@@ -353,7 +358,7 @@ const BrandPage = () => (
                 className="h-[30%] scale-90 opacity-0 transition-[opacity,scale] duration-200 ease-out group-hover:scale-100 group-hover:opacity-100 motion-reduce:scale-100"
               />
             </div>
-            <div className="flex flex-col gap-1 p-4">
+            <div className="flex flex-col gap-1">
               <h3 className="text-sm font-semibold text-text">{colour.name}</h3>
               <p className="font-mono text-xs text-text-muted">{colour.hex}</p>
               <p className="text-xs text-text-muted">{colour.use}</p>

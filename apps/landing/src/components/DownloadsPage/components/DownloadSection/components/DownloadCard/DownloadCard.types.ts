@@ -1,12 +1,11 @@
-import type { ComponentType, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 type DownloadCardProps = {
-  eyebrow: string;
   title: string;
-  glyph: ComponentType<{ size?: number; className?: string }>;
-  index: number;
-  isLit?: boolean;
-  className?: string;
+  description: string;
+  mark: ReactNode;
+  tone?: 'back' | 'grey' | 'light';
+  aside?: ReactNode;
   children: ReactNode;
 };
 

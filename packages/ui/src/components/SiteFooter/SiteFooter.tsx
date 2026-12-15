@@ -1,154 +1,63 @@
-import { DISCORD_URL } from '@ValenceCore/project/DISCORD_URL';
-import { SITE_ADDRESSES } from '@ValenceCore/project/SITE_ADDRESSES';
-import { VALENCE_REPOSITORY_URL } from '@ValenceCore/project/VALENCE_REPOSITORY_URL';
-import type { ValenceSite } from '@ValenceCore/project/ValenceSite';
 import { useReducedMotionConfig } from 'motion/react';
 import { ArrowUp as ArrowUpIcon } from '@keyline-icons/react/fill';
+import { DISCORD_URL } from '@ValenceCore/project/DISCORD_URL';
+import { VALENCE_REPOSITORY_URL } from '@ValenceCore/project/VALENCE_REPOSITORY_URL';
+import { say } from '@ValenceI18n/say';
 import { BrandGlyph } from '@ValenceUI/BrandGlyph';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { Link } from '@ValenceUI/Link';
-import { Logo } from '@ValenceUI/Logo';
-import { SectionCard } from '@ValenceUI/SectionCard';
-import { DitheredWord } from './components/DitheredWord/DitheredWord';
-import type { SiteFooterProps } from './SiteFooter.types';
-import { say } from '@ValenceI18n/say';
+import { StackingMark } from '@ValenceUI/StackingMark';
 import { thePageScroller } from '@ValenceUI/thePageScroller';
+import { FOOTER_GROUPS } from '@ValenceUI/SiteFooter/FOOTER_GROUPS';
+import { NavLink } from '@ValenceUI/SiteNav/NavLink';
+import type { FooterLink, SiteFooterProps } from './SiteFooter.types';
+
+const LINK =
+  'text-[0.9375rem] font-normal text-text/60 no-underline transition-colors duration-[var(--duration-fast)] hover:text-text focus-visible:focus-ring';
+
+const SMALL_LINK = 'text-sm text-text/60 no-underline hover:text-text';
 
 const YEAR = new Date().getFullYear();
 
-type SiteFooterString = Parameters<typeof say>[0];
-
-type FooterLink = { label: SiteFooterString } & (
-  | { site: ValenceSite; path: string }
-  | { href: string }
-);
-
-const GROUPS: readonly { title: SiteFooterString; links: readonly FooterLink[] }[] = [
-  {
-    title: 'ui.siteFooter.navigate',
-    links: [
-      { site: 'landing', path: '/', label: 'common.home' },
-      { site: 'docs', path: '/', label: 'ui.siteFooter.docs' },
-      { site: 'landing', path: '/changelog', label: 'ui.siteFooter.changelog' },
-      { site: 'landing', path: '/plugins', label: 'common.plugins' },
-      { site: 'landing', path: '/ui', label: 'ui.siteFooter.uiLibrary' },
-      { site: 'landing', path: '/brand', label: 'ui.siteNav.brand' },
-      { site: 'metrics', path: '/', label: 'common.statistics' },
-    ],
-  },
-  {
-    title: 'ui.siteFooter.getStarted',
-    links: [
-      { site: 'docs', path: '/start/quick-start', label: 'ui.siteFooter.quickStart' },
-      { site: 'docs', path: '/install/complete-compose-file', label: 'ui.siteFooter.deployingIt' },
-      { site: 'docs', path: '/start/set-up-with-an-ai', label: 'ui.siteFooter.setUpWithAi' },
-    ],
-  },
-  {
-    title: 'ui.siteFooter.community',
-    links: [
-      { href: VALENCE_REPOSITORY_URL, label: 'ui.siteFooter.gitHub' },
-      { href: DISCORD_URL, label: 'screens.adminArea.webhookFields.discord' },
-      {
-        href: `${VALENCE_REPOSITORY_URL}/security/advisories/new`,
-        label: 'ui.siteFooter.reportAVulnerability',
-      },
-      {
-        site: 'landing',
-        path: '/privacy',
-        label: 'screens.adminArea.indexerCatalogueDialog.privacy',
-      },
-      { site: 'landing', path: '/terms', label: 'ui.siteFooter.terms' },
-    ],
-  },
-  {
-    title: 'ui.siteFooter.builtWith',
-    links: [
-      { href: 'https://www.typescriptlang.org', label: 'ui.siteFooter.typeScript' },
-      { href: 'https://www.rust-lang.org', label: 'ui.siteFooter.rust' },
-      { href: 'https://react.dev', label: 'ui.siteFooter.react' },
-      { href: 'https://hono.dev', label: 'ui.siteFooter.hono' },
-      { href: 'https://ffmpeg.org', label: 'ui.siteFooter.ffmpeg' },
-    ],
-  },
-];
-
-const HEADING = 'font-mono text-xs uppercase tracking-[0.08em] text-text-muted';
-
-const LINK =
-  'font-medium text-[0.9375rem] text-text-muted no-underline transition-colors hover:text-text';
-
 /**
- * The close of every page on Valence's sites, and a generous one: what Valence is, the way to
- * everywhere else on this site and its sister sites, what it is built with, and its name drawn large
- * across the foot in a light that fades in from the sides and away to nothing, as a sign-off rather
- * than a link. A page on the site being read is reached through that site's own link, so it opens
- * without reloading; anywhere else is an ordinary address.
+ * The close of every page on Valence's sites: a band the full width of the page with what Valence
+ * is, its source and its Discord, every way on to this site and its sister sites beside them, and
+ * past Valence's mark and a hairline the small print with a way back to the top. A page on the site
+ * being read opens through that site's own link; anywhere else is an ordinary address.
  *
  * @param here - Which site the footer is on.
  * @param InSiteLink - How that site links to one of its own pages.
- * @param logoSrc - A picture to show in place of the mark.
  */
-const SiteFooter = ({ here, InSiteLink, logoSrc }: SiteFooterProps) => {
+const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
   const isStill = useReducedMotionConfig() === true;
 
-  const linkTo = (link: FooterLink) => {
-    if ('href' in link) {
-      return (
-        <Link href={link.href} className={LINK}>
-          {say(link.label)}
-        </Link>
-      );
-    }
-
-    return link.site === here ? (
-      <InSiteLink to={link.path} className={LINK}>
-        {say(link.label)}
-      </InSiteLink>
-    ) : (
-      <Link
-        href={`${SITE_ADDRESSES[link.site]}${link.path === '/' ? '' : link.path}`}
-        className={LINK}
-      >
+  const linkTo = (link: FooterLink) =>
+    'href' in link ? (
+      <Link href={link.href} look="bare" className={LINK}>
         {say(link.label)}
       </Link>
+    ) : (
+      <NavLink target={link} here={here} InSiteLink={InSiteLink} className={LINK}>
+        {say(link.label)}
+      </NavLink>
     );
-  };
 
   return (
-    <footer className="pb-2 sm:pb-3">
-      <SectionCard>
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-20 sm:px-10 lg:grid-cols-[1.4fr_repeat(4,1fr)] xl:max-w-[87rem]">
+    <footer className="bg-[var(--home-back)]">
+      <div className="border-t border-border bg-[var(--home-card)] px-6 sm:px-8">
+        <div className="grid gap-12 py-6 sm:py-8 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div className="flex flex-col gap-5">
-            {logoSrc === undefined ? (
-              <span className="flex items-baseline gap-[0.25em] text-3xl font-wordmark font-[800] tracking-[-0.045em] text-text">
-                <Logo isCurrentColour className="h-[1cap]" />
-                {say('common.valence')}
-              </span>
-            ) : (
-              <span className="flex items-center gap-3">
-                <img
-                  src={logoSrc}
-                  alt=""
-                  className="size-[2.125rem] rounded-[0.5rem] shadow-[var(--shadow-raised)]"
-                />
-                <span className="text-3xl font-semibold tracking-tight text-text">
-                  {say('common.valence')}
-                </span>
-              </span>
-            )}
-
-            <p className="max-w-xs text-[0.9375rem] leading-relaxed text-text-muted">
+            <p className="max-w-xs text-pretty text-[0.9375rem] leading-relaxed text-text/60">
               {say('ui.siteFooter.whatValenceIs')}
             </p>
-
-            <div className="flex items-center gap-1">
+            <div className="-ms-2 flex items-center gap-1">
               <Button
                 variant="ghost"
-                size="sm"
+                size="lg"
                 isIconOnly
                 label={say('ui.siteFooter.viewTheSourceOnGitHub')}
+                className="size-9 opacity-60 transition-opacity hover:opacity-100"
                 onClick={() => {
                   window.open(VALENCE_REPOSITORY_URL, '_blank', 'noopener,noreferrer');
                 }}
@@ -157,9 +66,10 @@ const SiteFooter = ({ here, InSiteLink, logoSrc }: SiteFooterProps) => {
               </Button>
               <Button
                 variant="ghost"
-                size="sm"
+                size="lg"
                 isIconOnly
                 label={say('ui.siteFooter.joinTheDiscord')}
+                className="size-9 opacity-60 transition-opacity hover:opacity-100"
                 onClick={() => {
                   window.open(DISCORD_URL, '_blank', 'noopener,noreferrer');
                 }}
@@ -169,56 +79,68 @@ const SiteFooter = ({ here, InSiteLink, logoSrc }: SiteFooterProps) => {
             </div>
           </div>
 
-          {GROUPS.map((group) => (
+          {FOOTER_GROUPS.map((group) => (
             <nav
-              key={say(group.title)}
+              key={group.title}
               aria-label={say(group.title)}
-              className="flex flex-col gap-4"
+              className="flex flex-col gap-4 lg:items-end lg:text-end"
             >
-              <p className={HEADING}>{say(group.title)}</p>
-
-              <ul className="flex flex-col gap-3">
+              <p className="font-mono text-xs uppercase tracking-[0.08em] text-text/45">
+                {say(group.title)}
+              </p>
+              <ul className="flex flex-col gap-3 lg:items-end">
                 {group.links.map((link) => (
-                  <li key={say(link.label)}>{linkTo(link)}</li>
+                  <li key={link.label}>{linkTo(link)}</li>
                 ))}
               </ul>
             </nav>
           ))}
         </div>
 
-        <div className="mx-auto mt-16 max-w-7xl px-5 sm:px-10 xl:max-w-[87rem]">
-          <div className="flex flex-col gap-4 border-t border-border/60 py-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-col gap-2">
-              <p className="font-mono text-xs text-text-muted">
-                {say('ui.siteFooter.copyright', { year: YEAR.toString() })}
-              </p>
-              <p className="font-mono text-xs text-text-muted">
-                {say('ui.siteFooter.madeWithBy')}{' '}
-                <Link href="https://mscripps.uk" className="font-mono text-xs text-text-muted">
-                  {say('ui.siteFooter.marques')}
-                </Link>
-              </p>
-            </div>
+        <StackingMark className="mb-4 h-7 text-text/60" />
 
-            <Button
-              variant="ghost"
-              size="sm"
-              className="font-mono text-xs"
-              onClick={() => {
-                (thePageScroller() ?? window).scrollTo({
-                  top: 0,
-                  behavior: isStill ? 'auto' : 'smooth',
-                });
-              }}
+        <div className="flex flex-col gap-3 border-t border-border/60 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-text/60">
+            {say('ui.siteFooter.copyright', { year: YEAR.toString() })}
+            <span aria-hidden className="mx-2 text-text/25">
+              |
+            </span>
+            <NavLink
+              target={{ site: 'landing', path: '/privacy' }}
+              here={here}
+              InSiteLink={InSiteLink}
+              className={SMALL_LINK}
             >
-              {say('ui.backToTop.backToTop')}
-              <Icon of={ArrowUpIcon} size={14} />
-            </Button>
-          </div>
+              {say('ui.siteFooter.privacyPolicy')}
+            </NavLink>
+            <span aria-hidden className="mx-2 text-text/25">
+              |
+            </span>
+            <NavLink
+              target={{ site: 'landing', path: '/terms' }}
+              here={here}
+              InSiteLink={InSiteLink}
+              className={SMALL_LINK}
+            >
+              {say('ui.siteFooter.termsOfService')}
+            </NavLink>
+          </p>
+          <Button
+            variant="secondary"
+            size="lg"
+            className="w-fit opacity-60 transition-opacity hover:opacity-100"
+            onClick={() => {
+              (thePageScroller() ?? window).scrollTo({
+                top: 0,
+                behavior: isStill ? 'auto' : 'smooth',
+              });
+            }}
+          >
+            {say('ui.backToTop.backToTop')}
+            <Icon of={ArrowUpIcon} size={16} />
+          </Button>
         </div>
-
-        <DitheredWord word={say('common.valence')} />
-      </SectionCard>
+      </div>
     </footer>
   );
 };

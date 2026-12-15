@@ -27,7 +27,7 @@ const UiLibrarySidebar = ({
 
   return (
     <nav aria-label="Components" className="flex flex-col gap-4">
-      <div className="sticky -top-3 z-20 -mx-3 -mt-3 bg-surface-raised p-3 pb-2">
+      <div className="sticky top-0 z-20 bg-[var(--home-back)] pb-2">
         <TextField
           label="Find a component"
           isLabelHidden
@@ -53,9 +53,7 @@ const UiLibrarySidebar = ({
 
         {groups.map((group) => (
           <section key={group.name} aria-label={group.name} className="flex flex-col gap-0.5">
-            <h2 className="px-3 pb-1 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-text-muted">
-              {group.name}
-            </h2>
+            <h2 className="px-3 pb-1 text-xs font-medium text-text-muted">{group.name}</h2>
 
             {group.components.map((doc) => {
               const isHere = doc.name === selected;

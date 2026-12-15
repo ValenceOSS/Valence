@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ValenceSite } from '@ValenceCore/project/ValenceSite';
 import type { InSiteLinkProps } from '@ValenceUI/SiteFooter.types';
-import { SiteNav } from './SiteNav';
+import { SiteNav } from '@ValenceUI/SiteNav';
 
 /**
  * Stands in for a site's own router link, marking which links went through it.
@@ -56,7 +56,7 @@ describe('SiteNav', () => {
     );
   });
 
-  it('draws the banner and the dock it is handed', () => {
+  it('draws the banner and the tools it is handed', () => {
     render(
       <SiteNav
         here="landing"
@@ -64,7 +64,7 @@ describe('SiteNav', () => {
         InSiteLink={InSite}
         starCount={null}
         banner={<p>A new release</p>}
-        dock={<p>The band</p>}
+        tools={<p>The band</p>}
       />,
     );
 

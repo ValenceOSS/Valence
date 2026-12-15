@@ -11,6 +11,7 @@ type DialogProps = {
   isInstant?: boolean;
   edge?: string | null;
   holdsOutsideClicks?: boolean;
+  isPlain?: boolean;
   className?: string;
 };
 

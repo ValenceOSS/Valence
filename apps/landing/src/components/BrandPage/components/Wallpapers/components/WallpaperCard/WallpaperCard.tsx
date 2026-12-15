@@ -24,7 +24,7 @@ const WallpaperCard = ({ wallpaper }: WallpaperCardProps) => {
   const base = `/brand/wallpapers/valence-${wallpaper.file}-${logo}`;
 
   return (
-    <li className="flex list-none flex-col gap-4 rounded-[1.15rem] bg-[var(--frame-card)] p-3">
+    <li className="flex list-none flex-col gap-4 rounded-xl bg-[var(--brand-tile)] p-3">
       <div className="flex items-end gap-2">
         <img
           src={`/brand/wallpapers/previews/valence-${wallpaper.file}-${logo}-16x9.jpg`}

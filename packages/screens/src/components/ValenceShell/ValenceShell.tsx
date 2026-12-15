@@ -76,15 +76,7 @@ import { requestsChoicesFor } from '@ValenceScreens/requests/requestsChoicesFor'
 import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { GetTheDesktopApp } from '@ValenceScreens/components/GetTheDesktopApp/GetTheDesktopApp';
 import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
-
-const FITTED_SECTIONS: ReadonlySet<string> = new Set([
-  'music',
-  'films',
-  'shows',
-  'new',
-  'favourites',
-  'requests',
-]);
+import { FITTED_SECTIONS } from '@ValenceScreens/components/ValenceShell/FITTED_SECTIONS';
 
 /**
  * The chrome every section sits inside: the dock, the bell, the mood behind it, and the dialogs that

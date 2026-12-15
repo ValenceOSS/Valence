@@ -3,6 +3,7 @@ import { motion, useReducedMotionConfig } from 'motion/react';
 import arrowCurl from '@ValenceDoodles/arrow-curl.svg';
 import arrowDown from '@ValenceDoodles/arrow-down.svg';
 import circle from '@ValenceDoodles/circle.svg';
+import rays from '@ValenceDoodles/rays.svg';
 import sparks from '@ValenceDoodles/sparks.svg';
 import underline from '@ValenceDoodles/underline.svg';
 import { cn } from '@ValenceUI/cn';
@@ -19,6 +20,7 @@ const MARKS: Readonly<Record<DoodleName, { file: string; sweep: string }>> = {
     sweep: 'linear-gradient(to bottom, black var(--drawn), transparent 0)',
   },
   circle: { file: circle, sweep: 'conic-gradient(from 20deg, black var(--drawn), transparent 0)' },
+  rays: { file: rays, sweep: 'linear-gradient(to top right, black var(--drawn), transparent 0)' },
   sparks: { file: sparks, sweep: 'linear-gradient(to right, black var(--drawn), transparent 0)' },
   underline: {
     file: underline,

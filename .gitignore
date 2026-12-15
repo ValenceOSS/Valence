@@ -43,6 +43,7 @@ apps/web/public/decoders/
 # Written by next dev and next build.
 apps/metrics/.next/
 apps/metrics/next-env.d.ts
+apps/metrics/AGENTS.md
 
 # Written by the Kodi add-on's build: the numbered strings, the filled-in add-on and its zip.
 apps/kodi/plugin.video.valence/resources/language/

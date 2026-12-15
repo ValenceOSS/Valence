@@ -626,8 +626,8 @@ const AppShell = ({
     <div
       ref={shellRef}
       className={cn(
-        'valence-shell relative min-h-[calc(100svh-var(--valence-window-bar))] text-text',
-        isFitted ? 'h-[calc(100svh-var(--valence-window-bar))] overflow-clip' : '',
+        'valence-shell relative min-h-[calc(100*var(--app-svh,1svh)-var(--valence-window-bar))] text-text',
+        isFitted ? 'h-[calc(100*var(--app-svh,1svh)-var(--valence-window-bar))] overflow-clip' : '',
       )}
     >
       {background}
@@ -668,8 +668,8 @@ const AppShell = ({
           key={section}
           className={
             isFitted
-              ? 'h-[calc(100svh-var(--valence-window-bar))] overflow-clip pt-[var(--nav-clearance)]'
-              : 'min-h-[calc(100svh-var(--valence-window-bar))] pb-[calc(4rem+var(--floor-clearance,0px))] pt-[var(--nav-clearance)]'
+              ? 'h-[calc(100*var(--app-svh,1svh)-var(--valence-window-bar))] overflow-clip pt-[var(--nav-clearance)]'
+              : 'min-h-[calc(100*var(--app-svh,1svh)-var(--valence-window-bar))] pb-[calc(4rem+var(--floor-clearance,0px))] pt-[var(--nav-clearance)]'
           }
         >
           {children}

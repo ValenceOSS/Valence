@@ -3,13 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { DocInlineCode } from '@ValenceDocs/components/DocInlineCode/DocInlineCode';
 
 describe('DocInlineCode', () => {
-  it('draws code inside a sentence as a badge', () => {
+  it('draws code inside a sentence as a soft chip', () => {
     render(<DocInlineCode>PORT</DocInlineCode>);
 
     const code = screen.getByText('PORT');
 
     expect(code.tagName).toBe('CODE');
-    expect(code.parentElement).toHaveClass('mx-0.5');
+    expect(code).toHaveClass('mx-0.5');
   });
 
   it('leaves the code inside a block to the block', () => {
@@ -18,6 +18,6 @@ describe('DocInlineCode', () => {
     const code = screen.getByText('let x');
 
     expect(code).toHaveClass('hljs');
-    expect(code.parentElement).not.toHaveClass('mx-0.5');
+    expect(code).not.toHaveClass('mx-0.5');
   });
 });

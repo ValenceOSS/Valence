@@ -3,7 +3,7 @@ import { ArrowLeft as ArrowLeftIcon, ArrowRight as ArrowRightIcon } from '@keyli
 import { Icon } from '@ValenceUI/Icon';
 import { ChangelogPicture } from '@ValenceLanding/components/ChangelogPage/components/ChangelogPicture/ChangelogPicture';
 import { LandingPageHero } from '@ValenceLanding/components/LandingPageHero/LandingPageHero';
-import { SectionCard } from '@ValenceUI/SectionCard';
+import { PageBody } from '@ValenceLanding/components/PageBody/PageBody';
 import { describeReleaseDate } from '@ValenceLanding/content/changelog/describeReleaseDate';
 import { usePagePathname } from '@ValenceLanding/components/LandingShell/usePagePathname';
 import { PageProblem } from '@ValenceLanding/components/PageProblem/PageProblem';
@@ -13,9 +13,9 @@ const PREFIX = '/changelog/';
 
 /**
  * One release on a page of its own: its version, when it shipped, what it is called and what it
- * brings on the opening card, then on a card beneath it a picture of it, what is new section by
- * section with pictures between them, the smaller improvements and fixes as lists, and the
- * releases either side of it at the foot.
+ * brings on the opening card, then beneath it a picture of it, what is new section by section with
+ * pictures between them, the smaller improvements and fixes as hairline-ruled rows, and the
+ * releases either side of it on soft borderless cards at the foot.
  */
 const ChangelogEntryPage = () => {
   const pathname = usePagePathname();
@@ -52,16 +52,20 @@ const ChangelogEntryPage = () => {
         }
       />
 
-      <SectionCard>
-        <article className="mx-auto flex max-w-3xl flex-col gap-10 px-5 py-12 sm:px-10 sm:py-16">
+      <PageBody>
+        <article className="mx-auto flex max-w-3xl flex-col gap-12">
           {entry.picture === undefined ? null : (
             <ChangelogPicture picture={entry.picture} isEager />
           )}
 
           {entry.sections.map((section) => (
-            <section key={section.title} className="flex flex-col gap-4">
-              <h2 className="text-2xl font-semibold tracking-tight text-text">{section.title}</h2>
-              <p className="text-base leading-relaxed text-text-muted">{section.body}</p>
+            <section key={section.title} className="flex flex-col gap-3">
+              <h2 className="text-balance text-2xl font-semibold leading-[1.1] tracking-[-0.02em] text-text sm:text-3xl">
+                {section.title}
+              </h2>
+              <p className="text-[0.9375rem] leading-relaxed text-text-muted sm:text-base">
+                {section.body}
+              </p>
               {section.picture === undefined ? null : (
                 <ChangelogPicture picture={section.picture} />
               )}
@@ -69,14 +73,11 @@ const ChangelogEntryPage = () => {
           ))}
 
           {entry.lists.map((list) => (
-            <section
-              key={list.title}
-              className="flex flex-col gap-4 border-t border-border/60 pt-8"
-            >
-              <h2 className="text-lg font-semibold text-text">{list.title}</h2>
-              <ul className="flex flex-col gap-2.5 pl-5 text-base leading-relaxed text-text-muted">
+            <section key={list.title} className="flex flex-col gap-2">
+              <h2 className="text-xl font-semibold tracking-[-0.01em] text-text">{list.title}</h2>
+              <ul className="flex list-disc flex-col gap-2 ps-5 text-[0.9375rem] leading-relaxed text-text-muted marker:text-text-muted/60">
                 {list.items.map((item) => (
-                  <li key={item} className="list-disc marker:text-border">
+                  <li key={item} className="ps-1">
                     {item}
                   </li>
                 ))}
@@ -84,23 +85,20 @@ const ChangelogEntryPage = () => {
             </section>
           ))}
 
-          <nav
-            aria-label="Other releases"
-            className="grid gap-4 border-t border-border/60 pt-8 sm:grid-cols-2"
-          >
+          <nav aria-label="Other releases" className="grid gap-3 sm:grid-cols-2">
             {newer === undefined ? (
               <span />
             ) : (
               <Link
                 to="/changelog/$slug"
                 params={{ slug: newer.slug }}
-                className="flex flex-col gap-1 rounded-xl border border-border/60 p-4 transition-colors hover:border-accent/50"
+                className="flex flex-col gap-1 rounded-xl bg-surface-raised px-5 py-4 no-underline transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[var(--page-control-hover)] focus-visible:focus-ring"
               >
                 <span className="inline-flex items-center gap-1.5 text-xs text-text-muted">
                   <Icon of={ArrowLeftIcon} size={12} />
                   Newer · {newer.version}
                 </span>
-                <span className="text-sm text-text">{newer.title}</span>
+                <span className="text-base font-medium text-text">{newer.title}</span>
               </Link>
             )}
 
@@ -108,18 +106,18 @@ const ChangelogEntryPage = () => {
               <Link
                 to="/changelog/$slug"
                 params={{ slug: older.slug }}
-                className="flex flex-col items-end gap-1 rounded-xl border border-border/60 p-4 text-right transition-colors hover:border-accent/50"
+                className="flex flex-col items-end gap-1 rounded-xl bg-surface-raised px-5 py-4 text-right no-underline transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[var(--page-control-hover)] focus-visible:focus-ring"
               >
                 <span className="inline-flex items-center gap-1.5 text-xs text-text-muted">
                   Older · {older.version}
                   <Icon of={ArrowRightIcon} size={12} />
                 </span>
-                <span className="text-sm text-text">{older.title}</span>
+                <span className="text-base font-medium text-text">{older.title}</span>
               </Link>
             )}
           </nav>
         </article>
-      </SectionCard>
+      </PageBody>
     </>
   );
 };

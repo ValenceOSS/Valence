@@ -111,22 +111,22 @@ const DocsSearch = ({ pages, sources }: DocsSearchProps) => {
   return (
     <>
       <Button
-        variant="secondary"
-        size="sm"
+        variant="subtle"
+        size="lg"
         label="Search the docs"
-        className="w-full min-w-0 max-w-md justify-between gap-3 text-text-muted"
+        className="min-w-0 gap-2.5 text-[0.9375rem] font-medium"
         onClick={() => {
           setIsOpen(true);
         }}
       >
         <span className="flex min-w-0 items-center gap-2">
-          <Icon of={SearchIcon} size={16} tone="muted" />
-          <span className="truncate">Search the docs</span>
+          <Icon of={SearchIcon} size={16} />
+          <span className="hidden truncate sm:inline">Search the docs</span>
         </span>
 
         <span
           aria-hidden
-          className="hidden rounded-md border border-border px-1.5 text-xs sm:inline"
+          className="hidden rounded-md bg-[var(--surface-hover)] px-1.5 py-0.5 font-mono text-[0.6875rem] text-text-muted sm:inline"
         >
           Ctrl K
         </span>

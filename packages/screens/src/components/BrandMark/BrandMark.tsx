@@ -13,12 +13,12 @@ const LOOKS = {
   md: {
     mark: 28,
     cap: 'h-[0.875rem]',
-    word: 'ps-[0.25em] text-xl font-wordmark font-[800] tracking-[-0.045em]',
+    word: 'ps-[0.25em] pe-[0.08em] text-xl font-wordmark font-[800] tracking-[-0.045em]',
   },
   sm: {
     mark: 24,
     cap: 'h-[0.7rem]',
-    word: 'ps-[0.25em] text-base font-wordmark font-[800] tracking-[-0.045em]',
+    word: 'ps-[0.25em] pe-[0.08em] text-base font-wordmark font-[800] tracking-[-0.045em]',
   },
 } as const;
 

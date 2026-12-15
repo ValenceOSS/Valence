@@ -65,7 +65,7 @@ describe('StatsDashboard', () => {
       expect(screen.getByRole('list', { name: question })).toBeInTheDocument();
     }
 
-    expect(screen.getByText('62.5%')).toBeInTheDocument();
+    expect(screen.getAllByText('62.5%').length).toBeGreaterThan(0);
   });
 
   it('shows only the count until there are enough servers to hide each one in', () => {

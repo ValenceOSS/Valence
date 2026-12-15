@@ -5,9 +5,9 @@ import { ArrowRight as ArrowRightIcon } from '@keyline-icons/react/fill';
 import { groupVariants, revealItemVariants } from '@ValenceUI/animations/reveal';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
-import { PageHero } from '@ValenceUI/PageHero';
-import { SectionCard } from '@ValenceUI/SectionCard';
 import { useReached } from '@ValenceUI/useReached';
+import { DitherGradient } from '@ValenceUI/DitherGradient';
+import { DITHER_STOPS } from '@ValenceUI/DitherGradient/DITHER_STOPS';
 import { NAVIGATION } from '@ValenceDocs/content/NAVIGATION';
 import type { NavSection } from '@ValenceDocs/content/DocPage.types';
 
@@ -24,14 +24,14 @@ const BLURBS: Readonly<Record<string, string>> = {
 
 const LISTED = 4;
 
+const HERO_STOPS = DITHER_STOPS.toReversed();
+
 type DocsHomeProps = {
   sections?: readonly NavSection[];
 };
 
 /**
- * The front page of the documentation: the blue opening card the main site's pages share, saying
- * what is covered with a way straight into the quick start and the API, then every part of it on a
- * card beneath as a numbered, ruled grid, each part with what it covers and its first few pages.
+ * The front page of the documentation: a dithered blue opening band like the main site's saying what is covered with a way into the quick start and the API, then every part of it in a full-width grid split by hairlines, each with what it covers and its first few pages.
  *
  * @param sections - The parts to offer, defaulting to every section of the site.
  */
@@ -43,13 +43,20 @@ const DocsHome = ({ sections = NAVIGATION }: DocsHomeProps) => {
 
   return (
     <>
-      <PageHero
-        eyebrow="Documentation"
-        lead="Run it, use it, and"
-        accent="build on it"
-        description="Everything about running, using and building on Valence, the self-hosted streaming platform for the library you already own."
-        actions={
-          <>
+      <section className="relative isolate overflow-hidden bg-surface-raised [--color-text:var(--color-on-scrim)]">
+        <DitherGradient isShown isFromTop stops={HERO_STOPS} className="absolute inset-0 -z-10" />
+
+        <div className="flex w-full flex-col items-center gap-5 px-6 pb-14 pt-[clamp(9.5rem,11vw,11rem)] text-center sm:px-8 sm:pb-20">
+          <h1 className="max-w-[20ch] text-balance text-[clamp(2.5rem,4.4vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-text">
+            Run it, use it, and <span className="text-text/60">build on it</span>
+          </h1>
+
+          <p className="max-w-[38rem] text-pretty text-lg leading-relaxed text-text/75">
+            Everything about running, using and building on Valence, the self-hosted streaming
+            platform for the library you already own.
+          </p>
+
+          <div className="flex flex-wrap justify-center gap-3 pt-3">
             <Button
               variant="confirm"
               size="lg"
@@ -68,78 +75,73 @@ const DocsHome = ({ sections = NAVIGATION }: DocsHomeProps) => {
             >
               Browse the API
             </Button>
-          </>
-        }
-      />
-
-      <SectionCard>
-        <section
-          aria-label="Every part of the documentation"
-          className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-16 sm:px-10 sm:py-20 xl:max-w-7xl"
-        >
-          <h2 className="max-w-xl text-balance text-3xl font-semibold tracking-tight text-text lg:text-5xl">
-            Start wherever you are.
-          </h2>
-
-          <div className="overflow-hidden">
-            <motion.ul
-              ref={gridRef}
-              initial="hidden"
-              animate={isGridReached ? 'shown' : 'hidden'}
-              variants={groupVariants}
-              className="-mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-            >
-              {sections.map((section, index) => {
-                const [first] = section.items;
-
-                return first === undefined ? null : (
-                  <motion.li
-                    key={section.id}
-                    custom={index}
-                    variants={revealItemVariants(prefersReducedMotion)}
-                    className="relative list-none before:absolute before:inset-x-0 before:bottom-0 before:h-px before:bg-linear-to-r before:from-border/0 before:via-border before:to-border/0 after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-linear-to-b after:from-border/0 after:via-border after:to-border/0"
-                  >
-                    <article className="flex h-full flex-col gap-4 p-7 sm:p-9">
-                      <span className="text-sm font-medium tabular-nums text-[var(--color-docs-text-accent)]">
-                        {(index + 1).toString().padStart(2, '0')}
-                      </span>
-                      <h3 className="text-2xl font-semibold tracking-[-0.02em] text-text">
-                        <Link
-                          to={first.path}
-                          className="hover:text-[var(--color-docs-text-accent)]"
-                        >
-                          {section.title}
-                        </Link>
-                      </h3>
-                      <p className="text-[0.9375rem] leading-relaxed text-text-muted">
-                        {BLURBS[section.id] ?? ''}
-                      </p>
-                      <ul className="mt-auto flex flex-col gap-1.5 pt-2">
-                        {section.items.slice(0, LISTED).map((item) => (
-                          <li key={item.path}>
-                            <Link
-                              to={item.path}
-                              className="group inline-flex items-center gap-1.5 text-sm text-text hover:text-[var(--color-docs-text-accent)]"
-                            >
-                              <span className="inline-flex text-text-muted transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5 group-hover:text-accent">
-                                <Icon of={ArrowRightIcon} size={13} />
-                              </span>
-                              {item.title}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                      <span className="text-xs text-text-muted">
-                        {section.items.length.toString()} pages
-                      </span>
-                    </article>
-                  </motion.li>
-                );
-              })}
-            </motion.ul>
           </div>
-        </section>
-      </SectionCard>
+        </div>
+      </section>
+
+      <section
+        aria-label="Every part of the documentation"
+        className="flex w-full flex-col gap-8 p-6 sm:p-8"
+      >
+        <div className="flex flex-col gap-2">
+          <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl">
+            Start wherever you are
+          </h2>
+          <p className="text-[0.9375rem] text-text-muted">
+            Every part, from a first install to writing plugins.
+          </p>
+        </div>
+
+        <motion.ul
+          ref={gridRef}
+          initial="hidden"
+          animate={isGridReached ? 'shown' : 'hidden'}
+          variants={groupVariants}
+          className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {sections.map((section, index) => {
+            const [first] = section.items;
+
+            return first === undefined ? null : (
+              <motion.li
+                key={section.id}
+                custom={index}
+                variants={revealItemVariants(prefersReducedMotion)}
+                className="list-none border-t border-border/50"
+              >
+                <article className="flex h-full flex-col gap-3 py-6">
+                  <h3 className="text-xl font-semibold tracking-[-0.02em] text-text">
+                    <Link to={first.path} className="hover:text-[var(--color-docs-text-accent)]">
+                      {section.title}
+                    </Link>
+                  </h3>
+                  <p className="text-[0.9375rem] leading-relaxed text-text-muted">
+                    {BLURBS[section.id] ?? ''}
+                  </p>
+                  <ul className="mt-auto flex flex-col gap-1.5 pt-2">
+                    {section.items.slice(0, LISTED).map((item) => (
+                      <li key={item.path}>
+                        <Link
+                          to={item.path}
+                          className="group inline-flex items-center gap-1.5 text-sm text-text hover:text-[var(--color-docs-text-accent)]"
+                        >
+                          <span className="inline-flex text-text-muted transition-transform duration-[var(--duration-fast)] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5 group-hover:text-accent">
+                            <Icon of={ArrowRightIcon} size={13} />
+                          </span>
+                          {item.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="text-xs text-text-muted">
+                    {section.items.length.toString()} pages
+                  </span>
+                </article>
+              </motion.li>
+            );
+          })}
+        </motion.ul>
+      </section>
     </>
   );
 };

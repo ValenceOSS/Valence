@@ -20,7 +20,8 @@ describe('PluginCard', () => {
     );
 
     expect(screen.getByRole('heading', { name: 'AniList and MyAnimeList' })).toBeInTheDocument();
-    expect(screen.getByText('Valence · v1.0.0')).toBeInTheDocument();
+    expect(screen.getByText('Valence')).toBeInTheDocument();
+    expect(screen.getByText('v1.0.0')).toBeInTheDocument();
     expect(screen.getByText('Extension')).toBeInTheDocument();
     expect(
       screen.getByRole('list', { name: 'What AniList and MyAnimeList may reach' }),

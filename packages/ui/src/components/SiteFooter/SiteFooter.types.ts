@@ -1,5 +1,6 @@
 import type { ComponentType, FocusEvent, ReactNode } from 'react';
 import type { ValenceSite } from '@ValenceCore/project/ValenceSite';
+import type { say } from '@ValenceI18n/say';
 
 type InSiteLinkProps = {
   to: string;
@@ -13,7 +14,15 @@ type InSiteLinkProps = {
 type SiteFooterProps = {
   here: ValenceSite;
   InSiteLink: ComponentType<InSiteLinkProps>;
-  logoSrc?: string;
 };
 
-export type { InSiteLinkProps, SiteFooterProps };
+type FooterString = Parameters<typeof say>[0];
+
+type FooterLink = { label: FooterString } & (
+  | { site: ValenceSite; path: string }
+  | { href: string }
+);
+
+type FooterGroup = { title: FooterString; links: readonly FooterLink[] };
+
+export type { FooterGroup, FooterLink, InSiteLinkProps, SiteFooterProps };

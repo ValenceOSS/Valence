@@ -8,7 +8,7 @@ import type { CommandPaletteProps } from './CommandPalette.types';
 import { say } from '@ValenceI18n/say';
 
 /**
- * A search box over a list of places to go, opened over the page and driven from the keyboard.
+ * A search box over a list of places to go, opened over the page as one borderless surface and driven from the keyboard, each result its name over a line of detail.
  *
  * The list is the caller's, not filtered here: what counts as a match is the caller's to say, so a
  * palette over a whole site's text and one over a short list of commands are the same component.
@@ -38,23 +38,30 @@ const CommandPalette = ({
   placeholder = say('common.search'),
   emptyLabel = say('common.nothingMatchesThat'),
 }: CommandPaletteProps) => (
-  <Dialog label={label} isOpen={isOpen} onClose={onClose} isInstant className="w-full sm:w-[34rem]">
+  <Dialog
+    label={label}
+    isOpen={isOpen}
+    onClose={onClose}
+    isInstant
+    isPlain
+    className="w-full sm:w-[36rem]"
+  >
     <Command shouldFilter={false} label={label} loop>
-      <div className="flex items-center gap-2.5 border-b border-[var(--card-face-line)] px-4">
-        <Icon of={SearchIcon} size={16} tone="muted" />
+      <div className="flex items-center gap-3 border-b border-border/50 px-5">
+        <Icon of={SearchIcon} size={18} tone="muted" />
 
         <Command.Input
           autoFocus
           value={query}
           onValueChange={onQueryChange}
           placeholder={placeholder}
-          className="h-12 w-full bg-transparent text-sm text-text outline-none placeholder:text-text-muted"
+          className="h-14 min-w-0 flex-1 bg-transparent text-[0.9375rem] text-text outline-none placeholder:text-text-muted"
         />
 
         <Kbd keys={[say('ui.commandPalette.escape')]} size="sm" className="shrink-0" />
       </div>
 
-      <Command.List className="max-h-[min(24rem,60vh)] overflow-y-auto p-1.5">
+      <Command.List className="max-h-[min(26rem,60vh)] overflow-y-auto overflow-x-hidden p-2">
         <Command.Empty className="px-3 py-8 text-center text-sm text-text-muted">
           {emptyLabel}
         </Command.Empty>
@@ -64,7 +71,7 @@ const CommandPalette = ({
             key={group.heading}
             heading={group.heading}
             className={cn(
-              '[&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:pt-2.5 [&_[cmdk-group-heading]]:pb-1',
+              '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1.5',
               '[&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-text-muted',
             )}
           >
@@ -76,14 +83,14 @@ const CommandPalette = ({
                   onSelect(item.id);
                 }}
                 className={cn(
-                  'flex h-9 cursor-pointer items-center justify-between gap-4 rounded-lg px-2.5 text-[0.8125rem] text-text',
+                  'flex min-w-0 cursor-pointer flex-col gap-0.5 rounded-xl px-3 py-2.5 text-text',
                   'data-[selected=true]:bg-[var(--surface-hover)]',
                 )}
               >
-                <span className="truncate font-medium">{item.label}</span>
+                <span className="truncate text-sm font-medium">{item.label}</span>
 
                 {item.detail === undefined ? null : (
-                  <span className="shrink-0 truncate text-xs text-text-muted">{item.detail}</span>
+                  <span className="truncate text-[0.8125rem] text-text-muted">{item.detail}</span>
                 )}
               </Command.Item>
             ))}
@@ -91,7 +98,7 @@ const CommandPalette = ({
         ))}
       </Command.List>
 
-      <div className="flex items-center gap-4 border-t border-[var(--card-face-line)] px-4 py-2 text-xs text-text-muted">
+      <div className="flex items-center gap-4 border-t border-border/50 px-5 py-2.5 text-xs text-text-muted">
         <span className="flex items-center gap-1.5">
           <Kbd keys={['↑', '↓']} size="sm" />
           {say('common.move')}

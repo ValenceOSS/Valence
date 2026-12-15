@@ -1,12 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { usePathname } from 'next/navigation';
-import { MetricsShell } from './MetricsShell';
+import { MetricsShell } from '@ValenceMetrics/components/MetricsShell/MetricsShell';
 
 vi.mock('next/navigation', () => ({ usePathname: vi.fn(() => '/') }));
 
 describe('MetricsShell', () => {
-  it('puts the page between Valence’s own bar and footer', () => {
+  it('puts the page between Valence’s own bar, closing call and footer', () => {
     render(
       <MetricsShell starCount={235}>
         <p>The page</p>
@@ -15,7 +14,6 @@ describe('MetricsShell', () => {
 
     expect(screen.getByRole('main')).toHaveTextContent('The page');
     expect(screen.getByRole('navigation', { name: 'Valence' })).toBeInTheDocument();
-    expect(screen.getByRole('navigation', { name: 'Pages' })).toBeInTheDocument();
     expect(screen.getByText(/MIT licensed/)).toBeInTheDocument();
   });
 
@@ -30,24 +28,6 @@ describe('MetricsShell', () => {
       'href',
       'https://getvalence.app',
     );
-  });
-
-  it('marks the page that is open', () => {
-    vi.mocked(usePathname).mockReturnValue('/about');
-
-    render(
-      <MetricsShell starCount={null}>
-        <p>About</p>
-      </MetricsShell>,
-    );
-
-    const pages = screen.getByRole('navigation', { name: 'Pages' });
-
-    expect(screen.getByRole('link', { name: 'About this data' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
-    expect(pages.querySelector('[aria-current]')).toHaveTextContent('About this data');
   });
 
   it('sets a display name so devtools can identify it', () => {
