@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <settings version="1">
     <section id="plugin.video.valence">
-        <category id="playback" label="{{tv.player.streamStats.playback}}">
+        <category id="playback" label="{{common.playback}}">
             <group id="1">
                 <setting id="quality" type="string" label="{{common.quality}}" help="{{kodi.settings.qualityDetail}}">
                     <level>0</level>
