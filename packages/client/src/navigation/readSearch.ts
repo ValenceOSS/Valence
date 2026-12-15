@@ -10,6 +10,7 @@ type PlaceSearch = {
   book?: string;
   chapter?: string;
   party?: string;
+  shuffle?: string;
   genre?: string;
   filters?: string;
   library?: string;
@@ -36,6 +37,7 @@ const SearchSchema = z.object({
   book: said,
   chapter: said,
   party: said,
+  shuffle: said,
   genre: said,
   filters: said,
   library: said,

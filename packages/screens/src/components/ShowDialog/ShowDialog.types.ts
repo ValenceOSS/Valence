@@ -8,6 +8,7 @@ type ShowDialogProps = {
   onBack?: () => void;
   backLabel?: string;
   onPlay: (media: MediaSummary, startSeconds: number) => void;
+  onShuffle?: (episode: MediaSummary) => void;
   onInspect?: (media: MediaSummary) => void;
   onOpenShow?: (media: MediaSummary) => void;
   onShare?: (show: ShowSummary) => void;

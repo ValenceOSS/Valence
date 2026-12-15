@@ -120,6 +120,7 @@ describe('writeLocation', () => {
       shareToken: null,
       playing: null,
       party: null,
+      isShuffling: false,
       genre: null,
       filters: null,
       library: null,
@@ -304,6 +305,38 @@ describe('a watch party in the address', () => {
 
     expect(back.playing).toBe('a-film');
     expect(back.party).toBe('party-1');
+  });
+});
+
+describe('shuffling in the address', () => {
+  it('reads shuffling out of a watch address that says so', () => {
+    expect(readLocation('http://valence.local/watch/an-episode?shuffle=on').isShuffling).toBe(true);
+  });
+
+  it('is not shuffling for an ordinary watch address', () => {
+    expect(readLocation('http://valence.local/watch/an-episode').isShuffling).toBe(false);
+  });
+
+  it('is never shuffling away from the player', () => {
+    expect(readLocation('http://valence.local/shows?shuffle=on').isShuffling).toBe(false);
+  });
+
+  it('writes shuffling beside a watch party, and reads both back', () => {
+    const address = writeLocation({
+      ...HOME,
+      playing: 'an-episode',
+      party: 'party-1',
+      isShuffling: true,
+    });
+    const back = readLocation(`http://valence.local${address}`);
+
+    expect(address).toBe('/watch/an-episode?party=party-1&shuffle=on');
+    expect(back.isShuffling).toBe(true);
+    expect(back.party).toBe('party-1');
+  });
+
+  it('leaves shuffling out once nothing is playing', () => {
+    expect(writeLocation({ ...HOME, section: 'shows', isShuffling: true })).toBe('/shows');
   });
 });
 

@@ -92,6 +92,31 @@ const draw = (overrides: Partial<PlayerControlsProps> = {}) => {
 };
 
 describe('PlayerControls', () => {
+  it('offers to shuffle the episodes only where the player is given a shuffle', () => {
+    draw();
+
+    expect(screen.queryByRole('button', { name: 'Shuffle episodes' })).not.toBeInTheDocument();
+  });
+
+  it('reports a press of shuffle', async () => {
+    const user = userEvent.setup();
+    const onToggle = vi.fn();
+
+    draw({ shuffle: { isOn: false, onToggle } });
+    await user.click(screen.getByRole('button', { name: 'Shuffle episodes' }));
+
+    expect(onToggle).toHaveBeenCalledTimes(1);
+  });
+
+  it('says shuffle is on, and offers to stop it', () => {
+    draw({ shuffle: { isOn: true, onToggle: vi.fn() } });
+
+    expect(screen.getByRole('button', { name: 'Stop shuffling' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
   it('offers play while paused', () => {
     draw();
 

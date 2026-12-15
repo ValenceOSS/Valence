@@ -30,6 +30,7 @@ type VideoPlayerProps = {
   willCarryOn?: boolean;
   stillWatching?: StillWatchingAsk;
   watchedFractionFor?: (mediaId: string) => number | undefined;
+  shuffle?: { isOn: boolean; onToggle: () => void };
   party?: PartyPlayback;
   partyNotice?: string | null;
   renderPartyMenu?: (options: {

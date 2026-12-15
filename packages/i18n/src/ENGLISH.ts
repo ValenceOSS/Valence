@@ -1663,6 +1663,7 @@ const ENGLISH = {
   'common.showsForQuery': 'Shows for “{query}”',
   'common.showTheControls': 'Show controls',
   'common.shuffle': 'Shuffle',
+  'common.shuffleEpisodes': 'Shuffle episodes',
   'common.signedIn': 'Signed in',
   'common.signInAndDevices': 'Sign-in and devices',
   'common.signInATelevision': 'Sign in to a TV',

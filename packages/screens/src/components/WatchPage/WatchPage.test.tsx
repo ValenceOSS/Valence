@@ -441,6 +441,86 @@ describe('WatchPage', () => {
     });
   });
 
+  it('shuffles through episodes not yet played, and stops once each has had its turn', async () => {
+    const episode = (id: string, episodeNumber: number) => ({
+      ...ARRIVAL,
+      id,
+      title: `Episode ${episodeNumber.toString()}`,
+      durationSeconds: 1800,
+      seriesId: 'b7a1c2d3-0000-4000-8000-000000000001',
+      seriesTitle: 'A Show',
+      seasonNumber: 1,
+      episodeNumber,
+    });
+    const first = episode('a1a1a1a1-0000-4000-8000-000000000030', 1);
+    const second = episode('a1a1a1a1-0000-4000-8000-000000000031', 2);
+    const third = episode('a1a1a1a1-0000-4000-8000-000000000032', 3);
+    const played = new Set([first.id]);
+
+    window.history.replaceState(null, '', `/watch/${first.id}?shuffle=on`);
+
+    renderInAShell(<WatchPage />, {
+      known: new Map([first, second, third].map((one) => [one.id, one])),
+    });
+
+    for (let turn = 0; turn < 2; turn += 1) {
+      await vi.waitFor(() => {
+        expect(drawn.player?.following).toBeTruthy();
+      });
+
+      const next = drawn.player?.following?.id ?? '';
+
+      expect(played.has(next)).toBe(false);
+      played.add(next);
+
+      act(() => {
+        drawn.player?.onEnded?.();
+      });
+
+      await vi.waitFor(() => {
+        expect(drawn.player?.media.id).toBe(next);
+      });
+    }
+
+    expect(played).toEqual(new Set([first.id, second.id, third.id]));
+    expect(drawn.player?.following ?? null).toBeNull();
+    expect(drawn.player?.shuffle?.isOn).toBe(true);
+  });
+
+  it('turns shuffling on from the player', async () => {
+    const episode = (id: string, episodeNumber: number) => ({
+      ...ARRIVAL,
+      id,
+      title: `Episode ${episodeNumber.toString()}`,
+      durationSeconds: 1800,
+      seriesId: 'b7a1c2d3-0000-4000-8000-000000000001',
+      seriesTitle: 'A Show',
+      seasonNumber: 1,
+      episodeNumber,
+    });
+    const first = episode('a1a1a1a1-0000-4000-8000-000000000040', 1);
+    const second = episode('a1a1a1a1-0000-4000-8000-000000000041', 2);
+
+    window.history.replaceState(null, '', `/watch/${first.id}`);
+
+    renderInAShell(<WatchPage />, {
+      known: new Map([first, second].map((one) => [one.id, one])),
+    });
+
+    await vi.waitFor(() => {
+      expect(drawn.player?.shuffle?.isOn).toBe(false);
+    });
+
+    act(() => {
+      drawn.player?.shuffle?.onToggle();
+    });
+
+    await vi.waitFor(() => {
+      expect(drawn.player?.shuffle?.isOn).toBe(true);
+    });
+    expect(window.location.search).toBe('?shuffle=on');
+  });
+
   it('goes back to what it was playing when the player is closed', async () => {
     renderInAShell(<WatchPage />, { known });
 

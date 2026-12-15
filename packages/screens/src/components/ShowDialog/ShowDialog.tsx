@@ -23,6 +23,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotionConfig } from 'motion/react';
 import { Button } from '@ValenceUI/Button';
 import { nameSeason } from '@ValenceClient/library/nameSeason';
+import { randomEpisode } from '@ValenceCore/functions/randomEpisode';
 import { Dialog } from '@ValenceUI/Dialog';
 import { PartOfCollections } from '@ValenceScreens/components/PartOfCollections/PartOfCollections';
 import { AddToCollectionDialog } from '@ValenceScreens/components/AddToCollectionDialog/AddToCollectionDialog';
@@ -108,6 +109,8 @@ const LOOKS_FOR_THE_EPISODE_FRAMES = 60;
  * @param onBack - Told to go back to whatever opened this.
  * @param backLabel - What going back is called.
  * @param onPlay - Told to start an episode, and where from.
+ * @param onShuffle - Told to start an episode picked at random and shuffle on through the rest, where
+ *   shuffling is offered; joined onto the play button.
  * @param onInspect - Told to open the page about an episode, or about a film like this programme.
  * @param onOpenShow - Told to open the page of a programme like this one, where that is offered.
  * @param watchedFractionFor - How far through each episode this viewer is.
@@ -130,6 +133,7 @@ const ShowDialog = ({
   onBack,
   backLabel,
   onPlay,
+  onShuffle,
   onInspect,
   onOpenShow,
   onShare,
@@ -381,6 +385,20 @@ const ShowDialog = ({
     }
   };
 
+  const everyEpisode = detail?.seasons.flatMap((season) => season.episodes) ?? [];
+  const shuffleFrom =
+    onShuffle === undefined || everyEpisode.length < 2
+      ? {}
+      : {
+          onShuffle: () => {
+            const first = randomEpisode(everyEpisode, new Set());
+
+            if (first !== null) {
+              onShuffle(first);
+            }
+          },
+        };
+
   const play =
     carryingOn === null ? (
       <PlayWithRestart>
@@ -423,6 +441,7 @@ const ShowDialog = ({
               },
             }
           : {})}
+        {...shuffleFrom}
       >
         <Button
           variant="confirm"

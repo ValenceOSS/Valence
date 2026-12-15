@@ -857,6 +857,19 @@ describe('ShowDialog', () => {
     expect(onPlay).toHaveBeenCalledWith(expect.objectContaining({ title: 'Episode 2' }), 0);
   });
 
+  it('shuffles from the play button, starting on an episode of the programme', async () => {
+    const onShuffle = vi.fn<(episode: { title: string }) => void>();
+    const user = userEvent.setup();
+    fetchShowMock.mockResolvedValue(detail([{ seasonNumber: 1, episodes: [1, 2, 3] }]));
+    renderInAnAddress(
+      <ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} onShuffle={onShuffle} />,
+    );
+
+    await user.click(await screen.findByRole('button', { name: 'Shuffle episodes' }));
+
+    expect(onShuffle.mock.calls[0]?.[0].title).toMatch(/^Episode [123]$/u);
+  });
+
   it('closes when asked', async () => {
     const onClose = vi.fn();
     const user = userEvent.setup();
