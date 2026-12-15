@@ -311,17 +311,21 @@ describe('the plugin sandbox', () => {
     expect(sandbox.heard).toHaveLength(0);
   });
 
-  it('keeps a plugin from replacing the way it is called', async () => {
+  it('keeps the way a plugin is called out of its reach', async () => {
     const sandbox = await start();
 
     sandbox.tell(
-      load(`try { globalThis.__valenceInvoke = () => 'hijacked'; } catch (e) {}
-      globalThis.valencePlugin = { pages: { home: { render: () => ({ blocks: [] }) } } };`),
+      load(`const seen = typeof globalThis.__valenceInvoke;
+      globalThis.__valenceInvoke = () => 'hijacked';
+      globalThis.valencePlugin = { pages: { home: { render: () => ({ blocks: [], seen }) } } };`),
     );
     await sandbox.next('loaded');
     sandbox.tell({ type: 'invoke', id: 8, handler: 'page.render', args: '{"id":"home"}' });
 
-    expect(await sandbox.next('answer')).toMatchObject({ ok: true, value: '{"blocks":[]}' });
+    expect(await sandbox.next('answer')).toMatchObject({
+      ok: true,
+      value: '{"blocks":[],"seen":"undefined"}',
+    });
   });
 
   it('says so when asked for a page the plugin does not have', async () => {
