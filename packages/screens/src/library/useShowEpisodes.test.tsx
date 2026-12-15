@@ -86,6 +86,37 @@ describe('useShowEpisodes', () => {
     expect(result.current.map((one) => one.id)).toEqual(['e2', 'e1']);
   });
 
+  it('leaves out a programme of the same name in another library until the programme arrives', () => {
+    fetchShows.mockReturnValue(new Promise(() => undefined));
+
+    const open = episode('e2', 2);
+    const otherLibrary = {
+      ...episode('x1', 1),
+      libraryId: '22222222-2222-4222-8222-222222222222',
+    };
+    const { result } = renderHook(
+      () => useShowEpisodes(open, [open, episode('e1', 1), otherLibrary]),
+      { wrapper },
+    );
+
+    expect(result.current.map((one) => one.id)).toEqual(['e2', 'e1']);
+  });
+
+  it('leaves out a programme of the same name in the same library where it says it is another', async () => {
+    fetchShow.mockReturnValue(new Promise(() => undefined));
+
+    const open = { ...episode('e2', 2), seriesId: 'show-1' };
+    const sameName = { ...episode('x1', 1), seriesId: 'show-2' };
+    const { result } = renderHook(
+      () => useShowEpisodes(open, [open, { ...episode('e1', 1), seriesId: 'show-1' }, sameName]),
+      { wrapper },
+    );
+
+    await waitFor(() => {
+      expect(result.current.map((one) => one.id)).toEqual(['e2', 'e1']);
+    });
+  });
+
   it('has nothing for a film, which belongs to no programme', () => {
     const film = { ...episode('f', 1), seriesTitle: null, seasonNumber: null, episodeNumber: null };
     const { result } = renderHook(() => useShowEpisodes(film, [film]), { wrapper });

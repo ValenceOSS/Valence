@@ -10,6 +10,7 @@ import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
  *
  * @param seriesId - The series.
  * @param onWatch - Told to play an episode, and from where.
+ * @param onShuffle - Told to start an episode picked at random and shuffle on through the rest.
  * @param onLookAt - Told to open an episode's own page, or a film like this programme.
  * @param onLookAtShow - Told to open a programme like this one.
  * @param onBack - Told somebody is done with it.
@@ -18,6 +19,7 @@ import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 const AProgrammeBySeries = ({
   seriesId,
   onWatch,
+  onShuffle,
   onLookAt,
   onLookAtShow,
   onBack,
@@ -34,6 +36,7 @@ const AProgrammeBySeries = ({
       libraryId={sought.libraryId}
       showId={sought.showId}
       onWatch={onWatch}
+      {...(onShuffle === undefined ? {} : { onShuffle })}
       onLookAt={onLookAt}
       onLookAtShow={onLookAtShow}
       onBack={onBack}

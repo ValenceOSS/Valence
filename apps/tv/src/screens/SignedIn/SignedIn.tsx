@@ -379,18 +379,27 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
     [],
   );
 
-  const playNext = useCallback((media: MediaSummary, carriedOn: number, audioLanguage?: string) => {
-    setOpened((was) => [
-      ...was.slice(0, -1),
-      {
-        kind: 'play',
-        mediaId: media.id,
-        startSeconds: 0,
-        carriedOn,
-        ...(audioLanguage === undefined ? {} : { audioLanguage }),
-      },
-    ]);
-  }, []);
+  const playNext = useCallback(
+    (
+      media: MediaSummary,
+      carriedOn: number,
+      audioLanguage?: string,
+      shuffled?: readonly string[],
+    ) => {
+      setOpened((was) => [
+        ...was.slice(0, -1),
+        {
+          kind: 'play',
+          mediaId: media.id,
+          startSeconds: 0,
+          carriedOn,
+          ...(audioLanguage === undefined ? {} : { audioLanguage }),
+          ...(shuffled === undefined ? {} : { shuffled }),
+        },
+      ]);
+    },
+    [],
+  );
 
   const followTheParty = useCallback((mediaId: string) => {
     setOpened((was) => {
@@ -574,6 +583,13 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
   const play = useCallback(
     (media: MediaSummary, startSeconds: number) => {
       open({ kind: 'play', mediaId: media.id, startSeconds, carriedOn: 0 });
+    },
+    [open],
+  );
+
+  const shuffleFrom = useCallback(
+    (episode: MediaSummary) => {
+      open({ kind: 'play', mediaId: episode.id, startSeconds: 0, carriedOn: 0, shuffled: [] });
     },
     [open],
   );
@@ -958,6 +974,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
             showId={top.showId}
             viewerId={user.id}
             onPlay={play}
+            onShuffle={shuffleFrom}
             onOpenPerson={openPerson}
             onOpen={openTitle}
             onRequestMore={(tmdbId) => {
@@ -1069,6 +1086,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
               : { subtitleLanguage: top.subtitleLanguage })}
             {...(top.audioLanguage === undefined ? {} : { audioLanguage: top.audioLanguage })}
             {...(top.startedFrom === undefined ? {} : { startedFrom: top.startedFrom })}
+            {...(top.shuffled === undefined ? {} : { shuffled: top.shuffled })}
             onLeave={back}
             onNext={playNext}
             onPartyMovesTo={followTheParty}

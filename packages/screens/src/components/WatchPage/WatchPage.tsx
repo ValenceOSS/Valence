@@ -13,6 +13,7 @@ import { mayMoveTheParty } from '@ValenceClient/party/mayMoveTheParty';
 import { countCarriedOn } from '@ValenceClient/playback/countCarriedOn';
 import { decideWhatFollows } from '@ValenceClient/playback/decideWhatFollows';
 import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
+import { useShuffledNext } from '@ValenceClient/playback/useShuffledNext';
 import { useShowEpisodes } from '@ValenceScreens/library/useShowEpisodes';
 import { watchedFraction, hasWatchedToTheEnd } from '@ValenceContracts/schemas/WatchProgress';
 import { STILL_WATCHING_OFF } from '@ValenceContracts/schemas/StillWatching';
@@ -35,6 +36,10 @@ const PROGRESS_EVERY_SECONDS = 5;
  * Where the profile asks whether anybody is still watching after so many episodes have followed on
  * their own, the player's paused screen asks it over the last frame, in place of starting the
  * next, and waits for an answer.
+ *
+ * The player's shuffle button picks what follows at random from the episodes not yet played in this
+ * shuffle, once for each episode so the offer of it holds still; turning it on starts a new shuffle
+ * with the episode on now counted as played, and once every episode has had its turn nothing follows.
  */
 const WatchPage = () => {
   useQuietMusic();
@@ -51,7 +56,7 @@ const WatchPage = () => {
     watcher,
   } = useShell();
 
-  const { place, go } = usePlace();
+  const { place, go, replace } = usePlace();
   const filmParty = watchParty.party?.kind === 'watch' ? watchParty.party : null;
   const prefersReducedMotion = useReducedMotionConfig();
 
@@ -88,7 +93,18 @@ const WatchPage = () => {
     );
   }, [place.playing]);
 
-  const following = playing === null ? null : nextEpisode(showEpisodes, playing);
+  const shuffled = useShuffledNext({
+    isOn: place.isShuffling,
+    playingId: playing?.id ?? null,
+    episodes: showEpisodes,
+  });
+
+  const following =
+    playing === null
+      ? null
+      : place.isShuffling
+        ? shuffled.next
+        : nextEpisode(showEpisodes, playing);
   const decided = decideWhatFollows({
     following,
     carriedOn,
@@ -253,6 +269,16 @@ const WatchPage = () => {
           }
         }}
         willCarryOn={decided.kind === 'play' && mayChooseWhatPlays}
+        {...(mayChooseWhatPlays && showEpisodes.length > 1
+          ? {
+              shuffle: {
+                isOn: place.isShuffling,
+                onToggle: () => {
+                  replace({ isShuffling: !place.isShuffling });
+                },
+              },
+            }
+          : {})}
         {...(askingAbout === null
           ? {}
           : {

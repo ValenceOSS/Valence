@@ -59,6 +59,7 @@ type PlayerControlsProps = {
   playingId: string;
   onSelectEpisode?: (episode: MediaSummary) => void;
   watchedFractionFor?: (mediaId: string) => number | undefined;
+  shuffle?: { isOn: boolean; onToggle: () => void };
   onMenuOpenChange?: (isOpen: boolean) => void;
   isShowingRemaining: boolean;
   onToggleTimeDisplay: () => void;

@@ -7635,6 +7635,11 @@
     "context": "The label of a button, used in several places, among them the music head of the phone app and the music player of the phone app."
   },
   {
+    "handler": "common.shuffleEpisodes",
+    "text": "Shuffle episodes",
+    "context": "The label of a button on a programme's page that starts a random episode, and of a switch in the player's episode list that keeps picking the next episode at random rather than in order."
+  },
+  {
     "handler": "common.signedIn",
     "text": "Conectat",
     "context": "Shown, used in several places, among them the webhook in the schemas and the device list in the account area."

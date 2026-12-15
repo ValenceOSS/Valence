@@ -463,6 +463,10 @@ const ValenceShell = () => {
             setStartOverride({ mediaId: media.id, seconds: Math.floor(startSeconds) });
             go({ playing: media.id, show: null });
           }}
+          onShuffle={(episode) => {
+            setStartOverride({ mediaId: episode.id, seconds: 0 });
+            go({ playing: episode.id, show: null, isShuffling: true });
+          }}
           onInspect={(media) => {
             go({ inspecting: media.id });
           }}

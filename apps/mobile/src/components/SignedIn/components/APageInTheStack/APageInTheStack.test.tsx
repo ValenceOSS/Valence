@@ -49,6 +49,7 @@ const someWays = (): TheWaysOut => ({
   back: jest.fn(),
   watch: jest.fn(),
   watchFromWhereLeft: jest.fn(),
+  shuffle: jest.fn(),
   watchTogether: jest.fn(),
   watchHeld: jest.fn(),
   join: jest.fn(),

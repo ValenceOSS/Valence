@@ -15,6 +15,7 @@ type APlayButtonProps = {
   dropsAMenu?: boolean;
   watched?: number | null;
   onStartAgain?: () => void;
+  onShuffle?: () => void;
   aside?: AnAside;
   isOnArtwork?: boolean;
 };

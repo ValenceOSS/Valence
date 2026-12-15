@@ -345,6 +345,10 @@ const styles = StyleSheet.create({
  * @param seasons - The programme's seasons, where this is an episode of one, to offer the others.
  * @param onChooseEpisode - Told which other episode somebody picked, or the next one, taken from the
  *   offer of it as this one ends.
+ * @param following - The episode that plays after this one, where whoever opened it knows better than
+ *   the order of the seasons, as it does while shuffling.
+ * @param shuffle - Whether the episodes that follow are picked at random, and who to tell when
+ *   shuffle is pressed in the controls, where somebody may choose what plays.
  * @param willCarryOn - Whether the next episode starts on its own when this one ends, rather than
  *   asking first, so the offer of it counts down only when it will.
  * @param kept - A copy this phone keeps, played straight from the file with nothing asked of the
@@ -362,6 +366,8 @@ const Watching = ({
   onEnded,
   seasons = NO_SEASONS,
   onChooseEpisode,
+  following: givenFollowing,
+  shuffle,
   willCarryOn = false,
   kept,
   watchParty,
@@ -898,8 +904,10 @@ const Watching = ({
 
     return playing === undefined || onChooseEpisode === undefined
       ? null
-      : nextEpisode(all, playing);
-  }, [seasons, mediaId, onChooseEpisode]);
+      : givenFollowing === undefined
+        ? nextEpisode(all, playing)
+        : givenFollowing;
+  }, [seasons, mediaId, onChooseEpisode, givenFollowing]);
 
   const followsGapless =
     session?.playsEpisodesGapless === true &&
@@ -1670,6 +1678,7 @@ const Watching = ({
             onStats: () => {
               setPanel('stats');
             },
+            ...(shuffle === undefined || onChooseEpisode === undefined ? {} : { shuffle }),
             onEpisodes:
               onChooseEpisode === undefined || seasons.length === 0
                 ? undefined

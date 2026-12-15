@@ -18,6 +18,7 @@ import {
   Search as SearchIcon,
   Settings as SettingsIcon,
   SignalHigh as SignalHighIcon,
+  Shuffle as ShuffleIcon,
   SkipForward as SkipForwardIcon,
   Subtitles as SubtitlesIcon,
   Sun as SunIcon,
@@ -131,6 +132,8 @@ const rateLabel = (rate: number): string => `${rate.toString()}x`;
  *   given do; worked out from them where not given.
  * @param onSelectEpisode - Called with an episode they chose to play instead.
  * @param watchedFractionFor - How to ask how far through a given episode they are.
+ * @param shuffle - Whether the episodes that follow are picked at random, and who to tell when the
+ *   shuffle button is pressed, where the viewer may choose.
  * @param onMenuOpenChange - Called as a menu opens or closes, so the bar is not hidden beneath one.
  * @param isShowingRemaining - Whether the clock counts down to the end or up from the start.
  * @param onToggleTimeDisplay - Called to swap between those two.
@@ -204,6 +207,7 @@ const PlayerControls = ({
   following: givenFollowing,
   onSelectEpisode,
   watchedFractionFor,
+  shuffle,
   onMenuOpenChange,
   isShowingRemaining,
   onToggleTimeDisplay,
@@ -431,6 +435,21 @@ const PlayerControls = ({
 
         <span className="flex-1" />
 
+        {shuffle === undefined ? null : (
+          <Button
+            isIconOnly
+            isPill
+            variant="ghost"
+            label={shuffle.isOn ? say('common.stopShuffling') : say('common.shuffleEpisodes')}
+            isActive={shuffle.isOn}
+            onClick={shuffle.onToggle}
+            disabled={isDisabled}
+            size="lg"
+          >
+            <Icon of={ShuffleIcon} size={20} />
+          </Button>
+        )}
+
         {following === null || onSelectEpisode === undefined ? null : (
           <Button
             isIconOnly
@@ -481,6 +500,7 @@ const PlayerControls = ({
             isDisabled={isDisabled}
             isPlaying={isPlaying}
             {...(watchedFractionFor === undefined ? {} : { watchedFractionFor })}
+            {...(shuffle === undefined ? {} : { shuffle })}
           />
         )}
 

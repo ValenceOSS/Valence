@@ -121,6 +121,20 @@ describe('TheControls', () => {
     expect((await render(theControls())).queryByLabelText('Next Episode')).toBeNull();
   });
 
+  it('switches shuffling on and off, and says which', async () => {
+    const onToggle = jest.fn();
+    const off = await render(theControls({ shuffle: { isOn: false, onToggle } }));
+
+    await userEvent.press(off.getByLabelText('Shuffle episodes'));
+
+    expect(onToggle).toHaveBeenCalled();
+
+    const on = await render(theControls({ shuffle: { isOn: true, onToggle } }));
+
+    expect(on.getByRole('button', { name: 'Stop shuffling', selected: true })).toBeTruthy();
+    expect((await render(theControls())).queryByLabelText('Shuffle episodes')).toBeNull();
+  });
+
   it('says where in the film the line stands, for anybody who cannot see it', async () => {
     const drawn = await render(theControls());
 

@@ -356,6 +356,7 @@ type Setup = {
   watchParty?: WatchPartyState;
   features?: ServerFeature[] | 'unanswered';
   nextDetail?: typeof DETAIL;
+  shuffled?: readonly string[];
 };
 
 const draw = async (setup: Setup = {}) => {
@@ -412,6 +413,7 @@ const draw = async (setup: Setup = {}) => {
         {...(setup.audioLanguage === undefined ? {} : { audioLanguage: setup.audioLanguage })}
         {...(setup.startedFrom === undefined ? {} : { startedFrom: setup.startedFrom })}
         carriedOn={setup.carriedOn ?? 0}
+        {...(setup.shuffled === undefined ? {} : { shuffled: setup.shuffled })}
         onLeave={onLeave}
         onNext={onNext}
         {...(watchParty === undefined ? {} : { watchParty })}
@@ -580,14 +582,14 @@ describe('Player', () => {
 
       await userEvent.press(drawn.getByRole('button', { name: 'Next episode' }));
 
-      expect(onNext).toHaveBeenLastCalledWith(NEXT_EPISODE, 0, 'eng');
+      expect(onNext).toHaveBeenLastCalledWith(NEXT_EPISODE, 0, 'eng', undefined);
 
       await userEvent.press(drawn.getByRole('button', { name: 'Settings' }));
       await userEvent.press(drawn.getByRole('button', { name: 'Audio, English · 5.1 · EAC3' }));
       await userEvent.press(drawn.getByRole('button', { name: 'Français · Stereo · AAC' }));
       await userEvent.press(drawn.getByRole('button', { name: 'Next episode' }));
 
-      expect(onNext).toHaveBeenLastCalledWith(NEXT_EPISODE, 0, 'fra');
+      expect(onNext).toHaveBeenLastCalledWith(NEXT_EPISODE, 0, 'fra', undefined);
     });
 
     it('readies the next episode in the language it was sent, over the one it remembers', async () => {
@@ -829,7 +831,32 @@ describe('Player', () => {
 
       await userEvent.press(drawn.getByRole('button', { name: 'Next episode' }));
 
-      expect(onNext).toHaveBeenCalledWith(NEXT_EPISODE, 0, undefined);
+      expect(onNext).toHaveBeenCalledWith(NEXT_EPISODE, 0, undefined, undefined);
+    });
+
+    it('hands on the shuffle once it is turned on, this episode counted as played', async () => {
+      const { drawn, onNext } = await draw({ show: SHOW });
+
+      await userEvent.press(drawn.getByRole('button', { name: 'Shuffle episodes' }));
+      await userEvent.press(drawn.getByRole('button', { name: 'Next episode' }));
+
+      expect(onNext).toHaveBeenCalledWith(NEXT_EPISODE, 0, undefined, [THIS_EPISODE.id]);
+    });
+
+    it('offers nothing to follow once every episode has played in the shuffle', async () => {
+      const { drawn } = await draw({ show: SHOW, shuffled: [NEXT_EPISODE.id] });
+
+      expect(drawn.getByRole('button', { name: 'Stop shuffling' })).toBeTruthy();
+      expect(drawn.queryByRole('button', { name: 'Next episode' })).toBeNull();
+    });
+
+    it('returns to the order of the programme once shuffling stops', async () => {
+      const { drawn, onNext } = await draw({ show: SHOW, shuffled: [NEXT_EPISODE.id] });
+
+      await userEvent.press(drawn.getByRole('button', { name: 'Stop shuffling' }));
+      await userEvent.press(drawn.getByRole('button', { name: 'Next episode' }));
+
+      expect(onNext).toHaveBeenCalledWith(NEXT_EPISODE, 0, undefined, undefined);
     });
 
     it('offer no next episode for a film', async () => {
@@ -1168,7 +1195,7 @@ describe('Player', () => {
       await userEvent.press(drawn.getByRole('button', { name: 'Episodes, S1: E2' }));
       await userEvent.press(drawn.getByRole('button', { name: 'S1: E3, In Perpetuity' }));
 
-      expect(onNext).toHaveBeenCalledWith(NEXT_EPISODE, 0, undefined);
+      expect(onNext).toHaveBeenCalledWith(NEXT_EPISODE, 0, undefined, undefined);
     });
 
     it('closes the episodes without playing anything on choosing the one playing', async () => {
@@ -1740,7 +1767,7 @@ describe('Player', () => {
 
       await tell('playToEnd', {});
 
-      expect(onNext).toHaveBeenCalledWith(NEXT_EPISODE, 2, undefined);
+      expect(onNext).toHaveBeenCalledWith(NEXT_EPISODE, 2, undefined, undefined);
     });
 
     it('starts the count of episodes followed on untouched again when Play Next is pressed', async () => {
@@ -1750,7 +1777,7 @@ describe('Player', () => {
       await tell('timeUpdate', { currentTime: 2990 });
       await userEvent.press(drawn.getByRole('button', { name: 'Play Next' }));
 
-      expect(onNext).toHaveBeenCalledWith(NEXT_EPISODE, 0, undefined);
+      expect(onNext).toHaveBeenCalledWith(NEXT_EPISODE, 0, undefined, undefined);
     });
 
     it('counts this episode finished when the next is started during its credits', async () => {
@@ -1853,7 +1880,7 @@ describe('Player', () => {
 
       await userEvent.press(drawn.getByRole('button', { name: 'Keep watching' }));
 
-      expect(onNext).toHaveBeenCalledWith(NEXT_EPISODE, 0, undefined);
+      expect(onNext).toHaveBeenCalledWith(NEXT_EPISODE, 0, undefined, undefined);
     });
 
     it('leaves once the credits have ended and somebody chose to stay', async () => {

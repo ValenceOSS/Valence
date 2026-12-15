@@ -340,6 +340,8 @@ const EMPTY_HEALTH: PlaybackHealth = {
  *   asks whether anybody is still watching in place of playing it. Its own shortcuts are off while
  *   it asks, so a key can only answer the question.
  * @param watchedFractionFor - How to ask how far through a given episode the viewer already is.
+ * @param shuffle - Whether the episodes that follow are picked at random, and who to tell when the
+ *   shuffle button is pressed, where the viewer may choose.
  * @param party - The watch party this viewing is part of, where it is part of one.
  * @param partyNotice - Something the party has to say, which may outlive the party itself.
  * @param renderPartyMenu - How to draw the watch party control in the bar, told when the bar has gone
@@ -360,6 +362,7 @@ const VideoPlayer = ({
   willCarryOn = false,
   stillWatching,
   watchedFractionFor,
+  shuffle,
   party,
   partyNotice = null,
   renderPartyMenu,
@@ -3673,6 +3676,7 @@ const VideoPlayer = ({
             following={following}
             {...(onSelectEpisode === undefined ? {} : { onSelectEpisode })}
             {...(watchedFractionFor === undefined ? {} : { watchedFractionFor })}
+            {...(shuffle === undefined ? {} : { shuffle })}
             isPlaying={isPlaying}
             position={position}
             duration={duration}

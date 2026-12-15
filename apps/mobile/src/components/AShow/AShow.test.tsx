@@ -299,6 +299,97 @@ describe('AShow', () => {
     expect(onWatch).toHaveBeenCalledWith(PILOT, 0);
   });
 
+  it('starts an episode picked at random from the shuffle joined to the play button', async () => {
+    jest.mocked(fetchShow).mockResolvedValue(TWO_SEASONS);
+
+    const onShuffle = jest.fn();
+    const drawn = await render(
+      around(
+        <AShow
+          libraryId="l"
+          showId="s"
+          onWatch={jest.fn()}
+          onShuffle={onShuffle}
+          onLookAt={jest.fn()}
+          onLookAtShow={jest.fn()}
+          onBack={jest.fn()}
+        />,
+      ),
+    );
+
+    await waitFor(() => {
+      expect(drawn.getByLabelText('Shuffle episodes')).toBeTruthy();
+    });
+
+    await userEvent.press(drawn.getByLabelText('Shuffle episodes'));
+
+    expect(onShuffle).toHaveBeenCalledWith(
+      expect.stringMatching(new RegExp(`^(${PILOT}|${LATER})$`)),
+    );
+  });
+
+  it('offers no shuffle for a programme of one episode', async () => {
+    jest
+      .mocked(fetchShow)
+      .mockResolvedValue(
+        aShow([{ seasonNumber: 1, episodes: [anEpisode(PILOT, 'Good News About Hell', 1, 1)] }]),
+      );
+
+    const drawn = await render(
+      around(
+        <AShow
+          libraryId="l"
+          showId="s"
+          onWatch={jest.fn()}
+          onShuffle={jest.fn()}
+          onLookAt={jest.fn()}
+          onLookAtShow={jest.fn()}
+          onBack={jest.fn()}
+        />,
+      ),
+    );
+
+    await waitFor(() => {
+      expect(drawn.getByLabelText('Play S1 E1')).toBeTruthy();
+    });
+
+    expect(drawn.queryByLabelText('Shuffle episodes')).toBeNull();
+  });
+
+  it('offers no shuffle for a programme of specials alone, since a shuffle skips them', async () => {
+    jest.mocked(fetchShow).mockResolvedValue(
+      aShow([
+        {
+          seasonNumber: 0,
+          episodes: [
+            anEpisode(PILOT, 'Behind the Scenes', 0, 1),
+            anEpisode(LATER, 'Bloopers', 0, 2),
+          ],
+        },
+      ]),
+    );
+
+    const drawn = await render(
+      around(
+        <AShow
+          libraryId="l"
+          showId="s"
+          onWatch={jest.fn()}
+          onShuffle={jest.fn()}
+          onLookAt={jest.fn()}
+          onLookAtShow={jest.fn()}
+          onBack={jest.fn()}
+        />,
+      ),
+    );
+
+    await waitFor(() => {
+      expect(drawn.getAllByLabelText(/^Play/).length).toBeGreaterThan(0);
+    });
+
+    expect(drawn.queryByLabelText('Shuffle episodes')).toBeNull();
+  });
+
   it('says so where the programme could not be read', async () => {
     jest.mocked(fetchShow).mockResolvedValue(null);
 

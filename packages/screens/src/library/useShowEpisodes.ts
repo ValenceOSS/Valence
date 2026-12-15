@@ -10,6 +10,8 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
  *
  * An episode read on its own can arrive without the id of the programme it belongs to, only its
  * name, so the programme is then found in the library's list by that name rather than guessed at.
+ * Until it arrives, only episodes of that name in the same library, and of the same programme where
+ * they say which, are counted, so a programme of the same name elsewhere never joins in.
  *
  * @param media - The episode being looked at, or null where nothing is.
  * @param known - Everything already loaded.
@@ -30,7 +32,12 @@ const useShowEpisodes = (media: MediaSummary | null, known: MediaSummary[]): Med
   }
 
   return asked.data === undefined || asked.data === null
-    ? known.filter((item) => item.seriesTitle === series)
+    ? known.filter(
+        (item) =>
+          item.seriesTitle === series &&
+          item.libraryId === media.libraryId &&
+          (showId === null || item.seriesId === null || item.seriesId === showId),
+      )
     : asked.data.seasons.flatMap((season) => season.episodes);
 };
 

@@ -33,6 +33,7 @@ type Place = {
   shareToken: string | null;
   playing: string | null;
   party: string | null;
+  isShuffling: boolean;
   genre: string | null;
   filters: string | null;
   library: string | null;
@@ -56,6 +57,7 @@ const HOME: Place = {
   shareToken: null,
   playing: null,
   party: null,
+  isShuffling: false,
   genre: null,
   filters: null,
   library: null,
@@ -107,6 +109,7 @@ const placeIn = (pathname: string, query: Record<string, string>): Place => {
     shareToken: first === 'share' && second !== '' ? decodeURIComponent(second) : null,
     playing: first === 'watch' && second !== '' ? second : null,
     party: said.party ?? null,
+    isShuffling: first === 'watch' && second !== '' && said.shuffle === 'on',
     genre: said.genre ?? null,
     filters: said.filters ?? null,
     library: said.library ?? null,
@@ -147,7 +150,8 @@ const readLocation = (url: string): Place => {
  * Writes where the application is back as an address. Watching owns the path, since it is the thing
  * worth sending somebody — and a watch party rides beside it, because the party is the thing worth
  * sending when there is one; everything else is a query, since it sits over whatever section it was
- * opened from and should return there when it closes. No second is written beside what is playing —
+ * opened from and should return there when it closes. Shuffling rides beside it too, so a reload
+ * keeps picking episodes at random. No second is written beside what is playing —
  * where something resumes from is a fact the server holds, and a copy in the address would be free
  * to disagree with it.
  *
@@ -160,9 +164,14 @@ const writeLocation = (place: Place): string => {
   }
 
   if (place.playing !== null) {
-    return place.party === null
+    const watching = [
+      ...(place.party === null ? [] : [`party=${encodeURIComponent(place.party)}`]),
+      ...(place.isShuffling ? ['shuffle=on'] : []),
+    ];
+
+    return watching.length === 0
       ? `/watch/${place.playing}`
-      : `/watch/${place.playing}?party=${encodeURIComponent(place.party)}`;
+      : `/watch/${place.playing}?${watching.join('&')}`;
   }
 
   const query = new URLSearchParams();

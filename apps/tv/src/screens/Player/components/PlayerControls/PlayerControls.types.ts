@@ -21,6 +21,7 @@ type PlayerControlsProps = {
   onScrubPress: () => void;
   onSettings: () => void;
   onNext: (() => void) | null;
+  shuffle?: { isOn: boolean; onToggle: () => void } | null;
   onTouched: () => void;
 };
 
