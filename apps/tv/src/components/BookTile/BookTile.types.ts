@@ -6,6 +6,9 @@ type BookTileProps = {
   onFocus?: (book: Book) => void;
   fraction?: number;
   detail?: string;
+  name?: string;
+  count?: number;
+  countLabel?: string;
   width?: number;
   hasPreferredFocus?: boolean;
   isUrgent?: boolean;

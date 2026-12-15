@@ -8,6 +8,7 @@ type AMusicTileProps = {
   isRound?: boolean;
   side?: number;
   standIn?: AGlyph;
+  corner?: { word: string; label: string } | null;
   onPress: () => void;
   onLongPress?: () => void;
 };

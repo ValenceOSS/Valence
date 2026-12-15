@@ -5,6 +5,7 @@ import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
 import { useQuery } from '@tanstack/react-query';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { stillListening } from '@ValenceClient/books/stillListening';
+import { seriesIn } from '@ValenceClient/books/seriesIn';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { BookShelf } from '@ValenceTv/components/BookShelf/BookShelf';
 import { BookTile } from '@ValenceTv/components/BookTile/BookTile';
@@ -33,6 +34,8 @@ const DRAWS_WITHIN_SCREENS = 1.5;
 
 const HEARS_SCROLL_EVERY_MS = 250;
 
+const IN_ORDER = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+
 /**
  * The picture a book lights the page with, where it has one.
  *
@@ -45,8 +48,9 @@ const moodOf = (book: Book | null): string | null =>
 /**
  * The books part, for listening: the name of whatever book the remote is on, large, over its
  * cover, then the books somebody is partway through, each saying how far and the chapter they are
- * on, and beneath them every audiobook there is, by title. A book with nothing to hear is left out,
- * a television being for listening to a book rather than reading one.
+ * on, then every series the audiobooks are in, by name, each opening onto its books in order, and
+ * beneath them every audiobook there is, by title. A book with nothing to hear is left out, a
+ * television being for listening to a book rather than reading one.
  *
  * The page is lit by the cover of whatever the remote rests on, once it has rested there a moment
  * rather than at every step. Every audiobook is drawn a few rows at a time, more as the page nears
@@ -54,10 +58,11 @@ const moodOf = (book: Book | null): string | null =>
  *
  * @param libraryIds - The books libraries.
  * @param onOpen - Told which book was chosen.
+ * @param onOpenSeries - Told which series was chosen.
  * @param onFeature - Told which picture lights the page.
  * @param upTo - The tab this page belongs under, which pressing up from the top row goes to.
  */
-const BooksPage = ({ libraryIds, onOpen, onFeature, upTo }: BooksProps) => {
+const BooksPage = ({ libraryIds, onOpen, onOpenSeries, onFeature, upTo }: BooksProps) => {
   const { books, isPending } = useAudiobooks(libraryIds);
   const listening = useQuery(bookQueries.listening());
   const screen = useTheScreen();
@@ -68,6 +73,13 @@ const BooksPage = ({ libraryIds, onOpen, onFeature, upTo }: BooksProps) => {
   const resting = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const partway = useMemo(() => stillListening(listening.data ?? []), [listening.data]);
+  const series = useMemo(
+    () =>
+      seriesIn(books)
+        .sort((one, other) => IN_ORDER.compare(one.name, other.name))
+        .map((one) => ({ series: one })),
+    [books],
+  );
   const shown = featured ?? partway[0]?.book ?? books[0] ?? null;
 
   useEffect(
@@ -99,6 +111,19 @@ const BooksPage = ({ libraryIds, onOpen, onFeature, upTo }: BooksProps) => {
       restOn(book);
     },
     [restOn, upToBar],
+  );
+
+  const restOnSeries = useCallback(
+    (book: Book) => {
+      if (partway.length === 0) {
+        upToBar.arrive();
+      } else {
+        upToBar.leave();
+      }
+
+      restOn(book);
+    },
+    [partway.length, restOn, upToBar],
   );
 
   const drawNearTheEnd = useCallback(
@@ -172,6 +197,16 @@ const BooksPage = ({ libraryIds, onOpen, onFeature, upTo }: BooksProps) => {
             />
           )}
 
+          {series.length === 0 ? null : (
+            <BookShelf
+              title={say('common.series')}
+              books={series}
+              onOpen={onOpen}
+              onOpenSeries={onOpenSeries}
+              onFocus={restOnSeries}
+            />
+          )}
+
           <View style={styles.every}>
             <Text style={styles.title}>{say('tv.books.everyAudiobook')}</Text>
 
@@ -186,7 +221,7 @@ const BooksPage = ({ libraryIds, onOpen, onFeature, upTo }: BooksProps) => {
                   onFocus={(on) => {
                     restOn(on);
 
-                    if (partway.length === 0 && at < ACROSS) {
+                    if (partway.length === 0 && series.length === 0 && at < ACROSS) {
                       upToBar.arrive();
                     } else {
                       upToBar.leave();

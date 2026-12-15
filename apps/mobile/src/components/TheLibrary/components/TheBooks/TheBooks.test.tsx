@@ -64,6 +64,52 @@ describe('TheBooks', () => {
     expect(onBook).toHaveBeenCalledWith('00000000-0000-4000-8000-0000000000b9');
   });
 
+  it('wears a book’s place in its series on its cover', async () => {
+    jest
+      .mocked(fetchBooks)
+      .mockResolvedValue([aBook({ series: { name: 'Dune Chronicles', position: 1 } })]);
+    jest.mocked(fetchReading).mockResolvedValue([]);
+    const drawn = await render(
+      <TheBooks
+        header={null}
+        libraryIds={['books']}
+        onBook={jest.fn()}
+        onRead={jest.fn()}
+        onListen={jest.fn()}
+      />,
+      { wrapper: CacheScope },
+    );
+
+    expect(await drawn.findByLabelText('Dune Chronicles, book 1')).toBeTruthy();
+    expect(drawn.getByText('#1')).toBeTruthy();
+  });
+
+  it('counts a series’ books on its cover, and names who wrote it', async () => {
+    jest.mocked(fetchBooks).mockResolvedValue([
+      aBook({ series: { name: 'Dune Chronicles', position: 1 } }),
+      aBook({
+        id: '00000000-0000-4000-8000-0000000000b9',
+        title: 'Dune Messiah',
+        series: { name: 'Dune Chronicles', position: 2 },
+      }),
+    ]);
+    jest.mocked(fetchReading).mockResolvedValue([]);
+    const drawn = await render(
+      <TheBooks
+        header={null}
+        libraryIds={['books']}
+        onBook={jest.fn()}
+        onRead={jest.fn()}
+        onListen={jest.fn()}
+      />,
+      { wrapper: CacheScope },
+    );
+
+    expect(await drawn.findByLabelText('2 books')).toBeTruthy();
+    expect(drawn.queryByText('2 books')).toBeNull();
+    expect(drawn.getByText('Frank Herbert')).toBeTruthy();
+  });
+
   it('says there are no books yet in an empty library', async () => {
     jest.mocked(fetchBooks).mockResolvedValue([]);
     jest.mocked(fetchReading).mockResolvedValue([]);

@@ -46,7 +46,8 @@ const MOST_MARKS = 3;
  * @param eyebrow - A line above the title, such as which episode this is.
  * @param subtitle - A line beneath it, such as the year or the length.
  * @param badges - Short facts to show over the artwork, such as the format, each plain or, where it
- *   is a status, in the tone the status is drawn in everywhere else.
+ *   is a status, in the tone the status is drawn in everywhere else. A plain one can carry what it
+ *   means in full, shown on hover and read out in its place, such as the series a "#2" is of.
  * @param overlay - Something of the caller's own laid over the top left of the artwork, which lifts
  *   with the card, such as who asked for it.
  * @param corner - A mark in the top right corner of the artwork, for one fact that is better shown as an
@@ -195,6 +196,12 @@ const MediaCard = ({
                     <Badge key={badge} tone="solid">
                       {badge}
                     </Badge>
+                  ) : 'hint' in badge ? (
+                    <Tooltip key={badge.label} label={badge.hint}>
+                      <span role="img" aria-label={badge.hint} className="inline-flex">
+                        <Badge tone="solid">{badge.label}</Badge>
+                      </span>
+                    </Tooltip>
                   ) : (
                     <CardStatus key={badge.label} status={badge} />
                   ),

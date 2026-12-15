@@ -221,6 +221,29 @@ describe('MediaCard', () => {
     expect(screen.queryByRole('img', { name: 'In the library' })).not.toBeInTheDocument();
   });
 
+  it('shows a badge short and says what it means in full, on hover and out loud', async () => {
+    render(
+      <MediaCard
+        title="Golden Son"
+        subtitle=""
+        badges={[{ label: '#2', hint: 'Red Rising, book 2' }]}
+        onSelect={() => {}}
+      />,
+    );
+
+    const badge = screen.getByRole('img', { name: 'Red Rising, book 2' });
+
+    expect(badge).toHaveTextContent('#2');
+
+    await userEvent.hover(badge);
+
+    const said = (await screen.findAllByText('Red Rising, book 2')).find(
+      (found) => found.closest('[data-slot="tooltip-content"]') !== null,
+    );
+
+    expect(said).toBeDefined();
+  });
+
   it('shows a count in the corner, says what it means, and draws nothing for none', () => {
     const { rerender } = render(
       <MediaCard

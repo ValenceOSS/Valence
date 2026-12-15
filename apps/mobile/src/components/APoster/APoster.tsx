@@ -3,6 +3,7 @@ import { inkFor } from '@ValenceClient/library/inkFor';
 import { LETTER_INKS } from '@ValenceNative/library/LETTER_INKS';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { ACornerWord } from '@ValenceMobile/components/ACornerWord/ACornerWord';
 import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
 import { POSTER_WIDTH } from '@ValenceMobile/components/APoster/POSTER_WIDTH';
 import { STILL_WIDTH } from '@ValenceMobile/components/APoster/STILL_WIDTH';
@@ -80,8 +81,11 @@ const styles = StyleSheet.create({
  * @param artwork - Where its picture is, or nothing where it has none.
  * @param watched - How much of it has been seen, as a fraction — a line while part way, a tick once
  *   through — where any of it has.
- * @param count - How many episodes are left to watch, shown in the corner on a white pill with
- *   black figures; nothing for none.
+ * @param count - How many episodes are left to watch, or of anything else it holds, shown in the
+ *   corner on a white pill with black figures; nothing for none.
+ * @param countLabel - What the count means, said out loud, where it is not episodes left to watch.
+ * @param corner - A short word over the top left corner, with what it means in full to be said out
+ *   loud, such as a book's place in its series.
  * @param note - A word about where it stands, such as whether it is already here.
  * @param wide - How wide to draw it, where it fills a cell rather than sitting on a shelf.
  * @param isStill - Whether it lies flat on a still from it rather than standing on its poster.
@@ -96,6 +100,8 @@ const APoster = ({
   watched = 0,
   note = null,
   count = 0,
+  countLabel,
+  corner = null,
   isStill = false,
   wide = isStill ? STILL_WIDTH : POSTER_WIDTH,
   detail = null,
@@ -125,12 +131,14 @@ const APoster = ({
           />
         )}
 
+        {corner === null ? null : <ACornerWord word={corner.word} label={corner.label} />}
+
         {hasCount ? (
           <View
             style={[styles.count, { backgroundColor: PILL, borderColor: PILL }]}
             accessible
             accessibilityRole="image"
-            accessibilityLabel={sayCount('common.countEpisodesLeft', count)}
+            accessibilityLabel={countLabel ?? sayCount('common.countEpisodesLeft', count)}
           >
             <Text style={[styles.countWords, { color: PILL_INK }]}>
               {count > 99 ? '99+' : count.toString()}

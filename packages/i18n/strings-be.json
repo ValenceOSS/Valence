@@ -615,6 +615,11 @@
     "context": "Shown in the books (from `listenLabel`)."
   },
   {
+    "handler": "client.books.placeInSeries.position",
+    "text": "#{position}",
+    "context": "A book's place in its series, as a small badge on the corner of its cover. {position} is the number, such as 2 or 1.5. Keep it as short as it can be."
+  },
+  {
     "handler": "client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber",
     "text": "S{seasonNumber} E{episodeNumber}",
     "context": "Which episode something is, by season and number alone, on the release calendar, where the catalogue has no real title for it yet. {seasonNumber} and {episodeNumber} are numbers."
@@ -22376,7 +22381,7 @@
   {
     "handler": "screens.adminArea.fileStreams.seriesAndPosition",
     "text": "{series}, book {position}",
-    "context": "Which series a book belongs to and where it falls in it, in the details of a file in the admin area’s file manager. {series} is the series’ name; {position} is a number such as 3 or 2.5."
+    "context": "Which series a book belongs to and where it falls in it, in the details of a file in the admin area’s file manager, and on hovering over the place a book wears on its cover. {series} is the series’ name; {position} is a number such as 3 or 2.5."
   },
   {
     "handler": "screens.adminArea.fileStreams.widthByHeight",
@@ -33654,6 +33659,11 @@
     "context": "The choice in the genre menu that shows books of every genre. On the Books page (from `BookLibrary`)."
   },
   {
+    "handler": "screens.bookLibrary.everySeries",
+    "text": "Every series",
+    "context": "The grid of every series in a library of books or audiobooks, read out to anybody who cannot see it. On the Books page (from `BookLibrary`)."
+  },
+  {
     "handler": "screens.bookLibrary.everyStatus",
     "text": "Any status",
     "context": "In a book or audiobook library: the status filter's choice that shows every book, and its label when chosen."
@@ -33669,6 +33679,11 @@
     "context": "The choice in the series filter for books that are part of a series. On the Books page (from `BookLibrary`)."
   },
   {
+    "handler": "screens.bookLibrary.noSeriesInThatGenre",
+    "text": "No series in that genre yet.",
+    "context": "Shown in place of the grid of series when none has a book that passes the filters chosen. On the Books page (from `BookLibrary`)."
+  },
+  {
     "handler": "screens.bookLibrary.nothingInThatGenre",
     "text": "Кніг у гэтым жанры пакуль няма.",
     "context": "Shown in place of the grid when the genre chosen has no books. On the Books page (from `BookLibrary`)."
@@ -33677,6 +33692,11 @@
     "handler": "screens.bookLibrary.showBooksBy",
     "text": "Show books by status",
     "context": "In a book or audiobook library: the label of the menu filtering the books by where this profile stands with them."
+  },
+  {
+    "handler": "screens.bookLibrary.showBooksOrSeries",
+    "text": "Show books or series",
+    "context": "The switch over a library of books or audiobooks between a card for each book and a card for each series, read out to anybody who cannot see it. On the Books page (from `BookLibrary`)."
   },
   {
     "handler": "screens.bookLibrary.sortBooks",

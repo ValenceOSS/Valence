@@ -5,6 +5,8 @@ type APosterProps = {
   watched?: number;
   note?: string | null;
   count?: number;
+  countLabel?: string;
+  corner?: { word: string; label: string } | null;
   wide?: number;
   isStill?: boolean;
   detail?: string | null;

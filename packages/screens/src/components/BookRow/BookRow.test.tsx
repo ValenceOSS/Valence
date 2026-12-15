@@ -72,18 +72,18 @@ describe('BookRow', () => {
     expect(onOpenSeries).toHaveBeenCalledWith(expect.objectContaining({ name: 'Emma and More' }));
   });
 
-  it('puts a book’s place in its series above it, on a row of one series', () => {
+  it('puts a book’s place in its series on its cover, naming the series in full', () => {
     renderInAnAddress(
       <BookRow
         title="In order"
         books={[{ ...A_BOOK, series: { name: 'Emma and More', position: 3 } }]}
-        isNumbered
         onOpen={vi.fn()}
       />,
     );
 
-    expect(screen.getByText('Book 3')).toBeInTheDocument();
-    expect(screen.queryByText('1815')).not.toBeInTheDocument();
+    expect(screen.getByText('#3')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Emma and More, book 3' })).toBeInTheDocument();
+    expect(screen.getByText('1815')).toBeInTheDocument();
   });
 
   it('says how far through a book somebody is, in place of who wrote it', () => {

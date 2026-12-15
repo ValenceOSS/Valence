@@ -158,6 +158,7 @@ const ENGLISH = {
   'client.books.listeningChoices.minutesMinutes': '{minutes} minutes',
   'client.books.listenLabel.listen': 'Listen',
   'client.books.listenLabel.listenAgain': 'Listen again',
+  'client.books.placeInSeries.position': '#{position}',
   'client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber':
     'S{seasonNumber} E{episodeNumber}',
   'client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumberTitle':
@@ -8087,11 +8088,14 @@ const ENGLISH = {
   'screens.bookLibrary.byNewest': 'Newest',
   'screens.bookLibrary.comic': 'Comic',
   'screens.bookLibrary.everyGenre': 'Every genre',
+  'screens.bookLibrary.everySeries': 'Every series',
   'screens.bookLibrary.everyStatus': 'Any status',
   'screens.bookLibrary.filterTheBooksInName': 'Filter the books in {name}',
   'screens.bookLibrary.inASeries': 'In a series',
+  'screens.bookLibrary.noSeriesInThatGenre': 'No series in that genre yet.',
   'screens.bookLibrary.nothingInThatGenre': 'No books in that genre yet.',
   'screens.bookLibrary.showBooksBy': 'Show books by status',
+  'screens.bookLibrary.showBooksOrSeries': 'Show books or series',
   'screens.bookLibrary.sortBooks': 'Sort the books',
   'screens.bookLibrary.standalone': 'Standalone',
   'screens.bookRail.thatShelfCouldNotBeRead': 'Couldn’t load that shelf.',

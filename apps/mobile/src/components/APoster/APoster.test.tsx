@@ -57,6 +57,22 @@ describe('APoster', () => {
     expect(none.queryByLabelText(/left/)).toBeNull();
   });
 
+  it('says what its count means, where it is not episodes left', async () => {
+    const drawn = await render(<APoster {...asDrawn(aTitle())} count={3} countLabel="3 books" />);
+
+    expect(drawn.getByLabelText('3 books')).toBeTruthy();
+    expect(drawn.queryByLabelText(/left/)).toBeNull();
+  });
+
+  it('wears a short word over its corner, said in full out loud', async () => {
+    const drawn = await render(
+      <APoster {...asDrawn(aTitle())} corner={{ word: '#2', label: 'Arrival Saga, book 2' }} />,
+    );
+
+    expect(drawn.getByText('#2')).toBeTruthy();
+    expect(drawn.getByLabelText('Arrival Saga, book 2')).toBeTruthy();
+  });
+
   it('ticks what has been watched through', async () => {
     const drawn = await render(<APoster {...asDrawn(aTitle())} watched={1} />);
 

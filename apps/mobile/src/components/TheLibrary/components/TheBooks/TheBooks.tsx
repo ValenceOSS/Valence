@@ -1,4 +1,5 @@
 import { BookOpen } from '@keyline-icons/react-native';
+import { seriesAuthors } from '@ValenceClient/books/seriesAuthors';
 import { useState } from 'react';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { StyleSheet, View } from 'react-native';
@@ -8,6 +9,7 @@ import { readingFractionOf } from '@ValenceClient/books/readingFractionOf';
 import { stillListening } from '@ValenceClient/books/stillListening';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { gatherSeries } from '@ValenceClient/books/gatherSeries';
+import { placeInSeries } from '@ValenceClient/books/placeInSeries';
 import { sayCount } from '@ValenceI18n/sayCount';
 import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
 import { APoster } from '@ValenceMobile/components/APoster/APoster';
@@ -99,6 +101,7 @@ const TheBooks = ({
                     <APoster
                       title={one.book.title}
                       artwork={coverOf(one.book)}
+                      corner={placeInSeries(one.book)}
                       watched={readingFractionOf(one)}
                       note={describeReadingPlace(one)}
                     />
@@ -123,6 +126,7 @@ const TheBooks = ({
                     <APoster
                       title={one.book.title}
                       artwork={coverOf(one.book)}
+                      corner={placeInSeries(one.book)}
                       watched={one.fraction}
                       note={one.detail}
                     />
@@ -161,6 +165,7 @@ const TheBooks = ({
                 title={one.book.title}
                 year={one.book.year}
                 artwork={coverOf(one.book)}
+                corner={placeInSeries(one.book)}
                 note={one.book.authors?.[0] ?? null}
                 wide={width}
               />
@@ -176,7 +181,9 @@ const TheBooks = ({
               <APoster
                 title={one.series.name}
                 artwork={one.series.books[0] === undefined ? null : coverOf(one.series.books[0])}
-                note={sayCount('common.count.books', one.series.books.length)}
+                count={one.series.books.length}
+                countLabel={sayCount('common.count.books', one.series.books.length)}
+                note={seriesAuthors(one.series)[0] ?? null}
                 wide={width}
               />
             </Button>
