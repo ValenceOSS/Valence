@@ -117,7 +117,7 @@ const PRELUDE = `
     }
     return JSON.stringify(result === undefined ? null : result);
   };
-  Object.defineProperty(globalThis, '__valenceInvoke', { value: invoke, writable: false, configurable: false, enumerable: false });
+  return invoke;
 })();
 `;
 
@@ -286,6 +286,14 @@ const runPluginSandbox = async (channel: SandboxChannel): Promise<void> => {
       text.dispose();
     }
 
+    let invokeHandle: QuickJSHandle | null = null;
+
+    const giveUp = (problem: SandboxWords): void => {
+      invokeHandle?.dispose();
+      vm.dispose();
+      channel.send({ type: 'loadFailed', problem });
+    };
+
     for (const [source, filename] of [
       [SANDBOX_HELPERS, 'valence-helpers.js'],
       [PRELUDE, 'valence-prelude.js'],
@@ -297,13 +305,17 @@ const runPluginSandbox = async (channel: SandboxChannel): Promise<void> => {
         const problem = sayWhatWasThrown(vm, evaluated.error);
 
         evaluated.error.dispose();
-        vm.dispose();
-        channel.send({ type: 'loadFailed', problem });
+        giveUp(problem);
 
         return;
       }
 
-      evaluated.value.dispose();
+      if (source === PRELUDE) {
+        invokeHandle = evaluated.value;
+      } else {
+        evaluated.value.dispose();
+      }
+
       runJobs(vm);
     }
 
@@ -312,14 +324,13 @@ const runPluginSandbox = async (channel: SandboxChannel): Promise<void> => {
 
     definition.dispose();
 
-    if (!isDefined) {
-      vm.dispose();
-      channel.send({ type: 'loadFailed', problem: { kind: 'neverDefined' } });
+    if (invokeHandle === null || !isDefined) {
+      giveUp({ kind: 'neverDefined' });
 
       return;
     }
 
-    loaded = { vm, invoke: vm.getProp(vm.global, '__valenceInvoke') };
+    loaded = { vm, invoke: invokeHandle };
     channel.send({ type: 'loaded' });
   };
 

@@ -6,6 +6,8 @@ order: 4
 
 Your plugin's code runs in a sandbox with nothing in it but plain JavaScript. Everything it needs from Valence comes through the `valence` object in each handler's context. Every method is a request to the server, checked against the plugin's granted [permissions](/plugins/permissions) before it runs. A method the plugin has no permission for fails with an error saying which permission is missing.
 
+Each `valence` object belongs to the call it was handed to, and acts for whoever that call is for. Use it inside that handler and nowhere else: never keep it in a variable outside the handler to use later. Your plugin answers several people at once, so a `valence` kept from one call can end up acting for the wrong person in another. Once its call has finished, every method on it that acts for a person is refused.
+
 The types are `ValenceHost` in `@ValenceSDK/host/ValenceHost` and `PluginDefinition` in `@ValenceSDK/host/PluginDefinition`.
 
 ## definePlugin
