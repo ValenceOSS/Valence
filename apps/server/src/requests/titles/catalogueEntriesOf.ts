@@ -7,6 +7,7 @@ import type {
 } from '@ValenceContracts/schemas/AdminCatalogue';
 import type { MediaRequest, MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
 import type { HeldTitle } from '@ValenceServer/requests/titles/HeldTitle';
+import { audibleBookIdOf } from '@ValenceContracts/functions/audibleBookIdOf';
 
 const TAB_OF: Readonly<Record<MediaRequestKind, CatalogueTab>> = {
   film: 'films',
@@ -164,6 +165,9 @@ const catalogueEntriesOf = (
           : (request.musicBrainzId ??
             request.tmdbId?.toString() ??
             request.openLibraryId?.toString() ??
+            (request.asin === undefined || request.asin === null
+              ? null
+              : audibleBookIdOf(request.asin)) ??
             request.seriesAsin ??
             null)),
       title: request?.title ?? title?.title ?? '',

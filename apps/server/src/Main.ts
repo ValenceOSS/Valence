@@ -745,6 +745,9 @@ import { isASocketFromHere } from '@ValenceServer/realtime/isASocketFromHere';
 import { isStillSignedIn } from '@ValenceServer/auth/isStillSignedIn';
 import { createBetterAuthApiKeyService } from '@ValenceServer/auth/createBetterAuthApiKeyService';
 import { valenceUserAgent } from '@ValenceCore/network/valenceUserAgent';
+import { requestCatalogueOfAudiobook } from '@ValenceServer/requests/audible/requestCatalogueOfAudiobook';
+import type { AudiobookFound } from '@ValenceServer/books/matching/AudiobookFound';
+
 const READS_THE_REQUESTS_CONSOLE_EVERY_MS = 10_000;
 
 const MEASURES_THIS_PROCESS_EVERY_MS = 5_000;
@@ -3951,6 +3954,7 @@ const jobs = createJobQueue({
               describeMusicForRequest,
               describeSongForRequest: (asked) => describeSongForRequest(musicWebIdle, asked),
               describeBookForRequest: describeBook,
+              describeAudiobookForRequest: describeAudiobook,
               describeBookSeriesForRequest: describeBookSeries,
             },
             { ...request, asAnime: into?.kind === 'anime' },
@@ -5357,6 +5361,35 @@ const seriesDescribed = createAnswerKeeper<RequestCatalogue | null>(SERIES_KEPT_
 const describeBookSeries = (seriesAsin: string): Promise<RequestCatalogue | null> =>
   seriesDescribed.keep(seriesAsin, () => describeBookSeriesForRequest(musicWeb, seriesAsin));
 
+const audiobooksRead = createAnswerKeeper<AudiobookFound | null>(SERIES_KEPT_FOR_MS, {
+  holds: 500,
+});
+
+/**
+ * One recording Audible sells, from this server's store, by its Audible id, kept a day.
+ *
+ * @param asin - Its Audible id.
+ * @returns The recording, or null where Audible does not know it.
+ */
+const readAudiobook = (asin: string): Promise<AudiobookFound | null> =>
+  audiobooksRead.keep(asin, async () => {
+    const [found] = await readAudibleMatches(musicWeb, await audibleMarket(), { asin });
+
+    return found ?? null;
+  });
+
+/**
+ * What Audible says of a book asked for by its Audible id, for a request.
+ *
+ * @param asin - Its Audible id.
+ * @returns What a request keeps of it, or null where Audible does not know it.
+ */
+const describeAudiobook = async (asin: string): Promise<RequestCatalogue | null> => {
+  const found = await readAudiobook(asin);
+
+  return found === null ? null : requestCatalogueOfAudiobook(found);
+};
+
 const studioed = createAnswerKeeper<CatalogueStudio[]>(CHARTS_LIVE_FOR_MS);
 
 const ALBUM_PAGES_SHOWN = 1;
@@ -5644,6 +5677,14 @@ const discovery: Discovery = {
   describeMusic: (musicBrainzId, kind) => keptRead(readsNow.description(musicBrainzId, kind)),
   bookShelves: () => shelved.keep('books', () => readOpenLibraryShelves(musicWeb)),
   searchBooks: async (query) => mangaTitles.retitled(await searchOpenLibrary(askedWeb, query)),
+  searchAudiobooks: async (query) => {
+    const market = await audibleMarket();
+
+    return (await readAudibleMatches(askedWeb, market, { keywords: query })).filter(
+      (found) => found.language === null || found.language.toLowerCase() === market.language,
+    );
+  },
+  describeAudiobook: readAudiobook,
   aboutBook: (title, author) =>
     booksAbout.keep(`${author ?? ''}\n${title}`, () =>
       readOpenLibraryAbout(askedWeb, title, author),
@@ -7941,6 +7982,7 @@ const app = createApp({
       return keeper.keep(key, read);
     }),
   describeBookForRequest: describeBook,
+  describeAudiobookForRequest: describeAudiobook,
   describeBookSeriesForRequest: describeBookSeries,
   searchMusicCatalogue: (query, kind) => searchMusicCatalogue(musicWebNow, query, kind),
   missingAlbums: createMissingAlbumMatcher({

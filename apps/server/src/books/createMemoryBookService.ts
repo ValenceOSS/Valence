@@ -14,6 +14,7 @@ import type {
 } from '@ValenceContracts/schemas/Book';
 import type { BookService } from './createDatabaseBookService';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { booksAnsweringSearch } from '@ValenceServer/books/booksAnsweringSearch';
 
 type MemoryBooks = {
   books: Book[];
@@ -57,21 +58,33 @@ const createMemoryBookService = (given: MemoryBooks): BookService => {
     renameChapter: () => Promise.resolve(),
 
     find: (viewer, { libraryId, ids, search, limit }) => {
-      const wanted = search?.trim().toLowerCase() ?? '';
-
-      return Promise.resolve(
-        given.books
-          .filter(
-            (book) =>
-              (libraryId === undefined || book.libraryId === libraryId) &&
-              (ids === undefined || ids.includes(book.id)) &&
-              (wanted === '' ||
-                book.title.toLowerCase().includes(wanted) ||
-                (book.authors ?? []).some((name) => name.toLowerCase().includes(wanted))) &&
-              !(given.refuses?.(viewer, book) ?? false),
-          )
-          .slice(0, limit),
+      const wanted = search?.trim() ?? '';
+      const inScope = given.books.filter(
+        (book) =>
+          (libraryId === undefined || book.libraryId === libraryId) &&
+          (ids === undefined || ids.includes(book.id)) &&
+          !(given.refuses?.(viewer, book) ?? false),
       );
+
+      if (wanted === '') {
+        return Promise.resolve(inScope.slice(0, limit));
+      }
+
+      const answering = booksAnsweringSearch(
+        inScope.map((book) => ({
+          id: book.id,
+          title: book.title,
+          subtitle: book.subtitle ?? null,
+          seriesName: book.series?.name ?? null,
+          authors: book.authors ?? null,
+          narrators: book.narrators ?? null,
+          overview: book.overview ?? null,
+        })),
+        wanted,
+        limit ?? inScope.length,
+      );
+
+      return Promise.resolve(answering.flatMap((id) => inScope.filter((book) => book.id === id)));
     },
 
     canReach: (viewer, bookId, chapterId) => {

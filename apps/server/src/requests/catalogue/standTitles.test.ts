@@ -183,6 +183,28 @@ describe('standTitles', () => {
     ]);
   });
 
+  it('knows an audiobook listed from Audible by its Audible id when asked for', async () => {
+    const stood = await standTitles(
+      [
+        aTitle('book', 'asin:B08G9PRS1K', 'Project Hail Mary'),
+        aTitle('book', 'asin:B00B5HZGUG', 'The Martian'),
+      ],
+      aLookup(),
+      [
+        aRequest({
+          kind: 'book',
+          tmdbId: null,
+          openLibraryId: null,
+          asin: 'B08G9PRS1K',
+          title: 'Project Hail Mary',
+          state: 'wanted',
+        }),
+      ],
+    );
+
+    expect(stood.map((title) => title.standing.status)).toEqual(['requested', 'askable']);
+  });
+
   it('does not take a film for a book that shares its number', async () => {
     const [stood] = await standTitles([aTitle('book', '438631', 'Dune')], aLookup(), [
       aRequest({}),
