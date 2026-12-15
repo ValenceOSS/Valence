@@ -254,6 +254,15 @@ jobs:
           ref: ${{ inputs.tag || github.ref_name }}
           persist-credentials: false
 
+      - name: Use Xcode 26.6 on a Mac of our own
+        if: runner.environment == 'self-hosted'
+        run: |
+          if [ ! -d /Applications/Xcode_26.6.app ]; then
+            echo "::error::$RUNNER_NAME is missing Xcode 26.6 at /Applications/Xcode_26.6.app"
+            exit 1
+          fi
+          echo "DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer" >> "$GITHUB_ENV"
+
       - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
         with:
           toolchain: stable

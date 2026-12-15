@@ -211,6 +211,19 @@ jobs:
           ref: ${{ inputs.ref || inputs.tag }}
           persist-credentials: false
 
+      # The builder draws the app's icon with Xcode's actool, which must be Xcode 26 or newer. A Mac
+      # of our own may have another Xcode chosen for the whole machine, so this job picks 26.6 for
+      # itself, as the TestFlight workflows do, and says so if it is missing.
+      - name: Use Xcode 26.6 on a Mac of our own
+        if: matrix.name == 'macOS' && runner.environment == 'self-hosted'
+        shell: bash
+        run: |
+          if [ ! -d /Applications/Xcode_26.6.app ]; then
+            echo "::error::$RUNNER_NAME is missing Xcode 26.6 at /Applications/Xcode_26.6.app"
+            exit 1
+          fi
+          echo "DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer" >> "$GITHUB_ENV"
+
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
 
       # A Mac of our own keeps pnpm's store between jobs by itself, and sending it to GitHub's cache
