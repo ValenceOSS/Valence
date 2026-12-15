@@ -51,7 +51,10 @@ const FROZEN: AKeeping = { activity: 0, isFrozen: true };
 
 const EVERY_WAY_UP = ['portrait', 'landscape-left', 'landscape-right'] as const;
 
-const styles = StyleSheet.create({ whole: { ...StyleSheet.absoluteFill } });
+const styles = StyleSheet.create({
+  whole: { ...StyleSheet.absoluteFill },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: '#000000' },
+});
 
 /**
  * Taps the phone lightly, as a page dragged far enough goes.
@@ -818,7 +821,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
 
   return (
     <GestureDetector gesture={swipeBack}>
-      <View style={styles.whole} collapsable={false}>
+      <View style={styles.backdrop} collapsable={false}>
         <GestureDetector gesture={dragDown}>
           <View style={styles.whole} collapsable={false}>
             <ScreenContainer style={styles.whole}>{layersOf(beneathTheSheet)}</ScreenContainer>
