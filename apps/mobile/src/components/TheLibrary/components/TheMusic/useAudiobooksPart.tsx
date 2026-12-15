@@ -2,6 +2,7 @@ import { BookOpen } from '@keyline-icons/react-native';
 import { useQuery } from '@tanstack/react-query';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { isToHear } from '@ValenceClient/books/isToHear';
+import { placeInSeries } from '@ValenceClient/books/placeInSeries';
 import { stillListening } from '@ValenceClient/books/stillListening';
 import { useEveryBook } from '@ValenceClient/books/useEveryBook';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
@@ -75,6 +76,7 @@ const useAudiobooksPart = (
       detail={detail}
       artwork={book.hasCover ? onThisServer(bookCoverUrl(book.id)) : null}
       standIn={BookOpen}
+      corner={placeInSeries(book)}
       onPress={() => {
         onBook(book.id);
       }}

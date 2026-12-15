@@ -1,4 +1,5 @@
 import { X as XIcon } from '@keyline-icons/react';
+import { seriesAuthors } from '@ValenceClient/books/seriesAuthors';
 import { Button } from '@ValenceUI/Button';
 import { Dialog } from '@ValenceUI/Dialog';
 import { DialogContent } from '@ValenceUI/DialogContent';
@@ -11,21 +12,26 @@ import { sayCount } from '@ValenceI18n/sayCount';
 
 /**
  * A series of books opened from its card on the shelf: every book in it, in the order they are
- * read, each saying its place, and each opening as any book does.
+ * read, each wearing its place on its cover, and each opening as any book does.
  *
  * @param series - The series, or nothing while none is open.
+ * @param isOpen - Whether it is open, where it is kept while it stands aside, such as while one of
+ *   its books is open; open whenever there is a series, otherwise.
+ * @param isHeard - Whether these are audiobooks, drawn in the shape their library chooses.
  * @param onClose - Told to close it.
  * @param onOpen - Told which book was chosen.
  */
-const SeriesDialog = ({ series, onClose, onOpen }: SeriesDialogProps) => {
-  const authors = [...new Set((series?.books ?? []).flatMap((book) => book.authors ?? []))];
+const SeriesDialog = ({
+  series,
+  isOpen = series !== null,
+  isHeard = false,
+  onClose,
+  onOpen,
+}: SeriesDialogProps) => {
+  const authors = series === null ? [] : seriesAuthors(series);
 
   return (
-    <Dialog
-      label={series?.name ?? say('common.aSeries2')}
-      isOpen={series !== null}
-      onClose={onClose}
-    >
+    <Dialog label={series?.name ?? say('common.aSeries2')} isOpen={isOpen} onClose={onClose}>
       <DialogTitle
         size="compact"
         title={series?.name ?? ''}
@@ -41,7 +47,7 @@ const SeriesDialog = ({ series, onClose, onOpen }: SeriesDialogProps) => {
           <BookRow
             title={say('screens.seriesDialog.inOrder')}
             books={series.books}
-            isNumbered
+            isHeard={isHeard}
             onOpen={onOpen}
           />
         )}

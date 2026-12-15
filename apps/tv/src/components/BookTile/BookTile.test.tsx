@@ -4,6 +4,8 @@ import { BookTile } from '@ValenceTv/components/BookTile/BookTile';
 
 const { book } = anAudiobook();
 
+const IN_A_SERIES = { name: 'Red Rising Saga', position: 2 };
+
 describe('BookTile', () => {
   it('shows the title and who wrote it', async () => {
     const drawn = await render(<BookTile book={book} onPress={jest.fn()} />);
@@ -40,5 +42,40 @@ describe('BookTile', () => {
 
     expect(onFocus).toHaveBeenCalledWith(book);
     expect(onPress).toHaveBeenCalledWith(book);
+  });
+
+  it('wears its place in its series in the corner, naming the series out loud', async () => {
+    const drawn = await render(
+      <BookTile book={{ ...book, series: IN_A_SERIES }} onPress={jest.fn()} />,
+    );
+
+    expect(drawn.getByText('#2')).toBeOnTheScreen();
+    expect(drawn.getByLabelText('Red Rising Saga, book 2')).toBeOnTheScreen();
+    expect(
+      drawn.getByRole('button', { name: 'Red Rising, Red Rising Saga, book 2' }),
+    ).toBeOnTheScreen();
+  });
+
+  it('shows a name in place of its title, with how many it holds, and no place', async () => {
+    const onPress = jest.fn();
+    const drawn = await render(
+      <BookTile
+        book={{ ...book, series: IN_A_SERIES }}
+        onPress={onPress}
+        name="Red Rising Saga"
+        count={3}
+        countLabel="3 books"
+      />,
+    );
+
+    expect(drawn.getByText('Red Rising Saga')).toBeOnTheScreen();
+    expect(drawn.queryByText('Red Rising')).toBeNull();
+    expect(drawn.getByText('3')).toBeOnTheScreen();
+    expect(drawn.getByLabelText('3 books')).toBeOnTheScreen();
+    expect(drawn.queryByText('#2')).toBeNull();
+
+    await userEvent.press(drawn.getByRole('button', { name: 'Red Rising Saga, 3 books' }));
+
+    expect(onPress).toHaveBeenCalledWith({ ...book, series: IN_A_SERIES });
   });
 });

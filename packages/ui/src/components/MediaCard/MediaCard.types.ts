@@ -25,11 +25,16 @@ type MediaCardBadge = {
   tone: BadgeTone;
 };
 
+type MediaCardNote = {
+  label: string;
+  hint: string;
+};
+
 type MediaCardProps = {
   title: string;
   eyebrow?: ReactNode;
   subtitle: ReactNode;
-  badges?: readonly (string | MediaCardBadge)[];
+  badges?: readonly (string | MediaCardBadge | MediaCardNote)[];
   overlay?: ReactNode;
   corner?: MediaCardCorner;
   origin?: MediaCardOrigin;
@@ -54,6 +59,7 @@ export type {
   MediaCardBadge,
   MediaCardCorner,
   MediaCardMeter,
+  MediaCardNote,
   MediaCardOrigin,
   MediaCardProps,
   MediaCardShape,

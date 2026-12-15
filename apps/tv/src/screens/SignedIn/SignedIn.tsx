@@ -53,6 +53,7 @@ import { useArrivals } from '@ValenceTv/notifications/useArrivals';
 import { Account } from '@ValenceTv/screens/Account/Account';
 import { WatchHistory } from '@ValenceTv/screens/WatchHistory/WatchHistory';
 import { BookPage } from '@ValenceTv/screens/BookPage/BookPage';
+import { BookSeriesPage } from '@ValenceTv/screens/BookSeriesPage/BookSeriesPage';
 import { Books } from '@ValenceTv/screens/Books/Books';
 import { Catalogue } from '@ValenceTv/screens/Catalogue/Catalogue';
 import { AskPage } from '@ValenceTv/screens/AskPage/AskPage';
@@ -72,6 +73,7 @@ import { ShowPage } from '@ValenceTv/screens/ShowPage/ShowPage';
 import { PersonPage } from '@ValenceTv/screens/PersonPage/PersonPage';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { Book } from '@ValenceContracts/schemas/Book';
+import type { BookSeries } from '@ValenceClient/books/gatherSeries';
 import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
@@ -684,6 +686,19 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
     [open],
   );
 
+  const openBookSeries = useCallback(
+    (series: BookSeries) => {
+      const [first] = series.books;
+
+      open({
+        kind: 'bookSeries',
+        name: series.name,
+        mood: first === undefined ? null : bookMoodOf(first),
+      });
+    },
+    [open],
+  );
+
   const openListening = useCallback(() => {
     setOpened((was) =>
       was.at(-1)?.kind === 'listening' ? was : [...was, { kind: 'listening', mood: null }],
@@ -841,6 +856,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
                       <Books
                         libraryIds={bookLibraries}
                         onOpen={openBook}
+                        onOpenSeries={openBookSeries}
                         onFeature={featureBooks}
                         upTo={items.get('books') ?? null}
                       />
@@ -996,6 +1012,17 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
       {top?.kind === 'book' ? (
         <View style={styles.over}>
           <BookPage key={top.bookId} bookId={top.bookId} onListen={openListening} />
+        </View>
+      ) : null}
+
+      {top?.kind === 'bookSeries' ? (
+        <View style={styles.over}>
+          <BookSeriesPage
+            key={top.name}
+            libraryIds={bookLibraries}
+            name={top.name}
+            onOpen={openBook}
+          />
         </View>
       ) : null}
 

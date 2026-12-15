@@ -585,6 +585,11 @@
     "context": "Shown in the books (from `listenLabel`)."
   },
   {
+    "handler": "client.books.placeInSeries.position",
+    "text": "#{position}",
+    "context": "A book's place in its series, as a small badge on the corner of its cover. {position} is the number, such as 2 or 1.5. Keep it as short as it can be."
+  },
+  {
     "handler": "client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber",
     "text": "S{seasonNumber} E{episodeNumber}",
     "context": "Which episode something is, by season and number alone, on the release calendar, where the catalogue has no real title for it yet. {seasonNumber} and {episodeNumber} are numbers."
@@ -2943,7 +2948,7 @@
   {
     "handler": "common.bookSeries",
     "text": "Bộ sách",
-    "context": "A kind of thing that can be requested: every book of a series, followed as new ones are published."
+    "context": "A series of books, as against a television series: a kind of thing that can be requested, every book of a series followed as new ones are published; the choice that shows a library of books series by series; and the shelf of series on the television's books page."
   },
   {
     "handler": "common.bornBornOn",
@@ -21162,7 +21167,7 @@
   {
     "handler": "screens.adminArea.fileStreams.seriesAndPosition",
     "text": "{series}, book {position}",
-    "context": "Which series a book belongs to and where it falls in it, in the details of a file in the admin area’s file manager. {series} is the series’ name; {position} is a number such as 3 or 2.5."
+    "context": "Which series a book belongs to and where it falls in it, in the details of a file in the admin area’s file manager, and on hovering over the place a book wears on its cover. {series} is the series’ name; {position} is a number such as 3 or 2.5."
   },
   {
     "handler": "screens.adminArea.fileStreams.widthByHeight",
@@ -31930,6 +31935,11 @@
     "context": "The choice in the genre menu that shows books of every genre. On the Books page (from `BookLibrary`)."
   },
   {
+    "handler": "screens.bookLibrary.everySeries",
+    "text": "Every series",
+    "context": "The grid of every series in a library of books or audiobooks, read out to anybody who cannot see it. On the Books page (from `BookLibrary`)."
+  },
+  {
     "handler": "screens.bookLibrary.everyStatus",
     "text": "Any status",
     "context": "In a book or audiobook library: the status filter's choice that shows every book, and its label when chosen."
@@ -31945,6 +31955,11 @@
     "context": "The choice in the series filter for books that are part of a series. On the Books page (from `BookLibrary`)."
   },
   {
+    "handler": "screens.bookLibrary.noSeriesMatchThoseFilters",
+    "text": "No series match those filters.",
+    "context": "Shown in place of the grid of series when none has a book that passes the filters and status chosen. On the Books page (from `BookLibrary`)."
+  },
+  {
     "handler": "screens.bookLibrary.nothingInThatGenre",
     "text": "Chưa có sách nào thuộc thể loại đó.",
     "context": "Shown in place of the grid when the genre chosen has no books. On the Books page (from `BookLibrary`)."
@@ -31953,6 +31968,11 @@
     "handler": "screens.bookLibrary.showBooksBy",
     "text": "Show books by status",
     "context": "In a book or audiobook library: the label of the menu filtering the books by where this profile stands with them."
+  },
+  {
+    "handler": "screens.bookLibrary.showBooksOrSeries",
+    "text": "Show books or series",
+    "context": "The switch over a library of books or audiobooks between a card for each book and a card for each series, read out to anybody who cannot see it. On the Books page (from `BookLibrary`)."
   },
   {
     "handler": "screens.bookLibrary.sortBooks",
@@ -45578,6 +45598,11 @@
     "handler": "tv.books.thereAreNoAudiobooksHereYet",
     "text": "Chưa có sách nói nào.",
     "context": "Text shown in the books of the television app."
+  },
+  {
+    "handler": "tv.bookSeriesPage.thisSeriesCouldNotBeFound",
+    "text": "Couldn’t find this series.",
+    "context": "Shown on the television's page for a series of books, in place of its books, where the series is no longer in any books library, such as when its library was removed while the page was open."
   },
   {
     "handler": "tv.chooseServer.chooseTheServerThisAndroidTV",

@@ -2,6 +2,7 @@ import { MusicNote } from '@keyline-icons/react-native';
 import { StyleSheet, View } from 'react-native';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { AMusicArt } from '@ValenceMobile/components/AMusicArt/AMusicArt';
+import { ACornerWord } from '@ValenceMobile/components/ACornerWord/ACornerWord';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AMusicTileProps } from './AMusicTile.types';
@@ -28,6 +29,8 @@ const styles = StyleSheet.create({
  * @param isRound - Whether the cover is round, as an artist's is.
  * @param side - How wide it is, for a grid that fills its columns rather than a shelf.
  * @param standIn - What is drawn where there is no cover, where a note would not say what it is.
+ * @param corner - A short word over the top left corner of a square cover, with what it means in
+ *   full to be said out loud, such as a book's place in its series.
  * @param onPress - Told somebody wants to open it.
  * @param onLongPress - Told somebody held it down, for what else can be done with it.
  */
@@ -39,6 +42,7 @@ const AMusicTile = ({
   isRound = false,
   side = SIDE,
   standIn = MusicNote,
+  corner = null,
   onPress,
   onLongPress,
 }: AMusicTileProps) => {
@@ -47,7 +51,7 @@ const AMusicTile = ({
   return (
     <Button
       tone="bare"
-      label={title}
+      label={corner === null || isRound ? title : [title, corner.label].join(', ')}
       onPress={onPress}
       {...(onLongPress === undefined ? {} : { onLongPress })}
     >
@@ -69,6 +73,10 @@ const AMusicTile = ({
             standIn={standIn}
             iconSize={40}
           />
+
+          {corner === null || isRound ? null : (
+            <ACornerWord word={corner.word} label={corner.label} />
+          )}
         </View>
 
         <View style={styles.said}>
