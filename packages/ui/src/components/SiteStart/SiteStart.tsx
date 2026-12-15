@@ -46,7 +46,7 @@ const SiteStart = ({ here, InSiteLink }: SiteStartProps) => (
             className={cn(buttonStyles({ variant: 'confirm', size: 'lg' }), ACTION)}
           >
             <DownloadGlyph />
-            {say('ui.siteStart.download')}
+            {say('common.download')}
           </NavLink>
           <NavLink
             target={{ site: 'docs', path: '/' }}
@@ -55,7 +55,7 @@ const SiteStart = ({ here, InSiteLink }: SiteStartProps) => (
             className={cn(buttonStyles({ variant: 'secondary', size: 'lg' }), ACTION)}
           >
             <DocsGlyph />
-            {say('ui.siteStart.docs')}
+            {say('ui.siteFooter.docs')}
           </NavLink>
         </div>
       </div>

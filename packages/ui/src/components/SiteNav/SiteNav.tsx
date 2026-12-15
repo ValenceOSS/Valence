@@ -362,7 +362,7 @@ const SiteNav = ({
                     'ms-1.5 hidden no-underline sm:inline-flex',
                   )}
                 >
-                  {say('ui.siteNav.getStarted')}
+                  {say('ui.siteFooter.getStarted')}
                 </NavLink>
                 <Button
                   variant="ghost"

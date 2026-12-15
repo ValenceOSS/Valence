@@ -11768,7 +11768,6 @@ const ENGLISH = {
   'ui.siteNav.downloadDetail': 'The desktop app, the server and the phone apps.',
   'ui.siteNav.features': 'Features',
   'ui.siteNav.featuresDetail': 'Everything Valence does, and what is on from the start.',
-  'ui.siteNav.getStarted': 'Get started',
   'ui.siteNav.gitHubDetail': 'Read the source, open an issue, or follow development.',
   'ui.siteNav.mobileNavigation': 'Mobile navigation',
   'ui.siteNav.navigation': 'Navigation',
@@ -11792,8 +11791,6 @@ const ENGLISH = {
   'ui.siteNav.valenceUiDetail':
     'The component system the web and desktop apps and this site draw from.',
   'ui.siteNav.whatValenceDoes': 'What Valence does',
-  'ui.siteStart.docs': 'Docs',
-  'ui.siteStart.download': 'Download',
   'ui.siteStart.freeToRunYourself':
     'Valence is free and open source. Run it on your own server in a few minutes.',
   'ui.siteStart.readyToGetStarted': 'Ready to get started?',

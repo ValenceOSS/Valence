@@ -46558,11 +46558,6 @@
     "context": "In the bar across the top of Valence's websites (from `SiteNav`): the line under \"Features\"."
   },
   {
-    "handler": "ui.siteNav.getStarted",
-    "text": "Get started",
-    "context": "A button at the end of the website's top bar, leading to the documentation's first steps for setting Valence up."
-  },
-  {
     "handler": "ui.siteNav.gitHubDetail",
     "text": "Read the source, open an issue, or follow development.",
     "context": "In the bar across the top of Valence's websites (from `SiteNav`): the line under \"GitHub\"."
@@ -46651,16 +46646,6 @@
     "handler": "ui.siteNav.whatValenceDoes",
     "text": "What Valence does",
     "context": "In the bar across the top of Valence's websites (from `SiteNav`): the small heading over the Product section."
-  },
-  {
-    "handler": "ui.siteStart.docs",
-    "text": "Docs",
-    "context": "The button in the closing call above the website footer that opens the documentation."
-  },
-  {
-    "handler": "ui.siteStart.download",
-    "text": "Download",
-    "context": "The button in the closing call above the website footer that leads to the downloads page."
   },
   {
     "handler": "ui.siteStart.freeToRunYourself",
