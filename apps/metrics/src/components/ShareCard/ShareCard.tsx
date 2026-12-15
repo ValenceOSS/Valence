@@ -7,18 +7,28 @@ import type { ShareCardProps } from './ShareCard.types';
 
 /**
  * One question about the servers that report, such as which database they run on, on a plain
- * rounded surface with no frame. Where each server gives one answer, the largest share leads in
- * large type over a single bar split into every answer's share and a legend beneath; where a
- * server can give several, each answer has its own thin bar with its share beside it.
+ * rounded surface with no frame: the largest share leads in large type over a single bar split
+ * between the answers and a legend beneath. Where a server can give several answers the shares add
+ * up to more than the whole, so the bar splits them in proportion while the legend keeps each one's
+ * own share.
  *
  * @param title - The question.
  * @param rows - The answers, in the order to list them.
- * @param isExclusive - Whether each server gives one answer, so the shares make up the whole.
  * @param note - A line beneath the list, such as why the shares add up to more than the whole.
+ * @param emptyMessage - What it says where there is nothing to show.
  */
-const ShareCard = ({ title, rows, isExclusive = true, note }: ShareCardProps) => {
+const ShareCard = ({
+  title,
+  rows,
+  note,
+  emptyMessage = 'Not enough servers to show yet.',
+}: ShareCardProps) => {
   const titleId = useId();
   const top = rows[0];
+  const whole = Math.max(
+    1,
+    rows.reduce((sum, row) => sum + row.share, 0),
+  );
 
   return (
     <section
@@ -30,8 +40,8 @@ const ShareCard = ({ title, rows, isExclusive = true, note }: ShareCardProps) =>
       </h3>
 
       {top === undefined ? (
-        <p className="text-sm text-text-muted">Not enough servers to show yet.</p>
-      ) : isExclusive ? (
+        <p className="text-sm text-text-muted">{emptyMessage}</p>
+      ) : (
         <>
           <p className="flex items-baseline gap-2">
             <span className="text-3xl font-semibold tabular-nums tracking-[-0.03em] text-text">
@@ -45,7 +55,7 @@ const ShareCard = ({ title, rows, isExclusive = true, note }: ShareCardProps) =>
               <span
                 key={row.id}
                 className={`h-full min-w-0.5 ${shadeAt(at)}`}
-                style={{ width: `${(row.share * 100).toString()}%` }}
+                style={{ width: `${((row.share / whole) * 100).toString()}%` }}
               />
             ))}
           </div>
@@ -60,26 +70,6 @@ const ShareCard = ({ title, rows, isExclusive = true, note }: ShareCardProps) =>
             ))}
           </ul>
         </>
-      ) : (
-        <ul aria-label={title} className="flex flex-col gap-3">
-          {rows.map((row) => (
-            <li key={row.id} className="flex flex-col gap-1.5 text-sm">
-              <span className="flex items-baseline gap-3">
-                <span className="min-w-0 flex-1 truncate text-text">{row.label}</span>
-                <span className="tabular-nums text-text-muted">{formatShare(row.share)}</span>
-              </span>
-              <span
-                aria-hidden
-                className="h-1 overflow-hidden rounded-full bg-[color-mix(in_oklab,var(--color-text)_8%,transparent)]"
-              >
-                <span
-                  className="block h-full rounded-full bg-accent"
-                  style={{ width: `${(Math.min(1, row.share) * 100).toString()}%` }}
-                />
-              </span>
-            </li>
-          ))}
-        </ul>
       )}
 
       {note === undefined ? null : <p className="mt-auto text-xs text-text-muted">{note}</p>}

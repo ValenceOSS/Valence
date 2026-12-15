@@ -18,11 +18,27 @@ describe('ShareCard', () => {
     expect(screen.getByText('25.0%')).toBeInTheDocument();
   });
 
-  it('gives each answer its own bar where a server can give several', () => {
-    render(<ShareCard title="Apps" rows={ROWS} isExclusive={false} />);
+  it('splits the bar in proportion where the shares add up to more than the whole', () => {
+    const { container } = render(
+      <ShareCard
+        title="Apps"
+        rows={[
+          { id: 'phone', label: 'A phone', installs: 45, share: 0.75 },
+          { id: 'tv', label: 'A television', installs: 45, share: 0.75 },
+        ]}
+      />,
+    );
 
-    expect(screen.getAllByRole('listitem')).toHaveLength(2);
-    expect(screen.getAllByText('75.0%')).toHaveLength(1);
+    const slices = container.querySelectorAll<HTMLElement>('[aria-hidden] > span');
+
+    expect([...slices].map((slice) => slice.style.width)).toEqual(['50%', '50%']);
+    expect(screen.getAllByText('75.0%')).toHaveLength(3);
+  });
+
+  it('says what it is given to say where there is nothing to show', () => {
+    render(<ShareCard title="Releases" rows={[]} emptyMessage="GitHub could not be asked." />);
+
+    expect(screen.getByText('GitHub could not be asked.')).toBeInTheDocument();
   });
 
   it('says so where there is nothing to show', () => {

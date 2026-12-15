@@ -1,7 +1,6 @@
 'use client';
 
 import { ChartBar as ChartBarIcon } from '@keyline-icons/react';
-import { BarList } from '@ValenceUI/BarList';
 import { Link } from '@ValenceUI/Link';
 import { NothingHere } from '@ValenceUI/NothingHere';
 import { TrendChart } from '@ValenceUI/TrendChart';
@@ -11,6 +10,7 @@ import { MetricsSection } from '@ValenceMetrics/components/MetricsSection/Metric
 import { ShareCard } from '@ValenceMetrics/components/ShareCard/ShareCard';
 import { TELEMETRY_DOCS_URL } from '@ValenceMetrics/constants/TELEMETRY_DOCS_URL';
 import { formatCount } from '@ValenceMetrics/format/formatCount';
+import { releaseShares } from '@ValenceMetrics/downloads/releaseShares';
 import { formatDay } from '@ValenceMetrics/format/formatDay';
 import type { StatsDashboardProps } from './StatsDashboard.types';
 
@@ -35,6 +35,7 @@ const SURFACE_TITLE = 'text-[0.9375rem] font-semibold tracking-[-0.01em] text-te
  */
 const StatsDashboard = ({ stats, downloads }: StatsDashboardProps) => {
   const latest = downloads.releases[0];
+  const releasesShares = releaseShares(downloads.releases.slice(0, RECENT_RELEASES));
   const busiest = Math.max(1, ...stats.trend.map(({ installs }) => installs));
 
   return (
@@ -114,26 +115,12 @@ const StatsDashboard = ({ stats, downloads }: StatsDashboardProps) => {
               />
             </section>
 
-            <section aria-label="Downloads by release" className={SURFACE}>
-              <h3 className={SURFACE_TITLE}>Downloads by release</h3>
-              <div className="-mx-2">
-                <BarList
-                  items={downloads.releases
-                    .slice(0, RECENT_RELEASES)
-                    .map(({ tag, downloads: count }) => ({
-                      id: tag,
-                      label: tag,
-                      value: count,
-                    }))}
-                  label="Downloads by release"
-                  heading="Release"
-                  valueHeading="Downloads"
-                  emptyMessage="GitHub could not be asked just now."
-                  figureOf={({ value }) => formatCount(value)}
-                  fill="solid"
-                />
-              </div>
-            </section>
+            <ShareCard
+              title="Downloads by release"
+              rows={releasesShares}
+              note={`Each release's share of the downloads of the last ${RECENT_RELEASES.toString()}.`}
+              emptyMessage="GitHub could not be asked just now."
+            />
           </div>
         </div>
       </MetricsSection>
@@ -151,7 +138,6 @@ const StatsDashboard = ({ stats, downloads }: StatsDashboardProps) => {
               <ShareCard title="How it is installed" rows={stats.installMethods} />
               <ShareCard title="Database" rows={stats.databases} />
               <ShareCard
-                isExclusive={false}
                 title="Apps people watch on"
                 rows={stats.clients}
                 note="Servers that saw each kind of app in the last 30 days. Most see more than one."
@@ -170,20 +156,9 @@ const StatsDashboard = ({ stats, downloads }: StatsDashboardProps) => {
               <ShareCard title="Processor maker" rows={stats.cpuVendors} />
               <ShareCard title="Processor cores" rows={stats.cores} />
               <ShareCard title="Memory" rows={stats.memory} />
+              <ShareCard title="Graphics maker" rows={stats.gpuVendors} note={MORE_THAN_ONE} />
+              <ShareCard title="Graphics cards" rows={stats.gpuModels} note={MORE_THAN_ONE} />
               <ShareCard
-                isExclusive={false}
-                title="Graphics maker"
-                rows={stats.gpuVendors}
-                note={MORE_THAN_ONE}
-              />
-              <ShareCard
-                isExclusive={false}
-                title="Graphics cards"
-                rows={stats.gpuModels}
-                note={MORE_THAN_ONE}
-              />
-              <ShareCard
-                isExclusive={false}
                 title="Hardware video acceleration"
                 rows={stats.accels}
                 note={MORE_THAN_ONE}

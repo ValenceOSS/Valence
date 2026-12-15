@@ -11,6 +11,8 @@ import { FileCheck as FileCheckIcon } from '@keyline-icons/react/fill';
 import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
+import { Tooltip } from '@ValenceUI/Tooltip';
+import { TooltipScope } from '@ValenceUI/TooltipScope';
 import { BrandGlyph } from '@ValenceUI/BrandGlyph';
 import { cn } from '@ValenceUI/cn';
 import { latestRelease } from '@ValenceLanding/content/downloads/latestRelease';
@@ -42,7 +44,12 @@ const MARKS = {
     tone: 'text-text-muted',
     ours: 'text-accent/70',
   },
-  n: { icon: XIcon, said: 'No', tone: 'text-text-muted/75', ours: 'text-text-muted/75' },
+  n: {
+    icon: XIcon,
+    said: 'Not implemented',
+    tone: 'text-text-muted/75',
+    ours: 'text-text-muted/75',
+  },
   u: {
     icon: CircleQuestionIcon,
     said: 'Not documented',
@@ -55,7 +62,7 @@ const MARKS = {
  * How Valence compares with Plex, Jellyfin, Emby and Silo, feature by feature, in a compact table headed by each server's mark and name,
  * with Valence's column tinted in its blue and the features gathered under headings that open and
  * close, the first open to begin with. Each mark says whether a server has the feature built in,
- * partly, paid for or through a plugin, not at all, or does not say, each licence shown as a badge, with the version of each server
+ * partly, paid for or through a plugin, not at all, or does not say, named again on hover, each licence shown as a badge, with the version of each server
  * compared under its name and a key beneath.
  */
 const HomeCompare = () => {
@@ -91,149 +98,153 @@ const HomeCompare = () => {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[44rem] border-collapse text-base">
-            <thead>
-              <tr>
-                <th scope="col" className="py-2 pe-4 text-start">
-                  <span className="sr-only">Feature</span>
-                </th>
-                {SERVERS.map((server, index) => (
-                  <th
-                    key={server.name}
-                    scope="col"
-                    className={cn(
-                      'w-[12%] px-4 py-4 text-start font-semibold',
-                      index === 0 ? 'rounded-t-lg bg-accent/15 text-accent' : 'text-text-muted',
-                    )}
-                  >
-                    <span className="flex items-center gap-2 text-lg">
-                      <BrandGlyph of={server.mark} size={18} />
-                      {server.name}
-                    </span>
-                    <span className="block font-mono text-xs font-normal opacity-70">
-                      {server.version}
-                    </span>
+          <TooltipScope>
+            <table className="w-full min-w-[44rem] border-collapse text-base">
+              <thead>
+                <tr>
+                  <th scope="col" className="py-2 pe-4 text-start">
+                    <span className="sr-only">Feature</span>
                   </th>
-                ))}
-              </tr>
-            </thead>
-            {COMPARE_GROUPS.map((group, groupIndex) => {
-              const isOpen = openIds.has(group.id);
-              const isLastGroup = groupIndex === COMPARE_GROUPS.length - 1;
-
-              return (
-                <tbody key={group.id}>
-                  <tr className="border-t border-border">
-                    <th scope="rowgroup" className="py-2 pe-4 text-start font-normal">
-                      <Button
-                        variant="subtle"
-                        size="lg"
-                        hasTooltip={false}
-                        aria-expanded={isOpen}
-                        className="-mx-3.5 gap-2 text-base font-medium"
-                        onClick={() => {
-                          toggle(group.id);
-                        }}
-                      >
-                        <Icon
-                          of={ChevronDownIcon}
-                          size={14}
-                          className={cn(
-                            'transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
-                            isOpen ? '' : '-rotate-90',
-                          )}
-                        />
-                        {group.title}
-                      </Button>
+                  {SERVERS.map((server, index) => (
+                    <th
+                      key={server.name}
+                      scope="col"
+                      className={cn(
+                        'w-[12%] px-4 py-4 text-start font-semibold',
+                        index === 0 ? 'rounded-t-lg bg-accent/15 text-accent' : 'text-text-muted',
+                      )}
+                    >
+                      <span className="flex items-center gap-2 text-lg">
+                        <BrandGlyph of={server.mark} size={18} />
+                        {server.name}
+                      </span>
+                      <span className="block font-mono text-xs font-normal opacity-70">
+                        {server.version}
+                      </span>
                     </th>
-                    <td className="bg-accent/15" />
-                    <td colSpan={SERVERS.length - 1} />
-                  </tr>
-                  {group.rows.map((row, rowIndex) => {
-                    const isLast = isLastGroup && rowIndex === group.rows.length - 1;
+                  ))}
+                </tr>
+              </thead>
+              {COMPARE_GROUPS.map((group, groupIndex) => {
+                const isOpen = openIds.has(group.id);
+                const isLastGroup = groupIndex === COMPARE_GROUPS.length - 1;
 
-                    return (
-                      <tr
-                        key={row.feature}
-                        inert={!isOpen}
-                        aria-hidden={!isOpen}
-                        className={cn(
-                          'border-t transition-colors duration-300 motion-reduce:transition-none',
-                          isOpen ? 'border-border/50' : 'border-transparent',
-                        )}
-                      >
-                        <th scope="row" className="p-0 text-start font-normal text-text-muted">
-                          <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
-                            <div className="min-h-0 overflow-hidden">
-                              <div className="py-3.5 pe-4 ps-6">
-                                {row.feature}
-                                {'note' in row ? (
-                                  <Button
-                                    variant="subtle"
-                                    size="xs"
-                                    isIconOnly
-                                    label={row.note}
-                                    className="ms-1 align-middle"
-                                  >
-                                    <Icon of={InfoIcon} size={14} />
-                                  </Button>
-                                ) : null}
-                              </div>
-                            </div>
-                          </div>
-                        </th>
-                        {[...row.marks].map((mark, index) => {
-                          const shown =
-                            MARKS[mark === 'y' || mark === 'p' || mark === 'n' ? mark : 'u'];
-                          const server = SERVERS[index]?.name ?? '';
+                return (
+                  <tbody key={group.id}>
+                    <tr className="border-t border-border">
+                      <th scope="rowgroup" className="py-2 pe-4 text-start font-normal">
+                        <Button
+                          variant="subtle"
+                          size="lg"
+                          hasTooltip={false}
+                          aria-expanded={isOpen}
+                          className="-mx-3.5 gap-2 text-base font-medium"
+                          onClick={() => {
+                            toggle(group.id);
+                          }}
+                        >
+                          <Icon
+                            of={ChevronDownIcon}
+                            size={14}
+                            className={cn(
+                              'transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
+                              isOpen ? '' : '-rotate-90',
+                            )}
+                          />
+                          {group.title}
+                        </Button>
+                      </th>
+                      <td className="bg-accent/15" />
+                      <td colSpan={SERVERS.length - 1} />
+                    </tr>
+                    {group.rows.map((row, rowIndex) => {
+                      const isLast = isLastGroup && rowIndex === group.rows.length - 1;
 
-                          return (
-                            <td
-                              key={server}
-                              className={cn(
-                                'p-0 text-start',
-                                index === 0 ? 'bg-accent/15' : '',
-                                index === 0 && isLast ? 'rounded-b-lg' : '',
-                              )}
-                            >
-                              <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
-                                <div className="min-h-0 overflow-hidden">
-                                  <div className="flex items-center px-4 py-3.5">
-                                    <span
-                                      className={cn(
-                                        'inline-flex',
-                                        index === 0 ? shown.ours : shown.tone,
-                                      )}
+                      return (
+                        <tr
+                          key={row.feature}
+                          inert={!isOpen}
+                          aria-hidden={!isOpen}
+                          className={cn(
+                            'border-t transition-colors duration-300 motion-reduce:transition-none',
+                            isOpen ? 'border-border/50' : 'border-transparent',
+                          )}
+                        >
+                          <th scope="row" className="p-0 text-start font-normal text-text-muted">
+                            <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
+                              <div className="min-h-0 overflow-hidden">
+                                <div className="py-3.5 pe-4 ps-6">
+                                  {row.feature}
+                                  {'note' in row ? (
+                                    <Button
+                                      variant="subtle"
+                                      size="xs"
+                                      isIconOnly
+                                      label={row.note}
+                                      className="ms-1 align-middle"
                                     >
-                                      <Icon
-                                        of={shown.icon}
-                                        size={20}
-                                        label={`${server}: ${shown.said}`}
-                                      />
-                                    </span>
-                                    {'asides' in row && row.asides[index] ? (
-                                      <Badge
-                                        tone={index === 0 ? 'accent' : 'quiet'}
-                                        size="sm"
-                                        icon={FileCheckIcon}
-                                        className="ms-2"
-                                      >
-                                        {row.asides[index]}
-                                      </Badge>
-                                    ) : null}
-                                  </div>
+                                      <Icon of={InfoIcon} size={14} />
+                                    </Button>
+                                  ) : null}
                                 </div>
                               </div>
-                            </td>
-                          );
-                        })}
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              );
-            })}
-          </table>
+                            </div>
+                          </th>
+                          {[...row.marks].map((mark, index) => {
+                            const shown =
+                              MARKS[mark === 'y' || mark === 'p' || mark === 'n' ? mark : 'u'];
+                            const server = SERVERS[index]?.name ?? '';
+
+                            return (
+                              <td
+                                key={server}
+                                className={cn(
+                                  'p-0 text-start',
+                                  index === 0 ? 'bg-accent/15' : '',
+                                  index === 0 && isLast ? 'rounded-b-lg' : '',
+                                )}
+                              >
+                                <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
+                                  <div className="min-h-0 overflow-hidden">
+                                    <div className="flex items-center px-4 py-3.5">
+                                      <Tooltip label={shown.said}>
+                                        <span
+                                          className={cn(
+                                            'inline-flex',
+                                            index === 0 ? shown.ours : shown.tone,
+                                          )}
+                                        >
+                                          <Icon
+                                            of={shown.icon}
+                                            size={20}
+                                            label={`${server}: ${shown.said}`}
+                                          />
+                                        </span>
+                                      </Tooltip>
+                                      {'asides' in row && row.asides[index] ? (
+                                        <Badge
+                                          tone={index === 0 ? 'accent' : 'quiet'}
+                                          size="sm"
+                                          icon={FileCheckIcon}
+                                          className="ms-2"
+                                        >
+                                          {row.asides[index]}
+                                        </Badge>
+                                      ) : null}
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                );
+              })}
+            </table>
+          </TooltipScope>
         </div>
 
         <div className="flex flex-wrap items-center gap-1 text-sm text-text-muted">

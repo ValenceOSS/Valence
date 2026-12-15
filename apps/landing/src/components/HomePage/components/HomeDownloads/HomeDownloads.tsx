@@ -1,4 +1,8 @@
 import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
+import { revealTransition } from '@ValenceUI/animations/reveal';
+import { stepSlide } from '@ValenceUI/animations/stepSlide';
+import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
 import {
   ArrowRight as ArrowRightIcon,
   Download as DownloadIcon,
@@ -72,7 +76,8 @@ type DeviceSystem = (typeof DEVICE_SYSTEMS)[number]['id'];
 
 /**
  * The home page's way to get Valence, which can also open the downloads page under the given heading, on one card washed in still, dithered colours of the system
- * chosen, which fade into the next system's when another is chosen. Across its top it chooses the
+ * chosen, which fade into the next system's when another is chosen, and what each kind offers slides
+ * in from the side its tab sits on while the card eases to its height, as the app's dialogs do. Across its top it chooses the
  * server, which it starts at, the desktop app, the phone app or the television app, choosing Apple or
  * Android for those two, the system by its mark and the processor, each starting at what the
  * visitor's own computer looks like. The desktop app is offered as the installer from the latest
@@ -103,6 +108,8 @@ const HomeDownloads = ({ heading, asked = null }: HomeDownloadsProps) => {
   const [deviceSystem, setDeviceSystem] = useState<DeviceSystem>(
     (asked ?? detected) === 'android' ? 'android' : 'apple',
   );
+  const [direction, setDirection] = useState(1);
+  const prefersReducedMotion = useReducedMotionConfig();
   const isDevice = kind === 'mobile' || kind === 'tv';
   const hue = isDevice
     ? (DEVICE_SYSTEMS.find((each) => each.id === deviceSystem)?.hue ?? 'mac')
@@ -143,7 +150,11 @@ const HomeDownloads = ({ heading, asked = null }: HomeDownloadsProps) => {
             items={KINDS}
             value={kind}
             onSelect={(id) => {
-              setKind(KINDS.find((candidate) => candidate.id === id)?.id ?? 'server');
+              const next = KINDS.find((candidate) => candidate.id === id)?.id ?? 'server';
+              const place = (each: Kind) => KINDS.findIndex((candidate) => candidate.id === each);
+
+              setDirection(place(next) < place(kind) ? -1 : 1);
+              setKind(next);
             }}
           />
           {isDevice ? (
@@ -201,99 +212,115 @@ const HomeDownloads = ({ heading, asked = null }: HomeDownloadsProps) => {
           )}
         </div>
 
-        <div className="flex flex-1 flex-col justify-between gap-10">
-          {isDevice ? (
-            <div className="flex flex-col gap-8">
-              <div className="flex flex-col gap-2">
-                <p className="text-3xl font-semibold tracking-[-0.02em] text-text sm:text-5xl">
-                  Valence for {DEVICE_NAMES[kind][deviceSystem]}
-                </p>
-                <p className="max-w-xl text-pretty text-lg text-text-muted">
-                  {kind === 'mobile'
-                    ? 'Finds your server on the network, downloads films to watch without it, and plays music and audiobooks.'
-                    : 'Your whole library on the big screen, with a remote that is your phone.'}
-                </p>
-              </div>
-              {deviceSystem === 'apple' ? (
-                <div className="flex flex-col items-start gap-3">
-                  <Button
-                    variant="confirm"
-                    size="xl"
-                    onClick={() => {
-                      window.location.assign(APP_STORE_URL);
-                    }}
-                  >
-                    <BrandGlyph of="apple" size={18} />
-                    Download on the App Store
-                  </Button>
-                  <p className="font-mono text-sm text-text-muted">
-                    {kind === 'mobile' ? 'iPhone · iPad' : 'Apple TV'}
-                  </p>
+        <AnimatedHeight>
+          <AnimatePresence mode="popLayout" custom={direction} initial={false}>
+            <motion.div
+              key={kind}
+              custom={direction}
+              variants={stepSlide(prefersReducedMotion)}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={revealTransition(prefersReducedMotion)}
+              className="flex flex-1 flex-col justify-between gap-10"
+            >
+              {isDevice ? (
+                <div className="flex flex-col gap-8">
+                  <div className="flex flex-col gap-2">
+                    <p className="text-3xl font-semibold tracking-[-0.02em] text-text sm:text-5xl">
+                      Valence for {DEVICE_NAMES[kind][deviceSystem]}
+                    </p>
+                    <p className="max-w-xl text-pretty text-lg text-text-muted">
+                      {kind === 'mobile'
+                        ? 'Finds your server on the network, downloads films to watch without it, and plays music and audiobooks.'
+                        : 'Your whole library on the big screen, with a remote that is your phone.'}
+                    </p>
+                  </div>
+                  {deviceSystem === 'apple' ? (
+                    <div className="flex flex-col items-start gap-3">
+                      <Button
+                        variant="confirm"
+                        size="xl"
+                        onClick={() => {
+                          window.location.assign(APP_STORE_URL);
+                        }}
+                      >
+                        <BrandGlyph of="apple" size={18} />
+                        Download on the App Store
+                      </Button>
+                      <p className="font-mono text-sm text-text-muted">
+                        {kind === 'mobile' ? 'iPhone · iPad' : 'Apple TV'}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-start gap-3">
+                      <p className="text-lg text-text">
+                        {DEVICE_NAMES[kind].android} is not on Google Play yet.
+                      </p>
+                      <TextLink href={`${DOCS_URL}/use/the-phone-app`}>How to get it</TextLink>
+                    </div>
+                  )}
                 </div>
+              ) : kind === 'desktop' ? (
+                <>
+                  <div className="flex flex-col gap-6">
+                    <div className="flex flex-col gap-2">
+                      <p className="text-3xl font-semibold tracking-[-0.02em] text-text sm:text-5xl">
+                        Valence for {systemName}
+                      </p>
+                      <p className="text-lg text-text-muted">
+                        {system === 'mac' ? `${MAC_CHIPS[chip]} · ` : ''}
+                        {chip}
+                        {LATEST === null ? null : ` · ${LATEST.version}`}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-col items-start gap-3">
+                    <Button
+                      variant="confirm"
+                      size="xl"
+                      onClick={() => {
+                        window.location.assign(installer?.url ?? RELEASES_URL);
+                      }}
+                    >
+                      <Icon of={installer === null ? ArrowRightIcon : DownloadIcon} size={18} />
+                      {installer === null ? 'See every release' : `Download for ${systemName}`}
+                    </Button>
+                    <p className="font-mono text-sm text-text-muted">
+                      {installer === null
+                        ? 'This release has no build for it yet.'
+                        : `${installer.name} · ${formatBytes(installer.sizeBytes)}`}
+                    </p>
+                  </div>
+                </>
               ) : (
-                <div className="flex flex-col items-start gap-3">
-                  <p className="text-lg text-text">
-                    {DEVICE_NAMES[kind].android} is not on Google Play yet.
-                  </p>
-                  <TextLink href={`${DOCS_URL}/use/the-phone-app`}>How to get it</TextLink>
-                </div>
+                <>
+                  <div className="flex flex-col gap-2">
+                    <p className="text-3xl font-semibold tracking-[-0.02em] text-text sm:text-5xl">
+                      A server on {systemName}
+                    </p>
+                    <p className="max-w-xl text-pretty text-lg text-text-muted">
+                      With Docker installed, these start Valence. The image carries both AMD64 and
+                      ARM64, and Docker pulls the {chip} one on this machine.
+                    </p>
+                  </div>
+                  <CopyableCommands
+                    commands={SERVER_COMMANDS}
+                    label="Commands that start a server"
+                  />
+                  <div className="flex flex-wrap gap-x-6 gap-y-2">
+                    <TextLink href={`${DOCS_URL}/install/complete-compose-file`}>
+                      The complete compose file
+                    </TextLink>
+                    {transcoder === null ? null : (
+                      <TextLink href={transcoder.url}>{transcoder.label}</TextLink>
+                    )}
+                  </div>
+                </>
               )}
-            </div>
-          ) : kind === 'desktop' ? (
-            <>
-              <div className="flex flex-col gap-6">
-                <div className="flex flex-col gap-2">
-                  <p className="text-3xl font-semibold tracking-[-0.02em] text-text sm:text-5xl">
-                    Valence for {systemName}
-                  </p>
-                  <p className="text-lg text-text-muted">
-                    {system === 'mac' ? `${MAC_CHIPS[chip]} · ` : ''}
-                    {chip}
-                    {LATEST === null ? null : ` · ${LATEST.version}`}
-                  </p>
-                </div>
-              </div>
-              <div className="flex flex-col items-start gap-3">
-                <Button
-                  variant="confirm"
-                  size="xl"
-                  onClick={() => {
-                    window.location.assign(installer?.url ?? RELEASES_URL);
-                  }}
-                >
-                  <Icon of={installer === null ? ArrowRightIcon : DownloadIcon} size={18} />
-                  {installer === null ? 'See every release' : `Download for ${systemName}`}
-                </Button>
-                <p className="font-mono text-sm text-text-muted">
-                  {installer === null
-                    ? 'This release has no build for it yet.'
-                    : `${installer.name} · ${formatBytes(installer.sizeBytes)}`}
-                </p>
-              </div>
-            </>
-          ) : (
-            <>
-              <div className="flex flex-col gap-2">
-                <p className="text-3xl font-semibold tracking-[-0.02em] text-text sm:text-5xl">
-                  A server on {systemName}
-                </p>
-                <p className="max-w-xl text-pretty text-lg text-text-muted">
-                  With Docker installed, these start Valence. The image carries both AMD64 and
-                  ARM64, and Docker pulls the {chip} one on this machine.
-                </p>
-              </div>
-              <CopyableCommands commands={SERVER_COMMANDS} label="Commands that start a server" />
-              <div className="flex flex-wrap gap-x-6 gap-y-2">
-                <TextLink href={`${DOCS_URL}/install/complete-compose-file`}>
-                  The complete compose file
-                </TextLink>
-                {transcoder === null ? null : (
-                  <TextLink href={transcoder.url}>{transcoder.label}</TextLink>
-                )}
-              </div>
-            </>
-          )}
-        </div>
+            </motion.div>
+          </AnimatePresence>
+        </AnimatedHeight>
       </div>
     </section>
   );

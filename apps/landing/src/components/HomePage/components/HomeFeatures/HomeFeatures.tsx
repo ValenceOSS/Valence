@@ -17,7 +17,7 @@ const HEADING =
 /**
  * What Valence does, in a grey section: the kinds of thing it does down the left, a list that follows
  * the page down the section and rests at its foot, and one Valence window on the right, following the page the same
- * way, showing the lit kind, which changes as the page scrolls on, with a bar filling under it. Pressing a kind scrolls to
+ * way, both held in the middle of the screen, showing the lit kind, which changes as the page scrolls on, with a bar filling under it. Pressing a kind scrolls to
  * it. On a narrow screen each kind is simply followed by its window. The windows are only drawn on the
  * layout in use, and the wide one only once the page has come near it.
  */
@@ -71,7 +71,7 @@ const HomeFeatures = () => {
         ref={trackRef}
         className="hidden grid-cols-[minmax(0,24rem)_minmax(0,1fr)] gap-16 p-8 lg:grid"
       >
-        <div className="sticky top-[calc(var(--site-nav)+2rem)] flex flex-col gap-8 self-start">
+        <div className="sticky top-[var(--site-nav)] flex min-h-[calc(100svh-var(--site-nav))] flex-col justify-center gap-8 self-start py-8">
           <h2 className={HEADING}>{TITLE}</h2>
           <ul className="flex flex-col gap-1 [--surface-active:transparent] [--surface-hover:transparent]">
             {HOME_FEATURES.map((feature, index) => {
@@ -114,7 +114,7 @@ const HomeFeatures = () => {
         </div>
 
         <div className="h-[420vh]">
-          <div className="sticky top-[calc(var(--site-nav)+2rem)]">
+          <div className="sticky top-[var(--site-nav)] flex h-[calc(100svh-var(--site-nav))] flex-col justify-center py-8">
             {chosen === undefined || !isWide || !isNear ? null : <FeatureStage shown={chosen} />}
           </div>
         </div>
