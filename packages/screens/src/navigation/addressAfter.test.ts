@@ -4,14 +4,14 @@ import { addressAfter } from './addressAfter';
 
 describe('addressAfter', () => {
   it('keeps what a move within a page does not change', () => {
-    const place = placeIn('/search', { q: 'blade' });
+    const place = placeIn('/films', { genre: 'Drama' });
 
-    expect(addressAfter(place, { inspecting: 'arrival' })).toContain('blade');
+    expect(addressAfter(place, { inspecting: 'arrival' })).toContain('Drama');
   });
 
   it('leaves behind what belonged to a page being left', () => {
-    const place = placeIn('/search', { q: 'blade' });
+    const place = placeIn('/films', { genre: 'Drama' });
 
-    expect(addressAfter(place, { section: 'films' })).not.toContain('blade');
+    expect(addressAfter(place, { section: 'shows' })).not.toContain('Drama');
   });
 });

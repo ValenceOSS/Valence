@@ -2960,6 +2960,11 @@
     "context": "Text shown, used in several places, among them the book page of the television app and the book dialog."
   },
   {
+    "handler": "common.audiobooks",
+    "text": "Audiobooks",
+    "context": "A kind of thing to search for, and the heading over the audiobooks a search found."
+  },
+  {
     "handler": "common.audioOnly",
     "text": "Pouze zvuk",
     "context": "Shown, used in the encoding panel in the admin area and in the reencode dialog."
@@ -4924,6 +4929,11 @@
     "handler": "common.everywhere",
     "text": "Všude",
     "context": "In the Where filter: titles from this server and every linked server."
+  },
+  {
+    "handler": "common.explore",
+    "text": "Explore",
+    "context": "The name of the page in the app shell's navigation for finding things that are not in the library yet and asking for them."
   },
   {
     "handler": "common.extras",
@@ -41750,9 +41760,9 @@
     "context": "Shown under the heading saying requesting is off, where the account's role does not allow asking for things."
   },
   {
-    "handler": "screens.requestsPage.backToDiscover",
-    "text": "Zpět na Objevit",
-    "context": "The button above Discover's search results that goes back to Discover's shelves."
+    "handler": "screens.requestsPage.backToExplore",
+    "text": "Back to Explore",
+    "context": "Button above what a catalogue search found, returning to the shelves of the Explore page."
   },
   {
     "handler": "screens.requestsPage.backToResults",
@@ -41895,9 +41905,9 @@
     "context": "The detail of a nothing here in the requests list in the requests page."
   },
   {
-    "handler": "screens.requestsPage.requestsList.findSomethingOnDiscoverOrSearch",
-    "text": "Najdi něco v Objevit nebo to vyhledej a požádej o to z jeho stránky.",
-    "context": "The detail of a nothing here in the requests list in the requests page."
+    "handler": "screens.requestsPage.requestsList.findSomethingOnExploreOrSearch",
+    "text": "Find something on Explore, or search for it, and request it from its page.",
+    "context": "Shown under an empty list of requests, saying how to make one."
   },
   {
     "handler": "screens.requestsPage.requestsList.nothingHasBeenRequestedYet",
@@ -41918,11 +41928,6 @@
     "handler": "screens.requestsPage.resultsForQuery",
     "text": "Výsledky pro „{query}“",
     "context": "The heading over what Discover's search found in the catalogues. {query} is what was searched for."
-  },
-  {
-    "handler": "screens.requestsPage.searchDiscover",
-    "text": "Hledat v Objevit",
-    "context": "The label of the search field at the top of Discover on the Requests page, which searches the catalogues for something to request."
   },
   {
     "handler": "screens.requestsPage.shelfMoreCard.seeMore",
@@ -42080,6 +42085,11 @@
     "context": "Text shown in the scrolling pages."
   },
   {
+    "handler": "screens.searchArea.availableToRequest",
+    "text": "Available to request",
+    "context": "Heading over what the catalogues found for a search that is not in the library yet, in the search sheet, beneath what the library found."
+  },
+  {
     "handler": "screens.searchArea.discoverPointer.cantFindIt",
     "text": "Nenacházíš, co hledáš?",
     "context": "The heading of the banner under library search results that points to Discover, where things not on the server can be requested."
@@ -42148,6 +42158,11 @@
     "handler": "screens.searchArea.nothingHere",
     "text": "Tady nic není",
     "context": "Shown in the search area."
+  },
+  {
+    "handler": "screens.searchArea.nothingInYourLibraryMatchesQuery",
+    "text": "Nothing in your library matches “{query}”.",
+    "context": "Shown in the search sheet where the library has nothing for the words typed and no filters are chosen, above anything that can be requested instead."
   },
   {
     "handler": "screens.searchArea.nothingMatchesAllOfThatTaking",

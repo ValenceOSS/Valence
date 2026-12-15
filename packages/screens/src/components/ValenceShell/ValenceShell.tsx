@@ -14,6 +14,7 @@ import { ShowDialog } from '@ValenceScreens/components/ShowDialog/ShowDialog';
 import { MediaDetailDialog } from '@ValenceScreens/components/MediaDetailDialog/MediaDetailDialog';
 import { PersonDialog } from '@ValenceScreens/components/PersonDialog/PersonDialog';
 import { CollectionDialog } from '@ValenceScreens/components/CollectionDialog/CollectionDialog';
+import { SearchSheet } from '@ValenceScreens/components/SearchSheet/SearchSheet';
 import { AccountDialog } from '@ValenceScreens/components/AccountDialog/AccountDialog';
 import { ShareDialog } from '@ValenceScreens/components/ShareDialog/ShareDialog';
 import { useMayRequest } from '@ValenceClient/requests/useMayRequest';
@@ -76,11 +77,21 @@ import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { GetTheDesktopApp } from '@ValenceScreens/components/GetTheDesktopApp/GetTheDesktopApp';
 import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
 
+const FITTED_SECTIONS: ReadonlySet<string> = new Set([
+  'music',
+  'films',
+  'shows',
+  'new',
+  'favourites',
+  'requests',
+]);
+
 /**
  * The chrome every section sits inside: the dock, the bell, the mood behind it, and the dialogs that
  * sit over whichever section is showing. The dialogs live here rather than in the pages because they
  * are opened from the address and outlive the page that opened them.
  */
+
 const ValenceShell = () => {
   const cache = useQueryClient();
   const profileList = useQuery(profileQueries.list());
@@ -325,7 +336,7 @@ const ValenceShell = () => {
             <AudiobookBar />
           </>
         }
-        isFitted={place.section === 'music'}
+        isFitted={FITTED_SECTIONS.has(place.section)}
         onSectionChange={(next) => {
           go(
             next === 'music'
@@ -344,9 +355,9 @@ const ValenceShell = () => {
         onOpenDownloads={() => {
           go({ account: 'downloads' });
         }}
-        isSearchOpen={place.section === 'search'}
+        isSearchOpen={place.finding !== null}
         onOpenSearch={() => {
-          go({ section: 'search' });
+          go({ finding: '' });
         }}
         background={<ShellMood section={place.section} />}
         isAdministrator={mayAdminister}
@@ -653,6 +664,8 @@ const ValenceShell = () => {
               }
             : {})}
         />
+
+        <SearchSheet />
 
         <AccountDialog
           panel={place.account}

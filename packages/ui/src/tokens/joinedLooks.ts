@@ -56,7 +56,8 @@ const JOINED_LOOKS = {
     'border border-[var(--surface-line)] bg-[var(--surface-hover)] backdrop-blur-xl',
   ),
   segment: cn(
-    'h-[calc(2rem-2px)] gap-1.5 px-3 text-[0.8125rem] font-medium text-text',
+    'h-[calc(2rem-2px)] gap-1.5 px-3 text-[0.8125rem] font-medium text-text/70',
+    'transition-colors duration-[var(--duration-fast)] hover:text-text data-[state=open]:text-text',
     'hover:bg-[var(--surface-active)] data-[state=open]:bg-[var(--surface-active)]',
     FLIPS,
   ),

@@ -724,6 +724,7 @@ const ENGLISH = {
   'common.atUsername': '@{username}',
   'common.audio': 'Audio',
   'common.audiobook': 'Audiobook',
+  'common.audiobooks': 'Audiobooks',
   'common.audioOnly': 'Audio only',
   'common.authenticatorCode': 'Authenticator code',
   'common.auto': 'Auto',
@@ -1026,6 +1027,7 @@ const ENGLISH = {
   'common.everySongYouHaveLiked': 'All your liked songs',
   'common.everything': 'Everything',
   'common.everywhere': 'Everywhere',
+  'common.explore': 'Explore',
   'common.extras': 'Extras',
   'common.failed': 'Failed',
   'common.favourites': 'Favourites',
@@ -6770,7 +6772,7 @@ const ENGLISH = {
   'screens.adminArea.requestPageCard.backgroundTrailersDetail':
     'Plays a muted trailer behind a title on its request page.',
   'screens.adminArea.requestPageCard.calendarDetail':
-    'Shows upcoming releases beside Discover, for anybody who may request.',
+    'Shows upcoming releases beside Explore, for anybody who may request.',
   'screens.adminArea.requestPageCard.calendarSettingSaved': 'Calendar setting saved',
   'screens.adminArea.requestPageCard.needsTrailersTurnedOn':
     'Needs Trailers turned on in Settings › Online services.',
@@ -9974,7 +9976,7 @@ const ENGLISH = {
   'screens.requests.useCatalogueFilters.startS': '{start}s',
   'screens.requestsPage.anAdministratorCanAllowIt':
     'An administrator can turn it on for your account.',
-  'screens.requestsPage.backToDiscover': 'Back to Discover',
+  'screens.requestsPage.backToExplore': 'Back to Explore',
   'screens.requestsPage.backToResults': 'Back to results',
   'screens.requestsPage.booksDiscover.booksFound': 'Books found',
   'screens.requestsPage.booksDiscover.noBooksFound': 'No books found',
@@ -10011,13 +10013,12 @@ const ENGLISH = {
   'screens.requestsPage.requestingIsOff': 'Requesting is off',
   'screens.requestsPage.requestsList.clearAFilterOrSearchFor':
     'Clear a filter, or search for something else.',
-  'screens.requestsPage.requestsList.findSomethingOnDiscoverOrSearch':
-    'Find something on Discover, or search for it, and request it from its page.',
+  'screens.requestsPage.requestsList.findSomethingOnExploreOrSearch':
+    'Find something on Explore, or search for it, and request it from its page.',
   'screens.requestsPage.requestsList.nothingHasBeenRequestedYet': 'Nothing has been requested yet',
   'screens.requestsPage.requestsList.nothingMatchesThat': 'Nothing matches that',
   'screens.requestsPage.requestsList.refusedRefusedBecause': 'Declined: {refusedBecause}',
   'screens.requestsPage.resultsForQuery': 'Results for “{query}”',
-  'screens.requestsPage.searchDiscover': 'Search Discover',
   'screens.requestsPage.shelfMoreCard.seeMore': 'See more',
   'screens.requestsPage.studiosRail.studios': 'Studios',
   'screens.requestsPage.theOwnerCanAllowIt':
@@ -10062,6 +10063,7 @@ const ENGLISH = {
   'screens.rolesPanel.roleMembers.everyoneElse': 'Everyone else',
   'screens.rolesPanel.roleMembers.whetherNameHoldsThisRole': '{name} has this role',
   'screens.scrollingPages.theEnd': 'The end',
+  'screens.searchArea.availableToRequest': 'Available to request',
   'screens.searchArea.discoverPointer.cantFindIt': 'Can’t find what you’re looking for?',
   'screens.searchArea.discoverPointer.discoverHasCount.one':
     'Discover has {count} result for “{query}” that you can request.',
@@ -10075,6 +10077,8 @@ const ENGLISH = {
   'screens.searchArea.everythingYouOwn': 'Search your library',
   'screens.searchArea.filterTheLibrary': 'Filter the library',
   'screens.searchArea.nothingHere': 'Nothing here',
+  'screens.searchArea.nothingInYourLibraryMatchesQuery':
+    'Nothing in your library matches “{query}”.',
   'screens.searchArea.nothingMatchesAllOfThatTaking':
     'Nothing matches all of those filters. Try removing one.',
   'screens.searchArea.results': 'Results',

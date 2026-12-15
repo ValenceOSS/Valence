@@ -37,6 +37,7 @@ type Place = {
   filters: string | null;
   library: string | null;
   account: string | null;
+  finding: string | null;
   listen: string | null;
   asking: string | null;
   requestsView: string | null;
@@ -59,6 +60,7 @@ const HOME: Place = {
   filters: null,
   library: null,
   account: null,
+  finding: null,
   listen: null,
   asking: null,
   requestsView: null,
@@ -75,8 +77,9 @@ const HOME: Place = {
  * The music section lives at `/audio`; `/music`, where it used to be, still arrives there.
  *
  * An account is a dialog rather than a section, so `/account` arrives at the home page with the
- * dialog open. Search is a page of its own, and `?search=open` links arrive there. `/admin` is a
- * real page of its own, handled by the router before this is ever asked.
+ * dialog open. Search is a sheet over whatever section it was opened from rather than a section, so
+ * `?search=open` raises it with the words in `q`, and `/search` arrives at the home page with it
+ * raised. `/admin` is a real page of its own, handled by the router before this is ever asked.
  *
  * @param pathname - The path, which decides the section and what is playing.
  * @param query - What sat after the question mark, however the router handed it over.
@@ -87,11 +90,15 @@ const placeIn = (pathname: string, query: Record<string, string>): Place => {
   const section = SectionSchema.safeParse(first === PATH_OF_MUSIC ? 'music' : first);
   const said = readSearch(query);
 
-  const named = section.success && section.data !== 'account' ? section.data : 'home';
+  const named =
+    section.success && section.data !== 'account' && section.data !== 'search'
+      ? section.data
+      : 'home';
+  const isFinding = said.search === 'open' || first === 'search';
 
   return {
-    section: said.search === 'open' ? 'search' : named,
-    search: said.q ?? '',
+    section: named,
+    search: '',
     inspecting: first === 'media' && second !== '' ? second : (said.item ?? null),
     book: said.book ?? null,
     show: said.show ?? null,
@@ -110,6 +117,7 @@ const placeIn = (pathname: string, query: Record<string, string>): Place => {
         : said.downloads === 'open' || first === 'downloads'
           ? 'downloads'
           : null),
+    finding: isFinding ? (said.q ?? '') : null,
     listen: first === 'music' || first === PATH_OF_MUSIC ? (said.listen ?? null) : null,
     asking: said.ask ?? null,
     requestsView: first === 'requests' ? (said.view ?? null) : null,
@@ -159,8 +167,12 @@ const writeLocation = (place: Place): string => {
 
   const query = new URLSearchParams();
 
-  if (place.search !== '' && place.section === 'search') {
-    query.set('q', place.search);
+  if (place.finding !== null) {
+    query.set('search', 'open');
+
+    if (place.finding !== '') {
+      query.set('q', place.finding);
+    }
   }
 
   if (place.show !== null) {

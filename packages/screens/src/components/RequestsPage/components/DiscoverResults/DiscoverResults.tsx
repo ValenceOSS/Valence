@@ -14,7 +14,7 @@ import { ShelfMoreCard } from '@ValenceScreens/components/RequestsPage/component
 import { askingOf } from '@ValenceScreens/requests/askingOf';
 import { useIsTitleWatched } from '@ValenceScreens/requests/useIsTitleWatched';
 import type { CatalogueSearch, CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { DiscoverResultsProps } from './DiscoverResults.types';
+import type { DiscoverKind, DiscoverResultsProps } from './DiscoverResults.types';
 import { say } from '@ValenceI18n/say';
 
 const BEHIND_MORE = 4;
@@ -27,14 +27,16 @@ const BEHIND_MORE = 4;
  * read further than a rail's worth.
  *
  * @param query - What was searched for.
+ * @param kinds - Which kinds to show, every one unless said.
  * @param onAsk - Called with the title to open, as its address names it.
  * @param onSeeAll - Called with the kind and the words, to show everything found of that kind.
  */
-const DiscoverResults = ({ query, onAsk, onSeeAll }: DiscoverResultsProps) => {
+const DiscoverResults = ({ query, kinds, onAsk, onSeeAll }: DiscoverResultsProps) => {
   const originOf = useStandingOrigin();
   const isWatched = useIsTitleWatched();
   const found = useDiscoverSearch(query);
   const readsOn = useServerHas('requests.searchPages') === true;
+  const shows = (kind: DiscoverKind) => kinds === undefined || kinds.has(kind);
 
   /**
    * A rail of films or shows.
@@ -114,10 +116,10 @@ const DiscoverResults = ({ query, onAsk, onSeeAll }: DiscoverResultsProps) => {
 
   return (
     <div className="flex flex-col gap-8">
-      {posters(say('common.movies'), found.films, { kind: 'film', query })}
-      {posters(say('common.shows'), found.shows, { kind: 'series', query })}
+      {shows('films') ? posters(say('common.movies'), found.films, { kind: 'film', query }) : null}
+      {shows('shows') ? posters(say('common.shows'), found.shows, { kind: 'series', query }) : null}
 
-      {found.artists.length === 0 ? null : (
+      {found.artists.length === 0 || !shows('artists') ? null : (
         <Rail
           title={say('common.artists')}
           sizesCards
@@ -149,7 +151,7 @@ const DiscoverResults = ({ query, onAsk, onSeeAll }: DiscoverResultsProps) => {
         </Rail>
       )}
 
-      {found.books.length === 0 ? null : (
+      {found.books.length === 0 || !shows('books') ? null : (
         <Rail
           title={say('common.books')}
           sizesCards

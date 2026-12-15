@@ -1,3 +1,5 @@
+import { PageCard } from '@ValenceScreens/components/PageCard/PageCard';
+import { PageTitle } from '@ValenceScreens/components/PageTitle/PageTitle';
 import { useQuery } from '@tanstack/react-query';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { cn } from '@ValenceUI/cn';
@@ -21,8 +23,6 @@ import { DiscoverShelves } from './components/DiscoverShelves/DiscoverShelves';
 import { BooksDiscover } from './components/BooksDiscover/BooksDiscover';
 import { RequestsList } from './components/RequestsList/RequestsList';
 import { DiscoverResults } from './components/DiscoverResults/DiscoverResults';
-import { DiscoverSearchField } from './components/DiscoverSearchField/DiscoverSearchField';
-import { BackToTop } from '@ValenceUI/BackToTop';
 import { Button } from '@ValenceUI/Button';
 import { readDiscoverSearch } from '@ValenceScreens/requests/readDiscoverSearch';
 import { readDiscoverFound } from '@ValenceScreens/requests/readDiscoverFound';
@@ -34,12 +34,12 @@ import { say } from '@ValenceI18n/say';
 
 /**
  * The Requests page: somewhere to find things that are not in the library yet and ask for them, in
- * the spirit of Overseerr, and to follow what you have asked for until it arrives. Discover shows
- * what is trending, popular and coming, and searches the catalogues for anything else to ask for;
+ * the spirit of Overseerr, and to follow what you have asked for until it arrives. Explore shows
+ * what is trending, popular and coming, and what the search sheet finds in the catalogues for anything else;
  * Movies and Shows are those lists whole, going on as far as
  * they are scrolled; My requests shows where each of yours has got to. Which is showing is in the
  * address, so any of them can be linked to; one for a kind no library takes requests for shows
- * Discover instead. Discover's search stays put while what it found changes beneath it. Somebody
+ * Explore instead. Somebody
  * who may not ask is told so, and who could change it, rather than shown a search that fails.
  */
 const RequestsPage = () => {
@@ -82,28 +82,15 @@ const RequestsPage = () => {
   }
 
   return (
-    <motion.main
-      variants={staggerVariants}
-      initial="hidden"
-      animate="shown"
-      exit="gone"
-      className={cn(RAIL.lane, 'flex flex-col gap-6 pt-6 pb-16')}
-    >
-      <BackToTop />
-
-      <h1 className="sr-only">{say('common.requests')}</h1>
-
-      {showing === 'discover' ? (
-        <div className={RAIL.inset}>
-          <DiscoverSearchField
-            query={finding ?? found?.query ?? ''}
-            onSearch={(query) => {
-              go({ requestsView: viewOfDiscoverSearch(query) });
-            }}
-          />
+    <PageCard
+      header={
+        <div className="flex min-h-10 flex-wrap items-center gap-3">
+          <PageTitle className="me-auto font-display text-4xl font-medium">
+            {say('common.explore')}
+          </PageTitle>
         </div>
-      ) : null}
-
+      }
+    >
       <AnimatePresence>
         <motion.div
           key={place.requestsView ?? 'discover'}
@@ -153,7 +140,7 @@ const RequestsPage = () => {
                       go({ requestsView: null });
                     }}
                   >
-                    {say('screens.requestsPage.backToDiscover')}
+                    {say('screens.requestsPage.backToExplore')}
                   </Button>
                 </span>
 
@@ -205,7 +192,7 @@ const RequestsPage = () => {
           </motion.div>
         </motion.div>
       </AnimatePresence>
-    </motion.main>
+    </PageCard>
   );
 };
 

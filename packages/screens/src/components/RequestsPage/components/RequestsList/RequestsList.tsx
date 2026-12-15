@@ -105,7 +105,7 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
       <NothingHere
         of={CompassIcon}
         title={say('screens.requestsPage.requestsList.nothingHasBeenRequestedYet')}
-        detail={say('screens.requestsPage.requestsList.findSomethingOnDiscoverOrSearch')}
+        detail={say('screens.requestsPage.requestsList.findSomethingOnExploreOrSearch')}
       />
     );
   }

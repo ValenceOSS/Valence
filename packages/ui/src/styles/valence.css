@@ -500,7 +500,7 @@
       --shadow-overlay: 0 2px 8px rgb(0 0 0 / 0.45), 0 20px 48px -16px rgb(0 0 0 / 0.75);
       --frame-back: #121212;
       --frame-panel: #1a1a1a;
-      --frame-card: #090909;
+      --frame-card: #151515;
       --frame-tint: color-mix(in oklab, white 3%, transparent);
       --mark-on-dark: block;
       --mark-on-light: none;
@@ -568,7 +568,7 @@
     --shadow-overlay: 0 2px 8px rgb(0 0 0 / 0.45), 0 20px 48px -16px rgb(0 0 0 / 0.75);
     --frame-back: #121212;
     --frame-panel: #1a1a1a;
-    --frame-card: #090909;
+    --frame-card: #151515;
     --frame-tint: color-mix(in oklab, white 3%, transparent);
     --mark-on-dark: block;
     --mark-on-light: none;

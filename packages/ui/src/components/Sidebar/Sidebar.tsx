@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotionConfig } from 'motion/react';
+import { riseDelay } from '@ValenceUI/animations/riseDelay';
 import { SidebarToggle } from '@ValenceUI/SidebarToggle';
 import { SidebarGroup } from '@ValenceUI/SidebarGroup';
 import { cn } from '@ValenceUI/cn';
@@ -10,8 +11,6 @@ import { say } from '@ValenceI18n/say';
 const REVEAL_MARGIN = 56;
 
 const FADE = 48;
-
-const RISE_STEP = 70;
 
 /**
  * The one column of destinations standing against the left edge of a full page — an admin area, an
@@ -76,8 +75,7 @@ const Sidebar = ({
   const isFloating = variant === 'floating';
   const isRail = isCollapsed && collapsedVariant === 'rail';
   const [hidden, setHidden] = useState({ isAbove: false, isBelow: false });
-  const risingAt = (step: number) =>
-    risesIn ? { style: { animationDelay: `${(step * RISE_STEP).toString()}ms` } } : {};
+  const risingAt = (step: number) => (risesIn ? { style: riseDelay(step) } : {});
 
   const measure = () => {
     const list = scroller.current;

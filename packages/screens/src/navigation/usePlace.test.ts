@@ -24,11 +24,11 @@ describe('usePlace', () => {
   });
 
   it('starts wherever the address bar says', () => {
-    window.history.replaceState(null, '', '/search?q=blade');
+    window.history.replaceState(null, '', '/films?search=open&q=blade');
 
     const { result } = renderHookInAnAddress(() => usePlace());
 
-    expect(result.current.place).toMatchObject({ section: 'search', search: 'blade' });
+    expect(result.current.place).toMatchObject({ section: 'films', finding: 'blade' });
   });
 
   it('writes where somebody moved to into the address', async () => {
@@ -47,11 +47,11 @@ describe('usePlace', () => {
     const { result } = renderHookInAnAddress(() => usePlace());
 
     act(() => {
-      result.current.go({ section: 'search', search: 'blade' });
+      result.current.go({ section: 'films', finding: 'blade' });
     });
 
     await waitFor(() => {
-      expect(result.current.place.search).toBe('blade');
+      expect(result.current.place.finding).toBe('blade');
     });
 
     act(() => {
@@ -82,7 +82,7 @@ describe('usePlace', () => {
     const { result } = renderHookInAnAddress(() => usePlace());
 
     act(() => {
-      result.current.replace({ section: 'search', search: 'b' });
+      result.current.replace({ finding: 'b' });
     });
 
     await waitFor(() => {
