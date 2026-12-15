@@ -580,8 +580,6 @@ const ENGLISH = {
   'client.requests.seasonStandingNames.notRequested': 'Not requested',
   'client.requests.titleStatusNames.missing': 'Missing',
   'client.requests.titleStatusNames.notFollowed': 'Not followed',
-  'client.requests.titleStatusNames.nothingFound': 'Nothing found',
-  'client.requests.titleStatusNames.queued': 'Waiting to search',
   'client.requests.titleStatusNames.toApprove': 'To approve',
   'client.session.auth.addAPasskeyFromValenceIn': 'Add a passkey from Valence in your browser.',
   'client.session.auth.thatCodeWasNotAccepted': 'That code wasn’t accepted. Try again.',

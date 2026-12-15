@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Check as CheckIcon } from '@keyline-icons/react';
@@ -327,5 +327,135 @@ describe('MediaCard', () => {
     await user.click(link);
 
     expect(onSelect).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows the words of a status drawn as only its mark while the card has keyboard focus', async () => {
+    const actor = userEvent.setup();
+    render(
+      <MediaCard
+        title="Arrival"
+        subtitle="2016"
+        status={{ label: 'Available · 6 of 10', tone: 'success', isIconOnly: true }}
+        onSelect={vi.fn()}
+      />,
+    );
+
+    const tip = () => document.querySelector('[data-slot="tooltip-content"]');
+    const card = screen.getByRole('button');
+    const matches = card.matches.bind(card);
+
+    vi.spyOn(card, 'matches').mockImplementation(
+      (selector) => selector === ':focus-visible' || matches(selector),
+    );
+
+    expect(tip()).toBeNull();
+
+    await actor.tab();
+
+    await waitFor(() => {
+      expect(tip()).toHaveTextContent('Available · 6 of 10');
+    });
+
+    await actor.tab();
+
+    await waitFor(() => {
+      expect(tip()).toBeNull();
+    });
+  });
+
+  it('keeps the words of a status drawn as only its mark hidden when the card is clicked', async () => {
+    const actor = userEvent.setup();
+    render(
+      <MediaCard
+        title="Arrival"
+        subtitle="2016"
+        status={{ label: 'Available · 6 of 10', tone: 'success', isIconOnly: true }}
+        onSelect={vi.fn()}
+      />,
+    );
+
+    const card = screen.getByRole('button');
+    const matches = card.matches.bind(card);
+
+    vi.spyOn(card, 'matches').mockImplementation(
+      (selector) => selector !== ':focus-visible' && matches(selector),
+    );
+
+    await actor.click(card);
+
+    expect(card).toHaveFocus();
+    expect(document.querySelector('[data-slot="tooltip-content"]')).toBeNull();
+  });
+
+  it('closes the words of a status drawn as only its mark once neither the pointer nor focus is on it', async () => {
+    const actor = userEvent.setup();
+    render(
+      <MediaCard
+        title="Arrival"
+        subtitle="2016"
+        status={{ label: 'Available · 6 of 10', tone: 'success', isIconOnly: true }}
+        onSelect={vi.fn()}
+      />,
+    );
+
+    const tip = () => document.querySelector('[data-slot="tooltip-content"]');
+    const card = screen.getByRole('button');
+    const mark = screen.getByRole('img', { name: 'Available · 6 of 10' });
+    const matches = card.matches.bind(card);
+
+    vi.spyOn(card, 'matches').mockImplementation(
+      (selector) => selector === ':focus-visible' || matches(selector),
+    );
+
+    await actor.hover(mark);
+
+    await waitFor(() => {
+      expect(tip()).toHaveTextContent('Available · 6 of 10');
+    });
+
+    await actor.tab();
+    await actor.unhover(mark);
+    await actor.pointer({ target: document.body, coords: { clientX: 400, clientY: 400 } });
+
+    expect(tip()).toHaveTextContent('Available · 6 of 10');
+
+    await actor.tab();
+
+    await waitFor(() => {
+      expect(tip()).toBeNull();
+    });
+  });
+
+  it('keeps the words of a status drawn as only its mark up while the pointer stays on it after focus leaves', async () => {
+    const actor = userEvent.setup();
+    render(
+      <MediaCard
+        title="Arrival"
+        subtitle="2016"
+        status={{ label: 'Available · 6 of 10', tone: 'success', isIconOnly: true }}
+        onSelect={vi.fn()}
+      />,
+    );
+
+    const tip = () => document.querySelector('[data-slot="tooltip-content"]');
+    const card = screen.getByRole('button');
+    const mark = screen.getByRole('img', { name: 'Available · 6 of 10' });
+    const matches = card.matches.bind(card);
+
+    vi.spyOn(card, 'matches').mockImplementation(
+      (selector) => selector === ':focus-visible' || matches(selector),
+    );
+
+    await actor.tab();
+    await actor.hover(mark);
+    await actor.tab();
+
+    expect(tip()).toHaveTextContent('Available · 6 of 10');
+
+    await actor.unhover(mark);
+
+    await waitFor(() => {
+      expect(tip()).toBeNull();
+    });
   });
 });

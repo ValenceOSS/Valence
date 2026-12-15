@@ -24,7 +24,7 @@ describe('BookFormats', () => {
 
     expect(screen.getByText('Ebook')).toBeInTheDocument();
     expect(screen.getByText('Audiobook')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: '12 parts, In the library' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: '12 parts, Available' })).toBeInTheDocument();
     expect(screen.getByText(/Ann Reader/)).toBeInTheDocument();
   });
 

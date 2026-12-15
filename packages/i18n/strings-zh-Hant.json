@@ -2165,16 +2165,6 @@
     "context": "A status of a title in the admin Catalogue: it's in the library but nothing new is fetched for it."
   },
   {
-    "handler": "client.requests.titleStatusNames.nothingFound",
-    "text": "找不到",
-    "context": "A status in the admin catalogue: every search for this title's missing parts has finished and none found a release it could take."
-  },
-  {
-    "handler": "client.requests.titleStatusNames.queued",
-    "text": "等待搜尋",
-    "context": "A status in the admin catalogue: this title has been asked for, and is waiting its turn to be searched for or to come out."
-  },
-  {
     "handler": "client.requests.titleStatusNames.toApprove",
     "text": "待核准",
     "context": "A status of a title in the admin Catalogue: someone asked for it and it's waiting for an admin to approve it."
@@ -2852,7 +2842,7 @@
   {
     "handler": "common.available",
     "text": "可用",
-    "context": "Shown, used in several places, among them the server card in the choose server of the television app and the requests (from `describeItemBadge`)."
+    "context": "Shown, used in several places, among them the server card in the choose server of the television app and the requests (from `describeItemBadge`). Also where a title stands in the admin catalogue and on its page: it is in the library."
   },
   {
     "handler": "common.aWeek",
@@ -5669,7 +5659,7 @@
   {
     "handler": "common.notFound",
     "text": "找不到",
-    "context": "Beside an album in the window for requesting a playlist's missing songs, on the web and the phone, when the catalogue has no album matching the song."
+    "context": "Beside an album in the window for requesting a playlist's missing songs, on the web and the phone, when the catalogue has no album matching the song. Also where a title stands in the admin catalogue and on its page: every search for its missing parts has finished and none found a release it could take."
   },
   {
     "handler": "common.nothingAbove",
@@ -8388,7 +8378,7 @@
   {
     "handler": "common.waiting",
     "text": "等待中",
-    "context": "Shown, used in several places, among them the downloads of the phone app and the running work dialog in the admin area."
+    "context": "Shown, used in several places, among them the downloads of the phone app and the running work dialog in the admin area. Also where a title stands in the admin catalogue and on its page: it has been asked for, and is waiting its turn to be searched for or to come out."
   },
   {
     "handler": "common.waitingForYou",
@@ -29828,7 +29818,7 @@
   {
     "handler": "screens.adminArea.titlePage.seasonList.heldOfTotal",
     "text": "{held} / {total}",
-    "context": "How many of a season’s episodes are in the library, beside its bar. {held} is how many are; {total} is how many there are."
+    "context": "How many of a season’s episodes are in the library, beside its bar. {held} is how many are; {total} is how many there are. Also beside the mark on a poster in the admin Catalogue, for a title in the library with only some of its episodes or tracks here."
   },
   {
     "handler": "screens.adminArea.titlePage.seriesBookList.alsoInThisWorld",

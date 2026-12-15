@@ -10,6 +10,7 @@ type LinkProps = {
   isCurrent?: boolean;
   onPointerEnter?: () => void;
   onFocus?: (event: FocusEvent<HTMLAnchorElement>) => void;
+  onBlur?: () => void;
   onClick?: () => void;
   opensHere?: boolean;
   downloadAs?: string;

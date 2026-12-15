@@ -1,4 +1,5 @@
 import { Film, Info } from '@keyline-icons/react';
+import { CircleQuestion } from '@keyline-icons/react/fill';
 import { AgeRating } from '@ValenceUI/AgeRating';
 import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
@@ -17,6 +18,7 @@ import { StatusMark } from '@ValenceUI/StatusMark';
 import { StatusRing } from '@ValenceUI/StatusRing';
 import { StepTrail } from '@ValenceUI/StepTrail';
 import { TomatoMark } from '@ValenceUI/TomatoMark';
+import { ToneMark } from '@ValenceUI/ToneMark';
 import { WatchedBar } from '@ValenceUI/WatchedBar';
 import { ROLE_COLOURS } from '@ValenceUI/tokens/roleColours';
 import { SplashScreenDemo } from '@ValenceLanding/components/UiLibraryPage/examples/demos/SplashScreenDemo';
@@ -60,6 +62,28 @@ const FEEDBACK_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
           <Badge size="sm">Small</Badge>
           <Badge size="md">Medium</Badge>
           <Badge colour={ROLE_COLOURS[5]}>Custom</Badge>
+        </div>
+      ),
+    },
+  ],
+  ToneMark: [
+    {
+      title: 'Tones',
+      render: () => (
+        <div className="flex flex-wrap items-center gap-2">
+          {(['success', 'waiting', 'busy', 'warning', 'danger'] as const).map((tone) => (
+            <ToneMark key={tone} tone={tone} label={tone} />
+          ))}
+          <ToneMark tone="highlight" icon={CircleQuestion} label="highlight, with its own mark" />
+        </div>
+      ),
+    },
+    {
+      title: 'Sizes',
+      render: () => (
+        <div className="flex items-center gap-2">
+          <ToneMark tone="success" label="Small" />
+          <ToneMark tone="success" size="md" label="Medium" />
         </div>
       ),
     },
