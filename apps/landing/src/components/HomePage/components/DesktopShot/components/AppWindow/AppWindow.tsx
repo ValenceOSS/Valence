@@ -7,6 +7,7 @@ import { aboutQueries } from '@ValenceClient/query/aboutQueries';
 import { ShowcaseScope } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope';
 import { APP_WIDTH } from '@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/APP_WIDTH';
 import { LARGEST_SCALE } from '@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/LARGEST_SCALE';
+import { WIDEST_APP } from '@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/WIDEST_APP';
 import type { QueryClient } from '@tanstack/react-query';
 import type { AppWindowProps } from './AppWindow.types';
 
@@ -25,7 +26,7 @@ const seedTheFrame = (cache: QueryClient): void => {
 const ignore = (): void => {};
 
 /**
- * The real Valence app, its top bar lit at whichever place it is shown on and the page passed in drawn inside, laid out at the desktop window's width and scaled to fit, or on a large screen laid out wider rather than magnified past three quarters, its page held still whatever the landing scrolls.
+ * The real Valence app, its top bar lit at whichever place it is shown on and the page passed in drawn inside, laid out at the desktop window's width and scaled to fit, or on a large screen laid out wider rather than magnified past three quarters, though never wider than a large monitor's window, its page held still whatever the landing scrolls.
  *
  * @param here - Which place in the app's top bar is lit.
  * @param children - The page drawn inside the app.
@@ -42,7 +43,10 @@ const AppWindow = ({ here, children }: AppWindowProps) => {
     }
 
     const fit = () => {
-      const fitted = Math.min(element.clientWidth / APP_WIDTH, LARGEST_SCALE);
+      const fitted = Math.max(
+        Math.min(element.clientWidth / APP_WIDTH, LARGEST_SCALE),
+        element.clientWidth / WIDEST_APP,
+      );
 
       setScale(fitted);
       element.style.setProperty('--app-svh', `${String(element.clientHeight / fitted / 100)}px`);
