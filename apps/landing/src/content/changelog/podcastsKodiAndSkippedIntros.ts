@@ -43,6 +43,12 @@ const podcastsKodiAndSkippedIntros: ChangelogEntry = {
   ],
   lists: [
     {
+      title: 'Security',
+      items: [
+        'Each plugin keeps to its own permissions in the sandbox, so one can no longer act with another’s (GHSA-9v83-j847-2cvx, low severity). Update to 1.11 if you run plugins.',
+      ],
+    },
+    {
       title: 'Improvements',
       items: [
         'A new palette, new fonts and a new profile page across the phone, the web and the sites.',
