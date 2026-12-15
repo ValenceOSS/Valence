@@ -1,5 +1,5 @@
 import { render, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FeatureVisual } from './FeatureVisual';
 import type { FeatureVisualKind } from './FeatureVisual.types';
 
@@ -80,6 +80,10 @@ class NeverSeen extends SeenAtOnce {
     );
   }
 }
+
+beforeAll(async () => {
+  await import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/DevicesVignette/DevicesVignette');
+}, 60_000);
 
 beforeEach(() => {
   vi.stubGlobal('IntersectionObserver', SeenAtOnce);
