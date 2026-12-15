@@ -17,7 +17,7 @@ const HEADING =
 /**
  * What Valence does, in a grey section: the kinds of thing it does down the left, a list that follows
  * the page down the section and rests at its foot, and one Valence window on the right, following the page the same
- * way, both held in the middle of the screen, showing the lit kind, which changes as the page scrolls on, with a bar filling under it. Pressing a kind scrolls to
+ * way, both held in the middle of the screen and the window never taller than it, showing the lit kind, which changes as the page scrolls on, with a bar filling under it. Pressing a kind scrolls to
  * it. On a narrow screen each kind is simply followed by its window. The windows are only drawn on the
  * layout in use, and the wide one only once the page has come near it.
  */
@@ -115,7 +115,11 @@ const HomeFeatures = () => {
 
         <div className="h-[420vh]">
           <div className="sticky top-[var(--site-nav)] flex h-[calc(100svh-var(--site-nav))] flex-col justify-center py-8">
-            {chosen === undefined || !isWide || !isNear ? null : <FeatureStage shown={chosen} />}
+            {chosen === undefined || !isWide || !isNear ? null : (
+              <div className="mx-auto w-full max-w-[calc((100svh-var(--site-nav)-4rem)*1.6)]">
+                <FeatureStage shown={chosen} />
+              </div>
+            )}
           </div>
         </div>
       </div>

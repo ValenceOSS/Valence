@@ -1,5 +1,6 @@
 import { dialogsSideBySide } from './dialogsSideBySide';
 import { aNewPlayerAndANewLook } from './aNewPlayerAndANewLook';
+import { podcastsKodiAndSkippedIntros } from './podcastsKodiAndSkippedIntros';
 import { facesAndArtCards } from './facesAndArtCards';
 import { linkedServersAndCalendars } from './linkedServersAndCalendars';
 import { liveTvAndTheBrowser } from './liveTvAndTheBrowser';
@@ -17,6 +18,7 @@ import { thePhoneRebuilt } from './thePhoneRebuilt';
 import type { ChangelogEntry } from './ChangelogEntry';
 
 const CHANGELOG: readonly ChangelogEntry[] = [
+  podcastsKodiAndSkippedIntros,
   aNewPlayerAndANewLook,
   musicBooksAndTheMetadataEditor,
   thePhoneRebuilt,
