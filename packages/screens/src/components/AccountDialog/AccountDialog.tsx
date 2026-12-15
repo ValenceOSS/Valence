@@ -1,22 +1,11 @@
-import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { stepSlide } from '@ValenceUI/animations/stepSlide';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import { Icon } from '@ValenceUI/Icon';
-import { LogOut as LogOutIcon, X as XIcon } from '@keyline-icons/react';
+import { LogOut as LogOutIcon } from '@keyline-icons/react';
 import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { Sidebar } from '@ValenceUI/Sidebar';
 import { notify } from '@ValenceUI/notify';
-import { useMatchesMedia } from '@ValenceUI/useMatchesMedia';
-import { cn } from '@ValenceUI/cn';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { AccountArea } from '@ValenceScreens/components/AccountArea/AccountArea';
-import { AccountGlow } from '@ValenceScreens/components/AccountDialog/components/AccountGlow/AccountGlow';
-import { AccountPageHead } from '@ValenceScreens/components/AccountDialog/components/AccountPageHead/AccountPageHead';
+import { AccountWindow } from '@ValenceScreens/components/AccountWindow/AccountWindow';
 import { accountPageDetail } from '@ValenceClient/accounts/accountPageDetail';
 import { AccountHead } from '@ValenceScreens/components/AccountDialog/components/AccountHead/AccountHead';
 import { BuildInfoFooter } from '@ValenceScreens/components/AccountDialog/components/BuildInfoFooter/BuildInfoFooter';
@@ -43,8 +32,6 @@ import { tvBrowserOf } from '@ValenceCore/functions/tvBrowserOf';
 import { chooseTheLayout } from '@ValenceClient/platform/chooseTheLayout';
 
 const FOR_THE_OWNER: ReadonlySet<string> = new Set(['profiles', 'security', 'devices']);
-
-const ROOM_FOR_TWO = '(min-width: 48rem)';
 
 const SIGN_OUT = 'sign-out';
 
@@ -73,25 +60,7 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
   const { user, refresh } = useShell();
   const { mayAdminister, isDemo } = useWhatIMayDo();
   const leave = useSignOut();
-  const hasRoomForTwo = useMatchesMedia(ROOM_FOR_TWO);
   const isOpen = panel !== null;
-  const [wasOpen, setWasOpen] = useState(false);
-  const [isListShown, setIsListShown] = useState(true);
-  const [hasLeftTheList, setHasLeftTheList] = useState(false);
-
-  if (isOpen !== wasOpen) {
-    setWasOpen(isOpen);
-
-    if (isOpen) {
-      setIsListShown(panel === ACCOUNT_OPENS_ON);
-      setHasLeftTheList(false);
-    }
-  }
-
-  if (isOpen && !hasRoomForTwo && !isListShown && !hasLeftTheList) {
-    setHasLeftTheList(true);
-  }
-
   const asked = useQuery({ ...profileQueries.watching(), enabled: isOpen });
   const profile = asked.data ?? null;
   const contributions = useQuery({ ...pluginQueries.contributions(), enabled: isOpen });
@@ -125,22 +94,6 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
     : (pages.find((page) => page.id === panel) ?? pages.at(0));
   const showing = isWaitingForTheOwner ? panel : (chosen?.id ?? ACCOUNT_OPENS_ON);
   const showingPlugin = pluginPages.find((page) => page.id === panel) ?? null;
-  const isShowingTheList = !hasRoomForTwo && isListShown;
-  const prefersReducedMotion = useReducedMotionConfig();
-  const [seen, setSeen] = useState(showing);
-  const [direction, setDirection] = useState(1);
-
-  if (showing !== seen) {
-    setDirection(
-      pages.findIndex((page) => page.id === showing) >= pages.findIndex((page) => page.id === seen)
-        ? 1
-        : -1,
-    );
-    setSeen(showing);
-  }
-
-  const isShowingThePage = hasRoomForTwo || !isListShown;
-
   usePluginWithdrawn(showingPlugin?.pluginId ?? null, (change) => {
     onPanel(ACCOUNT_OPENS_ON);
     notify.say(
@@ -153,164 +106,85 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
   };
 
   return (
-    <Dialog
+    <AccountWindow
       label={say('screens.accountDialog.yourAccount')}
       isOpen={isOpen}
       onClose={onClose}
-      size="stage"
-    >
-      <div className="@container relative flex min-h-0 flex-1">
-        <Button
-          variant="ghost"
-          size="sm"
-          isIconOnly
-          label={say('common.close')}
-          onClick={onClose}
-          className="absolute end-4 top-4 z-10"
-        >
-          <Icon of={XIcon} size={16} />
-        </Button>
-
-        {hasRoomForTwo || isShowingTheList ? (
-          <div
-            className={cn(
-              'relative isolate flex min-h-0 flex-col',
-              hasRoomForTwo ? 'w-72 shrink-0 [--panel-width:18rem]' : 'flex-1 [--panel-width:100%]',
-            )}
-          >
-            <div
-              aria-hidden
-              className={cn(
-                'pointer-events-none absolute inset-0 -z-20 bg-[var(--frame-back)]',
-                '[mask-image:linear-gradient(to_bottom,transparent,black_20rem)]',
-                hasRoomForTwo ? 'border-e border-[var(--surface-line)]' : '',
-              )}
-            />
-
-            <AccountGlow />
-
-            <Sidebar
-              label={say('common.whatToChange')}
-              lead={
-                <AccountHead
-                  marks={
-                    <>
-                      {mayAdminister ? (
-                        <Badge size="sm" tone="solid">
-                          {say('screens.accountDialog.admin')}
-                        </Badge>
-                      ) : null}
-                      {isDemo ? (
-                        <Badge size="sm" tone="solid">
-                          {say('common.sharedDemo')}
-                        </Badge>
-                      ) : null}
-                    </>
-                  }
-                  onKept={readAgain}
-                />
-              }
-              groups={[
-                ...groups,
-                {
-                  id: SIGN_OUT,
-                  items: [
-                    {
-                      id: SIGN_OUT,
-                      label: say('common.signOut'),
-                      icon: LogOutIcon,
-                      isDestructive: true,
-                    },
-                  ],
-                },
-              ]}
-              areGroupsFoldable={false}
-              risesIn={!hasLeftTheList}
-              value={hasRoomForTwo ? showing : ''}
-              onSelect={(next) => {
-                if (next === SIGN_OUT) {
-                  void leave();
-
-                  return;
-                }
-
-                setIsListShown(false);
-                onPanel(next);
+      colour={profile?.colour ?? null}
+      lead={
+        <AccountHead
+          marks={
+            <>
+              {mayAdminister ? (
+                <Badge size="sm" tone="solid">
+                  {say('screens.accountDialog.admin')}
+                </Badge>
+              ) : null}
+              {isDemo ? (
+                <Badge size="sm" tone="solid">
+                  {say('common.sharedDemo')}
+                </Badge>
+              ) : null}
+            </>
+          }
+          onKept={readAgain}
+        />
+      }
+      groups={groups}
+      actions={[
+        {
+          id: SIGN_OUT,
+          label: say('common.signOut'),
+          icon: LogOutIcon,
+          isDestructive: true,
+          onChoose: () => {
+            void leave();
+          },
+        },
+      ]}
+      showing={showing}
+      startsOnTheList={panel === ACCOUNT_OPENS_ON}
+      onShow={onPanel}
+      footer={
+        <>
+          {tvBrowserOf(window.navigator.userAgent) === null ? null : (
+            <Button
+              variant="secondary"
+              onClick={() => {
+                chooseTheLayout('tv', document);
               }}
-              footer={
-                <>
-                  {tvBrowserOf(window.navigator.userAgent) === null ? null : (
-                    <Button
-                      variant="secondary"
-                      onClick={() => {
-                        chooseTheLayout('tv', document);
-                      }}
-                    >
-                      {say('screens.accountDialog.useTheTvLayout')}
-                    </Button>
-                  )}
+            >
+              {say('screens.accountDialog.useTheTvLayout')}
+            </Button>
+          )}
 
-                  <div className="px-3 pb-1">
-                    <BuildInfoFooter />
-                  </div>
-                </>
-              }
-            />
+          <div className="px-3 pb-1">
+            <BuildInfoFooter />
           </div>
-        ) : null}
+        </>
+      }
+      title={chosen?.label ?? say('common.profile')}
+      fills={showing === 'devices'}
+      detail={
+        showingPlugin === null
+          ? accountPageDetail(showing)
+          : say('common.fromPluginName', { pluginName: showingPlugin.pluginName })
+      }
+    >
+      {isDemo ? (
+        <p className="mb-4 text-sm text-text-muted">{say('common.thisIsASharedDemoAccount')}</p>
+      ) : null}
 
-        {isShowingThePage ? (
-          <div className="relative isolate flex min-w-0 flex-1 flex-col overflow-hidden">
-            <AnimatePresence mode="popLayout" custom={direction} initial={false}>
-              <motion.div
-                key={showing}
-                custom={direction}
-                variants={stepSlide(prefersReducedMotion, 'y')}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={revealTransition(prefersReducedMotion)}
-                className="flex min-h-0 flex-1 flex-col"
-              >
-                <AccountPageHead
-                  title={chosen?.label ?? say('common.profile')}
-                  detail={
-                    showingPlugin === null
-                      ? accountPageDetail(showing)
-                      : say('common.fromPluginName', { pluginName: showingPlugin.pluginName })
-                  }
-                  {...(hasRoomForTwo
-                    ? {}
-                    : {
-                        onBack: () => {
-                          setIsListShown(true);
-                        },
-                      })}
-                />
-
-                <DialogContent className="pt-1">
-                  {isDemo ? (
-                    <p className="mb-4 text-sm text-text-muted">
-                      {say('common.thisIsASharedDemoAccount')}
-                    </p>
-                  ) : null}
-
-                  {isWaitingForTheOwner ? null : (
-                    <AccountArea
-                      user={user}
-                      panel={showing}
-                      onChanged={readAgain}
-                      pluginPages={pluginPages}
-                      appPlugins={contributions.data?.apps ?? []}
-                    />
-                  )}
-                </DialogContent>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        ) : null}
-      </div>
-    </Dialog>
+      {isWaitingForTheOwner ? null : (
+        <AccountArea
+          user={user}
+          panel={showing}
+          onChanged={readAgain}
+          pluginPages={pluginPages}
+          appPlugins={contributions.data?.apps ?? []}
+        />
+      )}
+    </AccountWindow>
   );
 };
 

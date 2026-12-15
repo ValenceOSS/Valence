@@ -1,15 +1,14 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AccountsPanel } from './AccountsPanel';
-import { notify } from '@ValenceUI/notify';
 import type { Account } from '@ValenceClient/admin/fetchAccounts';
+import type { AccountEditorProps } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/AccountEditor.types';
 
 const accountMocks = vi.hoisted(() => ({
   fetchAccounts: vi.fn<() => Promise<Account[]>>(),
   inviteAccount: vi.fn(),
-  editAccount: vi.fn(),
   banAccount: vi.fn(),
   unbanAccount: vi.fn(),
   removeAccount: vi.fn(),
@@ -54,45 +53,77 @@ vi.mock('@ValenceClient/session/useWhatIMayDo', () => ({
   }),
 }));
 
-const sessionMocks = vi.hoisted(() => ({
-  fetchAccountSessions: vi.fn(),
-  endAccountSession: vi.fn(),
-  endAccountSessions: vi.fn(),
-}));
+const notify = vi.hoisted(() => ({ failed: vi.fn(), worked: vi.fn() }));
 
-vi.mock('@ValenceClient/admin/fetchAccountSessions', () => sessionMocks);
-
-beforeEach(() => {
-  granted.withheld.clear();
-  sessionMocks.fetchAccountSessions.mockReset().mockResolvedValue([]);
-  sessionMocks.endAccountSessions.mockReset().mockResolvedValue(null);
-});
-
-const LINK = { url: 'https://valence.example/welcome/abc', expiresAt: '2099-01-01T00:00:00.000Z' };
-vi.mock('@ValenceUI/notify', () => ({
-  notify: { worked: vi.fn(), failed: vi.fn() },
-}));
+vi.mock('@ValenceUI/notify', () => ({ notify }));
 
 const mocks = vi.hoisted(() => ({
-  fetchPermissionCatalogue: vi.fn(),
   fetchRoles: vi.fn(),
   fetchAccountPermissions: vi.fn(),
-  assignRole: vi.fn(),
-  removeRole: vi.fn(),
 }));
 
 vi.mock('@ValenceClient/admin/fetchRoles', () => mocks);
 
-const accessMocks = vi.hoisted(() => ({
-  fetchLibraryAccess: vi.fn(),
-  setLibraryAccess: vi.fn(),
-  setCeiling: vi.fn(),
-}));
+vi.mock(
+  '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/AccountEditor',
+  () => ({
+    AccountEditor: ({
+      account,
+      page,
+      onPage,
+      onClose,
+      held,
+      roles,
+      onChanged,
+      onBan,
+      onLetBackIn,
+    }: AccountEditorProps) =>
+      account === null ? null : (
+        <section aria-label={`Editing ${account.name}`}>
+          <p>{`On the ${page} page`}</p>
+          <p>{held === null ? 'No link held' : held.url}</p>
+          <p>{`${roles.length} roles to give`}</p>
+          <button
+            type="button"
+            onClick={() => {
+              onPage('roles');
+            }}
+          >
+            Show roles
+          </button>
+          <button type="button" onClick={onClose}>
+            Close the editor
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              void onChanged();
+            }}
+          >
+            Say something changed
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              onBan(account);
+            }}
+          >
+            Ban from the editor
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              onLetBackIn(account);
+            }}
+          >
+            Unban from the editor
+          </button>
+        </section>
+      ),
+  }),
+);
 
-vi.mock('@ValenceClient/admin/fetchLibraryAccess', () => accessMocks);
-
-const FILMS = '2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f';
-const SHOWS = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
+const LINK = { url: 'https://valence.example/welcome/abc', expiresAt: '2099-01-01T00:00:00.000Z' };
 
 const account = (overrides: Partial<Account> = {}): Account => ({
   id: 'usr_1',
@@ -163,34 +194,22 @@ const openInvite = async (user: ReturnType<typeof userEvent.setup>) => {
 };
 
 /**
- * Opens Dan's account for editing on one of its tabs.
+ * Opens somebody's account in the editor from their name in the list.
+ *
+ * @returns The editor, as it stands in for the real one.
  */
-const edit = async (user: ReturnType<typeof userEvent.setup>, tab: 'Roles' | 'Libraries') => {
-  await choose(user, 'Dan', /Edit account/);
-  await user.click(await screen.findByRole('tab', { name: tab }));
-};
+const edit = async (user: ReturnType<typeof userEvent.setup>, name: string) => {
+  await user.click(await screen.findByRole('button', { name: `Edit ${name}` }));
 
-/**
- * Opens Dan's roles once the server has said which ones he holds, since the switches are drawn from
- * the list of roles before that answer lands and a press made too early would be overwritten by it.
- */
-const editRoles = async (user: ReturnType<typeof userEvent.setup>) => {
-  await edit(user, 'Roles');
-
-  await waitFor(() => {
-    expect(screen.getByRole('switch', { name: 'Give Dan the Member role' })).toBeChecked();
-  });
-};
-
-/**
- * Saves whatever has been changed in the open editor.
- */
-const save = async (user: ReturnType<typeof userEvent.setup>) => {
-  await user.click(await screen.findByRole('button', { name: 'Save changes' }));
+  return screen.findByRole('region', { name: `Editing ${name}` });
 };
 
 describe('AccountsPanel', () => {
   beforeEach(() => {
+    granted.withheld.clear();
+    notify.failed.mockReset();
+    notify.worked.mockReset();
+
     for (const mock of [...Object.values(mocks), ...Object.values(accountMocks)]) {
       mock.mockReset();
     }
@@ -210,24 +229,13 @@ describe('AccountsPanel', () => {
     accountMocks.banAccount.mockResolvedValue(null);
     accountMocks.unbanAccount.mockResolvedValue(null);
     accountMocks.removeAccount.mockResolvedValue(null);
-    accountMocks.editAccount.mockResolvedValue(null);
 
-    mocks.fetchPermissionCatalogue.mockResolvedValue(['jobs.run', 'jobs.runDestructive']);
     mocks.fetchRoles.mockResolvedValue({ roles: [ADMINISTRATOR, MEMBER], outOfReach: [] });
     mocks.fetchAccountPermissions.mockResolvedValue({
       roles: [MEMBER],
       overrides: [],
       effective: ['sharing.link'],
     });
-    mocks.assignRole.mockResolvedValue(null);
-    mocks.removeRole.mockResolvedValue(null);
-
-    accessMocks.fetchLibraryAccess.mockReset().mockResolvedValue([
-      { id: FILMS, name: 'Films', mayView: true, maximumAge: null, allowsUnrated: false },
-      { id: SHOWS, name: 'Shows', mayView: true, maximumAge: null, allowsUnrated: false },
-    ]);
-    accessMocks.setLibraryAccess.mockReset().mockResolvedValue(null);
-    accessMocks.setCeiling.mockReset().mockResolvedValue(null);
   });
 
   it('lists everybody with an account', async () => {
@@ -324,6 +332,14 @@ describe('AccountsPanel', () => {
     expect(await screen.findByText('Administrator')).toBeInTheDocument();
   });
 
+  it('shows when each account last signed in', async () => {
+    accountMocks.fetchAccounts.mockResolvedValue([account({ lastSignedInAt: null })]);
+
+    renderInAnAddress(<AccountsPanel />);
+
+    expect(await screen.findByText('Never')).toBeInTheDocument();
+  });
+
   describe('banning', () => {
     it('bans somebody', async () => {
       const user = userEvent.setup({ delay: null });
@@ -370,6 +386,18 @@ describe('AccountsPanel', () => {
       expect(await screen.findByRole('alert')).toHaveTextContent(
         'That would leave no administrators',
       );
+    });
+
+    it('offers no ban to somebody who may not ban', async () => {
+      granted.withheld.add('account.manage');
+
+      const user = userEvent.setup({ delay: null });
+      renderInAnAddress(<AccountsPanel />);
+
+      await user.click(await screen.findByRole('button', { name: 'Actions for Dan' }));
+
+      expect(await screen.findByRole('menuitem', { name: /Delete account/ })).toBeInTheDocument();
+      expect(screen.queryByRole('menuitem', { name: /^Ban/ })).not.toBeInTheDocument();
     });
   });
 
@@ -486,7 +514,7 @@ describe('AccountsPanel', () => {
       expect(screen.queryByText('Sam')).not.toBeInTheDocument();
     });
 
-    it('offers a new link where the old one is not held, and shows it in the editor', async () => {
+    it('makes a new link where the old one is not held, and opens it in the editor on its signing-in page', async () => {
       accountMocks.fetchAccounts.mockResolvedValue([
         account({ ...WAITING, setup: { state: 'expired', expiresAt: '2026-01-01T00:00:00.000Z' } }),
       ]);
@@ -499,7 +527,11 @@ describe('AccountsPanel', () => {
       await user.click(screen.getByRole('button', { name: /New link/ }));
 
       expect(linkMocks.issueSetupLink).toHaveBeenCalledWith('usr_3', 7);
-      expect(await screen.findByText(LINK.url)).toBeInTheDocument();
+
+      const editor = await screen.findByRole('region', { name: 'Editing Alex' });
+
+      expect(within(editor).getByText('On the signIn page')).toBeInTheDocument();
+      expect(within(editor).getByText(LINK.url)).toBeInTheDocument();
     });
 
     it('offers an account in use a link to choose a new password', async () => {
@@ -528,31 +560,6 @@ describe('AccountsPanel', () => {
     });
   });
 
-  it('shows when each account last signed in', async () => {
-    accountMocks.fetchAccounts.mockResolvedValue([account({ lastSignedInAt: null })]);
-
-    renderInAnAddress(<AccountsPanel />);
-
-    expect(await screen.findByText('Never')).toBeInTheDocument();
-  });
-
-  it('changes a username from the editor', async () => {
-    const user = userEvent.setup({ delay: null });
-    renderInAnAddress(<AccountsPanel />);
-
-    await choose(user, 'Dan', /Edit account/);
-
-    const field = await screen.findByLabelText('Username');
-
-    await user.clear(field);
-    await user.type(field, 'daniel');
-    await save(user);
-
-    await waitFor(() => {
-      expect(accountMocks.editAccount).toHaveBeenCalledWith('usr_1', { username: 'daniel' });
-    });
-  });
-
   describe('removing', () => {
     it('removes somebody', async () => {
       const user = userEvent.setup({ delay: null });
@@ -577,539 +584,165 @@ describe('AccountsPanel', () => {
     });
   });
 
-  it('opens somebody for editing, named as theirs', async () => {
-    const user = userEvent.setup({ delay: null });
-    renderInAnAddress(<AccountsPanel />);
+  describe('the editor', () => {
+    it('opens nobody until somebody is chosen', async () => {
+      renderInAnAddress(<AccountsPanel />);
 
-    await choose(user, 'Dan', /Edit account/);
+      await screen.findByText('@dan · dan@valence.local');
 
-    expect(await screen.findByRole('heading', { name: 'Edit Dan' })).toBeInTheDocument();
-  });
-
-  it('closes the editor without having to pick another account', async () => {
-    const user = userEvent.setup({ delay: null });
-    renderInAnAddress(<AccountsPanel />);
-
-    await choose(user, 'Dan', /Edit account/);
-    await user.click(await screen.findByRole('button', { name: 'Close' }));
-
-    await waitFor(() => {
-      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    });
-  });
-
-  it('keeps what is being changed when the account is read again behind it', async () => {
-    const user = userEvent.setup({ delay: null });
-    renderInAnAddress(<AccountsPanel />);
-
-    await editRoles(user);
-    await user.click(screen.getByRole('switch', { name: 'Give Dan the Administrator role' }));
-    await user.click(screen.getByRole('tab', { name: 'Profile' }));
-
-    const name = await screen.findByLabelText('Name');
-
-    await user.clear(name);
-    await user.type(name, 'Daniel');
-
-    accountMocks.fetchAccounts.mockResolvedValue([
-      account({ lastSignedInAt: '2026-10-23T12:00:00.000Z' }),
-      ...ACCOUNTS.slice(1),
-    ]);
-    mocks.fetchAccountPermissions.mockResolvedValue({
-      roles: [MEMBER],
-      overrides: [],
-      effective: [],
+      expect(screen.queryByRole('region', { name: /^Editing/ })).not.toBeInTheDocument();
     });
 
-    await user.click(screen.getByRole('tab', { name: 'Signing in' }));
-    await user.click(await screen.findByRole('button', { name: 'Sign out everywhere' }));
-    await user.click(await screen.findByRole('button', { name: 'Sign out device' }));
-
-    await waitFor(() => {
-      expect(mocks.fetchAccountPermissions).toHaveBeenCalledTimes(2);
-    });
-
-    await user.click(screen.getByRole('tab', { name: 'Profile' }));
-
-    expect(await screen.findByLabelText('Name')).toHaveValue('Daniel');
-
-    await user.click(screen.getByRole('tab', { name: 'Roles' }));
-
-    expect(
-      await screen.findByRole('switch', { name: 'Give Dan the Administrator role' }),
-    ).toBeChecked();
-  });
-
-  it('reads the account again when a save stops part-way, so what did land shows', async () => {
-    mocks.assignRole.mockResolvedValue({ message: 'That role is equal to or higher than yours.' });
-
-    const user = userEvent.setup({ delay: null });
-    renderInAnAddress(<AccountsPanel />);
-
-    await editRoles(user);
-    await user.click(screen.getByRole('switch', { name: 'Give Dan the Administrator role' }));
-    await user.click(screen.getByRole('tab', { name: 'Profile' }));
-
-    const name = await screen.findByLabelText('Name');
-
-    await user.clear(name);
-    await user.type(name, 'Daniel');
-
-    const reads = accountMocks.fetchAccounts.mock.calls.length;
-
-    await save(user);
-
-    expect(await screen.findByRole('alert')).toHaveTextContent('equal to or higher than yours');
-    expect(accountMocks.editAccount).toHaveBeenCalledWith('usr_1', { name: 'Daniel' });
-
-    await waitFor(() => {
-      expect(accountMocks.fetchAccounts.mock.calls.length).toBeGreaterThan(reads);
-    });
-  });
-
-  it('leaves alone what somebody else changed about the account while it was open', async () => {
-    mocks.assignRole.mockResolvedValueOnce({
-      message: 'That role is equal to or higher than yours.',
-    });
-
-    const user = userEvent.setup({ delay: null });
-    renderInAnAddress(<AccountsPanel />);
-
-    await editRoles(user);
-    await user.click(screen.getByRole('switch', { name: 'Give Dan the Administrator role' }));
-    await user.click(screen.getByRole('tab', { name: 'Profile' }));
-
-    const name = await screen.findByLabelText('Name');
-
-    await user.clear(name);
-    await user.type(name, 'Daniel');
-
-    accountMocks.fetchAccounts.mockResolvedValue([
-      account({ email: 'daniel@valence.local' }),
-      ...ACCOUNTS.slice(1),
-    ]);
-    mocks.fetchAccountPermissions.mockResolvedValue({
-      roles: [MEMBER],
-      overrides: [],
-      effective: ['sharing.link'],
-    });
-
-    await save(user);
-    await screen.findByRole('alert');
-    await save(user);
-
-    await waitFor(() => {
-      expect(mocks.assignRole).toHaveBeenCalledTimes(2);
-    });
-    expect(accountMocks.editAccount).toHaveBeenCalledTimes(2);
-    expect(accountMocks.editAccount).toHaveBeenNthCalledWith(1, 'usr_1', { name: 'Daniel' });
-    expect(accountMocks.editAccount).toHaveBeenNthCalledWith(2, 'usr_1', { name: 'Daniel' });
-  });
-
-  it('offers no roles to somebody who may not give them', async () => {
-    granted.withheld.add('account.roles');
-
-    const user = userEvent.setup({ delay: null });
-    renderInAnAddress(<AccountsPanel />);
-
-    await choose(user, 'Dan', /Edit account/);
-
-    expect(await screen.findByRole('tab', { name: 'Profile' })).toBeInTheDocument();
-    expect(screen.queryByRole('tab', { name: 'Roles' })).not.toBeInTheDocument();
-    expect(mocks.fetchRoles).not.toHaveBeenCalled();
-    expect(mocks.fetchAccountPermissions).not.toHaveBeenCalled();
-  });
-
-  it('offers no ban to somebody who may not ban', async () => {
-    granted.withheld.add('account.manage');
-
-    const user = userEvent.setup({ delay: null });
-    renderInAnAddress(<AccountsPanel />);
-
-    await user.click(await screen.findByRole('button', { name: 'Actions for Dan' }));
-
-    expect(await screen.findByRole('menuitem', { name: /Delete account/ })).toBeInTheDocument();
-    expect(screen.queryByRole('menuitem', { name: /^Ban/ })).not.toBeInTheDocument();
-  });
-
-  it('will not save until something has changed', async () => {
-    const user = userEvent.setup({ delay: null });
-    renderInAnAddress(<AccountsPanel />);
-
-    await editRoles(user);
-
-    expect(screen.getByRole('button', { name: 'Save changes' })).toBeDisabled();
-  });
-
-  describe('roles', () => {
-    it('marks the ones they hold', async () => {
+    it('opens the account chosen from its menu, on its profile page', async () => {
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
-      await editRoles(user);
+      await choose(user, 'Dan', /Edit account/);
 
-      expect(screen.getByRole('switch', { name: 'Give Dan the Member role' })).toBeChecked();
-      expect(
-        screen.getByRole('switch', { name: 'Give Dan the Administrator role' }),
-      ).not.toBeChecked();
+      const editor = await screen.findByRole('region', { name: 'Editing Dan' });
+
+      expect(within(editor).getByText('On the profile page')).toBeInTheDocument();
+      expect(within(editor).getByText('No link held')).toBeInTheDocument();
     });
 
-    it('gives one they do not hold', async () => {
+    it('opens an account from its name in the list', async () => {
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
-      await editRoles(user);
-      await user.click(screen.getByRole('switch', { name: 'Give Dan the Administrator role' }));
-      await save(user);
+      expect(await edit(user, 'Sam')).toBeInTheDocument();
+      expect(screen.queryByRole('region', { name: 'Editing Dan' })).not.toBeInTheDocument();
+    });
+
+    it('moves to the page the editor asks for', async () => {
+      const user = userEvent.setup({ delay: null });
+      renderInAnAddress(<AccountsPanel />);
+
+      const editor = await edit(user, 'Dan');
+
+      await user.click(within(editor).getByRole('button', { name: 'Show roles' }));
+
+      expect(within(editor).getByText('On the roles page')).toBeInTheDocument();
+    });
+
+    it('opens on the profile page again after being closed on another', async () => {
+      const user = userEvent.setup({ delay: null });
+      renderInAnAddress(<AccountsPanel />);
+
+      const editor = await edit(user, 'Dan');
+
+      await user.click(within(editor).getByRole('button', { name: 'Show roles' }));
+      await user.click(within(editor).getByRole('button', { name: 'Close the editor' }));
+
+      expect(await edit(user, 'Dan')).toHaveTextContent('On the profile page');
+    });
+
+    it('closes when the editor is dismissed', async () => {
+      const user = userEvent.setup({ delay: null });
+      renderInAnAddress(<AccountsPanel />);
+
+      const editor = await edit(user, 'Dan');
+
+      await user.click(within(editor).getByRole('button', { name: 'Close the editor' }));
+
+      expect(screen.queryByRole('region', { name: 'Editing Dan' })).not.toBeInTheDocument();
+    });
+
+    it('hands the editor every role on the server', async () => {
+      const user = userEvent.setup({ delay: null });
+      renderInAnAddress(<AccountsPanel />);
+
+      const editor = await edit(user, 'Dan');
+
+      expect(await within(editor).findByText('2 roles to give')).toBeInTheDocument();
+    });
+
+    it('asks for no roles, and hands the editor none, where roles may not be given', async () => {
+      granted.withheld.add('account.roles');
+
+      const user = userEvent.setup({ delay: null });
+      renderInAnAddress(<AccountsPanel />);
+
+      const editor = await edit(user, 'Dan');
+
+      expect(within(editor).getByText('0 roles to give')).toBeInTheDocument();
+      expect(mocks.fetchRoles).not.toHaveBeenCalled();
+    });
+
+    it('reads the accounts again when the editor says something changed', async () => {
+      const user = userEvent.setup({ delay: null });
+      renderInAnAddress(<AccountsPanel />);
+
+      const editor = await edit(user, 'Dan');
+      const reads = accountMocks.fetchAccounts.mock.calls.length;
+
+      await user.click(within(editor).getByRole('button', { name: 'Say something changed' }));
 
       await waitFor(() => {
-        expect(mocks.assignRole).toHaveBeenCalledWith('usr_1', 'role_1');
+        expect(accountMocks.fetchAccounts.mock.calls.length).toBeGreaterThan(reads);
       });
     });
 
-    it('takes back one they do', async () => {
+    it('asks before banning from the editor, and bans once that is confirmed', async () => {
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
-      await editRoles(user);
-      await user.click(screen.getByRole('switch', { name: 'Give Dan the Member role' }));
-      await save(user);
+      const editor = await edit(user, 'Dan');
+
+      await user.click(within(editor).getByRole('button', { name: 'Ban from the editor' }));
+
+      const asking = await screen.findByRole('dialog', { name: 'Ban this account?' });
+
+      expect(accountMocks.banAccount).not.toHaveBeenCalled();
+
+      await user.click(within(asking).getByRole('button', { name: 'Ban' }));
 
       await waitFor(() => {
-        expect(mocks.removeRole).toHaveBeenCalledWith('usr_1', 'role_2');
+        expect(accountMocks.banAccount).toHaveBeenCalledWith('usr_1', expect.any(String));
+      });
+      await waitFor(() => {
+        expect(notify.worked).toHaveBeenCalledWith('Banned Dan.');
       });
     });
 
-    it('changes nothing until saved', async () => {
+    it('lets a banned account back in from the editor without asking', async () => {
+      accountMocks.fetchAccounts.mockResolvedValue([account({ isBanned: true })]);
+
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
-      await editRoles(user);
-      await user.click(screen.getByRole('switch', { name: 'Give Dan the Administrator role' }));
+      const editor = await edit(user, 'Dan');
 
-      expect(mocks.assignRole).not.toHaveBeenCalled();
+      await user.click(within(editor).getByRole('button', { name: 'Unban from the editor' }));
+
+      expect(accountMocks.unbanAccount).toHaveBeenCalledWith('usr_1');
+      expect(accountMocks.banAccount).not.toHaveBeenCalled();
+      expect(screen.queryByRole('dialog', { name: 'Ban this account?' })).not.toBeInTheDocument();
+      await waitFor(() => {
+        expect(notify.worked).toHaveBeenCalledWith('Account unbanned.');
+      });
     });
 
-    it('reads their permissions again once a change lands', async () => {
+    it('tells of a refusal from inside the editor in a toast rather than behind it', async () => {
+      accountMocks.fetchAccounts.mockResolvedValue([account({ isBanned: true })]);
+      accountMocks.unbanAccount.mockResolvedValue({
+        message: 'You can’t do that to your own account.',
+      });
+
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
-      await editRoles(user);
-      await user.click(screen.getByRole('switch', { name: 'Give Dan the Administrator role' }));
-      await save(user);
+      const editor = await edit(user, 'Dan');
+
+      await user.click(within(editor).getByRole('button', { name: 'Unban from the editor' }));
 
       await waitFor(() => {
-        expect(mocks.fetchAccountPermissions).toHaveBeenCalledTimes(2);
+        expect(notify.failed).toHaveBeenCalledWith('You can’t do that to your own account.');
       });
-    });
-  });
-
-  describe('refusals', () => {
-    it('explains one rather than reporting a failure', async () => {
-      mocks.assignRole.mockResolvedValue({
-        message: 'That role is equal to or higher than yours.',
-      });
-
-      const user = userEvent.setup({ delay: null });
-      renderInAnAddress(<AccountsPanel />);
-
-      await editRoles(user);
-      await user.click(screen.getByRole('switch', { name: 'Give Dan the Administrator role' }));
-      await save(user);
-
-      expect(await screen.findByRole('alert')).toHaveTextContent('equal to or higher than yours');
-    });
-
-    it('explains a lockout the server refused', async () => {
-      mocks.removeRole.mockResolvedValue({
-        message: 'That would leave no administrators on this server.',
-      });
-
-      const user = userEvent.setup({ delay: null });
-      renderInAnAddress(<AccountsPanel />);
-
-      await editRoles(user);
-      await user.click(screen.getByRole('switch', { name: 'Give Dan the Member role' }));
-      await save(user);
-
-      expect(await screen.findByRole('alert')).toHaveTextContent(
-        'That would leave no administrators',
-      );
-    });
-
-    it('says nothing when the server was happy', async () => {
-      const user = userEvent.setup({ delay: null });
-      renderInAnAddress(<AccountsPanel />);
-
-      await editRoles(user);
-      await user.click(screen.getByRole('switch', { name: 'Give Dan the Administrator role' }));
-      await save(user);
-
-      await waitFor(() => {
-        expect(mocks.assignRole).toHaveBeenCalled();
-      });
-
       expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     });
   });
 
   it('sets a display name so devtools can identify it', () => {
     expect(AccountsPanel.displayName).toBe('AccountsPanel');
-  });
-});
-
-describe('which libraries an account may see', () => {
-  beforeEach(() => {
-    for (const mock of [...Object.values(mocks), ...Object.values(accountMocks)]) {
-      mock.mockReset();
-    }
-
-    accountMocks.fetchAccounts.mockResolvedValue(ACCOUNTS);
-
-    mocks.fetchPermissionCatalogue.mockResolvedValue([]);
-    mocks.fetchRoles.mockResolvedValue({ roles: [ADMINISTRATOR, MEMBER], outOfReach: [] });
-    mocks.fetchAccountPermissions.mockResolvedValue({
-      roles: [MEMBER],
-      overrides: [],
-      effective: ['sharing.link'],
-    });
-
-    accessMocks.fetchLibraryAccess.mockReset().mockResolvedValue([
-      { id: FILMS, name: 'Films', mayView: true, maximumAge: null, allowsUnrated: false },
-      { id: SHOWS, name: 'Shows', mayView: true, maximumAge: null, allowsUnrated: false },
-    ]);
-    accessMocks.setLibraryAccess.mockReset().mockResolvedValue(null);
-    accessMocks.setCeiling.mockReset().mockResolvedValue(null);
-  });
-
-  it('shows each one, and whether it may be seen', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<AccountsPanel />);
-
-    await edit(user, 'Libraries');
-
-    expect(await screen.findByRole('button', { name: /Hide Films from Dan/ })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    expect(screen.getByRole('button', { name: /Hide Shows from Dan/ })).toBeInTheDocument();
-  });
-
-  it('says plainly that an untouched account sees everything', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<AccountsPanel />);
-
-    await edit(user, 'Libraries');
-
-    expect(
-      await screen.findByText(/Everything is allowed until you change it/i),
-    ).toBeInTheDocument();
-  });
-
-  it('takes one away when asked', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<AccountsPanel />);
-
-    await edit(user, 'Libraries');
-    await user.click(await screen.findByRole('button', { name: /Hide Films from Dan/ }));
-    await save(user);
-
-    await waitFor(() => {
-      expect(accessMocks.setLibraryAccess).toHaveBeenCalledWith('usr_1', FILMS, false);
-    });
-  });
-
-  it('gives one back when asked', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    accessMocks.fetchLibraryAccess.mockResolvedValue([
-      { id: FILMS, name: 'Films', mayView: false, maximumAge: null, allowsUnrated: false },
-      { id: SHOWS, name: 'Shows', mayView: true, maximumAge: null, allowsUnrated: false },
-    ]);
-
-    renderInAnAddress(<AccountsPanel />);
-
-    await edit(user, 'Libraries');
-    await user.click(await screen.findByRole('button', { name: /Give Dan access to Films/ }));
-    await save(user);
-
-    await waitFor(() => {
-      expect(accessMocks.setLibraryAccess).toHaveBeenCalledWith('usr_1', FILMS, true);
-    });
-  });
-
-  it('warns where an account has been left able to reach nothing', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    accessMocks.fetchLibraryAccess.mockResolvedValue([
-      { id: FILMS, name: 'Films', mayView: false, maximumAge: null, allowsUnrated: false },
-      { id: SHOWS, name: 'Shows', mayView: false, maximumAge: null, allowsUnrated: false },
-    ]);
-
-    renderInAnAddress(<AccountsPanel />);
-
-    await edit(user, 'Libraries');
-
-    expect(await screen.findByText(/can’t access any library/i)).toBeInTheDocument();
-  });
-
-  it('says nothing of the sort while they can still reach one', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<AccountsPanel />);
-
-    await edit(user, 'Libraries');
-    await screen.findByRole('button', { name: /Hide Films from Dan/ });
-
-    expect(screen.queryByText(/can’t access any library/i)).not.toBeInTheDocument();
-  });
-
-  it('copes with a server that has no libraries yet', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    accessMocks.fetchLibraryAccess.mockResolvedValue([]);
-
-    renderInAnAddress(<AccountsPanel />);
-
-    await edit(user, 'Libraries');
-
-    expect(await screen.findByText(/There are no libraries yet/i)).toBeInTheDocument();
-  });
-});
-
-describe('the age an account is limited to', () => {
-  beforeEach(() => {
-    for (const mock of [...Object.values(mocks), ...Object.values(accountMocks)]) {
-      mock.mockReset();
-    }
-
-    accountMocks.fetchAccounts.mockResolvedValue(ACCOUNTS);
-    mocks.fetchPermissionCatalogue.mockResolvedValue([]);
-    mocks.fetchRoles.mockResolvedValue({ roles: [ADMINISTRATOR, MEMBER], outOfReach: [] });
-    mocks.fetchAccountPermissions.mockResolvedValue({
-      roles: [MEMBER],
-      overrides: [],
-      effective: [],
-    });
-
-    accessMocks.fetchLibraryAccess
-      .mockReset()
-      .mockResolvedValue([
-        { id: FILMS, name: 'Films', mayView: true, maximumAge: null, allowsUnrated: false },
-      ]);
-    accessMocks.setLibraryAccess.mockReset().mockResolvedValue(null);
-    accessMocks.setCeiling.mockReset().mockResolvedValue(null);
-  });
-
-  it('says there is no ceiling until somebody sets one', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<AccountsPanel />);
-
-    await edit(user, 'Libraries');
-
-    expect(await screen.findByText('No age limit')).toBeInTheDocument();
-  });
-
-  it('sets one for that library alone', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<AccountsPanel />);
-
-    await edit(user, 'Libraries');
-    await user.click(
-      await screen.findByRole('button', { name: /Age rating limit in Films for Dan/ }),
-    );
-    await user.click(await screen.findByRole('menuitemradio', { name: /Up to 12/ }));
-    await save(user);
-
-    await waitFor(() => {
-      expect(accessMocks.setCeiling).toHaveBeenCalledWith('usr_1', FILMS, {
-        maximumAge: 12,
-        allowsUnrated: false,
-      });
-    });
-  });
-
-  it('lifts one again', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    accessMocks.fetchLibraryAccess.mockResolvedValue([
-      { id: FILMS, name: 'Films', mayView: true, maximumAge: 12, allowsUnrated: false },
-    ]);
-
-    renderInAnAddress(<AccountsPanel />);
-
-    await edit(user, 'Libraries');
-    await user.click(
-      await screen.findByRole('button', { name: /Age rating limit in Films for Dan/ }),
-    );
-    await user.click(await screen.findByRole('menuitemradio', { name: /No age limit/ }));
-    await save(user);
-
-    await waitFor(() => {
-      expect(accessMocks.setCeiling).toHaveBeenCalledWith('usr_1', FILMS, null);
-    });
-  });
-
-  it('offers the unrated escape only once a ceiling exists', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<AccountsPanel />);
-
-    await edit(user, 'Libraries');
-    await screen.findByText('No age limit');
-
-    expect(screen.queryByRole('button', { name: /Allow unrated titles/ })).not.toBeInTheDocument();
-  });
-
-  it('turns the unrated escape on without losing the ceiling', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    accessMocks.fetchLibraryAccess.mockResolvedValue([
-      { id: FILMS, name: 'Films', mayView: true, maximumAge: 15, allowsUnrated: false },
-    ]);
-
-    renderInAnAddress(<AccountsPanel />);
-
-    await edit(user, 'Libraries');
-    await user.click(await screen.findByRole('button', { name: /Allow unrated titles/ }));
-    await save(user);
-
-    await waitFor(() => {
-      expect(accessMocks.setCeiling).toHaveBeenCalledWith('usr_1', FILMS, {
-        maximumAge: 15,
-        allowsUnrated: true,
-      });
-    });
-  });
-
-  it('says a limit reaches every profile on the account, and to narrow a profile instead', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    accessMocks.fetchLibraryAccess.mockResolvedValue([
-      { id: FILMS, name: 'Films', mayView: true, maximumAge: 12, allowsUnrated: false },
-    ]);
-
-    renderInAnAddress(<AccountsPanel />);
-
-    await edit(user, 'Libraries');
-
-    expect(await screen.findByText(/including every profile on it/i)).toBeInTheDocument();
-    expect(await screen.findByText(/narrow their profile under profiles/i)).toBeInTheDocument();
-  });
-
-  it('says nothing of the sort while no limit is set', async () => {
-    const user = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<AccountsPanel />);
-
-    await edit(user, 'Libraries');
-    await screen.findByText('No age limit');
-
-    expect(screen.queryByText(/including every profile on it/i)).not.toBeInTheDocument();
   });
 });

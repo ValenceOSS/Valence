@@ -35,7 +35,8 @@ import { say } from '@ValenceI18n/say';
  * The profiles on an account, each with what is done to it most — rename, PIN, what they may watch
  * and removing them — a press away at the end of its row, and the rest in a menu beside them, left
  * out where there is nothing else to do. The owner's row keeps the remove button, dimmed, so every
- * row lines up and it is plain the owner's profile cannot be removed.
+ * row lines up and it is plain the owner’s profile cannot be removed, and keeps room for a menu
+ * where another row has one to line up with.
  * Everything its owner — or an administrator — may do to them:
  * add, rename and remove them, give each a PIN, stop one asking for things, narrow what one may
  * watch, and hand the account to another. The owner's own profile can be neither removed nor
@@ -92,6 +93,8 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
 
   const { profiles } = list.data;
   const owner = profiles.find((profile) => profile.isOwner);
+
+  const hasAMenu = profiles.some((profile) => !profile.isOwner || profile.hasPin);
 
   return (
     <div className="flex flex-col gap-4">
@@ -160,7 +163,9 @@ const HouseholdProfiles = ({ accountId }: HouseholdProfilesProps) => {
                 <Icon of={BinFilledIcon} size={16} tone="danger" />
               </Button>
               {profile.isOwner && !profile.hasPin ? (
-                <span aria-hidden className="size-8 shrink-0" />
+                hasAMenu ? (
+                  <span aria-hidden className="size-8 shrink-0" />
+                ) : null
               ) : (
                 <ActionMenu
                   label={say('common.changeName', { name: profile.name })}

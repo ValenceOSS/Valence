@@ -4536,6 +4536,11 @@
     "context": "Shown under a name field in a form that was sent with the name left empty."
   },
   {
+    "handler": "common.enterAUsername",
+    "text": "Enter a username.",
+    "context": "Under a username field left empty, where an account must have one to sign in with."
+  },
+  {
     "handler": "common.enterOneOfTheBackupCodes",
     "text": "Introdu unul dintre codurile de rezervă salvate. Fiecare cod poate fi folosit o singură dată.",
     "context": "Shown, used in the ask for the code of the phone app and in the two factor challenge."
@@ -5200,11 +5205,6 @@
     "handler": "common.larger",
     "text": "Mai mare",
     "context": "Shown, used in the text reader in the reader of the phone app and in the text reader."
-  },
-  {
-    "handler": "common.lastActive",
-    "text": "Ultima activitate",
-    "context": "A column heading in the lists of devices signed in to an account: when each device was last used."
   },
   {
     "handler": "common.lastActiveWhen",
@@ -15250,6 +15250,11 @@
     "context": "The label of a data table in the device list in the account area."
   },
   {
+    "handler": "screens.accountArea.deviceList.yourDevicesCouldNotBeRead",
+    "text": "Couldn’t load your signed-in devices.",
+    "context": "Shown on your own Devices page where the devices you are signed in on could not be read from the server, with a button to try again."
+  },
+  {
     "handler": "screens.accountArea.forThisProfile",
     "text": "For this profile",
     "context": "The heading over the settings on the Appearance page that follow the profile onto every device it watches on, such as its language."
@@ -15755,13 +15760,18 @@
     "context": "Said once an admin has signed one of an account's devices out. {name} is the device's name."
   },
   {
+    "handler": "screens.accountsPanel.accountDevices.readingThisAccountsDevices",
+    "text": "Loading this account’s devices",
+    "context": "The label of a spinner on the Devices page of an account an administrator is editing in the admin area."
+  },
+  {
     "handler": "screens.accountsPanel.accountDevices.thisAccountIsNotSignedIn",
     "text": "Acest cont nu este conectat pe niciun dispozitiv.",
     "context": "Shown in the account devices in the accounts panel."
   },
   {
     "handler": "screens.accountsPanel.accountDevices.whereThisAccountIsSignedInCouldNotBeRead",
-    "text": "Nu s-au putut încărca dispozitivele conectate ale acestui cont.",
+    "text": "Couldn’t load this account’s signed-in devices.",
     "context": "Shown where where this account is signed in could not be read from the server, followed by a sentence about why and a button to try again."
   },
   {
@@ -16675,6 +16685,41 @@
     "context": "The label in the admin area (from `accelerationOptions`)."
   },
   {
+    "handler": "screens.adminArea.accountEditor.devicesDetail",
+    "text": "Devices signed in to their account",
+    "context": "Under the Devices heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.librariesDetail",
+    "text": "Which libraries they can see, and up to what age rating",
+    "context": "Under the Libraries heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.profileDetail",
+    "text": "Their name, picture and the details they sign in with",
+    "context": "Under the Profile heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.profilesDetail",
+    "text": "Everyone who watches on their account",
+    "context": "Under the Profiles heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.rolesDetail",
+    "text": "What they’re allowed to do on this server",
+    "context": "Under the Roles heading of the account editor in the admin area: the roles somebody holds decide what they may do."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.securityDetail",
+    "text": "Their setup link, password and sessions",
+    "context": "Under the Security heading of the account editor in the admin area, saying what the page holds about somebody else's account."
+  },
+  {
+    "handler": "screens.adminArea.accountEditor.streamingDetail",
+    "text": "How fast and how many streams they may play",
+    "context": "Under the Streaming heading of the account editor in the admin area: the highest bitrate somebody may stream at and how many streams they may have at once."
+  },
+  {
     "handler": "screens.adminArea.accountsPanel.aBanSignsThemOutAndKeepsThemOut",
     "text": "Blocarea îi deconectează de pe fiecare dispozitiv și împiedică intrarea în cont până le ridici blocarea.",
     "context": "Beneath the Ban button on the signing-in tab of the account editor."
@@ -16713,11 +16758,6 @@
     "handler": "screens.adminArea.accountsPanel.banned",
     "text": "blocat",
     "context": "Text shown in the accounts panel in the admin area."
-  },
-  {
-    "handler": "screens.adminArea.accountsPanel.bannedBanReason",
-    "text": "Blocat — {banReason}",
-    "context": "Shown in the accounts panel in the admin area. {banReason} is filled in by the app."
   },
   {
     "handler": "screens.adminArea.accountsPanel.bannedCount",
@@ -16813,11 +16853,6 @@
     "handler": "screens.adminArea.accountsPanel.handleAndEmail",
     "text": "{handle} · {email}",
     "context": "The line under an account's name in the accounts list. {handle} is its username, such as @ada, and {email} its email address."
-  },
-  {
-    "handler": "screens.adminArea.accountsPanel.keepNameFromName2",
-    "text": "Ascunde {name} de la {name2}",
-    "context": "Shown in the accounts panel in the admin area. {name} is filled in by the app; {name2} is filled in by the app."
   },
   {
     "handler": "screens.adminArea.accountsPanel.lastSignedIn",
@@ -17013,16 +17048,6 @@
     "handler": "screens.adminArea.accountStreamLimits.rolesHoldTheStreams",
     "text": "Rolurile lui îl limitează la {count} simultan.",
     "context": "Shown when a role allows fewer streams than the account's own limit. {count} is a number (from `AccountStreamLimits`)."
-  },
-  {
-    "handler": "screens.adminArea.accountStreamLimits.saved",
-    "text": "Limitele de streaming au fost salvate.",
-    "context": "After saving (from `AccountStreamLimits`)."
-  },
-  {
-    "handler": "screens.adminArea.accountStreamLimits.streamingNow",
-    "text": "Se transmite acum: {count}",
-    "context": "How many streams the account has running. {count} is a number (from `AccountStreamLimits`)."
   },
   {
     "handler": "screens.adminArea.accountStreamLimits.streamsAtOnce",
@@ -29398,6 +29423,11 @@
     "handler": "screens.adminArea.streamLimitCard.limitDownloadsToo",
     "text": "Limit downloads too",
     "context": "In the card of streaming limits, for a role or an account, in the admin area."
+  },
+  {
+    "handler": "screens.adminArea.streamLimitCard.limits",
+    "text": "Limits",
+    "context": "Title of the card holding how much an account or role may stream: highest quality, bitrate and streams at once (from `StreamLimitCard`)."
   },
   {
     "handler": "screens.adminArea.streamLimitCard.lowerLimitsMeanMoreOfWhat",

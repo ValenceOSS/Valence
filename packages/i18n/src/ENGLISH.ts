@@ -1012,6 +1012,7 @@ const ENGLISH = {
   'common.enterACodeFromYourApp':
     'Enter a code from your authenticator app to finish. Two-factor authentication isn’t turned on until you do.',
   'common.enterAName': 'Enter a name.',
+  'common.enterAUsername': 'Enter a username.',
   'common.enterOneOfTheBackupCodes':
     'Enter one of the backup codes you saved. Each code can only be used once.',
   'common.enterTheCodeFromYourAuthenticator': 'Enter the code from your authenticator app.',
@@ -1152,7 +1153,6 @@ const ENGLISH = {
   'common.language': 'Language',
   'common.large': 'Large',
   'common.larger': 'Larger',
-  'common.lastActive': 'Last active',
   'common.lastActiveWhen': 'Last active {lastActiveAt}',
   'common.lastFm': 'Last.fm',
   'common.lastReadLastReadAt': 'Last synced {lastReadAt}',
@@ -3648,6 +3648,8 @@ const ENGLISH = {
   'screens.accountArea.deviceList.signedInWhen': 'Signed in {when}',
   'screens.accountArea.deviceList.thatDeviceCouldNotBeRenamed': 'That device couldn’t be renamed.',
   'screens.accountArea.deviceList.whereYouAreSignedIn': 'Signed-in devices',
+  'screens.accountArea.deviceList.yourDevicesCouldNotBeRead':
+    'Couldn’t load your signed-in devices.',
   'screens.accountArea.forThisProfile': 'For this profile',
   'screens.accountArea.hiddenPanel.bringTheNameLibraryBack': 'Show the {name} library again',
   'screens.accountArea.hiddenPanel.hideTheWholeNameLibrary': 'Hide the {name} library',
@@ -3789,6 +3791,8 @@ const ENGLISH = {
   'screens.accountsPanel.accountAvatarPicker.whereAPhotographIsNotWanted':
     'If you don’t want a photo, choose one of these.',
   'screens.accountsPanel.accountDevices.nameIsSignedOut': '{name} is signed out.',
+  'screens.accountsPanel.accountDevices.readingThisAccountsDevices':
+    'Loading this account’s devices',
   'screens.accountsPanel.accountDevices.thisAccountIsNotSignedIn':
     'This account isn’t signed in on any device.',
   'screens.accountsPanel.accountDevices.whereThisAccountIsSignedInCouldNotBeRead':
@@ -3994,6 +3998,15 @@ const ENGLISH = {
   'screens.adminArea.accelerationOptions.useWhicheverTheMachineProvesIt':
     'Use whichever the server supports',
   'screens.adminArea.accelerationOptions.vAAPI': 'VAAPI',
+  'screens.adminArea.accountEditor.devicesDetail': 'Devices signed in to their account',
+  'screens.adminArea.accountEditor.librariesDetail':
+    'Which libraries they can see, and up to what age rating',
+  'screens.adminArea.accountEditor.profileDetail':
+    'Their name, picture and the details they sign in with',
+  'screens.adminArea.accountEditor.profilesDetail': 'Everyone who watches on their account',
+  'screens.adminArea.accountEditor.rolesDetail': 'What they’re allowed to do on this server',
+  'screens.adminArea.accountEditor.securityDetail': 'Their setup link, password and sessions',
+  'screens.adminArea.accountEditor.streamingDetail': 'How fast and how many streams they may play',
   'screens.adminArea.accountsPanel.aBanSignsThemOutAndKeepsThemOut':
     'Banning signs them out on every device and blocks sign-in until you unban them.',
   'screens.adminArea.accountsPanel.accountUnbanned': 'Account unbanned.',
@@ -4006,7 +4019,6 @@ const ENGLISH = {
     'Allow unrated titles in {name} for {name2}',
   'screens.adminArea.accountsPanel.ban': 'Ban',
   'screens.adminArea.accountsPanel.banned': 'banned',
-  'screens.adminArea.accountsPanel.bannedBanReason': 'Banned — {banReason}',
   'screens.adminArea.accountsPanel.bannedCount': 'Banned ({count})',
   'screens.adminArea.accountsPanel.bannedFromTheAdminArea': 'Banned from the admin area',
   'screens.adminArea.accountsPanel.bannedName': 'Banned {name}.',
@@ -4033,7 +4045,6 @@ const ENGLISH = {
   'screens.adminArea.accountsPanel.findSomebodyByNameOrUsername':
     'Search by name, username or email',
   'screens.adminArea.accountsPanel.handleAndEmail': '{handle} · {email}',
-  'screens.adminArea.accountsPanel.keepNameFromName2': 'Hide {name} from {name2}',
   'screens.adminArea.accountsPanel.lastSignedIn': 'Last signed in',
   'screens.adminArea.accountsPanel.leaveItEmptyForNoAddress':
     'Leave empty for an account without an email address.',
@@ -4084,8 +4095,6 @@ const ENGLISH = {
   'screens.adminArea.accountStreamLimits.rolesHoldTheBitrate': 'Its roles hold it to {mbps} Mbps.',
   'screens.adminArea.accountStreamLimits.rolesHoldTheStreams':
     'Its roles hold it to {count} at once.',
-  'screens.adminArea.accountStreamLimits.saved': 'Streaming limits saved.',
-  'screens.adminArea.accountStreamLimits.streamingNow': 'Streaming now: {count}',
   'screens.adminArea.accountStreamLimits.streamsAtOnce': 'Streams at once',
   'screens.adminArea.accountStreamLimits.streamsAtOnceDetail':
     'How many things this account may play at the same time, across every device. Leave it empty for no limit.',
@@ -7266,6 +7275,7 @@ const ENGLISH = {
   'screens.adminArea.streamLimitCard.howManyThingsCanPlayAt':
     'How many things can play at once, across every device and profile.',
   'screens.adminArea.streamLimitCard.limitDownloadsToo': 'Limit downloads too',
+  'screens.adminArea.streamLimitCard.limits': 'Limits',
   'screens.adminArea.streamLimitCard.lowerLimitsMeanMoreOfWhat':
     'Lower limits mean more of what’s played has to be transcoded, which puts more load on the server’s CPU or GPU.',
   'screens.adminArea.subtitlesCard.aLargerModelHearsBetter':

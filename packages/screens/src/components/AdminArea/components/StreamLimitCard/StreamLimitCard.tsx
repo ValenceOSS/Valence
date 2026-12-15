@@ -1,7 +1,10 @@
 import { QUALITY_STEPS, QualityStepIdSchema } from '@ValenceContracts/schemas/QualityStep';
 import { SelectField } from '@ValenceUI/SelectField';
 import { Switch } from '@ValenceUI/Switch';
-import { LimitRow } from './components/LimitRow/LimitRow';
+import { PanelCard } from '@ValenceUI/PanelCard';
+import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
+import { SettingList } from '@ValenceUI/SettingList';
+import { SettingRow } from '@ValenceUI/SettingRow';
 import type { StreamLimitCardProps } from './StreamLimitCard.types';
 import { say } from '@ValenceI18n/say';
 
@@ -32,9 +35,9 @@ const withSaved = (choices: readonly string[], saved: string): string[] => {
 };
 
 /**
- * How much something may stream, as one card: the highest quality, and whether downloads are held
- * to it too, the highest bitrate and how many streams at once, each beside what it does. A note
- * beneath says what lower limits cost the server, since every one of them is met by transcoding.
+ * How much something may stream, as one titled card of setting rows: the highest quality, and whether downloads are held
+ * to it too, the highest bitrate and how many streams at once, each beside what it does. The
+ * card's "i" says what lower limits cost the server, since every one of them is met by transcoding.
  *
  * @param typed - What each control holds.
  * @param onChange - Told what each control holds after a change.
@@ -45,11 +48,23 @@ const StreamLimitCard = ({ typed, onChange, children }: StreamLimitCardProps) =>
     <div className="flex flex-col gap-3">
       {children}
 
-      <ul className="flex flex-col divide-y divide-[var(--surface-line)] rounded-xl bg-[var(--surface-hover)] ring-1 ring-inset ring-[var(--surface-line)]">
-        <LimitRow
-          label={say('screens.adminArea.linkedServersPanel.highestQuality')}
-          detail={say('screens.adminArea.streamLimitCard.anythingAboveThisIsSentAt')}
-          control={
+      <PanelCard
+        isFlush
+        title={say('screens.adminArea.streamLimitCard.limits')}
+        actions={
+          <PanelCardInfo
+            label={say('common.aboutName', {
+              name: say('screens.adminArea.streamLimitCard.limits'),
+            })}
+            detail={say('screens.adminArea.streamLimitCard.lowerLimitsMeanMoreOfWhat')}
+          />
+        }
+      >
+        <SettingList isInset>
+          <SettingRow
+            title={say('screens.adminArea.linkedServersPanel.highestQuality')}
+            description={say('screens.adminArea.streamLimitCard.anythingAboveThisIsSentAt')}
+          >
             <SelectField
               label={say('screens.adminArea.linkedServersPanel.highestQuality')}
               isLabelHidden
@@ -64,14 +79,13 @@ const StreamLimitCard = ({ typed, onChange, children }: StreamLimitCardProps) =>
                 onChange({ ...typed, quality: QualityStepIdSchema.safeParse(id).data ?? null });
               }}
             />
-          }
-        />
+          </SettingRow>
 
-        {typed.quality === null ? null : (
-          <LimitRow
-            label={say('screens.adminArea.streamLimitCard.limitDownloadsToo')}
-            detail={say('screens.adminArea.streamLimitCard.downloadsAreSavedAtThisQuality')}
-            control={
+          {typed.quality === null ? null : (
+            <SettingRow
+              title={say('screens.adminArea.streamLimitCard.limitDownloadsToo')}
+              description={say('screens.adminArea.streamLimitCard.downloadsAreSavedAtThisQuality')}
+            >
               <Switch
                 label={say('screens.adminArea.streamLimitCard.limitDownloadsToo')}
                 isLabelHidden
@@ -81,14 +95,13 @@ const StreamLimitCard = ({ typed, onChange, children }: StreamLimitCardProps) =>
                 }}
                 className="shrink-0"
               />
-            }
-          />
-        )}
+            </SettingRow>
+          )}
 
-        <LimitRow
-          label={say('screens.adminArea.streamLimitCard.highestBitrate')}
-          detail={say('screens.adminArea.streamLimitCard.everythingPlayedIsSentAtOr')}
-          control={
+          <SettingRow
+            title={say('screens.adminArea.streamLimitCard.highestBitrate')}
+            description={say('screens.adminArea.streamLimitCard.everythingPlayedIsSentAtOr')}
+          >
             <SelectField
               label={say('screens.adminArea.streamLimitCard.highestBitrate')}
               isLabelHidden
@@ -106,13 +119,12 @@ const StreamLimitCard = ({ typed, onChange, children }: StreamLimitCardProps) =>
                 onChange({ ...typed, bitrate: id === NO_LIMIT ? '' : id });
               }}
             />
-          }
-        />
+          </SettingRow>
 
-        <LimitRow
-          label={say('screens.adminArea.accountStreamLimits.streamsAtOnce')}
-          detail={say('screens.adminArea.streamLimitCard.howManyThingsCanPlayAt')}
-          control={
+          <SettingRow
+            title={say('screens.adminArea.accountStreamLimits.streamsAtOnce')}
+            description={say('screens.adminArea.streamLimitCard.howManyThingsCanPlayAt')}
+          >
             <SelectField
               label={say('screens.adminArea.accountStreamLimits.streamsAtOnce')}
               isLabelHidden
@@ -130,13 +142,9 @@ const StreamLimitCard = ({ typed, onChange, children }: StreamLimitCardProps) =>
                 onChange({ ...typed, streams: id === NO_LIMIT ? '' : id });
               }}
             />
-          }
-        />
-      </ul>
-
-      <p className="px-1 text-xs text-text-muted">
-        {say('screens.adminArea.streamLimitCard.lowerLimitsMeanMoreOfWhat')}
-      </p>
+          </SettingRow>
+        </SettingList>
+      </PanelCard>
     </div>
   );
 };

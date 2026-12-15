@@ -25,6 +25,9 @@ const PAUSE_MILLISECONDS = 300;
  * @param autoComplete - What a browser may fill it with, which is nothing unless the account is the
  *   browser's own.
  * @param problem - What is wrong that only the form can know, such as it being left empty.
+ * @param isLabelHidden - Whether its label is for screen readers only, where a row already names it.
+ * @param onBlur - Told when it is left.
+ * @param onKeyDown - Told of each key pressed in it.
  * @param descriptionPlacement - Where its explanation sits, as a text field places one.
  * @param className - Where it sits.
  */
@@ -37,6 +40,9 @@ const UsernameField = ({
   checksAvailability = true,
   autoComplete = 'off',
   problem,
+  isLabelHidden = false,
+  onBlur,
+  onKeyDown,
   descriptionPlacement,
   className,
 }: UsernameFieldProps) => {
@@ -91,6 +97,9 @@ const UsernameField = ({
       value={value}
       onValueChange={onValueChange}
       autoComplete={autoComplete}
+      isLabelHidden={isLabelHidden}
+      {...(onBlur === undefined ? {} : { onBlur })}
+      {...(onKeyDown === undefined ? {} : { onKeyDown })}
       {...(error !== undefined ? { error } : description === undefined ? {} : { description })}
       {...(descriptionPlacement === undefined ? {} : { descriptionPlacement })}
       {...(className === undefined ? {} : { className })}
