@@ -95,6 +95,10 @@ jobs:
   # writes. It picks the installer whose name carries its own processor, which is why both are
   # named for theirs. The ARM64 app is packaged on the x64 runner, and its native module is
   # cross-compiled there.
+  #
+  # macOS builds on the Macs the repository variable APPLE_RUNNER names by their label, such as
+  # valence-apple for the maintainers' own, as the TestFlight workflows do, so a build never waits
+  # for one of GitHub's macOS runners to come free. Where it is not set, it builds on GitHub's.
   platforms:
     name: Choose the platforms
     if: github.repository == 'ValenceOSS/Valence'
@@ -105,10 +109,12 @@ jobs:
       - id: chosen
         env:
           ASKED: ${{ inputs.platforms }}
+          MAC_RUNNER: ${{ vars.APPLE_RUNNER || 'macos-26' }}
         run: |
-          include=$(jq -c --arg asked "$ASKED" '
+          include=$(jq -c --arg asked "$ASKED" --arg mac "$MAC_RUNNER" '
             ($asked | split(",") | map(select(. != ""))) as $wanted
             | [.[] | select($asked == "" or (.platform as $platform | $wanted | index($platform)))
+                   | if .platform == "macOS" then .runner = $mac else . end
                    | .files |= join("\n")]' <<'ROWS'
           [
             {
@@ -131,7 +137,6 @@ jobs:
               "name": "macOS",
               "artefact": "macOS",
               "platform": "macOS",
-              "runner": "macos-26",
               "flags": "--mac --arm64 --x64",
               "native": "",
               "installer": "apps/desktop/release/Valence-*-arm64.dmg",
@@ -314,6 +319,15 @@ jobs:
             codesign --verify --deep --strict --verbose=2 "$app"
             spctl --assess --type execute --verbose "$app"
           done
+
+      # On a Mac of our own the user's keychain list outlives the job, so the signing keychain is
+      # taken off it and deleted, and the notarising key with it, however the build went.
+      - name: Forget the signing keychain
+        if: always() && matrix.name == 'macOS' && env.IS_SIGNED == 'true'
+        shell: bash
+        run: |
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2> /dev/null || true
+          rm -rf "$RUNNER_TEMP/notarising"
 
       - name: Hand over the installer on its own
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
