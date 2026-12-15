@@ -12,6 +12,7 @@ import {
   Layers as LayersIcon,
   Plus as PlusIcon,
   Share as ShareIcon,
+  Shuffle as ShuffleIcon,
   SquarePlay as SquarePlayIcon,
   X as XIcon,
 } from '@keyline-icons/react';
@@ -23,6 +24,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotionConfig } from 'motion/react';
 import { Button } from '@ValenceUI/Button';
 import { nameSeason } from '@ValenceClient/library/nameSeason';
+import { canShuffle } from '@ValenceCore/functions/canShuffle';
 import { randomEpisode } from '@ValenceCore/functions/randomEpisode';
 import { Dialog } from '@ValenceUI/Dialog';
 import { PartOfCollections } from '@ValenceScreens/components/PartOfCollections/PartOfCollections';
@@ -386,18 +388,17 @@ const ShowDialog = ({
   };
 
   const everyEpisode = detail?.seasons.flatMap((season) => season.episodes) ?? [];
-  const shuffleFrom =
-    onShuffle === undefined || everyEpisode.length < 2
-      ? {}
-      : {
-          onShuffle: () => {
-            const first = randomEpisode(everyEpisode, new Set());
+  const startShuffle =
+    onShuffle === undefined || !canShuffle(everyEpisode)
+      ? null
+      : () => {
+          const first = randomEpisode(everyEpisode, new Set());
 
-            if (first !== null) {
-              onShuffle(first);
-            }
-          },
+          if (first !== null) {
+            onShuffle(first);
+          }
         };
+  const shuffleFrom = startShuffle === null ? {} : { onShuffle: startShuffle };
 
   const play =
     carryingOn === null ? (
@@ -430,6 +431,20 @@ const ShowDialog = ({
               },
             })),
           },
+          ...(startShuffle === null
+            ? []
+            : [
+                {
+                  items: [
+                    {
+                      id: 'shuffle',
+                      label: say('common.shuffleEpisodes'),
+                      icon: <Icon of={ShuffleIcon} size={18} />,
+                      onChoose: startShuffle,
+                    },
+                  ],
+                },
+              ]),
         ]}
       />
     ) : (

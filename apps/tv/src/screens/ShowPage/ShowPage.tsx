@@ -17,6 +17,7 @@ import { useRate } from '@ValenceClient/library/useRate';
 import { useStars } from '@ValenceClient/library/useStars';
 import { resumeFor } from '@ValenceClient/playback/resumeFor';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
+import { canShuffle } from '@ValenceCore/functions/canShuffle';
 import { randomEpisode } from '@ValenceCore/functions/randomEpisode';
 import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
 import { ActionRow } from '@ValenceTv/components/ActionRow/ActionRow';
@@ -272,7 +273,7 @@ const ShowPage = ({
         />
       )}
 
-      {onShuffle === undefined || everyEpisode.length < 2 ? null : (
+      {onShuffle === undefined || !canShuffle(everyEpisode) ? null : (
         <ActionRow
           label={say('common.shuffleEpisodes')}
           icon={Shuffle}

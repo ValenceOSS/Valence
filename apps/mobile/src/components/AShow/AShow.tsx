@@ -47,6 +47,7 @@ import { askHowMuchToDownload } from '@ValenceMobile/components/AShow/askHowMuch
 import { askToKeepAProgrammeOnThisPhone } from '@ValenceMobile/downloads/askToKeepAProgrammeOnThisPhone';
 import { AnEpisodeList } from '@ValenceMobile/components/AShow/components/AnEpisodeList/AnEpisodeList';
 import { ATitleHead } from '@ValenceMobile/components/ATitleHead/ATitleHead';
+import { canShuffle } from '@ValenceCore/functions/canShuffle';
 import { randomEpisode } from '@ValenceCore/functions/randomEpisode';
 import { APlayButton } from '@ValenceMobile/components/APlayButton/APlayButton';
 import { APlayOnATelevision } from '@ValenceMobile/components/APlayOnATelevision/APlayOnATelevision';
@@ -470,7 +471,7 @@ const AShow = ({
                       },
                     }
                   : {})}
-                {...(onShuffle === undefined || held.length < 2
+                {...(onShuffle === undefined || !canShuffle(held)
                   ? {}
                   : {
                       onShuffle: () => {

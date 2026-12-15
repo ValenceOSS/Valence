@@ -206,6 +206,34 @@ describe('ShowPage', () => {
     expect([PILOT, HALF_LOOP, HELLO]).toContainEqual(onShuffle.mock.calls[0]?.[0]);
   });
 
+  it('offers no shuffle for a programme of specials alone, since a shuffle skips them', async () => {
+    const drawn = await render(
+      <QueryClientProvider
+        client={aCacheHolding({
+          ...SEVERANCE,
+          seasons: [
+            {
+              seasonNumber: 0,
+              episodes: [anEpisode(0, 1, 'Behind the Scenes'), anEpisode(0, 2, 'Bloopers')],
+            },
+          ],
+        })}
+      >
+        <ShowPage
+          libraryId={LIBRARY}
+          showId={SHOW}
+          viewerId={VIEWER}
+          onPlay={jest.fn()}
+          onShuffle={jest.fn()}
+          onOpenPerson={jest.fn()}
+          onOpen={jest.fn()}
+        />
+      </QueryClientProvider>,
+    );
+
+    expect(drawn.queryByRole('button', { name: 'Shuffle episodes' })).toBeNull();
+  });
+
   it('offers no shuffle where nothing asked for it', async () => {
     const drawn = await drawShow(aCacheHolding(SEVERANCE));
 

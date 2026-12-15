@@ -8,8 +8,8 @@ const NOT_SHUFFLED: Shuffled = { played: [], after: null, next: null };
 
 /**
  * Picks what follows while a programme is shuffled: an episode not yet played in this shuffle, picked
- * once for each episode so the offer of it holds still, and nothing once every episode has had its
- * turn. Turning shuffle off forgets the shuffle, so turning it on again starts a new one with the
+ * once for each episode so the offer of it holds still unless the programme no longer has it, and
+ * nothing once every episode has had its turn. Turning shuffle off forgets the shuffle, so turning it on again starts a new one with the
  * episode on now counted as played.
  *
  * @param shuffling - Whether shuffle is on, the episode on now, the programme's episodes, and what
@@ -46,13 +46,16 @@ const useShuffledNext = ({
       const played = was.played.includes(playingId) ? was.played : [...was.played, playingId];
       const isSame = was.after === playingId && played === was.played;
 
-      if (isSame && was.next !== null) {
+      const offered = was.next?.id ?? null;
+      const isStillThere = offered !== null && episodes.some((episode) => episode.id === offered);
+
+      if (isSame && isStillThere) {
         return was;
       }
 
       const next = randomEpisode(episodes, new Set(played));
 
-      return isSame && next === null ? was : { played, after: playingId, next };
+      return isSame && next === null && offered === null ? was : { played, after: playingId, next };
     });
   }, [isOn, playingId, episodes]);
 

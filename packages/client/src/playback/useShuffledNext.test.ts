@@ -67,6 +67,32 @@ describe('useShuffledNext', () => {
     expect(result.current.next).toBeNull();
   });
 
+  it('picks again where the episode it offered is no longer in the programme', () => {
+    const { result, rerender } = renderHook(
+      ({ episodes }: { episodes: MediaSummary[] }) =>
+        useShuffledNext({ isOn: true, playingId: 'first', episodes }),
+      { initialProps: { episodes: EPISODES } },
+    );
+    const offered = result.current.next?.id ?? '';
+    const left = EPISODES.filter((episode) => episode.id !== offered);
+
+    rerender({ episodes: left });
+
+    expect(result.current.next?.id).toBe(left.find((episode) => episode.id !== 'first')?.id);
+  });
+
+  it('offers nothing once the episode it offered is gone and nothing else is left', () => {
+    const { result, rerender } = renderHook(
+      ({ episodes }: { episodes: MediaSummary[] }) =>
+        useShuffledNext({ isOn: true, playingId: 'first', episodes }),
+      { initialProps: { episodes: EPISODES.slice(0, 2) } },
+    );
+
+    rerender({ episodes: EPISODES.slice(0, 1) });
+
+    expect(result.current.next).toBeNull();
+  });
+
   it('carries on a shuffle a player before it began', () => {
     const { result } = renderHook(() =>
       useShuffledNext({

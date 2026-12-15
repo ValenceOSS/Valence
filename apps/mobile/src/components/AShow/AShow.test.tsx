@@ -356,6 +356,40 @@ describe('AShow', () => {
     expect(drawn.queryByLabelText('Shuffle episodes')).toBeNull();
   });
 
+  it('offers no shuffle for a programme of specials alone, since a shuffle skips them', async () => {
+    jest.mocked(fetchShow).mockResolvedValue(
+      aShow([
+        {
+          seasonNumber: 0,
+          episodes: [
+            anEpisode(PILOT, 'Behind the Scenes', 0, 1),
+            anEpisode(LATER, 'Bloopers', 0, 2),
+          ],
+        },
+      ]),
+    );
+
+    const drawn = await render(
+      around(
+        <AShow
+          libraryId="l"
+          showId="s"
+          onWatch={jest.fn()}
+          onShuffle={jest.fn()}
+          onLookAt={jest.fn()}
+          onLookAtShow={jest.fn()}
+          onBack={jest.fn()}
+        />,
+      ),
+    );
+
+    await waitFor(() => {
+      expect(drawn.getAllByLabelText(/^Play/).length).toBeGreaterThan(0);
+    });
+
+    expect(drawn.queryByLabelText('Shuffle episodes')).toBeNull();
+  });
+
   it('says so where the programme could not be read', async () => {
     jest.mocked(fetchShow).mockResolvedValue(null);
 

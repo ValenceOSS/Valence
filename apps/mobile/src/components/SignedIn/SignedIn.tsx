@@ -463,6 +463,7 @@ const SignedIn = ({ onOut, onElsewhere, onFaceAt, isFaceArriving = false }: Sign
     goBack.current = () => {
       if (askingAbout !== null) {
         setAskingAbout(null);
+        setIsShuffling(false);
       } else if (watchingHeld !== null) {
         setWatchingHeld(null);
       } else if (watching !== null) {
