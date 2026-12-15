@@ -59,7 +59,7 @@ describe('usePlace', () => {
     });
 
     await waitFor(() => {
-      expect(result.current.place).toMatchObject({ search: 'blade', inspecting: 'abc' });
+      expect(result.current.place).toMatchObject({ finding: 'blade', inspecting: 'abc' });
     });
   });
 

@@ -49,7 +49,7 @@ const KINDS: { id: SearchKind; label: string }[] = [
   { id: 'films', label: say('common.films') },
   { id: 'shows', label: say('common.shows') },
   { id: 'books', label: say('common.books') },
-  { id: 'audiobooks', label: say('common.audiobooks') },
+  { id: 'audiobooks', label: say('screens.adminArea.cataloguePanel.audiobooks') },
   { id: 'music', label: say('common.music') },
   { id: 'people', label: say('common.people') },
 ];
@@ -165,10 +165,11 @@ const SearchArea = ({
   const asked = useMemo(
     () => ({
       ...(liveSearch.trim() === '' ? {} : { search: liveSearch }),
+      ...(kind === 'films' || kind === 'shows' ? { kind } : {}),
       ...filters.asked,
       limit: PAGE_SIZE,
     }),
-    [liveSearch, filters.asked],
+    [liveSearch, kind, filters.asked],
   );
 
   const [settled, setSettled] = useState(asked);
@@ -482,7 +483,7 @@ const SearchArea = ({
                     {isShowing('audiobooks') && onOpenBook !== undefined ? (
                       <div className="valence-rise" style={riseDelay(3)}>
                         <BookRow
-                          title={say('common.audiobooks')}
+                          title={say('screens.adminArea.cataloguePanel.audiobooks')}
                           books={audiobooks}
                           onOpen={onOpenBook}
                           isHeard

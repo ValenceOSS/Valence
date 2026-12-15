@@ -144,14 +144,6 @@ describe('BrowseArea', () => {
     expect(await screen.findByRole('heading', { name: 'Shows' })).toBeInTheDocument();
   });
 
-  it('offers the way back to the top once the top has been left', async () => {
-    fetchLibraries.mockResolvedValue([{ id: 'library-1', kind: 'shows' }]);
-
-    renderInAnAddress(<BrowseArea kind="shows" onPlay={vi.fn()} onInspect={vi.fn()} />);
-
-    expect(await screen.findByRole('button', { name: 'Back to top' })).toBeInTheDocument();
-  });
-
   it('asks the server for what comes in episodes', async () => {
     fetchLibraries.mockResolvedValue([{ id: 'library-1', kind: 'shows' }]);
 

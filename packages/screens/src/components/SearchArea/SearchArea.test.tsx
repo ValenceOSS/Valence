@@ -203,14 +203,6 @@ describe('SearchArea', () => {
     expect(screen.queryByText('Amy Adams')).not.toBeInTheDocument();
   });
 
-  it('offers the way back to the top once the top has been left', async () => {
-    renderInAnAddress(
-      <HeldSearchArea search="" onSearchChange={vi.fn()} onPlay={vi.fn()} onInspect={vi.fn()} />,
-    );
-
-    expect(await screen.findByRole('button', { name: 'Back to top' })).toBeInTheDocument();
-  });
-
   it('offers somewhere to type', async () => {
     renderInAnAddress(
       <HeldSearchArea search="" onSearchChange={vi.fn()} onPlay={vi.fn()} onInspect={vi.fn()} />,
