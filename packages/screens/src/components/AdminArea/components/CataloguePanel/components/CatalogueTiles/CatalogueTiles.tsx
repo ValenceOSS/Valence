@@ -5,7 +5,6 @@ import { ToneMark } from '@ValenceUI/ToneMark';
 import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
 import { TITLE_STATUSES } from '@ValenceContracts/schemas/AdminCatalogue';
 import { TITLE_STATUS_TONES } from '@ValenceScreens/requests/TITLE_STATUS_TONES';
-import type { BadgeTone } from '@ValenceUI/Badge.types';
 import type { TitleStatus } from '@ValenceContracts/schemas/AdminCatalogue';
 import type { CatalogueTilesProps } from './CatalogueTiles.types';
 import { say } from '@ValenceI18n/say';
@@ -25,14 +24,12 @@ const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps)
     id: TitleStatus | 'all';
     label: string;
     count: number;
-    tone: BadgeTone;
   }[] = [
-    { id: 'all', label: say('common.everything'), count: total, tone: 'quiet' },
+    { id: 'all', label: say('common.everything'), count: total },
     ...TITLE_STATUSES.filter((status) => counts[status] > 0 || status === value).map((status) => ({
       id: status,
       label: TITLE_STATUS_NAMES[status],
       count: counts[status],
-      tone: status === 'failed' ? ('danger' as const) : ('quiet' as const),
     })),
   ];
 
@@ -66,7 +63,10 @@ const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps)
             />
           )}
           {pill.label}
-          <Badge size="count" tone={pill.tone} className="min-w-6">
+          <Badge
+            size="count"
+            className={cn('min-w-6', pill.id === value && 'bg-text/15 text-text')}
+          >
             {pill.count.toLocaleString()}
           </Badge>
         </Button>

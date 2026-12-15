@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { CatalogueTiles } from './CatalogueTiles';
@@ -37,7 +37,7 @@ describe('CatalogueTiles', () => {
     expect(onChange).toHaveBeenCalledWith('notFollowed');
   });
 
-  it('reds the count of failures, and leaves the rest quiet', () => {
+  it('leaves every count quiet, the mark beside it saying where the titles stand', () => {
     render(
       <CatalogueTiles
         counts={{ ...COUNTS, failed: 5 }}
@@ -47,11 +47,23 @@ describe('CatalogueTiles', () => {
       />,
     );
 
-    expect(screen.getByText('5').closest('span.inline-flex')).toHaveClass('bg-danger/15');
-    expect(screen.getByText('2').closest('span.inline-flex')).not.toHaveClass('bg-danger/15');
+    expect(screen.getByText('5').closest('span.inline-flex')).not.toHaveClass('bg-danger/15');
+    expect(screen.getByText('5').closest('span.inline-flex')?.querySelector('svg')).toBeNull();
   });
 
   it('sets a display name so devtools can identify it', () => {
     expect(CatalogueTiles.displayName).toBe('CatalogueTiles');
+  });
+
+  it('brightens the count of the status chosen, so it reads on the pill it sits in', () => {
+    render(<CatalogueTiles counts={COUNTS} total={15} value="failed" onChange={vi.fn()} />);
+
+    const chosen = screen.getByRole('radio', { checked: true });
+    const everything = screen.getByRole('radio', { name: /Everything/ });
+
+    expect(within(chosen).getByText('0').closest('span.inline-flex')).toHaveClass('text-text');
+    expect(within(everything).getByText('15').closest('span.inline-flex')).not.toHaveClass(
+      'text-text',
+    );
   });
 });
