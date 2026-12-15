@@ -2,6 +2,7 @@ import { Bell, Heart, Settings } from '@keyline-icons/react';
 import { AnimatedIcon } from '@ValenceUI/AnimatedIcon';
 import { AuroraBackdrop } from '@ValenceUI/AuroraBackdrop';
 import { Doodle } from '@ValenceUI/Doodle';
+import { DotField } from '@ValenceUI/DotField';
 import { FilmGrain } from '@ValenceUI/FilmGrain';
 import { FoldGradient } from '@ValenceUI/FoldGradient';
 import { GradientAscii } from '@ValenceUI/GradientAscii';
@@ -128,6 +129,21 @@ const MOTION_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
       render: () => (
         <div className="relative h-40 w-full overflow-hidden rounded-xl bg-[var(--surface-hover)]">
           <GradientAscii className="absolute inset-0" shape="horizon" />
+        </div>
+      ),
+    },
+  ],
+  DotField: [
+    {
+      title: 'Dots fading from the top, and from its far corner',
+      render: () => (
+        <div className="grid w-full grid-cols-2 gap-4">
+          <div className="relative h-40 overflow-hidden rounded-xl bg-[var(--surface-hover)]">
+            <DotField className="inset-0 opacity-40" />
+          </div>
+          <div className="relative h-40 overflow-hidden rounded-xl bg-[var(--surface-hover)]">
+            <DotField fadesFrom="topEnd" className="inset-0 opacity-40" />
+          </div>
         </div>
       ),
     },
