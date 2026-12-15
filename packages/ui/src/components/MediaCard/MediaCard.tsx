@@ -59,7 +59,9 @@ const MOST_MARKS = 3;
  *   overlapping, where the thing is one title several servers have; past three, the first two and
  *   how many more.
  * @param status - Where the thing stands, such as a request downloading, as a badge in its tone in
- *   the bottom left corner of the artwork, beside where it comes from.
+ *   the bottom left corner of the artwork, beside where it comes from; or, where the page explains
+ *   its colours elsewhere, as only its mark in its colour, said in full on hover, with a count beside
+ *   it where one is worth seeing at a glance.
  * @param count - A number to show in the top right corner of the artwork, such as how many episodes
  *   are left to watch; nothing is drawn for none.
  * @param countLabel - What the number means, read out and shown on hover.

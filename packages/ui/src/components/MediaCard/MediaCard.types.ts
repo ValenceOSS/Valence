@@ -23,6 +23,9 @@ type MediaCardOrigin = Omit<OriginMarkProps, 'className'>;
 type MediaCardBadge = {
   label: string;
   tone: BadgeTone;
+  icon?: IconGlyph | undefined;
+  isIconOnly?: boolean;
+  count?: string | undefined;
 };
 
 type MediaCardNote = {

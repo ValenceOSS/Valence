@@ -80,11 +80,11 @@ describe('CatalogueGrid', () => {
     expect(askedFor.at(-1)).toBe(170);
   });
 
-  it('badges each title with where it stands, leaves one nobody follows bare, and opens one', async () => {
+  it('badges each title with where it stands, nobody follows included, and opens one', async () => {
     const { onOpen } = aGrid();
 
-    expect(screen.getByText('To approve')).toBeInTheDocument();
-    expect(screen.queryByText('Not followed')).not.toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'To approve' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Not followed' })).toBeInTheDocument();
 
     await userEvent.setup().click(screen.getByRole('button', { name: /Held Film/ }));
 
@@ -112,10 +112,38 @@ describe('CatalogueGrid', () => {
       ],
     });
 
-    expect(screen.getByText(/3 of 10/)).toBeInTheDocument();
-    expect(screen.getAllByRole('img', { name: /3 of 10/ })).toHaveLength(1);
-    expect(screen.queryByRole('img', { name: /In library|Here/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole('img', { name: /0 of 8/ })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('img', { name: 'Downloading · 3 of 10' })).toHaveLength(2);
+    expect(screen.getAllByRole('img', { name: 'Available' })).toHaveLength(1);
+    expect(screen.getAllByRole('img', { name: 'Downloading · 0 of 8' })).toHaveLength(1);
+  });
+
+  it('marks where each title stands without words, saying it in full only to be read out', () => {
+    aGrid({
+      entries: [
+        aCatalogueEntry({
+          key: 'series:1',
+          title: 'Arriving',
+          status: 'downloading',
+          held: 3,
+          total: 10,
+        }),
+      ],
+    });
+
+    expect(screen.queryByText(/Downloading/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/3 of 10/)).not.toBeInTheDocument();
+  });
+
+  it('shows how much of a title in the library is here where it is only some of it', () => {
+    aGrid({
+      entries: [
+        aCatalogueEntry({ key: 'series:1', title: 'Partly', status: 'library', held: 1, total: 9 }),
+        aCatalogueEntry({ key: 'series:2', title: 'Wholly', status: 'library', held: 9, total: 9 }),
+      ],
+    });
+
+    expect(screen.getByRole('img', { name: 'Available · 1 of 9' })).toHaveTextContent('1 / 9');
+    expect(screen.getByRole('img', { name: 'Available · 9 of 9' })).not.toHaveTextContent('9');
   });
 
   it('ticks a title waiting on approval while choosing, and only those', async () => {

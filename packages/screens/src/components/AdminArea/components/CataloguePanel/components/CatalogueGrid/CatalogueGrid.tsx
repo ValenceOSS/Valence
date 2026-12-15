@@ -28,9 +28,10 @@ const POSTER_TO_WIDTH = 1.5;
 const UNDER_A_CARD = 64;
 
 /**
- * The Catalogue's titles as posters, at the size the library pages use, each wearing a badge that
- * says where it stands, and how much of it is here where it is on its way, with a bar along its foot
- * filling as it arrives. A title nobody has followed wears nothing, so the posters stay clean. While choosing, a title waiting on
+ * The Catalogue's titles as posters, at the size the library pages use, each wearing the mark of
+ * where it stands in its colour, as the statuses above the grid wear it, saying in full on hover how
+ * much of it is here, with a bar along its foot filling as it arrives. A title in the library with
+ * only some of it here shows how much beside its mark. While choosing, a title waiting on
  * approval wears a box to tick. On a phone the cards are allowed narrower, so two fit across at the
  * middle size rather than one poster the width of the screen.
  *
@@ -78,14 +79,19 @@ const CatalogueGrid = ({
               subtitle={entry.subtitle ?? entry.year?.toString() ?? ''}
               {...(imageUrl === null ? {} : { imageUrl })}
               shape={isSquare ? 'square' : 'poster'}
-              {...(entry.status === 'notFollowed'
-                ? {}
-                : {
-                    status: {
-                      label: meter.label,
-                      tone: TITLE_STATUS_TONES[entry.status].badge,
-                    },
-                  })}
+              status={{
+                label: meter.label,
+                tone: TITLE_STATUS_TONES[entry.status].badge,
+                isIconOnly: true,
+                icon: TITLE_STATUS_TONES[entry.status].icon,
+                count:
+                  entry.status === 'library' && entry.held < entry.total
+                    ? say('screens.adminArea.titlePage.seasonList.heldOfTotal', {
+                        held: entry.held.toString(),
+                        total: entry.total.toString(),
+                      })
+                    : undefined,
+              }}
               {...(meter.fraction < 1 && (entry.held > 0 || entry.status === 'missing')
                 ? { meter }
                 : {})}

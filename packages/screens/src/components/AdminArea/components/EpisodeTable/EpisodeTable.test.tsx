@@ -34,7 +34,7 @@ describe('EpisodeTable', () => {
     const [, first, second] = screen.getAllByRole('row');
 
     expect(within(first ?? document.body).getByText('The First')).toBeInTheDocument();
-    expect(within(first ?? document.body).getByText('In the library')).toBeInTheDocument();
+    expect(within(first ?? document.body).getByText('Available')).toBeInTheDocument();
     expect(within(first ?? document.body).getByText('Show - S01E01.mkv')).toBeInTheDocument();
     expect(within(second ?? document.body).getByText('Failed')).toBeInTheDocument();
     expect(

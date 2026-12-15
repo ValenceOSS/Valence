@@ -1,19 +1,55 @@
 import { Badge } from '@ValenceUI/Badge';
+import { ToneMark } from '@ValenceUI/ToneMark';
+import { Tooltip } from '@ValenceUI/Tooltip';
 import type { CardStatusProps } from './CardStatus.types';
 
 /**
  * A status laid over a card's artwork, in the tone it is drawn in everywhere else: on a dark,
- * blurred backing and tinted more strongly than inline, so it reads over a bright picture.
+ * blurred backing and tinted more strongly than inline, so it reads over a bright picture. Where it
+ * is only an icon, it is a round mark in its colour, or a count and the mark where there is a count
+ * worth seeing, its words shown on hover and read out in its place, so it fits the smallest card.
  *
- * @param status - What the status says, and its tone.
+ * @param status - What the status says, its tone, any mark of its own, whether it is only that
+ *   mark, and any count to show beside it.
  */
-const CardStatus = ({ status }: CardStatusProps) => (
-  <span className="inline-flex overflow-hidden rounded-md bg-overlay backdrop-blur-md">
-    <Badge size="md" tone={status.tone} className="bg-current/30 font-semibold">
-      {status.label}
-    </Badge>
-  </span>
-);
+const CardStatus = ({ status }: CardStatusProps) =>
+  status.isIconOnly === true ? (
+    <Tooltip label={status.label} delayMilliseconds={150}>
+      <span className="inline-flex rounded-full bg-overlay backdrop-blur-md">
+        {status.count === undefined ? (
+          <ToneMark
+            size="md"
+            tone={status.tone}
+            icon={status.icon}
+            label={status.label}
+            className="bg-current/30"
+          />
+        ) : (
+          <span role="img" aria-label={status.label} className="inline-flex">
+            <Badge
+              size="sm"
+              tone={status.tone}
+              {...(status.icon === undefined ? {} : { icon: status.icon })}
+              className="h-5 gap-1 rounded-full bg-current/30 ps-2 pe-[0.1875rem] font-semibold tabular-nums"
+            >
+              {status.count}
+            </Badge>
+          </span>
+        )}
+      </span>
+    </Tooltip>
+  ) : (
+    <span className="inline-flex overflow-hidden rounded-md bg-overlay backdrop-blur-md">
+      <Badge
+        size="md"
+        tone={status.tone}
+        {...(status.icon === undefined ? {} : { icon: status.icon })}
+        className="bg-current/30 font-semibold"
+      >
+        {status.label}
+      </Badge>
+    </span>
+  );
 
 CardStatus.displayName = 'CardStatus';
 
