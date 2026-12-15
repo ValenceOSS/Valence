@@ -736,6 +736,55 @@ describe('createRequestService', () => {
     ]);
   });
 
+  it('asks for an audiobook by its Audible id, and joins a second ask for the same one', async () => {
+    const { service } = aService();
+    const fromAudible: MediaRequestDraft = {
+      ...PROJECT_HAIL_MARY,
+      openLibraryId: null,
+      asin: 'B08G9PRS1K',
+      bookFormats: ['audiobook'],
+    };
+
+    const first = await service.add(fromAudible);
+    const second = await service.add(fromAudible);
+
+    expect(first.isNew).toBe(true);
+    expect(first.request).toMatchObject({
+      kind: 'book',
+      asin: 'B08G9PRS1K',
+      openLibraryId: null,
+      bookFormats: ['audiobook'],
+    });
+    expect(second.isNew).toBe(false);
+    expect(second.request.id).toBe(first.request.id);
+    expect(await service.following()).toEqual([
+      {
+        id: first.request.id,
+        kind: 'book',
+        tmdbId: null,
+        musicBrainzId: null,
+        openLibraryId: null,
+        asin: 'B08G9PRS1K',
+        libraryId: 'books',
+      },
+    ]);
+  });
+
+  it('tells two audiobooks asked by their Audible ids apart', async () => {
+    const { service } = aService();
+
+    await service.add({ ...PROJECT_HAIL_MARY, openLibraryId: null, asin: 'B08G9PRS1K' });
+
+    const { isNew } = await service.add({
+      ...PROJECT_HAIL_MARY,
+      openLibraryId: null,
+      asin: 'B00B5HZGUG',
+      catalogue: { title: 'The Martian', year: 2011, artist: 'Andy Weir' },
+    });
+
+    expect(isNew).toBe(true);
+  });
+
   it('asks for one album on its own, apart from its artist', async () => {
     const { service } = aService();
 

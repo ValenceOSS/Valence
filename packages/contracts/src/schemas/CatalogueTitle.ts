@@ -133,6 +133,7 @@ const CatalogueTitleDetailSchema = CatalogueTitleSchema.extend({
   cast: z.array(CatalogueCreditSchema),
   albums: z.array(CatalogueReleaseSchema),
   authors: z.array(z.string()).default([]),
+  narrators: z.array(z.string()).optional(),
   tracks: z.array(CatalogueTrackSchema).default([]),
   label: z.string().nullable().default(null),
   albumFacts: AlbumFactsSchema.nullable().default(null),

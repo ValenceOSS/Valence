@@ -56,6 +56,26 @@ describe('MediaRequestAskSchema', () => {
     ).toThrow();
   });
 
+  it('takes a book asked for by its Audible id', () => {
+    expect(
+      MediaRequestAskSchema.parse({
+        kind: 'book',
+        asin: 'B08G9PRS1K',
+        bookFormats: ['audiobook'],
+      }).asin,
+    ).toBe('B08G9PRS1K');
+  });
+
+  it('refuses a book asked for by neither an Open Library nor an Audible id', () => {
+    expect(() => MediaRequestAskSchema.parse({ kind: 'book', bookFormats: ['audiobook'] })).toThrow(
+      /Audible ID/,
+    );
+  });
+
+  it('refuses an Audible id that is not one', () => {
+    expect(() => MediaRequestAskSchema.parse({ kind: 'book', asin: 'not-an-asin' })).toThrow();
+  });
+
   it('refuses a book asked for in the same format twice', () => {
     expect(() =>
       MediaRequestAskSchema.parse({

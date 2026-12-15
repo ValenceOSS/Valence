@@ -32,6 +32,10 @@ import { SeasonChooser } from '@ValenceScreens/components/SeasonChooser/SeasonCh
 import { ReleasePickTable } from '@ValenceScreens/components/AdminArea/components/ReleasePickTable/ReleasePickTable';
 import { CatalogueMatchList } from '@ValenceScreens/components/AdminArea/components/CatalogueMatchList/CatalogueMatchList';
 import { MusicMatchList } from '@ValenceScreens/components/AdminArea/components/MusicMatchList/MusicMatchList';
+import { PosterMatchList } from '@ValenceScreens/components/AdminArea/components/PosterMatchList/PosterMatchList';
+import { searchAskable } from '@ValenceClient/requests/fetchAskable';
+import { askedBookIdOf } from '@ValenceClient/requests/askedBookIdOf';
+import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import { describeMusicMatch } from '@ValenceScreens/components/AdminArea/components/MusicMatchList/describeMusicMatch';
 import type { CatalogueMatch } from '@ValenceClient/admin/fetchAdmin';
 import type { Release, ReleaseSearchOutcome } from '@ValenceContracts/schemas/Indexer';
@@ -67,6 +71,11 @@ const KINDS: readonly { id: MediaRequestKind; label: string; searchFor: string }
     label: say('common.albums'),
     searchFor: say('screens.adminArea.searchForARecord'),
   },
+  {
+    id: 'book',
+    label: say('screens.adminArea.askForMediaDialog.audiobooks'),
+    searchFor: say('screens.adminArea.askForMediaDialog.searchForAnAudiobook'),
+  },
 ];
 
 type Chosen = {
@@ -75,6 +84,7 @@ type Chosen = {
   overview: string | null;
   tmdbId: number | null;
   musicBrainzId: string | null;
+  bookId: string | null;
 };
 
 /**
@@ -89,6 +99,7 @@ const chosenFilm = (match: CatalogueMatch): Chosen => ({
   overview: match.overview,
   tmdbId: Number(match.externalId),
   musicBrainzId: null,
+  bookId: null,
 });
 
 /**
@@ -103,7 +114,33 @@ const chosenMusic = (match: MusicCatalogueHit): Chosen => ({
   overview: describeMusicMatch(match),
   tmdbId: null,
   musicBrainzId: match.musicBrainzId,
+  bookId: null,
 });
+
+/**
+ * An audiobook Audible sells, or a book Open Library knows, as the thing chosen to ask for.
+ *
+ * @param book - What was found.
+ * @returns It chosen.
+ */
+const chosenBook = (book: CatalogueTitle): Chosen => ({
+  title: book.title,
+  year: book.year,
+  overview: book.overview,
+  tmdbId: null,
+  musicBrainzId: null,
+  bookId: book.id,
+});
+
+/**
+ * What a book found is shown with: who wrote it, and what it is about.
+ *
+ * @param book - What was found.
+ * @returns The line under its title.
+ */
+const detailOfBook = (book: CatalogueTitle): string =>
+  [book.subtitle, book.overview].filter((part) => part !== null).join(' · ') ||
+  say('common.noSynopsis');
 
 const THE_LIBRARYS = 'library';
 
@@ -123,8 +160,9 @@ const PICKING = [
 ] as const;
 
 /**
- * Asks for a film, a series, an artist or an album: the catalogue — TMDB, or MusicBrainz for music
- * — is searched for it by name, and once one is chosen, it says the quality wanted — a profile of
+ * Asks for a film, a series, an artist, an album or an audiobook: the catalogue — TMDB,
+ * MusicBrainz for music, or Audible and Open Library for an audiobook — is searched for it by name,
+ * and once one is chosen, it says the quality wanted — a profile of
  * its own, or its library's, which also says how long a film is held before it is searched for —
  * a series which of its seasons are wanted, or every one and whatever comes later, and an artist
  * which kinds of their releases are, now and as they come out.
@@ -141,6 +179,9 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
   const [musicMatches, setMusicMatches] = useState<
     MusicCatalogueHit[] | { problem: string } | null
   >(null);
+  const [bookMatches, setBookMatches] = useState<CatalogueTitle[] | { problem: string } | null>(
+    null,
+  );
   const [isSearching, setIsSearching] = useState(false);
   const [chosen, setChosen] = useState<Chosen | null>(null);
   const [releaseTypes, setReleaseTypes] = useState<ReleaseType[]>([...DEFAULT_RELEASE_TYPES]);
@@ -154,6 +195,7 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
   const [pickingId, setPickingId] = useState<string | null>(null);
   const profiles = useQuery({ ...requestsQueries.profiles(), enabled: isOpen });
   const isMusic = isMusicRequest(kind);
+  const isBook = isBookRequest(kind);
   const qualities = [
     { id: THE_LIBRARYS, label: say('common.theLibrarysOwnProfile') },
     ...(profiles.data ?? [])
@@ -187,6 +229,22 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
       return;
     }
 
+    if (kind === 'book') {
+      const lookForBooks = async () => {
+        try {
+          setBookMatches(await searchAskable(query.trim(), 'book'));
+        } catch (error) {
+          setBookMatches({ problem: whySearchFailed(error instanceof Error ? error : null) });
+        }
+
+        setIsSearching(false);
+      };
+
+      void lookForBooks();
+
+      return;
+    }
+
     void searchCatalogue(query.trim(), kind === 'film' ? 'movie' : 'tv').then((found) => {
       setMatches(found);
       setIsSearching(false);
@@ -200,6 +258,9 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
           kind,
           ...(chosen.tmdbId === null ? {} : { tmdbId: chosen.tmdbId }),
           ...(chosen.musicBrainzId === null ? {} : { musicBrainzId: chosen.musicBrainzId }),
+          ...(chosen.bookId === null
+            ? {}
+            : { ...askedBookIdOf(chosen.bookId), bookFormats: ['audiobook' as const] }),
           ...(profileId === null ? {} : { profileId }),
           isPickedByHand,
           ...(kind === 'series' ? { seasons, followsNewSeasons: followsNew } : {}),
@@ -258,6 +319,7 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
         setChosen(null);
         setMatches(null);
         setMusicMatches(null);
+        setBookMatches(null);
         setFound(null);
         setQuery('');
         onClose();
@@ -348,6 +410,7 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
                         setKind(picked);
                         setMatches(null);
                         setMusicMatches(null);
+                        setBookMatches(null);
                         setProfileId(null);
                       }
                     },
@@ -369,7 +432,8 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
 
             {isSearching ? <Spinner label={say('common.askingTheCatalogue')} size="sm" /> : null}
 
-            {isSearching || (isMusic ? musicMatches : matches) !== null ? null : (
+            {isSearching ||
+            (isMusic ? musicMatches : isBook ? bookMatches : matches) !== null ? null : (
               <NothingHere
                 of={SearchIcon}
                 fills
@@ -389,7 +453,34 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
               />
             )}
 
-            {isSearching ? null : isMusic ? (
+            {isSearching ? null : isBook ? (
+              bookMatches === null ? null : 'problem' in bookMatches ? (
+                <p role="alert" className="font-body text-sm text-text-muted">
+                  {bookMatches.problem}
+                </p>
+              ) : bookMatches.length === 0 ? (
+                <p className="font-body text-sm text-text-muted">
+                  {say('common.nothingCameBackUnderThatName')}
+                </p>
+              ) : (
+                <PosterMatchList
+                  matches={bookMatches.map((book) => ({
+                    id: book.id,
+                    title: book.title,
+                    year: book.year,
+                    detail: detailOfBook(book),
+                    posterUrl: book.posterUrl,
+                  }))}
+                  onChoose={(id) => {
+                    const book = bookMatches.find((one) => one.id === id);
+
+                    if (book !== undefined) {
+                      setChosen(chosenBook(book));
+                    }
+                  }}
+                />
+              )
+            ) : isMusic ? (
               musicMatches === null ? null : 'problem' in musicMatches ? (
                 <p role="alert" className="font-body text-sm text-text-muted">
                   {musicMatches.problem}
@@ -450,7 +541,7 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
               </Button>
             </div>
 
-            {isMusic ? null : (
+            {isMusic || isBook ? null : (
               <SelectField
                 label={say('common.quality')}
                 description={say('common.theProfileItsReleasesAreJudged')}

@@ -1998,7 +1998,7 @@ const ENGLISH = {
   'contracts.schemas.libraryAccess.upToMaximumAge': 'Up to {maximumAge}',
   'contracts.schemas.mediaKind.song': 'Song',
   'contracts.schemas.mediaRequest.aBookIsAskedForBy':
-    'Books are requested by their Open Library ID.',
+    'Books are requested by their Open Library ID or their Audible ID.',
   'contracts.schemas.mediaRequest.aBookSeriesIsAskedForBy':
     'A book series is asked for by its Audible series id.',
   'contracts.schemas.mediaRequest.aFilmOrSeriesIsAsked':
@@ -4389,8 +4389,9 @@ const ENGLISH = {
   'screens.adminArea.artworkPicker.whichPicture': 'Artwork type',
   'screens.adminArea.askedLabelToStop': 'Stopping {label}.',
   'screens.adminArea.askForMediaDialog.askedForIt': 'Requested.',
+  'screens.adminArea.askForMediaDialog.audiobooks': 'Audiobooks',
   'screens.adminArea.askForMediaDialog.findAFilmASeriesAn':
-    'Search for a film, series, artist or album. Once the request is approved, it’s searched for, downloaded and added to its library.',
+    'Search for a film, series, artist, album or audiobook. Once the request is approved, it’s searched for, downloaded and added to its library.',
   'screens.adminArea.askForMediaDialog.findReleases': 'Find releases',
   'screens.adminArea.askForMediaDialog.findSomethingToRequest': 'Find something to request',
   'screens.adminArea.askForMediaDialog.iWillPickIt': 'Choose manually',
@@ -4403,6 +4404,8 @@ const ENGLISH = {
   'screens.adminArea.askForMediaDialog.nothingTheIndexersHaveIsFor':
     'Your indexers have no releases for this. Go back and choose Best quality to download one when it becomes available.',
   'screens.adminArea.askForMediaDialog.searchForAnArtist': 'Search for an artist',
+  'screens.adminArea.askForMediaDialog.searchForAnAudiobook':
+    'Search for an audiobook by title, author or narrator',
   'screens.adminArea.askForMediaDialog.searchTheCatalogueAboveOr':
     'Search the catalogue above for a film, series, artist or album. For something no catalogue knows, search the indexers directly.',
   'screens.adminArea.askForMediaDialog.searchTheIndexers': 'Search the indexers',
@@ -8001,6 +8004,7 @@ const ENGLISH = {
   'screens.askableDialog.fetchingItsDetails': 'Fetching its details…',
   'screens.askableDialog.moreToDoWithThis': 'More to do with this',
   'screens.askableDialog.noYearGiven': 'No year given',
+  'screens.askableDialog.readBy': 'Read by',
   'screens.askableDialog.somethingToAskFor': 'Request a title',
   'screens.askableDialog.thisTitleCouldNotBeRead': 'Couldn’t load this title.',
   'screens.askableDialog.watchThisArtist': 'Request this artist',
@@ -8021,7 +8025,6 @@ const ENGLISH = {
   'screens.audiobookDiscover.notInterested': 'Not interested',
   'screens.audiobookDiscover.nowFollowingName': 'Following {name}.',
   'screens.audiobookDiscover.stopFollowingName': 'Stop following {name}',
-  'screens.audiobookDiscover.thatCannotBeAskedFor': 'That audiobook can’t be requested yet.',
   'screens.audiobookDiscover.willSuggestNameAgain': '{name} can be suggested again.',
   'screens.audiobookDiscover.wontSuggestName': '{name} won’t be suggested.',
   'screens.audiobooksForYou.audiobooksForYou': 'Audiobooks for you',

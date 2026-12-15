@@ -46,6 +46,14 @@ describe('askingFor', () => {
     ).toMatchObject({ bookFormats: ['ebook', 'audiobook'] });
   });
 
+  it('asks for an audiobook listed from Audible by its Audible id', () => {
+    expect(
+      askingFor(aCatalogueTitleDetail({ kind: 'book', id: 'asin:B08G9PRS1K' }), null, [], true, [
+        'audiobook',
+      ]),
+    ).toEqual({ kind: 'book', asin: 'B08G9PRS1K', bookFormats: ['audiobook'] });
+  });
+
   it("asks for every book of a book's series, where it has one and that's chosen", () => {
     const book = aCatalogueTitleDetail({
       kind: 'book',

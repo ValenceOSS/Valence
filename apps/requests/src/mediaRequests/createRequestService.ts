@@ -61,6 +61,7 @@ import type {
   RequestItemStore,
 } from '@ValenceRequests/mediaRequests/RequestItemRecord';
 import type { ProfileService } from '@ValenceRequests/profiles/createProfileService';
+import { isSameBookAsked } from '@ValenceRequests/mediaRequests/isSameBookAsked';
 
 type CreateRequestServiceOptions = {
   requests: MediaRequestStore;
@@ -443,7 +444,7 @@ const createRequestService = ({
         (draft.kind === 'bookSeries'
           ? record.seriesAsin === draft.seriesAsin
           : isBookRequest(draft.kind)
-            ? record.openLibraryId === draft.openLibraryId
+            ? isSameBookAsked(record, draft)
             : isMusicRequest(draft.kind)
               ? record.musicBrainzId === draft.musicBrainzId
               : record.tmdbId === draft.tmdbId),
@@ -940,6 +941,7 @@ const createRequestService = ({
             tmdbId,
             musicBrainzId,
             openLibraryId,
+            asin,
             seriesAsin,
             libraryId,
             courOrder,
@@ -950,6 +952,7 @@ const createRequestService = ({
             tmdbId,
             musicBrainzId,
             openLibraryId,
+            ...(asin === undefined || asin === null ? {} : { asin }),
             ...(seriesAsin === undefined || seriesAsin === null ? {} : { seriesAsin }),
             libraryId,
             ...(courOrder === undefined || courOrder === null ? {} : { courOrder }),

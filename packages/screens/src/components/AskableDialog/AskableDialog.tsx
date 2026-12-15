@@ -51,6 +51,7 @@ import { askingFor } from '@ValenceClient/requests/askingFor';
 import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
 import { useRequestableBookFormats } from '@ValenceClient/requests/useRequestableBookFormats';
 import { firstBookFormatsOf } from '@ValenceClient/requests/firstBookFormatsOf';
+import { asinOfBookId } from '@ValenceContracts/functions/asinOfBookId';
 import { seasonsWithItemsOf } from '@ValenceClient/requests/seasonsWithItemsOf';
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
 import { CastGrid } from '@ValenceScreens/components/CastGrid/CastGrid';
@@ -197,7 +198,6 @@ const AskableDialog = ({
   const [addsFollowing, setAddsFollowing] = useState(false);
   const [releaseTypes, setReleaseTypes] = useState<ReleaseType[]>([...DEFAULT_RELEASE_TYPES]);
   const offeredFormats = useRequestableBookFormats();
-  const bookFormats = firstBookFormatsOf(offeredFormats);
   const [isWholeSeries, setIsWholeSeries] = useState(false);
   const [isAsking, setIsAsking] = useState(false);
   const [askingElsewhere, setAskingElsewhere] = useState<string | null>(null);
@@ -209,6 +209,13 @@ const AskableDialog = ({
   const openByName = useOpenByName();
   const maySongs = useMayRequestSongs();
   const title = found.data ?? null;
+  const isAudibleListing =
+    title?.kind === 'book' &&
+    asinOfBookId(title.id) !== null &&
+    offeredFormats.includes('audiobook');
+  const bookFormats: BookFormat[] = isAudibleListing
+    ? ['audiobook']
+    : firstBookFormatsOf(offeredFormats);
   const artistPicture = useLoadedImage(
     isPage && title?.kind === 'album' && title.subtitle !== null
       ? catalogueArtistPictureUrl(title.subtitle)
@@ -307,8 +314,10 @@ const AskableDialog = ({
   const choices = offered.data?.forcedId === null && !isMusic ? offered.data.choices : [];
   const formatChoices =
     title?.kind === 'book'
-      ? BOOK_FORMAT_CHOICES.filter((choice) =>
-          choice.formats.every((format) => offeredFormats.includes(format)),
+      ? BOOK_FORMAT_CHOICES.filter(
+          (choice) =>
+            choice.formats.every((format) => offeredFormats.includes(format)) &&
+            (!isAudibleListing || choice.id === 'audiobook'),
         )
       : [];
   const mayCancel =
@@ -1073,6 +1082,17 @@ const AskableDialog = ({
                             .slice(0, 3)
                             .map((member) => member.name)
                             .join(', ')}
+                        </span>
+                      </p>
+                    )}
+
+                    {(title.narrators ?? []).length === 0 ? null : (
+                      <p>
+                        <span className="text-text-muted">
+                          {say('screens.askableDialog.readBy')}:{' '}
+                        </span>
+                        <span className="text-text">
+                          {(title.narrators ?? []).slice(0, 3).join(', ')}
                         </span>
                       </p>
                     )}

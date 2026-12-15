@@ -19487,6 +19487,11 @@
     "context": "A short message shown once something is done in the ask for media dialog in the admin area."
   },
   {
+    "handler": "screens.adminArea.askForMediaDialog.audiobooks",
+    "text": "Audiobooks",
+    "context": "In the admin area's dialog for asking for media: the kind of thing to search for, when asking for an audiobook."
+  },
+  {
     "handler": "screens.adminArea.askForMediaDialog.findAFilmASeriesAn",
     "text": "ابحث عن فيلم أو مسلسل أو فنان أو ألبوم. بعد الموافقة على الطلب يُبحث عنه ويُنزَّل ويُضاف إلى مكتبته.",
     "context": "The detail of a dialog title in the ask for media dialog in the admin area."
@@ -19530,6 +19535,11 @@
     "handler": "screens.adminArea.askForMediaDialog.searchForAnArtist",
     "text": "ابحث عن فنان",
     "context": "The label of the search box in the admin area's dialog for asking for media, when asking for an artist."
+  },
+  {
+    "handler": "screens.adminArea.askForMediaDialog.searchForAnAudiobook",
+    "text": "Search for an audiobook by title, author or narrator",
+    "context": "The label of the search box in the admin area's dialog for asking for media, when asking for an audiobook."
   },
   {
     "handler": "screens.adminArea.askForMediaDialog.searchTheCatalogueAboveOr",
@@ -34917,6 +34927,11 @@
     "context": "Shown in the askable dialog."
   },
   {
+    "handler": "screens.askableDialog.readBy",
+    "text": "Read by",
+    "context": "On the page for requesting a book: before the names of who reads its audiobook, such as \"Read by: Ray Porter\"."
+  },
+  {
     "handler": "screens.askableDialog.somethingToAskFor",
     "text": "اطلب عنوانًا",
     "context": "Shown in the askable dialog."
@@ -35015,11 +35030,6 @@
     "handler": "screens.audiobookDiscover.stopFollowingName",
     "text": "Stop following {name}",
     "context": "In the menu on a suggested audiobook: stop following the book's series or author. {name} is the series or author."
-  },
-  {
-    "handler": "screens.audiobookDiscover.thatCannotBeAskedFor",
-    "text": "That audiobook can’t be requested yet.",
-    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: shown when a book not on the server could not be found to request."
   },
   {
     "handler": "screens.audiobookDiscover.willSuggestNameAgain",

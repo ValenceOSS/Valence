@@ -229,7 +229,7 @@ const SeasonsSchema = z.array(z.number().int().nonnegative()).max(200).nullable(
 /**
  * Says where a request lacks the id its kind is found by: a TMDB id for a film or a series, a
  * MusicBrainz id for an artist, an album or a song — or, for a song, its name — and an Open
- * Library id for a book.
+ * Library id or an Audible id for a book.
  *
  * @param asked - The request.
  * @param context - Where to say so.
@@ -240,6 +240,7 @@ const needsItsId = (
     tmdbId?: number | null | undefined;
     musicBrainzId?: string | null | undefined;
     openLibraryId?: number | null | undefined;
+    asin?: string | null | undefined;
     seriesAsin?: string | null | undefined;
     named?: object | null | undefined;
   },
@@ -263,7 +264,11 @@ const needsItsId = (
 
   const isBook = isBookRequest(asked.kind);
   const isMusic = isMusicRequest(asked.kind);
-  const id = isBook ? asked.openLibraryId : isMusic ? asked.musicBrainzId : asked.tmdbId;
+  const id = isBook
+    ? (asked.openLibraryId ?? asked.asin)
+    : isMusic
+      ? asked.musicBrainzId
+      : asked.tmdbId;
 
   if (id === undefined || id === null) {
     context.addIssue({
@@ -284,6 +289,7 @@ const MediaRequestAskSchema = z
     tmdbId: z.number().int().positive().optional(),
     musicBrainzId: MusicBrainzIdSchema.optional(),
     openLibraryId: OpenLibraryIdSchema.optional(),
+    asin: AudibleAsinSchema.optional(),
     seriesAsin: AudibleAsinSchema.optional(),
     albumMusicBrainzId: MusicBrainzIdSchema.optional(),
     named: PlaylistMissingSongSchema.optional(),
@@ -307,6 +313,7 @@ const MediaRequestDraftSchema = z
     tmdbId: z.number().int().positive().nullable().default(null),
     musicBrainzId: MusicBrainzIdSchema.nullable().default(null),
     openLibraryId: OpenLibraryIdSchema.nullable().default(null),
+    asin: AudibleAsinSchema.nullable().default(null),
     seriesAsin: AudibleAsinSchema.nullable().default(null),
     companionsWanted: z.array(AudibleAsinSchema).max(100).default([]),
     keepsOneNarrator: z.boolean().default(false),
@@ -369,6 +376,7 @@ const MediaRequestSchema = z.object({
   tmdbId: z.number().int().positive().nullable(),
   musicBrainzId: MusicBrainzIdSchema.nullable(),
   openLibraryId: OpenLibraryIdSchema.nullable(),
+  asin: AudibleAsinSchema.nullish(),
   seriesAsin: AudibleAsinSchema.nullish(),
   seriesRequestId: z.string().uuid().nullish(),
   title: z.string(),
@@ -523,6 +531,7 @@ const FollowedRequestSchema = z.object({
   tmdbId: z.number().int().positive().nullable(),
   musicBrainzId: MusicBrainzIdSchema.nullable(),
   openLibraryId: OpenLibraryIdSchema.nullable(),
+  asin: AudibleAsinSchema.nullish(),
   seriesAsin: AudibleAsinSchema.nullish(),
   libraryId: z.string(),
   courOrder: CourOrderSchema.nullish(),

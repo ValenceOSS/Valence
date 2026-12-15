@@ -7,6 +7,7 @@ import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { AskForMediaDialog } from './AskForMediaDialog';
 import type * as Admin from '@ValenceClient/admin/fetchAdmin';
 import type * as Requests from '@ValenceClient/requests/fetchMediaRequests';
+import type * as Askable from '@ValenceClient/requests/fetchAskable';
 import type { Release } from '@ValenceContracts/schemas/Indexer';
 
 const searchCatalogue = vi.fn<typeof Admin.searchCatalogue>();
@@ -14,6 +15,12 @@ const askForMedia = vi.fn<typeof Requests.askForMedia>();
 const fetchSeriesSeasons = vi.fn<typeof Requests.fetchSeriesSeasons>();
 const findReleasesFor = vi.fn<typeof Requests.findReleasesFor>();
 const searchMusicCatalogue = vi.fn<typeof Requests.searchMusicCatalogue>();
+const searchAskable = vi.fn<typeof Askable.searchAskable>();
+
+vi.mock('@ValenceClient/requests/fetchAskable', async (actual) => ({
+  ...(await actual<object>()),
+  searchAskable: (...given: Parameters<typeof Askable.searchAskable>) => searchAskable(...given),
+}));
 
 vi.mock('@ValenceClient/admin/fetchAdmin', async (actual) => ({
   ...(await actual<object>()),
@@ -101,6 +108,18 @@ beforeEach(() => {
           },
     ]),
   );
+  searchAskable.mockReset().mockResolvedValue([
+    {
+      kind: 'book',
+      id: 'asin:B08G9PRS1K',
+      title: 'Project Hail Mary',
+      subtitle: 'Andy Weir',
+      year: 2021,
+      overview: null,
+      posterUrl: null,
+      standing: { status: 'askable', mediaId: null, requestId: null, requestState: null },
+    },
+  ]);
   findReleasesFor.mockReset().mockResolvedValue({
     value: { releases: [RELEASE], indexers: [], judgements: [], pickedId: null },
     refusal: null,
@@ -230,6 +249,89 @@ describe('AskForMediaDialog', () => {
         isPickedByHand: false,
       });
     });
+  });
+
+  it('finds an audiobook on Audible and asks for it by its Audible id', async () => {
+    const user = userEvent.setup({ delay: null });
+    const { onAsked } = open();
+
+    await pickKind(user, 'Audiobooks');
+    await user.type(
+      screen.getByRole('searchbox', {
+        name: 'Search for an audiobook by title, author or narrator',
+      }),
+      'hail mary',
+    );
+    await user.click(screen.getByRole('button', { name: 'Search' }));
+    await user.click(await screen.findByRole('button', { name: /Project Hail Mary/ }));
+
+    expect(screen.queryByRole('button', { name: 'Quality' })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Request' }));
+
+    await waitFor(() => {
+      expect(onAsked).toHaveBeenCalledWith(MADE);
+    });
+    expect(searchAskable).toHaveBeenCalledWith('hail mary', 'book');
+    expect(askForMedia).toHaveBeenCalledWith({
+      kind: 'book',
+      asin: 'B08G9PRS1K',
+      bookFormats: ['audiobook'],
+      isPickedByHand: false,
+    });
+  });
+
+  it('finds releases of an audiobook to pick from by hand', async () => {
+    const user = userEvent.setup({ delay: null });
+
+    open();
+
+    await pickKind(user, 'Audiobooks');
+    await user.type(
+      screen.getByRole('searchbox', {
+        name: 'Search for an audiobook by title, author or narrator',
+      }),
+      'hail mary',
+    );
+    await user.click(screen.getByRole('button', { name: 'Search' }));
+    await user.click(await screen.findByRole('button', { name: /Project Hail Mary/ }));
+    await user.click(screen.getByRole('button', { name: 'Choose manually' }));
+    await user.click(screen.getByRole('button', { name: 'Find releases' }));
+
+    expect(await screen.findByText(RELEASE.title)).toBeInTheDocument();
+    expect(findReleasesFor).toHaveBeenCalledWith({
+      kind: 'book',
+      asin: 'B08G9PRS1K',
+      bookFormats: ['audiobook'],
+      isPickedByHand: true,
+    });
+
+    await user.click(await screen.findByRole('button', { name: 'Download' }));
+
+    await waitFor(() => {
+      expect(askForMedia).toHaveBeenCalledWith(
+        expect.objectContaining({ kind: 'book', asin: 'B08G9PRS1K', release: RELEASE }),
+      );
+    });
+  });
+
+  it('says why no audiobook could be searched for', async () => {
+    const user = userEvent.setup({ delay: null });
+
+    searchAskable.mockRejectedValue(new Error('offline'));
+    open();
+
+    await pickKind(user, 'Audiobooks');
+    await user.type(
+      screen.getByRole('searchbox', {
+        name: 'Search for an audiobook by title, author or narrator',
+      }),
+      'hail mary',
+    );
+    await user.click(screen.getByRole('button', { name: 'Search' }));
+
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(askForMedia).not.toHaveBeenCalled();
   });
 
   it('asks for every season once each regular one is ticked, leaving Specials out', async () => {

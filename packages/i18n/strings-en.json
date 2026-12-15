@@ -8852,7 +8852,7 @@
   },
   {
     "handler": "contracts.schemas.mediaRequest.aBookIsAskedForBy",
-    "text": "Books are requested by their Open Library ID.",
+    "text": "Books are requested by their Open Library ID or their Audible ID.",
     "context": "Shown in the media request in the schemas."
   },
   {
@@ -17751,8 +17751,13 @@
     "context": "A short message shown once something is done in the ask for media dialog in the admin area."
   },
   {
+    "handler": "screens.adminArea.askForMediaDialog.audiobooks",
+    "text": "Audiobooks",
+    "context": "In the admin area's dialog for asking for media: the kind of thing to search for, when asking for an audiobook."
+  },
+  {
     "handler": "screens.adminArea.askForMediaDialog.findAFilmASeriesAn",
-    "text": "Search for a film, series, artist or album. Once the request is approved, it’s searched for, downloaded and added to its library.",
+    "text": "Search for a film, series, artist, album or audiobook. Once the request is approved, it’s searched for, downloaded and added to its library.",
     "context": "The detail of a dialog title in the ask for media dialog in the admin area."
   },
   {
@@ -17794,6 +17799,11 @@
     "handler": "screens.adminArea.askForMediaDialog.searchForAnArtist",
     "text": "Search for an artist",
     "context": "The label of the search box in the admin area's dialog for asking for media, when asking for an artist."
+  },
+  {
+    "handler": "screens.adminArea.askForMediaDialog.searchForAnAudiobook",
+    "text": "Search for an audiobook by title, author or narrator",
+    "context": "The label of the search box in the admin area's dialog for asking for media, when asking for an audiobook."
   },
   {
     "handler": "screens.adminArea.askForMediaDialog.searchTheCatalogueAboveOr",
@@ -31521,6 +31531,11 @@
     "context": "Shown in the askable dialog."
   },
   {
+    "handler": "screens.askableDialog.readBy",
+    "text": "Read by",
+    "context": "On the page for requesting a book: before the names of who reads its audiobook, such as \"Read by: Ray Porter\"."
+  },
+  {
     "handler": "screens.askableDialog.somethingToAskFor",
     "text": "Request a title",
     "context": "Shown in the askable dialog."
@@ -31619,11 +31634,6 @@
     "handler": "screens.audiobookDiscover.stopFollowingName",
     "text": "Stop following {name}",
     "context": "In the menu on a suggested audiobook: stop following the book's series or author. {name} is the series or author."
-  },
-  {
-    "handler": "screens.audiobookDiscover.thatCannotBeAskedFor",
-    "text": "That audiobook can’t be requested yet.",
-    "context": "In the rows of audiobooks to listen to next, on the Audiobooks page and the home pages: shown when a book not on the server could not be found to request."
   },
   {
     "handler": "screens.audiobookDiscover.willSuggestNameAgain",

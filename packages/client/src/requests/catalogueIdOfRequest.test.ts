@@ -9,6 +9,14 @@ describe('catalogueIdOfRequest', () => {
     ).toBe('42');
   });
 
+  it('opens a book asked for by its Audible id by that id', () => {
+    expect(
+      catalogueIdOfRequest(
+        aMediaRequest({ kind: 'book', tmdbId: null, openLibraryId: null, asin: 'B08G9PRS1K' }),
+      ),
+    ).toBe('asin:B08G9PRS1K');
+  });
+
   it('opens music by its MusicBrainz id, and a film by its TMDB id', () => {
     expect(
       catalogueIdOfRequest(aMediaRequest({ kind: 'album', tmdbId: null, musicBrainzId: 'mb' })),

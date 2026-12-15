@@ -89,6 +89,32 @@ describe('catalogueForRequest', () => {
     expect(asked.describeForRequest).not.toHaveBeenCalled();
   });
 
+  it('asks Audible of a book asked for by its Audible id', async () => {
+    const asked = sources();
+    const describeAudiobookForRequest = vi.fn(() => Promise.resolve(null));
+
+    await catalogueForRequest(
+      { ...asked, describeAudiobookForRequest },
+      { kind: 'book', asin: 'B08G9PRS1K' },
+    );
+
+    expect(describeAudiobookForRequest).toHaveBeenCalledWith('B08G9PRS1K');
+    expect(asked.describeBookForRequest).not.toHaveBeenCalled();
+  });
+
+  it('asks Open Library of a book it knows, even where it has an Audible id too', async () => {
+    const asked = sources();
+    const describeAudiobookForRequest = vi.fn(() => Promise.resolve(null));
+
+    await catalogueForRequest(
+      { ...asked, describeAudiobookForRequest },
+      { kind: 'book', openLibraryId: 21_277_329, asin: 'B08G9PRS1K' },
+    );
+
+    expect(asked.describeBookForRequest).toHaveBeenCalledWith(21_277_329);
+    expect(describeAudiobookForRequest).not.toHaveBeenCalled();
+  });
+
   it('asks Audible of a book series, by its Audible id', async () => {
     const describeBookSeriesForRequest = vi.fn(() => Promise.resolve(null));
 
