@@ -15,6 +15,21 @@
       "destination": "https://github.com/ValenceOSS/Valence/releases/latest/download/repository.valence.zip",
       "type": 302
     },
+    {
+      "source": "/api/books/:id/cover",
+      "destination": "/showcase-api/books/:id/cover.webp",
+      "type": 302
+    },
+    {
+      "source": "/api/media/:id/image/backdrop",
+      "destination": "/showcase-api/media/:id/image/backdrop.webp",
+      "type": 302
+    },
+    {
+      "source": "/api/music/albums/:id/artwork",
+      "destination": "/showcase-api/music/albums/:id/artwork.webp",
+      "type": 302
+    },
     { "source": "/tour", "destination": "/features", "type": 301 },
     { "source": "/compare", "destination": "/features", "type": 301 },
     { "source": "/about", "destination": "/", "type": 301 },

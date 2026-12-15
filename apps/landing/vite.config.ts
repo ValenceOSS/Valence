@@ -340,6 +340,31 @@ const landingSitemapFile = (): Plugin => ({
   },
 });
 
+const SHOWCASE_ART =
+  /^\/api\/(books\/[^/]+\/cover|media\/[^/]+\/image\/backdrop|music\/albums\/[^/]+\/artwork)$/u;
+
+/**
+ * Serves the showcase's still artwork at the addresses the app asks the server for, from the webp
+ * files in public/showcase-api, as vercel.json and serve.json do once the site is built: a static host
+ * answers a file with no extension with the page, not the picture.
+ *
+ * @returns The plugin.
+ */
+const showcaseArt = (): Plugin => ({
+  name: 'valence-showcase-art',
+  configureServer: (server) => {
+    server.middlewares.use((request, _response, next) => {
+      const path = request.url?.split('?')[0] ?? '';
+
+      if (SHOWCASE_ART.test(path)) {
+        request.url = `${path.replace(/^\/api\//u, '/showcase-api/')}.webp`;
+      }
+
+      next();
+    });
+  },
+});
+
 const OnlyUsedStringsToolSchema = z.object({
   onlyUsedStrings: z.custom<() => Plugin>((value) => typeof value === 'function'),
 });
@@ -359,6 +384,7 @@ export default defineConfig({
     pluginCatalogueContent(),
     uiCatalogueContent(),
     landingSitemapFile(),
+    showcaseArt(),
   ],
   server: {
     port: 5174,
@@ -366,4 +392,10 @@ export default defineConfig({
   },
 });
 
-export { changelogContent, githubStarsContent, pluginCatalogueContent, uiCatalogueContent };
+export {
+  changelogContent,
+  githubStarsContent,
+  pluginCatalogueContent,
+  showcaseArt,
+  uiCatalogueContent,
+};

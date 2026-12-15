@@ -19,6 +19,21 @@
       "permanent": false
     },
     {
+      "source": "/api/books/:id/cover",
+      "destination": "/showcase-api/books/:id/cover.webp",
+      "permanent": false
+    },
+    {
+      "source": "/api/media/:id/image/backdrop",
+      "destination": "/showcase-api/media/:id/image/backdrop.webp",
+      "permanent": false
+    },
+    {
+      "source": "/api/music/albums/:id/artwork",
+      "destination": "/showcase-api/music/albums/:id/artwork.webp",
+      "permanent": false
+    },
+    {
       "source": "/tour",
       "destination": "/features",
       "permanent": true
