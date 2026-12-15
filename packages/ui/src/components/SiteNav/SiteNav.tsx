@@ -21,6 +21,7 @@ import { HoverHighlight } from '@ValenceUI/HoverHighlight';
 import { Icon } from '@ValenceUI/Icon';
 import { NAV_GROUPS } from '@ValenceUI/SiteNav/NAV_GROUPS';
 import { NAV_HUES } from '@ValenceUI/SiteNav/NAV_HUES';
+import { INKED_GROUPS } from '@ValenceUI/SiteNav/INKED_GROUPS';
 import { NavEntry } from '@ValenceUI/SiteNav/NavEntry';
 import { NavLink } from '@ValenceUI/SiteNav/NavLink';
 import { useFitHeight } from '@ValenceUI/SiteNav/useFitHeight';
@@ -31,6 +32,8 @@ import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
 import type { NavTarget, SiteNavProps } from './SiteNav.types';
 
 const HOME = { site: 'landing', path: '/' } as const satisfies NavTarget;
+
+const GET_STARTED = { site: 'docs', path: '/start/introduction' } as const satisfies NavTarget;
 
 const SOCIAL_LINKS = [
   { href: VALENCE_REPOSITORY_URL, mark: 'github', label: 'ui.siteFooter.viewTheSourceOnGitHub' },
@@ -348,6 +351,19 @@ const SiteNav = ({
                 >
                   <BrandGlyph of="discord" size={18} />
                 </Button>
+                <NavLink
+                  target={GET_STARTED}
+                  here={here}
+                  InSiteLink={InSiteLink}
+                  onClick={close}
+                  className={cn(
+                    buttonStyles({ variant: 'confirm', size: 'md' }),
+                    LINK,
+                    'ms-1.5 hidden no-underline sm:inline-flex',
+                  )}
+                >
+                  {say('ui.siteNav.getStarted')}
+                </NavLink>
                 <Button
                   variant="ghost"
                   size="lg"
@@ -492,7 +508,12 @@ const SiteNav = ({
 
                       <motion.div
                         variants={isStill ? STILL : ENTRY}
-                        className="relative isolate flex min-h-[13rem] flex-col justify-end gap-2 overflow-hidden rounded-[0.875rem] p-5 [--color-text:var(--color-on-scrim)]"
+                        className={cn(
+                          'relative isolate flex min-h-[13rem] flex-col justify-end gap-2 overflow-hidden rounded-[0.875rem] p-5',
+                          INKED_GROUPS.has(group.id)
+                            ? '[--color-text:var(--home-ink)]'
+                            : '[--color-text:var(--color-on-scrim)]',
+                        )}
                       >
                         <DitherGradient
                           isShown

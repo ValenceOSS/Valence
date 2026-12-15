@@ -3,11 +3,11 @@ import { describe, expect, it, vi } from 'vitest';
 import { HomeFeatures } from './HomeFeatures';
 
 describe('HomeFeatures', () => {
-  it('lights the first kind and draws its window', () => {
+  it('lights the first kind of seven', () => {
     render(<HomeFeatures />);
 
     expect(screen.getByRole('button', { name: 'Films and shows' })).toHaveAttribute('aria-current');
-    expect(screen.getAllByText('Continue watching').length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('listitem')).toHaveLength(7);
   });
 
   it('scrolls to a kind when it is pressed', () => {

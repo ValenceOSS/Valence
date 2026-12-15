@@ -48,7 +48,7 @@ const DRIFTS_BY = -40;
 const UNMEASURED_DEPTH = 600;
 
 const LOGO_BOX = [
-  'max-h-[22svh] w-auto max-w-[min(76vw,36rem)] object-contain object-left',
+  'max-h-[calc(22*var(--app-svh,1svh))] w-auto max-w-[min(76vw,36rem)] object-contain object-left',
   'drop-shadow-[var(--shadow-legible)]',
 ].join(' ');
 
@@ -238,7 +238,7 @@ const Hero = ({
           'relative flex flex-col justify-end overflow-hidden',
           fills
             ? 'h-full'
-            : 'h-[min(74svh,52rem)] min-h-[26rem] rounded-[20px] ring-1 ring-line shadow-[var(--shadow-cast)]',
+            : 'h-[min(calc(74*var(--app-svh,1svh)),52rem)] min-h-[26rem] rounded-[20px] ring-1 ring-line shadow-[var(--shadow-cast)]',
         )}
       >
         <AnimatePresence initial={false} mode="popLayout">

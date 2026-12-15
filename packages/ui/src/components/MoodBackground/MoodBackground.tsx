@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotionConfig } from 'motion/react';
 import { ShaderMount } from '@paper-design/shaders-react';
 import { canDrawShaders } from '@ValenceUI/canDrawShaders';
@@ -7,6 +7,7 @@ import { moodOrbShader } from './moodOrbShader';
 import { tintOf } from './tintOf';
 import type { MoodBackgroundProps, MoodLight } from './MoodBackground.types';
 import { thePageScroller } from '@ValenceUI/thePageScroller';
+import { pageScrollerContext } from '@ValenceUI/pageScrollerContext';
 
 const ACROSS = 6;
 
@@ -144,6 +145,7 @@ const MoodBackground = ({
   const shownRef = useRef(shown);
   const driftingRef = useRef<HTMLDivElement | null>(null);
   const [canDraw] = useState(canDrawShaders);
+  const scoped = useContext(pageScrollerContext);
 
   useLayoutEffect(() => {
     litRef.current = lit;
@@ -190,8 +192,12 @@ const MoodBackground = ({
   useEffect(() => {
     let shifted = -1;
 
+    const scroller = scoped?.current ?? thePageScroller();
+
     const follow = () => {
-      const shift = Math.round((thePageScroller()?.scrollTop ?? window.scrollY) * PARALLAX);
+      const shift = Math.round(
+        (scroller === null ? window.scrollY : scroller.scrollTop) * PARALLAX,
+      );
       const drifting = driftingRef.current;
 
       if (drifting !== null && shift !== shifted) {
@@ -201,13 +207,13 @@ const MoodBackground = ({
     };
 
     follow();
-    const page = thePageScroller() ?? window;
+    const page = scroller ?? window;
     page.addEventListener('scroll', follow, { passive: true });
 
     return () => {
       page.removeEventListener('scroll', follow);
     };
-  }, []);
+  }, [scoped]);
 
   const isMoving = isDrifting && !prefersReducedMotion;
   const uniforms = useMemo(
@@ -218,7 +224,7 @@ const MoodBackground = ({
   return (
     <div
       role="presentation"
-      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[140svh] overflow-hidden"
+      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(140*var(--app-svh,1svh))] overflow-hidden"
     >
       <div
         ref={driftingRef}

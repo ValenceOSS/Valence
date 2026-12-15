@@ -6,7 +6,6 @@ import { groupVariants, revealItemVariants } from '@ValenceUI/animations/reveal'
 import { useReached } from '@ValenceUI/useReached';
 import { LandingPageHero } from '@ValenceLanding/components/LandingPageHero/LandingPageHero';
 import { PageBody } from '@ValenceLanding/components/PageBody/PageBody';
-import { FeatureVisual } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/FeatureVisual';
 import { PluginCard } from '@ValenceLanding/components/PluginsPage/components/PluginCard/PluginCard';
 import { PromiseCard } from '@ValenceLanding/components/PluginsPage/components/PromiseCard/PromiseCard';
 import { DOCS_URL } from '@ValenceLanding/content/DOCS_URL';
@@ -78,13 +77,6 @@ const PluginsPage = ({ plugins = OFFICIAL }: PluginsPageProps) => {
               Read the plugin docs
             </Button>
           </>
-        }
-        aside={
-          <div className="valence-glass valence-glass--film relative h-80 overflow-hidden rounded-[1.6rem] p-2 sm:h-96">
-            <div className="h-full overflow-hidden rounded-[1.2rem] bg-surface">
-              <FeatureVisual kind="plugins" />
-            </div>
-          </div>
         }
       />
 

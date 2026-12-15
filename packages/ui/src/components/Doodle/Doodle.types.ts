@@ -1,4 +1,4 @@
-type DoodleName = 'arrowCurl' | 'arrowDown' | 'circle' | 'sparks' | 'underline';
+type DoodleName = 'arrowCurl' | 'arrowDown' | 'circle' | 'rays' | 'sparks' | 'underline';
 
 type DoodleProps = {
   of: DoodleName;

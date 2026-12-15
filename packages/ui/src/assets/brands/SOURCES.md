@@ -14,16 +14,20 @@ files and drawn through a CSS mask by `BrandGlyph`, so no SVG is ever inlined.
 | `brave.svg`          | Brave         |
 | `discord.svg`        | Discord       |
 | `docker.svg`         | Docker        |
+| `emby.svg`           | Emby          |
 | `firefoxbrowser.svg` | Firefox       |
 | `github.svg`         | GitHub        |
 | `googlechrome.svg`   | Google Chrome |
 | `hitachi.svg`        | Hitachi       |
+| `jellyfin.svg`       | Jellyfin      |
 | `lg.svg`             | LG            |
 | `linux.svg`          | Linux         |
 | `opera.svg`          | Opera         |
+| `plex.svg`           | Plex          |
 | `qbittorrent.svg`    | qBittorrent   |
 | `safari.svg`         | Safari        |
 | `samsung.svg`        | Samsung       |
+| `silo.svg`           | Silo          |
 | `toshiba.svg`        | Toshiba       |
 | `transmission.svg`   | Transmission  |
 | `valence.svg`        | Valence       |
@@ -45,3 +49,8 @@ outline tray icon, which looked half the weight of Transmission's solid mark bes
 
 `valence.svg` is Valence's own logo, copied from `assets/valence-logo.svg` by `pnpm brand:render`;
 change it there, not here.
+
+`jellyfin.svg` and `emby.svg` come from Simple Icons 16.41.0, for the home page's comparison with
+those servers. Simple Icons carries only Plex's wordmark, so `plex.svg` is the chevron cut from it,
+scaled to fill the square. `silo.svg` is `silo-mark-mono.svg` from Silo's own
+[brand assets](https://siloserver.org/brand), with its fixed size and colour taken off.

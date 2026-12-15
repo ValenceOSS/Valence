@@ -81,13 +81,19 @@ type DeviceSystem = (typeof DEVICE_SYSTEMS)[number]['id'];
  * Docker pulls the right one, with how to transcode in hardware on a Mac or Windows beside them.
  *
  * @param heading - The page's own heading, set above it all with room for the bar, where it opens a page.
+ * @param asked - The platform the address asks for, which it opens on in place of the visitor's own:
+ *   the desktop app for a computer, the phone app for a phone.
  */
-const HomeDownloads = ({ heading }: HomeDownloadsProps) => {
+const HomeDownloads = ({ heading, asked = null }: HomeDownloadsProps) => {
   const [detected] = useState(() => detectPlatform(navigator));
   const isArm = useIsArm();
-  const [kind, setKind] = useState<Kind>('server');
+  const [kind, setKind] = useState<Kind>(
+    asked === null ? 'server' : asked === 'iphone' || asked === 'android' ? 'mobile' : 'desktop',
+  );
   const [system, setSystem] = useState<System>(
-    SYSTEMS.find((candidate) => candidate.id === detected)?.id ?? 'mac',
+    SYSTEMS.find((candidate) => candidate.id === (asked ?? detected))?.id ??
+      SYSTEMS.find((candidate) => candidate.id === detected)?.id ??
+      'mac',
   );
   const [chosenChip, setChosenChip] = useState<Chip | null>(null);
   const chip = chosenChip ?? (isArm || system === 'mac' ? 'arm64' : 'amd64');
@@ -95,7 +101,7 @@ const HomeDownloads = ({ heading }: HomeDownloadsProps) => {
   const systemName = SYSTEMS.find((candidate) => candidate.id === system)?.label ?? '';
   const transcoder = nativeTranscoderFor(system);
   const [deviceSystem, setDeviceSystem] = useState<DeviceSystem>(
-    detected === 'android' ? 'android' : 'apple',
+    (asked ?? detected) === 'android' ? 'android' : 'apple',
   );
   const isDevice = kind === 'mobile' || kind === 'tv';
   const hue = isDevice
@@ -131,7 +137,7 @@ const HomeDownloads = ({ heading }: HomeDownloadsProps) => {
           </h1>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-4 [--surface-active:color-mix(in_oklab,white_30%,transparent)] [--surface-hover:color-mix(in_oklab,white_16%,transparent)] [--surface-line:color-mix(in_oklab,white_22%,transparent)] [--surface-track:color-mix(in_oklab,white_12%,transparent)]">
+        <div className="flex flex-wrap items-center justify-between gap-4 [--surface-active:white] [--color-active:var(--surface-active)] [&_[aria-pressed=true]]:text-[var(--home-ink)] [--surface-hover:color-mix(in_oklab,white_16%,transparent)] [--surface-line:color-mix(in_oklab,white_22%,transparent)] [--surface-track:color-mix(in_oklab,white_12%,transparent)]">
           <SegmentedRow
             label="What to download"
             items={KINDS}

@@ -32,6 +32,10 @@ import electron from '@ValenceBrands/electron.svg';
 import expo from '@ValenceBrands/expo.svg';
 import ffmpeg from '@ValenceBrands/ffmpeg.svg';
 import vitest from '@ValenceBrands/vitest.svg';
+import plex from '@ValenceBrands/plex.svg';
+import jellyfin from '@ValenceBrands/jellyfin.svg';
+import emby from '@ValenceBrands/emby.svg';
+import silo from '@ValenceBrands/silo.svg';
 import { cn } from '@ValenceUI/cn';
 import { BRAND_OPTICS } from '@ValenceUI/tokens/BRAND_OPTICS';
 import type { BrandGlyphProps, BrandMarkName } from './BrandGlyph.types';
@@ -71,6 +75,10 @@ const MARKS: Readonly<Record<BrandMarkName, string>> = {
   expo,
   ffmpeg,
   vitest,
+  plex,
+  jellyfin,
+  emby,
+  silo,
 };
 
 const BASE_TEXT_PX = 16;

@@ -19,7 +19,8 @@ import { say } from '@ValenceI18n/say';
 
 const ROTATE_AFTER_MILLISECONDS = 9000;
 
-const LOGO_BOX = 'max-h-[22svh] w-auto max-w-[min(76vw,36rem)] object-contain object-left';
+const LOGO_BOX =
+  'max-h-[calc(22*var(--app-svh,1svh))] w-auto max-w-[min(76vw,36rem)] object-contain object-left';
 
 /**
  * The top of Discover, as Home's hero is the top of the library: the titles trending this week,
@@ -73,7 +74,7 @@ const DiscoverHero = ({
   ].filter((fact) => fact !== null);
 
   return (
-    <section className="relative flex h-[min(64svh,44rem)] min-h-[26rem] flex-col justify-end overflow-hidden rounded-[20px] shadow-[var(--shadow-cast)] ring-1 ring-line">
+    <section className="relative flex h-[min(calc(64*var(--app-svh,1svh)),44rem)] min-h-[26rem] flex-col justify-end overflow-hidden rounded-[20px] shadow-[var(--shadow-cast)] ring-1 ring-line">
       <AnimatePresence initial={false} mode="popLayout">
         <motion.img
           key={key}

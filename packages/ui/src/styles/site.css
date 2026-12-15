@@ -5,9 +5,6 @@
   --home-ink: #090909;
   --home-features: #1e1e20;
   --home-paper: #f2f2f4;
-  --mac-close: #ff5f57;
-  --mac-minimise: #febc2e;
-  --mac-maximise: #28c840;
 }
 
 :root[data-theme='dark'] header {

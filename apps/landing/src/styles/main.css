@@ -20,6 +20,17 @@
   --color-phone-floor: #0a0d16;
 }
 
+.landing-app-face {
+  --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Clash Grotesk', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-body);
+}
+
+.landing-app-face [class*='bg-[var(--frame-panel)]'] {
+  border-color: transparent;
+}
+
 :root {
   --site-nav: 6.5rem;
   --page-hero-top: 2.5rem;

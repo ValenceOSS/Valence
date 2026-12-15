@@ -1,27 +1,18 @@
-import type { ShowcaseAlbum } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/ShowcaseAlbum';
+import { aShowcaseAlbum } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/aShowcaseAlbum';
 
-const SHOWCASE_ALBUMS: readonly ShowcaseAlbum[] = [
-  {
-    title: 'In Rainbows',
-    artist: 'Radiohead',
-    releaseGroup: '6e335887-60ba-38f0-95af-fae7774336bf',
-  },
-  {
-    title: 'Random Access Memories',
-    artist: 'Daft Punk',
-    releaseGroup: 'aa997ea0-2936-40bd-884d-3af8a0e064dc',
-  },
-  {
-    title: 'Currents',
-    artist: 'Tame Impala',
-    releaseGroup: '08aa7a6c-3e43-4459-87b2-e47faf3a088a',
-  },
-  { title: 'Blonde', artist: 'Frank Ocean', releaseGroup: '0da340a0-6ad7-4fc2-a272-6f94393a7831' },
-  {
-    title: 'Rumours',
-    artist: 'Fleetwood Mac',
-    releaseGroup: '512cd766-e602-3df3-877e-620761b9f647',
-  },
+const SHOWCASE_ALBUMS = [
+  aShowcaseAlbum(1, 'Short n’ Sweet', 'Sabrina Carpenter', 2024, 'Pop', 12),
+  aShowcaseAlbum(2, 'HIT ME HARD AND SOFT', 'Billie Eilish', 2024, 'Alternative', 10),
+  aShowcaseAlbum(3, 'Random Access Memories', 'Daft Punk', 2013, 'Electronic', 13),
+  aShowcaseAlbum(4, 'In Rainbows', 'Radiohead', 2007, 'Alternative', 10),
+  aShowcaseAlbum(5, 'The Slow Rush', 'Tame Impala', 2020, 'Psychedelic', 12),
+  aShowcaseAlbum(6, 'Rumours', 'Fleetwood Mac', 1977, 'Rock', 11),
+  aShowcaseAlbum(7, 'AM', 'Arctic Monkeys', 2013, 'Rock', 12),
+  aShowcaseAlbum(8, 'After Hours', 'The Weeknd', 2020, 'R&B', 14),
+  aShowcaseAlbum(9, 'Melodrama', 'Lorde', 2017, 'Pop', 11),
+  aShowcaseAlbum(10, 'RENAISSANCE', 'Beyoncé', 2022, 'Dance', 16),
+  aShowcaseAlbum(11, '1989 (Taylor’s Version)', 'Taylor Swift', 2023, 'Pop', 21),
+  aShowcaseAlbum(12, 'OK Computer', 'Radiohead', 1997, 'Alternative', 12, 4),
 ];
 
 export { SHOWCASE_ALBUMS };

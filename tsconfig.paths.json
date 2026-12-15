@@ -159,6 +159,7 @@
         "./packages/ui/src/components/HoverHighlight/HoverHighlight.types.ts"
       ],
       "@ValenceUI/Doodle": ["./packages/ui/src/components/Doodle/Doodle.tsx"],
+      "@ValenceUI/DotField": ["./packages/ui/src/components/DotField/DotField.tsx"],
       "@ValenceUI/Doodle.types": ["./packages/ui/src/components/Doodle/Doodle.types.ts"],
       "@ValenceUI/BrandGlyph": ["./packages/ui/src/components/BrandGlyph/BrandGlyph.tsx"],
       "@ValenceUI/BrandGlyph.types": [
@@ -463,6 +464,7 @@
       "@ValenceUI/SiteStart": ["./packages/ui/src/components/SiteStart/SiteStart.tsx"],
       "@ValenceUI/SiteStart.types": ["./packages/ui/src/components/SiteStart/SiteStart.types.ts"],
       "@ValenceUI/SiteNav/NAV_HUES": ["./packages/ui/src/components/SiteNav/NAV_HUES.ts"],
+      "@ValenceUI/SiteNav/INKED_GROUPS": ["./packages/ui/src/components/SiteNav/INKED_GROUPS.ts"],
       "@ValenceUI/DitherGradient": [
         "./packages/ui/src/components/DitherGradient/DitherGradient.tsx"
       ],
@@ -517,6 +519,7 @@
       "@ValenceUI/DrawnWhenNear": ["./packages/ui/src/components/DrawnWhenNear/DrawnWhenNear.tsx"],
       "@ValenceUI/columnsIn": ["./packages/ui/src/components/VirtualGrid/columnsIn.ts"],
       "@ValenceUI/isMouseWheel": ["./packages/ui/src/functions/isMouseWheel.ts"],
+      "@ValenceUI/pageScrollerContext": ["./packages/ui/src/functions/pageScrollerContext.ts"],
       "@ValenceUI/thePageScroller": ["./packages/ui/src/functions/thePageScroller.ts"],
       "@ValenceUI/usePageScroll": ["./packages/ui/src/functions/usePageScroll.ts"],
       "@ValenceUI/cn": ["./packages/ui/src/functions/cn.ts"],

@@ -1,8 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { pageScrollerContext } from '@ValenceUI/pageScrollerContext';
 import { AppShell } from '@ValenceScreens/components/AppShell/AppShell';
+import { FITTED_SECTIONS } from '@ValenceScreens/components/ValenceShell/FITTED_SECTIONS';
+import { ShellMood } from '@ValenceScreens/components/ValenceShell/components/ShellMood/ShellMood';
 import { aboutQueries } from '@ValenceClient/query/aboutQueries';
 import { ShowcaseScope } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope';
 import { APP_WIDTH } from '@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/APP_WIDTH';
+import { LARGEST_SCALE } from '@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/LARGEST_SCALE';
 import type { QueryClient } from '@tanstack/react-query';
 import type { AppWindowProps } from './AppWindow.types';
 
@@ -21,9 +25,7 @@ const seedTheFrame = (cache: QueryClient): void => {
 const ignore = (): void => {};
 
 /**
- * A Mac window drawn round the real Valence app, its traffic lights and its own top bar lit at
- * whichever place it is shown on, with whatever the caller passes drawn as the page, the app laid
- * out at desktop width and scaled down to fit.
+ * The real Valence app, its top bar lit at whichever place it is shown on and the page passed in drawn inside, laid out at the desktop window's width and scaled to fit, or on a large screen laid out wider rather than magnified past three quarters, its page held still whatever the landing scrolls.
  *
  * @param here - Which place in the app's top bar is lit.
  * @param children - The page drawn inside the app.
@@ -39,7 +41,12 @@ const AppWindow = ({ here, children }: AppWindowProps) => {
       return undefined;
     }
 
-    const fit = () => setScale(element.clientWidth / APP_WIDTH);
+    const fit = () => {
+      const fitted = Math.min(element.clientWidth / APP_WIDTH, LARGEST_SCALE);
+
+      setScale(fitted);
+      element.style.setProperty('--app-svh', `${String(element.clientHeight / fitted / 100)}px`);
+    };
     const watcher = new ResizeObserver(fit);
 
     fit();
@@ -49,39 +56,38 @@ const AppWindow = ({ here, children }: AppWindowProps) => {
   }, []);
 
   return (
-    <div className="flex size-full flex-col overflow-hidden rounded-[0.9rem] bg-[var(--color-background)] shadow-[0_24px_48px_color-mix(in_oklab,black_45%,transparent)] ring-1 ring-[color-mix(in_oklab,var(--color-text)_8%,transparent)]">
-      <div aria-hidden className="flex h-7 shrink-0 items-center gap-2 px-3">
-        <span className="size-3 rounded-full bg-[var(--mac-close)]" />
-        <span className="size-3 rounded-full bg-[var(--mac-minimise)]" />
-        <span className="size-3 rounded-full bg-[var(--mac-maximise)]" />
-      </div>
-      <div ref={frame} inert className="relative min-h-0 flex-1 overflow-hidden">
+    <div className="landing-app-face size-full overflow-hidden bg-[var(--color-surface)]">
+      <div ref={frame} inert className="relative size-full overflow-hidden">
         <div
           className="absolute start-0 top-0 origin-top-left"
           style={{
-            width: APP_WIDTH,
+            width: `${String(100 / scale)}%`,
+            minWidth: APP_WIDTH,
             height: `${String(100 / scale)}%`,
             transform: `scale(${String(scale)})`,
           }}
         >
-          <ShowcaseScope seed={seedTheFrame}>
-            <AppShell
-              section={here}
-              onSectionChange={ignore}
-              isAccountOpen={false}
-              onOpenAccount={ignore}
-              onOpenAdmin={ignore}
-              isDownloadsOpen={false}
-              onOpenDownloads={ignore}
-              isSearchOpen={false}
-              onOpenSearch={ignore}
-              accountName="Marques"
-              mayRequest
-              background={null}
-            >
-              {children}
-            </AppShell>
-          </ShowcaseScope>
+          <pageScrollerContext.Provider value={frame}>
+            <ShowcaseScope seed={seedTheFrame}>
+              <AppShell
+                section={here}
+                isFitted={FITTED_SECTIONS.has(here)}
+                onSectionChange={ignore}
+                isAccountOpen={false}
+                onOpenAccount={ignore}
+                onOpenAdmin={ignore}
+                isDownloadsOpen={false}
+                onOpenDownloads={ignore}
+                isSearchOpen={false}
+                onOpenSearch={ignore}
+                accountName="Marques"
+                mayRequest
+                background={<ShellMood section={here} />}
+              >
+                {children}
+              </AppShell>
+            </ShowcaseScope>
+          </pageScrollerContext.Provider>
         </div>
       </div>
     </div>

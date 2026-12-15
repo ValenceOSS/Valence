@@ -6,8 +6,6 @@ import { HomeNav } from '@ValenceLanding/components/HomePage/components/HomeNav/
 import { SiteFooter } from '@ValenceUI/SiteFooter';
 import { LandingLink } from '@ValenceLanding/components/LandingLink/LandingLink';
 import { SiteStart } from '@ValenceUI/SiteStart';
-import { useHasOpened } from '@ValenceLanding/components/LandingSplash/useHasOpened';
-import { LandingSplash } from '@ValenceLanding/components/LandingSplash/LandingSplash';
 import { SiteCursor } from '@ValenceLanding/components/SiteCursor/SiteCursor';
 import { pageFor } from '@ValenceLanding/components/LandingShell/pageFor';
 import { PagePathnameContext } from '@ValenceLanding/components/LandingShell/PagePathnameContext';
@@ -32,7 +30,6 @@ const LandingShell = () => {
     select: (state) => (state.resolvedLocation ?? state.location).pathname,
   });
   const prefersReducedMotion = useReducedMotionConfig();
-  const isShown = useHasOpened();
 
   useEffect(() => {
     keepCanonical(pathname);
@@ -43,7 +40,7 @@ const LandingShell = () => {
 
   return (
     <div className="relative z-0 flex min-h-dvh flex-col bg-[var(--home-back)] text-text">
-      {isHome ? null : <HomeNav isShown={isShown} />}
+      {isHome ? null : <HomeNav isShown />}
 
       <AnimatePresence mode="wait">
         <Suspense key={isUiLibrary ? '/ui' : pathname} fallback={<div className="min-h-dvh" />}>
@@ -70,8 +67,6 @@ const LandingShell = () => {
       )}
 
       <SiteCursor />
-
-      <LandingSplash />
     </div>
   );
 };

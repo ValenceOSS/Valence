@@ -29,7 +29,12 @@ const HomeReleaseStrip = () =>
         params={{ slug: NEWEST.slug }}
         className="group relative flex h-full items-center justify-center gap-2.5 px-4 text-[0.8125rem] no-underline outline-none focus-visible:focus-ring"
       >
-        <Badge tone="accent" size="sm" icon={SparklesIcon} className="shrink-0">
+        <Badge
+          tone="accent"
+          size="sm"
+          icon={SparklesIcon}
+          className="shrink-0 bg-accent text-on-scrim"
+        >
           {NEWEST.version}
         </Badge>
         <span className="shrink-0 font-medium text-text">New release</span>

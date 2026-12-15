@@ -32,7 +32,11 @@ type BrandMarkName =
   | 'electron'
   | 'expo'
   | 'ffmpeg'
-  | 'vitest';
+  | 'vitest'
+  | 'plex'
+  | 'jellyfin'
+  | 'emby'
+  | 'silo';
 
 type BrandGlyphProps = {
   of: BrandMarkName;

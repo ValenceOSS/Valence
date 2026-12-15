@@ -38,6 +38,20 @@ const HOME_FEATURES: readonly HomeFeature[] = [
       'Anyone in the house can ask for something new, and it appears once it has arrived.',
     stops: NAV_HUES.community,
   },
+  {
+    id: 'admin',
+    title: 'Admin',
+    description:
+      'Libraries, people, devices and the server itself, with anything that needs you raised at the top.',
+    stops: SYSTEM_HUES.mac,
+  },
+  {
+    id: 'logs',
+    title: 'Logs',
+    description:
+      'Every job and every line the server writes, searchable and narrowed to the moment something went wrong.',
+    stops: SYSTEM_HUES.windows,
+  },
 ];
 
 export { HOME_FEATURES };

@@ -5,6 +5,8 @@ import type { DesktopShotProps } from './DesktopShot.types';
 
 const SRC = '/desktop/home.png';
 
+const FRAME = '/desktop/frame.png';
+
 const EASE =
   'motion-safe:delay-[500ms] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]';
 
@@ -55,7 +57,17 @@ const DesktopShot = ({ isShown, className, here = 'home', children }: DesktopSho
         />
       ) : (
         <div className={cn('relative size-full', fade)}>
-          <AppWindow here={here}>{children}</AppWindow>
+          <div className="absolute inset-[4.3125%_0.586%_0.9375%_0.586%] overflow-hidden rounded-[0.95%/1.6%]">
+            <AppWindow here={here}>{children}</AppWindow>
+          </div>
+          <img
+            src={FRAME}
+            alt=""
+            width={2560}
+            height={1600}
+            draggable={false}
+            className="pointer-events-none absolute inset-0 size-full select-none"
+          />
         </div>
       )}
       <div

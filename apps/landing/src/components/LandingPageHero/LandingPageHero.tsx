@@ -3,7 +3,6 @@ import { revealTransition, revealVariants, staggerVariants } from '@ValenceUI/an
 import { cn } from '@ValenceUI/cn';
 import { DitherGradient } from '@ValenceUI/DitherGradient';
 import { DITHER_STOPS } from '@ValenceUI/DitherGradient/DITHER_STOPS';
-import { useHasOpened } from '@ValenceLanding/components/LandingSplash/useHasOpened';
 import type { LandingPageHeroProps } from './LandingPageHero.types';
 
 const HERO_STOPS = DITHER_STOPS.toReversed();
@@ -32,7 +31,6 @@ const LandingPageHero = ({
   aside,
 }: LandingPageHeroProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
-  const isShown = useHasOpened();
   const arrives = {
     variants: revealVariants(prefersReducedMotion),
     transition: revealTransition(prefersReducedMotion, 'heavy'),
@@ -40,12 +38,7 @@ const LandingPageHero = ({
 
   return (
     <section className="relative isolate overflow-hidden bg-[var(--home-card)] [--color-text:var(--color-on-scrim)]">
-      <DitherGradient
-        isShown={isShown}
-        isFromTop
-        stops={HERO_STOPS}
-        className="absolute inset-0 -z-10"
-      />
+      <DitherGradient isShown isFromTop stops={HERO_STOPS} className="absolute inset-0 -z-10" />
 
       <motion.div
         variants={staggerVariants}

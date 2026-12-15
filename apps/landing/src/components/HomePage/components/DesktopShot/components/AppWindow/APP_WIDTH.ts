@@ -1,3 +1,3 @@
-const APP_WIDTH = 1440;
+const APP_WIDTH = 1265;
 
 export { APP_WIDTH };

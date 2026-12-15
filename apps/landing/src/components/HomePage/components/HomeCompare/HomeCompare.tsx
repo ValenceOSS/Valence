@@ -3,12 +3,15 @@ import {
   Check as CheckIcon,
   Info as InfoIcon,
   ChevronDown as ChevronDownIcon,
-  CircleHalf as CircleHalfIcon,
+  CircleDashedHalf as CircleDashedHalfIcon,
   CircleQuestion as CircleQuestionIcon,
   X as XIcon,
 } from '@keyline-icons/react';
+import { FileCheck as FileCheckIcon } from '@keyline-icons/react/fill';
+import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
+import { BrandGlyph } from '@ValenceUI/BrandGlyph';
 import { cn } from '@ValenceUI/cn';
 import { latestRelease } from '@ValenceLanding/content/downloads/latestRelease';
 import { COMPARE_GROUPS } from '@ValenceLanding/components/HomePage/components/HomeCompare/COMPARE_GROUPS';
@@ -24,35 +27,35 @@ const OPEN = 'grid-rows-[1fr] opacity-100';
 const SHUT = 'grid-rows-[0fr] opacity-0';
 
 const SERVERS = [
-  { name: 'Valence', version: LATEST?.version.replace(/^v/u, '') ?? '' },
-  { name: 'Plex', version: '1.43.6' },
-  { name: 'Jellyfin', version: '12.4' },
-  { name: 'Emby', version: '4.10.2' },
-  { name: 'Silo', version: '1.0 beta' },
+  { name: 'Valence', mark: 'valence', version: LATEST?.version.replace(/^v/u, '') ?? '' },
+  { name: 'Plex', mark: 'plex', version: '1.43.6' },
+  { name: 'Jellyfin', mark: 'jellyfin', version: '12.4' },
+  { name: 'Emby', mark: 'emby', version: '4.10.2' },
+  { name: 'Silo', mark: 'silo', version: '1.0 beta' },
 ] as const;
 
 const MARKS = {
   y: { icon: CheckIcon, said: 'Built in', tone: 'text-text', ours: 'text-accent' },
   p: {
-    icon: CircleHalfIcon,
+    icon: CircleDashedHalfIcon,
     said: 'Partly, paid or through a plugin',
     tone: 'text-text-muted',
     ours: 'text-accent/70',
   },
-  n: { icon: XIcon, said: 'No', tone: 'text-text-muted/40', ours: 'text-text-muted/40' },
+  n: { icon: XIcon, said: 'No', tone: 'text-text-muted/75', ours: 'text-text-muted/75' },
   u: {
     icon: CircleQuestionIcon,
     said: 'Not documented',
-    tone: 'text-text-muted/40',
-    ours: 'text-text-muted/40',
+    tone: 'text-text-muted/75',
+    ours: 'text-text-muted/75',
   },
 } as const;
 
 /**
- * How Valence compares with Plex, Jellyfin, Emby and Silo, feature by feature, in a compact table
+ * How Valence compares with Plex, Jellyfin, Emby and Silo, feature by feature, in a compact table headed by each server's mark and name,
  * with Valence's column tinted in its blue and the features gathered under headings that open and
  * close, the first open to begin with. Each mark says whether a server has the feature built in,
- * partly, paid for or through a plugin, not at all, or does not say, with the version of each server
+ * partly, paid for or through a plugin, not at all, or does not say, each licence shown as a badge, with the version of each server
  * compared under its name and a key beneath.
  */
 const HomeCompare = () => {
@@ -99,11 +102,14 @@ const HomeCompare = () => {
                     key={server.name}
                     scope="col"
                     className={cn(
-                      'w-[12%] px-2 py-4 text-center font-semibold',
+                      'w-[12%] px-4 py-4 text-start font-semibold',
                       index === 0 ? 'rounded-t-lg bg-accent/15 text-accent' : 'text-text-muted',
                     )}
                   >
-                    <span className="block text-lg">{server.name}</span>
+                    <span className="flex items-center gap-2 text-lg">
+                      <BrandGlyph of={server.mark} size={18} />
+                      {server.name}
+                    </span>
                     <span className="block font-mono text-xs font-normal opacity-70">
                       {server.version}
                     </span>
@@ -185,14 +191,14 @@ const HomeCompare = () => {
                             <td
                               key={server}
                               className={cn(
-                                'p-0 text-center',
+                                'p-0 text-start',
                                 index === 0 ? 'bg-accent/15' : '',
                                 index === 0 && isLast ? 'rounded-b-lg' : '',
                               )}
                             >
                               <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
                                 <div className="min-h-0 overflow-hidden">
-                                  <div className="relative flex items-center justify-center px-2 py-3.5">
+                                  <div className="flex items-center px-4 py-3.5">
                                     <span
                                       className={cn(
                                         'inline-flex',
@@ -206,9 +212,14 @@ const HomeCompare = () => {
                                       />
                                     </span>
                                     {'asides' in row && row.asides[index] ? (
-                                      <span className="absolute bottom-[calc(50%-0.4rem)] start-[calc(50%+0.875rem)] font-mono text-[0.625rem] leading-none text-text">
+                                      <Badge
+                                        tone={index === 0 ? 'accent' : 'quiet'}
+                                        size="sm"
+                                        icon={FileCheckIcon}
+                                        className="ms-2"
+                                      >
                                         {row.asides[index]}
-                                      </span>
+                                      </Badge>
                                     ) : null}
                                   </div>
                                 </div>

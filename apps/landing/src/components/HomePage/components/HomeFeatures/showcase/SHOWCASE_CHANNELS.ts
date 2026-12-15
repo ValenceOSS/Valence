@@ -1,25 +1,49 @@
-import type { LiveChannel } from '@ValenceContracts/schemas/LiveTv';
-
-const SHOWCASE_CHANNELS: readonly LiveChannel[] = [
-  ['BBC One', '1'],
-  ['BBC Two', '2'],
-  ['ITV1', '3'],
-  ['Channel 4', '4'],
-  ['Film4', '15'],
-].map(([name, number], index) => ({
-  id: `00000000-0000-4000-8000-00000000c00${index.toString()}`,
-  sourceId: '00000000-0000-4000-8000-00000000b001',
-  number: number ?? null,
-  name: name ?? '',
-  group: null,
-  region: 'GB',
-  health: null,
-  checkedAt: null,
-  hasLogo: false,
-  isFavourite: index === 0,
-  isEmbedded: false,
-  isAdult: false,
-  archiveDays: null,
-}));
+const SHOWCASE_CHANNELS = [
+  {
+    name: 'Cinema One',
+    group: 'Films',
+    shows: ['Interstellar', 'Blade Runner 2049', 'Dune: Part Two'],
+  },
+  {
+    name: 'World News',
+    group: 'News',
+    shows: ['The Morning Brief', 'World Today', 'Business Hour', 'Headlines'],
+  },
+  {
+    name: 'Wild Planet',
+    group: 'Documentary',
+    shows: ['Ocean Giants', 'Desert Nights', 'The Great Migration', 'Into the Canopy'],
+  },
+  {
+    name: 'Cinema Classics',
+    group: 'Films',
+    shows: ['Midnight Express Line', 'The Long Road West', 'Harbour Lights'],
+  },
+  {
+    name: 'Sport Live',
+    group: 'Sport',
+    shows: ['Match Day Live', 'Extra Time', 'The Highlights Show', 'Race Weekend'],
+  },
+  {
+    name: 'Kitchen',
+    group: 'Lifestyle',
+    shows: ['Weeknight Suppers', 'Bake Off Fridays', 'Street Food Stories', 'Slow Sundays'],
+  },
+  {
+    name: 'Retro TV',
+    group: 'Entertainment',
+    shows: ['Family Hour', 'Quiz Night', 'The Night Shift', 'Late Laughs'],
+  },
+  {
+    name: 'Kids',
+    group: 'Kids',
+    shows: ['Tiny Explorers', 'Robot Pals', 'Story Time', 'Dino Detectives'],
+  },
+  {
+    name: 'Hits',
+    group: 'Music',
+    shows: ['Top 40 Countdown', 'Acoustic Sessions', 'Throwback Thursday', 'Live Lounge'],
+  },
+] as const;
 
 export { SHOWCASE_CHANNELS };
