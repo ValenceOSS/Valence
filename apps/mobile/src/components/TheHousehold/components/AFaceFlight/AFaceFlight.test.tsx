@@ -18,6 +18,7 @@ describe('AFaceFlight', () => {
   });
 
   it('carries their face, as their initial where they have no picture', async () => {
+    jest.useFakeTimers();
     const drawn = await render(
       <AFaceFlight
         profile={somebody}
@@ -29,6 +30,11 @@ describe('AFaceFlight', () => {
     );
 
     expect(drawn.getByText('M')).toBeTruthy();
+
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(400);
+    });
+    jest.useRealTimers();
   });
 
   it('gives up and says so where the tab never says where it is', async () => {

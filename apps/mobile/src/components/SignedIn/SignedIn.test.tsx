@@ -16,7 +16,7 @@ import {
 } from '@ValenceClient/library/fetchLibrary';
 import { askedOfEachLibrary } from '@ValenceClient/testing/askedOfEachLibrary';
 import { startPlaybackSession } from '@ValenceClient/playback/startPlaybackSession';
-import { fetchShow, fetchShows } from '@ValenceClient/library/fetchShows';
+import { fetchComingUp, fetchShow, fetchShows } from '@ValenceClient/library/fetchShows';
 import { fetchProfiles } from '@ValenceClient/profiles/fetchProfiles';
 import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
 import { ShowDetailSchema } from '@ValenceContracts/schemas/Show';
@@ -151,6 +151,8 @@ beforeEach(() => {
     .mockReset()
     .mockImplementation(askedOfEachLibrary(jest.mocked(fetchLibraryItems)));
   jest.mocked(fetchMediaDetail).mockReset();
+  jest.mocked(fetchComingUp).mockReset().mockResolvedValue([]);
+  jest.mocked(fetchProfiles).mockReset().mockResolvedValue([]);
   jest
     .mocked(fetchProfileList)
     .mockReset()

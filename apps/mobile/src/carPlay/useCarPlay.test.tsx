@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { renderHook, waitFor } from '@testing-library/react-native';
+import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { keptListeningOf } from '@ValenceClient/downloads/keptListeningOf';
 import { forgetTheKeptListening } from '@ValenceClient/downloads/theKeptListening';
@@ -110,7 +110,9 @@ describe('useCarPlay', () => {
 
     expect(asked).not.toHaveBeenCalled();
 
-    mockCar.connect(true);
+    await act(() => {
+      mockCar.connect(true);
+    });
 
     await waitFor(() => {
       expect(asked).toHaveBeenCalled();

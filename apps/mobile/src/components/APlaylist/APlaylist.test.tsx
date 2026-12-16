@@ -2,7 +2,7 @@ import { render } from '@testing-library/react-native';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { fetchPlaylist } from '@ValenceClient/music/fetchPlaylists';
+import { fetchPlaylist, fetchPlaylists } from '@ValenceClient/music/fetchPlaylists';
 import { aTrack } from '@ValenceClient/testing/aTrack';
 import { aPlaylist } from '@ValenceMobile/testing/aPlaylist';
 import { APlaylist } from './APlaylist';
@@ -32,6 +32,7 @@ const anEntry = (n: number) => ({
 
 beforeEach(() => {
   mayRequestMusic.now = false;
+  jest.mocked(fetchPlaylists).mockReset().mockResolvedValue([]);
   installPlatform(aFakePlatform());
 });
 

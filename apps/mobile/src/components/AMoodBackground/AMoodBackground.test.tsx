@@ -1,4 +1,4 @@
-import { act, render } from '@testing-library/react-native';
+import { act, render, waitFor } from '@testing-library/react-native';
 import { Animated } from 'react-native';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import { theDrawnRoot } from '@ValenceMobile/testing/theDrawnRoot';
@@ -105,6 +105,9 @@ describe('AMoodBackground', () => {
     await drawn.rerender(<AMoodBackground lights={['#3366ff']} />);
 
     expect(theBackgrounds()).toContain('rgba(51, 102, 255, 0.36)');
+    await waitFor(() => {
+      expect(theDrawnRoot().props.shouldRasterizeIOS).toBe(true);
+    });
   });
 
   it('does not build its fades again each time it is drawn', async () => {
