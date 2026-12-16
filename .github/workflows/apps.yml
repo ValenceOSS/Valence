@@ -6,7 +6,8 @@ name: 'Deploy: App stores'
 # by hand, both attached to the release.
 #
 # Called by release.yml once the release is published, so a store that turns a build down never
-# stops a release, and runnable by hand for any one family. Promoting a build from testing to
+# stops a release, and runnable by hand for any one family. A release only attaches the Android
+# APKs: the upload to Google Play runs only when this is started by hand. Promoting a build from testing to
 # production is a step in each store's console, never this workflow's.
 #
 # Nothing runs until the store has been set up. Each family is switched on with a repository
@@ -76,12 +77,13 @@ jobs:
       profile: production
       version: ${{ inputs.version }}
 
-  # Android builds on Linux, which is a tenth of a macOS runner's price, with the SDK the runner image
-  # already carries. EAS is asked only for the upload keystore it keeps and the next version code, so
+  # Google Play is sent to only when somebody runs this by hand, never from a release: an upload takes
+  # about 40 minutes and is something somebody decides to send, as TestFlight is. Android builds on
+  # Linux, which is a tenth of a macOS runner's price, with the SDK the runner image already carries. EAS is asked only for the upload keystore it keeps and the next version code, so
   # nothing waits in Expo's queue.
   android:
     name: 'Deploy: ${{ matrix.name }} to Google Play'
-    if: github.repository == 'ValenceOSS/Valence' && (vars.PUBLISH_ANDROID == 'true' && (inputs.family == null || inputs.family == 'all' || inputs.family == 'android'))
+    if: github.repository == 'ValenceOSS/Valence' && vars.PUBLISH_ANDROID == 'true' && (inputs.family == 'all' || inputs.family == 'android')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
