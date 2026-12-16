@@ -743,7 +743,9 @@ describe('ProfileControlsDialog', () => {
 
       const dialog = await screen.findByRole('dialog', { name: TITLE });
 
-      await actor.click(await within(dialog).findByRole('button', { name: say('common.change') }));
+      await actor.click(
+        await within(dialog).findByRole('button', { name: choice(say('common.setUp')) }),
+      );
 
       expect(onScreenTime).toHaveBeenCalledWith(KID);
     });
