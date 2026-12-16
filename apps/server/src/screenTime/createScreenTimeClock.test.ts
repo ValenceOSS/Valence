@@ -191,6 +191,25 @@ describe('createScreenTimeClock', () => {
     expect(stop).toHaveBeenCalledWith(expect.objectContaining({ itemId: 'episode-3' }), 'up');
   });
 
+  it('gives one more for the profile, not one on each device it plays on', async () => {
+    const { clock, play, run, stop } = await aClock({ ...RULES, whenTimeIsUp: 'oneMore' });
+
+    play('tv', 'video', 'episode-1');
+    play('phone', 'video', 'episode-5');
+    await run(620);
+
+    play('tv', 'video', 'episode-2');
+    await run(5);
+
+    expect(stop).not.toHaveBeenCalled();
+    await expect(clock.mayStart('kid', 'phone', 'video', 'episode-6')).resolves.toBe('up');
+
+    play('phone', 'video', 'episode-6');
+    await run(5);
+
+    expect(stop).toHaveBeenCalledWith(expect.objectContaining({ itemId: 'episode-6' }), 'up');
+  });
+
   it('gives no film as the one more, only an episode or a song', async () => {
     const { clock, play, run, stop } = await aClock({ ...RULES, whenTimeIsUp: 'oneMore' });
 

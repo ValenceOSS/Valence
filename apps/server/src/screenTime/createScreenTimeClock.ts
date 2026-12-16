@@ -41,7 +41,8 @@ const PRECEDENCE: readonly ScreenTimeKind[] = ['video', 'music', 'books', 'readi
  * since the last to the day of whichever profile is playing something, once however many devices it
  * plays on, under the kind that counts most: video, then music, then audiobooks, then reading. When
  * a profile's time is up or its bedtime comes, whatever it was playing is stopped, let finish or
- * given one more episode or song, never another film, as its owner chose, and anything else it
+ * given one more episode or song, never another film and one for the profile however many devices
+ * it plays on, as its owner chose, and anything else it
  * starts is refused, whatever kind counts towards its time. A profile is told whenever what it may
  * do changes, and once each day as its last five minutes begin.
  *
@@ -191,6 +192,10 @@ const createScreenTimeClock = (needs: ScreenTimeClockNeeds) => {
         });
       } else if (allowed !== undefined && allowed.itemId !== activity.itemId) {
         if (allowed.more > 0 && (await mayBeOneMore(activity.kind, activity.itemId))) {
+          for (const [clientId, other] of letFinish) {
+            letFinish.set(clientId, { ...other, more: 0 });
+          }
+
           letFinish.set(activity.clientId, { itemId: activity.itemId, more: allowed.more - 1 });
         } else {
           letFinish.delete(activity.clientId);
