@@ -1,4 +1,4 @@
-name: Release
+name: 'Release: Build and publish'
 
 # Cuts a release from a tag: the image, the things worth downloading, and notes written from the
 # commits themselves.
@@ -91,7 +91,7 @@ jobs:
   # This is also where the pull request gate's speed is paid back. Those tests do not run on every
   # branch, so a release is the moment they must.
   verify-rust:
-    name: Verify the transcoder
+    name: 'Test: Transcoder with FFmpeg'
     if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
     # Read only, and the checkout's token not left behind, in this job and in the native transcoder
@@ -148,7 +148,7 @@ jobs:
   # The tag names the release as "v0.3.0"; the running app should say "0.3.0", the way its own
   # CHANGELOG and package version already do.
   version:
-    name: Work out the version
+    name: 'Release: Work out the version'
     if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
     outputs:
@@ -161,7 +161,7 @@ jobs:
           TAG: ${{ inputs.tag || github.ref_name }}
 
   image:
-    name: Image (${{ matrix.image.name }})
+    name: 'Build: Image (${{ matrix.image.name }})'
     if: github.repository == 'ValenceOSS/Valence'
     needs: [verify, verify-rust, version]
     permissions:
@@ -202,7 +202,7 @@ jobs:
       version: ${{ needs.version.outputs.version }}
 
   artefacts:
-    name: Package the release files
+    name: 'Build: Release files'
     if: github.repository == 'ValenceOSS/Valence'
     needs: [verify, verify-rust]
     runs-on: ubuntu-24.04
@@ -259,7 +259,7 @@ jobs:
   # ten times a Linux one. The FFmpeg is valence-ffmpeg's portable build, statically linked, so the
   # folder needs nothing else installed.
   transcoder-mac:
-    name: Transcoder for macOS
+    name: 'Build: Transcoder for macOS'
     if: github.repository == 'ValenceOSS/Valence'
     needs: [verify, verify-rust, image, artefacts]
     runs-on: macos-26
@@ -310,7 +310,7 @@ jobs:
   # (VAL-338). One folder holding the transcoder and valence-ffmpeg's portable build, which it
   # finds beside itself as ffmpeg.exe and ffprobe.exe, for x64 and for Windows on Arm.
   transcoder-windows:
-    name: Transcoder for Windows (${{ matrix.arch }})
+    name: 'Build: Transcoder for Windows (${{ matrix.arch }})'
     if: github.repository == 'ValenceOSS/Valence'
     needs: [verify, verify-rust, image, artefacts]
     runs-on: ${{ matrix.runner }}
@@ -377,7 +377,7 @@ jobs:
   # are the most expensive thing a release does and there is no point starting them for a release that
   # is already going to fail.
   desktop:
-    name: Desktop app
+    name: 'Build: Desktop app'
     if: github.repository == 'ValenceOSS/Valence'
     needs: [verify, verify-rust, image, artefacts]
     uses: ./.github/workflows/desktop.yml
@@ -386,7 +386,7 @@ jobs:
       tag: ${{ inputs.tag || github.ref_name }}
 
   publish:
-    name: Publish the release
+    name: 'Release: Publish'
     if: github.repository == 'ValenceOSS/Valence'
     needs: [image, artefacts, transcoder-mac, transcoder-windows, desktop]
     permissions:
@@ -452,7 +452,7 @@ jobs:
   # release carries under a desktop or mobile extension is listed, and a heading with nothing under
   # it is left out, so the announcement never promises a build that was not made.
   announce:
-    name: Announce on Discord
+    name: 'Deploy: Announce on Discord'
     if: github.repository == 'ValenceOSS/Valence'
     needs: [image, publish]
     runs-on: ubuntu-24.04
@@ -521,7 +521,7 @@ jobs:
   # and so the Fire TV APK has a release to be attached to. Each family runs only once it has been
   # switched on; see apps.yml.
   apps:
-    name: Client apps to the stores
+    name: 'Deploy: App stores'
     if: github.repository == 'ValenceOSS/Valence'
     needs: publish
     uses: ./.github/workflows/apps.yml

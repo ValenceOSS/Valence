@@ -1,4 +1,4 @@
-name: Apple TV app to TestFlight
+name: 'Deploy: Apple TV app to TestFlight'
 
 # Builds the television app for tvOS on one of GitHub's macOS runners and uploads it to TestFlight,
 # the same way phone-testflight.yml sends the phone app. The build profile in apps/tv/eas.json sets

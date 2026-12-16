@@ -1,4 +1,4 @@
-name: Release please
+name: 'Release: Prepare'
 
 # Keeps a release open as a pull request, and cuts it when somebody merges that.
 #
@@ -27,7 +27,7 @@ permissions:
 
 jobs:
   propose:
-    name: Open or update the release pull request
+    name: 'Release: Open or update the release pull request'
     if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
     outputs:
@@ -41,7 +41,7 @@ jobs:
           manifest-file: .release-please-manifest.json
 
   build:
-    name: Build and publish the release
+    name: 'Release: Build and publish'
     needs: propose
     if: github.repository == 'ValenceOSS/Valence' && (needs.propose.outputs.released == 'true')
     uses: ./.github/workflows/release.yml

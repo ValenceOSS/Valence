@@ -1,4 +1,4 @@
-name: Desktop dev channel
+name: 'Deploy: Desktop dev channel'
 
 # Builds the desktop app from main when somebody asks, from the Run workflow button or with
 # `gh workflow run desktop-dev.yml`, and hangs it on the dev channel's
@@ -28,7 +28,7 @@ permissions:
 
 jobs:
   version:
-    name: Work out the next version
+    name: 'Release: Work out the next version'
     if: github.repository == 'ValenceOSS/Valence'
     uses: ./.github/workflows/next-version.yml
     permissions:
@@ -41,7 +41,7 @@ jobs:
   # leave the channel naming a build it no longer holds. A publish that is running finishes, and the
   # next waits for it.
   desktop:
-    name: Desktop app
+    name: 'Build: Desktop app'
     if: github.repository == 'ValenceOSS/Valence'
     needs: version
     concurrency:
@@ -56,7 +56,7 @@ jobs:
   # Only main is published, so starting this by hand from a branch builds the installers without
   # moving everybody on the dev channel onto that branch.
   publish:
-    name: Publish to the dev channel
+    name: 'Deploy: Publish to the dev channel'
     needs: [version, desktop]
     if: github.repository == 'ValenceOSS/Valence' && (github.ref == 'refs/heads/main')
     concurrency:

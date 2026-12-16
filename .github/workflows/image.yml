@@ -1,4 +1,4 @@
-name: Image
+name: 'Build: Docker image'
 
 # Builds one image for amd64 and arm64 and publishes the two under one set of tags, for the dev
 # images in dev-image.yml, the release in release.yml and a build asked for by hand in
@@ -63,7 +63,7 @@ permissions:
 
 jobs:
   meta:
-    name: Work out what to call it
+    name: 'Build: Work out what to call it'
     runs-on: ubuntu-24.04
 
     permissions:
@@ -123,7 +123,7 @@ jobs:
             org.opencontainers.image.licenses=MIT
 
   build:
-    name: Build (${{ matrix.arch }})
+    name: 'Build: Image (${{ matrix.arch }})'
     needs: meta
     runs-on: ${{ matrix.runner }}
 
@@ -199,7 +199,7 @@ jobs:
           retention-days: 1
 
   publish:
-    name: Publish
+    name: 'Deploy: Publish the image'
     needs: [meta, build]
     if: ${{ inputs.publish }}
     runs-on: ubuntu-24.04
