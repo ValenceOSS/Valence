@@ -203,9 +203,6 @@ jobs:
     runs-on: ${{ matrix.runner }}
     env:
       IS_SIGNED: ${{ secrets.MAC_CERTIFICATE_P12 != '' }}
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-      TURBO_TEAM: ${{ vars.TURBO_TEAM || secrets.TURBO_TEAM }}
-      TURBO_REMOTE_CACHE_SIGNATURE_KEY: ${{ secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY }}
     strategy:
       fail-fast: false
       matrix:
@@ -255,7 +252,7 @@ jobs:
           DEV_VERSION: ${{ inputs.dev_version }}
           REPO: ${{ github.repository }}
 
-      - run: pnpm turbo run build --filter=@valence/desktop
+      - run: pnpm --filter @valence/desktop exec electron-vite build
 
       # The part of the app written in Rust, which asks Windows for a passkey. A Mac and Linux sign in
       # with one in the browser, so they build nothing and need no toolchain.
