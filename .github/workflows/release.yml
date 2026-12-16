@@ -325,14 +325,16 @@ jobs:
           toolchain: stable
           targets: aarch64-apple-darwin, x86_64-apple-darwin
 
-      - name: Use Xcode 26.6 on a Mac of our own
+      - name: Use Xcode 27.3 on a Mac of our own
         if: runner.environment == 'self-hosted'
         run: |
-          if [ ! -d /Applications/Xcode_26.6.app ]; then
-            echo "::error::$RUNNER_NAME is missing Xcode 26.6 at /Applications/Xcode_26.6.app"
+          xcode=/Applications/Xcode_27.3.app
+          build=$(DEVELOPER_DIR="$xcode/Contents/Developer" xcodebuild -version 2>/dev/null | awk '/Build version/ {print $3}')
+          if [ "$build" != 27C47 ]; then
+            echo "::error::$RUNNER_NAME needs Xcode 27.3 (27C47) at $xcode, and found ${build:-nothing}"
             exit 1
           fi
-          echo "DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer" >> "$GITHUB_ENV"
+          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
 
       - name: Build both architectures
         run: |

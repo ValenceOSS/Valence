@@ -10,7 +10,7 @@ name: 'Deploy: Apple TV app to TestFlight'
 #
 # It runs on the Macs the repository variable APPLE_RUNNER names by their label, such as
 # valence-apple for the maintainers' own, and on GitHub's macOS image where that is not set. A Mac
-# of our own needs Xcode 26.6 at /Applications/Xcode_26.6.app, and fastlane and CocoaPods from
+# of our own needs Xcode 27.3 (27C47) at /Applications/Xcode_27.3.app, and fastlane and CocoaPods from
 # Homebrew, which the job checks for before it builds.
 #
 # The build runs here rather than on Expo's cloud, so it never waits in their queue. EAS is still
@@ -88,13 +88,16 @@ jobs:
           persist-credentials: false
 
       # The app's native code and Expo's prebuilt modules are built against this Xcode, chosen for the
-      # job alone rather than for the whole machine, so a Mac of our own needs no sudo. A Mac of our
-      # own may lack a tool GitHub's image has, which is said here before anything is built.
-      - name: Use Xcode 26.6, and check the tools are there
+      # job alone rather than for the whole machine, so a Mac of our own needs no sudo. Its build number
+      # is checked, not only its folder, because App Store Connect refuses anything a beta built. A Mac
+      # of our own may lack a tool GitHub's image has, which is said here before anything is built.
+      - name: Use Xcode 27.3, and check the tools are there
         run: |
-          echo "DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer" >> "$GITHUB_ENV"
+          xcode=/Applications/Xcode_27.3.app
+          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
           missing=""
-          [ -d /Applications/Xcode_26.6.app ] || missing="$missing Xcode 26.6 at /Applications/Xcode_26.6.app,"
+          build=$(DEVELOPER_DIR="$xcode/Contents/Developer" xcodebuild -version 2>/dev/null | awk '/Build version/ {print $3}')
+          [ "$build" = 27C47 ] || missing="$missing Xcode 27.3 (27C47) at $xcode, found ${build:-nothing},"
           command -v fastlane > /dev/null || missing="$missing fastlane,"
           command -v pod > /dev/null || missing="$missing CocoaPods,"
           if [ -n "$missing" ]; then
