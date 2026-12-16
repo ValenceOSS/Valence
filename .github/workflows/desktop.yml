@@ -261,6 +261,16 @@ jobs:
         if: matrix.native != ''
         run: pnpm --filter @valence/desktop run native ${{ matrix.native }}
 
+      # Our own Macs keep the Xcode the TestFlight builds use beside the system's command-line tools,
+      # which have no actool, so the builder is pointed at it as those builds are.
+      - name: Use the Xcode our own Macs keep
+        if: runner.os == 'macOS' && runner.environment == 'self-hosted'
+        shell: bash
+        run: |
+          if [ -d /Applications/Xcode_26.6.app ]; then
+            echo "DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer" >> "$GITHUB_ENV"
+          fi
+
       # The certificate goes into a keychain of this job's own, made and unlocked here, where the
       # builder finds the Developer ID in it. The builder can make one itself from the certificate,
       # but on current macOS runners it then cannot unlock what it made. The keychain and the
