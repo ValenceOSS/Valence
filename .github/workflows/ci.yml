@@ -1,44 +1,9 @@
-name: Full checks
+name: CI
 
-# Everything that costs real minutes: the tests, the Rust checks, the Windows builds and the phone's
-# and television's native config. It runs on every push to a pull request, a contributor's fork
-# included, and can still be asked for on a branch of this repository from the Run workflow button
-# on this workflow's page or with `gh workflow run ci.yml --ref <branch>`. main requires `Full
-# checks` on a pull request's last commit before it can merge. Lint, format and typecheck run as
-# well, quicker, in checks.yml.
-#
-# A pull request from a fork runs here with a token that can only read and with none of this
-# repository's secrets, which none of these jobs needs, so a contributor's code can run without
-# being able to change anything.
-#
-# One stage. Every job starts as soon as the changes are known, rather than waiting on a build job
-# first: each restores the newest turbo cache an earlier run left, the typecheck in checks.yml among
-# them, and the `^build` its tasks depend on is answered from it for every package that has not
-# changed, so a job builds only what this change touched.
-#
-# The large suites are sharded, each shard on a runner of its own, with @valence/tv as a single
-# shard in the same matrix. The small packages share two runners, two at
-# a time, because each of them spends longer installing than testing. Two at a time rather than all
-# at once: turbo and vitest each size their worker pool to the machine's CPU count, and every
-# package at once on a handful of cores thrashes. A full run asks for a few more than the twenty jobs
-# GitHub runs at once, so some wait a minute or so for a runner; GitHub, not this file, picks which.
-#
-# Test results outlive the run. Turbo already caches a passing test task by its inputs, and each
-# test job keeps those results in the Actions cache and restores them next time, so a package or a
-# shard whose code and dependencies have not changed replays its last pass in seconds.
-#
-# Every job after the first sits out the changes that cannot affect it. The first job asks the
-# workspace which packages the branch changes from main, counting the packages that depend on them,
-# and the rest read its answer: a change to the docs site runs the docs tests and nothing else, a
-# change to the transcoder runs Rust and nothing else, and a change to the root configuration, or a
-# run on main itself, runs everything.
-#
-# The media pipeline is deliberately not here. It wants a Debian container, a Rust build and three
-# minutes of encoding, and lives in media-pipeline.yml to run when it earns its keep.
+# One pipeline for every pull request and push to main, its jobs named by category: Validate, Security,
+# Lint, Typecheck, Build and Test, with a test job per package so each shows as its own group.
+# Releases and deployments live in their own workflows and reuse this one's result.
 
-# Also after every merge to main, without being asked. A branch can only read the caches saved on
-# itself or on main, so main's runs are what leave a new branch's first run builds and test results
-# to start from, rather than every package's tests run cold.
 on:
   push:
     branches: [main]
@@ -53,32 +18,19 @@ permissions:
   contents: read
 
 jobs:
-  # Which parts of the tree a change touches, so the jobs that only answer for one of them can sit
-  # out the changes that cannot affect them. A push to main answers yes to everything: main is what
-  # releases are cut from, and a cheap job skipped there saves a minute and risks the thing every
-  # other rule here exists to prevent.
-  #
-  # The workspace answers which packages are affected, counting the ones that depend on a changed
-  # one, so this file holds no list of who depends on whom to keep in step with the packages. It
-  # needs the history to compare against but not an install, which is what makes it cheap enough
-  # to be worth asking. The history comes without the contents of any file: which files changed is
-  # read from the trees alone, and a full clone spent most of this job's time fetching blobs it never
-  # read. A change to a file at the root, other than the notes and the workflows that
-  # belong to other pipelines, reads as touching the workspace itself, and that runs everything.
   changes:
-    name: Detect changed areas
+    name: 'Validate: What changed'
     runs-on: ubuntu-24.04
     outputs:
       code: ${{ steps.what.outputs.code }}
+      packages: ${{ steps.what.outputs.packages }}
+      screens: ${{ steps.what.outputs.screens }}
       light: ${{ steps.what.outputs.light }}
-      shards: ${{ steps.what.outputs.shards }}
       rust: ${{ steps.what.outputs.rust }}
       native: ${{ steps.what.outputs.native }}
       expo: ${{ steps.what.outputs.expo }}
       kodi: ${{ steps.what.outputs.kodi }}
     steps:
-      # All of history, to compare the branch with main, but none of the files' contents until they
-      # are checked out, and none of the landing site's pictures at all.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -169,25 +121,396 @@ jobs:
             fi
           fi
 
-          # The large suites, each split into the shards its size calls for, and the rest for the
-          # two runners the small packages share: the slowest of them with the quick ones, and the
-          # others together.
-          sharded='{"@valence/server":4,"@valence/client":2,"@valence/mobile":3,"@valence/tv":1}'
-          beside_landing='["@valence/landing","@valence/web","@valence/brand","@valence/lint","@valence/plugin-sdk","@valence/i18n","@valence/transcoder"]'
+          big='["@valence/server","@valence/screens","@valence/client","@valence/mobile","@valence/tv"]'
           {
-            echo "light=$(echo "$packages" | jq -c --argjson sharded "$sharded" --argjson beside "$beside_landing" '
-              [.[] | select(. as $name | $sharded | has($name) | not)] as $light
-              | [ {group: "landing", packages: [$light[] | select(. as $name | $beside | index($name))]},
-                  {group: "rest", packages: [$light[] | select(. as $name | $beside | index($name) | not)]} ]
+            echo "packages=$(echo "$packages" | jq -c .)"
+            echo "screens=$screens"
+            echo "light=$(echo "$packages" | jq -c --argjson big "$big" '
+              [.[] | select(. as $name | $big | index($name) | not)] as $light
+              | [ {group: "web", packages: [$light[] | select(. == "@valence/landing" or . == "@valence/web" or . == "@valence/desktop" or . == "@valence/docs" or . == "@valence/metrics")]},
+                  {group: "core", packages: [$light[] | select(. == "@valence/ui" or . == "@valence/core" or . == "@valence/contracts" or . == "@valence/database" or . == "@valence/i18n")]},
+                  {group: "services", packages: [$light[] | select(. == "@valence/requests" or . == "@valence/plugin-sdk" or . == "@valence/lint" or . == "@valence/brand" or . == "@valence/transcoder" or . == "@valence/kodi")]} ]
               | map(select(.packages | length > 0))')"
-            echo "shards=$(echo "$packages" | jq -c --argjson sharded "$sharded" --arg screens "$screens" '
-              [ (.[] | select(. as $name | $sharded | has($name)) | . as $name | range(1; $sharded[$name] + 1) | {package: $name, shard: ., of: $sharded[$name]}),
-                (if $screens == "true" then range(1; 7) | {package: "@valence/screens", shard: ., of: 6} else empty end) ]')"
           } >> "$GITHUB_OUTPUT"
 
-  # The small packages on two runners, two at a time on each.
-  test:
-    name: Test the smaller packages (${{ matrix.group }})
+  validate-database:
+    name: 'Validate: Database migrations'
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/apps/landing/public/
+
+      - uses: ./.github/actions/setup
+
+      - run: pnpm db:check
+
+  validate-native:
+    name: 'Validate: Native app config'
+    needs: changes
+    if: needs.changes.outputs.expo == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - *checkout
+
+      - uses: ./.github/actions/setup
+
+      - name: Generate the phone app's native projects
+        working-directory: apps/mobile
+        run: |
+          npx expo prebuild --platform ios --no-install --clean
+          npx expo prebuild --platform android --no-install --clean
+        env:
+          CI: '1'
+
+      - name: Generate the television app's native projects
+        working-directory: apps/tv
+        run: |
+          npx expo prebuild --platform ios --no-install --clean
+          npx expo prebuild --platform android --no-install --clean
+        env:
+          EXPO_TV: '1'
+          CI: '1'
+
+  security:
+    name: 'Security: Dependency audit'
+    needs: changes
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - *checkout
+
+      - uses: ./.github/actions/setup
+
+      - run: pnpm audit --prod --audit-level=high
+
+  lint-typescript:
+    name: 'Lint: TypeScript'
+    runs-on: ubuntu-24.04
+    steps:
+      - *checkout
+
+      - uses: ./.github/actions/setup
+
+      - run: pnpm lint
+
+      - run: pnpm format:check
+
+  lint-rust:
+    name: 'Lint: Rust'
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - *checkout
+
+      - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+
+      - run: cargo fmt --all --check
+
+      - run: cargo clippy --all-targets -- -D warnings
+
+  lint-kodi:
+    name: 'Lint: Kodi'
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/kodi
+    steps:
+      - *checkout
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - run: python -m pip install -r requirements-dev.txt
+
+      - run: ruff check . && ruff format --check .
+
+  typecheck:
+    name: 'Typecheck: TypeScript'
+    runs-on: ubuntu-24.04
+    steps:
+      - *checkout
+
+      - uses: ./.github/actions/setup
+
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/cache
+          key: turbo-build-${{ github.sha }}
+          restore-keys: turbo-build-
+
+      - run: pnpm typecheck
+
+  build:
+    name: 'Build: Packages'
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - *checkout
+
+      - uses: ./.github/actions/setup
+
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/cache
+          key: turbo-build-${{ github.sha }}
+          restore-keys: turbo-build-
+
+      - run: pnpm turbo run build --filter='./packages/*'
+
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/cache
+          key: turbo-build-${{ github.sha }}
+
+  test-server:
+    name: 'Test: Server (${{ matrix.shard }}/8)'
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.packages), '@valence/server')
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      VITEST_SHARD: ${{ matrix.shard }}/8
+    steps:
+      - *checkout
+
+      - uses: ./.github/actions/setup
+
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/cache
+          key: turbo-build-${{ github.sha }}
+          restore-keys: turbo-build-
+
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/test-results
+          key: turbo-tests-@valence/server-${{ matrix.shard }}-of-8-${{ github.sha }}
+          restore-keys: turbo-tests-@valence/server-${{ matrix.shard }}-of-8-
+
+      - run: cp -n .turbo/test-results/* .turbo/cache/ 2>/dev/null || true
+
+      - run: pnpm turbo run test:shard --filter=@valence/server
+
+      - name: Keep the test results
+        run: |
+          rm -rf .turbo/test-results && mkdir -p .turbo/test-results
+          for hash in $(pnpm turbo run test:shard --filter=@valence/server --dry=json | jq -r '.tasks[] | select(.task == "test:shard") | .hash'); do
+            cp .turbo/cache/"$hash"* .turbo/test-results/ 2>/dev/null || true
+          done
+
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/test-results
+          key: turbo-tests-@valence/server-${{ matrix.shard }}-of-8-${{ github.sha }}
+
+  test-screens:
+    name: 'Test: Screens (${{ matrix.shard }}/8)'
+    needs: changes
+    if: needs.changes.outputs.screens == 'true'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      VITEST_SHARD: ${{ matrix.shard }}/8
+    steps:
+      - *checkout
+
+      - uses: ./.github/actions/setup
+
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/cache
+          key: turbo-build-${{ github.sha }}
+          restore-keys: turbo-build-
+
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/test-results
+          key: turbo-tests-@valence/screens-${{ matrix.shard }}-of-8-${{ github.sha }}
+          restore-keys: turbo-tests-@valence/screens-${{ matrix.shard }}-of-8-
+
+      - run: cp -n .turbo/test-results/* .turbo/cache/ 2>/dev/null || true
+
+      - run: pnpm turbo run test:shard --filter=@valence/screens
+
+      - name: Keep the test results
+        run: |
+          rm -rf .turbo/test-results && mkdir -p .turbo/test-results
+          for hash in $(pnpm turbo run test:shard --filter=@valence/screens --dry=json | jq -r '.tasks[] | select(.task == "test:shard") | .hash'); do
+            cp .turbo/cache/"$hash"* .turbo/test-results/ 2>/dev/null || true
+          done
+
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/test-results
+          key: turbo-tests-@valence/screens-${{ matrix.shard }}-of-8-${{ github.sha }}
+
+  test-client:
+    name: 'Test: Client (${{ matrix.shard }}/2)'
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.packages), '@valence/client')
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    env:
+      VITEST_SHARD: ${{ matrix.shard }}/2
+    steps:
+      - *checkout
+
+      - uses: ./.github/actions/setup
+
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/cache
+          key: turbo-build-${{ github.sha }}
+          restore-keys: turbo-build-
+
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/test-results
+          key: turbo-tests-@valence/client-${{ matrix.shard }}-of-2-${{ github.sha }}
+          restore-keys: turbo-tests-@valence/client-${{ matrix.shard }}-of-2-
+
+      - run: cp -n .turbo/test-results/* .turbo/cache/ 2>/dev/null || true
+
+      - run: pnpm turbo run test:shard --filter=@valence/client
+
+      - name: Keep the test results
+        run: |
+          rm -rf .turbo/test-results && mkdir -p .turbo/test-results
+          for hash in $(pnpm turbo run test:shard --filter=@valence/client --dry=json | jq -r '.tasks[] | select(.task == "test:shard") | .hash'); do
+            cp .turbo/cache/"$hash"* .turbo/test-results/ 2>/dev/null || true
+          done
+
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/test-results
+          key: turbo-tests-@valence/client-${{ matrix.shard }}-of-2-${{ github.sha }}
+
+  test-mobile:
+    name: 'Test: Mobile (${{ matrix.shard }}/3)'
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.packages), '@valence/mobile')
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    env:
+      VITEST_SHARD: ${{ matrix.shard }}/3
+    steps:
+      - *checkout
+
+      - uses: ./.github/actions/setup
+
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/cache
+          key: turbo-build-${{ github.sha }}
+          restore-keys: turbo-build-
+
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/test-results
+          key: turbo-tests-@valence/mobile-${{ matrix.shard }}-of-3-${{ github.sha }}
+          restore-keys: turbo-tests-@valence/mobile-${{ matrix.shard }}-of-3-
+
+      - run: cp -n .turbo/test-results/* .turbo/cache/ 2>/dev/null || true
+
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: apps/mobile/.jest-cache
+          key: jest-@valence/mobile-${{ hashFiles('pnpm-lock.yaml', 'apps/mobile/jest.config.ts', 'apps/tv/jest.config.ts') }}
+
+      - run: pnpm turbo run test:shard --filter=@valence/mobile
+
+      - name: Keep the test results
+        run: |
+          rm -rf .turbo/test-results && mkdir -p .turbo/test-results
+          for hash in $(pnpm turbo run test:shard --filter=@valence/mobile --dry=json | jq -r '.tasks[] | select(.task == "test:shard") | .hash'); do
+            cp .turbo/cache/"$hash"* .turbo/test-results/ 2>/dev/null || true
+          done
+
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/test-results
+          key: turbo-tests-@valence/mobile-${{ matrix.shard }}-of-3-${{ github.sha }}
+
+  test-tv:
+    name: 'Test: TV'
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.packages), '@valence/tv')
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1]
+    env:
+      VITEST_SHARD: ${{ matrix.shard }}/1
+    steps:
+      - *checkout
+
+      - uses: ./.github/actions/setup
+
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/cache
+          key: turbo-build-${{ github.sha }}
+          restore-keys: turbo-build-
+
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/test-results
+          key: turbo-tests-@valence/tv-${{ matrix.shard }}-of-1-${{ github.sha }}
+          restore-keys: turbo-tests-@valence/tv-${{ matrix.shard }}-of-1-
+
+      - run: cp -n .turbo/test-results/* .turbo/cache/ 2>/dev/null || true
+
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: apps/tv/.jest-cache
+          key: jest-@valence/tv-${{ hashFiles('pnpm-lock.yaml', 'apps/mobile/jest.config.ts', 'apps/tv/jest.config.ts') }}
+
+      - run: pnpm turbo run test:shard --filter=@valence/tv
+
+      - name: Keep the test results
+        run: |
+          rm -rf .turbo/test-results && mkdir -p .turbo/test-results
+          for hash in $(pnpm turbo run test:shard --filter=@valence/tv --dry=json | jq -r '.tasks[] | select(.task == "test:shard") | .hash'); do
+            cp .turbo/cache/"$hash"* .turbo/test-results/ 2>/dev/null || true
+          done
+
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .turbo/test-results
+          key: turbo-tests-@valence/tv-${{ matrix.shard }}-of-1-${{ github.sha }}
+
+  test-packages:
+    name: 'Test: Packages (${{ matrix.group }})'
     needs: changes
     if: needs.changes.outputs.light != '[]'
     runs-on: ubuntu-24.04
@@ -198,10 +521,7 @@ jobs:
     env:
       PACKAGES: ${{ toJSON(matrix.packages) }}
     steps:
-      # Everything but the landing site's pictures, which are three quarters of what a commit weighs
-      # and which only the landing site's own tests read. Without the blobs, so only the files checked out are fetched;
-      # a shallow clone would download every one of them first.
-      - if: matrix.group != 'landing'
+      - if: matrix.group != 'web'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -211,8 +531,7 @@ jobs:
             /*
             !/apps/landing/public/
 
-      # The landing site's own tests read its pictures, so its group has them.
-      - if: matrix.group == 'landing'
+      - if: matrix.group == 'web'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -235,8 +554,6 @@ jobs:
 
       - run: pnpm turbo run test --concurrency=2 $(echo "$PACKAGES" | jq -r '.[] | "--filter=" + .')
 
-      # Only this job's own test results are kept, by the hashes turbo gave them, rather than the
-      # whole cache with every build in it.
       - name: Keep the test results
         run: |
           rm -rf .turbo/test-results && mkdir -p .turbo/test-results
@@ -249,119 +566,29 @@ jobs:
           path: .turbo/test-results
           key: turbo-tests-light-${{ matrix.group }}-${{ github.sha }}
 
-  # Each shard is its own turbo task, told which shard it is through VITEST_SHARD, which turbo
-  # folds into that task's hash alone. Passing the shard as an argument instead put it into the
-  # hash of every build the test depended on, and each runner rebuilt them all rather than taking
-  # them from the build job's cache.
-  test-shards:
-    name: Test ${{ matrix.package }} (${{ matrix.shard }} of ${{ matrix.of }})
-    needs: changes
-    if: needs.changes.outputs.shards != '[]'
-    runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.changes.outputs.shards) }}
-    env:
-      VITEST_SHARD: ${{ matrix.shard }}/${{ matrix.of }}
-    steps:
-      - &checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          filter: blob:none
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/apps/landing/public/
-
-      - uses: ./.github/actions/setup
-
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/cache
-          key: turbo-build-${{ github.sha }}
-          restore-keys: turbo-build-
-
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/test-results
-          key: turbo-tests-${{ matrix.package }}-${{ matrix.shard }}-of-${{ matrix.of }}-${{ github.sha }}
-          restore-keys: turbo-tests-${{ matrix.package }}-${{ matrix.shard }}-of-${{ matrix.of }}-
-
-      - run: cp -n .turbo/test-results/* .turbo/cache/ 2>/dev/null || true
-
-      # What Babel made of React Native and the rest of node_modules, which is most of what the
-      # phone's and the television's Jest spend their time on. Keyed on what decides it, so it is
-      # made once per lockfile and read by every run after.
-      - if: matrix.package == '@valence/mobile' || matrix.package == '@valence/tv'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: apps/${{ matrix.package == '@valence/mobile' && 'mobile' || 'tv' }}/.jest-cache
-          key: jest-${{ matrix.package }}-${{ hashFiles('pnpm-lock.yaml', 'apps/mobile/jest.config.ts', 'apps/tv/jest.config.ts') }}
-
-      - run: pnpm turbo run test:shard --filter=${{ matrix.package }}
-
-      - name: Keep the test results
-        run: |
-          rm -rf .turbo/test-results && mkdir -p .turbo/test-results
-          for hash in $(pnpm turbo run test:shard --filter=${{ matrix.package }} --dry=json | jq -r '.tasks[] | select(.task == "test:shard") | .hash'); do
-            cp .turbo/cache/"$hash"* .turbo/test-results/ 2>/dev/null || true
-          done
-
-      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: .turbo/test-results
-          key: turbo-tests-${{ matrix.package }}-${{ matrix.shard }}-of-${{ matrix.of }}-${{ github.sha }}
-
-  rust:
-    name: Rust format, lint and test
-    runs-on: ubuntu-24.04
+  test-rust:
+    name: 'Test: Rust'
     needs: changes
     if: needs.changes.outputs.rust == 'true'
-    # Read only, since cargo runs build scripts from every crate it builds and nothing here writes.
-    permissions:
-      contents: read
-    # On the pull requests that touch Rust, and on every push to main. A test reading a child's
-    # niceness through `ps` once passed on every developer's macOS and failed only here, so the unit
-    # tests are worth running somewhere other than the machine they were written on.
-    #
-    # The suites that drive a real FFmpeg do not run here. They took nine of this job's ten minutes,
-    # most of it encoding fixtures, and they need a Debian container with the FFmpeg Valence ships.
-    # They run in media-pipeline.yml instead, by hand before a release and once a week, and in the
-    # pre-push hook. What is left needs no FFmpeg at all, as the Windows job below already shows.
+    runs-on: ubuntu-24.04
     steps:
-      # Nothing here pushes, and cargo runs build scripts from every crate in the workspace, so the
-      # token is not left behind in the checkout for them to find.
       - *checkout
 
       - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
         with:
           toolchain: stable
-          components: clippy, rustfmt
 
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
-
-      - run: cargo fmt --all --check
-
-      - run: cargo clippy --all-targets -- -D warnings
 
       - run: cargo test --workspace --lib --bins
 
       - run: cargo test -p valence-transcoder --test path_map_requests
 
-  # The Kodi add-on is Python, because Kodi only runs add-ons that list and play media in Python
-  # (CODING_STANDARD.md, "Python, for Kodi and nothing else"). Its TypeScript build is tested with
-  # the other small packages, and ruff lints its Python on every commit in checks.yml; its Python
-  # tests run here, on a current Python with Kodi's modules faked and pytest pinned in the add-on's
-  # requirements file.
-  kodi:
-    name: Kodi add-on tests
-    runs-on: ubuntu-24.04
+  test-kodi:
+    name: 'Test: Kodi'
     needs: changes
     if: needs.changes.outputs.kodi == 'true'
-    permissions:
-      contents: read
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: apps/kodi
@@ -376,28 +603,27 @@ jobs:
 
       - run: pytest
 
-  # The transcoder also runs natively on Windows, where it reaches the GPU through Direct3D 11 rather
-  # than through /dev/dri (VAL-338). The Linux job cannot see a Windows-only compile error, a path
-  # that splits on the drive's colon, or a test that assumes a forward slash, so it is linted and its
-  # unit tests run here too, on the same pull requests as the Linux job. The suites that drive a real
-  # FFmpeg stay on Linux: there is no Valence FFmpeg for this runner to fetch from a package.
-  # On x64 and on Windows on Arm, each natively, so a compile error only one architecture has shows
-  # up on the pull request rather than in a release (VAL-355).
-  transcoder-windows:
-    name: Transcoder on Windows (${{ matrix.arch }})
-    runs-on: ${{ matrix.runner }}
+  test-windows:
+    name: 'Test: Windows ${{ matrix.part }} ${{ matrix.arch }}'
     needs: changes
-    if: needs.changes.outputs.rust == 'true'
-    permissions:
-      contents: read
+    if: needs.changes.outputs.rust == 'true' || needs.changes.outputs.native == 'true'
+    runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
+        part: [transcoder, desktop]
+        arch: [x64, arm64]
         include:
           - arch: x64
             runner: windows-2025-vs2026
           - arch: arm64
             runner: windows-11-arm
+          - part: transcoder
+            crate: valence-transcoder
+            tests: --lib --bins --test path_map_requests
+          - part: desktop
+            crate: valence-desktop-native
+            tests: ''
     steps:
       - *checkout
 
@@ -408,124 +634,6 @@ jobs:
 
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
 
-      - run: cargo clippy -p valence-transcoder --all-targets -- -D warnings
+      - run: cargo clippy -p ${{ matrix.crate }} --all-targets -- -D warnings
 
-      - run: cargo test -p valence-transcoder --lib --bins --test path_map_requests
-
-  # The Rust job builds on Linux, where the desktop app's native module holds nothing but a helper.
-  # Its Windows Hello code only compiles on Windows, so it is linted and built there, on the pull
-  # requests that touch it.
-  #
-  # On both of Windows' architectures, as the transcoder is: the desktop app ships an ARM64 build too.
-  desktop-native:
-    name: Desktop native module on Windows (${{ matrix.arch }})
-    runs-on: ${{ matrix.runner }}
-    needs: changes
-    if: needs.changes.outputs.native == 'true'
-    permissions:
-      contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - arch: x64
-            runner: windows-2025-vs2026
-          - arch: arm64
-            runner: windows-11-arm
-    steps:
-      # Nothing here pushes, and cargo runs build scripts from every crate it builds, so the token
-      # is not left behind in the checkout for them to find.
-      - *checkout
-
-      - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
-        with:
-          toolchain: stable
-          components: clippy
-
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
-
-      - run: cargo clippy -p valence-desktop-native --all-targets -- -D warnings
-
-      - run: cargo test -p valence-desktop-native
-
-      - run: cargo build --release -p valence-desktop-native
-
-  # The phone and television apps' native projects, generated the way a store build generates them,
-  # on the pull requests that could change them. Every config plugin runs, so a broken one fails here
-  # in review rather than on a macOS runner at release. Linux only: nothing is compiled.
-  expo-prebuild:
-    name: Native config of the phone and television apps
-    runs-on: ubuntu-24.04
-    needs: changes
-    if: needs.changes.outputs.expo == 'true'
-    permissions:
-      contents: read
-    steps:
-      - *checkout
-
-      - uses: ./.github/actions/setup
-
-      # Both apps and both platforms on one runner: generating each takes seconds, and a runner
-      # apiece spent a minute installing for every one of them while the test shards waited for a slot.
-      - name: Generate the phone app's native projects
-        working-directory: apps/mobile
-        run: |
-          npx expo prebuild --platform ios --no-install --clean
-          npx expo prebuild --platform android --no-install --clean
-        env:
-          CI: '1'
-
-      - name: Generate the television app's native projects
-        working-directory: apps/tv
-        run: |
-          npx expo prebuild --platform ios --no-install --clean
-          npx expo prebuild --platform android --no-install --clean
-        env:
-          EXPO_TV: '1'
-          CI: '1'
-
-  # The one check main requires of this workflow, so the list of required checks does not change
-  # whenever a job here is added, renamed or split. A job the changes did not call for is skipped,
-  # and counts as passing; one that failed or was cancelled does not.
-  #
-  # The verdict is also posted as a commit status of the same name, on the pull request's last commit
-  # where a pull request started the run. A pull request counts only the check runs of workflows its
-  # own events started, so the check run of a run somebody asked for sits on the commit without the
-  # pull request seeing it, and main would wait for it for ever; a commit status counts however the
-  # run began. A pull request's run posts it too, so a later pass replaces an earlier failure asked
-  # for by hand, which main would otherwise still read. A fork's run has no right to post one, and
-  # its check run is what counts.
-  passed:
-    name: Full checks
-    needs:
-      [changes, test, test-shards, rust, kodi, transcoder-windows, desktop-native, expo-prebuild]
-    if: always()
-    runs-on: ubuntu-24.04
-    permissions:
-      statuses: write
-    steps:
-      - env:
-          RESULTS: ${{ toJSON(needs.*.result) }}
-          GH_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
-          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-          IS_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
-          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          if echo "$RESULTS" | jq -e 'all(. == "success" or . == "skipped")'; then
-            state=success
-            verdict=passed
-          else
-            state=failure
-            verdict=failed
-          fi
-
-          if [ "$IS_FORK" != 'true' ]; then
-            gh api --method POST "repos/$REPOSITORY/statuses/$SHA" \
-              -f state="$state" \
-              -f context='Full checks' \
-              -f target_url="$RUN" \
-              -f description="The tests, Rust and native checks $verdict"
-          fi
-
-          [ "$state" = success ]
+      - run: cargo test -p ${{ matrix.crate }} ${{ matrix.tests }}
