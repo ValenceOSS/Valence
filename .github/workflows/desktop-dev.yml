@@ -1,6 +1,7 @@
 name: Desktop dev channel
 
-# Builds the desktop app from main every time something is merged, and hangs it on the dev channel's
+# Builds the desktop app from main when somebody asks, from the Run workflow button or with
+# `gh workflow run desktop-dev.yml`, and hangs it on the dev channel's
 # release, so a desktop app installed from there updates itself to whatever has just landed — the
 # desktop app's equivalent of the `dev` image.
 #
@@ -19,28 +20,7 @@ name: Desktop dev channel
 # The release's notes are GitHub's own, written from the pull requests merged since the last
 # release, as a release's are: everything the next release would carry so far.
 #
-# Skipped for a push that changes only what the app does not contain, as dev-image.yml is.
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - 'apps/docs/**'
-      - 'apps/landing/**'
-      - 'apps/server/**'
-      - 'apps/requests/**'
-      - 'apps/transcoder/**'
-      - 'apps/mobile/**'
-      - 'apps/tv/**'
-      - '**/*.md'
-      - '.github/workflows/dev-image.yml'
-      - '.github/workflows/nightly-image.yml'
-      - '.github/workflows/prune-images.yml'
-      - '.github/workflows/media-pipeline.yml'
-      - '.github/workflows/phone-testflight.yml'
-      - '.github/workflows/release.yml'
-      - '.github/workflows/release-please.yml'
-      - 'release-please-config.json'
-      - '.release-please-manifest.json'
   workflow_dispatch:
 
 permissions:
